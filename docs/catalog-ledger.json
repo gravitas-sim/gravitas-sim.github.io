@@ -8936,8 +8936,8 @@
       "family": "flybys and assists",
       "planning": "REVIEW",
       "owner": 463,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVISED",
+      "reason": "CORRECT (this row and its geometry entry) and REFRAME (the velocity sentence, both languages): the pair keeps orbiting (orbit_decay_rate 0; the default damping merged it by about t = 80) and the planets and giants start on circular orbits about it, so nothing starts overlapping; planets near the small hole's path are swallowed (5 to 7 a run) or thrown onto new orbits, faster as they pass, at every rate under both seeds; no body is faster at the end than at the start, so the card no longer promises speed gains (D-R4-463-16)",
       "pr": null
     },
     {

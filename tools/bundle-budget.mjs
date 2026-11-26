@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 751.5,
+    limit: 751.9,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -138,7 +138,8 @@ const BUDGETS = [
       "\n\nThe binary star system's planets moved past the stable distance (D-R4-463-05): the corrected scenario keeps its earlier world as revision 1, so the retained row, its geometry and the geometry lookup reach the start-up modules; raised from 750.0 to 750.9 KB, the measurement of a Node 22.23.4 build of the branch over v4 1b28b7a54: 768,845 bytes (750.83 KB), rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10." +
       "\n\nThe Lagrange lab's retained revision (D-R4-463-07): the corrected scenario keeps its earlier row as revision 1 and its card says three hundredths; raised from 750.9 to 751.0 KB, the measurement of a Node 22.23.4 build of the branch over the binary star correction: 768,996 bytes (750.97 KB), rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10." +
       "\n\nThe heliocentric gravity assist's reworded card and hidden ledger line (D-R4-463-15): raised from 751.0 to 751.1 KB, the measurement of a Node 22.23.4 build of the branch over the Lagrange lab correction: 769,027 bytes (751.00 KB, 3 bytes over), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10." +
-      "\n\nThe rogue encounter's retained revision (D-R4-463-13): the corrected scenario keeps its earlier row and asteroid band as revision 1; raised from 751.1 to 751.5 KB, the measurement of a Node 22.23.4 build of the branch over the heliocentric assist correction: 769,506 bytes (751.47 KB), rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10.",
+      "\n\nThe rogue encounter's retained revision (D-R4-463-13): the corrected scenario keeps its earlier row and asteroid band as revision 1; raised from 751.1 to 751.5 KB, the measurement of a Node 22.23.4 build of the branch over the heliocentric assist correction: 769,506 bytes (751.47 KB), rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10." +
+      "\n\nThe slingshot's retained revision (D-R4-463-17): the corrected scenario keeps its earlier row and layout as revision 1; raised from 751.5 to 751.9 KB, the measurement of a Node 22.23.4 build of the branch over the rogue encounter correction: 769,879 bytes (751.84 KB), rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10.",
   },
   {
     id: 'deferred',
