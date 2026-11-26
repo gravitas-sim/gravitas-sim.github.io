@@ -931,11 +931,11 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   slingshot: {
-    placement: 'Random',
     num_black_holes: 2,
     use_individual_bh_masses: true,
     bh_masses: [60, 3], // Larger mass ratio for dramatic effect
     bh_behavior: 'Orbiting',
+    orbit_decay_rate: 0, // The pair keeps orbiting; the default damping merged it by t = 80
     num_planets: 25,
     num_gas_giants: 5,
     num_asteroids: 40,
@@ -947,7 +947,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     sim_speed: 0.8,
     gravitational_constant: 1.6,
     enable_star_merging: false, // Disable merging to prevent immediate black hole merger
-    preset_zoom: 1.5,
+    preset_zoom: 0.75, // The planets out to 320 units in view at 1366 and 375 wide
   },
   'rogue-encounter': {
     placement: 'Empty',

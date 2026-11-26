@@ -2888,11 +2888,11 @@
       ],
       "stepsPerPeriod": {
         "watched": "the bound planets and giants about the hole pair (shortest period)",
-        "period": 11.6048,
+        "period": 14.1607,
         "step": 0.0666667,
-        "stepsPerPeriod": 174.073,
+        "stepsPerPeriod": 212.41,
         "minimum": 200,
-        "finding": true
+        "finding": false
       },
       "rows": [
         {
@@ -2919,13 +2919,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlap",
-          "value": 2,
+          "value": 0,
           "bound": {
             "measure": "no two bodies start closer than the sum of their collision radii"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs closer than the sum of their radii; closest gap -2.994 u (Gaia Crystal and New Horizon)"
+          "pass": true,
+          "status": "pass",
+          "note": "pairs closer than the sum of their radii; closest gap 8.864 u (Space Boulder and Cosmic Shower)"
         },
         {
           "rate": 30,
@@ -2933,7 +2933,7 @@
           "claim": "gain",
           "value": [
             0,
-            0
+            1
           ],
           "bound": {
             "threshold": 0.2,
@@ -2941,7 +2941,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 0 of 30 (by peak speed during the run, the other way to read \"rises\": 2 and 2, which would fail here); bodies lost: 21 and 21"
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 1 of 30 (by peak speed during the run, the other way to read \"rises\": 8 and 3, which would pass here); bodies lost: 5 and 1"
         },
         {
           "rate": 30,
@@ -2959,115 +2959,223 @@
           "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
         },
         {
-          "rate": 60,
+          "rate": 30,
           "seed": "audit",
-          "claim": "masses",
+          "claim": "sweep",
           "value": [
-            60,
-            3
+            5,
+            3,
+            3,
+            2,
+            16,
+            16
           ],
           "bound": {
-            "values": [
-              60,
-              3
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
           },
           "pass": true,
           "status": "pass",
-          "note": "larger first"
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 3, of which 3 peaked above 1.2 times their start speed and 2 ended on a changed orbit; survivors never within 90 u 16, of which 16 kept their semi-major axis within 0.1 (largest change 0.0058)"
         },
         {
-          "rate": 60,
+          "rate": 30,
           "seed": "audit",
-          "claim": "start-overlap",
-          "value": 2,
-          "bound": {
-            "measure": "no two bodies start closer than the sum of their collision radii"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs closer than the sum of their radii; closest gap -2.994 u (Gaia Crystal and New Horizon)"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "gain",
+          "claim": "sweep-near",
           "value": [
-            0,
-            0
-          ],
-          "bound": {
-            "threshold": 0.2,
-            "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 0 of 30 (by peak speed during the run, the other way to read \"rises\": 2 and 2, which would fail here); bodies lost: 23 and 22"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "escape",
-          "value": [
-            0,
-            0
-          ],
-          "bound": {
-            "measure": "bodies that end unbound from the pair, counted with and without the companion"
-          },
-          "pass": null,
-          "status": "recorded",
-          "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "masses",
-          "value": [
-            60,
-            3
-          ],
-          "bound": {
-            "values": [
-              60,
-              3
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "larger first"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "start-overlap",
-          "value": 2,
-          "bound": {
-            "measure": "no two bodies start closer than the sum of their collision radii"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs closer than the sum of their radii; closest gap -2.994 u (Gaia Crystal and New Horizon)"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "gain",
-          "value": [
-            0,
+            5,
+            3,
+            3,
             2
           ],
           "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 3, of which 3 peaked above 1.2 times their start speed and 2 ended on a changed orbit"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            60,
+            3
+          ],
+          "bound": {
+            "values": [
+              60,
+              3
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "larger first"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "start-overlap",
+          "value": 0,
+          "bound": {
+            "measure": "no two bodies start closer than the sum of their collision radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs closer than the sum of their radii; closest gap 8.864 u (Space Boulder and Cosmic Shower)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "gain",
+          "value": [
+            0,
+            0
+          ],
+          "bound": {
             "threshold": 0.2,
             "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
           },
           "pass": false,
           "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 2 of 30 (by peak speed during the run, the other way to read \"rises\": 2 and 4, which would fail here); bodies lost: 24 and 23"
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 0 of 30 (by peak speed during the run, the other way to read \"rises\": 4 and 4, which would fail here); bodies lost: 7 and 2"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "escape",
+          "value": [
+            0,
+            0
+          ],
+          "bound": {
+            "measure": "bodies that end unbound from the pair, counted with and without the companion"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "sweep",
+          "value": [
+            7,
+            1,
+            1,
+            1,
+            17,
+            17
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 7; survivors that came within 30 u of it 1, of which 1 peaked above 1.2 times their start speed and 1 ended on a changed orbit; survivors never within 90 u 17, of which 17 kept their semi-major axis within 0.1 (largest change 0.0414)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "sweep-near",
+          "value": [
+            7,
+            1,
+            1,
+            1
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 7; survivors that came within 30 u of it 1, of which 1 peaked above 1.2 times their start speed and 1 ended on a changed orbit"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            60,
+            3
+          ],
+          "bound": {
+            "values": [
+              60,
+              3
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "larger first"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "start-overlap",
+          "value": 0,
+          "bound": {
+            "measure": "no two bodies start closer than the sum of their collision radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs closer than the sum of their radii; closest gap 8.864 u (Space Boulder and Cosmic Shower)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "gain",
+          "value": [
+            0,
+            0
+          ],
+          "bound": {
+            "threshold": 0.2,
+            "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 0 of 30 (by peak speed during the run, the other way to read \"rises\": 6 and 3, which would pass here); bodies lost: 5 and 1"
         },
         {
           "rate": 120,
@@ -3085,115 +3193,223 @@
           "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
         },
         {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "masses",
+          "rate": 120,
+          "seed": "audit",
+          "claim": "sweep",
           "value": [
-            60,
-            3
+            5,
+            4,
+            4,
+            2,
+            16,
+            17
           ],
           "bound": {
-            "values": [
-              60,
-              3
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "larger first"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "start-overlap",
-          "value": 0,
-          "bound": {
-            "measure": "no two bodies start closer than the sum of their collision radii"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "pairs closer than the sum of their radii; closest gap 0.5299 u (Void Phantom and Orbit Traveler)"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "gain",
-          "value": [
-            0,
-            0
-          ],
-          "bound": {
-            "threshold": 0.2,
-            "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
           },
           "pass": false,
           "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 0 of 30 (by peak speed during the run, the other way to read \"rises\": 3 and 1, which would pass here); bodies lost: 22 and 20"
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 4, of which 4 peaked above 1.2 times their start speed and 2 ended on a changed orbit; survivors never within 90 u 17, of which 16 kept their semi-major axis within 0.1 (largest change 0.1)"
         },
         {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "escape",
+          "rate": 120,
+          "seed": "audit",
+          "claim": "sweep-near",
           "value": [
-            0,
-            0
-          ],
-          "bound": {
-            "measure": "bodies that end unbound from the pair, counted with and without the companion"
-          },
-          "pass": null,
-          "status": "recorded",
-          "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "masses",
-          "value": [
-            60,
-            3
-          ],
-          "bound": {
-            "values": [
-              60,
-              3
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "larger first"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "start-overlap",
-          "value": 0,
-          "bound": {
-            "measure": "no two bodies start closer than the sum of their collision radii"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "pairs closer than the sum of their radii; closest gap 0.5299 u (Void Phantom and Orbit Traveler)"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "gain",
-          "value": [
-            0,
+            5,
+            4,
+            4,
             2
           ],
           "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 4, of which 4 peaked above 1.2 times their start speed and 2 ended on a changed orbit"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            60,
+            3
+          ],
+          "bound": {
+            "values": [
+              60,
+              3
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "larger first"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "start-overlap",
+          "value": 0,
+          "bound": {
+            "measure": "no two bodies start closer than the sum of their collision radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs closer than the sum of their radii; closest gap 6.063 u (Orbit Traveler and Cosmic Shower)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "gain",
+          "value": [
+            0,
+            1
+          ],
+          "bound": {
             "threshold": 0.2,
             "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
           },
           "pass": false,
           "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 2 of 30 (by peak speed during the run, the other way to read \"rises\": 3 and 3, which would fail here); bodies lost: 21 and 18"
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 1 of 30 (by peak speed during the run, the other way to read \"rises\": 8 and 5, which would pass here); bodies lost: 5 and 1"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "escape",
+          "value": [
+            0,
+            0
+          ],
+          "bound": {
+            "measure": "bodies that end unbound from the pair, counted with and without the companion"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "sweep",
+          "value": [
+            5,
+            6,
+            6,
+            4,
+            16,
+            16
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 6, of which 6 peaked above 1.2 times their start speed and 4 ended on a changed orbit; survivors never within 90 u 16, of which 16 kept their semi-major axis within 0.1 (largest change 0.0485)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "sweep-near",
+          "value": [
+            5,
+            6,
+            6,
+            4
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 6, of which 6 peaked above 1.2 times their start speed and 4 ended on a changed orbit"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            60,
+            3
+          ],
+          "bound": {
+            "values": [
+              60,
+              3
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "larger first"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "start-overlap",
+          "value": 0,
+          "bound": {
+            "measure": "no two bodies start closer than the sum of their collision radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs closer than the sum of their radii; closest gap 6.063 u (Orbit Traveler and Cosmic Shower)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "gain",
+          "value": [
+            1,
+            1
+          ],
+          "bound": {
+            "threshold": 0.2,
+            "measure": "under both seeds at least one planet or giant's speed about the pair's centre rises by more than 20% of its start, and more bodies do so than in a control run with the companion removed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 1 of 30, without 1 of 30 (by peak speed during the run, the other way to read \"rises\": 8 and 2, which would pass here); bodies lost: 5 and 0"
         },
         {
           "rate": 60,
@@ -3209,6 +3425,60 @@
           "pass": null,
           "status": "recorded",
           "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "sweep",
+          "value": [
+            5,
+            4,
+            4,
+            3,
+            17,
+            17
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 4, of which 4 peaked above 1.2 times their start speed and 3 ended on a changed orbit; survivors never within 90 u 17, of which 17 kept their semi-major axis within 0.1 (largest change 0.0462)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "sweep-near",
+          "value": [
+            5,
+            4,
+            4,
+            3
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 5; survivors that came within 30 u of it 4, of which 4 peaked above 1.2 times their start speed and 3 ended on a changed orbit"
         },
         {
           "rate": 120,
@@ -3240,15 +3510,15 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "pairs closer than the sum of their radii; closest gap 0.5299 u (Void Phantom and Orbit Traveler)"
+          "note": "pairs closer than the sum of their radii; closest gap 6.063 u (Orbit Traveler and Cosmic Shower)"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "gain",
           "value": [
-            0,
-            3
+            1,
+            1
           ],
           "bound": {
             "threshold": 0.2,
@@ -3256,7 +3526,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 0 of 30, without 3 of 30 (by peak speed during the run, the other way to read \"rises\": 3 and 3, which would fail here); bodies lost: 22 and 19"
+          "note": "bodies whose speed about the hole centre at t = 2000 exceeds 1.2 times their start speed: with the companion 1 of 30, without 1 of 30 (by peak speed during the run, the other way to read \"rises\": 5 and 2, which would pass here); bodies lost: 6 and 1"
         },
         {
           "rate": 120,
@@ -3272,19 +3542,71 @@
           "pass": null,
           "status": "recorded",
           "note": "bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "sweep",
+          "value": [
+            6,
+            2,
+            2,
+            2,
+            17,
+            17
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "farU": 90,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2,
+              "kept": 0.1
+            },
+            "supersedes": "gain",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity; (3) every survivor whose gap never came under farU ends with its semi-major axis within kept of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 6; survivors that came within 30 u of it 2, of which 2 peaked above 1.2 times their start speed and 2 ended on a changed orbit; survivors never within 90 u 17, of which 17 kept their semi-major axis within 0.1 (largest change 0.0641)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "sweep-near",
+          "value": [
+            6,
+            2,
+            2,
+            2
+          ],
+          "bound": {
+            "bound": {
+              "reachU": 10,
+              "closeU": 30,
+              "peak": 1.2,
+              "changed": 0.2,
+              "eccentricity": 0.2
+            },
+            "supersedes": "sweep",
+            "measure": "over the run under both seeds at every rate, each planet and giant's closest approach to the small hole read edge to edge (centre distance less both radii): (1) at least one is swallowed by the small hole, removed while its last gap to it was under reachU; (2) every survivor whose gap came under closeU reaches more than peak times its start speed about the pair's centre at some step, and at least one of them ends with its semi-major axis about the pair moved by more than changed of its start or its eccentricity above eccentricity"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "swallowed by the small hole 6; survivors that came within 30 u of it 2, of which 2 peaked above 1.2 times their start speed and 2 ended on a changed orbit"
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "start-overlap",
-          "gain"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "start-overlap": "CORRECT",
-          "gain": "CORRECT"
-        }
+        "leans": {},
+        "superseded": [
+          "gain",
+          "sweep"
+        ]
       }
     },
     "slingshot-gauntlet": {

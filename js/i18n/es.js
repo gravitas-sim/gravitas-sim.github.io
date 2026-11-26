@@ -1064,7 +1064,7 @@ export const ES = {
     'Dos soles de 1,2 y 0,8 masas solares que se orbitan a 1,2 UA, con cinco planetas, dos gigantes gaseosos y 20 asteroides en órbita alrededor del par. Aquí solo atraen los soles. Los planetas empiezan más allá de 2,4 veces la separación de las estrellas, lo más cerca que un planeta puede orbitar un par así y quedarse (Holman y Wiegert, 1999). Alfa Centauri A y B son un par así, unas 20 veces más separado.',
   'scenario.slingshot.title': 'Asistencia gravitatoria',
   'scenario.slingshot.summary':
-    'Un agujero negro masivo (60 M☉) acompañado de una compañera menor (3 M☉) produce espectaculares asistencias gravitatorias a los planetas y gigantes gaseosos cercanos. Los objetos ganan una velocidad enorme en los encuentros próximos, igual que las sondas espaciales en sus maniobras de asistencia.',
+    'Un agujero negro masivo (60 M☉) con una compañera menor (3 M☉) que lo orbita. Los planetas cercanos a su trayectoria son engullidos o lanzados a nuevas órbitas, más rápidos por un momento al pasar.',
   'scenario.rogue-encounter.title': 'Encuentro con un intruso',
   'scenario.rogue-encounter.summary':
     'Un agujero negro errante (30 M☉) atraviesa un sistema planetario estable con 12 planetas, 4 gigantes gaseosos y asteroides. Se ve cómo engulle algunos planetas y expulsa otros del sistema mientras el intruso siembra el caos.',
