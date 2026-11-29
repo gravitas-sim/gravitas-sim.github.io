@@ -983,7 +983,7 @@ export const EN = {
   'scenario.gravity-assist-heliocentric.title':
     'Gravity Assist: the same flyby, with a Sun to steal from',
   'scenario.gravity-assist-heliocentric.summary':
-    'The same planet, now on a circular orbit five AU from a star, and a spacecraft that meets it. This is where the energy comes from: the spacecraft leaves faster around the star than it arrived, and the planet is slowed by exactly the momentum it gained. Everything here is approximate - the planet is accelerating, so its frame is not inertial and the encounter is only locally two-body - and the panel reports how approximate rather than hiding it.',
+    'The same planet, now on a circular orbit five AU from a star, and a spacecraft that meets it. This is where the energy comes from: the spacecraft leaves faster around the star than it arrived, and the planet’s orbit loses the energy the spacecraft gained, far too little to notice. Everything here is approximate - the planet is accelerating, so its frame is not inertial and the encounter is only locally two-body - and the panel reports how approximate.',
   'scenario.binary-planet-lab.title':
     'Binary Planet Lab: a planet around one star of a pair',
   'scenario.binary-planet-lab.summary':
@@ -1038,7 +1038,7 @@ export const EN = {
     'A massive black hole (60 M☉) paired with a smaller companion (3 M☉) create dramatic gravitational assists for nearby planets and gas giants. Watch objects gain tremendous velocity through close encounters, mimicking spacecraft gravity assists.',
   'scenario.rogue-encounter.title': 'Rogue Encounter',
   'scenario.rogue-encounter.summary':
-    'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch the dramatic orbital disruption, planet ejection, and tidal capture events as the rogue intruder wreaks havoc.',
+    'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch it swallow some planets and fling others out of the system as the rogue intruder wreaks havoc.',
   'scenario.neutron-star-collision.title': 'Neutron Star Merger',
   'scenario.neutron-star-collision.summary':
     'Two neutron stars (1.4 M☉ each) spiral toward each other in a death dance. This rare event produces gravitational waves, gamma-ray bursts, and creates heavy elements through r-process nucleosynthesis. Based on the LIGO-detected GW170817 event.',
