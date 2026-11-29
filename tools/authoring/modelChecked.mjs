@@ -257,7 +257,7 @@ export const MODELS = {
     via: 'js/tidalPhysics.js: solar radius over the astronomical unit',
     value: () => AU_METERS / SOLAR_RADIUS_M,
   },
-  'black-holes/where-the-room-comes-from': {
+  'black-holes/count-the-zeros': {
     via: 'js/blackHolePhysics.js schwarzschildRadiusM: zeros gained by the volume of a 1000-fold mass',
     value: () =>
       Math.log10(
@@ -370,7 +370,11 @@ export const MODELS = {
       return Math.hypot(l4.x + mu, l4.y);
     },
   },
-  'power-law-gravity/predict-the-slope': {
+  'power-law-gravity/find-the-slope-rate': {
+    via: 'js/powerLawGravity.js expectedKeplerSlope, the rise between n = 2 and n = 2.5 per unit n',
+    value: () => (expectedKeplerSlope(2.5) - expectedKeplerSlope(2)) / 0.5,
+  },
+  'power-law-gravity/predict-the-slope-at-2-9': {
     via: 'js/powerLawGravity.js expectedKeplerSlope at n = 2.9',
     value: () => expectedKeplerSlope(2.9),
   },
