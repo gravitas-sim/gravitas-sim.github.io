@@ -593,6 +593,102 @@
     );
   }
 
+  /* The Overlays More sits on the View heading's line while shut. The Tools
+     group fits a 900px window with ten pixels to spare, so a row of its own
+     would not fit (e2e/presentation.spec.js). The summary's target is 24px
+     tall and overlaps only the empty margins around the heading. */
+  .ui-container .rail-view-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .ui-container .rail-view-head > .rail-subhead {
+    margin: 0 0 2px;
+  }
+
+  .ui-container .rail-view-head > details {
+    flex: 0 0 auto;
+  }
+
+  .ui-container .rail-view-head > details[open] {
+    flex: 1 0 100%;
+  }
+
+  .ui-container .rail-view-head > details > summary {
+    min-height: 0;
+    margin: -5px 0;
+    padding: 5px var(--space-2);
+    font-size: var(--text-2xs);
+    line-height: 13px;
+  }
+
+  .ui-container .rail-view-head > details[open] > summary {
+    margin: 0;
+  }
+
+  /* The Overlays list: views as chips, then one row per overlay. */
+  .ui-container .overlay-views {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .ui-container .overlay-views > .rail-chip {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .ui-container .overlay-list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+
+  .ui-container .overlay-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 3px 0;
+  }
+
+  .ui-container .overlay-row > .toggle-button {
+    box-sizing: border-box;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* The list uses the rail's width, not the More's own side padding. */
+  .ui-container #overlayMore > .more-body {
+    padding-inline: 0;
+  }
+
+  .ui-container .overlay-row > .rail-chip {
+    width: auto;
+    justify-self: start;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ui-container .overlay-row > .rail-field-note {
+    margin: 0;
+  }
+
+  .ui-container .overlay-row > .rail-field-note:empty {
+    display: none;
+  }
+
+  .ui-container .overlay-row [aria-disabled] {
+    opacity: 0.6;
+  }
+
   /* Three of a kind, one per row. Three columns fits in 57px each, and
      "Protractor" does not fit in 57px in either language - the labels came out
      clipped, which is a worse answer than three tidy rows. */
