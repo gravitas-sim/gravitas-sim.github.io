@@ -152,17 +152,13 @@ test.describe('scrubbing a galaxy cluster', () => {
     expect(got.id).toBeGreaterThan(Math.max(...got.galaxyIds));
   });
 
-  test('scrubbing back past Blank Simulation brings the cluster back as it was', async ({
+  test('Clear All Bodies restarts the recording, and Undo brings the cluster back as it was', async ({
     page,
     app,
   }) => {
     await recordTheCluster(page, app);
     await app.pressPause();
     const before = await members(page);
-    const oldest = await page.evaluate(async () =>
-      (await import('/js/timeline.js')).getFrameCount()
-    );
-    const firstFrame = await recordedGalaxies(page, oldest - 1);
     // Six of Coma Cluster's members are ellipticals. A rebuilt galaxy that lost
     // its kind would come back a spiral, so both kinds have to be here to begin
     // with for that to show.
@@ -170,26 +166,38 @@ test.describe('scrubbing a galaxy cluster', () => {
       new Set(['elliptical', 'spiral'])
     );
 
-    // Blank empties the lists without resetting the recording, so every
-    // member has to be rebuilt from its row.
+    // Clear All Bodies restarts the clock and the recording (the reset
+    // event), so no recorded frame holds a member any more: the way back is
+    // Undo, not the scrubber.
     await page.locator('#cleanSimBtn').click();
     await expect.poll(async () => (await members(page)).length).toBe(0);
+    const galaxyRows = await page.evaluate(
+      async () =>
+        (await import('/js/timeline.js'))
+          .recordedFrames()
+          .flatMap(f => f.bodies.filter(b => b.kind === 'Galaxy')).length
+    );
+    expect(galaxyRows).toBe(0);
 
-    // Blank also unpauses, and the frames recorded after it are empty. The
-    // oldest frame is from before it whatever came after.
-    const restored = await page.evaluate(async () => {
+    // Undo applies the full capture taken just before the clear; read in the
+    // same task, before a frame can move anything.
+    const back = await page.evaluate(async () => {
+      const controls = await import('/js/controls.js');
       const ui = await import('/js/ui.js');
-      const tl = await import('/js/timeline.js');
+      const p = await import('/js/physics.js');
+      await controls.undo();
       ui.state.paused = true;
-      tl.scrubTo(tl.getFrameCount() - 1);
-      return tl.isScrubbing();
+      return p.galaxies.map(g => ({
+        id: g.id,
+        name: g.name,
+        galaxyType: g.galaxyType,
+        tilt: g.tilt,
+        x: g.pos.x,
+        y: g.pos.y,
+      }));
     });
-    expect(restored).toBe(true);
-
-    const back = await members(page);
-    expect(byId(back)).toEqual(byId(firstFrame));
-    // Rebuilt, and still the same galaxies: the ids from the rows, and the
-    // kinds, names and tilts the rows cannot hold.
+    // Rebuilt, and still the same galaxies: the ids, and the kinds, names
+    // and tilts.
     const identity = list =>
       list
         .map(({ id, name, galaxyType, tilt }) => ({
@@ -200,5 +208,17 @@ test.describe('scrubbing a galaxy cluster', () => {
         }))
         .sort((a, b) => a.id - b.id);
     expect(identity(back)).toEqual(identity(before));
+    // Where they were, to the capture's twelve figures
+    // (tests/fixtures/world-history/thresholds.json, 1e-11 relative).
+    const was = byId(before);
+    for (const [id, [x, y]] of Object.entries(byId(back))) {
+      const [x0, y0] = was[id];
+      expect(Math.abs(x - x0)).toBeLessThanOrEqual(
+        1e-11 * Math.max(1, Math.abs(x0))
+      );
+      expect(Math.abs(y - y0)).toBeLessThanOrEqual(
+        1e-11 * Math.max(1, Math.abs(y0))
+      );
+    }
   });
 });

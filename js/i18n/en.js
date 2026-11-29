@@ -1,33 +1,19 @@
 // =============================================================================
 // The English catalog: every user-facing string, exactly once
 // -----------------------------------------------------------------------------
-// This file is the source of truth. Nothing else in the application may carry a
-// second copy of a string that appears here, and a locale file (js/i18n/es.js)
-// is a set of overrides against these ids rather than an independent list.
-//
+// The source of truth: nothing else may carry a second copy of a string here,
+// and a locale file (js/i18n/es.js) is a set of overrides against these ids.
 // Ids are `area.component.element[.variant]`, semantic rather than derived from
-// the English words, so rewording a button does not require renaming its id and
-// every translation of it. `settings.label.gravitationalConstant` survives the
-// day somebody decides the label should read "Gravity strength".
+// the English, so rewording a button renames nothing in any translation. A
+// value is a string or, for a message that varies with a count, an object of
+// plural forms chosen by Intl.PluralRules (t() in js/i18n/index.js).
 //
-// A value is a string, or - for the handful of messages that vary with a count
-// - an object of plural forms selected by Intl.PluralRules. See t() in
-// js/i18n/index.js.
-//
-// What is deliberately NOT here
-// -----------------------------------------------------------------------------
-//   The investigations, and the chrome that belongs to them. A lesson is
-//   continuous writing and a half-translated one is worse than an English one,
-//   so the boundary is structural: a lesson is translated as a whole file under
-//   js/data/investigations/<locale>/, laid over the English by
-//   mergeTranslation(), and there is nothing here to fall back from.
-//
-//   The observing panels' internals - light curve, radial velocity, astrometry,
-//   rotation curve, the 3D view. The rail buttons that open them are chrome and
-//   are here; what is inside them is a later pass.
-//
-//   Anything a user never reads: console messages, event names, CSS classes,
-//   test selectors, scenario keys, physics constants, CSV column headers.
+// Deliberately NOT here: the investigations and their chrome (a lesson is
+// translated as a whole file under js/data/investigations/<locale>/, laid over
+// the English by mergeTranslation(), with nothing here to fall back from); the
+// observing panels' internals (the rail buttons that open them are here); and
+// anything a user never reads (console messages, event names, CSS classes, test
+// selectors, scenario keys, physics constants, CSV column headers).
 // =============================================================================
 
 export const EN = {
@@ -170,16 +156,17 @@ export const EN = {
   'rail.settings.hint':
     'Open the full settings panel: object counts, gravity, visuals and performance. Structural changes restart the simulation; the rest apply live.',
   'rail.refreshScenario.hint':
-    'Rebuild this scenario on a new seed: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs.',
+    'Rebuild this scenario on the same seed, so the same world: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had.',
   'rail.resetAll.hint':
-    'Return every setting to its default and load Binary Black Hole on a new seed, with its view, the clock at zero and the simulation running.',
+    'Return every setting to its default and load Binary Black Hole on a new seed, with its view, the clock at zero and the simulation running. Undo brings back what you had.',
   'rail.cleanSim.hint':
-    'Remove every body to leave empty space. Settings, seed and clock stay; the camera and speed return to 1\u00d7 and the simulation runs.',
+    'Remove every body to leave empty space, without a rebuild. Settings and seed stay; the clock and the recording start again at zero, the camera and speed return to 1\u00d7 and the simulation runs. Undo brings the bodies back.',
   'rail.railState.hint': 'Show or hide the state controls',
   'rail.save.hint':
     'Save the current objects, settings and view to this browser. Only one save slot; saving again overwrites it.',
   'rail.load.hint': 'Restore the simulation you last saved in this browser.',
-  'rail.undo.hint': 'Remove the last object you placed (Z)',
+  'rail.undo.hint':
+    'Undo the last placement, deletion, mass change or change of world (Z)',
   'rail.share.hint':
     'Create a link that reopens this exact simulation: hand it out as an activity, or send back what you built (K)',
   'rail.exportData.hint':
@@ -248,7 +235,7 @@ export const EN = {
   'rail.railState': 'State',
   'rail.save': 'Save State',
   'rail.load': 'Load State',
-  'rail.undo': 'Undo Placement',
+  'rail.undo': 'Undo',
   'rail.share': 'Share Link',
   'rail.exportData': 'Export Data',
   'rail.railTools': 'Tools',
@@ -418,8 +405,16 @@ export const EN = {
   // Toasts and the polite live region. Short by construction: they appear for a
   // second and a half over a simulation, and a sentence that needs reading
   // twice has already failed.
-  'toast.undo.removed': 'Removed last placed object',
   'toast.undo.nothing': 'Nothing to undo',
+  'rail.redo': 'Redo',
+  'rail.redo.hint': 'Redo what Undo took back (Shift+Z)',
+  'rail.newRandom': 'New Random Version',
+  'rail.newRandom.hint':
+    'Rebuild this scenario on a new seed, so a different world of the same kind: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had.',
+  'rail.opened': 'Back to How It Opened',
+  'rail.opened.hint':
+    'Return to the world as it was when you opened this page: bodies, settings, seed, camera, clock and pause. Trails, the recording and open panels are not brought back. Undo brings back what you had.',
+  'shortcut.redo': 'Redo',
   'toast.timeline.live': 'Back to live',
   'toast.view.reset': 'View reset',
   'toast.units.showing': 'Showing {units}',
@@ -1187,7 +1182,7 @@ export const EN = {
   'shortcut.trails': 'Toggle trails',
   'shortcut.bodyLabels':
     'Cycle body labels: all, names, masses, selected and investigation, none',
-  'shortcut.undo': 'Undo last placed object',
+  'shortcut.undo': 'Undo',
   'shortcut.inspect': 'Inspect an object',
   'shortcut.place': 'Place an object with velocity',
   'shortcut.placeKeyboard': 'Aim a placement from the keyboard',
