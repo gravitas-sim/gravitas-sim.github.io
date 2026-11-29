@@ -54,7 +54,12 @@ import {
   writeProgress,
 } from './progressSchema.js';
 import { KEY_ASSIGNMENT_PREFIX, KEY_INVESTIGATION_PREFIX } from '../names.js';
-import { bindSceneContext, isPeek, openSheet } from '../lessonFrame.js';
+import {
+  bindSceneContext,
+  isPeek,
+  noteAltered,
+  openSheet,
+} from '../lessonFrame.js';
 const getAreaSweepWedges = command('getAreaSweepWedges');
 
 /** Escape for use inside a double-quoted attribute. */
@@ -181,6 +186,13 @@ export function stepMarkup(step, c) {
     `<h3 class="inv-step-title">${markHeld(active?.steps, step, visited)}${escape(step.title)}</h3>`,
     `<div class="inv-step-body"><p>${prose(step.body)}</p></div>`,
   ];
+  // A lesson whose task depends on how big a body is carries the canvas's
+  // own size line beside the task, as the button that opens the Sizes
+  // statement: its words and its dialog, not a second statement.
+  if (active?.sizes)
+    parts.push(
+      `<p class="inv-sizes"><button type="button" data-open-sizes>${escape(t('canvas.sizeDisclosure'))}</button></p>`
+    );
 
   if (step.type === 'wedges') {
     const n = getAreaSweepWedges();
@@ -433,6 +445,7 @@ export function stepMarkup(step, c) {
     parts.push(slots.field?.spanGroups(step, c) ?? '');
     parts.push(
       '<div class="inv-check" data-check-slot></div>',
+      '<p class="inv-save-status" data-state="scene" role="status" data-altered hidden></p>',
       slipRow(step, id)
     );
   }
@@ -608,6 +621,15 @@ function judgeReadings(taken) {
   const r = h?.responses();
   const own = (step?.fields || []).filter(f => !f.compute);
   const at = f => `${id}:${f.id}`;
+  // A reading taken from a scene the student changed says so; it is still taken.
+  if (
+    step?.type === 'measure' &&
+    !step.allowPlacement &&
+    own.length &&
+    own.every(f => String(r[at(f)] ?? '').trim()) &&
+    (taken || edited.has(id))
+  )
+    noteAltered(h.els().body.querySelector('[data-altered]'));
   if (
     step?.type !== 'measure' ||
     !(step.validate || own.some(f => f.misconceptions)) ||
@@ -687,6 +709,12 @@ export function bindStepInputs(h) {
     document.getElementById('objectInspector')?.style.display === 'none'
   )
     import('../orbitGeometryOverlay.js').then(m => m.setOrbitGeometry(false));
+  const sizes = els.body.querySelector('[data-open-sizes]');
+  sizes?.addEventListener('click', () =>
+    import('../sizeStatement.js')
+      .then(m => m.openSizeStatement(sizes))
+      .catch(() => announce(t('sizes.offline')))
+  );
   els.body.querySelector('[data-change]')?.addEventListener('click', () => {
     delete h.responses()[id];
     h.save();
@@ -1383,4 +1411,23 @@ export function wireExplainer(button, keyOf, opts) {
     },
     opts
   );
+}
+
+/**
+ * The lesson's declared time ("35-45 min") scaled to what is on offer: an
+ * assignment is part of the lesson, and a deeper level is more of it. Whole
+ * minutes, and the declared text untouched when nothing is scaled.
+ * @param {object} lesson - Its `duration`, e.g. '35-45 min', and its steps
+ * @param {number} count - Steps on offer now
+ * @param {number} full - Steps the time is for, 0 for the core ones
+ * @returns {string} The range to show
+ */
+export function plannedTime({ duration, steps }, count, full) {
+  const base = full || steps.filter(s => (s.depth ?? 'core') === 'core').length;
+  const m = /^(\d+)\s*-\s*(\d+)(.*)$/.exec(duration || '');
+  const f = base ? count / base : 1;
+  if (!m || !(f > 0) || Math.abs(f - 1) < 0.03) return duration || '';
+  const lo = Math.max(1, Math.round(m[1] * f));
+  const hi = Math.max(lo, Math.round(m[2] * f));
+  return `${lo === hi ? lo : `${lo}-${hi}`}${m[3]}`;
 }

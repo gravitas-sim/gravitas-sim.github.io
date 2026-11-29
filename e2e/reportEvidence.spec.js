@@ -191,16 +191,21 @@ test.describe('with the network gone', () => {
   }, testInfo) => {
     testInfo.setTimeout(180_000);
     await app.boot();
-    const deadline = Date.now() + 90_000;
-    let status = null;
-    while (Date.now() < deadline) {
-      status = await page.evaluate(async () => {
+    const readStatus = () =>
+      page.evaluate(async () => {
         const m = await import('/js/offline.js');
         return m.cacheStatus(2000);
       });
-      if (status && status.cachedCount >= status.precacheCount) break;
-      await page.waitForTimeout(500);
-    }
+    await expect
+      .poll(
+        async () => {
+          const st = await readStatus();
+          return !!st && st.cachedCount >= st.precacheCount;
+        },
+        { timeout: 90_000, intervals: [500] }
+      )
+      .toBe(true);
+    const status = await readStatus();
     expect(status.cachedCount).toBeGreaterThanOrEqual(status.precacheCount);
     await context.setOffline(true);
     await openFinish(page, app, null);

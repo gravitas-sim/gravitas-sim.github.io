@@ -14,7 +14,7 @@ export const CITES = {
       'frequency-early-and-late',
       'stop-at-a-milestone',
       'measure-time-in-band',
-      'the-one-mass-that-matters',
+      'compare-two-different-binaries',
       'test-distance',
     ],
   },

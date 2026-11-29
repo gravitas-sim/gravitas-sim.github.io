@@ -1371,7 +1371,9 @@
     "mag"
    ],
    "presets": 3,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [],
    "mutates": [],
    "datasets": []
@@ -1422,7 +1424,9 @@
    "live": true,
    "controls": [],
    "presets": 0,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [
     "clock"
    ],
@@ -1433,7 +1437,9 @@
    "live": true,
    "controls": [],
    "presets": 0,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [
     "clock"
    ],
@@ -1444,7 +1450,9 @@
    "live": true,
    "controls": [],
    "presets": 0,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [
     "clock"
    ],
@@ -1455,7 +1463,9 @@
    "live": true,
    "controls": [],
    "presets": 0,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [
     "clock"
    ],
@@ -1537,7 +1547,9 @@
     "inc"
    ],
    "presets": 0,
-   "buttons": [],
+   "buttons": [
+    "run"
+   ],
    "engineReads": [],
    "mutates": [],
    "datasets": [
@@ -4938,10 +4950,10 @@
      ]
     },
     {
-     "sid": "a-lap-gained",
+     "sid": "share-of-the-cycle",
      "index": 10,
-     "type": "question",
-     "title": "A lap gained",
+     "type": "predict",
+     "title": "How much of the cycle?",
      "declares": {
       "stage": null,
       "bound": [
@@ -4959,15 +4971,13 @@
       "scene-declared"
      ],
      "actions": [
-      "read"
+      "commit-a-prediction"
      ],
-     "requires": [
-      "how-fast-each-one-goes"
-     ],
-     "reveal": null,
+     "requires": [],
+     "reveal": "the-share-you-found",
      "asks": {
-      "choice": false,
-      "numeric": true,
+      "choice": true,
+      "numeric": false,
       "short": false,
       "rubric": false,
       "validated": false
@@ -4979,8 +4989,9 @@
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "interpret",
+      "declared": "predict",
       "actual": [
+       "predict",
        "interpret"
       ],
       "handTranscribed": false,
@@ -5337,10 +5348,10 @@
      ]
     },
     {
-     "sid": "catch-the-reversal",
+     "sid": "time-the-reversal",
      "index": 16,
      "type": "measure",
-     "title": "Catch the reversal",
+     "title": "Time the reversal",
      "declares": {
       "stage": null,
       "bound": [
@@ -5371,7 +5382,7 @@
       "numeric": false,
       "short": false,
       "rubric": false,
-      "validated": false
+      "validated": true
      },
      "worldRunning": true,
      "affordances": {
@@ -5383,7 +5394,8 @@
       "declared": "measure",
       "actual": [
        "experiment",
-       "measure"
+       "measure",
+       "interpret"
       ],
       "handTranscribed": false,
       "mismatch": null
@@ -5413,13 +5425,77 @@
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
       "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
-      "null result: the probe names what is missing",
-      "ambiguous result: nothing marks these, they are a record"
+      "null result: the probe prints a dash and does not say why",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "the-share-you-found",
+     "index": 17,
+     "type": "read",
+     "title": "The share you found",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "earth",
+       "mars"
+      ],
+      "roles": [
+       "sun",
+       "earth",
+       "mars"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "read"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "whole lesson",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "read"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
      ]
     },
     {
      "sid": "nearest-and-furthest",
-     "index": 17,
+     "index": 18,
      "type": "measure",
      "title": "Nearest and furthest",
      "declares": {
@@ -5499,7 +5575,7 @@
     },
     {
      "sid": "bright-and-backwards-together",
-     "index": 18,
+     "index": 19,
      "type": "question",
      "title": "Bright and backwards together",
      "declares": {
@@ -5563,7 +5639,7 @@
     },
     {
      "sid": "when-does-it-reverse",
-     "index": 19,
+     "index": 20,
      "type": "question",
      "title": "When does it reverse?",
      "declares": {
@@ -5627,7 +5703,7 @@
     },
     {
      "sid": "overtaking-on-the-inside",
-     "index": 20,
+     "index": 21,
      "type": "read",
      "title": "Overtaking on the inside",
      "declares": {
@@ -5691,7 +5767,7 @@
     },
     {
      "sid": "say-it-in-your-own",
-     "index": 21,
+     "index": 22,
      "type": "question",
      "title": "Say it in your own words",
      "declares": {
@@ -5755,7 +5831,7 @@
     },
     {
      "sid": "what-it-cost-to-explain",
-     "index": 22,
+     "index": 23,
      "type": "read",
      "title": "What it cost to explain this",
      "declares": {
@@ -5819,7 +5895,7 @@
     },
     {
      "sid": "what-the-epicycle-was-really",
-     "index": 23,
+     "index": 24,
      "type": "question",
      "title": "What the epicycle was really tracking",
      "declares": {
@@ -5883,7 +5959,7 @@
     },
     {
      "sid": "counting-the-machinery",
-     "index": 24,
+     "index": 25,
      "type": "question",
      "title": "Counting the machinery",
      "declares": {
@@ -5947,7 +6023,7 @@
     },
     {
      "sid": "and-what-about-the-sun",
-     "index": 25,
+     "index": 26,
      "type": "predict",
      "title": "And what about the Sun?",
      "declares": {
@@ -6012,7 +6088,7 @@
     },
     {
      "sid": "do-it-for-the-sun",
-     "index": 26,
+     "index": 27,
      "type": "explore",
      "title": "Do it for the Sun",
      "declares": {
@@ -6088,7 +6164,7 @@
     },
     {
      "sid": "which-one-is-moving",
-     "index": 27,
+     "index": 28,
      "type": "question",
      "title": "Which one is moving?",
      "declares": {
@@ -6152,73 +6228,9 @@
     },
     {
      "sid": "frames-are-not-all-equal",
-     "index": 28,
-     "type": "read",
-     "title": "Frames are not all equal",
-     "declares": {
-      "stage": null,
-      "bound": [
-       "sun",
-       "earth",
-       "mars"
-      ],
-      "roles": [
-       "sun",
-       "earth",
-       "mars"
-      ]
-     },
-     "kinds": [
-      "scene-declared"
-     ],
-     "actions": [
-      "read"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": true,
-     "affordances": {
-      "inspector": "whole lesson",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "read",
-      "actual": [
-       "read"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": null,
-     "evidence": [],
-     "reset": [
-      "lesson locks: placement"
-     ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
-    },
-    {
-     "sid": "what-actually-settled-it",
      "index": 29,
      "type": "read",
-     "title": "What actually settled it",
+     "title": "Frames are not all equal",
      "declares": {
       "stage": null,
       "bound": [
@@ -6343,91 +6355,10 @@
      ]
     },
     {
-     "sid": "how-long-does-a-loop",
+     "sid": "jupiters-loops",
      "index": 31,
-     "type": "measure",
-     "title": "How long does a loop last?",
-     "declares": {
-      "stage": null,
-      "bound": [
-       "sun",
-       "earth",
-       "mars"
-      ],
-      "roles": [
-       "sun",
-       "earth",
-       "mars"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "engine-measurement",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "open-a-body-inspector",
-      "run-the-simulation"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": true,
-     "affordances": {
-      "inspector": "whole lesson",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [
-       "Mars",
-       "Earth"
-      ],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [
-       "days",
-       "find",
-       "seenFrom"
-      ],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": null,
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "lesson locks: placement"
-     ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none",
-      "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
-      "null result: the probe names what is missing",
-      "ambiguous result: nothing marks these, they are a record"
-     ]
-    },
-    {
-     "sid": "mars-or-jupiter",
-     "index": 32,
      "type": "question",
-     "title": "Mars or Jupiter?",
+     "title": "How often does Jupiter loop?",
      "declares": {
       "stage": null,
       "bound": [
@@ -6445,13 +6376,13 @@
       "scene-declared"
      ],
      "actions": [
-      "choose-an-option"
+      "read"
      ],
      "requires": [],
      "reveal": null,
      "asks": {
-      "choice": true,
-      "numeric": false,
+      "choice": false,
+      "numeric": true,
       "short": false,
       "rubric": false,
       "validated": false
@@ -6489,7 +6420,7 @@
     },
     {
      "sid": "what-you-did",
-     "index": 33,
+     "index": 32,
      "type": "read",
      "title": "What you did",
      "declares": {
@@ -6554,21 +6485,35 @@
    ],
    "loops": [
     {
+     "predict": "share-of-the-cycle",
+     "predictCollects": true,
+     "heldUntil": "the-share-you-found",
+     "experiment": [],
+     "measure": [],
+     "evidence": [],
+     "interpret": "the-share-you-found",
+     "measuredBeforeAnswering": false,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": false
+    },
+    {
      "predict": "before-you-look",
      "predictCollects": true,
      "heldUntil": "put-yourself-on-earth",
      "experiment": [
       "put-yourself-on-earth",
-      "catch-the-reversal",
+      "time-the-reversal",
       "nearest-and-furthest"
      ],
      "measure": [
       "put-yourself-on-earth",
-      "catch-the-reversal",
+      "time-the-reversal",
       "nearest-and-furthest"
      ],
      "evidence": [
-      "catch-the-reversal",
+      "time-the-reversal",
       "nearest-and-furthest"
      ],
      "interpret": "put-yourself-on-earth",
@@ -6583,16 +6528,12 @@
      "predictCollects": true,
      "heldUntil": "do-it-for-the-sun",
      "experiment": [
-      "do-it-for-the-sun",
-      "how-long-does-a-loop"
+      "do-it-for-the-sun"
      ],
      "measure": [
-      "do-it-for-the-sun",
-      "how-long-does-a-loop"
+      "do-it-for-the-sun"
      ],
-     "evidence": [
-      "how-long-does-a-loop"
-     ],
+     "evidence": [],
      "interpret": "do-it-for-the-sun",
      "measuredBeforeAnswering": true,
      "explained": false,
@@ -6602,16 +6543,16 @@
     }
    ],
    "totals": {
-    "steps": 33,
-    "declared": 33,
+    "steps": 32,
+    "declared": 32,
     "student": 0,
-    "engine": 8,
+    "engine": 7,
     "model": 0,
     "data": 0,
     "diagram": 0,
-    "evidence": 5,
+    "evidence": 4,
     "computation": 0,
-    "declaredButInert": 33,
+    "declaredButInert": 32,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 1
@@ -15529,7 +15470,8 @@
      ],
      "actions": [
       "move-an-instrument-control",
-      "press-an-instrument-preset"
+      "press-an-instrument-preset",
+      "press-an-instrument-button"
      ],
      "requires": [],
      "reveal": null,
@@ -15640,8 +15582,85 @@
      ]
     },
     {
-     "sid": "watch-it-grow",
+     "sid": "read-the-two-wobbles",
      "index": 6,
+     "type": "measure",
+     "title": "Read two wobbles",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "star",
+       "planet"
+      ],
+      "roles": [
+       "star",
+       "planet"
+      ]
+     },
+     "kinds": [
+      "scene-declared",
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset",
+      "press-an-instrument-button"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": false,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "whole lesson"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "reflex-motion",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "watch-it-grow",
+     "index": 7,
      "type": "explore",
      "title": "Watch it grow",
      "declares": {
@@ -15662,7 +15681,8 @@
      ],
      "actions": [
       "move-an-instrument-control",
-      "press-an-instrument-preset"
+      "press-an-instrument-preset",
+      "press-an-instrument-button"
      ],
      "requires": [],
      "reveal": null,
@@ -15711,7 +15731,7 @@
     },
     {
      "sid": "light-carries-the-answer",
-     "index": 7,
+     "index": 8,
      "type": "read",
      "title": "Light carries the answer",
      "declares": {
@@ -15773,7 +15793,7 @@
     },
     {
      "sid": "which-way-is-it-going",
-     "index": 8,
+     "index": 9,
      "type": "question",
      "title": "Which way is it going?",
      "declares": {
@@ -15835,7 +15855,7 @@
     },
     {
      "sid": "toward-away-toward-again",
-     "index": 9,
+     "index": 10,
      "type": "explore",
      "title": "Toward, away, toward again",
      "declares": {
@@ -15859,7 +15879,8 @@
      ],
      "actions": [
       "open-a-body-inspector",
-      "move-an-instrument-control"
+      "move-an-instrument-control",
+      "press-an-instrument-button"
      ],
      "requires": [],
      "reveal": null,
@@ -15911,7 +15932,7 @@
     },
     {
      "sid": "open-the-real-instrument",
-     "index": 10,
+     "index": 11,
      "type": "explore",
      "title": "Open the real instrument",
      "declares": {
@@ -15982,7 +16003,7 @@
     },
     {
      "sid": "reading-the-curve",
-     "index": 11,
+     "index": 12,
      "type": "question",
      "title": "Reading the curve",
      "declares": {
@@ -16044,7 +16065,7 @@
     },
     {
      "sid": "measure-the-period",
-     "index": 12,
+     "index": 13,
      "type": "measure",
      "title": "Measure the period",
      "declares": {
@@ -16123,7 +16144,7 @@
     },
     {
      "sid": "the-semi-amplitude-k",
-     "index": 13,
+     "index": 14,
      "type": "read",
      "title": "The semi-amplitude, K",
      "declares": {
@@ -16185,7 +16206,7 @@
     },
     {
      "sid": "read-k-off-the-panel",
-     "index": 14,
+     "index": 15,
      "type": "measure",
      "title": "Read K off the panel",
      "declares": {
@@ -16201,6 +16222,7 @@
      },
      "kinds": [
       "scene-declared",
+      "engine-measurement",
       "captured-evidence"
      ],
      "actions": [
@@ -16228,14 +16250,16 @@
        "experiment",
        "measure"
       ],
-      "handTranscribed": true,
+      "handTranscribed": false,
       "mismatch": null
      },
      "scene": {
       "nameMatches": [],
       "readsSelection": false,
       "importsFromSelection": false,
-      "engineReads": [],
+      "engineReads": [
+       "rvNow"
+      ],
       "mutates": [],
       "eventWatch": null
      },
@@ -16251,12 +16275,13 @@
       "wrong body: the step binds the object by name, so there is none",
       "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
       "reset: rebuilds the scenario on arrival",
+      "null result: guarded, but the fallback is not spelled out",
       "ambiguous result: nothing marks these, they are a record"
      ]
     },
     {
      "sid": "what-would-make-k-bigger",
-     "index": 15,
+     "index": 16,
      "type": "predict",
      "title": "What would make K bigger?",
      "declares": {
@@ -16319,7 +16344,7 @@
     },
     {
      "sid": "one-thing-at-a-time",
-     "index": 16,
+     "index": 17,
      "type": "explore",
      "title": "One thing at a time",
      "declares": {
@@ -16391,7 +16416,7 @@
     },
     {
      "sid": "weigh-hd-209458-b",
-     "index": 17,
+     "index": 18,
      "type": "question",
      "title": "Weigh HD 209458 b",
      "declares": {
@@ -16466,7 +16491,7 @@
     },
     {
      "sid": "now-tilt-the-whole-system",
-     "index": 18,
+     "index": 19,
      "type": "predict",
      "title": "Now tilt the whole system",
      "declares": {
@@ -16529,7 +16554,7 @@
     },
     {
      "sid": "the-same-planet-four-viewing",
-     "index": 19,
+     "index": 20,
      "type": "explore",
      "title": "The same planet, four viewing angles",
      "declares": {
@@ -16606,7 +16631,7 @@
     },
     {
      "sid": "m-sin-i",
-     "index": 20,
+     "index": 21,
      "type": "read",
      "title": "M sin i",
      "declares": {
@@ -16668,7 +16693,7 @@
     },
     {
      "sid": "what-a-transit-adds",
-     "index": 21,
+     "index": 22,
      "type": "question",
      "title": "What a transit adds",
      "declares": {
@@ -16730,7 +16755,7 @@
     },
     {
      "sid": "a-face-on-system",
-     "index": 22,
+     "index": 23,
      "type": "predict",
      "title": "A face-on system",
      "declares": {
@@ -16793,7 +16818,7 @@
     },
     {
      "sid": "astrometry",
-     "index": 23,
+     "index": 24,
      "type": "read",
      "title": "Astrometry",
      "declares": {
@@ -16855,7 +16880,7 @@
     },
     {
      "sid": "tilt-it-again-and-watch",
-     "index": 24,
+     "index": 25,
      "type": "explore",
      "title": "Tilt it again, and watch the other method",
      "declares": {
@@ -16926,7 +16951,7 @@
     },
     {
      "sid": "two-methods-opposite-weaknesses",
-     "index": 25,
+     "index": 26,
      "type": "question",
      "title": "Two methods, opposite weaknesses",
      "declares": {
@@ -16988,7 +17013,7 @@
     },
     {
      "sid": "all-three-at-once",
-     "index": 26,
+     "index": 27,
      "type": "explore",
      "title": "All three at once",
      "declares": {
@@ -17059,7 +17084,7 @@
     },
     {
      "sid": "move-the-system-further-away",
-     "index": 27,
+     "index": 28,
      "type": "predict",
      "title": "Move the system further away",
      "declares": {
@@ -17122,7 +17147,7 @@
     },
     {
      "sid": "distance-and-orbit-size",
-     "index": 28,
+     "index": 29,
      "type": "explore",
      "title": "Distance, and orbit size",
      "declares": {
@@ -17193,7 +17218,7 @@
     },
     {
      "sid": "different-methods-different-planets",
-     "index": 29,
+     "index": 30,
      "type": "question",
      "title": "Different methods, different planets",
      "declares": {
@@ -17255,7 +17280,7 @@
     },
     {
      "sid": "bring-the-transit-back",
-     "index": 30,
+     "index": 31,
      "type": "read",
      "title": "Bring the transit back",
      "declares": {
@@ -17317,7 +17342,7 @@
     },
     {
      "sid": "characterize-the-planet",
-     "index": 31,
+     "index": 32,
      "type": "explore",
      "title": "Characterize the planet",
      "declares": {
@@ -17387,10 +17412,10 @@
      ]
     },
     {
-     "sid": "how-dense-is-it",
-     "index": 32,
+     "sid": "density-from-your-mass",
+     "index": 33,
      "type": "question",
-     "title": "How dense is it?",
+     "title": "Density from your mass",
      "declares": {
       "stage": null,
       "bound": [
@@ -17408,7 +17433,9 @@
      "actions": [
       "read"
      ],
-     "requires": [],
+     "requires": [
+      "weigh-hd-209458-b"
+     ],
      "reveal": null,
      "asks": {
       "choice": false,
@@ -17450,7 +17477,7 @@
     },
     {
      "sid": "where-does-hd-209458-b",
-     "index": 33,
+     "index": 34,
      "type": "question",
      "title": "Where does HD 209458 b sit?",
      "declares": {
@@ -17512,7 +17539,7 @@
     },
     {
      "sid": "three-candidates",
-     "index": 34,
+     "index": 35,
      "type": "read",
      "title": "Three candidates",
      "declares": {
@@ -17583,7 +17610,7 @@
     },
     {
      "sid": "which-is-the-strongest-candidate",
-     "index": 35,
+     "index": 36,
      "type": "question",
      "title": "Which is the strongest candidate?",
      "declares": {
@@ -17645,7 +17672,7 @@
     },
     {
      "sid": "what-would-you-still-want",
-     "index": 36,
+     "index": 37,
      "type": "question",
      "title": "What would you still want to know?",
      "declares": {
@@ -17707,7 +17734,7 @@
     },
     {
      "sid": "the-point-of-all-this",
-     "index": 37,
+     "index": 38,
      "type": "question",
      "title": "The point of all this",
      "declares": {
@@ -17769,7 +17796,7 @@
     },
     {
      "sid": "what-you-can-now-say",
-     "index": 38,
+     "index": 39,
      "type": "read",
      "title": "What you can now say about a star you cannot resolve",
      "declares": {
@@ -17854,6 +17881,7 @@
      "predictCollects": true,
      "heldUntil": "watch-it-grow",
      "experiment": [
+      "read-the-two-wobbles",
       "watch-it-grow",
       "toward-away-toward-again",
       "open-the-real-instrument",
@@ -17861,6 +17889,7 @@
       "read-k-off-the-panel"
      ],
      "measure": [
+      "read-the-two-wobbles",
       "watch-it-grow",
       "toward-away-toward-again",
       "open-the-real-instrument",
@@ -17868,6 +17897,7 @@
       "read-k-off-the-panel"
      ],
      "evidence": [
+      "read-the-two-wobbles",
       "measure-the-period",
       "read-k-off-the-panel"
      ],
@@ -17960,16 +17990,16 @@
     }
    ],
    "totals": {
-    "steps": 38,
-    "declared": 38,
+    "steps": 39,
+    "declared": 39,
     "student": 3,
-    "engine": 4,
-    "model": 11,
+    "engine": 5,
+    "model": 12,
     "data": 5,
-    "diagram": 11,
-    "evidence": 2,
+    "diagram": 12,
+    "evidence": 3,
     "computation": 0,
-    "declaredButInert": 35,
+    "declaredButInert": 36,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 4
@@ -18032,7 +18062,7 @@
      "instrument": null,
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Solar System\" seed goldilocks + camera",
+      "rebuilds: scenario \"Solar System\" seed goldilocks",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
@@ -18116,7 +18146,7 @@
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "three-distances",
+     "reveal": "what-the-graph-says",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -18155,73 +18185,10 @@
      "recovery": []
     },
     {
-     "sid": "three-distances",
+     "sid": "three-distances-yours",
      "index": 4,
-     "type": "explore",
-     "title": "Three distances",
-     "declares": {
-      "stage": null,
-      "bound": [],
-      "roles": []
-     },
-     "kinds": [
-      "model-result",
-      "panel-diagram"
-     ],
-     "actions": [
-      "move-an-instrument-control",
-      "press-an-instrument-preset",
-      "run-the-simulation",
-      "tick-a-checklist"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": true,
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "whole lesson"
-     },
-     "loop": {
-      "declared": "experiment",
-      "actual": [
-       "experiment",
-       "measure"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "hz-insolation",
-      "capture": false
-     },
-     "evidence": [],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": []
-    },
-    {
-     "sid": "write-the-three-down",
-     "index": 5,
      "type": "measure",
-     "title": "Write the three down",
+     "title": "Three distances of your own",
      "declares": {
       "stage": null,
       "bound": [],
@@ -18290,7 +18257,7 @@
     },
     {
      "sid": "what-the-graph-says",
-     "index": 6,
+     "index": 5,
      "type": "question",
      "title": "What the graph says",
      "declares": {
@@ -18342,7 +18309,7 @@
     },
     {
      "sid": "the-star-is-not-running",
-     "index": 7,
+     "index": 6,
      "type": "explore",
      "title": "The star is not running out of light",
      "declares": {
@@ -18404,7 +18371,7 @@
     },
     {
      "sid": "writing-it-down-then-using",
-     "index": 8,
+     "index": 7,
      "type": "question",
      "title": "Writing it down, then using it",
      "declares": {
@@ -18417,7 +18384,7 @@
       "read"
      ],
      "requires": [
-      "write-the-three-down"
+      "three-distances-yours"
      ],
      "reveal": null,
      "asks": {
@@ -18458,7 +18425,7 @@
     },
     {
      "sid": "leave-the-planet-change-the",
-     "index": 9,
+     "index": 8,
      "type": "predict",
      "title": "Leave the planet, change the star",
      "declares": {
@@ -18511,7 +18478,7 @@
     },
     {
      "sid": "four-stars-one-planet",
-     "index": 10,
+     "index": 9,
      "type": "explore",
      "title": "Four stars, one planet",
      "declares": {
@@ -18573,7 +18540,7 @@
     },
     {
      "sid": "what-luminosity-does",
-     "index": 11,
+     "index": 10,
      "type": "question",
      "title": "What luminosity does",
      "declares": {
@@ -18625,7 +18592,7 @@
     },
     {
      "sid": "so-where-would-a-planet",
-     "index": 12,
+     "index": 11,
      "type": "explore",
      "title": "So where would a planet have to be?",
      "declares": {
@@ -18687,7 +18654,7 @@
     },
     {
      "sid": "dim-stars-close-bands",
-     "index": 13,
+     "index": 12,
      "type": "question",
      "title": "Dim stars, close bands",
      "declares": {
@@ -18739,7 +18706,7 @@
     },
     {
      "sid": "saying-it-carefully",
-     "index": 14,
+     "index": 13,
      "type": "read",
      "title": "Saying it carefully",
      "declares": {
@@ -18791,7 +18758,7 @@
     },
     {
      "sid": "now-put-it-round-the",
-     "index": 15,
+     "index": 14,
      "type": "explore",
      "title": "Now put it round the real Sun",
      "declares": {
@@ -18871,7 +18838,7 @@
     },
     {
      "sid": "reading-the-real-solar-system",
-     "index": 16,
+     "index": 15,
      "type": "question",
      "title": "Reading the real Solar System",
      "declares": {
@@ -18937,7 +18904,7 @@
     },
     {
      "sid": "the-mars-problem",
-     "index": 17,
+     "index": 16,
      "type": "question",
      "title": "The Mars problem",
      "declares": {
@@ -19003,7 +18970,7 @@
     },
     {
      "sid": "the-two-edges",
-     "index": 18,
+     "index": 17,
      "type": "read",
      "title": "The two edges",
      "declares": {
@@ -19078,7 +19045,7 @@
     },
     {
      "sid": "two-definitions-of-the-same",
-     "index": 19,
+     "index": 18,
      "type": "explore",
      "title": "Two definitions of the same zone",
      "declares": {
@@ -19154,7 +19121,7 @@
     },
     {
      "sid": "what-actually-changed",
-     "index": 20,
+     "index": 19,
      "type": "question",
      "title": "What actually changed",
      "declares": {
@@ -19220,7 +19187,7 @@
     },
     {
      "sid": "the-wider-definition-on-the",
-     "index": 21,
+     "index": 20,
      "type": "explore",
      "title": "The wider definition, on the real Sun",
      "declares": {
@@ -19300,7 +19267,7 @@
     },
     {
      "sid": "what-the-wider-band-bought",
-     "index": 22,
+     "index": 21,
      "type": "question",
      "title": "What the wider band bought",
      "declares": {
@@ -19366,7 +19333,7 @@
     },
     {
      "sid": "venus-by-the-rule-you",
-     "index": 23,
+     "index": 22,
      "type": "question",
      "title": "Venus, by the rule you already have",
      "declares": {
@@ -19432,7 +19399,7 @@
     },
     {
      "sid": "a-year-on-a-circular",
-     "index": 24,
+     "index": 23,
      "type": "read",
      "title": "A year on a circular orbit",
      "declares": {
@@ -19507,7 +19474,7 @@
     },
     {
      "sid": "now-stretch-the-orbit",
-     "index": 25,
+     "index": 24,
      "type": "predict",
      "title": "Now stretch the orbit",
      "declares": {
@@ -19574,7 +19541,7 @@
     },
     {
      "sid": "run-an-eccentric-year",
-     "index": 26,
+     "index": 25,
      "type": "explore",
      "title": "Run an eccentric year",
      "declares": {
@@ -19650,7 +19617,7 @@
     },
     {
      "sid": "crossing-the-edges",
-     "index": 27,
+     "index": 26,
      "type": "explore",
      "title": "Crossing the edges",
      "declares": {
@@ -19736,7 +19703,7 @@
     },
     {
      "sid": "reading-the-fraction",
-     "index": 28,
+     "index": 27,
      "type": "question",
      "title": "Reading the fraction",
      "declares": {
@@ -19810,7 +19777,7 @@
     },
     {
      "sid": "a-real-system-forty-light",
-     "index": 29,
+     "index": 28,
      "type": "predict",
      "title": "A real system, forty light years away",
      "declares": {
@@ -19877,7 +19844,7 @@
     },
     {
      "sid": "all-seven-planets",
-     "index": 30,
+     "index": 29,
      "type": "explore",
      "title": "All seven planets",
      "declares": {
@@ -19953,7 +19920,7 @@
     },
     {
      "sid": "watch-it-run",
-     "index": 31,
+     "index": 30,
      "type": "explore",
      "title": "Watch it run",
      "declares": {
@@ -20031,7 +19998,7 @@
     },
     {
      "sid": "take-the-readings-yourself",
-     "index": 32,
+     "index": 31,
      "type": "measure",
      "title": "Take the readings yourself",
      "declares": {
@@ -20119,7 +20086,7 @@
     },
     {
      "sid": "the-question-the-name-invites",
-     "index": 33,
+     "index": 32,
      "type": "question",
      "title": "The question the name invites",
      "declares": {
@@ -20183,7 +20150,7 @@
     },
     {
      "sid": "three-planets-that-all-look",
-     "index": 34,
+     "index": 33,
      "type": "explore",
      "title": "Three planets that all look promising",
      "declares": {
@@ -20256,7 +20223,7 @@
     },
     {
      "sid": "which-one-would-you-observe",
-     "index": 35,
+     "index": 34,
      "type": "question",
      "title": "Which one would you observe next?",
      "declares": {
@@ -20320,7 +20287,7 @@
     },
     {
      "sid": "one-more-and-then-you",
-     "index": 36,
+     "index": 35,
      "type": "question",
      "title": "One more, and then you are done",
      "declares": {
@@ -20384,7 +20351,7 @@
     },
     {
      "sid": "what-you-worked-out",
-     "index": 37,
+     "index": 36,
      "type": "read",
      "title": "What you worked out",
      "declares": {
@@ -20451,21 +20418,19 @@
     {
      "predict": "move-it-twice-as-far",
      "predictCollects": true,
-     "heldUntil": "three-distances",
+     "heldUntil": "what-the-graph-says",
      "experiment": [
-      "three-distances",
-      "write-the-three-down",
+      "three-distances-yours",
       "the-star-is-not-running"
      ],
      "measure": [
-      "three-distances",
-      "write-the-three-down",
+      "three-distances-yours",
       "the-star-is-not-running"
      ],
      "evidence": [
-      "write-the-three-down"
+      "three-distances-yours"
      ],
-     "interpret": "three-distances",
+     "interpret": "what-the-graph-says",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -20552,13 +20517,13 @@
     }
    ],
    "totals": {
-    "steps": 37,
+    "steps": 36,
     "declared": 23,
     "student": 6,
     "engine": 6,
-    "model": 18,
+    "model": 17,
     "data": 2,
-    "diagram": 14,
+    "diagram": 13,
     "evidence": 2,
     "computation": 0,
     "declaredButInert": 17,
@@ -22863,6 +22828,10 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet",
+    "scene"
+   ],
    "steps": [
     {
      "sid": "twice-a-day-everywhere",
@@ -23293,20 +23262,14 @@
      "title": "What the far-side arrow means",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -23354,9 +23317,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-a-tide-actually-is",
@@ -23365,18 +23326,11 @@
      "title": "What a tide actually is",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -23416,9 +23370,7 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "bring-the-companion-closer",
@@ -23427,23 +23379,16 @@
      "title": "Bring the companion closer",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "four-distances",
+     "reveal": "the-factor-per-halving",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -23479,32 +23424,24 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
-     "sid": "four-distances",
+     "sid": "choose-four-distances",
      "index": 10,
      "type": "measure",
-     "title": "Four distances",
+     "title": "Four distances of your own",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -23557,31 +23494,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the step binds the object by name, so there is none",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "how-steeply-does-it-fall",
+     "sid": "the-factor-per-halving",
      "index": 11,
      "type": "question",
-     "title": "How steeply does it fall?",
+     "title": "The factor per halving",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "run-the-simulation"
@@ -23628,29 +23558,205 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
+     "recovery": []
+    },
+    {
+     "sid": "pick-a-new-distance",
+     "index": 12,
+     "type": "measure",
+     "title": "Pick a distance you have not used",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "run-the-simulation"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": true,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
      "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
+      "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
+      "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "the-relationship-written-down",
-     "index": 12,
-     "type": "read",
-     "title": "The relationship, written down",
+     "sid": "estimate-the-new-stretch",
+     "index": 13,
+     "type": "predict",
+     "title": "Estimate the stretch there",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "quiet",
+     "actions": [
+      "read-a-prediction-prompt-that-collects-nothing"
+     ],
+     "requires": [],
+     "reveal": "the-estimate-and-the-reading",
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "read"
       ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "handTranscribed": false,
+      "mismatch": "typed predict but collects no commitment"
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "read-the-new-distance",
+     "index": 14,
+     "type": "measure",
+     "title": "Read the panel at your new distance",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared"
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
      ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "run-the-simulation"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "tide-strength",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "the-estimate-and-the-reading",
+     "index": 15,
+     "type": "read",
+     "title": "Your estimate and the panel",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -23690,34 +23796,25 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "now-change-the-companion",
-     "index": 13,
+     "index": 16,
      "type": "predict",
      "title": "Now change the companion",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "three-masses",
+     "reveal": "the-relationship-written-down",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -23753,32 +23850,24 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
-     "sid": "three-masses",
-     "index": 14,
+     "sid": "choose-three-masses",
+     "index": 17,
      "type": "measure",
-     "title": "Three masses",
+     "title": "Three masses of your own",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -23831,29 +23920,21 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the step binds the object by name, so there is none",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "what-the-mass-graph-says",
-     "index": 15,
+     "index": 18,
      "type": "question",
      "title": "What the mass graph says",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -23893,29 +23974,73 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
+    },
+    {
+     "sid": "the-relationship-written-down",
+     "index": 19,
+     "type": "read",
+     "title": "The relationship, written down",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "quiet",
+     "actions": [
+      "read"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "read"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
     },
     {
      "sid": "the-sun-against-the-moon",
-     "index": 16,
+     "index": 20,
      "type": "predict",
      "title": "The Sun against the Moon",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction"
      ],
@@ -23956,31 +24081,23 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "seven-real-tides-on-one",
-     "index": 17,
+     "index": 21,
      "type": "read",
      "title": "Seven real tides on one scale",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "run-the-simulation"
@@ -24026,29 +24143,20 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "locking-and-what-this-simulation",
-     "index": 18,
+     "index": 22,
      "type": "read",
      "title": "Locking, and what this simulation does not do",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -24088,29 +24196,20 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "say-it-in-your-own",
-     "index": 19,
+     "index": 23,
      "type": "question",
      "title": "Say it in your own words",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words"
      ],
@@ -24150,29 +24249,20 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-holds-a-moon-together",
-     "index": 20,
+     "index": 24,
      "type": "predict",
      "title": "What holds a moon together?",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction"
      ],
@@ -24213,31 +24303,23 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "stretch-against-grip",
-     "index": 21,
+     "index": 25,
      "type": "explore",
      "title": "Stretch against grip",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset",
@@ -24285,41 +24367,28 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
-     "sid": "where-the-balance-tips",
-     "index": 22,
-     "type": "question",
-     "title": "Where the balance tips",
+     "sid": "a-denser-body-closer-in",
+     "index": 26,
+     "type": "predict",
+     "title": "A denser body, closer in?",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
-      "move-an-instrument-control",
-      "press-an-instrument-preset",
-      "run-the-simulation"
+      "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": null,
+     "reveal": "how-density-moved-it",
      "asks": {
-      "choice": false,
-      "numeric": true,
+      "choice": true,
+      "numeric": false,
       "short": false,
       "rubric": false,
       "validated": false
@@ -24331,7 +24400,68 @@
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "interpret",
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "hunt-the-crossing",
+     "index": 27,
+     "type": "measure",
+     "title": "Hunt the crossing for two bodies",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset",
+      "run-the-simulation"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
       "actual": [
        "experiment",
        "measure",
@@ -24352,36 +24482,85 @@
       "id": "tide-balance",
       "capture": false
      },
-     "evidence": [],
+     "evidence": [
+      "notebook-fields"
+     ],
      "reset": [
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
+      "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
+     "sid": "how-density-moved-it",
+     "index": 28,
+     "type": "question",
+     "title": "What density did",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "quiet",
+     "actions": [
+      "answer-in-words"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": true,
+      "rubric": true,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
      "sid": "the-roche-limit-and-why",
-     "index": 23,
+     "index": 29,
      "type": "read",
      "title": "The Roche limit, and why there are two of them",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset",
@@ -24428,31 +24607,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "change-what-the-moon-is",
-     "index": 24,
+     "index": 30,
      "type": "explore",
      "title": "Change what the moon is made of",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset",
@@ -24500,29 +24671,20 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "not-one-distance",
-     "index": 25,
+     "index": 31,
      "type": "question",
      "title": "Not one distance",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -24562,29 +24724,20 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-a-roche-limit-does",
-     "index": 26,
+     "index": 32,
      "type": "read",
      "title": "What a Roche limit does not tell you",
      "declares": {
       "stage": null,
-      "bound": [
-       "earth",
-       "moon"
-      ],
-      "roles": [
-       "earth",
-       "moon"
-      ]
+      "bound": [],
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -24624,13 +24777,11 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
+     "recovery": []
     },
     {
      "sid": "the-extreme-case-running-live",
-     "index": 27,
+     "index": 33,
      "type": "explore",
      "title": "The extreme case, running live",
      "declares": {
@@ -24649,6 +24800,7 @@
       "student-changes-scene",
       "engine-measurement"
      ],
+     "canvas": "scene",
      "actions": [
       "open-a-body-inspector",
       "run-the-simulation",
@@ -24703,7 +24855,7 @@
     },
     {
      "sid": "a-star-and-a-black",
-     "index": 28,
+     "index": 34,
      "type": "read",
      "title": "A star, and a black hole that is too big",
      "declares": {
@@ -24722,6 +24874,7 @@
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "scene",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset",
@@ -24774,7 +24927,7 @@
     },
     {
      "sid": "the-whole-lesson-in-three",
-     "index": 29,
+     "index": 35,
      "type": "question",
      "title": "The whole investigation in three sentences",
      "declares": {
@@ -24791,6 +24944,7 @@
      "kinds": [
       "scene-declared"
      ],
+     "canvas": "scene",
      "actions": [
       "answer-in-words"
      ],
@@ -24836,7 +24990,7 @@
     },
     {
      "sid": "what-you-worked-out",
-     "index": 30,
+     "index": 36,
      "type": "read",
      "title": "What you worked out",
      "declares": {
@@ -24853,6 +25007,7 @@
      "kinds": [
       "scene-declared"
      ],
+     "canvas": "scene",
      "actions": [
       "read"
      ],
@@ -24941,19 +25096,42 @@
     {
      "predict": "bring-the-companion-closer",
      "predictCollects": true,
-     "heldUntil": "four-distances",
+     "heldUntil": "the-factor-per-halving",
      "experiment": [
-      "four-distances",
-      "how-steeply-does-it-fall"
+      "choose-four-distances",
+      "the-factor-per-halving",
+      "pick-a-new-distance"
      ],
      "measure": [
-      "four-distances",
-      "how-steeply-does-it-fall"
+      "choose-four-distances",
+      "the-factor-per-halving",
+      "pick-a-new-distance"
      ],
      "evidence": [
-      "four-distances"
+      "choose-four-distances",
+      "pick-a-new-distance"
      ],
-     "interpret": "four-distances",
+     "interpret": "the-factor-per-halving",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "estimate-the-new-stretch",
+     "predictCollects": false,
+     "heldUntil": "the-estimate-and-the-reading",
+     "experiment": [
+      "read-the-new-distance"
+     ],
+     "measure": [
+      "read-the-new-distance"
+     ],
+     "evidence": [
+      "read-the-new-distance"
+     ],
+     "interpret": "the-estimate-and-the-reading",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -24963,20 +25141,20 @@
     {
      "predict": "now-change-the-companion",
      "predictCollects": true,
-     "heldUntil": "three-masses",
+     "heldUntil": "the-relationship-written-down",
      "experiment": [
-      "three-masses"
+      "choose-three-masses"
      ],
      "measure": [
-      "three-masses"
+      "choose-three-masses"
      ],
      "evidence": [
-      "three-masses"
+      "choose-three-masses"
      ],
-     "interpret": "three-masses",
+     "interpret": "what-the-mass-graph-says",
      "measuredBeforeAnswering": true,
      "explained": false,
-     "answeredByTheExperiment": true,
+     "answeredByTheExperiment": false,
      "closed": true,
      "complete": true
     },
@@ -25003,20 +25181,10 @@
      "predictCollects": true,
      "heldUntil": "stretch-against-grip",
      "experiment": [
-      "stretch-against-grip",
-      "where-the-balance-tips",
-      "the-roche-limit-and-why",
-      "change-what-the-moon-is",
-      "the-extreme-case-running-live",
-      "a-star-and-a-black"
+      "stretch-against-grip"
      ],
      "measure": [
-      "stretch-against-grip",
-      "where-the-balance-tips",
-      "the-roche-limit-and-why",
-      "change-what-the-moon-is",
-      "the-extreme-case-running-live",
-      "a-star-and-a-black"
+      "stretch-against-grip"
      ],
      "evidence": [],
      "interpret": "stretch-against-grip",
@@ -25025,21 +25193,49 @@
      "answeredByTheExperiment": true,
      "closed": true,
      "complete": true
+    },
+    {
+     "predict": "a-denser-body-closer-in",
+     "predictCollects": true,
+     "heldUntil": "how-density-moved-it",
+     "experiment": [
+      "hunt-the-crossing",
+      "the-roche-limit-and-why",
+      "change-what-the-moon-is",
+      "the-extreme-case-running-live",
+      "a-star-and-a-black"
+     ],
+     "measure": [
+      "hunt-the-crossing",
+      "the-roche-limit-and-why",
+      "change-what-the-moon-is",
+      "the-extreme-case-running-live",
+      "a-star-and-a-black"
+     ],
+     "evidence": [
+      "hunt-the-crossing"
+     ],
+     "interpret": "how-density-moved-it",
+     "measuredBeforeAnswering": true,
+     "explained": true,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
     }
    ],
    "totals": {
-    "steps": 30,
-    "declared": 30,
+    "steps": 36,
+    "declared": 10,
     "student": 3,
     "engine": 4,
-    "model": 13,
+    "model": 14,
     "data": 0,
-    "diagram": 13,
-    "evidence": 2,
+    "diagram": 14,
+    "evidence": 5,
     "computation": 0,
-    "declaredButInert": 27,
-    "prose": 0,
-    "mismatched": 0,
+    "declaredButInert": 7,
+    "prose": 15,
+    "mismatched": 1,
     "rebuilds": 2
    }
   },
@@ -27006,7 +27202,7 @@
      "instrument": null,
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab"
+      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab + settings"
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
@@ -27104,6 +27300,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -27146,7 +27343,7 @@
      },
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab"
+      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab + settings"
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
@@ -27154,10 +27351,10 @@
      ]
     },
     {
-     "sid": "write-down-the-ratios",
+     "sid": "rank-the-three-pairs",
      "index": 4,
      "type": "measure",
-     "title": "Write down the ratios",
+     "title": "Rank the three pairs",
      "declares": {
       "stage": null,
       "bound": [
@@ -27180,6 +27377,7 @@
      ],
      "actions": [
       "record-values",
+      "press-an-instrument-button",
       "run-the-simulation"
      ],
      "requires": [
@@ -27257,7 +27455,7 @@
       "choose-an-option"
      ],
      "requires": [
-      "write-down-the-ratios"
+      "rank-the-three-pairs"
      ],
      "reveal": null,
      "asks": {
@@ -27421,7 +27619,7 @@
      "instrument": null,
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab"
+      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab + settings"
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
@@ -27454,6 +27652,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -27721,6 +27920,7 @@
      "actions": [
       "answer-in-words",
       "open-a-body-inspector",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -27836,10 +28036,10 @@
      ]
     },
     {
-     "sid": "record-the-laplace-libration",
+     "sid": "capture-the-laplace-libration",
      "index": 14,
      "type": "measure",
-     "title": "Record the Laplace libration",
+     "title": "Capture the Laplace libration",
      "declares": {
       "stage": null,
       "bound": [
@@ -27864,6 +28064,7 @@
      "actions": [
       "record-values",
       "open-a-body-inspector",
+      "press-an-instrument-button",
       "run-the-simulation"
      ],
      "requires": [
@@ -28075,6 +28276,7 @@
      "actions": [
       "answer-in-words",
       "open-a-body-inspector",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -28120,7 +28322,7 @@
      },
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Broken Laplace Resonance\" seed resonance-lab"
+      "rebuilds: scenario \"Broken Laplace Resonance\" seed resonance-lab + settings"
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
@@ -28218,6 +28420,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -28260,7 +28463,7 @@
      },
      "evidence": [],
      "reset": [
-      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab"
+      "rebuilds: scenario \"Galilean Resonance\" seed resonance-lab + settings"
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none",
@@ -28424,6 +28627,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -28474,10 +28678,10 @@
      ]
     },
     {
-     "sid": "record-pluto-s-libration",
+     "sid": "capture-pluto-s-libration",
      "index": 23,
      "type": "measure",
-     "title": "Record Pluto’s libration",
+     "title": "Capture Pluto’s libration",
      "declares": {
       "stage": null,
       "bound": [
@@ -28500,6 +28704,7 @@
      ],
      "actions": [
       "record-values",
+      "press-an-instrument-button",
       "run-the-simulation"
      ],
      "requires": [
@@ -28576,6 +28781,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -28779,6 +28985,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -28829,10 +29036,10 @@
      ]
     },
     {
-     "sid": "record-the-tadpole",
+     "sid": "capture-the-tadpole",
      "index": 28,
      "type": "measure",
-     "title": "Record the tadpole",
+     "title": "Capture the tadpole",
      "declares": {
       "stage": null,
       "bound": [
@@ -28855,6 +29062,7 @@
      ],
      "actions": [
       "record-values",
+      "press-an-instrument-button",
       "run-the-simulation"
      ],
      "requires": [
@@ -28970,8 +29178,73 @@
      ]
     },
     {
-     "sid": "one-last-ratio",
+     "sid": "predict-the-wide-probe",
      "index": 30,
+     "type": "predict",
+     "title": "A body on a wider orbit",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "io",
+       "europa",
+       "ganymede",
+       "callisto"
+      ],
+      "roles": [
+       "io",
+       "europa",
+       "ganymede",
+       "callisto"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "commit-a-prediction"
+     ],
+     "requires": [],
+     "reveal": "one-last-ratio",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "open",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "one-last-ratio",
+     "index": 31,
      "type": "explore",
      "title": "One last ratio",
      "declares": {
@@ -28995,6 +29268,7 @@
      ],
      "actions": [
       "answer-in-words",
+      "press-an-instrument-button",
       "run-the-simulation",
       "tick-a-checklist"
      ],
@@ -29043,7 +29317,7 @@
     },
     {
      "sid": "what-you-can-and-cannot",
-     "index": 31,
+     "index": 32,
      "type": "read",
      "title": "What you can and cannot conclude from a ratio",
      "declares": {
@@ -29107,7 +29381,7 @@
     },
     {
      "sid": "the-report-you-would-write",
-     "index": 32,
+     "index": 33,
      "type": "question",
      "title": "The report you would write",
      "declares": {
@@ -29171,7 +29445,7 @@
     },
     {
      "sid": "say-what-a-libration-shows",
-     "index": 33,
+     "index": 34,
      "type": "question",
      "title": "What a libration shows that a ratio does not",
      "declares": {
@@ -29196,7 +29470,7 @@
       "answer-in-words"
      ],
      "requires": [
-      "record-the-laplace-libration"
+      "capture-the-laplace-libration"
      ],
      "reveal": null,
      "asks": {
@@ -29237,7 +29511,7 @@
     },
     {
      "sid": "where-this-goes",
-     "index": 34,
+     "index": 35,
      "type": "read",
      "title": "Where this goes",
      "declares": {
@@ -29307,14 +29581,14 @@
      "heldUntil": "measure-the-four-periods",
      "experiment": [
       "measure-the-four-periods",
-      "write-down-the-ratios"
+      "rank-the-three-pairs"
      ],
      "measure": [
       "measure-the-four-periods",
-      "write-down-the-ratios"
+      "rank-the-three-pairs"
      ],
      "evidence": [
-      "write-down-the-ratios"
+      "rank-the-three-pairs"
      ],
      "interpret": "measure-the-four-periods",
      "measuredBeforeAnswering": true,
@@ -29347,14 +29621,14 @@
      "heldUntil": "watch-the-laplace-argument",
      "experiment": [
       "watch-the-laplace-argument",
-      "record-the-laplace-libration"
+      "capture-the-laplace-libration"
      ],
      "measure": [
       "watch-the-laplace-argument",
-      "record-the-laplace-libration"
+      "capture-the-laplace-libration"
      ],
      "evidence": [
-      "record-the-laplace-libration"
+      "capture-the-laplace-libration"
      ],
      "interpret": "watch-the-laplace-argument",
      "measuredBeforeAnswering": true,
@@ -29371,27 +29645,43 @@
       "break-it",
       "the-awkward-case",
       "measure-pluto-s-resonance",
-      "record-pluto-s-libration",
+      "capture-pluto-s-libration",
       "where-the-line-ups-happen",
       "the-rotating-frame",
-      "record-the-tadpole",
-      "one-last-ratio"
+      "capture-the-tadpole"
      ],
      "measure": [
       "break-it",
       "the-awkward-case",
       "measure-pluto-s-resonance",
-      "record-pluto-s-libration",
+      "capture-pluto-s-libration",
       "where-the-line-ups-happen",
       "the-rotating-frame",
-      "record-the-tadpole",
-      "one-last-ratio"
+      "capture-the-tadpole"
      ],
      "evidence": [
-      "record-pluto-s-libration",
-      "record-the-tadpole"
+      "capture-pluto-s-libration",
+      "capture-the-tadpole"
      ],
      "interpret": "break-it",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-wide-probe",
+     "predictCollects": true,
+     "heldUntil": "one-last-ratio",
+     "experiment": [
+      "one-last-ratio"
+     ],
+     "measure": [
+      "one-last-ratio"
+     ],
+     "evidence": [],
+     "interpret": "one-last-ratio",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -29400,8 +29690,8 @@
     }
    ],
    "totals": {
-    "steps": 34,
-    "declared": 34,
+    "steps": 35,
+    "declared": 35,
     "student": 3,
     "engine": 13,
     "model": 0,
@@ -29409,7 +29699,7 @@
     "diagram": 0,
     "evidence": 4,
     "computation": 0,
-    "declaredButInert": 31,
+    "declaredButInert": 32,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 9
@@ -31430,7 +31720,7 @@
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "run-both-schedules",
+     "reveal": "what-the-window-says",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -31494,7 +31784,9 @@
       "run-the-simulation",
       "run-a-bench-experiment"
      ],
-     "requires": [],
+     "requires": [
+      "set-the-run-up"
+     ],
      "reveal": null,
      "asks": {
       "choice": false,
@@ -31568,7 +31860,8 @@
       "run-the-simulation"
      ],
      "requires": [
-      "predict-the-comb"
+      "predict-the-comb",
+      "run-both-schedules"
      ],
      "reveal": null,
      "asks": {
@@ -32282,7 +32575,7 @@
     {
      "predict": "predict-the-comb",
      "predictCollects": true,
-     "heldUntil": "run-both-schedules",
+     "heldUntil": "what-the-window-says",
      "experiment": [
       "run-both-schedules",
       "read-the-comparison",
@@ -32296,7 +32589,7 @@
      "evidence": [
       "read-the-comparison"
      ],
-     "interpret": "run-both-schedules",
+     "interpret": "what-the-window-says",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -34622,7 +34915,7 @@
      "sid": "where-the-fit-disagrees",
      "index": 34,
      "type": "explore",
-     "title": "Where the fit and the simulation disagree",
+     "title": "Two radii inside the published boundary",
      "declares": {
       "stage": null,
       "bound": [
@@ -38743,75 +39036,10 @@
      ]
     },
     {
-     "sid": "accessible-not-reachable",
+     "sid": "one-region-two-directions",
      "index": 11,
      "type": "predict",
-     "title": "The neck is open. Now what?",
-     "declares": {
-      "stage": null,
-      "bound": [
-       "primary",
-       "secondary",
-       "tracer"
-      ],
-      "roles": [
-       "primary",
-       "secondary",
-       "tracer"
-      ]
-     },
-     "kinds": [
-      "scene-declared"
-     ],
-     "actions": [
-      "commit-a-prediction"
-     ],
-     "requires": [],
-     "reveal": "watch-it-not-cross",
-     "asks": {
-      "choice": true,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": true,
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "predict",
-      "actual": [
-       "predict",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": null,
-     "evidence": [],
-     "reset": [
-      "lesson locks: placement"
-     ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
-    },
-    {
-     "sid": "predict-same-region-same-path",
-     "index": 12,
-     "type": "predict",
-     "title": "Same permission, same route?",
+     "title": "The neck is open. Same region, two directions",
      "declares": {
       "stage": null,
       "bound": [
@@ -38876,7 +39104,7 @@
     },
     {
      "sid": "watch-it-not-cross",
-     "index": 13,
+     "index": 12,
      "type": "explore",
      "title": "Watch one cross and one not",
      "declares": {
@@ -38904,7 +39132,7 @@
       "tick-a-checklist"
      ],
      "requires": [
-      "predict-same-region-same-path"
+      "one-region-two-directions"
      ],
      "reveal": null,
      "asks": {
@@ -38954,7 +39182,7 @@
     },
     {
      "sid": "stability-is-different",
-     "index": 14,
+     "index": 13,
      "type": "read",
      "title": "A third question",
      "declares": {
@@ -39018,7 +39246,7 @@
     },
     {
      "sid": "predict-stability",
-     "index": 15,
+     "index": 14,
      "type": "predict",
      "title": "Which ones survive a nudge?",
      "declares": {
@@ -39041,7 +39269,7 @@
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "break-it",
+     "reveal": "nudge-l1-and-l4",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -39059,6 +39287,75 @@
       "declared": "predict",
       "actual": [
        "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "nudge-l1-and-l4",
+     "index": 15,
+     "type": "explore",
+     "title": "Nudge it and watch",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "primary",
+       "secondary",
+       "tracer"
+      ],
+      "roles": [
+       "primary",
+       "secondary",
+       "tracer"
+      ]
+     },
+     "kinds": [
+      "scene-declared",
+      "student-changes-scene"
+     ],
+     "actions": [
+      "answer-in-words",
+      "open-a-body-inspector",
+      "run-the-simulation",
+      "tick-a-checklist"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": true,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "this step",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "experiment",
+      "actual": [
+       "experiment",
        "interpret"
       ],
       "handTranscribed": false,
@@ -39436,21 +39733,7 @@
      "complete": true
     },
     {
-     "predict": "accessible-not-reachable",
-     "predictCollects": true,
-     "heldUntil": "watch-it-not-cross",
-     "experiment": [],
-     "measure": [],
-     "evidence": [],
-     "interpret": "watch-it-not-cross",
-     "measuredBeforeAnswering": true,
-     "explained": false,
-     "answeredByTheExperiment": true,
-     "closed": true,
-     "complete": true
-    },
-    {
-     "predict": "predict-same-region-same-path",
+     "predict": "one-region-two-directions",
      "predictCollects": true,
      "heldUntil": "watch-it-not-cross",
      "experiment": [
@@ -39470,33 +39753,34 @@
     {
      "predict": "predict-stability",
      "predictCollects": true,
-     "heldUntil": "break-it",
+     "heldUntil": "nudge-l1-and-l4",
      "experiment": [
+      "nudge-l1-and-l4",
       "break-it"
      ],
      "measure": [
       "break-it"
      ],
      "evidence": [],
-     "interpret": "break-it",
-     "measuredBeforeAnswering": true,
+     "interpret": "nudge-l1-and-l4",
+     "measuredBeforeAnswering": false,
      "explained": false,
      "answeredByTheExperiment": true,
      "closed": true,
-     "complete": true
+     "complete": false
     }
    ],
    "totals": {
     "steps": 20,
     "declared": 20,
-    "student": 3,
+    "student": 4,
     "engine": 3,
     "model": 0,
     "data": 0,
     "diagram": 0,
     "evidence": 1,
     "computation": 0,
-    "declaredButInert": 17,
+    "declaredButInert": 16,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 3
@@ -42719,10 +43003,10 @@
      ]
     },
     {
-     "sid": "the-one-mass-that-matters",
+     "sid": "compare-two-different-binaries",
      "index": 13,
      "type": "measure",
-     "title": "Two different binaries, one signal",
+     "title": "Two different binaries, compared",
      "declares": {
       "stage": {
        "objects": 2,
@@ -43468,8 +43752,74 @@
      "recovery": []
     },
     {
-     "sid": "five-recordings",
+     "sid": "the-loudest-on-the-map",
      "index": 23,
+     "type": "predict",
+     "title": "The loudest of five",
+     "declares": {
+      "stage": {
+       "objects": 2,
+       "kind": "binary",
+       "scale": "display",
+       "fits": true,
+       "anonymous": false
+      },
+      "bound": [],
+      "roles": [
+       "bh",
+       "bh"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "commit-a-prediction"
+     ],
+     "requires": [],
+     "reveal": "the-one-you-cannot-measure",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "whole lesson",
+      "placement": "locked",
+      "areaSweep": "whole lesson"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the object list names what the step staged"
+     ]
+    },
+    {
+     "sid": "five-recordings",
+     "index": 24,
      "type": "explore",
      "title": "Five more mergers, from the archive",
      "declares": {
@@ -43543,7 +43893,7 @@
     },
     {
      "sid": "the-same-moment",
-     "index": 24,
+     "index": 25,
      "type": "measure",
      "title": "The same moment before the end",
      "declares": {
@@ -43622,7 +43972,7 @@
     },
     {
      "sid": "rank-before-the-catalog",
-     "index": 25,
+     "index": 26,
      "type": "predict",
      "title": "Which was heaviest?",
      "declares": {
@@ -43698,7 +44048,7 @@
     },
     {
      "sid": "what-the-catalog-says",
-     "index": 26,
+     "index": 27,
      "type": "explore",
      "title": "What the catalog says",
      "declares": {
@@ -43772,9 +44122,9 @@
     },
     {
      "sid": "the-one-you-cannot-measure",
-     "index": 27,
+     "index": 28,
      "type": "explore",
-     "title": "The loudest one, and the one Gravitas cannot measure",
+     "title": "The loudest one, on its map",
      "declares": {
       "stage": {
        "objects": 2,
@@ -43846,7 +44196,7 @@
     },
     {
      "sid": "the-model-on-five",
-     "index": 28,
+     "index": 29,
      "type": "explore",
      "title": "The lab’s model, laid over the recordings",
      "declares": {
@@ -43920,7 +44270,7 @@
     },
     {
      "sid": "measured-or-supplied",
-     "index": 29,
+     "index": 30,
      "type": "question",
      "title": "What came from where",
      "declares": {
@@ -43995,7 +44345,7 @@
     },
     {
      "sid": "your-own-experiment",
-     "index": 30,
+     "index": 31,
      "type": "explore",
      "title": "Make it harder to see",
      "declares": {
@@ -44073,7 +44423,7 @@
     },
     {
      "sid": "what-the-signal-tells-you",
-     "index": 31,
+     "index": 32,
      "type": "question",
      "title": "What the signal tells you, and what it does not",
      "declares": {
@@ -44144,6 +44494,7 @@
       "instrument-capture"
      ],
      "reset": [
+      "stamps instrument values",
       "lesson locks: placement"
      ],
      "recovery": [
@@ -44152,7 +44503,7 @@
     },
     {
      "sid": "where-this-leaves-you",
-     "index": 32,
+     "index": 33,
      "type": "read",
      "title": "Where this leaves you",
      "declares": {
@@ -44274,16 +44625,16 @@
      "experiment": [
       "change-one-thing",
       "measure-time-in-band",
-      "the-one-mass-that-matters"
+      "compare-two-different-binaries"
      ],
      "measure": [
       "change-one-thing",
       "measure-time-in-band",
-      "the-one-mass-that-matters"
+      "compare-two-different-binaries"
      ],
      "evidence": [
       "measure-time-in-band",
-      "the-one-mass-that-matters"
+      "compare-two-different-binaries"
      ],
      "interpret": "change-one-thing",
      "measuredBeforeAnswering": true,
@@ -44304,9 +44655,7 @@
       "add-the-noise",
       "looks-like-is-not-enough",
       "what-they-actually-recorded",
-      "model-against-measurement",
-      "five-recordings",
-      "the-same-moment"
+      "model-against-measurement"
      ],
      "measure": [
       "test-distance",
@@ -44316,17 +44665,36 @@
       "add-the-noise",
       "looks-like-is-not-enough",
       "what-they-actually-recorded",
-      "model-against-measurement",
-      "five-recordings",
-      "the-same-moment"
+      "model-against-measurement"
      ],
      "evidence": [
       "test-distance",
       "edge-on",
-      "looks-like-is-not-enough",
-      "the-same-moment"
+      "looks-like-is-not-enough"
      ],
      "interpret": "test-distance",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "the-loudest-on-the-map",
+     "predictCollects": true,
+     "heldUntil": "the-one-you-cannot-measure",
+     "experiment": [
+      "five-recordings",
+      "the-same-moment"
+     ],
+     "measure": [
+      "five-recordings",
+      "the-same-moment"
+     ],
+     "evidence": [
+      "the-same-moment"
+     ],
+     "interpret": "the-one-you-cannot-measure",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -44366,8 +44734,8 @@
     }
    ],
    "totals": {
-    "steps": 32,
-    "declared": 30,
+    "steps": 33,
+    "declared": 31,
     "student": 22,
     "engine": 0,
     "model": 31,
@@ -44375,7 +44743,7 @@
     "diagram": 9,
     "evidence": 11,
     "computation": 0,
-    "declaredButInert": 8,
+    "declaredButInert": 9,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -77506,8 +77874,7 @@
     "inspector": true
    },
    "canvas": [
-    "quiet",
-    "scene"
+    "quiet"
    ],
    "steps": [
     {
@@ -77802,7 +78169,7 @@
       "external-computation",
       "captured-evidence"
      ],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "record-values"
      ],
@@ -77815,7 +78182,7 @@
       "rubric": false,
       "validated": true
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -77844,12 +78211,10 @@
       "notebook-fields"
      ],
      "reset": [
-      "rebuilds: scenario \"Circumbinary Planet Lab\" seed binary",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
       "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
-      "reset: rebuilds the scenario on arrival",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -77867,7 +78232,7 @@
       "external-computation",
       "captured-evidence"
      ],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "record-values"
      ],
@@ -77880,7 +78245,7 @@
       "rubric": false,
       "validated": true
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -77927,7 +78292,7 @@
       "roles": []
      },
      "kinds": [],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -77940,7 +78305,7 @@
       "rubric": false,
       "validated": false
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -77980,7 +78345,7 @@
       "roles": []
      },
      "kinds": [],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -77993,7 +78358,7 @@
       "rubric": false,
       "validated": false
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -78033,7 +78398,7 @@
       "roles": []
      },
      "kinds": [],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -78046,7 +78411,7 @@
       "rubric": false,
       "validated": false
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -78129,7 +78494,7 @@
     "declaredButInert": 0,
     "prose": 7,
     "mismatched": 0,
-    "rebuilds": 1
+    "rebuilds": 0
    }
   },
   {
@@ -78140,8 +78505,7 @@
     "inspector": true
    },
    "canvas": [
-    "quiet",
-    "scene"
+    "quiet"
    ],
    "steps": [
     {
@@ -78445,7 +78809,7 @@
       "external-computation",
       "captured-evidence"
      ],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "record-values"
      ],
@@ -78458,7 +78822,7 @@
       "rubric": false,
       "validated": true
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -78487,12 +78851,10 @@
       "notebook-fields"
      ],
      "reset": [
-      "rebuilds: scenario \"Binary Planet Lab\" seed binary",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
       "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
-      "reset: rebuilds the scenario on arrival",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -78509,7 +78871,7 @@
      "kinds": [
       "captured-evidence"
      ],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "record-values"
      ],
@@ -78522,7 +78884,7 @@
       "rubric": false,
       "validated": true
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -78568,7 +78930,7 @@
       "roles": []
      },
      "kinds": [],
-     "canvas": "scene",
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -78581,7 +78943,7 @@
       "rubric": false,
       "validated": false
      },
-     "worldRunning": false,
+     "worldRunning": "inherited",
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -78650,7 +79012,7 @@
     "declaredButInert": 0,
     "prose": 4,
     "mismatched": 0,
-    "rebuilds": 1
+    "rebuilds": 0
    }
   },
   {
@@ -120454,30 +120816,30 @@
   }
  ],
  "totals": {
-  "steps": 1529,
-  "declared": 1411,
-  "student": 165,
+  "steps": 1536,
+  "declared": 1393,
+  "student": 166,
   "engine": 177,
-  "model": 1001,
+  "model": 1002,
   "data": 159,
-  "diagram": 872,
-  "evidence": 395,
+  "diagram": 873,
+  "evidence": 398,
   "computation": 14,
-  "declaredButInert": 1246,
-  "prose": 64,
-  "mismatched": 8,
-  "rebuilds": 79,
+  "declaredButInert": 1227,
+  "prose": 79,
+  "mismatched": 9,
+  "rebuilds": 77,
   "canvas": {
-   "scene": 8,
+   "scene": 4,
    "portrait": 7,
-   "quiet": 62,
-   "unstated": 1452
+   "quiet": 96,
+   "unstated": 1429
   },
   "lessons": 124,
-  "loops": 202,
-  "closedLoops": 202,
-  "explainedLoops": 1,
-  "heldLoops": 201,
-  "completeLoops": 202
+  "loops": 206,
+  "closedLoops": 206,
+  "explainedLoops": 2,
+  "heldLoops": 204,
+  "completeLoops": 204
  }
 }
