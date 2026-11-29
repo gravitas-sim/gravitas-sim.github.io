@@ -193,14 +193,12 @@ export default {
         'Earth 0.99 degrees per day, Mars 0.52, and a gain of about 0.46 degrees per day. A student getting a negative gain has subtracted the wrong way round.',
       'put-yourself-on-earth':
         'Earth sits still at the center, the Sun circles it once a year, and Mars’s trail carries a loop or a cusp. The loop needs roughly half a minute of running to appear: the trail has to fill and Earth has to reach opposition. Students who switch the frame and immediately switch back will see nothing.',
-      'catch-the-reversal':
-        'The direction from Earth climbs at roughly half a degree a day for most of the cycle, then falls for about ten weeks around opposition. Any pair of readings that brackets a fall is a correct answer; the day numbers themselves depend on when the student started.',
+      'time-the-reversal':
+        'The direction turns near day 170 and again near day 242, then every 780 days: a loop of about 72 days. Any two brackets that contain the turns are accepted and their widths are the uncertainty, so a bracket of a day or two beats one of ten. A pair in which nothing fell is refused.',
       'nearest-and-furthest':
         'Closest about 0.5 AU, furthest about 2.5 AU, a ratio near 5. Readings of 0.53 and 1.98 are typical if the student has not watched a full synodic period, and that is fine: the point is that the ratio is large, not its exact value. The real range is 0.38 to 2.68 AU because of the eccentricities this model leaves out.',
       'do-it-for-the-sun':
         'The Sun traces a closed circle of radius 1 AU around Earth, once a year, with no loop and no cusp anywhere on it. Switching to the world frame stops the Sun dead; switching to the Sun’s own frame puts Earth back on the circle. Students often find this screen more unsettling than the Mars loop, which is a good sign.',
-      'how-long-does-a-loop':
-        'About 70 to 80 days between the direction starting to fall and starting to rise again. The real figure for Mars is about 72 days, and it varies from one opposition to the next by a couple of weeks for reasons this planar circular model does not include.',
     },
     'transit-photometry': {
       'choose-the-two-stretches':
@@ -278,25 +276,25 @@ export default {
       'measure-the-period':
         'The curve repeats every 3.52 days. Students reading between successive peaks typically land between 3.3 and 3.8; anything in that range is a good measurement off a live plot. The published period is 3.5247 days. The event watch stops the run at the most positive radial velocity. Two stops bracket one period: about 3.5 days. While it is stopped, ask which way the star is actually moving on the canvas and whether the sign agrees - that is the point of stopping rather than reading it off a graph.',
       'read-k-off-the-panel':
-        'The panel reports K near 84 m/s once a full cycle is recorded, which matches the published semi-amplitude for HD 209458 b. A student answer near 168 has taken the full peak-to-peak range rather than the semi-amplitude and should be sent back to step 13.',
+        'The panel reports K near 84 m/s once a full cycle is recorded, which matches the published semi-amplitude for HD 209458 b. A student answer near 168 has taken the full peak-to-peak range rather than the semi-amplitude and should be sent back to step 14.',
+      'read-the-two-wobbles':
+        'Any two masses: the star’s orbit is in proportion (0.3 and 3 Jupiter masses give about 1.4e-5 and 1.4e-4 AU).',
       'one-thing-at-a-time':
-        'The rv-mass instrument holds star, period and viewing angle fixed, so K is strictly proportional to planet mass: an Earth gives 0.38 m/s, a Neptune 6.6, HD 209458 b 84, and a five-Jupiter planet 609. At step 17 students match this instrument to their measured K and should land near 0.69 Jupiter masses, the published value; the accepted range is 0.61 to 0.77, wide enough to absorb a slightly misread K.',
+        'The rv-mass instrument holds star, period and viewing angle fixed, so K is strictly proportional to planet mass: an Earth gives 0.38 m/s, a Neptune 6.6, HD 209458 b 84, and a five-Jupiter planet 609. At step 18 students match the weighing instrument to their measured K and should land near 0.69 Jupiter masses, the published value; the accepted range is 0.61 to 0.77, wide enough to absorb a slightly misread K.',
       'the-same-planet-four-viewing':
         "The observer has been swung to 90 degrees on the live system: one controlled change, nothing about the star or planet touched. The panel's inclination presets are the analytic version of the same idea, and the two should be read together rather than confused - the panel tilts a model, the observer angle moves where we are standing.",
       'characterize-the-planet':
-        'The characterization panel reports HD 209458 b at 1.38 Jupiter radii, 0.69 Jupiter masses and a bulk density of 0.33 g/cm³: about a third the density of water and a sixteenth of Earth’s. It receives roughly 785 times Earth’s starlight and sits far inside the inner edge of the modeled zone. At step 32 the accepted density range is 0.25 to 0.41; a student answering near 5.5 has read Earth’s density from the comparison text rather than the planet’s.',
+        'Set to 1.38 Jupiter radii and 0.69 Jupiter masses (it opens on a Jupiter of its own), the panel reports a bulk density of 0.33 g/cm³: about a third the density of water and a sixteenth of Earth’s. It receives roughly 785 times Earth’s starlight and sits far inside the inner edge of the modeled zone. At step 33 the accepted density range is 0.25 to 0.41; a student answering near 5.5 has read Earth’s density from the comparison text rather than the planet’s.',
     },
     'goldilocks-question': {
-      'three-distances':
-        'At 0.5, 1 and 2 AU the panel reads 4.00, 1.00 and 0.25 Earths. These are exact by construction, not rounded.',
-      'write-the-three-down':
-        'The three pairs should be (0.5, 4), (1, 1) and (2, 0.25). The validator confirms starlight × distance² is constant and says the relationship has appeared in the student’s own numbers; it warns if the rows do not sit on one curve, which almost always means a value was read at the wrong distance.',
+      'three-distances-yours':
+        'Any three distances from 0.3 to 3 AU, one twice another and at least a factor of two overall, with the starlight taken at each: starlight × distance² is 1.00 within 12%. The check names a reading taken at another distance and a missing doubling.',
       'the-star-is-not-running':
         'The shell areas read 1×, 4×, 9× and 16× at 1, 2, 3 and 4 AU, and the third line of the readout gives 1, 0.25, 0.111 and 0.063 Earths. The last line never changes: the total energy crossing the shell is the same at every distance.',
       'four-stars-one-planet':
         'At a fixed 1 AU: the red dwarf gives 0.0015 Earths, the orange dwarf 0.34, the Sun 1.00, the brighter star 5.1. The starlight equals the luminosity exactly, because the distance is 1 AU.',
       'so-where-would-a-planet':
-        'Conservative zones: red dwarf 0.042 to 0.080 AU, Sun 0.98 to 1.69 AU, brighter star 2.11 to 3.58 AU. A factor of about fifty between the extremes.',
+        'One Earth of starlight lies near 0.04 AU for the red dwarf and 2.3 AU for the brighter star. Conservative zones: 0.042 to 0.080, 0.98 to 1.69, 2.11 to 3.58 AU.',
       'now-put-it-round-the':
         'The ring runs from 0.98 to 1.69 AU. Venus at 0.72 AU sits inside the inner edge and Ceres at 2.77 AU well beyond the outer one, so Earth and Mars are the two worlds inside. Mars being inside is the point of the screen and is worth waiting for a student to notice. Venus at 0.72 AU is inside the inner edge, Earth at 1.00 is comfortably in, Mars at 1.52 is just inside the outer edge on the conservative definition, and Ceres at 2.77 is far outside. Have them click each and read the distance and insolation rather than being told: the numbers come from the same functions that draw the ring.',
       'two-definitions-of-the-same':
@@ -355,14 +353,20 @@ export default {
         'At a distance of 1.00 the three arrows are visually indistinguishable, which is the intended reaction. The readout gives 3.43 × 10⁻⁵, 3.32 × 10⁻⁵ and 3.21 × 10⁻⁵ m/s², and the last row reports the near side as 6.9% larger than the far side. Students who slide the distance down to 0.2 will see the arrows separate visibly, which is worth encouraging.',
       'take-the-center-away':
         'The residual row shows about 1.1 × 10⁻⁶ m/s² outward on each side, roughly a thirtieth of the pull itself, and the panel reports the magnification between the two rows. The center shows a dot rather than an arrow, and students regularly ask whether that is a drawing error; it is the answer.',
-      'four-distances':
-        'At mass 1, the readings should be 0.13, 1.00, 8.00 and 64.00 times the lunar tide at distances of 2, 1, 0.5 and 0.25. The validator checks that stretch × distance³ is the same for every row and warns at a spread above 35%, which almost always means a strength read at a different slider position from the distance beside it. The transformed plot straightens to a line through the origin.',
-      'three-masses':
-        'At distance 1, the readings should be 1.00, 2.00 and 4.00 at masses of 1, 2 and 4. The validator checks that stretch ÷ mass is constant and warns if the distance slider was moved during the run, which is the only common failure here.',
+      'choose-four-distances':
+        'Any four distances from 0.2 to 2 times the Moon’s, each stretch read at the slider position beside it. The mass is held at the Moon’s, so every row has stretch × distance³ near 1.00. The check warns on swapped or mismatched rows and on a span under a factor of four.',
+      'pick-a-new-distance':
+        'A multiple of 0.05 between 0.2 and 2, not near their four.',
+      'read-the-new-distance':
+        'Stretch near 1 ÷ distance³ at their distance; the estimate is set beside it.',
+      'choose-three-masses':
+        'Any three masses from 0.25 to 4 times the Moon’s, at distance 1: stretch ÷ mass is 1.00 in every row. The check warns if the distance moved or the masses are within a factor of two.',
       'seven-real-tides-on-one':
         'The seven bars run from 5.05 × 10⁻⁷ m/s² for the Sun on the Earth to 68 m/s² for a stellar-mass black hole on the Sun at three million km. The two comparisons worth drawing out are the Moon beating the Sun by 2.2, and the last two rows differing by 1.2 × 10⁵ for a fifty-fold change in distance alone.',
       'stretch-against-grip':
-        'At 5 Earth radii and lunar density the green bar dwarfs the red one and the verdict reads HOLDS TOGETHER. The bars become equal near 1.50 Earth radii. Comet ice moves the crossing out to about 2.64 Earth radii and iron brings it in to about 1.22, which is the observation step 25 depends on.',
+        'At 5 Earth radii and lunar density the green bar dwarfs the red one and the verdict reads HOLDS TOGETHER. The bars become equal near 1.50 Earth radii; this panel does not print where.',
+      'hunt-the-crossing':
+        'Comet ice crosses near 2.64 Earth radii and iron near 1.22 (the slider moves in 0.05, so 1.20 or 1.25). The check accepts within 0.12 of the model and refuses the two swapped.',
       'the-roche-limit-and-why':
         'With porous ice at 600 kg/m³ the no-strength limit is 2.47 Saturn radii, or about 149,000 km, and the keeps-its-shape limit is 1.27 Saturn radii. The A ring’s outer edge is at 2.27 Saturn radii and Mimas at 3.08, so the rings sit inside the outer limit and the innermost round moon sits outside it. That is the payoff of the screen.',
       'change-what-the-moon-is':
@@ -389,30 +393,30 @@ export default {
     'when-orbits-lock': {
       'measure-the-four-periods':
         'Periods of about 1.769, 3.552, 7.155 and 16.69 days and ratios of 2.007, 2.014 and 2.333, settling within about thirty Io orbits. The figures to draw attention to are the "closer than chance" numbers, which come out around 2, 1 and 25 depending on how long the run has been going.',
-      'write-down-the-ratios':
-        'The field validation warns rather than blocks. A student who enters exactly 2 gets a note that the instrument does not report exactly 2, which is the point of the step. Expect about 2.008, 2.014 and 2.333; the last figure of each moves a little with the length of the run.',
+      'rank-the-three-pairs':
+        'The three pairs ranked by the "closer than chance" figure: Callisto–Ganymede 1, Europa–Io 2, Ganymede–Europa 3 (figures near 25, 2 and 1, moving with the run). The check warns on any other order.',
       'watch-the-line-ups':
         'The sky dial should be a broad arc rather than a tight clump, and the arrow short. Most students predicted clustering at step 7, so this is the moment the investigation turns; do not rescue it too quickly.',
       'watch-the-laplace-argument':
-        'Three verdicts in order over about three and a half minutes: confined, then one reversal, then libration. If a class has less time, the first two are enough to make the argument as long as the paired control at step 17 is also run.',
-      'record-the-laplace-libration':
-        'A center within a degree or two of 180, an amplitude near 26 degrees and a libration period near 2,100 days. A much shorter period usually means the instrument is still quoting a provisional value from a single swing; leave it running.',
+        'Three verdicts in order over about ten minutes: confined, then one reversal, then libration. If a class has less time, the first two are enough to make the argument as long as the paired control at step 17 is also run.',
+      'capture-the-laplace-libration':
+        'A center within a degree or two of 180, an amplitude near 26 degrees and a period near 2,100 days. A smaller amplitude or a much shorter period was taken too soon, from one swing; the check refuses it: leave it running.',
       'break-it':
-        'CIRCULATION within about ten seconds, with a period near 47 Io orbits. Worth remarking on how much faster this verdict arrives than the libration one, and why: one completed circuit proves circulation, while ruling out a slow circulation takes as long as it takes.',
+        'CIRCULATION within about half a minute, with a period near 47 Io orbits. Worth remarking on how much faster this verdict arrives than the libration one, and why: one completed circuit proves circulation, while ruling out a slow circulation takes as long as it takes.',
       'the-awkward-case':
         'Never LIBRATION. The verdict passes through confined, then either "the center is moving" or "it has turned back once", and the reported amplitude grows through the run. The growing amplitude is the specific evidence and is what step 20 asks about.',
       'measure-pluto-s-resonance':
-        'LIBRATION about 180 degrees with an amplitude near 80 and a period near 19,600 years, against published values of 180, 82 and 19,670. This is the closest agreement with a published measurement anywhere in the investigation, and it takes about ninety seconds.',
-      'record-pluto-s-libration':
+        'LIBRATION about 180 degrees with an amplitude near 80 and a period near 19,600 years, against published values of 180, 82 and about 20,000 (within about 2%). It takes about ninety seconds.',
+      'capture-pluto-s-libration':
         'The same three numbers, recorded. The validation accepts a center within 15 degrees of 180 and a period between 12,000 and 30,000 years; a value near zero for the center means the sign of the argument was read backwards, and the note says so.',
       'where-the-line-ups-happen':
         'The sky dial is a broad smear; the orbit dial clusters near 180 degrees with a spread of about 38. The instrument’s own summary line reads that every line-up happens near the outer body’s aphelion.',
       'the-rotating-frame':
         'Four different behaviors: the L4 probe reported as an equilibrium with an amplitude of 0, Patroclus librating about 296 degrees with an amplitude near 24 and a period near 13 Jupiter years, the L3 probe more than 150 degrees from where it started, and the wide probe circulating. The instrument needs about twenty Jupiter years - roughly forty-five seconds - before it will commit to any of them.',
-      'record-the-tadpole':
-        'A center near 296 degrees, an amplitude near 24 and a period near 13 Jupiter years against a linearized prediction of 12.47. The validation catches a student who has read L4 instead of L5, which is the common slip, and one who has recorded Jupiter’s own period instead of the libration period.',
+      'capture-the-tadpole':
+        'A center near 296 degrees, an amplitude near 24 and a period near 154 years (13 Jupiter years), a few percent above the 148 linearized. The validation catches a student who has read L4 instead of L5, which is the common slip, and one who has recorded Jupiter’s own period instead of the libration period.',
       'one-last-ratio':
-        'A nearest ratio of 7:5, an offset near 0.25%, about 4.6 times closer than chance, and circulation. Ask the class to compare that offset with Pluto’s 0.30% before revealing the verdict.',
+        'A nearest ratio of 7:5, an offset of 0.3 to 0.5% (two to five times closer than chance), and circulation. The prediction before it asks whether it is resonant.',
     },
     'detect-this-planet': {
       'twelve-nights':
@@ -458,7 +462,7 @@ export default {
       'what-the-quiet-run-did':
         'Twenty periods completed, farthest out about 0.62 separations, zero close encounters, energy drift about 0.00017%. A student reporting fewer than twenty periods has the starting radius wrong - the panel prints the value it actually used. A farthest-out figure above 2 usually means they have read the row in AU rather than in separations.',
       'run-it-at-030':
-        'The planet at 0.30 separations is ejected after about 2.5 binary periods, following one close pass with the companion. Energy drift around 0.0005%, comfortably inside the screen, so this is a physical result and not a numerical one. The run ends itself once the planet is unbound and past ten separations. Exact timing varies with the step: at a timestep of 1.0 it leaves around 2.5 periods and at 0.25 nearer 5, which is expected in a chaotic system and is the subject of step 19 - the runs must agree on whether, not on when.',
+        'The planet at 0.30 separations is ejected after about 2.5 binary periods, following one close pass with the companion. Energy drift around 0.05%, inside the 0.1% screen, so this is a physical result and not a numerical one. The run ends itself once the planet is unbound and past ten separations. Exact timing varies with the step: at a timestep of 1.0 it leaves around 2.5 periods and at 0.25 nearer 5, which is expected in a chaotic system and is the subject of step 19 - the runs must agree on whether, not on when.',
       'when-did-it-leave':
         'About 2.5 binary periods and one close encounter. Any answer of twenty periods means the planet did not leave; check the starting radius. The encounter count is the interesting number here, because the circumbinary case at step 24 records zero and loses its planet anyway.',
       'run-the-sweep':
@@ -468,11 +472,11 @@ export default {
       'resolve-the-edge':
         'The re-run at the change of outcome with half the step gives the same answer, so the ejection is not an artifact of the step. If it disagrees, that is the better investigation: neither run has measured that configuration.',
       'energy-drift-as-a-screen':
-        'At 0.50 separations the planet starts about 1 AU from the companion, which is not really an orbit at all. At a timestep of 1.0 the drift is about 0.18%, past the 0.1% screen, and the panel refuses to name an outcome; the eccentricity readout comes out above 100, which is a useful thing for students to see a number do. The first halving is the instructive part: the drift goes to 0.17%, essentially unchanged, and is still refused. The second, to a timestep of 0.25, takes it to 0.0023% and produces an answer - the planet collided with a star after 0.010 binary periods. Two points to draw out: resolving an encounter is not a matter of doing gradually better, and the outcome turned out to be a collision rather than the ejection most students will have assumed. This is the blunt demonstration; the subtle one is next.',
+        'At 0.50 separations the planet starts about 1 AU from the companion, which is not really an orbit at all. At a timestep of 1.0 the drift is about 0.2% (0.21% stepping at exactly 1.0), past the 0.1% screen, and the panel refuses to name an outcome; the eccentricity readout comes out above 100, which is a useful thing for students to see a number do. The first halving is the instructive part: the drift goes to 0.17%, essentially unchanged, and is still refused. The second, to a timestep of 0.25, takes it to 0.0023% and produces an answer - the planet collided with a star after 0.010 binary periods. Two points to draw out: resolving an encounter is not a matter of doing gradually better, and the outcome turned out to be a collision rather than the ejection most students will have assumed. This is the blunt demonstration; the subtle one is next.',
       'the-case-that-matters':
-        'This is the run to do at the front of the room. At 0.25 separations with a timestep of 1.0 the planet survives all twenty periods while the encounter counter climbs into the dozens - around seventy by the end - and the drift readout sits at about 0.00018%. At a timestep of 0.25 the same configuration is ejected, after roughly thirteen periods, with drift near 0.0000034%. Both runs pass the energy screen and they disagree. Wall clock is about half a minute, one minute and two minutes for the three timesteps; consider splitting them across groups.',
+        'This is the run to do at the front of the room. At 0.25 separations with a timestep of 1.0 the planet survives all twenty periods while the encounter counter climbs into the dozens - around seventy by the end - and the drift readout sits at about 0.00018%. At a timestep of 0.25 the same configuration is ejected, after roughly thirteen periods, with drift near 0.0001%. Both runs pass the energy screen and they disagree. Wall clock is about half a minute, one minute and two minutes for the three timesteps; consider splitting them across groups.',
       'the-drift-was-tiny':
-        'Drift about 0.00018% at a timestep of 1.0 and about 0.0000034% at 0.25 - both several orders of magnitude inside the screen. The third field has no single right answer and is meant to be uncomfortable: students who ran all three steps will usually find two agreeing and one not, and the point is that "two out of three" is not how convergence works. Take the count they report and ask what it would take to make it three.',
+        'Drift about 0.00018% at a timestep of 1.0 and about 0.0001% at 0.25 - both about three orders of magnitude inside the screen. The third field has no single right answer and is meant to be uncomfortable: students who ran all three steps will usually find two agreeing and one not, and the point is that "two out of three" is not how convergence works. Take the count they report and ask what it would take to make it three.',
       'run-the-circumbinary':
         'At 4.0 separations the planet holds its ring for all forty binary periods, with a farthest-out figure of about 4.03 and zero encounters. At 2.0 it is ejected after about 3.4 periods, still with zero encounters and a closest approach of about 0.22 separations - it never comes near either star. Energy drift is around 0.0007% in both, so neither result is numerical. Each run is about half a minute.',
       'no-encounter-at-all':
@@ -521,6 +525,8 @@ export default {
         'C falls as the burn is applied and the shaded region visibly retreats. The neck opens when C passes 3.313. Students who see C rise have burned retrograde, which is a useful mistake to have made.',
       'watch-it-not-cross':
         'About a minute of running, and the same answer for everybody, which is what separates this from screen 10. The control rows should read: both arms started at (0.600, 0.000) at a rotating-frame speed of 0.565, both with a Jacobi constant of 3.28426 - identical to every digit shown, because C is fixed by position and speed and neither differs - both with the L1 neck open and L2 still closed, and both integrated at the same measured step. Then the outcome rows diverge: 30 degrees crosses the neck 0.11 periods in and comes within 0.008 of L1; 130 degrees never crosses, never gets nearer than 0.172, and its x never passes the 0.600 it started at. The sentence to insist on is "same accessible region, different paths"; the sentence to catch is "B can never cross", which the window cannot support and the caveat says so.',
+      'nudge-l1-and-l4':
+        'At L1 the furthest distance keeps growing whatever the nudge: from 0.001 it is past 0.03 of a separation in a fifth of a binary period and the tracer leaves. At L4 a nudge of 0.001 to 0.005 settles to a furthest distance of forty to fifty times the nudge within two binary periods and does not grow after that in twelve; from 0.006, including the 0.01 the panel opens with, the tracer escapes. A student who calls L4 unstable from one large nudge has not yet tested the definition; ask for a smaller one.',
       'break-it':
         'The overlay switches off and names the assumption: "this needs exactly two massive bodies" for an added star, or the tracer being heavy enough to move the others. Removing the change brings it straight back.',
     },
@@ -568,13 +574,13 @@ export default {
       'frequency-early-and-late':
         'Roughly 20 Hz near the start and 60-67 Hz near the end for the default black-hole preset, a factor of about three. The time before merger falls from about 0.85 s to under 0.05 s.',
       'stop-at-a-milestone':
-        'At 50 Hz the readout gives about 0.14 s before merger, a separation near 3.9 Schwarzschild radii and an orbital velocity parameter around 0.36. The saved notebook entry should carry the model’s limitations alongside those numbers.',
+        'At 50 Hz the readout gives about 73 ms before merger, a separation near 3.7 Schwarzschild radii and an orbital velocity parameter around 0.37. The saved notebook entry should carry the model’s limitations alongside those numbers.',
       'change-one-thing':
         'Halving both masses roughly triples the time in band and roughly doubles the frequency at which the model stops. The panel will report two changes rather than one, which is correct and worth discussing.',
       'measure-time-in-band':
-        'The lighter pair stays in band longest and reaches the highest frequency; the heavier pair does neither. For 18 + 14.4, 36 + 29 and 60 + 48 solar masses the model stops at about 135, 68 and 41 Hz respectively, and the whole inspiral from 20 Hz lasts roughly 2.7 s, 0.85 s and 0.39 s.',
-      'the-one-mass-that-matters':
-        'Chirp masses within about a solar mass of each other - near 28 for both pairs - despite total masses of 65 and 69.4 and mass ratios of 1.24 and 2.6. The two traces should be hard to tell apart over most of the window.',
+        'The lighter pair stays in band longest and reaches the highest frequency; the heavier pair does neither. For 18 + 14.4, 36 + 29 and 60 + 48 solar masses the model stops at about 135, 68 and 41 Hz respectively, and the whole inspiral from 20 Hz lasts roughly 2.7 s, 0.81 s and 0.31 s.',
+      'compare-two-different-binaries':
+        'Chirp masses of 28.10 and 28.12 solar masses, despite total masses of 65 and 71.6 and mass ratios of 1.24 and 2.3. The two traces should be hard to tell apart over most of the window; the second ends a little lower, near 61 Hz against 68, because its total mass is larger. A student who reports about 26.5 for the second pair has set 19.4 rather than 21.6, the pair this step used before it was corrected.',
       'test-distance':
         'Strain amplitude halving each time the distance doubles, so a ratio near 2.0, and the frequency at which the model stops identical at all three distances. Two things to watch for. Students reach for the "Strain now" row, which is the instantaneous signed value and passes through zero twice a cycle: the step says to use "Strain amplitude" and the validator rejects a zero or negative entry with that explanation. And if they are listening, the loudness is scaled against one fixed reference pinned by the step, so the three distances really do differ by ear - the amplitude ratio is 1 : 0.5 : 0.25, which is NOT a ratio of perceived loudness and should not be described as one.',
       'edge-on':
@@ -590,11 +596,11 @@ export default {
       'model-against-measurement':
         'The measurement and the reconstruction agreeing closely through the last cycles, and a residual that is as loud before the signal arrives as after it. The rapid die-away at the end is the ringdown and this investigation’s own model does not produce it.',
       'five-recordings':
-        'Five maps, four with a visible curve that climbs and stops, and an "End of the chirp" line for each of those four. For GW170817 the line says nothing clears the noise, and no end is measured. Expect some students to say they can see a faint track on its map anyway; that is worth keeping for screen 27.',
+        'Five maps, four with a visible curve that climbs and stops, and an "End of the chirp" line for each of those four. For GW170817 the line says nothing clears the noise, and no end is measured. Expect some students to say they can see a faint track on its map anyway; that is worth keeping for screen 28, where their prediction from screen 23 is marked.',
       'the-same-moment':
         'About 58, 69, 55 and 104 Hz for GW150914, GW190412, GW190521 and GW190814, read from the line for a twentieth of a second before the end. The validator accepts anything within twelve per cent and names the event that is off. GW170817 has no reading and is not asked for.',
       'what-the-catalog-says':
-        'Where the ranking prediction on screen 25 is marked, and the answer is GW190521: the lowest frequency at the same moment before the end, and no reading at a tenth of a second, both point the same way. The common wrong answer is GW190814, from "higher frequency, more energy"; the marking is held until this screen so the catalog settles it rather than the answer key. Chirp masses of about 63, 28, 13 and 6 solar masses for GW190521, GW150914, GW190412 and GW190814, in the order the ranking predicted, and GW170817 at 1.186. The distance of GW190521 is about seven times that of GW150914, and its redshift of 0.56 is why its detector-frame chirp mass is near 99.',
+        'Where the ranking prediction on screen 26 is marked, and the answer is GW190521: the lowest frequency at the same moment before the end, and no reading at a tenth of a second, both point the same way. The common wrong answer is GW190814, from "higher frequency, more energy"; the marking is held until this screen so the catalog settles it rather than the answer key. Chirp masses of about 63, 28, 13 and 6 solar masses for GW190521, GW150914, GW190412 and GW190814, in the order the ranking predicted, and GW170817 at 1.186. The distance of GW190521 is about seven times that of GW150914, and its redshift of 0.56 is why its detector-frame chirp mass is near 99.',
       'the-one-you-cannot-measure':
         'No measured end for GW170817, a catalog signal-to-noise ratio of 33 - the highest of the five - and a six-and-a-half-second map against three for the others. Students may report a faint track in the last two seconds, climbing from about 110 to 190 Hz, and they are right that it is where the model puts the signal. Its loudest pixel there reaches about 18, where the threshold for a search of the whole six-and-a-half-second map is about 26 - noise alone would put a couple of dozen pixels above 14 somewhere in a map that size. Expect some students to point instead at the brightest patch, near 37 Hz about four seconds before the catalog time. It is not on the track, and at about 25 it is still below that threshold. The track is real and not measurable here; the brighter patch is measurable-looking and not real. That contrast is the screen in miniature.',
       'the-model-on-five':

@@ -268,7 +268,12 @@ export function compileInvestigation(pack, api) {
       w.tip = es(s.tip);
     }
     if (s.setup) {
-      out.setup = { scenario: s.setup.scenario };
+      // A declaration from a file: the revision it states, else 1. Stating it
+      // (even as 1) is what tells applySetup this is not the build's own setup.
+      out.setup = {
+        scenario: s.setup.scenario,
+        revision: s.setup.revision ?? 1,
+      };
       if (s.setup.seed !== undefined) out.setup.seed = s.setup.seed;
       if (s.setup.paused !== undefined) out.setup.paused = s.setup.paused;
       if (s.setup.zoom !== undefined) out.setup.camera = { zoom: s.setup.zoom };
@@ -305,6 +310,14 @@ export function compileInvestigation(pack, api) {
         because: es(s.because),
         ...(estimate ? {} : { options: s.options.map(es) }),
       });
+      if (s.misconceptions) {
+        out.misconceptions = s.misconceptions.map(m => ({
+          id: m.id,
+          option: m.option,
+          say: en(m.say),
+        }));
+        w.misconceptions = s.misconceptions.map(m => ({ say: es(m.say) }));
+      }
     } else if (s.type === 'question') {
       const item =
         s.from !== undefined

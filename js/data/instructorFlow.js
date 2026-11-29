@@ -438,12 +438,12 @@ export default {
       {
         from: 'the-two-orbits',
         to: 'how-fast-each-one-goes',
-        text: 'The two orbits are measured off the inspector and converted to angular speeds. The multiple-choice step in the middle is there to make students say out loud that the inner planet is the faster one, which is the entire mechanism and is easy to skate past.',
+        text: 'The two orbits are read off the inspector and converted to angular speeds. The multiple-choice step in the middle is there to make students say out loud that the inner planet is the faster one, which is the entire mechanism and is easy to skate past.',
       },
       {
         from: 'the-synodic-period',
-        to: 'a-lap-gained',
-        text: 'The synodic period, computed twice. Step 9 uses the reciprocal formula, step 10 the rate of degrees gained. Students who get two different answers have usually put the longer period first in the subtraction.',
+        to: 'share-of-the-cycle',
+        text: 'The synodic period from the two periods they took, then a prediction of the share of each cycle Mars spends going backwards, held until they have timed the loop. A wrong synodic period usually means the longer period went first.',
       },
       {
         from: 'before-you-look',
@@ -453,7 +453,7 @@ export default {
       {
         from: 'put-yourself-on-earth',
         to: 'nearest-and-furthest',
-        text: 'The frame is switched and the loop appears. Students then put numbers on it: the direction from Earth running backwards, and the distance to Mars reaching a clear minimum and maximum. The direction readout is the observable the whole investigation rests on.',
+        text: 'The frame is switched and the loop appears. Students then time it: each turn of the direction is bracketed between two readings of their own, giving the length with an uncertainty, set beside the predicted share; then the distance to Mars reaching a clear minimum and maximum.',
       },
       {
         from: 'bright-and-backwards-together',
@@ -476,9 +476,9 @@ export default {
         text: 'What actually settles the question: the fictitious forces a geocentric frame requires, and stellar parallax. Tycho’s null result is treated as sound reasoning with an inadequate instrument, which gives a transferable investigation about what a non-detection constrains.',
       },
       {
-        from: 'how-long-does-a-loop',
+        from: 'jupiters-loops',
         to: 'what-you-did',
-        text: 'A final measurement of the length of the retrograde episode, a prediction about Jupiter that students can check against the formula, and a closing screen that names the transferable question: measured against what?',
+        text: 'Jupiter’s synodic period by the same arithmetic, and a closing screen that names the transferable question: measured against what?',
       },
     ],
     'transit-photometry': [
@@ -660,12 +660,12 @@ export default {
       {
         from: 'what-does-earth-get-from',
         to: 'what-the-graph-says',
-        text: 'Insolation is introduced with Earth as the unit. Students predict what doubling the distance does, measure three distances with the instrument and the graph on the same screen, and read the curve their own points make.',
+        text: 'Insolation is introduced with Earth as the unit. Students predict what doubling the distance does, take readings at three distances of their own, one twice another, and read the curve their own points make.',
       },
       {
         from: 'the-star-is-not-running',
         to: 'writing-it-down-then-using',
-        text: 'Only now the explanation. Students step a shell outward one astronomical unit at a time and read off the areas 1, 4, 9, 16 before the inverse-square relation is written down, then apply it at an unfamiliar distance.',
+        text: 'Only now the explanation. Students step a shell outward one astronomical unit at a time and read off the areas before the inverse-square relation is written down, then apply it at an unfamiliar distance.',
       },
       {
         from: 'leave-the-planet-change-the',
@@ -758,8 +758,8 @@ export default {
       },
       {
         from: 'bring-the-companion-closer',
-        to: 'what-the-mass-graph-says',
-        text: 'The two scaling relationships, each predicted and then measured. Four distances give the inverse cube (with a straighten-the-curve transform on the plot); three masses give simple proportionality. The expression 2GMR/d³ appears at step 12, after the distance measurement and before the mass one.',
+        to: 'the-relationship-written-down',
+        text: 'The two scaling relationships, each predicted and then measured. Four distances of the students’ own give the inverse cube; three masses give simple proportionality. The expression 2GMR/d³ appears at step 19, after both measurements.',
       },
       {
         from: 'the-sun-against-the-moon',
@@ -823,7 +823,7 @@ export default {
       {
         from: 'break-it',
         to: 'the-orbit-that-crosses-and',
-        text: 'The paired control and the awkward case. Europa moved one percent out and the argument circulates in forty-seven Io orbits. Then Callisto’s 7:3, which stays inconclusive for the whole run, and the question of what that establishes.',
+        text: 'The paired control and the awkward case. Europa moved one percent out and the argument circulates in forty to fifty Io orbits. Then Callisto’s 7:3, which stays inconclusive for the whole run, and the question of what that establishes.',
       },
       {
         from: 'measure-pluto-s-resonance',
@@ -1069,18 +1069,18 @@ export default {
       },
       {
         from: 'open-the-neck',
-        to: 'accessible-not-reachable',
-        text: 'Open the L1 neck with a burn, and predict what an open neck licenses. Everyone opens it differently, which is deliberate and is why the next two screens exist.',
+        to: 'one-region-two-directions',
+        text: 'Open the L1 neck with a burn, and predict what two directions from the same start will do with it. Everyone opens it differently, which is deliberate and is why the next screen exists.',
       },
       {
-        from: 'predict-same-region-same-path',
+        from: 'watch-it-not-cross',
         to: 'watch-it-not-cross',
         text: 'The controlled version, and the heart of the second act: one tracer, one place, one speed, two directions, so the accessible region is identical by construction and the trajectory is the only thing left that can differ. About a minute of running. Budget time here and resist resolving the ambiguity beyond what the runs show - "did not cross in two periods" is the whole finding.',
       },
       {
         from: 'stability-is-different',
         to: 'trojans',
-        text: 'Stability as a third question, the surprise that L4 and L5 are stable at maxima, and the Trojans. This is the part students remember.',
+        text: 'Stability as a third question, a prediction, then the nudge test: a tracer at rest beside L1 and beside L4, nudged by an amount each student chooses and watched for as long as they choose. L1 loses its tracer however small the nudge; L4 holds one of 0.005 separations or less, at forty to fifty times the nudge, because this system is near Routh\u2019s limit. Then the Trojans. Budget a few minutes for the nudge test and for the argument about nudge size.',
       },
       {
         from: 'break-it',
@@ -1097,7 +1097,7 @@ export default {
       {
         from: 'watch-the-pair',
         to: 'follow-a-disturbance-outward',
-        text: 'The source and its rhythm — Screen 6 is the one to slow down on. Students reliably answer "a full orbit"; the half-orbit answer, and the reason for it - two identical objects swapped over look the same - is what makes the factor of two on screen 16 land rather than being a fact to memorize. Screen 7 introduces the ring overlay and says plainly that the speed is slowed and the rings are not matter.',
+        text: 'The source and its rhythm — Screen 6 is the one to slow down on. Students reliably answer "a full orbit"; the half-orbit answer, and the reason for it - after half a turn the line through the pair points the same way again, whichever object is at which end - is what makes the factor of two on screen 16 land rather than being a fact to memorize. Screen 7 introduces the ring overlay and says plainly that the speed is slowed and the rings are not matter.',
       },
       {
         from: 'freely-floating-markers',
@@ -1133,7 +1133,7 @@ export default {
       },
       {
         from: 'predict-heavier',
-        to: 'the-one-mass-that-matters',
+        to: 'compare-two-different-binaries',
         text: 'Mass. A prediction about time in band, the first controlled comparison, a three-way table, and the chirp-mass surprise. Screen 13 lands best if students have not been told the answer at screen 11.',
       },
       {
@@ -1157,9 +1157,9 @@ export default {
         text: 'The real data. Students find the seven-millisecond shift and the sign flip themselves before the readout confirms them, then see the residual. Do not shortcut the finding.',
       },
       {
-        from: 'five-recordings',
+        from: 'the-loudest-on-the-map',
         to: 'measured-or-supplied',
-        text: 'Five more mergers, read from open strain. The measurement screen and the ranking prediction are the core: students rank four pairs by chirp mass from a frequency they read themselves, before any catalog value is on the screen, and the catalog confirms it. Budget twenty minutes. Screen 27 is where the class learns why the highest signal-to-noise event is the one with nothing measurable on its map, and screen 29 asks the question the whole block is for: what was measured here, and what was supplied.',
+        text: 'A prediction about GW170817, then five more mergers, read from open strain. The measurement screen and the ranking prediction are the core: students rank four pairs by chirp mass from a frequency they read themselves, before any catalog value is on the screen, and the catalog confirms it. Budget twenty minutes. Screen 28 marks the GW170817 prediction made at screen 23 and is where the class learns why the highest signal-to-noise event is the one with nothing measurable on its map, and screen 30 asks the question the whole block is for: what was measured here, and what was supplied.',
       },
       {
         from: 'your-own-experiment',
