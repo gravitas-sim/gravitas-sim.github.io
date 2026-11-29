@@ -1297,9 +1297,10 @@ export const INSTRUCTOR_CONTENT = {
       \n\nIts spine is a distinction, not a calculation. Energetically accessible, actually
       reachable, and stable are three different statements about the same diagram, and students
       reliably collapse them into one. The investigation meets them one at a time and separated by
-      screens: energy through screen 9, then a deliberately inconclusive experiment at screen 11
-      where the neck is open and the tracer may simply not go through, then stability introduced
-      at screen 13 as an explicitly third thing.
+      screens: energy through screen 10, then a controlled experiment at screen 12 where the
+      neck is open and one of two tracers with the same accessible region does not go through,
+      then stability introduced at screen 13 as an explicitly third thing and tested at screen 15,
+      where students nudge a tracer at L1 and at L4 and watch.
       \n\nThe sign convention is the other hazard and is stated three times. C rises as the
       tracer slows, so every mental graph is upside down relative to the rest of the course.`,
     priorKnowledge: [
@@ -1324,7 +1325,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'Accessible, reachable and stable are three claims',
-        body: 'The zero-velocity curve makes only the first. Screen 11 is built so the tracer may visibly fail to use an open neck, which is the only honest way to teach it - asserting the distinction while the tracer sails through would teach the opposite.',
+        body: 'The zero-velocity curve makes only the first. Screen 12 is built so a tracer visibly fails to use an open neck, which is the only honest way to teach it - asserting the distinction while the tracer sails through would teach the opposite.',
       },
       {
         heading: 'L4 and L5 are stable at maxima, which sounds impossible',
@@ -1341,6 +1342,10 @@ export const INSTRUCTOR_CONTENT = {
         text: 'The shaded region is where this tracer\u2019s energy forbids it to be. It is recomputed as the tracer\u2019s speed changes and is drawn from a grid cached against the mass ratio, so it costs nothing to watch it move.',
       },
       {
+        name: 'The nudge test',
+        text: 'A section of the panel that rebuilds the system with the tracer at rest beside a chosen Lagrange point, moved away from the barycenter by a nudge the student sets, and then reports its distance from the point now, the furthest it has been and when, in binary periods. Students choose the point, the nudge and how long to watch.',
+      },
+      {
         name: 'The maneuver planner',
         text: 'Used at screen 10 to change the tracer\u2019s speed deliberately rather than by dragging. Its Undo restores the whole world, so a class can try several burns and compare.',
       },
@@ -1354,7 +1359,7 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'The neck at L1 is open, so the tracer will go through it.',
         response:
-          'An open neck is a gap in a wall, not a route through it. Screen 11 exists to be inconclusive: let students run it and see the tracer loiter. If it does cross on their first attempt, have them undo and try a different burn - it will not always.',
+          'An open neck is a gap in a wall, not a route through it. Screen 12 runs the same tracer in two directions with the same Jacobi constant: one crosses and one does not. Screen 11 asks them to predict that first, and a student who chose "both cross" has the misconception named back to them after the runs.',
       },
       {
         claim: 'The Lagrange points are where gravity cancels.',
@@ -1369,14 +1374,15 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'This all applies to any three bodies.',
         response:
-          'Two of them must be on a circular orbit and the third must be negligible. Screen 16 has students break it on purpose. The elliptic restricted problem exists and has no conserved Jacobi constant, which is exactly why the panel refuses rather than approximating.',
+          'Two of them must be on a circular orbit and the third must be negligible. Screen 17 has students break it on purpose. The elliptic restricted problem exists and has no conserved Jacobi constant, which is exactly why the panel refuses rather than approximating.',
       },
     ],
     teachingNotes: [
-      'This system has mu = 0.0291 against Routh\u2019s 0.03852 - close enough that raising the small star\u2019s mass a little makes L4 and L5 unstable, which is a good live demonstration if a class has time. The panel says which side of the line the system is on.',
+      'This system has mu = 0.0291 against Routh\u2019s 0.03852 - close enough that raising the small star\u2019s mass a little makes L4 and L5 unstable, which is a good live demonstration if a class has time. Outside an investigation the panel says which side of the line the system is on and marks L4 and L5 stable; while an investigation is open it leaves stability out, so the nudge test at screen 15 is the students\u2019 evidence rather than a label they read.',
+      'The nudge test (screen 15), measured through the engine in this system: a tracer nudged 0.001 to 0.005 separations from L4 swings out to forty to fifty times the nudge within two binary periods and gets no further in twelve; from 0.006 it escapes, after one to a dozen periods, because mu is near Routh\u2019s limit and the region that holds a tracer is small. The panel opens at a nudge of 0.01, which escapes. From L1 the tracer leaves whatever the nudge, its distance growing about sevenfold every tenth of a binary period. The useful argument is the one about nudge size: stable means a small enough nudge stays small, so a group that calls L4 unstable from the 0.01 it started with should try 0.002 before deciding.',
       'The critical values here are C1 = 3.313, C2 = 3.274, C3 = 3.029 and C4 = C5 = 2.971. A student comparing them against a textbook may find the last differs: this application omits the mu(1-mu)/2 term some texts add to Omega, so C4 is 3 - mu + mu^2 rather than 3. The panel states this and it is worth pre-empting.',
       'Screen 5 asks students to read C twice and see it unchanged. It holds to about four parts in a hundred thousand over several orbits, which is the Velocity Verlet integrator rather than the physics; the scenario chooses that integrator for this reason. If a class asks, that is a good moment to talk about what a numerical result can and cannot establish.',
-      'Screen 11 is the one that decides whether the investigation worked. Do not tell students what will happen. If several groups get different outcomes from different burns, that is the best possible result and worth collecting on a board.',
+      'Screen 12 is the one that decides whether the investigation worked. Do not tell students what will happen. If several groups get different outcomes from different burns, that is the best possible result and worth collecting on a board.',
       'The overlay disables itself if a class adds a third body while exploring. That is intended, and the message names the assumption that failed - it is not a fault to work around.',
     ],
     discussion: [
@@ -1386,8 +1392,8 @@ export const INSTRUCTOR_CONTENT = {
       'The frame is doing half the work. What is a Lagrange point in an inertial frame?',
     ],
     extensions: [
-      'Raise the small star\u2019s mass past a thirtieth of the large one and watch L4 and L5 stop being marked as stable. Ask students to predict the threshold before they cross it.',
-      'Place the tracer near L4 with a small velocity and let it run for many orbits: it librates about the point rather than sitting at it, which is what the Trojans actually do.',
+      'In the sandbox, raise the small star\u2019s mass past a twenty-fifth of the large one and watch L4 and L5 stop being marked as stable, then run the nudge test at L4 again. Ask students to predict the threshold before they cross it.',
+      'Run the nudge test at L4 with a small nudge for many orbits and watch the trail: the tracer librates about the point rather than sitting at it, which is what the Trojans actually do.',
       'Compute the Sun-Earth mass ratio and work out where L1 and L2 are, then compare against the real distances to SOHO and JWST.',
       'Use the A/B experiment bench to record the same tracer at two timesteps and check that the Jacobi constant\u2019s drift is the integrator rather than the system.',
     ],
@@ -3123,10 +3129,10 @@ export const INSTRUCTOR_CONTENT = {
       'Any time after circular orbits have been introduced; it pairs naturally with Kepler’s Laws and works well immediately after it, since students arrive already able to read a period off the inspector. It also stands alone as a single-session investigation, and it is the one investigation in the set that is as much history and philosophy of science as it is physics. If you teach a unit on the Copernican revolution, this is the investigation that lets students perform the observation the revolution was about rather than being told it.',
     overview: `Students meet retrograde motion as an observation first, stated in terms of the one
       quantity a pre-telescopic astronomer could actually measure: the direction to a planet against
-      the fixed stars. They measure the orbital periods of Earth and Mars, convert them to angular
-      speeds, and compute the 780-day synodic period twice by two different routes. They then predict
-      what Mars's path will look like from Earth, switch the reference frame, and watch the loop draw
-      itself out of positions that never reversed. The rest of the investigation is about what that does and
+      the fixed stars. They take the orbital periods of Earth and Mars, convert them to angular
+      speeds, compute the 780-day synodic period and predict what share of it Mars spends going
+      backwards. They then predict what Mars's path will look like from Earth, switch the reference frame, watch the loop draw
+      itself out of positions that never reversed, and time the reversal themselves. The rest of the investigation is about what that does and
       does not establish: they locate the reversal at opposition, find that Mars is brightest exactly
       when it is moving backwards, discover that every outer planet's Ptolemaic epicycle has a period
       of one year, and are then asked directly whether the loop proves heliocentrism. It does not, and
@@ -3135,7 +3141,7 @@ export const INSTRUCTOR_CONTENT = {
     priorKnowledge: [
       'That planets orbit the Sun, and that an orbit has a period',
       'Reading a number off a live readout and writing it down',
-      'Dividing and subtracting reciprocals on a calculator; the arithmetic at steps 9 and 10 is two divisions',
+      'Dividing and subtracting reciprocals on a calculator; the arithmetic at step 9 is a subtraction and a division',
       'Helpful but not required: Kepler’s Laws, for the period-distance relation students meet again at step 6',
     ],
     keyConcepts: [
@@ -3145,7 +3151,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'The synodic period',
-        body: 'The interval between successive alignments of Sun, Earth and planet, given by 1/S = 1/P1 - 1/P2 with P1 the shorter period. It counts laps gained rather than laps run, which is why it is longer than either planet’s year. For Earth and Mars it is 780 days. The investigation has students reach the same number twice, once from reciprocals and once from a rate of degrees gained per day, because the formula is easy to apply and hard to feel.',
+        body: 'The interval between successive alignments of Sun, Earth and planet, given by 1/S = 1/P1 - 1/P2 with P1 the shorter period. It counts laps gained rather than laps run, which is why it is longer than either planet’s year. For Earth and Mars it is 780 days.',
       },
       {
         heading: 'Reference frames',
@@ -3175,7 +3181,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Frame-relative readouts',
-        text: 'Frame-relative readouts in the inspector: Distance from Earth and Direction from Earth appear whenever a frame is active, alongside the unchanged world-frame Velocity row. The direction in degrees is the number steps 16 and 31 are read from.',
+        text: 'Frame-relative readouts in the inspector: Distance from Earth and Direction from Earth appear whenever a frame is active, alongside the unchanged world-frame Velocity row. The direction in degrees is the number step 16 is read from.',
       },
       {
         name: 'A trail long enough to close the loop',
@@ -3186,7 +3192,7 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'Mars actually slows down and reverses in its orbit.',
         response:
-          'It does not, and the investigation is built so students see this before they see the loop: step 4 has them watch from outside and confirm that neither planet ever turns back. If a student still writes this at step 21, send them back to step 4 rather than re-explaining. The whole point is that the reversal is a fact about the observer.',
+          'It does not, and the investigation is built so students see this before they see the loop: step 4 has them watch from outside and confirm that neither planet ever turns back. If a student still writes this at step 22, send them back to step 4 rather than re-explaining. The whole point is that the reversal is a fact about the observer.',
       },
       {
         claim:
@@ -3197,12 +3203,12 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'The retrograde loop proves the Earth moves.',
         response:
-          'It does not, and step 27 asks this directly. Both models reproduce it; that is why the dispute lasted so long. The loop shows relative motion between Earth and Mars, and attributing that motion to one body rather than the other needs a separate argument. Students who find this unsatisfying have understood it correctly.',
+          'It does not, and step 28 asks this directly. Both models reproduce it; that is why the dispute lasted so long. The loop shows relative motion between Earth and Mars, and attributing that motion to one body rather than the other needs a separate argument. Students who find this unsatisfying have understood it correctly.',
       },
       {
         claim: 'Ptolemy was simply wrong, and epicycles were a silly idea.',
         response:
-          'Epicycles reproduced planetary positions to about naked-eye accuracy and were used for fourteen hundred years, which is a longer run than most theories get. Step 22 presents them as a working model. The weakness worth naming is not inaccuracy but the unexplained coincidence of step 23: five devices tuned separately, three of which turn out to share one period for no reason the model supplies.',
+          'Epicycles reproduced planetary positions to about naked-eye accuracy and were used for fourteen hundred years, which is a longer run than most theories get. Step 23 presents them as a working model. The weakness worth naming is not inaccuracy but the unexplained coincidence of step 24: five devices tuned separately, three of which turn out to share one period for no reason the model supplies.',
       },
       {
         claim: 'Tycho failed to find parallax because he was a poor observer.',
@@ -3213,21 +3219,21 @@ export const INSTRUCTOR_CONTENT = {
         claim:
           'Every frame is equally good, so physics has nothing to say about which to use.',
         response:
-          'Step 28 addresses this. Frames are equally valid as descriptions and not equally useful as physics: in Earth’s frame you must add fictitious forces that no mass exerts to explain why the Sun circles us. The frame in which every force can be traced to a body is the one worth building mechanics in, and that argument is Newton’s rather than Copernicus’s.',
+          'Step 29 addresses this. Frames are equally valid as descriptions and not equally useful as physics: in Earth’s frame you must add fictitious forces that no mass exerts to explain why the Sun circles us. The frame in which every force can be traced to a body is the one worth building mechanics in, and that argument is Newton’s rather than Copernicus’s.',
       },
     ],
     teachingNotes: [
       'Steps 3 and 4 are the setup for everything else and are worth not rushing. A class that has personally confirmed at step 4 that neither planet reverses will accept the loop at step 14 as a puzzle to solve rather than as an animation to watch.',
       'At step 14 the loop does not appear instantly. The trail has to grow, and Earth has to reach opposition, which can take half a minute of running. Tell students this in advance or several will conclude the control is broken and switch it off again.',
-      'Step 21 is the assessment center. The discriminating feature of a good answer is that it explains the reversal without attributing anything unusual to Mars. Answers that invoke gravity pulling Mars back, or Mars slowing at the far point of its orbit, are the common failure and are worth collecting and discussing as a group.',
-      'Step 27 is where the room usually divides, and it is the most valuable minute in the investigation. Some students will insist the loop settles it. Ask them to state what a geocentric astronomer would say when shown the same screen, and the argument becomes about criteria for choosing between models rather than about which is true.',
-      'If you are short on time, steps 22 to 24 can be assigned as reading rather than done in class; the physics survives without them. Steps 28 to 30 are harder to cut, because without them the investigation has raised the question of what settles the matter and left it unanswered.',
+      'Step 22 is the assessment center. The discriminating feature of a good answer is that it explains the reversal without attributing anything unusual to Mars. Answers that invoke gravity pulling Mars back, or Mars slowing at the far point of its orbit, are the common failure and are worth collecting and discussing as a group.',
+      'Step 28 is where the room usually divides, and it is the most valuable minute in the investigation. Some students will insist the loop settles it. Ask them to state what a geocentric astronomer would say when shown the same screen, and the argument becomes about criteria for choosing between models rather than about which is true.',
+      'If you are short on time, steps 23 to 25 can be assigned as reading rather than done in class; the physics survives without them. Steps 29 and 30 are harder to cut, because without them the investigation has raised the question of what settles the matter and left it unanswered.',
       'Students who have done Kepler’s Laws will notice at step 6 that the inner planet being faster is the third law again. Naming that connection out loud costs nothing and does a lot for the coherence of the unit.',
     ],
     discussion: [
       'A geocentric astronomer and a heliocentric one are shown the same screen at step 14. What exactly do they disagree about, and what observation could settle it? What would each accept as evidence against their own view?',
       'Ptolemy’s model made accurate predictions for fourteen centuries. If a model predicts correctly, in what sense can it be wrong? Is a model that predicts well but explains nothing worse than one that explains well but predicts poorly, which is what Copernicus originally offered?',
-      'Step 23 turns on a coincidence: three planets, one period. How much weight should an unexplained coincidence carry when choosing between two models that fit the data equally well? Can students name a modern example of the same kind of argument?',
+      'Step 24 turns on a coincidence: three planets, one period. How much weight should an unexplained coincidence carry when choosing between two models that fit the data equally well? Can students name a modern example of the same kind of argument?',
       'Tycho concluded from a null result that the Earth does not move. His logic was sound and his conclusion was wrong. What was missing, and how would you avoid making the same error with a modern non-detection?',
     ],
     extensions: [
@@ -4135,7 +4141,7 @@ export const INSTRUCTOR_CONTENT = {
     ],
     teachingNotes: [
       'Steps 5 and 21 are the investigation. If time is short, cut the Trojans before cutting Callisto: the Trojan section is the most enjoyable and the Callisto section is the argument.',
-      'The Laplace argument takes about three and a half minutes of running before the instrument will call it a libration, and the investigation deliberately tells students to start it and read on. Start it on the projector at the beginning of the Galilean section and leave it running; by the time the class reaches step 16 it will have got there.',
+      'The Laplace argument takes about ten minutes of running before the instrument will call it a libration, and the investigation deliberately tells students to start it and read on. Start it on the projector at the beginning of the Galilean section and leave it running; by the time the class reaches step 16 it will be most of the way there.',
       'Pluto and the Trojans both reach a verdict in about ninety seconds, so they are the better choices for a short demonstration. If you only have time to show one resonance being established, show Pluto.',
       'The scenarios run at speeds between 150 and 7,500 times the usual. That is deliberate - a single Pluto libration is twenty thousand years - but a student who drags the speed slider will not get it back to the right value by eye. Reloading the step restores it.',
       'The Galilean scenario is a scale model and the app’s own distance and time readouts are wrong for it by factors of 100 and 1,000. The resonance instrument converts correctly and the investigation never asks for a reading from anywhere else, but a student exploring with the object inspector will notice, and it is worth pre-empting.',
@@ -4712,7 +4718,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'The wave frequency is twice the orbital frequency',
-        body: 'Screen 6 has students count it rather than be told it. The reason is a symmetry: half a turn of the binary leaves an arrangement indistinguishable from the one it started in, so the wave repeats twice per orbit. This factor of two is the origin of most of the arithmetic confusion in the subject, and a class that has counted it does not lose it.',
+        body: 'Screen 6 has students count it rather than be told it. The reason is a symmetry: half a turn leaves the line through the pair pointing the same way, whichever body is at which end, and the leading-order wave follows that line, so it repeats twice per orbit. This factor of two is the origin of most of the arithmetic confusion in the subject, and a class that has counted it does not lose it.',
       },
       {
         heading: 'The chirp mass, not the masses',
@@ -4821,7 +4827,7 @@ export const INSTRUCTOR_CONTENT = {
         claim:
           'Gravitas found nothing in the GW170817 recording, so the detectors did not really see it.',
         response:
-          'Two different questions. The map asks whether one pixel - one frequency, one instant - is louder than the noise could make it, and for a light pair spread over nearly a minute of cycles no single pixel is. The catalog signal-to-noise ratio of 33 comes from a matched filter that adds every cycle together against a template before asking the same question of the total. Screen 27 is built around this contrast; the readout says Gravitas does not run that search. A student who concludes that the instrument on this screen is weaker than the search, rather than that the event is doubtful, has it right.',
+          'Two different questions. The map asks whether one pixel - one frequency, one instant - is louder than the noise could make it, and for a light pair spread over nearly a minute of cycles no single pixel is. The catalog signal-to-noise ratio of 33 comes from a matched filter that adds every cycle together against a template before asking the same question of the total. Screen 28 is built around this contrast, and screen 23 asks for a prediction about it first; the readout says Gravitas does not run that search. A student who concludes that the instrument on this screen is weaker than the search, rather than that the event is doubtful, has it right.',
       },
     ],
     teachingNotes: [
