@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->23396<!--/fact--> tests across <!--fact:jestSuites-->720<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->23414<!--/fact--> tests across <!--fact:jestSuites-->721<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -368,7 +368,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 | CSS                    | <!--fact:buildCss-->211<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->544<!--/fact--> KB           | <!--fact:buildStartupFiles-->55<!--/fact-->   |
 | JavaScript on demand   | <!--fact:buildDeferredJs-->9178<!--/fact--> KB         | <!--fact:buildDeferredChunks-->863<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->755<!--/fact--> KB** |                                               |
+| **Initial download**   | **<!--fact:buildInitialDownload-->756<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
