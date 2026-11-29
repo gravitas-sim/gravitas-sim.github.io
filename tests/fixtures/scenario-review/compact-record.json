@@ -1,0 +1,5825 @@
+{
+  "format": "gravitas.scenario-record/1",
+  "claims": "tests/fixtures/scenario-review/compact-claims.json",
+  "note": "Measured by tools/scenario-review-compact.mjs against the claims and tolerances committed in compact-claims.json; no bound here was chosen after a run. verdictSuggested is mechanical (KEEP when every row of every claim passes; otherwise the failing and NOT RUN claims are listed and a person decides REFRAME or CORRECT). Scene checks in a browser are recorded separately.",
+  "members": {
+    "gw150914": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the pair about its centre of mass",
+        "period": 12.0085,
+        "step": 0.0833333,
+        "stepsPerPeriod": 144.102,
+        "minimum": 200,
+        "finding": true
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 9,
+            "worstGrowth": 0,
+            "lastOverStart": 0.6628355582391443
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.41, 80.23, 76.35 ... 59.66 u; start 90 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 81.83333333333347,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 81.833, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 16.3667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 16.37 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 8,
+            "worstGrowth": 0,
+            "lastOverStart": 0.6954357151817198
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.91, 80.45, 76.66 ... 62.59 u; start 90 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 75.66666666666673,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 75.667, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 15.1333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 15.13 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 8,
+            "worstGrowth": 0,
+            "lastOverStart": 0.696340236966731
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.96, 80.58, 76.71 ... 62.67 u; start 90 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 75.66666666666653,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 75.667, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 15.1333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 15.13 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 9,
+            "worstGrowth": 0,
+            "lastOverStart": 0.6628355582391443
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.41, 80.23, 76.35 ... 59.66 u; start 90 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 81.83333333333347,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 81.833, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 16.3667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 16.37 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 8,
+            "worstGrowth": 0,
+            "lastOverStart": 0.6954357151817198
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.91, 80.45, 76.66 ... 62.59 u; start 90 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 75.66666666666673,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 75.667, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 15.1333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 15.13 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            36,
+            29
+          ],
+          "bound": {
+            "values": [
+              36,
+              29
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 8,
+            "worstGrowth": 0,
+            "lastOverStart": 0.696340236966731
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "turn-end separations 84.96, 80.58, 76.71 ... 62.67 u; start 90 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 75.66666666666653,
+            "remnant": 65
+          },
+          "bound": {
+            "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 75.667, remnant 65 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 15.1333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 15.13 s of play"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "spiral",
+          "waves"
+        ],
+        "notRun": [],
+        "leans": {
+          "spiral": "CORRECT",
+          "waves": "CORRECT"
+        }
+      }
+    },
+    "binary-bh": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the pair about its centre of mass",
+        "period": 32.1262,
+        "step": 0.0833333,
+        "stepsPerPeriod": 385.515,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 21,
+            "worstGrowth": 0,
+            "lastOverStart": 0.338314877428909
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.6, 96.55, 88.5 ... 40.6 u; start 120 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 272.6666666666627,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 272.67, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 54.5333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 54.53 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 20,
+            "worstGrowth": 0,
+            "lastOverStart": 0.3494101012072918
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.7, 96.57, 88.54 ... 41.93 u; start 120 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 266.83333333334247,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 266.83, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 53.3667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 53.37 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 20,
+            "worstGrowth": 0,
+            "lastOverStart": 0.3490817611295881
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.7, 96.57, 88.54 ... 41.89 u; start 120 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "merge",
+          "value": {
+            "t": 266.7499999999816,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 266.75, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 53.35,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 53.35 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 21,
+            "worstGrowth": 0,
+            "lastOverStart": 0.33831487742891986
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.6, 96.55, 88.5 ... 40.6 u; start 120 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 272.6666666666627,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 272.67, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 54.5333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 54.53 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 20,
+            "worstGrowth": 0,
+            "lastOverStart": 0.3494101012072913
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.7, 96.57, 88.54 ... 41.93 u; start 120 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 266.83333333334247,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 266.83, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 53.3667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 53.37 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "jets",
+          "value": "accreting, show_bh_jets true",
+          "bound": {
+            "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "jet-directions",
+          "value": null,
+          "bound": {
+            "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "jet_orientation is null on both holes at t = 0 by design (js/engine/blackHole.js: the look is derived from the body id, not drawn); the drawn position angles are 18 and 71 degrees, a fixed function of the id and the same under every seed"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 20,
+            "worstGrowth": 0,
+            "lastOverStart": 0.34908176112958594
+          },
+          "bound": {
+            "bound": 0.01,
+            "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "turn-end separations 106.7, 96.57, 88.54 ... 41.89 u; start 120 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "waves",
+          "value": 0,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "ripples drawn before the merger, 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": {
+            "t": 266.7499999999816,
+            "remnant": 25
+          },
+          "bound": {
+            "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 266.75, remnant 25 Msun, 1 hole(s) at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "bound-bodies",
+          "value": 1,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "42 small bodies built; fraction bound to the pair's centre of mass at 500 t"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 53.35,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 53.35 s of play"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "jets",
+          "waves"
+        ],
+        "notRun": [
+          "jet-directions"
+        ],
+        "leans": {
+          "jets": "CORRECT",
+          "waves": "CORRECT"
+        }
+      }
+    },
+    "triple-bh-system": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the triangle: the innermost pair",
+        "period": 62.2543,
+        "step": 0.0666667,
+        "stepsPerPeriod": 933.814,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "speed",
+          "value": [
+            1.30922,
+            1.58932,
+            1.82693
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "speed",
+          "value": [
+            1.30922,
+            1.58932,
+            1.82693
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "speed",
+          "value": [
+            1.30922,
+            1.58932,
+            1.82693
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "speed",
+          "value": [
+            1.3092,
+            1.58939,
+            1.82687
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "speed",
+          "value": [
+            1.3092,
+            1.58939,
+            1.82687
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            20,
+            15,
+            10
+          ],
+          "bound": {
+            "values": [
+              20,
+              15,
+              10
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "speed",
+          "value": [
+            1.3092,
+            1.58939,
+            1.82687
+          ],
+          "bound": {
+            "value": 1,
+            "tolerance": 0.1,
+            "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "speeds 12.58, 15.28, 17.56 u/t against v_ref 9.611 u/t"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "eject-and-merge",
+          "value": {
+            "holesAtEnd": 3,
+            "lowestCount": 3,
+            "eventAt": null
+          },
+          "bound": {
+            "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "never exactly two holes with one beyond 1,000 u and unbound; 3 at the end, fewest 3"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the ejection with one merger did not happen"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "eject-and-merge",
+          "speed",
+          "within-60s"
+        ],
+        "notRun": [],
+        "leans": {
+          "eject-and-merge": "CORRECT",
+          "speed": "CORRECT",
+          "within-60s": "CORRECT"
+        }
+      }
+    },
+    "neutron-star-collision": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the pair",
+        "period": 1.10161,
+        "step": 0.0666667,
+        "stepsPerPeriod": 16.5241,
+        "minimum": 200,
+        "finding": true
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "merge",
+          "value": 0.133333,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.13333"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.0333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.03333 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "merge",
+          "value": 0.0666667,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.066667"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.0166667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.01667 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "merge",
+          "value": 0.0333333,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.033333"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.00833333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.008333 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": 0.133333,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.13333"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.0333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.03333 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": 0.0666667,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.066667"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.0166667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.01667 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "masses",
+          "value": [
+            1400,
+            1400
+          ],
+          "bound": {
+            "values": [
+              1.4,
+              1.4
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "each star at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": -41550,
+            "e": 0.9785714285714285,
+            "speed": 30
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "relative energy at t = 0; the pair is bound (a = 50.54 u, e = 0.9786)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "spiral",
+          "value": {
+            "turns": 0,
+            "merged": true
+          },
+          "bound": {
+            "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 full turn(s) before contact or the end; turn-end separations none"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": 0.0333333,
+          "bound": {
+            "measure": "the two stars merge within 200 t; the merge time is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "merged at t = 0.033333"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "kilonova",
+          "value": false,
+          "bound": {
+            "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "read from the particle the explosion builder takes"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "names",
+          "value": [
+            "GW170817-A",
+            "GW170817-B"
+          ],
+          "bound": {
+            "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.00833333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 0.008333 s of play"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "masses",
+          "spiral",
+          "kilonova"
+        ],
+        "notRun": [],
+        "leans": {
+          "masses": "REFRAME",
+          "spiral": "CORRECT",
+          "kilonova": "CORRECT"
+        }
+      }
+    },
+    "white-dwarf-binary": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the pair",
+        "period": 257.751,
+        "step": 0.0666667,
+        "stepsPerPeriod": 3866.27,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": 786.0274419785128,
+            "e": 113.51017040254882,
+            "firstUnbound": 0.13333333333333336
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 113.5, escape speed 0.6128 u/t against 40 u/t at the start; unbound at t = 0.1333"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "accretion",
+          "value": [
+            5.07068e-10,
+            7.07856e-10
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "disk",
+          "value": 0.3125,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": 786.0274419785128,
+            "e": 113.51017040254882,
+            "firstUnbound": 0.06666666666666668
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 113.5, escape speed 0.6129 u/t against 40 u/t at the start; unbound at t = 0.06667"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "accretion",
+          "value": [
+            5.07068e-10,
+            7.07856e-10
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "disk",
+          "value": 0.3125,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "bound",
+          "value": {
+            "energy": 786.0274419785128,
+            "e": 113.51017040254882,
+            "firstUnbound": 0.03333333333333334
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 113.5, escape speed 0.6129 u/t against 40 u/t at the start; unbound at t = 0.03333"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "accretion",
+          "value": [
+            5.07068e-10,
+            7.07856e-10
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "disk",
+          "value": 0.3125,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": 784.7876035744557,
+            "e": 104.17738002891636,
+            "firstUnbound": 0.13333333333333336
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 104.2, escape speed 0.6396 u/t against 40 u/t at the start; unbound at t = 0.1333"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "accretion",
+          "value": [
+            4.33181e-10,
+            1.45277e-9
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "disk",
+          "value": 0.0375,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": 784.7876035744557,
+            "e": 104.17738002891636,
+            "firstUnbound": 0.06666666666666668
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 104.2, escape speed 0.6397 u/t against 40 u/t at the start; unbound at t = 0.06667"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "accretion",
+          "value": [
+            4.33181e-10,
+            1.45277e-9
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "disk",
+          "value": 0.05,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "stars",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "bound",
+          "value": {
+            "energy": 784.7876035744557,
+            "e": 104.17738002891636,
+            "firstUnbound": 0.03333333333333334
+          },
+          "bound": {
+            "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "a = Infinity u, e = 104.2, escape speed 0.6398 u/t against 40 u/t at the start; unbound at t = 0.03333"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "accretion",
+          "value": [
+            4.33181e-10,
+            1.45277e-9
+          ],
+          "bound": {
+            "threshold": 0.01,
+            "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mass change of each dwarf before any merger (fractions)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "disk",
+          "value": 0.05,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "supernova",
+          "value": null,
+          "bound": {
+            "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+          },
+          "pass": null,
+          "status": "NOT RUN",
+          "note": "the pair did not merge in the run, so the product cannot be read"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": "no event in the run",
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the merger did not happen"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "bound",
+          "accretion",
+          "disk",
+          "within-60s"
+        ],
+        "notRun": [
+          "supernova"
+        ],
+        "leans": {
+          "bound": "CORRECT",
+          "accretion": "CORRECT",
+          "disk": "CORRECT",
+          "within-60s": "CORRECT"
+        }
+      }
+    },
+    "pulsar-system": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the outermost planet",
+        "period": 376.019,
+        "step": 0.0583333,
+        "stepsPerPeriod": 6446.05,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "published-masses",
+          "value": [
+            0.67854,
+            0.534481,
+            0.166419
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (391.98 t each, its orbit)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 560,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "16800 steps"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "published-masses",
+          "value": [
+            0.67854,
+            0.534481,
+            0.166419
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (391.98 t each, its orbit)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 559.983,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "33599 steps"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "published-masses",
+          "value": [
+            0.67854,
+            0.534481,
+            0.166419
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (391.98 t each, its orbit)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 559.975,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "67197 steps"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "published-masses",
+          "value": [
+            0.602271,
+            0.525307,
+            0.374552
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (376.02 t each, its orbit)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 537.2,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "16116 steps"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "published-masses",
+          "value": [
+            0.602271,
+            0.525307,
+            0.374552
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (376.02 t each, its orbit)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 537.183,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "32231 steps"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.1,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "tight",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "unit": "AU",
+            "bound": 1,
+            "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "semi-major axes in AU"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "published",
+          "value": [
+            2.1,
+            2.1,
+            2.1
+          ],
+          "bound": {
+            "values": [
+              0.19,
+              0.36,
+              0.46
+            ],
+            "unit": "AU",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "published-masses",
+          "value": [
+            0.602271,
+            0.525307,
+            0.374552
+          ],
+          "bound": {
+            "values": [
+              0.02,
+              4.3,
+              3.9
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "sorted inner to outer"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "name",
+          "value": "PSR B1257+12",
+          "bound": {
+            "measure": "the neutron star is named PSR B1257+12 at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "lost": 0,
+            "firstPlanetUnbound": null
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "19 bodies watched over 5 periods of the outermost planet (376.02 t each, its orbit)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 537.175,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's five periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "64461 steps"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "spin",
+          "tight",
+          "published",
+          "published-masses"
+        ],
+        "notRun": [],
+        "leans": {
+          "spin": "CORRECT",
+          "tight": "CORRECT",
+          "published": "REFRAME",
+          "published-masses": "REFRAME"
+        }
+      }
+    },
+    "millisecond-pulsar": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the white dwarf about the pulsar",
+        "period": 340.337,
+        "step": 0.0666667,
+        "stepsPerPeriod": 5105.06,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 225.8 u)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.07407407407407407
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 1736,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "52080 steps for 20 binary periods (347.2 t each)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 225.8 u)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.14814814814814814
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 1736,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "104160 steps for 20 binary periods (347.2 t each)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "spin",
+          "value": 1.58829,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 225.8 u)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.14814814814814814
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "play-time",
+          "value": 1735.99,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "208319 steps for 20 binary periods (347.2 t each)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 227.8 u)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.14814814814814814
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 1701.7,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "51051 steps for 20 binary periods (340.34 t each)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 227.8 u)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.14814814814814814
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 1701.7,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "102102 steps for 20 binary periods (340.34 t each)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "spin",
+          "value": 0.185547,
+          "bound": {
+            "unit": "s",
+            "bound": 0.03,
+            "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "pulsar_period, seconds"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "companion",
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 1
+          },
+          "bound": {
+            "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the white dwarf is bound at t = 0 (a = 227.8 u)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": {
+            "count": 27,
+            "boundFraction": 0.14814814814814814
+          },
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "27 bodies placed about the pair at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "pulsarAndDwarfAlive": true
+          },
+          "bound": {
+            "measure": "the pulsar and the white dwarf both survive unmerged"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the dwarf stayed bound"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "play-time",
+          "value": 1701.69,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 20 binary periods, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "204203 steps for 20 binary periods (340.34 t each)"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "spin",
+          "debris"
+        ],
+        "notRun": [],
+        "leans": {
+          "spin": "CORRECT",
+          "debris": "CORRECT"
+        }
+      }
+    },
+    "black-hole-lab": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the innermost orbiter",
+        "period": 34.4896,
+        "step": 0.0444444,
+        "stepsPerPeriod": 776.017,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "mass",
+          "value": 10,
+          "bound": {
+            "value": 10,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "orbiters",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "orbiting bodies"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "circular",
+          "value": [
+            3.00349e-7,
+            9.01046e-7,
+            1.50174e-7,
+            0.00000240279
+          ],
+          "bound": {
+            "bound": 0.05,
+            "measure": "each orbiter's eccentricity about the hole at t = 0 is under 0.05"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "eccentricities at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "far",
+          "value": 3395020,
+          "bound": {
+            "threshold": 3,
+            "measure": "every orbiter's start distance is at least 3 Schwarzschild radii of the hole (the innermost stable orbit)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "start distances in Schwarzschild radii: 3400000, 5170000, 7440000, 10200000"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "stable",
+          "value": 0,
+          "bound": {
+            "measure": "no body lost, merged or ejected over 700 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "bodies lost over 700 t"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "kepler",
+          "value": 34.4956,
+          "bound": {
+            "tolerance": 0.02,
+            "measure": "the innermost orbiter's measured period is within 2% of 2 pi sqrt(a^3 / (G M))"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "20 turns, mean period against Kepler 34.4896 t"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "radius",
+          "value": 29.5413,
+          "bound": {
+            "unit": "km",
+            "tolerance": 0.02,
+            "measure": "the figure of blackHoleFacts for the hole's mass against an independent 2 G M / c^2 with SI constants, in km"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 29.533"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "density",
+          "value": 184187000000000000,
+          "bound": {
+            "unit": "kg/m3",
+            "tolerance": 0.02,
+            "measure": "independent M / (4/3 pi R_s^3) with SI constants against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 184290000000000000"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "temperature",
+          "value": 6.16843e-9,
+          "bound": {
+            "unit": "K",
+            "tolerance": 0.02,
+            "measure": "independent hbar c^3 / (8 pi G M k_B) against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 6.1701e-9"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "lifetime",
+          "value": 2.09736e+70,
+          "bound": {
+            "unit": "yr",
+            "tolerance": 0.02,
+            "measure": "independent 5120 pi G^2 M^3 / (hbar c^4) in years against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 2.0957e+70"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "drawn-disc",
+          "value": 808337,
+          "bound": {
+            "value": 1,
+            "tolerance": 0.02,
+            "measure": "the hole's drawn radius, converted to metres by the constants, divided by its Schwarzschild radius; the claim is that the drawn hole is within 2% of its horizon radius"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radius 15.962 u against horizon 0.000019747 u"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "play-time",
+          "value": 87.5,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 700 t, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "15750 steps"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "mass",
+          "value": 10,
+          "bound": {
+            "value": 10,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "orbiters",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "orbiting bodies"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "circular",
+          "value": [
+            3.00349e-7,
+            9.01046e-7,
+            1.50174e-7,
+            0.00000240279
+          ],
+          "bound": {
+            "bound": 0.05,
+            "measure": "each orbiter's eccentricity about the hole at t = 0 is under 0.05"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "eccentricities at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "far",
+          "value": 3395020,
+          "bound": {
+            "threshold": 3,
+            "measure": "every orbiter's start distance is at least 3 Schwarzschild radii of the hole (the innermost stable orbit)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "start distances in Schwarzschild radii: 3400000, 5170000, 7440000, 10200000"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stable",
+          "value": 0,
+          "bound": {
+            "measure": "no body lost, merged or ejected over 700 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "bodies lost over 700 t"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "kepler",
+          "value": 34.4956,
+          "bound": {
+            "tolerance": 0.02,
+            "measure": "the innermost orbiter's measured period is within 2% of 2 pi sqrt(a^3 / (G M))"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "20 turns, mean period against Kepler 34.4896 t"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "radius",
+          "value": 29.5413,
+          "bound": {
+            "unit": "km",
+            "tolerance": 0.02,
+            "measure": "the figure of blackHoleFacts for the hole's mass against an independent 2 G M / c^2 with SI constants, in km"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 29.533"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "density",
+          "value": 184187000000000000,
+          "bound": {
+            "unit": "kg/m3",
+            "tolerance": 0.02,
+            "measure": "independent M / (4/3 pi R_s^3) with SI constants against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 184290000000000000"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "temperature",
+          "value": 6.16843e-9,
+          "bound": {
+            "unit": "K",
+            "tolerance": 0.02,
+            "measure": "independent hbar c^3 / (8 pi G M k_B) against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 6.1701e-9"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "lifetime",
+          "value": 2.09736e+70,
+          "bound": {
+            "unit": "yr",
+            "tolerance": 0.02,
+            "measure": "independent 5120 pi G^2 M^3 / (hbar c^4) in years against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 2.0957e+70"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "drawn-disc",
+          "value": 808337,
+          "bound": {
+            "value": 1,
+            "tolerance": 0.02,
+            "measure": "the hole's drawn radius, converted to metres by the constants, divided by its Schwarzschild radius; the claim is that the drawn hole is within 2% of its horizon radius"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radius 15.962 u against horizon 0.000019747 u"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "play-time",
+          "value": 87.5,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 700 t, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "15750 steps"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "mass",
+          "value": 10,
+          "bound": {
+            "value": 10,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "orbiters",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "orbiting bodies"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "circular",
+          "value": [
+            3.00349e-7,
+            9.01046e-7,
+            1.50174e-7,
+            0.00000240279
+          ],
+          "bound": {
+            "bound": 0.05,
+            "measure": "each orbiter's eccentricity about the hole at t = 0 is under 0.05"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "eccentricities at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "far",
+          "value": 3395020,
+          "bound": {
+            "threshold": 3,
+            "measure": "every orbiter's start distance is at least 3 Schwarzschild radii of the hole (the innermost stable orbit)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "start distances in Schwarzschild radii: 3400000, 5170000, 7440000, 10200000"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "stable",
+          "value": 0,
+          "bound": {
+            "measure": "no body lost, merged or ejected over 700 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "bodies lost over 700 t"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "kepler",
+          "value": 34.4933,
+          "bound": {
+            "tolerance": 0.02,
+            "measure": "the innermost orbiter's measured period is within 2% of 2 pi sqrt(a^3 / (G M))"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "20 turns, mean period against Kepler 34.4896 t"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "radius",
+          "value": 29.5413,
+          "bound": {
+            "unit": "km",
+            "tolerance": 0.02,
+            "measure": "the figure of blackHoleFacts for the hole's mass against an independent 2 G M / c^2 with SI constants, in km"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 29.533"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "density",
+          "value": 184187000000000000,
+          "bound": {
+            "unit": "kg/m3",
+            "tolerance": 0.02,
+            "measure": "independent M / (4/3 pi R_s^3) with SI constants against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 184290000000000000"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "temperature",
+          "value": 6.16843e-9,
+          "bound": {
+            "unit": "K",
+            "tolerance": 0.02,
+            "measure": "independent hbar c^3 / (8 pi G M k_B) against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 6.1701e-9"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "lifetime",
+          "value": 2.09736e+70,
+          "bound": {
+            "unit": "yr",
+            "tolerance": 0.02,
+            "measure": "independent 5120 pi G^2 M^3 / (hbar c^4) in years against blackHoleFacts"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "independent 2.0957e+70"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "drawn-disc",
+          "value": 808337,
+          "bound": {
+            "value": 1,
+            "tolerance": 0.02,
+            "measure": "the hole's drawn radius, converted to metres by the constants, divided by its Schwarzschild radius; the claim is that the drawn hole is within 2% of its horizon radius"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radius 15.962 u against horizon 0.000019747 u"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "play-time",
+          "value": 87.5,
+          "bound": {
+            "unit": "s",
+            "measure": "seconds of play for the run's 700 t, recorded only"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "21000 steps"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "drawn-disc"
+        ],
+        "notRun": [],
+        "leans": {
+          "drawn-disc": "CORRECT"
+        }
+      }
+    },
+    "tidal-disruption-event": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the star on its infall",
+        "period": 35.9924,
+        "step": 0.0416667,
+        "stepsPerPeriod": 863.818,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "torn",
+          "value": 0.2017,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7983 of its mass when it left 5 hole radii (t = 6.25); threshold 391.17 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "debris",
+          "value": 18,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "tidal-threshold",
+          "value": 117.334,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.33 u against the threshold 391.17 u (1.5 hole radii)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.3 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "wait",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 30 frames a second"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "torn",
+          "value": 0.202088,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7979 of its mass when it left 5 hole radii (t = 6.25); threshold 391.17 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "debris",
+          "value": 18,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "tidal-threshold",
+          "value": 117.235,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.24 u against the threshold 391.17 u (1.499 hole radii)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.3 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "wait",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 60 frames a second"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "torn",
+          "value": 0.202253,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7977 of its mass when it left 5 hole radii (t = 6.2708); threshold 391.17 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "debris",
+          "value": 17,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "tidal-threshold",
+          "value": 117.276,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.28 u against the threshold 391.17 u (1.499 hole radii)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.29167,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.292 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "wait",
+          "value": 1.29167,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 120 frames a second"
+        },
+        {
+          "rate": 0,
+          "seed": "audit",
+          "claim": "debris",
+          "value": 0.0566038,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "spread of the debris count over 30, 60 and 120 frames a second (18, 18, 17), limit 0.2"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "torn",
+          "value": 0.2017,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7983 of its mass when it left 5 hole radii (t = 6.25); threshold 391.17 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 19,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "tidal-threshold",
+          "value": 117.334,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.33 u against the threshold 391.17 u (1.5 hole radii)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.3 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "wait",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 30 frames a second"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "torn",
+          "value": 0.202088,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7979 of its mass when it left 5 hole radii (t = 6.25); threshold 391.17 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 19,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "tidal-threshold",
+          "value": 117.235,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.24 u against the threshold 391.17 u (1.499 hole radii)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.3 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "wait",
+          "value": 1.3,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 60 frames a second"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "hole-mass",
+          "value": 2000,
+          "bound": {
+            "value": 2000,
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "supermassive",
+          "value": 2000,
+          "bound": {
+            "unit": "Msun",
+            "threshold": 100000,
+            "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "2000 Msun"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "objects",
+          "value": 1,
+          "bound": {
+            "value": 2,
+            "what": "approaching bodies, at least",
+            "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 star(s), 0 planet(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "planets",
+          "value": 0,
+          "bound": {
+            "value": 1,
+            "what": "planets or gas giants, at least",
+            "measure": "at least one planet or gas giant is present at t = 0"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "torn",
+          "value": 0.202253,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "the star has lost more than half its mass by the time it leaves the threshold"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "the star kept 0.7977 of its mass when it left 5 hole radii (t = 6.2708); threshold 391.17 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 18,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "debris bodies at the exit"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "tidal-threshold",
+          "value": 117.276,
+          "bound": {
+            "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "closest approach 117.28 u against the threshold 391.17 u (1.499 hole radii)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 1.29167,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first periapsis after 1.292 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "wait",
+          "value": 1.29167,
+          "bound": {
+            "unit": "s",
+            "bound": 5,
+            "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "play seconds to periapsis at 120 frames a second"
+        },
+        {
+          "rate": 0,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 0.0535714,
+          "bound": {
+            "bound": 0.2,
+            "threshold": 20,
+            "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "spread of the debris count over 30, 60 and 120 frames a second (19, 19, 18), limit 0.2"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "supermassive",
+          "objects",
+          "planets",
+          "torn",
+          "debris",
+          "wait"
+        ],
+        "notRun": [],
+        "leans": {
+          "supermassive": "CORRECT",
+          "objects": "REFRAME",
+          "planets": "REFRAME",
+          "torn": "CORRECT",
+          "debris": "CORRECT",
+          "wait": "CORRECT"
+        }
+      }
+    }
+  }
+}
