@@ -4,11 +4,11 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 1970.2,
+        "kb": 1970.3,
         "requests": 110
       },
       "sandbox": {
-        "kb": 1970.2,
+        "kb": 1970.3,
         "requests": 110
       },
       "kepler": {
@@ -44,7 +44,7 @@
         "requests": 44
       },
       "figure": {
-        "kb": 2254.1,
+        "kb": 2254.2,
         "requests": 130
       },
       "experiments": {
@@ -138,19 +138,19 @@
         "requests": 59
       },
       "kepler": {
-        "kb": 951.8,
+        "kb": 951.9,
         "requests": 79
       },
       "transit": {
         "kb": 959.4,
         "requests": 79,
-        "toolKb": 1075.5,
+        "toolKb": 1075.6,
         "toolRequests": 100
       },
       "power-law": {
-        "kb": 929.1,
+        "kb": 929.2,
         "requests": 79,
-        "toolKb": 953.2,
+        "toolKb": 953.3,
         "toolRequests": 83
       },
       "largest-lesson": {
@@ -202,7 +202,7 @@
         "requests": 16
       },
       "course-builder": {
-        "kb": 734.7,
+        "kb": 734.8,
         "requests": 13
       },
       "course-home": {

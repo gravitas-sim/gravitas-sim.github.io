@@ -16,11 +16,11 @@
     "deferredCoreKb": 1985.8,
     "routes": {
       "front-door": {
-        "kb": 1970.2,
+        "kb": 1970.3,
         "requests": 110
       },
       "sandbox": {
-        "kb": 1970.2,
+        "kb": 1970.3,
         "requests": 110
       },
       "kepler": {
