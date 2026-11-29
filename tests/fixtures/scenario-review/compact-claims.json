@@ -111,6 +111,20 @@
      "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
     },
     {
+     "id": "spiral",
+     "kind": "pattern",
+     "card": "Watch as they spiral together",
+     "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation",
+     "bound": 0.01
+    },
+    {
+     "id": "waves",
+     "kind": "pattern",
+     "card": "create gravitational waves",
+     "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge",
+     "threshold": 1
+    },
+    {
      "id": "merge",
      "kind": "pattern",
      "card": "eventually merge into a single, more massive black hole",
