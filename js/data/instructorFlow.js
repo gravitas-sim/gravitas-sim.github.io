@@ -1046,9 +1046,9 @@ export default {
         text: 'The transfer time from Kepler’s third law, the coast itself, and the prediction about doing nothing on arrival. The coast takes about 423 simulated days; use the speed control rather than waiting.',
       },
       {
-        from: 'second-burn-size',
+        from: 'second-burn-from-readings',
         to: 'when-this-is-true',
-        text: 'The second burn, circularizing, the total cost, why both burns were accelerations, and what the whole answer depended on. The last screen is the one to leave time for.',
+        text: 'The second burn worked from the students’ own two speed readings, circularizing, the same burn made a quarter of an orbit late (undo, run on, burn) and why it misses, the total cost, why both burns were accelerations, and what the whole answer depended on. The last screen is the one to leave time for.',
       },
     ],
     'lagrange-points': [

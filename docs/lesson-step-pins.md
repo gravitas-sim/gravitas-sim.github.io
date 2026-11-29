@@ -9,7 +9,7 @@ on a 60 Hz screen, a 144 Hz screen and a throttled tab. A reading step
 that holds the clock (`holdsClock` in `js/timestep.js`) does not run and
 is not pinned. Closing the lesson lifts the pin.
 
-546 steps in 23 lessons run on an integrated scene; 429 are pinned and 117 hold the clock.
+551 steps in 23 lessons run on an integrated scene; 434 are pinned and 117 hold the clock.
 
 | Lesson | Step | Id | Type | Scene | Own scene | Pinned step |
 |---|---|---|---|---|---|---|
@@ -485,12 +485,17 @@ is not pinned. Closing the lesson lifts the pin.
 | hohmann-transfer | 14 | predict-do-nothing | predict | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 15 | watch-the-coast | explore | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 16 | read-the-arc | measure | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 17 | second-burn-size | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 17 | second-burn-from-readings | question | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 18 | apply-the-second-burn | explore | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 19 | total-cost | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 20 | both-burns-forward | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 21 | say-why-sideways | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 22 | when-this-is-true | read | Orbital Transfer Lab | inherited | none (holds the clock) |
+| hohmann-transfer | 19 | predict-the-late-burn | predict | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 20 | back-to-the-top | explore | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 21 | fly-the-late-burn | explore | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 22 | read-the-late-burn | measure | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 23 | explain-the-late-burn | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 24 | what-the-transfer-cost | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 25 | both-burns-forward | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 26 | say-why-sideways | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 27 | when-this-is-true | read | Orbital Transfer Lab | inherited | none (holds the clock) |
 | lagrange-points | 1 | two-stars-and-a-speck | read | Lagrange Point Lab | yes | none (holds the clock) |
 | lagrange-points | 2 | the-rotating-frame | read | Lagrange Point Lab | inherited | none (holds the clock) |
 | lagrange-points | 3 | predict-forbidden | predict | Lagrange Point Lab | inherited | 1/60 s |

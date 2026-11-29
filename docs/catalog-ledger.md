@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 152, REVISED 21. Redesign: OPEN 153, REVIEWED CLEAR 7, REVISED 13. Scenario dispositions: OPEN 67, REVISED 2.
+Editorial: OPEN 150, REVISED 23. Redesign: OPEN 152, REVIEWED CLEAR 7, REVISED 14. Scenario dispositions: OPEN 67, REVISED 2.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -62,8 +62,8 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:from-photons-to-a-number`             | lesson      |   408 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:from-star-to-remnant`                 | lesson      |   380 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:goldilocks-question`                  | lesson      |   356 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
-| `investigation:gravity-assist`                       | lesson      |   351 | STRONG   | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
-| `investigation:hohmann-transfer`                     | lesson      |   351 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:gravity-assist`                       | lesson      |   351 | STRONG   | setup scenario          | REVISED   | OPEN           | NOT VERIFIED | -                                     |          1 |
+| `investigation:hohmann-transfer`                     | lesson      |   351 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT VERIFIED | -                                     |          2 |
 | `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:how-far-is-that-star`                 | lesson      |   404 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic star                        |          0 |
 | `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |

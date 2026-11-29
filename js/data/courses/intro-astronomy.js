@@ -222,8 +222,8 @@ export const INTRO_ASTRONOMY = {
             esOf: 'd42c2e51',
           },
           pin: {
-            fp: '05b69752',
-            n: 22,
+            fp: 'b0b4b84c',
+            n: 27,
           },
         },
       ],

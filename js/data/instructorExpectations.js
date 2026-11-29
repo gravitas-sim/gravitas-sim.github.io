@@ -512,13 +512,19 @@ export default {
       'measure-the-orbits':
         'About 29.8 km/s for the spacecraft and 18.8 for the station. Anything an order of magnitude off is the unit toggle rather than the student.',
       'apply-the-first-burn':
-        'The previewed apoapsis reads 250 simulation units, which is 2.5 AU, and the periapsis stays at 100. After applying, the trail visibly climbs away from the inner circle. A student whose apoapsis is wildly wrong has entered the km/s figure rather than the converted one.',
+        'The students convert their own first-burn answer to simulation units (6.661 km/s to one unit, about 0.873) and compare the previewed apoapsis, in simulation units at a hundred to the AU, with the station’s orbit. It reads about 250 simulation units, which is 2.5 AU, and the periapsis stays at 100. After applying, the trail visibly climbs away from the inner circle. A student whose apoapsis is wildly wrong has entered the km/s figure rather than the converted one, and Undo restores the world.',
       'watch-the-coast':
         'The coast takes about 423 simulated days and the speed falls from 35.6 km/s to 14.2 as the spacecraft climbs. At normal speed this is a long wait; the transport control is the intended route.',
       'read-the-arc':
-        'The top of the arc reads about 250 simulation units, which is 2.5 AU, and the bottom still reads about 100, which is 1 AU. The bottom is the number that answers the previous screen: the first burn moved the far side of the orbit and left the near side exactly where it was, so with no second burn the spacecraft returns. A student whose bottom figure has changed has applied a burn somewhere other than at periapsis.',
+        'The speed field reads about 14.2 km/s: the spacecraft has not moved when the next screen opens, and the second burn is worked from that reading and from the station speed written down at the start. The top of the arc reads about 250 simulation units, which is 2.5 AU, and the bottom still reads about 100, which is 1 AU. The bottom is the number that answers the previous screen: the first burn moved the far side of the orbit and left the near side exactly where it was, so with no second burn the spacecraft returns. A student whose bottom figure has changed has applied a burn somewhere other than at periapsis.',
       'apply-the-second-burn':
-        'The eccentricity in the preview falls to a few thousandths, and the periapsis and apoapsis both read about 250 simulation units. A residual eccentricity above about 0.05 means the burn was made away from apoapsis rather than at it.',
+        'The students convert their own second burn (about 0.690 simulation units). The eccentricity in the preview falls to a few thousandths, and the periapsis and apoapsis both read about 250 simulation units. A residual eccentricity above about 0.05 means the burn was made away from apoapsis rather than at it.',
+      'back-to-the-top':
+        'Undo restores the moment before the second burn, clock included, so the spacecraft is back at the top of the transfer ellipse. It is its own screen because Undo rebuilds the world, and the lesson’s readout binds to the world when a screen opens.',
+      'fly-the-late-burn':
+        'A quarter of the transfer orbit is about 211 days after the top of the arc. The same burn made then previews an apoapsis near 3.8 AU (about 383 simulation units) and a periapsis near 1.6 AU; made a few days either side the miss changes but does not vanish. The planner applies a burn at the moment the clock stands, wherever the spacecraft is, so a burn made carelessly can be badly wrong.',
+      'read-the-late-burn':
+        'The top of the arc reads well beyond the station’s orbit (about 3.8 AU for a burn a quarter of an orbit late) and the bottom about 1.6 AU. A top near 2.5 AU means the student burned at the top of the arc, not late.',
     },
     'lagrange-points': {
       'read-the-constant':

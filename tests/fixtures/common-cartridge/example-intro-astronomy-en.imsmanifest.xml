@@ -186,7 +186,7 @@
           <lomr:general>
             <lomr:identifier><lomr:catalog>GUID</lomr:catalog><lomr:entry>r-hohmann-transfer</lomr:entry></lomr:identifier>
             <lomr:title><lomr:string language="en">Getting There From Here</lomr:string></lomr:title>
-            <lomr:description><lomr:string language="en">Investigation, 20–25 min. Optional, advanced. For students who want to use orbital energy to plan a trip to Mars.</lomr:string></lomr:description>
+            <lomr:description><lomr:string language="en">Investigation, 25–30 min. Optional, advanced. For students who want to use orbital energy to plan a trip to Mars.</lomr:string></lomr:description>
           </lomr:general>
           <lomr:educational>
             <lomr:intendedEndUserRole><lomr:source>IMSGLC_CC_Rolesv1p2</lomr:source><lomr:value>Learner</lomr:value></lomr:intendedEndUserRole>

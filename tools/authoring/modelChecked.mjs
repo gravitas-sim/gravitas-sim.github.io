@@ -354,11 +354,11 @@ export const MODELS = {
     via: 'js/maneuver.js hohmann transferTime, days',
     value: () => earthToStation().transferTime / DAY_S,
   },
-  'hohmann-transfer/second-burn-size': {
+  'hohmann-transfer/second-burn-from-readings': {
     via: 'js/maneuver.js hohmann dv2, km/s',
     value: () => earthToStation().dv2 / 1000,
   },
-  'hohmann-transfer/total-cost': {
+  'hohmann-transfer/what-the-transfer-cost': {
     via: 'js/maneuver.js hohmann total, km/s',
     value: () => earthToStation().total / 1000,
   },

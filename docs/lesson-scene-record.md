@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1537 steps: 1393 steps
-declare a scene, 166 let a reader change one, 177 read the
+Across 124 investigations and 1542 steps: 1398 steps
+declare a scene, 168 let a reader change one, 179 read the
 running integration, 1003 show a prescribed model result, 159 draw
 on a stored dataset, 874 put a self-contained panel beside the text,
-399 keep something, and 80 are prose.
-Of 206 prediction loops, 206 are returned to,
-204 produce a measurement before they are answered, and
+400 keep something, and 80 are prose.
+Of 207 prediction loops, 207 are returned to,
+205 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-204 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1412 state none.
+205 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1417 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -249,14 +249,14 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Getting There From Here (`hohmann-transfer`)
 
-- **Steps:** 22. Scene declared on 22; a reader can change something on 2; 20 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 2 live engine, 0 prescribed model, 0 stored dataset, 0 self-contained panel.
+- **Steps:** 27. Scene declared on 27; a reader can change something on 4; 23 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 4 live engine, 0 prescribed model, 0 stored dataset, 0 self-contained panel.
 - **What students do:** read, commit-a-prediction, run-the-simulation, tick-a-checklist, record-values, choose-an-option, open-a-body-inspector, run-to-an-armed-event, answer-in-words.
 - **Objects the steps declare:** sun, spacecraft, station.
 - **Instruments:** none.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-point-at-it → measure-the-orbits → measure-the-orbits; predict-do-nothing → watch-the-coast, read-the-arc → read-the-arc.
+- **Prediction loops:** predict-point-at-it → measure-the-orbits → measure-the-orbits; predict-do-nothing → watch-the-coast, read-the-arc → read-the-arc; predict-the-late-burn → fly-the-late-burn, read-the-late-burn → read-the-late-burn.
 - **Recovery:** wrong body: the step binds the object by name, so there is none; reset: rebuilds the scenario on arrival; missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand; ambiguous result: nothing marks these, they are a record; missed moment: an event watch stops the run at apoapsis; null result: the probe names what is missing; ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** 1 step(s) on arrival (the-problem).
 - **Accepted central experiment** (reviewed 2026-09-11): object `spacecraft`, control the maneuver planner: transverse burn, then Apply, measures the top and bottom of the arc after the first burn, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
