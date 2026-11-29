@@ -201,10 +201,10 @@ describe('slice 5: the worlds against their closed forms', () => {
     ).not.toBe('GW170817-A');
   });
 
-  test('White Dwarf Binary: two dwarfs 160 apart at 40 relative speed', () => {
+  test('White Dwarf Binary: two dwarfs 160 apart at 1 relative speed (40 in revision 1)', () => {
     const [a, b] = world('white-dwarf-binary').white_dwarfs;
     expect([a.pos.x, b.pos.x]).toEqual([-80, 80]);
-    expect(rel(a, b)).toBeCloseTo(40, 9);
+    expect(rel(a, b)).toBeCloseTo(1, 9);
   });
 });
 

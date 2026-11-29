@@ -1085,7 +1085,7 @@ export const ES = {
     'Una estrella de neutrones en rotación rápida con 3 planetas en órbitas cerradas. El intenso campo magnético y la radiación del púlsar crean un entorno hostil. Inspirado en los primeros exoplanetas confirmados, descubiertos alrededor de PSR B1257+12.',
   'scenario.white-dwarf-binary.title': 'Binaria de enanas blancas',
   'scenario.white-dwarf-binary.summary':
-    'Dos enanas blancas en un sistema binario cerrado con acreción entre ellas. Una va robando material a su compañera, lo que puede acabar en una supernova de tipo Ia. Incluye disco de restos y remanentes estelares.',
+    'Dos enanas blancas (de 0,5 a 1,1 M☉ cada una, al azar) parten en una órbita ligada y se fusionan en su primer paso cercano. El modelo no traspasa masa entre ellas antes, y una fusión por encima de 1,4 M☉ deja una estrella de neutrones, no una supernova. Un disco de restos rodea al par.',
   'scenario.stellar-graveyard.title': 'Cementerio estelar',
   'scenario.stellar-graveyard.summary':
     'Un conjunto dinámico de remanentes estelares: 3 agujeros negros, 5 estrellas de neutrones y 8 enanas blancas con planetas supervivientes y extensos campos de restos. Estos cadáveres estelares interaccionan en su última danza gravitatoria.',

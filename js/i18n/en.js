@@ -1047,7 +1047,7 @@ export const EN = {
     "A rapidly spinning neutron star with 3 planets in tight orbits. The pulsar's intense magnetic field and radiation create a harsh environment. Based on the first confirmed exoplanets discovered around PSR B1257+12.",
   'scenario.white-dwarf-binary.title': 'White Dwarf Binary',
   'scenario.white-dwarf-binary.summary':
-    'Two white dwarf stars in a close binary system with accretion between them. One star gradually steals material from its companion, potentially leading to a Type Ia supernova. Includes debris disk and stellar remnants.',
+    'Two white dwarfs (0.5 to 1.1 M☉ each, drawn at random) start on a bound orbit and merge on their first close pass. The model moves no mass between them before that, and a merger above 1.4 M☉ leaves a neutron star, not a supernova. A disk of debris circles the pair.',
   'scenario.stellar-graveyard.title': 'Stellar Graveyard',
   'scenario.stellar-graveyard.summary':
     'A dynamic collection of stellar remnants: 3 black holes, 5 neutron stars, and 8 white dwarfs with surviving planets and extensive debris fields. Watch these stellar corpses interact in their final gravitational dance.',

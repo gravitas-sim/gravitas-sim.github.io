@@ -2675,9 +2675,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the pair",
-        "period": 257.751,
+        "period": 95.8136,
         "step": 0.0666667,
-        "stepsPerPeriod": 3866.27,
+        "stepsPerPeriod": 1437.2,
         "minimum": 200,
         "finding": false
       },
@@ -2700,24 +2700,24 @@
           "seed": "audit",
           "claim": "bound",
           "value": {
-            "energy": 786.0274419785128,
-            "e": 113.51017040254882,
-            "firstUnbound": 0.13333333333333336
+            "energy": -13.472558021487202,
+            "e": 0.9284311434984069,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.1333"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.97 u, e = 0.9284, escape speed 5.286 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "accretion",
           "value": [
-            5.07068e-10,
-            7.07856e-10
+            0,
+            0
           ],
           "bound": {
             "threshold": 0.01,
@@ -2731,40 +2731,43 @@
           "rate": 30,
           "seed": "audit",
           "claim": "disk",
-          "value": 0.3125,
+          "value": 0.9625,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 49.333; the product is a neutron star"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 12.3333,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 12.33 s of play"
         },
         {
           "rate": 60,
@@ -2784,24 +2787,24 @@
           "seed": "audit",
           "claim": "bound",
           "value": {
-            "energy": 786.0274419785128,
-            "e": 113.51017040254882,
-            "firstUnbound": 0.06666666666666668
+            "energy": -13.472558021487202,
+            "e": 0.9284311434984069,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.06667"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.97 u, e = 0.9284, escape speed 5.286 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "accretion",
           "value": [
-            5.07068e-10,
-            7.07856e-10
+            0,
+            0
           ],
           "bound": {
             "threshold": 0.01,
@@ -2815,40 +2818,43 @@
           "rate": 60,
           "seed": "audit",
           "claim": "disk",
-          "value": 0.3125,
+          "value": 0.9625,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 49.267; the product is a neutron star"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 12.3167,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 12.32 s of play"
         },
         {
           "rate": 120,
@@ -2868,24 +2874,24 @@
           "seed": "audit",
           "claim": "bound",
           "value": {
-            "energy": 786.0274419785128,
-            "e": 113.51017040254882,
-            "firstUnbound": 0.03333333333333334
+            "energy": -13.472558021487202,
+            "e": 0.9284311434984069,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.03333"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.97 u, e = 0.9284, escape speed 5.286 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "accretion",
           "value": [
-            5.07068e-10,
-            7.07856e-10
+            0,
+            0
           ],
           "bound": {
             "threshold": 0.01,
@@ -2899,40 +2905,43 @@
           "rate": 120,
           "seed": "audit",
           "claim": "disk",
-          "value": 0.3125,
+          "value": 0.9625,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 49.3; the product is a neutron star"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 12.325,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 12.32 s of play"
         },
         {
           "rate": 30,
@@ -2952,24 +2961,24 @@
           "seed": "audit-2",
           "claim": "bound",
           "value": {
-            "energy": 784.7876035744557,
-            "e": 104.17738002891636,
-            "firstUnbound": 0.13333333333333336
+            "energy": -14.712396425544284,
+            "e": 0.9342641374819273,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.1333"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.72 u, e = 0.9343, escape speed 5.516 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "accretion",
           "value": [
-            4.33181e-10,
-            1.45277e-9
+            0,
+            7.26383e-10
           ],
           "bound": {
             "threshold": 0.01,
@@ -2983,40 +2992,43 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "disk",
-          "value": 0.0375,
+          "value": 0.9625,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 47.067; the product is a neutron star"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 11.7667,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 11.77 s of play"
         },
         {
           "rate": 60,
@@ -3036,24 +3048,24 @@
           "seed": "audit-2",
           "claim": "bound",
           "value": {
-            "energy": 784.7876035744557,
-            "e": 104.17738002891636,
-            "firstUnbound": 0.06666666666666668
+            "energy": -14.712396425544284,
+            "e": 0.9342641374819273,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.06667"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.72 u, e = 0.9343, escape speed 5.516 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "accretion",
           "value": [
-            4.33181e-10,
-            1.45277e-9
+            0,
+            7.26383e-10
           ],
           "bound": {
             "threshold": 0.01,
@@ -3067,40 +3079,43 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "disk",
-          "value": 0.05,
+          "value": 0.9625,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 47; the product is a neutron star"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 11.75,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 11.75 s of play"
         },
         {
           "rate": 120,
@@ -3120,24 +3135,24 @@
           "seed": "audit-2",
           "claim": "bound",
           "value": {
-            "energy": 784.7876035744557,
-            "e": 104.17738002891636,
-            "firstUnbound": 0.03333333333333334
+            "energy": -14.712396425544284,
+            "e": 0.9342641374819273,
+            "firstUnbound": null
           },
           "bound": {
             "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.03333"
+          "pass": true,
+          "status": "pass",
+          "note": "a = 82.72 u, e = 0.9343, escape speed 5.516 u/t against 1 u/t at the start; bound throughout"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "accretion",
           "value": [
-            4.33181e-10,
-            1.45277e-9
+            0,
+            7.26383e-10
           ],
           "bound": {
             "threshold": 0.01,
@@ -3151,58 +3166,55 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "disk",
-          "value": 0.05,
+          "value": 0.975,
           "bound": {
             "threshold": 0.5,
             "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "80 debris bodies built; fraction bound to the pair's centre of mass at the end"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "supernova",
-          "value": null,
+          "value": {
+            "neutronStars": 1,
+            "whiteDwarfs": 0
+          },
           "bound": {
             "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "the pair did not merge in the run, so the product cannot be read"
+          "pass": false,
+          "status": "fail",
+          "note": "merged at t = 47.033; the product is a neutron star"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": "no event in the run",
+          "value": 11.7583,
           "bound": {
             "unit": "s",
             "bound": 60,
             "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "the merger did not happen"
+          "pass": true,
+          "status": "pass",
+          "note": "the merger after 11.76 s of play"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "bound",
           "accretion",
-          "disk",
-          "within-60s"
-        ],
-        "notRun": [
           "supernova"
         ],
+        "notRun": [],
         "leans": {
-          "bound": "CORRECT",
           "accretion": "CORRECT",
-          "disk": "CORRECT",
-          "within-60s": "CORRECT"
+          "supernova": "CORRECT"
         }
       }
     },

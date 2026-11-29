@@ -116,6 +116,19 @@ export const SCENARIO_REVISIONS = {
       1: { keep: ['Star', 'Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 15 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] },
     },
   },
+  // Revision 2 starts the two dwarfs 160 units apart at 0.5 units a time unit
+  // each. Revision 1 started them at 20 each: 40 relative against an escape speed near 5 for the
+  // masses drawn (0.5 to 1.1 solar masses each), so the pair left at once; at
+  // 0.5 the pair is bound for every drawn mass and its periapsis (about 4 to 10
+  // units) is inside contact (16 units).
+  'white-dwarf-binary': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 20 } } }] },
+    },
+  },
   slingshot: {
     revision: 2,
     earlier: { 1: 'retained' },

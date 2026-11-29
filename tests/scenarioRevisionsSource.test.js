@@ -110,6 +110,7 @@ describe('what ships', () => {
       'lagrange-point-lab',
       'rogue-encounter',
       'neutron-star-collision',
+      'white-dwarf-binary',
       'slingshot',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
