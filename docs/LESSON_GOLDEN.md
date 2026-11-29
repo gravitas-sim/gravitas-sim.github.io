@@ -85,7 +85,7 @@ The browser half takes about seven minutes on the private port.
 | 3 | `transit-photometry` | 15: `check:numeric/number+tolerance`, `key:explore.lightCurve`, `key:explore.observerAngle`, `key:measure.checklist`, `key:measure.compare`, `key:measure.evidence`, … |
 | 4 | `what-is-a-gravitational-wave` | 9: `audience:beginner`, `key:measure.stage`, `key:predict.stage`, `key:predict.tip`, `key:predict.tool`, `key:read.checklist`, … |
 | 5 | `power-law-gravity` | 5: `key:measure.canvas`, `key:predict.canvas`, `key:question.explain`, `key:read.canvas`, `lock:null` |
-| 6 | `lagrange-points` | 4: `key:explore.requires`, `key:explore.rubric`, `key:predict.misconceptions`, `lock:{"placement":true}` |
+| 6 | `hohmann-transfer` | 4: `key:explore.requires`, `key:predict.misconceptions`, `key:predict.requires`, `lock:{"placement":true}` |
 | 7 | `measuring-the-moon` | 4: `key:predict.hints`, `key:question.maxUncertainty`, `key:question.minUncertainty`, `key:question.valueWithin` |
 | 8 | `missing-mass` | 4: `depth-step:advanced/explore`, `key:explore.after`, `key:explore.decides`, `key:explore.depth` |
 | 9 | `orbital-energy` | 4: `key:explore.compare`, `key:explore.evidence`, `key:question.rubricCriteria`, `key:read.motion` |
@@ -93,7 +93,7 @@ The browser half takes about seven minutes on the private port.
 | 11 | `weighing-stars` | 3: `key:explore.showBarycenter`, `key:measure.showBarycenter`, `key:read.showBarycenter` |
 | 12 | `black-holes` | 2: `key:question.checklist`, `key:read.explainView` |
 | 13 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
-| 14 | `butterfly-effect` | 1: `key:predict.requires` |
+| 14 | `butterfly-effect` | 1: `key:explore.rubric` |
 | 15 | `extending-an-experiment` | 1: `key:measure.compute` |
 | 16 | `propose-an-observation` | 1: `key:measure.plan` |
 | 17 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |

@@ -5,7 +5,7 @@
     "transit-photometry",
     "what-is-a-gravitational-wave",
     "power-law-gravity",
-    "lagrange-points",
+    "hohmann-transfer",
     "measuring-the-moon",
     "missing-mass",
     "orbital-energy",
@@ -184,10 +184,10 @@
       "key:read.canvas",
       "lock:null"
     ],
-    "lagrange-points": [
+    "hohmann-transfer": [
       "key:explore.requires",
-      "key:explore.rubric",
       "key:predict.misconceptions",
+      "key:predict.requires",
       "lock:{\"placement\":true}"
     ],
     "measuring-the-moon": [
@@ -226,7 +226,7 @@
       "key:question.reflect"
     ],
     "butterfly-effect": [
-      "key:predict.requires"
+      "key:explore.rubric"
     ],
     "extending-an-experiment": [
       "key:measure.compute"
@@ -310,17 +310,17 @@
   ],
   "totals": {
     "investigations": 124,
-    "steps": 2006,
+    "steps": 2011,
     "activityCuts": 6,
     "lessonTokens": 184,
     "activityTokens": 29,
     "stepTypes": {
       "read": 379,
-      "predict": 210,
-      "measure": 525,
+      "predict": 211,
+      "measure": 526,
       "ellipse": 1,
-      "question": 749,
-      "explore": 141,
+      "question": 750,
+      "explore": 143,
       "wedges": 1
     }
   }
