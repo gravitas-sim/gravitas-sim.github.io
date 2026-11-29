@@ -74,6 +74,8 @@ export const TEACH_LEDGER = {
       ],
     },
   },
+  'orbital-energy': { decision: true },
+  'power-law-gravity': { decision: true },
   'radial-velocity': {
     decision: true,
     guidance: {
