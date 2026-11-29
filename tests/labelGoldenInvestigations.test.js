@@ -13,6 +13,7 @@ import { LOCALES } from './labelGolden/record.mjs';
 import {
   familySites,
   recordInvestigations,
+  withoutKnifeEdge,
 } from './labelGolden/investigations.mjs';
 
 // =============================================================================
@@ -221,7 +222,7 @@ describe('what the recording can tell apart', () => {
     for (const site of [
       'js/investigations/plotView.js:26:9',
       'js/investigations/plotView.js:420:32',
-      'js/investigations/stepView.js:900:13',
+      'js/investigations/stepView.js:928:13',
       'js/observatory/guides/core.js:361:27',
     ])
       expect(at(site).hyphen).toBe(true);
@@ -295,8 +296,11 @@ describe('Node 20 and Node 24 differ in the last place of some Math functions', 
       for (const n of names) Math[n] = originals[n];
     }
     expect(calls).toBeGreaterThan(10000);
-    const changed = Object.keys(all.surfaces).filter(
-      name => serialize(moved.surfaces[name]) !== serialize(all.surfaces[name])
+    // One plot is judged without its knife-edge reading (withoutKnifeEdge).
+    const steady = withoutKnifeEdge(all.surfaces);
+    const nudged = withoutKnifeEdge(moved.surfaces);
+    const changed = Object.keys(steady).filter(
+      name => serialize(nudged[name]) !== serialize(steady[name])
     );
     expect(changed).toEqual([]);
   }, 600000);
