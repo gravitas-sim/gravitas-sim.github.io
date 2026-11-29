@@ -1,0 +1,608 @@
+{
+ "format": "gravitas.scenario-claims/1",
+ "prompt": "465",
+ "family": "compact objects and black holes (families 6 and 7b of the scenario inventory)",
+ "committed": "2026-11-29, in a commit that precedes tools/scenario-review-compact.mjs, its record and its test. The only numbers known beforehand are the planning leads quoted in the roadmap's inventory (another harness), which chose what to measure, not what passes; no run of these nine members by the runner existed when these claims and tolerances were written. A claim that fails is recorded as failing with its numbers; no tolerance is widened, made conditional or made non-fatal after a run.",
+ "rules": {
+  "cardNumber": "A number the card states is confirmed when the built world matches it within 2% of the card's value, read at t = 0 from the built bodies (masses in solar masses, distances in AU, periods in years, at the row's G).",
+  "count": "A count the card states is confirmed by equality at t = 0.",
+  "stable": "'Stable' (or a card that promises an orbit is kept) means no body is lost, merged or ejected over the run unless the card says so.",
+  "pattern": "A pattern claim (gains speed, walks outward, comes apart) is judged by the measure written in its own line, never by eye.",
+  "rates": "Each member runs from its own row (its sim_speed and max_timestep, its integrator) for the time in its line, once at 30, 60 and 120 frames a second, stepped the way the page steps it (js/timestep.js frameAdvance, then substepPlan, one updatePhysics per piece). A claim holds only when it holds at all three.",
+  "seeds": "A member whose world is generated (a random population) runs under seed 'audit' and under seed 'audit-2'; a claim about an event holds only when the event occurs under both. A member whose world is fully written down runs under seed 1.",
+  "stepsPerPeriod": "The fastest body watched completes at most one period per 200 steps of the row's step at 60 frames a second (the step the page takes at the row's speed and cap); fewer than 200 steps per period is recorded as a finding for the member's speed and cap, not as a pass.",
+  "verdicts": "KEEP (every claim within tolerance; ledger REVIEWED CLEAR), REFRAME (the claim is the wrong thing: card text in both languages, zoom, speed or cap; ledger REVISED in its own change), CORRECT (the world is the wrong thing: initial conditions, population, generator rule or settings for this row only; ledger REVISED in its own change). The strongest members stay unless a run contradicts a claim.",
+  "notRun": "A check this runner cannot make (the scene at 1366x800 and 375x812, the event within 60 s of play in a browser) is recorded NOT RUN with the reason, never inferred.",
+  "playTime": "Seconds of play are counted at 60 frames a second: the frames the page takes to reach a time, divided by 60, each frame advancing the clock by frameAdvance(1/60, sim_speed, DT). An event 'within 60 s of play' happens at or before 3,600 such frames. A card that names an event the run must reach is held to it at all three frame rates and every seed.",
+  "named": "A body the card names is findable at open when it exists at t = 0 in the built world with the name or kind the card gives it. Findability in a view (1366 x 800 and 375 x 812) is read from 445's scene record in a browser and is recorded NOT RUN where no browser run was made.",
+  "spin": "A spin period is the neutron star's pulsar_period field in seconds, read at t = 0. 'Rapid' is a period at or under 0.1 s, 'millisecond' at or under 0.03 s."
+ },
+ "members": {
+  "gw150914": {
+   "duration": {
+    "t": 2000,
+    "until": "one hole remains, or 2,000 t"
+   },
+   "claims": [
+    {
+     "id": "masses",
+     "kind": "cardNumber",
+     "card": "two massive black holes (36 & 29 M☉)",
+     "values": [
+      36,
+      29
+     ],
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "holes",
+     "kind": "count",
+     "card": "two massive black holes",
+     "value": 2,
+     "what": "black holes"
+    },
+    {
+     "id": "spiral",
+     "kind": "pattern",
+     "card": "Watch as they spiral together",
+     "measure": "the separation of the two holes at the end of each full turn never grows by more than 1% over the turn before, and the separation at the last full turn before the merger is under half the starting separation",
+     "bound": 0.01
+    },
+    {
+     "id": "waves",
+     "kind": "pattern",
+     "card": "emit gravitational waves",
+     "measure": "at least one gravitational-wave ripple (an entry in gravity_ripples) is drawn before the two holes merge",
+     "threshold": 1
+    },
+    {
+     "id": "merge",
+     "kind": "pattern",
+     "card": "merge into a single, more massive black hole",
+     "measure": "exactly one black hole remains by the end of the run and its mass is above 36 Msun; merge time and remnant mass are recorded"
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "the two holes merge",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Change the decay rate in Settings; the holes spiral in sooner or later and the wave ripple still comes at the merger only."
+  },
+  "binary-bh": {
+   "duration": {
+    "t": 1500,
+    "until": "1,500 t"
+   },
+   "claims": [
+    {
+     "id": "masses",
+     "kind": "cardNumber",
+     "card": "Two stellar-mass black holes (15 & 10 M☉)",
+     "values": [
+      15,
+      10
+     ],
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "holes",
+     "kind": "count",
+     "card": "Two stellar-mass black holes",
+     "value": 2,
+     "what": "black holes"
+    },
+    {
+     "id": "jets",
+     "kind": "pattern",
+     "card": "with spectacular relativistic jets",
+     "measure": "the row's bh_environment is 'jet' and show_bh_jets is on at open"
+    },
+    {
+     "id": "jet-directions",
+     "kind": "pattern",
+     "card": "The jets point in random directions for each black hole",
+     "measure": "the two holes' jet_orientation differ at t = 0 under every seed run"
+    },
+    {
+     "id": "merge",
+     "kind": "pattern",
+     "card": "eventually merge into a single, more massive black hole",
+     "measure": "exactly two holes at t = 0 and exactly one at the end of 1,500 t, with a mass above 15 Msun; merge time and remnant mass are recorded"
+    },
+    {
+     "id": "bound-bodies",
+     "kind": "pattern",
+     "card": "(small bodies the world places about the pair)",
+     "measure": "of the small bodies the row places about the pair (planets, gas giants and asteroids; the runner reads the count, 43 at the row's counts, from the built world) the fraction with negative energy about the pair's centre of mass at 500 t, not yet absorbed",
+     "threshold": 0.5
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "the two holes merge",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    }
+   ],
+   "expected": "KEEP",
+   "discovery": "Delete one small body; the pair's orbit does not change, because the holes are the only bodies that pull on each other."
+  },
+  "triple-bh-system": {
+   "duration": {
+    "t": 3000,
+    "until": "3,000 t"
+   },
+   "claims": [
+    {
+     "id": "masses",
+     "kind": "cardNumber",
+     "card": "massive black holes (20, 15, & 10 M☉)",
+     "values": [
+      20,
+      15,
+      10
+     ],
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "holes",
+     "kind": "count",
+     "card": "three black holes",
+     "value": 3,
+     "what": "black holes"
+    },
+    {
+     "id": "eject-and-merge",
+     "kind": "pattern",
+     "card": "will eventually eject one black hole while the remaining two merge",
+     "measure": "by 3,000 t exactly two holes are alive, one of them farther than 1,000 u from the barycentre of the whole system at that time and unbound from the other (positive two-body energy), and a merge has happened (the hole count fell from three)"
+    },
+    {
+     "id": "speed",
+     "kind": "pattern",
+     "card": "in a complex orbital arrangement (the triangle's start speed)",
+     "measure": "the start speed of a hole divided by v_ref = sqrt(G M_mean / (sqrt(3) R)), the circular speed of an equilateral triangle of three equal masses M_mean (the mean of the three holes' masses) on radius R = 150 u; the claim is that the ratio is within 10% of 1, so the card's rotating arrangement is a bound triangle and not an expanding one",
+     "value": 1,
+     "tolerance": 0.1
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "one hole is ejected and two merge",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Change the decay rate in Settings; the two holes that stay close merge sooner."
+  },
+  "neutron-star-collision": {
+   "duration": {
+    "t": 200,
+    "until": "200 t"
+   },
+   "claims": [
+    {
+     "id": "masses",
+     "kind": "cardNumber",
+     "card": "Two neutron stars (1.4 M☉ each)",
+     "values": [
+      1.4,
+      1.4
+     ],
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "stars",
+     "kind": "count",
+     "card": "Two neutron stars",
+     "value": 2,
+     "what": "neutron stars"
+    },
+    {
+     "id": "bound",
+     "kind": "pattern",
+     "card": "spiral toward each other",
+     "measure": "the pair's relative energy at t = 0 is negative (a bound pair)"
+    },
+    {
+     "id": "spiral",
+     "kind": "pattern",
+     "card": "spiral toward each other",
+     "measure": "the separation at the end of each full turn (between successive maxima of the separation) shrinks turn after turn, and the pair merge inside the run"
+    },
+    {
+     "id": "merge",
+     "kind": "pattern",
+     "card": "Two neutron stars ... death dance",
+     "measure": "the two stars merge within 200 t; the merge time is recorded"
+    },
+    {
+     "id": "kilonova",
+     "kind": "pattern",
+     "card": "creates heavy elements, gamma-ray bursts ... r-process nucleosynthesis",
+     "measure": "a kilonova explosion (js/engine/collisions.js, the particles flagged kilonova_glow) is created at the merger; no heavy-element or burst quantity is claimed"
+    },
+    {
+     "id": "names",
+     "kind": "pattern",
+     "card": "Based on the LIGO-detected GW170817 event",
+     "measure": "the two bodies are named GW170817-A and GW170817-B at t = 0"
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "the two stars merge",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Change the gravitational constant in Settings; the pair's orbit, and the time to contact, change with it."
+  },
+  "white-dwarf-binary": {
+   "duration": {
+    "t": 300,
+    "until": "300 t"
+   },
+   "claims": [
+    {
+     "id": "stars",
+     "kind": "count",
+     "card": "Two white dwarf stars",
+     "value": 2,
+     "what": "white dwarfs"
+    },
+    {
+     "id": "bound",
+     "kind": "pattern",
+     "card": "in a close binary system",
+     "measure": "the pair's relative energy at t = 0 is negative, and the two stay bound over the run unless they merge"
+    },
+    {
+     "id": "accretion",
+     "kind": "pattern",
+     "card": "with accretion between them. One star gradually steals material from its companion",
+     "measure": "before any merger, one dwarf's mass grows by at least 1% while the other's falls by the same amount (to within 1%)",
+     "threshold": 0.01
+    },
+    {
+     "id": "disk",
+     "kind": "pattern",
+     "card": "Includes debris disk and stellar remnants",
+     "measure": "of the debris-disk bodies (the asteroids of the row, 80) the fraction with negative energy about the pair's centre of mass at the end of the run",
+     "threshold": 0.5
+    },
+    {
+     "id": "supernova",
+     "kind": "pattern",
+     "card": "potentially leading to a Type Ia supernova",
+     "measure": "a merger of the pair, if there is one, makes a supernova event rather than a neutron star; the product of any merger is recorded, and the claim fails if the product is a neutron star"
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "the two dwarfs merge",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Set Merging off in Settings; the pair passes through each other's distance without joining."
+  },
+  "pulsar-system": {
+   "duration": {
+    "periods": 5,
+    "of": "the outermost planet",
+    "until": "five periods of the outermost planet"
+   },
+   "claims": [
+    {
+     "id": "spin",
+     "kind": "pattern",
+     "card": "A rapidly spinning neutron star",
+     "measure": "the pulsar's pulsar_period at t = 0 is at most 0.1 s",
+     "bound": 0.1,
+     "unit": "s"
+    },
+    {
+     "id": "planets",
+     "kind": "count",
+     "card": "3 planets",
+     "value": 3,
+     "what": "planets"
+    },
+    {
+     "id": "tight",
+     "kind": "pattern",
+     "card": "tight orbits",
+     "measure": "every planet's semi-major axis about the pulsar at t = 0 is at most 1 AU",
+     "bound": 1,
+     "unit": "AU"
+    },
+    {
+     "id": "published",
+     "kind": "cardNumber",
+     "card": "Based on the first confirmed exoplanets discovered around PSR B1257+12 (semi-major axes)",
+     "values": [
+      0.19,
+      0.36,
+      0.46
+     ],
+     "unit": "AU",
+     "tolerance": 0.02,
+     "source": "KNOWLEDGE, to be fetched and cited in the correcting change: Konacki and Wolszczan 2003, ApJ 591, L147; Wolszczan and Frail 1992, Nature 355, 145"
+    },
+    {
+     "id": "published-masses",
+     "kind": "cardNumber",
+     "card": "the same planets (masses, Earth masses)",
+     "values": [
+      0.02,
+      4.3,
+      3.9
+     ],
+     "unit": "Mearth",
+     "tolerance": 0.02,
+     "source": "as above"
+    },
+    {
+     "id": "name",
+     "kind": "pattern",
+     "card": "PSR B1257+12",
+     "measure": "the neutron star is named PSR B1257+12 at t = 0"
+    },
+    {
+     "id": "stable",
+     "kind": "stable",
+     "card": "3 planets in tight orbits",
+     "measure": "no body lost, merged or ejected, and every planet keeps negative energy about the pulsar, over five periods of the outermost planet"
+    },
+    {
+     "id": "play-time",
+     "kind": "pattern",
+     "card": "(duration)",
+     "measure": "seconds of play for the run's five periods, recorded only",
+     "unit": "s"
+    }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Change the gravitational constant in Settings; every planet's period changes with the square root of G."
+  },
+  "millisecond-pulsar": {
+   "duration": {
+    "periods": 20,
+    "of": "the white dwarf about the pulsar",
+    "until": "20 binary periods"
+   },
+   "claims": [
+    {
+     "id": "spin",
+     "kind": "pattern",
+     "card": "An extremely fast-spinning neutron star",
+     "measure": "the pulsar's pulsar_period at t = 0 is at most 0.03 s",
+     "bound": 0.03,
+     "unit": "s"
+    },
+    {
+     "id": "companion",
+     "kind": "pattern",
+     "card": "with a white dwarf companion",
+     "measure": "exactly one neutron star and one white dwarf at t = 0, and the white dwarf has negative energy about the pulsar over the run"
+    },
+    {
+     "id": "debris",
+     "kind": "pattern",
+     "card": "and planetary debris",
+     "measure": "the bodies the row places about the pair (planets and asteroids) number at least 1 at t = 0 and the fraction with negative energy about the pair's centre of mass at the end of the run is at least one half",
+     "threshold": 0.5
+    },
+    {
+     "id": "stable",
+     "kind": "stable",
+     "card": "a white dwarf companion",
+     "measure": "the pulsar and the white dwarf both survive unmerged"
+    },
+    {
+     "id": "play-time",
+     "kind": "pattern",
+     "card": "(duration)",
+     "measure": "seconds of play for the run's 20 binary periods, recorded only",
+     "unit": "s"
+    }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Move the white dwarf farther out in the inspector; its period grows as separation to the three halves."
+  },
+  "black-hole-lab": {
+   "duration": {
+    "t": 700,
+    "until": "700 t (20 innermost orbits)"
+   },
+   "claims": [
+    {
+     "id": "mass",
+     "kind": "cardNumber",
+     "card": "a ten solar mass hole",
+     "value": 10,
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "orbiters",
+     "kind": "count",
+     "card": "four bodies",
+     "value": 4,
+     "what": "orbiting bodies"
+    },
+    {
+     "id": "circular",
+     "kind": "pattern",
+     "card": "four bodies on stable circular orbits",
+     "measure": "each orbiter's eccentricity about the hole at t = 0 is under 0.05",
+     "bound": 0.05
+    },
+    {
+     "id": "stable",
+     "kind": "stable",
+     "card": "stable circular orbits ... Nothing is falling in",
+     "measure": "no body lost, merged or ejected over 700 t"
+    },
+    {
+     "id": "kepler",
+     "kind": "pattern",
+     "card": "an object with sideways motion goes round it exactly as it would go round a star of the same mass",
+     "measure": "the innermost orbiter's measured period is within 2% of 2 pi sqrt(a^3 / (G M))",
+     "tolerance": 0.02
+    },
+    {
+     "id": "far",
+     "kind": "pattern",
+     "card": "Gravity a long way from a black hole",
+     "measure": "every orbiter's start distance is at least 3 Schwarzschild radii of the hole (the innermost stable orbit)",
+     "threshold": 3
+    },
+    {
+     "id": "radius",
+     "kind": "cardNumber",
+     "card": "its Schwarzschild radius (the inspector figure against 2GM/c^2)",
+     "measure": "the figure of blackHoleFacts for the hole's mass against an independent 2 G M / c^2 with SI constants, in km",
+     "unit": "km",
+     "tolerance": 0.02
+    },
+    {
+     "id": "density",
+     "kind": "cardNumber",
+     "card": "its average density on that scale",
+     "unit": "kg/m3",
+     "tolerance": 0.02,
+     "measure": "independent M / (4/3 pi R_s^3) with SI constants against blackHoleFacts"
+    },
+    {
+     "id": "temperature",
+     "kind": "cardNumber",
+     "card": "its Hawking temperature",
+     "unit": "K",
+     "tolerance": 0.02,
+     "measure": "independent hbar c^3 / (8 pi G M k_B) against blackHoleFacts"
+    },
+    {
+     "id": "lifetime",
+     "kind": "cardNumber",
+     "card": "how long it has left",
+     "unit": "yr",
+     "tolerance": 0.02,
+     "measure": "independent 5120 pi G^2 M^3 / (hbar c^4) in years against blackHoleFacts"
+    },
+    {
+     "id": "drawn-disc",
+     "kind": "pattern",
+     "card": "(the scale the disc is drawn at)",
+     "measure": "the hole's drawn radius, converted to metres by the constants, divided by its Schwarzschild radius; the claim is that the drawn hole is within 2% of its horizon radius",
+     "value": 1,
+     "tolerance": 0.02
+    },
+    {
+     "id": "play-time",
+     "kind": "pattern",
+     "card": "(duration)",
+     "measure": "seconds of play for the run's 700 t, recorded only",
+     "unit": "s"
+    }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Select the hole and read its radius; then compare the disc on screen with that radius."
+  },
+  "tidal-disruption-event": {
+   "duration": {
+    "until": "the star first leaves 5 hole radii (the model's tidal threshold) after periapsis, 391 u at the built radius"
+   },
+   "claims": [
+    {
+     "id": "hole-mass",
+     "kind": "cardNumber",
+     "card": "a supermassive black hole (2000 M☉)",
+     "value": 2000,
+     "unit": "Msun",
+     "tolerance": 0.02
+    },
+    {
+     "id": "supermassive",
+     "kind": "pattern",
+     "card": "a supermassive black hole",
+     "measure": "the hole's mass is at least 100,000 Msun, the conventional lower bound of the class",
+     "threshold": 100000,
+     "unit": "Msun"
+    },
+    {
+     "id": "objects",
+     "kind": "count",
+     "card": "Multiple objects approach",
+     "measure": "at least two bodies (planets, gas giants, stars) approach the hole at t = 0, read from the built world",
+     "value": 2,
+     "what": "approaching bodies, at least"
+    },
+    {
+     "id": "planets",
+     "kind": "count",
+     "card": "planets and gas giants are stretched",
+     "measure": "at least one planet or gas giant is present at t = 0",
+     "value": 1,
+     "what": "planets or gas giants, at least"
+    },
+    {
+     "id": "torn",
+     "kind": "pattern",
+     "card": "torn apart by extreme tidal forces",
+     "measure": "the star has lost more than half its mass by the time it leaves the threshold",
+     "threshold": 0.5
+    },
+    {
+     "id": "debris",
+     "kind": "pattern",
+     "card": "spectacular debris streams",
+     "measure": "debris bodies alive when the star leaves the threshold, at least 20, and the count at 30, 60 and 120 frames a second agree to a spread (max minus min over the mean) of at most 0.2, the bound of 460's rule R5",
+     "threshold": 20,
+     "bound": 0.2
+    },
+    {
+     "id": "tidal-threshold",
+     "kind": "pattern",
+     "card": "(the model threshold)",
+     "measure": "the periapsis of the star's first pass is inside the threshold of 5 hole radii, recorded with the distance in u"
+    },
+    {
+     "id": "within-60s",
+     "kind": "pattern",
+     "card": "the star reaches periapsis",
+     "measure": "seconds of play at 60 frames a second until that event first happens in the run, 3,600 frames at the most",
+     "bound": 60,
+     "unit": "s"
+    },
+    {
+     "id": "wait",
+     "kind": "pattern",
+     "card": "(time to periapsis)",
+     "measure": "seconds of play to the first periapsis at 60 frames a second, at least 5 s (the aim of this review)",
+     "unit": "s",
+     "bound": 5
+    }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Change the speed; the star's pass through periapsis and the stream that follows play out faster or slower."
+  }
+ }
+}
