@@ -24,7 +24,7 @@
         "control": "tau"
       }
     },
-    "orbital-energy/write-down-the-dividing-speed": {
+    "orbital-energy/bracket-the-dividing-speed": {
       "back": null,
       "gone": null
     },
@@ -42,6 +42,14 @@
       },
       "d3": {
         "control": "distance"
+      }
+    },
+    "goldilocks-question/two-runs-one-orbit": {
+      "e1": {
+        "control": "ecc"
+      },
+      "e2": {
+        "control": "ecc"
       }
     },
     "tides/choose-four-distances": {
