@@ -89,7 +89,9 @@ let depth = 0;
 export function withSeed(seed, fn) {
   const real = Math.random;
   const gen = mulberry32(seed);
-  Math.random = gen;
+  // Counted, not changed: the same values in the same order.
+  let n = 0;
+  Math.random = () => (n++, gen());
   depth++;
   try {
     const out = fn();
@@ -107,8 +109,14 @@ export function withSeed(seed, fn) {
   } finally {
     depth--;
     Math.random = real;
+    lastDraws = n;
   }
 }
+
+let lastDraws = 0;
+
+/** @returns {number} How many draws the last seeded run made (0: it has no random choices) */
+export const drawsLastSeeded = () => lastDraws;
 
 /** @returns {boolean} True while a seeded region is on the stack */
 export const isSeeded = () => depth > 0;

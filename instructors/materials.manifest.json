@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 310,
-  "sourceDigest": "cb6d012aa2a42e3eba66ab04183aeefb2825d570b66b43fd1e2b0bc5dc6ce31c",
+  "sourceDigest": "222f515d0da39f88638a0625583892c55591de88d41734d0a290fdb66ff03dc8",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -294,7 +294,7 @@
     "js/i18n/en.activities.js": "f20cf171d13a956aed5e7f15319f7ef93a918ccbc803fd441e5b08394488d5d5",
     "js/i18n/en.exoplanet.js": "a87e5ac1dae771959915b86b2c4caee978f5c47facb593ca5371bda37e0528b3",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
-    "js/i18n/en.js": "b71a14bd20f217c18a43c2ec5eba63618189434ffd3fb85112e4d9da07d5c966",
+    "js/i18n/en.js": "2e27c4c8e800a63dff811eeba0170863299701edd406760f5b6877c8b76e2f4c",
     "js/i18n/en.lab3dGuides.js": "16c0b1b8e69ec216b5a57a361e90aa854e3fef39b86242612370c7c71aaf7520",
     "js/i18n/en.missionLabGuides.js": "6c859aefad385c14245218a4d53514fb35ce1443c1fcb3b055575137a6a6d086",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
@@ -331,7 +331,7 @@
     "js/platform/checker.js": "e6c1141b4c3045f70e610c1c02d6f53fb61e44a34999fdcce8f938085ae377db",
     "js/platform/common.js": "f3bf2f1665803847f2486ac4322bc646847ec4b2e0b1e4745504b0f395f0fee4",
     "js/populationsGuideDocs.js": "0b22cd19ccaec3f16e16165a192b41d19fb6c78484623c5255966cc66c84906c",
-    "js/rng.js": "f42b490eeeace3f87e198be1ae6df1681ff12adc06b1ac5f3445b64c13afbd03",
+    "js/rng.js": "b15107923f38764661c209e933c2a11e26b505af127baa0b51e973487066aa21",
     "js/rubric.js": "7a01bf33f3d2789d1f6ec7759913e0a108bf9424f20671a35250bd6679e440f2",
     "tools/build-instructor-materials.js": "43d77d03e15616b4e445336ff9aa4317662867068801b0698d08b791bfcbf35c",
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
