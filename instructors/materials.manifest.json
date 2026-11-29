@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 310,
-  "sourceDigest": "f62de7c7d4b21fa64880d9847e11df666c22ba3f337d7e83242c2c4825162a19",
+  "sourceDigest": "0c9b1fe96a7e453df1db5ffd7273faa3701fa43e61be89635be745e875b89089",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -45,9 +45,9 @@
     "js/data/instructorContent.es.js": "471a388f9e2abfbe837cdad387388f52f0a547d2ae5f466e66fa5680866d5d3c",
     "js/data/instructorContent.js": "7bb7e1a8583670984de979a1a1a5cd03c8c70403553c25d2b463bc56a4d2473b",
     "js/data/instructorExpectations.es.js": "5ec751fabe0ed60f692799c260ab8f383ffae25379c4b426efdd4351e0ae00ee",
-    "js/data/instructorExpectations.js": "7afbccffc947995694871e6d8d94805e457ae7b1fad7f8729d2ab7606c0b57a9",
+    "js/data/instructorExpectations.js": "667e8f85891ebd41e207fc0dfd2f42ae1122edaacceab312b891013a20b05e92",
     "js/data/instructorFlow.es.js": "f1c087e5240114351245f6a7fa7ad9b3efd269ec6d415183fd945ac95534fd86",
-    "js/data/instructorFlow.js": "43773b5d2cea9e3c6c4c787221685b17672a04df5285a9cae7ed5b4845dbed2f",
+    "js/data/instructorFlow.js": "c1a3262055840d72483af6c1d94caa57c998e59391bfe08f98fe8848d0e803e4",
     "js/data/instructorLabels.js": "e43910350dbc39fc464736852d20357a95adf5b633325ebfdfdeabbb6b029fc7",
     "js/data/investigations.js": "7f6a5cc9ff0e558cd409897558206a35bcf117ce83e0ce1f77fb5d8d3ea24b58",
     "js/data/investigations/a-lens-passing-by.js": "acf7fb524e06a6e1c07af26f8b676d366875cb26204a451120ee733651a02056",
@@ -58,7 +58,7 @@
     "js/data/investigations/binaries-sequence.js": "c55578a36fdd97af6cc11832cf9b4445dced5cb49abd77ac377d944d060b1e32",
     "js/data/investigations/binary-masses-sequence.js": "47670ac6193214d45ee1e1c8f70c14cf5f55bcdfe2cd6e9dd97c8de8735fd86a",
     "js/data/investigations/binary-star-planets.js": "c07fb4d15cdc27dcde32c4afce9cb149577d93c9c7e996e1c68c9d8cfddf20f8",
-    "js/data/investigations/black-holes.js": "2edcc87a8f89961762bcc94682abdde3d3d2cc59adc45e020bce7bd4b676d4c1",
+    "js/data/investigations/black-holes.js": "d1cf2b3a1dae21f792dd438084beb6cfeba40124958bd5aa2d0b8f760a4f2173",
     "js/data/investigations/butterfly-effect.js": "ea13191046a74c1bfca58170efcea8def1e0d16e8a86ff454ad60ad1828e6ffe",
     "js/data/investigations/catalog.js": "c24c233767ebd28a49066263de0c3db6eca72298a925e62ece364eec38dfc04f",
     "js/data/investigations/cluster-membership.js": "e54dc9191cb2b66f4b55ad3dfd268bceacbc7f7a09e38eb1d2320069fac69617",
@@ -154,7 +154,7 @@
     "js/data/investigations/es/atmosphere-sequence.js": "98d8ccd4105dc82d638b1a0fde2c19804a8aaefb79c8f216adeab9796c349e95",
     "js/data/investigations/es/bending-light.js": "f829d275b78b89ffcbf678ffd4b4f9980cbb531a5bc3ce80b9bbd6b5b31abb65",
     "js/data/investigations/es/binary-star-planets.js": "6d54d1d2ac98e6e41702b1b658c8c498e2353efe068de558279f50bfe24fb058",
-    "js/data/investigations/es/black-holes.js": "7c1a2560b46a8ca54988d403033872fc862d0e0d327071f8fbd253b86b31038e",
+    "js/data/investigations/es/black-holes.js": "420626edc9eb2cc72f8a2d7d84ad8711abca967e3379582d4d9fd09680013e99",
     "js/data/investigations/es/butterfly-effect.js": "2af00ba76a32d4adb47fdadd0dee437ebb7990689dd6b1365b6077bff8333bb9",
     "js/data/investigations/es/cluster-membership.js": "ce06fed830d6a0288e50766b8b475d396bd8308ec189d249b78a353c478de426",
     "js/data/investigations/es/color-and-temperature.js": "adf69c99005335493a3ab93da14b23780751b20fd65ab719c4664a2d25f1b88d",
@@ -337,5 +337,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "8e1998993dfd5cc7a0a9f613f624b7e32076e8e42de7be97bf5233c7819f1eae"
+  "contentDigest": "3c16a392d344d8b56a7e34a85952675638310cac3ccd474005da54f6ab32d725"
 }

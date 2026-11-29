@@ -5,13 +5,13 @@
     "transit-photometry",
     "what-is-a-gravitational-wave",
     "power-law-gravity",
-    "lagrange-points",
+    "black-holes",
     "measuring-the-moon",
     "missing-mass",
+    "lagrange-points",
     "orbital-energy",
     "tides",
     "weighing-stars",
-    "black-holes",
     "a-night-at-the-telescope",
     "butterfly-effect",
     "extending-an-experiment",
@@ -184,11 +184,11 @@
       "key:read.canvas",
       "lock:null"
     ],
-    "lagrange-points": [
-      "key:explore.requires",
-      "key:explore.rubric",
+    "black-holes": [
       "key:predict.misconceptions",
-      "lock:{\"placement\":true}"
+      "key:question.checklist",
+      "key:read.explainView",
+      "key:read.motion"
     ],
     "measuring-the-moon": [
       "key:predict.hints",
@@ -202,11 +202,15 @@
       "key:explore.decides",
       "key:explore.depth"
     ],
+    "lagrange-points": [
+      "key:explore.requires",
+      "key:explore.rubric",
+      "lock:{\"placement\":true}"
+    ],
     "orbital-energy": [
       "key:explore.compare",
       "key:explore.evidence",
-      "key:question.rubricCriteria",
-      "key:read.motion"
+      "key:question.rubricCriteria"
     ],
     "tides": [
       "key:explore.canvas",
@@ -217,10 +221,6 @@
       "key:explore.showBarycenter",
       "key:measure.showBarycenter",
       "key:read.showBarycenter"
-    ],
-    "black-holes": [
-      "key:question.checklist",
-      "key:read.explainView"
     ],
     "a-night-at-the-telescope": [
       "key:question.reflect"
@@ -310,17 +310,17 @@
   ],
   "totals": {
     "investigations": 124,
-    "steps": 2008,
+    "steps": 2010,
     "activityCuts": 6,
     "lessonTokens": 184,
     "activityTokens": 29,
     "stepTypes": {
       "read": 379,
-      "predict": 211,
-      "measure": 526,
+      "predict": 212,
+      "measure": 528,
       "ellipse": 1,
       "question": 749,
-      "explore": 141,
+      "explore": 140,
       "wedges": 1
     }
   }
