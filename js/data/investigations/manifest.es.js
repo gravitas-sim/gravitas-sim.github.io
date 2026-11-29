@@ -234,7 +234,7 @@ export const MANIFEST = [
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/lagrange-point-lab.webp',
     stepCount: 20,
-    gradedCount: 9,
+    gradedCount: 8,
     objectiveCount: 6,
   },
   {
@@ -259,8 +259,8 @@ export const MANIFEST = [
     level: 'Astronomía introductoria',
     thumbnail: 'images/investigations/listening-to-spacetime.webp',
     series: 'Ondas gravitacionales',
-    stepCount: 32,
-    gradedCount: 18,
+    stepCount: 33,
+    gradedCount: 19,
     objectiveCount: 9,
   },
   {

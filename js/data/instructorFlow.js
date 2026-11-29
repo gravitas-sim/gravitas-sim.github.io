@@ -823,7 +823,7 @@ export default {
       {
         from: 'break-it',
         to: 'the-orbit-that-crosses-and',
-        text: 'The paired control and the awkward case. Europa moved one percent out and the argument circulates in forty-seven Io orbits. Then Callisto’s 7:3, which stays inconclusive for the whole run, and the question of what that establishes.',
+        text: 'The paired control and the awkward case. Europa moved one percent out and the argument circulates in forty to fifty Io orbits. Then Callisto’s 7:3, which stays inconclusive for the whole run, and the question of what that establishes.',
       },
       {
         from: 'measure-pluto-s-resonance',
@@ -1069,18 +1069,18 @@ export default {
       },
       {
         from: 'open-the-neck',
-        to: 'accessible-not-reachable',
-        text: 'Open the L1 neck with a burn, and predict what an open neck licenses. Everyone opens it differently, which is deliberate and is why the next two screens exist.',
+        to: 'one-region-two-directions',
+        text: 'Open the L1 neck with a burn, and predict what two directions from the same start will do with it. Everyone opens it differently, which is deliberate and is why the next screen exists.',
       },
       {
-        from: 'predict-same-region-same-path',
+        from: 'watch-it-not-cross',
         to: 'watch-it-not-cross',
         text: 'The controlled version, and the heart of the second act: one tracer, one place, one speed, two directions, so the accessible region is identical by construction and the trajectory is the only thing left that can differ. About a minute of running. Budget time here and resist resolving the ambiguity beyond what the runs show - "did not cross in two periods" is the whole finding.',
       },
       {
         from: 'stability-is-different',
         to: 'trojans',
-        text: 'Stability as a third question, the surprise that L4 and L5 are stable at maxima, and the Trojans. This is the part students remember.',
+        text: 'Stability as a third question, a prediction, then the nudge test: a tracer at rest beside L1 and beside L4, nudged by an amount each student chooses and watched for as long as they choose. L1 loses its tracer however small the nudge; L4 holds one of 0.005 separations or less, at forty to fifty times the nudge, because this system is near Routh\u2019s limit. Then the Trojans. Budget a few minutes for the nudge test and for the argument about nudge size.',
       },
       {
         from: 'break-it',
@@ -1097,7 +1097,7 @@ export default {
       {
         from: 'watch-the-pair',
         to: 'follow-a-disturbance-outward',
-        text: 'The source and its rhythm — Screen 6 is the one to slow down on. Students reliably answer "a full orbit"; the half-orbit answer, and the reason for it - two identical objects swapped over look the same - is what makes the factor of two on screen 16 land rather than being a fact to memorize. Screen 7 introduces the ring overlay and says plainly that the speed is slowed and the rings are not matter.',
+        text: 'The source and its rhythm — Screen 6 is the one to slow down on. Students reliably answer "a full orbit"; the half-orbit answer, and the reason for it - after half a turn the line through the pair points the same way again, whichever object is at which end - is what makes the factor of two on screen 16 land rather than being a fact to memorize. Screen 7 introduces the ring overlay and says plainly that the speed is slowed and the rings are not matter.',
       },
       {
         from: 'freely-floating-markers',
@@ -1133,7 +1133,7 @@ export default {
       },
       {
         from: 'predict-heavier',
-        to: 'the-one-mass-that-matters',
+        to: 'compare-two-different-binaries',
         text: 'Mass. A prediction about time in band, the first controlled comparison, a three-way table, and the chirp-mass surprise. Screen 13 lands best if students have not been told the answer at screen 11.',
       },
       {
@@ -1157,9 +1157,9 @@ export default {
         text: 'The real data. Students find the seven-millisecond shift and the sign flip themselves before the readout confirms them, then see the residual. Do not shortcut the finding.',
       },
       {
-        from: 'five-recordings',
+        from: 'the-loudest-on-the-map',
         to: 'measured-or-supplied',
-        text: 'Five more mergers, read from open strain. The measurement screen and the ranking prediction are the core: students rank four pairs by chirp mass from a frequency they read themselves, before any catalog value is on the screen, and the catalog confirms it. Budget twenty minutes. Screen 27 is where the class learns why the highest signal-to-noise event is the one with nothing measurable on its map, and screen 29 asks the question the whole block is for: what was measured here, and what was supplied.',
+        text: 'A prediction about GW170817, then five more mergers, read from open strain. The measurement screen and the ranking prediction are the core: students rank four pairs by chirp mass from a frequency they read themselves, before any catalog value is on the screen, and the catalog confirms it. Budget twenty minutes. Screen 28 marks the GW170817 prediction made at screen 23 and is where the class learns why the highest signal-to-noise event is the one with nothing measurable on its map, and screen 30 asks the question the whole block is for: what was measured here, and what was supplied.',
       },
       {
         from: 'your-own-experiment',

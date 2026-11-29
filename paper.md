@@ -25,7 +25,7 @@ Gravitas is a browser-based gravitational sandbox and a suite of guided
 investigations for introductory and general-education astronomy. It ships 61
 configurable scenarios drawn from real and idealized systems, and 146 guided
 investigations (124 that run in the simulation and 22 in the Observatory, the
-3-D lab and the mission lab). The 60 that run in the simulation have 1535 steps
+3-D lab and the mission lab). The 60 that run in the simulation have 1536 steps
 in which a student predicts an outcome, changes one thing, measures the result,
 and revises the prediction against what they measured. It runs entirely
 client-side as a static site, requires no account and no installation, works
@@ -176,8 +176,8 @@ reproducible pipeline.
 # Accessibility, offline use and low-end hardware
 
 The interface targets WCAG 2.2 Level AA. An automated axe-core sweep runs over
-60 surfaces in two languages, every one in all four
-themes — 480 runs — with no rule disabled,
+61 surfaces in two languages, every one in all four
+themes — 488 runs — with no rule disabled,
 and a second suite covers focus order, focus traps, Escape handling, focus
 restoration, heading order, landmarks, reflow, reduced motion and the canvas
 description. Automated checks are a floor rather than a ceiling, and the

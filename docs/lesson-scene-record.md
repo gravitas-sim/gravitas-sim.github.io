@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1535 steps: 1392 steps
-declare a scene, 165 let a reader change one, 177 read the
+Across 124 investigations and 1536 steps: 1393 steps
+declare a scene, 166 let a reader change one, 177 read the
 running integration, 1002 show a prescribed model result, 159 draw
 on a stored dataset, 873 put a self-contained panel beside the text,
 398 keep something, and 79 are prose.
 Of 206 prediction loops, 206 are returned to,
-205 produce a measurement before they are answered, and
+204 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 204 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 4, portrait on 7, quiet on 96; 1428 state none.
+The canvas behind a step is stated as scene on 4, portrait on 7, quiet on 96; 1429 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -263,16 +263,16 @@ The canvas behind a step is stated as scene on 4, portrait on 7, quiet on 96; 14
 
 ## Where Can It Get To? (`lagrange-points`)
 
-- **Steps:** 20. Scene declared on 20; a reader can change something on 3; 17 declare a scene nobody on that step can touch.
+- **Steps:** 20. Scene declared on 20; a reader can change something on 4; 16 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 3 live engine, 0 prescribed model, 0 stored dataset, 0 self-contained panel.
 - **What students do:** read, commit-a-prediction, record-values, run-the-simulation, choose-an-option, open-a-body-inspector, tick-a-checklist, answer-in-words.
 - **Objects the steps declare:** primary, secondary, tracer.
 - **Instruments:** none.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-forbidden → read-the-constant, open-the-neck → read-the-constant; accessible-not-reachable → nothing measured → watch-it-not-cross; predict-same-region-same-path → watch-it-not-cross → watch-it-not-cross; predict-stability → break-it → break-it.
+- **Prediction loops:** predict-forbidden → read-the-constant, open-the-neck → read-the-constant; one-region-two-directions → watch-it-not-cross → watch-it-not-cross; predict-stability → break-it → nudge-l1-and-l4 (answered without a number).
 - **Recovery:** wrong body: the step binds the object by name, so there is none; reset: rebuilds the scenario on arrival; missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand; ambiguous result: nothing marks these, they are a record; null result: the probe names what is missing.
-- **Scene rebuilds:** 3 step(s) on arrival (two-stars-and-a-speck, predict-same-region-same-path, watch-it-not-cross).
+- **Scene rebuilds:** 3 step(s) on arrival (two-stars-and-a-speck, one-region-two-directions, watch-it-not-cross).
 - **Accepted central experiment** (reviewed 2026-09-11): object `tracer`, control the sandbox: place a tracer and run it in the rotating frame, measures the Jacobi constant, and whether the neck is open, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What Is a Gravitational Wave? (`what-is-a-gravitational-wave`)
@@ -291,14 +291,14 @@ The canvas behind a step is stated as scene on 4, portrait on 7, quiet on 96; 14
 
 ## Listening to Spacetime (`listening-to-spacetime`)
 
-- **Steps:** 32. Scene declared on 30; a reader can change something on 22; 8 declare a scene nobody on that step can touch.
+- **Steps:** 33. Scene declared on 31; a reader can change something on 22; 9 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 31 prescribed model, 9 stored dataset, 9 self-contained panel.
 - **What students do:** commit-a-prediction, change-a-scene-object, move-an-instrument-control, press-an-instrument-preset, press-an-instrument-button, tick-a-checklist, record-values, answer-in-words, choose-an-option, read.
 - **Objects the steps declare:** bh.
 - **Instruments:** gw-lab, gw-real, gw-events.
 - **Stored data:** GW150914 strain, as published (observation); Five GWOSC events, whitened strain (observation).
 - **Evidence kept:** notebook-fields, instrument-capture.
-- **Prediction loops:** an-unlabeled-signal → three-things-called-a-wave, find-your-way-around → three-things-called-a-wave; predict-as-it-tightens → watch-the-waves, two-crests-per-orbit, frequency-early-and-late, stop-at-a-milestone, explain-the-chirp → watch-the-waves; predict-heavier → change-one-thing, measure-time-in-band, the-one-mass-that-matters → change-one-thing; predict-twice-as-far → test-distance, edge-on, three-sources, where-the-model-stops, add-the-noise, looks-like-is-not-enough, what-they-actually-recorded, model-against-measurement, five-recordings, the-same-moment → test-distance; rank-before-the-catalog → what-the-catalog-says, the-one-you-cannot-measure, the-model-on-five, measured-or-supplied, your-own-experiment, what-the-signal-tells-you → what-the-catalog-says.
+- **Prediction loops:** an-unlabeled-signal → three-things-called-a-wave, find-your-way-around → three-things-called-a-wave; predict-as-it-tightens → watch-the-waves, two-crests-per-orbit, frequency-early-and-late, stop-at-a-milestone, explain-the-chirp → watch-the-waves; predict-heavier → change-one-thing, measure-time-in-band, compare-two-different-binaries → change-one-thing; predict-twice-as-far → test-distance, edge-on, three-sources, where-the-model-stops, add-the-noise, looks-like-is-not-enough, what-they-actually-recorded, model-against-measurement → test-distance; the-loudest-on-the-map → five-recordings, the-same-moment → the-one-you-cannot-measure; rank-before-the-catalog → what-the-catalog-says, the-one-you-cannot-measure, the-model-on-five, measured-or-supplied, your-own-experiment, what-the-signal-tells-you → what-the-catalog-says.
 - **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `bh`, control gw-lab/m1, measures time in band, and peak strain, against mass and distance, evidence `instrument-capture`, covered by `e2e/centralExperiments.spec.js`.

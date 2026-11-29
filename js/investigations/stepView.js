@@ -178,6 +178,13 @@ export function stepMarkup(step, c) {
     `<h3 class="inv-step-title">${markHeld(active?.steps, step, visited)}${escape(step.title)}</h3>`,
     `<div class="inv-step-body"><p>${prose(step.body)}</p></div>`,
   ];
+  // A lesson whose task depends on how big a body is carries the canvas's
+  // own size line beside the task, as the button that opens the Sizes
+  // statement: its words and its dialog, not a second statement.
+  if (active?.sizes)
+    parts.push(
+      `<p class="inv-sizes"><button type="button" data-open-sizes>${escape(t('canvas.sizeDisclosure'))}</button></p>`
+    );
 
   if (step.type === 'wedges') {
     const n = getAreaSweepWedges();
@@ -700,6 +707,12 @@ export function bindStepInputs(h) {
     document.getElementById('objectInspector')?.style.display === 'none'
   )
     import('../orbitGeometryOverlay.js').then(m => m.setOrbitGeometry(false));
+  const sizes = els.body.querySelector('[data-open-sizes]');
+  sizes?.addEventListener('click', () =>
+    import('../sizeStatement.js')
+      .then(m => m.openSizeStatement(sizes))
+      .catch(() => announce(t('sizes.offline')))
+  );
   els.body.querySelector('[data-change]')?.addEventListener('click', () => {
     delete h.responses()[id];
     h.save();
@@ -1398,4 +1411,23 @@ export function wireExplainer(button, keyOf, opts) {
     },
     opts
   );
+}
+
+/**
+ * The lesson's declared time ("35-45 min") scaled to what is on offer: an
+ * assignment is part of the lesson, and a deeper level is more of it. Whole
+ * minutes, and the declared text untouched when nothing is scaled.
+ * @param {object} lesson - Its `duration`, e.g. '35-45 min', and its steps
+ * @param {number} count - Steps on offer now
+ * @param {number} full - Steps the time is for, 0 for the core ones
+ * @returns {string} The range to show
+ */
+export function plannedTime({ duration, steps }, count, full) {
+  const base = full || steps.filter(s => (s.depth ?? 'core') === 'core').length;
+  const m = /^(\d+)\s*-\s*(\d+)(.*)$/.exec(duration || '');
+  const f = base ? count / base : 1;
+  if (!m || !(f > 0) || Math.abs(f - 1) < 0.03) return duration || '';
+  const lo = Math.max(1, Math.round(m[1] * f));
+  const hi = Math.max(lo, Math.round(m[2] * f));
+  return `${lo === hi ? lo : `${lo}-${hi}`}${m[3]}`;
 }

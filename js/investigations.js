@@ -18,6 +18,7 @@ import {
   persisted,
   resetExplainer,
   wireExplainer,
+  plannedTime,
   progressFor,
   fieldModule,
   estimateHolds,
@@ -64,10 +65,6 @@ import {
 import * as timeline from './timeline.js';
 
 import {
-  bh_list,
-  stars,
-  neutron_stars,
-  white_dwarfs,
   DT,
   getSimulationTime,
   setSimulationTime,
@@ -88,7 +85,12 @@ import {
   measuredHalfRange,
   observedStar,
 } from './radialVelocity.js';
-import { orbitalElements, dominantPrimary, pairEnergy } from './orbital.js';
+import {
+  orbitalElements,
+  pairEnergy,
+  primaryOf,
+  PRIMARY_KINDS,
+} from './orbital.js';
 import {
   formatDistance,
   formatSpeed,
@@ -132,6 +134,7 @@ import {
   transitGeometry,
 } from './lightCurve.js';
 import { encodePayload, parseDocument, shareUrl } from './shareState.js';
+import { payloadFromSetup } from './shareState.js';
 // From js/notify.js rather than through js/controls.js, which only re-exports
 // them: going through controls put this module in a cycle (controls
 // dynamic-imports the loader, the loader this) that a convenience re-export alone made.
@@ -174,7 +177,6 @@ import {
   stageContext,
   stageLoaded,
   stageMemo,
-  payloadFromSetup,
   pinLessonStep,
   stageOf,
   stageScale,
@@ -319,13 +321,12 @@ bindPersistence({
 function probeContext() {
   const G = SETTINGS.gravitational_constant;
   const selected = state.selectedObject?.object || null;
-  const primaries = [...bh_list, ...stars, ...neutron_stars, ...white_dwarfs];
-
-  const primaryOf = body =>
-    dominantPrimary(
-      body,
-      primaries.filter(p => p !== body)
-    );
+  // The inspector's primary rule (js/orbital.js); mu stays G(M + m), as the
+  // probes have always read it, so no two-body module loads with a lesson.
+  const candidate = c => c.mass > 0 && PRIMARY_KINDS.has(c.kind);
+  const primaryFor = body => primaryOf(body, allBodies().filter(candidate));
+  const elementsFor = (body, primary) =>
+    primary ? orbitalElements(body, primary, G) : null;
 
   return {
     selected,
@@ -334,13 +335,12 @@ function probeContext() {
     elements: body => {
       const b = body || selected;
       if (!b) return null;
-      const primary = primaryOf(b);
-      return primary ? orbitalElements(b, primary, G) : null;
+      return elementsFor(b, primaryFor(b));
     },
     energy: body => {
       const b = body || selected;
       if (!b) return null;
-      const primary = primaryOf(b);
+      const primary = primaryFor(b);
       return primary ? pairEnergy(b, primary, G) : null;
     },
     distance: formatDistance,
@@ -459,8 +459,8 @@ function probeContext() {
       const star = observedStar();
       if (!star) return null;
       const velocity = currentRadialVelocity();
-      const primary = primaryOf(star);
-      const el = primary ? orbitalElements(star, primary, G) : null;
+      const primary = primaryFor(star);
+      const el = elementsFor(star, primary);
       const angle = Math.atan2(star.pos.y, star.pos.x);
       return {
         star,
@@ -485,7 +485,7 @@ function probeContext() {
     habitability: body => {
       const planet = body || selected;
       if (!planet) return null;
-      const star = primaryOf(planet);
+      const star = primaryFor(planet);
       if (!star) return null;
       const props = stellarPropertiesFor(star);
       if (!props) return null;
@@ -1538,26 +1538,6 @@ function clock() {
 /** The steps the lesson's declared time is for: the whole lesson at core depth. */
 let fullSteps = 0;
 
-/**
- * The lesson's declared time ("35-45 min") scaled to what is on offer: an
- * assignment is part of the lesson, and a deeper level is more of it. Whole
- * minutes, and the declared text untouched when nothing is scaled.
- *
- * @param {string} duration - The lesson's range, e.g. '35-45 min'
- * @param {number} count - Steps on offer now
- * @returns {string} The range to show
- */
-function plannedTime(duration, count) {
-  const base =
-    fullSteps || active.steps.filter(s => inDepth(s, 'core')).length || 0;
-  const m = /^(\d+)\s*-\s*(\d+)(.*)$/.exec(duration || '');
-  const f = base ? count / base : 1;
-  if (!m || !(f > 0) || Math.abs(f - 1) < 0.03) return duration || '';
-  const lo = Math.max(1, Math.round(m[1] * f));
-  const hi = Math.max(lo, Math.round(m[2] * f));
-  return `${lo === hi ? lo : `${lo}-${hi}`}${m[3]}`;
-}
-
 /** The where line: step, depth and time against what the lesson declares. */
 function renderWhere(seen) {
   const w = els.where;
@@ -1569,7 +1549,7 @@ function renderWhere(seen) {
     .replace('{total}', seen.length)
     .replace('{depth}', depthName ? ` · ${depthName}` : '')
     .replace('{m}', Math.floor(spent / 60))
-    .replace('{planned}', plannedTime(active.duration, seen.length));
+    .replace('{planned}', plannedTime(active, seen.length, fullSteps));
 }
 
 function renderFooter() {
@@ -1951,7 +1931,7 @@ async function changeDepth(by) {
   ({ depth, deepest, depthName } = r);
   depthChoice = depth;
   active = r.lesson;
-  announce(r.said);
+  toast(r.said);
   goToStep(r.at);
 }
 
@@ -2049,20 +2029,27 @@ export async function openInvestigation(id, opts = {}) {
   depthChoice = null;
   deepest = 'core';
   depthName = '';
+  els.depthNote.hidden = true;
   const mem = inv.depths && !authoring && peekDepth(id);
-  if (mem && opts.depth) mem.depth = opts.depth;
+  let depthSaid = '';
   if (
     opts.assignment?.d ||
-    mem?.depth ||
-    mem?.deepest ||
-    /^[ma]/.test(mem?.level)
+    (mem && (opts.depth || mem.depth || mem.deepest || /^[ma]/.test(mem.level)))
   ) {
     const m = await (
       await import('./investigations/depth.js')
-    ).openDepth(inv, mem, opts.assignment, getLocale());
+    ).openDepth(inv, mem, opts.assignment, getLocale(), {
+      link: opts.depth,
+      note: els.depthNote,
+      change: changeDepth,
+    });
     if (generation !== openGeneration) return;
     ({ inv, depth, depthChoice, deepest, depthName } = m);
+    depthSaid = m.said;
   }
+  // Core needs no download: its name is in the page.
+  if (!depthName && inv.depths)
+    depthName = els.where.dataset[getLocale() === 'es' ? 'coreEs' : 'coreEn'];
   await loadSeams(inv);
   if (generation !== openGeneration) return;
   // Every step key is written into the panel's attributes and selectors. The
@@ -2187,7 +2174,7 @@ export async function openInvestigation(id, opts = {}) {
   }
   if (generation !== openGeneration) return;
   startProbeLoop();
-  announce(t('inv.announce.started', { title: inv.title }));
+  announce(`${t('inv.announce.started', { title: inv.title })} ${depthSaid}`);
 }
 
 /**
@@ -2607,6 +2594,7 @@ export function initInvestigations({ signal } = {}) {
     scaleBtn: document.getElementById('investigationScale'),
     depth: document.getElementById('investigationDepth'),
     depthState: document.getElementById('investigationDepthState'),
+    depthNote: document.getElementById('investigationDepthNote'),
     deeper: document.getElementById('investigationDeeper'),
     shallower: document.getElementById('investigationShallower'),
     prev: document.getElementById('investigationPrev'),

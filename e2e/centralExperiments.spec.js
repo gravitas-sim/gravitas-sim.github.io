@@ -56,6 +56,7 @@ import {
   toolAction,
   walkToSid,
   captures,
+  progressOf,
   row,
 } from './centralExperiment.js';
 
@@ -1005,15 +1006,71 @@ test.describe('the central experiment of each investigation', () => {
 
     await expectVerdictRevealed(page, plan, predict);
 
-    // The ring's change in length is what the lesson asks to be written down.
+    // The strain is taken from the readout by the reader's press, as printed,
+    // and kept with where it came from.
     const evidenceSid = 'measure-a-change-in-length';
     await walkToSid(page, plan, evidenceSid);
-    const evidence = {
-      toy: '0.02',
-      real: Math.abs(horizontal).toExponential(2),
-    };
-    await recordFields(page, id, evidenceSid, evidence);
+    await recordFields(page, id, evidenceSid, { toy: '0.0001' });
+    const real = page.locator(
+      `#investigationBody [data-field="${id}:${evidenceSid}:real"]`
+    );
+    await page.locator('#investigationBody [data-take="real"]').click();
+    await expect(real).not.toHaveValue('');
+    const taken = await real.inputValue();
+    expect(taken).toBe(
+      row(await readout(page), /^strain amplitude/i).text.trim()
+    );
+    expect(taken).toMatch(/×10⁻²¹$/);
+    const evidence = { toy: '0.0001', real: taken };
     await expectEvidenceRetained(page, id, evidenceSid, evidence);
+    const src = JSON.parse(
+      (await progressOf(page, id)).responses[`${id}:${evidenceSid}:real:src`]
+    );
+    expect(src.k).toBe('c');
+    expect(src.r).toBe('strainAmplitude');
+  });
+
+  test('what-is-a-gravitational-wave: the same source farther away halves the strain, and a reading at the wrong distance is told so', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'what-is-a-gravitational-wave';
+    const sid = 'the-same-source-farther-away';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const box = f =>
+      page.locator(`#investigationBody [data-field="${id}:${sid}:${f}"]`);
+    const take = async f => {
+      await page.locator(`#investigationBody [data-take="${f}"]`).click();
+      await expect(box(f)).not.toHaveValue('');
+    };
+    const values = {};
+    for (const [f, d] of [
+      ['a800', 800],
+      ['a1600', 1600],
+    ]) {
+      await setControl(page, 'distance', d);
+      await take(f);
+      values[f] = await box(f).inputValue();
+    }
+    // A reading taken at 1600 Mpc for the 400 Mpc box is the slip the step
+    // names; set the distance and the same press puts it right.
+    await take('a400');
+    await expect(page.locator('#investigationBody')).toContainText(
+      'That reading was taken at a larger distance than this field asks for.'
+    );
+    await setControl(page, 'distance', 400);
+    await take('a400');
+    values.a400 = await box('a400').inputValue();
+    const n = t => Number(t.replace(/\s*×10⁻²¹$/, ''));
+    expect(n(values.a400) / n(values.a800)).toBeCloseTo(2, 1);
+    expect(n(values.a800) / n(values.a1600)).toBeCloseTo(2, 1);
+    await expect(page.locator('#investigationBody')).toContainText(
+      'Halving each time the distance doubles.'
+    );
+    await expectEvidenceRetained(page, id, sid, values);
   });
 
   test('listening-to-spacetime: heavier pairs leave the band sooner @accepts:ce.listening-to-spacetime', async ({
@@ -1702,7 +1759,21 @@ test.describe('the central experiment of each investigation', () => {
       widths[0],
       'a bracket of a few days, not the whole loop'
     ).toBeLessThan(16);
-    expect(spread).toBeCloseTo((widths[0] + widths[1]) / 2, 1);
+    // The uncertainty is half of the two widths added, shown to 0.1 day. Each
+    // width is a difference of two readings taken to 0.1 day, so the mean of
+    // the two shown widths often lands on a half of the last digit (12.25) and
+    // the page shows it rounded (12.3). The shown value is within half a
+    // display step of the exact figure, and the 1e-9 is only floating point
+    // noise: toBeCloseTo(x, 1) fails when the two sit exactly 0.05 apart.
+    const exactSpread =
+      ((await v('a2_day')) -
+        (await v('a1_day')) +
+        ((await v('b2_day')) - (await v('b1_day')))) /
+      2;
+    expect(Math.abs(spread - exactSpread)).toBeLessThanOrEqual(0.05 + 1e-9);
+    expect(Math.abs(spread - (widths[0] + widths[1]) / 2)).toBeLessThanOrEqual(
+      0.05 + 1e-9
+    );
     // The loop is 72.7 days in the circular model the scene is built from;
     // the reading is that to within its own uncertainty, and a day of drift.
     expect(Math.abs(length - 72.7)).toBeLessThanOrEqual(spread + 1);
@@ -1935,6 +2006,81 @@ test.describe('the central experiment of each investigation', () => {
     await expectEvidenceRetained(page, id, measureSid, evidence);
 
     await expectVerdictRevealed(page, plan, predict);
+  });
+
+  test('lagrange-points: one prediction about two directions, and a nudge test at L1 and L4', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'lagrange-points';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    // The two near-identical predictions are one now, settled by the two runs.
+    const region = await walkToSid(page, plan, 'one-region-two-directions');
+    expect(region.reveal).toBe('watch-it-not-cross');
+    await commitPredictionHeld(page, region);
+
+    // Nothing on the screens before the stability prediction says which points
+    // are stable, and the panel leaves it out while the lesson is open.
+    const stability = await walkToSid(page, plan, 'predict-stability');
+    expect(stability.reveal).toBe('nudge-l1-and-l4');
+    await expect(page.locator('#investigationBody')).not.toContainText(
+      /saddle|maxim/i
+    );
+    await expect(page.locator('#cr3bpReadout')).not.toContainText('(stable)');
+    await expect(page.locator('#cr3bpReadout')).not.toContainText('Routh');
+    await commitPredictionHeld(page, stability);
+
+    await walkToSid(page, plan, 'nudge-l1-and-l4');
+    await expect(
+      page.locator('#investigationBody .inv-verdict').first()
+    ).toBeVisible();
+
+    // The test itself, through the panel's controls and the engine.
+    const section = page.locator('#cr3bpNudgeSection');
+    await expect(section).toBeVisible();
+    await section.locator('summary').click();
+    const run = async (point, size, periods) => {
+      await page.selectOption('#cr3bpNudgePoint', point);
+      await page.fill('#cr3bpNudgeSize', String(size));
+      await page.locator('#cr3bpNudgePlace').press('Enter');
+      return page.evaluate(
+        async ({ point, periods }) => {
+          const physics = await import('/js/physics.js');
+          const ui = await import('/js/ui.js');
+          const panel = await import('/js/cr3bpPanel.js');
+          const cr = await import('/js/cr3bp.js');
+          ui.state.paused = true;
+          const system = panel.readSystem();
+          const at = cr.lagrangePoints(system.mu).find(q => q.name === point);
+          const n = Math.sqrt(
+            (ui.SETTINGS.gravitational_constant *
+              (system.primary.mass + system.secondary.mass)) /
+              system.separation ** 3
+          );
+          const dt = 0.1;
+          let furthest = 0;
+          for (let i = 1; i <= (periods * 2 * Math.PI) / n / dt; i++) {
+            physics.updatePhysics(dt);
+            if (i % 10) continue;
+            const s = panel.readSystem();
+            const st = s?.verdict.ok ? panel.tracerState(s) : null;
+            if (!st) break;
+            furthest = Math.max(furthest, Math.hypot(st.x - at.x, st.y - at.y));
+          }
+          ui.state.paused = false;
+          return { placed: panel.nudgeReport(), furthest };
+        },
+        { point, periods }
+      );
+    };
+    const l4 = await run('L4', 0.003, 4);
+    expect(l4.placed.point).toBe('L4');
+    expect(l4.furthest, 'a small nudge at L4 stays small').toBeLessThan(0.2);
+    const l1 = await run('L1', 0.003, 0.4);
+    expect(l1.furthest, 'the same nudge at L1 does not').toBeGreaterThan(0.1);
   });
 
   test('butterfly-effect: two runs a nudge apart come apart exponentially @accepts:ce.butterfly-effect', async ({
