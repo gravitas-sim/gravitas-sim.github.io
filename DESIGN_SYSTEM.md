@@ -371,6 +371,74 @@ hint to the world it describes, in both languages.
 The R key, Home and a double tap are a different command: they centre the view
 at 1x zoom, and their shortcut is named for that.
 
+### Instructor page for preparing and reviewing
+
+The Teach page (`/teaching/`) is the pilot of this family (Prompt 371); the
+other instructor pages follow it in Prompt 491. As for the workspace, the
+family's direction is **proposed, not chosen**: the maintainer chooses it once
+from the matched captures in the pull request (rule 7.2 item 19), and until he
+does the family's surface rows stay FOUNDATIONS ONLY.
+
+**The job, first.** An instructor comes to prepare work or to read what came
+back, so the first screen holds the first action of that job and the path that
+finishes it, and nothing that is not part of it:
+
+- the title and one sentence that says what the page lets you do;
+- the start card: the first step's action (here, the first built-in course,
+  "Use as is"), then the remaining steps as text; the other choices of the
+  first step follow the steps, outside the first screen on a phone;
+- the facts (at a glance) and the contents list after the start card, then the
+  reference sections.
+
+On a phone the first screen has three choices: the shell's two and the first
+action (the Teaching ceiling in `tools/navigation-inventory.json`). Nothing
+between the shell and the first action takes a Tab stop.
+
+**Type and line length.** The document scale of `css/page.css` (h1 clamp 1.9 to
+3 rem, h2 `--text-xl`, body `--text-base`); the lede is one sentence at
+`--text-lg`. The text column stays at the wide document frame (1080 px).
+
+**Imagery.** None in the first screen. Where an instructor page shows a picture
+it is what students will see (a step as a student meets it, a figure from the
+lesson's model), never decoration.
+
+**States.** The first action is the one primary button of the first screen
+(`.ui-button.is-primary`, at least 44 px high); the other choices of that step
+are ordinary buttons. A fact that is not known when the page loads says so, as
+the at-a-glance cards already do.
+
+**Spacing.** The start card is a panel (`--surface-2`, an accent rule on its
+leading edge) with `--space-4` inside on a wide screen and `--space-3` on a
+phone; the hero above it is shortened to `--space-4` below.
+
+**Measured** at the base (72367dd1f) and after, Chromium, service workers
+blocked, theme Midnight, scroll 0:
+
+| Width | Language | First action y (px), before → after | Tab presses to it | Page length (viewports) |
+|---|---|---|---|---|
+| 1280 x 800 | en | 1257 → 445 | 36 → 10 | 28.7 → 28.8 |
+| 1280 x 800 | es | 1283 → 445 | 36 → 10 | 30.3 → 30.4 |
+| 390 x 844 | en | 2241 → 486 | 30 → 4 | 47.7 → 47.8 |
+| 390 x 844 | es | 2269 → 486 | 30 → 4 | 50.2 → 50.3 |
+
+Choices in the first screen after the change: 9 at 1280 (ceiling 20) and 3 at
+390 (ceiling 3). The page's length is Prompt 491's.
+
+**Alternatives for the maintainer's choice.** A, built: the start card alone
+across the column, the facts after it. B, captured only: at desktop width the
+start card on the left and the six facts in a column on the right (the first
+action at the same height; a phone is A). A third, a chooser of three cards
+(use a course, set one investigation, review submissions), was not composed:
+on a phone it puts five choices in the first screen, over the ceiling of three.
+
+**Task walk** (internal inspection, keyboard only, Chromium, both languages,
+1280 and 390): Teach, the adoption pages, Kepler's Laws, the assignment builder,
+tick a marked step, build, open the student preview. It completes at both
+widths in both languages; Tab presses per stage at 1280 are 53, 21, 26, 8, 33
+and 2 (390: 47, 15, 20, 8, 33, 2). The first stage is long because the
+adoption pages are linked from the Teach page's "Find something to teach"
+section, below the start card; that order is Prompt 491's.
+
 ## Breakpoints
 
 One scale, for every stylesheet, every page's own `<style>` and every script
