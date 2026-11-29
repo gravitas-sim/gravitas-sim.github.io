@@ -2713,7 +2713,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 0.6128 u/t against 40 u/t at the start; unbound at t = 0.1333"
+          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.1333"
         },
         {
           "rate": 30,
@@ -2797,7 +2797,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 0.6129 u/t against 40 u/t at the start; unbound at t = 0.06667"
+          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.06667"
         },
         {
           "rate": 60,
@@ -2881,7 +2881,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 113.5, escape speed 0.6129 u/t against 40 u/t at the start; unbound at t = 0.03333"
+          "note": "a = Infinity u, e = 113.5, escape speed 5.286 u/t against 40 u/t at the start; unbound at t = 0.03333"
         },
         {
           "rate": 120,
@@ -2965,7 +2965,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 0.6396 u/t against 40 u/t at the start; unbound at t = 0.1333"
+          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.1333"
         },
         {
           "rate": 30,
@@ -3049,7 +3049,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 0.6397 u/t against 40 u/t at the start; unbound at t = 0.06667"
+          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.06667"
         },
         {
           "rate": 60,
@@ -3133,7 +3133,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "a = Infinity u, e = 104.2, escape speed 0.6398 u/t against 40 u/t at the start; unbound at t = 0.03333"
+          "note": "a = Infinity u, e = 104.2, escape speed 5.516 u/t against 40 u/t at the start; unbound at t = 0.03333"
         },
         {
           "rate": 120,

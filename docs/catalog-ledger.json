@@ -9295,7 +9295,7 @@
       "planning": "CORRECT",
       "owner": 465,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (start speed 40 u/t against an escape speed of 0.6, unbound from the first step; no merger in 300 t; no mass moves between the dwarfs; 5% to 31% of the 80 debris bodies are bound at the end) and REFRAME of the accretion and supernova sentences (D-R4-465-02)",
+      "reason": "Measured, not yet revised: CORRECT (relative start speed 40 u/t against an escape speed near 5, unbound from the first step; no merger in 300 t; no mass moves between the dwarfs; 5% to 31% of the 80 debris bodies are bound at the end) and REFRAME of the accretion and supernova sentences (D-R4-465-02)",
       "pr": null
     },
     {
