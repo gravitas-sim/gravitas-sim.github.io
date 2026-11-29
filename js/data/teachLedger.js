@@ -7,6 +7,7 @@
 export const TEACH_LEDGER = {
   'a-universe-of-stars': { decision: true },
   'binary-star-planets': { decision: true },
+  'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
   'design-the-schedule': {
     decision: true,
@@ -19,6 +20,7 @@ export const TEACH_LEDGER = {
   },
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
+  'goldilocks-question': { decision: true },
   'ios-fire': {
     decision: true,
     guidance: {

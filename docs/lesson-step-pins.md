@@ -9,7 +9,7 @@ on a 60 Hz screen, a 144 Hz screen and a throttled tab. A reading step
 that holds the clock (`holdsClock` in `js/timestep.js`) does not run and
 is not pinned. Closing the lesson lifts the pin.
 
-546 steps in 23 lessons run on an integrated scene; 429 are pinned and 117 hold the clock.
+550 steps in 23 lessons run on an integrated scene; 433 are pinned and 117 hold the clock.
 
 | Lesson | Step | Id | Type | Scene | Own scene | Pinned step |
 |---|---|---|---|---|---|---|
@@ -165,7 +165,7 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 3 | the-event-horizon | read | stage: hole | yes | 1/60 s |
 | black-holes | 4 | thirty-kilometers-is-not-very | read | stage: hole | yes | 1/60 s |
 | black-holes | 5 | now-make-it-heavier | predict | stage: hole | yes | 1/60 s |
-| black-holes | 6 | three-measurements | explore | stage: hole | yes | 1/60 s |
+| black-holes | 6 | choose-three-masses | measure | stage: hole | yes | 1/60 s |
 | black-holes | 7 | what-did-doubling-do | question | stage: hole | yes | 1/60 s |
 | black-holes | 8 | read-the-graph | question | stage: hole | yes | 1/60 s |
 | black-holes | 9 | the-rule-you-just-found | read | stage: hole | yes | none (holds the clock) |
@@ -176,7 +176,7 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 14 | which-one-is-denser | predict | stage: hole | yes | 1/60 s |
 | black-holes | 15 | mass-divided-by-volume | explore | stage: hole | yes | 1/60 s |
 | black-holes | 16 | which-way-did-it-go | question | stage: hole | yes | 1/60 s |
-| black-holes | 17 | where-the-room-comes-from | question | stage: hole | yes | 1/60 s |
+| black-holes | 17 | count-the-zeros | question | stage: hole | yes | 1/60 s |
 | black-holes | 18 | which-one-is-hotter | predict | stage: hole | yes | 1/60 s |
 | black-holes | 19 | what-hawking-radiation-is-and | read | stage: hole | yes | none (holds the clock) |
 | black-holes | 20 | the-thermometer | explore | stage: hole | yes | 1/60 s |
@@ -184,12 +184,14 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 22 | then-what-happens-to-it | predict | stage: hole | yes | 1/60 s |
 | black-holes | 23 | a-timeline-that-will-not | explore | stage: hole | yes | 1/60 s |
 | black-holes | 24 | longer-and-then-much-longer | question | stage: hole | yes | 1/60 s |
-| black-holes | 25 | from-city-sized-to-solar | read | stage: hole | yes | 1/60 s |
-| black-holes | 26 | sorting-them-out | question | stage: hole | yes | 1/60 s |
-| black-holes | 27 | a-mystery-black-hole-size | question | stage: hole | yes | 1/60 s |
-| black-holes | 28 | a-mystery-black-hole-temperature | question | stage: hole | yes | 1/60 s |
-| black-holes | 29 | say-what-scales-with-what | question | stage: hole | yes | 1/60 s |
-| black-holes | 30 | it-has-a-name | read | stage: hole | yes | 1/60 s |
+| black-holes | 25 | predict-twenty-against-ten | predict | stage: hole | yes | 1/60 s |
+| black-holes | 26 | from-city-sized-to-solar | read | stage: hole | yes | 1/60 s |
+| black-holes | 27 | sorting-them-out | question | stage: hole | yes | 1/60 s |
+| black-holes | 28 | a-mystery-black-hole-size | question | stage: hole | yes | 1/60 s |
+| black-holes | 29 | a-mystery-black-hole-temperature | question | stage: hole | yes | 1/60 s |
+| black-holes | 30 | read-twenty-against-ten | measure | stage: hole | yes | 1/60 s |
+| black-holes | 31 | say-what-scales-with-what | question | stage: hole | yes | 1/60 s |
+| black-holes | 32 | it-has-a-name | read | stage: hole | yes | 1/60 s |
 | radial-velocity | 1 | the-planet-you-already-measured | read | Exoplanet Characterization Lab | yes | none (holds the clock) |
 | radial-velocity | 2 | how-does-an-invisible-planet | question | Exoplanet Characterization Lab | inherited | 1/60 s |
 | radial-velocity | 3 | which-one-moves | predict | Exoplanet Characterization Lab | yes | 1/60 s |
@@ -254,17 +256,19 @@ is not pinned. Closing the lesson lifts the pin.
 | goldilocks-question | 23 | a-year-on-a-circular | read | Habitable Zone Lab | inherited | 1/60 s |
 | goldilocks-question | 24 | now-stretch-the-orbit | predict | Habitable Zone Lab | inherited | 1/60 s |
 | goldilocks-question | 25 | run-an-eccentric-year | explore | Habitable Zone Lab | inherited | 1/60 s |
-| goldilocks-question | 26 | crossing-the-edges | explore | stage: system | yes | 1/60 s |
-| goldilocks-question | 27 | reading-the-fraction | question | stage: system | yes | 1/60 s |
-| goldilocks-question | 28 | a-real-system-forty-light | predict | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 29 | all-seven-planets | explore | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 30 | watch-it-run | explore | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 31 | take-the-readings-yourself | measure | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 32 | the-question-the-name-invites | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 33 | three-planets-that-all-look | explore | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 34 | which-one-would-you-observe | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 35 | one-more-and-then-you | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 36 | what-you-worked-out | read | TRAPPIST-1 System | inherited | none (holds the clock) |
+| goldilocks-question | 26 | predict-the-fraction | predict | Habitable Zone Lab | inherited | 1/60 s |
+| goldilocks-question | 27 | crossing-the-edges | explore | stage: system | yes | 1/60 s |
+| goldilocks-question | 28 | two-runs-one-orbit | measure | stage: system | yes | 1/60 s |
+| goldilocks-question | 29 | fraction-of-your-run | question | stage: system | yes | 1/60 s |
+| goldilocks-question | 30 | a-real-system-forty-light | predict | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 31 | all-seven-planets | explore | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 32 | watch-it-run | explore | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 33 | take-the-readings-yourself | measure | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 34 | the-question-the-name-invites | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 35 | three-planets-that-all-look | explore | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 36 | which-one-would-you-observe | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 37 | one-more-and-then-you | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 38 | what-you-worked-out | read | TRAPPIST-1 System | inherited | none (holds the clock) |
 | missing-mass | 1 | two-ways-to-weigh-a | read | Solar System | yes | none (holds the clock) |
 | missing-mass | 2 | put-the-mass-somewhere | explore | Solar System | inherited | 1/60 s |
 | missing-mass | 3 | which-arrangement-gives-a-flat | question | Solar System | inherited | 1/60 s |

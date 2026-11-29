@@ -19,7 +19,7 @@
     {
       "key": "precacheFirstVisitGzipBytes",
       "label": "First-visit precache tier (sw-manifest CORE and OPTIONAL: what the install fetches), gzip level 6",
-      "ceiling": 5441964,
+      "ceiling": 5460555,
       "unit": "bytes",
       "measuredBy": "tools/data-budget.mjs"
     },

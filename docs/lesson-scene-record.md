@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1537 steps: 1393 steps
-declare a scene, 166 let a reader change one, 177 read the
-running integration, 1003 show a prescribed model result, 159 draw
-on a stored dataset, 874 put a self-contained panel beside the text,
-399 keep something, and 80 are prose.
-Of 206 prediction loops, 206 are returned to,
-204 produce a measurement before they are answered, and
+Across 124 investigations and 1541 steps: 1397 steps
+declare a scene, 167 let a reader change one, 179 read the
+running integration, 1005 show a prescribed model result, 159 draw
+on a stored dataset, 872 put a self-contained panel beside the text,
+401 keep something, and 80 are prose.
+Of 208 prediction loops, 208 are returned to,
+206 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-204 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1412 state none.
+205 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1416 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -94,17 +94,17 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Black Holes by the Numbers (`black-holes`)
 
-- **Steps:** 30. Scene declared on 30; a reader can change something on 0; 30 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 4 live engine, 19 prescribed model, 0 stored dataset, 19 self-contained panel.
-- **What students do:** read, choose-an-option, open-a-body-inspector, move-an-instrument-control, read-the-labeled-appearance, commit-a-prediction, press-an-instrument-button, tick-a-checklist, press-an-instrument-preset, answer-in-words.
+- **Steps:** 32. Scene declared on 32; a reader can change something on 0; 32 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 5 live engine, 20 prescribed model, 0 stored dataset, 16 self-contained panel.
+- **What students do:** read, choose-an-option, open-a-body-inspector, move-an-instrument-control, read-the-labeled-appearance, commit-a-prediction, record-values, press-an-instrument-button, tick-a-checklist, press-an-instrument-preset, answer-in-words.
 - **Objects the steps declare:** none.
 - **Instruments:** bh-horizon, bh-scaling, bh-escape, bh-density, bh-blocks, bh-thermo, bh-lifetime, bh-lineup.
 - **Stored data:** none.
-- **Evidence kept:** instrument-capture.
-- **Prediction loops:** now-make-it-heavier → three-measurements, what-did-doubling-do, read-the-graph → three-measurements; squeezing-and-getting-away → squeeze-the-sun, the-last-squeeze, the-right-answer-for-the → squeeze-the-sun; which-one-is-denser → mass-divided-by-volume, which-way-did-it-go, where-the-room-comes-from → mass-divided-by-volume; which-one-is-hotter → the-thermometer, colder-not-hotter → the-thermometer; then-what-happens-to-it → a-timeline-that-will-not, longer-and-then-much-longer, from-city-sized-to-solar, sorting-them-out, a-mystery-black-hole-size, a-mystery-black-hole-temperature, it-has-a-name → a-timeline-that-will-not.
-- **Recovery:** wrong body: the object list names what the step staged; null result: the probe names what is missing; null result: guarded, but the fallback is not spelled out.
+- **Evidence kept:** notebook-fields, instrument-capture.
+- **Prediction loops:** now-make-it-heavier → choose-three-masses, what-did-doubling-do, read-the-graph → choose-three-masses; squeezing-and-getting-away → squeeze-the-sun, the-last-squeeze, the-right-answer-for-the → squeeze-the-sun; which-one-is-denser → mass-divided-by-volume, which-way-did-it-go, count-the-zeros → mass-divided-by-volume; which-one-is-hotter → the-thermometer, colder-not-hotter → the-thermometer; then-what-happens-to-it → a-timeline-that-will-not, longer-and-then-much-longer → a-timeline-that-will-not; predict-twenty-against-ten → from-city-sized-to-solar, sorting-them-out, a-mystery-black-hole-size, a-mystery-black-hole-temperature, read-twenty-against-ten, it-has-a-name → sorting-them-out.
+- **Recovery:** wrong body: the object list names what the step staged; null result: the probe names what is missing; ambiguous result: the check says in words how close is close enough; null result: guarded, but the fallback is not spelled out.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:bh-scaling`, control bh-scaling/mass, measures Schwarzschild radius against mass, captured at three masses, evidence `instrument-capture`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:bh-scaling`, control bh-scaling/mass, measures Schwarzschild radius against mass, read and captured at three masses the student chooses, evidence `instrument-capture`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Finding Planets by Their Tug (`radial-velocity`)
 
@@ -122,14 +122,14 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## The Goldilocks Question (`goldilocks-question`)
 
-- **Steps:** 36. Scene declared on 23; a reader can change something on 6; 17 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 6 live engine, 17 prescribed model, 2 stored dataset, 13 self-contained panel.
+- **Steps:** 38. Scene declared on 25; a reader can change something on 7; 18 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 7 live engine, 18 prescribed model, 2 stored dataset, 14 self-contained panel.
 - **What students do:** read, move-an-instrument-control, press-an-instrument-preset, run-the-simulation, commit-a-prediction, record-values, build-a-plot, choose-an-option, tick-a-checklist, open-a-body-inspector, select-a-body, answer-in-words, press-an-instrument-button, run-to-an-armed-event.
 - **Objects the steps declare:** venus, earth, mars, ceres, e, f, g.
 - **Instruments:** hz-insolation, hz-spreading, hz-star, hz-boundaries, hz-orbit, hz-trappist, hz-candidates.
 - **Stored data:** TRAPPIST-1 system parameters (observation).
 - **Evidence kept:** notebook-fields, plot.
-- **Prediction loops:** move-it-twice-as-far → three-distances-yours, the-star-is-not-running → what-the-graph-says; leave-the-planet-change-the → four-stars-one-planet, so-where-would-a-planet, now-put-it-round-the, the-two-edges, two-definitions-of-the-same, the-wider-definition-on-the, a-year-on-a-circular → four-stars-one-planet; now-stretch-the-orbit → run-an-eccentric-year, crossing-the-edges, reading-the-fraction → run-an-eccentric-year; a-real-system-forty-light → all-seven-planets, watch-it-run, take-the-readings-yourself, three-planets-that-all-look → all-seven-planets.
+- **Prediction loops:** move-it-twice-as-far → three-distances-yours, the-star-is-not-running → what-the-graph-says; leave-the-planet-change-the → four-stars-one-planet, so-where-would-a-planet, now-put-it-round-the, the-two-edges, two-definitions-of-the-same, the-wider-definition-on-the, a-year-on-a-circular → four-stars-one-planet; now-stretch-the-orbit → run-an-eccentric-year → run-an-eccentric-year; predict-the-fraction → crossing-the-edges, two-runs-one-orbit, fraction-of-your-run → fraction-of-your-run; a-real-system-forty-light → all-seven-planets, watch-it-run, take-the-readings-yourself, three-planets-that-all-look → all-seven-planets.
 - **Recovery:** reset: rebuilds the scenario on arrival; ambiguous result: the check says in words how close is close enough; wrong body: the step binds the object by name, so there is none; null result: the probe names what is missing; wrong body: the object list names what the step staged; missed moment: an event watch stops the run at periapsis.
 - **Scene rebuilds:** 6 step(s) on arrival (what-does-earth-get-from, now-put-it-round-the, the-wider-definition-on-the, a-real-system-forty-light, all-seven-planets, watch-it-run).
 - **Accepted central experiment** (reviewed 2026-09-11): object `earth`, control hz-insolation/distance, measures starlight at three distances the student chooses, one twice another and spread over a factor of two or more, each taken from the panel; the prediction for a doubling is set beside the readings, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
