@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 750.0,
+    limit: 752.5,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -134,12 +134,13 @@ const BUDGETS = [
       "\n\nThe sky repaint, after merging v4 07f80351f (D-R4-PERF-STARFIELD-02): restacked on the 747.4 KB v4 reached; raised from 747.4 to 748.3 KB, the measurement of a Node 22.23.4 build of the merged branch: 766,191 bytes (748.23 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
       "\n\nOne scenario revision authority (D-R4-498-02): the revision registry and the notice an old link raises reach the start-up modules; raised from 746.9 to 748.6 KB, the measurement of a Node 22.23.4 build of the branch merged with v4 0bf376ee9: 766,500 bytes (748.54 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
       "\n\nOne scenario revision authority, after merging v4 07f80351f (D-R4-498-04): restacked on the 747.4 KB v4 reached with honest sizes; raised from 747.4 to 749.1 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,003 bytes (749.03 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
-      '\n\nOne scenario revision authority, after merging v4 b35125179 (D-R4-498-06): restacked on the 748.3 KB v4 reached with the sky repaint; raised from 748.3 to 750.0 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,908 bytes (749.91 KB), rounded up to 0.1 KB; CI run 45522504811 measured the same 767,908 bytes. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).',
+      '\n\nOne scenario revision authority, after merging v4 b35125179 (D-R4-498-06): restacked on the 748.3 KB v4 reached with the sky repaint; raised from 748.3 to 750.0 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,908 bytes (749.91 KB), rounded up to 0.1 KB; CI run 45522504811 measured the same 767,908 bytes. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).' +
+      "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): raised from 750.0 to 752.5 KB by the measured overrun, 2,581 bytes of start-up JavaScript (the recording half of the undo stack, the named restores, the new rail names; the applying half and its words load on first use) over v4 72367dd1f on one machine, added to CI's 767,908 bytes for v4: 770,489 bytes, rounded up to 0.1 KB, until CI measures the branch. Under the standing approval of 2026-10-10.",
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3286.1,
+    limit: 3288.9,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -776,7 +777,8 @@ const BUDGETS = [
       '\n\nThe nudge test, after merging v4 017a153af (D-R4-350-06): restacked on the 3279.8 KB v4 reached with the scenario revisions: a Node 22.23.4 build of the merged branch measured 3,361,720 bytes gzipped (3282.93 KB); CI run 45540056951 on the rebuilt instructor bundle measured 3,361,818 bytes (3283.03 KB), so 3283.1 KB rounded up, and grant ei becomes 3.3 KB. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).' +
       '\n\nThe seven corrections to the orbit locking and habitable zone lessons (D-R4-ORBITFIX-01): raised from 3283.1 to 3283.2 KB, the measurement by CI of the branch (head 8430ec23a): 3,361,953 bytes gzipped (3283.157 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe version names and link notice (D-R4-364-22): raised from 3283.2 to 3284.0 KB, the measurement by CI of the branch (run 45665309088, head 22fce2d85): 3,362,782 bytes gzipped (3283.967 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe two gravitational-wave lessons (D-R4-353-08): raised from 3284.0 to 3286.1 KB, the measured overrun rounded up to 0.1 KB (CI measured 3,364,952 bytes gzipped, 3286.086 KB, at 04a792dfd). Under the standing approval of 2026-10-10.',
+      '\n\nThe two gravitational-wave lessons (D-R4-353-08): raised from 3284.0 to 3286.1 KB, the measured overrun rounded up to 0.1 KB (CI measured 3,364,952 bytes gzipped, 3286.086 KB, at 04a792dfd). Under the standing approval of 2026-10-10.' +
+      "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): raised from 3286.1 to 3288.9 KB by the measured overrun, 2,818 bytes gzipped over v4 72367dd1f on one machine (js/history.js and its two catalogs, and the start-up modules repeated in the other entries' bundles), added to CI's 3,364,952 bytes: 3,367,770, rounded up to 0.1 KB, until CI measures the branch. Under the standing approval of 2026-10-10.",
   },
 ];
 
