@@ -142,9 +142,9 @@
         "requests": 79
       },
       "transit": {
-        "kb": 958.5,
+        "kb": 958.6,
         "requests": 79,
-        "toolKb": 1074.6,
+        "toolKb": 1074.7,
         "toolRequests": 100
       },
       "power-law": {
@@ -154,7 +154,7 @@
         "toolRequests": 83
       },
       "largest-lesson": {
-        "kb": 1058.5,
+        "kb": 1058.6,
         "requests": 84
       },
       "teaching": {
