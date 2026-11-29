@@ -1128,8 +1128,8 @@
       "source": ["js/data/investigations/black-holes.js"],
       "shadows": ["js/data/investigations/es/black-holes.js"],
       "instrument_files": ["js/blackHoleWidgets.js"],
-      "depths": { "core": 30, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 30, "deeper": 0 },
+      "depths": { "core": 32, "quantitative": 0, "advanced": 0 },
+      "spanish_steps": { "core": 32, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "gravity-and-orbits", "position": 11 }],
       "courses": [{ "id": "astronomy-semester", "position": 6 }],
@@ -1138,22 +1138,108 @@
       "scene_class": "engine-integrated stage",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds by their own choice of masses that the horizon grows in proportion to the mass (a straight line through zero on the trials they recorded, with the hole on the canvas following each trial), and checks four scalings they predicted against readings of that hole; the density, temperature and lifetime panels are closed-form models the lesson names as calculations, not readings of the scene.",
+        "Q2": "Each step names its panel and control (the mass slider, Record this trial, Take reading, Capture these trials, the ×1,000 setting); the temperature and lifetime steps say the canvas shows neither; the held predictions return at the step that answers them, and the four-factor prediction returns at the comparison beside the four readings the student took.",
+        "Q3": "Panel, probe readings, plot, formula and prose name the same black hole, masses in solar masses, radii in kilometers and factors against 10 solar masses; the readings step and the prediction's options use the same four quantities in the same order; every number the lesson quotes is blackHoleFacts' (tests/blackHolesLesson.test.js).",
+        "Q4": "The student chooses three masses (refused if equal, bunched under a factor of four, a chain of doublings, or with a radius from another mass), which two of their trials make a doubling, where to set the zero-count slider, and which mass to set and hold for the four readings (refused at another mass or a mix of masses); each can be made badly.",
+        "Q5": "Not applicable: core only, no deeper version added (prompt 352 item 8)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (352): the zero-count panel opens at ×10 and the question asks about ×1,000 (count-the-zeros); the scaling slider opens at the widget default with no step value; the readings step asks for a mass the slider is not at when it opens.",
+        "L3": "HOLDS for the steps revised (352): the zero-count explanation moved from the body into the because (count-the-zeros); the Earth- and Sun-sized horizon masses left the tip before the doubling prediction and sit in the-rule-you-just-found; the doubling factors for temperature and lifetime left the becauses of colder-not-hotter and longer-and-then-much-longer before the four-factor prediction (the proportionalities stay). The rules themselves are found earlier by design: the four-factor prediction is an application of them. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS (352): no radius is printed before the student's own table (what-did-doubling-do and read-the-graph point to the student's rows; choose-three-masses names no mass in body or checklist; tested). Not re-audited: longer-and-then-much-longer's body still gives the two lifetimes before asking how lifetime scales (outside this prompt's list; recorded for the editorial pass).",
+        "L5": "UNCHANGED (352): readout and instructor text revised only for the new steps (instructor text names the expected readings for instructors only); misconception texts show only with the verdict."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
+      "task_rule_items": [
+        "T1: the masses and radii in choose-three-masses and the four factors in read-twenty-against-ten are taken from the hole on the canvas with Take reading (K1, provenance kept); the page computes the spread of masses and the factors against 10 solar masses.",
+        "T2: the four-factor prediction (predict-twenty-against-ten, held) returns at say-what-scales-with-what beside the four readings (K3), and the short answer asks which factor missed and why.",
+        "T3: the scaling experiment changes the mass only; the four readings compare one mass with another and hold everything else.",
+        "T4: the transfer is the two mystery-object steps, answered from the student's own factors for 20 against 10.",
+        "T5: authored feedback added on what-could-size-even-mean, the-right-answer-for-the, which-way-did-it-go (bigger means denser), colder-not-hotter, predict-twenty-against-ten and count-the-zeros (3 and 6 zeros); the scaling and readings steps refuse each wrong decision in words that name the slip, never the value. Other choice steps carry no authored misconception (open).",
+        "T6: the live hole stage carries the scaling experiment and the readings; on the temperature and lifetime steps the text says the canvas shows neither (K7)."
+      ],
+      "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "reason": "FOCUSED: the scaling experiment's masses are the student's own and checked, the radius values leave the bodies, the zero count is set before it is answered, and a held four-factor prediction returns beside the student's readings (register D-R4-352-01..03). The student walk ran in a locally served browser; the phone column stays NOT VERIFIED (continuation checkpoint I, I-8), so the redesign question is not closed. Walk: the scaling experiment, the factor prediction, the readings and the reveal were walked in a locally served Chromium at 1366x800 (English and Spanish), 375x812 (Spanish) and 412x915 (English) by scripted clicks; no keyboard-only walk and no real device, so the walk stays NOT VERIFIED.",
+      "step_revisions": [
+        {
+          "sid": "three-measurements",
+          "change": "REVISED: retired to choose-three-masses, where the student chooses three masses (distinct, spread over a factor of four, not all doublings), takes each mass and radius reading and captures the run."
+        },
+        {
+          "sid": "where-the-room-comes-from",
+          "change": "REVISED: retired to count-the-zeros, which opens the panel at ×10, asks the student to set ×1,000 first, and moves the explanation into the because."
+        },
+        {
+          "sid": "predict-twenty-against-ten",
+          "change": "INSERTED: a held choice of the four factors for 20 against 10 solar masses, revealed at say-what-scales-with-what."
+        },
+        {
+          "sid": "read-twenty-against-ten",
+          "change": "INSERTED: the four factors read from the hole on the canvas at 20 solar masses, the evidence the prediction meets."
+        },
+        {
+          "sid": "say-what-scales-with-what",
+          "change": "REWORDED: shows the prediction beside the four readings and asks which factor missed and why; the rubric still checks the four scalings."
+        },
+        {
+          "sid": "what-did-doubling-do",
+          "change": "REWORDED: points to the student's own doubled pair and prints no radius."
+        },
+        {
+          "sid": "read-the-graph",
+          "change": "REWORDED: refers to the masses the student chose."
+        },
+        {
+          "sid": "a-mystery-black-hole-size",
+          "change": "REWORDED: answered from the student's own factors."
+        },
+        {
+          "sid": "a-mystery-black-hole-temperature",
+          "change": "REWORDED: answered from the student's own factors."
+        },
+        {
+          "sid": "what-could-size-even-mean",
+          "change": "REWORDED: three authored misconceptions."
+        },
+        {
+          "sid": "the-right-answer-for-the",
+          "change": "REWORDED: three authored misconceptions."
+        },
+        {
+          "sid": "which-way-did-it-go",
+          "change": "REWORDED: three authored misconceptions (bigger means denser)."
+        },
+        {
+          "sid": "colder-not-hotter",
+          "change": "REWORDED: three authored misconceptions; the doubling factor leaves the because."
+        },
+        {
+          "sid": "longer-and-then-much-longer",
+          "change": "REWORDED: the doubling factor leaves the because."
+        },
+        {
+          "sid": "thirty-kilometers-is-not-very",
+          "change": "REWORDED: the tip giving the Earth- and Sun-sized masses moves to the-rule-you-just-found."
+        },
+        {
+          "sid": "the-thermometer",
+          "change": "REWORDED: says the canvas shows no temperature."
+        },
+        {
+          "sid": "a-timeline-that-will-not",
+          "change": "REWORDED: says the canvas shows no lifetime."
+        },
+        {
+          "sid": "it-has-a-name",
+          "change": "REWORDED: no longer tells the student their predictions were right."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "8c79012e541fcc5233e7a83e4740edb97da6f3f886711cf8282e485e37423a36"
     },
     {
       "id": "investigation:butterfly-effect",
@@ -2180,8 +2266,8 @@
         "js/habitabilityLimitsWidgets.js",
         "js/habitabilityWidgets.js"
       ],
-      "depths": { "core": 36, "quantitative": 7, "advanced": 4 },
-      "spanish_steps": { "core": 36, "deeper": 11 },
+      "depths": { "core": 38, "quantitative": 7, "advanced": 4 },
+      "spanish_steps": { "core": 38, "deeper": 11 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 4 },
@@ -2202,22 +2288,89 @@
           "note": "The tool clamps where the kernel refuses; the model-star label"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds the inverse-square law from three starlight readings of their own, finds how far a planet must sit from a dim star by moving it, runs one orbit as a circle and as an ellipse at one average distance and takes the fraction of the year inside the zone from each, reads TRAPPIST-1 against the model, and weighs three candidates: evidence a paragraph could state but not let the reader move.",
+        "Q2": "Each instrument opens on a position that is no reading the step asks for (1.5 AU, the Sun at 1 AU, 0.2 eccentricity, the optimistic definition); the steps name the control to move and the row to take; the zone calculator's 2600 to 7200 K range and what to do outside it are said where a zone is shown.",
+        "Q3": "Starlight, distance, eccentricity and the fraction of the year are the panel's own printed rows, taken with provenance; the orbit panel's fraction matches the time between the two edges computed from Kepler's equation to a whole percent (tests/goldilocksLesson.test.js).",
+        "Q4": "The student chooses three distances (one twice another), picks the eccentric run and the semi-major axis they share, sets the zone definition for the real system, and decides which candidate to observe; each can be done badly and gets authored feedback.",
+        "Q5": "Quantitative: the dim-star limit is estimated in AU before it is read; the model star at three ages is read as a model star; advanced keeps the model-limit steps (the zone at three ages, Earth in the model star's zone, why this is not a climate history)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the five TRAPPIST readings and the six free-choice fields carry no expected value.",
+        "L2": "HOLDS: the starlight panel opens at 1.5 AU, the star comparison on the Sun at 1 AU, the orbit panel at 0.2, the real-system readings on the optimistic definition, and none of those is the reading asked for.",
+        "L3": "HOLDS: the doubling, the dim-star limit and the time inside the zone are predicted and held before any panel prints them; no body, tip or checklist before a reading states 1, 4, 9, 16, a band edge, the factor of fifty, 56 percent or three quarters.",
+        "L4": "HOLDS: the tips of the reading steps locate and never compute; the prediction before TRAPPIST-1 gives the luminosity and not its conversion.",
+        "L5": "UNCHANGED: the answer-key rubrics are instructor-only."
+      },
+      "task_rule_items": [
+        "T1: starlight and the fraction of the year are taken from the panel with provenance (K1); distances and eccentricities are the student's own, any three agreeing readings pass.",
+        "T2: the doubling, the dim-star limit and the time inside the zone are held predictions revealed beside the student's readings (K3).",
+        "T3: two runs of one orbit, circular and eccentric, in a table (K6 in its fallback form: two captured readings, see D-R4-356-06).",
+        "T5: authored feedback for repeated or too-close distances, a missing doubling, an eccentric run that never leaves the zone, two semi-major axes, and the wrong turn inside-means-habitable.",
+        "TIME BAND: INFERRED, not measured with a student, 60 to 70 minutes for the core path (header was 40 to 50); about 36 minutes for the first half and 31 for the second at one, one and a half and four minutes by step type. Lengthened and said so here (D-R4-356-06)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps with successors): the student finds the law, the dim-star shift and the time inside the zone from their own readings (register D-R4-356-01 to 06).",
+      "step_revisions": [
+        {
+          "sid": "three-distances-yours",
+          "from": "three-distances",
+          "change": "REVISED: the student picks three distances (one twice another) and takes each starlight; three-distances and write-the-three-down are retired."
+        },
+        {
+          "sid": "move-it-twice-as-far",
+          "change": "REWORDED: the reveal sets the prediction beside the student's readings."
+        },
+        {
+          "sid": "the-star-is-not-running",
+          "change": "REWORDED: the areas 1, 4, 9, 16 are out of the body and checklist."
+        },
+        {
+          "sid": "writing-it-down-then-using",
+          "change": "REWORDED: the worked square is out."
+        },
+        {
+          "sid": "so-where-would-a-planet",
+          "change": "REWORDED: the instrument opens neutral; the band edges and the factor of fifty are out of the tip."
+        },
+        {
+          "sid": "estimate-the-dim-limit",
+          "change": "NEW (deeper): the dim-star limit is estimated before it is read."
+        },
+        {
+          "sid": "the-estimate-and-the-limit",
+          "change": "NEW (deeper): the estimate beside the panel's limit."
+        },
+        {
+          "sid": "predict-the-fraction",
+          "change": "NEW: how long an eccentric orbit spends inside the zone, held until the two runs."
+        },
+        {
+          "sid": "two-runs-one-orbit",
+          "change": "NEW: two runs at one average distance, circular and eccentric, the fraction taken from the panel."
+        },
+        {
+          "sid": "fraction-of-your-run",
+          "from": "reading-the-fraction",
+          "change": "REVISED: the student's own fraction replaces a stated 56 percent; an authored slip names inside-means-habitable; reading-the-fraction is retired."
+        },
+        {
+          "sid": "a-real-system-forty-light",
+          "change": "REWORDED: the conversion of the luminosity is out of the body."
+        },
+        {
+          "sid": "all-seven-planets",
+          "change": "REWORDED: the zone is an estimate at 2566 K and the calculator covers 2600 to 7200 K only; the s25 and s36 findings are settled by wording."
+        },
+        {
+          "sid": "take-the-readings-yourself",
+          "change": "REWORDED: opens on the optimistic definition, carries no expected values, the edges are said to be an estimate."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "fee7718c3f3328c91e85bc22530046194bbd6a76f98d2f1a22440a658a9f5f03"
     },
     {
       "id": "investigation:gravity-assist",
@@ -4173,22 +4326,77 @@
           "note": "The only lesson with a criteria table in the catalog"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds the dividing speed by firing shots (one control, the launch speed) and brackets it between two they fired, which a paragraph could not show; the escape speeds of four bodies are read from the panel and set beside the prediction made first.",
+        "Q2": "The launch tool says what it is (a cannon 320 km up) and opens at 9 km/s, between the two shots the student already fired; the step says the speed slider is the one thing to change and what to give back.",
+        "Q3": "The prose, the \"Does it come back?\" line, the energy bars and the checked pair name the same shot; the 7.7 km/s circular speed and 10.92 km/s escape speed 320 km up were recomputed (sqrt(GM/r), sqrt(2GM/r) at 1.05 Earth radii = 7.72 and 10.916) and no longer appear in the text.",
+        "Q4": "Which speeds to fire, when the gap is small enough to stop, and which two shots to report; a pair on one side of the line is refused with the side named, and the width is the reported uncertainty, not a grade.",
+        "Q5": "Not applicable: the lesson has core steps only and no depth is added (recorded, not skipped)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-07); editorial pass still OPEN.",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS: the launch tool opens at 9 km/s on the bracket step (`start`), its presets are withheld on the four finding steps and its \"Escape speed from here\" row is withheld on them (`withhold`); it opens at no speed within 1 km/s of the line (tests/energyPowerLawLessons.test.js).",
+        "L3": "HOLDS: the cannon predictions precede the shots they predict; `somewhere-else-entirely` precedes every escape speed and the readings are taken while its answer is held.",
+        "L4": "HOLDS: no tip, body or checklist before the bracket holds a speed from the line (7.7, 10.9, 10.92, 11.2, 350 Earth radii), and the check says which side of the line a wrong pair is on, not where the line is.",
+        "L5": "HOLDS: the reveal text of the four-body prediction and its comparison sentence are held until the reveal step; the readings the student took are theirs."
+      },
+      "task_rule_items": [
+        "T1: the two speeds are typed from a decision the student made (which shots to fire); the four escape speeds are taken from the panel with provenance.",
+        "T2: the four-body prediction returns beside the four readings (K3).",
+        "T3: one thing changes in the bracket, the launch speed, with the start height held; saved runs (K6) do not apply to an instrument that is not a scene, so the pair the student reports is the record (7.9 fallback).",
+        "T4: the real-object transfer (check-it-yourself, will-it-be-back) is unchanged.",
+        "T5: authored feedback for the wrong side of the line on the bracket, a start further out than the surface on the readings, and the three wrong options of reading-the-sign and what-stays-put.",
+        "T6: the medium is the launch instrument and the live orbit scene where the lesson already used them."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps): the student brackets the escape speed from a neutral start, and the prediction of which body is hardest to leave returns beside the readings.",
+      "step_revisions": [
+        {
+          "sid": "fire-it",
+          "change": "REWORDED: the tip no longer gives a speed; the launch presets and the escape-speed row are withheld."
+        },
+        {
+          "sid": "fire-it-again",
+          "change": "REWORDED: the launch presets and the escape-speed row are withheld."
+        },
+        {
+          "sid": "find-the-dividing-line",
+          "change": "REWORDED: the window is the two shots already fired, not 9 to 12 km/s; the tip gives no distances; presets and the escape-speed row withheld."
+        },
+        {
+          "sid": "bracket-the-dividing-speed",
+          "from": "write-down-the-dividing-speed",
+          "change": "REVISED: the tool opens neutral at 9 km/s, the student brackets the speed, and a pair on one side of the line is refused with the side named."
+        },
+        {
+          "sid": "where-is-the-line",
+          "change": "RETIRED: no successor; it checked the number the student had just measured."
+        },
+        {
+          "sid": "watch-the-total",
+          "change": "REWORDED: the tip no longer says where the total crosses zero."
+        },
+        {
+          "sid": "reading-the-sign",
+          "change": "REWORDED: authored feedback for the three wrong options."
+        },
+        {
+          "sid": "what-stays-put",
+          "change": "REWORDED: authored feedback for the three wrong options."
+        },
+        {
+          "sid": "read-the-escape-speeds",
+          "change": "NEW: the four escape speeds taken from the panel, held beside the prediction."
+        },
+        {
+          "sid": "more-mass-harder-to-leave",
+          "change": "REWORDED: the prediction returns beside the student's four readings with one authored sentence."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "e33e1510c95964bcdcb4d4916ae4682e74bcc39610908293ddb809f26a413425"
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -4717,8 +4925,8 @@
       "source": ["js/data/investigations/power-law-gravity.js"],
       "shadows": ["js/data/investigations/es/power-law-gravity.js"],
       "instrument_files": ["js/powerLawWidgets.js"],
-      "depths": { "core": 21, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 21, "deeper": 0 },
+      "depths": { "core": 22, "quantitative": 0, "advanced": 0 },
+      "spanish_steps": { "core": 22, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "gravity-and-orbits", "position": 2 }],
       "courses": [],
@@ -4727,22 +4935,56 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The precession, its independence of the timestep, the slope against the exponent and the conservation laws are found by running orbits at chosen exponents; the slope rule is derived from two readings.",
+        "Q2": "Each instrument says what it runs and which row to read; the canvas goes quiet at the first tool-led run because the instruments run their own contained orbits; the first screen keeps the Solar System.",
+        "Q3": "The prose, the instrument rows and the table name the same exponent and slope; the sentence on units now names the engine's own units (100 to the AU) and its percentages were recomputed (r^(2-n) at n = 2.01: 17.2 percent in kilometers, 4.5 in the engine's units, 0 in AU).",
+        "Q4": "Which exponent to read, whether to trust a precession by refining the timestep, and which rate a reader derives from two readings; the numeric steps refuse a wrong turn with authored feedback.",
+        "Q5": "Not applicable: core steps only, no depth added (recorded, not skipped)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the slope instrument opens at n = 2 on the prediction step, not at the n = 2.9 it is asked about.",
+        "L3": "HOLDS: the exponent's effect on precession is predicted before it is measured; the slope rule is asked for before the prediction that uses it.",
+        "L4": "HOLDS: no checklist or reveal text states a precession (nine, forty-three, negative) before record-the-precession; the slope formula appears only in the reveal text of the n = 2.9 prediction.",
+        "L5": "HOLDS: the reveal texts are held until their steps."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-10); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the four precessions and four slopes are read from the instrument and typed; the slope rate is derived from two readings.",
+        "T2: the existing predictions and verdicts are unchanged.",
+        "T3: one exponent changes at a time with the reference radius held, and the lesson says so.",
+        "T5: authored feedback for the rate and for the n = 2.9 prediction.",
+        "T6: the medium is the instrument; the canvas is the Solar System for the opening and quiet from the first tool-led run."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and one task only. Pattern kept: predict, refine the timestep to separate physics from numerics, a verdict, and \"G shifts the line, n tilts it\".",
+      "step_revisions": [
+        {
+          "sid": "why-there-is-a-reference-distance",
+          "change": "REWORDED: the unit is named (the engine's own units, 100 to the AU) and the percentages state which unit they are in."
+        },
+        {
+          "sid": "predict-does-small-matter",
+          "change": "REWORDED: the reveal no longer states nine degrees."
+        },
+        {
+          "sid": "first-look-at-the-orbit",
+          "change": "REWORDED: the checklist asks for readings and states no result; the canvas is quiet from here."
+        },
+        {
+          "sid": "find-the-slope-rate",
+          "change": "NEW: two readings only, and the student gives the rate at which the slope rises with the exponent."
+        },
+        {
+          "sid": "predict-the-slope-at-2-9",
+          "from": "predict-the-slope",
+          "change": "REVISED: the rate is the student's, the formula appears only in the reveal text and the instrument opens at n = 2."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "bb059df2a4d80246f895d639f9615b2ef9035a96e7667bb46f325ab13e59f70a"
     },
     {
       "id": "investigation:propose-an-observation",
