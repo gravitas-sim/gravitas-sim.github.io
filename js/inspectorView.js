@@ -86,12 +86,15 @@ import { ES_ORBITGEOMETRYROW } from './i18n/es.orbitGeometryRow.js';
 import { formatSpeed, formatDistance } from './units.js';
 import { announce } from './notify.js';
 import { state, SETTINGS, current_scenario_name, command } from './appState.js';
+// An edit goes on the sandbox's Undo stack where there is one.
+import { editBody, endEdit } from './history.js';
 
 // The orbit geometry row's words, so it is named offline; quiet, so a lesson step is not repainted.
 registerMessages('en', EN_ORBITGEOMETRYROW, true);
 registerMessages('es', ES_ORBITGEOMETRYROW, true);
 
 const markWorldTouched = command('markWorldTouched');
+
 const computeAreaSweep = command('computeAreaSweep');
 // From js/bodyDraw.js through the bus: importing it here would split the
 // drawing modules out of the start-up chunk into one of their own.
@@ -637,7 +640,11 @@ export const setupMassSliderListeners = () => {
     }
 
     // Update the object's mass and check for transformation
-    const newType = updateObjectMass(object, type, newMass);
+    let newType = null;
+    editBody(object, () => {
+      newType = updateObjectMass(object, type, newMass);
+      return state.selectedObject.object;
+    });
 
     // Clear the energy chart since mass change invalidates energy history
     // This ensures the chart shows fresh data with the new mass
@@ -777,6 +784,7 @@ export const setupMassSliderListeners = () => {
   // Update on slider change
   massSlider.addEventListener('input', updateMass);
   massSlider.addEventListener('change', updateMass);
+  massSlider.addEventListener('change', () => endEdit());
 
   // Prevent inspector updates while dragging
   massSlider.addEventListener('mousedown', () => {

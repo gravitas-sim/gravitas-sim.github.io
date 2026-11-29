@@ -116,11 +116,11 @@ export const ES = {
   'rail.settings.hint':
     'Abrir el panel completo de ajustes: número de objetos, gravedad, aspecto visual y rendimiento. Los cambios estructurales reinician la simulación; el resto se aplica en directo.',
   'rail.refreshScenario.hint':
-    'Reconstruir este escenario con una semilla nueva: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre.',
+    'Reconstruir este escenario con la misma semilla, es decir, el mismo mundo: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre. Deshacer recupera lo que tenías.',
   'rail.resetAll.hint':
-    'Devolver todos los ajustes a sus valores por defecto y cargar Agujeros negros binarios con una semilla nueva, con su vista, el reloj a cero y la simulación en marcha.',
+    'Devolver todos los ajustes a sus valores por defecto y cargar Agujeros negros binarios con una semilla nueva, con su vista, el reloj a cero y la simulación en marcha. Deshacer recupera lo que tenías.',
   'rail.cleanSim.hint':
-    'Quitar todos los cuerpos para dejar espacio vacío. Los ajustes, la semilla y el reloj se conservan; la cámara y la velocidad vuelven a 1\u00d7 y la simulación corre.',
+    'Quitar todos los cuerpos para dejar espacio vacío, sin reconstruir. Los ajustes y la semilla se conservan; el reloj y la grabación vuelven a empezar en cero, la cámara y la velocidad vuelven a 1\u00d7 y la simulación corre. Deshacer recupera los cuerpos.',
 
   // --- Rail: state -----------------------------------------------------------
   'rail.railState.hint': 'Mostrar u ocultar los controles de estado',
@@ -128,7 +128,8 @@ export const ES = {
     'Guardar en este navegador los objetos, los ajustes y la vista actuales. Hay una sola ranura: al guardar de nuevo se sobrescribe.',
   'rail.load.hint':
     'Restaurar la última simulación guardada en este navegador.',
-  'rail.undo.hint': 'Quitar el último objeto colocado (Z)',
+  'rail.undo.hint':
+    'Deshacer la última colocación, eliminación, cambio de masa o cambio de mundo (Z)',
   'rail.share.hint':
     'Crear un enlace que vuelva a abrir esta misma simulación: para repartirlo como actividad, o para devolver lo que se ha construido (K)',
   'rail.exportData.hint':
@@ -206,7 +207,7 @@ export const ES = {
   'rail.railState': 'Estado',
   'rail.save': 'Guardar estado',
   'rail.load': 'Cargar estado',
-  'rail.undo': 'Deshacer colocación',
+  'rail.undo': 'Deshacer',
   'rail.share': 'Compartir enlace',
   'rail.exportData': 'Exportar datos',
   'rail.railTools': 'Herramientas',
@@ -877,8 +878,16 @@ export const ES = {
   'theme.daylight.hint': 'Interfaz clara para salas iluminadas.',
 
   // --- Transient messages ----------------------------------------------------
-  'toast.undo.removed': 'Se quitó el último objeto colocado',
   'toast.undo.nothing': 'No hay nada que deshacer',
+  'rail.redo': 'Rehacer',
+  'rail.redo.hint': 'Rehacer lo que Deshacer quitó (Mayús+Z)',
+  'rail.newRandom': 'Nueva versión aleatoria',
+  'rail.newRandom.hint':
+    'Reconstruir este escenario con una semilla nueva, es decir, otro mundo del mismo tipo: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre. Deshacer recupera lo que tenías.',
+  'rail.opened': 'Volver a como se abrió',
+  'rail.opened.hint':
+    'Volver al mundo tal como estaba al abrir esta página: cuerpos, ajustes, semilla, cámara, reloj y pausa. Las estelas, la grabación y los paneles abiertos no vuelven. Deshacer recupera lo que tenías.',
+  'shortcut.redo': 'Rehacer',
   'toast.timeline.live': 'De vuelta al directo',
   'toast.view.reset': 'Vista restablecida',
   'toast.units.showing': 'Mostrando {units}',
@@ -1170,7 +1179,7 @@ export const ES = {
   'shortcut.trails': 'Alternar estelas',
   'shortcut.bodyLabels':
     'Rotar las etiquetas: todas, nombres, masas, seleccionado e investigación, ninguna',
-  'shortcut.undo': 'Deshacer el último objeto colocado',
+  'shortcut.undo': 'Deshacer',
   'shortcut.inspect': 'Inspeccionar un objeto',
   'shortcut.place': 'Colocar un objeto con velocidad',
   'shortcut.placeKeyboard': 'Apuntar una colocación con el teclado',

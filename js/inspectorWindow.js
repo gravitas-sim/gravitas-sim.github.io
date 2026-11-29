@@ -42,6 +42,8 @@ import {
   isObjectStillInSimulation,
 } from './inspectorView.js';
 import { state } from './appState.js';
+// A deletion goes on the sandbox's Undo stack where there is one.
+import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
 import { EV_MANEUVER_REQUESTED } from './names.js';
 
@@ -819,6 +821,7 @@ export function wireInspectorControls(services) {
         debugLog(`Cleared energy history for deleted ${type}: ${object.id}`);
       }
 
+      recordDelete(object);
       // Mark the object as dead so it gets removed in the next physics update
       object.alive = false;
 
