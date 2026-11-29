@@ -452,7 +452,7 @@ function starPair(id, list, { rate, seed }) {
         c.bound,
         { energy: el0.energy, e: el0.e, firstUnbound: unboundAt },
         el0.bound && unboundAt === null,
-        `a = ${sig(el0.a, 4)} u, e = ${sig(el0.e, 4)}, escape speed ${sig(Math.sqrt((2 * G * (a.mass + b.mass)) / dist(a, b)), 4)} u/t against ${sig(el0.v, 4)} u/t at the start; ${unboundAt === null ? 'bound throughout' : `unbound at t = ${sig(unboundAt, 4)}`}`
+        `a = ${sig(el0.a, 4)} u, e = ${sig(el0.e, 4)}, escape speed ${sig(Math.sqrt((2 * G * (a.mass + b.mass)) / el0.r), 4)} u/t against ${sig(el0.v, 4)} u/t at the start; ${unboundAt === null ? 'bound throughout' : `unbound at t = ${sig(unboundAt, 4)}`}`
       )
     );
     const end = mAtMerge ?? [a.mass, b.mass];
