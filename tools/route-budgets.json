@@ -76,7 +76,7 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1190.5,
+        "kb": 1199.3,
         "requests": 48
       },
       "course-home": {
@@ -202,7 +202,7 @@
         "requests": 16
       },
       "course-builder": {
-        "kb": 727.2,
+        "kb": 734.1,
         "requests": 13
       },
       "course-home": {
