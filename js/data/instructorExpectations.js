@@ -221,8 +221,10 @@ export default {
         'A high launch speed gives a path that leaves and does not return. Total energy is at or above zero.',
       'find-the-dividing-line':
         'The dividing line is where the total energy bar reaches zero. Students should be able to bracket it within a small range of the slider.',
-      'write-down-the-dividing-speed':
-        'Two numbers with a gap between them, bracketing 10.9 km/s. A student who moved the slider in whole units will report a gap of 1 km/s; one who worked through the last stretch in hundredths will report 0.02. Both are correct measurements and the difference is the point - the gap is the uncertainty, and the field check says so rather than marking the coarse one wrong. Anything centered outside 10.3 to 11.5 is a misread of which shot came back.',
+      'bracket-the-dividing-speed':
+        "Two numbers with a gap between them, either side of 10.9 km/s. The instrument opens at 9 km/s and the escape speed is withheld on this step, so the bracket is the student's own. A student who moved the slider in whole units will report a gap of 1 km/s; one who worked through the last stretch in tenths will report 0.1. Both are correct measurements and the difference is the point - the gap is the uncertainty, and the check says so rather than marking the coarse one wrong. A pair on one side of the line is refused with the side named; a pair that brackets the line but is more than 0.5 km/s apart is valid but wide, and is told to close the gap from both sides.",
+      'read-the-escape-speeds':
+        'About 2.4, 11.2, 59.5 and 618 km/s for the Moon, Earth, Jupiter and the Sun at one body radius. Each box is filled by Take reading from its own row, so the four values are the student’s record, and the next step returns the earlier prediction beside them. A student whose Earth value is far from 11.2 has left the start distance above one radius; the step says so and asks for the readings again.',
       'watch-the-total':
         'The kinetic and potential bars change continuously; the total does not. This is the observation the next question depends on.',
       'check-it-yourself':
@@ -307,12 +309,14 @@ export default {
         'At a = 1.2 AU and e = 0.45 the planet swings between 0.66 and 1.74 AU, receiving 2.30 and 0.33 Earths. The starlight peak is narrow and the trough is wide, because the planet moves fastest at periapsis.',
       'crossing-the-edges':
         'At e = 0.45 the planet spends about 56% of its year inside the conservative zone; at e = 0.3 about 78%; on a circular orbit at the same semi-major axis, 100%. Wanderer swings between 0.66 AU at closest approach and 1.74 AU at furthest, so its starlight varies by a factor of about seven over one year. Arm the watch at periapsis, read the insolation, then let it run to apoapsis and read it again. Being inside the zone for part of a year is not the same as being habitable, and the next screen is where to say so.',
+      'two-runs-one-orbit':
+        'Any two runs at one semi-major axis, one circular (100% of the year inside the zone at 1.2 AU) and one eccentric enough to leave it, with the fraction taken from the panel (the panel works out the year; the planet on the canvas stays at e 0.45), both at a semi-major axis of 1.2 AU. At 1.2 AU: e 0.2 gives 89%, 0.3 gives 78%, 0.45 gives 56%, 0.6 gives 38%. The check names a fraction that was typed rather than taken, a typed eccentricity that is not where the control was, and readings at two semi-major axes or away from 1.2 AU.',
       'all-seven-planets':
-        'Insolations: b 4.18, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
+        'Insolations: b 4.15, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
       'watch-it-run':
         'The whole system fits inside the ring plus a little either side. Orbital periods from the inspector: b about 1.5 days, c 2.4, d 4.0, e 6.1, f 9.2, g 12.4, h 18.8. TRAPPIST-1b completes about twelve laps for each one of h. Seven planets on their real orbits, with the zone drawn at the same scale. The caution printed on the ring matters: TRAPPIST-1 at 2,566 K is below the temperature range the published fit covers, so the model is evaluated at its own lower limit rather than extrapolated.',
       'take-the-readings-yourself':
-        'e 0.65, f 0.37, g 0.25 Earths, with the zone running 0.0254 to 0.0499 AU. The validator accepts anything within five percent and names the specific fields that are off, so a student who has read the wrong row is told which one rather than being given the value. TRAPPIST-1e receives about 0.65 Earths, f about 0.38, g about 0.26. Selecting each planet gives the same numbers from the same code that draws the ring, so a student can check the instrument against the world it describes.',
+        'e 0.65, f 0.37, g 0.25 Earths, with the zone running 0.0254 to 0.0499 AU. The validator accepts anything within five percent and names the specific fields that are off, so a student who has read the wrong row is told which one rather than being given the value. TRAPPIST-1e receives about 0.65 Earths, f about 0.37, g about 0.25. Selecting each planet gives the same numbers from the same code that draws the ring, so a student can check the instrument against the world it describes.',
       'three-planets-that-all-look':
         'All three candidates receive close to one Earth of starlight and all three are inside the zone. The differences are atmosphere, size and stellar activity.',
     },
@@ -699,8 +703,8 @@ export default {
         'At n = 2.2 the four timesteps all give 42.667 degrees and the spread is around 1e-5 degrees or smaller. At n = 2 every reading is zero. The comparison students should make is between the spread and the effect itself, which differ by six orders of magnitude.',
       'measure-the-slope':
         'Slopes of 1.400, 1.500, 1.600 and 1.750 at n = 1.8, 2, 2.2 and 2.5. These are exact to the displayed precision, which surprises students who expect measured numbers to be untidy; the orbits are circular and the fit is over a wide radius range, so the residual is around 1e-14.',
-      'predict-the-slope':
-        'Answer 1.95, from (n+1)/2 at n = 2.9. Tolerance is 0.03, so a student who reads the pattern as "half of one more than n" gets it and one who guesses does not.',
+      'predict-the-slope-at-2-9':
+        'The rate step before it takes 0.5: the slope rises by 0.25 while n rises by 0.5, from the two readings it names (tolerance 0.02), and a student who gives 0.25 has not divided by the change in n and is told to. Answer 1.95, from (n+1)/2 at n = 2.9. Tolerance is 0.03, so a student who carries the rate found in the previous step from a reading they trust gets it and one who guesses does not. The instrument opens at n = 2 and the student sets 2.9 to check.',
       'measure-conservation':
         'Momentum and angular-momentum drift around 1e-15 at both exponents, with no systematic difference between them. Energy drift is around 1e-5, larger than the other two because that bench uses a first-order scheme; it is bounded rather than growing, which is the point.',
     },
