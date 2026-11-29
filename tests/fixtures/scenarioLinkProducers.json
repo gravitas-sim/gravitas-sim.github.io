@@ -24,7 +24,8 @@
       "site": "The world: the one capture",
       "file": "js/world.js",
       "calls": {
-        "buildPayload": 1
+        "buildPayload": 1,
+        "captureShareState": 1
       },
       "origin": "capture",
       "rule": "stamps the world's revision (version 3 with r from 2); every setting in d for a stored record at 2 or more"
