@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 755.8,
+    limit: 755.9,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -137,7 +137,8 @@ const BUDGETS = [
       '\n\nOne scenario revision authority, after merging v4 b35125179 (D-R4-498-06): restacked on the 748.3 KB v4 reached with the sky repaint; raised from 748.3 to 750.0 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,908 bytes (749.91 KB), rounded up to 0.1 KB; CI run 45522504811 measured the same 767,908 bytes. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).' +
       '\n\nFrames and following (D-R4-467-05, D-R4-467-07): the pair and rotating frames, the follow by id and the frame resolved once per drawn frame are start-up code the renderer reads every frame; raised from 750.0 to 754.8 KB, the measurement by CI of the branch merged with v4 72367dd1f (run 46203774423, head ffeb00c59): 772,852 bytes (754.74 KB), rounded up to 0.1 KB (D-R4-467-08). Under the standing approval of 2026-10-10 and the delegation of 2026-11-25.' +
       "\n\nThe binary star system's planets moved past the stable distance (D-R4-463-05): the corrected scenario keeps its earlier world as revision 1, so the retained row, its geometry and the geometry lookup reach the start-up modules; raised from 750.0 to 750.8 KB, the measurement of a Node 22.23.4 build of the branch over v4 72367dd1f: 768,767 bytes (750.75 KB) against v4's 767,889, rounded up to 0.1 KB; set to CI's figure before review. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10. Restacked on v4 1c33f1c76: the limit is carried over v4 plus this branch own delta and is to be corrected by CI measurement of the merged branch." +
-      "\n\nThe Lagrange lab's retained revision (D-R4-463-07): the corrected scenario keeps its earlier row as revision 1 and its card says three hundredths. CI run 46209542274 measured the branch over the binary star correction (#758 at 887565ae9, over v4 72367dd1f) at 768,910 bytes against #758's 768,767 in run 46203466113 (+143 B). Restacked on v4 97b04e14b (limit 755.6 KB): raised from 755.6 to 755.8 KB, v4's limit plus the branch's own 143 bytes, rounded up to 0.1 KB; to be corrected by CI measurement of the merged branch. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10.",
+      "\n\nThe Lagrange lab's retained revision (D-R4-463-07): the corrected scenario keeps its earlier row as revision 1 and its card says three hundredths. CI run 46209542274 measured the branch over the binary star correction (#758 at 887565ae9, over v4 72367dd1f) at 768,910 bytes against #758's 768,767 in run 46203466113 (+143 B). Restacked on v4 97b04e14b (limit 755.6 KB): raised from 755.6 to 755.8 KB, v4's limit plus the branch's own 143 bytes, rounded up to 0.1 KB; to be corrected by CI measurement of the merged branch. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10." +
+      "\n\nThe heliocentric gravity assist's reworded card and hidden ledger line (D-R4-463-15): CI run 46209580410 measured the branch over the Lagrange lab correction (#759 at cf6a70444, over #758 887565ae9) at 768,919 bytes against #759's 768,910 in run 46209542274 (+9 B). Restacked on v4 517f4ff66 (limit 755.8 KB): raised from 755.8 to 755.9 KB, v4's limit plus the branch's own 9 bytes, rounded up to 0.1 KB; to be corrected by CI measurement of the merged branch. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10.",
   },
   {
     id: 'deferred',

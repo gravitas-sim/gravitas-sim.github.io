@@ -12,7 +12,7 @@
         "requests": 110
       },
       "kepler": {
-        "kb": 2700.9,
+        "kb": 2701.0,
         "requests": 142
       },
       "transit": {
@@ -44,11 +44,11 @@
         "requests": 44
       },
       "figure": {
-        "kb": 2255.3,
+        "kb": 2255.4,
         "requests": 130
       },
       "experiments": {
-        "kb": 1111.3,
+        "kb": 1111.4,
         "requests": 61
       },
       "observatory": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 752.7,
+        "kb": 752.8,
         "requests": 46
       },
       "sky": {
