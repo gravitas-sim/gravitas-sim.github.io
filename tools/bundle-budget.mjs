@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 750.0,
+    limit: 754.8,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -134,12 +134,13 @@ const BUDGETS = [
       "\n\nThe sky repaint, after merging v4 07f80351f (D-R4-PERF-STARFIELD-02): restacked on the 747.4 KB v4 reached; raised from 747.4 to 748.3 KB, the measurement of a Node 22.23.4 build of the merged branch: 766,191 bytes (748.23 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
       "\n\nOne scenario revision authority (D-R4-498-02): the revision registry and the notice an old link raises reach the start-up modules; raised from 746.9 to 748.6 KB, the measurement of a Node 22.23.4 build of the branch merged with v4 0bf376ee9: 766,500 bytes (748.54 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
       "\n\nOne scenario revision authority, after merging v4 07f80351f (D-R4-498-04): restacked on the 747.4 KB v4 reached with honest sizes; raised from 747.4 to 749.1 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,003 bytes (749.03 KB), rounded up to 0.1 KB; set to CI's figure before review. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21)." +
-      '\n\nOne scenario revision authority, after merging v4 b35125179 (D-R4-498-06): restacked on the 748.3 KB v4 reached with the sky repaint; raised from 748.3 to 750.0 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,908 bytes (749.91 KB), rounded up to 0.1 KB; CI run 45522504811 measured the same 767,908 bytes. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).',
+      '\n\nOne scenario revision authority, after merging v4 b35125179 (D-R4-498-06): restacked on the 748.3 KB v4 reached with the sky repaint; raised from 748.3 to 750.0 KB, the measurement of a Node 22.23.4 build of the merged branch: 767,908 bytes (749.91 KB), rounded up to 0.1 KB; CI run 45522504811 measured the same 767,908 bytes. Under the standing approval of 2026-10-10 and the engine and production class exemption (maintainer decision, 2026-11-21).' +
+      '\n\nFrames and following (D-R4-467-05, D-R4-467-07): the pair and rotating frames, the follow by id and the frame resolved once per drawn frame are start-up code the renderer reads every frame; raised from 750.0 to 754.8 KB, the measurement by CI of the branch merged with v4 72367dd1f (run 46203774423, head ffeb00c59): 772,852 bytes (754.74 KB), rounded up to 0.1 KB (D-R4-467-08). Under the standing approval of 2026-10-10 and the delegation of 2026-11-25.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3291.6,
+    limit: 3297.7,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -777,7 +778,10 @@ const BUDGETS = [
       '\n\nThe seven corrections to the orbit locking and habitable zone lessons (D-R4-ORBITFIX-01): raised from 3283.1 to 3283.2 KB, the measurement by CI of the branch (head 8430ec23a): 3,361,953 bytes gzipped (3283.157 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe version names and link notice (D-R4-364-22): raised from 3283.2 to 3284.0 KB, the measurement by CI of the branch (run 45665309088, head 22fce2d85): 3,362,782 bytes gzipped (3283.967 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe two gravitational-wave lessons (D-R4-353-08): raised from 3284.0 to 3286.1 KB, the measured overrun rounded up to 0.1 KB (CI measured 3,364,952 bytes gzipped, 3286.086 KB, at 04a792dfd). Under the standing approval of 2026-10-10.' +
-      '\n\nThe black holes lesson (D-R4-352-07, D-R4-352-11): the lesson adds 5.5 KB of deferred JavaScript, the measurement by CI of the branch on its earlier base (head c39c93495): 3,367,605 bytes gzipped (3288.677 KB) against 3283.2 KB, rounded up to 0.1 KB. After merging v4 72367dd1f (3286.1 KB) the limit above is v4 plus that 5.5 KB grant (em), CI figures carried over v4 and to be corrected by CI. Under the standing approval of 2026-10-10.',
+      '\n\nThe energy and power-law lessons (D-R4-347-14): grant ek, 1.3 KB, first measured by CI on the branch (head c23cc048f) at 3,363,246 bytes gzipped (3284.420 KB) over an earlier v4. The limit is CI figure for the branch (3,364,072 bytes gzipped, 3285.227 KB, at queue bundle 1da631add) carried over v4 72367dd1f, where the deferred limit is 3286.1 KB: 3286.1 plus the 1.3 KB grant is 3287.4 KB. To be corrected by CI on this merge. Under the standing approval of 2026-10-10.' +
+      "\n\nThe habitable zone lesson's eccentric year (D-R4-356-08, D-R4-356-10): grant ee, 2.7 KB over v4's 3286.1 KB, restacked on v4 72367dd1f (maintainer decision, 2026-11-26): raised from 3286.1 to 3288.8 KB. The figures carried over from the previous base are CI's own (production build of the branch at 181d0ddc3, 3,365,543 bytes gzipped, 3286.663 KB, 2.6 KB over the 3284.0 KB v4 had then); they are carried over v4 72367dd1f, not measured on it, and are restacked on v4 8e2901951 (deferred 3287.4 KB): CI measured the branch at 18145936a at 3,367,734 bytes gzipped (3288.803 KB), 2.8 KB over the 3286.1 KB v4 had then, so the limit is carried to 3290.2 KB and the grant ee is 2.8 KB; CI's production build of the merged branch at 286fbe56e passed under 3290.2 KB. Under the standing approval of 2026-10-10." +
+      '\n\nFrames and following (D-R4-467-05, D-R4-467-07): the inspector follow toggle and its words, positions and velocities in the frame and the frame names in the scene words; raised from 3286.1 to 3288.0 KB, the measurement by CI of the branch merged with v4 72367dd1f (run 46203774423, head ffeb00c59): 3,366,869 bytes gzipped (3287.96 KB), rounded up to 0.1 KB, grant fr 1.9 (D-R4-467-08). Under the standing approval of 2026-10-10 and the delegation of 2026-11-25. Restacked on v4 742026b47: the limit is carried to 3292.1 KB (v4 value 3290.2 KB plus this branch grant fr, 1.9 KB) and is to be corrected by CI measurement of the merged branch.' +
+      '\n\nThe black holes lesson (D-R4-352-07, D-R4-352-11): the lesson adds 5.6 KB of deferred JavaScript, the measurement by CI of the branch on its earlier base (head c39c93495): 3,367,605 bytes gzipped (3288.677 KB) against 3283.2 KB, rounded up to 0.1 KB. Restacked on v4 bc190851d: the limit is carried to 3297.7 KB (v4 value 3292.1 KB plus this branch grant em, 5.6 KB) and is to be corrected by CI measurement of the merged branch. Under the standing approval of 2026-10-10.',
   },
 ];
 

@@ -9116,10 +9116,10 @@
      ]
     },
     {
-     "sid": "write-down-the-dividing-speed",
+     "sid": "bracket-the-dividing-speed",
      "index": 7,
      "type": "measure",
-     "title": "Write down the speed you found",
+     "title": "Bracket the dividing speed",
      "declares": {
       "stage": null,
       "bound": [
@@ -9188,7 +9188,6 @@
       "notebook-fields"
      ],
      "reset": [
-      "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
@@ -9197,72 +9196,8 @@
      ]
     },
     {
-     "sid": "where-is-the-line",
-     "index": 8,
-     "type": "question",
-     "title": "Where is the line?",
-     "declares": {
-      "stage": null,
-      "bound": [
-       "star",
-       "circular",
-       "eccentric"
-      ],
-      "roles": [
-       "star",
-       "circular",
-       "eccentric"
-      ]
-     },
-     "kinds": [
-      "scene-declared"
-     ],
-     "actions": [
-      "choose-an-option"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": true,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": false,
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "whole lesson"
-     },
-     "loop": {
-      "declared": "interpret",
-      "actual": [
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": null,
-     "evidence": [],
-     "reset": [
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the step binds the object by name, so there is none"
-     ]
-    },
-    {
      "sid": "what-is-actually-deciding-this",
-     "index": 9,
+     "index": 8,
      "type": "read",
      "title": "What is actually deciding this?",
      "declares": {
@@ -9326,7 +9261,7 @@
     },
     {
      "sid": "watch-the-total",
-     "index": 10,
+     "index": 9,
      "type": "explore",
      "title": "Watch the total",
      "declares": {
@@ -9400,7 +9335,7 @@
     },
     {
      "sid": "reading-the-sign",
-     "index": 11,
+     "index": 10,
      "type": "question",
      "title": "Reading the sign",
      "declares": {
@@ -9464,7 +9399,7 @@
     },
     {
      "sid": "around-a-real-orbit",
-     "index": 12,
+     "index": 11,
      "type": "explore",
      "title": "Around a real orbit",
      "declares": {
@@ -9550,7 +9485,7 @@
     },
     {
      "sid": "what-stays-put",
-     "index": 13,
+     "index": 12,
      "type": "question",
      "title": "What stays put",
      "declares": {
@@ -9614,7 +9549,7 @@
     },
     {
      "sid": "escape-speed",
-     "index": 14,
+     "index": 13,
      "type": "read",
      "title": "Escape speed",
      "declares": {
@@ -9678,7 +9613,7 @@
     },
     {
      "sid": "a-common-misunderstanding",
-     "index": 15,
+     "index": 14,
      "type": "question",
      "title": "A common misunderstanding",
      "declares": {
@@ -9742,7 +9677,7 @@
     },
     {
      "sid": "somewhere-else-entirely",
-     "index": 16,
+     "index": 15,
      "type": "predict",
      "title": "Somewhere else entirely",
      "declares": {
@@ -9803,6 +9738,85 @@
      ],
      "recovery": [
       "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "read-the-escape-speeds",
+     "index": 16,
+     "type": "measure",
+     "title": "Read the four escape speeds",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "star",
+       "circular",
+       "eccentric"
+      ],
+      "roles": [
+       "star",
+       "circular",
+       "eccentric"
+      ]
+     },
+     "kinds": [
+      "scene-declared",
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset",
+      "run-the-simulation"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "whole lesson"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "escape-compare",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none",
+      "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
@@ -10387,19 +10401,19 @@
      "experiment": [
       "fire-it-again",
       "find-the-dividing-line",
-      "write-down-the-dividing-speed",
+      "bracket-the-dividing-speed",
       "watch-the-total",
       "around-a-real-orbit"
      ],
      "measure": [
       "fire-it-again",
       "find-the-dividing-line",
-      "write-down-the-dividing-speed",
+      "bracket-the-dividing-speed",
       "watch-the-total",
       "around-a-real-orbit"
      ],
      "evidence": [
-      "write-down-the-dividing-speed"
+      "bracket-the-dividing-speed"
      ],
      "interpret": "fire-it-again",
      "measuredBeforeAnswering": true,
@@ -10413,18 +10427,22 @@
      "predictCollects": true,
      "heldUntil": "more-mass-harder-to-leave",
      "experiment": [
+      "read-the-escape-speeds",
       "more-mass-harder-to-leave",
       "further-out-easier-to-leave",
       "three-shapes-one-law",
       "check-it-yourself"
      ],
      "measure": [
+      "read-the-escape-speeds",
       "more-mass-harder-to-leave",
       "further-out-easier-to-leave",
       "three-shapes-one-law",
       "check-it-yourself"
      ],
-     "evidence": [],
+     "evidence": [
+      "read-the-escape-speeds"
+     ],
      "interpret": "more-mass-harder-to-leave",
      "measuredBeforeAnswering": true,
      "explained": false,
@@ -10438,10 +10456,10 @@
     "declared": 24,
     "student": 2,
     "engine": 2,
-    "model": 8,
+    "model": 9,
     "data": 0,
-    "diagram": 8,
-    "evidence": 1,
+    "diagram": 9,
+    "evidence": 2,
     "computation": 0,
     "declaredButInert": 22,
     "prose": 0,
@@ -19782,8 +19800,75 @@
      ]
     },
     {
-     "sid": "crossing-the-edges",
+     "sid": "predict-the-fraction",
      "index": 26,
+     "type": "predict",
+     "title": "How long inside the zone?",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "venus",
+       "earth",
+       "mars",
+       "ceres"
+      ],
+      "roles": [
+       "venus",
+       "earth",
+       "mars",
+       "ceres"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "commit-a-prediction"
+     ],
+     "requires": [],
+     "reveal": "fraction-of-your-run",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "whole lesson"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "crossing-the-edges",
+     "index": 27,
      "type": "explore",
      "title": "Crossing the edges",
      "declares": {
@@ -19868,10 +19953,95 @@
      ]
     },
     {
-     "sid": "reading-the-fraction",
-     "index": 27,
+     "sid": "two-runs-one-orbit",
+     "index": 28,
+     "type": "measure",
+     "title": "Two runs at one average distance",
+     "declares": {
+      "stage": {
+       "objects": 0,
+       "kind": "named",
+       "scale": "display",
+       "fits": false,
+       "anonymous": false
+      },
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "scene-declared",
+      "student-changes-scene",
+      "engine-measurement",
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "actions": [
+      "record-values",
+      "select-a-body",
+      "move-an-instrument-control",
+      "press-an-instrument-button",
+      "run-the-simulation"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "whole lesson"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": true,
+      "importsFromSelection": false,
+      "engineReads": [
+       "role",
+       "roles",
+       "selected"
+      ],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "hz-orbit",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "wrong body: the object list names what the step staged",
+      "null result: the probe names what is missing",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "fraction-of-your-run",
+     "index": 29,
      "type": "question",
-     "title": "Reading the fraction",
+     "title": "What your fraction says",
      "declares": {
       "stage": {
        "objects": 0,
@@ -19943,7 +20113,7 @@
     },
     {
      "sid": "a-real-system-forty-light",
-     "index": 28,
+     "index": 30,
      "type": "predict",
      "title": "A real system, forty light years away",
      "declares": {
@@ -20010,7 +20180,7 @@
     },
     {
      "sid": "all-seven-planets",
-     "index": 29,
+     "index": 31,
      "type": "explore",
      "title": "All seven planets",
      "declares": {
@@ -20086,7 +20256,7 @@
     },
     {
      "sid": "watch-it-run",
-     "index": 30,
+     "index": 32,
      "type": "explore",
      "title": "Watch it run",
      "declares": {
@@ -20164,7 +20334,7 @@
     },
     {
      "sid": "take-the-readings-yourself",
-     "index": 31,
+     "index": 33,
      "type": "measure",
      "title": "Take the readings yourself",
      "declares": {
@@ -20252,7 +20422,7 @@
     },
     {
      "sid": "the-question-the-name-invites",
-     "index": 32,
+     "index": 34,
      "type": "question",
      "title": "The question the name invites",
      "declares": {
@@ -20316,7 +20486,7 @@
     },
     {
      "sid": "three-planets-that-all-look",
-     "index": 33,
+     "index": 35,
      "type": "explore",
      "title": "Three planets that all look promising",
      "declares": {
@@ -20389,7 +20559,7 @@
     },
     {
      "sid": "which-one-would-you-observe",
-     "index": 34,
+     "index": 36,
      "type": "question",
      "title": "Which one would you observe next?",
      "declares": {
@@ -20453,7 +20623,7 @@
     },
     {
      "sid": "one-more-and-then-you",
-     "index": 35,
+     "index": 37,
      "type": "question",
      "title": "One more, and then you are done",
      "declares": {
@@ -20517,7 +20687,7 @@
     },
     {
      "sid": "what-you-worked-out",
-     "index": 36,
+     "index": 38,
      "type": "read",
      "title": "What you worked out",
      "declares": {
@@ -20638,17 +20808,37 @@
      "predictCollects": true,
      "heldUntil": "run-an-eccentric-year",
      "experiment": [
-      "run-an-eccentric-year",
-      "crossing-the-edges",
-      "reading-the-fraction"
+      "run-an-eccentric-year"
      ],
      "measure": [
-      "run-an-eccentric-year",
-      "crossing-the-edges",
-      "reading-the-fraction"
+      "run-an-eccentric-year"
      ],
      "evidence": [],
      "interpret": "run-an-eccentric-year",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-fraction",
+     "predictCollects": true,
+     "heldUntil": "fraction-of-your-run",
+     "experiment": [
+      "crossing-the-edges",
+      "two-runs-one-orbit",
+      "fraction-of-your-run"
+     ],
+     "measure": [
+      "crossing-the-edges",
+      "two-runs-one-orbit",
+      "fraction-of-your-run"
+     ],
+     "evidence": [
+      "two-runs-one-orbit"
+     ],
+     "interpret": "fraction-of-your-run",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -20683,16 +20873,16 @@
     }
    ],
    "totals": {
-    "steps": 36,
-    "declared": 23,
-    "student": 6,
-    "engine": 6,
-    "model": 17,
+    "steps": 38,
+    "declared": 25,
+    "student": 7,
+    "engine": 7,
+    "model": 18,
     "data": 2,
-    "diagram": 13,
-    "evidence": 2,
+    "diagram": 14,
+    "evidence": 3,
     "computation": 0,
-    "declaredButInert": 17,
+    "declaredButInert": 18,
     "prose": 8,
     "mismatched": 0,
     "rebuilds": 6
@@ -51924,6 +52114,10 @@
    "id": "power-law-gravity",
    "title": "What If Gravity Were Not Inverse Square?",
    "lock": null,
+   "canvas": [
+    "quiet",
+    "scene"
+   ],
    "steps": [
     {
      "sid": "the-exactly",
@@ -52156,6 +52350,7 @@
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -52219,6 +52414,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -52269,6 +52465,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction"
      ],
@@ -52324,6 +52521,7 @@
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -52386,6 +52584,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -52436,6 +52635,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "commit-a-prediction"
      ],
@@ -52491,6 +52691,7 @@
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "scene",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -52546,10 +52747,61 @@
      ]
     },
     {
-     "sid": "predict-the-slope",
+     "sid": "find-the-slope-rate",
      "index": 12,
      "type": "question",
-     "title": "Use the pattern",
+     "title": "The rule in your readings",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "scene",
+     "actions": [
+      "read"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": true,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": false,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "open",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [],
+     "recovery": []
+    },
+    {
+     "sid": "predict-the-slope-at-2-9",
+     "index": 13,
+     "type": "question",
+     "title": "Use the rule",
      "declares": {
       "stage": null,
       "bound": [],
@@ -52559,6 +52811,7 @@
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "scene",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -52608,7 +52861,7 @@
     },
     {
      "sid": "why-the-slope-and-not-something-else",
-     "index": 13,
+     "index": 14,
      "type": "question",
      "title": "Why this measurement in particular",
      "declares": {
@@ -52617,6 +52870,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "choose-an-option"
      ],
@@ -52658,7 +52912,7 @@
     },
     {
      "sid": "predict-what-breaks",
-     "index": 14,
+     "index": 15,
      "type": "predict",
      "title": "What else breaks?",
      "declares": {
@@ -52667,6 +52921,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "commit-a-prediction"
      ],
@@ -52709,7 +52964,7 @@
     },
     {
      "sid": "measure-conservation",
-     "index": 15,
+     "index": 16,
      "type": "measure",
      "title": "Check the conservation laws",
      "declares": {
@@ -52722,6 +52977,7 @@
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -52775,7 +53031,7 @@
     },
     {
      "sid": "why-they-survive",
-     "index": 16,
+     "index": 17,
      "type": "question",
      "title": "Why those two survived",
      "declares": {
@@ -52784,6 +53040,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option"
      ],
@@ -52825,7 +53082,7 @@
     },
     {
      "sid": "and-energy",
-     "index": 17,
+     "index": 18,
      "type": "read",
      "title": "And energy, with one catch",
      "declares": {
@@ -52834,6 +53091,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "read"
      ],
@@ -52875,7 +53133,7 @@
     },
     {
      "sid": "two-lists",
-     "index": 18,
+     "index": 19,
      "type": "read",
      "title": "Two lists",
      "declares": {
@@ -52884,6 +53142,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "read"
      ],
@@ -52925,7 +53184,7 @@
     },
     {
      "sid": "near-three",
-     "index": 19,
+     "index": 20,
      "type": "read",
      "title": "Where the instrument stops",
      "declares": {
@@ -52934,6 +53193,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "read"
      ],
@@ -52975,7 +53235,7 @@
     },
     {
      "sid": "closing-question",
-     "index": 20,
+     "index": 21,
      "type": "question",
      "title": "One last sort",
      "declares": {
@@ -52984,6 +53244,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "choose-an-option"
      ],
@@ -53025,7 +53286,7 @@
     },
     {
      "sid": "the-honest-caveat",
-     "index": 21,
+     "index": 22,
      "type": "read",
      "title": "What this was and was not",
      "declares": {
@@ -53034,6 +53295,7 @@
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
       "read"
      ],
@@ -53123,11 +53385,11 @@
      "heldUntil": "measure-the-slope",
      "experiment": [
       "measure-the-slope",
-      "predict-the-slope"
+      "predict-the-slope-at-2-9"
      ],
      "measure": [
       "measure-the-slope",
-      "predict-the-slope"
+      "predict-the-slope-at-2-9"
      ],
      "evidence": [
       "measure-the-slope"
@@ -53161,7 +53423,7 @@
     }
    ],
    "totals": {
-    "steps": 21,
+    "steps": 22,
     "declared": 0,
     "student": 0,
     "engine": 0,
@@ -53171,7 +53433,7 @@
     "evidence": 4,
     "computation": 0,
     "declaredButInert": 0,
-    "prose": 15,
+    "prose": 16,
     "mismatched": 0,
     "rebuilds": 1
    }
@@ -120982,30 +121244,30 @@
   }
  ],
  "totals": {
-  "steps": 1538,
-  "declared": 1395,
-  "student": 166,
-  "engine": 178,
-  "model": 1003,
+  "steps": 1541,
+  "declared": 1397,
+  "student": 167,
+  "engine": 179,
+  "model": 1005,
   "data": 159,
-  "diagram": 870,
-  "evidence": 399,
+  "diagram": 872,
+  "evidence": 401,
   "computation": 14,
-  "declaredButInert": 1229,
-  "prose": 79,
+  "declaredButInert": 1230,
+  "prose": 80,
   "mismatched": 9,
   "rebuilds": 77,
   "canvas": {
-   "scene": 4,
+   "scene": 15,
    "portrait": 7,
-   "quiet": 96,
-   "unstated": 1431
+   "quiet": 103,
+   "unstated": 1416
   },
   "lessons": 124,
-  "loops": 207,
-  "closedLoops": 207,
+  "loops": 208,
+  "closedLoops": 208,
   "explainedLoops": 2,
-  "heldLoops": 204,
-  "completeLoops": 205
+  "heldLoops": 205,
+  "completeLoops": 206
  }
 }
