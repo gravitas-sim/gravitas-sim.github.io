@@ -4,11 +4,11 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 1968.7,
+        "kb": 1968.6,
         "requests": 110
       },
       "sandbox": {
-        "kb": 1968.7,
+        "kb": 1968.6,
         "requests": 110
       },
       "kepler": {
@@ -154,8 +154,8 @@
         "toolRequests": 83
       },
       "largest-lesson": {
-        "kb": 1064.3,
-        "requests": 85
+        "kb": 1058.5,
+        "requests": 84
       },
       "teaching": {
         "kb": 110.8,
@@ -194,7 +194,7 @@
         "requests": 4
       },
       "studio": {
-        "kb": 223.2,
+        "kb": 223.1,
         "requests": 3
       },
       "composer": {
