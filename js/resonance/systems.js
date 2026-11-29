@@ -448,10 +448,9 @@ export const JUPITER_TROJANS = {
       // it is scattered onto an eccentric orbit within seventy Jupiter years,
       // at 1.25 its eccentricity after the same run is 0.002.
       //
-      // Its period ratio with Jupiter is 1.3975, which is 0.18% from 7:5 -
-      // closer to a small-integer ratio than Pluto is to 3:2 - and its resonant
-      // angle circulates. That is not a coincidence to be tidied away; it is
-      // the lesson.
+      // Keplerian period ratio with Jupiter 1.3975, 0.18% from 7:5; measured
+      // 1.406, as Jupiter's pull lifts it 0.6%, and as close as the moons' own.
+      // Its angle circulates: not a coincidence to tidy, the lesson.
       name: 'Wide orbit probe',
       offsetDeg: 60,
       axisMultiplier: 1.25,
