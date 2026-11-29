@@ -1637,15 +1637,30 @@ function slingshotRun({ rate, seed, control }) {
   const s0 = new Map(mob.map(t => [t.body, speedAbout(t.body)]));
   const peak = new Map(mob.map(t => [t.body, 0]));
   const cen0 = centre();
+  const a0 = new Map(mob.map(t => [t.body, elementsAbout(t.body, cen0, G).a]));
   const periods = mob
     .map(t => elementsAbout(t.body, cen0, G).period)
     .filter(Number.isFinite);
+  // Each body's gap to the small hole, edge to edge: the closest it came, and
+  // the last one read while it was still there (the sweep claim).
+  const small = control ? null : holes[1];
+  const gapTo = b =>
+    Math.hypot(b.pos.x - small.pos.x, b.pos.y - small.pos.y) -
+    small.radius -
+    b.radius;
+  const closest = new Map(mob.map(t => [t.body, Infinity]));
+  const lastGap = new Map();
   const until = CLAIMS.members.slingshot.duration.t;
   const out = run(settings, rate, seed, until, () => {
     for (const t of mob) {
       if (!presentIn(t.body, t.listName)) continue;
       const s = speedAbout(t.body);
       if (s > peak.get(t.body)) peak.set(t.body, s);
+      if (small && presentIn(small, 'bh_list')) {
+        const g = gapTo(t.body);
+        lastGap.set(t.body, g);
+        if (g < closest.get(t.body)) closest.set(t.body, g);
+      }
     }
   });
   let gained = 0;
@@ -1666,6 +1681,38 @@ function slingshotRun({ rate, seed, control }) {
     if (live.length && !elementsAbout(t.body, centreOf(live), G).bound)
       unbound++;
   }
+  // The sweep claim: swallowed, thrown (close survivors), kept (far ones).
+  let sweep = null;
+  if (small) {
+    const b = CLAIMS.members.slingshot.claims.find(x => x.id === 'sweep').bound;
+    const cenEnd = centreOf(live);
+    sweep = {
+      swallowed: 0,
+      close: 0,
+      closeFast: 0,
+      thrown: 0,
+      far: 0,
+      farKept: 0,
+      worstFar: 0,
+    };
+    for (const t of mob) {
+      if (!presentIn(t.body, t.listName)) {
+        if ((lastGap.get(t.body) ?? Infinity) < b.reachU) sweep.swallowed++;
+        continue;
+      }
+      const el = elementsAbout(t.body, cenEnd, G);
+      const moved = Math.abs(el.a / a0.get(t.body) - 1);
+      if (closest.get(t.body) < b.closeU) {
+        sweep.close++;
+        if (peak.get(t.body) > b.peak * s0.get(t.body)) sweep.closeFast++;
+        if (moved > b.changed || el.e > b.eccentricity) sweep.thrown++;
+      } else if (closest.get(t.body) >= b.farU) {
+        sweep.far++;
+        if (moved <= b.kept) sweep.farKept++;
+        sweep.worstFar = Math.max(sweep.worstFar, moved);
+      }
+    }
+  }
   return {
     settings,
     out,
@@ -1676,6 +1723,7 @@ function slingshotRun({ rate, seed, control }) {
     n: mob.length,
     periods,
     holes,
+    sweep,
   };
 }
 
@@ -1717,6 +1765,30 @@ function slingshot({ rate, seed }) {
       [w.unbound, ctl.unbound],
       null,
       `bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)`
+    )
+  );
+  const sw = w.sweep;
+  rows.push(
+    row(
+      c.sweep,
+      [sw.swallowed, sw.closeFast, sw.close, sw.thrown, sw.farKept, sw.far],
+      sw.swallowed >= 1 &&
+        sw.close >= 1 &&
+        sw.closeFast === sw.close &&
+        sw.thrown >= 1 &&
+        sw.farKept === sw.far,
+      `swallowed by the small hole ${sw.swallowed}; survivors that came within ${c.sweep.bound.closeU} u of it ${sw.close}, of which ${sw.closeFast} peaked above ${c.sweep.bound.peak} times their start speed and ${sw.thrown} ended on a changed orbit; survivors never within ${c.sweep.bound.farU} u ${sw.far}, of which ${sw.farKept} kept their semi-major axis within ${c.sweep.bound.kept} (largest change ${sig(sw.worstFar, 3)})`
+    )
+  );
+  rows.push(
+    row(
+      c['sweep-near'],
+      [sw.swallowed, sw.closeFast, sw.close, sw.thrown],
+      sw.swallowed >= 1 &&
+        sw.close >= 1 &&
+        sw.closeFast === sw.close &&
+        sw.thrown >= 1,
+      `swallowed by the small hole ${sw.swallowed}; survivors that came within ${c['sweep-near'].bound.closeU} u of it ${sw.close}, of which ${sw.closeFast} peaked above ${c['sweep-near'].bound.peak} times their start speed and ${sw.thrown} ended on a changed orbit`
     )
   );
   const fastest = Math.min(...w.periods);
