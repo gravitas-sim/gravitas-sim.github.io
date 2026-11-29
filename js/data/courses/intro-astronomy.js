@@ -205,7 +205,7 @@ export const INTRO_ASTRONOMY = {
           objectives: ['energy'],
           needs: ['keplers-laws'],
           pin: {
-            fp: 'c220ddee',
+            fp: 'ad5e0025',
             n: 24,
           },
         },
@@ -350,8 +350,8 @@ export const INTRO_ASTRONOMY = {
           objectives: ['exoplanets'],
           needs: ['a-first-transit'],
           pin: {
-            fp: '669c9664',
-            n: 36,
+            fp: 'ed261007',
+            n: 38,
           },
         },
       ],
