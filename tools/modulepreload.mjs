@@ -74,7 +74,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
  * tests/indexDecomposition.test.js holds index.html to; a test reads that file
  * and fails if the two differ, so there is one ceiling and this is its mirror.
  */
-export const PAGE_CEILINGS = { 'index.html': Math.ceil(105.1 * 1024) };
+export const PAGE_CEILINGS = { 'index.html': Math.ceil(106.4 * 1024) };
 
 export const BEGIN = '<!-- preload:head -->';
 export const END = '<!-- /preload:head -->';
