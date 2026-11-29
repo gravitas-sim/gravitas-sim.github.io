@@ -1070,7 +1070,7 @@ export const ES = {
     'Un agujero negro errante (30 M☉) atraviesa un sistema planetario estable con 12 planetas, 4 gigantes gaseosos y asteroides. Se ve cómo engulle algunos planetas y expulsa otros del sistema mientras el intruso siembra el caos.',
   'scenario.neutron-star-collision.title': 'Fusión de estrellas de neutrones',
   'scenario.neutron-star-collision.summary':
-    'Dos estrellas de neutrones (1,4 M☉ cada una) caen en espiral la una hacia la otra en una danza mortal. Este suceso poco frecuente produce ondas gravitatorias, estallidos de rayos gamma y elementos pesados mediante nucleosíntesis por proceso r. Inspirado en el suceso GW170817 detectado por LIGO.',
+    'Dos estrellas de neutrones (1,4 M☉ cada una) parten en una órbita ligada y se precipitan una contra otra en su primer paso cercano. La fusión dibuja una onda gravitatoria y un destello de kilonova; el modelo no produce estallido de rayos gamma ni elementos pesados. Inspirado en el suceso GW170817 detectado por LIGO.',
   'scenario.pulsar-system.title': 'Púlsar con planetas',
   'scenario.pulsar-system.summary':
     'Una estrella de neutrones en rotación rápida con 3 planetas en órbitas cerradas. El intenso campo magnético y la radiación del púlsar crean un entorno hostil. Inspirado en los primeros exoplanetas confirmados, descubiertos alrededor de PSR B1257+12.',

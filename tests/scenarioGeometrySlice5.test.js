@@ -182,10 +182,10 @@ describe('slice 5: the worlds against their closed forms', () => {
     });
   });
 
-  test('Neutron Star Collision: two stars 100 apart at 30 relative speed, named', () => {
+  test('Neutron Star Collision: two stars 100 apart at 1.5 relative speed (30 in revision 1), named', () => {
     const [a, b] = world('neutron-star-collision').neutron_stars;
     expect([a.pos.x, b.pos.x]).toEqual([-50, 50]);
-    expect(rel(a, b)).toBeCloseTo(30, 9);
+    expect(rel(a, b)).toBeCloseTo(1.5, 9);
     expect([a.name, b.name]).toEqual(['GW170817-A', 'GW170817-B']);
   });
 

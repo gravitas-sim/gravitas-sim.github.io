@@ -103,6 +103,19 @@ export const SCENARIO_REVISIONS = {
       ] },
     },
   },
+  // Revision 2 gives each star the 1.4 solar masses its card states (revision 1
+  // weighed 1,400 solar masses each: the row's mass was multiplied twice) and
+  // starts the pair 100 units apart at 0.75 units a time unit each, a bound
+  // orbit whose periapsis is 2.7 units, inside contact (6 units). Revision 1's
+  // 15 units a time unit was unbound at 1.4 solar masses.
+  'neutron-star-collision': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { keep: ['Star', 'Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 15 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] },
+    },
+  },
   slingshot: {
     revision: 2,
     earlier: { 1: 'retained' },
