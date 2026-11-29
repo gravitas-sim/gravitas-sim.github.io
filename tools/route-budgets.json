@@ -4,32 +4,32 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 1955.8,
-        "requests": 109
+        "kb": 1976.7,
+        "requests": 110
       },
       "sandbox": {
-        "kb": 1955.8,
-        "requests": 109
+        "kb": 1976.7,
+        "requests": 110
       },
       "kepler": {
-        "kb": 2686.3,
+        "kb": 2706.8,
         "requests": 142
       },
       "transit": {
-        "kb": 2691.4,
+        "kb": 2712,
         "requests": 142,
-        "toolKb": 2934.9,
-        "toolRequests": 166
+        "toolKb": 2957.6,
+        "toolRequests": 167
       },
       "power-law": {
-        "kb": 2651.2,
+        "kb": 2672.1,
         "requests": 142,
-        "toolKb": 2724.6,
-        "toolRequests": 147
+        "toolKb": 2747.8,
+        "toolRequests": 148
       },
       "largest-lesson": {
-        "kb": 2938.9,
-        "requests": 148
+        "kb": 2959.4,
+        "requests": 149
       },
       "teaching": {
         "kb": 248.1,
@@ -40,15 +40,15 @@
         "requests": 5
       },
       "instructors": {
-        "kb": 2873.0,
+        "kb": 2873,
         "requests": 44
       },
       "figure": {
-        "kb": 2238.6,
-        "requests": 129
+        "kb": 2261.6,
+        "requests": 130
       },
       "experiments": {
-        "kb": 1101.2,
+        "kb": 1112.2,
         "requests": 61
       },
       "observatory": {
@@ -60,7 +60,7 @@
         "requests": 13
       },
       "library": {
-        "kb": 101.0,
+        "kb": 101,
         "requests": 12
       },
       "my-work": {
@@ -68,19 +68,19 @@
         "requests": 10
       },
       "studio": {
-        "kb": 972.8,
+        "kb": 985.9,
         "requests": 52
       },
       "composer": {
-        "kb": 549.7,
+        "kb": 549.8,
         "requests": 31
       },
       "course-builder": {
-        "kb": 1186.9,
+        "kb": 1202,
         "requests": 48
       },
       "course-home": {
-        "kb": 312.9,
+        "kb": 314.9,
         "requests": 20
       },
       "lab3d": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 751.0,
+        "kb": 753.2,
         "requests": 46
       },
       "sky": {
@@ -130,31 +130,31 @@
     },
     "build": {
       "front-door": {
-        "kb": 555.4,
+        "kb": 561.1,
         "requests": 59
       },
       "sandbox": {
-        "kb": 555.4,
+        "kb": 561.1,
         "requests": 59
       },
       "kepler": {
-        "kb": 948.6,
+        "kb": 954.5,
         "requests": 79
       },
       "transit": {
-        "kb": 956.1,
+        "kb": 962.1,
         "requests": 79,
-        "toolKb": 1070.6,
+        "toolKb": 1078.2,
         "toolRequests": 100
       },
       "power-law": {
-        "kb": 924.8,
+        "kb": 931.8,
         "requests": 79,
-        "toolKb": 947.2,
+        "toolKb": 955.9,
         "toolRequests": 83
       },
       "largest-lesson": {
-        "kb": 1056.1,
+        "kb": 1062,
         "requests": 84
       },
       "teaching": {
@@ -170,11 +170,11 @@
         "requests": 2
       },
       "figure": {
-        "kb": 693.7,
+        "kb": 700.3,
         "requests": 61
       },
       "experiments": {
-        "kb": 301.3,
+        "kb": 303.2,
         "requests": 4
       },
       "observatory": {
@@ -194,19 +194,19 @@
         "requests": 4
       },
       "studio": {
-        "kb": 223.8,
+        "kb": 224.7,
         "requests": 3
       },
       "composer": {
-        "kb": 298.9,
+        "kb": 299,
         "requests": 16
       },
       "course-builder": {
-        "kb": 725.7,
+        "kb": 735.7,
         "requests": 13
       },
       "course-home": {
-        "kb": 118.6,
+        "kb": 119.2,
         "requests": 4
       },
       "lab3d": {
@@ -218,7 +218,7 @@
         "requests": 3
       },
       "lab3d-guide": {
-        "kb": 790.0,
+        "kb": 790,
         "requests": 5
       },
       "mission": {
@@ -242,7 +242,7 @@
         "requests": 2
       },
       "course-packs": {
-        "kb": 340.4,
+        "kb": 341.2,
         "requests": 13
       },
       "sky": {

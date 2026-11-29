@@ -174,7 +174,7 @@ export const EN = {
   'rail.railTools.hint': 'Show or hide the tools controls',
   'rail.unitToggle.hint': 'Switch between physical and simulation units (U)',
   'rail.referenceFrameSelect.hint':
-    'Re-express every position, and every trail, in the frame of the barycenter or of the selected object. Unlike Follow Mode this redraws the paths themselves, so the Solar System seen from Earth shows Mars looping backwards.',
+    'Re-express every position, and every trail, in the frame of the barycenter, of the selected body, or of the selected body and its primary (still or turning with them). Unlike Follow Mode this redraws the paths themselves, so the Solar System seen from Earth shows Mars looping backwards.',
   'rail.toggleRuler.hint':
     'Lay a ruler across the scene. Drag either end onto whatever you want the distance between; the reading is given in AU and in kilometers, and it is anchored to the world, so panning and zooming move the ruler with the things it is measuring rather than changing what it says.',
   'rail.toggleProtractor.hint':
@@ -242,8 +242,8 @@ export const EN = {
   'rail.unitToggle': 'Physical units',
   'rail.railToolsBody': 'Frame',
   'rail.referenceFrameSelect': 'World',
-  'rail.referenceFrameSelect.2': 'Barycenter',
-  'rail.referenceFrameSelect.3': 'Selected object',
+  'rail.referenceFrameSelect.2': 'Barycenter of the system',
+  'rail.referenceFrameSelect.3': 'Centered on selected body',
   'rail.toggleRuler': 'Ruler',
   'rail.toggleProtractor': 'Protractor',
   'rail.toggleStopwatch': 'Stopwatch',
@@ -971,7 +971,7 @@ export const EN = {
   'scenario.lagrange-point-lab.title':
     'Lagrange Point Lab: two stars, one circular orbit, one test particle',
   'scenario.lagrange-point-lab.summary':
-    'A sunlike star and a companion a thirtieth its mass, on an exactly circular orbit eight astronomical units across, with a tracer light enough that neither notices it. This is the circular restricted three-body problem: the simplest system with Lagrange points, forbidden regions and a conserved Jacobi constant, and the only arrangement in which any of those are exactly true.',
+    'A sunlike star and a companion three hundredths of its mass, on an exactly circular orbit eight astronomical units across, with a tracer light enough that neither notices it. This is the circular restricted three-body problem: the simplest system with Lagrange points, forbidden regions and a conserved Jacobi constant, and the only arrangement in which they are exactly true.',
   'scenario.orbital-transfer-lab.title':
     'Orbital Transfer Lab: one star, one spacecraft, one destination',
   'scenario.orbital-transfer-lab.summary':
@@ -1032,7 +1032,7 @@ export const EN = {
     "The Milky Way's central supermassive black hole (4000 M☉, scaled down for simulation) with fast-moving S-stars, compact objects, and debris in extreme orbits. Witness the incredible gravitational forces and relativistic effects near our galaxy's supermassive black hole.",
   'scenario.binary-star-system.title': 'Binary Stars',
   'scenario.binary-star-system.summary':
-    'A pair of suns in mutual orbit with 5 planets orbiting the binary system. The complex gravitational environment creates interesting orbital dynamics and potential habitable zones. Similar to real binary star systems like Alpha Centauri.',
+    'Two suns of 1.2 and 0.8 solar masses, 1.2 AU apart, with five planets, two gas giants and 20 asteroids around them. Only the suns pull. Planets start beyond 2.4 times their separation, the closest stable distance (Holman and Wiegert, 1999). Alpha Centauri A and B are about 20 times wider.',
   'scenario.slingshot.title': 'Gravity Slingshot',
   'scenario.slingshot.summary':
     'A massive black hole (60 M☉) paired with a smaller companion (3 M☉) create dramatic gravitational assists for nearby planets and gas giants. Watch objects gain tremendous velocity through close encounters, mimicking spacecraft gravity assists.',

@@ -279,7 +279,7 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['gravity'],
           needs: ['keplers-laws'],
           pin: {
-            fp: 'c220ddee',
+            fp: 'ad5e0025',
             n: 24,
           },
         },
@@ -556,8 +556,8 @@ export const ASTRONOMY_SEMESTER = {
           objectives: ['worlds'],
           needs: ['transit-photometry'],
           pin: {
-            fp: '669c9664',
-            n: 36,
+            fp: 'ed261007',
+            n: 38,
           },
         },
         {

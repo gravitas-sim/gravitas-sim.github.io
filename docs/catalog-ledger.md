@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 154, REVISED 19. Redesign: OPEN 155, REVIEWED CLEAR 6, REVISED 12. Scenario dispositions: OPEN 67, REVISED 2.
+Editorial: OPEN 150, REVISED 23. Redesign: OPEN 152, REVIEWED CLEAR 7, REVISED 14. Scenario dispositions: OPEN 65, REVISED 4.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -40,7 +40,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:architectures`                        | lesson      |   395 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:bending-light`                        | lesson      |   400 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:binary-star-planets`                  | lesson      |   357 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          2 |
-| `investigation:black-holes`                          | lesson      |   352 | FOCUSED  | engine-integrated stage | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:black-holes`                          | lesson      |   352 | FOCUSED  | engine-integrated stage | REVISED   | OPEN           | NOT VERIFIED | -                                     |          0 |
 | `investigation:butterfly-effect`                     | lesson      |   350 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:cluster-membership`                   | lesson      |   381 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | leg E1 NOT RUN (+1)                   |          0 |
 | `investigation:color-and-temperature`                | lesson      |   378 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
@@ -61,7 +61,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:flares`                               | lesson      |   384 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | kernel legs failing and labelled (+1) |          1 |
 | `investigation:from-photons-to-a-number`             | lesson      |   408 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:from-star-to-remnant`                 | lesson      |   380 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:goldilocks-question`                  | lesson      |   356 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:goldilocks-question`                  | lesson      |   356 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:gravity-assist`                       | lesson      |   351 | STRONG   | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:hohmann-transfer`                     | lesson      |   351 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -96,7 +96,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:ml-window`                            | mission     |   420 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:moons-of-the-giants`                  | lesson      |   361 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:one-planet-every-method`              | lesson      |   396 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic survey                      |          0 |
-| `investigation:orbital-energy`                       | lesson      |   347 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:orbital-energy`                       | lesson      |   347 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:phases-and-albedo`                    | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
 | `investigation:phases-and-eclipses`                  | lesson      |   377 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:plan-a-night`                         | lesson      |   376 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -109,7 +109,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:pop-spectra`                          | observatory |   415 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:pop-variable`                         | observatory |   416 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:populations-i-and-ii`                 | lesson      |   381 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:power-law-gravity`                    | lesson      |   347 | STRONG   | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:power-law-gravity`                    | lesson      |   347 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:propose-an-observation`               | lesson      |   410 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:radial-velocity`                      | lesson      |   354 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | authentic leg E1 NOT RUN              |          1 |
 | `investigation:reading-the-hr-diagram`               | lesson      |   382 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -233,7 +233,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:blended-binary`                 | Blended Binary: a hidden companion                                   | exoplanet detection                                   | REVIEW   |   462 | OPEN        |
 | `scenario:gravity-assist-lab`             | Gravity Assist Lab: one planet, one spacecraft, nothing else         | flybys and assists                                    | REVIEW   |   463 | REVISED     |
 | `scenario:gravity-assist-heliocentric`    | Gravity Assist: the same flyby, with a Sun to steal from             | flybys and assists                                    | REVIEW   |   463 | OPEN        |
-| `scenario:lagrange-point-lab`             | Lagrange Point Lab: two stars, one circular orbit, one test particle | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
+| `scenario:lagrange-point-lab`             | Lagrange Point Lab: two stars, one circular orbit, one test particle | binaries, circumbinary, three-body                    | KEEP     |   463 | REVISED     |
 | `scenario:orbital-transfer-lab`           | Orbital Transfer Lab: one star, one spacecraft, one destination      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
 | `scenario:binary-planet-lab`              | Binary Planet Lab: a planet around one star of a pair                | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
 | `scenario:circumbinary-planet-lab`        | Circumbinary Planet Lab: a planet around both stars at once          | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
@@ -249,7 +249,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:ring-gap`                       | Ring Gap: a moon and a ring                                          | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
 | `scenario:roche-pass`                     | Roche Pass: a clump inside the limit                                 | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
 | `scenario:sagittarius-a`                  | Sagittarius A*                                                       | generated populations around one dominant mass        | CORRECT  |   482 | OPEN        |
-| `scenario:binary-star-system`             | Binary Stars                                                         | binaries, circumbinary, three-body                    | REVIEW   |   463 | OPEN        |
+| `scenario:binary-star-system`             | Binary Stars                                                         | binaries, circumbinary, three-body                    | REVIEW   |   463 | REVISED     |
 | `scenario:slingshot`                      | Gravity Slingshot                                                    | flybys and assists                                    | REVIEW   |   463 | OPEN        |
 | `scenario:rogue-encounter`                | Rogue Encounter                                                      | flybys and assists                                    | REVIEW   |   463 | OPEN        |
 | `scenario:neutron-star-collision`         | Neutron Star Merger                                                  | compact-object pairs and systems                      | CORRECT  |   465 | OPEN        |
