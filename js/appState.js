@@ -553,6 +553,12 @@ export function registerCommands(table) {
   for (const [name, fn] of Object.entries(table)) handlers.set(name, fn);
 }
 
+/** command(), or `otherwise` where nobody registered the name. */
+export const optionalCommand =
+  (name, otherwise) =>
+  (...args) =>
+    (handlers.get(name) ?? otherwise)(...args);
+
 /**
  * A function that runs the named command: same arguments and return value,
  * synchronous, no queue or event between. The handler is looked up per call,

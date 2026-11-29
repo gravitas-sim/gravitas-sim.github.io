@@ -380,8 +380,10 @@ const lateWords = () =>
 /** The rail controls an open investigation does not own, by element id and message key. */
 const RAIL = {
   refreshScenarioBtn: 'rail.refreshScenario',
+  newRandomBtn: 'rail.newRandom',
   resetAllBtn: 'rail.resetAll',
   cleanSimBtn: 'rail.cleanSim',
+  openedBtn: 'rail.opened',
 };
 /** What each was bound to, so closing hands it back exactly. */
 const bound = new Map();

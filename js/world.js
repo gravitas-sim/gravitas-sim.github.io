@@ -95,7 +95,14 @@ import { scenarioTitle, scenarioSummary } from './i18n/scenario.js';
 import { resetPotentialCache } from './vectorOverlay.js';
 import { toast } from './notify.js';
 import { isToolActive } from './sandboxTools.js';
-import { withSeed, getWorldSeed, setWorldSeed, randomSeed } from './rng.js';
+import {
+  withSeed,
+  getWorldSeed,
+  setWorldSeed,
+  randomSeed,
+  formatSeed,
+  drawsLastSeeded,
+} from './rng.js';
 import {
   buildPayload,
   packBody,
@@ -130,6 +137,8 @@ import {
   current_scenario_name,
   current_scenario_revision,
   setScenarioName as setCurrentScenarioName,
+  command,
+  optionalCommand,
 } from './appState.js';
 import {
   setPresentationMode,
@@ -279,6 +288,8 @@ const initialize_simulation = (options = {}) => {
       ? current_scenario_revision
       : currentRevision(scenario));
   withSeed(seed, () => build_simulation());
+  seedDraws = drawsLastSeeded();
+  paintSeed();
   // The object lists have just been repopulated; the physics caches hold the
   // previous set and must not be reused.
   bumpWorldGeneration();
@@ -306,6 +317,59 @@ const initialize_simulation = (options = {}) => {
 
 // Settings as they stood when the current world was built.
 let generationSettings = null;
+
+// How many random draws built this world: none means the seed changes nothing.
+let seedDraws = 0;
+
+/** The seed line in "About this scenario", while it is open (js/history.js). */
+const paintSeed = () =>
+  document.getElementById('scenarioInfoBox')?.open &&
+  import('./history.js').then(m =>
+    m.paintSeed(formatSeed(getWorldSeed()), seedDraws, current_scenario_name)
+  );
+
+// The world as it was when the page opened (clock and camera included), for
+// Back to How It Opened. Taken once, after the first build on every path.
+let openedState = null;
+const noteOpened = () => {
+  openedState = captureShareState({
+    kind: 'full',
+    includeCamera: true,
+    forExperiment: true,
+  });
+  openedState.b ??= []; // an empty opening world stays empty
+};
+
+/**
+ * Back to How It Opened: the opening capture, restored through the share
+ * contract (bodies, settings, seed, camera, clock and pause; trails, the
+ * recording and open panels start again, as after any rebuild).
+ * @returns {boolean} True if the world was replaced
+ */
+const backToOpened = () =>
+  replaceWorld('opened', () => {
+    if (!openedState) return false;
+    applyShareState(JSON.parse(JSON.stringify(openedState)));
+    show_scenario_info();
+  });
+
+// A named action that replaces the world leaves one full-state Undo entry
+// (js/controls.js keeps the stack) and says once that hand-made changes went.
+const recordWorld = optionalCommand(
+  'recordWorld',
+  (kind, fn) => fn() !== false
+);
+const sayHistory = optionalCommand('sayHistory', () => {});
+const replaceWorld = (kind, fn) => {
+  const touched = worldTouched;
+  const done = recordWorld(kind, fn);
+  if (done && touched)
+    sayHistory('history.handmade', null, {
+      label: t('rail.undo'),
+      run: command('undo'),
+    });
+  return done;
+};
 
 // Set when the author changes the world by hand. A seeded link stops being a
 // truthful description of the simulation at that moment, because re-running
@@ -413,41 +477,8 @@ const rebuildWorldFromStates = objectStates => {
   let restored = 0;
 
   for (const obj_state of objectStates || []) {
-    if (!obj_state || typeof obj_state !== 'object') continue;
-    const { type, pos, vel, mass } = obj_state;
-    // A link can be edited by hand, so nothing here may assume well-formed
-    // input; a body without a position would otherwise throw on first draw.
-    if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) continue;
-    const v = vel && Number.isFinite(vel.x) ? vel : { x: 0, y: 0 };
-
-    let new_obj = null;
-    if (type === 'Planet') new_obj = new Planet(pos, v);
-    else if (type === 'GasGiant') new_obj = new GasGiant(pos, v);
-    else if (type === 'Asteroid') new_obj = new Asteroid(pos, v);
-    else if (type === 'Comet') new_obj = new Comet(pos, v);
-    else if (type === 'StarObject') new_obj = new StarObject(pos, v);
-    else if (type === 'NeutronStar')
-      new_obj = new NeutronStar(pos, v, null, null);
-    else if (type === 'WhiteDwarf') new_obj = new WhiteDwarf(pos, v);
-    else if (type === 'Debris') new_obj = new Debris(pos, v);
-    else if (type === 'BlackHole') new_obj = new BlackHole(pos, mass, v, true);
-    // A galaxy's constructor has no mass of its own to fall back on, and a
-    // member without one would put NaN into every force in the cluster.
-    else if (type === 'Galaxy' && Number.isFinite(mass))
-      new_obj = new Galaxy(pos, v, mass);
+    const new_obj = addBodyFromState(obj_state);
     if (!new_obj) continue;
-
-    new_obj.set_state(obj_state);
-    if (new_obj instanceof Planet) planets.push(new_obj);
-    else if (new_obj instanceof GasGiant) gas_giants.push(new_obj);
-    else if (new_obj instanceof Comet) comets.push(new_obj);
-    else if (new_obj instanceof Asteroid) asteroids.push(new_obj);
-    else if (new_obj instanceof StarObject) stars.push(new_obj);
-    else if (new_obj instanceof NeutronStar) neutron_stars.push(new_obj);
-    else if (new_obj instanceof WhiteDwarf) white_dwarfs.push(new_obj);
-    else if (new_obj instanceof Debris) debris.push(new_obj);
-    else if (new_obj instanceof BlackHole) bh_list.push(new_obj);
-    else if (new_obj instanceof Galaxy) galaxies.push(new_obj);
     maxId = Math.max(maxId, new_obj.id ?? 0);
     restored++;
   }
@@ -455,6 +486,52 @@ const rebuildWorldFromStates = objectStates => {
   setPhysicsObjectCounter(maxId + 1);
   bumpWorldGeneration();
   return restored;
+};
+
+/**
+ * Make one body from a saved state and put it in its list; the undo of a
+ * deletion uses it too. The caller bumps the world generation.
+ *
+ * @param {Object} obj_state - A get_state() result
+ * @returns {Object|null} The body, or null for a state that makes none
+ */
+const addBodyFromState = obj_state => {
+  if (!obj_state || typeof obj_state !== 'object') return null;
+  const { type, pos, vel, mass } = obj_state;
+  // A link can be edited by hand, so nothing here may assume well-formed
+  // input; a body without a position would otherwise throw on first draw.
+  if (!pos || !Number.isFinite(pos.x) || !Number.isFinite(pos.y)) return null;
+  const v = vel && Number.isFinite(vel.x) ? vel : { x: 0, y: 0 };
+
+  let new_obj = null;
+  if (type === 'Planet') new_obj = new Planet(pos, v);
+  else if (type === 'GasGiant') new_obj = new GasGiant(pos, v);
+  else if (type === 'Asteroid') new_obj = new Asteroid(pos, v);
+  else if (type === 'Comet') new_obj = new Comet(pos, v);
+  else if (type === 'StarObject') new_obj = new StarObject(pos, v);
+  else if (type === 'NeutronStar')
+    new_obj = new NeutronStar(pos, v, null, null);
+  else if (type === 'WhiteDwarf') new_obj = new WhiteDwarf(pos, v);
+  else if (type === 'Debris') new_obj = new Debris(pos, v);
+  else if (type === 'BlackHole') new_obj = new BlackHole(pos, mass, v, true);
+  // A galaxy's constructor has no mass of its own to fall back on, and a
+  // member without one would put NaN into every force in the cluster.
+  else if (type === 'Galaxy' && Number.isFinite(mass))
+    new_obj = new Galaxy(pos, v, mass);
+  if (!new_obj) return null;
+
+  new_obj.set_state(obj_state);
+  if (new_obj instanceof Planet) planets.push(new_obj);
+  else if (new_obj instanceof GasGiant) gas_giants.push(new_obj);
+  else if (new_obj instanceof Comet) comets.push(new_obj);
+  else if (new_obj instanceof Asteroid) asteroids.push(new_obj);
+  else if (new_obj instanceof StarObject) stars.push(new_obj);
+  else if (new_obj instanceof NeutronStar) neutron_stars.push(new_obj);
+  else if (new_obj instanceof WhiteDwarf) white_dwarfs.push(new_obj);
+  else if (new_obj instanceof Debris) debris.push(new_obj);
+  else if (new_obj instanceof BlackHole) bh_list.push(new_obj);
+  else if (new_obj instanceof Galaxy) galaxies.push(new_obj);
+  return new_obj;
 };
 
 /**
@@ -487,7 +564,7 @@ const load_simulation_state = () => {
   const savedJSON = localStorage.getItem(SAVE_KEY);
   if (!savedJSON) {
     toast(t('state.none'));
-    return;
+    return false;
   }
   try {
     const loadedState = JSON.parse(savedJSON);
@@ -509,9 +586,11 @@ const load_simulation_state = () => {
     toast(t('state.loaded'));
     state.paused = false;
     updateSpeedDisplay();
+    return true;
   } catch (e) {
     console.error('Error loading state:', e);
     toast(t('state.loadFailed'));
+    return false;
   }
 };
 
@@ -690,7 +769,8 @@ const applyShareState = (payload, origin) => {
 
   const seed = payloadSeed(payload);
 
-  if (Array.isArray(payload.b) && payload.b.length) {
+  // An empty list is an Undo capture of an empty world (a link never has one).
+  if (Array.isArray(payload.b)) {
     // A full payload describes a world no seed reproduces. Build the scenario
     // first so settings, starfield and preset geometry are right, then replace
     // the bodies with the ones the link actually carries.
@@ -840,6 +920,8 @@ export function loadScenarioByKey(key, options = {}) {
     return false;
   }
   SETTINGS.preset_scenario = id;
+  // From the gallery (`record`), the world it replaces is one Undo away.
+  const { record, ...build } = options;
   // The rebuild raises the scenario card itself, through apply_preset, so this
   // must not call show_enhanced_scenario_info() as well: a second call stacks a
   // second 18-second auto-hide timer on the same element.
@@ -847,7 +929,8 @@ export function loadScenarioByKey(key, options = {}) {
   // `options` is passed straight through, so a caller that needs the same
   // world twice - the browser tests that check a display setting cannot change
   // one - can name the seed instead of getting a fresh one each time.
-  initialize_simulation(options);
+  if (record) replaceWorld('load', () => initialize_simulation(build));
+  else initialize_simulation(build);
   // The small transient readout over the canvas. It refuses to fire before the
   // user has interacted and in the first few hundred frames, which is what
   // keeps it off the screen during start-up.
@@ -986,27 +1069,43 @@ export function initWorld() {
     updateSpeedDisplay();
   });
 
-  document.getElementById('refreshScenarioBtn').onclick = () => {
+  // Restart this scenario (the same seed: the same world) or a New Random
+  // Version of it (a new seed). Both put the scenario's own settings back.
+  const restart = keepSeed => () => {
     if (rebuildBuiltSystem()) return;
-    // Preserve current scenario name and restart it
-    const currentScenario = current_scenario_name || 'binary-bh';
-    SETTINGS.preset_scenario = currentScenario;
-    initialize_simulation();
+    SETTINGS.preset_scenario = current_scenario_name || 'binary-bh';
+    initialize_simulation({ keepSeed });
     state.paused = false;
     show_scenario_info();
     updateSpeedDisplay();
   };
-  document.getElementById('resetAllBtn').onclick = () => {
-    // Reset to default settings and ensure Binary BH scenario
-    setSettings(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
-    SETTINGS.preset_scenario = 'binary-bh'; // Ensure default scenario
-    initialize_simulation();
-    state.paused = false;
-    show_scenario_info();
-    updateSpeedDisplay();
+  const onClick = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.onclick = fn;
   };
+  onClick('refreshScenarioBtn', () => replaceWorld('restart', restart(true)));
+  onClick('newRandomBtn', () => replaceWorld('random', restart(false)));
+  onClick('resetAllBtn', () =>
+    replaceWorld('reset', () => {
+      // Reset to default settings and ensure Binary BH scenario
+      setSettings(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
+      SETTINGS.preset_scenario = 'binary-bh'; // Ensure default scenario
+      initialize_simulation();
+      state.paused = false;
+      show_scenario_info();
+      updateSpeedDisplay();
+    })
+  );
+  onClick('openedBtn', backToOpened);
+  onClick('scenarioSeedCopy', ({ currentTarget: { dataset } }) => {
+    const said = () => toast(t('seed.copied', { seed: dataset.seed }));
+    navigator.clipboard?.writeText(dataset.seed).then(said, said);
+  });
+  document
+    .getElementById('scenarioInfoBox')
+    ?.addEventListener('toggle', paintSeed);
   document.getElementById('saveBtn').onclick = save_simulation_state;
-  document.getElementById('loadBtn').onclick = load_simulation_state;
+  onClick('loadBtn', () => replaceWorld('saved', load_simulation_state));
 
   document
     .getElementById('systemBuilderBtn')
@@ -1034,6 +1133,10 @@ export {
   initialize_simulation,
   markWorldTouched,
   allBodies,
+  addBodyFromState,
+  paintSeed,
+  replaceWorld,
+  backToOpened,
   clearWorld,
   save_simulation_state,
   load_simulation_state,
@@ -1112,6 +1215,8 @@ const worldBuilt = new Promise(resolve => {
  * message never lands on an empty canvas.
  */
 export function embedWorldBuilt() {
+  // Every start-up path ends here, so this is the world "as it opened".
+  noteOpened();
   worldReady();
 }
 
