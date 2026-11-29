@@ -140,7 +140,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3288.9,
+    limit: 3289.1,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -778,7 +778,7 @@ const BUDGETS = [
       '\n\nThe seven corrections to the orbit locking and habitable zone lessons (D-R4-ORBITFIX-01): raised from 3283.1 to 3283.2 KB, the measurement by CI of the branch (head 8430ec23a): 3,361,953 bytes gzipped (3283.157 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe version names and link notice (D-R4-364-22): raised from 3283.2 to 3284.0 KB, the measurement by CI of the branch (run 45665309088, head 22fce2d85): 3,362,782 bytes gzipped (3283.967 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe two gravitational-wave lessons (D-R4-353-08): raised from 3284.0 to 3286.1 KB, the measured overrun rounded up to 0.1 KB (CI measured 3,364,952 bytes gzipped, 3286.086 KB, at 04a792dfd). Under the standing approval of 2026-10-10.' +
-      "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): raised from 3286.1 to 3288.9 KB by the measured overrun, 2,818 bytes gzipped over v4 72367dd1f on one machine (js/history.js and its two catalogs, and the start-up modules repeated in the other entries' bundles), added to CI's 3,364,952 bytes: 3,367,770, rounded up to 0.1 KB, until CI measures the branch. Under the standing approval of 2026-10-10.",
+      "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): raised from 3286.1 to 3289.1 KB by the measured overrun, 2,818 bytes gzipped over v4 72367dd1f on one machine (js/history.js and its two catalogs, and the start-up modules repeated in the other entries' bundles), set to CI's measurement of the branch (run 46216241640, head d4cea68d3): 3,367,990 bytes gzipped (3289.05 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.",
   },
 ];
 
