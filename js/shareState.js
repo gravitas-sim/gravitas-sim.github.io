@@ -103,6 +103,23 @@ export const SCENARIO_REVISIONS = {
       ] },
     },
   },
+  slingshot: {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    // Revision 1: the default inspiral, which merged the pair by about t = 80,
+    // and the generator's random layout.
+    rows: {
+      1: {
+        ...SCENARIO_PRESETS.slingshot,
+        orbit_decay_rate: 0.005,
+        preset_zoom: 1.5,
+      },
+    },
+    geometry: {
+      // prettier-ignore
+      1: { place: [{ rule: { name: 'inspiral-pair', params: { separation: 100, perturbation: 0.9 } } }] },
+    },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

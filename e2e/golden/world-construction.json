@@ -885,17 +885,17 @@
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "slingshot",
     "presetSentinel": "None",
-    "zoom": 1.5,
+    "zoom": 0.75,
     "pan": {
       "x": 0,
       "y": 0
     },
-    "bodies": "5f6bfbf16af48735",
-    "settings": "68f10fb7424d4273",
+    "bodies": "66821c4abecf5126",
+    "settings": "2ea809f2c807ce9e",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|60000|27.323439139|-4.7619047619|0|-0.00194208776926|1.36136984772||",
-      "bh_list|1|BlackHole|1|Stellar Grave|3000|11.1231133625|95.2380952381|0|-0.00194208776926|-27.2127443118||",
-      "planets|0|Planet|2|Eden Glorious|0.004035964989|5.46344255337|-294.673445534|93.1029501958|-7.37308103358|-16.5454283085||"
+      "bh_list|0|BlackHole|0|Gravity Beast|60000|27.323439139|-4.7619047619|0|0.000190359875919|1.35990044854||",
+      "bh_list|1|BlackHole|1|Stellar Grave|3000|11.1231133625|95.2380952381|0|0.000190359875919|-27.214213711||",
+      "planets|0|Planet|2|Eden Glorious|0.004035964989|5.46344255337|-66.2402692182|44.857850304|-19.9035062374|-29.3919754705||"
     ]
   },
   "rogue-encounter": {

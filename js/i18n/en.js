@@ -1040,7 +1040,7 @@ export const EN = {
     'Two suns of 1.2 and 0.8 solar masses, 1.2 AU apart, with five planets, two gas giants and 20 asteroids around them. Only the suns pull. Planets start beyond 2.4 times their separation, the closest stable distance (Holman and Wiegert, 1999). Alpha Centauri A and B are about 20 times wider.',
   'scenario.slingshot.title': 'Gravity Slingshot',
   'scenario.slingshot.summary':
-    'A massive black hole (60 M☉) paired with a smaller companion (3 M☉) create dramatic gravitational assists for nearby planets and gas giants. Watch objects gain tremendous velocity through close encounters, mimicking spacecraft gravity assists.',
+    "A massive black hole (60 M☉) with a smaller companion (3 M☉) circling it. Planets near the companion's path are swallowed or thrown onto new orbits, briefly faster as they pass.",
   'scenario.rogue-encounter.title': 'Rogue Encounter',
   'scenario.rogue-encounter.summary':
     'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch it swallow some planets and fling others out of the system as the rogue intruder wreaks havoc.',
