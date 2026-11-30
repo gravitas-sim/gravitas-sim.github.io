@@ -147,7 +147,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3304.3,
+    limit: 3308.2,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -793,7 +793,8 @@ const BUDGETS = [
       "\n\nThe Lagrange lab's retained revision (D-R4-463-07): CI run 46209542274 measured the branch over the binary star correction (#758 at 887565ae9) at 3,365,101 bytes gzipped against #758's 3,364,998 in run 46203466113 (+103 B). Restacked on v4 97b04e14b (limit 3297.8 KB): raised from 3297.8 to 3298.0 KB, v4's limit plus the branch's own 103 bytes, rounded up to 0.1 KB, grant eq 0.2; to be corrected by CI measurement of the merged branch. Under the standing approval of 2026-10-10." +
       "\n\nThe rogue encounter's retained revision (D-R4-463-13): the experiment and validation workers build worlds too. CI run 46209618545 measured the branch at 3,365,014 bytes gzipped against #760's 3,364,998 in run 46209580410 (+16 B). Restacked on v4 b0b1f5ee1 (limit 3298.0 KB): raised from 3298.0 to 3298.1 KB, v4's limit plus the branch's own 16 bytes, rounded up to 0.1 KB, grant er 0.1; to be corrected by CI measurement of the merged branch. Under the standing approval of 2026-10-10." +
       "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): restacked on v4 ecc732ae7 at 3298.1 KB and raised to 3301.1 KB by the overrun CI measured before the restack (3.0 KB over 3286.1), until CI measures the merged branch; 2,818 bytes gzipped over v4 72367dd1f on one machine (js/history.js and its two catalogs, and the start-up modules repeated in the other entries' bundles), set to CI's measurement of the branch (run 46216241640, head d4cea68d3): 3,367,990 bytes gzipped (3289.05 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10." +
-      "\n\nThe assessed-step lines, revision notices and Teach start (D-R4-371-08): raised from 3301.1 to 3304.3 KB, the limit of v4 at 6f3aab7fb plus the branch's own growth as CI measured it at fa62cac6c over 72367dd1f (3,368,169 bytes gzipped, 3289.227 KB, against 3286.1: +3.127 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10; CI on the merged branch sets the exact figure.",
+      "\n\nThe assessed-step lines, revision notices and Teach start (D-R4-371-08): raised from 3301.1 to 3304.3 KB, the limit of v4 at 6f3aab7fb plus the branch's own growth as CI measured it at fa62cac6c over 72367dd1f (3,368,169 bytes gzipped, 3289.227 KB, against 3286.1: +3.127 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10; CI on the merged branch sets the exact figure." +
+      "\n\nGetting There From Here worked from the student's readings, and the gravity assist ceiling from the student's columns (D-R4-TRANSFER-01): five new steps, their Spanish text and the late-burn run. CI run 46226721368 measured the branch over v4 8e2901951 at 3,370,168 bytes gzipped against v4's 3,366,251 in its push run 46217560747 (+3,917 B). Merged with v4 96f03bed9 (limit 3304.3 KB): raised from 3304.3 to 3308.2 KB, v4's limit plus the branch's own 3,917 bytes, rounded up to 0.1 KB, grant eu 3.9; to be corrected by CI measurement of the merged branch. Under the standing approval of 2026-10-10.",
   },
 ];
 
