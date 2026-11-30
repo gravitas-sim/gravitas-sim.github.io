@@ -152,7 +152,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3327.6,
+    limit: 3330.7,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -802,7 +802,8 @@ const BUDGETS = [
       "\n\nGetting There From Here worked from the student's readings, and the gravity assist ceiling from the student's columns (D-R4-TRANSFER-01): five new steps, their Spanish text and the late-burn run. CI run 46226721368 measured the branch over v4 8e2901951 at 3,370,168 bytes gzipped against v4's 3,366,251 in its push run 46217560747 (+3,917 B). Merged with v4 96f03bed9 (limit 3304.3 KB): raised from 3304.3 to 3308.2 KB, v4's limit plus the branch's own 3,917 bytes, rounded up to 0.1 KB, grant eu 3.9; to be corrected by CI measurement of the merged branch. Under the standing approval of 2026-10-10." +
       '\n\nThe bodies list and the pin comparison (D-R4-475-02): raised from 3308.2 to 3314.7 KB, the measurement by CI of the branch (head 1640ac90f): 3,394,225 bytes, rounded up to 0.1 KB, a grant of 6.5 KB with the cumulative cap raised to match.' +
       '\n\nThe overlay list and named views (D-R4-468-08): raised from 3314.7 to 3324.9 KB, carried as the CI measurement of the branch (3,404,660 bytes, 3324.9 KB) over v4 2f934b78e, a grant of 10.2 KB with the cumulative cap raised to match, until CI measures the merged head.' +
-      '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 3324.9 to 3327.6 KB, the measurement by CI of the branch (head 79d0e3bb8): 3,407,454 bytes (3327.59 KB), rounded up to 0.1 KB, a grant of 2.7 KB with the cumulative cap raised to match.',
+      '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 3324.9 to 3327.6 KB, the measurement by CI of the branch (head 79d0e3bb8): 3,407,454 bytes (3327.59 KB), rounded up to 0.1 KB, a grant of 2.7 KB with the cumulative cap raised to match.' +
+      '\n\nThe report of new evidence (D-R4-369-10): raised from 3327.6 to 3330.7 KB, v4 plus the 3.1 KB the branch adds (CI measured the branch at 3,410,560 bytes over v4 d4e8c6c5d, 3,407,454 bytes at #735), a grant of 3.1 KB with the cumulative cap raised to match, until CI measures the merged head.',
   },
 ];
 
