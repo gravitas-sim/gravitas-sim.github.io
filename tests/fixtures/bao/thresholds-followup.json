@@ -3,7 +3,7 @@
  "prompt": "Roadmap III, Prompt 257 Part A follow-up (the authentic legs): runs the committed legs O1 to O3, F1 to F5 and P2 of tests/fixtures/bao/thresholds.json now that Carl's session has fetched the two sources (the BOSS DR12 consensus BAO-only table and covariance, arXiv:1607.03155 and its data release; Eisenstein and Hu 1998, arXiv:astro-ph/9709112), and adds NEW legs, each with its bound committed here by a stated rule before any validator run, as the delegate's rulings of 2026-11-07 allow (DECISIONS_2026-11-07.md). Documentation and fixtures only; the prototype, the second oracle and the validator live on spike/bao-authentic and are never merged (7.5 rule 4).",
  "parent": {
   "file": "tests/fixtures/bao/thresholds.json",
-  "sha256": "ca68ea56449bd37526f7b5f9540c3e26150f61b6b804b66ce9f27f2fa530307f",
+  "sha256": "bb52b332126ed3e421118b7667f7d4011efd8ef26e2c785aa5f6f858075ab73f",
   "document": "BAO_GATE.md at v3 4d419828 (Merge #556)",
   "note": "the parent file, its results.json, its oracle-results.json and its failed-legs.json are NOT touched by this follow-up: their record test pins their hashes. This file only adds."
  },
