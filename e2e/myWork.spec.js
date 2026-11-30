@@ -341,7 +341,7 @@ test.describe('My work', () => {
       /1 readings.*Answered in an earlier version: 1/
     );
     // The assignment opens at its own link and shows no score.
-    const act = page.getByRole('link', { name: /Open the activity/ });
+    const act = page.getByRole('link', { name: /Resume: / });
     await expect(act).toHaveAttribute('href', '/#a1zabcdef');
     await expect(page.locator('#mwAssignments')).not.toContainText(/score/i);
     // Delete from the keyboard: the dialog, the backup first, then the record goes.
@@ -402,7 +402,7 @@ test.describe('My work', () => {
     baseURL,
   }) => {
     await open(page);
-    await expect(page.locator('#mwImport')).toBeEnabled();
+    await expect(page.locator('#mwFile')).toBeEnabled();
     await expect(page.locator('#mwImportWhy')).toBeHidden();
     const full = await (await browser.newContext({ baseURL })).newPage();
     await full.addInitScript(() => {
@@ -412,11 +412,15 @@ test.describe('My work', () => {
       });
     });
     await open(full);
-    await expect(full.locator('#mwImport')).toBeDisabled();
+    await expect(full.locator('#mwFile')).toBeDisabled();
+    await expect(full.locator('#mwImport')).toHaveAttribute(
+      'aria-disabled',
+      'true'
+    );
     await expect(full.locator('#mwImportWhy')).toContainText(
       /Import is off: .*no room/
     );
-    await expect(full.locator('#mwImport')).toHaveAttribute(
+    await expect(full.locator('#mwFile')).toHaveAttribute(
       'aria-describedby',
       'mwImportWhy'
     );

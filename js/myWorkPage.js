@@ -259,9 +259,7 @@ function sections() {
         since(a.since),
       ],
       href: a.href,
-      open: a.href
-        ? L('Open the activity', 'Abrir la actividad')
-        : L('Open the investigation', 'Abrir la investigación'),
+      open: L('Resume', 'Continuar'),
       ids: [a.key],
     })
   );
@@ -449,7 +447,9 @@ function render() {
   }
   // Import is off while it cannot succeed, and the reason is said beside it.
   const block = importBlock(s.kept, e);
-  $('mwImport').disabled = Boolean(block);
+  // A label cannot be disabled: the file input is, which stops the picker, and the label says so.
+  $('mwFile').disabled = Boolean(block);
+  $('mwImport').setAttribute('aria-disabled', String(Boolean(block)));
   const why = $('mwImportWhy');
   why.hidden = !block;
   why.textContent = !block
@@ -900,7 +900,6 @@ function wire() {
     $('mwDialog').close();
     await remove(s.pending);
   });
-  $('mwImport').addEventListener('click', () => $('mwFile').click());
   $('mwFile').addEventListener('change', e => {
     const f = e.target.files[0];
     e.target.value = '';

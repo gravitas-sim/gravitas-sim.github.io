@@ -75,6 +75,10 @@
         padding: var(--space-2) var(--space-3);
         border-inline-start: 3px solid var(--border-strong);
       }
+      #mwImport[aria-disabled='true'] {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
       .mw-units {
         flex-basis: 100%;
         margin: 0;
@@ -273,8 +277,8 @@ try {
       <section id="mwTransfer" class="ui-card mw-card" aria-labelledby="mwTransferTitle">
         <h2 id="mwTransferTitle"><span class="gs-en">Import, move or clear</span><span class="gs-es" lang="es">Importar, trasladar o borrar</span></h2>
         <div class="mw-actions">
-          <button type="button" class="ui-button" id="mwImport" aria-describedby="mwImportWhy"><span class="gs-en">Import from a file</span><span class="gs-es" lang="es">Importar desde un archivo</span></button>
-          <input id="mwFile" class="ui-file" type="file" accept="application/json,.json" hidden />
+          <label class="ui-button" id="mwImport" for="mwFile"><span class="gs-en">Import from a file</span><span class="gs-es" lang="es">Importar desde un archivo</span></label>
+          <input id="mwFile" class="ui-file" type="file" accept="application/json,.json" aria-describedby="mwImportWhy" hidden />
           <button type="button" class="ui-button" id="mwDelete"><span class="gs-en">Delete everything from this device</span><span class="gs-es" lang="es">Borrar todo de este dispositivo</span></button>
         </div>
         <p id="mwImportWhy" class="ui-hint" hidden></p>
