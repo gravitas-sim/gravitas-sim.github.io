@@ -817,7 +817,11 @@ if (mobileMenuToggle && uiRail) {
   uiRail.addEventListener('click', e => {
     if (!uiRail.classList.contains('is-open')) return;
     if (!e.target.closest('button')) return;
-    if (e.target.closest('#objectTypeBtn, .rail-section-toggle, #viewPad'))
+    if (
+      e.target.closest(
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #railBodies, .bodies-step'
+      )
+    )
       return;
     closeRail();
   });

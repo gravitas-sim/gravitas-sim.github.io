@@ -239,6 +239,7 @@ export const EN = {
   'rail.share': 'Share Link',
   'rail.exportData': 'Export Data',
   'rail.railTools': 'Tools',
+  'rail.railBodies': 'Bodies',
   'rail.unitToggle': 'Physical units',
   'rail.railToolsBody': 'Frame',
   'rail.referenceFrameSelect': 'World',
@@ -1182,6 +1183,8 @@ export const EN = {
   'shortcut.trails': 'Toggle trails',
   'shortcut.bodyLabels':
     'Cycle body labels: all, names, masses, selected and investigation, none',
+  'shortcut.nextBody': 'Select the next body',
+  'shortcut.prevBody': 'Select the previous body',
   'shortcut.undo': 'Undo',
   'shortcut.inspect': 'Inspect an object',
   'shortcut.place': 'Place an object with velocity',
@@ -1391,7 +1394,7 @@ export const EN = {
   'summary.readoutPointer':
     'Measurements are in the simulation readout region.',
   'summary.announce.scenario': 'Loaded {name}.',
-  'summary.announce.selected': 'Selected {name}.',
+  'summary.announce.selected': 'Selected {name}, {kind}.',
   'view3d.close.label': 'Close the spacetime view',
   'tutorial.welcome': 'Welcome to Gravitas',
   'tutorial.place': 'Place an object by dragging',

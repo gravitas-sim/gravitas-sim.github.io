@@ -531,7 +531,7 @@ export const paintInspectorHeader = view => {
   }
 };
 
-const massControlModel = (object, type) => {
+export const massControlModel = (object, type) => {
   debugLog('Creating mass slider for:', type, object);
   let currentMass, minMass, maxMass, massUnit, massLabel;
 
