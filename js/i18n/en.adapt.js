@@ -56,4 +56,7 @@ export const EN_ADAPT = {
   'adapt.report.open': 'Open the updated activity',
   'adapt.due.shown': 'Due: {due}',
   'adapt.note.from': 'From your instructor',
+  'adapt.resets':
+    'What a student’s reset does to this activity: “Reset the scene” changes nothing you see. “Start this investigation over” removes the student’s answers from their own device; what you see is what the student hands in.',
+  'adapt.report.useNew': 'Use the new steps: make an updated activity',
 };

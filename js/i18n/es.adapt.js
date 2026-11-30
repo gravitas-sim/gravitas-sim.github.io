@@ -56,4 +56,8 @@ export const ES_ADAPT = {
   'adapt.report.open': 'Abrir la actividad actualizada',
   'adapt.due.shown': 'Entrega: {due}',
   'adapt.note.from': 'De su docente',
+  'adapt.resets':
+    'Qué hace con esta actividad un reinicio del estudiante: «Restablecer la escena» no cambia nada de lo que usted ve. «Empezar esta investigación de nuevo» borra las respuestas del estudiante en su propio dispositivo; lo que usted ve es lo que el estudiante entrega.',
+  'adapt.report.useNew':
+    'Usar los pasos nuevos: crear una actividad actualizada',
 };
