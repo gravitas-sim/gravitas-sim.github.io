@@ -90,7 +90,8 @@ export const RECORD_FILE =
 export const CLAIMS = JSON.parse(readFileSync(new URL(CLAIMS_FILE, ROOT)));
 const AU = SIM_UNITS_PER_AU;
 const UNIT_M = AU_METERS / AU;
-const STEP_LIMIT = 6e6;
+// A run that reaches this many steps stops and says so: its long claims are NOT RUN.
+const STEP_LIMIT = Number(process.env.PLANETARY_STEP_LIMIT) || 6e6;
 
 const claimsOf = id =>
   Object.fromEntries(CLAIMS.members[id].claims.map(c => [c.id, c]));
@@ -1201,6 +1202,21 @@ const KB_ORDER = [
   'Eris',
   'Sedna',
 ];
+/** The small bodies' places at t = 0, read from a fresh build (the claim says t = 0). */
+function smallBodiesRow(c, seed) {
+  buildAt('kuiper-belt', seed);
+  const sc = physics.stars[0];
+  const rs = physics.asteroids.map(b => dist(b, sc) / AU);
+  const inBelt = rs.filter(r => r >= 30 && r <= 55).length;
+  const frac = inBelt / Math.max(1, rs.length);
+  return pass(
+    c,
+    frac,
+    frac >= c.threshold,
+    `${inBelt} of ${rs.length} small bodies at 30 to 55 AU at t = 0; they lie at ${sig(Math.min(...rs), 3)} to ${sig(Math.max(...rs), 3)} AU`
+  );
+}
+
 /** The sentence's control read from the start state (it needs no run). */
 function kuiperDiscovery() {
   buildAt('kuiper-belt', 1);
@@ -1274,20 +1290,6 @@ async function kuiper({ rate, seed }) {
       `${sig(yr, 5)} Kepler years at G = ${G}; ${sig(real, 5)} read at G = 1`
     )
   );
-  const sc = physics.stars[0];
-  const inBelt = physics.asteroids.filter(b => {
-    const r = dist(b, sc) / AU;
-    return r >= 30 && r <= 55;
-  }).length;
-  const frac = inBelt / Math.max(1, physics.asteroids.length);
-  rows.push(
-    pass(
-      c['small-bodies-in-belt'],
-      frac,
-      frac >= c['small-bodies-in-belt'].threshold,
-      `${inBelt} of ${physics.asteroids.length} small bodies at 30 to 55 AU at the end; the start range was ${sig(Math.min(...start.map(() => 0)), 1)}`
-    )
-  );
   rows.push(
     numbers(
       c.masses,
@@ -1302,7 +1304,9 @@ async function kuiper({ rate, seed }) {
     return words.some(w => t.includes(w));
   });
   const accurate = [en, es].map(cat =>
-    /accurate|precis|exact/i.test(cat['scenario.kuiper-belt.summary'] || '')
+    /accurate|precis|exact|fiel/i.test(
+      cat['scenario.kuiper-belt.summary'] || ''
+    )
   );
   rows.push(
     pass(
@@ -1330,6 +1334,7 @@ async function kuiper({ rate, seed }) {
   rows.push(notRun(c['eight-apart'], 'a browser check; none recorded here'));
   rows.push(await parityRow(c['card-parity'], 'kuiper-belt'));
   const P = Math.min(...start.map(s => s.el.period));
+  rows.push(smallBodiesRow(c['small-bodies-in-belt'], seed));
   return {
     rows,
     steps: { steps: sim.steps, plan: sim.out.plan },
@@ -2127,6 +2132,14 @@ async function main() {
                   `no run at ${rate} frames a second under seed ${seed} was finished: ${noRunReason ?? 'the job did not complete'}`
                 ),
               });
+      if (id === 'kuiper-belt') {
+        // That claim is read at t = 0: rebuild it from the build, not from the end of a job's run.
+        const c = CLAIMS.members[id].claims.find(
+          x => x.id === 'small-bodies-in-belt'
+        );
+        for (const r of rows)
+          if (r.claim === c.id) Object.assign(r, smallBodiesRow(c, r.seed));
+      }
       const sixty =
         mine.find(
           x => x.stepsPerPeriod?.watched && x.rows.some(r => r.rate === 60)
