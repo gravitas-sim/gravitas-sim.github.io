@@ -90,10 +90,25 @@ export default {
       const r = await readAssignmentLink(doc);
       if (!r.ok) return { refused: r.reason };
       const b = stepBindings(r.assignment, L, stepFingerprint);
-      return {
+      const out = {
         status: b.bindings.map(x => `${x.sid}:${x.status}`),
         retired: b.bindings.filter(x => x.retired).map(x => x.retired.to),
       };
+      // The instructor's notice and the accepted successor, where this tree
+      // has them (the current one: js/assignments/revisionText.js).
+      try {
+        const words = await load('js/assignments/revisionText.js');
+        const { repin } = await load('js/assignments/adapt.js');
+        out.notices = words
+          .revisedSteps(r.assignment, L)
+          .map(x => `${x.sid}>${x.to}@${x.release}`);
+        const fresh = repin(r.assignment, L, stepFingerprint, null);
+        out.repinned = { s: fresh.s, newId: fresh.i !== r.assignment.i };
+        out.issuedSteps = r.assignment.s;
+      } catch {
+        /* an older tree: no notice to read */
+      }
+      return out;
     }
     if (record === 'token') {
       const { readSubmissionToken } = await load(

@@ -37,6 +37,11 @@ import { test, expect } from './fixtures.js';
 import { open } from './sweepOpen.js';
 import { measureTargets } from './touchTargets.js';
 import { frameObservation, asFile, SIZE, STARS, DISC } from './mobileFrames.js';
+import {
+  LESSON_PILOTS,
+  openLessonStep,
+  measureLayoutInPage,
+} from '../tools/visual-criteria.mjs';
 
 const contract = JSON.parse(
   readFileSync('tools/interaction-contract.json', 'utf8')
@@ -626,8 +631,8 @@ test.describe('a plot cursor by touch', () => {
 // -----------------------------------------------------------------------------
 // tools/mobile-workflows.json names them: the ten student workflows of
 // ACCESSIBILITY_CONFORMANCE.md (S1 to S10) and five instrument workflows
-// (N1 to N5). Each is a few real taps, an observable result, and no sideways
-// scroll. A walk that needs a long computation runs at one size in each
+// (N1 to N5), and the lesson instrument beside a step (L1). Each is a few real
+// taps, an observable result, and no sideways scroll. A walk that needs a long computation runs at one size in each
 // language, so that both sizes and both languages are still covered.
 
 const LOCALES = ['en', 'es'];
@@ -844,6 +849,31 @@ const WORKFLOWS = [
     },
   },
   {
+    // Measuring the Moon, the step that marks the disc: the lesson opens from
+    // its link, the picture shows whole above the step (nothing of it under
+    // another panel), each end of the reference pair is moved by a tap on its
+    // slider, and the step's own reading is taken from the instrument.
+    id: 'L1',
+    async run(page) {
+      const moon = LESSON_PILOTS.find(p => p.id === 'moon-image');
+      await openLessonStep(page, { ...moon, language: page.__locale });
+      const m = await page.evaluate(measureLayoutInPage);
+      expect(m.instrument.reason).toBe('in view');
+      const left = page.locator('[data-tool-out="x1"]');
+      const right = page.locator('[data-tool-out="x2"]');
+      const [x1, x2] = [await left.innerText(), await right.innerText()];
+      await tapAt(page, page.locator('#invTool-x1'), 0.15, 0.5);
+      await tapAt(page, page.locator('#invTool-x2'), 0.85, 0.5);
+      await expect.poll(() => left.innerText()).not.toBe(x1);
+      await expect.poll(() => right.innerText()).not.toBe(x2);
+      const field = page
+        .locator('#investigationBody input:not([type="range"])')
+        .first();
+      await page.locator('#investigationBody .inv-import-btn').first().tap();
+      await expect(field).toHaveValue(/\d/);
+    },
+  },
+  {
     id: 'N5',
     heavy: true,
     async run(page) {
@@ -876,6 +906,116 @@ for (const size of SIZES) {
           expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(2);
         });
       }
+  });
+}
+
+// -----------------------------------------------------------------------------
+// 3b. An instrument beside its step
+// -----------------------------------------------------------------------------
+// The Twelve Nights planner, the step that commits the schedule, at both touch
+// sizes and in both languages: the shared band gave every instrument step a
+// 167 px scroller on a phone (and 252 px on a tablet) over a sheet whose
+// readable rows came to 35 px, so the planner's sliders, presets and readout
+// sat below the box's fold. The readout and the note go after the controls, the
+// phone's sheet drops its step line, a tablet's dock is 320 px, and lowering the
+// sheet gives a phone's instrument the room the sheet gave up.
+
+import AxeBuilder from '@axe-core/playwright';
+
+for (const size of SIZES) {
+  test.describe(`an instrument step at ${size.id} width`, () => {
+    test.use({
+      viewport: { width: size.width, height: size.height },
+      hasTouch: true,
+      isMobile: true,
+    });
+    test.setTimeout(120_000);
+
+    for (const locale of LOCALES)
+      test(`the planner, ${locale}`, async ({ page }) => {
+        await openLessonStep(page, {
+          lesson: 'twelve-nights',
+          sid: 'commit-and-observe',
+          language: locale,
+          subject: 'instrument',
+        });
+        const read = () =>
+          page.evaluate(() => {
+            const box = sel => {
+              const el = document.querySelector(sel);
+              const r = el?.getBoundingClientRect();
+              return r && r.height > 0
+                ? { top: r.top, bottom: r.bottom, height: r.height }
+                : null;
+            };
+            const where = box('.inv-where-row');
+            const tool = document.getElementById('investigationTool');
+            const at = id => document.getElementById(id)?.offsetTop ?? -1;
+            return {
+              tool: box('#investigationTool'),
+              sheet: box('#investigationPanel'),
+              footer: box('#investigationPanel .inv-footer'),
+              progress: box('#investigationPanel .inv-progress'),
+              where,
+              menu: box('#mobileMenuToggle'),
+              scrolls: tool.scrollHeight > tool.clientHeight,
+              controlsAt: at('investigationToolControls'),
+              readoutAt: at('investigationToolReadout'),
+              noteAt: at('investigationToolNote'),
+              vh: window.innerHeight,
+            };
+          });
+        const phone = size.id === 'phone';
+        const m = await read();
+        expect(m.tool, 'the planner is shown').not.toBeNull();
+        // The controls come before the readout and the note, in the box.
+        expect(m.controlsAt, 'sliders before the readout').toBeLessThan(
+          m.readoutAt
+        );
+        expect(m.noteAt, 'note after the sliders').toBeGreaterThan(
+          m.controlsAt
+        );
+        if (phone) {
+          // Nothing overlaps: the box stands clear of the step's sheet.
+          expect(m.tool.bottom).toBeLessThanOrEqual(m.sheet.top + 1);
+          // The step line is gone, so the sheet's rows above the pinned
+          // footer hold more of the step (35 px before, with it).
+          expect(m.where, 'the step line is not in the sheet').toBeNull();
+          const room = m.footer.top - m.progress.bottom;
+          expect(room, 'rows of the step above the footer').toBeGreaterThan(60);
+          // Lowering the sheet by its handle gives the instrument the room.
+          await page.locator('#investigationSheet').tap();
+          await expect(page.locator('body')).toHaveClass(/lesson-peek/);
+          await expect
+            .poll(async () => (await read()).tool.height)
+            .toBeGreaterThan(m.vh * 0.5);
+          const low = await read();
+          expect(low.sheet.height).toBeGreaterThanOrEqual(150);
+          expect(low.tool.top, 'under the menu button').toBeGreaterThanOrEqual(
+            low.menu.bottom
+          );
+          expect(low.tool.bottom).toBeLessThanOrEqual(low.sheet.top + 1);
+          // Next is still where a thumb finds it.
+          await expect(page.locator('#investigationNext')).toBeInViewport({
+            ratio: 1,
+          });
+          // And raising it puts the step back.
+          await page.locator('#investigationSheet').tap();
+          await expect(page.locator('body')).not.toHaveClass(/lesson-peek/);
+          await expect
+            .poll(async () => (await read()).sheet.height)
+            .toBeGreaterThan(low.sheet.height + 40);
+        } else {
+          expect(m.tool.height, 'a tablet dock of 320 px').toBeGreaterThan(300);
+        }
+        // The step and its instrument, in the state left: no axe violation.
+        const found = await new AxeBuilder({ page })
+          .include('#investigationPanel')
+          .include('#investigationTool')
+          .analyze();
+        expect(found.violations.map(v => v.id)).toEqual([]);
+        expect(await noSidewaysScroll(page)).toBeLessThanOrEqual(2);
+      });
   });
 }
 

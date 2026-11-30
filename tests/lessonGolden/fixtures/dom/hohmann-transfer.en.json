@@ -1,0 +1,62 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "the-problem",
+  "position": [
+   1,
+   27
+  ],
+  "title": "Getting There From Here",
+  "subtitle": "Two burns, a long coast, and the arithmetic that decides both",
+  "body": "<p class=\"inv-step-count\">Step 1 of 27 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">A spacecraft, a station, and no fuel to waste</h3><div class=\"inv-step-body\"><p>A spacecraft is on a circular orbit one astronomical unit from a sunlike star, going round once a year at just under thirty kilometers a second. A station sits on another circular orbit two and a half times further out, in the same plane, going round every four years.</p><p>You have to get from one to the other, and the fuel you have is the fuel you brought. The question is not <em>can</em> you — it is what is the cheapest way, and how long does it take.</p><p>Nothing else is in this system. No other planets, no belt, no moon. That is deliberate, and by the end of the investigation you will know exactly which of your answers depended on it.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Select the Spacecraft and look at the inspector: the ▲ button beside the pin opens the maneuver planner.</p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-point-at-it",
+  "position": [
+   2,
+   27
+  ],
+  "title": "Getting There From Here",
+  "subtitle": "Two burns, a long coast, and the arithmetic that decides both",
+  "body": "<p class=\"inv-step-count\">Step 2 of 27 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Point at it and push?</h3><div class=\"inv-step-body\"><p>The station is directly outward from the star, further out than you are. The obvious thing is to point away from the star and push.</p><p>Commit to an answer before trying it.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Pushing straight outward, away from the star, would…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>move the spacecraft steadily outward until it reaches the station</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>raise the far side of the orbit and leave the near side where it is</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>make the orbit lopsided without making it bigger by much</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>do nothing, because thrust away from the star cannot change an orbit</span></button></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-point-at-it",
+  "position": [
+   2,
+   27
+  ],
+  "title": "Getting There From Here",
+  "subtitle": "Two burns, a long coast, and the arithmetic that decides both",
+  "body": "<p class=\"inv-step-count\">Step 2 of 27 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Point at it and push?</h3><div class=\"inv-step-body\"><p>The station is directly outward from the star, further out than you are. The obvious thing is to point away from the star and push.</p><p>Commit to an answer before trying it.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Pushing straight outward, away from the star, would…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>move the spacecraft steadily outward until it reaches the station</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>raise the far side of the orbit and leave the near side where it is</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>make the orbit lopsided without making it bigger by much</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>do nothing, because thrust away from the star cannot change an orbit</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Measure what you are starting with”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "when-this-is-true",
+  "position": [
+   27,
+   27
+  ],
+  "title": "Getting There From Here",
+  "subtitle": "Two burns, a long coast, and the arithmetic that decides both",
+  "body": "<p class=\"inv-step-count\">Step 27 of 27 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What this answer depended on</h3><div class=\"inv-step-body\"><p>Every number you computed was right, to a part in a thousand, because of how this system was built: two <strong>circular</strong> orbits in the <strong>same plane</strong> about a <strong>single</strong> dominant mass, with nothing else in the system.</p><p>Take any of those away and the closed form stops being the answer. Real transfers to Mars are planned against an eccentric, slightly inclined target, and the arithmetic here is where those calculations start rather than where they finish. The planner's own preview says the same thing about itself: it shows the two-body orbit, and in a system where a third mass matters the real path leaves the prediction.</p><p>One more thing this investigation quietly ignored: the station has to be <em>there</em> when you arrive. Getting the timing right is a separate problem with its own arithmetic, and it is why launches to Mars happen in a few weeks every twenty-six months rather than whenever anyone feels like it.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> A Hohmann transfer stops being the cheapest option when the outer orbit is more than about 11.9&nbsp;times the inner one. Past that, a three-burn bi-elliptic transfer costs less — and takes far longer.</p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ }
+]

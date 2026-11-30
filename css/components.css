@@ -1896,6 +1896,15 @@
     padding-left: var(--space-4);
   }
 
+  /* The seed and its Copy button, on one line where they fit. */
+  .scenario-about-body .scenario-about-seed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
   /* Collapsed: the panel shrinks to the labeled chip itself, so the whole
      thing reads as "Show readout" and is clickable anywhere. */
   /* Collapsed the panel shrink-wraps its chip, so the label must drive the
@@ -6764,6 +6773,12 @@
   outline-offset: 2px;
 }
 
+/* Follow this body, while it is followed. */
+.inspector-follow[aria-pressed='true'] {
+  background: var(--surface-3);
+  color: var(--accent);
+}
+
 #pinnedInspectors {
   /* A positioning context only; the cards themselves are fixed. */
   position: absolute;
@@ -6812,6 +6827,119 @@
 
 .insp-pin .insp-props {
   font-size: var(--text-xs);
+}
+
+/* Compare table for two or more pinned cards, and the rail's Bodies list. The
+   chosen row has a mark and a heavier name as well as its ground. */
+.insp-compare {
+  width: auto;
+  max-width: min(640px, calc(100vw - 2 * var(--space-3)));
+  overflow: auto;
+}
+
+.insp-compare:focus-visible,
+.bodies-list:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.insp-compare-table {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.insp-compare-table :is(th, td) {
+  padding: 2px var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.insp-compare-kind {
+  display: block;
+}
+
+.insp-compare-kind,
+.bodies-kind,
+.bodies-count,
+.bodies-hint {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.bodies-panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.bodies-panel > * {
+  min-width: 0;
+}
+
+.bodies-panel input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.bodies-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.bodies-count,
+.bodies-hint {
+  margin: 0;
+}
+
+.bodies-list {
+  max-height: 28vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.bodies-group {
+  padding: 2px var(--space-2);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bodies-row {
+  display: grid;
+  grid-template-columns: 1em 1fr auto;
+  column-gap: var(--space-2);
+  padding: 4px var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.bodies-row.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.bodies-row.is-selected {
+  border-left-color: var(--accent);
+  background: var(--surface-3);
+  font-weight: var(--weight-semibold);
+}
+
+.bodies-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bodies-kind {
+  grid-column: 2;
+}
+
+.bodies-mass {
+  grid-column: 3;
+  grid-row: 1 / 3;
 }
 
 @media (max-width: 767px) {
@@ -7820,9 +7948,14 @@
     font-size: 0.82em;
     color: var(--text-muted);
   }
+  /* What the step assesses, and the reason it was added, each on a line of
+     its own under the step's title. */
+  .assignment-kind,
   .assignment-why {
     flex-basis: 100%;
     padding-left: 26px;
+  }
+  .assignment-why {
     color: var(--accent-warm, var(--c6));
   }
   .assignment-problem:not(:empty) {

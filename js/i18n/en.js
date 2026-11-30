@@ -1,33 +1,19 @@
 // =============================================================================
 // The English catalog: every user-facing string, exactly once
 // -----------------------------------------------------------------------------
-// This file is the source of truth. Nothing else in the application may carry a
-// second copy of a string that appears here, and a locale file (js/i18n/es.js)
-// is a set of overrides against these ids rather than an independent list.
-//
+// The source of truth: nothing else may carry a second copy of a string here,
+// and a locale file (js/i18n/es.js) is a set of overrides against these ids.
 // Ids are `area.component.element[.variant]`, semantic rather than derived from
-// the English words, so rewording a button does not require renaming its id and
-// every translation of it. `settings.label.gravitationalConstant` survives the
-// day somebody decides the label should read "Gravity strength".
+// the English, so rewording a button renames nothing in any translation. A
+// value is a string or, for a message that varies with a count, an object of
+// plural forms chosen by Intl.PluralRules (t() in js/i18n/index.js).
 //
-// A value is a string, or - for the handful of messages that vary with a count
-// - an object of plural forms selected by Intl.PluralRules. See t() in
-// js/i18n/index.js.
-//
-// What is deliberately NOT here
-// -----------------------------------------------------------------------------
-//   The investigations, and the chrome that belongs to them. A lesson is
-//   continuous writing and a half-translated one is worse than an English one,
-//   so the boundary is structural: a lesson is translated as a whole file under
-//   js/data/investigations/<locale>/, laid over the English by
-//   mergeTranslation(), and there is nothing here to fall back from.
-//
-//   The observing panels' internals - light curve, radial velocity, astrometry,
-//   rotation curve, the 3D view. The rail buttons that open them are chrome and
-//   are here; what is inside them is a later pass.
-//
-//   Anything a user never reads: console messages, event names, CSS classes,
-//   test selectors, scenario keys, physics constants, CSV column headers.
+// Deliberately NOT here: the investigations and their chrome (a lesson is
+// translated as a whole file under js/data/investigations/<locale>/, laid over
+// the English by mergeTranslation(), with nothing here to fall back from); the
+// observing panels' internals (the rail buttons that open them are here); and
+// anything a user never reads (console messages, event names, CSS classes, test
+// selectors, scenario keys, physics constants, CSV column headers).
 // =============================================================================
 
 export const EN = {
@@ -170,16 +156,17 @@ export const EN = {
   'rail.settings.hint':
     'Open the full settings panel: object counts, gravity, visuals and performance. Structural changes restart the simulation; the rest apply live.',
   'rail.refreshScenario.hint':
-    'Rebuild this scenario on a new seed: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs.',
+    'Rebuild this scenario on the same seed, so the same world: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had.',
   'rail.resetAll.hint':
-    'Return every setting to its default and load Binary Black Hole on a new seed, with its view, the clock at zero and the simulation running.',
+    'Return every setting to its default and load Binary Black Hole on a new seed, with its view, the clock at zero and the simulation running. Undo brings back what you had.',
   'rail.cleanSim.hint':
-    'Remove every body to leave empty space. Settings, seed and clock stay; the camera and speed return to 1\u00d7 and the simulation runs.',
+    'Remove every body to leave empty space, without a rebuild. Settings and seed stay; the clock and the recording start again at zero, the camera and speed return to 1\u00d7 and the simulation runs. Undo brings the bodies back.',
   'rail.railState.hint': 'Show or hide the state controls',
   'rail.save.hint':
     'Save the current objects, settings and view to this browser. Only one save slot; saving again overwrites it.',
   'rail.load.hint': 'Restore the simulation you last saved in this browser.',
-  'rail.undo.hint': 'Remove the last object you placed (Z)',
+  'rail.undo.hint':
+    'Undo the last placement, deletion, mass change or change of world (Z)',
   'rail.share.hint':
     'Create a link that reopens this exact simulation: hand it out as an activity, or send back what you built (K)',
   'rail.exportData.hint':
@@ -187,7 +174,7 @@ export const EN = {
   'rail.railTools.hint': 'Show or hide the tools controls',
   'rail.unitToggle.hint': 'Switch between physical and simulation units (U)',
   'rail.referenceFrameSelect.hint':
-    'Re-express every position, and every trail, in the frame of the barycenter or of the selected object. Unlike Follow Mode this redraws the paths themselves, so the Solar System seen from Earth shows Mars looping backwards.',
+    'Re-express every position, and every trail, in the frame of the barycenter, of the selected body, or of the selected body and its primary (still or turning with them). Unlike Follow Mode this redraws the paths themselves, so the Solar System seen from Earth shows Mars looping backwards.',
   'rail.toggleRuler.hint':
     'Lay a ruler across the scene. Drag either end onto whatever you want the distance between; the reading is given in AU and in kilometers, and it is anchored to the world, so panning and zooming move the ruler with the things it is measuring rather than changing what it says.',
   'rail.toggleProtractor.hint':
@@ -248,15 +235,16 @@ export const EN = {
   'rail.railState': 'State',
   'rail.save': 'Save State',
   'rail.load': 'Load State',
-  'rail.undo': 'Undo Placement',
+  'rail.undo': 'Undo',
   'rail.share': 'Share Link',
   'rail.exportData': 'Export Data',
   'rail.railTools': 'Tools',
+  'rail.railBodies': 'Bodies',
   'rail.unitToggle': 'Physical units',
   'rail.railToolsBody': 'Frame',
   'rail.referenceFrameSelect': 'World',
-  'rail.referenceFrameSelect.2': 'Barycenter',
-  'rail.referenceFrameSelect.3': 'Selected object',
+  'rail.referenceFrameSelect.2': 'Barycenter of the system',
+  'rail.referenceFrameSelect.3': 'Centered on selected body',
   'rail.toggleRuler': 'Ruler',
   'rail.toggleProtractor': 'Protractor',
   'rail.toggleStopwatch': 'Stopwatch',
@@ -418,8 +406,16 @@ export const EN = {
   // Toasts and the polite live region. Short by construction: they appear for a
   // second and a half over a simulation, and a sentence that needs reading
   // twice has already failed.
-  'toast.undo.removed': 'Removed last placed object',
   'toast.undo.nothing': 'Nothing to undo',
+  'rail.redo': 'Redo',
+  'rail.redo.hint': 'Redo what Undo took back (Shift+Z)',
+  'rail.newRandom': 'New Random Version',
+  'rail.newRandom.hint':
+    'Rebuild this scenario on a new seed, so a different world of the same kind: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had.',
+  'rail.opened': 'Back to How It Opened',
+  'rail.opened.hint':
+    'Return to the world as it was when you opened this page: bodies, settings, seed, camera, clock and pause. Trails, the recording and open panels are not brought back. Undo brings back what you had.',
+  'shortcut.redo': 'Redo',
   'toast.timeline.live': 'Back to live',
   'toast.view.reset': 'View reset',
   'toast.units.showing': 'Showing {units}',
@@ -976,7 +972,7 @@ export const EN = {
   'scenario.lagrange-point-lab.title':
     'Lagrange Point Lab: two stars, one circular orbit, one test particle',
   'scenario.lagrange-point-lab.summary':
-    'A sunlike star and a companion a thirtieth its mass, on an exactly circular orbit eight astronomical units across, with a tracer light enough that neither notices it. This is the circular restricted three-body problem: the simplest system with Lagrange points, forbidden regions and a conserved Jacobi constant, and the only arrangement in which any of those are exactly true.',
+    'A sunlike star and a companion three hundredths of its mass, on an exactly circular orbit eight astronomical units across, with a tracer light enough that neither notices it. This is the circular restricted three-body problem: the simplest system with Lagrange points, forbidden regions and a conserved Jacobi constant, and the only arrangement in which they are exactly true.',
   'scenario.orbital-transfer-lab.title':
     'Orbital Transfer Lab: one star, one spacecraft, one destination',
   'scenario.orbital-transfer-lab.summary':
@@ -988,7 +984,7 @@ export const EN = {
   'scenario.gravity-assist-heliocentric.title':
     'Gravity Assist: the same flyby, with a Sun to steal from',
   'scenario.gravity-assist-heliocentric.summary':
-    'The same planet, now on a circular orbit five AU from a star, and a spacecraft that meets it. This is where the energy comes from: the spacecraft leaves faster around the star than it arrived, and the planet is slowed by exactly the momentum it gained. Everything here is approximate - the planet is accelerating, so its frame is not inertial and the encounter is only locally two-body - and the panel reports how approximate rather than hiding it.',
+    'The same planet, now on a circular orbit five AU from a star, and a spacecraft that meets it. This is where the energy comes from: the spacecraft leaves faster around the star than it arrived, and the planet’s orbit loses the energy the spacecraft gained, far too little to notice. Everything here is approximate - the planet is accelerating, so its frame is not inertial and the encounter is only locally two-body - and the panel reports how approximate.',
   'scenario.binary-planet-lab.title':
     'Binary Planet Lab: a planet around one star of a pair',
   'scenario.binary-planet-lab.summary':
@@ -1037,13 +1033,13 @@ export const EN = {
     "The Milky Way's central supermassive black hole (4000 M☉, scaled down for simulation) with fast-moving S-stars, compact objects, and debris in extreme orbits. Witness the incredible gravitational forces and relativistic effects near our galaxy's supermassive black hole.",
   'scenario.binary-star-system.title': 'Binary Stars',
   'scenario.binary-star-system.summary':
-    'A pair of suns in mutual orbit with 5 planets orbiting the binary system. The complex gravitational environment creates interesting orbital dynamics and potential habitable zones. Similar to real binary star systems like Alpha Centauri.',
+    'Two suns of 1.2 and 0.8 solar masses, 1.2 AU apart, with five planets, two gas giants and 20 asteroids around them. Only the suns pull. Planets start beyond 2.4 times their separation, the closest stable distance (Holman and Wiegert, 1999). Alpha Centauri A and B are about 20 times wider.',
   'scenario.slingshot.title': 'Gravity Slingshot',
   'scenario.slingshot.summary':
-    'A massive black hole (60 M☉) paired with a smaller companion (3 M☉) create dramatic gravitational assists for nearby planets and gas giants. Watch objects gain tremendous velocity through close encounters, mimicking spacecraft gravity assists.',
+    "A massive black hole (60 M☉) with a smaller companion (3 M☉) circling it. Planets near the companion's path are swallowed or thrown onto new orbits, briefly faster as they pass.",
   'scenario.rogue-encounter.title': 'Rogue Encounter',
   'scenario.rogue-encounter.summary':
-    'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch the dramatic orbital disruption, planet ejection, and tidal capture events as the rogue intruder wreaks havoc.',
+    'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch it swallow some planets and fling others out of the system as the rogue intruder wreaks havoc.',
   'scenario.neutron-star-collision.title': 'Neutron Star Merger',
   'scenario.neutron-star-collision.summary':
     'Two neutron stars (1.4 M☉ each) spiral toward each other in a death dance. This rare event produces gravitational waves, gamma-ray bursts, and creates heavy elements through r-process nucleosynthesis. Based on the LIGO-detected GW170817 event.',
@@ -1187,7 +1183,9 @@ export const EN = {
   'shortcut.trails': 'Toggle trails',
   'shortcut.bodyLabels':
     'Cycle body labels: all, names, masses, selected and investigation, none',
-  'shortcut.undo': 'Undo last placed object',
+  'shortcut.nextBody': 'Select the next body',
+  'shortcut.prevBody': 'Select the previous body',
+  'shortcut.undo': 'Undo',
   'shortcut.inspect': 'Inspect an object',
   'shortcut.place': 'Place an object with velocity',
   'shortcut.placeKeyboard': 'Aim a placement from the keyboard',
@@ -1396,7 +1394,7 @@ export const EN = {
   'summary.readoutPointer':
     'Measurements are in the simulation readout region.',
   'summary.announce.scenario': 'Loaded {name}.',
-  'summary.announce.selected': 'Selected {name}.',
+  'summary.announce.selected': 'Selected {name}, {kind}.',
   'view3d.close.label': 'Close the spacetime view',
   'tutorial.welcome': 'Welcome to Gravitas',
   'tutorial.place': 'Place an object by dragging',

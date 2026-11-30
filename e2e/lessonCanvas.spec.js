@@ -107,7 +107,8 @@ test.describe('the canvas behind a lesson', () => {
     // Settings and precise placement are not behind it: pressable as they are.
     await expect(page.locator('#settingsBtn')).toBeVisible();
     await expect(page.locator('#precisePlaceBtn')).toBeVisible();
-    await more.locator('summary').focus();
+    // The Overlays list is a More inside this one: take this More's own summary.
+    await more.locator(':scope > summary').focus();
     await page.keyboard.press('Enter');
     await expect(more).toHaveAttribute('open', '');
     await expect(page.locator('#timelinePlay')).toBeVisible();

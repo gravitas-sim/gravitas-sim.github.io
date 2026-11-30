@@ -341,8 +341,8 @@ item 19), and until he does the sandbox's surface row is FOUNDATIONS ONLY.
 
 | Tier | What it means | Where each sits now (desktop; phone) |
 |---|---|---|
-| **At hand** | On the screen at first sight, in a fixed place, with nothing opened. | Run and pause, step back, step forward, the scrubber, Slow, the speed readout, Fast and the clock: the transport bar (phone: one speed button that shows the speed, each press one rung up, the top rung back to 1x). Fit View to Bodies and Undo Placement: above the rail's sections (phone: in the Menu drawer). Select a body: a click or tap on the canvas (keyboard: OPEN, 475). |
-| **One step away** | One press, or one opened section, from the scene. | Scenario (Load Scenario, Restart Scenario, Reset Settings and Scenario, Clear All Bodies) and Add object: the rail. Frame, units, the Measure tools and the instrument chips: the rail's Tools section. "About this scenario": a disclosure in the readout panel, closed until opened. A scenario's own lab panel (the binary run, the gravity assist): open on a wide screen, its title bar on a phone, one tap to open. |
+| **At hand** | On the screen at first sight, in a fixed place, with nothing opened. | Run and pause, step back, step forward, the scrubber, Slow, the speed readout, Fast and the clock: the transport bar (phone: one speed button that shows the speed, each press one rung up, the top rung back to 1x). Fit View to Bodies, Undo and Redo: above the rail's sections (phone: in the Menu drawer). Select a body: a click or tap on the canvas (keyboard: OPEN, 475). |
+| **One step away** | One press, or one opened section, from the scene. | Scenario (Load Scenario, Restart Scenario, New Random Version, Reset Settings and Scenario, Clear All Bodies, Back to How It Opened) and Add object: the rail. The seed and its Copy button: in "About this scenario". Frame, units, the Measure tools and the instrument chips: the rail's Tools section. "About this scenario": a disclosure in the readout panel, closed until opened. A scenario's own lab panel (the binary run, the gravity assist): open on a wide screen, its title bar on a phone, one tap to open. |
 | **Advanced** | Rarely wanted while doing; may live behind a dialog or a fold. | Settings (and its Advanced fold), the Orbital System Builder, Save and Load State, Share Link, Export Data, the A/B bench. |
 
 **Rules.** Nothing a task asks about is folded (the "More" pattern, D-R10-45,
@@ -356,20 +356,106 @@ a phone (criterion I-8 holds on the three scenes in
 `e2e/sandboxWorkspace.spec.js`). A new control goes in a tier before it goes in
 a place.
 
-**Names say their effect.** A reset is named for what it touches, and its hint
-states the six things a reset can change: the world, the settings, the camera,
-the clock, the seed and the pause. `e2e/resetEffects.spec.js` holds each name and
-hint to the world it describes, in both languages.
+**Names say their effect.** A reset or a restore is named for what it touches,
+and its hint states what it changes of the world, the settings, the camera, the
+clock, the seed and the pause. This table is the source: the names and hints in
+both languages come from it, and `e2e/resetEffects.spec.js` and
+`e2e/worldHistory.spec.js` hold each name, hint and effect to it.
 
-| Name | World | Settings | Camera | Clock | Seed | Pause |
-|---|---|---|---|---|---|---|
-| Fit View to Bodies | stays | stay | centred and zoomed to fit | stays | stays | stays |
-| Restart Scenario | rebuilt; added or changed bodies are gone | return to those the scenario sets | the scenario's view | zero | new | runs |
-| Reset Settings and Scenario | Binary Black Hole, rebuilt | every default | its view | zero | new | runs |
-| Clear All Bodies | empty | stay (speed back to 1x) | 1x at the centre | stays | stays | runs |
+| Name | World | Settings | Camera | Clock | Trails and recording | Seed | Selection | Pause | Undo |
+|---|---|---|---|---|---|---|---|---|---|
+| Fit View to Bodies | stays | stay | centred and zoomed to fit | stays | stay | stays | stays | stays | not an entry |
+| View at 1x (R, Home, double tap) | stays | stay | 1x at the centre | stays | stay | stays | stays | stays | not an entry |
+| The scenario's own view | set by a load, Restart, New Random Version and Reset (the scenario's preset zoom); no button of its own | | | | | | | | |
+| Restart Scenario | rebuilt: the same world (the same seed); added or changed bodies are gone | return to those the scenario sets | the scenario's view | zero | start again | **the same** | cleared | runs | one world entry; says so once when hand-made changes went |
+| New Random Version | rebuilt: another world of the same kind; added or changed bodies are gone | return to those the scenario sets | the scenario's view | zero | start again | **new** | cleared | runs | one world entry; says so once |
+| Load Scenario (the gallery) | that scenario | that scenario's | its view | zero | start again | new, shown | cleared | runs | one world entry; says so once |
+| Reset Settings and Scenario | Binary Black Hole, rebuilt | every default | its view | zero | start again | new | cleared | runs | one world entry; says so once |
+| Clear All Bodies | empty, no rebuild | stay (speed back to 1x) | 1x at the centre | **zero** (and the conservation baseline) | start again | stays | cleared | runs | one world entry; says so once |
+| Back to How It Opened | as the page opened it | as opened | as opened | as opened | start again (not restored) | as opened | cleared | as opened | one world entry; says so once |
+| Load State | the saved world | the saved settings | the saved view | stays | start again | not used | cleared | runs | one world entry |
+| Undo, Redo (Z, Shift+Z) | one entry back or forward: a placement, a deletion, a mass edit, a change of kind, or a whole world | a world entry's own | a world entry's own | a world entry's own | a world entry restarts them | a world entry's own | kept unless its body leaves | a world entry's own | moves one entry; says what it did |
+
+What no restore brings back, and why: trails (drawn history, redrawn from the
+restored positions as the world runs), the timeline's recording (it belongs to
+the world it recorded; any rebuild starts it again) and which panels are open
+(the reader's layout, not the world). Any other rebuild (a lesson's scene, a
+link, a Settings change that rebuilds, a lab panel's rebuild request) starts the
+Undo stack again. Bodies the simulation makes (merger products, remnants) are
+never Undo entries, and an entry whose body has merged away is skipped. The
+stack holds 50 entries, at most five of them whole worlds (about 97 KiB each on
+`star-cluster`), and lives in the page only.
 
 The R key, Home and a double tap are a different command: they centre the view
 at 1x zoom, and their shortcut is named for that.
+
+### Instructor page for preparing and reviewing
+
+The Teach page (`/teaching/`) is the pilot of this family (Prompt 371); the
+other instructor pages follow it in Prompt 491. As for the workspace, the
+family's direction is **proposed, not chosen**: the maintainer chooses it once
+from the matched captures in the pull request (rule 7.2 item 19), and until he
+does the family's surface rows stay FOUNDATIONS ONLY.
+
+**The job, first.** An instructor comes to prepare work or to read what came
+back, so the first screen holds the first action of that job and the path that
+finishes it, and nothing that is not part of it:
+
+- the title and one sentence that says what the page lets you do;
+- the start card: the first step's action (here, the first built-in course,
+  "Use as is"), then the remaining steps as text; the other choices of the
+  first step follow the steps, outside the first screen on a phone;
+- the facts (at a glance) and the contents list after the start card, then the
+  reference sections.
+
+On a phone the first screen has three choices: the shell's two and the first
+action (the Teaching ceiling in `tools/navigation-inventory.json`). Nothing
+between the shell and the first action takes a Tab stop.
+
+**Type and line length.** The document scale of `css/page.css` (h1 clamp 1.9 to
+3 rem, h2 `--text-xl`, body `--text-base`); the lede is one sentence at
+`--text-lg`. The text column stays at the wide document frame (1080 px).
+
+**Imagery.** None in the first screen. Where an instructor page shows a picture
+it is what students will see (a step as a student meets it, a figure from the
+lesson's model), never decoration.
+
+**States.** The first action is the one primary button of the first screen
+(`.ui-button.is-primary`, at least 44 px high); the other choices of that step
+are ordinary buttons. A fact that is not known when the page loads says so, as
+the at-a-glance cards already do.
+
+**Spacing.** The start card is a panel (`--surface-2`, an accent rule on its
+leading edge) with `--space-4` inside on a wide screen and `--space-3` on a
+phone; the hero above it is shortened to `--space-4` below.
+
+**Measured** at the base (72367dd1f) and after, Chromium, service workers
+blocked, theme Midnight, scroll 0:
+
+| Width | Language | First action y (px), before → after | Tab presses to it | Page length (viewports) |
+|---|---|---|---|---|
+| 1280 x 800 | en | 1257 → 445 | 36 → 10 | 28.7 → 28.8 |
+| 1280 x 800 | es | 1283 → 445 | 36 → 10 | 30.3 → 30.4 |
+| 390 x 844 | en | 2241 → 486 | 30 → 4 | 47.7 → 47.8 |
+| 390 x 844 | es | 2269 → 486 | 30 → 4 | 50.2 → 50.3 |
+
+Choices in the first screen after the change: 9 at 1280 (ceiling 20) and 3 at
+390 (ceiling 3). The page's length is Prompt 491's.
+
+**Alternatives for the maintainer's choice.** A, built: the start card alone
+across the column, the facts after it. B, captured only: at desktop width the
+start card on the left and the six facts in a column on the right (the first
+action at the same height; a phone is A). A third, a chooser of three cards
+(use a course, set one investigation, review submissions), was not composed:
+on a phone it puts five choices in the first screen, over the ceiling of three.
+
+**Task walk** (internal inspection, keyboard only, Chromium, both languages,
+1280 and 390): Teach, the adoption pages, Kepler's Laws, the assignment builder,
+tick a marked step, build, open the student preview. It completes at both
+widths in both languages; Tab presses per stage at 1280 are 53, 21, 26, 8, 33
+and 2 (390: 47, 15, 20, 8, 33, 2). The first stage is long because the
+adoption pages are linked from the Teach page's "Find something to teach"
+section, below the start card; that order is Prompt 491's.
 
 ## Breakpoints
 

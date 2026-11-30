@@ -163,7 +163,7 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['mechanics'],
           needs: ['keplers-laws'],
           pin: {
-            fp: 'c220ddee',
+            fp: 'ad5e0025',
             n: 24,
           },
         },
@@ -174,8 +174,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['mechanics'],
           needs: ['orbital-energy'],
           pin: {
-            fp: '05b69752',
-            n: 22,
+            fp: 'b0b4b84c',
+            n: 27,
           },
         },
         {

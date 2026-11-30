@@ -682,6 +682,11 @@ export const NEVER_PRECACHED = [
   // under a data-budget ceiling the standing size approval does not cover.
   /^js\/(orbitGeometry|orbitGeometryOverlay|sizeStatement|twoBodyModel|twoBodySettings)\.js$/,
   /^js\/i18n\/(en|es)\.orbitGeometry\.js$/,
+  // The rail's Overlays list, its registry and the Roche, Hill and grid drawing, and their words
+  // (D-R4-468-06): fetched when the list is first opened or a ring first asked for; kept by the
+  // service worker after that first online use, not installed, for the same reason.
+  /^js\/(overlayRegistry|overlayList|overlayRings)\.js$/,
+  /^js\/i18n\/(en|es)\.overlayViews\.js$/,
   // The scene's words and the Tools barycenter marker (D-R4-449-06): fetched by the canvas
   // description's first rebuild, with the source names and their two word files; kept after
   // their first online use, not installed, for the same reason.
