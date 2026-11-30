@@ -11,20 +11,10 @@
 // imports this module and does not import js/ui.js at all.
 // =============================================================================
 
-import {
-  planets,
-  asteroids,
-  comets,
-  gas_giants,
-  bh_list,
-  stars,
-  neutron_stars,
-  white_dwarfs,
-  gravitational_acceleration,
-  getMostMassiveBody,
-} from './physics.js';
+import { planets, asteroids, comets, gas_giants } from './physics.js';
 import { orbitalElements } from './orbital.js';
 import { state, SETTINGS } from './appState.js';
+import { launchVelocity } from './launchRule.js';
 
 // How far the orbit may drift before the drawn wedges stop describing it.
 // Generous enough to survive ordinary integrator wobble, tight enough that a
@@ -70,260 +60,71 @@ export const checkAreaSweepValidity = () => {
   return true;
 };
 
-// Expose drag preview for rendering: returns { position, velocity } or null
+// Expose drag preview for rendering: returns { position, velocity } or null.
+// The velocity is the launch rule's (js/launchRule.js), the one every input
+// releases with.
 export function getDragPreview() {
   if (!state.isDragging) return null;
   const position = { ...state.dragStart };
-  // Use same scaling as placement velocity: factor 3 from delta world
-  const velocity = {
-    x: (state.dragCurrent.x - state.dragStart.x) * 3,
-    y: (state.dragCurrent.y - state.dragStart.y) * 3,
-  };
+  const velocity = launchVelocity(state.dragStart, state.dragCurrent);
   return { position, velocity };
 }
 
-// Compute an orbit preview from current hold/drag state
+// The engine-side half of the preview (the world snapshot, the engine's step
+// done on copies, the circular snap) is a lazy chunk, fetched on the first
+// armed press; until it arrives nothing is drawn, which is a few frames.
+let launchPreviewModule = null;
+let launchPreviewLoading = null;
+
+/**
+ * Fetch the launch preview's code (a press of an armed placement calls it).
+ * @returns {Promise<object>} The module (js/launchPreview.js)
+ */
+export function ensureLaunchPreview() {
+  launchPreviewLoading ??= import('./launchPreview.js').then(m => {
+    launchPreviewModule = m;
+    return m;
+  });
+  return launchPreviewLoading;
+}
+
+/** The loaded module, or null while it is still on its way. */
+export const loadedLaunchPreview = () => launchPreviewModule;
+
+// Compute the preview of what releasing now will do, from the hold state: the
+// engine's law on copies of the sources it sums, the sources moving as the
+// engine moves them, no boost, and a circular snap (the helper's rule) when the
+// drag lies within the cone of the circular direction. The same for a mouse, a
+// touch and the keyboard's aim: each sets the hold state.
 export function getOrbitPreview() {
+  // The Orbit helper's dialog is open: draw the orbit it would place.
+  if (state.orbit_helper.request && !state.isHolding) {
+    if (!launchPreviewModule) {
+      ensureLaunchPreview();
+      return null;
+    }
+    return launchPreviewModule.helperPreview(state.orbit_helper.request);
+  }
   if (!state.isHolding || !state.holdStart || !state.holdCurrent) return null;
-
-  // Build array of all gravitating sources (alive only)
-  const sources = [
-    ...bh_list,
-    ...stars,
-    ...neutron_stars,
-    ...white_dwarfs,
-    ...gas_giants,
-    ...planets,
-    ...asteroids,
-    ...comets,
-  ].filter(b => b && b.alive !== false && b.pos && typeof b.mass === 'number');
-  if (sources.length === 0) return null;
-
-  // Initial position and velocity in world frame
-  const pos = { x: state.holdStart.x, y: state.holdStart.y };
-  let vel = {
-    x: (state.holdCurrent.x - state.holdStart.x) * 3,
-    y: (state.holdCurrent.y - state.holdStart.y) * 3,
-  };
-
-  // Integrate forward using symplectic Euler under many-body gravity
-  const dt = 0.02; // sim seconds per step
-  // Extend gray path length by 1.5x for a given insertion speed
-  const steps = Math.floor(160 * 1.5);
-  const gravityBoost =
-    (typeof SETTINGS !== 'undefined' && SETTINGS.preview_gravity_boost) || 4.0;
-  const points = [{ x: pos.x, y: pos.y }];
-  let collisionInfo = null;
-  for (let i = 0; i < steps; i++) {
-    const a = gravitational_acceleration(pos, sources);
-    // Exaggerate bending by boosting gravity for preview path only
-    vel.x += a.ax * gravityBoost * dt;
-    vel.y += a.ay * gravityBoost * dt;
-    pos.x += vel.x * dt;
-    pos.y += vel.y * dt;
-    points.push({ x: pos.x, y: pos.y });
-
-    // Predict collision with any source: stop early and mark collision
-    if (!collisionInfo) {
-      for (let sIdx = 0; sIdx < sources.length; sIdx++) {
-        const s = sources[sIdx];
-        if (!s || !s.pos || typeof s.radius !== 'number') continue;
-        const dx = pos.x - s.pos.x;
-        const dy = pos.y - s.pos.y;
-        const distSq = dx * dx + dy * dy;
-        // Use a reduced effective radius for black holes to avoid overly eager preview collisions
-        const bhFactor =
-          (typeof SETTINGS !== 'undefined' &&
-            SETTINGS.preview_collision_bh_factor) ||
-          0.6;
-        const r =
-          s.obj_type === 'BlackHole'
-            ? Math.max(0, s.radius * bhFactor)
-            : Math.max(0, s.radius);
-        // Require inward radial motion for collision (reduces skim false positives)
-        const radialDot = dx * vel.x + dy * vel.y; // < 0 means moving inward
-        if (distSq <= r * r && radialDot < 0) {
-          collisionInfo = {
-            x: pos.x,
-            y: pos.y,
-            withId: s.id ?? null,
-            withType: s.obj_type ?? null,
-          };
-          break;
-        }
-      }
-      if (collisionInfo) break;
-    }
+  if (!launchPreviewModule) {
+    ensureLaunchPreview();
+    return null;
   }
-
-  // Attempt stable orbit detection around most massive body
-  const primary = getMostMassiveBody(sources);
-  if (primary && primary.pos && typeof primary.mass === 'number') {
-    const last = points[points.length - 1];
-    if (last) {
-      // Relative initial state around primary (start of preview)
-      const r0 = {
-        x: points[0].x - primary.pos.x,
-        y: points[0].y - primary.pos.y,
-      };
-      const v0 = {
-        x: (state.holdCurrent.x - state.holdStart.x) * 3,
-        y: (state.holdCurrent.y - state.holdStart.y) * 3,
-      };
-      // Specific energy sign test (using normal G, not boosted)
-      const Gval =
-        (typeof SETTINGS !== 'undefined' && SETTINGS.gravitational_constant) ||
-        1.0;
-      const rMag = Math.hypot(r0.x, r0.y);
-      const vMag = Math.hypot(v0.x, v0.y);
-      // Minimal drag/speed gate, but we will override this if direction-only condition is met
-      const minSnapSpeed =
-        (typeof SETTINGS !== 'undefined' && SETTINGS.snap_min_speed) || 2.0;
-
-      // Sticky snapping: if velocity is roughly compatible with circular, snap
-      // Compute ideal circular speed and allow both CCW and CW tangential directions
-      const vCirc = Math.sqrt((Gval * primary.mass) / Math.max(rMag, 1e-9));
-      const baseAngle = Math.atan2(r0.y, r0.x);
-      const dirCCW = baseAngle + Math.PI / 2;
-      const dirCW = baseAngle - Math.PI / 2;
-      const vIdealCCW = {
-        x: vCirc * Math.cos(dirCCW),
-        y: vCirc * Math.sin(dirCCW),
-      };
-      const vIdealCW = {
-        x: vCirc * Math.cos(dirCW),
-        y: vCirc * Math.sin(dirCW),
-      };
-      const denom = Math.max(1e-9, vMag * vCirc);
-      const dotCCW = v0.x * vIdealCCW.x + v0.y * vIdealCCW.y;
-      const cosCCW = Math.max(-1, Math.min(1, dotCCW / denom));
-      const angErrCCW = Math.acos(cosCCW);
-      const dotCW = v0.x * vIdealCW.x + v0.y * vIdealCW.y;
-      const cosCW = Math.max(-1, Math.min(1, dotCW / denom));
-      const angErrCW = Math.acos(cosCW);
-      const angErr = Math.min(angErrCCW, angErrCW);
-      // Direction-only snap: if within this narrower angle, snap regardless of speed
-      const dirOnlyDeg =
-        (typeof SETTINGS !== 'undefined' &&
-          SETTINGS.sticky_dir_only_angle_deg) ||
-        15;
-      const angleOkDirOnly = angErr <= (dirOnlyDeg * Math.PI) / 180;
-      // Speed factor band removed in direction-only logic
-
-      // If user hasn't dragged fast enough yet and not within direction-only band, show gray preview
-      if (vMag < minSnapSpeed && !angleOkDirOnly) {
-        return { points, snapped: false, collision: collisionInfo };
-      }
-
-      // Snap strictly by direction-only cone for seamless switching
-      if (angleOkDirOnly) {
-        const chosenIdeal = angErrCCW <= angErrCW ? vIdealCCW : vIdealCW;
-        // Activate snap and store snapped velocity
-        state.stickyOrbit.active = true;
-        state.stickyOrbit.centralId = primary.id ?? null;
-        state.stickyOrbit.snappedVel = { ...chosenIdeal };
-
-        // Use snapped velocity only for the loop preview, keep live arrow responsive
-
-        // Build a closed circular path (one full loop) for clear orbit outline
-        const r = Math.max(1e-9, Math.hypot(r0.x, r0.y));
-        const theta0 = Math.atan2(r0.y, r0.x);
-        const samples = 240;
-        const orbitPts = [];
-        for (let i = 0; i <= samples; i++) {
-          const t = i / samples;
-          const theta = theta0 + 2 * Math.PI * t;
-          orbitPts.push({
-            x: primary.pos.x + r * Math.cos(theta),
-            y: primary.pos.y + r * Math.sin(theta),
-          });
-        }
-
-        // Prepend starting segment from current hold point back to the first orbit point
-        // So the dashed path appears continuous from drop to orbit
-        const fullPoints = [];
-        // When snapped, show only the closed orbit (no connector)
-        // Then the full orbit
-        fullPoints.push(...orbitPts);
-
-        return { points: fullPoints, snapped: true };
-      }
-    }
-  }
-
-  // If previously in sticky mode, require a large deviation and angle change to break snap
-  if (state.stickyOrbit.active) {
-    const central = [...sources].find(
-      s => s.id === state.stickyOrbit.centralId
-    );
-    if (central) {
-      const r0 = {
-        x: state.holdStart.x - central.pos.x,
-        y: state.holdStart.y - central.pos.y,
-      };
-      const Gval =
-        (typeof SETTINGS !== 'undefined' && SETTINGS.gravitational_constant) ||
-        1.0;
-      const rMag = Math.hypot(r0.x, r0.y);
-      const vCirc = Math.sqrt((Gval * central.mass) / Math.max(rMag, 1e-9));
-      const baseAngle2 = Math.atan2(r0.y, r0.x);
-      const dirCCW2 = baseAngle2 + Math.PI / 2;
-      const dirCW2 = baseAngle2 - Math.PI / 2;
-      const vIdealCCW2 = {
-        x: vCirc * Math.cos(dirCCW2),
-        y: vCirc * Math.sin(dirCCW2),
-      };
-      const vIdealCW2 = {
-        x: vCirc * Math.cos(dirCW2),
-        y: vCirc * Math.sin(dirCW2),
-      };
-      // Choose ideal direction that is closest to current drag direction
-      const denom2 = Math.max(1e-9, Math.hypot(vel.x, vel.y) * vCirc);
-      const cosCCW2 = Math.max(
-        -1,
-        Math.min(1, (vel.x * vIdealCCW2.x + vel.y * vIdealCCW2.y) / denom2)
-      );
-      const cosCW2 = Math.max(
-        -1,
-        Math.min(1, (vel.x * vIdealCW2.x + vel.y * vIdealCW2.y) / denom2)
-      );
-      const angErrCCW2 = Math.acos(cosCCW2);
-      const angErrCW2 = Math.acos(cosCW2);
-      const useCCW2 = angErrCCW2 <= angErrCW2;
-      const vIdeal = useCCW2 ? vIdealCCW2 : vIdealCW2;
-      const dot2 = vel.x * vIdeal.x + vel.y * vIdeal.y;
-      const cosTheta2 = Math.max(-1, Math.min(1, dot2 / denom2));
-      const angErr2 = Math.acos(cosTheta2);
-      // Maintain snap only while within the direction-only cone
-      const dirOnlyDeg2 =
-        (typeof SETTINGS !== 'undefined' &&
-          SETTINGS.sticky_dir_only_angle_deg) ||
-        15;
-      if (angErr2 <= (dirOnlyDeg2 * Math.PI) / 180) {
-        // Stay snapped: show a simple closed circular orbit in blue (one full loop)
-        const r = Math.max(1e-9, Math.hypot(r0.x, r0.y));
-        const theta0 = Math.atan2(r0.y, r0.x);
-        const samples = 240;
-        const orbitPts = [];
-        for (let i = 0; i <= samples; i++) {
-          const t = i / samples;
-          const theta = theta0 + 2 * Math.PI * t;
-          orbitPts.push({
-            x: central.pos.x + r * Math.cos(theta),
-            y: central.pos.y + r * Math.sin(theta),
-          });
-        }
-        const fullPoints = [];
-        // When snapped, show only the closed orbit (no connector)
-        fullPoints.push(...orbitPts);
-        return { points: fullPoints, snapped: true };
-      }
-    }
-    // Break sticky if central not found or deviation too large
+  const start = { x: state.holdStart.x, y: state.holdStart.y };
+  const vel = launchVelocity(start, state.holdCurrent);
+  const p = launchPreviewModule.launchPreview({
+    start,
+    vel,
+    type: SETTINGS.input_object_type,
+  });
+  if (p?.snapped) {
+    state.stickyOrbit.active = true;
+    state.stickyOrbit.centralId = p.snap.primaryId ?? null;
+    state.stickyOrbit.snappedVel = { ...p.snap.vel };
+  } else {
     state.stickyOrbit.active = false;
     state.stickyOrbit.centralId = null;
     state.stickyOrbit.snappedVel = null;
   }
-
-  return { points, snapped: false, collision: collisionInfo };
+  return p;
 }

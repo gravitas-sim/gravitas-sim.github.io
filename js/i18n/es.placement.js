@@ -30,7 +30,7 @@ export const ES_PLACEMENT = {
   'place.precise.limitHint':
     'Entre \u2212{limit} y {limit}. D\u00e9jalo en blanco para cero.',
   'place.precise.massHint':
-    'Entre {min} y {max}. D\u00e9jalo en blanco y se elige una por ti, como al colocar con un clic. Un valor t\u00edpico es {placeholder}.',
+    'Entre {min} y {max}. D\u00e9jalo en blanco para usar la masa elegida para este tipo (se muestra al armar la colocaci\u00f3n; el valor t\u00edpico es {placeholder}).',
   'place.precise.auHint':
     'Esa posici\u00f3n es {x} UA, {y} UA desde el origen.',
   'place.precise.error.number': 'Introduce un n\u00famero.',
@@ -59,4 +59,77 @@ export const ES_PLACEMENT = {
   'series.column.v_tangential_kms': 'Velocidad tangencial',
   'series.column.mass_solar': 'Masa',
   'series.column.name': 'Nombre',
+  'place.mass.label': 'Masa',
+  'place.mass.random': 'Masa aleatoria',
+  'place.mass.reason.random':
+    'Un sorteo con semilla dentro del rango de este tipo. El siguiente se muestra antes de colocarlo.',
+  'place.mass.reason.chosen': 'Tu valor. T\u00edpico: {typical}.',
+  'place.mass.reason.Star': 'El Sol, la estrella de referencia habitual.',
+  'place.mass.reason.Planet': 'La Tierra, el planeta de referencia.',
+  'place.mass.reason.GasGiant': 'J\u00fapiter, el gigante de referencia.',
+  'place.mass.reason.Asteroid': 'Ceres, el mayor de los asteroides.',
+  'place.mass.reason.Comet':
+    'Un cometa t\u00edpico es mucho m\u00e1s ligero que el Halley: 0,01 de \u00e9l.',
+  'place.mass.reason.WhiteDwarf':
+    'Cerca de 0,6 masas solares, donde est\u00e1n casi todas las enanas blancas.',
+  'place.mass.reason.NeutronStar':
+    'Cerca de 1,4 masas solares, la estrella de neutrones habitual.',
+  'place.mass.reason.BlackHole':
+    'Un agujero de masa estelar de 10 masas solares.',
+  'place.mass.invalid':
+    'Escribe una masa entre {min} y {max}. La masa no cambi\u00f3.',
+  'place.mass.set': 'Masa de {type} fijada en {mass}.',
+  'place.mass.randomOn': 'Masa aleatoria activada. La siguiente es {mass}.',
+  'place.mass.randomOff': 'Masa aleatoria desactivada. La masa es {mass}.',
+  'place.snap.shift':
+    'Colocado en una \u00f3rbita circular alrededor de {primary}.',
+  'place.preview.line':
+    'Pr\u00f3ximos {time} con la gravedad actual.',
+  'place.preview.rule':
+    'Atraen: {sources}. Los dem\u00e1s cuerpos tambi\u00e9n se mueven.',
+  'place.preview.cut': 'Horizonte m\u00e1s corto: esta escena es grande.',
+  'place.preview.src.core': 'agujeros negros, estrellas, galaxias',
+  'place.preview.src.giants':
+    'gigantes, estrellas de neutrones, enanas blancas',
+  'place.preview.src.minor': 'planetas, asteroides',
+  'place.preview.snap': 'Circular alrededor de {primary}',
+  'place.preview.label.halo': 'Aproximada: el halo tambi\u00e9n atrae.',
+  'place.preview.label.perturbed':
+    '\u00d3rbita de dos cuerpos alrededor de {primary}; los dem\u00e1s cuerpos la perturbar\u00e1n.',
+  'place.helper.title': 'Poner este cuerpo en \u00f3rbita',
+  'place.helper.intro':
+    'Coloca un cuerpo en \u00f3rbita alrededor del cuerpo que elijas. La trayectoria dibujada en el lienzo es el movimiento del propio motor.',
+  'place.helper.primary': 'Orbitar alrededor de',
+  'place.helper.type': 'Tipo de objeto',
+  'place.helper.size':
+    'Tama\u00f1o de la \u00f3rbita, semieje mayor ({unit}); en un c\u00edrculo, su radio',
+  'place.helper.e': 'Excentricidad (0 es un c\u00edrculo)',
+  'place.helper.direction': 'Sentido',
+  'place.helper.ccw': 'Antihorario',
+  'place.helper.cw': 'Horario',
+  'place.helper.point': 'Colocar el cuerpo en',
+  'place.helper.periapsis': 'El punto m\u00e1s cercano (periapsis)',
+  'place.helper.apoapsis': 'El punto m\u00e1s lejano (apoapsis)',
+  'place.helper.bearing': 'Rumbo, grados desde la direcci\u00f3n derecha',
+  'place.helper.place': 'Colocar el cuerpo',
+  'place.helper.precise': 'Colocaci\u00f3n precisa\u2026',
+  'place.helper.close': 'Listo',
+  'place.helper.none':
+    '{primary} no atrae a un {type} en el modelo de gravedad de esta escena. El ajuste de Gravedad mutua decide si los planetas y los asteroides atraen; el asistente no lo cambia.',
+  'place.helper.softened':
+    'El punto m\u00e1s cercano, a {periapsis} de {primary}, est\u00e1 dentro de la longitud de suavizado ({softening}), donde la atracci\u00f3n crece con la distancia. Una \u00f3rbita de dos cuerpos no lo describe. Elige una \u00f3rbita mayor.',
+  'place.helper.mond':
+    'Esta escena usa MOND, donde la atracci\u00f3n no es de cuadrado inverso. Una \u00f3rbita de dos cuerpos no la describe.',
+  'place.helper.input':
+    'Escribe un tama\u00f1o mayor que cero y una excentricidad de al menos 0 y menor que 1.',
+  'place.helper.class.mutual':
+    'Cada uno atrae al otro: la \u00f3rbita usa G(M+m).',
+  'place.helper.class.oneway':
+    'Aqu\u00ed solo atrae {primary}: la \u00f3rbita usa G M.',
+  'place.helper.speed':
+    'Velocidad {speed} respecto de {primary}. Periodo {period}.',
+  'place.helper.placed':
+    'Se coloc\u00f3 un {type} de {mass} en \u00f3rbita alrededor de {primary}.',
+  'place.helper.noPrimary':
+    'Todav\u00eda no hay nada que orbitar. A\u00f1ade antes una estrella o un agujero negro.',
 };

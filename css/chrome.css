@@ -2333,7 +2333,7 @@
 
     background: color-mix(in srgb, var(--surface-1) 92%, transparent);
     border: 1px solid var(--accent-line);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-lg, 16px);
     box-shadow: var(--shadow);
     color: var(--text-primary);
     font-size: var(--text-2xs);
@@ -2353,6 +2353,48 @@
   }
 
   .placement-status-type {
+    font-weight: var(--weight-semibold);
+  }
+
+  /* The mass row is the one part of the pill a pointer can use: the pill ignores
+     the pointer so it cannot swallow the click it announces, and the row takes
+     it back for its own two controls. */
+  .placement-status-mass {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    pointer-events: auto;
+  }
+
+  .placement-status-mass[hidden] {
+    display: none;
+  }
+
+  .placement-mass-input {
+    width: 7ch;
+    min-height: 28px;
+    padding: 0 var(--space-1);
+    font: inherit;
+    color: inherit;
+    background: var(--surface-2, transparent);
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-sm, 4px);
+  }
+
+  .placement-mass-random {
+    min-height: 28px;
+    padding: 0 var(--space-2);
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--accent-line);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+  }
+
+  .placement-mass-random[aria-pressed='true'] {
+    background: var(--accent-soft, color-mix(in srgb, var(--accent-line) 30%, transparent));
     font-weight: var(--weight-semibold);
   }
 

@@ -10,12 +10,12 @@ result.
 
 Three launch scales for one gesture:
 
-| Input | Release | Where |
-|---|---|---|
-| Mouse | drag x 1.5 | `js/placement.js` mouseup |
-| Keyboard | aim offset x 1.5 | `js/placement.js` `commitKeyboardPlacement` |
-| Touch | drag x 3 | `js/ui.js` touchend |
-| Preview (all) | drag x 3 | `js/preview.js` |
+| Input         | Release          | Where                                       |
+| ------------- | ---------------- | ------------------------------------------- |
+| Mouse         | drag x 1.5       | `js/placement.js` mouseup                   |
+| Keyboard      | aim offset x 1.5 | `js/placement.js` `commitKeyboardPlacement` |
+| Touch         | drag x 3         | `js/ui.js` touchend                         |
+| Preview (all) | drag x 3         | `js/preview.js`                             |
 
 A mouse launch therefore ran at half the speed its preview showed. The preview
 also multiplied gravity by `preview_gravity_boost` (default 4, unlabelled),
@@ -27,16 +27,16 @@ sticky snap), not its velocity or the new body's mass.
 
 A placed body took an unseeded random mass from its constructor:
 
-| Type | Draw | Unit |
-|---|---|---|
-| Planet | 10^(-1.0 to 0.2) | Earth masses |
-| Gas giant | 10^(-0.5 to 1.3) | Jupiter masses |
-| Star | 10^(-0.7 to 0.8) | solar masses |
-| Neutron star | 1.4 to 2.0 | solar masses |
-| White dwarf | 0.5 to 1.1 | solar masses |
-| Comet | 10^(-3 to -1) | Halley masses |
-| Asteroid | 1 | Ceres masses |
-| Black hole | 0.5 to 1.5 times the largest in the world | solar masses |
+| Type         | Draw                                      | Unit           |
+| ------------ | ----------------------------------------- | -------------- |
+| Planet       | 10^(-1.0 to 0.2)                          | Earth masses   |
+| Gas giant    | 10^(-0.5 to 1.3)                          | Jupiter masses |
+| Star         | 10^(-0.7 to 0.8)                          | solar masses   |
+| Neutron star | 1.4 to 2.0                                | solar masses   |
+| White dwarf  | 0.5 to 1.1                                | solar masses   |
+| Comet        | 10^(-3 to -1)                             | Halley masses  |
+| Asteroid     | 1                                         | Ceres masses   |
+| Black hole   | 0.5 to 1.5 times the largest in the world | solar masses   |
 
 ## The decision
 
