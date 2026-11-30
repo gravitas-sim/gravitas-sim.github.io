@@ -116,11 +116,11 @@ export const ES = {
   'rail.settings.hint':
     'Abrir el panel completo de ajustes: número de objetos, gravedad, aspecto visual y rendimiento. Los cambios estructurales reinician la simulación; el resto se aplica en directo.',
   'rail.refreshScenario.hint':
-    'Reconstruir este escenario con una semilla nueva: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre.',
+    'Reconstruir este escenario con la misma semilla, es decir, el mismo mundo: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre. Deshacer recupera lo que tenías.',
   'rail.resetAll.hint':
-    'Devolver todos los ajustes a sus valores por defecto y cargar Agujeros negros binarios con una semilla nueva, con su vista, el reloj a cero y la simulación en marcha.',
+    'Devolver todos los ajustes a sus valores por defecto y cargar Agujeros negros binarios con una semilla nueva, con su vista, el reloj a cero y la simulación en marcha. Deshacer recupera lo que tenías.',
   'rail.cleanSim.hint':
-    'Quitar todos los cuerpos para dejar espacio vacío. Los ajustes, la semilla y el reloj se conservan; la cámara y la velocidad vuelven a 1\u00d7 y la simulación corre.',
+    'Quitar todos los cuerpos para dejar espacio vacío, sin reconstruir. Los ajustes y la semilla se conservan; el reloj y la grabación vuelven a empezar en cero, la cámara y la velocidad vuelven a 1\u00d7 y la simulación corre. Deshacer recupera los cuerpos.',
 
   // --- Rail: state -----------------------------------------------------------
   'rail.railState.hint': 'Mostrar u ocultar los controles de estado',
@@ -128,7 +128,8 @@ export const ES = {
     'Guardar en este navegador los objetos, los ajustes y la vista actuales. Hay una sola ranura: al guardar de nuevo se sobrescribe.',
   'rail.load.hint':
     'Restaurar la última simulación guardada en este navegador.',
-  'rail.undo.hint': 'Quitar el último objeto colocado (Z)',
+  'rail.undo.hint':
+    'Deshacer la última colocación, eliminación, cambio de masa o cambio de mundo (Z)',
   'rail.share.hint':
     'Crear un enlace que vuelva a abrir esta misma simulación: para repartirlo como actividad, o para devolver lo que se ha construido (K)',
   'rail.exportData.hint':
@@ -139,7 +140,7 @@ export const ES = {
   'rail.unitToggle.hint':
     'Alternar entre unidades físicas y unidades de simulación (U)',
   'rail.referenceFrameSelect.hint':
-    'Reexpresar todas las posiciones, y todas las trazas, en el sistema de referencia del baricentro o del objeto seleccionado. A diferencia del modo de seguimiento, esto vuelve a dibujar las trayectorias, de modo que el sistema solar visto desde la Tierra muestra a Marte describiendo un bucle hacia atrás.',
+    'Reexpresar todas las posiciones, y todas las trazas, en el sistema de referencia del baricentro, del cuerpo seleccionado, o del cuerpo seleccionado y su primario (quieto o girando con ellos). A diferencia del modo de seguimiento, esto vuelve a dibujar las trayectorias, de modo que el sistema solar visto desde la Tierra muestra a Marte describiendo un bucle hacia atrás.',
   'rail.toggleRuler.hint':
     'Tender una regla sobre la escena. Arrastrar cualquiera de sus extremos hasta aquello cuya distancia se quiera medir; la lectura se da en AU y en kilómetros, y está anclada al mundo, de modo que desplazar y ampliar la vista mueven la regla junto con lo que mide en lugar de cambiar lo que indica.',
   'rail.toggleProtractor.hint':
@@ -206,15 +207,15 @@ export const ES = {
   'rail.railState': 'Estado',
   'rail.save': 'Guardar estado',
   'rail.load': 'Cargar estado',
-  'rail.undo': 'Deshacer colocación',
+  'rail.undo': 'Deshacer',
   'rail.share': 'Compartir enlace',
   'rail.exportData': 'Exportar datos',
   'rail.railTools': 'Herramientas',
   'rail.unitToggle': 'Unidades físicas',
   'rail.railToolsBody': 'Sistema',
   'rail.referenceFrameSelect': 'Mundo',
-  'rail.referenceFrameSelect.2': 'Baricentro',
-  'rail.referenceFrameSelect.3': 'Objeto seleccionado',
+  'rail.referenceFrameSelect.2': 'Baricentro del sistema',
+  'rail.referenceFrameSelect.3': 'Centrado en el cuerpo seleccionado',
   'rail.toggleRuler': 'Regla',
   'rail.toggleProtractor': 'Transportador',
   'rail.toggleStopwatch': 'Cronómetro',
@@ -877,8 +878,16 @@ export const ES = {
   'theme.daylight.hint': 'Interfaz clara para salas iluminadas.',
 
   // --- Transient messages ----------------------------------------------------
-  'toast.undo.removed': 'Se quitó el último objeto colocado',
   'toast.undo.nothing': 'No hay nada que deshacer',
+  'rail.redo': 'Rehacer',
+  'rail.redo.hint': 'Rehacer lo que Deshacer quitó (Mayús+Z)',
+  'rail.newRandom': 'Nueva versión aleatoria',
+  'rail.newRandom.hint':
+    'Reconstruir este escenario con una semilla nueva, es decir, otro mundo del mismo tipo: los cuerpos añadidos o cambiados desaparecen y los ajustes vuelven a los del escenario. La cámara vuelve a su vista, el reloj a cero y la simulación corre. Deshacer recupera lo que tenías.',
+  'rail.opened': 'Volver a como se abrió',
+  'rail.opened.hint':
+    'Volver al mundo tal como estaba al abrir esta página: cuerpos, ajustes, semilla, cámara, reloj y pausa. Las estelas, la grabación y los paneles abiertos no vuelven. Deshacer recupera lo que tenías.',
+  'shortcut.redo': 'Rehacer',
   'toast.timeline.live': 'De vuelta al directo',
   'toast.view.reset': 'Vista restablecida',
   'toast.units.showing': 'Mostrando {units}',
@@ -998,7 +1007,7 @@ export const ES = {
   'scenario.lagrange-point-lab.title':
     'Laboratorio de puntos de Lagrange: dos estrellas, una orbita circular, una particula de prueba',
   'scenario.lagrange-point-lab.summary':
-    'Una estrella de tipo solar y una companera de una treintava parte de su masa, en una orbita exactamente circular de ocho unidades astronomicas, con un trazador tan ligero que ninguna de las dos lo nota. Este es el problema restringido circular de los tres cuerpos: el sistema mas simple con puntos de Lagrange, regiones prohibidas y una constante de Jacobi conservada, y la unica disposicion en la que todo eso es exactamente cierto.',
+    'Una estrella de tipo solar y una compañera de tres centésimas de su masa, en una órbita exactamente circular de ocho unidades astronómicas, con un trazador tan ligero que ninguna de las dos lo nota. Este es el problema restringido circular de los tres cuerpos: el sistema más simple con puntos de Lagrange, regiones prohibidas y una constante de Jacobi conservada, y la única disposición en que todo eso es exacto.',
   'scenario.orbital-transfer-lab.title':
     'Laboratorio de transferencia orbital: una estrella, una nave, un destino',
   'scenario.orbital-transfer-lab.summary':
@@ -1010,7 +1019,7 @@ export const ES = {
   'scenario.gravity-assist-heliocentric.title':
     'Asistencia gravitatoria: el mismo sobrevuelo, con un Sol al que robarle',
   'scenario.gravity-assist-heliocentric.summary':
-    'El mismo planeta, ahora en órbita circular a cinco AU de una estrella, y una nave que se encuentra con él. De aquí sale la energía: la nave se marcha más rápido alrededor de la estrella de lo que llegó, y el planeta se frena exactamente en el momento lineal que ella ganó. Aquí todo es aproximado -el planeta acelera, así que su sistema no es inercial y el encuentro solo es localmente de dos cuerpos- y el panel informa de cuánto lo es en vez de ocultarlo.',
+    'El mismo planeta, ahora en órbita circular a cinco AU de una estrella, y una nave que se encuentra con él. De aquí sale la energía: la nave se marcha más rápido alrededor de la estrella de lo que llegó, y la órbita del planeta pierde, sin que se note, la energía que ganó la nave. Aquí todo es aproximado -el planeta acelera, así que su sistema no es inercial y el encuentro solo es localmente de dos cuerpos- y el panel informa de cuánto lo es.',
   'scenario.binary-planet-lab.title':
     'Laboratorio de planeta en binaria: un planeta alrededor de una de las estrellas',
   'scenario.binary-planet-lab.summary':
@@ -1061,13 +1070,13 @@ export const ES = {
     'El agujero negro supermasivo central de la Vía Láctea (4000 M☉, reducido para la simulación) con estrellas S de movimiento rápido, objetos compactos y restos en órbitas extremas. Permite presenciar las increíbles fuerzas gravitatorias y los efectos relativistas cerca del agujero negro supermasivo de nuestra galaxia.',
   'scenario.binary-star-system.title': 'Estrellas binarias',
   'scenario.binary-star-system.summary':
-    'Un par de soles en órbita mutua con 5 planetas orbitando el sistema binario. El complejo entorno gravitatorio da lugar a una dinámica orbital interesante y a posibles zonas habitables. Parecido a sistemas binarios reales como Alfa Centauri.',
+    'Dos soles de 1,2 y 0,8 masas solares a 1,2 UA, con cinco planetas, dos gigantes gaseosos y 20 asteroides alrededor. Solo atraen los soles. Los planetas empiezan a más de 2,4 veces su separación, la distancia estable mínima (Holman y Wiegert, 1999). Alfa Centauri A y B son un par unas 20 veces más abierto.',
   'scenario.slingshot.title': 'Asistencia gravitatoria',
   'scenario.slingshot.summary':
-    'Un agujero negro masivo (60 M☉) acompañado de una compañera menor (3 M☉) produce espectaculares asistencias gravitatorias a los planetas y gigantes gaseosos cercanos. Los objetos ganan una velocidad enorme en los encuentros próximos, igual que las sondas espaciales en sus maniobras de asistencia.',
+    'Un agujero negro masivo (60 M☉) con una compañera menor (3 M☉) que lo orbita. Los planetas cercanos a su trayectoria son engullidos o lanzados a nuevas órbitas, más rápidos por un momento al pasar.',
   'scenario.rogue-encounter.title': 'Encuentro con un intruso',
   'scenario.rogue-encounter.summary':
-    'Un agujero negro errante (30 M☉) atraviesa un sistema planetario estable con 12 planetas, 4 gigantes gaseosos y asteroides. Se observa la drástica alteración de las órbitas, la expulsión de planetas y las capturas por marea mientras el intruso siembra el caos.',
+    'Un agujero negro errante (30 M☉) atraviesa un sistema planetario estable con 12 planetas, 4 gigantes gaseosos y asteroides. Se ve cómo engulle algunos planetas y expulsa otros del sistema mientras el intruso siembra el caos.',
   'scenario.neutron-star-collision.title': 'Fusión de estrellas de neutrones',
   'scenario.neutron-star-collision.summary':
     'Dos estrellas de neutrones (1,4 M☉ cada una) caen en espiral la una hacia la otra en una danza mortal. Este suceso poco frecuente produce ondas gravitatorias, estallidos de rayos gamma y elementos pesados mediante nucleosíntesis por proceso r. Inspirado en el suceso GW170817 detectado por LIGO.',
@@ -1170,7 +1179,7 @@ export const ES = {
   'shortcut.trails': 'Alternar estelas',
   'shortcut.bodyLabels':
     'Rotar las etiquetas: todas, nombres, masas, seleccionado e investigación, ninguna',
-  'shortcut.undo': 'Deshacer el último objeto colocado',
+  'shortcut.undo': 'Deshacer',
   'shortcut.inspect': 'Inspeccionar un objeto',
   'shortcut.place': 'Colocar un objeto con velocidad',
   'shortcut.placeKeyboard': 'Apuntar una colocación con el teclado',

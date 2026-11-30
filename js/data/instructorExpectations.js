@@ -257,8 +257,8 @@ export default {
         "The card gives 10 M☉ and a Schwarzschild radius of 29.5 km, so 59.1 km right across. The labels on the canvas are the renderer's own: they name the dark region, the disk and the jets, which are what such a system looks like from outside. None of them is the black hole, and it is worth saying that out loud.",
       'thirty-kilometers-is-not-very':
         'The readout puts the two scales side by side on purpose: about 16 world units drawn, 59.1 km real. The drawn size is whatever lets four orbits fit in a window and carries no information. Students who try to measure the horizon off the screen are doing the thing this screen exists to stop.',
-      'three-measurements':
-        'Three trials at 5, 10 and 20 solar masses give 14.8, 29.5 and 59.1 km. The points fall on a straight line through the origin. 5, 10 and 20 M☉ give 14.8, 29.5 and 59.1 km. The hole on the canvas changes with the slider and its orbiters change with it, which is the consequence the graph is about.',
+      'choose-three-masses':
+        'Students choose their own three masses: distinct, the heaviest at least four times the lightest, and not a chain of doublings. Every radius is 2.95 km per solar mass (2 M☉ gives 5.9 km, 25 M☉ gives 73.8 km), so the points fall on a straight line through the origin whatever they choose. The step refuses repeated masses, a spread under a factor of four, three doublings and a radius taken at another mass. The hole on the canvas changes with the slider and its orbiters change with it, which is the consequence the graph is about.',
       'squeeze-the-sun':
         'Squeezing one solar mass: the Sun today gives 0.2% of light speed, Earth-sized 2.2%, 30 km gives 31%, 6 km gives 70%, and 2.95 km gives exactly 100%.',
       'the-right-answer-for-the':
@@ -269,6 +269,8 @@ export default {
         'The thermometer level falls with mass. Sagittarius A* comes out at 1.4×10⁻¹⁴ K, far below the coldest temperature ever produced in a laboratory.',
       'a-timeline-that-will-not':
         'The lifetime bar for a 10 solar mass hole reaches 70 zeros against the universe’s 10.',
+      'read-twenty-against-ten':
+        'At 20 M☉ against 10 M☉ the four readings are radius ×2.00, density ×0.250, temperature ×0.500 and lifetime ×8.00. The step refuses a set taken at another mass, or at two different masses. The density factor is the one most students get wrong at the prediction: they choose ×½, treating it like the temperature.',
     },
     'radial-velocity': {
       'toward-away-toward-again':
@@ -309,12 +311,14 @@ export default {
         'At a = 1.2 AU and e = 0.45 the planet swings between 0.66 and 1.74 AU, receiving 2.30 and 0.33 Earths. The starlight peak is narrow and the trough is wide, because the planet moves fastest at periapsis.',
       'crossing-the-edges':
         'At e = 0.45 the planet spends about 56% of its year inside the conservative zone; at e = 0.3 about 78%; on a circular orbit at the same semi-major axis, 100%. Wanderer swings between 0.66 AU at closest approach and 1.74 AU at furthest, so its starlight varies by a factor of about seven over one year. Arm the watch at periapsis, read the insolation, then let it run to apoapsis and read it again. Being inside the zone for part of a year is not the same as being habitable, and the next screen is where to say so.',
+      'two-runs-one-orbit':
+        'Any two runs at one semi-major axis, one circular (100% of the year inside the zone at 1.2 AU) and one eccentric enough to leave it, with the fraction taken from the panel (the panel works out the year; the planet on the canvas stays at e 0.45), both at a semi-major axis of 1.2 AU. At 1.2 AU: e 0.2 gives 89%, 0.3 gives 78%, 0.45 gives 56%, 0.6 gives 38%. The check names a fraction that was typed rather than taken, a typed eccentricity that is not where the control was, and readings at two semi-major axes or away from 1.2 AU.',
       'all-seven-planets':
-        'Insolations: b 4.18, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
+        'Insolations: b 4.15, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
       'watch-it-run':
         'The whole system fits inside the ring plus a little either side. Orbital periods from the inspector: b about 1.5 days, c 2.4, d 4.0, e 6.1, f 9.2, g 12.4, h 18.8. TRAPPIST-1b completes about twelve laps for each one of h. Seven planets on their real orbits, with the zone drawn at the same scale. The caution printed on the ring matters: TRAPPIST-1 at 2,566 K is below the temperature range the published fit covers, so the model is evaluated at its own lower limit rather than extrapolated.',
       'take-the-readings-yourself':
-        'e 0.65, f 0.37, g 0.25 Earths, with the zone running 0.0254 to 0.0499 AU. The validator accepts anything within five percent and names the specific fields that are off, so a student who has read the wrong row is told which one rather than being given the value. TRAPPIST-1e receives about 0.65 Earths, f about 0.38, g about 0.26. Selecting each planet gives the same numbers from the same code that draws the ring, so a student can check the instrument against the world it describes.',
+        'e 0.65, f 0.37, g 0.25 Earths, with the zone running 0.0254 to 0.0499 AU. The validator accepts anything within five percent and names the specific fields that are off, so a student who has read the wrong row is told which one rather than being given the value. TRAPPIST-1e receives about 0.65 Earths, f about 0.37, g about 0.25. Selecting each planet gives the same numbers from the same code that draws the ring, so a student can check the instrument against the world it describes.',
       'three-planets-that-all-look':
         'All three candidates receive close to one Earth of starlight and all three are inside the zone. The differences are atmosphere, size and stellar activity.',
     },

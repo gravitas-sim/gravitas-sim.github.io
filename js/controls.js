@@ -5,23 +5,13 @@
 // markup already present in index.html; nothing is injected blind.
 // =============================================================================
 
-import {
-  bh_list,
-  planets,
-  stars,
-  gas_giants,
-  asteroids,
-  comets,
-  neutron_stars,
-  white_dwarfs,
-  clearObjectEnergyHistory,
-  DT,
-} from './physics.js';
+import { DT } from './physics.js';
 import {
   state,
   SETTINGS,
   current_scenario_name,
   command,
+  registerCommands,
   releaseHold,
 } from './appState.js';
 import { resetFollowCamera } from './followCamera.js';
@@ -66,7 +56,6 @@ import {
   EV_ESCAPE,
   EV_OBJECT_PLACED,
   EV_PLACEMENT_ARMED,
-  EV_SELECTION_CLEARED,
   EV_SIMULATION_RESET,
   EV_SPEED_CHANGED,
   EV_STOP_SIGNAL_AUDIO,
@@ -74,70 +63,108 @@ import {
   KEY_RAIL_SECTIONS,
 } from './names.js';
 
-// --- Placement undo -----------------------------------------------------------
-// Only user-placed objects are undoable. Simulation-created bodies (merger
-// products, collapse remnants) are not: undoing those would mean rewriting
-// history, which is what the timeline is for.
-const placementStack = [];
+// --- Undo and redo ------------------------------------------------------------
+// Entries are recorded here, where the action happens; js/history.js applies
+// them (and records edits and deletions from the inspector). A world entry is
+// one full capture, the latest MAX_WORLDS only. Any rebuild not recorded here
+// (a lesson, a link, Settings) starts the stack again.
+const undoStack = [];
+const redoStack = [];
 const MAX_UNDO = 50;
+const MAX_WORLDS = 5;
 
-const LIST_FOR = obj => {
-  if (comets.includes(obj)) return comets;
-  if (planets.includes(obj)) return planets;
-  if (stars.includes(obj)) return stars;
-  if (gas_giants.includes(obj)) return gas_giants;
-  if (asteroids.includes(obj)) return asteroids;
-  if (neutron_stars.includes(obj)) return neutron_stars;
-  if (white_dwarfs.includes(obj)) return white_dwarfs;
-  if (bh_list.includes(obj)) return bh_list;
-  return null;
+const captureWorld = () => {
+  const c = command('captureShareState')({
+    kind: 'full',
+    includeCamera: true,
+    forExperiment: true,
+  });
+  // A link drops an empty body list; an empty world here must stay empty.
+  c.b ??= [];
+  return c;
+};
+/** Run fn, which rebuilds (and so empties the stack), keeping the stack. */
+const keepingStack = fn => {
+  const held = [undoStack.slice(), redoStack.slice()];
+  try {
+    return fn();
+  } finally {
+    undoStack.splice(0, Infinity, ...held[0]);
+    redoStack.splice(0, Infinity, ...held[1]);
+  }
 };
 
-/**
- * Remember a hand-placed object so it can be undone.
- * @param {Object} obj - The newly created physics object
- */
+function push(entry) {
+  if (isScrubbing()) rewindHere();
+  undoStack.push(entry);
+  redoStack.length = 0;
+  if (undoStack.length > MAX_UNDO) undoStack.shift();
+  // Past the latest few worlds, the oldest goes with everything before it.
+  const worlds = undoStack.filter(e => e.k === 'world');
+  if (worlds.length > MAX_WORLDS)
+    undoStack.splice(0, undoStack.indexOf(worlds[0]) + 1);
+  refreshUndoButton();
+}
+
+const loadHistory = () => import('./history.js');
+const ctx = {
+  undoStack,
+  redoStack,
+  captureWorld,
+  push: e => push(e),
+  refresh: () => refreshUndoButton(),
+  keepingStack: fn => keepingStack(fn),
+};
+/** The stack and its helpers, for js/history.js. */
+export const historyStack = () => ctx;
+/** Say one of the history's sentences once its words have arrived. */
+const say = (key, vars, action) =>
+  loadHistory().then(
+    () => toast(t(key, vars), action),
+    () => {}
+  );
+const step = undo => {
+  if (isScrubbing()) rewindHere();
+  return loadHistory().then(m => m.step(undo, ctx));
+};
+
+/** Undo the latest entry. @returns {Promise<boolean>} True if something was undone */
+export const undo = () => step(true);
+/** Redo the latest undone entry. @returns {Promise<boolean>} True if something was redone */
+export const redo = () => step(false);
+
+/** Remember a hand-placed body. @param {Object} obj - The new body */
 export function recordPlacement(obj) {
-  placementStack.push(obj);
-  if (placementStack.length > MAX_UNDO) placementStack.shift();
-  refreshUndoButton();
+  push({ k: 'place', id: obj.id, name: obj.name });
 }
 
 /**
- * Remove the most recently placed object.
- * @returns {boolean} True if something was undone
+ * Run a named action that replaces the world, after one full capture of the
+ * world it replaces. fn returning false means nothing happened.
+ *
+ * @param {string} kind - restart, random, load, reset, clear, saved, opened
+ * @param {Function} fn - The action
+ * @returns {boolean} True if the world was replaced
  */
-export function undoPlacement() {
-  while (placementStack.length) {
-    const obj = placementStack.pop();
-    const list = LIST_FOR(obj);
-    if (!list) continue; // already destroyed by the simulation
-    const i = list.indexOf(obj);
-    if (i === -1) continue;
-    list.splice(i, 1);
-    obj.alive = false;
-    clearObjectEnergyHistory(obj.id);
-    if (state.selectedObject && state.selectedObject.object === obj) {
-      window.dispatchEvent(new CustomEvent(EV_SELECTION_CLEARED));
-    }
-    refreshUndoButton();
-    toast(t('toast.undo.removed'));
-    return true;
-  }
-  refreshUndoButton();
-  toast(t('toast.undo.nothing'));
-  return false;
+export function recordWorld(kind, fn) {
+  const before = captureWorld();
+  if (keepingStack(fn) === false) return false;
+  push({ k: 'world', kind, state: before });
+  return true;
 }
 
-/** Drop the undo stack: called when the simulation is rebuilt. */
+/** Drop the stack: called when the simulation is rebuilt. */
 export function clearPlacementHistory() {
-  placementStack.length = 0;
+  undoStack.length = 0;
+  redoStack.length = 0;
   refreshUndoButton();
 }
 
 function refreshUndoButton() {
   const btn = document.getElementById('undoBtn');
-  if (btn) btn.disabled = placementStack.length === 0;
+  if (btn) btn.disabled = undoStack.length === 0;
+  const re = document.getElementById('redoBtn');
+  if (re) re.disabled = redoStack.length === 0;
 }
 
 // --- Transport bar ------------------------------------------------------------
@@ -417,7 +444,8 @@ function setupViewMenu() {
     window.addEventListener(EV_UNITS_CHANGED, sync);
   }
 
-  document.getElementById('undoBtn')?.addEventListener('click', undoPlacement);
+  document.getElementById('undoBtn')?.addEventListener('click', undo);
+  document.getElementById('redoBtn')?.addEventListener('click', redo);
   document
     .getElementById('shortcutsBtn')
     ?.addEventListener('click', toggleShortcutHelp);
@@ -614,7 +642,15 @@ function setupShortcuts() {
     match: 'z',
     group: 'Editing',
     label: t('shortcut.undo'),
-    run: undoPlacement,
+    run: undo,
+  });
+  registerShortcut({
+    keys: 'Shift+Z',
+    match: 'z',
+    shift: true,
+    group: 'Editing',
+    label: t('shortcut.redo'),
+    run: redo,
   });
   registerShortcut({
     keys: 'Click',
@@ -830,6 +866,12 @@ export function setPlaying(playing) {
 }
 
 export function initControls() {
+  registerCommands({
+    recordWorld,
+    undo,
+    sayHistory: say,
+    historyStack,
+  });
   setupRangeFills();
   initTheme();
   initUnits();

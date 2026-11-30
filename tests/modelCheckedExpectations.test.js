@@ -242,9 +242,10 @@ describe('the instructor expectations record', () => {
     // 559: one more for the Lagrange investigation's nudge test (nudge-l1-and-l4).
     // 560: the slope-rate step of What If Gravity Were Not Inverse Square?, net of the
     // dividing-speed step's rewording, over v4's 559.
-    // 563 after the late-burn run of Getting There From Here: three more, the
-    // undo, the run and the reading, over 560.
-    expect(total).toBe(563);
+    // 561: the two-runs-one-orbit step of the Goldilocks Question (Prompt 356), over v4's 560.
+    // 562: the four-factor readings step of Black Holes by the Numbers (its scaling step replaces three-measurements one for one), over v4's 561.
+    // 565: the late-burn run of Getting There From Here adds three, the undo, the run and the reading, over v4's 562.
+    expect(total).toBe(565);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

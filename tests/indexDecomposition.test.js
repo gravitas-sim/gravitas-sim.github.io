@@ -61,7 +61,9 @@ const idsIn = html => [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
  */
 // 104 KB, and 256 bytes more for the Sky Lab's link in the stamped navigation
 // (D-SKY-03): the link measured 103 bytes over the old ceiling.
-const INDEX_CEILING = Math.ceil(105.1 * 1024);
+// 106.7 KB for Undo, Redo, New Random Version, Back to How It Opened and the
+// seed line (D-R4-478-02): measured 109,259 bytes over v4 517f4ff66 (107,616).
+const INDEX_CEILING = Math.ceil(106.7 * 1024);
 
 describe('index.html', () => {
   const html = indexHtml();

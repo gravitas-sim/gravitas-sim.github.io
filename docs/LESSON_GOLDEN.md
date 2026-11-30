@@ -81,17 +81,17 @@ The browser half takes about seven minutes on the private port.
 | # | Investigation | Tokens it adds |
 |---|---|---|
 | 1 | `keplers-laws` | 103: `audience:intro`, `check:choice/number`, `check:numeric/number+tolerance+unit`, `check:short/undefined`, `depth-step:advanced/question`, `depth-step:quantitative/measure`, … |
-| 2 | `goldilocks-question` | 22: `depth-step:advanced/measure`, `depth-step:advanced/read`, `depth-step:quantitative/predict`, `depth-step:quantitative/read`, `key:explore.pauseAt`, `key:explore.setup`, … |
+| 2 | `goldilocks-question` | 23: `depth-step:advanced/measure`, `depth-step:advanced/read`, `depth-step:quantitative/predict`, `depth-step:quantitative/read`, `key:explore.pauseAt`, `key:explore.setup`, … |
 | 3 | `transit-photometry` | 15: `check:numeric/number+tolerance`, `key:explore.lightCurve`, `key:explore.observerAngle`, `key:measure.checklist`, `key:measure.compare`, `key:measure.evidence`, … |
-| 4 | `what-is-a-gravitational-wave` | 9: `audience:beginner`, `key:measure.stage`, `key:predict.stage`, `key:predict.tip`, `key:predict.tool`, `key:read.checklist`, … |
+| 4 | `what-is-a-gravitational-wave` | 8: `audience:beginner`, `key:predict.stage`, `key:predict.tip`, `key:predict.tool`, `key:read.checklist`, `key:read.stage`, … |
 | 5 | `power-law-gravity` | 5: `key:measure.canvas`, `key:predict.canvas`, `key:question.explain`, `key:read.canvas`, `lock:null` |
-| 6 | `hohmann-transfer` | 4: `key:explore.requires`, `key:predict.misconceptions`, `key:predict.requires`, `lock:{"placement":true}` |
+| 6 | `black-holes` | 4: `key:predict.misconceptions`, `key:question.checklist`, `key:read.explainView`, `key:read.motion` |
 | 7 | `measuring-the-moon` | 4: `key:predict.hints`, `key:question.maxUncertainty`, `key:question.minUncertainty`, `key:question.valueWithin` |
 | 8 | `missing-mass` | 4: `depth-step:advanced/explore`, `key:explore.after`, `key:explore.decides`, `key:explore.depth` |
-| 9 | `orbital-energy` | 4: `key:explore.compare`, `key:explore.evidence`, `key:question.rubricCriteria`, `key:read.motion` |
-| 10 | `tides` | 3: `key:explore.canvas`, `key:question.canvas`, `key:read.allowInspector` |
-| 11 | `weighing-stars` | 3: `key:explore.showBarycenter`, `key:measure.showBarycenter`, `key:read.showBarycenter` |
-| 12 | `black-holes` | 2: `key:question.checklist`, `key:read.explainView` |
+| 9 | `hohmann-transfer` | 3: `key:explore.requires`, `key:predict.requires`, `lock:{"placement":true}` |
+| 10 | `orbital-energy` | 3: `key:explore.compare`, `key:explore.evidence`, `key:question.rubricCriteria` |
+| 11 | `tides` | 3: `key:explore.canvas`, `key:question.canvas`, `key:read.allowInspector` |
+| 12 | `weighing-stars` | 3: `key:explore.showBarycenter`, `key:measure.showBarycenter`, `key:read.showBarycenter` |
 | 13 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
 | 14 | `butterfly-effect` | 1: `key:explore.rubric` |
 | 15 | `extending-an-experiment` | 1: `key:measure.compute` |

@@ -1,0 +1,31 @@
+{
+  "about": "Tolerances for the sandbox's undo, redo, same-seed restart and Back to How It Opened, committed before any comparison was run. A threshold is never moved after a result is seen; only the maintainer resets one.",
+  "committed": "2026-11-28",
+  "bodyEntry": {
+    "tolerance": 0,
+    "quantities": ["position", "velocity", "mass", "radius", "id", "name"],
+    "reason": "An undo of a placement, deletion, mass edit or change of kind puts back a copy of the body's own values (a JSON copy, which keeps every bit of a double), with no step run in between, so the comparison is exact."
+  },
+  "restart": {
+    "tolerance": 0,
+    "compared": "the world-construction digest (e2e/golden/world-construction.json: ids, names, masses, radii, positions and velocities to twelve figures, in list order)",
+    "reason": "Restart Scenario builds with the seed already in use and the scenario's own settings, so it is the same function of the same inputs as the first build; any difference is a defect, not rounding."
+  },
+  "opened": {
+    "relativeTolerance": 1e-11,
+    "quantities": ["position", "velocity", "mass", "camera zoom", "camera pan"],
+    "clockAbsoluteToleranceSimUnits": 1e-9,
+    "settings": "equal, key for key, for every setting a reader can change",
+    "reason": "Back to How It Opened restores a full capture (captureShareState, kind full, camera and clock), which keeps twelve significant figures (js/shareState.js LINK_PRECISION): at most half a unit in the twelfth figure, 5e-12 relative, so 1e-11 is the next round number above it, as for the time controls (tests/fixtures/time-controls/thresholds.json). The clock tolerance is the time controls' own."
+  },
+  "notRestored": {
+    "trails": "drawn history, rebuilt from the restored positions as the world runs",
+    "timeline": "the recording belongs to the world it recorded; a restore starts it again, as any rebuild does",
+    "panels": "which panels are open is the reader's layout, not the world's"
+  },
+  "bound": {
+    "entries": 50,
+    "worldEntries": 5,
+    "reason": "The placement stack already kept 50; a world entry is one full capture, so only the latest five are kept and memory per entry is measured on star-cluster."
+  }
+}

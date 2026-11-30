@@ -79,17 +79,22 @@ import {
   resolveFrameOrigin,
   frameState,
 } from './referenceFrame.js';
+import { toFrameCoords, velocityInFrame } from './frameMotion.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_ORBITGEOMETRYROW } from './i18n/en.orbitGeometryRow.js';
 import { ES_ORBITGEOMETRYROW } from './i18n/es.orbitGeometryRow.js';
 import { formatSpeed, formatDistance } from './units.js';
+import { announce } from './notify.js';
 import { state, SETTINGS, current_scenario_name, command } from './appState.js';
+// An edit goes on the sandbox's Undo stack where there is one.
+import { editBody, endEdit } from './history.js';
 
 // The orbit geometry row's words, so it is named offline; quiet, so a lesson step is not repainted.
 registerMessages('en', EN_ORBITGEOMETRYROW, true);
 registerMessages('es', ES_ORBITGEOMETRYROW, true);
 
 const markWorldTouched = command('markWorldTouched');
+
 const computeAreaSweep = command('computeAreaSweep');
 // From js/bodyDraw.js through the bus: importing it here would split the
 // drawing modules out of the start-up chunk into one of their own.
@@ -244,6 +249,13 @@ export const wireInspectorOverlayToggles = () => {
       const current = frameState();
       const isOn = current.mode === OBJECT && current.objectId === obj.id;
       setFrame(isOn ? WORLD : OBJECT, isOn ? null : obj.id);
+      // Said as the canvas names it (the scene's words, via the command bus).
+      try {
+        const words = command('sceneWords')(true);
+        if (words) announce(`${words.frameLine()}.`);
+      } catch {
+        /* the words are optional here */
+      }
     };
   }
 
@@ -340,6 +352,7 @@ export const buildInspectorView = (object, type, info) => {
   const frameOrigin = resolveFrameOrigin(barycenterBodies());
   const frameLabel = () => {
     const frame = frameState();
+    if (frame.pair) return 'the pair\u2019s barycenter';
     return frame.mode === BARYCENTER
       ? 'barycenter'
       : barycenterBodies().find(b => b.id === frame.objectId)?.name ||
@@ -352,8 +365,9 @@ export const buildInspectorView = (object, type, info) => {
   // the Sun. A direction and a distance are also what an observer on the origin
   // body would actually record, which is what makes them the measurable ones.
   if (frameOrigin && object !== null && object.pos) {
-    const dx = object.pos.x - frameOrigin.now.x;
-    const dy = object.pos.y - frameOrigin.now.y;
+    // In the frame's own axes, so a rotating frame's direction is the one
+    // the picture shows.
+    const { x: dx, y: dy } = toFrameCoords(object.pos, frameOrigin);
     const sep = Math.hypot(dx, dy);
     if (sep > 0) {
       const against = frameLabel();
@@ -376,12 +390,10 @@ export const buildInspectorView = (object, type, info) => {
     }
   }
 
-  if (originVel && object.vel) {
+  const inFrame = originVel && velocityInFrame(object, barycenterBodies());
+  if (inFrame) {
     const against = frameLabel();
-    const relative = Math.hypot(
-      object.vel.x - originVel.x,
-      object.vel.y - originVel.y
-    );
+    const relative = Math.hypot(inFrame.x, inFrame.y);
     rows.push({
       key: 'frameRelativeSpeed',
       label: `Speed vs ${against}`,
@@ -628,7 +640,11 @@ export const setupMassSliderListeners = () => {
     }
 
     // Update the object's mass and check for transformation
-    const newType = updateObjectMass(object, type, newMass);
+    let newType = null;
+    editBody(object, () => {
+      newType = updateObjectMass(object, type, newMass);
+      return state.selectedObject.object;
+    });
 
     // Clear the energy chart since mass change invalidates energy history
     // This ensures the chart shows fresh data with the new mass
@@ -768,6 +784,7 @@ export const setupMassSliderListeners = () => {
   // Update on slider change
   massSlider.addEventListener('input', updateMass);
   massSlider.addEventListener('change', updateMass);
+  massSlider.addEventListener('change', () => endEdit());
 
   // Prevent inspector updates while dragging
   massSlider.addEventListener('mousedown', () => {
