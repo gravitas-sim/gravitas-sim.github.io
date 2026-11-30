@@ -1100,7 +1100,15 @@ canvas.addEventListener(
         // the low tier, so the placed body got the wrong velocity, and on a
         // page where the canvas is not flush with the viewport it was wrong at
         // every tier.
-        const add_end_world = screen_to_world(canvasPoint(touch));
+        const lifted = screen_to_world(canvasPoint(touch));
+        // The release is where the last move left the finger, which is what the
+        // preview drew: the lift's own coordinates can differ from it (a
+        // synthetic or coalesced touchend put the body's launch 25 px off the
+        // path the student was shown), and "what the preview shows is what
+        // happens on release" has to hold on touch too.
+        const add_end_world = state.dragCurrent
+          ? { x: state.dragCurrent.x, y: state.dragCurrent.y }
+          : lifted;
 
         // Validate both start and end world coordinates
         if (
