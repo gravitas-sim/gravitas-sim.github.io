@@ -575,6 +575,81 @@ the frame module, not computed beside it.
 
 ---
 
+## The sandbox and the lessons, both ways
+
+A lesson takes the canvas. Opening one keeps the reader's world (one full-state
+capture, `captureSandbox` in `js/lessonScene.js`, the same payload an undo, a
+share link and a controlled run are made from) and says so in one line under the
+lesson's title: "Your world is kept. It comes back when you close the lesson."
+An empty canvas, or a capture that failed, says that instead ("nothing to bring
+back"; "could not be kept"). There is no dialog. Closing the lesson gives the
+world back, if a stage is up or a step setup was applied (`sandboxIsStillOurs`)
+and the capture holds bodies; a world the reader loaded meanwhile is left alone.
+
+From a lesson, **Explore this scene freely** (one press, a button in the panel,
+reached by keyboard) makes a copy to play with. It takes the lesson's full
+state, closes the panel keeping the scene, lets go of the lesson's locks, and
+shows one line over the canvas: "Exploring a copy of <step> from <lesson>", with
+**Back to the lesson** (reopen at the step and put the captured state back: bodies, clock, settings, camera,
+selection, pause) and **Keep this world** (the copy becomes the ordinary sandbox
+world; the lesson stays where it was). Loading a scenario or a link while
+exploring ends the exploration, and opening another lesson does too. Everything
+captured is held in memory only.
+
+What passes at each moment (`CONTRACT` in `js/lesson/branchContract.js`;
+`tests/lessonBranch.test.js` holds this table to it):
+
+| State | Kept when the lesson opens | Given back when it closes | Explore this scene freely | Back to the lesson | Why |
+|---|---|---|---|---|---|
+| Bodies | yes | yes | yes | yes | Positions, velocities, masses, names, colours and ids, in the full-state payload. |
+| Settings | yes | yes | yes, locks released | yes | The settings a reader can touch. The copy lets go of what the lesson set for itself (placement, the explanation labels); going back puts the lesson’s settings as they were. |
+| Clock | yes | yes | yes | yes | The simulation clock. |
+| Camera | yes | yes | yes | yes | Zoom and pan. |
+| Selection | yes | yes | yes | yes | By body id, and only if that body is still in the restored world. |
+| Pause | yes | yes | yes | yes | Paused or running. |
+| Reference frame and view angles | yes | yes | yes | yes | The reference frame and the viewing angles, in the payload extras. |
+| Planet surface class | yes | yes | yes | yes | A planet’s surface class: drawn, but not in the share-link body codec, so it is carried beside the payload. |
+| Trails | no | no | no | no | Trails are a drawing of recent motion, not state: a restored body starts with none, as after any rebuild. |
+| Timeline recording | no | started anew | started anew | started anew | Recorded frames hold the bodies of the world they were taken in, so a scrub through them would put that world back. A lesson stage, a step setup and every restore start the recording anew. |
+| Undo stack | no | no | no | no | The undo stack belongs to the world it was recorded in; a rebuild that is not recorded starts it again. |
+| Tool handles and open panels | no | no | no | no | Tool handles and open panels belong to the screen that opened them; the lesson closes what it opened. |
+| Armed event watch | no | no | no | no | An armed event watch goes with the lesson that armed it; going back arms the step’s own again. |
+| Lesson progress and answers | never written | never written | never written | never written | Answers and steps are the lesson’s own record. Nothing done in the copy writes them; going back opens the lesson at the step it was left on. |
+
+Nothing done in the copy writes the lesson's record: the panel is closed, so
+none of its code runs, and `e2e/lessonBranch.spec.js` reads every stored key
+before and after a session of free play and finds them byte-identical. "Paused
+at this step" is the step the lesson already saves (`stepSid`); no field was
+added, so progress, assignments and reports keep their formats.
+
+Compared field by field (`compareWorlds`, `e2e/lessonBranch.spec.js`): the full
+payload (every body's position, velocity, mass and the rest of its fields, the
+clock and extras, the camera, the pause), the settings as a whole, the selected
+id and the planet surface classes, before a lesson opens and after it closes,
+and before the branch and after the return. Two representation details are
+left out of the payload and said so: how the settings are split between "as
+built" and "changed since" (`d` and `a`; the settings themselves are compared
+whole), and the `persistent` flag a lesson stage puts on its bodies (the copy's
+bodies are ordinary; going back puts the stage's own back).
+
+**Withheld.** A free copy can be run and changed, so on a step whose answer is
+still held back (`js/lesson/held.js`) the button is off and says why. The steps
+are listed in `docs/lesson-branch-withheld.md`, generated by
+`node tools/lesson-branch-withheld.mjs`.
+
+**The timeline.** A lesson stage builds its bodies without the reset event, so
+the recording kept the previous world's frames and a scrub would have put that
+world back. A stage now starts the recording anew; a step setup, a restore and
+the copy's own world build fire the reset event, which already did.
+
+**Found, not changed.** (a) While Black Holes by the Numbers is open
+`interactive_add` reads true although its `lock` names placement; the cause was
+not traced. The copy and the return follow the payload, so they agree with what
+the lesson showed. (b) "Keep this world" replaces the
+world the reader had before the lesson: it is not recoverable once kept.
+(c) An Undo entry from before the lesson is gone after it closes (the restore
+rebuilds the world), as it was before this change.
+
 ## What is not done
 
 - **The inspector's derived quantities for small bodies** — density, surface
