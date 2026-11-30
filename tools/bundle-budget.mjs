@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 762.2,
+    limit: 763.3,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -143,7 +143,8 @@ const BUDGETS = [
       "\n\nThe slingshot's retained revision (D-R4-463-17): the corrected scenario keeps its earlier row and layout as revision 1, which old links resolve at start-up. No CI run measured the branch before v4 6eabc822b was merged in (its only completed run stopped before the build), so the limit stayed at v4's 756.4 KB until CI measured the merged branch: run 46300765253 at 524a5a0f2 measured 774,731 bytes (756.57 KB), so the limit is raised from 756.4 to 756.6 KB, the CI figure rounded up to 0.1 KB. Maintainer decision, 2026-11-25, under the standing approval of 2026-10-10." +
       "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): restacked on v4 ecc732ae7 at 756.6 KB and raised to 759.1 KB by the measured overrun, until CI measures the merged branch, 2,581 bytes of start-up JavaScript (the recording half of the undo stack, the named restores, the new rail names; the applying half and its words load on first use) over v4 72367dd1f on one machine, added to CI's 767,908 bytes for v4: 770,489 bytes, rounded up to 0.1 KB, until CI measures the branch. Under the standing approval of 2026-10-10." +
       '\n\nThe assessed-step lines, revision notices and Teach start merged with v4 6f3aab7fb (D-R4-371-10): raised from 759.1 to 759.2 KB, the measurement by CI of the branch (head a2a922cbb): 777,345 bytes (759.126 KB), rounded up to 0.1 KB. The 759.1 it replaces was the estimate carried until CI measured a merged branch. Under the standing approval of 2026-10-10.' +
-      '\n\nThe bodies list, the pin comparison and the keys that move along the list (D-R4-475-02): raised from 759.2 to 762.2 KB, the measurement by CI of the branch (head 1640ac90f): 780,471 bytes, rounded up to 0.1 KB.',
+      '\n\nThe bodies list, the pin comparison and the keys that move along the list (D-R4-475-02): raised from 759.2 to 762.2 KB, the measurement by CI of the branch (head 1640ac90f): 780,471 bytes, rounded up to 0.1 KB.' +
+      '\n\nThe Moon marking picture shown whole on a phone (D-R4-737-02): raised from 762.2 to 763.3 KB, the measurement by CI of the branch (head 8553f0ead): 781,540 bytes (763.22 KB), rounded up to 0.1 KB.',
   },
   {
     id: 'deferred',
