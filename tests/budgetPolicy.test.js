@@ -331,6 +331,8 @@ describe('the re-baseline command refuses', () => {
       ['eu', 3.9],
       ['ev', 6.5],
       ['ew', 10.2],
+      ['ex', 2.7],
+      ['ey', 3.1],
     ])
       s = rebaseline(s, request({ kb, release }), clean);
     expect(() =>

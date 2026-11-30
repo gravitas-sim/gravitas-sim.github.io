@@ -108,7 +108,7 @@ export function tray(step, c, kit) {
   rows.sort((a, b) => a.at - b.at);
   const open =
     left[id] ?? !globalThis.matchMedia?.('(max-width: 900px)').matches;
-  return `<details class="inv-tray inv-verdict" data-tray${open ? ' open' : ''}><summary>${escape(t('tray.head', { n: rows.length }))}</summary><p class="inv-verdict-head">${escape(t('tray.note'))}</p>${rows.length ? `<ul class="inv-tray-list">${rows.map(r => r.html).join('')}</ul>` : `<p class="inv-verdict-head">${escape(t('tray.empty'))}</p>`}</details>`;
+  return `<details class="inv-tray" data-tray${open ? ' open' : ''}><summary>${escape(t('tray.head', { n: rows.length }))}</summary><p class="inv-verdict-head">${escape(t('tray.note'))}</p>${rows.length ? `<ul class="inv-tray-list">${rows.map(r => r.html).join('')}</ul>` : `<p class="inv-verdict-head">${escape(t('tray.empty'))}</p>`}</details>`;
 }
 
 /** Remember the student's open or shut choice, and make Cite go to the box without placing anything in it. */
