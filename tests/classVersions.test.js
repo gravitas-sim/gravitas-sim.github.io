@@ -200,7 +200,7 @@ describe('the tries the token records (the held reading of :tries)', () => {
   });
 
   test('a report with only the :tries record counts what it kept, and no more than eight', async () => {
-    const { triedOf } = await import('../js/submission/submissionToken.js');
+    const { triedOf } = await import('../js/submission/results.js');
     const sub = {
       b: {
         lesson: { id: 'tides' },

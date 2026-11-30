@@ -321,7 +321,7 @@ function splitResponseKey(key, lessonId) {
  * @returns {Map<string, {key: ?string, value: *, sub: Object<string, *>}>} Per
  *   step: the key its own value was found under, that value, and its sub-keys
  */
-function byStep(table, lessonId) {
+export function byStep(table, lessonId) {
   const parsed = Object.entries(table || {}).map(([key, value]) => ({
     key,
     value,
@@ -422,32 +422,6 @@ export function attemptsOf(submission) {
   const out = new Map();
   for (const [sid, entry] of steps) {
     if (entry.key !== null) out.set(sid, entry.value);
-  }
-  return out;
-}
-
-/**
- * How many wrong numbers were kept at each step, by sid, from the `:tries`
- * sub-key the engine writes beside an answer (one number a line, as typed, at
- * most eight; D-R10-276-03). Only the count is read: the numbers themselves are
- * not a field of any result and no record here carries them. A report from
- * before the record existed has none and says so by having no entry.
- *
- * @param {object} submission - A validated payload
- * @returns {Map<string, number>} Steps that kept any, with how many
- */
-export function triedOf(submission) {
-  const steps = byStep(
-    submission?.b?.progress?.responses,
-    submission?.b?.lesson?.id
-  );
-  const out = new Map();
-  for (const [sid, entry] of steps) {
-    const n =
-      typeof entry.sub.tries === 'string'
-        ? entry.sub.tries.split('\n').filter(l => l.trim() !== '').length
-        : 0;
-    if (n > 0) out.set(sid, Math.min(n, 8));
   }
   return out;
 }

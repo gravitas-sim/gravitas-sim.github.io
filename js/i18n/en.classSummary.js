@@ -52,6 +52,10 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.version.of.earlier': 'Earlier version',
   'sub.sum.tries.note':
     'A try is one time the step was answered, as the report recorded it. This describes how hard a step was for the reports in front of you. It is not a ranking and does not order or name any student; a report that records no tries is left out of this table.',
+  'sub.earlier.summary': 'Answers to an earlier version of a step: {n}',
+  'sub.earlier.note':
+    'These steps were revised after this report was made. The answers are shown as given and are not marked against the question now asked.',
+  'sub.earlier.release': 'revised in {r}',
   'sub.sum.of': '{a} of {n}',
   'sub.sum.stale':
     '{n} answers belong to steps this build no longer has and are not counted above.',

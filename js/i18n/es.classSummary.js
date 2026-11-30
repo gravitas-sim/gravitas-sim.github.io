@@ -48,6 +48,10 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.version.of.earlier': 'Versión anterior',
   'sub.sum.tries.note':
     'Un intento es cada vez que se respondió el paso, tal como lo registró el informe. Describe cuánto costó un paso a los informes que tiene delante. No es una clasificación y no ordena ni nombra a ningún estudiante; un informe que no registra intentos queda fuera de esta tabla.',
+  'sub.earlier.summary': 'Respuestas a una versión anterior de un paso: {n}',
+  'sub.earlier.note':
+    'Estos pasos se revisaron después de hacerse este informe. Las respuestas se muestran tal como se dieron y no se califican con la pregunta actual.',
+  'sub.earlier.release': 'revisada en {r}',
   'sub.sum.of': '{a} de {n}',
   'sub.sum.stale':
     '{n} respuestas corresponden a pasos que esta versión ya no tiene y no se cuentan arriba.',
