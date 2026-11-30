@@ -10,7 +10,8 @@
 // the row stays hidden rather than showing message ids.
 // =============================================================================
 
-import { t } from './i18n/index.js';
+import { t, getLocale } from './i18n/index.js';
+import { typedNumber } from './answerParse.js';
 import { announce } from './notify.js';
 import { SETTINGS } from './appState.js';
 import { MASS_FIELD, TYPE_NAME_KEY } from './place/preciseFields.js';
@@ -19,6 +20,7 @@ import {
   chooseMass,
   setRandomMass,
   formatMass,
+  massFieldText,
 } from './place/massChoice.js';
 import { ensurePlacementMessages } from './place/messages.js';
 
@@ -71,7 +73,7 @@ function mountRow() {
 }
 
 /** A number for the mass field: four figures, no trailing noise. */
-const massText = value => String(Number(value.toPrecision(4)));
+const massText = value => massFieldText(value, 4);
 
 /**
  * Show the armed type's mass in the pill.
@@ -123,8 +125,8 @@ export function initPillMass(again) {
   const type = () => SETTINGS.input_object_type;
   const name = () => t(TYPE_NAME_KEY[type()]);
   input.addEventListener('change', () => {
-    const text = input.value.trim().replace(',', '.');
-    const v = text === '' ? null : Number(text);
+    const text = input.value.trim();
+    const v = text === '' ? null : typedNumber(text, getLocale());
     if (!chooseMass(type(), v)) {
       const spec = MASS_FIELD[type()];
       announce(t('place.mass.invalid', { min: spec.min, max: spec.max }));

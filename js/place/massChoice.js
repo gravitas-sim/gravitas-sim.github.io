@@ -189,3 +189,18 @@ export function formatMass(type, value) {
   const unit = MASS_FIELD[type]?.unit;
   return `${formatNumber(value)} ${t(`place.precise.mass.${unit}`)}`;
 }
+
+/**
+ * A mass as the text of a field: rounded to n significant figures and written
+ * plainly (1e-6 where it is that small), so what the field shows is what
+ * typedNumber (js/answerParse.js) reads back.
+ * @param {number} value - Any number
+ * @param {number} [n] - Significant figures
+ * @returns {string} The text
+ */
+export function massFieldText(value, n = 4) {
+  if (!Number.isFinite(value) || value === 0) return '0';
+  const e = Math.floor(Math.log10(Math.abs(value)));
+  const f = 10 ** (n - 1 - e);
+  return String(Math.round(value * f) / f);
+}

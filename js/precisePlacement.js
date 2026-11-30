@@ -36,6 +36,7 @@
 
 import { t } from './i18n/index.js';
 import { ensurePlacementMessages } from './place/messages.js';
+import { massFieldText } from './place/massChoice.js';
 import { openDialog, closeDialog, releaseDialog } from './dialog.js';
 import {
   fragmentMounted,
@@ -364,8 +365,7 @@ export async function openPrecisePlacement({
       y: String(prefill.y),
       vx: String(prefill.vx),
       vy: String(prefill.vy),
-      mass:
-        prefill.mass == null ? '' : String(Number(prefill.mass.toPrecision(6))),
+      mass: prefill.mass == null ? '' : massFieldText(prefill.mass, 6),
     };
   }
   const select = $('precisePlaceType');

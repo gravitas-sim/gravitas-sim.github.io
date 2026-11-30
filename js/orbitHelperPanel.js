@@ -16,7 +16,8 @@
 // first use, never at start-up; placeBody and the precise opener are handed in.
 // =============================================================================
 
-import { t } from './i18n/index.js';
+import { t, getLocale } from './i18n/index.js';
+import { typedNumber } from './answerParse.js';
 import { openDialog, closeDialog } from './dialog.js';
 import { announce } from './notify.js';
 import { SETTINGS, state } from './appState.js';
@@ -28,7 +29,12 @@ import {
   PLACEABLE_TYPES,
   TYPE_NAME_KEY,
 } from './place/preciseFields.js';
-import { massChoice, chooseMass, setRandomMass } from './place/massChoice.js';
+import {
+  massChoice,
+  chooseMass,
+  setRandomMass,
+  massFieldText,
+} from './place/massChoice.js';
 import { primaryChoices, proposalFor } from './launchPreview.js';
 
 const $ = id => document.getElementById(id);
@@ -49,12 +55,7 @@ let deps = null;
 let primaryId = null;
 
 /** A number out of what was typed; NaN when it is not one. */
-const num = raw => {
-  const text = String(raw ?? '')
-    .trim()
-    .replace(',', '.');
-  return text === '' ? NaN : Number(text);
-};
+const num = raw => typedNumber(String(raw ?? ''), getLocale());
 
 const typeLabel = type => t(TYPE_NAME_KEY[type]);
 
@@ -253,11 +254,16 @@ function renderFields() {
   host.textContent = '';
   const choices = primaryChoices();
   const primary = select(
-    choices.map(b => [
-      String(b.id),
+    choices.map((b, i) => [
+      String(i),
       `${b.name || b.kind} (${t(TYPE_NAME_KEY[nameType(b)] || 'objectName.star')})`,
     ]),
-    String(primaryId)
+    String(
+      Math.max(
+        0,
+        choices.findIndex(b => b.id === primaryId)
+      )
+    )
   );
   const type = select(
     PLACEABLE_TYPES.map(k => [k, typeLabel(k)]),
@@ -277,8 +283,7 @@ function renderFields() {
     const c = massChoice(type.value);
     random.checked = c.random;
     mass.readOnly = c.random;
-    if (document.activeElement !== mass)
-      mass.value = String(Number(c.value.toPrecision(4)));
+    if (document.activeElement !== mass) mass.value = massFieldText(c.value, 4);
   };
   const size = input(String(form.a));
   const ecc = input(String(form.e));
@@ -319,9 +324,7 @@ function renderFields() {
   );
   syncMass();
   primary.addEventListener('change', () => {
-    primaryId = Number.isNaN(Number(primary.value))
-      ? primary.value
-      : Number(primary.value);
+    primaryId = choices[primary.selectedIndex]?.id ?? primaryId;
     refresh();
   });
   type.addEventListener('change', () => {
