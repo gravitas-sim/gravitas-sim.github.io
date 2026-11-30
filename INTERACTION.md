@@ -24,7 +24,7 @@ needs and no others, and names a conflict for any it uses differently.
 | Action | Keys | Notes |
 | --- | --- | --- |
 | nudge | Arrow keys | Alt is a quarter of a step, no modifier one step, Shift four: `js/shortcuts.js` (`nudgeSize`, `nudgeScale`), the sizes the placement aim has always had |
-| along | Left, Right | Previous and next along an ordered set |
+| along | Left, Right; **O and Shift+O** for the next and previous body | Previous and next along an ordered set; the bodies are ordered by the Bodies list (kind, then heaviest first) |
 | across | Up, Down | Previous and next series |
 | page | PageUp, PageDown | A jump the surface declares (10 points on a plot's cursor, 50 on its selection) |
 | first, last | Home, End | |
@@ -63,6 +63,11 @@ a module that listens for pointer movement must be registered.
   pressed with Enter (`interaction.keyboard.sandbox-zoom`, built by Prompt 278).
   Moving speed to another pair, so that + and - could zoom in the sandbox too,
   is still a decision for Carl.
+- **K4, B.** The body labels cycle on B, so B was not free for the next body.
+  Resolved: the next and previous body are O and Shift+O (action `along`), which
+  no shortcut and not the pan handler uses (`sharedLetters`). They work on the
+  canvas outside a lesson, in the order of the Bodies list; inside a lesson the
+  lesson owns what is selected and the keys do nothing.
 
 ### The binding test
 
@@ -195,6 +200,7 @@ as pending acceptance; Prompt 278 activates them.
 | `observatory.marks` | `e2e/imageMarks.spec.js` | `e2e/imageMarks.spec.js` (place, then nudge with the pad; no drag) | `e2e/imageMarks.spec.js` (one message per commit) |
 | `lab3d.camera` | `e2e/lab3dView.spec.js` | `e2e/interactionContract.spec.js` (presets); `e2e/a11ySweep.spec.js` (the view pad) | `e2e/a11ySweep.spec.js` (where the view is from and how much it holds, once the pressing stops) |
 | `sandbox.windows` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` (the spacetime view, the inspector and a pinned card) | `e2e/a11ySweep.spec.js` |
+| `sandbox.bodies` | `e2e/bodiesList.spec.js` | `e2e/bodiesList.spec.js` (the Previous body and Next body buttons and a row press, at 375 px) | `e2e/bodiesList.spec.js` (once, by name and kind) |
 | `sandbox.observer` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` | not applicable: a native slider says its own value |
 | `sandbox.orbitGeometry` | `e2e/orbitGeometry.spec.js` | `e2e/orbitGeometry.spec.js` (one press on a marker; no drag) | `e2e/orbitGeometry.spec.js` (the distance, when the second point is chosen) |
 | `sandbox.spacetime` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` | not applicable: a picture of a grid moves |
@@ -323,6 +329,19 @@ The thresholds (a restore equals the live capture to 1e-11 relative on
 positions, velocities and masses; the capture costs under 5 ms on the
 255-body `star-cluster`) are `tests/fixtures/time-controls/thresholds.json`.
 The light curve takes no sample while a recorded frame is shown.
+
+### Undo, Redo and a world you can get back (Prompt 478)
+
+**Z** undoes and **Shift+Z** redoes (registered in `js/shortcuts.js`, so the
+`?` sheet lists both; the Undo and Redo buttons are at hand above the rail).
+One stack holds what the reader does to bodies (place, delete, a mass edit, a
+change of kind) and the named actions that replace the world (a gallery load,
+Restart Scenario, New Random Version, Reset Settings and Scenario, Clear All
+Bodies, Load State, Back to How It Opened); each press says what it did ("Undone:
+placing Nova Prime."). Pressed while looking back, it first makes the shown frame
+the world, as placing a body does. The table of what each reset and restore
+touches is in `DESIGN_SYSTEM.md` ("Workspace for doing"); the tolerances its
+tests use are `tests/fixtures/world-history/thresholds.json`.
 
 ### In a lesson step (Prompt 323)
 

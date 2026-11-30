@@ -32,6 +32,7 @@ import { noteFor, readAdaptation, repin, whatChanged } from './adapt.js';
 import { ensureAdaptMessages } from './adaptText.js';
 import { packageBinding } from './pinning.js';
 import { lessonProvider } from './provider.js';
+import { revisedSteps, revisionSentence } from './revisionText.js';
 
 /** What the page is showing now: set by show(), read by the one observer. */
 const now = { id: null, x: {}, binding: () => null, active: () => null };
@@ -108,10 +109,20 @@ async function report(assignment, lesson) {
     box.append(
       para(t('adapt.report.rewritten', { steps: changes.changed.join('; ') }))
     );
-  if (changes.missing.length)
-    box.append(
-      para(t('adapt.report.removed', { steps: changes.missingSids.join('; ') }))
-    );
+  // A step the lesson revised under a new id is said in words, with its
+  // successor offered (./revisionText.js); only steps gone for no recorded
+  // reason are listed by id as removed.
+  const revised = revisedSteps(assignment, lesson);
+  const said = new Set(revised.map(r => r.sid));
+  for (const r of revised) {
+    const notice = para(revisionSentence(r, getLocale()));
+    notice.className = 'adapt-revised';
+    notice.setAttribute('role', 'note');
+    box.append(notice);
+  }
+  const gone = changes.missingSids.filter(sid => !said.has(sid));
+  if (gone.length)
+    box.append(para(t('adapt.report.removed', { steps: gone.join('; ') })));
   if (pin.status === 'major' || pin.status === 'moved')
     box.append(
       para(
@@ -129,21 +140,25 @@ async function report(assignment, lesson) {
   const keep = para(t('adapt.report.keep'), 'button');
   keep.type = 'button';
   keep.className = 'ui-button';
-  const update = para(t('adapt.report.repin'), 'button');
+  // Accepting a successor is the same re-pinning: a new link with a new code.
+  const update = para(
+    t(revised.some(r => r.to) ? 'adapt.report.useNew' : 'adapt.report.repin'),
+    'button'
+  );
   update.type = 'button';
   update.className = 'ui-button';
   row.append(keep, update);
-  const said = para('', 'p');
-  said.setAttribute('role', 'status');
-  said.setAttribute('aria-live', 'polite');
+  const status = para('', 'p');
+  status.setAttribute('role', 'status');
+  status.setAttribute('aria-live', 'polite');
   const result = document.createElement('div');
   result.hidden = true;
-  box.append(row, said, result);
+  box.append(row, status, result);
 
   keep.onclick = () => {
     row.hidden = true;
     result.hidden = true;
-    said.textContent = t('adapt.report.kept');
+    status.textContent = t('adapt.report.kept');
     $('investigationTitle')?.focus?.();
     setTimeout(() => box.remove(), 4000);
   };
@@ -165,7 +180,7 @@ async function report(assignment, lesson) {
     open.href = link.url;
     result.replaceChildren(para(t('adapt.report.repinned')), field, open);
     result.hidden = false;
-    said.textContent = '';
+    status.textContent = '';
     field.select();
   };
   return box;

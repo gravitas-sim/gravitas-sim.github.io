@@ -384,7 +384,7 @@ test.describe('a system can be built without a pointer', () => {
     app,
   }) => {
     await emptyAndOpen(page, app);
-    await expect(page.locator('#undoBtn')).toBeDisabled();
+    // Clear All Bodies is itself one Undo step back; the typed body goes on top.
     await page.locator('#precisePlaceSubmit').click();
     expect((await census(page)).Stars).toBeGreaterThan(0);
     // The requirement is that the form joins the existing history rather than
@@ -394,7 +394,8 @@ test.describe('a system can be built without a pointer', () => {
     await app.railControl('undoBtn');
     await expect(page.locator('#undoBtn')).toBeEnabled();
     await page.locator('#undoBtn').click();
-    expect(await census(page)).toEqual({});
+    await expect.poll(() => census(page)).toEqual({});
+    await expect(page.locator('.toast')).toContainText('Undone: placing');
   });
 
   test('a typed system is indistinguishable from a placed one', async ({

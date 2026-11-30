@@ -1,0 +1,62 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "the-problem",
+  "position": [
+   1,
+   27
+  ],
+  "title": "Llegar hasta allí desde aquí",
+  "subtitle": "Dos impulsos, una larga travesía y la aritmética que decide ambos",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 27 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una nave, una estación y nada de combustible que desperdiciar</h3><div class=\"inv-step-body\"><p>Una nave está en órbita circular a una unidad astronómica de una estrella de tipo solar, dando una vuelta al año a algo menos de treinta kilómetros por segundo. Una estación está en otra órbita circular dos veces y media más lejos, en el mismo plano, dando una vuelta cada cuatro años.</p><p>Tienes que ir de una a otra, y el combustible que tienes es el que llevas. La pregunta no es si <em>puedes</em>, sino cuál es la forma más barata y cuánto tarda.</p><p>No hay nada más en este sistema. Ni otros planetas, ni cinturón, ni lunas. Es deliberado, y al final de la investigación sabrás exactamente cuál de tus respuestas dependía de ello.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Selecciona la nave y mira el inspector: el botón ▲ junto al alfiler abre el planificador de maniobras.</p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-point-at-it",
+  "position": [
+   2,
+   27
+  ],
+  "title": "Llegar hasta allí desde aquí",
+  "subtitle": "Dos impulsos, una larga travesía y la aritmética que decide ambos",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 27 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Apuntar y empujar?</h3><div class=\"inv-step-body\"><p>La estación está justo hacia fuera desde la estrella, más lejos que tú. Lo evidente es apuntar en dirección contraria a la estrella y empujar.</p><p>Comprométete con una respuesta antes de probarlo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Empujar directamente hacia fuera, alejándose de la estrella…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>movería la nave hacia fuera de forma sostenida hasta alcanzar la estación</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>elevaría el lado lejano de la órbita y dejaría el cercano donde está</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>deformaría la órbita sin agrandarla apenas</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>no haría nada, porque un empuje en dirección contraria a la estrella no puede cambiar una órbita</span></button></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-point-at-it",
+  "position": [
+   2,
+   27
+  ],
+  "title": "Llegar hasta allí desde aquí",
+  "subtitle": "Dos impulsos, una larga travesía y la aritmética que decide ambos",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 27 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">¿Apuntar y empujar?</h3><div class=\"inv-step-body\"><p>La estación está justo hacia fuera desde la estrella, más lejos que tú. Lo evidente es apuntar en dirección contraria a la estrella y empujar.</p><p>Comprométete con una respuesta antes de probarlo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Empujar directamente hacia fuera, alejándose de la estrella…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>movería la nave hacia fuera de forma sostenida hasta alcanzar la estación</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>elevaría el lado lejano de la órbita y dejaría el cercano donde está</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>deformaría la órbita sin agrandarla apenas</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>no haría nada, porque un empuje en dirección contraria a la estrella no puede cambiar una órbita</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Mide con qué empiezas», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "when-this-is-true",
+  "position": [
+   27,
+   27
+  ],
+  "title": "Llegar hasta allí desde aquí",
+  "subtitle": "Dos impulsos, una larga travesía y la aritmética que decide ambos",
+  "body": "<p class=\"inv-step-count\">Paso 27 de 27 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">De qué dependía esta respuesta</h3><div class=\"inv-step-body\"><p>Todos los números que calculaste eran correctos, con un error de una parte entre mil, por cómo está construido este sistema: dos órbitas <strong>circulares</strong> en el <strong>mismo plano</strong> alrededor de una <strong>única</strong> masa dominante, y nada más en el sistema.</p><p>Quita cualquiera de esas condiciones y la solución cerrada deja de ser la respuesta. Las transferencias reales a Marte se planifican contra un objetivo excéntrico y algo inclinado, y la aritmética de aquí es donde empiezan esos cálculos, no donde terminan. La propia previsión del planificador dice lo mismo de sí misma: muestra la órbita de dos cuerpos, y en un sistema donde una tercera masa cuenta la trayectoria real se aparta de la predicción.</p><p>Una cosa más que esta investigación ha pasado por alto: la estación tiene que <em>estar allí</em> cuando llegues. Acertar con el momento es un problema aparte con su propia aritmética, y es la razón de que los lanzamientos a Marte ocurran unas pocas semanas cada veintiséis meses y no cuando a alguien le apetezca.</p></div><p class=\"inv-tip\"><span aria-hidden=\"true\">💡</span> Una transferencia de Hohmann deja de ser la opción más barata cuando la órbita exterior supera unas 11,9&nbsp;veces la interior. A partir de ahí, una transferencia bielíptica de tres impulsos cuesta menos, y tarda muchísimo más.</p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ }
+]

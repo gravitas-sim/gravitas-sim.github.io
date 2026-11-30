@@ -83,6 +83,21 @@ describe.each(BUILDS)('records made by %s, read now', (name, commit) => {
     expect(b('remove').retired).toEqual([null]);
   });
 
+  test('assignment link pinned to a revised step: the notice offers the successor, accepting makes a new link, and the old link still opens', () => {
+    const b = edit => now('assignment', made.fragment, edit);
+    expect(b('reword').notices).toEqual([]);
+    const revised = b('revise');
+    expect(revised.notices).toHaveLength(1);
+    expect(revised.notices[0]).toMatch(/^guess>guess-2@/);
+    expect(revised.repinned.s).toContain('guess-2');
+    expect(revised.repinned.s).not.toContain('guess');
+    expect(revised.repinned.newId).toBe(true);
+    // The issued link is read as it was made: the retired id is still in it.
+    expect(revised.issuedSteps).toContain('guess');
+    expect(revised.refused).toBeUndefined();
+    expect(b('remove').notices[0]).toMatch(/^measure>null@/);
+  });
+
   test('submission token: an earlier answer is marked and never marked against the new step', () => {
     const t = edit => now('token', made.token, edit);
     expect(t('reword').stale).toEqual([]);

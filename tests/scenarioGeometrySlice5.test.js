@@ -22,6 +22,7 @@ import { DEFAULT_SETTINGS } from '../js/appState.js';
 import * as physics from '../js/physics.js';
 import { SCENARIO_GEOMETRY, SCENARIO_PRESETS } from '../js/scenarios.js';
 import { ENGINE_GEOMETRY } from '../js/world/build.js';
+import { SCENARIO_REVISIONS } from '../js/shareState.js';
 import { GEOMETRY_RULES, validateGeometry } from '../js/scenarioPack.js';
 import { digest } from './scenarioDigest.js';
 import {
@@ -36,6 +37,9 @@ import {
 const read = name => JSON.parse(readFileSync(`tests/fixtures/${name}`, 'utf8'));
 const GOLDEN = read('scenarioGeometrySlice5Golden.json');
 const EDGE = read('scenarioGeometrySlice5EdgeGolden.json');
+// The fixtures are the code's worlds, which a corrected scenario keeps as its
+// retained revision 1 (SCENARIO_REVISIONS.md): built at 1 here.
+const asBuilt = key => (SCENARIO_REVISIONS[key] ? 1 : undefined);
 
 describe('slice 5: the five declared scenarios build the world the code built', () => {
   test('they are declared in the engine, and nowhere a pack could carry them', () => {
@@ -66,13 +70,16 @@ describe('slice 5: the five declared scenarios build the world the code built', 
     id => {
       const [key, seed] = id.split('@');
       expect(SLICE5_SEEDS).toContain(Number(seed));
-      expect(worldKey(digest(key, Number(seed)))).toEqual(GOLDEN[id]);
+      expect(worldKey(digest(key, Number(seed), null, asBuilt(key)))).toEqual(
+        GOLDEN[id]
+      );
     }
   );
 
   test.each(SLICE5_EDGE_IDS)('%s is the world the code made', id => {
     const at = id.indexOf('@');
-    const d = digest(id.slice(0, at), 1, JSON.parse(id.slice(at + 1)));
+    const key = id.slice(0, at);
+    const d = digest(key, 1, JSON.parse(id.slice(at + 1)), asBuilt(key));
     expect(worldKey(d)).toEqual(EDGE[id]);
   });
 
@@ -116,8 +123,14 @@ describe('slice 5: the five declared scenarios build the world the code built', 
       'white-dwarf-binary': [89, 30],
     };
     for (const [key, [plain, three]] of Object.entries(DRAWS)) {
-      expect([key, count(() => digest(key, 1))]).toEqual([key, plain]);
-      expect([key, count(() => digest(key, 1, plus3))]).toEqual([key, three]);
+      expect([key, count(() => digest(key, 1, null, asBuilt(key)))]).toEqual([
+        key,
+        plain,
+      ]);
+      expect([key, count(() => digest(key, 1, plus3, asBuilt(key)))]).toEqual([
+        key,
+        three,
+      ]);
     }
     for (const id of Object.keys(GOLDEN))
       expect(typeof GOLDEN[id].tail).toBe('number');

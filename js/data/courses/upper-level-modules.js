@@ -174,8 +174,8 @@ export const UPPER_LEVEL_MODULES = {
           objectives: ['mechanics'],
           needs: ['orbital-energy'],
           pin: {
-            fp: '05b69752',
-            n: 22,
+            fp: 'b0b4b84c',
+            n: 27,
           },
         },
         {

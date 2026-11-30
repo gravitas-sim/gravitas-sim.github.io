@@ -81,12 +81,14 @@ const transferRows = ctx => {
   return rows;
 };
 
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
 const HOHMANN_TRANSFER = {
   id: 'hohmann-transfer',
   thumbnail: 'images/scenarios/orbital-transfer-lab.webp',
   title: 'Getting There From Here',
   subtitle: 'Two burns, a long coast, and the arithmetic that decides both',
-  duration: '20-25 min',
+  duration: '25-30 min',
   level: 'Introductory astronomy',
   audience: 'intro',
   textbook: { chapter: 3, section: '3.5' },
@@ -98,6 +100,21 @@ const HOHMANN_TRANSFER = {
   // the whole set without a second list to keep in step.
   tags: ['spaceflight', 'orbits'],
   lock: { placement: true },
+  // The two calculations that were given their speeds are now worked from the
+  // student's own readings; the answers they ask for have not changed, but the
+  // evidence behind them has.
+  retired: {
+    'second-burn-size': WAS(
+      'second-burn-from-readings',
+      'Work out the second burn from two speeds the screen gave: the circular speed of the station’s orbit and the speed the spacecraft arrives with.',
+      'Calcular el segundo impulso a partir de dos velocidades que daba la pantalla: la velocidad circular de la órbita de la estación y la velocidad con que llega la nave.'
+    ),
+    'total-cost': WAS(
+      'what-the-transfer-cost',
+      'Add the two burns to get the total Δv of the transfer.',
+      'Sumar los dos impulsos para obtener la Δv total de la transferencia.'
+    ),
+  },
   objectives: [
     'Predict which way a burn moves an orbit, and where the change appears',
     'Distinguish a radial burn from a transverse one by what each conserves',
@@ -145,6 +162,13 @@ const HOHMANN_TRANSFER = {
         'do nothing, because thrust away from the star cannot change an orbit',
       ],
       answer: 2,
+      misconceptions: [
+        {
+          id: 'aimAtTheTarget',
+          option: 0,
+          say: 'Pointing at the target is the instinct, but an orbit is not a straight line to a place. A push straight away from the star leaves the sideways motion as it was, and the sideways motion is what holds the orbit up.',
+        },
+      ],
       because:
         'It makes the orbit lopsided without making it much bigger. A radial push exerts no torque about the star, so the angular momentum is unchanged — but it does add energy, and where an orbit turns around depends on both. At fixed angular momentum, adding energy raises the far side and lowers the near side by almost as much: you get eccentricity rather than size. A transverse push of the same size raises the far side far more, because it adds energy along the direction you are already moving, which is where a given Δv buys the most of it, and it raises the angular momentum at the same time. Beware the shortcut that angular momentum alone decides how far out an orbit reaches — a radial burn does raise the apoapsis, just inefficiently, and it leaves the angular momentum exactly where it was.',
     },
@@ -179,13 +203,9 @@ const HOHMANN_TRANSFER = {
              already moving, which is where it buys the most energy, and that it
              raises the angular momentum at the same time so the extra energy
              goes into a rounder, larger orbit rather than into eccentricity.
-             \n\nAnd it changes the orbit <em>on the far side</em>. The point
-             where you burn stays on the new orbit: you are still there, still
-             at that distance, so that distance is still a point the orbit
-             passes through. Everything you gain shows up half an orbit later.
-             \n\nThat is the first thing about orbital maneuvering that has to
-             be learned rather than guessed: <strong>you push here and the
-             orbit changes over there</strong>.`,
+             \n\nWhich part of the orbit changes is the thing to watch for when
+             you make the first burn: compare the planner's table before and
+             after, and see where the change appears.`,
     },
     {
       sid: 'measure-the-orbits',
@@ -348,18 +368,23 @@ const HOHMANN_TRANSFER = {
       type: 'explore',
       title: 'Make it',
       body: `In the planner, set the radial Δv back to <strong>0</strong> and
-             put your answer into the <strong>transverse</strong> box. In this
-             scenario's units that is <strong>0.873</strong> — the planner works
-             in simulation velocity units, and one of those is 6.661 km/s.
-             \n\nRead the preview first. The apoapsis should read
-             <strong>250</strong> simulation units, which is 2.5 AU: the
-             station's orbit. Then press <strong>Apply</strong>.`,
+             put your own answer from the last calculation into the
+             <strong>transverse</strong> box. The planner works in simulation
+             units, not km/s: one simulation velocity unit is 6.661 km/s, and
+             a hundred simulation length units are one astronomical unit. Convert
+             your answer before you type it.
+             \n\nRead the preview before you press anything. The table gives the
+             apoapsis the orbit would have after the burn. Decide for yourself
+             when it matches the station's orbit, which you saw when you
+             measured the station, and press <strong>Apply</strong> only when
+             it does. A burn that does not match sends the spacecraft to the
+             wrong height, and you will see it in the trail.`,
       checklist: [
-        'Set radial back to 0 and transverse to 0.873',
-        'Check the previewed apoapsis is 2.5 AU before applying',
-        'Press Apply, and watch the trail climb away from the inner orbit',
+        'Set radial back to 0 and convert your first burn into simulation units',
+        'Read the previewed apoapsis, convert it to AU and compare it with the station’s orbit',
+        'Press Apply only when they match, and watch the trail climb away from the inner orbit',
       ],
-      tip: 'If you mistype, Undo puts the world back exactly as it was — the whole world, not just the velocity.',
+      tip: 'If a burn is wrong or comes at the wrong moment, Undo puts the world back exactly as it was — the whole world, not just the velocity.',
     },
     {
       sid: 'where-the-change-appeared',
@@ -379,6 +404,18 @@ const HOHMANN_TRANSFER = {
         'neither end — only the shape',
       ],
       answer: 2,
+      misconceptions: [
+        {
+          id: 'burnLiftsHere',
+          option: 1,
+          say: 'The spacecraft is still where it burned. Look at the near end in your before and after readings: did it move?',
+        },
+        {
+          id: 'bothEndsMove',
+          option: 0,
+          say: 'Compare each end of the orbit in the before and after columns separately. Only one of them changed.',
+        },
+      ],
       because:
         'You burned at 1 AU and you are still at 1 AU, so the new orbit passes through 1 AU: that point is now its periapsis, unchanged. The energy you added went entirely into how far the orbit reaches on the opposite side, which climbed from 1 AU to 2.5 AU. Push here, change there.',
     },
@@ -427,8 +464,8 @@ const HOHMANN_TRANSFER = {
       title: 'What if you do nothing?',
       body: `The first burn is made and the spacecraft is climbing. In about
              fourteen months it reaches the top of the arc, at the station's
-             orbital radius, doing 14.2 km/s. The station at that radius is
-             doing 18.8 km/s.
+             orbital radius, and the station is going round there at its own
+             speed.
              \n\nSuppose you burn no further. Commit to an answer now: it stays
              unmarked until you have coasted up there and read the orbit.`,
       prompt: 'With no second burn, the spacecraft would…',
@@ -436,7 +473,7 @@ const HOHMANN_TRANSFER = {
         'stay at 2.5 AU, since it has arrived',
         'fall back inward and return to 1 AU',
         'drift slowly outward, since it is moving away from the star',
-        'follow the station round at 14.2 km/s',
+        'follow the station round at the station’s speed',
       ],
       answer: 1,
       because:
@@ -453,9 +490,9 @@ const HOHMANN_TRANSFER = {
              whole way, and about fourteen months later it reaches the top of
              the arc at 2.5 AU.
              \n\nUse the speed control if you would rather not wait in real
-             time. Watch the speed readout in the inspector fall as it climbs —
-             it arrives at the station's orbit doing about
-             <strong>14.2 km/s</strong>.`,
+             time. Watch the speed readout in the inspector fall as it climbs,
+             and read what it has fallen to when it arrives at the station's
+             orbit.`,
       // Arrival is the top of the transfer ellipse - an apoapsis - and it
       // happens once, fourteen simulated months in. Reading a speed there by
       // watching for it means either sitting through the coast or missing it,
@@ -483,16 +520,26 @@ const HOHMANN_TRANSFER = {
       title: 'Read the arc you are on',
       body: `The run has stopped at the top of the arc. The readout below gives
              the top and the bottom of the orbit the spacecraft is currently
-             on. Write both down.
+             on, and its speed right now. Write all three down.
              \n\nThe bottom of the arc is the part that answers the question
-             you just committed to.`,
+             you just committed to. The speed is the one you will need again
+             when you plan the second burn, and the spacecraft will not move
+             until you tell it to.`,
       probe: transferRows,
       allowInspector: true,
       fields: [
         { id: 'top', label: 'Top of the current arc', unit: 'AU' },
         { id: 'bottom', label: 'Bottom of it', unit: 'AU' },
+        { id: 'vStop', label: 'Its speed here', unit: 'km/s' },
       ],
       validate: v => {
+        if (Number.isFinite(v.vStop) && (v.vStop < 12 || v.vStop > 17)) {
+          return {
+            level: 'warn',
+            message:
+              'That is not the speed at the top of the arc. Read “Its speed now” in the readout while the run is stopped, in km/s.',
+          };
+        }
         if (!Number.isFinite(v.top) || !Number.isFinite(v.bottom)) {
           return {
             level: 'warn',
@@ -525,15 +572,21 @@ const HOHMANN_TRANSFER = {
 
     // --- Part 4: the second burn ------------------------------------------------
     {
-      sid: 'second-burn-size',
+      sid: 'second-burn-from-readings',
       bind: TRANSFER,
+      // Both speeds are the student's own readings: the spacecraft's from the
+      // stop that reading the arc leaves it at, the station's from measuring
+      // the orbits.
+      requires: ['measure-the-orbits', 'read-the-arc'],
       type: 'question',
       kind: 'numeric',
       title: 'The burn everybody forgets',
-      body: `To stay at 2.5 AU you have to be on the circular orbit at 2.5 AU,
-             which means going at the circular speed there:
-             <strong>18.84 km/s</strong>. You arrive doing
-             <strong>14.24 km/s</strong>.`,
+      body: `To stay at the station's distance you have to be on the circular
+             orbit there, which means going at the circular speed of that
+             orbit. The spacecraft has not moved since the run stopped at the
+             top of its arc: select it and read its speed in the inspector.
+             \n\nThe circular speed at the station's distance is one you
+             measured already, when you read the station's speed.`,
       prompt: 'The second burn, in km/s',
       answer: 4.598,
       unit: 'km/s',
@@ -544,8 +597,8 @@ const HOHMANN_TRANSFER = {
         accept: ['km/s', 'm/s'],
       },
       hints: [
-        'Again both are in the same direction, so it is a subtraction.',
-        'You are too slow for the orbit you want, so this is another acceleration.',
+        'Your speed at the top of the arc is on the last measuring screen, and in the inspector for the Spacecraft.',
+        'Your reading of the Station’s speed, from the first measuring screen, is the speed of the orbit you want.',
       ],
       worked: 'Δv₂ = 18.840 − 14.242 = 4.60 km/s.',
       feedback: {
@@ -554,7 +607,7 @@ const HOHMANN_TRANSFER = {
         'wrong-sign':
           'Both burns speed you up here: take the larger speed minus the smaller.',
         'wrong-order-of-magnitude':
-          'A power of ten out; compare it with the speeds you were given.',
+          'A power of ten out; compare it with the two speeds you read.',
         off: 'Subtract your arrival speed on the transfer ellipse from the circular speed of the outer orbit.',
       },
     },
@@ -562,31 +615,178 @@ const HOHMANN_TRANSFER = {
       sid: 'apply-the-second-burn',
       bind: TRANSFER,
       // The second burn is made at apoapsis, which is where that coast ends.
-      requires: ['watch-the-coast'],
+      requires: ['watch-the-coast', 'second-burn-from-readings'],
       type: 'explore',
       title: 'Circularize',
       body: `When the spacecraft is at the top of its arc — apoapsis, where the
-             planner shows the distance no longer growing — apply a transverse
-             Δv of <strong>0.690</strong> simulation units.
+             planner shows the distance no longer growing — apply your own
+             second burn as a transverse Δv. Convert it to simulation units
+             first, at 6.661 km/s to each unit, as you did for the first burn.
              \n\nWatch the eccentricity in the planner's preview fall to nearly
              zero. That is the maneuver finished: the orbit is now the
              station's orbit.`,
       checklist: [
-        'Wait until the spacecraft reaches 2.5 AU',
-        'Preview a transverse Δv of 0.690 and check the eccentricity goes to ~0',
+        'Wait until the spacecraft is at the top of its arc',
+        'Convert your second burn and preview it as a transverse Δv; check the eccentricity goes to nearly zero',
         'Apply it',
       ],
-      tip: 'Timing matters: the same burn made anywhere else on the ellipse gives a different orbit, because a burn changes the far side and the far side depends on where you are.',
+      tip: 'Timing matters: the same burn made anywhere else on the ellipse gives a different orbit, because a burn changes the far side and the far side depends on where you are. The next screens let you see that.',
     },
     {
-      sid: 'total-cost',
+      sid: 'predict-the-late-burn',
       bind: TRANSFER,
-      // The two burns being added up.
-      requires: ['first-burn-size', 'second-burn-size'],
+      // The planner applies a burn at the moment the clock stands, so the same
+      // burn made later is a real alternative, not a thought experiment.
+      requires: ['apply-the-second-burn'],
+      type: 'predict',
+      reveal: 'read-the-late-burn',
+      title: 'The same burn, made late',
+      body: `You made the second burn at the top of the arc. Suppose the same
+             burn, the same size, had been made late: after the spacecraft had
+             passed the top and was falling back, a quarter of the transfer
+             orbit later. A quarter of the whole transfer orbit is half the
+             coast you worked out earlier.
+             \n\nCommit to an answer before trying it.`,
+      prompt:
+        'With the same burn made that late, the far side of the new orbit would be…',
+      options: [
+        'at the station’s orbit, the same as before, because the burn is the same size',
+        'short of the station’s orbit, because a late burn cannot reach as far',
+        'beyond the station’s orbit, because the spacecraft is moving faster by then',
+        'nowhere: the spacecraft would leave the system',
+      ],
+      answer: 2,
+      misconceptions: [
+        {
+          id: 'sameBurnSameOrbit',
+          option: 0,
+          say: 'A burn is a change in speed, and what a change in speed does depends on the speed and the place it is made. Here the spacecraft is not where it was.',
+        },
+        {
+          id: 'lateIsShort',
+          option: 1,
+          say: 'Late does not mean weaker. Look at what has happened to the spacecraft’s speed and distance since the top of the arc.',
+        },
+      ],
+      because:
+        'It lands beyond the station’s orbit. Past the top the spacecraft is falling back, closer to the star and faster, and part of its velocity points inward. The same sideways push adds more energy at that speed, so the far side of the new orbit reaches further than the one you aimed for. The size of a burn means nothing without the moment it is made: the right burn at the wrong time is a wrong burn.',
+    },
+    {
+      sid: 'back-to-the-top',
+      bind: TRANSFER,
+      requires: ['predict-the-late-burn', 'apply-the-second-burn'],
+      type: 'explore',
+      title: 'Go back to the top of the arc',
+      body: `In the planner, press <strong>Undo last burn</strong>. That puts the
+             whole world back to the moment before your second burn, with the
+             spacecraft at the top of its arc, still on the transfer ellipse,
+             and the burn gone from the planner's log.
+             \n\nThen go on to the next screen. The screen after this one
+             works from the world you have just restored.`,
+      checklist: [
+        'Press Undo last burn in the planner',
+        'Check the burn log no longer shows your second burn',
+      ],
+      tip: 'Undo restores the clock as well as the spacecraft, so the moment you are back at is exactly the moment you burned.',
+    },
+    {
+      sid: 'fly-the-late-burn',
+      bind: TRANSFER,
+      // The prediction is collected before the run, so the run is an
+      // experiment and not a demonstration.
+      requires: ['back-to-the-top'],
+      type: 'explore',
+      title: 'Make it late',
+      body: `The spacecraft is at the top of its arc again. Let the clock run for
+             a quarter of the transfer orbit — half of the coast you worked out
+             — and stop it there. The planner applies a burn at the moment the
+             clock stands, wherever the spacecraft is.
+             \n\nPut in the same transverse burn as before, in simulation
+             units, read the previewed far side, and press
+             <strong>Apply</strong>.`,
+      probe: transferRows,
+      allowInspector: true,
+      checklist: [
+        'Note the clock, then run it on by half of your coast time, and pause',
+        'Enter the same transverse burn and read the previewed far side',
+        'Apply it, and read the top and bottom of the new arc in the readout',
+      ],
+      tip: 'Slow the clock down as you come to the time you want. A few days either way changes the miss but not the point.',
+    },
+    {
+      sid: 'read-the-late-burn',
+      bind: TRANSFER,
+      requires: ['fly-the-late-burn'],
+      type: 'measure',
+      title: 'Where did it land?',
+      body: `The readout gives the top and the bottom of the orbit the late burn
+             put the spacecraft on. Write both down, and compare the top with
+             the station's orbit.`,
+      probe: transferRows,
+      allowInspector: true,
+      fields: [
+        {
+          id: 'lateTop',
+          label: 'Top of the arc after the late burn',
+          unit: 'AU',
+        },
+        { id: 'lateBottom', label: 'Bottom of it', unit: 'AU' },
+      ],
+      validate: v => {
+        if (!Number.isFinite(v.lateTop) || !Number.isFinite(v.lateBottom)) {
+          return {
+            level: 'warn',
+            message:
+              'Both numbers, in AU: the top and the bottom of the arc the spacecraft is on now.',
+          };
+        }
+        if (Math.abs(v.lateTop - 2.5) < 0.15) {
+          return {
+            level: 'warn',
+            message:
+              'That is the station’s orbit, which is where the burn at the top of the arc put you. Undo, run on to a quarter of the transfer orbit, and make the burn then.',
+          };
+        }
+        if (v.lateTop < v.lateBottom) {
+          return {
+            level: 'warn',
+            message:
+              'The top should be the larger of the two. Check which row is which in the readout.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'The far side is not at the station’s orbit. The burn was the size you worked out, and it was made at the wrong moment.',
+        };
+      },
+    },
+    {
+      sid: 'explain-the-late-burn',
+      bind: TRANSFER,
+      requires: ['read-the-late-burn'],
+      type: 'question',
+      kind: 'short',
+      title: 'Why it missed',
+      body: `You made the burn you had worked out, to the size, and the orbit
+             did not reach the station. The readings you took are in front of
+             you.`,
+      prompt:
+        'In two or three sentences, say where the late burn put the far side of the orbit, and explain with the spacecraft’s distance and speed why a burn of the right size made at the wrong moment misses.',
+      rubric:
+        'Names where the far side landed (beyond the station\u2019s orbit) from the student\u2019s own reading, not from the investigation. Explains that the burn was made after the top of the arc, when the spacecraft was closer to the star and moving faster; the same speed change then adds more orbital energy and lifts the far side higher than intended. Credit for saying that the size of a burn does not settle the orbit without the place and moment it is made, and that a burn at the top of the arc is where the arithmetic of the transfer holds. Do not require the energy formula.',
+    },
+    {
+      sid: 'what-the-transfer-cost',
+      bind: TRANSFER,
+      // The two burns the student has worked out.
+      requires: ['first-burn-size', 'second-burn-from-readings'],
       type: 'question',
       kind: 'numeric',
       title: 'What did it cost?',
-      body: `Add the two burns.`,
+      body: `The engine fired twice and was off for the whole of the coast
+             between. The fuel you brought pays for the firing, not for the
+             coasting.`,
       prompt: 'The total Δv for the transfer, in km/s',
       answer: 10.41,
       unit: 'km/s',
@@ -596,19 +796,16 @@ const HOHMANN_TRANSFER = {
         unit: 'km/s',
         accept: ['km/s', 'm/s'],
       },
-      hints: {
-        concept: `The transfer is two burns and nothing else. Between them the
-                  engine is off, so what the whole maneuver costs is what those
-                  two moments cost.`,
-        method: `Add the two speed changes you worked out in the two steps
-                 before this one. Both are already in km/s.`,
-      },
+      hints: [
+        'Your two burn sizes are the answers you gave on the first-burn and second-burn screens.',
+        'Count only the moments the engine fires; the coast between them costs nothing.',
+      ],
       worked: 'Δv = 5.81 + 4.60 = 10.41 km/s.',
       feedback: {
-        close: 'Close. Add the two burns, each as a size.',
+        close: 'Close. Check that each burn is counted once, as a size.',
         'wrong-order-of-magnitude':
           'A power of ten out; the total should be about the size of the burns you found.',
-        off: 'The total cost is the sum of both burns, each counted as a speed change.',
+        off: 'The cost is the speed change of every burn the engine made. Check which burns those are.',
       },
     },
     {
@@ -627,6 +824,18 @@ const HOHMANN_TRANSFER = {
         'the arithmetic is an approximation and the real answer differs',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'secondIsABrake',
+          option: 0,
+          say: 'The second burn you worked out was a positive change in speed. It was an acceleration; the spacecraft was still too slow for the orbit it wanted.',
+        },
+        {
+          id: 'starSlowedIt',
+          option: 2,
+          say: 'The star pulls all the way through the climb, but that pull is the cost of height. It is not a burn, and it changes speed for energy rather than taking energy away.',
+        },
+      ],
       because:
         'Both burns added orbital energy, and a larger orbit has more energy. But most of that energy is potential: climbing from 1 AU to 2.5 AU costs a great deal of speed and buys height. The spacecraft ends up higher, richer in total energy, and slower. Going further out means going more slowly once you get there — and speeding up twice to manage it.',
     },
