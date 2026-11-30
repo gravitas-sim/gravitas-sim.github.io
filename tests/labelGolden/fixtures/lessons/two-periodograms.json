@@ -48,6 +48,16 @@
     "validate": {"calls":250,"distinct":4,"digest":"69e65143c9a464d4","samples":[null,{"level":"error","message":"Read the box least squares period from the table of your latest run: it is a little under 3.5241 days at every setting the menu allows."},{"level":"ok","message":"Your box period is 19 of the fit's uncertainties from the fitted one, about 11 with the panel's correlated-noise factor, so the difference survives it. That is not a mistake of the box search: its period is the best point of a grid of boxes, and it was never a number with an error bar of 0.00003."},{"level":"error","message":"The separation is about 11 of the larger uncertainties, well beyond three: the difference survives the correction. Enter 1."}]}
    }
   },
-  "es": "same"
+  "es": {
+   "the-two-periods": {
+    "validate": {"calls":242,"distinct":2,"digest":"b74b8093d178c35e","samples":[null,{"level":"error","message":"Ejecuta el cuaderno con sus ajustes en 15 y 6, y lee de la tabla de números que devuelve los dos mejores períodos y su cociente."}]}
+   },
+   "the-box-with-your-limit": {
+    "validate": {"calls":242,"distinct":1,"digest":"1d8fc6ceb1f94c63","samples":[null]}
+   },
+   "separation-from-your-period": {
+    "validate": {"calls":250,"distinct":4,"digest":"31d5df495dc4230b","samples":[null,{"level":"error","message":"Lee el período de mínimos cuadrados de caja de la tabla de tu última ejecución: es algo menos de 3,5241 días con cualquier ajuste que permite el menú."},{"level":"ok","message":"Tu período de caja se aparta del período ajustado en 19 incertidumbres del ajuste, unas 11 con el factor de ruido correlacionado del panel, así que la diferencia lo supera. No es un error de la búsqueda de caja: su período es el mejor punto de una rejilla de cajas, y nunca fue un número con una barra de error de 0,00003."},{"level":"error","message":"La separación es de unas 11 de las incertidumbres mayores, muy por encima de tres: la diferencia sobrevive a la corrección. Introduce 1."}]}
+   }
+  }
  }
 }

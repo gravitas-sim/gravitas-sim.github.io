@@ -341,7 +341,9 @@ test.describe('My work', () => {
       /1 readings.*Answered in an earlier version: 1/
     );
     // The assignment opens at its own link and shows no score.
-    const act = page.getByRole('link', { name: /Resume: / });
+    const act = page
+      .locator('#mwAssignments')
+      .getByRole('link', { name: /Resume: / });
     await expect(act).toHaveAttribute('href', '/#a1zabcdef');
     await expect(page.locator('#mwAssignments')).not.toContainText(/score/i);
     // Delete from the keyboard: the dialog, the backup first, then the record goes.

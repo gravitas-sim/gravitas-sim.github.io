@@ -12,13 +12,13 @@
         "requests": 110
       },
       "kepler": {
-        "kb": 2714.8,
+        "kb": 2714.9,
         "requests": 142
       },
       "transit": {
-        "kb": 2719.9,
+        "kb": 2720.0,
         "requests": 142,
-        "toolKb": 2967.7,
+        "toolKb": 2968.0,
         "toolRequests": 167
       },
       "power-law": {
@@ -28,7 +28,7 @@
         "toolRequests": 148
       },
       "largest-lesson": {
-        "kb": 2967.4,
+        "kb": 2967.5,
         "requests": 149
       },
       "teaching": {
@@ -76,7 +76,7 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1214.0,
+        "kb": 1214.3,
         "requests": 48
       },
       "course-home": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 754.7,
+        "kb": 755.1,
         "requests": 46
       },
       "sky": {
