@@ -39,6 +39,10 @@ export const ES_SUBMISSIONS = {
   'sub.read.attempt': 'intento {n} de {of}',
   'sub.read.help':
     'ayuda usada: {hints} pista(s), respuesta resuelta mostrada en {shown} paso(s)',
+  'sub.earlier.summary': 'Respuestas a una versión anterior de un paso: {n}',
+  'sub.earlier.note':
+    'Estos pasos se revisaron después de hacerse este informe. Las respuestas se muestran tal como se dieron y no se califican con la pregunta actual.',
+  'sub.earlier.release': 'revisada en {r}',
   'sub.written.summary': 'Respuestas escritas: {n}',
   'sub.written.rubric': 'Nota para corregir',
   'sub.refused.title': 'No leídas',

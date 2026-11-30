@@ -42,6 +42,10 @@ export const EN_SUBMISSIONS = {
   'sub.read.attempt': 'attempt {n} of {of}',
   'sub.read.help':
     'help taken: {hints} hint(s), worked answer shown at {shown} step(s)',
+  'sub.earlier.summary': 'Answers to an earlier version of a step: {n}',
+  'sub.earlier.note':
+    'These steps were revised after this report was made. The answers are shown as given and are not marked against the question now asked.',
+  'sub.earlier.release': 'revised in {r}',
   'sub.written.summary': 'Written answers: {n}',
   'sub.written.rubric': 'Marking note',
   'sub.refused.title': 'Not read',

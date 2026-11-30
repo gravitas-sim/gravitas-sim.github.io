@@ -22,9 +22,17 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.col.step': 'Paso',
   'sub.sum.col.answered': 'Respondidos',
   'sub.sum.col.right':
-    'Correctos, entre las respuestas que Gravitas puede comprobar',
+    'Correctos, entre las respuestas de la versión actual que Gravitas puede comprobar',
   'sub.sum.col.written': 'Respuestas escritas calificadas',
   'sub.sum.col.mark': 'Nota media',
+  'sub.sum.col.version': 'Versión respondida',
+  'sub.sum.version.current': '{m} la versión actual',
+  'sub.sum.version.both': '{n} respondieron la versión anterior, {m} la actual',
+  'sub.sum.version.retired':
+    '{n} respondieron la versión anterior; ningún paso la sustituyó',
+  'sub.sum.version.release': 'revisada en {r}',
+  'sub.sum.version.note':
+    'Algunos informes respondieron un paso antes de revisarse. Esas respuestas se muestran y se cuentan aquí como de la versión anterior; nunca se califican con la pregunta actual, y el porcentaje de correctos cuenta solo las respuestas a la versión actual. Un informe que respondió ambas versiones se cuenta en las dos.',
   'sub.sum.of': '{a} de {n}',
   'sub.sum.stale':
     '{n} respuestas corresponden a pasos que esta versión ya no tiene y no se cuentan arriba.',

@@ -424,6 +424,9 @@ export function gradeSubmission(
       locale: has ? answer.locale : null,
       changed: changed.has(step.sid),
       earlier: null,
+      // Which version of the step the answer was given to: a step the lesson has
+      // is the current one, whatever the token's age (a 3.0 token has no marks).
+      version: 'current',
       response: has ? String(answer.value) : null,
     });
   }
@@ -436,7 +439,17 @@ export function gradeSubmission(
     const gone =
       Object.hasOwn(lesson.retired ?? {}, sid) && lesson.retired[sid];
     questions.push({
-      earlier: gone ? { to: gone.to, release: gone.release } : null,
+      earlier: gone
+        ? {
+            to: typeof gone.to === 'string' ? gone.to : null,
+            release: String(gone.release ?? ''),
+            // What that step asked, as the lesson says it (never a key).
+            was: gone.was ?? null,
+          }
+        : null,
+      // Read from the retired map the task-change contract writes; an answer
+      // under an id nothing names is stale, with no version invented for it.
+      version: gone ? 'earlier' : null,
       stepNumber: null,
       sid,
       type: null,

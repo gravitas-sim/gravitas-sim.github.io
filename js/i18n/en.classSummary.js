@@ -24,9 +24,19 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.steps': 'Steps, in order',
   'sub.sum.col.step': 'Step',
   'sub.sum.col.answered': 'Answered',
-  'sub.sum.col.right': 'Right, of the answers Gravitas can check',
+  'sub.sum.col.right':
+    'Right, of the current version’s answers Gravitas can check',
   'sub.sum.col.written': 'Written answers marked',
   'sub.sum.col.mark': 'Mean mark',
+  'sub.sum.col.version': 'Version answered',
+  'sub.sum.version.current': '{m} the current one',
+  'sub.sum.version.both':
+    '{n} answered the earlier version, {m} the current one',
+  'sub.sum.version.retired':
+    '{n} answered the earlier version; no step replaced it',
+  'sub.sum.version.release': 'revised in {r}',
+  'sub.sum.version.note':
+    'Some reports answered a step before it was revised. Those answers are shown and counted here as the earlier version; they are never marked against the current question, and the share right counts only answers to the current version. A report that answered both versions is counted in both.',
   'sub.sum.of': '{a} of {n}',
   'sub.sum.stale':
     '{n} answers belong to steps this build no longer has and are not counted above.',

@@ -71,6 +71,18 @@ function bandLabel(b, t) {
   return t('sub.sum.band.between', { from: unit(b.from), to: unit(b.to) });
 }
 
+/** Which version the reports answered, for one step: both where both exist. */
+function versionCell(s, t) {
+  const { earlier, current, release } = s.versions;
+  if (!earlier) return t('sub.sum.version.current', { m: current });
+  const text = s.retired
+    ? t('sub.sum.version.retired', { n: earlier })
+    : t('sub.sum.version.both', { n: earlier, m: current });
+  return release
+    ? `${text} (${t('sub.sum.version.release', { r: release })})`
+    : text;
+}
+
 /** One investigation's block. */
 function lessonHtml(L, { t, number }) {
   const parts = [
@@ -99,12 +111,16 @@ function lessonHtml(L, { t, number }) {
     }</p>`,
   ];
 
+  // A column for the version answered appears only when some report in this
+  // investigation answered a step before it was revised.
+  const versioned = L.steps.some(s => s.versions.earlier > 0);
   parts.push(
     table(
       t('sub.sum.steps'),
       [
         t('sub.sum.col.step'),
         t('sub.sum.col.answered'),
+        ...(versioned ? [t('sub.sum.col.version')] : []),
         t('sub.sum.col.right'),
         t('sub.sum.col.written'),
         t('sub.sum.col.mark'),
@@ -114,6 +130,7 @@ function lessonHtml(L, { t, number }) {
         return [
           s.title,
           t('sub.sum.of', { a: s.answered, n: s.of }),
+          ...(versioned ? [versionCell(s, t)] : []),
           checked
             ? `${percent(s.correct / checked)} (${s.correct}/${checked})`
             : '-',
@@ -125,6 +142,8 @@ function lessonHtml(L, { t, number }) {
       })
     )
   );
+  if (versioned)
+    parts.push(`<p class="ui-note">${esc(t('sub.sum.version.note'))}</p>`);
   if (L.stale)
     parts.push(
       `<p class="ui-note">${esc(t('sub.sum.stale', { n: L.stale }))}</p>`
