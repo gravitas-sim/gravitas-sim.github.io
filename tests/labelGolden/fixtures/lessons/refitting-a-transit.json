@@ -42,6 +42,16 @@
     "validate": {"calls":250,"distinct":4,"digest":"778ca09e4ed328a3","samples":[null,{"level":"error","message":"Your own value is the one from the run with the setting at 1, the limb darkening fitted. Enter that one first, then run with the setting at 0."},{"level":"ok","message":"Holding the limb darkening cut Rp/R*’s sigma from 0.0016 to 0.0005, and moved Rp/R* from 0.1193 to 0.1177: a move of 0.0016, about one old sigma (0.97), which is 3.2 of its new sigmas. The smaller error bar does not include the cost of assuming the limb darkening, and the assumption moved the answer by more than the bar."},{"level":"error","message":"The run is right. The shift is the difference between the two values, yours with the limb darkening fitted and the new one, divided by the new sigma. From your own entries your shift should be about 3.2."}]}
    }
   },
-  "es": "same"
+  "es": {
+   "the-fit": {
+    "validate": {"calls":242,"distinct":2,"digest":"050156b546ee6d0c","samples":[null,{"level":"error","message":"Ejecuta el cuaderno con su ajuste en 1, y lee el período, Rp/R*, a/R*, el parámetro de impacto y el chi cuadrado reducido de la tabla de números que devuelve."}]}
+   },
+   "sigma-and-profile": {
+    "validate": {"calls":242,"distinct":2,"digest":"24c7c6d953f80f4f","samples":[null,{"level":"error","message":"Lee el sigma de Rp/R* de la columna Incertidumbre, y los extremos de los dos intervalos de perfil de las filas rotuladas con su intervalo de perfil."}]}
+   },
+   "shift-from-your-fit": {
+    "validate": {"calls":250,"distinct":4,"digest":"85f8b4877f8ddcf4","samples":[null,{"level":"error","message":"Tu propio valor es el de la ejecución con el ajuste en 1, con el oscurecimiento del limbo ajustado. Introduce primero ese, y ejecuta luego con el ajuste en 0."},{"level":"ok","message":"Fijar el oscurecimiento del limbo redujo el sigma de Rp/R* de 0,0016 a 0,0005, y movió Rp/R* de 0,1193 a 0,1177: un movimiento de 0,0016, de cerca de un sigma antiguo (0,97), que son 3,2 de sus sigmas nuevos. La barra de error menor no incluye el coste de suponer el oscurecimiento del limbo, y la suposición movió la respuesta más que la barra."},{"level":"error","message":"La ejecución es correcta. El desplazamiento es la diferencia entre los dos valores, el tuyo con el oscurecimiento del limbo ajustado y el nuevo, dividida entre el nuevo sigma. Con tus propias entradas, tu desplazamiento debería ser de unos 3,2."}]}
+   }
+  }
  }
 }
