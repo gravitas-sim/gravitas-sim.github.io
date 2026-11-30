@@ -24,8 +24,7 @@ export { remixInvestigation } from '../platform/remix.js';
 export const loadOriginal = id =>
   id
     ? originalWith(id, {
-        loadInvestigation: (id, locale) =>
-          loadInvestigation(id, locale, false),
+        loadInvestigation: (id, locale) => loadInvestigation(id, locale, false),
         withDepth,
         version: lessonProvider(id)?.version,
       })

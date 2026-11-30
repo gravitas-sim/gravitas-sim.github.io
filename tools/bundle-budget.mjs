@@ -804,7 +804,7 @@ const BUDGETS = [
       '\n\nThe overlay list and named views (D-R4-468-08): raised from 3314.7 to 3324.9 KB, carried as the CI measurement of the branch (3,404,660 bytes, 3324.9 KB) over v4 2f934b78e, a grant of 10.2 KB with the cumulative cap raised to match, until CI measures the merged head.' +
       '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 3324.9 to 3327.6 KB, the measurement by CI of the branch (head 79d0e3bb8): 3,407,454 bytes (3327.59 KB), rounded up to 0.1 KB, a grant of 2.7 KB with the cumulative cap raised to match.' +
       '\n\nThe report of new evidence (D-R4-369-10): raised from 3327.6 to 3330.7 KB, v4 plus the 3.1 KB the branch adds (CI measured the branch at 3,410,560 bytes over v4 d4e8c6c5d, 3,407,454 bytes at #735), a grant of 3.1 KB with the cumulative cap raised to match, until CI measures the merged head.' +
-      '\n\nThe Spanish check messages of the five computing lessons (D-R4-362-22): raised from 3330.7 to 3335.7 KB, the measurement by CI of the branch (3,415,659 bytes, 3335.6 KB over v4's 3330.7, rounded up to 0.1 KB), a grant of 5.0 KB with the cumulative cap raised to match, until CI measures the merged head.',
+      '\n\nThe Spanish check messages of the five computing lessons (D-R4-362-22): raised from 3330.7 to 3335.7 KB, the measurement by CI of the branch (3,415,659 bytes, 3335.6 KB, rounded up to 0.1 KB), a grant of 5.0 KB with the cumulative cap raised to match, until CI measures the merged head.',
   },
 ];
 
