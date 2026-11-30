@@ -2101,6 +2101,7 @@ async function main() {
   const rates = arg('--rates')?.split(',');
   const seeds = arg('--seeds')?.split(',');
   const merge = arg('--merge')?.split(',');
+  const noRunReason = arg('--not-run-reason');
   const ids = only ?? MEMBER_IDS;
   for (const id of ids)
     if (!MEMBER_IDS.includes(id)) throw new Error(`unknown member ${id}`);
@@ -2112,6 +2113,20 @@ async function main() {
     for (const id of ids) {
       const mine = parts.filter(x => x.id === id);
       const rows = mine.flatMap(x => x.rows);
+      const seedList = [...new Set(mine.flatMap(x => x.seeds))];
+      // A job that was not finished is recorded NOT RUN, claim by claim, never dropped.
+      for (const seed of seedList)
+        for (const rate of Object.keys(RATES).map(Number))
+          if (!rows.some(r => r.rate === rate && r.seed === seed))
+            for (const claim of CLAIMS.members[id].claims)
+              rows.push({
+                rate,
+                seed,
+                ...notRun(
+                  claim,
+                  `no run at ${rate} frames a second under seed ${seed} was finished: ${noRunReason ?? 'the job did not complete'}`
+                ),
+              });
       const sixty =
         mine.find(
           x => x.stepsPerPeriod?.watched && x.rows.some(r => r.rate === 60)
