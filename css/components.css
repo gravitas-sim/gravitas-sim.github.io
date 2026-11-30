@@ -3865,7 +3865,8 @@
 
   /* The verdict on a held prediction, shown on the step where the result
      arrives rather than on the one the reader has already left. */
-  .inv-verdict {
+  .inv-verdict,
+  .inv-tray {
     margin: var(--space-3) 0 0;
     padding: var(--space-3);
     border-radius: var(--radius-sm);
@@ -3900,6 +3901,24 @@
   .inv-verdict .inv-because {
     background: none;
     padding: var(--space-2) 0 0;
+  }
+
+  .inv-tray-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .inv-tray-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+  }
+  .inv-tray-how {
+    flex: 1 1 12rem;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
   }
 
   .inv-because {
