@@ -1,0 +1,253 @@
+// Import utility functions
+import { SOLAR_MASS_UNIT, EARTH_MASS_UNIT } from './constants.js';
+// The drawing policy, as far as the engine reads it (tests/bodyVisuals.test.js).
+import { DISPLAY_MIN_PX } from './bodyVisuals.js';
+// Re-exported for the drawers: the engine still reaching these keeps the build's
+// chunk groups, and every route's request count, as they were.
+export { currentTier } from './quality.js';
+export { stellarPropertiesFor } from './habitability.js';
+// The forces and the integrators (D-DECOMP-18, slice S4).
+import {
+  accelerationBreakdown,
+  gravitational_acceleration,
+  gravitySourcesFor,
+  getMostMassiveBody,
+  sampleTwoBodyOrbit,
+} from './engine/forces.js';
+// The state the rest of the engine reads (D-DECOMP-18, slice S1). The names the
+// facade used to export are re-exported below, live, so no importer changes.
+import {
+  bh_list,
+  planets,
+  stars,
+  gas_giants,
+  asteroids,
+  comets,
+  debris,
+  particles,
+  gwaves,
+  gravity_ripples,
+  neutron_stars,
+  white_dwarfs,
+  galaxies,
+  accretion_disk_particles,
+  PhysicsObject_id_counter,
+  resetPhysicsObjectCounter,
+  setPhysicsObjectCounter,
+  state,
+  setStateReference,
+  registerBodyDrawers,
+  particlePool,
+  registerEffects,
+  physicsSettings,
+  updatePhysicsSettings,
+  getPhysicsSetting,
+  getSimulationTime,
+  resetSimulationTime,
+  setSimulationTime,
+  liveBodyCount,
+  setDetailScale,
+  getDetailScale,
+  getTrailTick,
+  resetTrailTick,
+  trailBudget,
+  bumpWorldGeneration,
+  MIN_INTERACTION_DISTANCE,
+  minInteractionDistance,
+  MASS_UNIT_KG,
+  INTEGRATORS,
+  activeIntegrator,
+} from './engine/state.js';
+// Conservation and energy (slice S3), re-exported live below.
+import {
+  clearObjectEnergyHistory,
+  clearEnergyHistory,
+  updateEnergyHistory,
+} from './engine/conservation.js';
+// The events and the step listeners (slice S2), re-exported live.
+import {
+  DT,
+  ABSORB_BUFFER,
+  BH_RADIUS_BASE,
+  PLANET_RADIUS,
+  GAS_GIANT_RADIUS,
+  ASTEROID_RADIUS,
+  STAR_OBJ_RADIUS,
+  NEUTRON_STAR_RADIUS,
+  WHITE_DWARF_RADIUS,
+  DEBRIS_RADIUS,
+  MAX_STAR_MASS_BEFORE_BH,
+  GAS_GIANT_TO_STAR_THRESHOLD,
+  JUPITER_MASS_UNIT,
+  CERES_MASS_UNIT,
+  HALLEY_MASS_UNIT,
+  DEBRIS_MASS_UNIT,
+  absorb_into_black_hole,
+  PhysicsObject,
+  Planet,
+  GasGiant,
+  Asteroid,
+  Debris,
+  AccretionDiskParticle,
+  StarObject,
+  NeutronStar,
+  WhiteDwarf,
+  GALAXY_RADIUS,
+  Galaxy,
+  Comet,
+  syncReportedMass,
+} from './engine/bodies.js';
+import { defaultAppearance, BlackHole } from './engine/blackHole.js';
+// Collisions, mergers and their explosions (slice S6).
+import {
+  check_stellar_collapse,
+  handle_collisions,
+  handle_rocky_collisions,
+  handle_star_merging,
+  handle_star_object_collisions,
+} from './engine/collisions.js';
+// The step, the host seam and the viewport hooks (slice S7).
+import {
+  applyFollow,
+  barycenterBodies,
+  findObjectAtPosition,
+  screen_to_world,
+  setPhysicsWorkerUrl,
+  updatePhysics,
+  world_to_screen,
+} from './engine/step.js';
+
+// The Barnes-Hut Worker's file, resolved from here (its bundle sits beside this
+// one in the build, and beside this file in the sources).
+setPhysicsWorkerUrl(new URL('./physicsWorker.js', import.meta.url));
+export { simulation, onPhysicsStep } from './engine/events.js';
+export { NOMINAL_RADIUS } from './engine/bodies.js';
+export { className } from './engine/collisions.js';
+export {
+  getWorldGeneration,
+  getInterventionEpoch,
+  noteIntervention,
+} from './engine/state.js';
+
+export { DISPLAY_MIN_PX as DRAW_MIN_RADIUS_PX };
+export {
+  getAbsorbedSpinAngularMomentum,
+  getDiscardedAbsorptionMomentum,
+  resetAbsorptionAccounting,
+  conservedQuantities,
+  conservationDrift,
+  resetConservationBaseline,
+  conservationCaveats,
+  calculateKineticEnergy,
+  calculateGravitationalPotentialEnergy,
+  calculateTotalPotentialEnergy,
+  calculateObjectEnergy,
+  getAllPhysicsObjects,
+  getObjectEnergyHistory,
+  clearAllEnergyHistory,
+  getObjectEnergyStats,
+  getEnergySystemMemoryStats,
+  trimAllEnergyHistory,
+  updateEnergySystemConfig,
+} from './engine/conservation.js';
+
+export {
+  PhysicsObject,
+  Planet,
+  GasGiant,
+  Asteroid,
+  Comet,
+  Debris,
+  BlackHole,
+  StarObject,
+  NeutronStar,
+  WhiteDwarf,
+  Galaxy,
+  AccretionDiskParticle,
+  particlePool,
+  gravitational_acceleration,
+  world_to_screen,
+  screen_to_world,
+  updatePhysics,
+  handle_collisions,
+  handle_star_merging,
+  handle_star_object_collisions,
+  handle_rocky_collisions,
+  check_stellar_collapse,
+  findObjectAtPosition,
+  applyFollow,
+  DT,
+  SOLAR_MASS_UNIT,
+  EARTH_MASS_UNIT,
+  JUPITER_MASS_UNIT,
+  MASS_UNIT_KG,
+  INTEGRATORS,
+  activeIntegrator,
+  getSimulationTime,
+  resetSimulationTime,
+  setSimulationTime,
+  absorb_into_black_hole,
+  gravitySourcesFor,
+  accelerationBreakdown,
+  syncReportedMass,
+  CERES_MASS_UNIT,
+  HALLEY_MASS_UNIT,
+  DEBRIS_MASS_UNIT,
+  ABSORB_BUFFER,
+  MIN_INTERACTION_DISTANCE,
+  minInteractionDistance,
+  BH_RADIUS_BASE,
+  PLANET_RADIUS,
+  GAS_GIANT_RADIUS,
+  ASTEROID_RADIUS,
+  STAR_OBJ_RADIUS,
+  NEUTRON_STAR_RADIUS,
+  WHITE_DWARF_RADIUS,
+  GALAXY_RADIUS,
+  DEBRIS_RADIUS,
+  MAX_STAR_MASS_BEFORE_BH,
+  GAS_GIANT_TO_STAR_THRESHOLD,
+  bh_list,
+  planets,
+  stars,
+  gas_giants,
+  asteroids,
+  comets,
+  debris,
+  particles,
+  gwaves,
+  gravity_ripples,
+  neutron_stars,
+  white_dwarfs,
+  galaxies,
+  accretion_disk_particles,
+  PhysicsObject_id_counter,
+  state,
+  resetPhysicsObjectCounter,
+  resetTrailTick,
+  getTrailTick,
+  trailBudget,
+  barycenterBodies,
+  bumpWorldGeneration,
+  setPhysicsObjectCounter,
+  updatePhysicsSettings,
+  getPhysicsSetting,
+  setDetailScale,
+  getDetailScale,
+  setStateReference,
+  registerBodyDrawers,
+  registerEffects,
+  // The live values the drawers read (js/bodyDraw.js, js/bodyDrawSky.js). The
+  // engine keeps them because it owns them: it reassigns the settings, sets
+  // the count of bodies on screen each step and builds the black hole's
+  // appearance from the same default.
+  physicsSettings,
+  liveBodyCount,
+  defaultAppearance,
+  updateEnergyHistory,
+  clearObjectEnergyHistory,
+  clearEnergyHistory,
+  // Orbit preview helpers
+  getMostMassiveBody,
+  sampleTwoBodyOrbit,
+};

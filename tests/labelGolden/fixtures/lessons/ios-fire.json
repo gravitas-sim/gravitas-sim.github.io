@@ -1,0 +1,61 @@
+{
+ "id": "ios-fire",
+ "static": {
+  "en": {
+   "units": [
+    ["steps.heating-at-two-eccentricities.fields.0.unit",""],
+    ["steps.heating-at-two-eccentricities.fields.1.unit",""],
+    ["steps.find-the-interiors.fields.0.unit",""],
+    ["steps.find-the-interiors.fields.1.unit",""],
+    ["steps.find-the-interiors.fields.2.unit",""],
+    ["steps.find-the-interiors.fields.3.unit",""],
+    ["steps.how-far-from-the-maximum.unit",""],
+    ["steps.how-wide-is-the-bound.unit",""]
+   ],
+   "numbered": [
+    ["steps.heating-at-two-eccentricities.fields.0.label","Heating at Io’s eccentricity (10¹³ W)"],
+    ["steps.heating-at-two-eccentricities.fields.1.label","Heating at twice that eccentricity (10¹³ W)"],
+    ["steps.find-the-interiors.fields.0.label","First pair: k2"],
+    ["steps.find-the-interiors.fields.2.label","Second pair: k2"]
+   ]
+  },
+  "es": {
+   "units": [],
+   "numbered": [
+    ["steps.heating-at-two-eccentricities.fields.0.label","Calentamiento con la excentricidad de Ío (10¹³ W)"],
+    ["steps.heating-at-two-eccentricities.fields.1.label","Calentamiento con el doble de esa excentricidad (10¹³ W)"],
+    ["steps.find-the-interiors.fields.0.label","Primer par: k2"],
+    ["steps.find-the-interiors.fields.2.label","Segundo par: k2"]
+   ]
+  }
+ },
+ "numeric": {
+  "answers": [
+   {
+    "sid": "how-far-from-the-maximum",
+    "answer": "17",
+    "tolerance": "0.5",
+    "unit": ""
+   },
+   {
+    "sid": "how-wide-is-the-bound",
+    "answer": "2.67",
+    "tolerance": "0.2",
+    "unit": ""
+   }
+  ],
+  "decimals": []
+ },
+ "precision": [],
+ "steps": {
+  "en": {
+   "heating-at-two-eccentricities": {
+    "validate": {"calls":232,"distinct":2,"digest":"eb51fa3623c193d2","samples":[null,{"level":"error","message":"Leave k2 and Q as the instrument opens, change only the eccentricity, and take the Heating at 0.0041 and then at twice that."}]}
+   },
+   "find-the-interiors": {
+    "validate": {"calls":242,"distinct":3,"digest":"cd196e78fe041b2b","samples":[null,{"level":"error","message":"Both pairs must be ones the sliders can set: k2 from 0.1 to 1.5 and Q from 5 to 500."},{"level":"error","message":"Too much: one of your pairs gives more heat than Io is observed to radiate. Read the row Heating against the observed range, and change k2 or Q to bring it inside."}]}
+   }
+  },
+  "es": "same"
+ }
+}

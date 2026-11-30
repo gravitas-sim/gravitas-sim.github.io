@@ -1,0 +1,1795 @@
+/* =============================================================================
+   Historical Gravitas styles.
+   Wrapped in the `legacy` cascade layer (declared in tokens.css) so that
+   css/components.css can override it on layer order instead of !important.
+   New work belongs in tokens.css or components.css, not here.
+   ========================================================================== */
+@layer legacy {
+  /* Floating close chip for small screens */
+  .floating-close-chip {
+    background: rgba(0, 0, 0, 0.55);
+  }
+
+  /* ===== Splash screen ===== */
+  #splash {
+    position: fixed;
+    inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-color);
+    z-index: 3000; /* above every UI element */
+    opacity: 0;
+    animation:
+      splashFadeIn 1.6s ease-out 0s forwards,
+      splashFadeOut 1.2s ease-in 2.3s forwards;
+  }
+
+  /* The startup lifecycle. An inline script in index.html's head sets
+     html[data-startup] before the first paint: "splash" for a genuine startup,
+     "skip" for every other load (an internal navigation, a reload, a back or
+     forward, a duplicated tab), "failsafe" if the sequence did not finish in
+     six seconds. The shell is in the markup and the splash is a fade-in from
+     transparent, so without this the navigation painted first. The skip case
+     runs the same splashFadeOut with no time, so main.js's one reveal path
+     still runs and sets the same flags. */
+  html[data-startup='splash']:has(#splash) .gs-shell {
+    visibility: hidden;
+  }
+  html[data-startup='skip'] #splash {
+    animation: splashFadeOut 0.01ms linear 0s forwards;
+  }
+  html[data-startup='failsafe'] #splash {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #splash {
+      animation-delay: 0s;
+    }
+  }
+
+  /* Hide UI elements during splash screen */
+  .ui-container,
+  #overlay,
+  #scenarioInfoDisplay,
+  .mobile-menu-toggle {
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 1s ease-in,
+      visibility 0s linear 1s;
+    pointer-events: none;
+  }
+
+  /* Show UI elements after splash */
+  .ui-container.showUI,
+  #scenarioInfoDisplay.showUI,
+  .mobile-menu-toggle.showUI {
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 1s ease-in,
+      visibility 0s linear 0s;
+    pointer-events: auto;
+  }
+
+  /* Special handling for overlay to include its fade-in animation */
+  #overlay.showUI {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    animation: fadeInOverlay 1.5s ease-out forwards;
+  }
+  #splash .splash-wordmark {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: clamp(4rem, 8vw, 8rem);
+    letter-spacing: 0.12em;
+    color: var(--primary-color);
+    text-shadow: 0 0 25px var(--primary-color);
+    opacity: 0;
+    animation: logoFadeIn 1s ease-out 0.3s forwards;
+  }
+
+  @keyframes logoFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /*  hidden until JS adds .showCanvas  */
+  #simulationCanvas,
+  #starfieldCanvas {
+    opacity: 0; /* fully transparent       */
+    visibility: hidden; /* not rendered at all     */
+    transition: opacity 1.2s ease-in; /* fade-in only */
+  }
+
+  /* The whole page used to carry
+       filter: hue-rotate(var(--theme-hue-shift))
+               contrast(var(--theme-contrast))
+               brightness(var(--theme-brightness));
+     for "global color grading". No theme ever set those three tokens: they
+     were declared once as 0deg/1/1 and left there, so the filter was the
+     identity and changed nothing on screen.
+
+     It was not free. A filter on html/body promotes the entire document,
+     including both full-screen canvases, into a filtered composited layer that
+     has to be re-filtered on every paint - which for this application is every
+     frame - and it makes html a containing block for fixed-position elements,
+     which is not what any of the panels expect. Removing it is invisible and
+     saves a full-screen composite pass per frame.
+
+     Theme color lives in tokens.css, where each theme redefines the palette
+     directly; that is the mechanism this was duplicating badly. */
+
+  /*  added by JS after splash is gone  */
+  #simulationCanvas.showCanvas,
+  #starfieldCanvas.showCanvas {
+    visibility: visible; /* render now              */
+    opacity: 1; /* and fade up to opaque   */
+  }
+
+  /* --- keyframes --- */
+  @keyframes splashFadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes splashFadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+
+  /* Design tokens now live in css/tokens.css (@layer tokens). */
+
+  /* === layered canvases === */
+  .sim-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #starfieldCanvas {
+    z-index: 1;
+  } /* back-most */
+  #simulationCanvas {
+    z-index: 2;
+  } /* front */
+
+  /* Responsive layout system */
+  html {
+    box-sizing: border-box;
+  }
+
+  *,
+  *:before,
+  *:after {
+    box-sizing: inherit;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Ensure clean splash screen start */
+  html,
+  body {
+    background-color: var(--bg-color);
+  }
+
+  /* Main simulation container */
+  .simulation-container {
+    position: relative;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    opacity: 0;
+    animation: fadeInSimulation 1.5s ease-out forwards;
+  }
+
+  @keyframes fadeInSimulation {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* No object-fit. A canvas whose intrinsic size differs from its CSS box is
+     stretched to fill it by default, which is exactly what is wanted when the
+     backing store is deliberately a different size - at the low tier, or at any
+     device-pixel ratio above 1. `cover` would instead preserve the aspect ratio
+     and CROP, and it would do it silently: the moment the two boxes diverged
+     the edges of the simulation would stop being drawn, with nothing on screen
+     to say so and every coordinate still internally consistent. It never fired
+     only because the backing store was always exactly innerWidth by
+     innerHeight, which is the assumption this change removes. */
+  #simulationCanvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #starfieldCanvas {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #overlay {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--c13);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+    pointer-events: none;
+    line-height: 1.6;
+    max-width: 384px; /* ~1.2x wider than previous 320px */
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+    background: var(--c1);
+    padding: 10px;
+    transition: all 0.3s ease;
+  }
+
+  /* When minimized, enable pointer events for the entire overlay */
+  #overlay.minimized {
+    pointer-events: auto !important;
+  }
+
+  /* Overlay minimize button */
+  .overlay-minimize-btn {
+    background: var(--c9);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    /* The button's own declaration beats the overlay's inherited
+       pointer-events: none, and no other rule sets pointer-events, opacity or
+       visibility on it, so none of the three needs !important. */
+    pointer-events: auto;
+    display: flex !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    /* Ensure button is always visible when overlay is visible */
+    opacity: 1;
+    /* Force visibility */
+    visibility: visible;
+  }
+
+  .overlay-minimize-btn:hover {
+    background: var(--c9);
+    box-shadow: 0 2px 8px var(--c1);
+  }
+
+  .overlay-minimize-btn:active {
+    transform: scale(0.95);
+  }
+
+  @keyframes fadeInOverlay {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* The readout is no longer hidden on small screens — it collapses instead.
+     Hiding it outright meant a phone user could not see object counts, zoom,
+     speed or the controls hint at all. See the mobile block in
+     components.css. */
+
+  #scenarioInfoDisplay {
+    position: fixed;
+    top: calc(15px + var(--shell-height, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(90%, 640px);
+    max-width: 600px;
+    padding: 10px 20px;
+    background: var(--panel-bg);
+    border: 1px solid var(--separator-color);
+    border-radius: 8px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 1s ease-in,
+      visibility 0s linear 1s;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    animation: fadeInScenarioInfo 1.5s ease-out forwards;
+  }
+
+  @keyframes fadeInScenarioInfo {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-20px);
+    }
+    to {
+      opacity: 0;
+      transform: translateX(-50%) translateY(0);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    #overlay {
+      font-size: 12px;
+      max-width: calc(100vw - 20px);
+      padding: 8px;
+    }
+
+    #scenarioInfoDisplay {
+      top: calc(10px + var(--shell-height, 0px));
+      width: 95%;
+      max-width: none;
+      padding: 8px 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #overlay {
+      font-size: 11px;
+      max-width: calc(100vw - 20px);
+      padding: 6px;
+    }
+
+    #scenarioInfoDisplay {
+      top: calc(5px + var(--shell-height, 0px));
+      width: 98%;
+      padding: 6px 12px;
+    }
+  }
+
+  #scenarioInfoDisplay.visible {
+    opacity: 1;
+  }
+  #scenarioInfoDisplay h4 {
+    margin: 0 0 5px 0;
+    font-size: 18px;
+    color: var(--primary-color);
+    font-weight: 600;
+  }
+  #scenarioInfoDisplay p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--text-color);
+    line-height: 1.4;
+  }
+
+  /* The object inspector lives in css/components.css now. It was 615 lines of
+     legacy shell here - a 600px modal with a 2px cyan border, a 20px blur and
+     four separate glows - and none of it used a design token. */
+
+  /* Rendering performance hints for large canvases */
+  #simulationCanvas,
+  #starfieldCanvas {
+    will-change: transform;
+    contain: strict;
+  }
+
+  /* Responsive UI Container */
+  .ui-container {
+    position: fixed;
+    max-width: calc(100vw - 30px);
+    /* Opacity is owned by the .showUI / .is-open classes, not by an entrance
+       animation. A CSS animation outranks every cascade layer, so while
+       fadeInUI held opacity here the narrow-screen menu could open to a fully
+       transparent panel if the animation had not run to completion. */
+  }
+
+  @keyframes fadeInUI {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Hide mobile instructions by default on desktop */
+  #mobileInstructions {
+    display: none;
+  }
+
+  /* Mobile menu styles */
+  .mobile-menu-toggle {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .mobile-menu-toggle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px var(--c1);
+  }
+
+  .mobile-menu-toggle .hamburger {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .mobile-menu-toggle .hamburger:nth-child(1) {
+    top: 14px;
+  }
+
+  .mobile-menu-toggle .hamburger:nth-child(2) {
+    top: 22px;
+  }
+
+  .mobile-menu-toggle .hamburger:nth-child(3) {
+    top: 30px;
+  }
+
+  /* Responsive breakpoints */
+  @media (max-width: 1200px) {
+    .ui-button {
+      padding: 8px 12px !important;
+      font-size: 13px !important;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    /* Hide desktop UI container on mobile and tablet */
+    /* The rail is no longer hidden on narrow screens - it *is* the menu the
+       hamburger opens. See the narrow-screen block in components.css. */
+
+    #mobileInstructions {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--surface-1);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--c10);
+      border-radius: 15px;
+      padding: 20px;
+      z-index: 2000;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .mobile-instructions-content h3 {
+      margin: 0 0 15px 0;
+      color: var(--primary-color);
+      font-size: 18px;
+    }
+
+    .mobile-instructions-content p {
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+  }
+
+  .ui-button {
+    text-align: center;
+  }
+
+  /* The measurement tools. A wrapping row rather than one button per line:
+     three short labels stacked would push the rest of the Tools section below
+     the fold on a laptop, and they belong together as a set. */
+  .measure-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .measure-btn {
+    flex: 1 1 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  /* The stopwatch's four transport buttons carry one- and two-character
+     labels, so they pair up two to a row rather than costing four rows of a
+     rail that is already long. */
+  #stopwatchControls .measure-btn {
+    flex: 1 1 calc(50% - 3px);
+  }
+
+  .speed-display {
+    font-weight: bold;
+  }
+
+  #settingsPanel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    /* Was 800px, which put two sections side by side at about 345px each and
+       left a slider 58px of track once its label column and value readout had
+       taken their share. The panel is a modal over a simulation, not a page, so
+       the extra width costs nothing and buys a control column wide enough to
+       aim with. */
+    max-width: 1040px;
+    height: 90vh;
+    max-height: 850px;
+    /* The theme's own panel surface. It was a fixed dark navy, so in Daylight
+       the panel stayed dark while everything the theme coloured inside it -
+       the course level, the section headings' text - turned dark too. */
+    background: color-mix(in srgb, var(--surface-1) 92%, transparent);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid var(--accent-line);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    z-index: 1000;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 1200px) {
+    #settingsPanel {
+      width: 92%;
+      max-width: 700px;
+      height: 88vh;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    #settingsPanel {
+      width: 95%;
+      max-width: none;
+      height: 95vh;
+      max-height: none;
+      top: 2.5%;
+      left: 2.5%;
+      transform: none;
+      border-radius: 15px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #settingsPanel {
+      width: 98%;
+      height: 98vh;
+      top: 1%;
+      left: 1%;
+      border-radius: 12px;
+    }
+    /* Keep settings header visible with close/cancel access */
+    .settings-header {
+      position: sticky;
+      top: 0;
+      z-index: 3;
+    }
+  }
+
+  /* The class is the animation: what the panel looks like on its way out. */
+  #settingsPanel.hidden {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.9);
+    pointer-events: none;
+    filter: blur(10px);
+  }
+
+  /* And this is being closed. The rule above leaves display: flex and
+     visibility: visible alone, so without this the panel is invisible and
+     still fully present: in the tab order, in the accessibility tree, and
+     announced as a dialog that is not on screen. js/dialog.js sets the
+     attribute once the closing transition has finished, so the panel animates
+     out rather than vanishing. */
+  #settingsPanel[hidden] {
+    display: none;
+  }
+
+  /* A panel heading, on the type scale, in tokens.
+     -----------------------------------------------------------------------
+     It was 28px centered accent-colored text under a 20-pixel glow of
+     hardcoded #00aaff, on a gradient and a border of two more shades of the
+     same hardcoded blue - four separate blues, none of them the theme's, on
+     the largest piece of text in the interface. In Spanish it wrapped to two
+     lines and took a fifth of a phone screen to say "Settings". */
+  .settings-header {
+    padding: var(--space-4) var(--space-5);
+    text-align: left;
+    font-size: var(--text-lg);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .settings-content {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 25px 35px;
+    background: var(--surface-inset);
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px 35px;
+    align-items: center;
+  }
+
+  @media (max-width: 1200px) {
+    .settings-grid {
+      gap: 20px 25px;
+    }
+  }
+
+  @media (max-width: 1200px) {
+    .settings-grid {
+      gap: 15px 20px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .settings-grid {
+      gap: 12px 15px;
+    }
+  }
+
+  .setting-label {
+    justify-self: end;
+    text-align: right;
+    font-size: 15px;
+    color: var(--text-primary);
+  }
+
+  .setting-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .setting-control input[type='range'] {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    background: linear-gradient(
+      90deg,
+      var(--c10),
+      var(--accent-soft)
+    );
+    border-radius: 10px;
+    outline: none;
+    box-shadow: inset 0 2px 4px var(--c1);
+  }
+  .setting-control input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-strong));
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow:
+      0 2px 8px var(--accent-line),
+      inset 0 1px 0 var(--c9);
+    transition: all 0.2s ease;
+  }
+  .setting-control input[type='range']::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+    box-shadow:
+      0 4px 12px var(--accent-line),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .setting-control .value-display {
+    min-width: 60px;
+    text-align: left;
+    font-family: 'Roboto Mono', monospace;
+    color: var(--text-primary);
+  }
+
+  .setting-control select {
+    width: 100%;
+  }
+
+  /* Style dropdown options (limited support, but improves look on some browsers) */
+  .setting-control select option {
+    border-radius: 8px;
+    padding: 8px 14px;
+    background: var(--surface-2);
+    color: var(--c3);
+    font-size: 15px;
+    transition: background 0.18s;
+  }
+
+  .setting-control select option:checked,
+  .setting-control select option:focus,
+  .setting-control select option:active {
+    background: var(--c14);
+    color: var(--c3);
+  }
+
+  .setting-control input[type='color'] {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    width: 50px;
+    height: 30px;
+    background-color: transparent;
+    border: 2px solid var(--c10);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px var(--c4);
+  }
+  .setting-control input[type='color']:hover {
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--c1);
+  }
+  .setting-control input[type='color']::-webkit-color-swatch {
+    border-radius: 6px;
+    border: none;
+  }
+
+  .settings-footer {
+    padding: 25px 30px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    background: var(--accent-soft);
+    border-top: 1px solid var(--accent-line);
+  }
+
+  .footer-button {
+    padding: 12px 28px;
+    font-size: 16px;
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--c10);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    box-shadow:
+      0 2px 8px var(--c4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .footer-button:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 6px 16px var(--c1),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+  #settingsApply {
+    background: linear-gradient(
+      135deg,
+      rgba(40, 167, 69, 0.8),
+      rgba(40, 167, 69, 0.6)
+    );
+    border-color: rgba(40, 167, 69, 0.4);
+  }
+  #settingsApply:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(40, 167, 69, 0.9),
+      rgba(40, 167, 69, 0.7)
+    );
+    border-color: rgba(40, 167, 69, 0.6);
+  }
+
+  /* Demo mode button styling */
+  .demo-mode-btn {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 107, 53, 0.8),
+      rgba(247, 147, 30, 0.6)
+    );
+    border-color: rgba(255, 107, 53, 0.4);
+    transition: all 0.3s ease;
+  }
+
+  .demo-mode-btn:hover {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 122, 68, 0.9),
+      rgba(255, 167, 38, 0.7)
+    );
+    border-color: rgba(255, 107, 53, 0.6);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.3);
+  }
+
+  .demo-mode-btn.active {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 68, 68, 0.9),
+      rgba(204, 51, 51, 0.7)
+    );
+    border-color: rgba(255, 68, 68, 0.6);
+    animation: demoPulse 2s infinite;
+  }
+
+  @keyframes demoPulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 68, 68, 0);
+    }
+  }
+
+  #bhMassesModal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 90%;
+    max-width: 450px;
+    background-color: var(--panel-bg);
+    border: 1px solid var(--primary-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow-lg);
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+  }
+
+  #bhMassesModal.hidden {
+    display: none;
+  }
+  .bh-masses-header {
+    text-align: center;
+    padding: 15px;
+    font-size: 20px;
+    color: var(--primary-color);
+  }
+  .bh-masses-content {
+    padding: 20px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    max-height: 50vh;
+    overflow-y: auto;
+  }
+  /* Keep BH masses modal header visible */
+  .bh-masses-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--surface-1);
+  }
+  .bh-mass-item {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: center;
+    gap: 15px;
+  }
+  .bh-mass-item label {
+    justify-self: end;
+    text-align: right;
+  }
+  .bh-mass-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bh-mass-control input[type='range'] {
+    flex-grow: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 5px;
+    border-radius: 5px;
+    outline: none;
+  }
+  .bh-mass-control input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .bh-mass-control .value-display {
+    min-width: 60px;
+    text-align: left;
+    font-family: 'Roboto Mono', monospace;
+  }
+  .bh-masses-footer {
+    padding: 15px;
+    text-align: center;
+  }
+
+  /* --- Preset title / summary box --- */
+  .preset-info {
+    margin: 18px 0 10px;
+    padding: 12px 16px;
+    background: var(--surface-inset);
+    border: 1px solid var(--separator-color);
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .preset-info h4 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    color: var(--primary-color);
+  }
+
+  /* --- Preset Scenario Dropdown Custom Styles --- */
+  #settingsGrid select,
+  .settings-grid select,
+  .setting-control select {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: 1.5px solid var(--accent-line);
+    background: var(--surface-2);
+    color: var(--c13);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s,
+      background 0.2s;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+  }
+
+  #settingsGrid select:focus,
+  .settings-grid select:focus,
+  .setting-control select:focus {
+    border-color: var(--c14);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    background: var(--surface-2);
+  }
+
+  #settingsGrid select:hover,
+  .settings-grid select:hover,
+  .setting-control select:hover {
+    background: var(--surface-3);
+    border-color: var(--c14);
+  }
+
+  /* Option hover/focus workaround for modern browsers */
+  #settingsGrid select option:checked,
+  .settings-grid select option:checked,
+  .setting-control select option:checked {
+    background: var(--surface-3);
+    color: var(--c3);
+  }
+
+  /* For browsers that support it, highlight hovered option */
+  #settingsGrid select option:hover,
+  .settings-grid select option:hover,
+  .setting-control select option:hover {
+    background: var(--accent-deep) !important;
+    color: var(--c3) !important;
+  }
+
+  /* Add a dropdown arrow (optional, for style) */
+  #settingsGrid select,
+  .settings-grid select,
+  .setting-control select {
+    background-image: url('data:image/svg+xml;utf8,<svg fill="%23e0e0e0" height="20" viewBox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M7 10l5 5 5-5z"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 18px 18px;
+    padding-right: 38px;
+  }
+
+  /* Scenario List Modal Styles */
+  #scenarioListModal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(13, 13, 26, 0.92);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.5s ease-out,
+      visibility 0s linear 0.5s;
+  }
+  #scenarioListModal:not(.hidden) {
+    display: flex !important;
+    opacity: 1;
+    visibility: visible;
+    transition:
+      opacity 0.5s ease-out,
+      visibility 0s linear 0s;
+    animation: scenarioMenuFadeIn 0.5s ease-out;
+  }
+  #scenarioListContent {
+    position: relative;
+    scrollbar-width: thin;
+    scrollbar-color: var(--range-track) transparent;
+  }
+  #scenarioListContent::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(79, 172, 254, 0.05) 0%,
+      rgba(0, 242, 254, 0.05) 100%
+    );
+    border-radius: 20px;
+    pointer-events: none;
+  }
+
+  #closeScenarioList {
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 40px;
+    right: calc(50% - 45vw + 32px);
+    flex-shrink: 0;
+    z-index: 1002;
+  }
+
+  #closeScenarioList:hover {
+    box-shadow: 0 4px 12px var(--c1);
+  }
+  #scenarioListItems {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--range-track) transparent;
+  }
+
+  /* Custom scrollbar styling for WebKit browsers */
+  #scenarioListItems::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #scenarioListItems::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  #scenarioListItems::-webkit-scrollbar-thumb {
+    background: var(--range-track);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  #scenarioListItems::-webkit-scrollbar-thumb:hover {
+    background: #777;
+  }
+
+  /* Custom scrollbar styling for main scenario list content */
+  #scenarioListContent::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  #scenarioListContent::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 3px;
+  }
+
+  #scenarioListContent::-webkit-scrollbar-thumb {
+    background: var(--range-track);
+    border-radius: 3px;
+    transition: background 0.2s ease;
+  }
+
+  #scenarioListContent::-webkit-scrollbar-thumb:hover {
+    background: #777;
+  }
+
+  /* Responsive typography */
+
+  #closeScenarioList {
+    transition:
+      background 0.2s,
+      transform 0.18s;
+  }
+
+  @keyframes scenarioMenuFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 1200px) {
+    #closeScenarioList {
+      top: 24px;
+      right: calc(50% - 47.5vw + 20px);
+    }
+
+    #scenarioListItems {
+      gap: 8px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    #scenarioListContent {
+      margin: 0;
+    }
+
+    #closeScenarioList {
+      top: 12px;
+      right: 8px;
+    }
+
+    #scenarioListItems {
+      gap: 6px;
+      width: 100%;
+    }
+  }
+
+  .sonification-toggle {
+    font-size: 12px;
+    line-height: 1;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+    pointer-events: auto;
+  }
+
+  .sonification-toggle:hover {
+    box-shadow: 0 0 0 1px var(--accent-line);
+  }
+
+  .sonification-toggle[data-state='active'] {
+    color: var(--c3);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+
+  .sonification-toggle[data-state='disabled'] {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .overlay-stats {
+    margin-top: 12px;
+  }
+
+  /* ===== Settings Info Icons ===== */
+  .setting-info-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    box-shadow: 0 2px 4px var(--c4);
+    position: relative;
+    z-index: 10;
+  }
+
+  .setting-info-icon:hover {
+    background: linear-gradient(135deg, #3a8be8 0%, #00d0e0 100%);
+    transform: scale(1.1);
+    box-shadow:
+      0 4px 8px var(--c1),
+      0 0 10px rgba(0, 255, 255, 0.3);
+  }
+
+  .setting-info-icon:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 2px var(--c4);
+  }
+
+  .setting-info-icon:focus-visible {
+    outline: var(--focus-ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .setting-label-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .setting-label {
+    flex: 1;
+  }
+
+  /* Responsive adjustments for info icons */
+  @media (max-width: 1200px) {
+    .setting-info-icon {
+      width: 16px;
+      height: 16px;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .setting-info-icon {
+      width: 15px;
+      height: 15px;
+      font-size: 10px;
+      margin-left: 4px;
+    }
+  }
+
+  /* ===== Mass Adjustment Slider Styles ===== */
+  /* Responsive design for mass slider */
+
+  /* ===== Transformation Notification Styles ===== */
+  .transformation-notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(
+      135deg,
+      rgba(0, 170, 255, 0.95),
+      rgba(0, 255, 170, 0.95)
+    );
+    border: 2px solid var(--c9);
+    border-radius: 12px;
+    padding: 15px 20px;
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    z-index: 10000;
+    box-shadow: 0 8px 32px var(--accent-line);
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+  }
+
+  .transformation-notification.visible {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .transformation-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .transformation-icon {
+    font-size: 20px;
+    animation: sparkle 1.5s ease-in-out infinite;
+  }
+
+  .transformation-text {
+    text-shadow: 0 2px 4px var(--c1);
+  }
+
+  @keyframes sparkle {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+    }
+    50% {
+      transform: scale(1.2) rotate(180deg);
+    }
+  }
+
+  /* Responsive design for transformation notification */
+  @media (max-width: 1200px) {
+    .transformation-notification {
+      top: 10px;
+      right: 10px;
+      left: 10px;
+      font-size: 14px;
+      padding: 12px 16px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .transformation-notification {
+      font-size: 13px;
+      padding: 10px 14px;
+    }
+
+    .transformation-icon {
+      font-size: 18px;
+    }
+  }
+
+  /* Refresh button specific styling */
+  #refreshEnergyChart {
+    background: rgba(0, 255, 136, 0.2);
+    border-color: var(--c11);
+  }
+
+  #refreshEnergyChart:hover {
+    background: rgba(0, 255, 136, 0.3);
+    border-color: rgba(0, 255, 136, 0.6);
+  }
+
+  #refreshEnergyChart:active {
+    background: var(--c11);
+  }
+
+  #refreshEnergyChart.auto-refresh-active {
+    background: rgba(0, 255, 136, 0.3);
+    border-color: rgba(0, 255, 136, 0.8);
+    box-shadow: 0 0 8px var(--c11);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 8px var(--c11);
+    }
+    50% {
+      box-shadow: 0 0 12px rgba(0, 255, 136, 0.6);
+    }
+  }
+
+  /* Responsive design for energy tab */
+  /* TODO: REMOVE - Energy tab responsive styles to be replaced */
+
+  /* Collecting data message styles */
+  .collecting-message {
+    display: none;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--c4);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    margin: 15px 0;
+  }
+
+  .collecting-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .collecting-spinner {
+    width: 30px;
+    height: 30px;
+    border: 3px solid var(--c15);
+    border-top: 3px solid var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+
+  .collecting-text {
+    color: var(--c13);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  @keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .collecting-message {
+      padding: 30px 15px;
+    }
+
+    .collecting-spinner {
+      width: 25px;
+      height: 25px;
+      border-width: 2px;
+    }
+
+    .collecting-text {
+      font-size: 13px;
+    }
+  }
+
+  /* The stat rows used to carry a CSS pseudo-element tooltip built from their
+     title attribute. It is gone with the rest of the old inspector: the
+     redesigned rows use the native title, and anything a reader actually needs
+     is a visible label rather than something only a mouse can find. */
+
+  /* The spacetime view's own geometry.
+     -----------------------------------------------------------------------
+     This rule went missing at some point, and with it every property that put
+     the panel anywhere: without `position` the element fell back into the
+     document flow, below a simulation container that is already 100vh tall,
+     so opening the view scrolled nothing into sight on a page whose body does
+     not scroll. It rendered perfectly, 900px below the bottom of the window.
+     The `.visible` rule below and the mobile override further down are the two
+     fragments that survived, and neither does anything without this.
+
+     It is anchored in the bottom-left corner because that is where the
+     instruments live - the light curve, radial velocity, astrometry and the
+     rotation curve all stack there - and the spacetime view is another
+     instrument, not a different kind of window. js/observationLayout.js
+     stacks it with them, so opening it never covers one of the others. */
+  .three-view-container {
+    position: fixed;
+    left: 20px;
+    bottom: 120px;
+    /* The light curve's footprint exactly, so a stack of two behaves the same
+       whichever two instruments are open. Both are resizable from there. */
+    width: 420px;
+    height: 320px;
+    min-width: 300px;
+    min-height: 240px;
+    /* The stage inside is `flex: 1`, so the column here is what gives the
+       WebGL canvas its height. Anything that sets this element's display
+       inline has to set `flex`, not `block`. */
+    display: flex;
+    flex-direction: column;
+    z-index: 160;
+    opacity: 0;
+    transform: scale(0.98);
+    transform-origin: bottom left;
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease;
+    pointer-events: none;
+  }
+
+  .three-view-container.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  /* Disable transitions during drag/resize interactions to prevent lag */
+  .three-view-container.interacting {
+    transition: none;
+    user-select: none;
+  }
+
+  .three-view-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: grab; /* Indicates draggable */
+    flex-shrink: 0;
+  }
+
+  .three-view-toolbar:active {
+    cursor: grabbing;
+  }
+
+  .three-view-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    pointer-events: none; /* Let clicks pass through to toolbar for dragging */
+  }
+
+  .three-view-title {
+    text-transform: uppercase;
+  }
+
+  .three-toolbar-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .three-toolbar-btn {
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    cursor: pointer;
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .three-toolbar-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .three-view-stage {
+    position: relative;
+    width: 100%;
+    flex: 1; /* Take remaining height */
+    min-height: 0;
+    background: var(--space-far);
+  }
+
+  .three-view-stage canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  .three-view-hint {
+    text-align: center;
+    background: var(--c4);
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Top right, because the panel is pinned at the bottom left: a resize grip
+     belongs on the corner that moves, and this one grows the panel up and to
+     the right, away from the corner it is anchored by. */
+  .three-view-resize-handle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    cursor: nesw-resize;
+    z-index: 10;
+    background: linear-gradient(
+      45deg,
+      transparent 50%,
+      var(--accent-line) 50%
+    );
+    border-top-right-radius: 12px;
+  }
+
+  .three-view-resize-handle:hover {
+    background: linear-gradient(
+      45deg,
+      transparent 50%,
+      var(--accent) 50%
+    );
+  }
+
+  @media (max-width: 900px) {
+    .three-view-container {
+      right: 10px;
+      left: 10px;
+      bottom: 80px;
+      width: auto;
+      min-width: 0;
+      height: 300px;
+      transform: none !important; /* Disable complex transforms on mobile */
+    }
+
+    .three-view-container.visible {
+      transform: none !important;
+    }
+  }
+
+  /* ── Light Curve Panel ──────────────────────────────────────────── */
+
+  .light-curve-container {
+    position: fixed;
+    left: 20px;
+    bottom: 120px;
+    width: 420px;
+    height: 320px;
+    backdrop-filter: blur(6px);
+    z-index: 160;
+    display: flex;
+    flex-direction: column;
+    min-width: 280px;
+    min-height: 220px;
+  }
+
+  .light-curve-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .light-curve-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .light-curve-title {
+    text-transform: uppercase;
+  }
+
+  .light-curve-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .light-curve-btn {
+    background: var(--surface-2) !important;
+    border-radius: 6px !important;
+    border: 1px solid var(--c16) !important;
+    color: var(--text-primary) !important;
+    font-size: 11px !important;
+    padding: 4px 10px !important;
+    cursor: pointer !important;
+    min-width: auto;
+    box-shadow: none !important;
+  }
+
+  .light-curve-btn:hover {
+    background: var(--accent-line) !important;
+    transform: none !important;
+  }
+
+  .light-curve-stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    padding: 6px 8px;
+  }
+
+  .light-curve-stage canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+  }
+
+  /* The series chart fills the stage's padded box and takes its size from it. */
+  .light-curve-stage > .plot-host {
+    position: absolute;
+    inset: 6px 8px;
+  }
+
+  .light-curve-hint {
+    text-align: center;
+    background: var(--surface-inset);
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .light-curve-info-btn {
+    background: transparent !important;
+    border: 1px solid var(--c16) !important;
+    border-radius: 50% !important;
+    color: var(--accent) !important;
+    font-size: 13px !important;
+    width: 24px !important;
+    height: 24px !important;
+    min-width: 0;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    line-height: 1 !important;
+  }
+
+  .light-curve-info-btn:hover {
+    background: var(--accent-soft) !important;
+    border-color: var(--accent) !important;
+    transform: none !important;
+  }
+
+  .light-curve-info-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: var(--surface-1);
+    padding: 16px 18px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .light-curve-info-overlay h4 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.03em;
+  }
+
+  .light-curve-info-overlay p {
+    margin: 0;
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--text-secondary);
+  }
+
+  .light-curve-info-overlay .lc-info-close {
+    align-self: flex-end;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--c16) !important;
+    border-radius: 6px !important;
+    color: var(--text-primary) !important;
+    font-size: 11px !important;
+    padding: 4px 14px !important;
+    cursor: pointer !important;
+    min-width: auto;
+    box-shadow: none !important;
+    margin-top: auto;
+  }
+
+  .light-curve-info-overlay .lc-info-close:hover {
+    background: var(--accent-line) !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 900px) {
+    .light-curve-container {
+      left: 10px;
+      right: 10px;
+      bottom: 80px;
+      width: auto;
+      height: 260px;
+    }
+  }
+
+  /* ==========================================================================
+     Reduced motion
+     --------------------------------------------------------------------------
+     css/tokens.css collapses --duration-* to 1ms, which covers everything in
+     components.css because that sheet uses the tokens. This sheet predates them
+     and animates with literal durations, including four that never stop: the
+     demo pulse, the sparkle, the generic pulse and the loading spinner. An
+     animation that repeats indefinitely is the kind most likely to cause harm,
+     and the kind WCAG 2.2.2 asks to be stoppable.
+
+     The simulation itself is deliberately untouched. Orbital motion is the
+     content - a planetarium that will not move is not an accessible
+     planetarium, it is a picture - and a reader who needs it still can pause
+     it from the transport bar, which is a real control rather than a media
+     query. That trade-off is written down in ACCESSIBILITY.md.
+     ======================================================================== */
+  @media (prefers-reduced-motion: reduce) {
+    /* Anything left that repeats forever runs once and stops. */
+    *,
+    *::before,
+    *::after {
+      animation-iteration-count: 1 !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

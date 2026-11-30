@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-KVWuDmsCLLIUHJyGub/dvXqfrLK4WMDibZoja4uEQrk=' 'sha256-TgIF0dMbkZBSSe+Omw4Nxtd9kuFjkn1MdIdiK4kPU04='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What Gravitas Has Been Checked Against</title>
+    <meta
+      name="description"
+      content="The scientific validation suite behind Gravitas: 442 checks of the physics engine against closed-form solutions and published values, each with its measured error, its tolerance, and a written reason for that tolerance."
+    />
+    <meta name="theme-color" content="#07080f" />
+    <link rel="canonical" href="https://gravitas-sim.online/validation/" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta
+      property="og:title"
+      content="What Gravitas Has Been Checked Against"
+    />
+    <meta
+      property="og:description"
+      content="442 physics checks with measured error, stated tolerance, and a reason for every tolerance. Run them yourself in the browser."
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://gravitas-sim.online/validation/" />
+    <meta
+      property="og:image"
+      content="https://gravitas-sim.online/social-card.png"
+    />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/page.css" />
+    <!-- shell:head -->
+<link rel="stylesheet" href="/css/shell.css" />
+<script>
+try {
+  const r = document.documentElement;
+  const t = localStorage.getItem('gravitas_theme');
+  if (['deep', 'observatory', 'daylight'].includes(t)) {
+    r.setAttribute('data-theme', t);
+    r.style.colorScheme = t === 'daylight' ? 'light' : 'dark';
+  }
+  const m = localStorage.gravitas_motion;
+  if (m === 'reduce' || m === 'step') r.dataset.motion = m;
+} catch {}
+(() => {
+  const sync = () => {
+    const el = document.querySelector('.gs-offline');
+    const box = el && el.querySelector('.gs-offline-box');
+    if (!el) return;
+    if (navigator.onLine) return box && box.remove();
+    if (box) return;
+    el.append(el.querySelector('template').content.cloneNode(true));
+    el.querySelector('button').onclick = () =>
+      el.querySelector('.gs-offline-box').remove();
+  };
+  addEventListener('offline', sync);
+  addEventListener('online', sync);
+  addEventListener('DOMContentLoaded', sync);
+  addEventListener('keydown', e => {
+    const box = document.querySelector('.gs-offline-box');
+    if (e.key === 'Escape' && box) box.remove();
+  });
+})();
+</script>
+<!-- /shell:head -->
+<!-- preload:head -->
+<link rel="modulepreload" href="/js/names.js" />
+<link rel="modulepreload" href="/js/physicsKinds.js" />
+<!-- /preload:head -->
+  </head>
+  <body class="doc-page">
+    <!-- shell:header main=main -->
+<a class="gs-skip" href="#main"><span class="gs-en">Skip to content</span><span class="gs-es" lang="es">Saltar al contenido</span></a>
+<header class="gs-shell">
+<a class="gs-brand" href="/#home"><span class="gs-vh"><span class="gs-en">Gravitas home</span><span class="gs-es" lang="es">Inicio de Gravitas</span></span><span aria-hidden="true">GRAVITAS</span></a>
+<button type="button" class="gs-toggle" aria-expanded="false" aria-controls="gs-nav" hidden><span class="gs-en">Menu</span><span class="gs-es" lang="es">Menú</span></button>
+<nav id="gs-nav" class="gs-nav" aria-label="Gravitas"><ul><li><a href="/" data-dest="explore"><span class="gs-en">Explore</span><span class="gs-es" lang="es">Explorar</span></a></li><li><a href="/library/" data-dest="learn"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a></li><li><a href="/observatory/" data-dest="observe"><span class="gs-en">Observe</span><span class="gs-es" lang="es">Observar</span></a></li><li><a href="/my-work/" data-dest="my-work"><span class="gs-en">My work</span><span class="gs-es" lang="es">Mi trabajo</span></a></li><li><a href="/teaching/" data-dest="teach"><span class="gs-en">Teach</span><span class="gs-es" lang="es">Enseñar</span></a></li></ul></nav>
+<div class="gs-controls" hidden>
+<label><span class="gs-vh"><span class="gs-en">Language</span><span class="gs-es" lang="es">Idioma</span></span><select data-gs-lang><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label>
+<label><span class="gs-vh"><span class="gs-en">Theme</span><span class="gs-es" lang="es">Tema</span></span><select data-gs-theme><option value="midnight" data-es="Medianoche">Midnight</option><option value="deep" data-es="Espacio profundo">Deep space</option><option value="observatory" data-es="Rojo de observatorio">Observatory red</option><option value="daylight" data-es="Luz de día">Daylight</option></select></label>
+</div>
+</header>
+<nav class="gs-crumbs" aria-labelledby="gs-crumbs-name"><span id="gs-crumbs-name" class="gs-vh"><span class="gs-en">Breadcrumb</span><span class="gs-es" lang="es">Ruta de navegación</span></span><ol><li><a href="/#home">GRAVITAS</a></li><li aria-current="page"><span class="gs-en">Physics validation</span><span class="gs-es" lang="es">Validación física</span></li></ol></nav>
+<div class="gs-offline" role="status"><template><div class="gs-offline-box">
+<p><strong><span class="gs-en">You are offline.</span><span class="gs-es" lang="es">Estás sin conexión.</span></strong> <span class="gs-en">These pages are saved on this device:</span><span class="gs-es" lang="es">Estas páginas están guardadas en este dispositivo:</span> <a href="/"><span class="gs-en">Explore</span><span class="gs-es" lang="es">Explorar</span></a>, <a href="/observatory/"><span class="gs-en">Observe</span><span class="gs-es" lang="es">Observar</span></a>, <a href="/my-work/"><span class="gs-en">My work</span><span class="gs-es" lang="es">Mi trabajo</span></a>, <a href="/studio/"><span class="gs-en">Scenario Studio</span><span class="gs-es" lang="es">Estudio de escenarios</span></a>, <a href="/course/"><span class="gs-en">Courses</span><span class="gs-es" lang="es">Cursos</span></a>, <a href="/catalog/"><span class="gs-en">Catalog</span><span class="gs-es" lang="es">Catálogo</span></a>, <a href="/studio/lesson/"><span class="gs-en">Investigation Composer</span><span class="gs-es" lang="es">Compositor de investigaciones</span></a>, <a href="/studio/course/"><span class="gs-en">Course-package builder</span><span class="gs-es" lang="es">Creador de paquetes de curso</span></a>. <span class="gs-en">These follow once the first visit has finished installing (not on a save-data connection):</span><span class="gs-es" lang="es">Estas llegan cuando la primera visita termina de instalarse (no con ahorro de datos):</span> <a href="/library/"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a>, <a href="/3d/"><span class="gs-en">3-D lab</span><span class="gs-es" lang="es">Laboratorio 3-D</span></a>, <a href="/mission/lab/"><span class="gs-en">Mission lab</span><span class="gs-es" lang="es">Laboratorio de misiones</span></a>, <a href="/sky/"><span class="gs-en">Sky Lab</span><span class="gs-es" lang="es">Laboratorio del cielo</span></a>. <span class="gs-en">Any other page needs a connection, and offline you are taken to the application instead. Whatever needs the network, such as catalog downloads, waits until you are back online.</span><span class="gs-es" lang="es">Cualquier otra página necesita conexión, y sin ella se te lleva a la aplicación. Lo que necesita la red, como las descargas del catálogo, espera hasta que vuelvas a conectarte.</span></p>
+<button type="button" class="ui-button"><span class="gs-en">Dismiss</span><span class="gs-es" lang="es">Cerrar</span></button>
+</div></template></div>
+<!-- /shell:header -->
+
+    <main class="doc-main is-wide" id="main">
+      <div class="doc-hero">
+        <p class="doc-eyebrow"><span class="gs-en">Validation</span><span class="gs-es" lang="es">Validación</span></p>
+        <h1><span class="gs-en">What Gravitas Has Been Checked Against</span><span class="gs-es" lang="es">Contra qué se ha comprobado Gravitas</span></h1>
+        <p class="doc-lede">
+          <span class="gs-en">Not a claim that the physics is right. A list of quantities, the value
+          this engine produces for each one, the value it should have, where
+          that value came from, and how much error was allowed.</span><span class="gs-es" lang="es">No afirma que la física sea correcta. Es una lista de magnitudes, el valor que produce este motor para cada una, el valor que debería tener, de dónde sale ese valor y cuánto error se permitió.</span>
+        </p>
+      </div>
+
+      <!-- The verdict, before any explanation of it. A reader who wants only
+           the headline should not have to hunt for it. -->
+      <section class="val-verdict" id="verdict" aria-label="Headline result">
+        <div class="val-verdict-main">
+          <p class="val-score" id="valScore"><span>—</span></p>
+          <p class="val-score-label" id="valScoreLabel">checks loading</p>
+        </div>
+        <dl class="val-facts">
+          <div>
+            <dt><span class="gs-en">Last run</span><span class="gs-es" lang="es">Última ejecución</span></dt>
+            <dd id="valDate">—</dd>
+          </div>
+          <div>
+            <dt><span class="gs-en">Took</span><span class="gs-es" lang="es">Duración</span></dt>
+            <dd id="valElapsed">—</dd>
+          </div>
+          <div>
+            <dt><span class="gs-en">Areas covered</span><span class="gs-es" lang="es">Áreas cubiertas</span></dt>
+            <dd id="valGroups">—</dd>
+          </div>
+          <div>
+            <dt><span class="gs-en">Sources cited</span><span class="gs-es" lang="es">Fuentes citadas</span></dt>
+            <dd id="valSources">—</dd>
+          </div>
+        </dl>
+      </section>
+
+      <p>
+        <span class="gs-en">Every number on this page came out of
+        <a
+          href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/js/validation/physicsChecks.js"
+          rel="noopener"
+          >one file</a
+        >
+        that both this page and the project's test suite read, so the table a
+        reader prints and the suite that gates a commit cannot drift apart. You
+        do not have to take the table's word for it either: the button below
+        runs the entire suite again, here, on your machine, against the same
+        modules the simulation itself loads.</span><span class="gs-es" lang="es">Cada número de esta página salió de <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/js/validation/physicsChecks.js" rel="noopener" >un solo archivo</a > que leen tanto esta página como las pruebas del proyecto, de modo que la tabla que se imprime y las pruebas que controlan cada cambio no pueden separarse. Tampoco hace falta fiarse de la tabla: el botón de abajo vuelve a ejecutar todo el conjunto aquí, en tu equipo, contra los mismos módulos que carga la propia simulación.</span>
+      </p>
+
+      <section class="val-run" aria-label="Run the suite">
+        <div class="val-run-head">
+          <div>
+            <h2><span class="gs-en">Run it yourself</span><span class="gs-es" lang="es">Ejecútalo tú mismo</span></h2>
+            <p id="valRunNote">
+              <span class="gs-en">About ten seconds. Nothing is sent anywhere; the whole suite
+              executes in a background thread in this tab.</span><span class="gs-es" lang="es">Unos diez segundos. No se envía nada a ningún sitio; todo el conjunto se ejecuta en un hilo en segundo plano de esta pestaña.</span>
+            </p>
+          </div>
+          <button type="button" class="val-run-btn" id="valRunBtn">
+            <span class="gs-en">Run all checks</span><span class="gs-es" lang="es">Ejecutar todas las comprobaciones</span>
+          </button>
+        </div>
+        <div class="val-run-bar" id="valRunBar" hidden>
+          <div class="val-run-fill"></div>
+        </div>
+        <p class="val-run-result" id="valRunResult" hidden></p>
+      </section>
+
+      <nav class="doc-toc" aria-label="Contents">
+        <h2><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></h2>
+        <ol>
+          <li><span class="gs-en"><a href="#kinds">Five kinds of check</a></span><span class="gs-es" lang="es"><a href="#kinds">Cinco tipos de comprobación</a></span></li>
+          <li><span class="gs-en"><a href="#margin">How much room was left</a></span><span class="gs-es" lang="es"><a href="#margin">Cuánto margen quedó</a></span></li>
+          <li><span class="gs-en"><a href="#areas">Every check, by area</a></span><span class="gs-es" lang="es"><a href="#areas">Cada comprobación, por área</a></span></li>
+          <li><span class="gs-en"><a href="#limits">What this does not establish</a></span><span class="gs-es" lang="es"><a href="#limits">Lo que esto no establece</a></span></li>
+        </ol>
+      </nav>
+
+      <h2 id="kinds"><span class="gs-en">Five kinds of check</span><span class="gs-es" lang="es">Cinco tipos de comprobación</span></h2>
+      <p>
+        <span class="gs-en">These do not mean the same thing, and a suite that mixed them would be
+        able to hide a weak result behind a strong one. Each check is labeled
+        with its kind everywhere it appears.</span><span class="gs-es" lang="es">No significan lo mismo, y un conjunto que los mezclara podría esconder un resultado débil detrás de uno fuerte. Cada comprobación lleva etiquetado su tipo en todos los sitios donde aparece.</span>
+      </p>
+      <div class="val-kinds" id="valKinds"></div>
+
+      <h2 id="margin"><span class="gs-en">How much room was left</span><span class="gs-es" lang="es">Cuánto margen quedó</span></h2>
+      <p>
+        <span class="gs-en">Passing is a yes or no. The more useful question is by how much, so
+        every check is plotted below at its measured error as a fraction of the
+        tolerance it was allowed. A dot at the right-hand edge only just passed.
+        A dot at the far left came out at machine precision, meaning the code
+        reproduces its own equation to fifteen decimal places and the tolerance
+        never came into it.</span><span class="gs-es" lang="es">Aprobar es un sí o un no. La pregunta más útil es por cuánto, así que cada comprobación se representa abajo con su error medido como fracción de la tolerancia permitida. Un punto en el borde derecho apenas aprobó. Un punto en el extremo izquierdo salió con precisión de máquina: el código reproduce su propia ecuación con quince decimales y la tolerancia nunca llegó a intervenir.</span>
+      </p>
+      <figure class="val-chart-wrap">
+        <div class="val-chart" id="valChart" role="img" aria-label=""></div>
+        <figcaption id="valChartCaption"></figcaption>
+      </figure>
+      <p class="doc-note">
+        <span class="gs-en">Checks held to an exact match are not on this chart: dividing by a
+        tolerance of zero has no meaning. They are counted separately below and
+        every one of them is exact.</span><span class="gs-es" lang="es">Las comprobaciones con coincidencia exacta no aparecen en este gráfico: dividir entre una tolerancia de cero no tiene sentido. Se cuentan aparte más abajo y todas son exactas.</span>
+      </p>
+      <div class="val-exact" id="valExact"></div>
+
+      <h2 id="areas"><span class="gs-en">Every check, by area</span><span class="gs-es" lang="es">Cada comprobación, por área</span></h2>
+      <p>
+        <span class="gs-en">Measured against expected, with the error and the tolerance it was held
+        to. Open a row to see why that tolerance is what it is, and where the
+        expected value came from when it is a published one. A tolerance with no
+        stated reason is a number chosen to make a test pass, so every one here
+        carries its reason with it.</span><span class="gs-es" lang="es">Medido frente a lo esperado, con el error y la tolerancia exigida. Abre una fila para ver por qué esa tolerancia es la que es y de dónde salió el valor esperado cuando es uno publicado. Una tolerancia sin motivo declarado es un número elegido para que una prueba pase, así que cada una de las de aquí lleva su motivo.</span>
+      </p>
+      <div
+        class="val-filters"
+        id="valFilters"
+        role="group"
+        aria-label="Filter by kind"
+      ></div>
+      <div class="val-groups" id="valGroups2"></div>
+
+      <h2 id="limits"><span class="gs-en">What this does not establish</span><span class="gs-es" lang="es">Lo que esto no establece</span></h2>
+      <p>
+        <span class="gs-en">A validation suite is only worth as much as its statement of what it
+        leaves out.</span><span class="gs-es" lang="es">Un conjunto de validación solo vale lo que valga su declaración de lo que deja fuera.</span>
+      </p>
+      <ul>
+        <li>
+          <span class="gs-en"><strong>Nothing here tests rendering.</strong> No check reads a pixel.
+          Every one is a number in and a number out, so a failure names a
+          quantity rather than a screenshot.</span><span class="gs-es" lang="es"><strong>Nada de esto prueba el dibujado.</strong> Ninguna comprobación lee un píxel. Todas son un número de entrada y un número de salida, así que un fallo nombra una magnitud y no una captura de pantalla.</span>
+        </li>
+        <li>
+          <span class="gs-en"><strong>An approximation check never compares with reality.</strong>
+          The inspiral model is phenomenological: it is validated against the
+          equation it says it uses, and it would not reproduce a real
+          gravitational-wave chirp. It is labeled so that the two can never be
+          confused.</span><span class="gs-es" lang="es"><strong>Una comprobación de aproximación nunca compara con la realidad.</strong> El modelo de espiral final es fenomenológico: se valida contra la ecuación que dice usar, y no reproduciría un chirrido real de ondas gravitacionales. Está etiquetado así para que nunca se confundan.</span>
+        </li>
+        <li>
+          <span class="gs-en"><strong
+            >Passing a tolerance is not the same as being accurate.</strong
+          >
+          An integrated check is held to the discretization error of the
+          integrator at a stated timestep, which is a real and sometimes large
+          number. The chart above is there so that size is visible rather than
+          hidden behind a verdict.</span><span class="gs-es" lang="es"><strong >Pasar una tolerancia no es lo mismo que ser exacto.</strong > Una comprobación integrada se mide con el error de discretización del integrador a un paso de tiempo indicado, que es un número real y a veces grande. El gráfico de arriba está para que ese tamaño se vea y no quede escondido tras un veredicto.</span>
+        </li>
+        <li>
+          <span class="gs-en"><strong>Refraction below 5 degrees is not validated.</strong> The sky
+          kernel is checked against a reference model above 5 degrees of
+          apparent altitude, where they agree within an arcminute. Below that
+          the reference saturates near 11 arcminutes while the standard-atmosphere
+          fits give 20 to 35, and no published table has been checked against, so
+          the kernel makes no claim there.</span><span class="gs-es" lang="es"><strong>La refracción por debajo de 5 grados no está validada.</strong> El núcleo del cielo se comprueba contra un modelo de referencia por encima de 5 grados de altura aparente, donde coinciden en un minuto de arco. Por debajo, la referencia se satura cerca de 11 minutos de arco mientras que los ajustes de atmósfera estándar dan de 20 a 35, y no se ha comprobado contra ninguna tabla publicada, así que el núcleo no declara nada ahí.</span>
+        </li>
+        <li>
+          <span class="gs-en"><strong>Coverage is not completeness.</strong> These are the
+          quantities that have been checked. Parts of the engine with no entry
+          in the table below have not been checked by it, and the honest reading
+          of a blank is that nobody has looked.</span><span class="gs-es" lang="es"><strong>Cobertura no es exhaustividad.</strong> Estas son las magnitudes que se han comprobado. Las partes del motor sin entrada en la tabla de abajo no se han comprobado con ella, y la lectura honesta de un hueco es que nadie lo ha mirado.</span>
+        </li>
+      </ul>
+      <p>
+        <span class="gs-en">The reasoning behind the model itself, including what it deliberately
+        simplifies, is on <a href="/model/">the model page</a>. The full
+        write-up of this suite, with every literature source, is in
+        <a
+          href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/PHYSICS_VALIDATION.md"
+          rel="noopener"
+          >PHYSICS_VALIDATION.md</a
+        >. To run it in a terminal instead of a browser:</span><span class="gs-es" lang="es">El razonamiento del modelo en sí, incluido lo que simplifica a propósito, está en <a href="/model/">la página del modelo</a>. La redacción completa de este conjunto, con todas las fuentes de la literatura, está en <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/PHYSICS_VALIDATION.md" rel="noopener" >PHYSICS_VALIDATION.md</a >. Para ejecutarlo en una terminal en lugar de un navegador:</span>
+      </p>
+      <p class="doc-eq-block"><span class="gs-en">npm run validate:physics</span><span class="gs-es" lang="es">npm run validate:physics</span></p>
+
+    </main>
+
+    <!-- shell:footer -->
+<footer class="gs-foot">
+<a href="/validation/"><span class="gs-en">Physics validation</span><span class="gs-es" lang="es">Validación física</span></a>
+<a href="https://github.com/gravitas-sim/gravitas-sim.github.io"><span class="gs-en">Source code</span><span class="gs-es" lang="es">Código fuente</span></a>
+<a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/CITATION.cff"><span class="gs-en">Cite Gravitas</span><span class="gs-es" lang="es">Citar Gravitas</span></a>
+<span><span class="gs-en">MIT licensed</span><span class="gs-es" lang="es">Licencia MIT</span></span>
+</footer>
+<!-- /shell:footer -->
+
+    <script type="module" src="/js/validationPage.js"></script>
+    <script type="module">
+      import { mountShell } from '/js/shell.js';
+      try {
+        if ((localStorage.getItem('gravitas_locale') || '').startsWith('es'))
+          document.documentElement.lang = 'es';
+      } catch {
+        /* storage blocked: English */
+      }
+      const titles = { en: "What Gravitas Has Been Checked Against", es: "Contra qué se ha comprobado Gravitas" };
+      const retitle = () => {
+        document.title =
+          titles[document.documentElement.lang === 'es' ? 'es' : 'en'];
+      };
+      retitle();
+      mountShell({ onLanguage: retitle });
+    </script>
+  </body>
+</html>

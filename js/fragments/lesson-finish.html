@@ -1,0 +1,277 @@
+<!-- Investigations: finish and report -->
+<div id="investigationFinish" class="hidden" hidden inert>
+  <div
+    id="investigationFinishContent"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="investigationFinishTitle"
+  >
+    <div class="inv-finish-header">
+      <h3 id="investigationFinishTitle" data-i18n="inv.finish.title">
+        Finished
+      </h3>
+      <button
+        id="investigationFinishClose"
+        class="ui-button"
+        title="Close without downloading"
+        aria-label="Close without downloading"
+        data-i18n-title="inv.finish.close"
+        data-i18n-aria-label="inv.finish.close"
+      >
+        ×
+      </button>
+    </div>
+    <!-- The ending (js/investigations/ending.js): the lesson's question and the
+         student's own answers and readings, for a lesson that states its
+         question; never a key or a mark. Both languages are here, as in
+         "What next", so the catalog does not carry them. -->
+    <section
+      id="investigationEnding"
+      class="inv-verdict"
+      aria-labelledby="investigationEndingTitle"
+      hidden
+      data-prediction-en="You predicted: {text}"
+      data-prediction-es="Predijiste: {text}"
+      data-estimate-en="You estimated: {text}"
+      data-estimate-es="Estimaste: {text}"
+      data-number-en="Your answer: {text}"
+      data-number-es="Tu respuesta: {text}"
+      data-words-en="In your words: {text}"
+      data-words-es="Con tus palabras: {text}"
+      data-reading-en="Your reading, {label}: {text}"
+      data-reading-es="Tu lectura, {label}: {text}"
+    >
+      <h4 id="investigationEndingTitle" class="inv-verdict-head">
+        <span class="gs-en">The question, and what you found</span
+        ><span class="gs-es" lang="es">La pregunta y lo que encontraste</span>
+      </h4>
+      <p id="investigationEndingQuestion" class="inv-verdict-mark"></p>
+      <ul
+        id="investigationEndingList"
+        class="inv-ending-list"
+        tabindex="0"
+        aria-labelledby="investigationEndingTitle"
+      ></ul>
+      <p id="investigationEndingNone" class="inv-verdict-mark" hidden>
+        <span class="gs-en"
+          >You have not recorded an answer or a reading here.</span
+        ><span class="gs-es" lang="es"
+          >No has registrado ninguna respuesta ni lectura aquí.</span
+        >
+      </p>
+    </section>
+    <div id="investigationFinishSummary" class="inv-finish-summary"></div>
+
+    <label class="inv-name-field" for="investigationName">
+      <span data-i18n="inv.finish.name"
+        >Your name, as it should appear on the report</span
+      >
+      <input
+        type="text"
+        id="investigationName"
+        autocomplete="name"
+        placeholder="e.g. Ada Lovelace"
+        data-i18n-placeholder="inv.finish.namePh"
+      />
+    </label>
+    <p
+      id="investigationNameError"
+      class="inv-name-error"
+      hidden=""
+      data-i18n="inv.finish.nameErr"
+    >
+      Enter a name so the report can be attributed to you.
+    </p>
+
+    <!-- The progress file sits beside the report because a student who
+         is finishing is the one most likely to lose work to a cleared
+         browser. The submission token is here as well as in the PDF: a
+         learning management system that takes a text box, not a file,
+         can take this. -->
+    <div class="inv-finish-actions">
+      <button
+        id="investigationFinishBack"
+        class="ui-button"
+        data-i18n="inv.finish.back"
+      >
+        Keep working
+      </button>
+      <button
+        id="investigationFinishProgress"
+        class="ui-button"
+        data-i18n="inv.finish.progress"
+      >
+        Download a progress file
+      </button>
+      <button
+        id="investigationDownload"
+        class="ui-button primary"
+        data-i18n="inv.report.download"
+      >
+        Download lab report (PDF)
+      </button>
+      <button
+        id="investigationDownloadHtml"
+        class="ui-button"
+        data-i18n="inv.report.downloadHtml"
+      >
+        Download lab report (accessible web page)
+      </button>
+    </div>
+    <div class="inv-finish-actions">
+      <button
+        id="investigationTokenShow"
+        class="ui-button subtle"
+        data-i18n="inv.token.show"
+      >
+        Show the submission token
+      </button>
+    </div>
+    <div id="investigationTokenBody" hidden="">
+      <label class="inv-name-field" for="investigationToken"
+        ><span data-i18n="inv.token.label"
+          >Submission token. Paste it where your instructor asks for it.</span
+        ></label
+      >
+      <div class="share-link-row">
+        <input
+          type="text"
+          id="investigationToken"
+          readonly=""
+          spellcheck="false"
+        />
+        <button
+          id="investigationTokenCopy"
+          class="ui-button primary"
+          data-i18n="inv.token.copy"
+        >
+          Copy
+        </button>
+      </div>
+      <div class="inv-finish-actions">
+        <button
+          id="investigationTokenSave"
+          class="ui-button subtle"
+          data-i18n="inv.token.save"
+        >
+          Download as a text file
+        </button>
+      </div>
+    </div>
+    <section class="inv-next" aria-labelledby="investigationNextTitle">
+      <h4 id="investigationNextTitle">
+        <span class="gs-en">What next</span
+        ><span class="gs-es" lang="es">Qué sigue</span>
+      </h4>
+      <ul
+        id="investigationNextList"
+        class="inv-next-list"
+        data-seq-en="Next in {name}: {title}"
+        data-seq-es="Siguiente en {name}: {title}"
+        data-course-en="Next in {name}: {title}"
+        data-course-es="Siguiente en {name}: {title}"
+        data-home-en="Back to the course page: {name}"
+        data-home-es="Volver a la página del curso: {name}"
+        data-rel-en="Next: {title}"
+        data-rel-es="Siguiente: {title}"
+        data-related-en="Related: {title}"
+        data-related-es="Relacionado: {title}"
+      ></ul>
+      <ul class="inv-next-list">
+        <li>
+          <a href="/my-work/"
+            ><span class="gs-en">Everything you have made: My work</span
+            ><span class="gs-es" lang="es"
+              >Todo lo que has hecho: Mi trabajo</span
+            ></a
+          >
+        </li>
+        <li>
+          <a href="/library/"
+            ><span class="gs-en"
+              >Choose another investigation in the Library</span
+            ><span class="gs-es" lang="es"
+              >Elegir otra investigación en la Biblioteca</span
+            ></a
+          >
+        </li>
+      </ul>
+    </section>
+    <p class="inv-finish-fineprint" data-i18n="inv.finish.fine">
+      The report lists every question, your answers, and which of the
+      automatically checked ones matched. It also carries links that reopen the
+      exact simulations you used.
+    </p>
+  </div>
+</div>
+
+<!-- Start this investigation over: asks before it deletes the answers
+     (js/investigations/restart.js). A native modal dialog, as My work's delete
+     is; the words are js/i18n/en.reset.js. -->
+<dialog
+  id="investigationRestart"
+  aria-labelledby="investigationRestartTitle"
+  aria-describedby="investigationRestartSummary"
+>
+  <form method="dialog">
+    <div class="inv-finish-header">
+      <h3 id="investigationRestartTitle" data-late="reset.ask.title">
+        Start this investigation over?
+      </h3>
+    </div>
+    <div class="inv-finish-summary" id="investigationRestartSummary">
+      <p id="investigationRestartCount">
+        <span data-late="reset.ask.count"
+          >Saved answers and readings that will be deleted:</span
+        >
+        <b id="investigationRestartN"></b>
+      </p>
+      <p id="investigationRestartNone" hidden="" data-late="reset.ask.none">
+        Nothing is saved here yet, so no answers will be deleted.
+      </p>
+      <p id="investigationRestartParts"></p>
+      <p
+        id="investigationRestartAssigned"
+        hidden=""
+        data-late="reset.ask.assigned"
+      >
+        This is an activity: its saved answers go too. Your instructor's version
+        of the activity does not change.
+      </p>
+      <p data-late="reset.ask.scene">
+        The scene is reset too, from the start of step 1.
+      </p>
+      <p id="investigationRestartLost" data-late="reset.ask.lost">
+        Discarding removes them from this device. Download a backup first if you
+        may want them back. You can also undo until you close this
+        investigation.
+      </p>
+    </div>
+    <div class="inv-finish-actions">
+      <button
+        type="button"
+        class="ui-button"
+        id="investigationRestartBackup"
+        data-late="reset.ask.backup"
+      >
+        Download a backup first
+      </button>
+      <button
+        type="button"
+        class="ui-button"
+        id="investigationRestartGo"
+        data-late="reset.ask.go"
+      >
+        Discard answers and start over
+      </button>
+      <button
+        class="ui-button primary"
+        value="cancel"
+        autofocus
+        data-late="reset.ask.cancel"
+      >
+        Cancel
+      </button>
+    </div>
+  </form>
+</dialog>

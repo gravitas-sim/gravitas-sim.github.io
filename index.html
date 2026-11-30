@@ -1,0 +1,2729 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'sha256-awYtDweaaCcmXqy0FIz/SrY8GCiiaI1Gxuo160Iel58=' 'sha256-KVWuDmsCLLIUHJyGub/dvXqfrLK4WMDibZoja4uEQrk='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Gravitas: Interactive Astrophysics Sandbox</title>
+    <meta
+      name="description"
+      content="A browser-based astrophysics sandbox and astronomy teaching tool. Build planetary systems, orbit binary stars, collide black holes, and work through guided investigations in orbital mechanics, exoplanet transits and compact objects."
+    />
+    <meta name="author" content="Gravitas" />
+    <meta name="theme-color" content="#000105" />
+    <link rel="canonical" href="https://gravitas-sim.online/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Gravitas" />
+    <meta property="og:url" content="https://gravitas-sim.online/" />
+    <meta
+      property="og:title"
+      content="Gravitas: Interactive Astrophysics Sandbox"
+    />
+    <meta
+      property="og:description"
+      content="Build star systems, collide black holes, and measure what happens. Ready-made scenarios from the Solar System to GW150914, plus guided astronomy investigations with lab reports."
+    />
+    <meta
+      property="og:image"
+      content="https://gravitas-sim.online/social-card.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Two black holes orbiting with glowing accretion disks against a starfield"
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Gravitas: Interactive Astrophysics Sandbox"
+    />
+    <meta
+      name="twitter:description"
+      content="Build star systems, collide black holes, and measure what happens. Interactive astrophysics with guided astronomy investigations."
+    />
+    <meta
+      name="twitter:image"
+      content="https://gravitas-sim.online/social-card.png"
+    />
+    <!-- Fonts, self-hosted. Generated with the faces by tools/vendor-deps.mjs;
+         this used to be two preconnects and a stylesheet from Google, which is
+         a third-party request on every visit and nothing at all offline. The
+         two faces the first screen actually needs are preloaded so the swap
+         happens before the splash clears rather than after it. -->
+    <link rel="stylesheet" href="css/fonts.css?v=3" />
+    <link
+      rel="preload"
+      href="vendor/fonts/poppins-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link
+      rel="preload"
+      href="vendor/fonts/inter-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/tokens.css?v=3" />
+    <link rel="stylesheet" href="css/styles.css?v=3" />
+    <link rel="stylesheet" href="css/components.css?v=3" />
+    <link rel="stylesheet" href="css/presentation.css?v=3" />
+    <link rel="stylesheet" href="css/chrome.css?v=3" />
+    <link rel="stylesheet" href="css/icons.css?v=3" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <!-- Startup lifecycle (ACCESSIBILITY.md, "Startup"): decided before first paint -->
+    <script>
+      (function(d,r,m){try{var n=performance.getEntriesByType('navigation')[0],s=sessionStorage;
+      if(!/embed=/.test(location.search)&&((n&&n.type!='navigate')||(d.referrer&&new URL(d.referrer).origin==location.origin)||s.getItem('gravitas_visit')))m='skip';
+      s.setItem('gravitas_visit',1)}catch(e){}
+      r.dataset.startup=m;
+      if(m=='skip'||matchMedia('(prefers-reduced-motion:reduce)').matches)
+      addEventListener('DOMContentLoaded',function(){setTimeout(function(){var p=d.getElementById('splash');
+      p&&p.dispatchEvent(new AnimationEvent('animationend',{animationName:'splashFadeOut'}))})});
+      if(m=='splash')setTimeout(function(){window.splashScreenEnded||(r.dataset.startup='failsafe')},6e3)
+      })(document,document.documentElement,'splash');
+    </script>
+    <!-- shell:head -->
+<link rel="stylesheet" href="/css/shell.css" />
+<script>
+try {
+  const r = document.documentElement;
+  const t = localStorage.getItem('gravitas_theme');
+  if (['deep', 'observatory', 'daylight'].includes(t)) {
+    r.setAttribute('data-theme', t);
+    r.style.colorScheme = t === 'daylight' ? 'light' : 'dark';
+  }
+  const m = localStorage.gravitas_motion;
+  if (m === 'reduce' || m === 'step') r.dataset.motion = m;
+} catch {}
+(() => {
+  const sync = () => {
+    const el = document.querySelector('.gs-offline');
+    const box = el && el.querySelector('.gs-offline-box');
+    if (!el) return;
+    if (navigator.onLine) return box && box.remove();
+    if (box) return;
+    el.append(el.querySelector('template').content.cloneNode(true));
+    el.querySelector('button').onclick = () =>
+      el.querySelector('.gs-offline-box').remove();
+  };
+  addEventListener('offline', sync);
+  addEventListener('online', sync);
+  addEventListener('DOMContentLoaded', sync);
+  addEventListener('keydown', e => {
+    const box = document.querySelector('.gs-offline-box');
+    if (e.key === 'Escape' && box) box.remove();
+  });
+})();
+</script>
+<!-- /shell:head -->
+  </head>
+  <body>
+    <a class="skip-link" href="#mainControls" data-i18n="chrome.text1"
+      >Skip to controls</a
+    >
+    <!-- shell:header main=mainControls -->
+<header class="gs-shell gs-app">
+<a class="gs-brand" href="/#home"><span class="gs-vh"><span class="gs-en">Gravitas home</span><span class="gs-es" lang="es">Inicio de Gravitas</span></span><span aria-hidden="true">GRAVITAS</span></a>
+<button type="button" class="gs-toggle" aria-expanded="false" aria-controls="gs-nav" hidden><span class="gs-en">Menu</span><span class="gs-es" lang="es">Menú</span></button>
+<nav id="gs-nav" class="gs-nav" aria-label="Gravitas"><ul><li><a href="/" data-dest="explore" aria-current="page"><span class="gs-en">Explore</span><span class="gs-es" lang="es">Explorar</span></a></li><li><a href="/library/" data-dest="learn"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a></li><li><a href="/observatory/" data-dest="observe"><span class="gs-en">Observe</span><span class="gs-es" lang="es">Observar</span></a></li><li><a href="/my-work/" data-dest="my-work"><span class="gs-en">My work</span><span class="gs-es" lang="es">Mi trabajo</span></a></li><li><a href="/teaching/" data-dest="teach"><span class="gs-en">Teach</span><span class="gs-es" lang="es">Enseñar</span></a></li></ul></nav>
+<div class="gs-controls" hidden>
+<label><span class="gs-vh"><span class="gs-en">Language</span><span class="gs-es" lang="es">Idioma</span></span><select data-gs-lang><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label>
+<label><span class="gs-vh"><span class="gs-en">Theme</span><span class="gs-es" lang="es">Tema</span></span><select data-gs-theme><option value="midnight" data-es="Medianoche">Midnight</option><option value="deep" data-es="Espacio profundo">Deep space</option><option value="observatory" data-es="Rojo de observatorio">Observatory red</option><option value="daylight" data-es="Luz de día">Daylight</option></select></label>
+</div>
+</header>
+<!-- /shell:header -->
+
+    <!--
+      The document's one top-level heading. The splash carries a visible
+      GRAVITAS wordmark but is removed from the DOM once it has played, which
+      left the running application with no h1 at all: a screen reader landed on
+      a page whose only heading was whichever panel happened to be open. It is
+      visually hidden because the simulation is the page's visual identity.
+    -->
+
+    <!-- <main>, not a <div>: this is the page's main content, and without a
+         landmark every element outside a dialog was reported as being outside
+         one. A block-level swap, so nothing about the layout changes. -->
+    <main id="mainContent" class="simulation-container">
+      <h1 class="visually-hidden" data-i18n="chrome.text2">
+        Gravitas: interactive astrophysics sandbox
+      </h1>
+      <canvas
+        id="starfieldCanvas"
+        class="sim-canvas"
+        aria-hidden="true"
+      ></canvas>
+      <canvas
+        id="simulationCanvas"
+        class="sim-canvas"
+        role="img"
+        aria-label="Gravitational simulation"
+        data-i18n-aria-label="chrome.canvas.label"
+        aria-describedby="canvasSummary"
+      ></canvas>
+      <!-- The textual equivalent of the canvas (scenario, running or not, contents,
+           selection), kept up to date by js/canvasSummary.js. Deliberately not
+           a live region: the simulation changes sixty times a second and announcing
+           that would be unusable. Discrete events go to #srStatus instead. -->
+      <p id="canvasSummary" class="visually-hidden"></p>
+    </main>
+
+    <!--
+      The recording indicator. Not in the rail, because the rail can be
+      collapsed and Lecture Mode hides it outright, and a recording nobody can
+      see is running is the one state that must never be in doubt. Not inside
+      .simulation-container either: that element animates its own opacity and
+      so opens a stacking context, which would trap the badge underneath the
+      panels it has to sit above. It is HTML, so it does not appear in the
+      recording itself.
+    -->
+    <div
+      id="recordingBadge"
+      class="recording-badge"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="recording-dot" aria-hidden="true"></span>
+      <span id="recordingReadout" class="recording-readout">0:00</span>
+    </div>
+
+    <!--
+      A new version is installed and waiting for permission to take over.
+
+      Deliberately a badge and not a dialog. The reader may be twenty minutes
+      into an investigation, and the one thing an update must not do is
+      interrupt that - so this waits in a corner, takes no focus, and the old
+      version keeps running until somebody presses Reload. Dismissing it does
+      not discard the update; the new worker is still there on the next visit.
+    -->
+    <div
+      id="updateBadge"
+      class="update-badge"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="update-badge-text" data-i18n="update.ready"
+        >A new version is ready</span
+      >
+      <button
+        type="button"
+        id="updateBadgeApply"
+        class="update-badge-apply"
+        data-i18n="update.apply"
+        title="Reload to finish updating. Your place in the investigation is kept."
+        data-i18n-title="update.apply.hint"
+      >
+        Reload
+      </button>
+      <button
+        type="button"
+        id="updateBadgeDismiss"
+        class="update-badge-dismiss"
+        aria-label="Not now"
+        data-i18n-aria-label="update.dismiss.label"
+        title="Keep the current version for now"
+        data-i18n-title="update.dismiss.hint"
+      >
+        &times;
+      </button>
+    </div>
+
+    <!-- Screen-reader announcements for state the canvas cannot convey -->
+    <p
+      id="srStatus"
+      class="visually-hidden"
+      role="status"
+      aria-live="polite"
+    ></p>
+
+    <template data-host="view3d"></template>
+
+    <!-- 🔭 Radial Velocity panel -->
+    <div
+      id="rvContainer"
+      class="obs-panel rv-container"
+      style="display: none"
+      role="region"
+      aria-labelledby="rvPanelTitle"
+    >
+      <div class="obs-panel-toolbar">
+        <div class="obs-panel-meta">
+          <span class="obs-panel-title" id="rvPanelTitle">Radial Velocity</span>
+          <span id="rvStatus" class="obs-panel-status">0 samples</span>
+        </div>
+        <div class="obs-panel-actions">
+          <button
+            id="rvClear"
+            class="obs-panel-btn"
+            title="Start a new observing run"
+          >
+            Clear
+          </button>
+          <button
+            id="rvClose"
+            class="obs-panel-btn"
+            title="Hide the radial velocity panel"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <p id="rvNotice" class="rv-notice" role="status" hidden=""></p>
+
+      <div class="rv-readout">
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Observing</span>
+          <span id="rvTarget" class="rv-readout-value">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Radial velocity</span>
+          <span id="rvCurrent" class="rv-readout-value numeric">—</span>
+          <span id="rvDirection" class="rv-direction"></span>
+        </div>
+        <!-- Half-range, not "semi-amplitude K": (max - min) / 2 of the samples taken,
+             which equals K for one Keplerian component at any eccentricity. The
+             label is written by js/radialVelocity.js. -->
+        <div class="rv-readout-cell" id="rvAmplitudeCell">
+          <span class="rv-readout-label" id="rvAmplitudeLabel"
+            >Half-range observed so far</span
+          >
+          <span id="rvAmplitude" class="rv-readout-value numeric"
+            >Keep observing…</span
+          >
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Elapsed</span>
+          <span id="rvTime" class="rv-readout-value numeric">—</span>
+        </div>
+      </div>
+
+      <div class="rv-spectrum" aria-hidden="true">
+        <span class="rv-spectrum-label">Spectral line</span>
+        <div class="rv-spectrum-band">
+          <span class="rv-spectrum-rest"></span>
+          <span id="rvLineShift" class="rv-spectrum-shift"></span>
+        </div>
+        <span class="rv-spectrum-note">shift exaggerated for visibility</span>
+      </div>
+
+      <div class="obs-panel-stage">
+        <div id="rvChart" class="plot-host"></div>
+      </div>
+
+      <div id="rvObserverControls" class="obs-controls"></div>
+
+      <!-- Synthetic observing run. Off by default: the panel's ordinary job is
+           to show what the star is doing, and this replaces that with what a
+           telescope schedule would have caught of it. Opt-in, so nobody meets
+           error bars before they have seen the curve. -->
+      <div class="rv-survey">
+        <label class="rv-survey-toggle">
+          <input type="checkbox" id="rvSurveyEnabled" />
+          <span data-i18n="rv.survey.enable">Synthetic observing run</span>
+        </label>
+        <div id="rvSurveyFields" class="rv-survey-fields" hidden="">
+          <p class="rv-survey-hint" data-i18n="rv.survey.hint">
+            Keep only the measurements a stated schedule would actually have
+            produced, each with an uncertainty. Nothing is recorded between
+            them.
+          </p>
+          <div class="rv-survey-grid">
+            <label class="rv-survey-field">
+              <span data-i18n="rv.survey.cadence">Cadence</span>
+              <input
+                type="number"
+                id="rvSurveyCadence"
+                min="0.01"
+                max="500"
+                step="0.01"
+                value="0.32"
+                inputmode="decimal"
+              />
+              <span class="rv-survey-unit">d</span>
+            </label>
+            <label class="rv-survey-field">
+              <span data-i18n="rv.survey.baseline">Baseline</span>
+              <input
+                type="number"
+                id="rvSurveyBaseline"
+                min="0"
+                max="100000"
+                step="0.01"
+                value="3.52"
+                inputmode="decimal"
+              />
+              <span class="rv-survey-unit">d</span>
+            </label>
+            <label class="rv-survey-field">
+              <span data-i18n="rv.survey.sigma">Uncertainty</span>
+              <input
+                type="number"
+                id="rvSurveySigma"
+                min="0"
+                max="10000"
+                step="0.1"
+                value="8"
+                inputmode="decimal"
+              />
+              <span class="rv-survey-unit">m/s</span>
+            </label>
+            <label class="rv-survey-field">
+              <span data-i18n="rv.survey.seed">Noise seed</span>
+              <input type="text" id="rvSurveySeed" value="survey-1" size="8" />
+            </label>
+          </div>
+
+          <!-- When the telescope looked, as opposed to how often. Everything
+               here is off the default path: with the shape left on "regular"
+               the run is the cadence run it always was, and the epoch count
+               and its shape-specific fields stay out of the way. -->
+          <div class="rv-survey-grid rv-survey-schedule">
+            <label class="rv-survey-field">
+              <span data-i18n="rvsched.shape">Schedule</span>
+              <select id="rvSurveyShape">
+                <option value="regular" data-i18n="rvsched.shape.regular">
+                  Regular cadence
+                </option>
+                <option value="irregular" data-i18n="rvsched.shape.irregular">
+                  Irregular
+                </option>
+                <option value="clustered" data-i18n="rvsched.shape.clustered">
+                  Clustered
+                </option>
+                <option value="explicit" data-i18n="rvsched.shape.explicit">
+                  Listed times
+                </option>
+              </select>
+            </label>
+            <label class="rv-survey-field" id="rvSurveyEpochsField" hidden="">
+              <span data-i18n="rvsched.epochs">Observations</span>
+              <input
+                type="number"
+                id="rvSurveyEpochs"
+                min="2"
+                max="400"
+                step="1"
+                value="12"
+                inputmode="numeric"
+              />
+            </label>
+            <label class="rv-survey-field" id="rvSurveyJitterField" hidden="">
+              <span data-i18n="rvsched.jitter">Scatter</span>
+              <input
+                type="number"
+                id="rvSurveyJitter"
+                min="0"
+                max="0.45"
+                step="0.05"
+                value="0.35"
+                inputmode="decimal"
+              />
+            </label>
+            <label class="rv-survey-field" id="rvSurveyClustersField" hidden="">
+              <span data-i18n="rvsched.clusters">Groups</span>
+              <input
+                type="number"
+                id="rvSurveyClusters"
+                min="2"
+                max="12"
+                step="1"
+                value="3"
+                inputmode="numeric"
+              />
+            </label>
+          </div>
+          <label class="rv-survey-list" id="rvSurveyEpochListField" hidden="">
+            <span data-i18n="rvsched.epochList">Observation times (days)</span>
+            <textarea
+              id="rvSurveyEpochList"
+              rows="2"
+              spellcheck="false"
+              placeholder="0, 0.4, 1.1, 2.6"
+            ></textarea>
+            <span data-i18n="rvsched.epochList.help">
+              Days from the start, separated by a comma and a space, or one per
+              line. Decimals use a dot: write 0.5, not 0,5.
+            </span>
+          </label>
+          <label class="rv-survey-list">
+            <span data-i18n="rvsched.gaps">Gaps (days, from-to)</span>
+            <input
+              type="text"
+              id="rvSurveyGaps"
+              spellcheck="false"
+              placeholder="1.2-1.8, 2.5-2.7"
+            />
+          </label>
+          <p id="rvSurveyScheduleNote" class="rv-survey-note" role="status"></p>
+
+          <!-- The controlled comparison. Off unless asked for: it doubles the
+               observing the panel does and the reader should meet one schedule
+               before they are shown two. -->
+          <div class="rv-survey-compare">
+            <label class="rv-survey-toggle">
+              <input type="checkbox" id="rvSurveyCompareEnabled" />
+              <span data-i18n="rvsched.compare"
+                >Compare with a second schedule</span
+              >
+            </label>
+            <label class="rv-survey-field" id="rvSurveyShapeBField" hidden="">
+              <span data-i18n="rvsched.compare.shape">Second schedule</span>
+              <select id="rvSurveyShapeB">
+                <option value="regular" data-i18n="rvsched.shape.regular">
+                  Regular cadence
+                </option>
+                <option value="irregular" data-i18n="rvsched.shape.irregular">
+                  Irregular
+                </option>
+                <option value="clustered" data-i18n="rvsched.shape.clustered">
+                  Clustered
+                </option>
+                <option value="explicit" data-i18n="rvsched.shape.explicit">
+                  Listed times
+                </option>
+              </select>
+            </label>
+            <div
+              id="rvSurveyCompareReport"
+              class="rv-survey-compare-report"
+            ></div>
+          </div>
+          <div class="rv-survey-actions">
+            <label class="rv-survey-toggle">
+              <input type="checkbox" id="rvSurveyIdeal" checked="" />
+              <span data-i18n="rv.survey.ideal"
+                >Show the ideal signal (teaching overlay)</span
+              >
+            </label>
+            <button
+              id="rvSurveyRestart"
+              class="obs-panel-btn"
+              data-i18n="rv.survey.restart"
+              title="Discard the measurements and begin the schedule again"
+              data-i18n-title="rv.survey.restart.hint"
+            >
+              Restart run
+            </button>
+            <button
+              id="rvAnalyze"
+              class="obs-panel-btn"
+              data-i18n="rv.survey.analyze"
+              title="Open the analysis workspace on these measurements: fit a circular model by hand or search a bounded range of periods"
+              data-i18n-title="rv.survey.analyze.hint"
+            >
+              Analyze
+            </button>
+          </div>
+          <p id="rvSurveyStatus" class="rv-survey-status" role="status"></p>
+        </div>
+      </div>
+
+      <p class="obs-panel-hint">
+        Measured relative to the system's own center of mass. A real spectrum
+        also carries the system's motion through the Galaxy: a constant offset
+        that shifts the curve without changing its shape.
+      </p>
+    </div>
+
+    <template data-host="pause-event"></template>
+
+    <template data-host="rv-workspace"></template>
+
+    <template data-host="assist"></template>
+
+    <!-- 🪐 Binary planet run -->
+    <div
+      id="binaryRunContainer"
+      class="obs-panel binary-run-container"
+      style="display: none"
+      role="region"
+      aria-labelledby="binaryRunTitle"
+    >
+      <div class="obs-panel-toolbar">
+        <div class="obs-panel-meta">
+          <span class="obs-panel-title" id="binaryRunTitle"
+            >Binary Planet Run</span
+          >
+          <span id="binaryRunStatus" class="obs-panel-status">Not started</span>
+        </div>
+        <div class="obs-panel-actions">
+          <button
+            id="binaryRunClose"
+            class="obs-panel-btn"
+            title="Hide the binary run panel"
+            data-i18n-title="binaryRun.close.hint"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <div class="pause-event-form">
+        <label class="pause-event-field">
+          <span data-i18n="binaryRun.planetA">Planet start (a / a_binary)</span>
+          <input
+            type="number"
+            id="binaryRunPlanetA"
+            step="0.01"
+            min="0.02"
+            max="12"
+          />
+        </label>
+        <label class="pause-event-field">
+          <span data-i18n="binaryRun.periods">Binary periods to run</span>
+          <input
+            type="number"
+            id="binaryRunPeriods"
+            step="1"
+            min="1"
+            max="400"
+          />
+        </label>
+        <label class="pause-event-field">
+          <span data-i18n="binaryRun.timestep">Integration step</span>
+          <input
+            type="number"
+            id="binaryRunTimestep"
+            step="0.05"
+            min="0.05"
+            max="8"
+          />
+        </label>
+        <div class="pause-event-actions">
+          <button id="binaryRunStart" class="obs-panel-btn" type="button">
+            <span data-i18n="binaryRun.start">Run</span>
+          </button>
+          <button id="binaryRunHalve" class="obs-panel-btn" type="button">
+            <span data-i18n="binaryRun.halve">Repeat at half the step</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pause-event-readout">
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.progress"
+            >Integrated</span
+          >
+          <span id="binaryRunProgress" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.drift"
+            >Energy drift</span
+          >
+          <span id="binaryRunDrift" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.step"
+            >Step actually used</span
+          >
+          <span id="binaryRunStep" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.encounters"
+            >Close encounters</span
+          >
+          <span id="binaryRunEncounters" class="rv-readout-value numeric"
+            >—</span
+          >
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.closest"
+            >Closest to the other star</span
+          >
+          <span id="binaryRunClosest" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.farthest"
+            >Farthest out</span
+          >
+          <span id="binaryRunFarthest" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.orbit"
+            >Planet's orbit now</span
+          >
+          <span id="binaryRunOrbit" class="rv-readout-value numeric">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label" data-i18n="binaryRun.maxEcc"
+            >Highest eccentricity reached</span
+          >
+          <span id="binaryRunMaxEcc" class="rv-readout-value numeric">—</span>
+        </div>
+      </div>
+
+      <p id="binaryRunOutcome" class="binary-run-outcome" role="status">—</p>
+      <p id="binaryRunBoundary" class="binary-run-boundary"></p>
+
+      <!-- The sweep. Collapsed, because the lesson wants the individual runs
+           done and understood first: it exists to replace the repetitive part
+           of the boundary hunt, not the part where a student learns to read
+           the diagnostics. -->
+      <details id="binarySweepSection" class="binary-sweep">
+        <summary data-i18n="binarySweep.title">
+          Sweep the starting radius
+        </summary>
+        <p class="obs-panel-hint" data-i18n="binarySweep.hint">
+          The same run you have been doing by hand, at five starting radii, with
+          everything else held fixed. Each trial reports what happened to the
+          planet — not an average of where it was.
+        </p>
+        <div class="pause-event-actions">
+          <button
+            id="binarySweepRun"
+            class="obs-panel-btn"
+            type="button"
+            data-i18n="binarySweep.run"
+          >
+            Run the sweep
+          </button>
+          <button
+            id="binarySweepCancel"
+            class="obs-panel-btn"
+            type="button"
+            hidden=""
+            data-i18n="binarySweep.cancel"
+          >
+            Stop
+          </button>
+          <label class="pause-event-field">
+            <span data-i18n="binarySweep.recheck">Re-run at half the step</span>
+            <select id="binarySweepRecheck"></select>
+          </label>
+          <button
+            id="binarySweepRecheckRun"
+            class="obs-panel-btn"
+            type="button"
+            disabled=""
+            data-i18n="binarySweep.recheckRun"
+          >
+            Check it
+          </button>
+          <button
+            id="binarySweepKeep"
+            class="obs-panel-btn"
+            type="button"
+            disabled=""
+            data-i18n="binarySweep.keep"
+          >
+            Keep in the notebook
+          </button>
+        </div>
+        <p id="binarySweepStatus" class="obs-panel-hint" role="status"></p>
+        <div id="binarySweepTable"></div>
+        <canvas id="binarySweepPlot" width="380" height="150"></canvas>
+        <p id="binarySweepCaveat" class="obs-panel-hint"></p>
+      </details>
+
+      <p class="obs-panel-hint" data-i18n="binaryRun.hint">
+        An outcome here describes this integration and no more. Instability in
+        these systems is often slow: a planet can circle quietly for hundreds of
+        binary periods before its orbit is walked out of the system, so
+        "survived" is a statement about the run you did, not about the future.
+        Energy drift is a screen and not a certificate — the test that settles
+        an outcome is repeating the run at half the step and getting the same
+        answer.
+      </p>
+    </div>
+
+    <!-- 🎯 Astrometry panel -->
+    <div
+      id="astrometryContainer"
+      class="obs-panel astrometry-container"
+      style="display: none"
+      role="region"
+      aria-labelledby="astrometryPanelTitle"
+    >
+      <div class="obs-panel-toolbar">
+        <div class="obs-panel-meta">
+          <span class="obs-panel-title" id="astrometryPanelTitle"
+            >Astrometry</span
+          >
+          <span id="astrometryStatus" class="obs-panel-status">0 points</span>
+        </div>
+        <div class="obs-panel-actions">
+          <button
+            id="astrometryClear"
+            class="obs-panel-btn"
+            title="Start a new observing run"
+          >
+            Clear
+          </button>
+          <button
+            id="astrometryClose"
+            class="obs-panel-btn"
+            title="Hide the astrometry panel"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <p id="astrometryNotice" class="rv-notice" role="status" hidden=""></p>
+
+      <div class="astrometry-body">
+        <div class="astrometry-stage">
+          <canvas id="astrometryCanvas"></canvas>
+          <span class="astrometry-caption">The star's path on the sky</span>
+        </div>
+        <div class="astrometry-readout">
+          <div class="rv-readout-cell">
+            <span class="rv-readout-label">Observing</span>
+            <span id="astrometryTarget" class="rv-readout-value">—</span>
+          </div>
+          <!-- "Max offset observed", not "Reflex orbit". The panel measures the
+               largest separation between the star and the barycenter that it
+               has seen. The barycenter is at a focus of the star's orbit, so on
+               an eccentric orbit that is the apoapsis distance a(1 + e), not
+               the semi-major axis - and the astrometric signature alpha is
+               a_star / d, which needs an orbit fit this panel does not do. -->
+          <div
+            class="rv-readout-cell"
+            id="astrometryReflexCell"
+            title="The largest star–barycenter separation observed so far. On an eccentric orbit this is the apoapsis distance a(1 + e), not the semi-major axis."
+          >
+            <span class="rv-readout-label">Max offset observed</span>
+            <span id="astrometryReflex" class="rv-readout-value numeric"
+              >—</span
+            >
+          </div>
+          <div
+            class="rv-readout-cell"
+            id="astrometrySignatureCell"
+            title="The same maximum offset expressed as an angle at the assumed distance. The astrometric signature quoted in the literature is a_star / d, which uses the semi-major axis rather than the largest offset; the two agree only for a circular orbit."
+          >
+            <span class="rv-readout-label">Max angular offset</span>
+            <span id="astrometrySignature" class="rv-readout-value numeric"
+              >Keep observing…</span
+            >
+          </div>
+          <div class="rv-readout-cell">
+            <span class="rv-readout-label">Offset now</span>
+            <span id="astrometryPosition" class="rv-readout-value numeric"
+              >—</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="astrometry-distance">
+        <label for="astrometryDistance">Distance (parsecs)</label>
+        <input
+          type="number"
+          id="astrometryDistance"
+          min="0.1"
+          max="10000"
+          step="0.1"
+          value="10"
+          class="astrometry-distance-input"
+        />
+        <span
+          id="astrometryDistanceNote"
+          class="astrometry-distance-note"
+        ></span>
+      </div>
+
+      <div id="astrometryObserverControls" class="obs-controls"></div>
+
+      <p class="obs-panel-hint">
+        Distance changes the angle, not the orbit. The star's reflex path is the
+        same size whether the system is near or far; moving it further away only
+        makes that path subtend a smaller angle on the sky.
+      </p>
+    </div>
+
+    <!-- 🌀 Rotation Curve panel -->
+    <div
+      id="rotationCurveContainer"
+      class="obs-panel rotation-curve-container"
+      style="display: none"
+      role="region"
+      aria-labelledby="rotationCurvePanelTitle"
+    >
+      <div class="obs-panel-toolbar">
+        <div class="obs-panel-meta">
+          <span class="obs-panel-title" id="rotationCurvePanelTitle"
+            >Rotation Curve</span
+          >
+          <span id="rotationCurveStatus" class="obs-panel-status"
+            >0 bodies</span
+          >
+        </div>
+        <div class="obs-panel-actions">
+          <button
+            id="rotationCurveClose"
+            class="obs-panel-btn"
+            title="Hide the rotation curve panel"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <p id="rotationCurveNotice" class="rv-notice" role="status" hidden=""></p>
+
+      <div class="rv-readout">
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Outer slope</span>
+          <span id="rotationCurveSlope" class="rv-readout-value numeric"
+            >—</span
+          >
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Shape</span>
+          <span id="rotationCurveVerdict" class="rv-readout-value">—</span>
+        </div>
+        <div class="rv-readout-cell">
+          <span class="rv-readout-label">Visible mass</span>
+          <span id="rotationCurveVisible" class="rv-readout-value numeric"
+            >—</span
+          >
+        </div>
+      </div>
+
+      <div id="rotationCurveCluster" class="rc-cluster" hidden="">
+        <p class="rc-cluster-title">Cluster measurements</p>
+        <div class="rv-readout">
+          <div class="rv-readout-cell">
+            <span class="rv-readout-label">Members</span>
+            <span id="rotationCurveMembers" class="rv-readout-value numeric"
+              >—</span
+            >
+          </div>
+          <div class="rv-readout-cell">
+            <span class="rv-readout-label">Speed spread σ</span>
+            <span id="rotationCurveSigma" class="rv-readout-value numeric"
+              >—</span
+            >
+          </div>
+          <div class="rv-readout-cell">
+            <span class="rv-readout-label">Cluster radius</span>
+            <span id="rotationCurveRadius" class="rv-readout-value numeric"
+              >—</span
+            >
+          </div>
+        </div>
+        <p class="obs-control-help rc-cluster-note">
+          A cluster is a swarm, not a disc, so the curve below is not the
+          instrument here: these three numbers are. Switch to simulation units
+          before working the virial arithmetic, where G = 1 and the mass comes
+          out in the same units the readouts use.
+        </p>
+      </div>
+
+      <div class="obs-panel-stage">
+        <canvas
+          id="rotationCurveCanvas"
+          role="img"
+          aria-label="Orbital speed plotted against distance from the center of mass, with the speeds predicted from the visible mass alone shown as a dashed line."
+        ></canvas>
+      </div>
+
+      <p class="rc-legend">
+        <span class="rc-key rc-key-points"></span> measured bodies
+        <span class="rc-key rc-key-visible"></span> visible mass only
+        <span class="rc-key rc-key-total"></span> with halo
+        <span class="rc-key rc-key-mond"></span> MOND
+      </p>
+
+      <div class="obs-controls rc-controls">
+        <!-- Which law governs the outskirts. Three radio-like buttons rather
+             than two switches, because the halo and MOND are competing
+             explanations for the same measurement: an interface that let a
+             reader select both would be proposing physics nobody holds. -->
+        <div
+          class="rc-mode-row"
+          role="group"
+          aria-labelledby="rotationCurveModeLabel"
+        >
+          <span id="rotationCurveModeLabel" data-i18n="rotation.mode.label"
+            >Gravity in the outskirts</span
+          >
+          <div class="rc-mode-buttons">
+            <button
+              type="button"
+              id="rotationCurveModeNewtonian"
+              class="rc-mode"
+              aria-pressed="true"
+              data-i18n="rotation.mode.newtonian"
+              data-i18n-title="rotation.mode.newtonian.hint"
+              title="Newtonian gravity from the visible matter only."
+            >
+              Visible only
+            </button>
+            <button
+              type="button"
+              id="rotationCurveModeHalo"
+              class="rc-mode"
+              aria-pressed="false"
+              data-i18n="rotation.mode.halo"
+              data-i18n-title="rotation.mode.halo.hint"
+              title="Newtonian gravity plus a dark-matter halo, with two parameters fitted to this galaxy."
+            >
+              Halo
+            </button>
+            <button
+              type="button"
+              id="rotationCurveModeMond"
+              class="rc-mode"
+              aria-pressed="false"
+              data-i18n="rotation.mode.mond"
+              data-i18n-title="rotation.mode.mond.hint"
+              title="Milgrom's law applied to the visible matter, with no parameter fitted to this galaxy."
+            >
+              MOND
+            </button>
+          </div>
+        </div>
+        <p id="rotationCurveParams" class="rc-params"></p>
+        <p id="rotationCurveA0" class="rc-a0" hidden></p>
+        <!-- The honest half. MOND fits rotation curves well, which is the one
+             thing a rotation-curve panel can show, so the panel is exactly
+             where the rest of the picture has to be available. Collapsed by
+             default: one line until a reader wants it. -->
+        <details id="rotationCurveMondLimits" class="rc-limits" hidden>
+          <summary data-i18n="rotation.mond.limits">
+            What MOND does not explain
+          </summary>
+          <ul id="rotationCurveMondLimitList"></ul>
+        </details>
+        <div class="rc-toggle-row" id="rotationCurveMondPredictedRow">
+          <span data-i18n="rotation.mond.predicted"
+            >MOND predicts (from visible mass)</span
+          >
+          <output id="rotationCurveMondPredicted" hidden></output>
+        </div>
+
+        <!-- The halo's own controls. Shown only while the halo is the selected
+             explanation: its two fitted parameters mean nothing under MOND or
+             under plain Newtonian gravity, and leaving them visible beside a
+             MOND readout invites exactly the misreading the mode selector
+             exists to prevent. -->
+        <div id="rotationCurveHaloControls">
+          <div class="rc-toggle-row">
+            <span id="rotationCurveHaloLabel">Dark matter halo</span>
+            <button
+              type="button"
+              id="rotationCurveHalo"
+              class="toggle-button"
+              data-state="off"
+              role="switch"
+              aria-checked="false"
+              aria-labelledby="rotationCurveHaloLabel"
+            >
+              <span id="rotationCurveHaloState">Off</span>
+            </button>
+          </div>
+
+          <div class="obs-control-row">
+            <span class="obs-control-label">
+              <label for="rotationCurveVFlat">Flat speed</label>
+              <output
+                id="rotationCurveVFlatValue"
+                class="obs-control-value"
+                for="rotationCurveVFlat"
+                >—</output
+              >
+            </span>
+            <input
+              type="range"
+              class="obs-control-slider"
+              id="rotationCurveVFlat"
+              min="0.5"
+              max="30"
+              step="0.5"
+              value="6"
+            />
+            <p class="obs-control-help">
+              How fast the curve settles far out. This is the one number a flat
+              rotation curve actually measures.
+            </p>
+          </div>
+
+          <div class="obs-control-row">
+            <span class="obs-control-label">
+              <label for="rotationCurveCore">Core radius</label>
+              <output
+                id="rotationCurveCoreValue"
+                class="obs-control-value"
+                for="rotationCurveCore"
+                >—</output
+              >
+            </span>
+            <input
+              type="range"
+              class="obs-control-slider"
+              id="rotationCurveCore"
+              min="20"
+              max="2000"
+              step="10"
+              value="300"
+            />
+            <p class="obs-control-help">
+              Inside this radius the halo's pull rises with distance; outside
+              it, the halo's contribution levels off.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <p class="obs-panel-hint">
+        Each point is one body's real distance and real speed this instant. The
+        dashed line is what those speeds would be if the objects you can see
+        were all the mass there is.
+      </p>
+    </div>
+
+    <!-- 📈 Light Curve panel -->
+    <div
+      id="lightCurveContainer"
+      class="light-curve-container"
+      style="display: none"
+      role="region"
+      aria-labelledby="lightCurvePanelTitle"
+    >
+      <div class="light-curve-toolbar">
+        <div class="light-curve-meta">
+          <span class="light-curve-title" id="lightCurvePanelTitle"
+            >Transit Light Curve</span
+          >
+          <span id="lightCurveStatus" class="light-curve-status">Hidden</span>
+        </div>
+        <div class="light-curve-actions">
+          <button
+            id="lightCurveInfoBtn"
+            class="light-curve-info-btn"
+            title="What is this?"
+          >
+            ⓘ
+          </button>
+          <button
+            id="clearLightCurve"
+            class="light-curve-btn"
+            title="Clear chart data"
+          >
+            Clear
+          </button>
+          <button
+            id="closeLightCurve"
+            class="light-curve-btn"
+            title="Hide the light curve panel"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="lightCurveObserverControls" class="obs-controls"></div>
+      <div class="light-curve-stage">
+        <div id="lightCurveChart" class="plot-host"></div>
+      </div>
+      <div class="light-curve-hint">
+        Drag the observer handle on the simulation or use the slider above
+      </div>
+      <div
+        id="lightCurveInfoOverlay"
+        class="light-curve-info-overlay"
+        style="display: none"
+      >
+        <h4>Transit Photometry</h4>
+        <p>
+          This chart shows the total brightness of the system as seen by a
+          distant observer. When a planet passes in front of a star along the
+          observer's line of sight, it blocks a fraction of the starlight,
+          producing a characteristic dip called a <strong>transit</strong>.
+        </p>
+        <p>
+          The dip depth is proportional to
+          (R<sub>planet</sub>/R<sub>star</sub>)². A Jupiter-sized planet
+          produces roughly a 1% dip, while an Earth-sized planet produces about
+          0.008%. The rounded U-shaped bottom comes from
+          <strong>limb darkening</strong>: stars are brighter at their center
+          than at their edges, so the depth varies as the planet crosses the
+          disk.
+        </p>
+        <p>
+          A subtle <strong>secondary eclipse</strong> occurs when the planet
+          passes behind the star, briefly hiding its reflected and thermal
+          light. Between eclipses, the smooth <strong>phase curve</strong>
+          rises and falls as more or less of the planet's illuminated hemisphere
+          faces the observer.
+        </p>
+        <p>
+          This is the primary detection method used by NASA's
+          <em>Kepler</em> and <em>TESS</em> missions, responsible for
+          discovering thousands of exoplanets.
+        </p>
+        <button
+          class="lc-info-close"
+          id="lightCurveInfoClose"
+          title="Close this explanation"
+        >
+          Got it
+        </button>
+      </div>
+    </div>
+
+    <!-- ✨ Splash screen -->
+    <div id="splash">
+      <!-- A <p>, not an <h1>. The page already has its heading in <main>, and
+           a transient splash wordmark announcing itself as a second level-one
+           heading put two competing top-level headings in the outline. It is
+           still read; it is just not structure. -->
+      <p class="splash-wordmark">GRAVITAS</p>
+    </div>
+
+    <!--
+      The front door. Shown once, on a first visit, between the splash and the
+      sandbox; reopened later from "About Gravitas" in the footer. Everything
+      inside #welcomeBody is written by js/welcome.js from the live scenario and
+      investigation registries, so no title or summary is duplicated here.
+
+      It starts `hidden` so it cannot flash before the module runs, and the
+      splash covers the whole screen until the moment it is shown.
+    -->
+    <div id="welcomeScreen" class="welcome-screen" hidden="">
+      <div
+        id="welcomeDialog"
+        class="welcome-dialog"
+        role="dialog"
+        aria-labelledby="welcomeTitle"
+        tabindex="-1"
+      >
+        <button
+          type="button"
+          id="welcomeClose"
+          class="welcome-close"
+          aria-label="Close and enter the sandbox"
+          title="Close and enter the sandbox"
+          data-i18n-title="welcome.welcomeClose.hint"
+          data-i18n-aria-label="welcome.welcomeClose.label"
+        >
+          ✕
+        </button>
+        <div id="welcomeBody" class="welcome-body"></div>
+      </div>
+    </div>
+    <template data-host="home"></template>
+
+    <!--
+      The live readout. A header row that says what the simulation is doing and
+      carries the two controls that belong to the panel itself, then a body
+      written by js/render.js.
+
+      Nothing about *how to drive the application* is in here any more. A crib
+      of the arrow keys and the mouse wheel is worth one reading, and it was
+      costing five permanent lines of the one panel that shows live numbers;
+      the same list is in the Shortcuts dialog, where somebody who wants it can
+      find it. What is here instead is what changes as the simulation runs.
+    -->
+    <div
+      id="overlay"
+      role="region"
+      aria-label="Simulation readout"
+      data-i18n-aria-label="chrome.readout.label"
+    >
+      <div class="readout-head">
+        <span id="overlayStatus" class="readout-status" aria-live="polite">
+          <span class="readout-status-dot" aria-hidden="true"></span>
+          <span class="readout-status-text" data-i18n="readout.status.running"
+            >Running</span
+          >
+        </span>
+        <div class="readout-head-actions">
+          <!--
+            The speaker. It opens a panel rather than toggling directly,
+            because there are now two entirely different things it can be
+            playing - the sandbox's designed sonification, and a computed
+            gravitational-wave signal - and a single icon cannot say which,
+            nor whether anything is audible at all. Mute stays one keystroke
+            away on M, and the first control inside the panel is the switch.
+          -->
+          <button
+            id="sonificationToggle"
+            class="readout-icon-btn sonification-toggle"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            aria-controls="soundPanel"
+            title="Sound settings"
+            data-i18n-title="sound.button.hint"
+            data-i18n-aria-label="sound.button.label"
+            aria-label="Sound settings"
+          >
+            <span
+              class="readout-icon-glyph icon icon-sound-off"
+              aria-hidden="true"
+            ></span>
+          </button>
+          <button
+            id="overlayMinimize"
+            class="readout-icon-btn overlay-minimize-btn"
+            title="Minimize"
+            data-i18n-title="readout.overlayMinimize.hint"
+          >
+            <span aria-hidden="true">−</span>
+          </button>
+        </div>
+      </div>
+      <div id="overlayStats" class="overlay-stats"></div>
+      <button id="readoutSizes" type="button" class="readout-sizes-btn" aria-haspopup="dialog" hidden></button>
+      <!-- Closed until the reader opens it; the scenario's title and summary
+           are written by js/world.js. -->
+      <details id="scenarioInfoBox" class="scenario-about" hidden>
+        <summary data-i18n="readout.aboutScenario">About this scenario</summary>
+        <div class="scenario-about-body">
+          <p id="scenarioInfoTitle" class="scenario-about-title"></p>
+          <p class="scenario-about-seed">
+            <span id="scenarioSeedText"></span>
+            <button id="scenarioSeedCopy" type="button" class="ui-button" hidden>
+              Copy
+            </button>
+          </p>
+          <p id="scenarioInfoSummary"></p>
+          <ul id="scenarioInfoFeatures"></ul>
+        </div>
+      </details>
+    </div>
+    <div id="scenarioInfoDisplay"></div>
+
+    <div id="mobileInstructions">
+      <div class="mobile-instructions-content">
+        <h3 data-i18n="readout.mobileInstructions">Touch controls</h3>
+        <p>
+          • <strong data-i18n="readout.mobileInstructions.2">Drag:</strong> pan
+          the view
+        </p>
+        <p>
+          •
+          <strong data-i18n="readout.mobileInstructions.3">Pinch:</strong> zoom
+          in and out
+        </p>
+        <p>
+          •
+          <strong data-i18n="readout.mobileInstructions.4"
+            >Tap an object:</strong
+          >
+          open its details
+        </p>
+        <p>
+          •
+          <strong data-i18n="readout.mobileInstructions.5"
+            >Press and hold, then drag:</strong
+          >
+          place a new object: the drag sets its speed and direction
+        </p>
+        <p>
+          •
+          <strong data-i18n="readout.mobileInstructions.6">Double tap:</strong>
+          reset the view
+        </p>
+        <button
+          id="closeMobileInstructions"
+          class="ui-button"
+          title="Dismiss these touch instructions"
+          data-i18n-title="readout.closeMobileInstructions.hint"
+          data-i18n="readout.closeMobileInstructions"
+        >
+          Got it!
+        </button>
+      </div>
+    </div>
+
+    <!-- role="region", not "toolbar". A toolbar promises a single tab stop and
+         arrow-key navigation between its controls; this rail has neither, so
+         the role described behavior that was not implemented. A named region
+         is a landmark, which is also what the skip link above needs it to be. -->
+    <div
+      id="mainControls"
+      class="ui-container"
+      role="region"
+      aria-label="Simulation controls"
+      tabindex="-1"
+      data-i18n-aria-label="rail.mainControls.label"
+    >
+      <!-- At hand: the two commands a student reaches for most that live in
+           the rail. Fit view was in Tools and Undo in State, each behind a
+           closed section. -->
+      <div class="rail-at-hand">
+        <button
+          id="resetViewBtn"
+          class="ui-button"
+          title="Centre the camera on the bodies and zoom to fit them. Bodies, settings, seed, clock and pause stay as they are."
+          data-i18n-title="rail.resetView.hint"
+          data-i18n="rail.resetView"
+        >
+          Fit View to Bodies
+        </button>
+        <button
+          id="undoBtn"
+          class="ui-button"
+          disabled=""
+          title="Undo the last placement, deletion, mass change or change of world (Z)"
+          data-i18n-title="rail.undo.hint"
+          data-i18n="rail.undo"
+        >
+          Undo
+        </button>
+        <button
+          id="redoBtn"
+          class="ui-button"
+          disabled=""
+          title="Redo what Undo took back (Shift+Z)"
+          data-i18n-title="rail.redo.hint"
+          data-i18n="rail.redo"
+        >
+          Redo
+        </button>
+      </div>
+
+      <div class="rail-group">
+        <button
+          type="button"
+          class="rail-label rail-section-toggle"
+          id="railScenario"
+          aria-expanded="true"
+          aria-controls="railScenarioBody"
+          title="Show or hide the scenario controls"
+          data-i18n-title="rail.railScenario.hint"
+        >
+          <span data-i18n="rail.railScenario">Scenario</span>
+          <span class="rail-chevron" aria-hidden="true"></span>
+        </button>
+        <div
+          id="railScenarioBody"
+          class="rail-section"
+          role="group"
+          aria-labelledby="railScenario"
+        >
+          <button
+            id="loadScenarioBtn"
+            class="ui-button"
+            title="Browse the built-in scenarios by image, concept or keyword: from the Solar System to the GW150914 black-hole merger."
+            data-i18n-title="rail.loadScenario.hint"
+            data-i18n="rail.loadScenario"
+          >
+            Load Scenario
+          </button>
+          <button
+            id="investigationsBtn"
+            class="ui-button"
+            title="Guided investigations that walk you through a concept step by step, with questions and an optional lab report you can submit"
+            data-i18n-title="rail.investigations.hint"
+          >
+            <span class="icon icon-cap" aria-hidden="true"></span>
+            <span data-i18n="rail.investigations">Investigations</span>
+          </button>
+          <button
+            id="settingsBtn"
+            class="ui-button"
+            title="Open the full settings panel: object counts, gravity, visuals and performance. Structural changes restart the simulation; the rest apply live."
+            data-i18n-title="rail.settings.hint"
+            data-i18n="rail.settings"
+          >
+            Settings
+          </button>
+          <button
+            id="refreshScenarioBtn"
+            class="ui-button"
+            title="Rebuild this scenario on the same seed, so the same world: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had."
+            data-i18n-title="rail.refreshScenario.hint"
+            data-i18n="rail.refreshScenario"
+          >
+            Restart Scenario
+          </button>
+          <button
+            id="newRandomBtn"
+            class="ui-button"
+            title="Rebuild this scenario on a new seed, so a different world of the same kind: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had."
+            data-i18n-title="rail.newRandom.hint"
+            data-i18n="rail.newRandom"
+          >
+            New Random Version
+          </button>
+          <button
+            id="resetAllBtn"
+            class="ui-button"
+            title="Return every setting to its default and load Binary Black Hole on a new seed, with its view, the clock at zero and the simulation running. Undo brings back what you had."
+            data-i18n-title="rail.resetAll.hint"
+            data-i18n="rail.resetAll"
+          >
+            Reset Settings and Scenario
+          </button>
+          <button
+            id="cleanSimBtn"
+            class="ui-button"
+            title="Remove every body to leave empty space, without a rebuild. Settings and seed stay; the clock and the recording start again at zero, the camera and speed return to 1× and the simulation runs. Undo brings the bodies back."
+            data-i18n-title="rail.cleanSim.hint"
+            data-i18n="rail.cleanSim"
+          >
+            Clear All Bodies
+          </button>
+          <button
+            id="openedBtn"
+            class="ui-button"
+            title="Return to the world as it was when you opened this page: bodies, settings, seed, camera, clock and pause. Trails, the recording and open panels are not brought back. Undo brings back what you had."
+            data-i18n-title="rail.opened.hint"
+            data-i18n="rail.opened"
+          >
+            Back to How It Opened
+          </button>
+          <!-- js/systemBuilder.js mounts its own dialog. -->
+          <button
+            id="systemBuilderBtn"
+            class="ui-button"
+            type="button"
+            aria-haspopup="dialog"
+            title="Build a whole system from orbital elements, with its center of mass at rest"
+            data-i18n-title="rail.systemBuilder.hint"
+            data-i18n="rail.systemBuilder"
+          >
+            Orbital System Builder
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-group">
+        <button
+          type="button"
+          class="rail-label rail-section-toggle"
+          id="railState"
+          aria-expanded="true"
+          aria-controls="railStateBody"
+          title="Show or hide the state controls"
+          data-i18n-title="rail.railState.hint"
+        >
+          <span data-i18n="rail.railState">State</span>
+          <span class="rail-chevron" aria-hidden="true"></span>
+        </button>
+        <div
+          id="railStateBody"
+          class="rail-section"
+          role="group"
+          aria-labelledby="railState"
+        >
+          <button
+            id="saveBtn"
+            class="ui-button"
+            title="Save the current objects, settings and view to this browser. Only one save slot; saving again overwrites it."
+            data-i18n-title="rail.save.hint"
+            data-i18n="rail.save"
+          >
+            Save State
+          </button>
+          <button
+            id="loadBtn"
+            class="ui-button"
+            title="Restore the simulation you last saved in this browser."
+            data-i18n-title="rail.load.hint"
+            data-i18n="rail.load"
+          >
+            Load State
+          </button>
+          <button
+            id="shareBtn"
+            class="ui-button"
+            title="Create a link that reopens this exact simulation: hand it out as an activity, or send back what you built (K)"
+            data-i18n-title="rail.share.hint"
+          >
+            <span class="icon icon-link" aria-hidden="true"></span>
+            <span data-i18n="rail.share">Share Link</span>
+          </button>
+          <button
+            id="exportDataBtn"
+            class="ui-button"
+            title="Download the recorded simulation as CSV: positions, velocities and energies over time, and the light curve if it is running. Open them in Excel, or in the companion Python notebook (E)"
+            data-i18n-title="rail.exportData.hint"
+          >
+            <span class="icon icon-chart" aria-hidden="true"></span>
+            <span data-i18n="rail.exportData">Export Data</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="rail-group">
+        <button
+          type="button"
+          class="rail-label rail-section-toggle"
+          id="railTools"
+          aria-expanded="true"
+          aria-controls="railToolsBody"
+          title="Show or hide the tools controls"
+          data-i18n-title="rail.railTools.hint"
+        >
+          <span data-i18n="rail.railTools">Tools</span>
+          <span class="rail-chevron" aria-hidden="true"></span>
+        </button>
+        <!--
+          Tools is the section that grew: twenty controls in one flat column,
+          which is a list nobody reads to the end of. It is now four named
+          sub-groups, and within each the controls that are the same shape as
+          each other share a row. The section is the same twenty controls; it
+          is a third of the height and can be scanned instead of read.
+        -->
+        <div
+          id="railToolsBody"
+          class="rail-section"
+          role="group"
+          aria-labelledby="railTools"
+        >
+          <p class="rail-subhead" data-i18n="rail.sub.measure">Measure</p>
+          <div
+            class="measure-tools"
+            role="group"
+            aria-label="Measurement tools"
+            data-i18n-aria-label="rail.railToolsBody.label"
+          >
+            <button
+              id="toggleRuler"
+              class="ui-button secondary measure-btn"
+              aria-pressed="false"
+              title="Lay a ruler across the scene. Drag either end onto whatever you want the distance between; the reading is given in AU and in kilometers, and it is anchored to the world, so panning and zooming move the ruler with the things it is measuring rather than changing what it says."
+              data-i18n-title="rail.toggleRuler.hint"
+            >
+              <span class="icon icon-ruler" aria-hidden="true"></span>
+              <span data-i18n="rail.toggleRuler">Ruler</span>
+            </button>
+            <button
+              id="toggleProtractor"
+              class="ui-button secondary measure-btn"
+              aria-pressed="false"
+              title="Measure an angle. Drag the middle handle onto the corner and the two outer handles along the directions you want the angle between - a velocity and a line to the star, say, which on an eccentric orbit is ninety degrees only at periapsis and apoapsis."
+              data-i18n-title="rail.toggleProtractor.hint"
+            >
+              <span class="icon icon-angle" aria-hidden="true"></span>
+              <span data-i18n="rail.toggleProtractor">Protractor</span>
+            </button>
+            <button
+              id="toggleStopwatch"
+              class="ui-button secondary measure-btn"
+              aria-pressed="false"
+              title="Time things in simulated time, so pausing pauses the clock and the simulation speed does not change what you measure. With a body selected you can latch it to that body's periapsis passages and read its period off directly."
+              data-i18n-title="rail.toggleStopwatch.hint"
+            >
+              <span class="icon icon-stopwatch" aria-hidden="true"></span>
+              <span data-i18n="rail.toggleStopwatch">Stopwatch</span>
+            </button>
+          </div>
+          <div id="stopwatchControls" class="measure-tools" hidden="">
+            <button
+              id="stopwatchMark"
+              class="ui-button secondary measure-btn"
+              title="Start timing from now"
+              data-i18n-title="rail.stopwatchMark.hint"
+            >
+              <span class="icon icon-flag" aria-hidden="true"></span>
+              <span data-i18n="rail.stopwatchMark">Mark</span>
+            </button>
+            <button
+              id="stopwatchStop"
+              class="ui-button secondary measure-btn"
+              title="Freeze the current reading"
+              data-i18n-title="rail.stopwatchStop.hint"
+              data-i18n="rail.stopwatchStop"
+            >
+              ■ Stop
+            </button>
+            <button
+              id="stopwatchLatch"
+              class="ui-button secondary measure-btn"
+              aria-pressed="false"
+              title="Latch onto the selected body's periapsis passages, so each lap is one orbit measured from closest approach"
+              data-i18n-title="rail.stopwatchLatch.hint"
+              data-i18n="rail.stopwatchLatch"
+            >
+              ⌖ Periapsis
+            </button>
+            <button
+              id="stopwatchReset"
+              class="ui-button secondary measure-btn"
+              title="Back to zero"
+              data-i18n-title="rail.stopwatchReset.hint"
+              data-i18n="rail.stopwatchReset"
+            >
+              ↺ Reset
+            </button>
+          </div>
+
+          <!--
+            Five analysis panels, each of which is either open or shut. As
+            full-width buttons they gave no sign of their own state and took
+            five rows; as chips they take three and say which are on.
+          -->
+          <p class="rail-subhead" data-i18n="rail.sub.instruments">
+            Instruments
+          </p>
+          <div
+            class="rail-chips"
+            role="group"
+            aria-label="Analysis panels"
+            data-i18n-aria-label="rail.sub.instruments.label"
+          >
+            <button
+              id="toggle3DView"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open a 3D view of the gravity well: a rubber-sheet grid that dips around each mass. Drag to orbit, scroll to zoom."
+              data-i18n-title="rail.toggle3DView.hint"
+              data-i18n="rail.toggle3DView"
+            >
+              Spacetime
+            </button>
+            <button
+              id="toggleLightCurve"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the transit photometry panel: a live brightness-vs-time graph of the starlight reaching a chosen observer. Drag the observer handle on the simulation, or use the angle slider, to change viewing direction: planets crossing the star carve dips in the curve, the same way real exoplanets are detected."
+              data-i18n-title="rail.toggleLightCurve.hint"
+              data-i18n="rail.toggleLightCurve"
+            >
+              Light Curve
+            </button>
+            <button
+              id="toggleRadialVelocity"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the radial velocity panel: the star's motion toward and away from us, measured the way a spectrograph measures it. A planet pulls its star around their common center of mass, and the size of that wobble is what tells us the planet's mass."
+              data-i18n-title="rail.toggleRadialVelocity.hint"
+              data-i18n="rail.toggleRadialVelocity"
+            >
+              Radial Velocity
+            </button>
+            <button
+              id="toggleRotationCurve"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the rotation curve panel: orbital speed against distance from the center, one point per body, drawn against the speeds the visible mass alone would produce. Switch on the dark-matter halo and watch a falling curve flatten."
+              data-i18n-title="rail.toggleRotationCurve.hint"
+              data-i18n="rail.toggleRotationCurve"
+            >
+              Rotation Curve
+            </button>
+            <button
+              id="toggleAstrometry"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the astrometry panel: the tiny ellipse the star traces across the sky as its planet swings it around their common center of mass. Where radial velocity fails on a face-on orbit, astrometry works best."
+              data-i18n-title="rail.toggleAstrometry.hint"
+              data-i18n="rail.toggleAstrometry"
+            >
+              Astrometry
+            </button>
+            <button
+              id="togglePauseAtEvent"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open Pause at Event: stop the simulation the moment a chosen thing happens - the next periapsis or apoapsis of a body about its primary, a crossing of a stated separation, or the next transit midpoint. The event is found from the integration steps, not the frames, so the panel can tell you how precisely it was located."
+              data-i18n-title="rail.togglePauseAtEvent.hint"
+              data-i18n="rail.togglePauseAtEvent"
+            >
+              Pause at Event
+            </button>
+            <button
+              id="toggleExperiments"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the A/B experiment bench: capture a starting state, record a baseline run, return to exactly that start, change one variable and record a second run, then compare the two on the same simulated-time axis."
+              data-i18n-title="rail.toggleExperiments.hint"
+              data-i18n="rail.toggleExperiments"
+            >
+              A/B Bench
+            </button>
+            <button
+              id="toggleNotebook"
+              class="rail-chip"
+              aria-pressed="false"
+              title="Open the evidence notebook: readings you have saved from the instruments, the analysis workspace and the bench, each one frozen with the conditions it was taken under, and each with room for your claim, your evidence and the limitations you can see."
+              data-i18n-title="rail.toggleNotebook.hint"
+              data-i18n="rail.toggleNotebook"
+            >
+              Evidence Notebook
+            </button>
+          </div>
+
+          <p class="rail-subhead" data-i18n="rail.sub.view">View</p>
+          <button
+            id="unitToggle"
+            class="toggle-button rail-toggle"
+            data-state="on"
+            title="Switch between physical and simulation units (U)"
+            data-i18n-title="rail.unitToggle.hint"
+            data-i18n="rail.unitToggle"
+          >
+            Physical units
+          </button>
+          <div class="rail-field">
+            <label
+              class="rail-field-label"
+              for="referenceFrameSelect"
+              data-i18n="rail.railToolsBody"
+            >
+              Frame
+            </label>
+            <select
+              id="referenceFrameSelect"
+              class="rail-select"
+              title="Re-express every position, and every trail, in the frame of the barycenter, of the selected body, or of the selected body and its primary (still or turning with them). Unlike Follow Mode this redraws the paths themselves, so the Solar System seen from Earth shows Mars looping backwards."
+              data-i18n-title="rail.referenceFrameSelect.hint"
+            >
+              <option value="world" data-i18n="rail.referenceFrameSelect">
+                World
+              </option>
+              <option
+                value="object"
+                disabled=""
+                data-i18n="rail.referenceFrameSelect.3"
+              >
+                Centered on selected body
+              </option>
+              <option
+                value="barycenter"
+                data-i18n="rail.referenceFrameSelect.2"
+              >
+                Barycenter of the system
+              </option>
+              <option value="pair" disabled="" data-scene-i18n="rail.frame.pair">Barycenter of selected body and its primary</option>
+              <option value="rotating" disabled="" data-scene-i18n="rail.frame.rotating">Rotating with selected body and its primary</option>
+            </select>
+          </div>
+          <p class="rail-field-note" id="referenceFrameNote" hidden=""></p>
+          <div class="rail-field"><label class="rail-field-label" for="barycenterMarkerSelect" data-scene-i18n="rail.barycenterMarker">Barycenter</label><select id="barycenterMarkerSelect" class="rail-select" aria-describedby="barycenterMarkerNote"><option value="off" data-scene-i18n="rail.barycenterMarker.off">Off</option><option value="system" data-scene-i18n="rail.barycenterMarker.system">Whole system</option><option value="pair" data-scene-i18n="rail.barycenterMarker.pair">Selected body and its primary</option></select></div>
+          <p class="rail-field-note" id="barycenterMarkerNote" hidden="" data-scene-i18n="rail.barycenterMarker.hint">The mass-weighted mean position of these bodies. Nothing is there.</p>
+          <p class="rail-subhead" data-i18n="rail.sub.share">Capture</p>
+          <!--
+            Two ways of taking the same picture, side by side: a still and a
+            clip. Paired in a grid rather than stacked because the rail is an
+            accordion whose open section has to fit the window without
+            scrolling, and one row is what there was room for.
+          -->
+          <div class="rail-grid">
+            <button
+              id="screenshotBtn"
+              class="ui-button"
+              title="Take a screenshot (or press P). The scale bar, the elapsed simulated time and any measurement tools you have out are drawn on the canvas itself, so the image documents its own scale and its own clock."
+              data-i18n-title="rail.screenshot.hint"
+            >
+              <span class="icon icon-camera" aria-hidden="true"></span>
+              <span data-i18n="rail.screenshot">Screenshot</span>
+            </button>
+            <button
+              id="recordBtn"
+              class="ui-button"
+              title="Record a clip of the simulation as it runs: an MP4 where the browser can encode one, a WebM where it cannot. The scenario name, the scale bar and the simulated clock are burned into every frame, so the clip documents itself in a slide. Recording stops itself at 3 minutes or 80 MB, whichever comes first."
+              data-i18n-title="rail.record.hint"
+              aria-pressed="false"
+            >
+              <span class="icon icon-video" aria-hidden="true"></span>
+              <span data-i18n="rail.record">Record Clip</span>
+            </button>
+          </div>
+          <button
+            id="lectureBtn"
+            class="ui-button"
+            data-i18n-title="lecture.action.enter.hint"
+            title="Fill the screen for projection: larger type and controls, the Daylight theme, a spotlight pointer, and arrow keys to step through a prepared sequence of links. Escape leaves."
+          >
+            <span class="icon icon-present" aria-hidden="true"></span>
+            <span data-i18n="lecture.action.enter">Lecture Mode</span>
+          </button>
+          <div class="rail-grid">
+            <button
+              id="shortcutsBtn"
+              class="ui-button"
+              title="Keyboard shortcuts (?)"
+              data-i18n-title="rail.shortcuts.hint"
+              data-i18n="rail.shortcuts"
+            >
+              Shortcuts
+            </button>
+          </div>
+          <!-- The view pad (Prompt 278): the pan a drag gives and the zoom a
+               wheel or a pinch gives, as buttons for one pointer or the
+               keyboard. data-view is "dx,dy" in pan steps or ",,factor". -->
+          <div
+            id="viewPad"
+            class="rail-grid view-pad"
+            role="group"
+            aria-labelledby="viewPadName"
+          >
+            <span id="viewPadName" class="visually-hidden"
+              ><span class="gs-en">Move and zoom the view</span
+              ><span class="gs-es" lang="es">Mover y ampliar la vista</span></span
+            >
+            <span id="viewPadZoom" hidden
+              ><span class="gs-en">Zoom {x} times</span
+              ><span class="gs-es" lang="es">Zoom de {x} aumentos</span></span
+            >
+            <button id="viewZoomOut" class="ui-button" type="button" data-view=",,0.8">
+              <span aria-hidden="true">&minus;</span
+              ><span class="visually-hidden gs-en">Zoom out</span
+              ><span class="visually-hidden gs-es" lang="es">Alejar</span>
+            </button>
+            <button id="viewZoomIn" class="ui-button" type="button" data-view=",,1.25">
+              <span aria-hidden="true">+</span
+              ><span class="visually-hidden gs-en">Zoom in</span
+              ><span class="visually-hidden gs-es" lang="es">Acercar</span>
+            </button>
+            <button id="panLeft" class="ui-button" type="button" data-view="1,0">
+              <span aria-hidden="true">&larr;</span
+              ><span class="visually-hidden gs-en">Move the view left</span
+              ><span class="visually-hidden gs-es" lang="es">Mover la vista a la izquierda</span>
+            </button>
+            <button id="panRight" class="ui-button" type="button" data-view="-1,0">
+              <span aria-hidden="true">&rarr;</span
+              ><span class="visually-hidden gs-en">Move the view right</span
+              ><span class="visually-hidden gs-es" lang="es">Mover la vista a la derecha</span>
+            </button>
+            <button id="panUp" class="ui-button" type="button" data-view="0,1">
+              <span aria-hidden="true">&uarr;</span
+              ><span class="visually-hidden gs-en">Move the view up</span
+              ><span class="visually-hidden gs-es" lang="es">Mover la vista hacia arriba</span>
+            </button>
+            <button id="panDown" class="ui-button" type="button" data-view="0,-1">
+              <span aria-hidden="true">&darr;</span
+              ><span class="visually-hidden gs-en">Move the view down</span
+              ><span class="visually-hidden gs-es" lang="es">Mover la vista hacia abajo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="object-add" id="objectAdd">
+        <button
+          id="objectTypeBtn"
+          class="ui-button is-primary rail-primary"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-controls="objectTypePicker"
+          title="Choose what to add, then click the canvas to place it"
+          aria-label="Choose an object to add"
+          data-i18n-title="rail.objectType.hint"
+          data-i18n-aria-label="rail.objectType.label"
+        >
+          <span class="icon icon-star" aria-hidden="true"></span>
+          <span>Add object</span>
+        </button>
+        <div
+          id="objectTypePicker"
+          class="object-picker"
+          role="menu"
+          aria-labelledby="objectTypeBtn"
+          hidden
+        ></div>
+        <!--
+          The keyboard path to the same thing. Placing by pointer gives a
+          position and a velocity at once and a mass not at all; this asks for
+          all three as numbers and hands them to the same placeBody().
+        -->
+        <button
+          id="precisePlaceBtn"
+          class="ui-button rail-icon-btn"
+          type="button"
+          aria-haspopup="dialog"
+          data-i18n-aria-label="rail.precisePlace"
+          data-i18n-title="rail.precisePlace.hint"
+          aria-label="Precise placement"
+          title="Type a position, a velocity and a mass instead of clicking"
+        >
+          <span aria-hidden="true">123</span>
+        </button>
+      </div>
+    </div>
+
+    <template data-host="precise-placement"></template>
+
+    <template data-host="sound"></template>
+
+    <!--
+      Placement status. Shown only while placement is armed, and never over the
+      transport bar, the lesson sheet or an observing panel: the whole point is
+      that it tells you what the next click will do without taking anything
+      away from you. js/ui.js fills in the type and toggles [hidden].
+
+      It exists because arming was previously invisible from the canvas. On a
+      phone the rail dismisses itself once a type is chosen, which left the
+      reader looking at an unchanged screen that would nonetheless create a
+      black hole on the next tap.
+    -->
+    <div
+      id="placementStatus"
+      class="placement-status"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="placement-status-glyph" aria-hidden="true"></span>
+      <span class="placement-status-text">
+        <span class="placement-status-type"></span>
+        <span class="placement-status-hint">
+          <span data-i18n="placement.place">Click or drag to place</span>
+          <span class="placement-status-sep" aria-hidden="true">·</span>
+          <span data-i18n="placement.cancel">Esc to cancel</span>
+        </span>
+      </span>
+    </div>
+
+    <!-- Transport bar: playback and timeline scrubbing -->
+    <div
+      id="timelineBar"
+      class="timeline-bar"
+      role="region"
+      aria-label="Playback and timeline"
+      data-i18n-aria-label="transport.timelineBar.label"
+    >
+      <button
+        id="timelinePlay"
+        class="timeline-btn"
+        aria-label="Pause simulation"
+        title="Pause (Space)"
+        data-i18n-title="transport.timelinePlay.hint"
+        data-i18n-aria-label="transport.timelinePlay.label"
+      >
+        <span class="icon icon-pause" aria-hidden="true"></span>
+      </button>
+      <button
+        id="timelineStepBack"
+        class="timeline-btn"
+        aria-label="Step back one frame"
+        title="Step back (,)"
+        data-i18n-title="transport.timelineStepBack.hint"
+        data-i18n-aria-label="transport.timelineStepBack.label"
+      >
+        <span class="icon icon-step-back" aria-hidden="true"></span>
+      </button>
+      <button
+        id="timelineStepFwd"
+        class="timeline-btn"
+        aria-label="Step forward one frame"
+        title="Step forward (.)"
+        data-i18n-title="transport.timelineStepFwd.hint"
+        data-i18n-aria-label="transport.timelineStepFwd.label"
+      >
+        <span class="icon icon-step-fwd" aria-hidden="true"></span>
+      </button>
+      <!-- Only in a gravitas-embed/1 figure (js/embed.js): back to what the
+           figure's author made, or to its scenario, as its URL says. -->
+      <button
+        id="embedReset"
+        class="timeline-btn"
+        hidden
+        aria-label="Reset the figure"
+        title="Reset the figure"
+        data-i18n-title="embed.action.reset.hint"
+        data-i18n-aria-label="embed.action.reset"
+      >
+        ↺
+      </button>
+
+      <!-- The scrubber and anything drawn over its track share a positioning
+           context, so a marker placed at a percentage lands on the right part
+           of the track rather than of the whole bar. -->
+      <span class="timeline-track">
+        <input
+          id="timelineScrubber"
+          class="timeline-scrubber"
+          type="range"
+          min="0"
+          max="1"
+          value="1"
+          step="1"
+          disabled=""
+          aria-label="Scrub through recorded simulation history"
+          title="Drag to rewind through recorded history. The simulation holds on the frame you land on until you return to live."
+          data-i18n-title="transport.timelineScrubber.hint"
+          data-i18n-aria-label="transport.timelineScrubber.label"
+        />
+        <!-- Where a pause-at-event stop happened. Positioned by
+             js/pauseAtEventPanel.js from the recorded span. -->
+        <span
+          id="timelineEventMarker"
+          class="timeline-event-marker"
+          hidden=""
+          aria-hidden="true"
+        ></span>
+      </span>
+
+      <span id="timelineTime" class="timeline-time numeric">0 s</span>
+      <!-- Speed moved here from the rail. On a phone one button stands for
+           the group: its text is the speed and each press goes up a rung. -->
+      <span class="timeline-speed">
+        <button
+          id="slowDownBtn"
+          class="timeline-btn"
+          title="Decrease speed by 0.5x"
+          aria-label="Decrease speed"
+          data-i18n-title="rail.slowDown.hint"
+          data-i18n-aria-label="rail.slowDown.label"
+        >
+          <span class="icon icon-rewind" aria-hidden="true"></span>
+          <span class="timeline-speed-text" data-i18n="rail.slowDown">Slow</span>
+        </button>
+        <span id="speedDisplay" class="speed-display numeric">1.0x</span>
+        <button
+          id="speedUpBtn"
+          class="timeline-btn"
+          data-speed="1.0×"
+          title="Increase speed by 0.5x"
+          aria-label="Increase speed"
+          data-i18n-title="rail.speedUp.hint"
+          data-i18n-aria-label="rail.speedUp.label"
+        >
+          <span class="timeline-speed-text" data-i18n="rail.speedUp">Fast</span>
+          <span class="icon icon-fast-forward" aria-hidden="true"></span>
+        </button>
+      </span>
+      <button
+        id="timelineLive"
+        class="timeline-btn timeline-live"
+        hidden=""
+        title="Return to live (L)"
+        data-i18n-title="transport.timelineLive.hint"
+        data-i18n="transport.timelineLive"
+      >
+        ● LIVE
+      </button>
+
+      <div id="timelineAux" class="timeline-aux" hidden="">
+        <span id="timelineStepSize" class="numeric"></span>
+        <button
+          id="timelineReplay"
+          class="timeline-btn"
+          hidden=""
+          data-i18n="transport.replay"
+        >
+          Replay
+        </button>
+        <button
+          id="timelineRewind"
+          class="timeline-btn"
+          hidden=""
+          data-i18n-title="transport.rewind.hint"
+          data-i18n="transport.rewind"
+        >
+          Rewind to here
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu Toggle -->
+    <button
+      id="mobileMenuToggle"
+      class="mobile-menu-toggle"
+      aria-label="Open controls menu"
+      aria-controls="mainControls"
+      aria-expanded="false"
+      title="Show the simulation controls"
+      data-i18n-title="chrome.mobileMenuToggle.hint"
+      data-i18n-aria-label="chrome.mobileMenuToggle.label"
+    >
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+      <span class="hamburger"></span>
+    </button>
+
+    <template data-host="scenario-list"></template>
+
+    <!--
+      Investigations: the lesson browser, a sibling of the scenario gallery
+      with wide cards. Every card, the count line and the level note are written
+      by js/investigations.js from js/data/investigations/manifest.js, so
+      nothing here can go stale.
+    -->
+    <div id="investigationBrowser" class="hidden" hidden inert>
+      <div
+        id="investigationBrowserContent"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="investigationBrowserTitle"
+      >
+        <div class="inv-browser-header">
+          <div>
+            <h3 id="investigationBrowserTitle">Investigations</h3>
+            <p class="inv-browser-sub">
+              Guided investigations you work through beside the simulation, each one a
+              sitting's worth of measuring and writing down. Progress saves as
+              you go, and finishing one gets you a lab report with your answers.
+            </p>
+            <p class="inv-browser-links">
+              <a href="/model/">About the physics model</a>
+              <span aria-hidden="true">·</span>
+              <a href="/instructors/">Instructor resources</a>
+              <span aria-hidden="true">·</span>
+              <!-- Both languages, as the shell's labels: LIBRARY.md -->
+              <a href="/library/" id="investigationBrowserLibrary"
+                ><span class="gs-en">Everything in the Library</span
+                ><span class="gs-es" lang="es">Todo en la Biblioteca</span></a
+              >
+            </p>
+            <!--
+              The other door into the same content. These are the complete
+              topics; a classroom activity is one of them cut to a teaching
+              format and a length. Said in a sentence rather than as a bare
+              link, because "Classroom activities" on its own does not tell an
+              instructor how it differs from the grid underneath it.
+            -->
+            <p class="inv-browser-links">
+              <!--
+                The sentence and the link are separate elements on purpose. A
+                data-i18n on the paragraph sets its textContent, which deletes
+                any child it contains - so putting one on a <p> that wraps an
+                <a> removes the link the moment the page translates itself.
+              -->
+              <span data-i18n="inv.browser.activities"
+                >Short on time? Classroom activities are prepared teaching
+                formats — a five-minute demonstration, a twenty-minute activity,
+                a full lab — cut from these same investigations.</span
+              >
+              <a
+                href="/teaching/#activities"
+                data-i18n="inv.browser.activities.link"
+                >See the classroom activities</a
+              >
+            </p>
+          </div>
+          <button
+            id="investigationBrowserClose"
+            class="ui-button"
+            title="Close the investigation list"
+          >
+            ×
+          </button>
+        </div>
+        <button
+          class="floating-close-chip"
+          id="investigationBrowserChip"
+          aria-label="Close"
+          title="Close the investigation list"
+        >
+          ✕
+        </button>
+
+        <p class="inv-browser-count-row">
+          <span
+            id="investigationBrowserCount"
+            class="inv-count"
+            role="status"
+            aria-live="polite"
+          ></span>
+          <span
+            id="investigationBrowserLevel"
+            class="inv-count-level"
+            hidden=""
+          ></span>
+        </p>
+
+        <!--
+          Search and filters. Every option in every one of these menus is
+          written by js/investigations.js from the manifest: the subjects are
+          the tags the lessons declare, and the lengths are bucketed from the
+          durations they declare. Nothing about a lesson is spelled out here,
+          so nothing here can disagree with the catalog.
+        -->
+        <div class="inv-browser-tools">
+          <div class="inv-search">
+            <label class="visually-hidden" for="investigationSearch"
+              >Search investigations</label
+            >
+            <input
+              id="investigationSearch"
+              class="inv-search-input"
+              type="search"
+              autocomplete="off"
+              placeholder="Search by title, topic or subject"
+              data-i18n-placeholder="inv.filter.search.placeholder"
+            />
+          </div>
+          <div class="inv-filters">
+            <label class="inv-filter">
+              <span data-i18n="inv.filter.subject">Subject</span>
+              <select id="investigationFilterSubject"></select>
+            </label>
+            <label class="inv-filter">
+              <span data-i18n="inv.filter.length">Time needed</span>
+              <select id="investigationFilterLength"></select>
+            </label>
+            <label class="inv-filter">
+              <span data-i18n="inv.filter.calculation">Calculation</span>
+              <select id="investigationFilterCalculation"></select>
+            </label>
+            <label class="inv-filter">
+              <span data-i18n="inv.filter.progress">Progress</span>
+              <select id="investigationFilterProgress"></select>
+            </label>
+            <button
+              type="button"
+              id="investigationFilterClear"
+              class="ui-button inv-filter-clear"
+              hidden=""
+              data-i18n="inv.filter.clear"
+            >
+              Clear filters
+            </button>
+          </div>
+        </div>
+
+        <div id="investigationBrowserScroll" class="inv-browser-scroll">
+          <!--
+            No role="list": the children are buttons, which cannot be
+            listitems, and the scenario grid above carries no role either.
+          -->
+          <!--
+            Curated orders through the catalog. The order and the reasons
+            come from js/data/investigations/sequences.js; the titles,
+            durations and "fits a demonstration" labels are read off the
+            manifest, so a lesson that gets longer stops being called short
+            without anybody editing a sequence.
+          -->
+          <section
+            id="investigationSequences"
+            class="inv-sequences"
+            aria-labelledby="investigationSequencesTitle"
+            hidden=""
+          >
+            <h4 id="investigationSequencesTitle" data-i18n="inv.seq.heading">
+              Ways through
+            </h4>
+            <p class="inv-seq-intro" data-i18n="inv.seq.intro">
+              Investigations stand alone, but some build on each other. These are
+              orders that work, with what each one assumes you have already
+              done.
+            </p>
+            <div id="investigationSequenceList" class="inv-seq-list"></div>
+          </section>
+          <h4
+            id="investigationAllHeading"
+            class="inv-all-heading"
+            data-i18n="inv.seq.all"
+            hidden=""
+          >
+            Every investigation
+          </h4>
+          <div id="investigationList" class="inv-grid"></div>
+          <p id="investigationEmpty" class="inv-empty" hidden="" role="status">
+            <span id="investigationEmptyText"></span>
+            <button
+              type="button"
+              id="investigationEmptyAction"
+              class="ui-button"
+              hidden=""
+            ></button>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <template data-host="lesson"></template>
+
+    <template data-host="export"></template>
+
+    <template data-host="lesson-finish"></template>
+    <template data-host="link-notice"></template>
+
+    <div id="shareModal" class="hidden" hidden inert>
+      <div
+        id="shareContent"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="shareTitle"
+      >
+        <div class="share-header">
+          <h3 id="shareTitle" data-i18n="share.shareTitle">
+            Share this simulation
+          </h3>
+          <button
+            id="shareCloseBtn"
+            class="ui-button"
+            title="Close without copying"
+            data-i18n-title="share.shareClose.hint"
+          >
+            ×
+          </button>
+        </div>
+        <button
+          class="floating-close-chip"
+          id="shareCloseChip"
+          aria-label="Close"
+          title="Close without copying"
+          data-i18n-title="share.shareCloseChip.hint"
+          data-i18n-aria-label="share.shareCloseChip.label"
+        >
+          ✕
+        </button>
+
+        <p class="share-intro" data-i18n="share.shareContent">
+          Anyone who opens this link lands on exactly this system: no account,
+          no setup, nothing stored on a server.
+        </p>
+
+        <div
+          class="share-kind"
+          role="radiogroup"
+          aria-label="What the link carries"
+          data-i18n-aria-label="share.shareContent.label"
+        >
+          <button
+            type="button"
+            id="shareKindSeeded"
+            class="share-kind-option"
+            role="radio"
+            aria-checked="true"
+            title="The scenario, its seed and any settings you changed. Short enough to paste anywhere, and rebuilds the same starting system every time."
+            data-i18n-title="share.shareKindSeeded.hint"
+          >
+            <span class="share-kind-name" data-i18n="share.shareKindSeeded"
+              >Starting setup</span
+            >
+            <span class="share-kind-note" data-i18n="share.shareKindSeeded.2"
+              >Short link. Rebuilds this system from its seed.</span
+            >
+          </button>
+          <button
+            type="button"
+            id="shareKindFull"
+            class="share-kind-option"
+            role="radio"
+            aria-checked="false"
+            title="Every object's position, velocity and mass, written out. Use this once the simulation has run, or after you have placed objects by hand."
+            data-i18n-title="share.shareKindFull.hint"
+          >
+            <span class="share-kind-name" data-i18n="share.shareKindFull"
+              >Exact state now</span
+            >
+            <span class="share-kind-note" data-i18n="share.shareKindFull.2"
+              >Longer link. Carries every object where it stands.</span
+            >
+          </button>
+        </div>
+
+        <label class="share-check" for="shareCamera">
+          <input type="checkbox" id="shareCamera" checked="" />
+          <span data-i18n="share.shareContent.2"
+            >Open at the same zoom and position</span
+          >
+        </label>
+
+        <div class="share-link-row">
+          <label
+            class="visually-hidden"
+            for="shareUrl"
+            data-i18n="share.shareContent.3"
+            >Shareable link</label
+          >
+          <input
+            type="text"
+            id="shareUrl"
+            readonly=""
+            spellcheck="false"
+            aria-describedby="shareMeta"
+          />
+          <button
+            id="shareCopyBtn"
+            class="ui-button primary"
+            title="Copy the link to the clipboard"
+            data-i18n-title="share.shareCopy.hint"
+            data-i18n="share.shareCopy"
+          >
+            Copy
+          </button>
+        </div>
+        <!--
+          Embedding is the same link with one more parameter, so it belongs in
+          the share dialog rather than in a dialog of its own: an instructor who
+          has just built the state they want should not have to go somewhere
+          else to put it in a course page.
+        -->
+        <div class="share-embed-row">
+          <button
+            type="button"
+            id="shareEmbedBtn"
+            class="ui-button secondary"
+            data-i18n-title="share.action.copyEmbed.hint"
+            title="Copy an iframe that shows exactly this simulation"
+          >
+            <span data-i18n="share.action.copyEmbed">Copy embed code</span>
+          </button>
+          <!-- The same state, handed to the figure builder: /figure/ reads the
+               fragment this link carries. -->
+          <a
+            id="shareFigureLink"
+            class="ui-button secondary"
+            href="figure/"
+            target="_blank"
+            rel="noopener"
+            data-i18n-title="share.action.buildFigure.hint"
+            title="Choose how the figure opens and looks, then copy it"
+          >
+            <span data-i18n="share.action.buildFigure">Build a figure</span>
+          </a>
+          <p class="share-embed-note" data-i18n="share.embed.note">
+            Paste into the HTML editor of a course page. The figure stays
+            interactive.
+          </p>
+        </div>
+        <div class="share-embed-row">
+          <label for="shareMineName" data-i18n="share.mine.name">Name in My work</label>
+          <input type="text" id="shareMineName" maxlength="120" />
+          <button type="button" id="shareMineBtn" class="ui-button secondary" data-i18n="share.mine.save">Save to My work</button>
+        </div>
+        <p id="shareMeta" class="share-meta" role="status"></p>
+        <p id="shareStale" class="share-note" hidden="">
+          This link opens the system as it started, not as it looks now. Choose
+          <strong data-i18n="share.shareStale">Exact state now</strong> to send
+          what is on screen.
+        </p>
+        <p
+          id="shareWarning"
+          class="share-warning"
+          hidden=""
+          data-i18n="share.shareWarning"
+        >
+          This link is long enough that some mail clients and course tools will
+          break it across lines. Share the starting setup instead where you can,
+          or attach the link as a file.
+        </p>
+
+        <div class="share-seed-row" id="shareSeedRow">
+          <label for="shareSeed" data-i18n="share.shareSeedRow">Seed</label>
+          <input
+            type="text"
+            id="shareSeed"
+            spellcheck="false"
+            autocomplete="off"
+            title="The number this system was generated from. Type one and press Enter to rebuild: give the same seed to a whole class and everyone sees the same system."
+            data-i18n-title="share.shareSeed.hint"
+          />
+          <button
+            id="shareRerollBtn"
+            class="ui-button"
+            title="Rebuild this scenario from a new random seed"
+            data-i18n-title="share.shareReroll.hint"
+            data-i18n="share.shareReroll"
+          >
+            New
+          </button>
+        </div>
+        <p class="share-hint" data-i18n="share.shareContent.4">
+          The seed decides every randomized detail of this scenario. Hand out
+          the same seed and everyone gets the same system to measure.
+        </p>
+      </div>
+    </div>
+
+    <!--
+      Closed means closed.
+
+      `hidden` and `inert` are not decoration on top of the class: the class
+      only dims, moves and blurs the panel, which left six tabbable controls in
+      the tab order and the whole dialog in the accessibility tree while it was
+      invisible. js/dialog.js is the only thing that changes any of these.
+    -->
+    <div
+      id="settingsPanel"
+      class="hidden"
+      role="dialog"
+      aria-modal="false"
+      aria-labelledby="settingsPanelHeading"
+      hidden
+      inert
+    >
+      <div
+        class="settings-header"
+        id="settingsPanelHeading"
+        data-i18n="settings.settingsPanel"
+      >
+        Simulation Settings
+      </div>
+      <button
+        class="floating-close-chip"
+        id="settingsCloseChip"
+        aria-label="Close"
+        title="Close settings without applying changes"
+        data-i18n-title="settings.settingsCloseChip.hint"
+        data-i18n-aria-label="settings.settingsCloseChip.label"
+      >
+        ✕
+      </button>
+      <div class="settings-content">
+        <div class="settings-filter">
+          <label
+            class="visually-hidden"
+            for="settingsFilter"
+            data-i18n="settings.filter.label"
+            >Search settings</label
+          >
+          <input
+            id="settingsFilter"
+            type="search"
+            class="settings-filter-input"
+            autocomplete="off"
+            placeholder="Search settings"
+            data-i18n-placeholder="settings.filter.placeholder"
+            title="Show only the settings whose name matches what you type."
+            data-i18n-title="settings.filter.hint"
+          />
+          <p
+            id="settingsFilterEmpty"
+            class="settings-filter-empty"
+            hidden
+            data-i18n="settings.filter.empty"
+          >
+            No setting matches that.
+          </p>
+        </div>
+
+        <div id="presetInfo" class="preset-info"></div>
+
+        <div id="settingsGrid" class="settings-grid"></div>
+      </div>
+      <div class="settings-footer">
+        <button
+          id="settingsApply"
+          class="ui-button footer-button"
+          title="Apply these settings. Changing object counts, placement or scenario rebuilds the simulation; everything else takes effect immediately."
+          data-i18n-title="settings.settingsApply.hint"
+          data-i18n="settings.settingsApply"
+        >
+          Apply &amp; Restart
+        </button>
+        <button
+          id="settingsReset"
+          class="ui-button footer-button"
+          title="Reset every setting in this panel back to its default value (does not apply until you press Apply)."
+          data-i18n-title="settings.settingsReset.hint"
+          data-i18n="settings.settingsReset"
+        >
+          Reset to Defaults
+        </button>
+        <button
+          id="settingsCancel"
+          class="ui-button footer-button"
+          title="Discard these changes and close the panel."
+          data-i18n-title="settings.settingsCancel.hint"
+          data-i18n="settings.settingsCancel"
+        >
+          Cancel
+        </button>
+        <button
+          id="demoModeBtn"
+          class="ui-button footer-button demo-mode-btn"
+          title="Start demo mode - cycles through scenarios automatically"
+          data-i18n-title="settings.demoMode.hint"
+        >
+          <span class="icon icon-clapper" aria-hidden="true"></span>
+          <span data-i18n="settings.demoMode">Demo Mode</span>
+        </button>
+      </div>
+    </div>
+
+    <template data-host="bh-masses"></template>
+
+    <template data-host="inspector"></template>
+
+    <!-- Pinned comparison cards, one per pinned object -->
+    <div
+      id="pinnedInspectors"
+      role="region"
+      aria-label="Pinned objects"
+      data-i18n-aria-label="inspector.pinnedInspectors.label"
+    ></div>
+
+    <!-- Tutorial Button -->
+    <button
+      id="tutorialBtn"
+      class="ui-button tutorial-btn"
+      title="Open the guided tour of the simulation controls. Drag the panel to move it."
+      data-i18n-title="chrome.tutorial.hint"
+    >
+      ?
+    </button>
+
+    <template data-host="tutorial"></template>
+
+    <!-- JavaScript modules in dependency order -->
+    <!-- Every chart is js/plot/chart.js, fetched the first time one is drawn. -->
+    <script type="module" src="js/utils.js"></script>
+    <script type="module" src="js/physics.js"></script>
+    <script type="module" src="js/render.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/lightCurve.js"></script>
+    <script type="module" src="js/radialVelocity.js"></script>
+    <script type="module" src="js/astrometry.js"></script>
+    <script type="module" src="js/main.js"></script>
+    <!--
+      Credit and license only. The documentation links that used to live here
+      moved to the rail's Learn group: seven items made this too wide to sit in
+      the strip between the transport bar and the rail, so it had been pushed up
+      above the scrubber where it read as a floating panel rather than a footer.
+    -->
+    <template data-host="lecture"></template>
+
+    <!--
+      Embed mode's single affordance. Everything else in embed mode is removed;
+      this is added, because a figure in a course page has to have a way out to
+      the sandbox for a student who wants to take the simulation apart.
+    -->
+    <a
+      id="embedOpenFull"
+      class="embed-open-full"
+      href="./"
+      data-i18n-title="embed.action.openFull.hint"
+      title="Open this simulation full size in a new tab"
+    >
+      <span data-i18n="embed.action.openFull">Open in Gravitas</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+
+    <footer id="attribution" class="attribution attribution-fade">
+      <span>©&nbsp;<span class="attribution-year"><!--fact:copyrightYear-->2025<!--/fact--></span></span>
+      <a
+        href="https://carlziegler.space/"
+        target="_blank"
+        rel="noopener"
+        title="Carl Ziegler: author of Gravitas"
+        data-i18n-title="footer.attribution.hint"
+        >Carl Ziegler</a
+      >
+      <span class="attribution-sep" aria-hidden="true">·</span>
+      <span>MIT</span>
+      <span class="attribution-sep" aria-hidden="true">·</span>
+      <!--
+        The one number worth putting in the footer: an instructor deciding
+        whether to assign this wants to know what the physics has been checked
+        against, and the answer should not be several clicks into a repository.
+      -->
+      <a
+        href="/validation/"
+        title="What the physics engine has been checked against: 442 checks with measured error, stated tolerance, and a reason for every tolerance. Runs live in your browser."
+        data-i18n-title="footer.attribution.hint.2"
+        data-i18n="footer.attribution"
+        >Validated</a
+      >
+      <span class="attribution-sep" aria-hidden="true">·</span>
+      <a
+        href="https://github.com/gravitas-sim/gravitas-sim.github.io"
+        target="_blank"
+        rel="noopener"
+        title="Browse or contribute to the source code on GitHub"
+        data-i18n-title="footer.attribution.hint.3"
+        >GitHub</a
+      >
+    </footer>
+    <!-- End of the home page. -->
+  </body>
+</html>
