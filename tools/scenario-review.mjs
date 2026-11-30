@@ -78,19 +78,19 @@ const noop = () => {};
 // withSeed() takes the 32-bit integer the page stores (setWorldSeed runs text
 // through normalizeSeed first). Handed the text 'audit' it would seed 0 for
 // every word, so 'audit' and 'audit-2' would build the same world.
-const engine = (seed, fn) => withSeed(normalizeSeed(seed), fn);
+export const engine = (seed, fn) => withSeed(normalizeSeed(seed), fn);
 
 // -----------------------------------------------------------------------------
 // Rows
 // -----------------------------------------------------------------------------
 
-const sig = (v, d = 6) =>
+export const sig = (v, d = 6) =>
   typeof v === 'number' && Number.isFinite(v) && v !== 0
     ? Number(v.toPrecision(d))
     : typeof v === 'number' && !Number.isFinite(v)
       ? String(v)
       : v;
-const clean = v => (Array.isArray(v) ? v.map(clean) : sig(v));
+export const clean = v => (Array.isArray(v) ? v.map(clean) : sig(v));
 
 const BOUND_KEYS = [
   'value',
@@ -139,7 +139,7 @@ const boundText = claim => {
 };
 
 /** One claim's reading at one rate and seed. pass: true, false or null (recorded, or NOT RUN). */
-function row(claim, value, pass, note = '', status) {
+export function row(claim, value, pass, note = '', status) {
   return {
     claim: claim.id,
     value: clean(value),
@@ -149,12 +149,13 @@ function row(claim, value, pass, note = '', status) {
     note,
   };
 }
-const notRun = (claim, reason) => row(claim, null, null, reason, 'NOT RUN');
+export const notRun = (claim, reason) =>
+  row(claim, null, null, reason, 'NOT RUN');
 
-const within = (m, v, tol) => Math.abs(m - v) <= tol * Math.abs(v);
+export const within = (m, v, tol) => Math.abs(m - v) <= tol * Math.abs(v);
 
 /** A card number read from the built world, held to the claim's tolerance. */
-function cardRow(claim, measured, note = '') {
+export function cardRow(claim, measured, note = '') {
   const got = Array.isArray(measured) ? measured : [measured];
   // One card number for several bodies ("two stars of two solar masses each")
   // is held for every one of them.
@@ -166,7 +167,7 @@ function cardRow(claim, measured, note = '') {
 }
 
 /** A count held by equality. */
-const countRow = (claim, n, note = '') =>
+export const countRow = (claim, n, note = '') =>
   row(claim, n, n === claim.value, note);
 
 // -----------------------------------------------------------------------------
@@ -185,7 +186,7 @@ const LISTS = [
   'white_dwarfs',
   'debris',
 ];
-const allBodies = () => LISTS.flatMap(l => physics[l]);
+export const allBodies = () => LISTS.flatMap(l => physics[l]);
 
 /**
  * Build a scenario under a seed through the page's builder.
@@ -260,7 +261,7 @@ export function planFor(settings, rate) {
  * updatePhysics per piece of the page's step plan, inside the seeded engine.
  * @returns {{steps: number, plan: object, stopped: boolean}} What it did
  */
-function run(settings, rate, seed, until, onStep) {
+export function run(settings, rate, seed, until, onStep) {
   const plan = planFor(settings, rate);
   let steps = 0;
   let stopped = false;
@@ -280,17 +281,18 @@ function run(settings, rate, seed, until, onStep) {
 }
 
 /** A year at this G: the period of 1 AU about 1 solar mass. */
-const yearAt = G => 2 * Math.PI * Math.sqrt(AU ** 3 / (G * SOLAR_MASS_UNIT));
+export const yearAt = G =>
+  2 * Math.PI * Math.sqrt(AU ** 3 / (G * SOLAR_MASS_UNIT));
 
 // -----------------------------------------------------------------------------
 // Small orbital arithmetic
 // -----------------------------------------------------------------------------
 
-const dist = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y);
-const speedOf = b => Math.hypot(b.vel.x, b.vel.y);
+export const dist = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y);
+export const speedOf = b => Math.hypot(b.vel.x, b.vel.y);
 
 /** Mass-weighted centre (position and velocity) of a list of bodies. */
-function centreOf(list) {
+export function centreOf(list) {
   let M = 0;
   let x = 0;
   let y = 0;
@@ -307,7 +309,7 @@ function centreOf(list) {
 }
 
 /** Two-body elements of `b` about a point mass at `c` (mass M), with mu = G(M + m). */
-function elementsAbout(b, c, G) {
+export function elementsAbout(b, c, G) {
   const rx = b.pos.x - c.x;
   const ry = b.pos.y - c.y;
   const vx = b.vel.x - c.vx;
@@ -357,7 +359,7 @@ function startOverlap() {
   return { count, worst };
 }
 
-const steps200 = (period, step) => ({
+export const steps200 = (period, step) => ({
   period,
   step,
   stepsPerPeriod: period / step,
