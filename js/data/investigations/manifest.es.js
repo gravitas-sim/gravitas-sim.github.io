@@ -218,11 +218,11 @@ export const MANIFEST = [
     title: 'Llegar hasta allí desde aquí',
     subtitle:
       'Dos impulsos, una larga travesía y la aritmética que decide ambos',
-    duration: '20-25 min',
+    duration: '25-30 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/orbital-transfer-lab.webp',
-    stepCount: 22,
-    gradedCount: 14,
+    stepCount: 27,
+    gradedCount: 17,
     objectiveCount: 6,
   },
   {

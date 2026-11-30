@@ -228,7 +228,7 @@ describe('precision against the stated uncertainty (listed, not fixed)', () => {
       'color-and-temperature:peak-of-4000',
       'gravity-assist:the-ceiling',
       'hohmann-transfer:first-burn-size',
-      'hohmann-transfer:second-burn-size',
+      'hohmann-transfer:second-burn-from-readings',
       'hohmann-transfer:transfer-time',
     ]);
   });
