@@ -8,16 +8,16 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-59 short-answer steps in 50 lessons; 59 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+60 short-answer steps in 50 lessons; 60 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
 | keplers-laws | 11 | why-the-speed-changes |  |  | 7 | find-the-foci (3), fast-and-slow-in-numbers (4) | where-is-the-star (revealed at the-first-law-and-the) |
 | retrograde-motion | 22 | say-it-in-your-own |  |  | 16 | the-two-orbits (4), how-fast-each-one-goes (2), time-the-reversal (8), nearest-and-furthest (2) | share-of-the-cycle (revealed at the-share-you-found), before-you-look (revealed at put-yourself-on-earth) |
 | transit-photometry | 15 | what-the-method-misses |  |  | 8 | choose-the-two-stretches (6), correct-it-and-get-a (2) | estimate-the-dip (revealed at why-that-radius-came-out) |
-| orbital-energy | 23 | will-it-be-back |  |  | 2 | write-down-the-dividing-speed (2) | load-it-lightly (revealed at fire-it), load-it-heavily (revealed at fire-it-again), somewhere-else-entirely (revealed at more-mass-harder-to-leave) |
+| orbital-energy | 23 | will-it-be-back |  |  | 6 | bracket-the-dividing-speed (2), read-the-escape-speeds (4) | load-it-lightly (revealed at fire-it), load-it-heavily (revealed at fire-it-again), somewhere-else-entirely (revealed at more-mass-harder-to-leave) |
 | weighing-stars | 35 | say-how-the-weighing-worked |  |  | 13 | a-practice-run (2), take-the-orbit-readings (3), time-the-laps (2), weigh-the-pair (2), compare-the-two-arms (1), share-the-total-out (2), weigh-a-new-pair (1) | two-stars-side-by-side (revealed at watch-them), make-one-of-them-heavier (revealed at try-it), which-pair-is-quicker (revealed at run-them-together) |
-| black-holes | 29 | say-what-scales-with-what |  |  | 0 | none | now-make-it-heavier (revealed at three-measurements), squeezing-and-getting-away (revealed at squeeze-the-sun), which-one-is-denser (revealed at mass-divided-by-volume), which-one-is-hotter (revealed at the-thermometer), then-what-happens-to-it (revealed at a-timeline-that-will-not) |
+| black-holes | 31 | say-what-scales-with-what |  |  | 10 | choose-three-masses (6), read-twenty-against-ten (4) | now-make-it-heavier (revealed at choose-three-masses), squeezing-and-getting-away (revealed at squeeze-the-sun), which-one-is-denser (revealed at mass-divided-by-volume), which-one-is-hotter (revealed at the-thermometer), then-what-happens-to-it (revealed at a-timeline-that-will-not) |
 | radial-velocity | 37 | what-would-you-still-want |  |  | 4 | read-the-two-wobbles (2), measure-the-period (1), read-k-off-the-panel (1) | which-one-moves (revealed at both-of-them-go-round), make-the-planet-heavier (revealed at watch-it-grow), what-would-make-k-bigger (revealed at one-thing-at-a-time), now-tilt-the-whole-system (revealed at the-same-planet-four-viewing), a-face-on-system (revealed at tilt-it-again-and-watch), move-the-system-further-away (revealed at distance-and-orbit-size) |
 | goldilocks-question | 16 | the-mars-problem |  |  | 6 | three-distances-yours (6) | move-it-twice-as-far (revealed at what-the-graph-says), leave-the-planet-change-the (revealed at four-stars-one-planet) |
 | missing-mass | 29 | what-have-you-actually-shown |  |  | 21 | measure-the-enclosed-mass-yourself (5), measure-the-expected-curve (2), measure-the-real-curve (2), record-your-best-stars-only (3), record-the-fit-that-works (5), measure-the-simulated-cluster (4) | now-a-galaxy (revealed at measure-the-expected-curve), predict-the-disc-without-its-halo (revealed at take-the-halo-away-from) |
@@ -30,7 +30,8 @@ after its reveal and never prints an authored answer.
 | design-the-schedule | 14 | say-what-the-schedule-decided |  |  | 4 | read-the-comparison (4) | predict-the-comb (revealed at what-the-window-says), predict-the-weather (revealed at lose-a-fortnight) |
 | binary-star-planets | 26 | report-it |  |  | 12 | what-the-quiet-run-did (4), when-did-it-leave (2), read-the-sweep (3), the-drift-was-tiny (3) | before-you-run-anything (revealed at run-the-default), move-it-out (revealed at run-it-at-030), predict-the-sweep (revealed at run-the-sweep) |
 | gravity-assist | 18 | explain-the-sweep |  |  | 12 | write-down-both-columns (4), read-the-comparison (3), who-paid (2), read-the-sweep (3) | which-side-gains (revealed at fly-the-gaining-pass) |
-| hohmann-transfer | 21 | say-why-sideways |  |  | 4 | measure-the-orbits (2), read-the-arc (2) | predict-point-at-it (revealed at measure-the-orbits), predict-do-nothing (revealed at read-the-arc) |
+| hohmann-transfer | 23 | explain-the-late-burn |  |  | 7 | measure-the-orbits (2), read-the-arc (3), read-the-late-burn (2) | predict-point-at-it (revealed at measure-the-orbits), predict-do-nothing (revealed at read-the-arc), predict-the-late-burn (revealed at read-the-late-burn) |
+| hohmann-transfer | 26 | say-why-sideways |  |  | 7 | measure-the-orbits (2), read-the-arc (3), read-the-late-burn (2) | predict-point-at-it (revealed at measure-the-orbits), predict-do-nothing (revealed at read-the-arc), predict-the-late-burn (revealed at read-the-late-burn) |
 | lagrange-points | 19 | say-what-jacobi-cannot-tell-you |  |  | 2 | read-the-constant (2) | predict-forbidden (revealed at read-the-constant), one-region-two-directions (revealed at watch-it-not-cross), predict-stability (revealed at nudge-l1-and-l4) |
 | what-is-a-gravitational-wave | 20 | the-chirp |  |  | 6 | now-swap (2), measure-a-change-in-length (2), count-the-rhythm (2) | travel-without-shining (revealed at meet-the-two-objects), a-sphere-that-breathes (revealed at change-the-shape), what-has-to-change (revealed at watch-the-pair), slower-pair-faster-pair (revealed at count-the-rhythm) |
 | what-is-a-gravitational-wave | 27 | tell-the-story |  |  | 12 | now-swap (2), measure-a-change-in-length (2), count-the-rhythm (2), the-same-source-farther-away (3), design-one-small-experiment (3) | travel-without-shining (revealed at meet-the-two-objects), a-sphere-that-breathes (revealed at change-the-shape), what-has-to-change (revealed at watch-the-pair), slower-pair-faster-pair (revealed at count-the-rhythm) |
@@ -84,7 +85,7 @@ compare a number the student committed with the one they read.
 | keplers-laws | 3 | 1 |
 | retrograde-motion | 3 | 0 |
 | transit-photometry | 3 | 2 |
-| goldilocks-question | 4 | 0 |
+| goldilocks-question | 5 | 0 |
 | detect-this-planet | 3 | 0 |
 | binary-star-planets | 4 | 0 |
 | power-law-gravity | 4 | 0 |
