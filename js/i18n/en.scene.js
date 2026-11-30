@@ -3,6 +3,7 @@
 // Registered by js/sceneStatement.js, which loads on first use.
 export const EN_SCENE = {
   'rail.barycenterMarker': 'Barycenter',
+  'rail.overlays': 'Overlays',
   'rail.barycenterMarker.hint':
     'The mass-weighted mean position of these bodies. Nothing is there.',
   'rail.barycenterMarker.off': 'Off',

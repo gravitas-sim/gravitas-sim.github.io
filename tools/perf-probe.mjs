@@ -20,6 +20,9 @@
 //                                    simulated time (tools/scene-capture.mjs), then run
 //                                    live; the viewport is the record's unless --viewport
 //                                    is given, and --tier overrides the record's tier
+//   npm run perf -- --overlay-view forces   choose a view of the rail's Overlays list
+//                                    (quiet, explore, measure, forces, orbits) before each
+//                                    sample, to measure what a view costs a scene
 //   npm run perf -- --orbit-geometry Earth   switch the orbit geometry overlay on
 //                                    for the named body before each sample, to compare
 //                                    a scene's frame time with the overlay off and on
@@ -153,8 +156,10 @@ async function main() {
   const trace = args.includes('--trace');
   const oi = args.indexOf('--orbit-geometry');
   const orbitBody = oi >= 0 ? String(args[oi + 1]) : null;
+  const wi = args.indexOf('--overlay-view');
+  const overlayView = wi >= 0 ? String(args[wi + 1]) : null;
   const valueIndexes = new Set(
-    [si, ti, ji, di, ci, vi, oi, ...sceneIndexes]
+    [si, ti, ji, di, ci, vi, oi, wi, ...sceneIndexes]
       .filter(i => i >= 0)
       .map(i => i + 1)
   );
@@ -276,6 +281,14 @@ async function main() {
       }, orbitBody);
       if (!found)
         throw new Error(`--orbit-geometry: no body named ${orbitBody}`);
+    }
+    if (overlayView) {
+      const view = await page.evaluate(async name => {
+        const reg = await import('/js/overlayRegistry.js');
+        return reg.VIEWS[name] ? reg.chooseView(name) : null;
+      }, overlayView);
+      if (view !== overlayView)
+        throw new Error(`--overlay-view: no view named ${overlayView}`);
     }
     // Observers go in after the build, so the entries are the sample's.
     await page.evaluate(() => {
