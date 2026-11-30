@@ -1,0 +1,109 @@
+// =============================================================================
+// The mass in the armed-type pill
+// -----------------------------------------------------------------------------
+// The pill (#placementStatus, js/placement.js) says what the next click will
+// do; this is the part of it that says what mass the body will have, with its
+// unit and the reason, before the press: the dialog's typical value until the
+// student edits it, or the next seeded draw when "Random mass" is on
+// (js/place/massChoice.js). The words come from the placement catalog
+// (js/place/messages.js), fetched when placement is armed; until they are here
+// the row stays hidden rather than showing message ids.
+// =============================================================================
+
+import { t } from './i18n/index.js';
+import { announce } from './notify.js';
+import { formatNumber } from './format.js';
+import { SETTINGS } from './appState.js';
+import { MASS_FIELD, TYPE_NAME_KEY } from './place/preciseFields.js';
+import { massChoice, chooseMass, setRandomMass } from './place/massChoice.js';
+import { ensurePlacementMessages } from './place/messages.js';
+
+const $ = id => document.getElementById(id);
+
+/** A mass with its unit, for the pill and the announcements. */
+export function formatMass(type, value) {
+  const unit = MASS_FIELD[type]?.unit;
+  return `${formatNumber(value)} ${t(`place.precise.mass.${unit}`)}`;
+}
+
+/** A number for the mass field: four figures, no trailing noise. */
+const massText = value => String(Number(value.toPrecision(4)));
+
+/**
+ * Show the armed type's mass in the pill.
+ * @param {string} type - The armed type
+ * @param {function(): void} again - Redraws the pill once the words arrive
+ */
+export function syncPillMass(type, again) {
+  const row = $('placementMassRow');
+  const input = $('placementMass');
+  if (!row || !input) return;
+  const unitKey = `place.precise.mass.${MASS_FIELD[type]?.unit}`;
+  if (t(unitKey) === unitKey) {
+    row.hidden = true;
+    ensurePlacementMessages()
+      .then(again)
+      .catch(() => {});
+    return;
+  }
+  const choice = massChoice(type);
+  row.hidden = false;
+  $('placementMassLabel').textContent = t('place.mass.label');
+  if (document.activeElement !== input) input.value = massText(choice.value);
+  input.readOnly = choice.random;
+  $('placementMassUnit').textContent = t(unitKey);
+  const random = $('placementMassRandom');
+  random.textContent = t('place.mass.random');
+  random.setAttribute('aria-pressed', String(choice.random));
+  const edited = !choice.random && choice.value !== choice.typical;
+  $('placementMassReason').textContent = choice.random
+    ? t('place.mass.reason.random')
+    : edited
+      ? t('place.mass.reason.chosen', {
+          typical: formatMass(type, choice.typical),
+        })
+      : t(choice.reasonKey);
+}
+
+/**
+ * Wire the pill's two controls once.
+ * @param {function(): void} again - Redraws the pill after a change
+ */
+export function initPillMass(again) {
+  const input = $('placementMass');
+  const random = $('placementMassRandom');
+  if (!input || !random || input.dataset.wired) return;
+  input.dataset.wired = '1';
+  const type = () => SETTINGS.input_object_type;
+  const name = () => t(TYPE_NAME_KEY[type()]);
+  input.addEventListener('change', () => {
+    const text = input.value.trim().replace(',', '.');
+    const v = text === '' ? null : Number(text);
+    if (!chooseMass(type(), v)) {
+      const spec = MASS_FIELD[type()];
+      announce(t('place.mass.invalid', { min: spec.min, max: spec.max }));
+    } else {
+      announce(
+        t('place.mass.set', {
+          type: name(),
+          mass: formatMass(type(), massChoice(type()).value),
+        })
+      );
+    }
+    input.value = massText(massChoice(type()).value);
+    again();
+  });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') input.blur();
+  });
+  random.addEventListener('click', () => {
+    const on = !massChoice(type()).random;
+    setRandomMass(type(), on);
+    announce(
+      t(on ? 'place.mass.randomOn' : 'place.mass.randomOff', {
+        mass: formatMass(type(), massChoice(type()).value),
+      })
+    );
+    again();
+  });
+}

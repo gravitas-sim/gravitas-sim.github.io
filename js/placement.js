@@ -73,19 +73,16 @@ import {
 } from './names.js';
 import { launchVelocity } from './launchRule.js';
 import { ensureLaunchPreview, loadedLaunchPreview } from './preview.js';
-import {
-  massChoice,
-  takeMass,
-  placeBodyMass,
-  resetMassStream,
-  chooseMass,
-  setRandomMass,
-} from './place/massChoice.js';
+import { massChoice, takeMass, resetMassStream } from './place/massChoice.js';
 import { getWorldSeed } from './rng.js';
-import { MASS_FIELD } from './place/preciseFields.js';
+import { formatMass, initPillMass, syncPillMass } from './placementPill.js';
 import { ensurePlacementMessages } from './place/messages.js';
 
 let canvas = null; // set by initPlacement(ctx)
+
+/** What placeBody hands a constructor: the type's unit, a hole in simulation units. */
+const placeBodyMass = (type, value) =>
+  type === 'BlackHole' ? value * SOLAR_MASS_UNIT : value;
 
 /**
  * Forget the hold a press, a touch or the keyboard's aim set: the flags the
@@ -153,12 +150,6 @@ export function placeFromGesture(at, vel) {
     );
   }
   return obj;
-}
-
-/** A mass with its unit, for the pill and the announcement. */
-export function formatMass(type, value) {
-  const unit = MASS_FIELD[type]?.unit;
-  return `${formatNumber(value)} ${t(`place.precise.mass.${unit}`)}`;
 }
 
 // =============================================================================
@@ -729,97 +720,8 @@ function syncPlacementStatus() {
   if (glyph) glyph.innerHTML = glyphMarkup(type);
   const name = el.querySelector('.placement-status-type');
   if (name) name.textContent = typeName(type);
-  syncPillMass(type);
+  syncPillMass(type, () => placementArmed() && syncPlacementStatus());
   positionPlacementStatus();
-}
-
-/** A number for the mass field: four figures, no trailing noise. */
-const massText = value => String(Number(value.toPrecision(4)));
-
-/**
- * Show the armed type's mass in the pill: the value, its unit, whether it is
- * the typical value (and why) or an edit or a seeded draw. The words come from
- * the placement catalog, fetched when placement is armed; until they are here
- * the row stays hidden rather than showing message ids.
- */
-function syncPillMass(type) {
-  const row = document.getElementById('placementMassRow');
-  const input = document.getElementById('placementMass');
-  if (!row || !input) return;
-  const unitKey = `place.precise.mass.${MASS_FIELD[type]?.unit}`;
-  if (t(unitKey) === unitKey) {
-    // The catalog is not in yet: ask, and draw again when it is.
-    row.hidden = true;
-    ensurePlacementMessages()
-      .then(
-        () =>
-          placementArmed() && syncPillMass(objectTypes[currentTypeIndex].type)
-      )
-      .catch(() => {});
-    return;
-  }
-  const choice = massChoice(type);
-  row.hidden = false;
-  document.getElementById('placementMassLabel').textContent =
-    t('place.mass.label');
-  if (document.activeElement !== input) input.value = massText(choice.value);
-  input.readOnly = choice.random;
-  document.getElementById('placementMassUnit').textContent = t(unitKey);
-  const random = document.getElementById('placementMassRandom');
-  random.textContent = t('place.mass.random');
-  random.setAttribute('aria-pressed', String(choice.random));
-  const edited = !choice.random && choice.value !== choice.typical;
-  document.getElementById('placementMassReason').textContent = choice.random
-    ? t('place.mass.reason.random')
-    : edited
-      ? t('place.mass.reason.chosen', {
-          typical: formatMass(type, choice.typical),
-        })
-      : t(choice.reasonKey);
-}
-
-/** Wire the pill's two controls once. */
-function initPillMass() {
-  const input = document.getElementById('placementMass');
-  const random = document.getElementById('placementMassRandom');
-  if (!input || !random || input.dataset.wired) return;
-  input.dataset.wired = '1';
-  const type = () => SETTINGS.input_object_type;
-  input.addEventListener('change', () => {
-    const text = input.value.trim().replace(',', '.');
-    const v = text === '' ? null : Number(text);
-    if (!chooseMass(type(), v)) {
-      const spec = MASS_FIELD[type()];
-      announce(t('place.mass.invalid', { min: spec.min, max: spec.max }));
-    } else {
-      announce(
-        t('place.mass.set', {
-          type: typeName(type()),
-          mass: formatMass(type(), massChoice(type()).value),
-        })
-      );
-    }
-    input.value = massText(massChoice(type()).value);
-    syncPillMass(type());
-  });
-  // Esc inside the field gives the pointer back, not cancel the placement
-  input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') input.blur();
-  });
-  random.addEventListener('click', () => {
-    const on = !massChoice(type()).random;
-    setRandomMass(type(), on);
-    announce(
-      on
-        ? t('place.mass.randomOn', {
-            mass: formatMass(type(), massChoice(type()).value),
-          })
-        : t('place.mass.randomOff', {
-            mass: formatMass(type(), massChoice(type()).value),
-          })
-    );
-    syncPillMass(type());
-  });
 }
 
 /** How far the status sits from whatever is below it. */
@@ -960,7 +862,7 @@ function zoomAbout(anchor, zoom) {
  */
 export function initPlacement(ctx) {
   ({ canvas } = ctx);
-  initPillMass();
+  initPillMass(syncPlacementStatus);
   // The seeded "Random mass" stream starts again with each world, from the
   // world's own seed, so the same world and the same placements draw the same
   // masses.

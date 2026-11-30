@@ -20,6 +20,11 @@ import {
   asteroids,
   comets,
   DT,
+  SOLAR_MASS_UNIT,
+  EARTH_MASS_UNIT,
+  JUPITER_MASS_UNIT,
+  CERES_MASS_UNIT,
+  HALLEY_MASS_UNIT,
 } from './physics.js';
 import { SETTINGS } from './appState.js';
 import { canMoveNow, sourceLists, activeIntegrator } from './engine/state.js';
@@ -27,8 +32,28 @@ import { activeHalo } from './engine/forces.js';
 import { twoBodySettings } from './twoBodySettings.js';
 import { simulateLaunch, affordableSteps, MAX_STEPS } from './launchSim.js';
 import { circularSnap, proposeOrbit } from './orbitHelper.js';
-import { massChoice, toSimMass, TYPE_KIND } from './place/massChoice.js';
+import { massChoice, TYPE_KIND } from './place/massChoice.js';
 import { substepPlan, frameAdvance, STEP_SECONDS } from './timestep.js';
+
+const SIM_PER_UNIT = {
+  Star: SOLAR_MASS_UNIT,
+  NeutronStar: SOLAR_MASS_UNIT,
+  WhiteDwarf: SOLAR_MASS_UNIT,
+  BlackHole: SOLAR_MASS_UNIT,
+  Planet: EARTH_MASS_UNIT,
+  GasGiant: JUPITER_MASS_UNIT,
+  Asteroid: CERES_MASS_UNIT,
+  Comet: HALLEY_MASS_UNIT,
+};
+
+/**
+ * A mass in the type's own unit as simulation mass units (what the pair's mu
+ * and the preview sum).
+ * @param {string} type - One of the eight
+ * @param {number} value - In the type's unit
+ * @returns {number} Simulation mass units
+ */
+export const toSimMass = (type, value) => value * (SIM_PER_UNIT[type] ?? 1);
 
 const LISTS = {
   bh_list,

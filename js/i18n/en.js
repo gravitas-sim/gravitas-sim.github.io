@@ -221,8 +221,7 @@ export const EN = {
   'place.precise.submit': 'Add body',
   'place.precise.close': 'Done',
   'rail.orbitHelper': 'Orbit this body',
-  'rail.orbitHelper.hint':
-    'Place a body on an orbit about a body you choose, circular or with an eccentricity',
+  'rail.orbitHelper.hint': 'Place a body in orbit about one you choose',
   'rail.precisePlace.hint':
     'Add a body by typing its position, velocity and mass',
   'rail.systemBuilder': 'Orbital System Builder',

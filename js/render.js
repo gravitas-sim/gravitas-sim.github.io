@@ -72,6 +72,7 @@ import {
   pixelScale,
 } from './bodyLabels.js';
 import { getWorldSeed } from './rng.js';
+import { drawPreviewNotes } from './previewNotes.js';
 import { state, SETTINGS, registerCommands } from './appState.js';
 import { barycenterOf, drawBarycenterCross } from './lesson/barycenter.js';
 import { sceneFor } from './lesson/evolutionScene.js';
@@ -2226,60 +2227,6 @@ function drawVelocityArrow(from, to) {
 }
 
 // Render orbit preview using screen-space points and dashed line
-/**
- * The lines of text drawn beside a launch preview's path.
- * @param {object} preview - From getOrbitPreview
- */
-function drawPreviewNotes(preview) {
-  const lines = [];
-  if (preview.snapped && preview.snap) {
-    lines.push({
-      text: t('place.preview.snap', { primary: preview.snap.primaryName }),
-      bold: true,
-    });
-    for (const label of preview.snap.labels || [])
-      lines.push({
-        text:
-          label.code === 'halo'
-            ? t('place.preview.label.halo')
-            : t('place.preview.label.perturbed', {
-                primary: preview.snap.primaryName,
-              }),
-      });
-  }
-  if (Number.isFinite(preview.horizon) && preview.groups) {
-    lines.push({
-      text: t('place.preview.line', { time: formatTime(preview.horizon) }),
-    });
-    lines.push({
-      text: t('place.preview.rule', {
-        sources: preview.groups
-          .map(g => t(`place.preview.src.${g}`))
-          .join(', '),
-      }),
-    });
-    if (preview.shortened) lines.push({ text: t('place.preview.cut') });
-  }
-  if (lines.length === 0) return;
-  const start = world_to_screen(preview.points[0]);
-  ctx.save();
-  ctx.textAlign = 'left';
-  ctx.textBaseline = 'top';
-  ctx.shadowColor = 'rgba(0,0,0,0.6)';
-  ctx.shadowBlur = 4;
-  let y = start.y + 24;
-  const x = Math.max(8, Math.min(start.x - 20, ctx.canvas.width - 280));
-  for (const line of lines) {
-    ctx.font = labelFont(12, 'sans-serif', line.bold ? 'bold' : 'normal');
-    ctx.fillStyle = preview.snapped
-      ? 'rgba(150, 195, 255, 0.98)'
-      : 'rgba(215, 215, 230, 0.95)';
-    ctx.fillText(line.text, x, y);
-    y += 16;
-  }
-  ctx.restore();
-}
-
 function renderOrbitPreview(preview) {
   if (!preview || !Array.isArray(preview.points) || preview.points.length < 2)
     return;
@@ -2324,7 +2271,7 @@ function renderOrbitPreview(preview) {
   // What the path assumes, in words beside it: the horizon, which bodies pull,
   // that the others move; and, where the circular snap or the helper drew it,
   // the body it orbits and what its class and perturbers mean.
-  drawPreviewNotes(preview);
+  drawPreviewNotes(ctx, preview, world_to_screen);
 
   // Last, over the path: what is being placed, and which way it is being
   // thrown. Both are what the reader is deciding about.

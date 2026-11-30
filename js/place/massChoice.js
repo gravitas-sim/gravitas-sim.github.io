@@ -24,13 +24,6 @@
 
 import { MASS_FIELD, PLACEABLE_TYPES } from './preciseFields.js';
 import { mulberry32, normalizeSeed } from '../rng.js';
-import {
-  SOLAR_MASS_UNIT,
-  EARTH_MASS_UNIT,
-  JUPITER_MASS_UNIT,
-  CERES_MASS_UNIT,
-  HALLEY_MASS_UNIT,
-} from '../physics.js';
 
 // Bound once: free globals are 8-25x slower in Jest's vm context.
 const { Math } = globalThis;
@@ -183,33 +176,3 @@ export function takeMass(type) {
 
 /** The number of seeded draws taken since the world was built (for tests). */
 export const drawCount = () => draws;
-
-const SIM_PER_UNIT = {
-  Star: SOLAR_MASS_UNIT,
-  NeutronStar: SOLAR_MASS_UNIT,
-  WhiteDwarf: SOLAR_MASS_UNIT,
-  BlackHole: SOLAR_MASS_UNIT,
-  Planet: EARTH_MASS_UNIT,
-  GasGiant: JUPITER_MASS_UNIT,
-  Asteroid: CERES_MASS_UNIT,
-  Comet: HALLEY_MASS_UNIT,
-};
-
-/**
- * A mass in the type's own unit as simulation mass units (what the pair's mu
- * and the preview sum).
- * @param {string} type - One of the eight
- * @param {number} value - In the type's unit
- * @returns {number} Simulation mass units
- */
-export const toSimMass = (type, value) => value * (SIM_PER_UNIT[type] ?? 1);
-
-/**
- * The mass argument placeBody takes for a type: the type's own unit, except a
- * black hole, which takes simulation units.
- * @param {string} type - One of the eight
- * @param {number} value - In the type's unit
- * @returns {number} What placeBody passes the constructor
- */
-export const placeBodyMass = (type, value) =>
-  type === 'BlackHole' ? toSimMass(type, value) : value;

@@ -30,8 +30,8 @@ import {
   drawCount,
   typicalMass,
   RANDOM_RANGE,
-  toSimMass,
 } from '../js/place/massChoice.js';
+import { toSimMass } from '../js/launchPreview.js';
 import { MASS_FIELD } from '../js/place/preciseFields.js';
 
 const TOL = JSON.parse(

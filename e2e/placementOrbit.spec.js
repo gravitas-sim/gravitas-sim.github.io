@@ -1,0 +1,287 @@
+// =============================================================================
+// Placing a body and setting up an orbit, in a browser (docs/placing-bodies.md)
+// -----------------------------------------------------------------------------
+// One launch vector per gesture on every input, the mass shown before the press
+// and never random unless asked, the preview on touch, and the Orbit helper:
+// placed through placeBody, refused with its reason where the pair is not
+// supported, and reachable and operable by keyboard.
+// =============================================================================
+
+import { test, expect } from './workflow.js';
+
+const emptySky = app => app.emptyWorld('placement', { run: false });
+
+/** Arm a type through the rail's own picker (as e2e/bodyPlacement.spec.js). */
+async function armType(page, type) {
+  const trigger = page.locator('#objectTypeBtn');
+  await expect(async () => {
+    if (!(await trigger.isVisible()))
+      await page.locator('#mobileMenuToggle').click({ timeout: 2000 });
+    await trigger.click({ timeout: 2000 });
+  }).toPass({ timeout: 20_000 });
+  await page.locator(`#objectTypePicker [data-object-type="${type}"]`).click();
+}
+
+const newest = (page, list) =>
+  page.evaluate(async which => {
+    const p = await import('/js/physics.js');
+    const b = (p[which] || []).at(-1);
+    return b
+      ? {
+          x: b.pos.x,
+          y: b.pos.y,
+          vx: b.vel.x,
+          vy: b.vel.y,
+          mass: b.mass,
+          massInEarths: b.massInEarths,
+        }
+      : null;
+  }, list);
+
+/** A finger down, moved and lifted, held long enough to arm a touch drag. */
+async function touchThrow(page, from, to, { hold = 450, onHeld } = {}) {
+  const cdp = await page.context().newCDPSession(page);
+  const send = (type, points) =>
+    cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  await send('touchStart', [{ x: from.x, y: from.y }]);
+  await page.waitForTimeout(hold);
+  const steps = 6;
+  for (let i = 1; i <= steps; i++)
+    await send('touchMove', [
+      {
+        x: from.x + ((to.x - from.x) * i) / steps,
+        y: from.y + ((to.y - from.y) * i) / steps,
+      },
+    ]);
+  if (onHeld) await onHeld();
+  await send('touchEnd', []);
+}
+
+test.describe('one launch vector per gesture', () => {
+  test('a mouse drag and a touch drag of the same length release the same velocity', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await armType(page, 'Planet');
+    const box = await page.locator('#simulationCanvas').boundingBox();
+    const from = { x: box.x + box.width * 0.4, y: box.y + box.height * 0.5 };
+    const to = { x: from.x + 60, y: from.y + 20 };
+    await page.mouse.move(from.x, from.y);
+    await page.mouse.down();
+    await page.mouse.move(to.x, to.y, { steps: 6 });
+    await page.mouse.up();
+    const mouse = await newest(page, 'planets');
+
+    await touchThrow(page, from, to);
+    const touch = await newest(page, 'planets');
+    expect(touch.vx).toBeCloseTo(mouse.vx, 9);
+    expect(touch.vy).toBeCloseTo(mouse.vy, 9);
+    // ... and it is the drag times the one scale (js/launchRule.js).
+    const scale = await page.evaluate(
+      async () => (await import('/js/launchRule.js')).LAUNCH_SCALE
+    );
+    expect(scale).toBe(1.5);
+  });
+});
+
+test.describe('the chosen mass', () => {
+  test('the pill shows the mass and its unit before the press; nothing is random', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await armType(page, 'Planet');
+    const input = page.locator('#placementMass');
+    await expect(input).toBeVisible();
+    await expect(input).toHaveValue('1');
+    await expect(page.locator('#placementMassUnit')).toHaveText(/Earth/);
+    await expect(page.locator('#placementMassReason')).not.toBeEmpty();
+    await expect(page.locator('#placementMassRandom')).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
+    const box = await page.locator('#simulationCanvas').boundingBox();
+    for (const dx of [40, 70]) {
+      await page.mouse.move(box.x + box.width * 0.3, box.y + box.height * 0.5);
+      await page.mouse.down();
+      await page.mouse.move(
+        box.x + box.width * 0.3 + dx,
+        box.y + box.height * 0.5,
+        { steps: 4 }
+      );
+      await page.mouse.up();
+    }
+    const body = await newest(page, 'planets');
+    expect(body.massInEarths).toBeCloseTo(1, 9);
+  });
+
+  test('an edit in the pill is the mass placed; Random mass shows the value it will use', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await armType(page, 'Planet');
+    const input = page.locator('#placementMass');
+    await input.fill('2.5');
+    await input.press('Enter');
+    await expect(input).toHaveValue('2.5');
+    const box = await page.locator('#simulationCanvas').boundingBox();
+    const at = { x: box.x + box.width * 0.3, y: box.y + box.height * 0.5 };
+    await page.mouse.move(at.x, at.y);
+    await page.mouse.down();
+    await page.mouse.move(at.x + 50, at.y, { steps: 4 });
+    await page.mouse.up();
+    expect((await newest(page, 'planets')).massInEarths).toBeCloseTo(2.5, 9);
+
+    await page.locator('#placementMassRandom').click();
+    await expect(page.locator('#placementMassRandom')).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    const shown = Number(await input.inputValue());
+    await page.mouse.move(at.x, at.y + 40);
+    await page.mouse.down();
+    await page.mouse.move(at.x + 50, at.y + 40, { steps: 4 });
+    await page.mouse.up();
+    const placed = (await newest(page, 'planets')).massInEarths;
+    expect(Math.abs(placed - shown) / shown).toBeLessThan(1e-3);
+  });
+});
+
+test.describe('the preview on touch, at phone width', () => {
+  test.use({
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+    isMobile: true,
+  });
+
+  test('a held finger draws the engine path, and the line says what it assumes', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await page.evaluate(async () => {
+      const place = await import('/js/placement.js');
+      place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star');
+    });
+    await armType(page, 'Planet');
+    const box = await page.locator('#simulationCanvas').boundingBox();
+    const from = { x: box.x + box.width * 0.5, y: box.y + box.height * 0.6 };
+    const to = { x: from.x + 40, y: from.y - 30 };
+    let held = null;
+    await touchThrow(page, from, to, {
+      onHeld: async () => {
+        await page.waitForTimeout(300);
+        held = await page.evaluate(async () => {
+          const pv = await import('/js/preview.js');
+          const p = pv.getOrbitPreview();
+          return p
+            ? {
+                points: p.points.length,
+                groups: p.groups,
+                horizon: p.horizon,
+              }
+            : null;
+        });
+      },
+    });
+    expect(held).not.toBeNull();
+    expect(held.points).toBeGreaterThan(20);
+    expect(held.groups).toContain('core');
+    expect((await newest(page, 'planets')).vx).not.toBe(0);
+  });
+});
+
+test.describe('Orbit this body', () => {
+  async function openHelper(page) {
+    const btn = page.locator('#orbitHelperBtn');
+    await expect(async () => {
+      if (!(await btn.isVisible()))
+        await page.locator('#mobileMenuToggle').click({ timeout: 2000 });
+      await btn.click({ timeout: 2000 });
+    }).toPass({ timeout: 20_000 });
+    await expect(page.locator('#orbitHelperDialog')).toBeVisible();
+  }
+
+  test('places a circular orbit about a star under one-way gravity, with G M', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    const G = await page.evaluate(async () => {
+      const place = await import('/js/placement.js');
+      const { SETTINGS } = await import('/js/appState.js');
+      SETTINGS.mutual_gravity = false;
+      place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star', 1);
+      return SETTINGS.gravitational_constant;
+    });
+    await openHelper(page);
+    await page.locator('#orbitHelper-type').selectOption('Planet');
+    await page.locator('#orbitHelper-a').fill('100');
+    await expect(page.locator('#orbitHelper-status')).toContainText(
+      /Only .* pulls/
+    );
+    await page.locator('#orbitHelper-place').click();
+    const p = await newest(page, 'planets');
+    const star = await newest(page, 'stars');
+    const r = Math.hypot(p.x - star.x, p.y - star.y);
+    expect(r).toBeCloseTo(100, 9);
+    // The speed about a star of M = 1 (simulation units): sqrt(G M / r).
+    expect(Math.hypot(p.vx - star.vx, p.vy - star.vy)).toBeCloseTo(
+      Math.sqrt((G * star.mass) / 100),
+      9
+    );
+  });
+
+  test('is refused, with the reason, where the primary does not pull on the type; no setting changes', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await page.evaluate(async () => {
+      const place = await import('/js/placement.js');
+      const { SETTINGS } = await import('/js/appState.js');
+      SETTINGS.mutual_gravity = false;
+      place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Planet', 1);
+    });
+    await openHelper(page);
+    await page.locator('#orbitHelper-type').selectOption('Planet');
+    await expect(page.locator('#orbitHelper-status')).toContainText(
+      /does not pull on a (rocky )?planet in this scene.s gravity model/
+    );
+    await expect(page.locator('#orbitHelper-status')).toContainText(
+      /Mutual Gravity/
+    );
+    await expect(page.locator('#orbitHelper-place')).toBeDisabled();
+    const mutual = await page.evaluate(
+      async () => (await import('/js/appState.js')).SETTINGS.mutual_gravity
+    );
+    expect(mutual).toBe(false);
+  });
+
+  test('is reachable and operable by keyboard alone', async ({ page, app }) => {
+    await app.boot();
+    await emptySky(app);
+    await page.evaluate(async () => {
+      const place = await import('/js/placement.js');
+      place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star', 1);
+    });
+    await page.locator('#orbitHelperBtn').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#orbitHelperDialog')).toBeVisible();
+    await expect(page.locator('#orbitHelper-primary')).toBeFocused();
+    await page.locator('#orbitHelper-type').selectOption('Planet');
+    await page.locator('#orbitHelper-place').focus();
+    await page.keyboard.press('Enter');
+    expect(await newest(page, 'planets')).not.toBeNull();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('#orbitHelperDialog')).toBeHidden();
+  });
+});

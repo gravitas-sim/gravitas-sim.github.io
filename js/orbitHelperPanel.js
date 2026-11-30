@@ -325,6 +325,7 @@ function renderFields() {
     refresh();
   });
   type.addEventListener('change', () => {
+    form.type = type.value;
     renderFields();
     refresh();
   });
