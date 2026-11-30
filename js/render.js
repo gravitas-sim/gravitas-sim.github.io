@@ -303,7 +303,7 @@ import {
   frameAdvance,
   pinnedStep,
 } from './timestep.js';
-import { drawOverlays } from './overlays.js';
+import { drawOverlays, drawUnderlays } from './overlays.js';
 import { readToken, onThemeChange } from './theme.js';
 import { auToSim, formatTime } from './units.js';
 import { habitableZoneBounds, stellarPropertiesFor } from './habitability.js';
@@ -970,7 +970,7 @@ const drawScene = () => {
       /* the underlay is never worth losing a frame over */
     }
   }
-
+  drawUnderlays(ctx, canvas.width, canvas.height);
   ctx.save();
   ctx.translate(
     canvas.width / 2 + state.pan.x,
