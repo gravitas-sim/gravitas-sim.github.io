@@ -1,15 +1,22 @@
 // UI and event handling functions
 
-import { screen_to_world, findObjectAtPosition } from './physics.js';
+import {
+  screen_to_world,
+  findObjectAtPosition,
+  resetSimulationTime,
+  resetAbsorptionAccounting,
+  resetConservationBaseline,
+} from './physics.js';
 
 import { worldToScreen } from './utils.js';
-import { transferFrame } from './referenceFrame.js';
+import { transferFrame, transferFollow } from './referenceFrame.js';
 
 import {
   EV_ESCAPE,
   EV_MERGE,
   EV_PLACEMENT_ARMED,
   EV_SETTINGS_APPLIED,
+  EV_SIMULATION_RESET,
 } from './names.js';
 import { SPACE_OBJECT_NAMES } from './data/objectNames.js';
 import { SCENARIO_INFO } from './data/scenarioInfo.js';
@@ -36,6 +43,9 @@ import {
   setPendingSettings,
   validateScenarioData,
   loadScenarioByKey,
+  replaceWorld,
+  paintSeed,
+  addBodyFromState,
 } from './world.js';
 import { initSoundPanel } from './soundPanel.js';
 import {
@@ -46,7 +56,7 @@ import {
   setupOverlayMinimize,
   setupReferenceFrameControl,
 } from './inspectorGate.js';
-import { loadSceneWords } from './canvasSummary.js';
+import { loadSceneWords, sceneWords } from './canvasSummary.js';
 import {
   initPlacement,
   initObjectPicker,
@@ -454,6 +464,7 @@ if (typeof window !== 'undefined') {
     const gone = [primaryId, secondaryId];
 
     transferFrame(gone, resultId);
+    transferFollow(gone, resultId);
 
     const selected = state.selectedObject;
     if (selected?.object && gone.includes(selected.object.id)) {
@@ -521,6 +532,7 @@ onLocaleChange(() => {
     if (card && title && summary && key && SCENARIO_INFO[key]) {
       title.textContent = scenarioTitle(key);
       summary.textContent = scenarioSummary(key);
+      paintSeed();
     }
   } catch {
     /* the card is optional chrome */
@@ -805,7 +817,11 @@ if (mobileMenuToggle && uiRail) {
   uiRail.addEventListener('click', e => {
     if (!uiRail.classList.contains('is-open')) return;
     if (!e.target.closest('button')) return;
-    if (e.target.closest('#objectTypeBtn, .rail-section-toggle, #viewPad'))
+    if (
+      e.target.closest(
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #railBodies, .bodies-step'
+      )
+    )
       return;
     closeRail();
   });
@@ -1092,8 +1108,12 @@ canvas.addEventListener(
 
 // What the modules below this one ask of it (the command bus, js/appState.js).
 registerCommands({
+  // The scene's words (frame names), for modules other pages also reach.
+  sceneWords,
+  loadSceneWords,
   captureShareState,
   applyShareState,
+  addBodyFromState,
   initialize_simulation,
   show_enhanced_scenario_info,
   loadScenarioByKey,
@@ -1143,38 +1163,45 @@ export {
 document.addEventListener('DOMContentLoaded', () => {
   const cleanSimBtn = document.getElementById('cleanSimBtn');
   if (cleanSimBtn) {
-    cleanSimBtn.onclick = () => {
-      // Was a hand-written copy of clearWorld() that also left the energy
-      // history of every deleted body behind.
-      clearWorld();
+    cleanSimBtn.onclick = () => replaceWorld('clear', clearAllBodies);
+  }
+  // No rebuild; the clock, the conservation baseline and the recording start
+  // again (the reset event), and Undo brings the bodies back.
+  function clearAllBodies() {
+    // Was a hand-written copy of clearWorld() that also left the energy
+    // history of every deleted body behind.
+    clearWorld();
+    resetSimulationTime();
+    resetAbsorptionAccounting();
+    resetConservationBaseline();
 
-      // Reset view to default
-      state.zoom = 1.0;
-      state.pan = { x: 0.0, y: 0.0 };
-      resetFollowCamera(state);
-      // The reader chose this view: a lesson's fit leaves it alone.
-      state.cameraTouchedAt = Date.now();
+    // Reset view to default
+    state.zoom = 1.0;
+    state.pan = { x: 0.0, y: 0.0 };
+    resetFollowCamera(state);
+    // The reader chose this view: a lesson's fit leaves it alone.
+    state.cameraTouchedAt = Date.now();
 
-      // Hide inspector and scenario info
-      hideObjectInspector && hideObjectInspector();
-      document.getElementById('scenarioInfoBox')?.setAttribute('hidden', '');
-      const scenarioInfoDiv = document.getElementById('scenarioInfoDisplay');
-      if (scenarioInfoDiv) scenarioInfoDiv.classList.remove('visible');
+    // Hide inspector and scenario info
+    hideObjectInspector && hideObjectInspector();
+    document.getElementById('scenarioInfoBox')?.setAttribute('hidden', '');
+    const scenarioInfoDiv = document.getElementById('scenarioInfoDisplay');
+    if (scenarioInfoDiv) scenarioInfoDiv.classList.remove('visible');
 
-      // Set scenario to 'None' and update settings
-      SETTINGS.preset_scenario = 'None';
-      setCurrentScenarioName('None');
-      setBuiltSystem(null);
+    // Set scenario to 'None' and update settings
+    SETTINGS.preset_scenario = 'None';
+    setCurrentScenarioName('None');
+    setBuiltSystem(null);
 
-      // Unpause simulation and set normal speed
-      state.paused = false;
-      SETTINGS.sim_speed = 1.0;
+    // Unpause simulation and set normal speed
+    state.paused = false;
+    SETTINGS.sim_speed = 1.0;
 
-      // Redraw background/starfield if needed
-      if (typeof generateStarfield === 'function') generateStarfield();
+    // Redraw background/starfield if needed
+    if (typeof generateStarfield === 'function') generateStarfield();
 
-      // Optionally update UI overlays
-      if (typeof show_scenario_info === 'function') show_scenario_info();
-    };
+    // Optionally update UI overlays
+    if (typeof show_scenario_info === 'function') show_scenario_info();
+    window.dispatchEvent(new CustomEvent(EV_SIMULATION_RESET));
   }
 });

@@ -319,7 +319,11 @@ export const GRAPH = Object.freeze([
       'tools/catalog-ledger.mjs',
       'tools/catalog-ledger-seed.json',
     ],
-    outputs: ['docs/catalog-ledger.json', 'docs/catalog-ledger.md'],
+    outputs: [
+      'docs/catalog-ledger.json',
+      'docs/catalog-ledger.md',
+      'js/data/teachLedger.js',
+    ],
     after: ['manifest', 'registries', 'library'],
     notes:
       "The status columns are hand-written inside the JSON and kept on regenerate: resolve a conflict by taking both sides' status fields and regenerating, never by taking a side of the derived ones. A closed row's hash is re-recorded with `node tools/catalog-ledger.mjs --record <row id>`.",

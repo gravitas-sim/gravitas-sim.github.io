@@ -131,6 +131,13 @@
       "test": "tests/motionInventory.test.js"
     },
     {
+      "file": "js/bodiesPanel.js",
+      "kind": "interval",
+      "treatment": "timer",
+      "what": "The Bodies list checks four times a second whether the scene it lists has changed, and waits a few frames for the inspector heading before moving focus to it",
+      "reason": "Text or a readout updates on a timer; nothing on the page moves."
+    },
+    {
       "file": "js/capture.js",
       "kind": "raf",
       "treatment": "capture",

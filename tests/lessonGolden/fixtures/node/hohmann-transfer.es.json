@@ -1,0 +1,1438 @@
+{
+ "id": "hohmann-transfer",
+ "locale": "es",
+ "title": "Llegar hasta allí desde aquí",
+ "steps": 27,
+ "depths": [
+  [
+   "core",
+   27
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "predict-point-at-it",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "why-slower-further-out",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "transfer-semi-major",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.02,
+   "grades": [
+    [
+     "1,75",
+     true,
+     "correct",
+     1.75,
+     null,
+     false,
+     null
+    ],
+    [
+     "1,76",
+     true,
+     "correct",
+     1.76,
+     null,
+     false,
+     null
+    ],
+    [
+     "1,81",
+     false,
+     "incorrect",
+     1.81,
+     null,
+     false,
+     null
+    ],
+    [
+     "1,75 AU",
+     true,
+     "correct",
+     1.75,
+     "AU",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "vis-viva-departure",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.4,
+   "grades": [
+    [
+     "35,6",
+     true,
+     "correct",
+     35.6,
+     null,
+     false,
+     null
+    ],
+    [
+     "35,8",
+     true,
+     "correct",
+     35.8,
+     null,
+     false,
+     null
+    ],
+    [
+     "36,8",
+     false,
+     "incorrect",
+     36.8,
+     null,
+     false,
+     null
+    ],
+    [
+     "35,6 km/s",
+     true,
+     "correct",
+     35.6,
+     "km/s",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "first-burn-size",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.15,
+   "grades": [
+    [
+     "5,815",
+     true,
+     "correct",
+     5.815,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,89",
+     true,
+     "correct",
+     5.89,
+     null,
+     false,
+     null
+    ],
+    [
+     "6,265",
+     false,
+     "incorrect",
+     6.265,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,815 km/s",
+     true,
+     "correct",
+     5.815,
+     "km/s",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "where-the-change-appeared",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "transfer-time",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 12,
+   "grades": [
+    [
+     "422,7",
+     true,
+     "correct",
+     422.7,
+     null,
+     false,
+     null
+    ],
+    [
+     "428,7",
+     true,
+     "correct",
+     428.7,
+     null,
+     false,
+     null
+    ],
+    [
+     "458,7",
+     false,
+     "incorrect",
+     458.7,
+     null,
+     false,
+     null
+    ],
+    [
+     "422,7 days",
+     true,
+     "correct",
+     422.7,
+     "days",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-do-nothing",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "second-burn-from-readings",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.15,
+   "grades": [
+    [
+     "4,598",
+     true,
+     "correct",
+     4.598,
+     null,
+     false,
+     null
+    ],
+    [
+     "4,673",
+     true,
+     "correct",
+     4.673,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,048",
+     false,
+     "incorrect",
+     5.048,
+     null,
+     false,
+     null
+    ],
+    [
+     "4,598 km/s",
+     true,
+     "correct",
+     4.598,
+     "km/s",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-the-late-burn",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "explain-the-late-burn",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-transfer-cost",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.3,
+   "grades": [
+    [
+     "10,41",
+     true,
+     "correct",
+     10.41,
+     null,
+     false,
+     null
+    ],
+    [
+     "10,56",
+     true,
+     "correct",
+     10.56,
+     null,
+     false,
+     null
+    ],
+    [
+     "11,31",
+     false,
+     "incorrect",
+     11.31,
+     null,
+     false,
+     null
+    ],
+    [
+     "10,41 km/s",
+     true,
+     "correct",
+     10.41,
+     "km/s",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "both-burns-forward",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "say-why-sideways",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "hohmann-transfer",
+   "stepSid": "when-this-is-true",
+   "responses": {
+    "hohmann-transfer:predict-point-at-it": 2,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": "1,75",
+    "hohmann-transfer:transfer-semi-major:locale": "es",
+    "hohmann-transfer:vis-viva-departure": "35,6",
+    "hohmann-transfer:vis-viva-departure:locale": "es",
+    "hohmann-transfer:first-burn-size": "5,815",
+    "hohmann-transfer:first-burn-size:locale": "es",
+    "hohmann-transfer:where-the-change-appeared": 2,
+    "hohmann-transfer:transfer-time": "422,7",
+    "hohmann-transfer:transfer-time:locale": "es",
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": "4,598",
+    "hohmann-transfer:second-burn-from-readings:locale": "es",
+    "hohmann-transfer:predict-the-late-burn": 2,
+    "hohmann-transfer:explain-the-late-burn": "A fixed sentence for the golden.",
+    "hohmann-transfer:what-the-transfer-cost": "10,41",
+    "hohmann-transfer:what-the-transfer-cost:locale": "es",
+    "hohmann-transfer:both-burns-forward": 1,
+    "hohmann-transfer:say-why-sideways": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "hohmann-transfer:predict-point-at-it": 1,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": 1,
+    "hohmann-transfer:vis-viva-departure": 1,
+    "hohmann-transfer:first-burn-size": 1,
+    "hohmann-transfer:where-the-change-appeared": 1,
+    "hohmann-transfer:transfer-time": 1,
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": 1,
+    "hohmann-transfer:predict-the-late-burn": 1,
+    "hohmann-transfer:what-the-transfer-cost": 1,
+    "hohmann-transfer:both-burns-forward": 1
+   },
+   "visited": [
+    "the-problem",
+    "predict-point-at-it",
+    "try-radial",
+    "transverse-is-the-lever",
+    "measure-the-orbits",
+    "why-slower-further-out",
+    "the-transfer-ellipse",
+    "transfer-semi-major",
+    "vis-viva-departure",
+    "first-burn-size",
+    "apply-the-first-burn",
+    "where-the-change-appeared",
+    "transfer-time",
+    "predict-do-nothing",
+    "watch-the-coast",
+    "read-the-arc",
+    "second-burn-from-readings",
+    "apply-the-second-burn",
+    "predict-the-late-burn",
+    "back-to-the-top",
+    "fly-the-late-burn",
+    "read-the-late-burn",
+    "explain-the-late-burn",
+    "what-the-transfer-cost",
+    "both-burns-forward",
+    "say-why-sideways",
+    "when-this-is-true"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "core",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "hohmann-transfer:predict-point-at-it": 2,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": "1,75",
+    "hohmann-transfer:transfer-semi-major:locale": "es",
+    "hohmann-transfer:vis-viva-departure": "35,6",
+    "hohmann-transfer:vis-viva-departure:locale": "es",
+    "hohmann-transfer:first-burn-size": "5,815",
+    "hohmann-transfer:first-burn-size:locale": "es",
+    "hohmann-transfer:where-the-change-appeared": 2,
+    "hohmann-transfer:transfer-time": "422,7",
+    "hohmann-transfer:transfer-time:locale": "es",
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": "4,598",
+    "hohmann-transfer:second-burn-from-readings:locale": "es",
+    "hohmann-transfer:predict-the-late-burn": 2,
+    "hohmann-transfer:explain-the-late-burn": "A fixed sentence for the golden.",
+    "hohmann-transfer:what-the-transfer-cost": "10,41",
+    "hohmann-transfer:what-the-transfer-cost:locale": "es",
+    "hohmann-transfer:both-burns-forward": 1,
+    "hohmann-transfer:say-why-sideways": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "hohmann-transfer:predict-point-at-it": 1,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": 1,
+    "hohmann-transfer:vis-viva-departure": 1,
+    "hohmann-transfer:first-burn-size": 1,
+    "hohmann-transfer:where-the-change-appeared": 1,
+    "hohmann-transfer:transfer-time": 1,
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": 1,
+    "hohmann-transfer:predict-the-late-burn": 1,
+    "hohmann-transfer:what-the-transfer-cost": 1,
+    "hohmann-transfer:both-burns-forward": 1
+   },
+   "visited": [
+    "apply-the-first-burn",
+    "apply-the-second-burn",
+    "back-to-the-top",
+    "both-burns-forward",
+    "explain-the-late-burn",
+    "first-burn-size",
+    "fly-the-late-burn",
+    "measure-the-orbits",
+    "predict-do-nothing",
+    "predict-point-at-it",
+    "predict-the-late-burn",
+    "read-the-arc",
+    "read-the-late-burn",
+    "say-why-sideways",
+    "second-burn-from-readings",
+    "the-problem",
+    "the-transfer-ellipse",
+    "transfer-semi-major",
+    "transfer-time",
+    "transverse-is-the-lever",
+    "try-radial",
+    "vis-viva-departure",
+    "watch-the-coast",
+    "what-the-transfer-cost",
+    "when-this-is-true",
+    "where-the-change-appeared",
+    "why-slower-further-out"
+   ],
+   "stepSid": "when-this-is-true",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "core",
+   "deepest": null,
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "hohmann-transfer",
+    "title": "Llegar hasta allí desde aquí",
+    "stepCount": 27
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "when-this-is-true",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "the-problem",
+     "predict-point-at-it",
+     "try-radial",
+     "transverse-is-the-lever",
+     "measure-the-orbits",
+     "why-slower-further-out",
+     "the-transfer-ellipse",
+     "transfer-semi-major",
+     "vis-viva-departure",
+     "first-burn-size",
+     "apply-the-first-burn",
+     "where-the-change-appeared",
+     "transfer-time",
+     "predict-do-nothing",
+     "watch-the-coast",
+     "read-the-arc",
+     "second-burn-from-readings",
+     "apply-the-second-burn",
+     "predict-the-late-burn",
+     "back-to-the-top",
+     "fly-the-late-burn",
+     "read-the-late-burn",
+     "explain-the-late-burn",
+     "what-the-transfer-cost",
+     "both-burns-forward",
+     "say-why-sideways",
+     "when-this-is-true"
+    ],
+    "responses": {
+     "hohmann-transfer:predict-point-at-it": 2,
+     "hohmann-transfer:why-slower-further-out": 1,
+     "hohmann-transfer:transfer-semi-major": "1,75",
+     "hohmann-transfer:transfer-semi-major:locale": "es",
+     "hohmann-transfer:vis-viva-departure": "35,6",
+     "hohmann-transfer:vis-viva-departure:locale": "es",
+     "hohmann-transfer:first-burn-size": "5,815",
+     "hohmann-transfer:first-burn-size:locale": "es",
+     "hohmann-transfer:where-the-change-appeared": 2,
+     "hohmann-transfer:transfer-time": "422,7",
+     "hohmann-transfer:transfer-time:locale": "es",
+     "hohmann-transfer:predict-do-nothing": 1,
+     "hohmann-transfer:second-burn-from-readings": "4,598",
+     "hohmann-transfer:second-burn-from-readings:locale": "es",
+     "hohmann-transfer:predict-the-late-burn": 2,
+     "hohmann-transfer:explain-the-late-burn": "A fixed sentence for the golden.",
+     "hohmann-transfer:what-the-transfer-cost": "10,41",
+     "hohmann-transfer:what-the-transfer-cost:locale": "es",
+     "hohmann-transfer:both-burns-forward": 1,
+     "hohmann-transfer:say-why-sideways": "A fixed sentence for the golden."
+    },
+    "attempts": {
+     "hohmann-transfer:predict-point-at-it": 1,
+     "hohmann-transfer:why-slower-further-out": 1,
+     "hohmann-transfer:transfer-semi-major": 1,
+     "hohmann-transfer:vis-viva-departure": 1,
+     "hohmann-transfer:first-burn-size": 1,
+     "hohmann-transfer:where-the-change-appeared": 1,
+     "hohmann-transfer:transfer-time": 1,
+     "hohmann-transfer:predict-do-nothing": 1,
+     "hohmann-transfer:second-burn-from-readings": 1,
+     "hohmann-transfer:predict-the-late-burn": 1,
+     "hohmann-transfer:what-the-transfer-cost": 1,
+     "hohmann-transfer:both-burns-forward": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "the-problem",
+     "fingerprint": "read|-|-|Orbital Transfer Lab|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "predict-point-at-it",
+     "fingerprint": "predict|-|-|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 2,
+     "sid": "try-radial",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "transverse-is-the-lever",
+     "fingerprint": "read|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "measure-the-orbits",
+     "fingerprint": "measure|-|-|-|v1+v2|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "why-slower-further-out",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 6,
+     "sid": "the-transfer-ellipse",
+     "fingerprint": "read|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "transfer-semi-major",
+     "fingerprint": "question|numeric|-|-|-|-|a=1.75;t=0.02;u=AU",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "vis-viva-departure",
+     "fingerprint": "question|numeric|-|-|-|-|a=35.6;t=0.4;u=km/s",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "first-burn-size",
+     "fingerprint": "question|numeric|-|-|-|-|a=5.815;t=0.15;u=km/s",
+     "optionCount": null
+    },
+    {
+     "index": 10,
+     "sid": "apply-the-first-burn",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 11,
+     "sid": "where-the-change-appeared",
+     "fingerprint": "question|choice|-|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 12,
+     "sid": "transfer-time",
+     "fingerprint": "question|numeric|-|-|-|-|a=422.7;t=12;u=days",
+     "optionCount": null
+    },
+    {
+     "index": 13,
+     "sid": "predict-do-nothing",
+     "fingerprint": "predict|-|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 14,
+     "sid": "watch-the-coast",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 15,
+     "sid": "read-the-arc",
+     "fingerprint": "measure|-|-|-|top+bottom+vStop|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 16,
+     "sid": "second-burn-from-readings",
+     "fingerprint": "question|numeric|-|-|-|-|a=4.598;t=0.15;u=km/s",
+     "optionCount": null
+    },
+    {
+     "index": 17,
+     "sid": "apply-the-second-burn",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 18,
+     "sid": "predict-the-late-burn",
+     "fingerprint": "predict|-|-|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 19,
+     "sid": "back-to-the-top",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 20,
+     "sid": "fly-the-late-burn",
+     "fingerprint": "explore|-|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 21,
+     "sid": "read-the-late-burn",
+     "fingerprint": "measure|-|-|-|lateTop+lateBottom|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 22,
+     "sid": "explain-the-late-burn",
+     "fingerprint": "question|short|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 23,
+     "sid": "what-the-transfer-cost",
+     "fingerprint": "question|numeric|-|-|-|-|a=10.41;t=0.3;u=km/s",
+     "optionCount": null
+    },
+    {
+     "index": 24,
+     "sid": "both-burns-forward",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 25,
+     "sid": "say-why-sideways",
+     "fingerprint": "question|short|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 26,
+     "sid": "when-this-is-true",
+     "fingerprint": "read|-|-|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "hohmann-transfer:predict-point-at-it": 2,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": "1,75",
+    "hohmann-transfer:transfer-semi-major:locale": "es",
+    "hohmann-transfer:vis-viva-departure": "35,6",
+    "hohmann-transfer:vis-viva-departure:locale": "es",
+    "hohmann-transfer:first-burn-size": "5,815",
+    "hohmann-transfer:first-burn-size:locale": "es",
+    "hohmann-transfer:where-the-change-appeared": 2,
+    "hohmann-transfer:transfer-time": "422,7",
+    "hohmann-transfer:transfer-time:locale": "es",
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": "4,598",
+    "hohmann-transfer:second-burn-from-readings:locale": "es",
+    "hohmann-transfer:predict-the-late-burn": 2,
+    "hohmann-transfer:explain-the-late-burn": "A fixed sentence for the golden.",
+    "hohmann-transfer:what-the-transfer-cost": "10,41",
+    "hohmann-transfer:what-the-transfer-cost:locale": "es",
+    "hohmann-transfer:both-burns-forward": 1,
+    "hohmann-transfer:say-why-sideways": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "hohmann-transfer:predict-point-at-it": 1,
+    "hohmann-transfer:why-slower-further-out": 1,
+    "hohmann-transfer:transfer-semi-major": 1,
+    "hohmann-transfer:vis-viva-departure": 1,
+    "hohmann-transfer:first-burn-size": 1,
+    "hohmann-transfer:where-the-change-appeared": 1,
+    "hohmann-transfer:transfer-time": 1,
+    "hohmann-transfer:predict-do-nothing": 1,
+    "hohmann-transfer:second-burn-from-readings": 1,
+    "hohmann-transfer:predict-the-late-burn": 1,
+    "hohmann-transfer:what-the-transfer-cost": 1,
+    "hohmann-transfer:both-burns-forward": 1
+   },
+   "visited": [
+    "apply-the-first-burn",
+    "apply-the-second-burn",
+    "back-to-the-top",
+    "both-burns-forward",
+    "explain-the-late-burn",
+    "first-burn-size",
+    "fly-the-late-burn",
+    "measure-the-orbits",
+    "predict-do-nothing",
+    "predict-point-at-it",
+    "predict-the-late-burn",
+    "read-the-arc",
+    "read-the-late-burn",
+    "say-why-sideways",
+    "second-burn-from-readings",
+    "the-problem",
+    "the-transfer-ellipse",
+    "transfer-semi-major",
+    "transfer-time",
+    "transverse-is-the-lever",
+    "try-radial",
+    "vis-viva-departure",
+    "watch-the-coast",
+    "what-the-transfer-cost",
+    "when-this-is-true",
+    "where-the-change-appeared",
+    "why-slower-further-out"
+   ],
+   "stepIndex": 26,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-hohmann-transfer",
+  "record": {
+   "ids": [
+    "golden-hohmann-transfer"
+   ],
+   "rows": [
+    [
+     "golden-hohmann-transfer",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "ba877655a99ba8ffee66a90bde2d411ce5e14856797471a4a48aeaaf736872b3"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-point-at-it",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "why-slower-further-out",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-semi-major",
+     "value": "1,75",
+     "locale": "es"
+    },
+    {
+     "sid": "vis-viva-departure",
+     "value": "35,6",
+     "locale": "es"
+    },
+    {
+     "sid": "first-burn-size",
+     "value": "5,815",
+     "locale": "es"
+    },
+    {
+     "sid": "where-the-change-appeared",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-time",
+     "value": "422,7",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-do-nothing",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "second-burn-from-readings",
+     "value": "4,598",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-the-late-burn",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "explain-the-late-burn",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-transfer-cost",
+     "value": "10,41",
+     "locale": "es"
+    },
+    {
+     "sid": "both-burns-forward",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "say-why-sideways",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-point-at-it",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "why-slower-further-out",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-semi-major",
+     "value": "1,75",
+     "locale": "es"
+    },
+    {
+     "sid": "vis-viva-departure",
+     "value": "35,6",
+     "locale": "es"
+    },
+    {
+     "sid": "first-burn-size",
+     "value": "5,815",
+     "locale": "es"
+    },
+    {
+     "sid": "where-the-change-appeared",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-time",
+     "value": "422,7",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-do-nothing",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "second-burn-from-readings",
+     "value": "4,598",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-the-late-burn",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "explain-the-late-burn",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-transfer-cost",
+     "value": "10,41",
+     "locale": "es"
+    },
+    {
+     "sid": "both-burns-forward",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "say-why-sideways",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "ba877655a99ba8ffee66a90bde2d411ce5e14856797471a4a48aeaaf736872b3",
+     "i": [
+      "golden-hohmann-transfer"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-hohmann-transfer",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-point-at-it",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "why-slower-further-out",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-semi-major",
+     "value": "1,75",
+     "locale": "es"
+    },
+    {
+     "sid": "vis-viva-departure",
+     "value": "35,6",
+     "locale": "es"
+    },
+    {
+     "sid": "first-burn-size",
+     "value": "5,815",
+     "locale": "es"
+    },
+    {
+     "sid": "where-the-change-appeared",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-time",
+     "value": "422,7",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-do-nothing",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "second-burn-from-readings",
+     "value": "4,598",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-the-late-burn",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "explain-the-late-burn",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-transfer-cost",
+     "value": "10,41",
+     "locale": "es"
+    },
+    {
+     "sid": "both-burns-forward",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "say-why-sideways",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "core",
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-point-at-it",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "why-slower-further-out",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-semi-major",
+     "value": "1,75",
+     "locale": "es"
+    },
+    {
+     "sid": "vis-viva-departure",
+     "value": "35,6",
+     "locale": "es"
+    },
+    {
+     "sid": "first-burn-size",
+     "value": "5,815",
+     "locale": "es"
+    },
+    {
+     "sid": "where-the-change-appeared",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "transfer-time",
+     "value": "422,7",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-do-nothing",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "second-burn-from-readings",
+     "value": "4,598",
+     "locale": "es"
+    },
+    {
+     "sid": "predict-the-late-burn",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "explain-the-late-burn",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-transfer-cost",
+     "value": "10,41",
+     "locale": "es"
+    },
+    {
+     "sid": "both-burns-forward",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "say-why-sideways",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  }
+ }
+}
