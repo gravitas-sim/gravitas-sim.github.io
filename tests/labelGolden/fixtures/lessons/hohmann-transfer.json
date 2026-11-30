@@ -15,10 +15,13 @@
     ["steps.transfer-time.expect.unit","days"],
     ["steps.read-the-arc.fields.0.unit","AU"],
     ["steps.read-the-arc.fields.1.unit","AU"],
-    ["steps.second-burn-size.unit","km/s"],
-    ["steps.second-burn-size.expect.unit","km/s"],
-    ["steps.total-cost.unit","km/s"],
-    ["steps.total-cost.expect.unit","km/s"]
+    ["steps.read-the-arc.fields.2.unit","km/s"],
+    ["steps.second-burn-from-readings.unit","km/s"],
+    ["steps.second-burn-from-readings.expect.unit","km/s"],
+    ["steps.read-the-late-burn.fields.0.unit","AU"],
+    ["steps.read-the-late-burn.fields.1.unit","AU"],
+    ["steps.what-the-transfer-cost.unit","km/s"],
+    ["steps.what-the-transfer-cost.expect.unit","km/s"]
    ],
    "numbered": []
   },
@@ -54,13 +57,13 @@
     "unit": "days"
    },
    {
-    "sid": "second-burn-size",
+    "sid": "second-burn-from-readings",
     "answer": "4.598",
     "tolerance": "0.15",
     "unit": "km/s"
    },
    {
-    "sid": "total-cost",
+    "sid": "what-the-transfer-cost",
     "answer": "10.41",
     "tolerance": "0.3",
     "unit": "km/s"
@@ -81,7 +84,7 @@
   },
   {
    "rule": "answer-beyond-tolerance",
-   "at": "second-burn-size",
+   "at": "second-burn-from-readings",
    "text": "4.598 km/s within 0.15"
   }
  ],
@@ -92,7 +95,14 @@
    },
    "read-the-arc": {
     "probe": [[{"label":"Spacecraft","value":"not on the canvas"}],[{"label":"Spacecraft, distance from the star","value":"1.13 AU"},{"label":"Its speed now","value":"25.2 km/s"},{"label":"Top of its current arc","value":"1.13 AU"},{"label":"Bottom of it","value":"0.769 AU"},{"label":"The station orbits at","value":"1.87 AU","emphasis":true}]],
-    "validate": {"calls":232,"distinct":4,"digest":"c1967e17aec97950","samples":[{"level":"warn","message":"Both numbers, in AU. The readout gives them as “top of its current arc” and “bottom of it”."},{"level":"error","message":"The top of the arc should be the station’s orbit, 2.5 AU, to within about 0.15. If the run has not reached the top yet, let it finish and read it again."},{"level":"error","message":"The bottom should still be 1 AU, to within about 0.15. Nothing has changed it since the first burn — check you are reading the bottom row and not the current distance."},{"level":"ok","message":"The bottom is still 1 AU — where you started. The transfer ellipse is a closed orbit and the spacecraft is at the far end of it, not at rest."}]}
+    "validate": {"calls":242,"distinct":4,"digest":"a1a6ba608cc1f13e","samples":[{"level":"warn","message":"Both numbers, in AU. The readout gives them as “top of its current arc” and “bottom of it”."},{"level":"warn","message":"That is not the speed at the top of the arc. Read “Its speed now” in the readout while the run is stopped, in km/s."},{"level":"error","message":"The top of the arc should be the station’s orbit, 2.5 AU, to within about 0.15. If the run has not reached the top yet, let it finish and read it again."},{"level":"error","message":"The bottom should still be 1 AU, to within about 0.15. Nothing has changed it since the first burn — check you are reading the bottom row and not the current distance."}]}
+   },
+   "fly-the-late-burn": {
+    "probe": [[{"label":"Spacecraft","value":"not on the canvas"}],[{"label":"Spacecraft, distance from the star","value":"1.13 AU"},{"label":"Its speed now","value":"25.2 km/s"},{"label":"Top of its current arc","value":"1.13 AU"},{"label":"Bottom of it","value":"0.769 AU"},{"label":"The station orbits at","value":"1.87 AU","emphasis":true}]]
+   },
+   "read-the-late-burn": {
+    "probe": [[{"label":"Spacecraft","value":"not on the canvas"}],[{"label":"Spacecraft, distance from the star","value":"1.13 AU"},{"label":"Its speed now","value":"25.2 km/s"},{"label":"Top of its current arc","value":"1.13 AU"},{"label":"Bottom of it","value":"0.769 AU"},{"label":"The station orbits at","value":"1.87 AU","emphasis":true}]],
+    "validate": {"calls":232,"distinct":4,"digest":"d45d01617de89927","samples":[{"level":"warn","message":"Both numbers, in AU: the top and the bottom of the arc the spacecraft is on now."},{"level":"ok","message":"The far side is not at the station’s orbit. The burn was the size you worked out, and it was made at the wrong moment."},{"level":"warn","message":"The top should be the larger of the two. Check which row is which in the readout."},{"level":"warn","message":"That is the station’s orbit, which is where the burn at the top of the arc put you. Undo, run on to a quarter of the transfer orbit, and make the burn then."}]}
    }
   },
   "es": "same"

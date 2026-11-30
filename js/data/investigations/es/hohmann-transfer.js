@@ -17,7 +17,7 @@
 export default {
   title: 'Llegar hasta allí desde aquí',
   subtitle: 'Dos impulsos, una larga travesía y la aritmética que decide ambos',
-  duration: '20-25 min',
+  duration: '25-30 min',
   level: 'Astronomía introductoria',
   objectives: [
     'Predecir en qué sentido mueve una órbita un impulso, y dónde aparece el cambio',
@@ -56,6 +56,11 @@ export default {
         'deformaría la órbita sin agrandarla apenas',
         'no haría nada, porque un empuje en dirección contraria a la estrella no puede cambiar una órbita',
       ],
+      misconceptions: [
+        {
+          say: 'Apuntar al objetivo es el instinto, pero una órbita no es una línea recta hasta un lugar. Un empuje directamente hacia fuera deja el movimiento lateral como estaba, y el movimiento lateral es lo que sostiene la órbita.',
+        },
+      ],
       because:
         'Deja la órbita desigual sin agrandarla apenas. Un empuje radial no ejerce par respecto de la estrella, así que el momento angular no cambia, pero sí añade energía, y dónde da la vuelta una órbita depende de las dos cosas. Con el momento angular fijo, añadir energía sube el lado lejano y baja el cercano casi otro tanto: obtienes excentricidad, no tamaño. Un empuje transversal del mismo tamaño sube mucho más el lado lejano, porque gasta el Δv en la dirección en la que ya te mueves, que es donde más energía compra, y de paso aumenta el momento angular. Cuidado con el atajo de que el momento angular por sí solo decide hasta dónde llega una órbita: un impulso radial sí sube el apoastro, solo que de forma ineficiente, y deja el momento angular exactamente donde estaba.',
     },
@@ -85,13 +90,9 @@ export default {
              y que a la vez aumenta el momento angular, de modo que esa energía
              de más va a una órbita mayor y más redonda en lugar de a
              excentricidad.
-             \n\nY cambia la órbita <em>por el lado opuesto</em>. El punto donde
-             haces el impulso sigue estando en la órbita nueva: sigues ahí, a esa
-             distancia, así que esa distancia sigue siendo un punto por el que
-             la órbita pasa. Todo lo que ganas aparece media órbita después.
-             \n\nEsa es la primera cosa de las maniobras orbitales que hay que
-             aprender en vez de adivinar: <strong>empujas aquí y la órbita
-             cambia allí</strong>.`,
+             \n\nQué parte de la órbita cambia es lo que hay que vigilar cuando
+             hagas el primer impulso: compara la tabla del planificador antes y
+             después, y mira dónde aparece el cambio.`,
     },
     {
       title: 'Mide con qué empiezas',
@@ -199,19 +200,24 @@ export default {
     {
       title: 'Hazlo',
       body: `En el planificador, vuelve a poner la Δv radial a
-             <strong>0</strong> y mete tu respuesta en la casilla
-             <strong>transversal</strong>. En las unidades de este escenario son
-             <strong>0,873</strong>: el planificador trabaja en unidades de
-             velocidad de simulación, y una de ellas son 6,661 km/s.
-             \n\nLee primero la previsión. El apoastro debería marcar
-             <strong>250</strong> unidades de simulación, que son 2,5 UA: la
-             órbita de la estación. Entonces pulsa <strong>Aplicar</strong>.`,
+             <strong>0</strong> y mete en la casilla <strong>transversal</strong>
+             tu propia respuesta del último cálculo. El planificador trabaja en
+             unidades de simulación, no en km/s: una unidad de velocidad de
+             simulación son 6,661 km/s, y cien unidades de longitud de
+             simulación son una unidad astronómica. Convierte tu respuesta antes
+             de teclearla.
+             \n\nLee la previsión antes de pulsar nada. La tabla da el apoastro
+             que tendría la órbita después del impulso. Decide tú cuándo
+             coincide con la órbita de la estación, que viste al medirla, y
+             pulsa <strong>Aplicar</strong> solo cuando coincida. Un impulso que
+             no coincide manda la nave a una altura equivocada, y lo verás en la
+             estela.`,
       checklist: [
-        'Vuelve a poner la radial a 0 y la transversal a 0,873',
-        'Comprueba que el apoastro previsto es 2,5 UA antes de aplicar',
-        'Pulsa Aplicar y mira cómo la estela se aleja de la órbita interior',
+        'Vuelve a poner la radial a 0 y convierte tu primer impulso a unidades de simulación',
+        'Lee el apoastro previsto, conviértelo a UA y compáralo con la órbita de la estación',
+        'Pulsa Aplicar solo cuando coincidan, y mira cómo la estela se aleja de la órbita interior',
       ],
-      tip: 'Si te equivocas al teclear, Deshacer devuelve el mundo exactamente a como estaba: el mundo entero, no solo la velocidad.',
+      tip: 'Si un impulso es erróneo o llega en mal momento, Deshacer devuelve el mundo exactamente a como estaba: el mundo entero, no solo la velocidad.',
     },
     {
       title: '¿Dónde cambió la órbita?',
@@ -223,6 +229,14 @@ export default {
         'solo el lado cercano, dejando el lejano donde estaba',
         'solo el lado lejano, dejando el cercano donde estaba',
         'ningún extremo: solo la forma',
+      ],
+      misconceptions: [
+        {
+          say: 'La nave sigue donde hizo el impulso. Mira el extremo cercano en tus lecturas de antes y después: ¿se movió?',
+        },
+        {
+          say: 'Compara cada extremo de la órbita por separado en las columnas de antes y después. Solo uno de ellos cambió.',
+        },
       ],
       because:
         'Hiciste el impulso a 1 UA y sigues a 1 UA, así que la órbita nueva pasa por 1 UA: ese punto es ahora su periastro, sin cambios. Toda la energía que añadiste fue a parar a lo lejos que llega la órbita por el lado opuesto, que subió de 1 UA a 2,5 UA. Empujas aquí, cambias allí.',
@@ -255,7 +269,7 @@ export default {
       title: '¿Y si no haces nada?',
       body: `El primer impulso está hecho y la nave sube. En unos catorce
              meses llegará a lo alto del arco, al radio orbital de la estación,
-             a 14,2 km/s. La estación, a ese radio, va a 18,8 km/s.
+             y la estación da vueltas allí a su propia velocidad.
              \n\nSupón que no haces ningún impulso más. Comprométete a una
              respuesta ahora: queda sin corregir hasta que hayas subido hasta
              allí y hayas leído la órbita.`,
@@ -264,7 +278,7 @@ export default {
         'se quedaría a 2,5 UA, ya que ha llegado',
         'caería de vuelta hacia dentro y volvería a 1 UA',
         'se alejaría poco a poco, ya que se mueve alejándose de la estrella',
-        'seguiría a la estación a 14,2 km/s',
+        'seguiría a la estación a la velocidad de la estación',
       ],
       because:
         'La elipse de transferencia es una órbita cerrada y la nave está en su apoastro, no en reposo. Su periastro sigue a 1 UA, así que cae de vuelta y regresa exactamente a donde empezó, una vez cada 2,3 años, para siempre. Llegar a un sitio y quedarse en él son logros distintos.',
@@ -276,8 +290,8 @@ export default {
              2,5 UA.
              \n\nUsa el control de velocidad si prefieres no esperar en tiempo
              real. Mira cómo cae la lectura de velocidad en el inspector según
-             sube: llega a la órbita de la estación a unos
-             <strong>14,2 km/s</strong>.`,
+             sube, y lee a cuánto ha caído cuando llega a la órbita de la
+             estación.`,
       checklist: [
         'Mira cómo la nave sube hasta lo alto de su arco',
         'Mira cómo cae la velocidad según sube',
@@ -288,24 +302,31 @@ export default {
       title: 'Lee el arco en el que estás',
       body: `La simulación se ha detenido en lo alto del arco. La lectura de
              abajo da lo alto y lo bajo de la órbita en la que va la nave
-             ahora mismo. Anota los dos.
+             ahora mismo, y su velocidad en este instante. Anota las tres.
              \n\nLo bajo del arco es la parte que responde a la pregunta a la
-             que acabas de comprometerte.`,
+             que acabas de comprometerte. La velocidad es la que necesitarás de
+             nuevo al planificar el segundo impulso, y la nave no se moverá
+             hasta que se lo digas.`,
       fields: [
         { label: 'Lo alto del arco actual' },
         { label: 'Lo bajo de él' },
+        { label: 'Su velocidad aquí' },
       ],
       tip: 'Un impulso te compra una visita. Quedarte es una segunda compra.',
     },
     {
       title: 'El impulso que todo el mundo olvida',
-      body: `Para quedarte a 2,5 UA tienes que estar en la órbita circular de
-             2,5 UA, lo que significa ir a la velocidad circular de allí:
-             <strong>18,84 km/s</strong>. Llegas a <strong>14,24 km/s</strong>.`,
+      body: `Para quedarte a la distancia de la estación tienes que estar en la
+             órbita circular de allí, lo que significa ir a la velocidad
+             circular de esa órbita. La nave no se ha movido desde que la
+             simulación se detuvo en lo alto de su arco: selecciónala y lee su
+             velocidad en el inspector.
+             \n\nLa velocidad circular a la distancia de la estación es una que
+             ya mediste, cuando leíste la velocidad de la estación.`,
       prompt: 'El segundo impulso, en km/s',
       hints: [
-        'Otra vez las dos van en la misma dirección, así que es una resta.',
-        'Vas demasiado despacio para la órbita que quieres, así que esto es otra aceleración.',
+        'Tu velocidad en lo alto del arco está en la última pantalla de medida, y en el inspector de la nave.',
+        'Tu lectura de la velocidad de la estación, de la primera pantalla de medida, es la velocidad de la órbita que quieres.',
       ],
       worked: 'Δv₂ = 18,840 − 14,242 = 4,60 km/s.',
       feedback: {
@@ -314,42 +335,123 @@ export default {
         'wrong-sign':
           'Aquí ambos impulsos te aceleran: resta la velocidad menor a la mayor.',
         'wrong-order-of-magnitude':
-          'Te pasas en una potencia de diez; compáralo con las velocidades que te dieron.',
+          'Te pasas en una potencia de diez; compáralo con las dos velocidades que leíste.',
         off: 'Resta tu velocidad de llegada en la elipse de transferencia a la velocidad circular de la órbita exterior.',
       },
     },
     {
       title: 'Circularizar',
       body: `Cuando la nave esté en lo alto de su arco —el apoastro, donde el
-             planificador muestra que la distancia ya no crece— aplica una Δv
-             transversal de <strong>0,690</strong> unidades de simulación.
+             planificador muestra que la distancia ya no crece— aplica tu propio
+             segundo impulso como una Δv transversal. Conviértelo antes a
+             unidades de simulación, a 6,661 km/s cada unidad, como hiciste con
+             el primer impulso.
              \n\nMira cómo la excentricidad en la previsión del planificador cae
              casi a cero. Ahí termina la maniobra: la órbita es ya la órbita de
              la estación.`,
       checklist: [
-        'Espera a que la nave llegue a 2,5 UA',
-        'Previsualiza una Δv transversal de 0,690 y comprueba que la excentricidad va a ~0',
-        'Aplícala',
+        'Espera a que la nave esté en lo alto de su arco',
+        'Convierte tu segundo impulso y previsualízalo como una Δv transversal; comprueba que la excentricidad va casi a cero',
+        'Aplícalo',
       ],
-      tip: 'El momento importa: el mismo impulso hecho en cualquier otro punto de la elipse da otra órbita, porque un impulso cambia el lado opuesto y el lado opuesto depende de dónde estés.',
+      tip: 'El momento importa: el mismo impulso hecho en cualquier otro punto de la elipse da otra órbita, porque un impulso cambia el lado opuesto y el lado opuesto depende de dónde estés. Las pantallas siguientes te dejan verlo.',
+    },
+    {
+      title: 'El mismo impulso, hecho tarde',
+      body: `Hiciste el segundo impulso en lo alto del arco. Supón que el mismo
+             impulso, del mismo tamaño, se hubiera hecho tarde: cuando la nave
+             ya hubiera pasado lo alto y estuviera cayendo de vuelta, un cuarto
+             de la órbita de transferencia después. Un cuarto de la órbita de
+             transferencia completa es la mitad de la travesía que calculaste
+             antes.
+             \n\nComprométete con una respuesta antes de probarlo.`,
+      prompt:
+        'Con el mismo impulso hecho tan tarde, el lado lejano de la órbita nueva estaría…',
+      options: [
+        'en la órbita de la estación, igual que antes, porque el impulso es del mismo tamaño',
+        'antes de la órbita de la estación, porque un impulso tardío no puede llegar tan lejos',
+        'más allá de la órbita de la estación, porque para entonces la nave se mueve más deprisa',
+        'en ninguna parte: la nave saldría del sistema',
+      ],
+      misconceptions: [
+        {
+          say: 'Un impulso es un cambio de velocidad, y lo que hace un cambio de velocidad depende de la velocidad y del lugar donde se hace. Aquí la nave no está donde estaba.',
+        },
+        {
+          say: 'Tarde no significa más débil. Mira qué ha pasado con la velocidad y la distancia de la nave desde lo alto del arco.',
+        },
+      ],
+      because:
+        'Cae más allá de la órbita de la estación. Pasado lo alto, la nave cae de vuelta, más cerca de la estrella y más deprisa, y parte de su velocidad apunta hacia dentro. El mismo empuje lateral añade más energía a esa velocidad, así que el lado lejano de la órbita nueva llega más lejos que el que buscabas. El tamaño de un impulso no significa nada sin el momento en que se hace: el impulso correcto en el momento equivocado es un impulso equivocado.',
+    },
+    {
+      title: 'Vuelve a lo alto del arco',
+      body: `En el planificador, pulsa <strong>Deshacer el último impulso</strong>.
+             Eso devuelve el mundo entero al momento anterior a tu segundo
+             impulso, con la nave en lo alto de su arco, todavía en la elipse
+             de transferencia, y el impulso fuera del registro del
+             planificador.
+             \n\nLuego pasa a la pantalla siguiente. La pantalla que viene
+             después de esta trabaja con el mundo que acabas de restaurar.`,
+      checklist: [
+        'Pulsa Deshacer el último impulso en el planificador',
+        'Comprueba que el registro de impulsos ya no muestra tu segundo impulso',
+      ],
+      tip: 'Deshacer restaura el reloj además de la nave, así que el momento al que vuelves es exactamente el momento en que hiciste el impulso.',
+    },
+    {
+      title: 'Hazlo tarde',
+      body: `La nave está otra vez en lo alto de su arco. Deja correr el reloj un
+             cuarto de la órbita de transferencia —la mitad de la travesía que
+             calculaste— y páralo ahí. El planificador aplica un impulso en el
+             momento en que está el reloj, esté donde esté la nave.
+             \n\nPon el mismo impulso transversal de antes, en unidades de
+             simulación, lee el lado lejano previsto y pulsa
+             <strong>Aplicar</strong>.`,
+      checklist: [
+        'Anota el reloj, déjalo correr la mitad de tu tiempo de travesía y páralo',
+        'Introduce el mismo impulso transversal y lee el lado lejano previsto',
+        'Aplícalo y lee lo alto y lo bajo del arco nuevo en la lectura',
+      ],
+      tip: 'Frena el reloj al acercarte al momento que quieres. Unos días de más o de menos cambian el fallo, pero no lo esencial.',
+    },
+    {
+      title: '¿Dónde cayó?',
+      body: `La lectura da lo alto y lo bajo de la órbita en la que el impulso
+             tardío dejó a la nave. Anota las dos y compara lo alto con la
+             órbita de la estación.`,
+      fields: [
+        { label: 'Lo alto del arco tras el impulso tardío' },
+        { label: 'Lo bajo de él' },
+      ],
+    },
+    {
+      title: 'Por qué falló',
+      body: `Hiciste el impulso que habías calculado, del tamaño exacto, y la
+             órbita no llegó a la estación. Las lecturas que tomaste están
+             delante de ti.`,
+      prompt:
+        'En dos o tres frases, di dónde dejó el impulso tardío el lado lejano de la órbita, y explica con la distancia y la velocidad de la nave por qué un impulso del tamaño correcto hecho en el momento equivocado falla.',
+      rubric:
+        'Nombra dónde cayó el lado lejano (más allá de la órbita de la estación) a partir de la lectura del propio estudiante, no de la investigación. Explica que el impulso se hizo después de lo alto del arco, cuando la nave estaba más cerca de la estrella y se movía más deprisa; el mismo cambio de velocidad añade entonces más energía orbital y eleva el lado lejano más de lo previsto. Se valora decir que el tamaño de un impulso no fija la órbita sin el lugar y el momento en que se hace, y que un impulso en lo alto del arco es donde vale la aritmética de la transferencia. No se exige la fórmula de la energía.',
     },
     {
       title: '¿Cuánto costó?',
-      body: `Suma los dos impulsos.`,
+      body: `El motor se encendió dos veces y estuvo apagado durante toda la
+             travesía entre medias. El combustible que llevaste paga el
+             encendido, no la travesía.`,
       prompt: 'La Δv total de la transferencia, en km/s',
-      hints: {
-        concept: `La transferencia son dos impulsos y nada más. Entre ellos el
-                  motor está apagado, así que lo que cuesta toda la maniobra es
-                  lo que cuestan esos dos momentos.`,
-        method: `Suma los dos cambios de velocidad que calculaste en los dos
-                 pasos anteriores. Los dos están ya en km/s.`,
-      },
+      hints: [
+        'Los tamaños de tus dos impulsos son las respuestas que diste en las pantallas del primer y del segundo impulso.',
+        'Cuenta solo los momentos en que el motor se enciende; la travesía entre ellos no cuesta nada.',
+      ],
       worked: 'Δv = 5,81 + 4,60 = 10,41 km/s.',
       feedback: {
-        close: 'Cerca. Suma los dos impulsos, cada uno como tamaño.',
+        close:
+          'Cerca. Comprueba que cuentas cada impulso una vez, como tamaño.',
         'wrong-order-of-magnitude':
           'Te pasas en una potencia de diez; el total debe ser de un tamaño parecido al de los impulsos que hallaste.',
-        off: 'El coste total es la suma de ambos impulsos, cada uno contado como un cambio de velocidad.',
+        off: 'El coste es el cambio de velocidad de cada impulso que hizo el motor. Comprueba cuáles son.',
       },
     },
     {
@@ -362,6 +464,14 @@ export default {
         'la velocidad y la energía orbital son cosas distintas, y los impulsos añadieron energía mientras que la subida gastó velocidad',
         'la estrella la frenó entre los dos impulsos',
         'la aritmética es una aproximación y la respuesta real es otra',
+      ],
+      misconceptions: [
+        {
+          say: 'El segundo impulso que calculaste era un cambio positivo de velocidad. Era una aceleración; la nave seguía demasiado lenta para la órbita que quería.',
+        },
+        {
+          say: 'La estrella tira durante toda la subida, pero ese tirón es el coste de la altura. No es un impulso, y cambia velocidad por energía en lugar de quitar energía.',
+        },
       ],
       because:
         'Los dos impulsos añadieron energía orbital, y una órbita mayor tiene más energía. Pero casi toda esa energía es potencial: subir de 1 UA a 2,5 UA cuesta muchísima velocidad y compra altura. La nave acaba más arriba, con más energía total, y más despacio. Alejarse significa ir más despacio una vez allí, y acelerar dos veces para conseguirlo.',

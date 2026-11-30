@@ -36353,7 +36353,9 @@
      "actions": [
       "read"
      ],
-     "requires": [],
+     "requires": [
+      "write-down-both-columns"
+     ],
      "reveal": null,
      "asks": {
       "choice": false,
@@ -38271,7 +38273,7 @@
      ]
     },
     {
-     "sid": "second-burn-size",
+     "sid": "second-burn-from-readings",
      "index": 17,
      "type": "question",
      "title": "The burn everybody forgets",
@@ -38294,7 +38296,10 @@
      "actions": [
       "read"
      ],
-     "requires": [],
+     "requires": [
+      "measure-the-orbits",
+      "read-the-arc"
+     ],
      "reveal": null,
      "asks": {
       "choice": false,
@@ -38360,7 +38365,8 @@
       "tick-a-checklist"
      ],
      "requires": [
-      "watch-the-coast"
+      "watch-the-coast",
+      "second-burn-from-readings"
      ],
      "reveal": null,
      "asks": {
@@ -38402,8 +38408,365 @@
      ]
     },
     {
-     "sid": "total-cost",
+     "sid": "predict-the-late-burn",
      "index": 19,
+     "type": "predict",
+     "title": "The same burn, made late",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "spacecraft",
+       "station"
+      ],
+      "roles": [
+       "sun",
+       "spacecraft",
+       "station"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "commit-a-prediction"
+     ],
+     "requires": [
+      "apply-the-second-burn"
+     ],
+     "reveal": "read-the-late-burn",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "back-to-the-top",
+     "index": 20,
+     "type": "explore",
+     "title": "Go back to the top of the arc",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "spacecraft",
+       "station"
+      ],
+      "roles": [
+       "sun",
+       "spacecraft",
+       "station"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "run-the-simulation",
+      "tick-a-checklist"
+     ],
+     "requires": [
+      "predict-the-late-burn",
+      "apply-the-second-burn"
+     ],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "experiment",
+      "actual": [
+       "experiment"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "fly-the-late-burn",
+     "index": 21,
+     "type": "explore",
+     "title": "Make it late",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "spacecraft",
+       "station"
+      ],
+      "roles": [
+       "sun",
+       "spacecraft",
+       "station"
+      ]
+     },
+     "kinds": [
+      "scene-declared",
+      "student-changes-scene",
+      "engine-measurement"
+     ],
+     "actions": [
+      "open-a-body-inspector",
+      "run-the-simulation",
+      "tick-a-checklist"
+     ],
+     "requires": [
+      "back-to-the-top"
+     ],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "this step",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "experiment",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [
+       "elements",
+       "role"
+      ],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none",
+      "null result: the probe names what is missing"
+     ]
+    },
+    {
+     "sid": "read-the-late-burn",
+     "index": 22,
+     "type": "measure",
+     "title": "Where did it land?",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "spacecraft",
+       "station"
+      ],
+      "roles": [
+       "sun",
+       "spacecraft",
+       "station"
+      ]
+     },
+     "kinds": [
+      "scene-declared",
+      "student-changes-scene",
+      "engine-measurement",
+      "captured-evidence"
+     ],
+     "actions": [
+      "record-values",
+      "open-a-body-inspector",
+      "run-the-simulation"
+     ],
+     "requires": [
+      "fly-the-late-burn"
+     ],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "this step",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [
+       "elements",
+       "role"
+      ],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none",
+      "missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand",
+      "null result: the probe names what is missing",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "explain-the-late-burn",
+     "index": 23,
+     "type": "question",
+     "title": "Why it missed",
+     "declares": {
+      "stage": null,
+      "bound": [
+       "sun",
+       "spacecraft",
+       "station"
+      ],
+      "roles": [
+       "sun",
+       "spacecraft",
+       "station"
+      ]
+     },
+     "kinds": [
+      "scene-declared"
+     ],
+     "actions": [
+      "answer-in-words"
+     ],
+     "requires": [
+      "read-the-late-burn"
+     ],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": true,
+      "rubric": true,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement"
+     ],
+     "recovery": [
+      "wrong body: the step binds the object by name, so there is none"
+     ]
+    },
+    {
+     "sid": "what-the-transfer-cost",
+     "index": 24,
      "type": "question",
      "title": "What did it cost?",
      "declares": {
@@ -38427,7 +38790,7 @@
      ],
      "requires": [
       "first-burn-size",
-      "second-burn-size"
+      "second-burn-from-readings"
      ],
      "reveal": null,
      "asks": {
@@ -38470,7 +38833,7 @@
     },
     {
      "sid": "both-burns-forward",
-     "index": 20,
+     "index": 25,
      "type": "question",
      "title": "Both burns were accelerations",
      "declares": {
@@ -38534,7 +38897,7 @@
     },
     {
      "sid": "say-why-sideways",
-     "index": 21,
+     "index": 26,
      "type": "question",
      "title": "Why the burn that works points sideways",
      "declares": {
@@ -38600,7 +38963,7 @@
     },
     {
      "sid": "when-this-is-true",
-     "index": 22,
+     "index": 27,
      "type": "read",
      "title": "What this answer depended on",
      "declares": {
@@ -38708,19 +39071,42 @@
      "answeredByTheExperiment": true,
      "closed": true,
      "complete": true
+    },
+    {
+     "predict": "predict-the-late-burn",
+     "predictCollects": true,
+     "heldUntil": "read-the-late-burn",
+     "experiment": [
+      "back-to-the-top",
+      "fly-the-late-burn",
+      "read-the-late-burn"
+     ],
+     "measure": [
+      "fly-the-late-burn",
+      "read-the-late-burn"
+     ],
+     "evidence": [
+      "read-the-late-burn"
+     ],
+     "interpret": "read-the-late-burn",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
     }
    ],
    "totals": {
-    "steps": 22,
-    "declared": 22,
-    "student": 2,
-    "engine": 2,
+    "steps": 27,
+    "declared": 27,
+    "student": 4,
+    "engine": 4,
     "model": 0,
     "data": 0,
     "diagram": 0,
-    "evidence": 2,
+    "evidence": 3,
     "computation": 0,
-    "declaredButInert": 20,
+    "declaredButInert": 23,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 1
@@ -121244,16 +121630,16 @@
   }
  ],
  "totals": {
-  "steps": 1541,
-  "declared": 1397,
-  "student": 167,
-  "engine": 179,
+  "steps": 1546,
+  "declared": 1402,
+  "student": 169,
+  "engine": 181,
   "model": 1005,
   "data": 159,
   "diagram": 872,
-  "evidence": 401,
+  "evidence": 402,
   "computation": 14,
-  "declaredButInert": 1230,
+  "declaredButInert": 1233,
   "prose": 80,
   "mismatched": 9,
   "rebuilds": 77,
@@ -121261,13 +121647,13 @@
    "scene": 15,
    "portrait": 7,
    "quiet": 103,
-   "unstated": 1416
+   "unstated": 1421
   },
   "lessons": 124,
-  "loops": 208,
-  "closedLoops": 208,
+  "loops": 209,
+  "closedLoops": 209,
   "explainedLoops": 2,
-  "heldLoops": 205,
-  "completeLoops": 206
+  "heldLoops": 206,
+  "completeLoops": 207
  }
 }

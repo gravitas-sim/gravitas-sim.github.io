@@ -287,6 +287,8 @@ async function build() {
     source.kind === 'course' ? 'embed.note.course' : 'embed.note.activity'
   );
   $('kitReuseOut').textContent = '';
+  $('kitReuseRevised').replaceChildren();
+  $('kitReuseRevised').hidden = true;
   $('kitReuseUse').hidden = true;
   await renderHandout();
 }
@@ -304,9 +306,21 @@ async function reuse() {
     const l = await lesson(a.l, 'en');
     const r = D.reuseCheck(a, l, stepFingerprint, lessonProvider(a.l));
     reissued = r.clean ? null : r.reissued;
+    // A revised step in words, with its successor offered: the new link below
+    // is the way to accept it (js/assignments/revisionText.js).
+    const [words, here] = await Promise.all([
+      import('../assignments/revisionText.js'),
+      lesson(a.l, lang()),
+    ]);
+    const notes = words
+      .revisedSteps(a, here)
+      .map(x => make('p', { textContent: words.revisionSentence(x, lang()) }));
+    for (const n of notes) n.setAttribute('role', 'note');
+    $('kitReuseRevised').replaceChildren(...notes);
+    $('kitReuseRevised').hidden = !notes.length;
     out.textContent = r.clean
       ? T('reuse.clean', { n: r.present })
-      : `${T('reuse.dirty', r)} ${r.reissued ? T('reuse.reissued') : ''}`;
+      : `${T('reuse.dirty', { ...r, revised: '' })} ${r.reissued ? T('reuse.reissued') : ''}`;
     $('kitReuseUse').hidden = !reissued;
   } catch {
     out.textContent = T('reuse.failed');

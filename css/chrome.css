@@ -491,11 +491,11 @@
     text-align: center;
   }
 
-  /* Fit view and Undo, above the sections, side by side; the labels wrap to a
-     second line rather than push the open section off the rail. */
+  /* Fit view, Undo and Redo, above the sections, side by side; the labels wrap
+     to a second line rather than push the open section off the rail. */
   .rail-at-hand {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr;
     gap: 2px;
     padding-bottom: var(--space-1);
     border-bottom: 1px solid var(--border-subtle);
