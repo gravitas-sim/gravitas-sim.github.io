@@ -83,7 +83,7 @@ export const EN_OVERLAYVIEWS = {
   'overlay.meaning.hill':
     'A ring about the selected body at its Hill radius, the distance within which its own pull wins over its primary’s. It assumes a point-mass primary and two bodies, at the current separation.',
   'overlay.meaning.grid':
-    'Lines at a round number of AU, labelled, drawn under the bodies. The spacing follows the scale bar’s steps as you zoom.',
+    'Lines at a round number of AU, labeled, drawn under the bodies. The spacing follows the scale bar’s steps as you zoom.',
 
   'overlay.where.settings': 'Settings, Visuals',
   'overlay.where.rail': 'Rail, Tools',

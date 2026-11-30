@@ -13,6 +13,8 @@
     "Enter": ["confirm"],
     " ": ["confirm"],
     "Escape": ["cancel"],
+    "o": ["along"],
+    "O": ["along"],
     "+": ["zoom"],
     "=": ["zoom"],
     "-": ["zoom"]
@@ -77,6 +79,16 @@
       ],
       "status": "declared",
       "resolution": "The two never share a page. The contract assigns + and - to zoom; the sandbox keeps them for speed, and since Prompt 278 its zoom is the view pad's two buttons, reached with Tab and pressed with Enter or one pointer (interaction.keyboard.sandbox-zoom). Moving speed to another pair, so that + and - could zoom in the sandbox too, is still a decision for Carl."
+    },
+    {
+      "id": "K4",
+      "keys": "B",
+      "meanings": [
+        "cycles the body labels (shortcut)",
+        "proposed for the next body"
+      ],
+      "status": "resolved",
+      "resolution": "B has cycled the body labels since the labels landed, so it was not free. The next and previous body take O and Shift+O instead: no other shortcut and not the pan handler's W, A, S and D uses O, which the conflict check (sharedLetters) confirms. B keeps the labels. e2e/bodiesList.spec.js, 'the next and previous body keys walk every body'."
     }
   ],
   "surfaces": [
@@ -603,6 +615,36 @@
         }
       },
       "sources": ["js/missionPage.js", "mission/index.html"]
+    },
+    {
+      "id": "sandbox.bodies",
+      "name": "The sandbox: choosing and stepping through bodies",
+      "source": "js/bodiesPanel.js",
+      "sources": ["js/controls.js"],
+      "primaryTask": "Choose a body from the Bodies list, or step to the next or previous body, and compare two pinned bodies in one table.",
+      "keys": [
+        { "key": "o", "action": "along" },
+        { "key": "O", "action": "along" },
+        { "key": "Home", "action": "first" },
+        { "key": "End", "action": "last" },
+        { "key": "Enter", "action": "confirm" },
+        { "key": "Escape", "action": "cancel" }
+      ],
+      "drags": [],
+      "tests": {
+        "keyboard": {
+          "file": "e2e/bodiesList.spec.js",
+          "title": "the Bodies list is walked, chosen from and left from the keyboard"
+        },
+        "singlePointer": {
+          "file": "e2e/bodiesList.spec.js",
+          "title": "the Previous body and Next body buttons and a row press choose a body on a phone"
+        },
+        "announcement": {
+          "file": "e2e/bodiesList.spec.js",
+          "title": "a chosen body is announced once, by name and kind"
+        }
+      }
     }
   ],
   "drags": [

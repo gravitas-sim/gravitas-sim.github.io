@@ -843,7 +843,7 @@ if (mobileMenuToggle && uiRail) {
     if (!e.target.closest('button')) return;
     if (
       e.target.closest(
-        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore'
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step'
       )
     )
       return;
