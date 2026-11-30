@@ -11,6 +11,13 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.title': 'Class summary',
   'sub.sum.note':
     'This is what the reports you opened here say about the class, worked out in this page and nowhere else: nothing is sent and nothing is kept. It has no names, roster ids or file names. Each report counts once and an exact duplicate not at all. It never changes a mark, a score or a gradebook file, and it describes the reports in front of you; it is not a study of learning.',
+  'sub.sum.limits.title': 'What this summary does not say',
+  'sub.sum.limits.misconception':
+    'A misconception is named only where the investigation’s author wrote one for that answer, in the author’s English words. A wrong answer with none is shown as given and not explained.',
+  'sub.sum.limits.time':
+    'Time runs from the first opening to the last save a report records, in bands. It includes every hour away and is not time on task.',
+  'sub.sum.limits.evidence':
+    'An evidence table that does not match its digest is left out of the measured quantities, and the number left out is counted.',
   'sub.sum.empty': 'Read at least one report to see the class summary.',
   'sub.sum.counts':
     '{n} reports counted on {date}; {dup} exact duplicates left out; {rep} of the reports are repeated attempts, and each attempt counts.',

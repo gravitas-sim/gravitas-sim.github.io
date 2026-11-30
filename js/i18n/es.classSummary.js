@@ -8,6 +8,13 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.title': 'Resumen de la clase',
   'sub.sum.note':
     'Esto es lo que los informes que abrió aquí dicen sobre la clase, calculado en esta página y en ningún otro sitio: no se envía nada y no se guarda nada. No tiene nombres, identificadores de lista ni nombres de archivo. Cada informe cuenta una vez y un duplicado exacto no cuenta. Nunca cambia una nota, una puntuación ni un archivo de calificaciones, y describe los informes que tiene delante; no es un estudio del aprendizaje.',
+  'sub.sum.limits.title': 'Lo que este resumen no dice',
+  'sub.sum.limits.misconception':
+    'Una idea errónea se nombra solo cuando quien creó la investigación la escribió para esa respuesta, con sus palabras en inglés. Una respuesta incorrecta sin ella se muestra tal como se dio y no se explica.',
+  'sub.sum.limits.time':
+    'El tiempo va desde la primera apertura hasta el último guardado que registra un informe, en franjas. Incluye todas las horas fuera y no es tiempo dedicado a la tarea.',
+  'sub.sum.limits.evidence':
+    'Una tabla de evidencia que no coincide con su huella se deja fuera de las magnitudes medidas, y se cuenta cuántas se dejaron fuera.',
   'sub.sum.empty': 'Lea al menos un informe para ver el resumen de la clase.',
   'sub.sum.counts':
     '{n} informes contados el {date}; {dup} duplicados exactos omitidos; {rep} de los informes son intentos repetidos y cada intento cuenta.',

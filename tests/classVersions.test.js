@@ -247,3 +247,32 @@ describe('the tries the token records (the held reading of :tries)', () => {
     expect(json).not.toMatch(/"tries"/);
   });
 });
+
+describe('the three limits are on the summary itself', () => {
+  test.each([
+    [
+      'en',
+      [
+        'only where the investigation’s author wrote',
+        'not time on task',
+        'does not match its digest',
+      ],
+    ],
+    [
+      'es',
+      [
+        'solo cuando quien creó la investigación',
+        'no es tiempo dedicado',
+        'no coincide con su huella',
+      ],
+    ],
+  ])('%s, with reports and with none', async (lang, parts) => {
+    const full = summaryHtml(
+      classSummary(await classRecords(), { stepOf }),
+      words(lang)
+    );
+    const empty = summaryHtml(classSummary([], { stepOf }), words(lang));
+    for (const html of [full, empty])
+      for (const p of parts) expect(html).toContain(p);
+  });
+});

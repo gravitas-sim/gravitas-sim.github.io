@@ -373,8 +373,17 @@ export function summaryHtml(summary, words) {
   const head = `<h2 id="sumTitle">${esc(t('sub.sum.title'))}</h2><p class="ui-note">${esc(
     t('sub.sum.note')
   )}</p>`;
+  // The three limits of D-R10-41, stated once on the summary itself; each is
+  // also said beside the table it limits.
+  const limits = `<h3>${esc(t('sub.sum.limits.title'))}</h3><ul class="ui-note sr-limits">${[
+    'misconception',
+    'time',
+    'evidence',
+  ]
+    .map(k => `<li>${esc(t(`sub.sum.limits.${k}`))}</li>`)
+    .join('')}</ul>`;
   if (!summary.reports)
-    return `${head}<p class="ui-state is-empty">${esc(t('sub.sum.empty'))}</p>`;
+    return `${head}${limits}<p class="ui-state is-empty">${esc(t('sub.sum.empty'))}</p>`;
   return `${head}<p role="status">${esc(
     t('sub.sum.counts', {
       n: summary.reports,
@@ -382,7 +391,7 @@ export function summaryHtml(summary, words) {
       rep: summary.repeated,
       date,
     })
-  )}</p><div class="ui-toolbar sr-noprint"><button id="sumCsv" type="button" class="ui-button">${esc(
+  )}</p>${limits}<div class="ui-toolbar sr-noprint"><button id="sumCsv" type="button" class="ui-button">${esc(
     t('sub.sum.csv')
   )}</button><button id="sumPrint" type="button" class="ui-button">${esc(
     t('sub.sum.print')
