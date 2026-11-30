@@ -24,6 +24,8 @@
 
 import { MASS_FIELD, PLACEABLE_TYPES } from './preciseFields.js';
 import { mulberry32, normalizeSeed } from '../rng.js';
+import { t } from '../i18n/index.js';
+import { formatNumber } from '../format.js';
 
 // Bound once: free globals are 8-25x slower in Jest's vm context.
 const { Math } = globalThis;
@@ -176,3 +178,14 @@ export function takeMass(type) {
 
 /** The number of seeded draws taken since the world was built (for tests). */
 export const drawCount = () => draws;
+
+/**
+ * A mass with its unit, for the pill and the announcements.
+ * @param {string} type - One of the eight
+ * @param {number} value - In the type's unit
+ * @returns {string} e.g. "1 Earth masses" in the locale in use
+ */
+export function formatMass(type, value) {
+  const unit = MASS_FIELD[type]?.unit;
+  return `${formatNumber(value)} ${t(`place.precise.mass.${unit}`)}`;
+}

@@ -95,4 +95,36 @@ A miss is reported, never widened.
 
 ## Results
 
-Filled in when the checks have run.
+Measured on the branch (Node 22, Chromium headless, other work running on the
+machine; the figures are not CI's).
+
+- (a) a and e: met for the mutual and the one-way class, at e = 0, 0.3 and 0.8,
+  placed at the periapsis and the apoapsis, about a primary with a velocity
+  (`tests/placementOrbit.test.js`).
+- (b) Velocity Verlet, step 0.1, one period, G = 1, M = 1, m = 0.1, r = 100:
+  the reciprocal pair's separation moved at most 5.5e-9 of r against a bound of
+  2.2e-8; the one-way pair's 5.0e-9 against 2.0e-8. Under one-way gravity the
+  speed G(M+m) would give reads as e = 0.1 with the pair's own mu; the helper's
+  speed does not.
+- The preview against a real run of the placed body: at most 3.6e-14 of the
+  path's extent over 400 steps, for symplectic Euler, Velocity Verlet and RK4,
+  in a world of one star, a star with a moving mutually pulling planet, and a
+  binary star (bound 1e-9).
+- (c) the unsupported pair: no proposal, the reason names the primary, the type
+  and the Mutual Gravity setting, and the settings object is unchanged.
+- (d) a member of a binary and a moon of a planet that orbits a star: the
+  perturbation label is present and the initial elements meet (a); circular
+  motion over a period is not asserted.
+- (e) the two reciprocal stars (point-force speed 1.0488 against a local
+  circular speed 0.0938, 11.18 times): absent, reason `softened`; a MOND world:
+  absent; a halo at 1.2 percent of the primary's pull: offered and labelled;
+  at 0.8 percent: offered, no label.
+
+No tolerance was missed or widened.
+
+## Not covered
+
+The preview does not model the Barnes-Hut approximation or a newly placed
+Static black hole's grace period past its horizon, and stops at the first
+contact. The precise dialog shows no drag-equivalent length. A large world
+draws a shorter horizon (the star cluster, about 140 sources, gets 8 steps).

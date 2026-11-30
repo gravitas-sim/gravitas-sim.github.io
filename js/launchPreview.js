@@ -33,6 +33,7 @@ import { twoBodySettings } from './twoBodySettings.js';
 import { simulateLaunch, affordableSteps, MAX_STEPS } from './launchSim.js';
 import { circularSnap, proposeOrbit } from './orbitHelper.js';
 import { massChoice, TYPE_KIND } from './place/massChoice.js';
+import { drawPreviewNotes } from './previewNotes.js';
 import { substepPlan, frameAdvance, STEP_SECONDS } from './timestep.js';
 
 const SIM_PER_UNIT = {
@@ -205,7 +206,7 @@ export function launchPreview({ start, vel, type, angleDeg }) {
   if (snapped) body.vel = { ...snapped.vel };
 
   const { run, groups, full, step } = runSim(settings, sources, body);
-  return {
+  const out = {
     points: run.points,
     snapped: Boolean(snapped),
     collision: snapped ? null : run.collision,
@@ -223,6 +224,19 @@ export function launchPreview({ start, vel, type, angleDeg }) {
         }
       : null,
   };
+  return withNotes(out);
+}
+
+/**
+ * Give a preview the means to draw its notes (js/previewNotes.js, a lazy file
+ * the renderer need not import).
+ * @param {object} preview - A preview
+ * @returns {object} The same preview
+ */
+function withNotes(preview) {
+  preview.drawNotes = (ctx, toScreen) =>
+    drawPreviewNotes(ctx, preview, toScreen);
+  return preview;
 }
 
 /**
@@ -318,7 +332,7 @@ export function helperPreview(req) {
     mass,
   };
   const { run, groups, full, step } = runSim(settings, sources, body);
-  return {
+  return withNotes({
     points: run.points,
     snapped: true,
     collision: null,
@@ -333,5 +347,5 @@ export function helperPreview(req) {
       vel: proposal.vel,
       primaryId: proposal.primaryId,
     },
-  };
+  });
 }

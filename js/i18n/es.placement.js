@@ -83,8 +83,7 @@ export const ES_PLACEMENT = {
   'place.mass.randomOff': 'Masa aleatoria desactivada. La masa es {mass}.',
   'place.snap.shift':
     'Colocado en una \u00f3rbita circular alrededor de {primary}.',
-  'place.preview.line':
-    'Pr\u00f3ximos {time} con la gravedad actual.',
+  'place.preview.line': 'Pr\u00f3ximos {time} con la gravedad actual.',
   'place.preview.rule':
     'Atraen: {sources}. Los dem\u00e1s cuerpos tambi\u00e9n se mueven.',
   'place.preview.cut': 'Horizonte m\u00e1s corto: esta escena es grande.',

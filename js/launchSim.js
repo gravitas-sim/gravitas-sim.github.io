@@ -25,13 +25,15 @@ const { Math } = globalThis;
 
 /**
  * How many pair terms a frame may spend on the preview, so a large world draws
- * a shorter horizon rather than costing a frame. 150k terms is about a
- * millisecond in a modern engine.
+ * a shorter horizon rather than costing a frame. Measured on a headless
+ * Chromium with other work running: 470k terms (24 steps of the 140-body
+ * star cluster) took 12.5 ms a call, so 120k is about 3 ms; the fewest steps
+ * drawn, MIN_STEPS, can still exceed it in a very large world.
  */
-export const PAIR_BUDGET = 150000;
+export const PAIR_BUDGET = 120000;
 /** The most steps drawn, and the fewest worth drawing. */
 export const MAX_STEPS = 300;
-export const MIN_STEPS = 24;
+export const MIN_STEPS = 8;
 
 /**
  * How many steps the budget buys for this many bodies, and whether that is the

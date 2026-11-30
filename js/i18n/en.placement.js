@@ -80,10 +80,8 @@ export const EN_PLACEMENT = {
   'place.mass.randomOn': 'Random mass on. The next one is {mass}.',
   'place.mass.randomOff': 'Random mass off. The mass is {mass}.',
   'place.snap.shift': 'Placed on a circular orbit about {primary}.',
-  'place.preview.line':
-    'Next {time} under current gravity.',
-  'place.preview.rule':
-    'Pulling: {sources}. The other bodies move too.',
+  'place.preview.line': 'Next {time} under current gravity.',
+  'place.preview.rule': 'Pulling: {sources}. The other bodies move too.',
   'place.preview.cut': 'Shorter horizon: this scene is large.',
   'place.preview.src.core': 'black holes, stars, galaxies',
   'place.preview.src.giants': 'giants, neutron stars, white dwarfs',

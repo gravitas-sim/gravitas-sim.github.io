@@ -73,9 +73,13 @@ import {
 } from './names.js';
 import { launchVelocity } from './launchRule.js';
 import { ensureLaunchPreview, loadedLaunchPreview } from './preview.js';
-import { massChoice, takeMass, resetMassStream } from './place/massChoice.js';
+import {
+  massChoice,
+  formatMass,
+  takeMass,
+  resetMassStream,
+} from './place/massChoice.js';
 import { getWorldSeed } from './rng.js';
-import { formatMass, initPillMass, syncPillMass } from './placementPill.js';
 import { ensurePlacementMessages } from './place/messages.js';
 
 let canvas = null; // set by initPlacement(ctx)
@@ -709,6 +713,26 @@ const setAddArmed = on => {
 export const placementArmed = () =>
   addArmed && SETTINGS.interactive_add !== false;
 
+/**
+ * The mass row of the pill: its code is a lazy file (js/placementPill.js),
+ * fetched the first time placement is armed and wired once.
+ */
+let pillModule = null;
+function syncPill(type) {
+  const again = () => placementArmed() && syncPlacementStatus();
+  if (pillModule) {
+    pillModule.syncPillMass(type, again);
+    return;
+  }
+  import('./placementPill.js')
+    .then(m => {
+      pillModule = m;
+      m.initPillMass(syncPlacementStatus);
+      again();
+    })
+    .catch(() => {});
+}
+
 function syncPlacementStatus() {
   const el = document.getElementById('placementStatus');
   if (!el) return;
@@ -720,7 +744,7 @@ function syncPlacementStatus() {
   if (glyph) glyph.innerHTML = glyphMarkup(type);
   const name = el.querySelector('.placement-status-type');
   if (name) name.textContent = typeName(type);
-  syncPillMass(type, () => placementArmed() && syncPlacementStatus());
+  syncPill(type);
   positionPlacementStatus();
 }
 
@@ -862,7 +886,6 @@ function zoomAbout(anchor, zoom) {
  */
 export function initPlacement(ctx) {
   ({ canvas } = ctx);
-  initPillMass(syncPlacementStatus);
   // The seeded "Random mass" stream starts again with each world, from the
   // world's own seed, so the same world and the same placements draw the same
   // masses.

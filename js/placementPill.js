@@ -12,19 +12,17 @@
 
 import { t } from './i18n/index.js';
 import { announce } from './notify.js';
-import { formatNumber } from './format.js';
 import { SETTINGS } from './appState.js';
 import { MASS_FIELD, TYPE_NAME_KEY } from './place/preciseFields.js';
-import { massChoice, chooseMass, setRandomMass } from './place/massChoice.js';
+import {
+  massChoice,
+  chooseMass,
+  setRandomMass,
+  formatMass,
+} from './place/massChoice.js';
 import { ensurePlacementMessages } from './place/messages.js';
 
 const $ = id => document.getElementById(id);
-
-/** A mass with its unit, for the pill and the announcements. */
-export function formatMass(type, value) {
-  const unit = MASS_FIELD[type]?.unit;
-  return `${formatNumber(value)} ${t(`place.precise.mass.${unit}`)}`;
-}
 
 /** A number for the mass field: four figures, no trailing noise. */
 const massText = value => String(Number(value.toPrecision(4)));

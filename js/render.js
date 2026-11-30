@@ -72,7 +72,6 @@ import {
   pixelScale,
 } from './bodyLabels.js';
 import { getWorldSeed } from './rng.js';
-import { drawPreviewNotes } from './previewNotes.js';
 import { state, SETTINGS, registerCommands } from './appState.js';
 import { barycenterOf, drawBarycenterCross } from './lesson/barycenter.js';
 import { sceneFor } from './lesson/evolutionScene.js';
@@ -2271,7 +2270,7 @@ function renderOrbitPreview(preview) {
   // What the path assumes, in words beside it: the horizon, which bodies pull,
   // that the others move; and, where the circular snap or the helper drew it,
   // the body it orbits and what its class and perturbers mean.
-  drawPreviewNotes(ctx, preview, world_to_screen);
+  preview.drawNotes?.(ctx, world_to_screen);
 
   // Last, over the path: what is being placed, and which way it is being
   // thrown. Both are what the reader is deciding about.
