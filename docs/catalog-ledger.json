@@ -9023,7 +9023,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT the comets (all ten start at the table's semi-major axis at 0.7 of circular speed, e = 0.51: Halley 40.6 years against 76 and perihelion 5.79 AU against 0.586; Halley's first perihelion is 807 s of play away) and a step cap (Mercury's e reaches 0.0213 at 30 frames a second); the planets hold (masses 0.54%, distances 0.27%, years 0.71%) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9034,7 +9034,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: KEEP (Mars reverses twice in each of three 72.6-day episodes in 5.03 years in the Earth frame and never turns back in the Sun's frame; the card's Tools and reference-frame words match in both languages; first station at 4.6 s of play) (D-R4-462-02)",
       "pr": null
     },
     {
@@ -9056,7 +9056,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME the card (planets do not pull each other as shipped, a changes by 6.5e-6, so the stability question has a fixed answer; with mutual gravity the chain holds for 1,000 orbits of b, a changing by 0.12%); b's period 1.503 d, axes and masses match js/data/trappist1.js (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9133,7 +9133,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: KEEP (perihelion 0.256 AU, 87.3 km/s, e = 1.201, energy positive throughout, all within 0.5%; perihelion at 23 s of play) (D-R4-462-02)",
       "pr": null
     },
     {
@@ -9144,7 +9144,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: KEEP with one card figure (the Light Curve prints a 1.83% dip against the card's 1.8%, deeper than the radius ratio squared 1.51% by limb darkening; the card's 12% radius ratio is 12.28%; period 1.918 t = 3.526 d; first dip at 3.0 s of play) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9188,7 +9188,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME one card figure (the star's orbit radius is 2.72e-5 AU, ten times the card's 2.7 millionths; 84.4 m/s, the shared centre of mass and the period within 0.034% of the Transit Lab's hold) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9199,7 +9199,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: KEEP (the Light Curve's depth is 0.613 of the Transit Lab's, host flux over total flux for a companion half a magnitude fainter; with the companion out of the light it equals the Transit Lab's) (D-R4-462-02)",
       "pr": null
     },
     {
@@ -9243,7 +9243,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME sim_speed only (a hand-planned burn arrives 0.018 AU from the station, 0.7% of the outer radius, at the planned time; one transfer is 0.54 s of play at 60 frames a second; hohmann-transfer sets its own speed 60) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9287,7 +9287,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT the masses (all four are 1 Earth mass; published Venus 0.815, Mars 0.107, Ceres 1.6e-4; inert under star-only gravity) and REFRAME one card sentence (Mars lies inside the conservative zone, outer edge 1.69 AU, Mars 1.52, as the lesson says) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
@@ -9298,7 +9298,7 @@
       "planning": "REVIEW",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: KEEP (equal areas to 0.16% over 40 windows; the eccentric body, e = 0.65, clears the star at 3.57 radii; one orbit in 13.6 s of play); the overlay's automatic start is a browser check and NOT RUN here (D-R4-462-02)",
       "pr": null
     },
     {
@@ -9364,7 +9364,7 @@
       "planning": "CORRECT",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME with a schematic statement (the eight sit on a 2.0 to 3.4 AU circular ladder against real 39 to 507 AU and e 0.04 to 0.85; Pluto's period 3.4 years against 248; the 300 small bodies at 1.5 to 9.9 AU, none in 30 to 55 AU; no zoom shows the eight apart: 0.17 px at 1366x800 and 0.08 px at 375x812 for the closest pair); stability at 50,000 t holds where run (30 fps, 60 fps), NOT RUN at 120 fps (time budget) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {
