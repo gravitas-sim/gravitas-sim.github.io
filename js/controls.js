@@ -373,7 +373,35 @@ function readOpenSection() {
   return open[0] || DEFAULT_OPEN;
 }
 
+/**
+ * The Bodies disclosure at the foot of the State section, made here and not
+ * written in index.html: that page has no room left under its served-size
+ * ceiling (tools/modulepreload.mjs), and a fourth heading in the rail would
+ * push the Tools section, which just fits, off the screen. The list inside it
+ * is built when it opens and taken down when it shuts, so a scene of hundreds
+ * of bodies costs nothing until it is asked for.
+ */
+function addBodiesDisclosure() {
+  const host = document.getElementById('railStateBody');
+  if (!host || document.getElementById('railBodies')) return;
+  const wrap = document.createElement('div');
+  wrap.innerHTML =
+    '<button type="button" class="ui-button secondary" id="railBodies" aria-expanded="false" aria-controls="railBodiesBody">' +
+    `<span data-i18n="rail.railBodies">${t('rail.railBodies')}</span></button>` +
+    '<div id="railBodiesBody" role="group" aria-labelledby="railBodies" hidden></div>';
+  host.append(wrap);
+  const button = wrap.firstElementChild;
+  const body = wrap.lastElementChild;
+  button.addEventListener('click', () => {
+    const open = button.getAttribute('aria-expanded') !== 'true';
+    button.setAttribute('aria-expanded', String(open));
+    body.hidden = !open;
+    import('./bodiesPanel.js').then(m => m.syncBodiesPanel(body, open));
+  });
+}
+
 function setupRailSections() {
+  addBodiesDisclosure();
   let openId = readOpenSection();
 
   const toggles = [...document.querySelectorAll('.rail-section-toggle')].filter(
@@ -619,6 +647,29 @@ function setupShortcuts() {
       SETTINGS.show_trails = !SETTINGS.show_trails;
       toast(SETTINGS.show_trails ? 'Trails on' : 'Trails off');
     },
+  });
+  // Next and previous body, in the order of the Bodies list. Not in a lesson,
+  // where the lesson owns what is selected and a held answer is not touched.
+  const outsideLesson = () =>
+    !document.body.classList.contains('investigation-open');
+  const stepBodyKey = direction => () =>
+    import('./bodiesPanel.js').then(m => m.stepBody(direction));
+  registerShortcut({
+    keys: 'O',
+    match: 'o',
+    group: 'View',
+    label: t('shortcut.nextBody'),
+    when: outsideLesson,
+    run: stepBodyKey(1),
+  });
+  registerShortcut({
+    keys: 'Shift + O',
+    match: 'o',
+    shift: true,
+    group: 'View',
+    label: t('shortcut.prevBody'),
+    when: outsideLesson,
+    run: stepBodyKey(-1),
   });
   registerShortcut({
     keys: 'B',

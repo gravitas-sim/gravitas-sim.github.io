@@ -621,6 +621,55 @@ const dockInspector = panel => {
 const pinnedInspectors = [];
 let pinnedUpdateInterval = null;
 
+// The Compare table (js/pinCompare.js) that stands with two or more pinned
+// cards: one table of the same numbers, a column for each body. It is laid
+// out with the cards, and is not one: nothing in it is draggable.
+let compareEl = null;
+let compareModule = null;
+let comparing = false;
+
+/**
+ * Bring the Compare table up to date for the pinned bodies.
+ *
+ * @param {Array<{view: object}>} pins - Each pinned body's current view
+ */
+const syncCompareCard = pins => {
+  if (comparing || (pins.length < 2 && !compareEl)) return;
+  comparing = true;
+  (compareModule
+    ? Promise.resolve(compareModule)
+    : import('./pinCompare.js').then(m => (compareModule = m))
+  )
+    .then(m =>
+      m.syncCompare(
+        document.getElementById('pinnedInspectors'),
+        compareEl,
+        pins
+      )
+    )
+    .then(el => {
+      const changed = el !== compareEl;
+      compareEl = el;
+      if (changed) layoutPinnedCards();
+    })
+    .catch(() => {})
+    .finally(() => {
+      comparing = false;
+    });
+};
+
+/** The views of every pinned body as they stand. @returns {Array<{view: object}>} */
+const pinnedViews = () =>
+  pinnedInspectors
+    .map(pin => ({
+      view: buildInspectorView(
+        pin.object,
+        pin.type,
+        objectInfoFor(pin.object, pin.type)
+      ),
+    }))
+    .filter(pin => pin.view);
+
 /**
  * Lay the pinned cards out beside the inspector.
  *
@@ -634,6 +683,12 @@ let pinnedUpdateInterval = null;
  * pushes anything off screen.
  */
 const layoutPinnedCards = () => {
+  // The Compare table first, when there is one, then the cards in the order
+  // they were pinned.
+  const cards = () =>
+    compareEl
+      ? [{ el: compareEl, compare: true }, ...pinnedInspectors]
+      : pinnedInspectors;
   const host = document.getElementById('pinnedInspectors');
   const main = document.getElementById('objectInspector');
   if (!host) return;
@@ -647,7 +702,7 @@ const layoutPinnedCards = () => {
   // bottom. Anchoring to the sheet would stack them straight onto it.
   if (window.innerWidth <= 767) {
     let y = GAP;
-    for (const pin of pinnedInspectors) {
+    for (const pin of cards()) {
       if (pin.placed) continue;
       pin.el.style.left = `${GAP}px`;
       pin.el.style.top = `${Math.round(y)}px`;
@@ -664,15 +719,16 @@ const layoutPinnedCards = () => {
   const topStart = anchor ? anchor.top : 96;
   let top = topStart;
 
-  for (const pin of pinnedInspectors) {
+  for (const pin of cards()) {
     if (pin.placed) continue;
     const h = pin.el.offsetHeight;
+    const w = pin.compare ? pin.el.offsetWidth : CARD_W;
     if (top !== topStart && top + h > window.innerHeight - GAP) {
       // This column is full: start another one to the left.
-      right -= CARD_W + GAP;
+      right -= w + GAP;
       top = topStart;
     }
-    pin.el.style.left = `${Math.round(Math.max(GAP, right - CARD_W))}px`;
+    pin.el.style.left = `${Math.round(Math.max(GAP, right - w))}px`;
     pin.el.style.top = `${Math.round(
       Math.max(GAP, Math.min(top, window.innerHeight - h - GAP))
     )}px`;
@@ -689,6 +745,7 @@ const unpinInspector = pin => {
     clearInterval(pinnedUpdateInterval);
     pinnedUpdateInterval = null;
   }
+  syncCompareCard(pinnedViews());
   layoutPinnedCards();
 };
 
@@ -728,6 +785,7 @@ const pinCurrentObject = () => {
   if (!pinnedUpdateInterval) {
     pinnedUpdateInterval = setInterval(updatePinnedInspectors, 100);
   }
+  syncCompareCard(pinnedViews());
   layoutPinnedCards();
 };
 
@@ -778,6 +836,7 @@ const makePinDraggable = pin => {
  */
 const updatePinnedInspectors = () => {
   if (!pinnedInspectors.length) return;
+  const views = [];
   for (const pin of [...pinnedInspectors]) {
     if (!isObjectStillInSimulation(pin.object)) {
       unpinInspector(pin);
@@ -786,6 +845,7 @@ const updatePinnedInspectors = () => {
     const info = objectInfoFor(pin.object, pin.type);
     const view = buildInspectorView(pin.object, pin.type, info);
     if (!view) continue;
+    views.push({ view });
     if (!patchDetails(pin.el, view)) {
       pin.el.innerHTML = renderPinnedCard(view);
       pin.el
@@ -793,6 +853,7 @@ const updatePinnedInspectors = () => {
         ?.addEventListener('click', () => unpinInspector(pin));
     }
   }
+  syncCompareCard(views);
 };
 
 /**

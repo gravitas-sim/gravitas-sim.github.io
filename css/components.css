@@ -6829,6 +6829,138 @@
   font-size: var(--text-xs);
 }
 
+/* Compare table for two or more pinned cards; it scrolls inside its own card. */
+.insp-compare {
+  width: auto;
+  max-width: min(640px, calc(100vw - 2 * var(--space-3)));
+  overflow: auto;
+}
+
+.insp-compare:focus-visible,
+.bodies-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.insp-compare-title {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-sm);
+}
+
+.insp-compare-table {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.insp-compare-table th,
+.insp-compare-table td {
+  padding: 2px var(--space-2);
+  border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.insp-compare-table tbody th,
+.insp-compare-kind,
+.bodies-count,
+.bodies-hint,
+.bodies-kind {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.insp-compare-kind {
+  display: block;
+}
+
+/* The Bodies list in the rail. The chosen row has a mark and a heavier name as
+   well as its ground, so it does not depend on colour. */
+.bodies-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.bodies-panel input {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.bodies-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.bodies-step .ui-button {
+  min-height: 44px;
+}
+
+.bodies-count,
+.bodies-hint {
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.bodies-list {
+  max-height: 28vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.bodies-group {
+  padding: 2px var(--space-2);
+  font-size: var(--text-2xs);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bodies-row {
+  display: grid;
+  grid-template-columns: 1em minmax(0, 1fr) auto;
+  grid-template-areas: 'mark name mass' '. kind mass';
+  column-gap: var(--space-2);
+  padding: 4px var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.bodies-row.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.bodies-row.is-selected {
+  border-left-color: var(--accent);
+  background: var(--surface-3);
+  font-weight: var(--weight-semibold);
+}
+
+.bodies-mark {
+  grid-area: mark;
+}
+
+.bodies-name {
+  grid-area: name;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bodies-kind {
+  grid-area: kind;
+  font-size: var(--text-xs);
+}
+
+.bodies-mass {
+  grid-area: mass;
+  font-size: var(--text-xs);
+}
+
 @media (max-width: 767px) {
   /* One narrow column of cards would leave no room for the panel they are
      being compared against, so on a phone they span the width and stack. */

@@ -98,6 +98,33 @@ let lastAt = 0;
 // What was last *announced*, as opposed to described. Only these three things
 // interrupt a reader, and only when they actually change.
 let announced = { scenario: null, running: null, selected: null };
+let primed = false;
+// A selection is said once the reader has stopped changing it: a key held down
+// the Bodies list says where it stopped, not every body it passed. (The rule of
+// settledAnnouncer in js/interaction.js, which is not on the start-up path.)
+let selectionTimer = 0;
+const SELECTION_SETTLE_MS = 400;
+
+/**
+ * A kind's name in the singular, from the plural phrases above (the count of
+ * one, with its number taken off), so the announcement needs no words of its own.
+ */
+const KIND_PHRASE = {
+  BlackHole: 'summary.count.blackHoles',
+  Star: 'summary.count.stars',
+  NeutronStar: 'summary.count.neutronStars',
+  WhiteDwarf: 'summary.count.whiteDwarfs',
+  GasGiant: 'summary.count.gasGiants',
+  Planet: 'summary.count.planets',
+  Asteroid: 'summary.count.asteroids',
+  Comet: 'summary.count.comets',
+  Galaxy: 'summary.count.galaxies',
+};
+const kindWord = type =>
+  t(KIND_PHRASE[type] ?? 'summary.count.planets', { n: 1 }).replace(
+    /^1\s+/,
+    ''
+  );
 
 /** The body kinds worth counting, in the order a person would say them. */
 const KINDS = [
@@ -247,14 +274,21 @@ function announceChanges() {
     announce(t('summary.announce.scenario', { name }));
   } else if (announced.running !== null && now.running !== announced.running) {
     announce(now.running ? t('summary.running') : t('summary.paused'));
-  } else if (
-    announced.selected !== null &&
-    now.selected !== announced.selected
-  ) {
+  } else if (primed && now.selected !== announced.selected) {
+    // By name and kind, once the reader has stopped changing it: a key held
+    // down the list says where it stopped, not every body it passed. A body
+    // chosen from the first nothing-selected state is announced too.
     if (now.selected) {
-      announce(t('summary.announce.selected', { name: now.selected }));
-    }
+      const type = state.selectedObject?.type;
+      clearTimeout(selectionTimer);
+      const words = t('summary.announce.selected', {
+        name: now.selected,
+        kind: kindWord(type),
+      });
+      selectionTimer = setTimeout(() => announce(words), SELECTION_SETTLE_MS);
+    } else clearTimeout(selectionTimer);
   }
+  primed = true;
   announced = now;
 }
 
