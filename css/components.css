@@ -3865,7 +3865,8 @@
 
   /* The verdict on a held prediction, shown on the step where the result
      arrives rather than on the one the reader has already left. */
-  .inv-verdict {
+  .inv-verdict,
+  .inv-tray {
     margin: var(--space-3) 0 0;
     padding: var(--space-3);
     border-radius: var(--radius-sm);
