@@ -2,7 +2,7 @@
 // No local filesystem paths in tracked text
 // -----------------------------------------------------------------------------
 // A path under a user's home directory in repository text names one machine
-// and leaks a username. Cite "the project's CLAUDE.md" or a repo-relative
+// and leaks a username. Cite "the maintainer instructions" or a repo-relative
 // path instead. Files that must contain such a path on purpose go in ALLOWED,
 // with the reason.
 // =============================================================================

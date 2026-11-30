@@ -7,7 +7,7 @@
   "scipy": "1.13.1",
   "astropy": "6.0.1"
  },
- "thresholdsSha256": "ca68ea56449bd37526f7b5f9540c3e26150f61b6b804b66ce9f27f2fa530307f",
+ "thresholdsSha256": "bb52b332126ed3e421118b7667f7d4011efd8ef26e2c785aa5f6f858075ab73f",
  "constants": {
   "c_kms": 299792.458,
   "G_SI": 6.6743e-11,

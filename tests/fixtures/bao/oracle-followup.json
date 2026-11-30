@@ -1,6 +1,6 @@
 {
  "format": "gravitas.bao-followup-oracle/1",
- "thresholdsFollowupSha256": "0a06ef70dd0628192feaa5ad6d0cb75632b7c7dd36df2dbed4874be0c60dd105",
+ "thresholdsFollowupSha256": "d1658e3698c9c3f295d09551a57d5e232108245b69b2d7eca77d776d28d2f001",
  "tools": {
   "python": "3.9.6",
   "numpy": "1.26.4",
