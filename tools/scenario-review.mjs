@@ -78,19 +78,19 @@ const noop = () => {};
 // withSeed() takes the 32-bit integer the page stores (setWorldSeed runs text
 // through normalizeSeed first). Handed the text 'audit' it would seed 0 for
 // every word, so 'audit' and 'audit-2' would build the same world.
-const engine = (seed, fn) => withSeed(normalizeSeed(seed), fn);
+export const engine = (seed, fn) => withSeed(normalizeSeed(seed), fn);
 
 // -----------------------------------------------------------------------------
 // Rows
 // -----------------------------------------------------------------------------
 
-const sig = (v, d = 6) =>
+export const sig = (v, d = 6) =>
   typeof v === 'number' && Number.isFinite(v) && v !== 0
     ? Number(v.toPrecision(d))
     : typeof v === 'number' && !Number.isFinite(v)
       ? String(v)
       : v;
-const clean = v => (Array.isArray(v) ? v.map(clean) : sig(v));
+export const clean = v => (Array.isArray(v) ? v.map(clean) : sig(v));
 
 const BOUND_KEYS = [
   'value',
@@ -105,6 +105,8 @@ const BOUND_KEYS = [
   'threshold',
   'radiusAU',
   'what',
+  'unnoticed',
+  'supersedes',
 ];
 
 /**
@@ -137,7 +139,7 @@ const boundText = claim => {
 };
 
 /** One claim's reading at one rate and seed. pass: true, false or null (recorded, or NOT RUN). */
-function row(claim, value, pass, note = '', status) {
+export function row(claim, value, pass, note = '', status) {
   return {
     claim: claim.id,
     value: clean(value),
@@ -147,12 +149,13 @@ function row(claim, value, pass, note = '', status) {
     note,
   };
 }
-const notRun = (claim, reason) => row(claim, null, null, reason, 'NOT RUN');
+export const notRun = (claim, reason) =>
+  row(claim, null, null, reason, 'NOT RUN');
 
-const within = (m, v, tol) => Math.abs(m - v) <= tol * Math.abs(v);
+export const within = (m, v, tol) => Math.abs(m - v) <= tol * Math.abs(v);
 
 /** A card number read from the built world, held to the claim's tolerance. */
-function cardRow(claim, measured, note = '') {
+export function cardRow(claim, measured, note = '') {
   const got = Array.isArray(measured) ? measured : [measured];
   // One card number for several bodies ("two stars of two solar masses each")
   // is held for every one of them.
@@ -164,7 +167,7 @@ function cardRow(claim, measured, note = '') {
 }
 
 /** A count held by equality. */
-const countRow = (claim, n, note = '') =>
+export const countRow = (claim, n, note = '') =>
   row(claim, n, n === claim.value, note);
 
 // -----------------------------------------------------------------------------
@@ -183,7 +186,7 @@ const LISTS = [
   'white_dwarfs',
   'debris',
 ];
-const allBodies = () => LISTS.flatMap(l => physics[l]);
+export const allBodies = () => LISTS.flatMap(l => physics[l]);
 
 /**
  * Build a scenario under a seed through the page's builder.
@@ -258,7 +261,7 @@ export function planFor(settings, rate) {
  * updatePhysics per piece of the page's step plan, inside the seeded engine.
  * @returns {{steps: number, plan: object, stopped: boolean}} What it did
  */
-function run(settings, rate, seed, until, onStep) {
+export function run(settings, rate, seed, until, onStep) {
   const plan = planFor(settings, rate);
   let steps = 0;
   let stopped = false;
@@ -278,17 +281,18 @@ function run(settings, rate, seed, until, onStep) {
 }
 
 /** A year at this G: the period of 1 AU about 1 solar mass. */
-const yearAt = G => 2 * Math.PI * Math.sqrt(AU ** 3 / (G * SOLAR_MASS_UNIT));
+export const yearAt = G =>
+  2 * Math.PI * Math.sqrt(AU ** 3 / (G * SOLAR_MASS_UNIT));
 
 // -----------------------------------------------------------------------------
 // Small orbital arithmetic
 // -----------------------------------------------------------------------------
 
-const dist = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y);
-const speedOf = b => Math.hypot(b.vel.x, b.vel.y);
+export const dist = (a, b) => Math.hypot(a.pos.x - b.pos.x, a.pos.y - b.pos.y);
+export const speedOf = b => Math.hypot(b.vel.x, b.vel.y);
 
 /** Mass-weighted centre (position and velocity) of a list of bodies. */
-function centreOf(list) {
+export function centreOf(list) {
   let M = 0;
   let x = 0;
   let y = 0;
@@ -305,7 +309,7 @@ function centreOf(list) {
 }
 
 /** Two-body elements of `b` about a point mass at `c` (mass M), with mu = G(M + m). */
-function elementsAbout(b, c, G) {
+export function elementsAbout(b, c, G) {
   const rx = b.pos.x - c.x;
   const ry = b.pos.y - c.y;
   const vx = b.vel.x - c.vx;
@@ -355,7 +359,7 @@ function startOverlap() {
   return { count, worst };
 }
 
-const steps200 = (period, step) => ({
+export const steps200 = (period, step) => ({
   period,
   step,
   stepsPerPeriod: period / step,
@@ -1329,7 +1333,7 @@ function gravityAssistHeliocentric({ rate, seed }) {
     "the spacecraft at closest approach (2 pi r / v) and the planet's orbit (shorter)";
   if (!rec || !rec.complete) {
     const why = `the flyby did not complete (lost ${rec?.lost}, after ${r.out.steps} steps)`;
-    for (const id of ['gains', 'momentum', 'panel'])
+    for (const id of ['gains', 'momentum', 'panel', 'energy'])
       rows.push(notRun(c[id], why));
     return { rows, steps: r.out, spp, watched };
   }
@@ -1390,6 +1394,35 @@ function gravityAssistHeliocentric({ rate, seed }) {
       mismatch,
       mismatch < c.momentum.tolerance,
       `|planet change + spacecraft change| / |spacecraft change|, both about the star between the two instants; the planet's own orbital turning over the flyby is in the planet's change (planet ${sig(mag(dPl), 4)}, spacecraft ${sig(mag(dPr), 4)}), which is also what the page's own ledger line compares (its mismatch ${sig(rec.ledgerMismatch, 4)}). Not the claim: against a control run without the spacecraft the planet's recoil leaves a mismatch of ${sig(alt, 4)}`
+    )
+  );
+  // Energy about the star, the claim that supersedes the momentum line (see
+  // claims.json): each body's two-body energy about the star - kinetic
+  // relative to the star plus potential from the star alone - at the same two
+  // instants, the planet's taken against the control run at the same step.
+  const twoBody = (m, b, q) =>
+    0.5 * m * ((b[2] - q[2]) ** 2 + (b[3] - q[3]) ** 2) -
+    (G * r.star.mass * m) / Math.hypot(b[0] - q[0], b[1] - q[1]);
+  const at0 = o => [o.x, o.y, o.vx, o.vy];
+  const s0 = at0(r.t0.star);
+  const gainProbe =
+    twoBody(probe.mass, r.log.probe[n - 1], r.log.star[n - 1]) -
+    twoBody(probe.mass, at0(r.t0.probe), s0);
+  const lossPlanet =
+    twoBody(planet.mass, ctlEnd, ctlStar) -
+    twoBody(planet.mass, r.log.planet[n - 1], r.log.star[n - 1]);
+  const energyMismatch = Math.abs(lossPlanet - gainProbe) / Math.abs(gainProbe);
+  const vPl = Math.hypot(pa.vx, pa.vy);
+  const vCtl = Math.hypot(ctlEnd[2] - ctlStar[2], ctlEnd[3] - ctlStar[3]);
+  const speedShift = Math.abs(vPl - vCtl) / vCtl;
+  rows.push(
+    row(
+      c.energy,
+      energyMismatch,
+      gainProbe > 0 &&
+        energyMismatch < c.energy.tolerance &&
+        speedShift < c.energy.unnoticed,
+      `|planet loss - spacecraft gain| / spacecraft gain, two-body energies about the star between the two instants, the planet's against the control run (spacecraft gain ${sig(gainProbe, 4)}, planet loss ${sig(lossPlanet, 4)}); the planet's speed about the star differs from the control run's by ${sig(speedShift, 3)} of it (limit ${c.energy.unnoticed})`
     )
   );
   // The panel's approximation figure (js/assistPanel.js caveatText): the
@@ -1464,8 +1497,12 @@ function rogueEncounter({ rate, seed }) {
     vx: star.vel.x,
     vy: star.vel.y,
   });
-  for (const t of mob)
-    as0.set(t.body, elementsAbout(t.body, centreStar(), G).a);
+  const boundAtStart = new Set();
+  for (const t of mob) {
+    const e0 = elementsAbout(t.body, centreStar(), G);
+    as0.set(t.body, e0.a);
+    if (e0.bound) boundAtStart.add(t.body);
+  }
   // The same test at t = 0, so a reader can see how much of the end count is
   // the frame: the hole's own motion makes most of the system unbound from the
   // joint centre before anything has happened.
@@ -1493,6 +1530,10 @@ function rogueEncounter({ rate, seed }) {
   let toHole = 0;
   let reshaped = 0;
   let lostOther = 0;
+  // The claim that supersedes `ejection` (claims.json): bound to the star at
+  // t = 0, and at the end unbound from the star and from the hole, each by
+  // its own two-body energy with its own mass.
+  let ejectedBound = 0;
   const reshapedA = [];
   let reshapedBoundA = 0;
   for (const t of mob) {
@@ -1519,6 +1560,10 @@ function rogueEncounter({ rate, seed }) {
       );
       const es = starAlive ? elementsAbout(t.body, centreStar(), G) : null;
       if (eh.bound && (!es || eh.energy < es.energy)) captured++;
+      if (boundAtStart.has(t.body) && !eh.bound && (!es || !es.bound))
+        ejectedBound++;
+    } else if (boundAtStart.has(t.body) && starAlive) {
+      if (!elementsAbout(t.body, centreStar(), G).bound) ejectedBound++;
     }
     if (starAlive) {
       const es = elementsAbout(t.body, centreStar(), G);
@@ -1538,6 +1583,14 @@ function rogueEncounter({ rate, seed }) {
       ejected,
       ejected >= 1,
       `planets and giants unbound from the star and hole together (their joint centre and joint mass) at t = ${sig(until)}; by the same test ${ejectedAtStart} were already unbound at t = 0; ${reshaped - reshapedBoundA} are unbound from the star alone at the end`
+    )
+  );
+  rows.push(
+    row(
+      c['ejection-bound'],
+      ejectedBound,
+      ejectedBound >= 1,
+      `planets and giants bound to the star at t = 0 (${boundAtStart.size} of ${mob.length}) that end unbound from the star and from the hole, each by its own two-body energy, at t = ${sig(until)}`
     )
   );
   rows.push(
@@ -1586,15 +1639,30 @@ function slingshotRun({ rate, seed, control }) {
   const s0 = new Map(mob.map(t => [t.body, speedAbout(t.body)]));
   const peak = new Map(mob.map(t => [t.body, 0]));
   const cen0 = centre();
+  const a0 = new Map(mob.map(t => [t.body, elementsAbout(t.body, cen0, G).a]));
   const periods = mob
     .map(t => elementsAbout(t.body, cen0, G).period)
     .filter(Number.isFinite);
+  // Each body's gap to the small hole, edge to edge: the closest it came, and
+  // the last one read while it was still there (the sweep claim).
+  const small = control ? null : holes[1];
+  const gapTo = b =>
+    Math.hypot(b.pos.x - small.pos.x, b.pos.y - small.pos.y) -
+    small.radius -
+    b.radius;
+  const closest = new Map(mob.map(t => [t.body, Infinity]));
+  const lastGap = new Map();
   const until = CLAIMS.members.slingshot.duration.t;
   const out = run(settings, rate, seed, until, () => {
     for (const t of mob) {
       if (!presentIn(t.body, t.listName)) continue;
       const s = speedAbout(t.body);
       if (s > peak.get(t.body)) peak.set(t.body, s);
+      if (small && presentIn(small, 'bh_list')) {
+        const g = gapTo(t.body);
+        lastGap.set(t.body, g);
+        if (g < closest.get(t.body)) closest.set(t.body, g);
+      }
     }
   });
   let gained = 0;
@@ -1615,6 +1683,38 @@ function slingshotRun({ rate, seed, control }) {
     if (live.length && !elementsAbout(t.body, centreOf(live), G).bound)
       unbound++;
   }
+  // The sweep claim: swallowed, thrown (close survivors), kept (far ones).
+  let sweep = null;
+  if (small) {
+    const b = CLAIMS.members.slingshot.claims.find(x => x.id === 'sweep').bound;
+    const cenEnd = centreOf(live);
+    sweep = {
+      swallowed: 0,
+      close: 0,
+      closeFast: 0,
+      thrown: 0,
+      far: 0,
+      farKept: 0,
+      worstFar: 0,
+    };
+    for (const t of mob) {
+      if (!presentIn(t.body, t.listName)) {
+        if ((lastGap.get(t.body) ?? Infinity) < b.reachU) sweep.swallowed++;
+        continue;
+      }
+      const el = elementsAbout(t.body, cenEnd, G);
+      const moved = Math.abs(el.a / a0.get(t.body) - 1);
+      if (closest.get(t.body) < b.closeU) {
+        sweep.close++;
+        if (peak.get(t.body) > b.peak * s0.get(t.body)) sweep.closeFast++;
+        if (moved > b.changed || el.e > b.eccentricity) sweep.thrown++;
+      } else if (closest.get(t.body) >= b.farU) {
+        sweep.far++;
+        if (moved <= b.kept) sweep.farKept++;
+        sweep.worstFar = Math.max(sweep.worstFar, moved);
+      }
+    }
+  }
   return {
     settings,
     out,
@@ -1625,6 +1725,7 @@ function slingshotRun({ rate, seed, control }) {
     n: mob.length,
     periods,
     holes,
+    sweep,
   };
 }
 
@@ -1666,6 +1767,30 @@ function slingshot({ rate, seed }) {
       [w.unbound, ctl.unbound],
       null,
       `bodies unbound from the hole centre at the end, with and without the companion (no bound set by the claim)`
+    )
+  );
+  const sw = w.sweep;
+  rows.push(
+    row(
+      c.sweep,
+      [sw.swallowed, sw.closeFast, sw.close, sw.thrown, sw.farKept, sw.far],
+      sw.swallowed >= 1 &&
+        sw.close >= 1 &&
+        sw.closeFast === sw.close &&
+        sw.thrown >= 1 &&
+        sw.farKept === sw.far,
+      `swallowed by the small hole ${sw.swallowed}; survivors that came within ${c.sweep.bound.closeU} u of it ${sw.close}, of which ${sw.closeFast} peaked above ${c.sweep.bound.peak} times their start speed and ${sw.thrown} ended on a changed orbit; survivors never within ${c.sweep.bound.farU} u ${sw.far}, of which ${sw.farKept} kept their semi-major axis within ${c.sweep.bound.kept} (largest change ${sig(sw.worstFar, 3)})`
+    )
+  );
+  rows.push(
+    row(
+      c['sweep-near'],
+      [sw.swallowed, sw.closeFast, sw.close, sw.thrown],
+      sw.swallowed >= 1 &&
+        sw.close >= 1 &&
+        sw.closeFast === sw.close &&
+        sw.thrown >= 1,
+      `swallowed by the small hole ${sw.swallowed}; survivors that came within ${c['sweep-near'].bound.closeU} u of it ${sw.close}, of which ${sw.closeFast} peaked above ${c['sweep-near'].bound.peak} times their start speed and ${sw.thrown} ended on a changed orbit`
     )
   );
   const fastest = Math.min(...w.periods);
@@ -1932,8 +2057,12 @@ export function measureMember(
 export function verdictFrom(rows, claims) {
   const failing = [];
   const notRunIds = [];
+  // A claim a later committed claim supersedes keeps its rows on the record,
+  // failing as measured, but no longer decides the verdict: the later one does.
+  const superseded = claims.filter(c => c.supersedes).map(c => c.supersedes);
   for (const claim of claims) {
     const mine = rows.filter(r => r.claim === claim.id);
+    if (superseded.includes(claim.id)) continue;
     if (mine.some(r => r.pass === false)) failing.push(claim.id);
     else if (mine.some(r => r.status === 'NOT RUN')) notRunIds.push(claim.id);
   }
@@ -1952,6 +2081,7 @@ export function verdictFrom(rows, claims) {
     failing,
     notRun: notRunIds,
     leans,
+    ...(superseded.length ? { superseded } : {}),
   };
 }
 

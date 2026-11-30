@@ -49,6 +49,12 @@ export function setSimGravitationalConstant(value) {
 
 const MASS_UNIT_TO_KG = SOLAR_MASS_KG / SOLAR_MASS_UNIT;
 
+/** A simulation mass in kilograms. */
+export const simMassToKg = m => m * MASS_UNIT_TO_KG;
+
+/** A simulation length in meters. */
+export const simLengthToM = d => (d * AU_METERS) / SIM_UNITS_PER_AU;
+
 // SIM_UNITS_PER_AU, auToSim and simToAu live in ./constants.js and are
 // re-exported here unchanged. They moved so that a lazily loaded instrument
 // family can convert distances without importing this module: anything a lazy

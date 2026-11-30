@@ -42,6 +42,7 @@ import {
   noteFor,
 } from './adapt.js';
 import { ensureAdaptMessages, problemText } from './adaptText.js';
+import { assessedLine, depthGuidance, guidanceLabel } from './assessed.js';
 import { lessonProvider } from './provider.js';
 import { shortRoute } from './shortRoute.js';
 import { assignmentLink } from './assignmentLink.js';
@@ -170,8 +171,9 @@ function mount() {
       </label>
       <label class="assignment-field" id="assignDepthRow" hidden>
         <span>${esc(t('assign.depth'))}</span>
-        <select id="assignDepth"></select>
+        <select id="assignDepth" aria-describedby="assignDepthGuide"></select>
       </label>
+      <p id="assignDepthGuide" class="assignment-hint" hidden></p>
       <label class="assignment-field">
         <span>${esc(t('assign.roster'))}</span>
         <input id="assignRoster" type="text" maxlength="120" aria-describedby="assignRosterHelp" />
@@ -224,6 +226,7 @@ function mount() {
           <input id="assignLink" type="text" readonly />
         </label>
         <p id="assignLinkNote" class="assignment-hint"></p>
+        <p id="assignResets" class="assignment-hint">${esc(t('adapt.resets'))}</p>
         <div class="assignment-row">
           <a id="assignKit" class="ui-button" target="_blank" rel="noopener">${esc(t('assign.kit'))}</a>
           <a id="assignPreview" class="ui-button" target="_blank" rel="noopener">${esc(t('assign.preview'))}</a>
@@ -285,6 +288,12 @@ function render() {
       .join('');
     picker.value = depth;
   }
+  // The ledger's sentence for the version being set (js/assignments/assessed.js),
+  // beside the choice; none for the core or a lesson the ledger has not answered.
+  const guide = $('assignDepthGuide');
+  const said = depth && depthGuidance(lesson.id, depth, getLocale());
+  guide.hidden = !said;
+  guide.textContent = said ? `${guidanceLabel(getLocale())}: ${said}` : '';
   const resolved = resolveSelection(lesson, [...chosen], depth ?? undefined);
   const included = new Set(resolved.sids);
   const addedFor = new Map(resolved.added.map(a => [a.sid, a]));
@@ -305,16 +314,23 @@ function render() {
       $('adaptStatus').textContent = '';
       if (box.checked) chosen.add(step.sid);
       else chosen.delete(step.sid);
+      // The list is redrawn; a keyboard instructor keeps their place on it.
       render();
+      list.querySelector(`input[data-sid="${CSS.escape(step.sid)}"]`)?.focus();
     };
     const text = document.createElement('span');
     text.textContent = `${i + 1}. ${step.title || step.sid}`;
     label.append(box, text);
     li.appendChild(label);
 
+    // What the step assesses and whether the results mark it, in the words
+    // the answer key prints (./assessed.js).
+    const facts = assessedLine(step, lesson.id, getLocale());
     const kind = document.createElement('span');
     kind.className = 'assignment-kind';
-    kind.textContent = step.type + (step.kind ? `/${step.kind}` : '');
+    kind.dataset.assesses = facts.assesses ?? 'unrecorded';
+    kind.dataset.marking = facts.marking;
+    kind.textContent = facts.text;
     li.appendChild(kind);
 
     // The conversation this interface exists to have. A step that arrived

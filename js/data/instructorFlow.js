@@ -521,7 +521,7 @@ export default {
     'orbital-energy': [
       {
         from: 'how-hard-would-you-have',
-        to: 'where-is-the-line',
+        to: 'bracket-the-dividing-speed',
         text: 'The cannonball experiment. Students predict, fire at low and high speed, hunt for the dividing line, and identify what happens at it.',
       },
       {
@@ -586,7 +586,7 @@ export default {
       {
         from: 'now-make-it-heavier',
         to: 'the-rule-you-just-found',
-        text: 'The mass experiment. Students record three trials, watch the points land on a straight line through the origin, and only then meet R_s ∝ M.',
+        text: 'The mass experiment. Students choose three masses of their own, record and read each, watch the points land on a straight line through the origin, and only then meet R_s ∝ M.',
       },
       {
         from: 'squeezing-and-getting-away',
@@ -595,7 +595,7 @@ export default {
       },
       {
         from: 'which-one-is-denser',
-        to: 'where-the-room-comes-from',
+        to: 'count-the-zeros',
         text: 'The density surprise: prediction, ladder, then the zero-counting explanation.',
       },
       {
@@ -609,9 +609,9 @@ export default {
         text: 'Evaporation lifetime on a bar chart that counts zeros rather than years.',
       },
       {
-        from: 'from-city-sized-to-solar',
+        from: 'predict-twenty-against-ten',
         to: 'it-has-a-name',
-        text: 'Mass classes, a four-object lineup at clearly labeled separate scales, and the reveal that the mystery object is Sagittarius A*.',
+        text: 'A held prediction of all four factors for 20 against 10 solar masses, mass classes and a four-object lineup at clearly labeled separate scales, the mystery object answered from the student’s own factors, then the four factors read off and set beside the prediction, and the reveal that the mystery object is Sagittarius A*.',
       },
     ],
     'radial-velocity': [
@@ -684,8 +684,8 @@ export default {
       },
       {
         from: 'a-year-on-a-circular',
-        to: 'reading-the-fraction',
-        text: 'Orbits. A circular year gives a flat starlight curve; an eccentric one does not. Students watch the planet cross a zone boundary and interpret the fraction of the year spent inside.',
+        to: 'fraction-of-your-run',
+        text: 'Orbits. A circular year gives a flat starlight curve; an eccentric one does not. Students predict how long the eccentric planet is inside the zone, watch it cross a zone boundary, take the fraction of the year inside from two runs of their own at one average distance, and say what that fraction does not tell them about the surface.',
       },
       {
         from: 'a-real-system-forty-light',
@@ -1046,9 +1046,9 @@ export default {
         text: 'The transfer time from Kepler’s third law, the coast itself, and the prediction about doing nothing on arrival. The coast takes about 423 simulated days; use the speed control rather than waiting.',
       },
       {
-        from: 'second-burn-size',
+        from: 'second-burn-from-readings',
         to: 'when-this-is-true',
-        text: 'The second burn, circularizing, the total cost, why both burns were accelerations, and what the whole answer depended on. The last screen is the one to leave time for.',
+        text: 'The second burn worked from the students’ own two speed readings, circularizing, the same burn made a quarter of an orbit late (undo, run on, burn) and why it misses, the total cost, why both burns were accelerations, and what the whole answer depended on. The last screen is the one to leave time for.',
       },
     ],
     'lagrange-points': [

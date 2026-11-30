@@ -36,7 +36,7 @@ export const EN_TEACHING = {
     'How Gravitas is used in an introductory astronomy course: guided investigations, an evidence notebook, controlled experiments, and six demonstrations you can run in the page.',
   'teach.eyebrow': 'For instructors and adopters',
   'teach.lede':
-    'Gravitas is a browser-based gravitational simulator built for teaching. Students do not watch a demonstration of a result; they predict it, run it, measure it, and write down what they found. This page shows how that works, what it costs to adopt, and where to check the physics.',
+    'Set work from a built-in course or a single investigation, give your students one link, and read the reports they hand in: no accounts and nothing to install.',
 
   // --- Language --------------------------------------------------------------
   'teach.lang.en': 'English',
@@ -45,7 +45,7 @@ export const EN_TEACHING = {
 
   // --- At a glance -----------------------------------------------------------
   'teach.glance.investigations': 'Guided investigations',
-  'teach.glance.graded': 'Steps that are marked',
+  'teach.glance.graded': 'Steps that ask for an answer',
   'teach.glance.graded.value': '{graded} of {total}',
   'teach.glance.scenarios': 'Built-in scenarios',
   'teach.glance.checks': 'Physics checks passing',

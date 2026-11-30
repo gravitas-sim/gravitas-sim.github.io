@@ -9,7 +9,7 @@ on a 60 Hz screen, a 144 Hz screen and a throttled tab. A reading step
 that holds the clock (`holdsClock` in `js/timestep.js`) does not run and
 is not pinned. Closing the lesson lifts the pin.
 
-552 steps in 23 lessons run on an integrated scene; 435 are pinned and 117 hold the clock.
+555 steps in 23 lessons run on an integrated scene; 438 are pinned and 117 hold the clock.
 
 | Lesson | Step | Id | Type | Scene | Own scene | Pinned step |
 |---|---|---|---|---|---|---|
@@ -107,16 +107,16 @@ is not pinned. Closing the lesson lifts the pin.
 | orbital-energy | 4 | load-it-heavily | predict | Kepler's 2nd Law | inherited | 1/60 s |
 | orbital-energy | 5 | fire-it-again | explore | Kepler's 2nd Law | inherited | 1/60 s |
 | orbital-energy | 6 | find-the-dividing-line | explore | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 7 | write-down-the-dividing-speed | measure | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 8 | where-is-the-line | question | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 9 | what-is-actually-deciding-this | read | Kepler's 2nd Law | inherited | none (holds the clock) |
-| orbital-energy | 10 | watch-the-total | explore | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 11 | reading-the-sign | question | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 12 | around-a-real-orbit | explore | Kepler's 2nd Law | yes | 1/60 s |
-| orbital-energy | 13 | what-stays-put | question | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 14 | escape-speed | read | Kepler's 2nd Law | inherited | none (holds the clock) |
-| orbital-energy | 15 | a-common-misunderstanding | question | Kepler's 2nd Law | inherited | 1/60 s |
-| orbital-energy | 16 | somewhere-else-entirely | predict | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 7 | bracket-the-dividing-speed | measure | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 8 | what-is-actually-deciding-this | read | Kepler's 2nd Law | inherited | none (holds the clock) |
+| orbital-energy | 9 | watch-the-total | explore | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 10 | reading-the-sign | question | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 11 | around-a-real-orbit | explore | Kepler's 2nd Law | yes | 1/60 s |
+| orbital-energy | 12 | what-stays-put | question | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 13 | escape-speed | read | Kepler's 2nd Law | inherited | none (holds the clock) |
+| orbital-energy | 14 | a-common-misunderstanding | question | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 15 | somewhere-else-entirely | predict | Kepler's 2nd Law | inherited | 1/60 s |
+| orbital-energy | 16 | read-the-escape-speeds | measure | Kepler's 2nd Law | inherited | 1/60 s |
 | orbital-energy | 17 | more-mass-harder-to-leave | explore | Kepler's 2nd Law | inherited | 1/60 s |
 | orbital-energy | 18 | further-out-easier-to-leave | explore | Kepler's 2nd Law | inherited | 1/60 s |
 | orbital-energy | 19 | starting-further-out | question | Kepler's 2nd Law | inherited | 1/60 s |
@@ -165,7 +165,7 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 3 | the-event-horizon | read | stage: hole | yes | 1/60 s |
 | black-holes | 4 | thirty-kilometers-is-not-very | read | stage: hole | yes | 1/60 s |
 | black-holes | 5 | now-make-it-heavier | predict | stage: hole | yes | 1/60 s |
-| black-holes | 6 | three-measurements | explore | stage: hole | yes | 1/60 s |
+| black-holes | 6 | choose-three-masses | measure | stage: hole | yes | 1/60 s |
 | black-holes | 7 | what-did-doubling-do | question | stage: hole | yes | 1/60 s |
 | black-holes | 8 | read-the-graph | question | stage: hole | yes | 1/60 s |
 | black-holes | 9 | the-rule-you-just-found | read | stage: hole | yes | none (holds the clock) |
@@ -176,7 +176,7 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 14 | which-one-is-denser | predict | stage: hole | yes | 1/60 s |
 | black-holes | 15 | mass-divided-by-volume | explore | stage: hole | yes | 1/60 s |
 | black-holes | 16 | which-way-did-it-go | question | stage: hole | yes | 1/60 s |
-| black-holes | 17 | where-the-room-comes-from | question | stage: hole | yes | 1/60 s |
+| black-holes | 17 | count-the-zeros | question | stage: hole | yes | 1/60 s |
 | black-holes | 18 | which-one-is-hotter | predict | stage: hole | yes | 1/60 s |
 | black-holes | 19 | what-hawking-radiation-is-and | read | stage: hole | yes | none (holds the clock) |
 | black-holes | 20 | the-thermometer | explore | stage: hole | yes | 1/60 s |
@@ -184,12 +184,14 @@ is not pinned. Closing the lesson lifts the pin.
 | black-holes | 22 | then-what-happens-to-it | predict | stage: hole | yes | 1/60 s |
 | black-holes | 23 | a-timeline-that-will-not | explore | stage: hole | yes | 1/60 s |
 | black-holes | 24 | longer-and-then-much-longer | question | stage: hole | yes | 1/60 s |
-| black-holes | 25 | from-city-sized-to-solar | read | stage: hole | yes | 1/60 s |
-| black-holes | 26 | sorting-them-out | question | stage: hole | yes | 1/60 s |
-| black-holes | 27 | a-mystery-black-hole-size | question | stage: hole | yes | 1/60 s |
-| black-holes | 28 | a-mystery-black-hole-temperature | question | stage: hole | yes | 1/60 s |
-| black-holes | 29 | say-what-scales-with-what | question | stage: hole | yes | 1/60 s |
-| black-holes | 30 | it-has-a-name | read | stage: hole | yes | 1/60 s |
+| black-holes | 25 | predict-twenty-against-ten | predict | stage: hole | yes | 1/60 s |
+| black-holes | 26 | from-city-sized-to-solar | read | stage: hole | yes | 1/60 s |
+| black-holes | 27 | sorting-them-out | question | stage: hole | yes | 1/60 s |
+| black-holes | 28 | a-mystery-black-hole-size | question | stage: hole | yes | 1/60 s |
+| black-holes | 29 | a-mystery-black-hole-temperature | question | stage: hole | yes | 1/60 s |
+| black-holes | 30 | read-twenty-against-ten | measure | stage: hole | yes | 1/60 s |
+| black-holes | 31 | say-what-scales-with-what | question | stage: hole | yes | 1/60 s |
+| black-holes | 32 | it-has-a-name | read | stage: hole | yes | 1/60 s |
 | radial-velocity | 1 | the-planet-you-already-measured | read | Exoplanet Characterization Lab | yes | none (holds the clock) |
 | radial-velocity | 2 | how-does-an-invisible-planet | question | Exoplanet Characterization Lab | inherited | 1/60 s |
 | radial-velocity | 3 | which-one-moves | predict | Exoplanet Characterization Lab | yes | 1/60 s |
@@ -254,17 +256,19 @@ is not pinned. Closing the lesson lifts the pin.
 | goldilocks-question | 23 | a-year-on-a-circular | read | Habitable Zone Lab | inherited | 1/60 s |
 | goldilocks-question | 24 | now-stretch-the-orbit | predict | Habitable Zone Lab | inherited | 1/60 s |
 | goldilocks-question | 25 | run-an-eccentric-year | explore | Habitable Zone Lab | inherited | 1/60 s |
-| goldilocks-question | 26 | crossing-the-edges | explore | stage: system | yes | 1/60 s |
-| goldilocks-question | 27 | reading-the-fraction | question | stage: system | yes | 1/60 s |
-| goldilocks-question | 28 | a-real-system-forty-light | predict | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 29 | all-seven-planets | explore | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 30 | watch-it-run | explore | TRAPPIST-1 System | yes | 1/60 s |
-| goldilocks-question | 31 | take-the-readings-yourself | measure | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 32 | the-question-the-name-invites | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 33 | three-planets-that-all-look | explore | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 34 | which-one-would-you-observe | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 35 | one-more-and-then-you | question | TRAPPIST-1 System | inherited | 1/60 s |
-| goldilocks-question | 36 | what-you-worked-out | read | TRAPPIST-1 System | inherited | none (holds the clock) |
+| goldilocks-question | 26 | predict-the-fraction | predict | Habitable Zone Lab | inherited | 1/60 s |
+| goldilocks-question | 27 | crossing-the-edges | explore | stage: system | yes | 1/60 s |
+| goldilocks-question | 28 | two-runs-one-orbit | measure | stage: system | yes | 1/60 s |
+| goldilocks-question | 29 | fraction-of-your-run | question | stage: system | yes | 1/60 s |
+| goldilocks-question | 30 | a-real-system-forty-light | predict | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 31 | all-seven-planets | explore | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 32 | watch-it-run | explore | TRAPPIST-1 System | yes | 1/60 s |
+| goldilocks-question | 33 | take-the-readings-yourself | measure | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 34 | the-question-the-name-invites | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 35 | three-planets-that-all-look | explore | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 36 | which-one-would-you-observe | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 37 | one-more-and-then-you | question | TRAPPIST-1 System | inherited | 1/60 s |
+| goldilocks-question | 38 | what-you-worked-out | read | TRAPPIST-1 System | inherited | none (holds the clock) |
 | missing-mass | 1 | two-ways-to-weigh-a | read | Solar System | yes | none (holds the clock) |
 | missing-mass | 2 | put-the-mass-somewhere | explore | Solar System | inherited | 1/60 s |
 | missing-mass | 3 | which-arrangement-gives-a-flat | question | Solar System | inherited | 1/60 s |
@@ -485,12 +489,17 @@ is not pinned. Closing the lesson lifts the pin.
 | hohmann-transfer | 14 | predict-do-nothing | predict | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 15 | watch-the-coast | explore | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 16 | read-the-arc | measure | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 17 | second-burn-size | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 17 | second-burn-from-readings | question | Orbital Transfer Lab | inherited | 1/60 s |
 | hohmann-transfer | 18 | apply-the-second-burn | explore | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 19 | total-cost | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 20 | both-burns-forward | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 21 | say-why-sideways | question | Orbital Transfer Lab | inherited | 1/60 s |
-| hohmann-transfer | 22 | when-this-is-true | read | Orbital Transfer Lab | inherited | none (holds the clock) |
+| hohmann-transfer | 19 | predict-the-late-burn | predict | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 20 | back-to-the-top | explore | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 21 | fly-the-late-burn | explore | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 22 | read-the-late-burn | measure | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 23 | explain-the-late-burn | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 24 | what-the-transfer-cost | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 25 | both-burns-forward | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 26 | say-why-sideways | question | Orbital Transfer Lab | inherited | 1/60 s |
+| hohmann-transfer | 27 | when-this-is-true | read | Orbital Transfer Lab | inherited | none (holds the clock) |
 | lagrange-points | 1 | two-stars-and-a-speck | read | Lagrange Point Lab | yes | none (holds the clock) |
 | lagrange-points | 2 | the-rotating-frame | read | Lagrange Point Lab | inherited | none (holds the clock) |
 | lagrange-points | 3 | predict-forbidden | predict | Lagrange Point Lab | inherited | 1/60 s |
@@ -528,23 +537,17 @@ is not pinned. Closing the lesson lifts the pin.
 | power-law-gravity | 2 | why-there-is-a-reference-distance | read | Solar System | inherited | none (holds the clock) |
 | power-law-gravity | 3 | predict-does-small-matter | predict | Solar System | inherited | 1/60 s |
 | power-law-gravity | 4 | first-look-at-the-orbit | explore | Solar System | inherited | 1/60 s |
-| power-law-gravity | 5 | record-the-precession | measure | Solar System | inherited | 1/60 s |
-| power-law-gravity | 6 | what-closes-an-orbit | question | Solar System | inherited | 1/60 s |
-| power-law-gravity | 7 | predict-is-it-the-computer | predict | Solar System | inherited | 1/60 s |
-| power-law-gravity | 8 | refine-the-timestep | measure | Solar System | inherited | 1/60 s |
-| power-law-gravity | 9 | the-refinement-verdict | question | Solar System | inherited | 1/60 s |
 | power-law-gravity | 10 | predict-period-and-distance | predict | Solar System | inherited | 1/60 s |
 | power-law-gravity | 11 | measure-the-slope | measure | Solar System | inherited | 1/60 s |
-| power-law-gravity | 12 | predict-the-slope | question | Solar System | inherited | 1/60 s |
-| power-law-gravity | 13 | why-the-slope-and-not-something-else | question | Solar System | inherited | 1/60 s |
-| power-law-gravity | 14 | predict-what-breaks | predict | Solar System | inherited | 1/60 s |
-| power-law-gravity | 15 | measure-conservation | measure | Solar System | inherited | 1/60 s |
-| power-law-gravity | 16 | why-they-survive | question | Solar System | inherited | 1/60 s |
-| power-law-gravity | 17 | and-energy | read | Solar System | inherited | none (holds the clock) |
-| power-law-gravity | 18 | two-lists | read | Solar System | inherited | none (holds the clock) |
-| power-law-gravity | 19 | near-three | read | Solar System | inherited | none (holds the clock) |
-| power-law-gravity | 20 | closing-question | question | Solar System | inherited | 1/60 s |
-| power-law-gravity | 21 | the-honest-caveat | read | Solar System | inherited | none (holds the clock) |
+| power-law-gravity | 12 | find-the-slope-rate | question | Solar System | inherited | 1/60 s |
+| power-law-gravity | 13 | predict-the-slope-at-2-9 | question | Solar System | inherited | 1/60 s |
+| power-law-gravity | 14 | why-the-slope-and-not-something-else | question | Solar System | inherited | 1/60 s |
+| power-law-gravity | 15 | predict-what-breaks | predict | Solar System | inherited | 1/60 s |
+| power-law-gravity | 18 | and-energy | read | Solar System | inherited | none (holds the clock) |
+| power-law-gravity | 19 | two-lists | read | Solar System | inherited | none (holds the clock) |
+| power-law-gravity | 20 | near-three | read | Solar System | inherited | none (holds the clock) |
+| power-law-gravity | 21 | closing-question | question | Solar System | inherited | 1/60 s |
+| power-law-gravity | 22 | the-honest-caveat | read | Solar System | inherited | none (holds the clock) |
 | why-rings | 5 | a-pass-inside-the-limit | read | Roche Pass | yes | 1/60 s |
 | why-rings | 7 | a-ring-with-a-resonance | read | Ring Gap | yes | none (holds the clock) |
 | the-scale-of-the-solar-system | 1 | a-picture-you-have-seen | read | Solar System | yes | none (holds the clock) |

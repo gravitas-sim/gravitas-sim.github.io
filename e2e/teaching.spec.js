@@ -857,3 +857,46 @@ test.describe('the classroom feedback form', () => {
     );
   });
 });
+
+// The first action of Teach - choosing the first built-in course - is in the
+// first screen at the widths the navigation check uses, in both languages, and
+// reached by keyboard before anything below it (DESIGN_SYSTEM.md, instructor
+// pages).
+for (const [name, size] of [
+  ['1280', { width: 1280, height: 800 }],
+  ['390', { width: 390, height: 844 }],
+]) {
+  for (const locale of ['en', 'es']) {
+    test(`the first Teach action is in the first screen at ${name} px (${locale})`, async ({
+      page,
+    }) => {
+      await page.setViewportSize(size);
+      await page.addInitScript(
+        l => localStorage.setItem('gravitas_locale', l),
+        locale
+      );
+      await page.goto('/teaching/', { waitUntil: 'domcontentloaded' });
+      const first = page.locator('#teachMinimal a.is-primary');
+      await expect(first).toBeVisible();
+      const box = await first.boundingBox();
+      expect(box.y).toBeGreaterThanOrEqual(0);
+      expect(box.y + box.height).toBeLessThanOrEqual(size.height);
+      expect(box.height).toBeGreaterThanOrEqual(44);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+      // Nothing between the shell and it takes a Tab stop of its own.
+      await expect(page.locator('main h1')).toBeVisible();
+      const before = await page.evaluate(() => {
+        const main = document.querySelector('main');
+        const a = document.querySelector('#teachMinimal a.is-primary');
+        return [...main.querySelectorAll('a[href], button, input, select')]
+          .filter(
+            el =>
+              el.compareDocumentPosition(a) &
+              window.Node.DOCUMENT_POSITION_FOLLOWING
+          )
+          .filter(el => el.offsetParent).length;
+      });
+      expect(before).toBe(0);
+    });
+  }
+}

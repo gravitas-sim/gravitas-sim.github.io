@@ -85,8 +85,8 @@ Seed `tier-table`, no settings beyond the scenario's own. "Gallery" marks the sc
 | binary-star-system | yes | - | 2 star, 5 planet, 2 giant, 20 asteroid (29) | 2 star, 5 planet, 2 giant, 20 asteroid (29) | no | identical |
 | solar-system | yes | comets-and-the-sun, goldilocks-question, keplers-laws, missing-mass, power-law-gravity, the-scale-of-the-solar-system | 1 star, 4 planet, 4 giant, 16 asteroid, 10 comet (35) | 1 star, 4 planet, 4 giant, 16 asteroid, 10 comet (35) | no | identical |
 | earth-moon-system | yes | tides | 2 planet (2) | 2 planet (2) | no | identical |
-| slingshot | yes | - | 2 BH, 25 planet, 5 giant, 40 asteroid (72) | 2 BH, 12 planet, 4 giant, 40 asteroid (58) | yes: planet 25 to 12; giant 5 to 4 | same places and masses; every velocity shifted by 0.0054 (0.025% of the median speed) |
-| rogue-encounter | yes | - | 1 BH, 1 star, 12 planet, 4 giant, 80 asteroid (98) | 1 BH, 1 star, 12 planet, 4 giant, 80 asteroid (98) | no | identical |
+| slingshot | yes | - | 2 BH, 25 planet, 5 giant, 40 asteroid (72) | 2 BH, 12 planet, 4 giant, 40 asteroid (58) | yes: planet 25 to 12; giant 5 to 4 | same places and masses; every velocity shifted by 0.0027 (0.022% of the median speed) |
+| rogue-encounter | yes | - | 1 BH, 1 star, 12 planet, 4 giant, 40 asteroid (58) | 1 BH, 1 star, 12 planet, 4 giant, 40 asteroid (58) | no | identical |
 | quasar-cannon | yes | - | 1 BH, 50 star, 15 planet, 2 giant, 10 asteroid (78) | 1 BH, 40 star, 12 planet, 2 giant, 10 asteroid (65) | yes: star 50 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 0.00011 (under 0.001% of the median speed) |
 | the-pinwheel-galaxy-core | yes | - | 2 BH, 200 star, 15 planet, 2 giant, 10 asteroid (229) | 2 BH, 40 star, 12 planet, 2 giant, 10 asteroid (66) | yes: star 200 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 0.36 (0.060% of the median speed) |
 | star-frisbee | yes | - | 1 BH, 30 star, 15 planet, 2 giant, 10 asteroid (58) | 1 BH, 30 star, 12 planet, 2 giant, 10 asteroid (55) | yes: planet 15 to 12 | same places and masses; every velocity shifted by 2.8e-7 (under 0.001% of the median speed) |
