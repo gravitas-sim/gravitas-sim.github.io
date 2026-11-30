@@ -360,6 +360,13 @@
       "reason": "A single deferred callback, not a loop."
     },
     {
+      "file": "js/overlayList.js",
+      "kind": "interval",
+      "treatment": "timer",
+      "what": "The Overlays list's switch states, refreshed every 400 ms while the list is open",
+      "reason": "Text or a readout updates on a timer; nothing on the page moves."
+    },
+    {
       "file": "js/render.js",
       "kind": "raf",
       "treatment": "content",
