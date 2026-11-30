@@ -3,6 +3,7 @@
 // Registered by js/sceneStatement.js, which loads on first use.
 export const ES_SCENE = {
   'rail.barycenterMarker': 'Baricentro',
+  'rail.overlays': 'Superposiciones',
   'rail.barycenterMarker.hint':
     'La posición media de estos cuerpos, ponderada por su masa. Allí no hay nada.',
   'rail.barycenterMarker.off': 'No',

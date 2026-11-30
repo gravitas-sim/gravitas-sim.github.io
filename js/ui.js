@@ -557,6 +557,29 @@ document
     );
   });
 
+// The rail's Overlays list: a More in the View group, built here so the page
+// carries no markup for it, and filled, with its words, the first time it opens.
+{
+  const more = document.createElement('details');
+  more.id = 'overlayMore';
+  more.className = 'more';
+  more.innerHTML =
+    '<summary data-scene-i18n="rail.overlays">Overlays</summary><div class="more-body"></div>';
+  // On the View heading's own line when shut (the Tools group has no room for
+  // another row), on a line of its own when open.
+  const head = document.querySelector('[data-i18n="rail.sub.view"]');
+  if (head) {
+    const row = document.createElement('div');
+    row.className = 'rail-view-head';
+    head.before(row);
+    row.append(head, more);
+  }
+  more.addEventListener('toggle', () => {
+    if (more.open)
+      import('./overlayList.js').then(m => m.mountOverlayList(more));
+  });
+}
+
 /**
  * Settings is one dialog with one way in and one way out.
  *
@@ -813,13 +836,14 @@ if (mobileMenuToggle && uiRail) {
   // the menu closing under it left a phone reader unable to open any section
   // at all. The view pad is the third (Prompt 283): it moves and zooms the
   // view by a press at a time, so the menu closing after each press made a
-  // reader open it again for every step.
+  // reader open it again for every step. The Overlays list is the fourth: it
+  // says each switch's state in words, so it stays to be read and pressed again.
   uiRail.addEventListener('click', e => {
     if (!uiRail.classList.contains('is-open')) return;
     if (!e.target.closest('button')) return;
     if (
       e.target.closest(
-        '#objectTypeBtn, .rail-section-toggle, #viewPad, #railBodies, .bodies-step'
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step'
       )
     )
       return;
