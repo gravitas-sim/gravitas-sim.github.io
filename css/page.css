@@ -467,10 +467,14 @@
     align-items: start;
     padding-top: var(--space-6);
   }
-  .portal-login-card h1 {
-    margin: 0 0 var(--space-3);
+  /* The page's one h1, above the public part (heading order: h1 first). */
+  .portal-title {
+    margin: 0 0 var(--space-4);
     font-size: clamp(1.7rem, 1.2rem + 1.8vw, 2.4rem);
     line-height: 1.15;
+  }
+  .doc-main .portal-login-card h2 {
+    margin: 0 0 var(--space-3);
   }
   .portal-login-card .doc-lede {
     margin-bottom: var(--space-6);

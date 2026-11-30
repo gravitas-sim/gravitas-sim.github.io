@@ -80,7 +80,10 @@ export async function packKey(
     };
   }
   const { answerKeyDocument } = await import('../answerKeyDocument.js');
-  const bytes = answerKeyDocument(inv, {
+  // What the ledger records about the original holds for a remix's kept
+  // steps, as its expectations do: the key reads it by the lesson's id
+  // (js/assignments/assessed.js), so a remix is printed under the original's.
+  const bytes = answerKeyDocument(from ? { ...inv, id: from } : inv, {
     version: version || `${pack.id} ${pack.version}`,
     locale,
     source: { expectations: printed },
