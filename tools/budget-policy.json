@@ -6,7 +6,7 @@
     "A re-baseline of the allowance is a ceiling increase whether or not students get a faster product: it is a reviewed pull request labelled \"ceiling increase\", with the ledger diff, approved by Carl at a checkpoint.",
     "Workflow ceilings (the front door, the sandbox, each lesson route's first-usable graph, the Observatory with one observation open, the initial download, the deferred core) never move except by Carl's explicit decision. The re-baseline command cannot touch them.",
     "The allowance is for lazy families and packs only, with a per-release cap and a cumulative cap.",
-    "In \"exact\" mode the standing approval of 2026-10-10 in CLAUDE.md applies (an exact measured overrun, rounded up to 0.1 KB, with a register row), until Carl retires it there.",
+    "In \"exact\" mode the maintainer standing approval of 2026-10-10 applies (an exact measured overrun, rounded up to 0.1 KB, with a register row), until Carl retires it.",
     "Module line ceilings are unchanged (D-DECOMP-22) and are not part of this policy.",
     "The gate's figures are CI's: the Node major in .nvmrc and the zlib in tools/budget-environment.json. A figure from another environment is advisory and printed as such; there is no tolerance."
   ],

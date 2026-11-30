@@ -187,14 +187,11 @@ Zenodo record.
 
 The implementation roadmaps are planning documents, not repository files, and
 are kept outside every checkout on purpose: a copy inside a repository goes
-stale and gets treated as authority. They are named
-`Gravitas_Master_Implementation_Roadmap_Claude_Ready.md` (prompts 1 to 43),
-`Gravitas_Master_Implementation_Roadmap_II_Claude_Ready.md` (44 to 121) and
-`Gravitas_Master_Implementation_Roadmap_III_Claude_Ready.md` (122 to 295), and
+stale and gets treated as authority. They are three files, named
+`Gravitas_Master_Implementation_Roadmap_<edition>.md` (prompts 1 to 43 in the
+first, which has no edition, 44 to 121 in II and 122 to 295 in III), and
 sit side by side in the maintainer's planning directory, which the maintainer's
-own project instructions name. The pattern is
-`<planning directory>/Gravitas_Master_Implementation_Roadmap_<edition>_Claude_Ready.md`
-(the first has no edition; the others say II and III), and the directory is
+own project instructions name. The directory is
 deliberately not in this repository or in any checkout, so a second maintainer
 asks the owner for it. A prompt number means its numbered section in the
 matching file. The decisions the roadmaps led to are in the register, and
