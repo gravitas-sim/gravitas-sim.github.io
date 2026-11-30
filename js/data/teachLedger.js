@@ -21,6 +21,8 @@ export const TEACH_LEDGER = {
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
   'goldilocks-question': { decision: true },
+  'gravity-assist': { decision: true },
+  'hohmann-transfer': { decision: true },
   'ios-fire': {
     decision: true,
     guidance: {
