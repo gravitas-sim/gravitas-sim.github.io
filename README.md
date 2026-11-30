@@ -365,10 +365,10 @@ reports what the browser downloads at start-up separately from what is deferred:
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| CSS                    | <!--fact:buildCss-->213<!--/fact--> KB                 | 1                                             |
+| CSS                    | <!--fact:buildCss-->214<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->549<!--/fact--> KB           | <!--fact:buildStartupFiles-->55<!--/fact-->   |
 | JavaScript on demand   | <!--fact:buildDeferredJs-->9220<!--/fact--> KB         | <!--fact:buildDeferredChunks-->872<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->762<!--/fact--> KB** |                                               |
+| **Initial download**   | **<!--fact:buildInitialDownload-->763<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4488<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4492<!--/fact--> tests
 in <!--fact:e2eFiles-->276<!--/fact--> files and takes several minutes in
 Chromium.
 
