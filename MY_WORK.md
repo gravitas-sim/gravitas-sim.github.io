@@ -17,10 +17,10 @@ Installed Packages are in IndexedDB (`js/catalog/store.js`), which the store doe
 ## Backup, import, move, delete
 
 - **Download everything / per item.** The file is `gravitas.student-data/1` (`exportAll`). One item is that file cut to its keys; an experiment travels with its row of the index, a guide with its own record.
-- **Import.** Previewed with `importAll(..., {dryRun: true})` before anything changes. Modes are *use the file's version* (replace, the default) and *keep what is here* (skip); *keep both* is not offered, because it would write keys no page reads. Language and theme are left out unless ticked. The notebook, the guides and the experiments' index each hold many things in one record, so an import merges those by the id inside them (`js/myWork/transfer.js`) instead of replacing them whole.
+- **Import.** Off, with the reason in text beside it (`#mwImportWhy`, tied to the button by `aria-describedby`), while it cannot succeed: the browser keeps nothing (`unavailable`, a private window or blocked site data) or has no room left before the reserve (`quota`, the store's estimate says none can be used), the two refusals `made.js` names (`importBlock`, `js/myWork/model.js`). Little room is not none: the button stays on and the preview says whether this file fits. Previewed with `importAll(..., {dryRun: true})` before anything changes. Modes are *use the file's version* (replace, the default) and *keep what is here* (skip); *keep both* is not offered, because it would write keys no page reads. Language and theme are left out unless ticked. The notebook, the guides and the experiments' index each hold many things in one record, so an import merges those by the id inside them (`js/myWork/transfer.js`) instead of replacing them whole.
 - **Refusals.** A write the store refuses (`quota`, `collectionFull`, `itemTooLarge`) is counted and named, nothing already here is changed, and the page offers *Download everything*. The same offer shows when less than 256 KB can still be used.
 - **Move to another device.** Four steps on the page: download, carry the file yourself, import with the preview, open an investigation.
-- **Delete.** Per item or everything, through a dialog whose Delete button stays disabled until a copy has been downloaded in this visit. Delete-all leaves the language and theme.
+- **Delete.** Per item or everything, through a dialog whose button ("Delete from this device") stays disabled until a copy has been downloaded in this visit. For a lesson or an activity the dialog counts what the record holds ("answers 3, readings 2", the vocabulary of the restart dialog, `savedCount`). The Readings and earlier answers section has the same button; it opens the same dialog, so there is one delete path. Delete-all leaves the language and theme.
 - **Last backup.** `gravitas_last_export` (preferences) records when a file was made and how much it held. It cannot know the file was kept.
 
 ## Collection coverage
@@ -180,5 +180,25 @@ attempts record yet. A comparison across investigations of quantities with
 different ids or units (a mass in one, a period in another) is not offered:
 it would need a statistics consumer whose gate has not passed. Spanish has not
 been read by a fluent reader.
+
+## Readings and earlier answers (Prompt 370)
+
+**Order.** The first screen is the heading, one line of what is saved (the words of the lesson's own status line: answers, slider settings and hints are saved on this device; the scene is not) and "Download everything" (the first action of the My work destination, `tools/navigation-inventory.json`). Then the work (Readings and earlier answers and Activities, which come before the long progress list so a keyboard reaches them in a few presses, not after every sequence's links; Your progress, which stays above Investigations; Investigations, Courses, Evidence and its review, Experiments, things made, drafts, packages), then Import, move or clear, then what is on this device and the storage list. Before anything is begun the progress section says so, in a line, instead of listing every sequence as not started. Save and Your collections are unchanged (D-R10-287-29).
+
+**Row shapes.** No record and no store is added; the rows are read from the progress records (`gravitas_investigation_<id>`, `gravitas_assignment_<hash>`) by the functions the lab report reads them with (`js/reportRows.js`), in a lazy module the page loads only when a record holds an answer (`js/myWork/lessonEvidence.js`; the lesson it names loads then, in the page's language).
+
+| Row | Read from | Fields | Words |
+|---|---|---|---|
+| reading | a measure field and its `<field>:src` in `responses` | `value`, `unit`, `how` (taken, typed, interval), `from` (the instrument), `body` (the object), `time` (the simulation clock as saved), the lesson, the step number and title | "From a lesson". Never "marked" or "composed": those words belong to evidence notebook entries and only the student's mark changes them. |
+| earlier | an answer under a step id the lesson no longer has (`retired`) | `id`, `text` as given, `was` (what the step asked), `release` | "Answered in an earlier version". Shown, never compared with the current key, never given a verdict, counted apart from the answers to the steps the lesson has. |
+| assignment | `gravitas_assignment_<hash>`, `link` | the lesson title, answers kept, steps seen, a `name` and a `due` date only where the record has them (today's writer writes neither), never a score | "Open the activity" opens the link it was opened from, so the depth and pins come from the link (CLASSROOM_ENTRY.md). A record with no link says "Open the investigation". |
+
+The summary line counts readings, answers to the current steps and earlier-version answers as three numbers.
+
+**Limits, said plainly.**
+- A reading's time is the simulation clock as it was saved, printed as a number: its unit depends on the scene the reading came from, which this page does not rebuild.
+- A lesson reading does not follow its notebook entry: the notebook keeps its own entry for a reading taken from the screen, and marking that entry is done in the evidence review as before.
+- The ledger rows of this page are the three owned by Prompt 370 (`page:my-work`, `mode:my-work-sections`, `dialog:my-work-move`). The surface ledger has no row for the report view as such; its section is part of `mode:my-work-sections`.
+- Spanish has not been read by a fluent reader.
 
 <!-- Listed in DOCUMENTS.md. -->

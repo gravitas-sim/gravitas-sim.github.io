@@ -13,6 +13,14 @@ the release rather than in the tag.
 
 ## [Unreleased]
 
+### Added
+
+- My work shows a student's lesson readings as rows (value, unit, instrument, object, step, simulation clock, "From a lesson") and the answers to a step a lesson has since replaced as "Answered in an earlier version", counted apart and never compared with the current key; assignment rows open the activity at its own link and show a name and due date where the record has them (register row D-R4-370-01; visible).
+
+### Changed
+
+- My work puts "Download everything" in the first screen at 1280 and 390 px and the long statement of what is on the device below the work; before anything is begun the progress section says so instead of listing every sequence. Import is off, with its reason beside it, while the browser keeps nothing or has no room, and deleting says "Delete from this device" (register rows D-R4-370-02 and D-R4-370-03; visible).
+
 ### Fixed
 
 - The assignment builder's step picker keeps keyboard focus on a step after it is ticked; the list was redrawn and focus fell back to the page (register row D-R4-371-04; visible).
