@@ -33,6 +33,13 @@
     "validate": {"calls":242,"distinct":2,"digest":"de11f65f782229fc","samples":[null,{"level":"error","message":"Read the largest R-hat, the smallest effective sample size and the acceptance fraction from the table of numbers. R-hat is a little above 1, and the sample size is in the thousands."}]}
    }
   },
-  "es": "same"
+  "es": {
+   "the-draws-at-your-ratio": {
+    "validate": {"calls":254,"distinct":4,"digest":"32e434613e0e69c9","samples":[null,{"level":"ok","message":"Con a/R* fijado en 8, Rp/R* es 0,1226, con un intervalo del 68 por ciento de 0,00029 de anchura: tan estrecho como con el valor propio del panel de ajuste. Pero la mediana está a 0,0033 del 0,1193 del panel, 23 veces la semianchura del intervalo y 2,1 de las incertidumbres del panel: un intervalo estrecho alrededor de otro valor. La anchura viene de los datos una vez fijado a/R*; dónde se sitúa el intervalo viene del valor que fijaste."},{"level":"ok","message":"a/R* 9,21 es el valor que encontró el panel de ajuste, así que Rp/R* sale donde lo puso el panel, 0,1193, con un intervalo de 0,00026 de anchura, más o menos 0,00013. Eso es unas doce veces más estrecho que el 0,0016 del panel, lo cual explicarás más abajo."},{"level":"error","message":"Esas son las medianas de la ejecución con a/R* 8. Has elegido 10: pon a/R* en 10 en la página de cálculo y ejecuta de nuevo."}]}
+   },
+   "did-it-converge": {
+    "validate": {"calls":242,"distinct":2,"digest":"dd093aa598d6976f","samples":[null,{"level":"error","message":"Lee de la tabla de números el mayor R-hat, el menor tamaño de muestra efectivo y la fracción de aceptación. R-hat está algo por encima de 1, y el tamaño de muestra es de miles."}]}
+   }
+  }
  }
 }
