@@ -598,3 +598,45 @@
     white-space: normal;
   }
 }
+
+/* The instructor page's first screen (DESIGN_SYSTEM.md, "Instructor pages:
+   preparing and reviewing"): the job's first action, then the rest of its
+   path, then the facts and the contents. The hero is shorter than a document
+   page's so the first course's button sits in the first screen at 1280 and at
+   390 wide, with the shell's two controls the only other choices on a phone
+   (tools/navigation-inventory.json, defaultView.teaching). */
+@layer components {
+  .teach-page-hero {
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+  .teach-start {
+    padding: var(--space-4) var(--space-5);
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  }
+  .doc-main .teach-start > h2 {
+    margin-top: 0;
+  }
+  .doc-main .teach-start-first {
+    margin: var(--space-2) 0 var(--space-1);
+  }
+  .teach-start-first .ui-button {
+    height: auto;
+    min-height: 44px;
+    text-align: left;
+    white-space: normal;
+  }
+  .teach-start > h3 {
+    margin-top: var(--space-4);
+  }
+  @media (max-width: 767px) {
+    .teach-start {
+      padding: var(--space-3) var(--space-3);
+      margin: 0 calc(-1 * var(--space-2));
+    }
+  }
+}
+

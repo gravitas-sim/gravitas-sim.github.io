@@ -189,6 +189,20 @@ export const PRIMARY_KINDS = new Set([
   'Planet',
 ]);
 
+/**
+ * The Hill radius of a satellite candidate about its host, the radius inside
+ * which the primary rule below takes the candidate, not the host, to be a
+ * smaller body's primary. The one place the value is computed; the overlay
+ * that draws it (js/overlayRings.js) asks here.
+ *
+ * @param {number} separation - Candidate to host, simulation units
+ * @param {number} mass - The candidate's mass
+ * @param {number} hostMass - The host's mass
+ * @returns {number} The radius, simulation units
+ */
+export const hillRadius = (separation, mass, hostMass) =>
+  separation * Math.cbrt(mass / (3 * hostMass));
+
 const PLANETARY = new Set(['Planet', 'GasGiant']);
 const isPlanetary = c => PLANETARY.has(c?.kind);
 
@@ -221,7 +235,7 @@ export function primaryOf(body, candidates) {
     if (!(d > 0)) continue;
     if (host) {
       const D = Math.hypot(p.pos.x - host.pos.x, p.pos.y - host.pos.y);
-      const hill = D * Math.cbrt(p.mass / (3 * host.mass));
+      const hill = hillRadius(D, p.mass, host.mass);
       if (!(d < hill)) continue;
     }
     const pull = p.mass / (d * d);

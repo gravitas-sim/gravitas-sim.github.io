@@ -120,11 +120,12 @@ export default {
     },
     'how-can-both-be-true': {
       title: '¿Cómo pueden ser ciertas las dos cosas?',
-      body: `Respecto del planeta: 4,343 km/s antes y 4,343 km/s después; el
-             panel da el cambio como tres partes en cien mil millones, que es
-             cero a cualquier precisión que importe.
-             \n\nRespecto de todo lo demás: 3,32 km/s antes y 5,89 km/s después.
-             Un aumento del setenta y ocho por ciento.
+      body: `Mira las cuatro velocidades que anotaste. Respecto del planeta, la
+             velocidad antes y la velocidad después son la misma, y el panel da
+             el cambio como demasiado pequeño para importar.
+             \n\nRespecto de todo lo demás, la velocidad después es mucho mayor
+             que la velocidad antes. Calcula cuánto, como porcentaje de la
+             velocidad antes.
              \n\nLas dos medidas son de la misma nave en los mismos dos
              instantes.`,
       prompt: 'La razón de que no coincidan es:',
@@ -203,9 +204,9 @@ export default {
     'why-not-mirror-image': {
       title: '¿Por qué la pérdida es menor que la ganancia?',
       body: `Las dos columnas siguen en pantalla, que es para lo que sirve
-             ejecutarlas juntas. Pasando por detrás, la nave fue de 3,32 a 5,89
-             km/s: una ganancia de 2,57. Pasando por delante, fue de 3,32 a
-             1,64: una pérdida de 1,67.
+             ejecutarlas juntas. Toma la ganancia que anotaste para el paso por
+             detrás y la pérdida que anotaste para el paso por delante, y
+             compara sus tamaños.
              \n\nMismo planeta, misma velocidad de aproximación, misma máxima
              aproximación con un error de una parte en 10¹², misma desviación
              con un error de una parte en 10¹², geometría especular, y los dos
@@ -238,10 +239,11 @@ export default {
       body: `Hay un límite duro a lo que puede hacer un solo sobrevuelo, y sale
              directamente de la imagen de la pantalla anterior. Lo máximo que
              puede hacer el encuentro es invertir por completo la velocidad
-             relativa: un giro de 180 grados, que exige un paso rasante. En ese
-             caso el cambio de velocidad es el doble de la velocidad de
-             aproximación.
-             \n\nTu nave se aproximó a 4,343 km/s respecto del planeta.`,
+             relativa: un giro de 180 grados, que exige un paso rasante.
+             \n\nTus propias columnas tienen la velocidad de aproximación: la
+             velocidad de tu nave respecto del planeta, antes del encuentro.
+             Calcula a partir de ella el mayor cambio de velocidad que podría
+             producir una inversión.`,
       prompt:
         'El mayor cambio de velocidad que podría producir cualquier sobrevuelo de este planeta a esta velocidad de aproximación, en km/s',
       unit: 'km/s',

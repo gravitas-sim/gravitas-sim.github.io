@@ -134,7 +134,7 @@ export const LESSON_BANDS = Object.freeze({
   'black-holes': { core: 'medium' },
   'radial-velocity': { core: 'long', advanced: 'long' },
   'goldilocks-question': {
-    core: 'medium',
+    core: 'long',
     quantitative: 'long',
     advanced: 'long',
   },
@@ -146,7 +146,7 @@ export const LESSON_BANDS = Object.freeze({
   'design-the-schedule': { core: 'medium', advanced: 'long' },
   'binary-star-planets': { core: 'medium' },
   'gravity-assist': { core: 'short' },
-  'hohmann-transfer': { core: 'short' },
+  'hohmann-transfer': { core: 'medium' },
   'lagrange-points': { core: 'medium' },
   'what-is-a-gravitational-wave': { core: 'medium' },
   'listening-to-spacetime': { core: 'long' },

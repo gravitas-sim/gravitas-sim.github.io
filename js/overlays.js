@@ -51,3 +51,30 @@ export function drawOverlays(ctx, width, height) {
 
 /** @returns {number} How many overlays are registered */
 export const overlayCount = () => overlays.size;
+
+/** @type {Set<Function>} Drawers that go under the bodies, in registration order. */
+const underlays = new Set();
+
+/**
+ * Add something drawn under the bodies (the sandbox's grid), after the
+ * potential well and before the trails. Same contract as registerOverlay.
+ *
+ * @param {Function} draw - (ctx, width, height) => void
+ * @returns {Function} Call it to remove it again
+ */
+export function registerUnderlay(draw) {
+  if (typeof draw !== 'function') return () => {};
+  underlays.add(draw);
+  return () => underlays.delete(draw);
+}
+
+/** Draw every registered underlay; a drawer that throws is skipped. */
+export function drawUnderlays(ctx, width, height) {
+  for (const draw of underlays) {
+    try {
+      draw(ctx, width, height);
+    } catch (err) {
+      console.warn('An underlay failed to draw:', err);
+    }
+  }
+}

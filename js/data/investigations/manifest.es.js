@@ -83,8 +83,8 @@ export const MANIFEST = [
     duration: '35-45 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/investigations/black-holes.webp',
-    stepCount: 30,
-    gradedCount: 18,
+    stepCount: 32,
+    gradedCount: 21,
     objectiveCount: 5,
   },
   {
@@ -106,13 +106,13 @@ export const MANIFEST = [
     title: 'La cuestión de Ricitos de Oro',
     subtitle:
       'Mueve un planeta, cambia su estrella y decide qué significa de verdad «habitable»',
-    duration: '40-50 min',
+    duration: '60-70 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/habitable-zone-lab.webp',
     series: 'Detección de exoplanetas',
     depths: 3,
-    stepCount: 36,
-    gradedCount: 19,
+    stepCount: 38,
+    gradedCount: 21,
     objectiveCount: 7,
   },
   {
@@ -218,11 +218,11 @@ export const MANIFEST = [
     title: 'Llegar hasta allí desde aquí',
     subtitle:
       'Dos impulsos, una larga travesía y la aritmética que decide ambos',
-    duration: '20-25 min',
+    duration: '25-30 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/orbital-transfer-lab.webp',
-    stepCount: 22,
-    gradedCount: 14,
+    stepCount: 27,
+    gradedCount: 17,
     objectiveCount: 6,
   },
   {
@@ -306,8 +306,8 @@ export const MANIFEST = [
     duration: '45-60 min',
     level: 'Astronomía introductoria',
     thumbnail: 'images/scenarios/solar-system.webp',
-    stepCount: 21,
-    gradedCount: 14,
+    stepCount: 22,
+    gradedCount: 15,
     objectiveCount: 5,
   },
   {
