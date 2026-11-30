@@ -1202,6 +1202,23 @@ const KB_ORDER = [
   'Eris',
   'Sedna',
 ];
+/** What the card says about the spacing, in both languages (a text check, no run). */
+async function schematicRow(c) {
+  const { en, es } = await cardTexts('kuiper-belt');
+  const words = ['schematic', 'not to scale', 'esquem', 'no a escala'];
+  const text = cat => (cat['scenario.kuiper-belt.summary'] || '').toLowerCase();
+  const hit = [en, es].map(cat => words.some(w => text(cat).includes(w)));
+  const accurate = [en, es].map(cat =>
+    /accurate|precis|exact|fiel/.test(text(cat))
+  );
+  return pass(
+    c,
+    hit.filter(Boolean).length,
+    accurate.some(Boolean) ? hit.every(Boolean) : true,
+    `card says accurate in ${accurate.filter(Boolean).length} language(s) and says schematic in ${hit.filter(Boolean).length}`
+  );
+}
+
 /** The small bodies' places at t = 0, read from a fresh build (the claim says t = 0). */
 function smallBodiesRow(c, seed) {
   buildAt('kuiper-belt', seed);
@@ -1297,25 +1314,7 @@ async function kuiper({ rate, seed }) {
       c.masses.values
     )
   );
-  const { en, es } = await cardTexts('kuiper-belt');
-  const words = ['schematic', 'not to scale', 'esquem', 'no a escala'];
-  const hit = [en, es].map(cat => {
-    const t = (cat['scenario.kuiper-belt.summary'] || '').toLowerCase();
-    return words.some(w => t.includes(w));
-  });
-  const accurate = [en, es].map(cat =>
-    /accurate|precis|exact|fiel/i.test(
-      cat['scenario.kuiper-belt.summary'] || ''
-    )
-  );
-  rows.push(
-    pass(
-      c['schematic-stated'],
-      hit.filter(Boolean).length,
-      accurate.some(Boolean) ? hit.every(Boolean) : true,
-      `card says accurate in ${accurate.filter(Boolean).length} language(s) and says schematic in ${hit.filter(Boolean).length}`
-    )
-  );
+  rows.push(await schematicRow(c['schematic-stated']));
   const done = sim.reached >= dur * 0.999;
   const st = stability(sim, [...ws.map(w => w.b)]);
   rows.push(
@@ -2118,7 +2117,7 @@ async function main() {
     for (const id of ids) {
       const mine = parts.filter(x => x.id === id);
       const rows = mine.flatMap(x => x.rows);
-      const seedList = [...new Set(mine.flatMap(x => x.seeds))];
+      const seedList = [...new Set(mine.flatMap(x => x.seeds))].sort();
       // A job that was not finished is recorded NOT RUN, claim by claim, never dropped.
       for (const seed of seedList)
         for (const rate of Object.keys(RATES).map(Number))
@@ -2133,7 +2132,13 @@ async function main() {
                 ),
               });
       if (id === 'kuiper-belt') {
-        // That claim is read at t = 0: rebuild it from the build, not from the end of a job's run.
+        // Two claims are read without a run: rebuild them here, so every job's rows say the same.
+        const sc = CLAIMS.members[id].claims.find(
+          x => x.id === 'schematic-stated'
+        );
+        for (const r of rows)
+          if (r.claim === sc.id) Object.assign(r, await schematicRow(sc));
+        // The small bodies are read at t = 0, from the build, not from the end of a job's run.
         const c = CLAIMS.members[id].claims.find(
           x => x.id === 'small-bodies-in-belt'
         );
@@ -2146,7 +2151,7 @@ async function main() {
         ) ?? mine[0];
       results.push({
         id,
-        seeds: [...new Set(mine.flatMap(x => x.seeds))],
+        seeds: seedList,
         rows,
         stepsPerPeriod: sixty.stepsPerPeriod,
         discovery:
