@@ -375,7 +375,7 @@ export function summaryHtml(summary, words) {
   )}</p>`;
   // The three limits of D-R10-41, stated once on the summary itself; each is
   // also said beside the table it limits.
-  const limits = `<h3>${esc(t('sub.sum.limits.title'))}</h3><ul class="ui-note sr-limits">${[
+  const limits = `<p class="ui-note sr-limits-title"><strong>${esc(t('sub.sum.limits.title'))}</strong></p><ul class="ui-note sr-limits">${[
     'misconception',
     'time',
     'evidence',

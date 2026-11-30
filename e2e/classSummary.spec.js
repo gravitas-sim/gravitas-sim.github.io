@@ -387,3 +387,123 @@ test.describe('the class summary', () => {
     expect(a11y.violations.map(v => v.id)).toEqual([]);
   });
 });
+
+// A class across a revision: `use-the-law` was replaced by `check-the-estimate`
+// in release 3.1 (the lesson's `retired` map). Ada and Ben answered the step
+// before it; Cleo answered the one now asked; Dev's report has no version mark
+// at all and reads as the current version.
+const attempts = (b, table) => {
+  b.progress.attempts = Object.fromEntries(
+    Object.entries(table).map(([sid, n]) => [stepKey(kepler.id, sid), n])
+  );
+  return b;
+};
+const REVISED = [
+  json(
+    'a.json',
+    attempts(
+      backup(kepler, { name: 'Ada', responses: { 'use-the-law': '5.2' } }),
+      { 'use-the-law': 4 }
+    )
+  ),
+  json(
+    'b.json',
+    attempts(
+      backup(kepler, { name: 'Ben', responses: { 'use-the-law': '8' } }),
+      { 'use-the-law': 2 }
+    )
+  ),
+  json(
+    'c.json',
+    attempts(
+      backup(kepler, {
+        name: 'Cleo',
+        responses: { 'check-the-estimate:P_calc': '11' },
+      }),
+      { 'check-the-estimate': 1 }
+    )
+  ),
+  json(
+    'd.json',
+    backup(kepler, { name: 'Dev', responses: { 'where-is-the-star': '1' } })
+  ),
+];
+
+test.describe('the class summary across a revision', () => {
+  for (const [lang, head, both, earlier, limit] of [
+    [
+      'en',
+      'Version answered',
+      '2 answered the earlier version, 1 the current one',
+      'Answers to an earlier version of a step: 1',
+      'not time on task',
+    ],
+    [
+      'es',
+      'Versión respondida',
+      '2 respondieron la versión anterior, 1 la actual',
+      'Respuestas a una versión anterior de un paso: 1',
+      'no es tiempo dedicado',
+    ],
+  ]) {
+    test(`${lang}: counts by version, shows the earlier answers apart, states the limits`, async ({
+      page,
+    }) => {
+      await open(page, lang);
+      await page.locator('#picker').setInputFiles(REVISED);
+      const summary = page.locator('#summary');
+      await expect(summary).toContainText(head);
+      const row = summary
+        .locator('table:has(th:text-is("' + head + '"))')
+        .first()
+        .locator('tbody tr')
+        .filter({ hasText: 'Check it against a real planet' });
+      await expect(row).toContainText(both);
+      await expect(row).toContainText(
+        lang === 'en' ? 'revised in 3.1' : 'revisada en 3.1'
+      );
+      // The earlier answers are listed under their reports, as given, with no verdict.
+      const group = page.locator('.sr-earlier').first();
+      await expect(page.locator('#who')).toContainText(earlier);
+      await group.locator('summary').click();
+      await expect(group).toContainText(/5\.2|8/);
+      await expect(group).not.toContainText(
+        /correct|incorrect|right|wrong|correcto|incorrecto/i
+      );
+      // The three limits are on the summary.
+      await expect(summary).toContainText(limit);
+      // Nothing left the browser.
+      await expect(summary.locator('.sr-limits li')).toHaveCount(3);
+      const results = await new AxeBuilder({ page })
+        .include('#summary')
+        .analyze();
+      expect(results.violations).toEqual([]);
+    });
+  }
+
+  for (const [name, size] of [
+    ['desktop', { width: 1280, height: 900 }],
+    ['tablet', { width: 768, height: 1024 }],
+  ])
+    test(`looks right at ${name} width in both languages`, async ({ page }) => {
+      await page.setViewportSize(size);
+      for (const lang of ['en', 'es']) {
+        await open(page, lang);
+        await page.locator('#picker').setInputFiles(REVISED);
+        await expect(page.locator('#summary')).toContainText(
+          lang === 'en' ? 'Version answered' : 'Versión respondida'
+        );
+        // No horizontal scroll of the page itself.
+        const over = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth
+        );
+        expect(over).toBe(false);
+        if (process.env.SHOTS)
+          await page.locator('#summary').screenshot({
+            path: `${process.env.SHOTS}/summary-${name}-${lang}.png`,
+          });
+      }
+    });
+});
