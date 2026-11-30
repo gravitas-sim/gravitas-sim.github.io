@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->14755<!--/fact--> strings, and
+of <!--fact:uiStrings-->14757<!--/fact--> strings, and
 all <!--fact:investigations-->124<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->23501<!--/fact--> tests across <!--fact:jestSuites-->726<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->23638<!--/fact--> tests across <!--fact:jestSuites-->727<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -367,7 +367,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->211<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->548<!--/fact--> KB           | <!--fact:buildStartupFiles-->55<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9184<!--/fact--> KB         | <!--fact:buildDeferredChunks-->865<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9192<!--/fact--> KB         | <!--fact:buildDeferredChunks-->865<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->759<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4470<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4477<!--/fact--> tests
 in <!--fact:e2eFiles-->274<!--/fact--> files and takes several minutes in
 Chromium.
 

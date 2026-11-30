@@ -13,6 +13,7 @@ import { answerKeyFor, questionCounts, plainText } from './answerKey.js';
 import { appliesAt, criteriaOf } from './rubric.js';
 import { labelsFor } from './data/instructorLabels.js';
 import { lessonAt } from './investigations/depthPure.js';
+import { assessedLine } from './assignments/assessed.js';
 
 /**
  * Instructor prose as plain text, paragraph by paragraph.
@@ -139,6 +140,7 @@ export function answerKeyDocument(
   const cut = activity ? new Set(activity.steps) : null;
   const entries = cut ? key.entries.filter(e => cut.has(e.sid)) : key.entries;
   const nameOf = depth ? depthLabel(L, depth) : '';
+  const stepOf = new Map((inv.steps || []).map(s => [s.sid, s]));
 
   const doc = createDocument({
     title: activity
@@ -219,9 +221,18 @@ export function answerKeyDocument(
     );
     doc.paragraph(L(`key.cat.${e.category}`), {
       size: 8,
-      gap: 5,
+      gap: 2,
       color: '0.13 0.55 0.75',
     });
+    // What the step assesses and whether it is marked, in the builder's words
+    // (js/assignments/assessed.js).
+    const step = stepOf.get(e.sid);
+    if (step)
+      doc.paragraph(assessedLine(step, inv.id, locale).text, {
+        size: 8,
+        gap: 5,
+        color: '0.35 0.35 0.42',
+      });
 
     if (e.prompt) doc.paragraph(e.prompt, { size: 10 });
 

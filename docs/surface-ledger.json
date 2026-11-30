@@ -428,7 +428,7 @@
       "locator": { "nav": "teaching" },
       "purpose": "The Teach destination: what to assign, how to adopt Gravitas, and the materials a class needs.",
       "audience": "instructor deciding to adopt",
-      "primary_action": "Follow the first section link / Start with the quick start (a[href=\"#path-start\"])",
+      "primary_action": "Use the first built-in course as is (#teachMinimal a.is-primary)",
       "job": "instructor",
       "template": "doc-main is-wide",
       "disposition": "OPEN",
@@ -445,7 +445,7 @@
           "path": "/teaching/",
           "seeds": [],
           "ready": "main",
-          "primary": null
+          "primary": { "selector": "#teachMinimal a.is-primary" }
         }
       ]
     },

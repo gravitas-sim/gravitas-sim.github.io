@@ -904,7 +904,7 @@ describe('the generated documents', () => {
     for (const e of noted) {
       expect(text).toContain(
         ascii(
-          `Step ${e.step}: ${e.title} Reading Expected observation: ` +
+          `Step ${e.step}: ${e.title} Reading Text only: nothing assessed. Expected observation: ` +
             opening(expectations[e.step])
         )
       );
