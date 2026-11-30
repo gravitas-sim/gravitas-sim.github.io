@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 765.4,
+    limit: 766.3,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -145,7 +145,8 @@ const BUDGETS = [
       '\n\nThe assessed-step lines, revision notices and Teach start merged with v4 6f3aab7fb (D-R4-371-10): raised from 759.1 to 759.2 KB, the measurement by CI of the branch (head a2a922cbb): 777,345 bytes (759.126 KB), rounded up to 0.1 KB. The 759.1 it replaces was the estimate carried until CI measured a merged branch. Under the standing approval of 2026-10-10.' +
       '\n\nThe bodies list, the pin comparison and the keys that move along the list (D-R4-475-02): raised from 759.2 to 762.2 KB, the measurement by CI of the branch (head 1640ac90f): 780,471 bytes, rounded up to 0.1 KB.' +
       '\n\nThe Moon marking picture shown whole on a phone (D-R4-737-02): raised from 762.2 to 763.3 KB, the measurement by CI of the branch (head 8553f0ead): 781,540 bytes (763.22 KB), rounded up to 0.1 KB.' +
-      '\n\nThe overlay list and named views (D-R4-468-08): raised from 763.3 to 765.4 KB, carried as the CI measurement of the branch (782,686 bytes) plus the 1,069 bytes the Moon picture added, rounded up to 0.1 KB, until CI measures the merged head.',
+      '\n\nThe overlay list and named views (D-R4-468-08): raised from 763.3 to 765.4 KB, carried as the CI measurement of the branch (782,686 bytes) plus the 1,069 bytes the Moon picture added, rounded up to 0.1 KB, until CI measures the merged head.' +
+      '\n\nThe instrument band laid out on a phone (D-R4-741-01): raised from 765.4 to 766.3 KB, carried as the CI measurement of the branch over the previous v4 (782,388 bytes, 848 bytes over that base), rounded up to 0.1 KB, until CI measures the merged head.',
   },
   {
     id: 'deferred',

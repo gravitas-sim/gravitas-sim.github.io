@@ -365,7 +365,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| CSS                    | <!--fact:buildCss-->215<!--/fact--> KB                 | 1                                             |
+| CSS                    | <!--fact:buildCss-->216<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->550<!--/fact--> KB           | <!--fact:buildStartupFiles-->56<!--/fact-->   |
 | JavaScript on demand   | <!--fact:buildDeferredJs-->9251<!--/fact--> KB         | <!--fact:buildDeferredChunks-->879<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->766<!--/fact--> KB** |                                               |
@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4507<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4511<!--/fact--> tests
 in <!--fact:e2eFiles-->278<!--/fact--> files and takes several minutes in
 Chromium.
 
