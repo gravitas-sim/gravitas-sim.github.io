@@ -116,7 +116,8 @@ describe('the counts by version equal the hand count', () => {
     const s = classSummary(records, { stepOf });
     expect(step(s, 'guess-2').versions.earlier).toBe(0);
     const html = summaryHtml(s, words());
-    expect(html).not.toContain('Version answered');
+    expect(html).not.toContain('the earlier version');
+    expect(html).not.toContain('the current one');
   });
 
   test('the same report answering both versions is counted in both', async () => {
@@ -180,5 +181,69 @@ describe('what the page and the CSV say', () => {
     expect(row('correct_share_of_checked')[11]).toBe('current version only');
     // nothing identifies a student
     expect(csv).not.toMatch(/Ada|Ben|Cleo|Dev/);
+  });
+});
+
+describe('the tries the token records (the held reading of :tries)', () => {
+  // Hand count, from the fixture's attempts: guess-2 current: Cleo 1, Dev 6
+  // (median 3.5, one over three); guess earlier: Ada 4, Ben 2 (median 3, one
+  // over three); hold: Ben 1, Cleo 1, Dev 1 (median 1, none over three).
+  test('median and the number over three, by version', async () => {
+    const s = classSummary(await classRecords(), { stepOf });
+    expect(step(s, 'guess-2').tries).toEqual([
+      { version: 'current', n: 2, median: 3.5, over: 1 },
+      { version: 'earlier', n: 2, median: 3, over: 1 },
+    ]);
+    expect(step(s, 'hold').tries).toEqual([
+      { version: 'current', n: 3, median: 1, over: 0 },
+    ]);
+  });
+
+  test('a report with only the :tries record counts what it kept, and no more than eight', async () => {
+    const { triedOf } = await import('../js/submission/submissionToken.js');
+    const sub = {
+      b: {
+        lesson: { id: 'tides' },
+        progress: {
+          responses: {
+            'tides:hold:tries': '1\n2\n3\n4\n5\n6\n7\n8\n9',
+            'tides:guess-2:tries': '5',
+            'tides:intro:tries': '',
+          },
+        },
+      },
+    };
+    expect(triedOf(sub)).toEqual(
+      new Map([
+        ['hold', 8],
+        ['guess-2', 1],
+      ])
+    );
+  });
+
+  test('the table, its note and the CSV rows say it is not a ranking, in both languages', async () => {
+    const s = classSummary(await classRecords(), { stepOf });
+    for (const [lang, text] of [
+      ['en', 'It is not a ranking'],
+      ['es', 'No es una clasificación'],
+    ]) {
+      const html = summaryHtml(s, words(lang));
+      expect(html).toContain(text);
+      expect(html).not.toContain('?sub.');
+    }
+    const rows = classSummaryCsv(s)
+      .split('\r\n')
+      .map(l => l.split(','));
+    const row = m => rows.find(r => r[4] === 'guess-2' && r[7] === m);
+    expect(row('tries_median')[8]).toBe('3.5');
+    expect(row('tries_over_3')[8]).toBe('1');
+  });
+
+  test('a tries count is not in any export of the results file', async () => {
+    const { resultsJson } = await import('../js/submission/results.js');
+    const json = resultsJson(await classRecords(), {
+      now: new Date('2026-11-30T00:00:00Z'),
+    });
+    expect(json).not.toMatch(/"tries"/);
   });
 });

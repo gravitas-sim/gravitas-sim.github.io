@@ -142,6 +142,29 @@ function lessonHtml(L, { t, number }) {
       })
     )
   );
+  const tries = L.steps.flatMap(s => s.tries.map(x => ({ s, x })));
+  if (tries.length)
+    parts.push(
+      `<h4>${esc(t('sub.sum.tries'))}</h4>`,
+      table(
+        t('sub.sum.tries'),
+        [
+          t('sub.sum.col.step'),
+          t('sub.sum.col.version'),
+          t('sub.sum.col.tries.n'),
+          t('sub.sum.col.tries.median'),
+          t('sub.sum.col.tries.over'),
+        ],
+        tries.map(({ s, x }) => [
+          s.title,
+          t(`sub.sum.version.of.${x.version}`),
+          String(x.n),
+          number(x.median),
+          String(x.over),
+        ])
+      ),
+      `<p class="ui-note">${esc(t('sub.sum.tries.note'))}</p>`
+    );
   if (versioned)
     parts.push(`<p class="ui-note">${esc(t('sub.sum.version.note'))}</p>`);
   if (L.stale)

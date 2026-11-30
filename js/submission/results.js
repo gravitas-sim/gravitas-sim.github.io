@@ -52,7 +52,7 @@ import { stepFingerprint } from '../investigations/progressBackup.js';
 const DEPTHS = ['core', 'quantitative', 'advanced'];
 const rank = d => Math.max(0, DEPTHS.indexOf(d));
 const inDepth = (s, d) => rank(s?.depth) <= rank(d);
-import { answersOf, attemptsOf, helpOf } from './submissionToken.js';
+import { answersOf, attemptsOf, helpOf, triedOf } from './submissionToken.js';
 import { plainDataProblem } from '../platform/common.js';
 import { symbolOf } from '../units/registry.js';
 import { ID_SUBMISSION_RESULTS } from '../names.js';
@@ -366,6 +366,11 @@ export function gradeSubmission(
   const answers = new Map(answersOf(submission, lesson).map(a => [a.sid, a]));
   const attempts = attemptsOf(submission);
   const help = helpOf(submission);
+  const tried = triedOf(submission);
+  // The tries the summary reads: the times the step was answered, or, where a
+  // report has only the record of wrong numbers, how many of those it kept
+  // (at least that many tries). Not a field of any export.
+  const triesAt = sid => attempts.get(sid) ?? tried.get(sid) ?? null;
 
   // Which steps have been rewritten under their own id since the report was
   // saved. The backup keeps each step's fingerprint for exactly this.
@@ -419,6 +424,7 @@ export function gradeSubmission(
       unit: typeof step.unit === 'string' ? step.unit : null,
       points: verdict === 'correct' ? worth : verdict === 'unmarked' ? null : 0,
       attempts: attempts.get(step.sid) ?? null,
+      tries: triesAt(step.sid),
       hints: help.get(step.sid)?.hints ?? 0,
       workedShown: help.get(step.sid)?.revealed ?? false,
       locale: has ? answer.locale : null,
@@ -460,6 +466,7 @@ export function gradeSubmission(
       unit: null,
       points: null,
       attempts: attempts.get(sid) ?? null,
+      tries: triesAt(sid),
       hints: help.get(sid)?.hints ?? 0,
       workedShown: help.get(sid)?.revealed ?? false,
       locale: answer.locale,

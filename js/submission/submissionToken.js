@@ -427,6 +427,32 @@ export function attemptsOf(submission) {
 }
 
 /**
+ * How many wrong numbers were kept at each step, by sid, from the `:tries`
+ * sub-key the engine writes beside an answer (one number a line, as typed, at
+ * most eight; D-R10-276-03). Only the count is read: the numbers themselves are
+ * not a field of any result and no record here carries them. A report from
+ * before the record existed has none and says so by having no entry.
+ *
+ * @param {object} submission - A validated payload
+ * @returns {Map<string, number>} Steps that kept any, with how many
+ */
+export function triedOf(submission) {
+  const steps = byStep(
+    submission?.b?.progress?.responses,
+    submission?.b?.lesson?.id
+  );
+  const out = new Map();
+  for (const [sid, entry] of steps) {
+    const n =
+      typeof entry.sub.tries === 'string'
+        ? entry.sub.tries.split('\n').filter(l => l.trim() !== '').length
+        : 0;
+    if (n > 0) out.set(sid, Math.min(n, 8));
+  }
+  return out;
+}
+
+/**
  * How much help was taken at each step, by sid: the number of hints and
  * whether the worked answer was shown. Read from the `:help` sub-key the
  * engine keeps beside each answer, so a report from before hints existed has

@@ -37,6 +37,14 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.version.release': 'revised in {r}',
   'sub.sum.version.note':
     'Some reports answered a step before it was revised. Those answers are shown and counted here as the earlier version; they are never marked against the current question, and the share right counts only answers to the current version. A report that answered both versions is counted in both.',
+  'sub.sum.tries': 'Tries a step took',
+  'sub.sum.col.tries.n': 'Reports that recorded tries',
+  'sub.sum.col.tries.median': 'Median tries',
+  'sub.sum.col.tries.over': 'Needed more than three tries',
+  'sub.sum.version.of.current': 'Current version',
+  'sub.sum.version.of.earlier': 'Earlier version',
+  'sub.sum.tries.note':
+    'A try is one time the step was answered, as the report recorded it. This describes how hard a step was for the reports in front of you. It is not a ranking and does not order or name any student; a report that records no tries is left out of this table.',
   'sub.sum.of': '{a} of {n}',
   'sub.sum.stale':
     '{n} answers belong to steps this build no longer has and are not counted above.',

@@ -51,6 +51,9 @@ export const SUMMARY_COLUMNS = Object.freeze([
   'note',
 ]);
 
+/** More than this many tries is "needed many tries" (the held item's three). */
+export const TRIES_MANY = 3;
+
 /** The elapsed-time bands, in minutes: [from, to), the last unbounded. */
 export const TIME_BANDS = Object.freeze([
   [0, 15],
@@ -304,6 +307,15 @@ export function classSummary(
     // the reports that gave one, each once, and the release that replaced it.
     // Never marked: they are only counted.
     const earlierBy = new Map();
+    // Tries by step and version: one number a report, the times that report
+    // answered the step. A distribution of steps, never a list of students.
+    const triesBy = new Map();
+    const tried = (sid, version, q) => {
+      if (!Number.isFinite(q.tries) || q.tries < 1) return;
+      const key = `${sid}\u0000${version}`;
+      if (!triesBy.has(key)) triesBy.set(key, []);
+      triesBy.get(key).push(q.tries);
+    };
 
     for (const r of L.records) {
       for (const q of r.questions) {
@@ -321,6 +333,7 @@ export function classSummary(
                 reports: new Set(),
               });
             earlierBy.get(id).reports.add(r);
+            tried(id, 'earlier', q);
           } else stale++;
           continue;
         }
@@ -342,6 +355,7 @@ export function classSummary(
             rubricOf: 0,
           });
         const row = steps.get(q.sid);
+        tried(q.sid, 'current', q);
         row.of++;
         row[q.verdict]++;
         const step = stepOf(r, q.sid);
@@ -479,6 +493,19 @@ export function classSummary(
         // `release` names the revision. A step retired with nothing to take
         // its place has only earlier answers.
         retired: s.retired === true,
+        tries: ['current', 'earlier'].flatMap(version => {
+          const xs = triesBy.get(`${s.sid}\u0000${version}`) ?? [];
+          return xs.length
+            ? [
+                {
+                  version,
+                  n: xs.length,
+                  median: quantile(xs, 0.5),
+                  over: xs.filter(x => x > TRIES_MANY).length,
+                },
+              ]
+            : [];
+        }),
         versions: {
           earlier: earlierBy.get(s.sid)?.reports.size ?? 0,
           current: s.retired === true ? 0 : s.of - s.incomplete,
@@ -619,6 +646,18 @@ export function classSummaryCsv(summary) {
             note: s.versions.release
               ? `earlier version replaced in release ${s.versions.release}`
               : '',
+          });
+      for (const t of s.tries)
+        for (const [measure, value] of [
+          ['tries_median', num(t.median, 4)],
+          [`tries_over_${TRIES_MANY}`, t.over],
+        ])
+          put({
+            ...step,
+            measure,
+            value,
+            n: t.n,
+            note: `${t.version} version; reports that recorded tries; not a ranking`,
           });
       const checked = s.correct + s.incorrect;
       for (const k of ['correct', 'incorrect', 'unmarked', 'incomplete'])
