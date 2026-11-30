@@ -56,6 +56,16 @@
     "validate": {"calls":242,"distinct":2,"digest":"a1dd20ad0eb88f16","samples":[null,{"level":"error","message":"Set steps to 438, keep the periods at 3, and read velocity Verlet, Runge-Kutta 4 and symplectic Euler."}]}
    }
   },
-  "es": "same"
+  "es": {
+   "four-drifts": {
+    "validate": {"calls":242,"distinct":2,"digest":"5eaaddb1554513fd","samples":[null,{"level":"error","message":"Comprueba los ajustes (3 períodos, 500 pasos) y lee los números de la cápsula en porcentaje: el Euler explícito, unos 50; los demás, diminutos; y el signo de cada uno tal como lo muestra la página."}]}
+   },
+   "choose-the-second-step": {
+    "validate": {"calls":242,"distinct":1,"digest":"1d8fc6ceb1f94c63","samples":[null]}
+   },
+   "the-engine": {
+    "validate": {"calls":242,"distinct":2,"digest":"488df44b747bf185","samples":[null,{"level":"error","message":"Pon los pasos en 438, deja los períodos en 3, y lee el Verlet de velocidad, el Runge-Kutta 4 y el Euler simpléctico."}]}
+   }
+  }
  }
 }

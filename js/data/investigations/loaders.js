@@ -429,15 +429,18 @@ export const loadedInvestigation = (id, locale = lessonLocale) =>
  * student gives a card fetches once.
  *
  * @param {string} id - Investigation id
+ * @param {string} [locale] - The language to load
+ * @param {boolean} [spoken] - False for the lesson without its Spanish check
+ *   messages, which is what a remix starts from
  * @returns {Promise<Object|undefined>} The investigation, or undefined if no
  *   such lesson exists
  */
-export function loadInvestigation(id, locale = lessonLocale) {
+export function loadInvestigation(id, locale = lessonLocale, spoken = true) {
   const loader = LOADERS[id];
   if (!loader) return Promise.resolve(undefined);
 
   const translate = TRANSLATIONS[locale]?.[id];
-  const key = `${translate ? locale : 'en'}:${id}`;
+  const key = `${translate ? locale : 'en'}:${id}${spoken ? '' : ':plain'}`;
   if (loaded.has(key)) return Promise.resolve(loaded.get(key));
   if (pending.has(key)) return pending.get(key);
 
@@ -456,7 +459,9 @@ export function loadInvestigation(id, locale = lessonLocale) {
       const merged = words
         ? mergeTranslation(mod.default, words.default)
         : mod.default;
-      const inv = (await words?.messages?.())?.speak(merged) ?? merged;
+      const inv = spoken
+        ? ((await words?.messages?.())?.speak(merged) ?? merged)
+        : merged;
       loaded.set(key, inv);
       pending.delete(key);
       return inv;
