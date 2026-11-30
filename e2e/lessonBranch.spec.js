@@ -104,6 +104,12 @@ const boot = async (page, app, locale = 'en') => {
     }, locale);
 };
 
+/** The copy is offered from the panel's More, which is closed until it is opened. */
+const openMore = page =>
+  page.evaluate(() => {
+    document.getElementById('investigationMore').open = true;
+  });
+
 const quiet = page =>
   page.evaluate(async () => {
     const { state } = await import('/js/appState.js');
@@ -169,7 +175,7 @@ test.describe('opening a lesson over a world', () => {
     await boot(page, app);
     await buildWorld(page);
     await openLesson(page, 'black-holes');
-    const note = page.locator('#investigationWorldNote');
+    const note = page.locator('#gravitasToast');
     await expect(note).toHaveText(
       'Your world is kept. It comes back when you close the investigation.'
     );
@@ -264,8 +270,12 @@ test.describe('exploring a copy of a lesson scene', () => {
       .innerText();
     const before = await snapshot(page);
     const beforeLoose = await snapshot(page, { stageOwned: false });
+    // Opening More is the reader's own disclosure memory, not the lesson's record.
+    await openMore(page);
+    await page.evaluate(() => 0);
     const stored = await progress(page);
 
+    await openMore(page);
     await page
       .getByRole('button', { name: 'Explore this scene freely' })
       .click();
@@ -340,6 +350,7 @@ test.describe('exploring a copy of a lesson scene', () => {
       state.cameraTouchedAt = Date.now();
     });
     const before = await snapshot(page);
+    await openMore(page);
     await page.locator('#investigationExplore').click();
     await expect(page.locator('#explorationBar')).toBeVisible();
     await page.evaluate(async () => {
@@ -363,6 +374,7 @@ test.describe('exploring a copy of a lesson scene', () => {
     await boot(page, app);
     await buildWorld(page);
     await openLesson(page, 'black-holes');
+    await openMore(page);
     await page
       .getByRole('button', { name: 'Explore this scene freely' })
       .click();
@@ -374,9 +386,7 @@ test.describe('exploring a copy of a lesson scene', () => {
     // The lesson stays where it was: it opens again, and this world is the
     // one it now keeps and gives back.
     await openLesson(page, 'black-holes');
-    await expect(page.locator('#investigationWorldNote')).toContainText(
-      'is kept'
-    );
+    await expect(page.locator('#gravitasToast')).toContainText('is kept');
     await page.locator('#investigationClose').click();
     await expect.poll(() => census(page)).toEqual(copyNames);
   });
@@ -406,6 +416,7 @@ test.describe('exploring a copy of a lesson scene', () => {
     await boot(page, app);
     await buildWorld(page);
     await openLesson(page, 'black-holes');
+    await openMore(page);
     await page
       .getByRole('button', { name: 'Explore this scene freely' })
       .click();
@@ -466,6 +477,7 @@ for (const locale of ['en', 'es'])
           };
         });
         const explore = page.getByRole('button', { name: words.explore });
+        await openMore(page);
         if (touch) await explore.tap();
         else {
           await explore.focus();
@@ -495,6 +507,7 @@ for (const locale of ['en', 'es'])
         await expect(page.locator('#investigationPanel')).toBeVisible();
 
         // And once more, to keep.
+        await openMore(page);
         await explore.scrollIntoViewIfNeeded();
         if (touch) await explore.tap();
         else {

@@ -579,8 +579,8 @@ the frame module, not computed beside it.
 
 A lesson takes the canvas. Opening one keeps the reader's world (one full-state
 capture, `captureSandbox` in `js/lessonScene.js`, the same payload an undo, a
-share link and a controlled run are made from) and says so in one line under the
-lesson's title: "Your world is kept. It comes back when you close the lesson."
+share link and a controlled run are made from) and says so in one line, as a
+toast (a polite live region; nothing is added to the panel's layout): "Your world is kept. It comes back when you close the investigation."
 An empty canvas, or a capture that failed, says that instead ("nothing to bring
 back"; "could not be kept"). There is no dialog. Closing the lesson gives the
 world back, if a stage is up or a step setup was applied (`sandboxIsStillOurs`)

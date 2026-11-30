@@ -121,14 +121,7 @@ export function entering(id, opts) {
  * @param {?object} sandbox - The capture taken on the way in
  */
 export function opened(sandbox) {
-  const note = $('investigationWorldNote');
-  if (!note) return;
-  if (returning) {
-    note.hidden = true;
-    return;
-  }
-  note.textContent = t(worldNoticeKey(sandbox));
-  note.hidden = false;
+  if (!returning) toast(t(worldNoticeKey(sandbox)));
 }
 
 // --- Going sideways -------------------------------------------------------------

@@ -4539,15 +4539,6 @@
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
-  /* The world a lesson keeps, said once under the title. */
-  .inv-world-note {
-    margin: 0;
-    padding: var(--space-1) var(--space-4) var(--space-2);
-    font-size: var(--text-xs);
-    line-height: 1.35;
-    color: var(--text-secondary);
-  }
-  .inv-world-note[hidden],
   .inv-explore-row[hidden] {
     display: none;
   }
