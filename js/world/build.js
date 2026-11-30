@@ -256,7 +256,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // approaching. Nothing is recentered: the visitor is meant to be moving.
   // prettier-ignore
   'rogue-encounter': { keep: ['Star', 'Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], steps: [
-    { rule: { name: 'orbital-population', params: { centralStars: 1, planetInner: 50, planetStep: 25, giantInner: 200, giantStep: 50, asteroidInner: 350, asteroidSpan: 100 } } },
+    { rule: { name: 'orbital-population', params: { centralStars: 1, planetInner: 50, planetStep: 25, giantInner: 200, giantStep: 50, asteroidInner: 350, asteroidSpan: 250 } } },
     { body: { type: 'BlackHole', name: 'Rogue', from: { generated: 0, keepName: true }, at: { x: -800, y: 200 }, velocity: { x: 20, y: -5 } } },
   ] },
   // The generated star is named Sol, the eight named objects (a published
@@ -302,7 +302,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
     { rule: { name: 'orbital-population', params: { centralHoles: 2, planetInner: 180, planetStep: 30, giantInner: 350, giantStep: 50, asteroidInner: 500, asteroidSpan: 100 } } },
   ] },
   // prettier-ignore
-  'slingshot': { place: [{ rule: { name: 'inspiral-pair', params: { separation: 100, perturbation: 0.9 } } }] },
+  'slingshot': { keep: KEEP_ALL, place: [{ rule: { name: 'inspiral-pair', params: { separation: 100, perturbation: 0.9 } } }], steps: [{ rule: { name: 'inspiral-pair', params: { separation: 100, perturbation: 0.9 } } }, { rule: { name: 'orbital-population', params: { centralHoles: 2, planetInner: 80, planetStep: 10, giantInner: 380, giantStep: 60, asteroidInner: 680, asteroidSpan: 80 } } }] }, // Revision 2 (1 in js/shareState.js): planets across the small hole's path and past it; giants about four mutual Hill radii apart
   // prettier-ignore
   'triple-bh-system': { place: [{ rule: { name: 'triangle-holes', params: { radius: 150, speed: 15 } } }] },
   // The two stars are placed in the layout and named at the end, whatever the layout.

@@ -149,7 +149,7 @@
       "path": "/instructors/",
       "scope": "page",
       "h1": "Instructor Resources",
-      "headings": "2 1 2",
+      "headings": "1 2+",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
@@ -366,12 +366,13 @@
       "path": "/teaching/",
       "scope": "page",
       "h1": "Teaching with Gravitas",
-      "headings": "1 2+ 3+ 2 3+ 2 3+ 2 3+ 2 3+ 2+ 3 4 3 4+ 3 4 3 4 3 4 3 4 2 3 2 3+ 4 3 4 3 4 3 2+ 3+ 2+ 3+ 2 3+ 2 3+ 2 3",
+      "headings": "1 2 3 2+ 3+ 2 3+ 2 3+ 2 3+ 2 3+ 2+ 3 4 3 4+ 3 4 3 4 3 4 3 4 2 3 2 3+ 4 3 4 3 4 3 2+ 3+ 2+ 3+ 2 3+ 2 3+ 2 3",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "region",
         "navigation:On this page",
         "region+",
         "navigation:Also in Teach",

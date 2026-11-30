@@ -1896,6 +1896,15 @@
     padding-left: var(--space-4);
   }
 
+  /* The seed and its Copy button, on one line where they fit. */
+  .scenario-about-body .scenario-about-seed {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+  }
+
   /* Collapsed: the panel shrinks to the labeled chip itself, so the whole
      thing reads as "Show readout" and is clickable anywhere. */
   /* Collapsed the panel shrink-wraps its chip, so the label must drive the
@@ -7826,9 +7835,14 @@
     font-size: 0.82em;
     color: var(--text-muted);
   }
+  /* What the step assesses, and the reason it was added, each on a line of
+     its own under the step's title. */
+  .assignment-kind,
   .assignment-why {
     flex-basis: 100%;
     padding-left: 26px;
+  }
+  .assignment-why {
     color: var(--accent-warm, var(--c6));
   }
   .assignment-problem:not(:empty) {

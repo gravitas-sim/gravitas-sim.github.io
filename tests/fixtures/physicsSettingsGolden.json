@@ -97,12 +97,12 @@
       "shared": "34f2e169"
     },
     "slingshot": {
-      "base": "cd76d52a",
-      "shared": "4d19c2b8"
+      "base": "9dc90e1d",
+      "shared": "256d4c03"
     },
     "rogue-encounter": {
-      "base": "051f2826",
-      "shared": "f1adce25"
+      "base": "af75bf42",
+      "shared": "db1cfc01"
     },
     "quasar-cannon": {
       "base": "cad6265e",
@@ -221,8 +221,8 @@
       "shared": "04be8951"
     },
     "lagrange-point-lab": {
-      "base": "536d1eac",
-      "shared": "016529ad"
+      "base": "b10905cc",
+      "shared": "fa197687"
     },
     "orbital-transfer-lab": {
       "base": "ecd0c043",

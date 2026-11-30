@@ -324,6 +324,19 @@ positions, velocities and masses; the capture costs under 5 ms on the
 255-body `star-cluster`) are `tests/fixtures/time-controls/thresholds.json`.
 The light curve takes no sample while a recorded frame is shown.
 
+### Undo, Redo and a world you can get back (Prompt 478)
+
+**Z** undoes and **Shift+Z** redoes (registered in `js/shortcuts.js`, so the
+`?` sheet lists both; the Undo and Redo buttons are at hand above the rail).
+One stack holds what the reader does to bodies (place, delete, a mass edit, a
+change of kind) and the named actions that replace the world (a gallery load,
+Restart Scenario, New Random Version, Reset Settings and Scenario, Clear All
+Bodies, Load State, Back to How It Opened); each press says what it did ("Undone:
+placing Nova Prime."). Pressed while looking back, it first makes the shown frame
+the world, as placing a body does. The table of what each reset and restore
+touches is in `DESIGN_SYSTEM.md` ("Workspace for doing"); the tolerances its
+tests use are `tests/fixtures/world-history/thresholds.json`.
+
 ### In a lesson step (Prompt 323)
 
 A step can use the same two actions on its own event

@@ -931,11 +931,11 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   slingshot: {
-    placement: 'Random',
     num_black_holes: 2,
     use_individual_bh_masses: true,
     bh_masses: [60, 3], // Larger mass ratio for dramatic effect
     bh_behavior: 'Orbiting',
+    orbit_decay_rate: 0, // The pair keeps orbiting; the default damping merged it by t = 80
     num_planets: 25,
     num_gas_giants: 5,
     num_asteroids: 40,
@@ -947,7 +947,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     sim_speed: 0.8,
     gravitational_constant: 1.6,
     enable_star_merging: false, // Disable merging to prevent immediate black hole merger
-    preset_zoom: 1.5,
+    preset_zoom: 0.75, // The planets out to 320 units in view at 1366 and 375 wide
   },
   'rogue-encounter': {
     placement: 'Empty',
@@ -958,7 +958,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     mutual_gravity: true,
     num_planets: 12,
     num_gas_giants: 4,
-    num_asteroids: 80,
+    num_asteroids: 40,
     init_velocity: 40,
     velocity_stddev: 15,
     show_accretion_disk: true,
@@ -1574,9 +1574,9 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     trail_length: 900,
     show_conservation_diagnostics: true,
     // The Jacobi constant is conserved by the dynamics, and the lesson asks
-    // students to watch it hold. Symplectic Euler's first-order drift would
-    // make that a claim about the integrator.
-    integrator: 'Velocity Verlet',
+    // students to watch it hold. Verlet drifted 3e-4 of it on the tracer's
+    // close pass; RK4 at the same step holds it to 2e-8 over five orbits.
+    integrator: 'RK4',
     max_timestep: 0.3,
     sim_speed: 30,
     min_interaction_distance: 0.01,
@@ -1586,7 +1586,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     lagrange_primary_mass: 1,
     lagrange_secondary_mass: 0.03,
     lagrange_separation: 8,
-    lagrange_tracer_fraction: 1e-9,
+    lagrange_tracer_fraction: 1e-12,
     lagrange_tracer_x: 0.6,
     lagrange_tracer_y: 0,
     lagrange_tracer_vx: 0,
