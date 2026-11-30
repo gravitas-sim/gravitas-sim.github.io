@@ -211,6 +211,7 @@ export const ES = {
   'rail.share': 'Compartir enlace',
   'rail.exportData': 'Exportar datos',
   'rail.railTools': 'Herramientas',
+  'rail.railBodies': 'Cuerpos',
   'rail.unitToggle': 'Unidades físicas',
   'rail.railToolsBody': 'Sistema',
   'rail.referenceFrameSelect': 'Mundo',
@@ -1179,6 +1180,8 @@ export const ES = {
   'shortcut.trails': 'Alternar estelas',
   'shortcut.bodyLabels':
     'Rotar las etiquetas: todas, nombres, masas, seleccionado e investigación, ninguna',
+  'shortcut.nextBody': 'Seleccionar el cuerpo siguiente',
+  'shortcut.prevBody': 'Seleccionar el cuerpo anterior',
   'shortcut.undo': 'Deshacer',
   'shortcut.inspect': 'Inspeccionar un objeto',
   'shortcut.place': 'Colocar un objeto con velocidad',
@@ -1394,7 +1397,7 @@ export const ES = {
   'summary.readoutPointer':
     'Las medidas están en la región de lectura de la simulación.',
   'summary.announce.scenario': '{name} cargado.',
-  'summary.announce.selected': '{name} seleccionado.',
+  'summary.announce.selected': '{name}, {kind}, seleccionado.',
   'view3d.close.label': 'Cerrar la vista del espacio-tiempo',
   'tutorial.welcome': 'Bienvenido a Gravitas',
   'tutorial.place': 'Coloca un objeto arrastrando',

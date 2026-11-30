@@ -1723,7 +1723,13 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b54039ef7ce08c45c6f730d674ef8e2356abb7bf56296f8fdf6001475feeca5c"
+      "hash": "b54039ef7ce08c45c6f730d674ef8e2356abb7bf56296f8fdf6001475feeca5c",
+      "depth_guidance": {
+        "advanced": {
+          "en": "Students test what the verdict assumes: the site, and an irregular night.",
+          "es": "Los estudiantes ponen a prueba lo que supone el veredicto: el sitio, y una noche irregular."
+        }
+      }
     },
     {
       "id": "investigation:detect-this-planet",
@@ -2396,22 +2402,43 @@
           "note": "Answer printed to more places than its tolerance resolves; reword the displayed precision only"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "One event is seen in two frames: the student reads the speed relative to the planet and relative to everything else before and after one pass, flies the other side, and finds the two passes are not mirror images although four agreements (approach speed, closest approach, deflection, change in velocity) are stated; a ledger shows who paid; an optional sweep over the impact parameter infers a turnover the lab cannot reach; the prediction of which side gains is resolved by a flown pass.",
+        "Q2": "Each step names what to read (the left and right columns of the panel, the comparison table, the momentum ledger) and the control (Other side, Run both passes, the impact parameter).",
+        "Q3": "Every speed in the lesson is km/s and every frame is named; the ceiling is worked in the same km/s as the student's own columns.",
+        "Q4": "The student flies the pass, chooses the side, and (in the optional sweep) the impact parameters; the asymmetry between the two passes is something to explain, not an error, because the four agreements are stated.",
+        "Q5": "Not applicable: core only; no deeper steps exist and none was added."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
+        "L2": "HOLDS: the-ceiling no longer says twice the approach speed and no longer prints the approach speed; how-can-both-be-true and why-not-mirror-image point to the student's four readings and two changes instead of reprinting them. The Voyager statements and the 10^-25 tip are as they were.",
         "L3": "",
         "L4": "",
         "L5": ""
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
+      "task_rule_items": [
+        "T1: the ceiling is worked from the student's own relative-speed column (the-ceiling now requires write-down-both-columns)."
+      ],
+      "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-06); editorial pass still OPEN.",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "reason": "STRONG: leak fixes only. The ceiling is computed from the student's own columns, and two steps stop reprinting readings the student took. The lesson's sequence and ids are unchanged. Pattern recorded: one event in two frames; two passes whose asymmetry is not error because four agreements are stated; a ledger of who paid; an optional sweep that infers a turnover the lab cannot reach; a prediction resolved by a flown pass.",
+      "step_revisions": [
+        {
+          "sid": "the-ceiling",
+          "change": "Reworded: no 'twice the approach speed'; the student reads the approach speed from their own columns. Requires write-down-both-columns."
+        },
+        {
+          "sid": "how-can-both-be-true",
+          "change": "Reworded: points to the student's four speeds instead of printing them."
+        },
+        {
+          "sid": "why-not-mirror-image",
+          "change": "Reworded: points to the student's gain and loss instead of printing them."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "d2d79c88e2c5c2d72af81b3c02136fe073a2b6082016310c8c07864948fa0ca8"
     },
     {
       "id": "investigation:hohmann-transfer",
@@ -2421,8 +2448,8 @@
       "source": ["js/data/investigations/hohmann-transfer.js"],
       "shadows": ["js/data/investigations/es/hohmann-transfer.js"],
       "instrument_files": [],
-      "depths": { "core": 22, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 22, "deeper": 0 },
+      "depths": { "core": 27, "quantitative": 0, "advanced": 0 },
+      "spanish_steps": { "core": 27, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "gravity-and-orbits", "position": 6 }],
       "courses": [
@@ -2439,24 +2466,104 @@
           "ref": "D-R10-24",
           "owner": 300,
           "note": "Three answers printed to more places than their tolerance resolves; reword the displayed precision only"
+        },
+        {
+          "ref": "D-R10-24",
+          "owner": 351,
+          "note": "first-burn-size's body prints the two speeds it subtracts; left alone."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student converts their own burn sizes into the planner's units, sets each burn from readings they took (the departure speed they worked out; the spacecraft's speed read at the top of the arc and the station speed they measured), reads the previewed apoapsis and decides when it matches the station's orbit, and runs the second burn a quarter of the transfer orbit late to see it miss: a transfer a paragraph can describe but not let the student mis-time.",
+        "Q2": "Each step names the control (the maneuver planner's transverse box, Apply and Undo last burn, the clock) and the reading (the preview's apoapsis, the readout's top, bottom and speed, the station speed from the first measuring screen).",
+        "Q3": "The planner's simulation units are given only as the two conversion constants (6.661 km/s to a velocity unit, a hundred length units to the AU); the student converts every number and the preview, readout and lesson speak AU and km/s.",
+        "Q4": "The student decides when the preview matches the station's orbit before pressing Apply; a wrong-size burn shows in the trail and Undo restores the whole world. In the late-burn run the student chooses the moment, and a burn made at the top of the arc is told it was not late.",
+        "Q5": "Not applicable: core only; no deeper steps exist and none was added."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
+        "L2": "HOLDS: apply-the-first-burn and apply-the-second-burn state no simulation-unit answer and no apoapsis; predict-do-nothing and watch-the-coast no longer print the arrival or the station speed; second-burn-from-readings prints no speeds.",
+        "L3": "Open: first-burn-size's body still prints the two speeds it subtracts (29.787 and 35.60 km/s), as a given in a subtraction the student has just set up from the vis-viva step; left alone by decision.",
+        "L4": "HOLDS: transverse-is-the-lever no longer answers where-the-change-appeared; the three authored misconceptions name the slip and no value.",
         "L5": ""
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-26); editorial pass still OPEN.",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: each burn is the student's own conversion; the second burn is worked from two readings the student wrote down; the late burn's moment is the student's.",
+        "T2: the late-burn prediction (beyond, at, short of the station's orbit) is revealed by the reading that follows the run.",
+        "T5: authored misconceptions on predict-point-at-it, where-the-change-appeared, both-burns-forward and predict-the-late-burn."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: burns set from the student's own readings and conversions, the second-burn and total-cost steps revised, the first-burn answers no longer printed, and a late burn run so the student sees the miss. Planner timing: Apply adds the impulse at the moment the clock stands (js/maneuverPlanner.js applyBurn), so the late burn needed no planner change. The craft stays at the top of its arc, paused, when second-burn-from-readings opens. Undo rebuilds the world and the lesson binds its roles when a screen opens, so the undo is its own screen.",
+      "step_revisions": [
+        {
+          "sid": "apply-the-first-burn",
+          "change": "Reworded: gives the two conversion constants but not the answer or the apoapsis; the student converts their own first burn and decides when the preview matches the station's orbit."
+        },
+        {
+          "sid": "second-burn-from-readings",
+          "change": "REVISED: replaces second-burn-size (retired); no speeds in the body, the spacecraft's speed is read in the inspector at the top of the arc and the circular speed is the student's own station reading."
+        },
+        {
+          "sid": "what-the-transfer-cost",
+          "change": "REVISED: replaces total-cost (retired); the body no longer says to add, and the hints only say where to look."
+        },
+        {
+          "sid": "apply-the-second-burn",
+          "change": "Reworded: no 0.690; the student converts their own second burn."
+        },
+        {
+          "sid": "read-the-arc",
+          "change": "Reworded: one field added, the speed at the top of the arc, so the second burn has a source the student wrote down."
+        },
+        {
+          "sid": "transverse-is-the-lever",
+          "change": "Reworded: the sentences that answered where-the-change-appeared are removed."
+        },
+        {
+          "sid": "predict-do-nothing",
+          "change": "Reworded: the arrival and station speeds are no longer printed."
+        },
+        {
+          "sid": "watch-the-coast",
+          "change": "Reworded: the arrival speed is read, not printed."
+        },
+        {
+          "sid": "predict-the-late-burn",
+          "change": "New: predict where the apoapsis lands if the same burn is made a quarter of the transfer orbit late."
+        },
+        {
+          "sid": "back-to-the-top",
+          "change": "New: Undo the second burn on a screen of its own, so the next screen binds its readout to the restored world."
+        },
+        {
+          "sid": "fly-the-late-burn",
+          "change": "New: run on a quarter of the transfer orbit and make the same burn late."
+        },
+        {
+          "sid": "read-the-late-burn",
+          "change": "New: read the top and bottom of the arc after the late burn; a top at the station's orbit is told the burn was not late."
+        },
+        {
+          "sid": "explain-the-late-burn",
+          "change": "New: explain the miss from the student's own readings."
+        },
+        {
+          "sid": "predict-point-at-it",
+          "change": "Authored misconception for aiming at the target."
+        },
+        {
+          "sid": "where-the-change-appeared",
+          "change": "Authored misconceptions for the near-side and both-ends answers."
+        },
+        {
+          "sid": "both-burns-forward",
+          "change": "Authored misconceptions for the brake and the star-slowed-it answers."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "206673d254ea3a7ec84c20ca7c53187afc143e175010df28115c5af99cc3f1af"
     },
     {
       "id": "investigation:how-far-and-how-sure",
@@ -2978,7 +3085,17 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "538d500ebb916f2f56ca1fc95cd9f84c78c37b2f4052dc136fe84baec171301b"
+      "hash": "538d500ebb916f2f56ca1fc95cd9f84c78c37b2f4052dc136fe84baec171301b",
+      "depth_guidance": {
+        "quantitative": {
+          "en": "Students judge how far an interior sits from the heating maximum and how wide the band of acceptable Q is at fixed k2.",
+          "es": "Los estudiantes juzgan a qué distancia está un interior del máximo de calentamiento y qué ancho tiene la banda de Q aceptables con k2 fijo."
+        },
+        "advanced": {
+          "en": "Students name an observation that could separate the two interiors, and what the formula leaves out.",
+          "es": "Los estudiantes nombran una observación que podría distinguir los dos interiores, y lo que la fórmula deja fuera."
+        }
+      }
     },
     {
       "id": "investigation:keplers-laws",
@@ -3101,7 +3218,17 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "41e3eefd5d40b69a9e63535ed118a6bc3adf5ee3cb2585830b4fbf3950807d5d"
+      "hash": "41e3eefd5d40b69a9e63535ed118a6bc3adf5ee3cb2585830b4fbf3950807d5d",
+      "depth_guidance": {
+        "quantitative": {
+          "en": "Students decide how many repeat timings to take, watch the error bar respond, and predict with an uncertainty they produced.",
+          "es": "Los estudiantes deciden cuántas repeticiones del tiempo tomar, ven cómo responde la barra de error y predicen con una incertidumbre que ellos mismos obtienen."
+        },
+        "advanced": {
+          "en": "Students weigh a real planet’s star and measure how far Kepler’s form misses for TRAPPIST-1g.",
+          "es": "Los estudiantes pesan la estrella de un planeta real y miden cuánto se aparta la forma de Kepler en TRAPPIST-1g."
+        }
+      }
     },
     {
       "id": "investigation:l3-eclipse",
@@ -3884,6 +4011,11 @@
           "ref": "D-R4-330-08",
           "owner": 330,
           "note": "T4 transfer: not added; no honest second case in this lesson (recorded, not a failure)."
+        },
+        {
+          "ref": "D-R4-432-01",
+          "owner": 432,
+          "note": "Phone walk VERIFIED by emulated touch only (Chromium at 375x812, 412x915 and 768x1024, English and Spanish); no real device. The reference pair is set by range sliders (a tap on the track, arrow keys); a step-button alternative for lesson instrument sliders is left to the instrument family table."
         }
       ],
       "questions": {
@@ -3954,9 +4086,19 @@
           "change": "REWORDED: shortened to what the stated uncertainty leaves out and why gray levels are not light."
         }
       ],
-      "walk": "NOT VERIFIED",
+      "walk": "VERIFIED",
       "pr": 675,
-      "hash": "e09761405699cb795b24238ed76d7c05bfdee391303a0f0e3dc5fcc925493e82"
+      "hash": "e09761405699cb795b24238ed76d7c05bfdee391303a0f0e3dc5fcc925493e82",
+      "depth_guidance": {
+        "quantitative": {
+          "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
+          "es": "Los estudiantes dan el diámetro con una incertidumbre obtenida de sus propias marcas, un píxel en cada extremo."
+        },
+        "advanced": {
+          "en": "Students reason about a model limit: the same circle near the limb, and what a gray level does and does not say.",
+          "es": "Los estudiantes razonan sobre un límite del modelo: el mismo círculo cerca del limbo, y lo que un nivel de gris dice y no dice."
+        }
+      }
     },
     {
       "id": "investigation:missing-mass",
@@ -4067,7 +4209,17 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ed5451c25ca0a4076dca186e6bcb9ee1353f8b5df6cb9a306b02ea89151a3cba"
+      "hash": "ed5451c25ca0a4076dca186e6bcb9ee1353f8b5df6cb9a306b02ea89151a3cba",
+      "depth_guidance": {
+        "quantitative": {
+          "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
+          "es": "Los estudiantes dan a la fracción oscura una dispersión a partir de los ajustes que la luz permite, en lugar de un solo número."
+        },
+        "advanced": {
+          "en": "Students test a competing explanation, MOND, against the halo on real data and ask whether the curve decides between them.",
+          "es": "Los estudiantes ponen a prueba una explicación alternativa, MOND, frente al halo con datos reales y se preguntan si la curva decide entre ellas."
+        }
+      }
     },
     {
       "id": "investigation:ml-cruise",
@@ -5154,7 +5306,13 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "f4601ff9a686149a5006da947f86c50571a14d5fd3b9da23090c457b9a5b4d3c"
+      "hash": "f4601ff9a686149a5006da947f86c50571a14d5fd3b9da23090c457b9a5b4d3c",
+      "depth_guidance": {
+        "advanced": {
+          "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
+          "es": "Los estudiantes ponderan la parte de la incertidumbre del planeta que viene de la estrella, el ruido propio de la estrella y una estrella que no encaja con el tránsito."
+        }
+      }
     },
     {
       "id": "investigation:reading-the-hr-diagram",
@@ -6578,7 +6736,17 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "8b9082ca7fe85fb5f3d77957725a03d11ee38b29e3707d847271da1576bebe11"
+      "hash": "8b9082ca7fe85fb5f3d77957725a03d11ee38b29e3707d847271da1576bebe11",
+      "depth_guidance": {
+        "quantitative": {
+          "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
+          "es": "Los estudiantes llevan el modelo de Q constante a una pregunta nueva: cuánto tardaría la Luna en quedar en rotación síncrona."
+        },
+        "advanced": {
+          "en": "Students test the model’s limit: what a Q that changes over time would do to the backward run.",
+          "es": "Los estudiantes ponen a prueba el límite del modelo: qué haría una Q que cambia con el tiempo a la integración hacia atrás."
+        }
+      }
     },
     {
       "id": "investigation:transit-photometry",

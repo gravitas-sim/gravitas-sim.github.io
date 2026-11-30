@@ -130,6 +130,7 @@ async function rowsOf(loc) {
       intro: a.n || '',
       rows: a.s.map(sid => by.get(sid) || sid),
       steps: a.s.length,
+      lessonId: a.l,
     };
   }
   const p = source.pack;
@@ -151,6 +152,7 @@ async function rowsOf(loc) {
     intro: text(p.summary, loc),
     rows,
     steps: rows.length,
+    lessonId: D.itemsOf(p).find(x => x.item.kind === 'lesson')?.item.lesson,
   };
 }
 const T2 = (loc, id, vars) => tr(loc, id, vars);
@@ -161,6 +163,8 @@ async function renderHandout() {
   const choice = $('hoLang').value;
   const locales = choice === 'both' ? ['en', 'es'] : [choice];
   const { qrCode, qrSvg } = await import('../kit/qr.js');
+  // The one function that names the file a student hands in; fetched with the handout, not at start-up.
+  const { handInName } = await import('../handInName.js');
   const code = qrCode(url.url);
   const out = [];
   for (const loc of locales) {
@@ -168,6 +172,9 @@ async function renderHandout() {
     out.push(
       handoutMarkup(loc, {
         ...what,
+        file: what.lessonId
+          ? handInName('Ada Lovelace', what.lessonId, 'pdf')
+          : '',
         kind: source.kind,
         link: url.url,
         roster: source.kind === 'activity' ? $('kitRoster').value.trim() : '',
@@ -287,6 +294,8 @@ async function build() {
     source.kind === 'course' ? 'embed.note.course' : 'embed.note.activity'
   );
   $('kitReuseOut').textContent = '';
+  $('kitReuseRevised').replaceChildren();
+  $('kitReuseRevised').hidden = true;
   $('kitReuseUse').hidden = true;
   await renderHandout();
 }
@@ -304,9 +313,21 @@ async function reuse() {
     const l = await lesson(a.l, 'en');
     const r = D.reuseCheck(a, l, stepFingerprint, lessonProvider(a.l));
     reissued = r.clean ? null : r.reissued;
+    // A revised step in words, with its successor offered: the new link below
+    // is the way to accept it (js/assignments/revisionText.js).
+    const [words, here] = await Promise.all([
+      import('../assignments/revisionText.js'),
+      lesson(a.l, lang()),
+    ]);
+    const notes = words
+      .revisedSteps(a, here)
+      .map(x => make('p', { textContent: words.revisionSentence(x, lang()) }));
+    for (const n of notes) n.setAttribute('role', 'note');
+    $('kitReuseRevised').replaceChildren(...notes);
+    $('kitReuseRevised').hidden = !notes.length;
     out.textContent = r.clean
       ? T('reuse.clean', { n: r.present })
-      : `${T('reuse.dirty', r)} ${r.reissued ? T('reuse.reissued') : ''}`;
+      : `${T('reuse.dirty', { ...r, revised: '' })} ${r.reissued ? T('reuse.reissued') : ''}`;
     $('kitReuseUse').hidden = !reissued;
   } catch {
     out.textContent = T('reuse.failed');

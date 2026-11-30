@@ -693,3 +693,81 @@ test.describe('an activity set to a version', () => {
     await expect(page.locator('#investigationShallower')).toBeHidden();
   });
 });
+
+test.describe('what each step assesses, and a step revised since', () => {
+  for (const locale of ['en', 'es']) {
+    test(`every step in the picker says what it assesses and whether it is marked (${locale})`, async ({
+      page,
+      app,
+    }) => {
+      await page.addInitScript(
+        l => localStorage.setItem('gravitas_locale', l),
+        locale
+      );
+      await openBuilder(page, app);
+      const rows = page.locator('#assignSteps .assignment-step');
+      const facts = page.locator('#assignSteps .assignment-kind');
+      await expect(facts).toHaveCount(await rows.count());
+      const words = await facts.allInnerTexts();
+      const lead =
+        locale === 'es'
+          ? /^(Evalúa|Solo texto|Aún no)/
+          : /^(Assesses|Text only|What it assesses)/;
+      for (const w of words) expect(w).toMatch(lead);
+      expect(
+        await facts.evaluateAll(fs => fs.map(f => f.dataset.marking))
+      ).not.toContain(undefined);
+      // The version's guidance comes from the ledger, beside the choice.
+      const guide = page.locator('#assignDepthGuide');
+      await expect(guide).toBeHidden();
+      await page.locator('#assignDepth').selectOption('advanced');
+      await expect(guide).toBeVisible();
+      await expect(guide).toContainText('TRAPPIST-1g');
+    });
+  }
+
+  test('a link pinned to a revised step opens, says so in the preview, and accepting gives a new link', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    const lesson = await loadInvestigation(LESSON);
+    const base = new URL('/', page.url()).href;
+    const made = buildAssignment({
+      lesson,
+      chosen: lesson.steps.slice(0, 3).map(s => s.sid),
+      title: 'Old pin',
+      fingerprint: stepFingerprint,
+      provider: null,
+    });
+    // As a link made before the lesson revised this step would be.
+    const old = {
+      ...made,
+      s: [...made.s, 'measure-the-two-orbits'],
+      f: [...made.f, 'abcdef'],
+    };
+    const link = new URL((await assignmentLink(old, base)).url);
+    link.searchParams.set('preview', 'student');
+    await page.goto(link.href);
+    await expect(page.locator('#investigationPanel')).toBeVisible({
+      timeout: 30_000,
+    });
+    const notice = page.locator('#adaptReport [role="note"]');
+    await expect(notice).toContainText('This step was revised in version 3.1');
+    await expect(notice).toContainText('Find the empty focus');
+    await page
+      .locator('#adaptReport button', { hasText: 'Use the new steps' })
+      .click();
+    const field = page.locator('#adaptReport input[readonly]');
+    await expect(field).not.toHaveValue('');
+    const fresh = await payloadOf(await field.inputValue());
+    expect(fresh.s).toContain('find-the-foci');
+    expect(fresh.s).not.toContain('measure-the-two-orbits');
+    expect(fresh.i).not.toBe(old.i);
+    // The issued link is not rewritten: the address bar still holds it.
+    expect(await payloadOf(page.url())).toMatchObject({
+      i: old.i,
+      s: old.s,
+    });
+  });
+});

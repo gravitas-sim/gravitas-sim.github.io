@@ -38,6 +38,29 @@ holds a link and receives a PDF.
 | 4. Instructor judgment | `js/gradebook/marks.js`, the review page | A mark and a comment per written answer, a rubric note where the investigation has one, exported as `entered_by: instructor` |
 | 5. Semester reuse | the kit's reuse check, the course builder's reviewed upgrade | An activity file re-opens with its steps checked and a new link can be issued; a course re-opens with its pins checked (COURSE_PACKS.md) |
 
+## The file to hand in, and what the report carries
+
+The file to hand in is the PDF, named from what the student types as their name
+and the investigation's id: `ada-lovelace-keplers-laws.pdf` (`js/handInName.js`,
+one function for the finish dialog, the kit's handout and the token text file;
+accents are dropped, so `Ángela Núñez` is `angela-nunez`). The web page copy has
+the same name ending in `.html`; the review page reads the PDF, the token text and
+the progress file, not the web page.
+
+The lab report (PDF and web page) and the token carry the same evidence rows
+(`js/reportRows.js`): each reading with the instrument or readout it came from,
+the body, the simulation clock and its figures; each prediction beside the
+student's own result, with only a class (matched, differed, inside, outside) and
+never the key; answers given to a step a later release replaced, under "Answered
+in an earlier version" with the release, never marked against the new question;
+and the table of a controlled run. The tries count stays as it was. The attempts
+record itself (the wrong numbers typed) is not printed: the decision that would
+let the report or the class summary read it is still held (D-R10-276-03).
+
+The review page's results file records each composed report it read as a digest
+and counts (`composedReports`), and its archive keeps the report file
+(`composed`).
+
 ## The roster id, and what a report can identify
 
 A report's token proves which browser made the answers, not who typed them
@@ -300,6 +323,59 @@ record comes through it) and puts up a banner. The Library item page and every
 adoption page link it for every kind the Library lists; `previewRoute()` in
 `js/library/format.js` is the one place the address is made. `e2e/previewParity.spec.js`
 walks one entry of every kind and format.
+
+## What each step assesses, and a step revised since (Prompt 371)
+
+The builder's step picker and the answer key print one line per step, in the
+same words in English and Spanish (`js/assignments/assessed.js`): what the step
+assesses and whether it is marked. Nothing is written per step; both facts are
+computed.
+
+**Marked, reported or neither** is the report model's own answer
+(`js/submission/results.js`). A step is in the report and results when
+`gradedSteps()` keeps it (predict, measure, question). The results mark it when
+`checkAnswer()` can judge an answer to it, and leave it unmarked for the
+instructor when `checkAnswer()` returns null. So: marked, a graded step
+`checkAnswer()` judges (a choice or prediction with an answer, a numeric step
+with a value or a resolved formula); reported, not marked, a graded step it
+does not (written answers, field-based measurements, a formula that waits on
+the student's own numbers); neither, any other step. `tests/assessedKind.test.js`
+grades a submission for every lesson at every depth and holds each step's
+marking to the verdict the results give it.
+
+**What it assesses** follows the step's type and the lesson's Q4 answer in the
+catalog ledger, read through `js/data/teachLedger.js` (generated with the
+ledger by `tools/catalog-ledger.mjs`):
+
+| Step type | Assesses |
+|---|---|
+| read | nothing: text only |
+| measure | a decision where the ledger's Q4 records what the student decides; otherwise a reading |
+| explore | a decision where Q4 records it; otherwise "not yet recorded" |
+| predict, question | an inference |
+| any other | not yet recorded |
+
+An exploring step in a lesson the ledger has not reviewed is never called a
+decision: the line says it is not yet recorded.
+
+**Depth guidance.** Beside the depth choice the builder shows the ledger's one
+sentence for that depth (`depth_guidance` on the lesson's row, taken from its
+Q5 answer, in both languages). The core and a lesson without one show none.
+
+**A step revised since.** A lesson that revises a step keeps the old id in its
+`retired` map with the successor and the release (the task-change contract).
+Where an instructor meets an activity naming a retired id (the page that opens
+the link, the student preview included, and the distribution kit's reuse
+check), each one is said in words (`js/assignments/revisionText.js`): "This step
+was revised in version {release}. Students who answered before see their answer
+as an earlier version. Use "{the new step}" instead?" Accepting goes through the
+existing re-pinning (`repin`, `reuseCheck`): a new link with the successor and a
+new code. The issued link is never rewritten and still opens.
+
+**What a student's reset does.** Shown under the built link: "Reset the scene"
+changes nothing the instructor sees; "Start this investigation over" removes the
+student's answers from their own device, and what the instructor sees is what
+the student hands in.
 
 ## The minimal path and the next term (Prompt 168)
 

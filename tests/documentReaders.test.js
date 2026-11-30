@@ -110,6 +110,11 @@ const PARSES = {
     'none',
     'its own one-line verdict in sessionStorage, checked for shape and age before use',
   ],
+  'js/reportRows.js': [
+    1,
+    'none',
+    'a report token the page itself wrote, read back inside try/catch and accepted only as an object',
+  ],
   'js/authoring/preview.js': [1, 'none', OWN],
   'js/experimentsPage.js': [
     2,
