@@ -3,7 +3,7 @@
 // -----------------------------------------------------------------------------
 // Opening a lesson over a world the reader made says what happens to it and
 // gives it back; from a lesson, "Explore this scene freely" opens a copy to
-// play with, and "Back to the lesson" returns the lesson's scene exactly.
+// play with, and "Back to the investigation" returns the lesson's scene exactly.
 //
 // The claims here are about state, so the comparisons are field by field on the
 // full-state capture (the same payload an undo, a share link and a controlled
@@ -171,7 +171,7 @@ test.describe('opening a lesson over a world', () => {
     await openLesson(page, 'black-holes');
     const note = page.locator('#investigationWorldNote');
     await expect(note).toHaveText(
-      'Your world is kept. It comes back when you close the lesson.'
+      'Your world is kept. It comes back when you close the investigation.'
     );
     await expect(note).toHaveAttribute('role', 'status');
     // No dialog stands in the way.
@@ -276,7 +276,7 @@ test.describe('exploring a copy of a lesson scene', () => {
       `Exploring a copy of ${lessonStep} from Black Holes by the Numbers`
     );
     await expect(
-      bar.getByRole('button', { name: 'Back to the lesson' })
+      bar.getByRole('button', { name: 'Back to the investigation' })
     ).toBeVisible();
     await expect(
       bar.getByRole('button', { name: 'Keep this world' })
@@ -305,7 +305,9 @@ test.describe('exploring a copy of a lesson scene', () => {
     // Progress is byte-identical after free exploration.
     expect(await progress(page)).toEqual(stored);
 
-    await bar.getByRole('button', { name: 'Back to the lesson' }).click();
+    await bar
+      .getByRole('button', { name: 'Back to the investigation' })
+      .click();
     await expect(page.locator('#investigationPanel')).toBeVisible();
     await expect(
       page.locator('#investigationBody .inv-step-title').first()
@@ -344,7 +346,9 @@ test.describe('exploring a copy of a lesson scene', () => {
       const p = await import('/js/physics.js');
       for (let n = 0; n < 200; n++) p.updatePhysics(1 / 60);
     });
-    await page.getByRole('button', { name: 'Back to the lesson' }).click();
+    await page
+      .getByRole('button', { name: 'Back to the investigation' })
+      .click();
     await expect(page.locator('#investigationPanel')).toBeVisible();
     await quiet(page);
     const after = await snapshot(page);

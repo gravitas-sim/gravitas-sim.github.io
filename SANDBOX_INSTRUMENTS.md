@@ -590,7 +590,7 @@ From a lesson, **Explore this scene freely** (one press, a button in the panel,
 reached by keyboard) makes a copy to play with. It takes the lesson's full
 state, closes the panel keeping the scene, lets go of the lesson's locks, and
 shows one line over the canvas: "Exploring a copy of <step> from <lesson>", with
-**Back to the lesson** (reopen at the step and put the captured state back: bodies, clock, settings, camera,
+**Back to the investigation** (reopen at the step and put the captured state back: bodies, clock, settings, camera,
 selection, pause) and **Keep this world** (the copy becomes the ordinary sandbox
 world; the lesson stays where it was). Loading a scenario or a link while
 exploring ends the exploration, and opening another lesson does too. Everything
@@ -599,7 +599,7 @@ captured is held in memory only.
 What passes at each moment (`CONTRACT` in `js/lesson/branchContract.js`;
 `tests/lessonBranch.test.js` holds this table to it):
 
-| State | Kept when the lesson opens | Given back when it closes | Explore this scene freely | Back to the lesson | Why |
+| State | Kept when the lesson opens | Given back when it closes | Explore this scene freely | Back to the investigation | Why |
 |---|---|---|---|---|---|
 | Bodies | yes | yes | yes | yes | Positions, velocities, masses, names, colours and ids, in the full-state payload. |
 | Settings | yes | yes | yes, locks released | yes | The settings a reader can touch. The copy lets go of what the lesson set for itself (placement, the explanation labels); going back puts the lesson’s settings as they were. |
