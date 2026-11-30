@@ -765,8 +765,8 @@
           "id": "dip-repeats",
           "kind": "count",
           "card": "watch the dip repeat",
-          "value": 10,
-          "what": "distinct dips in 20 t (an orbit is 1.92 t), counted as separate runs of flux below 0.995"
+          "value": 11,
+          "what": "distinct dips in 20 t (an orbit is 1.92 t and the planet starts a quarter orbit before its first transit, so transits fall at 0.48 + 1.92 k t, k = 0 to 10), counted as separate runs of flux below 0.995"
         },
         {
           "id": "event",
