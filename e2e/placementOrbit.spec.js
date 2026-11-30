@@ -39,12 +39,19 @@ const newest = (page, list) =>
   }, list);
 
 /** A finger down, moved and lifted, held long enough to arm a touch drag. */
-async function touchThrow(page, from, to, { hold = 450, onHeld } = {}) {
+async function touchThrow(page, from, to, { onHeld } = {}) {
   const cdp = await page.context().newCDPSession(page);
   const send = (type, points) =>
     cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points });
   await send('touchStart', [{ x: from.x, y: from.y }]);
-  await page.waitForTimeout(hold);
+  // The long press arms the drag: wait for the page to say so, not for a time.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        async () => (await import('/js/appState.js')).state.adding_mass
+      )
+    )
+    .toBe(true);
   const steps = 6;
   for (let i = 1; i <= steps; i++)
     await send('touchMove', [
@@ -65,6 +72,17 @@ test.describe('one launch vector per gesture', () => {
     await app.boot();
     await emptySky(app);
     await armType(page, 'Planet');
+    // The launch vector as it was handed to the body, read at the moment of
+    // placement (the placement event), not later.
+    await page.evaluate(() => {
+      window.__launched = [];
+      window.addEventListener('gravitasObjectPlaced', e =>
+        window.__launched.push({
+          vx: e.detail.object.vel.x,
+          vy: e.detail.object.vel.y,
+        })
+      );
+    });
     const box = await page.locator('#simulationCanvas').boundingBox();
     const from = { x: box.x + box.width * 0.4, y: box.y + box.height * 0.5 };
     const to = { x: from.x + 60, y: from.y + 20 };
@@ -72,12 +90,22 @@ test.describe('one launch vector per gesture', () => {
     await page.mouse.down();
     await page.mouse.move(to.x, to.y, { steps: 6 });
     await page.mouse.up();
-    const mouse = await newest(page, 'planets');
-
-    await touchThrow(page, from, to);
-    const touch = await newest(page, 'planets');
+    // Somewhere else: a press on the planet just placed would select it.
+    const from2 = { x: from.x, y: from.y + 90 };
+    const to2 = { x: to.x, y: to.y + 90 };
+    const before = await page.evaluate(
+      async () => (await import('/js/physics.js')).planets.length
+    );
+    await touchThrow(page, from2, to2);
+    const after = await page.evaluate(
+      async () => (await import('/js/physics.js')).planets.length
+    );
+    expect(after).toBe(before + 1);
+    const [mouse, touch] = await page.evaluate(() => window.__launched);
     expect(touch.vx).toBeCloseTo(mouse.vx, 9);
     expect(touch.vy).toBeCloseTo(mouse.vy, 9);
+    // The drag was 60 px right and 20 px down: 1.5 times it, in world units.
+    expect(mouse.vx).toBeCloseTo(90, 9);
     // ... and it is the drag times the one scale (js/launchRule.js).
     const scale = await page.evaluate(
       async () => (await import('/js/launchRule.js')).LAUNCH_SCALE
@@ -176,7 +204,15 @@ test.describe('the preview on touch, at phone width', () => {
     let held = null;
     await touchThrow(page, from, to, {
       onHeld: async () => {
-        await page.waitForTimeout(300);
+        // The preview's code is fetched on the first armed press.
+        await expect
+          .poll(() =>
+            page.evaluate(
+              async () =>
+                (await import('/js/preview.js')).getOrbitPreview() !== null
+            )
+          )
+          .toBe(true);
         held = await page.evaluate(async () => {
           const pv = await import('/js/preview.js');
           const p = pv.getOrbitPreview();

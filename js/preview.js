@@ -81,10 +81,17 @@ let launchPreviewLoading = null;
  * @returns {Promise<object>} The module (js/launchPreview.js)
  */
 export function ensureLaunchPreview() {
-  launchPreviewLoading ??= import('./launchPreview.js').then(m => {
-    launchPreviewModule = m;
-    return m;
-  });
+  launchPreviewLoading ??= import('./launchPreview.js')
+    .then(m => {
+      launchPreviewModule = m;
+      return m;
+    })
+    .catch(err => {
+      // Offline before the idle install: no preview, placement still works.
+      launchPreviewLoading = null;
+      throw err;
+    });
+  launchPreviewLoading.catch(() => {});
   return launchPreviewLoading;
 }
 

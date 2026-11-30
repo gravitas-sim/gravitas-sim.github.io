@@ -703,8 +703,13 @@ const setAddArmed = on => {
   syncPlacementStatus();
   if (addArmed) {
     ensureLaunchPreview();
+    // Registering messages re-translates the page's data-i18n attributes,
+    // which resets the rail button's own armed label: set it again after.
     ensurePlacementMessages()
-      .then(() => syncPlacementStatus())
+      .then(() => {
+        updateObjectTypeButton();
+        syncPlacementStatus();
+      })
       .catch(() => {});
   }
 };
@@ -1231,15 +1236,31 @@ export function initObjectPicker() {
     ?.addEventListener('click', event => {
       openPrecisePlacementDialog(event.currentTarget);
     });
-  // From the rail: the selected body is the first primary offered.
-  document
-    .getElementById('orbitHelperBtn')
-    ?.addEventListener('click', event => {
+  // From the rail: the selected body is the first primary offered. Built here,
+  // beside the precise button, because index.html is held to a served-size
+  // ceiling it is already at.
+  const preciseBtn = document.getElementById('precisePlaceBtn');
+  if (preciseBtn) {
+    const orbitBtn = document.createElement('button');
+    orbitBtn.id = 'orbitHelperBtn';
+    orbitBtn.type = 'button';
+    orbitBtn.className = 'ui-button rail-icon-btn';
+    orbitBtn.setAttribute('aria-haspopup', 'dialog');
+    orbitBtn.innerHTML = '<span aria-hidden="true">&#9737;</span>';
+    const name = () => {
+      orbitBtn.setAttribute('aria-label', t('rail.orbitHelper'));
+      orbitBtn.title = t('rail.orbitHelper.hint');
+    };
+    name();
+    onLocaleChange(name);
+    preciseBtn.after(orbitBtn);
+    orbitBtn.addEventListener('click', event => {
       openOrbitHelperDialog({
         bodyId: state.selectedObject?.object?.id,
         trigger: event.currentTarget,
       });
     });
+  }
   // From the inspector's button.
   window.addEventListener(EV_ORBIT_HELPER_REQUESTED, event => {
     openOrbitHelperDialog(event.detail || {});

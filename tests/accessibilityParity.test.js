@@ -178,11 +178,20 @@ describe('the precise form and the pointer path are one path', () => {
     // in tools/check-architecture.mjs's words, the same tangle with an extra
     // file - and it would close a cycle.
     expect(dialog).not.toMatch(/from '\.\/ui\.js'/);
-    expect(dialog).toMatch(/openPrecisePlacement\(\{ placeBody, trigger \}/);
+    expect(dialog).toMatch(
+      /openPrecisePlacement\(\{[\s\S]{0,80}placeBody,[\s\S]{0,40}trigger/
+    );
   });
 
-  test('placeBody defaults its mass to null, so a click is unchanged', () => {
-    expect(ui).toMatch(/export function placeBody\([\s\S]{0,160}mass = null/);
+  test('placeBody defaults its mass to the chosen one, and null still hands a constructor its own draw', () => {
+    // Prompt 477: a click used to pass null and take the constructor's unseeded
+    // draw; it now takes the mass chosen for the type (js/place/massChoice.js).
+    // A caller that passes null (the System Builder, through constructBody)
+    // still gets the constructor's default.
+    expect(ui).toMatch(
+      /export function placeBody\([\s\S]{0,160}mass = undefined/
+    );
+    expect(ui).toMatch(/takeMass\(type\)/);
     // Asteroid's own third argument defaults to 1.0 rather than null, so
     // passing null would change what a click builds. It is the one branch that
     // must not receive it.

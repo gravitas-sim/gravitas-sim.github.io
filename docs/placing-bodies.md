@@ -122,6 +122,13 @@ machine; the figures are not CI's).
 
 No tolerance was missed or widened.
 
+- Preview cost during a held drag (headless Chromium, other work running, so the
+  frame rates are not comparable): the solar system (35 bodies, one pulling
+  group) 0.05 to 0.07 ms a call for the full 300 steps (25 time units); the star
+  cluster (123 to 133 bodies) 4.5 to 6.0 ms a call for 8 steps (0.53 time units,
+  drawn as the shorter, labelled horizon), after 12.5 ms for 24 steps before the
+  floor was lowered.
+
 ## Not covered
 
 The preview does not model the Barnes-Hut approximation or a newly placed

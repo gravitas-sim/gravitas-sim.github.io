@@ -1943,22 +1943,6 @@ try {
         >
           <span aria-hidden="true">123</span>
         </button>
-        <!--
-          Orbit this body: a circular or chosen-eccentricity orbit about a body
-          the student picks (the selected one first). Fetched on first use.
-        -->
-        <button
-          id="orbitHelperBtn"
-          class="ui-button rail-icon-btn"
-          type="button"
-          aria-haspopup="dialog"
-          data-i18n-aria-label="rail.orbitHelper"
-          data-i18n-title="rail.orbitHelper.hint"
-          aria-label="Orbit this body"
-          title="Place a body on an orbit about a body you choose"
-        >
-          <span aria-hidden="true">&#9737;</span>
-        </button>
       </div>
     </div>
 
@@ -1992,31 +1976,6 @@ try {
           <span class="placement-status-sep" aria-hidden="true">·</span>
           <span data-i18n="placement.cancel">Esc to cancel</span>
         </span>
-        <!--
-          The mass the next body gets, with its unit, before the press: the
-          dialog's typical value until it is edited, or the next seeded draw
-          when Random mass is on. Filled by js/placement.js; hidden until its
-          words are loaded (js/place/messages.js).
-        -->
-        <span class="placement-status-mass" id="placementMassRow" hidden>
-          <label for="placementMass" id="placementMassLabel"></label>
-          <input
-            id="placementMass"
-            class="placement-mass-input"
-            type="text"
-            inputmode="decimal"
-            autocomplete="off"
-            size="7"
-          />
-          <span id="placementMassUnit"></span>
-          <button
-            id="placementMassRandom"
-            class="placement-mass-random"
-            type="button"
-            aria-pressed="false"
-          ></button>
-        </span>
-        <span class="placement-status-hint" id="placementMassReason"></span>
       </span>
     </div>
 

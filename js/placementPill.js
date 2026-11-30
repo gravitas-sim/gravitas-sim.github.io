@@ -24,6 +24,52 @@ import { ensurePlacementMessages } from './place/messages.js';
 
 const $ = id => document.getElementById(id);
 
+/**
+ * The row's markup, built here rather than carried in index.html (which is held
+ * to a served-size ceiling): the mass field, its unit, the Random mass toggle
+ * and the reason, inside the pill's text column.
+ */
+function mountRow() {
+  if ($('placementMassRow')) return;
+  const host = document.querySelector(
+    '#placementStatus .placement-status-text'
+  );
+  if (!host) return;
+  const el = (tag, props = {}) =>
+    Object.assign(document.createElement(tag), props);
+  const row = el('span', {
+    id: 'placementMassRow',
+    className: 'placement-status-mass',
+    hidden: true,
+  });
+  const input = el('input', {
+    id: 'placementMass',
+    className: 'placement-mass-input',
+    type: 'text',
+    inputMode: 'decimal',
+    autocomplete: 'off',
+    size: 7,
+  });
+  row.append(
+    el('label', { id: 'placementMassLabel', htmlFor: 'placementMass' }),
+    input,
+    el('span', { id: 'placementMassUnit' }),
+    el('button', {
+      id: 'placementMassRandom',
+      className: 'placement-mass-random',
+      type: 'button',
+    })
+  );
+  row.lastChild.setAttribute('aria-pressed', 'false');
+  host.append(
+    row,
+    el('span', {
+      id: 'placementMassReason',
+      className: 'placement-status-hint',
+    })
+  );
+}
+
 /** A number for the mass field: four figures, no trailing noise. */
 const massText = value => String(Number(value.toPrecision(4)));
 
@@ -33,6 +79,7 @@ const massText = value => String(Number(value.toPrecision(4)));
  * @param {function(): void} again - Redraws the pill once the words arrive
  */
 export function syncPillMass(type, again) {
+  mountRow();
   const row = $('placementMassRow');
   const input = $('placementMass');
   if (!row || !input) return;
@@ -68,6 +115,7 @@ export function syncPillMass(type, again) {
  * @param {function(): void} again - Redraws the pill after a change
  */
 export function initPillMass(again) {
+  mountRow();
   const input = $('placementMass');
   const random = $('placementMassRandom');
   if (!input || !random || input.dataset.wired) return;
