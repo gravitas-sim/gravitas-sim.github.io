@@ -576,8 +576,8 @@
       "StarObject": 1,
       "Planet": 4
     },
-    "totalMass": 1000.01201396,
-    "momentumResidual": "about 1e-1 of the momentum summed",
+    "totalMass": 1000.00577318,
+    "momentumResidual": "about 1e0 of the momentum summed",
     "scenarioName": "habitable-zone-lab",
     "presetSentinel": "None",
     "zoom": 1.9,
@@ -585,11 +585,11 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "c704f6c6d0fb09fc",
+    "bodies": "8b988b94395fef8a",
     "settings": "de5b0378da448266",
     "head": [
       "stars|0|StarObject|0|Sun|1000|6|0|0|0|0|P|",
-      "planets|0|Planet|1|Venus|0.00300348961612|4.6|66.5927098664|28.1549461489|-1.44826239822|3.42546269436|P|",
+      "planets|0|Planet|1|Venus|0.00244784403714|4.6|66.5927098664|28.1549461489|-1.44826239822|3.42546269436|P|",
       "planets|1|Planet|2|Earth|0.00300348961612|4.8|-38.9418342309|92.1060994003|-2.91265060499|-1.23144892434|P|"
     ]
   },
