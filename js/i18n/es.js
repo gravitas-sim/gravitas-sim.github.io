@@ -1342,6 +1342,9 @@ export const ES = {
   'rail.barycenterMarker.failed':
     'Marcador del baricentro no disponible sin conexión.',
   'frame.barycenter': 'Baricentro',
+  'frame.object': 'Objeto seleccionado',
+  'frame.ended':
+    'El sistema de referencia terminó: el cuerpo al que estaba ligado ya no existe. Se muestra el sistema del mundo.',
   'chrome.canvas.label': 'Simulación gravitatoria',
   'summary.scenario': 'Escenario: {name}.',
   'summary.scenario.custom': 'Un sistema construido por ti.',
