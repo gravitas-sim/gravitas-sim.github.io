@@ -956,6 +956,8 @@ const inLesson = () =>
 /** The pair is a restricted problem, tracer or not (the test puts one back). */
 const pairHolds = system =>
   Boolean(
+    // Only the Lagrange builder reads the tracer settings the test writes.
+    current_scenario_name === 'lagrange-point-lab' &&
     system?.mu &&
     (system.verdict.violations || []).every(v => v === VIOLATION.NO_TRACER)
   );

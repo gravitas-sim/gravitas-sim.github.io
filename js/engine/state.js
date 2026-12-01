@@ -285,6 +285,8 @@ export const getSimulationTime = () => simulationTime;
 /** Advance the simulated clock by one step. Called by updatePhysics only. */
 export const advanceSimulationTime = dt => {
   simulationTime += dt;
+  // The step before this one had an event: its after-state is the world now.
+  if (engineEvents.step === stepIndex) engineEvents.probe?.('after');
   stepIndex++;
 };
 
@@ -306,7 +308,15 @@ let stepIndex = 0;
  * infers one from a jump in the energy (js/engine/modelEnergy.js). `streak`
  * is how many consecutive steps have had one: bodies resting in contact.
  */
-export const engineEvents = { count: 0, last: '', step: -1, streak: 0 };
+export const engineEvents = {
+  count: 0,
+  last: '',
+  step: -1,
+  streak: 0,
+  // A readout's hook: called with 'before' at the first event of a step and
+  // 'after' as the next step begins, so it can measure around the event.
+  probe: null,
+};
 
 /**
  * Count one event of this kind in the current step.
@@ -319,6 +329,7 @@ export const noteEngineEvent = kind => {
   engineEvents.streak =
     engineEvents.step === stepIndex - 1 ? engineEvents.streak + 1 : 1;
   engineEvents.step = stepIndex;
+  engineEvents.probe?.('before');
 };
 
 /** @returns {number} Steps taken since the program started */

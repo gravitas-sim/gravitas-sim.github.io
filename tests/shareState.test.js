@@ -3,6 +3,7 @@ import {
   buildPayload,
   encodePayload,
   decodePayload,
+  resolveRevision,
   payloadSeed,
   settingsDelta,
   pristineSettingsFor,
@@ -78,6 +79,15 @@ describe('encode and decode', () => {
     expect(payloadSeed(decoded)).toBe(12345);
     expect(decoded.c).toEqual([1.5, -20, 40]);
     expect(decoded.b).toBeUndefined();
+  });
+
+  test('a version 2 link whose body carries a stray v of 3 still reads', async () => {
+    const json = JSON.stringify({ s: 'binary-pair', seed: 'abc', p: 0, v: 3 });
+    const body = Buffer.from(json).toString('base64url');
+    const decoded = await decodePayload(`2r${body}`);
+    expect(decoded.s).toBe('binary-pair');
+    expect(decoded.v).toBeUndefined();
+    expect(() => resolveRevision(decoded, 'link')).not.toThrow();
   });
 
   test('round-trips settings changes', async () => {

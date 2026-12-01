@@ -1235,7 +1235,7 @@ export function earlierAnswers(lesson, table) {
         .filter(
           ([k, v]) =>
             k &&
-            !/^(shown|locale|help|hint)$|^tool:|:(locale|src)$/.test(k) &&
+            !/^(shown|locale|help|hint)$|^(tool|run):|:(locale|src)$/.test(k) &&
             str(v)
         )
         .map(([k, v]) => `${k}=${str(v)}`)

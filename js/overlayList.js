@@ -166,15 +166,19 @@ function build() {
       )
     );
     if (o.perBody) meaning.append(el('p', {}, t('overlay.perBody')));
-    const status = el('p', { class: 'rail-field-note', 'aria-live': 'polite' });
+    // Not a live region: the ring values follow the world every 400 ms, and a
+    // screen reader would talk over everything. The switch's state is announced
+    // by the switch itself.
+    const status = el('p', { class: 'rail-field-note' });
+    const why = el('span', { id: `overlayWhy-${o.id}`, hidden: '' });
     listen(info, 'click', () => {
       const open = info.getAttribute('aria-expanded') !== 'true';
       info.setAttribute('aria-expanded', String(open));
       meaning.hidden = !open;
     });
-    li.append(sw, info, meaning, status);
+    li.append(sw, info, why, meaning, status);
     list.append(li);
-    rows.set(o.id, { sw, status, name });
+    rows.set(o.id, { sw, status, why, name });
   }
   body.append(views, viewLine, list);
 }
@@ -194,15 +198,24 @@ export function refresh() {
   if (viewLine.textContent !== line) viewLine.textContent = line;
   for (const [id, row] of rows) {
     const words = stateWords(id);
-    const label = t('overlay.switch.label', { name: row.name, state: words });
-    const on = String(availability(id).ok && isOn(id));
+    const can = availability(id);
+    const on = String(can.ok && isOn(id));
     if (row.sw.getAttribute('aria-checked') !== on) {
       row.sw.setAttribute('aria-checked', on);
       row.sw.setAttribute('data-state', on === 'true' ? 'on' : 'off');
     }
-    row.sw.toggleAttribute('aria-disabled', !availability(id).ok);
-    if (row.sw.getAttribute('aria-label') !== label)
-      row.sw.setAttribute('aria-label', label);
+    // The name only: role=switch and aria-checked already say the state.
+    if (row.sw.getAttribute('aria-label') !== row.name)
+      row.sw.setAttribute('aria-label', row.name);
+    if (can.ok) {
+      row.sw.removeAttribute('aria-disabled');
+      row.sw.removeAttribute('aria-describedby');
+    } else {
+      row.sw.setAttribute('aria-disabled', 'true');
+      row.sw.setAttribute('aria-describedby', row.why.id);
+    }
+    const why = can.ok ? '' : t(can.reason);
+    if (row.why.textContent !== why) row.why.textContent = why;
     const shown = `${row.name}: ${words}`;
     if (row.sw.textContent !== shown) row.sw.textContent = shown;
     const lines = ringLines(id);

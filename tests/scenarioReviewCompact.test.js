@@ -14,6 +14,7 @@ import { URL } from 'node:url';
 import * as physics from '../js/physics.js';
 import { SOLAR_MASS_UNIT } from '../js/constants.js';
 import { buildAt } from '../tools/scenario-review.mjs';
+import { supernovaHolds } from '../tools/scenario-review-compact.mjs';
 
 const read = name =>
   JSON.parse(
@@ -201,5 +202,12 @@ describe('two start-of-run readings rebuilt from the engine', () => {
     expect(physics.bh_list.map(b => b.mass / SOLAR_MASS_UNIT)).toEqual(
       at60('gw150914', 'masses').value
     );
+  });
+});
+
+describe('the white-dwarf supernova row', () => {
+  test('fails only when a merger leaves a neutron star', () => {
+    expect(supernovaHolds(0)).toBe(true);
+    expect(supernovaHolds(1)).toBe(false);
   });
 });

@@ -780,7 +780,10 @@ export async function decodePayload(fragment) {
   if (payload.d) payload.d = migrateSettings(payload.d);
   // Version 3 says its revision; an earlier version's payload cannot.
   if (version >= 3) payload.v = 3;
-  else delete payload.r;
+  else {
+    delete payload.r;
+    delete payload.v; // a stray `v` in an earlier body is not its revision rule
+  }
   if (version >= 3 && !(payload.r >= 2)) throw new Error(INCOMPLETE);
   // The prefix, not a stray `v` inside the text, says which revision rule applies.
   resolveRevision(version >= 3 ? payload : { ...payload, v: version }, 'link');

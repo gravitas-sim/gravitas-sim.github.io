@@ -496,10 +496,7 @@ function starPair(id, list, { rate, seed }) {
               neutronStars: physics.neutron_stars.length,
               whiteDwarfs: physics.white_dwarfs.length,
             },
-            physics.neutron_stars.length === 0 &&
-              physics.white_dwarfs.length === 0
-              ? true
-              : false,
+            supernovaHolds(physics.neutron_stars.length),
             `merged at t = ${sig(mergeT, 5)}; the product is ${physics.neutron_stars.length ? 'a neutron star' : 'not a neutron star'}`
           )
     );
@@ -919,6 +916,14 @@ const MEMBERS = {
   'black-hole-lab': blackHoleLab,
   'tidal-disruption-event': tidalEvent,
 };
+/**
+ * The card's "potentially leading to a Type Ia supernova" claim fails only when
+ * a merger leaves a neutron star; a heavier surviving white dwarf does not.
+ * @param {number} neutronStars - Neutron stars alive after the merger
+ * @returns {boolean} Whether the claim holds
+ */
+export const supernovaHolds = neutronStars => neutronStars === 0;
+
 export const MEMBER_IDS = Object.keys(MEMBERS);
 if (
   MEMBER_IDS.length !== Object.keys(CLAIMS.members).length ||

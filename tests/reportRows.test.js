@@ -444,6 +444,27 @@ describe('answers that belong to an earlier version', () => {
     expect(JSON.stringify(rows)).not.toMatch(/correct|incorrect|right|wrong/);
   });
 
+  test('a retired step keeps its answer but not its run records as raw JSON', () => {
+    const l = lesson();
+    const r = {
+      ...responses(),
+      [`${key('gone')}:run:1`]: JSON.stringify({ v: 1, f: 600 }),
+      [`${key('older')}`]: 'seven',
+      [`${key('older')}:run:2`]: JSON.stringify({ v: 1, f: 300 }),
+    };
+    const rows = evidenceRows({
+      lesson: l,
+      responses: r,
+      visited: visitedAll(l),
+      keyOf: key,
+      ev,
+    }).earlier;
+    expect(rows.find(x => x.id === 'gone')).toBeUndefined();
+    expect(rows.find(x => x.id === 'older').text).toBe('seven');
+    expect(JSON.stringify(rows)).not.toContain('"v":1');
+    expect(earlierAnswers(l, r).map(x => x.id)).toEqual(rows.map(x => x.id));
+  });
+
   test('a token made before the revision is read and marked by version', async () => {
     const before = {
       ...lesson(),

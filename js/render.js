@@ -1079,12 +1079,12 @@ const drawScene = () => {
           ctx.stroke();
         } else if (SETTINGS.trail_style === 'Glow') {
           // One cached sprite per point (globalAlpha scales its baked 0.8/0.3/0
-          // stops); the low tier blits fewer, spread over the whole trail, so the
-          // stated span is kept (glowStride, js/bodyVisuals.js).
+          // stops); the low tier blits fewer, spread over the whole trail from the
+          // newest point (the last), so the span is kept (glowStride, bodyVisuals.js).
           const sprite = getGlowSprite(rgb.r, rgb.g, rgb.b);
           const prevAlpha = ctx.globalAlpha;
           const stride = glowStride(trail.length, currentTier());
-          for (let i = 0; i < trail.length; i += stride) {
+          for (let i = trail.length - 1; i >= 0; i -= stride) {
             const age_factor = 1 - trail[i].age / q('trail_length');
             const velocity_factor = Math.max(
               TRAIL_MIN_INTENSITY,

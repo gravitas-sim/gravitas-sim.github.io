@@ -326,6 +326,24 @@ let conservationBaseline = null;
 let modelBaseline = null;
 let modelEvent = null;
 let lastModelEnergy = null;
+// The first event since the last readout, measured around its own step: the
+// model energy just before it and as the next step begins. A readout's
+// previous total would fold in drift and any other event in between.
+let pendingEvent = null;
+
+engineEvents.probe = phase => {
+  if (!modelBaseline) return;
+  if (phase === 'before') {
+    if (pendingEvent) return;
+    pendingEvent = {
+      kind: engineEvents.last,
+      before: conservedQuantities().model.energy,
+      after: null,
+    };
+  } else if (pendingEvent && pendingEvent.after === null) {
+    pendingEvent.after = conservedQuantities().model.energy;
+  }
+};
 
 const takeModelBaseline = q => {
   modelBaseline = {
@@ -360,6 +378,7 @@ export const resetConservationBaseline = () => {
   };
   takeModelBaseline(now);
   modelEvent = null;
+  pendingEvent = null;
   return conservationBaseline;
 };
 
@@ -495,11 +514,15 @@ export const conservationDrift = (fresh = false) => {
     modelBaseline && engineEvents.count !== modelBaseline.events;
   const now = cachedConservedQuantities(fresh || eventSince);
   if (eventSince) {
+    const around = pendingEvent;
     modelEvent = {
-      kind: engineEvents.last,
-      change: now.model.energy - lastModelEnergy,
+      kind: around ? around.kind : engineEvents.last,
+      change: around
+        ? (around.after ?? now.model.energy) - around.before
+        : now.model.energy - lastModelEnergy,
       atTime: simulationTime,
     };
+    pendingEvent = null;
     takeModelBaseline(now);
   }
   lastModelEnergy = now.model.energy;

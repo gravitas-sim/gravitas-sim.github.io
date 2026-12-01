@@ -686,7 +686,7 @@
     display: none;
   }
 
-  .ui-container .overlay-row [aria-disabled] {
+  .ui-container .overlay-row [aria-disabled="true"] {
     opacity: 0.6;
   }
 
@@ -2360,7 +2360,8 @@
     }
   }
   @media (max-width: 767px) {
-    body.investigation-aux .inv-where-row {
+    /* The step line only: the depth notice and its button stay. */
+    body.investigation-aux :not(#investigationDepthNote) > .inv-where-row {
       display: none;
     }
   }

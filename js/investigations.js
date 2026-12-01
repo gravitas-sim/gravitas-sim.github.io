@@ -480,10 +480,10 @@ function probeContext() {
     habitability: body => {
       const planet = body || selected;
       if (!planet) return null;
-      const star = primaryFor(planet);
+      let star = primaryFor(planet); // a moon's primary is its planet: go on up
+      while (/^(Planet|GasGiant)$/.test(star?.kind)) star = primaryFor(star);
       if (!star) return null;
       const props = stellarPropertiesFor(star);
-      if (!props) return null;
       const model = habitableZoneModelFromSettings(SETTINGS);
       const bounds = habitableZoneBounds(props, model);
       const dx = planet.pos.x - star.pos.x;
