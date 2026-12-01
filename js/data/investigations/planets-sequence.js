@@ -915,6 +915,7 @@ const COMET_SETUP = {
   camera: { zoom: 1.5, pan: { x: 0, y: 0 } },
 };
 const COMET_BIND = { sun: { name: 'Sol' } };
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 /** A comet on a bound orbit (the one named, else the selected body), with its closest and furthest distance in AU, or null. */
 const chosenComet = (ctx, name) => {
   const b = name ? (ctx.bodies || []).find(x => x.name === name) : ctx.selected;
@@ -981,25 +982,17 @@ export const COMETS_AND_THE_SUN = {
   prerequisites: [],
   tags: ['solar-system', 'orbits'],
   lock: { placement: true, inspector: true },
-  // Revised with the solar-system scenario's revision 2: the sandbox's Halley is
-  // now on Halley's orbit, so the model-against-real contrast moves to ISON.
   retired: {
-    'halley-heat-predict': {
-      to: 'ison-heat-predict',
-      release: '3.1',
-      was: {
-        en: 'Predict the temperature of the real Halley at its closest approach, 0.586 AU, set against the sandbox’s model Halley.',
-        es: 'Predecir la temperatura del Halley real en su aproximación mínima, 0,586 UA, frente al Halley modelo del sandbox.',
-      },
-    },
-    'the-real-halley': {
-      to: 'the-real-ison',
-      release: '3.1',
-      was: {
-        en: 'Work out the temperature of the real Halley at 0.586 AU.',
-        es: 'Calcular la temperatura del Halley real a 0,586 UA.',
-      },
-    },
+    'halley-heat-predict': WAS(
+      'ison-heat-predict',
+      'Predict the temperature of the real Halley at its closest approach, 0.586 AU, set against the sandbox’s model Halley.',
+      'Predecir la temperatura del Halley real en su aproximación mínima, 0,586 UA, frente al Halley modelo del sandbox.'
+    ),
+    'the-real-halley': WAS(
+      'the-real-ison',
+      'Work out the temperature of the real Halley at 0.586 AU.',
+      'Calcular la temperatura del Halley real a 0,586 UA.'
+    ),
   },
   objectives: [
     'Read the closest and furthest distance from the Sun of a comet you choose, from its orbit in the sandbox',
@@ -1201,7 +1194,7 @@ export const COMETS_AND_THE_SUN = {
       title: 'How hot is a sungrazer?',
       body: `The comet the sandbox calls ISON starts at 0.2 AU, moved out so it does not
              start inside the Sun as the sandbox draws it. The real Comet ISON came to
-             <strong>0.012 AU</strong> from the Sun&rsquo;s centre in November 2013, about
+             <strong>0.012 AU</strong> from the Sun&rsquo;s center in November 2013, about
              two solar radii above its surface.`,
       prompt: 'At that distance a bare nucleus is at about&hellip;',
       options: ['360 K', '620 K', '2,500 K', '25,000 K'],

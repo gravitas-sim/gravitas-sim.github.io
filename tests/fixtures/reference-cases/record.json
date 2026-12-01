@@ -12,20 +12,20 @@
     {
       "case": "R1",
       "rate": "30",
-      "substeps": 1,
-      "step": 0.166667
+      "substeps": 4,
+      "step": 0.0416667
     },
     {
       "case": "R1",
       "rate": "60",
-      "substeps": 1,
-      "step": 0.0833333
+      "substeps": 2,
+      "step": 0.0416667
     },
     {
       "case": "R1",
       "rate": "clamp",
-      "substeps": 1,
-      "step": 0.25
+      "substeps": 5,
+      "step": 0.05
     },
     {
       "case": "R2",
@@ -165,8 +165,8 @@
       "case": "R1",
       "quantity": "angularMomentum",
       "rate": "30",
-      "step": 0.166667,
-      "value": 3.254e-14,
+      "step": 0.0416667,
+      "value": 6.094e-14,
       "bound": 1e-12,
       "pass": true,
       "limit": ""
@@ -176,8 +176,8 @@
       "case": "R1",
       "quantity": "angularMomentum",
       "rate": "60",
-      "step": 0.0833333,
-      "value": 3.415e-14,
+      "step": 0.0416667,
+      "value": 6.094e-14,
       "bound": 1e-12,
       "pass": true,
       "limit": ""
@@ -187,8 +187,8 @@
       "case": "R1",
       "quantity": "angularMomentum",
       "rate": "clamp",
-      "step": 0.25,
-      "value": 2.355e-14,
+      "step": 0.05,
+      "value": 4.332e-14,
       "bound": 1e-12,
       "pass": true,
       "limit": ""
@@ -209,9 +209,9 @@
       "case": "R1",
       "quantity": "energy",
       "rate": "30",
-      "step": 0.166667,
-      "value": 0.00002778,
-      "bound": 0.00005556,
+      "step": 0.0416667,
+      "value": 0.000001736,
+      "bound": 0.000003472,
       "pass": true,
       "limit": ""
     },
@@ -220,9 +220,9 @@
       "case": "R1",
       "quantity": "energy",
       "rate": "60",
-      "step": 0.0833333,
-      "value": 0.000006944,
-      "bound": 0.00001389,
+      "step": 0.0416667,
+      "value": 0.000001736,
+      "bound": 0.000003472,
       "pass": true,
       "limit": ""
     },
@@ -231,9 +231,9 @@
       "case": "R1",
       "quantity": "energy",
       "rate": "clamp",
-      "step": 0.25,
-      "value": 0.0000625,
-      "bound": 0.000125,
+      "step": 0.05,
+      "value": 0.0000025,
+      "bound": 0.000005,
       "pass": true,
       "limit": ""
     },
@@ -253,7 +253,7 @@
       "case": "R1",
       "quantity": "growth",
       "rate": "30",
-      "step": 0.166667,
+      "step": 0.0416667,
       "value": 1,
       "bound": 1.5,
       "pass": true,
@@ -264,7 +264,7 @@
       "case": "R1",
       "quantity": "growth",
       "rate": "60",
-      "step": 0.0833333,
+      "step": 0.0416667,
       "value": 1,
       "bound": 1.5,
       "pass": true,
@@ -275,7 +275,7 @@
       "case": "R1",
       "quantity": "growth",
       "rate": "clamp",
-      "step": 0.25,
+      "step": 0.05,
       "value": 1,
       "bound": 1.5,
       "pass": true,
@@ -297,9 +297,9 @@
       "case": "R1",
       "quantity": "period",
       "rate": "30",
-      "step": 0.166667,
-      "value": 0.00001968,
-      "bound": 0.00005556,
+      "step": 0.0416667,
+      "value": 0.00000123,
+      "bound": 0.000003472,
       "pass": true,
       "limit": ""
     },
@@ -308,9 +308,9 @@
       "case": "R1",
       "quantity": "period",
       "rate": "60",
-      "step": 0.0833333,
-      "value": 0.000004919,
-      "bound": 0.00001389,
+      "step": 0.0416667,
+      "value": 0.00000123,
+      "bound": 0.000003472,
       "pass": true,
       "limit": ""
     },
@@ -319,9 +319,9 @@
       "case": "R1",
       "quantity": "period",
       "rate": "clamp",
-      "step": 0.25,
-      "value": 0.00004427,
-      "bound": 0.000125,
+      "step": 0.05,
+      "value": 0.000001771,
+      "bound": 0.000005,
       "pass": true,
       "limit": ""
     },
@@ -1700,7 +1700,7 @@
       "value": 0,
       "bound": 0,
       "condition": "solar-system at the full tier against full",
-      "hash": "78a8f5b1a59bbb6a",
+      "hash": "2b22b1c1dcd1f49a",
       "bodies": 35,
       "pass": true,
       "limit": ""
@@ -1712,7 +1712,7 @@
       "value": 0,
       "bound": 0,
       "condition": "solar-system at the low tier against full",
-      "hash": "78a8f5b1a59bbb6a",
+      "hash": "2b22b1c1dcd1f49a",
       "bodies": 35,
       "pass": true,
       "limit": ""
@@ -1724,7 +1724,7 @@
       "value": 0,
       "bound": 0,
       "condition": "solar-system at the ultra tier against full",
-      "hash": "78a8f5b1a59bbb6a",
+      "hash": "2b22b1c1dcd1f49a",
       "bodies": 35,
       "pass": true,
       "limit": ""
@@ -1813,19 +1813,19 @@
     "R5.position@clamp"
   ],
   "reported": {
-    "R1@60": {
-      "endPositionOverA": 0.003091,
-      "stepsPerOrbit": 2384,
+    "R1@120": {
+      "endPositionOverA": 0.0007727,
+      "stepsPerOrbit": 4769,
       "orbitsRun": 100,
-      "periodsMeasured": 99,
-      "omegaDt": 0.002635
+      "periodsMeasured": 100,
+      "omegaDt": 0.001318
     },
-    "R1@30": {
-      "endPositionOverA": 0.01236,
-      "stepsPerOrbit": 1192,
+    "R1@60": {
+      "endPositionOverA": 0.0007727,
+      "stepsPerOrbit": 4769,
       "orbitsRun": 100,
-      "periodsMeasured": 99,
-      "omegaDt": 0.00527
+      "periodsMeasured": 100,
+      "omegaDt": 0.001318
     },
     "R3@120": {
       "endSeparationOverA": 0.00009658,
@@ -1834,11 +1834,11 @@
       "omegaDt": 0.0006588
     },
     "R1@clamp": {
-      "endPositionOverA": 0.02782,
-      "stepsPerOrbit": 794.8,
+      "endPositionOverA": 0.001113,
+      "stepsPerOrbit": 3974,
       "orbitsRun": 100,
-      "periodsMeasured": 99,
-      "omegaDt": 0.007906
+      "periodsMeasured": 100,
+      "omegaDt": 0.001581
     },
     "R3@60": {
       "endSeparationOverA": 0.0001717,
@@ -1852,6 +1852,13 @@
       "orbitsRun": 50,
       "omegaDt": 0.001054
     },
+    "R1@30": {
+      "endPositionOverA": 0.0007727,
+      "stepsPerOrbit": 4769,
+      "orbitsRun": 100,
+      "periodsMeasured": 100,
+      "omegaDt": 0.001318
+    },
     "R2@120": {
       "endPositionOverA": 0.01079,
       "stepsPerOrbit": 8142,
@@ -1859,13 +1866,6 @@
       "periodsMeasured": 29,
       "turnAngle": 0.004787,
       "shadowAmplitude": 0.07342
-    },
-    "R1@120": {
-      "endPositionOverA": 0.0007727,
-      "stepsPerOrbit": 4769,
-      "orbitsRun": 100,
-      "periodsMeasured": 100,
-      "omegaDt": 0.001318
     },
     "R2@60": {
       "endPositionOverA": 0.01332,
@@ -1881,16 +1881,13 @@
       "orbitsRun": 50,
       "omegaDt": 0.001129
     },
+    "R6.control@60": {
+      "deletedAtHundredThousandAU": 0
+    },
     "R6.control@30": {
       "deletedAtHundredThousandAU": 0
     },
     "R6.control@120": {
-      "deletedAtHundredThousandAU": 0
-    },
-    "R6.control@60": {
-      "deletedAtHundredThousandAU": 0
-    },
-    "R6.control@clamp": {
       "deletedAtHundredThousandAU": 0
     },
     "R4@120": {
@@ -1908,13 +1905,8 @@
       "turnAngle": 0.005632,
       "shadowAmplitude": 0.07342
     },
-    "R2@clamp": {
-      "endPositionOverA": 0.01553,
-      "stepsPerOrbit": 6785,
-      "orbitsRun": 30,
-      "periodsMeasured": 30,
-      "turnAngle": 0.005745,
-      "shadowAmplitude": 0.07342
+    "R6.control@clamp": {
+      "deletedAtHundredThousandAU": 0
     },
     "R4@60": {
       "closestApproach": 13.06,
@@ -1922,6 +1914,14 @@
       "endTime": 1200,
       "dvSim": 1.739,
       "dvRef": 1.739
+    },
+    "R2@clamp": {
+      "endPositionOverA": 0.01553,
+      "stepsPerOrbit": 6785,
+      "orbitsRun": 30,
+      "periodsMeasured": 30,
+      "turnAngle": 0.005745,
+      "shadowAmplitude": 0.07342
     },
     "R4@30": {
       "closestApproach": 13.06,

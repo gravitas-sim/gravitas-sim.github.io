@@ -89,6 +89,7 @@ import {
 } from '../scenarios.js';
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
+import { cometStart, cometStartRevision1 } from './comets.js';
 
 // Every type, for a declaration that replaces none of the generated population.
 // prettier-ignore
@@ -1205,60 +1206,6 @@ const realAsteroids = [
   { name: 'Patientia', diameter: 225, distance: 355, mass: 0.000003 },
 ];
 
-// A comet that would start inside the Sun's drawn radius (0.15 AU) is moved out
-// to this perihelion with its table period kept: Comet ISON (0.012 AU) and
-// Lovejoy (0.005 AU). The card says so.
-const COMET_SUN_CLEARANCE_AU = 0.2;
-const SUN_DRAWN_RADIUS_AU = 0.15;
-// The direction of the first comet's perihelion; the rest follow at 30 degrees.
-const COMET_PHASE_OFFSET = 0;
-
-/**
- * Where a famous comet starts (revision 2 of solar-system): on the ellipse of
- * its table period (Kepler's third law, a = P^(2/3) AU) with its table
- * perihelion, at perihelion with the vis-viva speed, or `yearsBeforePerihelion`
- * short of it. A period that no ellipse with that perihelion can have (a < q:
- * Shoemaker-Levy 9, whose 11.3 years is a Jupiter-bound period) gives way to
- * the ellipse its table perihelion and aphelion describe. `theta` is the
- * direction of perihelion from the Sun; the orbit runs counterclockwise.
- *
- * @param {{period: number, perihelion: number, aphelion: number, yearsBeforePerihelion?: number}} c - The table row
- * @param {number} mu - G times the Sun's mass, simulation units
- * @param {number} theta - Direction of perihelion, radians
- * @returns {{pos: {x: number, y: number}, vel: {x: number, y: number}}} Heliocentric start
- */
-export const cometStart = (c, mu, theta) => {
-  let aAu = Math.pow(c.period, 2 / 3);
-  if (aAu < c.perihelion) aAu = (c.perihelion + c.aphelion) / 2;
-  const qAu =
-    c.perihelion < SUN_DRAWN_RADIUS_AU ? COMET_SUN_CLEARANCE_AU : c.perihelion;
-  const a = aAu * SIM_UNITS_PER_AU;
-  const e = 1 - qAu / aAu;
-  // Mean anomaly a whole number of years short of perihelion, then Kepler's
-  // equation by Newton's method (converges from E = M for these e < 1).
-  const years = c.yearsBeforePerihelion || 0;
-  const M = years ? -2 * Math.PI * (years / Math.pow(aAu, 1.5)) : 0;
-  let E = M;
-  for (let k = 0; k < 50; k++) {
-    const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-    E -= dE;
-    if (Math.abs(dE) < 1e-14) break;
-  }
-  const r = a * (1 - e * Math.cos(E));
-  const s = Math.sqrt(1 - e * e);
-  const px = a * (Math.cos(E) - e);
-  const py = a * s * Math.sin(E);
-  const k = Math.sqrt(mu * a) / r;
-  const vx = -k * Math.sin(E);
-  const vy = k * s * Math.cos(E);
-  const ct = Math.cos(theta);
-  const st = Math.sin(theta);
-  return {
-    pos: { x: px * ct - py * st, y: px * st + py * ct },
-    vel: { x: vx * ct - vy * st, y: vx * st + vy * ct },
-  };
-};
-
 const famousComets = [
   {
     name: 'Halley',
@@ -1266,10 +1213,7 @@ const famousComets = [
     perihelion: 0.586,
     aphelion: 35.1,
     diameter: 11,
-    // Started a year short of perihelion, so the pass comes within a minute of
-    // play at the row's speed. The other comets' places on their orbits are not
-    // dated.
-    yearsBeforePerihelion: 1,
+    yearsBeforePerihelion: 1, // its pass within a minute at speed 1
   },
   {
     name: 'Hale-Bopp',
@@ -2358,30 +2302,12 @@ export const buildWorld = ctx => {
           i++
         ) {
           const c = famousComets[i];
-          const drawn = Math.random() * 2 * Math.PI;
-          const mu = G * stars[0].mass;
-          let pos, vel;
-          if (ctx.revision === 1) {
-            const theta = drawn;
-            // Revision 1 (SCENARIO_REVISIONS.md): the table's semi-major axis
-            // at 0.7 of circular speed, so every comet had e = 0.51.
-            const r = ((c.perihelion + c.aphelion) / 2) * 100;
-            const v = Math.sqrt(mu / r) * 0.7;
-            pos = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
-            vel = { x: -v * Math.sin(theta), y: v * Math.cos(theta) };
-          } else {
-            // Perihelia spaced evenly around the Sun, the same in every seed
-            // (the draw above is still taken, so later draws keep their order):
-            // a comet on a real orbit crosses the inner planets fast, and the
-            // planets are drawn far larger than they are, so a random
-            // direction decided by seed whether a named comet struck one.
-            const theta = COMET_PHASE_OFFSET + (2 * Math.PI * i) / 12;
-            ({ pos, vel } = cometStart(c, mu, theta));
-          }
+          const theta = Math.random() * 2 * Math.PI; // drawn in either revision
           yield {
             type: 'Comet',
-            pos,
-            vel,
+            ...(ctx.revision === 1
+              ? cometStartRevision1(c, G * stars[0].mass, theta)
+              : cometStart(c, G * stars[0].mass, (2 * Math.PI * i) / 12)),
             assign: {
               name: c.name,
               period: c.period,
