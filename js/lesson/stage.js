@@ -290,7 +290,7 @@ export function carriedStage(steps, at, shown) {
     if (!shown(steps[i])) continue;
     const stage = stageOf(steps, steps[i]);
     if (stage) return stage;
-    if (steps[i].setup) return null;
+    if (steps[i].setup || steps[i].bind) return null;
   }
   return null;
 }

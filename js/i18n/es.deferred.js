@@ -4326,4 +4326,24 @@ export const ES_DEFERRED = {
     'Elige 0,5 masas solares, pon la edad en 5 Gyr y Q = 100, y lee «Radio de acoplamiento» y el segundo número de «Zona conservadora».',
   'lessonFn.keep05SolarMasses5104':
     'Mantén 0,5 masas solares, 5 Gyr y Q = 100, y lee los dos extremos discontinuos del rango en «Radio de acoplamiento».',
+  'lessonFn.anEccentricityIsANumberFrom104':
+    'Aquí la excentricidad es un número de 0 a 0,6, y una fracción del año está entre 0 y 100 por ciento.',
+  'lessonFn.run1SFractionWasTyped208':
+    'La fracción de la ejecución 1 se escribió a mano, no se tomó del panel. Fija la excentricidad, pulsa Tomar la lectura junto a la fracción y conserva el valor que da, para que quede registrada la excentricidad y el semieje con que se leyó.',
+  'lessonFn.run2SFractionWasTyped208':
+    'La fracción de la ejecución 2 se escribió a mano, no se tomó del panel. Fija la excentricidad, pulsa Tomar la lectura junto a la fracción y conserva el valor que da, para que quede registrada la excentricidad y el semieje con que se leyó.',
+  'lessonFn.run1HasAnEccentricityThat144':
+    'La ejecución 1 tiene una excentricidad que no es la que marcaba el control cuando tomaste su lectura. Escribe la excentricidad que fijaste, o toma la lectura de nuevo.',
+  'lessonFn.run2HasAnEccentricityThat144':
+    'La ejecución 2 tiene una excentricidad que no es la que marcaba el control cuando tomaste su lectura. Escribe la excentricidad que fijaste, o toma la lectura de nuevo.',
+  'lessonFn.theTwoReadingsWereTakenAt157':
+    'Las dos lecturas se tomaron con semiejes mayores distintos. Fija el mismo semieje en las dos ejecuciones y tómalas de nuevo, para que solo difiera el alargamiento de la órbita.',
+  'lessonFn.oneOfYourTwoRunsShould125':
+    'Una de tus dos ejecuciones debería ser circular, con excentricidad 0, para que el alargamiento de la órbita sea la única diferencia.',
+  'lessonFn.yourSecondRunShouldBeEccentric87':
+    'Tu segunda ejecución debería ser excéntrica. Sube la excentricidad y toma la lectura ahí.',
+  'lessonFn.yourEccentricRunWasInsideThe178':
+    'Tu ejecución excéntrica estuvo dentro de la zona tanto tiempo como la circular. Sube la excentricidad hasta que el planeta salga de la zona en algún momento de su año, y toma entonces esa lectura.',
+  'lessonFn.twoRunsWithTheSameAverage146':
+    'Dos ejecuciones con la misma distancia media y dos fracciones distintas del año dentro de la zona. La pantalla siguiente las pone junto a tu predicción.',
 };
