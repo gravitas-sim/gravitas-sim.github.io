@@ -48,6 +48,9 @@ const MOVED = {
 /** One field's value for each cutoff, for the answer key. */
 const byCutoff = field =>
   Object.fromEntries(Object.entries(CUTOFF).map(([c, r]) => [c, r[field]]));
+/** One field's value for each pair of cutoffs (the smaller first), for the answer key. */
+const byPair = pick =>
+  Object.fromEntries(Object.entries(MOVED).map(([k, rows]) => [k, pick(rows)]));
 /** A cutoff, or the group of cutoffs that give the same numbers, in words. */
 const named = c =>
   [4, 6, 10].includes(Number(c)) ? 'cutoffs 4, 6 and 10' : `cutoff ${c}`;
@@ -370,6 +373,7 @@ const EXTENDING_AN_EXPERIMENT = {
           label: 'Trials that change class',
           unit: '',
           want: '1',
+          by: byPair(rows => rows.length),
         },
         {
           id: 'where',
@@ -377,6 +381,7 @@ const EXTENDING_AN_EXPERIMENT = {
           unit: '',
           kind: 'text',
           want: String(MOVED['3|6'][0][1]),
+          by: byPair(rows => (rows.length ? rows[0][1] : 0)),
         },
       ],
       validate: v => {

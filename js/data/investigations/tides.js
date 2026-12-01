@@ -1161,7 +1161,7 @@ const TIDES = {
           return {
             level: 'warn',
             message:
-              'The two distances look swapped between the bodies. Check which density each one was found at.',
+              'One of these distances does not match its body. Press each body in turn, move the slider until red and green match, and read the distance for that body.',
           };
         }
         if (Math.abs(v.ice - cross(600)) > 0.12) {

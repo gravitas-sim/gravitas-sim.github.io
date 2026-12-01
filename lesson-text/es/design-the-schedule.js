@@ -67,6 +67,8 @@ export default {
     },
     'what-the-window-says': {
       title: 'Un pico de ventana del 100%',
+      compare:
+        'Cada observación del calendario regular cae en la misma fase orbital, así que la estrella hace lo mismo cada vez que la miras y las velocidades salen casi idénticas. Una campaña que no ve cambiar la velocidad no puede medir un periodo. Nada del planeta cambió; el calendario regular nunca miró el otro lado de la órbita.',
       body: 'La comparación indica un "pico de ventana peor" para cada calendario: alrededor del <strong>100%</strong> para la cadencia regular y alrededor del <strong>57%</strong> para la irregular.\n\nEse número sale solo de los tiempos de observación. No entra ninguna velocidad: podrías calcularlo antes de observar nada, que es justamente la razón por la que merece la pena calcularlo.',
       prompt: 'Un pico de ventana del 100% significa que el calendario…',
       options: [
