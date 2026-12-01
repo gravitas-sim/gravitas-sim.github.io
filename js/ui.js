@@ -70,7 +70,9 @@ import {
   syncPlacementAvailability,
   canvasPoint,
   placementArmed,
-  updateOrbitHelper,
+  releaseVelocity,
+  placeFromGesture,
+  clearHold,
   objectPickerContains,
 } from './placement.js';
 import {
@@ -290,6 +292,17 @@ hidden
 &#9650;
 </button>
 <button
+class="inspector-icon-btn"
+id="inspectorOrbitHelper"
+type="button"
+title="Place a body on an orbit about a body you choose"
+data-i18n-title="rail.orbitHelper.hint"
+aria-label="Orbit this body"
+data-i18n-aria-label="rail.orbitHelper"
+>
+&#9737;
+</button>
+<button
 class="inspector-delete"
 id="inspectorDelete"
 type="button"
@@ -405,7 +418,7 @@ const starfieldCanvas = document.getElementById('starfieldCanvas');
 // from it but these objects, so every such import closed a cycle.
 // Re-exported below, so that the module's public surface is unchanged by the
 // move to js/preview.js.
-import { checkAreaSweepValidity } from './preview.js';
+import { checkAreaSweepValidity, ensureLaunchPreview } from './preview.js';
 import {
   state,
   SETTINGS,
@@ -949,6 +962,13 @@ canvas.addEventListener(
           state.add_start_world = worldPos;
           state.dragStart = { ...worldPos };
           state.dragCurrent = { ...worldPos };
+          // The same hold state a mouse press sets, so a touch drag draws the
+          // same preview (it never did: the path needs isHolding).
+          state.isHolding = true;
+          state.holdStart = { ...worldPos };
+          state.holdCurrent = { ...worldPos };
+          state.stickyOrbit.active = false;
+          ensureLaunchPreview();
           if (navigator.vibrate) navigator.vibrate(12);
           window.dispatchEvent(new CustomEvent(EV_PLACEMENT_ARMED));
         }, LONG_PRESS_MS);
@@ -982,7 +1002,7 @@ canvas.addEventListener(
 
       if (state.adding_mass) {
         state.dragCurrent = screen_to_world(currentPos);
-        updateOrbitHelper(false);
+        state.holdCurrent = { ...state.dragCurrent };
       } else {
         // Pan the view
         const deltaX = currentPos.x - (state.lastTouchPos?.x || currentPos.x);
@@ -1001,6 +1021,7 @@ canvas.addEventListener(
       }
       state.adding_mass = false;
       state.isDragging = false;
+      clearHold();
       // Pinch zoom handling
       const touch1 = e.touches[0];
       const touch2 = e.touches[1];
@@ -1079,7 +1100,15 @@ canvas.addEventListener(
         // the low tier, so the placed body got the wrong velocity, and on a
         // page where the canvas is not flush with the viewport it was wrong at
         // every tier.
-        const add_end_world = screen_to_world(canvasPoint(touch));
+        const lifted = screen_to_world(canvasPoint(touch));
+        // The release is where the last move left the finger, which is what the
+        // preview drew: the lift's own coordinates can differ from it (a
+        // synthetic or coalesced touchend put the body's launch 25 px off the
+        // path the student was shown), and "what the preview shows is what
+        // happens on release" has to hold on touch too.
+        const add_end_world = state.dragCurrent
+          ? { x: state.dragCurrent.x, y: state.dragCurrent.y }
+          : lifted;
 
         // Validate both start and end world coordinates
         if (
@@ -1102,15 +1131,14 @@ canvas.addEventListener(
           return;
         }
 
-        const vel = {
-          x: (add_end_world.x - state.add_start_world.x) * 3,
-          y: (add_end_world.y - state.add_start_world.y) * 3,
-        };
-        placeBody(state.add_start_world, vel);
+        // The release every input shares (js/placement.js): the launch rule,
+        // or the circular snap when the preview showed it.
+        const vel = releaseVelocity(state.add_start_world, add_end_world);
+        placeFromGesture(state.add_start_world, vel);
 
         state.adding_mass = false;
         state.isDragging = false;
-        state.orbit_helper.preview = null;
+        clearHold();
       }
 
       state.touch_active = false;
