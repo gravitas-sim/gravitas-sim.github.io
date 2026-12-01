@@ -465,7 +465,8 @@ const GRAVITY_ASSIST = {
     {
       sid: 'why-not-mirror-image',
       bind: ASSIST,
-      requires: ['write-down-both-columns'],
+      // The gain and the loss it compares were read in the step before.
+      requires: ['read-the-comparison'],
       type: 'question',
       kind: 'choice',
       title: 'Why is the loss smaller than the gain?',
