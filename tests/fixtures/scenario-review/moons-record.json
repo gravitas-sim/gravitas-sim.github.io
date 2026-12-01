@@ -1,0 +1,2424 @@
+{
+  "format": "gravitas.scenario-record/1",
+  "claims": "tests/fixtures/scenario-review/moons-claims.json",
+  "note": "Measured by tools/scenario-review-moons.mjs against the claims and tolerances committed in moons-claims.json; no bound here was chosen after a run. ring-gap and roche-pass legs are those of tools/tides-scenarios.mjs (display-record.json).",
+  "members": {
+    "earth-moon-system": {
+      "seeds": [
+        "audit",
+        "audit-2"
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "the Moon's orbit",
+        "period": 248.71,
+        "step": 0.0833333,
+        "stepsPerPeriod": 2984.52,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "stable",
+          "value": [
+            0.9979,
+            1.0021
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stable",
+          "value": [
+            0.99895,
+            1.0011
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stable",
+          "value": [
+            0.99947,
+            1.0005
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": [
+            0.9979,
+            1.0021
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": [
+            0.99895,
+            1.0011
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "bodies",
+          "value": 2,
+          "bound": {
+            "value": 2,
+            "what": "bodies (no star)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "mass-ratio",
+          "value": 0.0123,
+          "bound": {
+            "value": 0.0123,
+            "tolerance": 0.02,
+            "measure": "Moon mass over Earth mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Moon mass over Earth mass"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "size-ratio",
+          "value": 0.25,
+          "bound": {
+            "value": 0.2727,
+            "tolerance": 0.02,
+            "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "drawn radii 3 and 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "separation-radii",
+          "value": 2.91667,
+          "bound": {
+            "value": 60.3,
+            "tolerance": 0.02,
+            "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "35 u over a drawn Earth radius of 12 u"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "period-ratio",
+          "value": 118.75,
+          "bound": {
+            "value": 0.0748,
+            "tolerance": 0.02,
+            "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Moon period 248.71 t over a Kepler year at G = 9000 of 2.0944 t (about 43370 days in that year)"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": [
+            0.99947,
+            1.0005
+          ],
+          "bound": {
+            "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "separation over three Moon periods (746.13 t) as a share of the start"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "inspector-radius",
+          "value": 6371,
+          "bound": {
+            "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "size-ratio",
+          "separation-radii",
+          "period-ratio"
+        ],
+        "notRun": [],
+        "leans": {
+          "size-ratio": "REFRAME",
+          "separation-radii": "REFRAME",
+          "period-ratio": "REFRAME"
+        }
+      }
+    },
+    "galilean-resonance": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "Io's orbit",
+        "period": 680.726,
+        "step": 0.992063,
+        "stepsPerPeriod": 686.171,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "periods",
+          "value": [
+            1,
+            2.00742,
+            4.04287,
+            9.43024
+          ],
+          "bound": {
+            "values": [
+              1,
+              2.0073,
+              4.0441,
+              9.4331
+            ],
+            "tolerance": 0.005,
+            "measure": "period of each moon over Io's, from the turns of its angle about Jupiter over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "periods 680.808, 1366.67, 2752.42, 6420.18 t from the turns of each longitude over 31314.5 t"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "axes",
+          "value": [
+            1,
+            1.59125,
+            2.53835,
+            4.46458
+          ],
+          "bound": {
+            "values": [
+              1,
+              1.591,
+              2.538,
+              4.463
+            ],
+            "tolerance": 0.005,
+            "measure": "semi-major axis of each moon over Io's, osculating, at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "europa-excess",
+          "value": 0.364739,
+          "bound": {
+            "value": 0.37,
+            "unit": "percent",
+            "tolerance": 0.0136,
+            "measure": "(P_Europa / P_Io / 2 - 1) in percent, from the built periods; half a unit of the last stated digit of 0.37 is 0.005 percent points (1.4%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "percent, from the built periods (the osculating axes at t = 0)"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "callisto-near-7-3",
+          "value": 0.0295826,
+          "bound": {
+            "value": 0.03,
+            "unit": "percent",
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "percent"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "scale",
+          "value": 100.001,
+          "bound": {
+            "value": 100,
+            "tolerance": 0.02,
+            "measure": "Io's semi-major axis in km at the row's length unit over its real 421800 km, with the AU as 100 length units"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Io's axis 28.1956 u = 42180600 km"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "laplace-librates",
+          "value": [
+            182.54,
+            5.1567
+          ],
+          "bound": {
+            "bound": 90,
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "primary-kind",
+          "value": "StarObject",
+          "bound": {
+            "measure": "recorded, not judged: the kind Jupiter is built as and the count the panel gives (461 owns the wording; 470 the drawing)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "Jupiter is built in the stars list; 1 star(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1,
+            1.0003,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "periods",
+          "value": [
+            1,
+            2.00754,
+            4.04318,
+            9.43099
+          ],
+          "bound": {
+            "values": [
+              1,
+              2.0073,
+              4.0441,
+              9.4331
+            ],
+            "tolerance": 0.005,
+            "measure": "period of each moon over Io's, from the turns of its angle about Jupiter over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "periods 680.732, 1366.6, 2752.32, 6419.98 t from the turns of each longitude over 31313.5 t"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "axes",
+          "value": [
+            1,
+            1.59125,
+            2.53835,
+            4.46458
+          ],
+          "bound": {
+            "values": [
+              1,
+              1.591,
+              2.538,
+              4.463
+            ],
+            "tolerance": 0.005,
+            "measure": "semi-major axis of each moon over Io's, osculating, at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "europa-excess",
+          "value": 0.364739,
+          "bound": {
+            "value": 0.37,
+            "unit": "percent",
+            "tolerance": 0.0136,
+            "measure": "(P_Europa / P_Io / 2 - 1) in percent, from the built periods; half a unit of the last stated digit of 0.37 is 0.005 percent points (1.4%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "percent, from the built periods (the osculating axes at t = 0)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "callisto-near-7-3",
+          "value": 0.0295826,
+          "bound": {
+            "value": 0.03,
+            "unit": "percent",
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "percent"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "scale",
+          "value": 100.001,
+          "bound": {
+            "value": 100,
+            "tolerance": 0.02,
+            "measure": "Io's semi-major axis in km at the row's length unit over its real 421800 km, with the AU as 100 length units"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Io's axis 28.1956 u = 42180600 km"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "laplace-librates",
+          "value": [
+            182.97,
+            6.0103
+          ],
+          "bound": {
+            "bound": 90,
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "primary-kind",
+          "value": "StarObject",
+          "bound": {
+            "measure": "recorded, not judged: the kind Jupiter is built as and the count the panel gives (461 owns the wording; 470 the drawing)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "Jupiter is built in the stars list; 1 star(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1,
+            1.0003,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "periods",
+          "value": [
+            1,
+            2.00754,
+            4.04318,
+            9.431
+          ],
+          "bound": {
+            "values": [
+              1,
+              2.0073,
+              4.0441,
+              9.4331
+            ],
+            "tolerance": 0.005,
+            "measure": "period of each moon over Io's, from the turns of its angle about Jupiter over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "periods 680.731, 1366.6, 2752.32, 6419.97 t from the turns of each longitude over 31313.5 t"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "axes",
+          "value": [
+            1,
+            1.59125,
+            2.53835,
+            4.46458
+          ],
+          "bound": {
+            "values": [
+              1,
+              1.591,
+              2.538,
+              4.463
+            ],
+            "tolerance": 0.005,
+            "measure": "semi-major axis of each moon over Io's, osculating, at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "europa-excess",
+          "value": 0.364739,
+          "bound": {
+            "value": 0.37,
+            "unit": "percent",
+            "tolerance": 0.0136,
+            "measure": "(P_Europa / P_Io / 2 - 1) in percent, from the built periods; half a unit of the last stated digit of 0.37 is 0.005 percent points (1.4%)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "percent, from the built periods (the osculating axes at t = 0)"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "callisto-near-7-3",
+          "value": 0.0295826,
+          "bound": {
+            "value": 0.03,
+            "unit": "percent",
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "percent"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "scale",
+          "value": 100.001,
+          "bound": {
+            "value": 100,
+            "tolerance": 0.02,
+            "measure": "Io's semi-major axis in km at the row's length unit over its real 421800 km, with the AU as 100 length units"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Io's axis 28.1956 u = 42180600 km"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "laplace-librates",
+          "value": [
+            182.98,
+            6.0212
+          ],
+          "bound": {
+            "bound": 90,
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "primary-kind",
+          "value": "StarObject",
+          "bound": {
+            "measure": "recorded, not judged: the kind Jupiter is built as and the count the panel gives (461 owns the wording; 470 the drawing)"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "Jupiter is built in the stars list; 1 star(s), 0 gas giant(s)"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1,
+            1.0003,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "europa-excess"
+        ],
+        "notRun": [],
+        "leans": {
+          "europa-excess": "REFRAME"
+        }
+      }
+    },
+    "broken-laplace-resonance": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "Io's orbit",
+        "period": 680.726,
+        "step": 0.992063,
+        "stepsPerPeriod": 686.171,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "europa-out",
+          "value": 1.01,
+          "bound": {
+            "value": 1.01,
+            "tolerance": 0.002,
+            "measure": "Europa's semi-major axis here over that of galilean-resonance, at t = 0, osculating"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Europa's axis over the lock's"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "laplace-circulates-once",
+          "value": 367.34,
+          "bound": {
+            "range": [
+              288,
+              432
+            ],
+            "measure": "the unwrapped Laplace argument over 46 Io orbits turns by 360 degrees within 20 percent (288 to 432), in one direction"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "unwrapped change of the argument over 46 Io orbits, degrees"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "rate-estimate",
+          "value": 7.98198,
+          "bound": {
+            "value": 7.826,
+            "tolerance": 0.2,
+            "measure": "degrees per Io orbit from a straight-line fit of the unwrapped argument over at least 10 Io orbits, against 360/46 = 7.83 within 20 percent"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees per Io orbit, fit over 46 orbits"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1.0001,
+            1.0004,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "europa-out",
+          "value": 1.01,
+          "bound": {
+            "value": 1.01,
+            "tolerance": 0.002,
+            "measure": "Europa's semi-major axis here over that of galilean-resonance, at t = 0, osculating"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Europa's axis over the lock's"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "laplace-circulates-once",
+          "value": 368.25,
+          "bound": {
+            "range": [
+              288,
+              432
+            ],
+            "measure": "the unwrapped Laplace argument over 46 Io orbits turns by 360 degrees within 20 percent (288 to 432), in one direction"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "unwrapped change of the argument over 46 Io orbits, degrees"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "rate-estimate",
+          "value": 8.00243,
+          "bound": {
+            "value": 7.826,
+            "tolerance": 0.2,
+            "measure": "degrees per Io orbit from a straight-line fit of the unwrapped argument over at least 10 Io orbits, against 360/46 = 7.83 within 20 percent"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees per Io orbit, fit over 46 orbits"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1.0001,
+            1.0004,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "moons about Jupiter"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "europa-out",
+          "value": 1.01,
+          "bound": {
+            "value": 1.01,
+            "tolerance": 0.002,
+            "measure": "Europa's semi-major axis here over that of galilean-resonance, at t = 0, osculating"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Europa's axis over the lock's"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "laplace-circulates-once",
+          "value": 368.29,
+          "bound": {
+            "range": [
+              288,
+              432
+            ],
+            "measure": "the unwrapped Laplace argument over 46 Io orbits turns by 360 degrees within 20 percent (288 to 432), in one direction"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "unwrapped change of the argument over 46 Io orbits, degrees"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "rate-estimate",
+          "value": 8.00264,
+          "bound": {
+            "value": 7.826,
+            "tolerance": 0.2,
+            "measure": "degrees per Io orbit from a straight-line fit of the unwrapped argument over at least 10 Io orbits, against 360/46 = 7.83 within 20 percent"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees per Io orbit, fit over 46 orbits"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "stable",
+          "value": [
+            1.0001,
+            1.0004,
+            1.0003,
+            1.0005
+          ],
+          "bound": {
+            "measure": "all four moons alive and each semi-major axis within 5% of its start"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "KEEP",
+        "failing": [],
+        "notRun": [],
+        "leans": {}
+      }
+    },
+    "pluto-and-neptune": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "Neptune's orbit",
+        "period": 23166,
+        "step": 56.8182,
+        "stepsPerPeriod": 407.722,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets, with one star"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "neptune-axis",
+          "value": 30.0699,
+          "bound": {
+            "value": 30.07,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Neptune's semi-major axis about the Sun at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "pluto-axis",
+          "value": 39.4027,
+          "bound": {
+            "value": 39.403,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Pluto's semi-major axis about the Sun at t = 0 (the exact 3:2 value of the table)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "period-ratio",
+          "value": 1.46909,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "measure": "Pluto's period over Neptune's from the turns of each heliocentric angle over the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Neptune 1.6167 turns, Pluto 1.1005 turns in 37559.5 t"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "years-per-second",
+          "value": 265.989,
+          "bound": {
+            "value": 270,
+            "tolerance": 0.02,
+            "measure": "model years (the real Neptune period read as 164.79 model years) elapsed in one second of play at 60 frames a second"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "37500 t per second at 30 frames a second, 140.98 t per model year"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "argument-librates",
+          "value": [
+            100.47,
+            80
+          ],
+          "bound": {
+            "bound": 150,
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "period-ratio-long",
+          "value": 1.50007,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "supersedes": "period-ratio",
+            "measure": "Pluto's period over Neptune's from the turns of each mean longitude (a continuous angle) over two libration periods, 39,340 model years"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Neptune 238.706 turns, Pluto 159.13 turns of mean longitude in 39340.2 model years"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "argument-librates-long",
+          "value": [
+            179.51,
+            80.393
+          ],
+          "bound": {
+            "bound": 150,
+            "supersedes": "argument-librates",
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees, over 39340.2 model years (92911 steps)"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "libration-in-play",
+          "value": {
+            "rangeDeg": [
+              99.61,
+              260.3
+            ],
+            "libSeconds": 73.74
+          },
+          "bound": {
+            "measure": "recorded, not judged: the published libration period of 19,670 years in seconds of play at 60 frames a second, and the amplitude measured over the two periods beside the published 82 degrees"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "argument ranged 99.61 to 260.3 degrees (published amplitude 82); one published libration period is 73.74 s of play at 30 frames a second"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "stable",
+          "value": 16.558,
+          "bound": {
+            "measure": "no body lost; Pluto-Neptune minimum separation over the run above 10 AU"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "minimum Pluto-Neptune separation, AU"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "wanderer-bound",
+          "value": {
+            "energy": -0.24403,
+            "aOverNeptune": 1.3628
+          },
+          "bound": {
+            "measure": "recorded, not judged: its specific orbital energy about the Sun by the vis-viva sign (negative is bound) and its semi-major axis over Neptune's"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "bound (negative specific energy): the name misleads"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets, with one star"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "neptune-axis",
+          "value": 30.0699,
+          "bound": {
+            "value": 30.07,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Neptune's semi-major axis about the Sun at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "pluto-axis",
+          "value": 39.4027,
+          "bound": {
+            "value": 39.403,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Pluto's semi-major axis about the Sun at t = 0 (the exact 3:2 value of the table)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "period-ratio",
+          "value": 1.46906,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "measure": "Pluto's period over Neptune's from the turns of each heliocentric angle over the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Neptune 1.6167 turns, Pluto 1.1005 turns in 37556.8 t"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "years-per-second",
+          "value": 266.011,
+          "bound": {
+            "value": 270,
+            "tolerance": 0.02,
+            "measure": "model years (the real Neptune period read as 164.79 model years) elapsed in one second of play at 60 frames a second"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "37500 t per second at 60 frames a second, 140.97 t per model year"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "argument-librates",
+          "value": [
+            100.47,
+            80
+          ],
+          "bound": {
+            "bound": 150,
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "period-ratio-long",
+          "value": 1.50007,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "supersedes": "period-ratio",
+            "measure": "Pluto's period over Neptune's from the turns of each mean longitude (a continuous angle) over two libration periods, 39,340 model years"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Neptune 238.707 turns, Pluto 159.131 turns of mean longitude in 39340.1 model years"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "argument-librates-long",
+          "value": [
+            179.51,
+            80.392
+          ],
+          "bound": {
+            "bound": 150,
+            "supersedes": "argument-librates",
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees, over 39340.1 model years (97335 steps)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "libration-in-play",
+          "value": {
+            "rangeDeg": [
+              99.61,
+              260.3
+            ],
+            "libSeconds": 73.74
+          },
+          "bound": {
+            "measure": "recorded, not judged: the published libration period of 19,670 years in seconds of play at 60 frames a second, and the amplitude measured over the two periods beside the published 82 degrees"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "argument ranged 99.61 to 260.3 degrees (published amplitude 82); one published libration period is 73.74 s of play at 60 frames a second"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stable",
+          "value": 16.557,
+          "bound": {
+            "measure": "no body lost; Pluto-Neptune minimum separation over the run above 10 AU"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "minimum Pluto-Neptune separation, AU"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "wanderer-bound",
+          "value": {
+            "energy": -0.24403,
+            "aOverNeptune": 1.3628
+          },
+          "bound": {
+            "measure": "recorded, not judged: its specific orbital energy about the Sun by the vis-viva sign (negative is bound) and its semi-major axis over Neptune's"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "bound (negative specific energy): the name misleads"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "planets, with one star"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "neptune-axis",
+          "value": 30.0699,
+          "bound": {
+            "value": 30.07,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Neptune's semi-major axis about the Sun at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "pluto-axis",
+          "value": 39.4027,
+          "bound": {
+            "value": 39.403,
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "Pluto's semi-major axis about the Sun at t = 0 (the exact 3:2 value of the table)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "AU"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "period-ratio",
+          "value": 1.46901,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "measure": "Pluto's period over Neptune's from the turns of each heliocentric angle over the run"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "Neptune 1.6167 turns, Pluto 1.1005 turns in 37552.1 t"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "years-per-second",
+          "value": 266.05,
+          "bound": {
+            "value": 270,
+            "tolerance": 0.02,
+            "measure": "model years (the real Neptune period read as 164.79 model years) elapsed in one second of play at 60 frames a second"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "37500 t per second at 120 frames a second, 140.95 t per model year"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "argument-librates",
+          "value": [
+            100.47,
+            80
+          ],
+          "bound": {
+            "bound": 150,
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "mean of the argument and its largest departure from 180, degrees"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "period-ratio-long",
+          "value": 1.50007,
+          "bound": {
+            "value": 1.5,
+            "tolerance": 0.01,
+            "supersedes": "period-ratio",
+            "measure": "Pluto's period over Neptune's from the turns of each mean longitude (a continuous angle) over two libration periods, 39,340 model years"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Neptune 238.711 turns, Pluto 159.134 turns of mean longitude in 39340.2 model years"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "argument-librates-long",
+          "value": [
+            179.51,
+            80.388
+          ],
+          "bound": {
+            "bound": 150,
+            "supersedes": "argument-librates",
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "mean of the argument and its largest departure from 180, degrees, over 39340.2 model years (106184 steps)"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "libration-in-play",
+          "value": {
+            "rangeDeg": [
+              99.61,
+              260.3
+            ],
+            "libSeconds": 73.74
+          },
+          "bound": {
+            "measure": "recorded, not judged: the published libration period of 19,670 years in seconds of play at 60 frames a second, and the amplitude measured over the two periods beside the published 82 degrees"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "argument ranged 99.61 to 260.3 degrees (published amplitude 82); one published libration period is 73.74 s of play at 120 frames a second"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "stable",
+          "value": 16.559,
+          "bound": {
+            "measure": "no body lost; Pluto-Neptune minimum separation over the run above 10 AU"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "minimum Pluto-Neptune separation, AU"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "wanderer-bound",
+          "value": {
+            "energy": -0.24403,
+            "aOverNeptune": 1.3628
+          },
+          "bound": {
+            "measure": "recorded, not judged: its specific orbital energy about the Sun by the vis-viva sign (negative is bound) and its semi-major axis over Neptune's"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "bound (negative specific energy): the name misleads"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "KEEP",
+        "failing": [],
+        "notRun": [],
+        "leans": {},
+        "superseded": [
+          "period-ratio",
+          "argument-librates"
+        ]
+      }
+    },
+    "jupiter-trojans": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": {
+        "watched": "Jupiter's orbit",
+        "period": 1667.3,
+        "step": 3.125,
+        "stepsPerPeriod": 533.536,
+        "minimum": 200,
+        "finding": false
+      },
+      "rows": [
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "probes besides Jupiter (L4 probe, Patroclus, L3 probe, wide orbit probe)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "l3-start",
+          "value": 1,
+          "bound": {
+            "value": 1,
+            "unit": "degree",
+            "tolerance": 0.02,
+            "measure": "180 minus the L3 probe's angle from Jupiter at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees from L3 at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "l4-holds",
+          "value": 8.05696e-7,
+          "bound": {
+            "bound": 1,
+            "measure": "largest departure of the L4 probe's longitude from Jupiter's, less 60 degrees, over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 60 degrees in the rotating frame"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "l3-leaves",
+          "value": 156.849,
+          "bound": {
+            "threshold": 20,
+            "measure": "the L3 probe's longitude from Jupiter's departs from 180 degrees by more than 20 degrees at some time in the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 180 degrees"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "patroclus-period",
+          "value": 12.4405,
+          "bound": {
+            "value": 12.5,
+            "unit": "Jupiter years",
+            "tolerance": 0.02,
+            "measure": "mean time between successive same-direction crossings of Patroclus's extremum of longitude from Jupiter, in Jupiter years of the row"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "2 minima of the angle (extremum), the first at t = 0; Jupiter year 1667.3 t"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "wide-circulates",
+          "value": 2572.24,
+          "bound": {
+            "measure": "the wide orbit probe's unwrapped longitude from Jupiter turns through at least 360 degrees over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees of unwrapped angle"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "stable",
+          "value": true,
+          "bound": {
+            "measure": "the Sun, Jupiter and the four probes alive at the end except where the card says the L3 probe leaves (it must still be alive)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "probes besides Jupiter (L4 probe, Patroclus, L3 probe, wide orbit probe)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "l3-start",
+          "value": 1,
+          "bound": {
+            "value": 1,
+            "unit": "degree",
+            "tolerance": 0.02,
+            "measure": "180 minus the L3 probe's angle from Jupiter at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees from L3 at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "l4-holds",
+          "value": 8.0575e-7,
+          "bound": {
+            "bound": 1,
+            "measure": "largest departure of the L4 probe's longitude from Jupiter's, less 60 degrees, over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 60 degrees in the rotating frame"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "l3-leaves",
+          "value": 156.85,
+          "bound": {
+            "threshold": 20,
+            "measure": "the L3 probe's longitude from Jupiter's departs from 180 degrees by more than 20 degrees at some time in the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 180 degrees"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "patroclus-period",
+          "value": 12.4402,
+          "bound": {
+            "value": 12.5,
+            "unit": "Jupiter years",
+            "tolerance": 0.02,
+            "measure": "mean time between successive same-direction crossings of Patroclus's extremum of longitude from Jupiter, in Jupiter years of the row"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "2 minima of the angle (extremum), the first at t = 0; Jupiter year 1667.3 t"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "wide-circulates",
+          "value": 2572.4,
+          "bound": {
+            "measure": "the wide orbit probe's unwrapped longitude from Jupiter turns through at least 360 degrees over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees of unwrapped angle"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stable",
+          "value": true,
+          "bound": {
+            "measure": "the Sun, Jupiter and the four probes alive at the end except where the card says the L3 probe leaves (it must still be alive)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "bodies",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "probes besides Jupiter (L4 probe, Patroclus, L3 probe, wide orbit probe)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "l3-start",
+          "value": 1,
+          "bound": {
+            "value": 1,
+            "unit": "degree",
+            "tolerance": 0.02,
+            "measure": "180 minus the L3 probe's angle from Jupiter at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees from L3 at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "l4-holds",
+          "value": 8.0575e-7,
+          "bound": {
+            "bound": 1,
+            "measure": "largest departure of the L4 probe's longitude from Jupiter's, less 60 degrees, over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 60 degrees in the rotating frame"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "l3-leaves",
+          "value": 156.85,
+          "bound": {
+            "threshold": 20,
+            "measure": "the L3 probe's longitude from Jupiter's departs from 180 degrees by more than 20 degrees at some time in the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest departure from 180 degrees"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "patroclus-period",
+          "value": 12.4402,
+          "bound": {
+            "value": 12.5,
+            "unit": "Jupiter years",
+            "tolerance": 0.02,
+            "measure": "mean time between successive same-direction crossings of Patroclus's extremum of longitude from Jupiter, in Jupiter years of the row"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "2 minima of the angle (extremum), the first at t = 0; Jupiter year 1667.3 t"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "wide-circulates",
+          "value": 2572.4,
+          "bound": {
+            "measure": "the wide orbit probe's unwrapped longitude from Jupiter turns through at least 360 degrees over the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "degrees of unwrapped angle"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "stable",
+          "value": true,
+          "bound": {
+            "measure": "the Sun, Jupiter and the four probes alive at the end except where the card says the L3 probe leaves (it must still be alive)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "KEEP",
+        "failing": [],
+        "notRun": [],
+        "leans": {}
+      }
+    },
+    "ring-gap": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": null,
+      "rows": [
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "planet-mass",
+          "value": 95.16,
+          "bound": {
+            "value": 95.16,
+            "unit": "Mearth",
+            "tolerance": 0.02,
+            "measure": "the planet's mass at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "ring-count",
+          "value": 200,
+          "bound": {
+            "value": 200,
+            "what": "ring particles"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "resonance-inside-ring",
+          "value": 62.9961,
+          "bound": {
+            "measure": "the 2:1 radius of the resonant moon lies between the ring's inner and outer particle radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "ring 52.06 to 75.94 u"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "shepherd-inside-ring",
+          "value": 72,
+          "bound": {
+            "measure": "the shepherd's orbital radius lies between the ring's inner and outer particle radii"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "moons-heavier",
+          "value": 15150,
+          "bound": {
+            "threshold": 100,
+            "measure": "each moon's mass ratio to the planet over the real ratio (Mimas 6.6e-8, Pan 8.7e-12), at least 100"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "resonant moon 0.001 of the planet (15150 Mimas), shepherd 0.00003 (3448000 Pan)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "ring-thins",
+          "value": 0.7755,
+          "bound": {
+            "bound": 0.75,
+            "measure": "s3.thinning of tests/fixtures/tides/display-thresholds.json: particles in the window about the 2:1 radius over the mean of the flanks after the run, at most 0.75"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "leg s3.thinning of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "lane",
+          "value": 0.9394,
+          "bound": {
+            "bound": 0.6,
+            "measure": "s4b.lane: particles 2 to 4 Hill radii from the shepherd's orbit after the run over the same count at the start, at most 0.6"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "leg s4b.lane of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "resonance-excites",
+          "value": 1.118,
+          "bound": {
+            "threshold": 3,
+            "measure": "s2.eccentricity: mean eccentricity in the window over the flanks, at least 3"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "leg s2.eccentricity of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "not-empty",
+          "value": 1,
+          "bound": {
+            "threshold": 0.9,
+            "measure": "s6.bodies: at least 90 percent of the particles alive and finite after the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "leg s6.bodies of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "control",
+          "value": 1,
+          "bound": {
+            "threshold": 0.85,
+            "measure": "s5.control: with no moon the window ratio stays at least 0.85 and the window eccentricity below 0.01"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "leg s5.control.thinning of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "REFRAME or CORRECT",
+        "failing": [
+          "ring-thins",
+          "lane",
+          "resonance-excites"
+        ],
+        "notRun": [],
+        "leans": {
+          "ring-thins": "CORRECT",
+          "lane": "CORRECT",
+          "resonance-excites": "CORRECT"
+        }
+      }
+    },
+    "roche-pass": {
+      "seeds": [
+        1
+      ],
+      "rates": [
+        30,
+        60,
+        120
+      ],
+      "stepsPerPeriod": null,
+      "rows": [
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "particles",
+          "value": 60,
+          "bound": {
+            "value": 60,
+            "what": "clump particles"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "periapsis",
+          "value": 1.29747,
+          "bound": {
+            "value": 1.3,
+            "unit": "planet radii",
+            "tolerance": 0.02,
+            "measure": "the clump's periapsis from the built state, over the planet's drawn radius"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "a 193.25 u, e 0.89929"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "inside-limits",
+          "value": 0,
+          "bound": {
+            "measure": "r1.limits: the periapsis is below the rigid limit (1.68) and the fluid limit (3.26) of the tides kernel for the clump's density"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "leg r1.limits of display-record.json (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "stretch",
+          "value": 16.2,
+          "bound": {
+            "threshold": 4,
+            "measure": "r2.stretch: the clump's extent after one free-fall time after periapsis over its start, at least 4"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "leg r2.stretch of display-record.json (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "control",
+          "value": 1.24,
+          "bound": {
+            "bound": 2,
+            "measure": "r3.control: the same clump at 1.5 times the fluid limit grows less than 2"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "leg r3.control of display-record.json (seed 1)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "unbound-start",
+          "value": "see the unbound count in the record",
+          "bound": {
+            "measure": "recorded, not judged: the particles that start unbound (specific energy against the clump's own potential) and where they come from"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "recorded by the tides tool"
+        }
+      ],
+      "verdictSuggested": {
+        "verdict": "KEEP",
+        "failing": [],
+        "notRun": [],
+        "leans": {}
+      }
+    }
+  }
+}
