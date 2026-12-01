@@ -8,6 +8,13 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.title': 'Resumen de la clase',
   'sub.sum.note':
     'Esto es lo que los informes que abrió aquí dicen sobre la clase, calculado en esta página y en ningún otro sitio: no se envía nada y no se guarda nada. No tiene nombres, identificadores de lista ni nombres de archivo. Cada informe cuenta una vez y un duplicado exacto no cuenta. Nunca cambia una nota, una puntuación ni un archivo de calificaciones, y describe los informes que tiene delante; no es un estudio del aprendizaje.',
+  'sub.sum.limits.title': 'Lo que este resumen no dice',
+  'sub.sum.limits.misconception':
+    'Una idea errónea se nombra solo cuando quien creó la investigación la escribió para esa respuesta, con sus palabras en inglés. Una respuesta incorrecta sin ella se muestra tal como se dio y no se explica.',
+  'sub.sum.limits.time':
+    'El tiempo va desde la primera apertura hasta el último guardado que registra un informe, en franjas. Incluye todas las horas fuera y no es tiempo de trabajo efectivo.',
+  'sub.sum.limits.evidence':
+    'Una tabla de evidencia que no coincide con su huella se deja fuera de las magnitudes medidas, y se cuenta cuántas se dejaron fuera.',
   'sub.sum.empty': 'Lea al menos un informe para ver el resumen de la clase.',
   'sub.sum.counts':
     '{n} informes contados el {date}; {dup} duplicados exactos omitidos; {rep} de los informes son intentos repetidos y cada intento cuenta.',
@@ -22,9 +29,29 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.col.step': 'Paso',
   'sub.sum.col.answered': 'Respondidos',
   'sub.sum.col.right':
-    'Correctos, entre las respuestas que Gravitas puede comprobar',
+    'Correctos, entre las respuestas de la versión actual que Gravitas puede comprobar',
   'sub.sum.col.written': 'Respuestas escritas calificadas',
   'sub.sum.col.mark': 'Nota media',
+  'sub.sum.col.version': 'Versión respondida',
+  'sub.sum.version.current': '{m} la versión actual',
+  'sub.sum.version.both': '{n} respondieron la versión anterior, {m} la actual',
+  'sub.sum.version.retired':
+    '{n} respondieron la versión anterior; ningún paso la sustituyó',
+  'sub.sum.version.release': 'revisada en {r}',
+  'sub.sum.version.note':
+    'Algunos informes respondieron un paso antes de revisarse. Esas respuestas se muestran y se cuentan aquí como de la versión anterior; nunca se califican con la pregunta actual, y el porcentaje de correctos cuenta solo las respuestas a la versión actual. Un informe que respondió ambas versiones se cuenta en las dos.',
+  'sub.sum.tries': 'Intentos que llevó un paso',
+  'sub.sum.col.tries.n': 'Informes que registran intentos',
+  'sub.sum.col.tries.median': 'Mediana de intentos',
+  'sub.sum.col.tries.over': 'Necesitaron más de tres intentos',
+  'sub.sum.version.of.current': 'Versión actual',
+  'sub.sum.version.of.earlier': 'Versión anterior',
+  'sub.sum.tries.note':
+    'Un intento es cada vez que se respondió el paso, tal como lo registró el informe. Describe cuánto costó un paso a los informes que tiene delante. No es una clasificación y no ordena ni nombra a ningún estudiante; un informe que no registra intentos queda fuera de esta tabla.',
+  'sub.earlier.summary': 'Respuestas a una versión anterior de un paso: {n}',
+  'sub.earlier.note':
+    'Estos pasos se revisaron después de hacerse este informe. Las respuestas se muestran tal como se dieron y no se califican con la pregunta actual.',
+  'sub.earlier.release': 'revisada en {r}',
   'sub.sum.of': '{a} de {n}',
   'sub.sum.stale':
     '{n} respuestas corresponden a pasos que esta versión ya no tiene y no se cuentan arriba.',
