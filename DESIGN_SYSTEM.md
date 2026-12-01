@@ -329,6 +329,16 @@ pilot, from two or three composed alternatives shown as matched captures and
 chosen by the maintainer; the choice is recorded here when it is made. None has
 been chosen.
 
+### Record page, for finding and reopening one's own work
+
+My work is the pilot of this family (Prompt 370). It is composed inside the existing frame (`ui-page is-wide`, the shared cards, list rows and buttons); no new component, page or store.
+
+**Identity.** A record page answers three questions in this order: what is kept here and where (one line), what do I do first (one button), where is my work. The first action is on the first screen at 1280 and at 390 px. A row says what it is (an investigation, a reading, an answer from an earlier version, an activity), where it came from ("From a lesson") and opens where it was made. Rows are semantic lists. A row that holds a student's own numbers or words shows them as given and never as a score. Every removal goes through one dialog with the backup first and the words "Delete from this device".
+
+**Tiers.** At hand: the one-line statement and Download everything. One step away: the work itself, by section. Advanced: import, move to another device, delete everything, storage figures.
+
+**Rules.** Nothing is listed that the student has not made: an empty profile shows no sequences. A control that cannot succeed is off, with its reason in text beside it. The family's direction beyond this page is **not chosen**; the maintainer chooses it from matched captures, and this page's row is REVISED on that understanding only for its own composition.
+
 ### Workspace for doing
 
 The sandbox is the pilot of this family (Prompt 452). The hierarchy below is
