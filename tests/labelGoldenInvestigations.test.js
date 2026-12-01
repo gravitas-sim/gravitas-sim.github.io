@@ -165,7 +165,9 @@ const originalToFixed = Number.prototype.toFixed;
 function swapped(digits) {
   const x = Number(this);
   if (!Number.isFinite(x)) return '';
-  const text = originalToFixed.call(x, digits);
+  let text = originalToFixed.call(x, digits);
+  // fixed() gives a value that rounds to zero no sign.
+  if (/^-0(\.0*)?$/.test(text)) text = text.slice(1);
   return text.startsWith('-') ? `−${text.slice(1)}` : text;
 }
 
@@ -223,7 +225,7 @@ describe('what the recording can tell apart', () => {
     for (const site of [
       'js/investigations/plotView.js:26:9',
       'js/investigations/plotView.js:426:14',
-      'js/investigations/stepView.js:947:13',
+      'js/investigations/stepView.js:954:13',
       'js/observatory/guides/core.js:361:27',
     ])
       expect(at(site).hyphen).toBe(true);

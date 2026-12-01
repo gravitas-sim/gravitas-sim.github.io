@@ -52,7 +52,7 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1069 | 16.7 MB |
+| JavaScript | 1069 | 16.8 MB |
 | Images | 121 | 830 KB |
 | Stylesheets | 10 | 520 KB |
 | Fonts | 9 | 140 KB |
