@@ -98842,10 +98842,10 @@
      ]
     },
     {
-     "sid": "halley-heat-predict",
+     "sid": "ison-heat-predict",
      "index": 7,
      "type": "predict",
-     "title": "How hot is the real Halley?",
+     "title": "How hot is a sungrazer?",
      "declares": {
       "stage": null,
       "bound": [
@@ -98862,7 +98862,7 @@
       "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": "the-real-halley",
+     "reveal": "the-real-ison",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -98903,10 +98903,10 @@
      ]
     },
     {
-     "sid": "the-real-halley",
+     "sid": "the-real-ison",
      "index": 8,
      "type": "measure",
-     "title": "The real Halley",
+     "title": "The real ISON",
      "declares": {
       "stage": null,
       "bound": [
@@ -99115,17 +99115,17 @@
      "complete": true
     },
     {
-     "predict": "halley-heat-predict",
+     "predict": "ison-heat-predict",
      "predictCollects": true,
-     "heldUntil": "the-real-halley",
+     "heldUntil": "the-real-ison",
      "experiment": [],
      "measure": [
-      "the-real-halley"
+      "the-real-ison"
      ],
      "evidence": [
-      "the-real-halley"
+      "the-real-ison"
      ],
-     "interpret": "the-real-halley",
+     "interpret": "the-real-ison",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,

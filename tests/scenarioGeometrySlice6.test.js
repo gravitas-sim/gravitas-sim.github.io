@@ -26,6 +26,7 @@ import { SCENARIO_GEOMETRY } from '../js/scenarios.js';
 import { ENGINE_GEOMETRY } from '../js/world/build.js';
 import { GEOMETRY_RULES, validateGeometry } from '../js/scenarioPack.js';
 import { digest } from './scenarioDigest.js';
+import { SCENARIO_REVISIONS } from '../js/shareState.js';
 import {
   SLICE6_COUNTS,
   SLICE6_EDGE_IDS,
@@ -38,6 +39,9 @@ import {
 const read = name => JSON.parse(readFileSync(`tests/fixtures/${name}`, 'utf8'));
 const GOLDEN = read('scenarioGeometrySlice6Golden.json');
 const EDGE = read('scenarioGeometrySlice6EdgeGolden.json');
+// The fixtures are the hand-built code's worlds, which the corrected Solar
+// System keeps as its retained revision 1 (SCENARIO_REVISIONS.md): built at 1.
+const ASBUILT = SCENARIO_REVISIONS['solar-system'] ? 1 : undefined;
 
 describe('slice 6: the Solar System builds the world the code built', () => {
   test('it is declared in the engine, and nowhere a pack could carry it', () => {
@@ -64,7 +68,9 @@ describe('slice 6: the Solar System builds the world the code built', () => {
     id => {
       const [key, seed] = id.split('@');
       expect(SLICE6_SEEDS).toContain(Number(seed));
-      expect(worldKey(digest(key, Number(seed)))).toEqual(GOLDEN[id]);
+      expect(worldKey(digest(key, Number(seed), null, ASBUILT))).toEqual(
+        GOLDEN[id]
+      );
     }
   );
 
@@ -74,7 +80,12 @@ describe('slice 6: the Solar System builds the world the code built', () => {
     const at = id.indexOf('@');
     if (low) setTier('low');
     try {
-      const d = digest(id.slice(0, at), 1, JSON.parse(id.slice(at + 1)));
+      const d = digest(
+        id.slice(0, at),
+        1,
+        JSON.parse(id.slice(at + 1)),
+        ASBUILT
+      );
       expect(worldKey(d)).toEqual(EDGE[full]);
     } finally {
       if (low) setTier('full');
@@ -117,8 +128,8 @@ describe('slice 6: the Solar System builds the world the code built', () => {
 });
 
 describe('slice 6: the world against its closed forms', () => {
-  const world = (pending = null) => {
-    digest('solar-system', 1, pending);
+  const world = (pending = null, revision) => {
+    digest('solar-system', 1, pending, revision);
     return physics;
   };
   const G = 1;
@@ -168,12 +179,62 @@ describe('slice 6: the world against its closed forms', () => {
     const vesta = w.asteroids.find(a => a.name === 'Vesta');
     expect(vesta.massInCeres).toBeCloseTo(vesta.mass / w.asteroids[0].mass, 0);
     expect(w.comets).toHaveLength(10);
-    const halley = w.comets[0];
-    expect(halley.name).toBe('Halley');
-    expect(Math.hypot(halley.pos.x, halley.pos.y)).toBeCloseTo(
+    expect(w.comets[0].name).toBe('Halley');
+    // Revision 1: at the table's semi-major axis, 0.7 of circular speed.
+    const old = world(null, 1).comets[0];
+    expect(Math.hypot(old.pos.x, old.pos.y)).toBeCloseTo(
       ((0.586 + 35.1) / 2) * 100,
       9
     );
+  });
+
+  test('revision 2: each comet on the ellipse of its table period with its table perihelion', () => {
+    const w = world({ num_comets: 12 });
+    const mu = G * w.stars[0].mass;
+    const el = c => {
+      const r = Math.hypot(c.pos.x, c.pos.y);
+      const v2 = c.vel.x ** 2 + c.vel.y ** 2;
+      const E = v2 / 2 - mu / r;
+      const h = c.pos.x * c.vel.y - c.pos.y * c.vel.x;
+      const a = -mu / (2 * E);
+      const e = Math.sqrt(1 + (2 * E * h * h) / (mu * mu));
+      return { r, a: a / 100, q: (a * (1 - e)) / 100, h };
+    };
+    // Period in years from a in AU; perihelion as the table gives it, but no
+    // closer than 0.2 AU; Shoemaker-Levy 9 from its perihelion and aphelion.
+    const table = [
+      ['Halley', 76, 0.586],
+      ['Hale-Bopp', 2533, 0.914],
+      ['Hyakutake', 113783, 0.23],
+      ['Shoemaker-Levy 9', 17.0, 5.4],
+      ['Comet ISON', 400000, 0.2],
+      ['Lovejoy', 314, 0.2],
+      ['McNaught', 92, 0.17],
+      ['Pan-STARRS', 110000, 0.3],
+      ['Swift-Tuttle', 133, 0.96],
+      ['Tempel-Tuttle', 33, 0.98],
+      ['Wild 2', 6.4, 1.59],
+      ['Hartley 2', 6.46, 1.05],
+    ];
+    w.comets.forEach((c, i) => {
+      const [name, period, q] = table[i];
+      const o = el(c);
+      expect(c.name).toBe(name);
+      expect(o.a ** 1.5 / period).toBeCloseTo(1, 2);
+      expect(o.q / q).toBeCloseTo(1, 9);
+      expect(o.h).toBeGreaterThan(0); // counterclockwise
+      // at perihelion, except Halley, a year short of it
+      if (i > 0) expect(o.r / 100 / q).toBeCloseTo(1, 9);
+      else expect(o.r / 100).toBeGreaterThan(q * 2);
+    });
+    // the perihelion directions are spaced 30 degrees, the same in every seed
+    const dir = c => Math.atan2(c.pos.y, c.pos.x);
+    const step =
+      (dir(w.comets[2]) - dir(w.comets[1]) + 4 * Math.PI) % (2 * Math.PI);
+    expect(step).toBeCloseTo(Math.PI / 6, 9);
+    const at1 = w.comets.map(dir);
+    digest('solar-system', 42, { num_comets: 12 });
+    physics.comets.forEach((c, k) => expect(dir(c)).toBeCloseTo(at1[k], 9));
   });
 
   test('the asteroid switch and the counts are honored, and a missing Sun is made', () => {

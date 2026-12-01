@@ -201,7 +201,7 @@ describe('the registry and the wire form', () => {
     expect(none.r).toBeUndefined();
     expect(none.v).toBe(2);
     expect(
-      payloadFromSetup({ scenario: 'solar-system', seed: 'a' }).r
+      payloadFromSetup({ scenario: 'retrograde-mars', seed: 'a' }).r
     ).toBeUndefined();
   });
 });
@@ -564,9 +564,9 @@ describe('the writers of item 3: a link newly made carries the revision its orig
       scenario: ID,
       revision: 2,
     });
-    expect(setupFor('solar-system', { seed: 'a', revision: 2 })).toEqual({
+    expect(setupFor('retrograde-mars', { seed: 'a', revision: 2 })).toEqual({
       seed: 'a',
-      scenario: 'solar-system',
+      scenario: 'retrograde-mars',
     });
   });
 
@@ -586,7 +586,7 @@ describe('the writers of item 3: a link newly made carries the revision its orig
 describe('the generated pages differ from the base only in the links of the ids registered', () => {
   // The fixture, and the scenario the teaching pages embed most (a registry
   // entry alone: nothing is built from it here).
-  const IDS = new Set([ID, 'solar-system']);
+  const IDS = new Set([ID, 'retrograde-mars']);
   /** The world links in a text: [fragment, payload] with a raw (r) body. */
   const linksIn = text =>
     [...text.matchAll(/#([123]r[A-Za-z0-9_-]+)/g)].map(m => m[1]);
@@ -631,38 +631,40 @@ describe('the generated pages differ from the base only in the links of the ids 
     });
     const base = await make();
     register('retained');
-    SCENARIO_REVISIONS['solar-system'] = {
+    SCENARIO_REVISIONS['retrograde-mars'] = {
       revision: 2,
       earlier: { 1: 'retained' },
     };
     const revised = await make();
-    delete SCENARIO_REVISIONS['solar-system'];
-    delete SCENARIO_REVISIONS[ID];
+    try {
+      // The Library: the cards of the two scenarios, and nothing else.
+      expect(onlyIdLinksDiffer(base.library, revised.library)).toBe(2);
 
-    // The Library: the cards of the two scenarios, and nothing else.
-    expect(onlyIdLinksDiffer(base.library, revised.library)).toBe(2);
+      // The teaching pages: every page that differs differs in links of ID only
+      // (an embed on a page of an investigation that uses the scenario).
+      expect(revised.adoption.pages.map(p => p.file)).toEqual(
+        base.adoption.pages.map(p => p.file)
+      );
+      let changed = 0;
+      base.adoption.pages.forEach((page, i) => {
+        const other = revised.adoption.pages[i];
+        if (page.html === other.html) return;
+        changed += 1;
+        expect(onlyIdLinksDiffer(page.html, other.html)).toBeGreaterThan(0);
+      });
+      expect(changed).toBeGreaterThan(0);
 
-    // The teaching pages: every page that differs differs in links of ID only
-    // (an embed on a page of an investigation that uses the scenario).
-    expect(revised.adoption.pages.map(p => p.file)).toEqual(
-      base.adoption.pages.map(p => p.file)
-    );
-    let changed = 0;
-    base.adoption.pages.forEach((page, i) => {
-      const other = revised.adoption.pages[i];
-      if (page.html === other.html) return;
-      changed += 1;
-      expect(onlyIdLinksDiffer(page.html, other.html)).toBeGreaterThan(0);
-    });
-    expect(changed).toBeGreaterThan(0);
-
-    // The demos: a demonstration of another scenario is the same payload.
-    expect(Object.keys(revised.demos)).toEqual(Object.keys(base.demos));
-    for (const id of Object.keys(base.demos)) {
-      const a = await decodePayload(base.demos[id]);
-      const b = await decodePayload(revised.demos[id]);
-      if (IDS.has(a.s)) expect(b).toMatchObject({ v: 3, r: 2 });
-      else expect(b).toEqual(a);
+      // The demos: a demonstration of another scenario is the same payload.
+      expect(Object.keys(revised.demos)).toEqual(Object.keys(base.demos));
+      for (const id of Object.keys(base.demos)) {
+        const a = await decodePayload(base.demos[id]);
+        const b = await decodePayload(revised.demos[id]);
+        if (IDS.has(a.s)) expect(b).toMatchObject({ v: 3, r: 2 });
+        else expect(b).toEqual(a);
+      }
+    } finally {
+      delete SCENARIO_REVISIONS['retrograde-mars'];
+      delete SCENARIO_REVISIONS[ID];
     }
   }, 120_000);
 });

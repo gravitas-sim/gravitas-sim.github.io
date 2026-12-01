@@ -110,6 +110,7 @@ describe('what ships', () => {
       'lagrange-point-lab',
       'rogue-encounter',
       'slingshot',
+      'solar-system',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
       expect(SCENARIO_IDS).toContain(id);

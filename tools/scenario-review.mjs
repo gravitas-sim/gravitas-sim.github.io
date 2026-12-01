@@ -103,6 +103,7 @@ const BOUND_KEYS = [
   'step',
   'limitSeparations',
   'threshold',
+  'exceptions',
   'radiusAU',
   'what',
   'unnoticed',

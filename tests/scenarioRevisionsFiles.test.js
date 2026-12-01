@@ -107,15 +107,19 @@ describe('a course pack scenario item', () => {
   test('the builder writes the revision only for an id at revision 2 or more', () => {
     const d = { freshId: x => x, lesson: 'tides', today: '2026-11-23' };
     d.scenarioTitle = id => id;
-    expect(newCourseItem('scenario', d).revision).toBeUndefined();
-    SCENARIO_REVISIONS['solar-system'] = {
-      revision: 2,
-      earlier: { 1: 'retained' },
-    };
+    // The builder's default scenario is solar-system, which ships corrected
+    // (revision 2): set it aside to see the item an unregistered id makes.
+    const shipped = SCENARIO_REVISIONS['solar-system'];
+    delete SCENARIO_REVISIONS['solar-system'];
     try {
+      expect(newCourseItem('scenario', d).revision).toBeUndefined();
+      SCENARIO_REVISIONS['solar-system'] = {
+        revision: 2,
+        earlier: { 1: 'retained' },
+      };
       expect(newCourseItem('scenario', d).revision).toBe(2);
     } finally {
-      delete SCENARIO_REVISIONS['solar-system'];
+      SCENARIO_REVISIONS['solar-system'] = shipped;
     }
     // Choosing another scenario drops the key, and choosing a corrected one adds it.
     register();

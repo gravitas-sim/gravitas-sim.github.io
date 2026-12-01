@@ -915,6 +915,7 @@ const COMET_SETUP = {
   camera: { zoom: 1.5, pan: { x: 0, y: 0 } },
 };
 const COMET_BIND = { sun: { name: 'Sol' } };
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 /** A comet on a bound orbit (the one named, else the selected body), with its closest and furthest distance in AU, or null. */
 const chosenComet = (ctx, name) => {
   const b = name ? (ctx.bodies || []).find(x => x.name === name) : ctx.selected;
@@ -971,7 +972,7 @@ export const COMETS_AND_THE_SUN = {
   thumbnail: 'images/scenarios/solar-system.webp',
   title: 'Comets and the Sun',
   subtitle:
-    'A model comet’s orbit from the sandbox, how hot it gets at each end, the real Halley as a transfer case, and which way its tails point',
+    'A comet’s orbit from the sandbox, how hot it gets at each end, the sungrazer ISON as a transfer case, and which way its tails point',
   duration: '15-25 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -981,6 +982,18 @@ export const COMETS_AND_THE_SUN = {
   prerequisites: [],
   tags: ['solar-system', 'orbits'],
   lock: { placement: true, inspector: true },
+  retired: {
+    'halley-heat-predict': WAS(
+      'ison-heat-predict',
+      'Predict the temperature of the real Halley at its closest approach, 0.586 AU, set against the sandbox’s model Halley.',
+      'Predecir la temperatura del Halley real en su aproximación mínima, 0,586 UA, frente al Halley modelo del sandbox.'
+    ),
+    'the-real-halley': WAS(
+      'the-real-ison',
+      'Work out the temperature of the real Halley at 0.586 AU.',
+      'Calcular la temperatura del Halley real a 0,586 UA.'
+    ),
+  },
   objectives: [
     'Read the closest and furthest distance from the Sun of a comet you choose, from its orbit in the sandbox',
     'Estimate the temperature of a bare comet nucleus at each end of its orbit, using the emission temperature and its inverse square-root law',
@@ -996,10 +1009,11 @@ export const COMETS_AND_THE_SUN = {
       body: `A comet is a few kilometers of ice and dust on a long orbit. Far from the Sun
              it is dark and inert. Near the Sun the ice turns to gas, the gas and dust
              escape and make a <strong>coma</strong> and two tails. The sandbox here has
-             the Sun, the eight planets and comets. They carry the names of famous
-             comets, but the sandbox starts each one at the distance of its average orbit
-             with 70 percent of the speed of a circular orbit, so they are
-             <strong>model comets on orbits of their own</strong>, not the real orbits.`,
+             the Sun, the eight planets and twelve famous comets, each on an orbit with
+             the real comet&rsquo;s period and closest approach to the Sun. Halley starts a
+             year before its closest approach; the others start at it. Two that pass
+             almost through the Sun, ISON and Lovejoy, are moved out to 0.2 AU so they do
+             not start inside the Sun as the sandbox draws it.`,
       tip: 'The comets move quickly. Pause to read a number; run it again to watch the tails.',
       time: { speed: 1, paused: true },
       setup: COMET_SETUP,
@@ -1030,9 +1044,9 @@ export const COMETS_AND_THE_SUN = {
       type: 'explore',
       title: 'Watch the tails',
       body: `Tails show only where a comet is closer to the Sun than about 3 AU, and the
-             readout says when the comet you select is. Halley stays beyond 5.8 AU. Wild 2 and Hartley 2 come in to 1.1 AU and
-             Shoemaker-Levy 9 to 2.1 (faint; the only one on a slower device). Pause the
-             scene, click a comet, and run it again.`,
+             readout says when the comet you select is. Halley comes in to 0.59 AU, Wild 2
+             to 1.59 and Hartley 2 to 1.05; Shoemaker-Levy 9 stays beyond 5.4 AU and never
+             grows one. Pause the scene, click a comet, and run it again.`,
       checklist: [
         'Select a comet that comes inside 3 AU and zoom in on it',
         'Pause it at three points you choose: on the way in, near its closest approach, and on the way out',
@@ -1082,14 +1096,14 @@ export const COMETS_AND_THE_SUN = {
           id: 'peri',
           label: 'Closest approach to the Sun',
           unit: 'AU',
-          want: '5.79',
+          want: '0.59',
           source: { probe: 'peri' },
         },
         {
           id: 'apo',
           label: 'Furthest distance from the Sun',
           unit: 'AU',
-          want: '17.84',
+          want: '35.30',
           source: { probe: 'apo' },
         },
       ],
@@ -1144,13 +1158,13 @@ export const COMETS_AND_THE_SUN = {
           id: 't_peri',
           label: 'Temperature at closest approach',
           unit: 'K',
-          want: '114',
+          want: '360',
         },
         {
           id: 't_apo',
           label: 'Temperature at the furthest distance',
           unit: 'K',
-          want: '65',
+          want: '46',
         },
       ],
       validate: v => {
@@ -1173,57 +1187,60 @@ export const COMETS_AND_THE_SUN = {
       },
     },
     {
-      sid: 'halley-heat-predict',
+      sid: 'ison-heat-predict',
       bind: COMET_BIND,
       type: 'predict',
-      reveal: 'the-real-halley',
-      title: 'How hot is the real Halley?',
-      body: `The comet the sandbox calls Halley is not on Halley&rsquo;s orbit. The real
-             comet comes to about <strong>0.586 AU</strong> from the Sun at its closest,
-             inside the orbit of Venus.`,
+      reveal: 'the-real-ison',
+      title: 'How hot is a sungrazer?',
+      body: `The comet the sandbox calls ISON starts at 0.2 AU, moved out so it does not
+             start inside the Sun as the sandbox draws it. The real Comet ISON came to
+             <strong>0.012 AU</strong> from the Sun&rsquo;s center in November 2013, about
+             two solar radii above its surface.`,
       prompt: 'At that distance a bare nucleus is at about&hellip;',
-      options: ['120 K', '200 K', '360 K', '700 K'],
+      options: ['360 K', '620 K', '2,500 K', '25,000 K'],
       answer: 2,
       hints: [
-        'Closer to the Sun than 1 AU means hotter than the temperature at 1 AU.',
+        '0.012 is about a hundredth, and the square root of a hundredth is a tenth.',
       ],
       because:
-        'About 360 K: the temperature at 1 AU divided by the square root of 0.586 is 360 K, far above the 160 K at which ice turns to gas.',
+        'About 2,500 K: the temperature at 1 AU divided by the square root of 0.012 is 2,515 K. Rock melts below that; the real ISON broke up at its closest approach.',
     },
     {
-      sid: 'the-real-halley',
+      sid: 'the-real-ison',
       bind: COMET_BIND,
       type: 'measure',
-      title: 'The real Halley',
-      body: `Apply the same estimate to the real closest approach of Halley, the
-             distance in the last step, and set it beside your prediction.`,
+      title: 'The real ISON',
+      body: `Apply the same estimate to the real closest approach of ISON, the distance
+             in the last step, and set it beside your prediction.`,
       fields: [
         {
           id: 'q',
-          label: 'The real Halley’s closest approach',
+          label: 'The real ISON’s closest approach',
           unit: 'AU',
-          compute: () => 0.586,
+          compute: () => 0.012,
           decimals: 3,
         },
         {
           id: 't_q',
           label: 'Temperature at the real closest approach',
           unit: 'K',
-          want: '360',
+          want: '2515',
         },
       ],
       validate: v => {
         if (!Number.isFinite(v.t_q)) return null;
-        if (!near(v.t_q, cometTemperature(0.586), 4))
+        if (
+          !near(v.t_q, cometTemperature(0.012), 0.02 * cometTemperature(0.012))
+        )
           return {
             level: 'error',
             message:
-              'Divide 275.5 K by the square root of 0.586, the real closest approach in astronomical units.',
+              'Divide 275.5 K by the square root of 0.012, the real closest approach in astronomical units.',
           };
         return {
           level: 'ok',
           message:
-            '360 K: far above the 160 K at which ice turns to gas, so the real comet does warm enough to grow a tail at the near end of its orbit. The model comet Halley’s orbit never brings it close enough, which is a property of the model and not of comets.',
+            'About 2,500 K, against about 620 K at the sandbox’s 0.2 AU: the estimate cannot hold that close, because the nucleus loses its ice, and then itself, long before it could warm that far. The real ISON did not survive its pass.',
         };
       },
     },
@@ -1263,9 +1280,9 @@ export const COMETS_AND_THE_SUN = {
       body: `A comet&rsquo;s orbit has two ends, here read from the sandbox; a bare nucleus
              is hotter by the square root of the ratio of those distances at the near end;
              ice turns to gas near 160 K, which a bare nucleus reaches at about 3 AU,
-             where the sandbox starts to draw tails. The model Halley, at 5.79 AU and
-             114 K, stays below it, a comet that comes inside 3 AU rises above it, and the
-             real Halley, at 0.586 AU, reaches 360 K. The ion tail always points away from
+             where the sandbox starts to draw tails. Halley, at 0.586 AU, reaches 360 K
+             and grows a tail; Shoemaker-Levy 9, never inside 5.4 AU, stays frozen; and a
+             sungrazer like the real ISON, at 0.012 AU, would pass 2,500 K. The ion tail always points away from
              the Sun, so a comet flies tail first on the way out. A real comet adds what this
              estimate leaves out: its reflectivity, the energy spent turning ice to gas, and
              its spin.`,
@@ -1608,7 +1625,7 @@ export const THE_SCALE_OF_THE_SOLAR_SYSTEM_ES = {
 export const COMETS_AND_THE_SUN_ES = {
   title: 'Los cometas y el Sol',
   subtitle:
-    'La órbita de un cometa modelo en el sandbox, cuánto se calienta en cada extremo, el Halley real como caso de transferencia y hacia dónde apuntan sus colas',
+    'La órbita de un cometa en el sandbox, cuánto se calienta en cada extremo, el rozador del Sol ISON como caso de transferencia y hacia dónde apuntan sus colas',
   objectives: [
     'Leer la distancia mínima y máxima al Sol de un cometa que elijas, en su órbita del sandbox',
     'Estimar la temperatura de un núcleo cometario desnudo en cada extremo de su órbita, con la temperatura de emisión y su ley de la raíz cuadrada inversa',
@@ -1618,7 +1635,7 @@ export const COMETS_AND_THE_SUN_ES = {
   steps: [
     {
       title: 'Una bola de nieve sucia',
-      body: 'Un cometa son unos kilómetros de hielo y polvo en una órbita larga. Lejos del Sol está oscuro e inerte. Cerca del Sol el hielo pasa a gas, y el gas y el polvo escapan y forman una <strong>coma</strong> y dos colas. El sandbox tiene el Sol, los ocho planetas y cometas. Llevan los nombres de cometas famosos, pero el sandbox coloca cada uno a la distancia de su órbita media con el 70 por ciento de la velocidad de una órbita circular, así que son <strong>cometas modelo en órbitas propias</strong>, no las órbitas reales.',
+      body: 'Un cometa son unos kilómetros de hielo y polvo en una órbita larga. Lejos del Sol está oscuro e inerte. Cerca del Sol el hielo pasa a gas, y el gas y el polvo escapan y forman una <strong>coma</strong> y dos colas. El sandbox tiene el Sol, los ocho planetas y doce cometas famosos, cada uno en una órbita con el periodo y la distancia mínima al Sol del cometa real. Halley empieza un año antes de su máxima aproximación; los demás, en ella. Dos que pasan casi a través del Sol, ISON y Lovejoy, se alejan hasta 0,2 UA para que no empiecen dentro del Sol tal como lo dibuja el sandbox.',
       tip: 'Los cometas se mueven deprisa. Pausa para leer un número; reanuda para ver las colas.',
     },
     {
@@ -1637,7 +1654,7 @@ export const COMETS_AND_THE_SUN_ES = {
     },
     {
       title: 'Mira las colas',
-      body: 'Las colas solo se ven donde un cometa está a menos de unas 3 UA del Sol, y la lectura dice cuándo lo está el cometa que seleccionas. Halley se queda más allá de 5,8 UA. Wild 2 y Hartley 2 llegan a 1,1 UA y Shoemaker-Levy 9 a 2,1 (tenue; en un equipo más lento, el único). Pausa la escena, haz clic en un cometa y vuelve a reanudarla.',
+      body: 'Las colas solo se ven donde un cometa está a menos de unas 3 UA del Sol, y la lectura dice cuándo lo está el cometa que seleccionas. Halley llega a 0,59 UA, Wild 2 a 1,59 y Hartley 2 a 1,05; Shoemaker-Levy 9 se queda más allá de 5,4 UA y nunca echa cola. Pausa la escena, haz clic en un cometa y vuelve a reanudarla.',
       checklist: [
         'Selecciona un cometa que llegue a menos de 3 UA y acércate a él',
         'Páusalo en tres puntos que elijas: de camino hacia el Sol, cerca de su máxima aproximación y de camino hacia fuera',
@@ -1682,21 +1699,21 @@ export const COMETS_AND_THE_SUN_ES = {
       ],
     },
     {
-      title: '¿Cuánto calor hace en el Halley real?',
-      body: 'El cometa que el sandbox llama Halley no está en la órbita de Halley. El cometa real se acerca a unos <strong>0,586 UA</strong> del Sol en su punto más cercano, dentro de la órbita de Venus.',
+      title: '¿Cuánto calor hace en un rozador del Sol?',
+      body: 'El cometa que el sandbox llama ISON empieza a 0,2 UA, alejado para que no empiece dentro del Sol tal como lo dibuja el sandbox. El cometa ISON real llegó a <strong>0,012 UA</strong> del centro del Sol en noviembre de 2013, unos dos radios solares por encima de su superficie.',
       prompt: 'A esa distancia un núcleo desnudo está a unos&hellip;',
-      options: ['120 K', '200 K', '360 K', '700 K'],
+      options: ['360 K', '620 K', '2500 K', '25 000 K'],
       hints: [
-        'Más cerca del Sol que 1 UA significa más caliente que la temperatura a 1 UA.',
+        '0,012 es más o menos una centésima, y la raíz cuadrada de una centésima es una décima.',
       ],
       because:
-        'Unos 360 K: la temperatura a 1 UA dividida entre la raíz cuadrada de 0,586 es 360 K, muy por encima de los 160 K a los que el hielo pasa a gas.',
+        'Unos 2500 K: la temperatura a 1 UA dividida entre la raíz cuadrada de 0,012 es 2515 K. La roca se funde por debajo de eso; el ISON real se deshizo en su máxima aproximación.',
     },
     {
-      title: 'El Halley real',
-      body: 'Aplica la misma estimación a la aproximación mínima real de Halley, la distancia del paso anterior, y compárala con tu predicción.',
+      title: 'El ISON real',
+      body: 'Aplica la misma estimación a la aproximación mínima real de ISON, la distancia del paso anterior, y compárala con tu predicción.',
       fields: [
-        { label: 'La aproximación mínima del Halley real' },
+        { label: 'La aproximación mínima del ISON real' },
         { label: 'Temperatura en la aproximación mínima real' },
       ],
     },
@@ -1723,7 +1740,7 @@ export const COMETS_AND_THE_SUN_ES = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'La órbita de un cometa tiene dos extremos, aquí leídos en el sandbox; un núcleo desnudo está más caliente, en el extremo cercano, en la raíz cuadrada del cociente de esas distancias; el hielo pasa a gas hacia los 160 K, que un núcleo desnudo alcanza a unas 3 UA, donde el sandbox empieza a dibujar colas. El Halley modelo, a 5,79 UA y 114 K, se queda por debajo, un cometa que llega a menos de 3 UA sube por encima, y el Halley real, a 0,586 UA, llega a 360 K. La cola de iones apunta siempre lejos del Sol, así que un cometa vuela con la cola por delante al alejarse. Un cometa real añade lo que esta estimación deja fuera: su reflectividad, la energía gastada en pasar el hielo a gas y su giro.',
+      body: 'La órbita de un cometa tiene dos extremos, aquí leídos en el sandbox; un núcleo desnudo está más caliente, en el extremo cercano, en la raíz cuadrada del cociente de esas distancias; el hielo pasa a gas hacia los 160 K, que un núcleo desnudo alcanza a unas 3 UA, donde el sandbox empieza a dibujar colas. Halley, a 0,586 UA, llega a 360 K y echa cola; Shoemaker-Levy 9, nunca a menos de 5,4 UA, sigue helado; y un rozador del Sol como el ISON real, a 0,012 UA, pasaría de 2500 K. La cola de iones apunta siempre lejos del Sol, así que un cometa vuela con la cola por delante al alejarse. Un cometa real añade lo que esta estimación deja fuera: su reflectividad, la energía gastada en pasar el hielo a gas y su giro.',
     },
   ],
 };

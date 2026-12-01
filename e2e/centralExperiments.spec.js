@@ -4434,7 +4434,7 @@ test.describe('the central experiment of each investigation', () => {
     ).toBeVisible();
   });
 
-  test('comets-and-the-sun: a chosen comet shows its tail inside 3 AU, its two distances are taken, and the real Halley reaches 360 K @accepts:ce.comets-and-the-sun', async ({
+  test('comets-and-the-sun: a chosen comet shows its tail inside 3 AU, its two distances are taken, and the real ISON reaches about 2,500 K @accepts:ce.comets-and-the-sun', async ({
     page,
     app,
   }) => {
@@ -4487,15 +4487,15 @@ test.describe('the central experiment of each investigation', () => {
       page.locator('#investigationBody .inv-check.is-ok')
     ).toContainText(/above it/);
 
-    // The real Halley is predicted, then worked out, then set beside the prediction.
-    const halley = await walkToSid(page, plan, 'halley-heat-predict');
-    await commitPredictionHeld(page, halley);
-    await walkToSid(page, plan, 'the-real-halley');
-    await recordFields(page, id, 'the-real-halley', { t_q: '360' });
+    // The real ISON is predicted, then worked out, then set beside the prediction.
+    const ison = await walkToSid(page, plan, 'ison-heat-predict');
+    await commitPredictionHeld(page, ison);
+    await walkToSid(page, plan, 'the-real-ison');
+    await recordFields(page, id, 'the-real-ison', { t_q: '2515' });
     await expect(
       page.locator('#investigationBody .inv-check.is-ok')
     ).toBeVisible();
-    await expectVerdictRevealed(page, plan, halley);
+    await expectVerdictRevealed(page, plan, ison);
     await expectVerdictRevealed(page, plan, predict);
   });
 

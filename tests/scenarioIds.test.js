@@ -188,14 +188,15 @@ describe('share links', () => {
 
   test('a link is written at version 2, naming the scenario by id', () => {
     expect(LINK_VERSION).toBe(2);
-    for (const scenario of ['Solar System', 'solar-system']) {
+    // An id at revision 1 (solar-system ships corrected, so it writes version 3).
+    for (const scenario of ['Kuiper Belt', 'kuiper-belt']) {
       const p = buildPayload({
         scenario,
         seed: 7,
         settings: clone(DEFAULT_SETTINGS),
         DEFAULT_SETTINGS,
       });
-      expect(p).toMatchObject({ v: 2, s: 'solar-system' });
+      expect(p).toMatchObject({ v: 2, s: 'kuiper-belt' });
     }
   });
 
