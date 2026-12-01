@@ -55,10 +55,10 @@ export function bandLuminosity({ observedNm, nuFnu, z, cosmology } = {}) {
       'bad-flux-error',
       'the flux error must be finite and not negative'
     );
-  if (!Number.isFinite(z) || z < 0)
+  if (!Number.isFinite(z) || !(z > 0))
     return refused(
       'bad-redshift',
-      'the redshift must be finite and not negative'
+      'the redshift must be positive and finite: at z = 0 the luminosity distance is zero'
     );
   if (!cosmology || typeof cosmology.luminosityDistance !== 'function')
     return refused(

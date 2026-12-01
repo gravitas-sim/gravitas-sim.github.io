@@ -17,7 +17,8 @@
 //
 // The apparent period is the one between conjunctions as seen from the Earth;
 // the Earth and Jupiter both move, and the line of sight turns, so it differs
-// from the orbital period by up to 0.1 percent (cadence.js: siderealPeriod).
+// from the orbital period by up to about 0.4 percent (0.38 percent for Callisto;
+// cadence.js: siderealPeriod).
 // Pure: no DOM.
 // =============================================================================
 

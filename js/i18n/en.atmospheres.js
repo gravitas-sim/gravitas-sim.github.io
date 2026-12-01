@@ -38,6 +38,8 @@ export const EN_ATMOSPHERES = {
   'atmW.b.row.reading': 'What the difference says',
   'atmW.b.reading.terrestrial':
     'The surface is warmer than sunlight alone gives: the atmosphere keeps heat in.',
+  'atmW.b.reading.terrestrial.neutral':
+    'The surface is about as warm as sunlight alone gives: the difference is too small to read as a greenhouse effect.',
   'atmW.b.reading.terrestrial.below':
     'The surface is not warmer than sunlight alone gives.',
   'atmW.b.reading.giant':

@@ -841,7 +841,7 @@ const VISUAL = {
           emphasis: true,
         });
       }
-      if (r.masses) {
+      if (r.masses?.ok) {
         const a = intervalOf(r.masses.M1.intervals, 0.6827);
         const b = intervalOf(r.masses.M2.intervals, 0.6827);
         rows.push({

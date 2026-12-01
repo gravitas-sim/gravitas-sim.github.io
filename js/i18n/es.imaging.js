@@ -42,6 +42,7 @@ export const ES_IMAGING = {
   'imgW.p.title': 'La trayectoria de una estrella en el cielo',
   'imgW.p.note':
     'Catorce posiciones de una estrella sintética durante casi dos años, cada una con una incertidumbre de 4 milisegundos de arco, hechas con la geometría exacta de la órbita de la Tierra. Elige qué ajustar: un desplazamiento entre dos épocas, un movimiento propio recto o un movimiento propio con paralaje.',
+  'imgW.range': '{lo} a {hi}',
   'imgW.p.legend': 'posiciones · ajuste · este →, norte ↑ (mas)',
   'imgW.p.control.fit': 'Qué ajustar',
   'imgW.p.control.n': 'Épocas usadas',

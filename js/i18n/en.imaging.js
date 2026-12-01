@@ -41,6 +41,7 @@ export const EN_IMAGING = {
   'imgW.p.title': 'The path of a star on the sky',
   'imgW.p.note':
     'Fourteen positions of one synthetic star over about two years, each with a 4 milliarcsecond uncertainty, made from the exact geometry of the Earth’s orbit. Choose what to fit: a two-epoch shift, a straight proper motion, or a proper motion with a parallax.',
+  'imgW.range': '{lo} to {hi}',
   'imgW.p.legend': 'positions · fit · east →, north ↑ (mas)',
   'imgW.p.control.fit': 'What to fit',
   'imgW.p.control.n': 'Epochs used',

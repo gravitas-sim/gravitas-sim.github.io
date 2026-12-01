@@ -523,7 +523,7 @@ const interval = (iv, d = 2) => {
   if (!iv || iv.empty) return '-';
   const lo = Number.isFinite(iv.lo) ? fix(iv.lo, d) : '0';
   const hi = iv.open?.[1] || !Number.isFinite(iv.hi) ? '∞' : fix(iv.hi, d);
-  return `${lo} to ${hi} pc`;
+  return `${t('imgW.range', { lo, hi })} pc`;
 };
 
 const STAR_FIT = {
@@ -948,7 +948,8 @@ const BINARY_FIT = {
     );
     const m = f.mass;
     if (m?.ok) {
-      const iv = x => `${fix(x.lo, 2)} to ${fix(x.hi, 2)} M☉`;
+      const iv = x =>
+        `${t('imgW.range', { lo: fix(x.lo, 2), hi: fix(x.hi, 2) })} M☉`;
       rows.push(
         {
           label: t('imgW.o.row.mass'),
@@ -1265,7 +1266,7 @@ function drawCurve(canvas, v) {
   }
 }
 
-const bin = b => `${fix(b.lo, 1)} to ${fix(b.hi, 1)}`;
+const bin = b => t('imgW.range', { lo: fix(b.lo, 1), hi: fix(b.hi, 1) });
 
 const COMPLETENESS = {
   id: 'field-completeness',

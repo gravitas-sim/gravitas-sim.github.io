@@ -130,7 +130,8 @@ function checkRadius(radius, max) {
 }
 
 /**
- * The rows of a catalog within `radiusArcsec` of a position, nearest first.
+ * The rows of a catalog within `radiusArcsec` of a position, nearest first;
+ * `unpropagated` counts the rows left out because they could not be propagated.
  * @param {object} cat
  * @param {{raDeg: number, decDeg: number, radiusArcsec: number, toEpoch?: number}} q
  *   toEpoch propagates the catalog first; without it the stored positions are used.
@@ -155,8 +156,12 @@ export function coneSearch(cat, { raDeg, decDeg, radiusArcsec, toEpoch }) {
   const u = unitVectors(ra, dec);
   const c = unitVectors([raDeg], [decDeg]);
   const members = [];
+  let unpropagated = 0;
   for (let j = 0; j < u.length / 3; j++) {
-    if (valid && !valid[j]) continue;
+    if (valid && !valid[j]) {
+      unpropagated++;
+      continue;
+    }
     const d = separationArcsec(u, j, c, 0);
     if (d <= radiusArcsec * (1 + RADIUS_TOLERANCE))
       members.push({ index: j, distanceArcsec: d });
@@ -164,7 +169,14 @@ export function coneSearch(cat, { raDeg, decDeg, radiusArcsec, toEpoch }) {
   members.sort(
     (p, q) => p.distanceArcsec - q.distanceArcsec || p.index - q.index
   );
-  return { status: 'ok', version: VERSION, members, n: members.length };
+  return {
+    status: 'ok',
+    version: VERSION,
+    members,
+    n: members.length,
+    // Rows that could not be propagated to toEpoch, left out of the search.
+    unpropagated,
+  };
 }
 
 /** For each valid row of A: its candidates in B within the radius. */

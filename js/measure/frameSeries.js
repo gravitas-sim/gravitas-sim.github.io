@@ -83,10 +83,13 @@ export const RULES = Object.freeze({
     centroidSigma: 0.3,
   }),
   comparison: Object.freeze({ max: 5, minSnr: 20, alpha: 0.001, minTest: 3 }),
+  /** A star counts as measured in a frame at this signal to noise, with a positive net. */
+  detection: Object.freeze({ minSnr: 5 }),
   alpha: 0.001,
 });
 
 const refuse = (code, extra = {}) => ({ ok: false, code, ...extra });
+const isDetected = star => star.net > 0 && star.snr >= RULES.detection.minSnr;
 const sorted = a => a.slice().sort((x, y) => x - y);
 const median = a => {
   const s = sorted(a);
@@ -897,6 +900,8 @@ function assemble(seq, params, s) {
     const f = frames.get(k);
     const star = f.stars.find(x => x.id === t);
     if (!star.ok) phRefused.push({ k, code: star.code, star: t });
+    else if (!isDetected(star))
+      phRefused.push({ k, code: 'not-detected', star: t });
   }
   const used = useK;
   const col = id => used.map(k => frames.get(k).stars.find(x => x.id === id));
@@ -906,11 +911,11 @@ function assemble(seq, params, s) {
   const gaps = {};
   for (const m of marks) {
     const c = col(m.id);
-    if (c.every(x => x.ok)) {
+    if (c.every(x => x.ok && isDetected(x))) {
       net[m.id] = c.map(x => x.net);
       sig[m.id] = c.map(x => x.sigma);
       complete.push(m.id);
-    } else gaps[m.id] = c.filter(x => !x.ok).length;
+    } else gaps[m.id] = c.filter(x => !(x.ok && isDetected(x))).length;
   }
   const targetSnr = net[t] ? median(col(t).map(x => x.snr)) : null;
   const pq = [

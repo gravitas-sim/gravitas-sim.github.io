@@ -375,7 +375,7 @@ export function solveNight(observations, options = {}) {
     rows.shared = used.map(o => o.sigmaM ?? 0);
   }
   let priorRow = false;
-  if (prior && !useExtinction) {
+  if (prior && !useExtinction && withK) {
     // The site's coefficient as one more observation of k: a Gaussian prior.
     priorRow = true;
     rows.y.push(prior.k);

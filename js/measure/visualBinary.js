@@ -306,15 +306,38 @@ export function massFraction(fit, epochs) {
   };
 }
 
+/** Tries a mass fraction draw gets before the fraction is refused. */
+const MAX_FRACTION_TRIES = 1000;
+
+/**
+ * One draw of the mass fraction B, a normal truncated to (0, 1) by redrawing, or
+ * null when MAX_FRACTION_TRIES redraws all fall outside it.
+ * @param {{value: number, sigma: number}} fraction
+ * @param {() => number} g - a standard normal draw
+ */
+export function drawFraction(fraction, g) {
+  for (let k = 0; k < MAX_FRACTION_TRIES; k++) {
+    const B = fraction.value + fraction.sigma * g();
+    if (B > 0 && B < 1) return B;
+  }
+  return null;
+}
+
 /** M1 and M2 from the sum's and the fraction's draws together (a seeded Monte Carlo). */
 function massesOf(fit, sum, fraction) {
   const { draws, g } = sumDraws(fit, sum, 'masses');
   const m1 = new Float64Array(draws.length);
   const m2 = new Float64Array(draws.length);
+  // A fraction far outside (0, 1) would be redrawn for ever: a draw gets a
+  // fixed number of tries, and a fraction that spends them is refused.
   for (let i = 0; i < draws.length; i++) {
-    let B;
-    do B = fraction.value + fraction.sigma * g();
-    while (!(B > 0 && B < 1));
+    const B = drawFraction(fraction, g);
+    if (B === null)
+      return refuse(
+        'fraction-outside-range',
+        'the mass fraction is too far outside 0 to 1 to draw masses from',
+        { value: fraction.value, sigma: fraction.sigma }
+      );
     m1[i] = (1 - B) * draws[i];
     m2[i] = B * draws[i];
   }

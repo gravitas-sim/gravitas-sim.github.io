@@ -69,7 +69,7 @@ export function meanAxisDetected({
 /** The sentences a lesson must put beside a histogram of a numbered catalog. */
 export const SELECTION_ASSUMES = Object.freeze([
   'the catalog holds the objects that were found, not the objects there are',
-  'discovery favours the large and the near: an object at twice the distance must be about 2.5 magnitudes more luminous to be seen',
+  'discovery favours the large and the near: an object at twice the distance must be about 3 to 4 magnitudes more luminous (V = H + 5 log10(r(r-1)), r from 2 to 3 AU, doubled) to be seen',
   'so the histogram is skewed inward, and the outer belt and the small bodies are under-counted by amounts this file can state only for a stated model',
   'a gap measured in a catalog is a gap in what was found; where the resonance also hides bodies from the survey the two cannot be told apart here',
 ]);

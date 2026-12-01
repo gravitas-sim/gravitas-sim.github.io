@@ -172,9 +172,25 @@ const reachOf = (model, fwhm) =>
     ? Math.ceil(5 * fwhm)
     : Math.ceil(6 * fwhm * SIGMA_PER_FWHM) + 1;
 
-const parOf = (psf, s) =>
+/**
+ * The share of a Moffat source's light inside its window, a centred source on
+ * the grid: the window stops at 5 FWHM, and a small beta puts much of the light
+ * beyond it. The source is scaled up by its inverse so the window holds the
+ * flux it was given (1 for a Gaussian, whose window holds all but ~1e-9).
+ */
+const windowShare = psf => {
+  if (psf.model !== 'moffat') return 1;
+  const R = reachOf(psf.model, psf.fwhm);
+  const n = 2 * R + 1;
+  const { m } = modelPixels(psf.model, [1, R, R, psf.fwhm, psf.beta], 0, 0, n);
+  let sum = 0;
+  for (let i = 0; i < m.length; i++) sum += m[i];
+  return sum > 0 && sum <= 1 ? sum : 1;
+};
+
+const parOf = (psf, s, share = windowShare(psf)) =>
   psf.model === 'moffat'
-    ? [s.flux, s.x, s.y, psf.fwhm, psf.beta]
+    ? [s.flux / share, s.x, s.y, psf.fwhm, psf.beta]
     : [s.flux, s.x, s.y, psf.fwhm];
 
 /**
@@ -187,10 +203,11 @@ export function expectedMap(width, height, sources, psf) {
   const R = reachOf(psf.model, psf.fwhm);
   const n = 2 * R + 1;
   const windows = [];
+  const share = windowShare(psf);
   for (const s of sources) {
     const x0 = Math.round(s.x) - R;
     const y0 = Math.round(s.y) - R;
-    const { m } = modelPixels(psf.model, parOf(psf, s), x0, y0, n);
+    const { m } = modelPixels(psf.model, parOf(psf, s, share), x0, y0, n);
     windows.push({ x0, y0, n });
     for (let j = 0; j < n; j++) {
       const y = y0 + j;
@@ -390,15 +407,7 @@ export function appliesTo(curveConditions, other) {
 
 /** Peak fraction of a source's light in its brightest pixel (centred on a pixel). */
 const peakFraction = psf =>
-  modelPixels(
-    psf.model,
-    psf.model === 'moffat'
-      ? [1, 0, 0, psf.fwhm, psf.beta]
-      : [1, 0, 0, psf.fwhm],
-    -1,
-    -1,
-    3
-  ).m[4];
+  modelPixels(psf.model, parOf(psf, { flux: 1, x: 0, y: 0 }), -1, -1, 3).m[4];
 
 /**
  * Set a run up on an adapted frame: the checks, the detector on the frame as it

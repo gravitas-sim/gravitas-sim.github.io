@@ -530,10 +530,12 @@ export function measure(a, s) {
   });
   // The instrumental magnitude, -2.5 log10 of the rate in electrons a second;
   // a nondetection has the magnitude of its limit instead.
+  // A rate left in its own unit (adu/s with no gain) is a rate already.
+  const per = a.unit === 'adu/s' ? 1 : a.exposure;
   if (detected) {
-    out.mag = -2.5 * Math.log10(p.net / a.exposure);
+    out.mag = -2.5 * Math.log10(p.net / per);
     out.magSigma = (2.5 / Math.LN10) * (sigma / p.net);
-  } else out.magLimit = -2.5 * Math.log10((SIGMA_DETECT * sigma) / a.exposure);
+  } else out.magLimit = -2.5 * Math.log10((SIGMA_DETECT * sigma) / per);
   return out;
 }
 

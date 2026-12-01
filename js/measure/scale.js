@@ -51,7 +51,13 @@ export function areaOf(m) {
  *   |{refused: string, code: string}|null} null when there is no scale
  */
 export function scaleOf(state, { sidecar, permit, pixelScale } = {}) {
-  const pair = state.marks.find(m => m.kind === 'reference-pair' && m.length);
+  const pair = state.marks.find(
+    m =>
+      m.kind === 'reference-pair' &&
+      m.length &&
+      pixelLength(m) > 0 &&
+      m.length.value > 0
+  );
   if (sidecar?.wcs) {
     const ok = permit ?? permits(sidecar, 'astrometry');
     // Refused, the sidecar's scale gives way to a pair the person marked.
@@ -74,11 +80,15 @@ export function scaleOf(state, { sidecar, permit, pixelScale } = {}) {
   const sp = lengthSigma(pair);
   const L = pair.length.value;
   const sL = pair.length.sigma ?? 0;
+  // Coincident points have no length to scale by: no scale, not an infinite one.
+  if (!(p > 0) || !(L > 0)) return null;
   const value = L / p;
+  const sigma = value * Math.hypot(sL / L, sp / p);
+  if (!Number.isFinite(value) || !Number.isFinite(sigma)) return null;
   return {
     value,
     unit: `${pair.length.unit}/pix`,
-    sigma: value * Math.hypot(sL / L, sp / p),
+    sigma,
     source: pair.id,
     pixels: p,
     pixelSigma: sp,

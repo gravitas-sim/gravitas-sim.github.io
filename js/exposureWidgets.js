@@ -380,12 +380,23 @@ const EXPOSURE_PLANNER = {
           }),
         });
     }
-    if (p.limitingMagnitude !== undefined)
+    if (p.limitingMagnitude !== undefined) {
+      // For an extended target the limit is a surface brightness: the total
+      // magnitude over the patch, less 2.5 log10 of its area.
+      const surface = m.source.kind === 'extended';
       rows.push({
-        label: t('expW.row.limit'),
-        value: t('expW.v.limit', { m: fixed(p.limitingMagnitude, 2) }),
+        label: t(surface ? 'expW.row.limitSurface' : 'expW.row.limit'),
+        value: t(surface ? 'expW.v.limitSurface' : 'expW.v.limit', {
+          m: fixed(
+            surface
+              ? p.limitingMagnitude + 2.5 * Math.log10(m.source.areaArcsec2)
+              : p.limitingMagnitude,
+            2
+          ),
+        }),
         emphasis: true,
       });
+    }
     if (p.peakElectrons !== undefined && m.setup.fullWell)
       rows.push({
         label: t('expW.row.peak'),
