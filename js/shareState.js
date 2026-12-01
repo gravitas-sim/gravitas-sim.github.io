@@ -177,6 +177,11 @@ export const COMFORTABLE_URL_LENGTH = 8000;
 
 /** The most a link may inflate to (Prompt 67): a course link is a sixth. */
 export const MAX_INFLATED_BYTES = 8 * COMFORTABLE_URL_LENGTH;
+/** Why a link was not made, in both languages (see encodeTagged). */
+export const ENCODE_TOO_LARGE = Object.freeze({
+  en: 'This is too large to carry in a link. Save it as a file instead.',
+  es: 'Esto es demasiado grande para un enlace. Guárdalo como archivo.',
+});
 const TOO_LARGE =
   'That link holds more than a link can carry. Ask for it as a file.';
 
@@ -621,6 +626,13 @@ export async function encodePayload(payload) {
 export async function encodeTagged(tag, version, payload) {
   const json = JSON.stringify(payload);
   const raw = new TextEncoder().encode(json);
+  // The reader refuses a link that inflates past MAX_INFLATED_BYTES, so do not
+  // make one it would refuse to open.
+  if (raw.length > MAX_INFLATED_BYTES)
+    throw Object.assign(new Error(ENCODE_TOO_LARGE.en), {
+      code: 'tooLarge',
+      messages: ENCODE_TOO_LARGE,
+    });
   const packed = await deflate(raw);
   // Compression can lose on very short payloads: deflate has overhead and a
   // 120-byte seeded link has little to find. Keep whichever is shorter.

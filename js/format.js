@@ -210,7 +210,9 @@ export function formatNumber(value, options = {}) {
  */
 export function fixed(value, decimals, locale) {
   if (!Number.isFinite(value)) return '';
-  const text = value.toFixed(Math.max(0, Math.min(20, decimals)));
+  let text = value.toFixed(Math.max(0, Math.min(20, decimals)));
+  // A value that rounds to zero carries no sign.
+  if (/^-0(\.0*)?$/.test(text)) text = text.slice(1);
   return typesetMinus(inLocale(text, locale).replace(/\u202f/g, ''));
 }
 

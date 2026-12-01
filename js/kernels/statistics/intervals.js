@@ -310,6 +310,17 @@ export function poissonInterval(
     };
   }
   const thr = chi2Quantile(level, 1);
+  if (N === 0) {
+    // No counts: the deviance is 2 L T, so the profile gives only the upper
+    // end, at 2 L T = threshold; the lower end is 0.
+    return {
+      ...common,
+      method: 'poisson-profile',
+      lo: 0,
+      hi: thr / 2 / T,
+      assumes: assumesOf('poisson-profile'),
+    };
+  }
   // x = L / N: the deviance is 2 N (x - 1 - ln x), zero at 1, rising both ways.
   const f = x => 2 * N * (x - 1 - Math.log(x)) - thr;
   const root = (a, b, rising) => {

@@ -249,6 +249,16 @@ export function dopri5(
         s.t = t0 + t;
         if (onStep(h) === false)
           return { accepted, rejected, stopped: true, h };
+        // A merger performed by onStep changes the state in place: read it
+        // back, and re-seed the first stage, which was built from the old one.
+        let changed = false;
+        for (let q = 0; q < N && !changed; q++)
+          if (y[q] !== s.x[q] || y[N + q] !== s.v[q]) changed = true;
+        if (changed) {
+          y.set(s.x, 0);
+          y.set(s.v, N);
+          f(y, k[0]);
+        }
       }
     } else rejected++;
     if (accepted + rejected >= maxSteps) {

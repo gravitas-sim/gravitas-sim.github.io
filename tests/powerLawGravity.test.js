@@ -43,6 +43,7 @@ import {
   runConservation,
   runKeplerSlope,
   runPrecession,
+  meanApsidalAdvance,
   specificAngularMomentum,
   specificEnergy,
   stateAtPeriapsis,
@@ -269,6 +270,15 @@ describe('precession is physical, not numerical', () => {
   test('a non-Newtonian orbit precesses far above that floor', () => {
     const r = runPrecession({ n: 2.2, mu: MU, dt: 0.01, revolutions: 10 });
     expect((r.precession * 180) / Math.PI).toBeGreaterThan(40);
+  });
+
+  test('an advance above half a turn per period is not folded modulo a turn', () => {
+    const r = runPrecession({ n: 2.7, mu: MU, dt: 0.01, revolutions: 4 });
+    expect((r.precession * 180) / Math.PI).toBeGreaterThan(180);
+    const turn = 2 * Math.PI;
+    const swept = [0, 1, 2, 3].map(i => i * (turn + 5.19));
+    expect(meanApsidalAdvance(swept)).toBeCloseTo(5.19, 9);
+    expect(meanApsidalAdvance([0, 1])).toBeNull();
   });
 
   test('the orbit turns the other way below n = 2 than above it', () => {

@@ -625,7 +625,13 @@ export function readFits(source, { isCancelled, onProgress } = {}) {
         values[i] = NaN;
         continue;
       }
-      values[i] = plain ? v : v * bscale + bzero;
+      const scaled = plain ? v : v * bscale + bzero;
+      if (!Number.isFinite(scaled))
+        throw fail(
+          'nonfinite-pixel',
+          `pixel (${x + 1}, ${y + 1}) is not finite once BSCALE and BZERO are applied`
+        );
+      values[i] = scaled;
     }
   }
   onProgress?.(1);
