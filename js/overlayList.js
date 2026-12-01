@@ -200,7 +200,10 @@ export function refresh() {
       row.sw.setAttribute('aria-checked', on);
       row.sw.setAttribute('data-state', on === 'true' ? 'on' : 'off');
     }
-    row.sw.toggleAttribute('aria-disabled', !availability(id).ok);
+    // aria-disabled needs a value: a bare attribute is the empty string, which
+    // ARIA reads as false. Absent when the row can be changed.
+    if (availability(id).ok) row.sw.removeAttribute('aria-disabled');
+    else row.sw.setAttribute('aria-disabled', 'true');
     if (row.sw.getAttribute('aria-label') !== label)
       row.sw.setAttribute('aria-label', label);
     const shown = `${row.name}: ${words}`;
