@@ -658,6 +658,20 @@ export const BOUNDARY = [
     note: 'not a boundary: 2.0.0 ignores a top-level field it does not know (unknownFields: ignored), so a record with a draft opens there with the same answers, attempts and position. The draft is never in `responses`, so no answer, check, report row, backup or submission token carries it. The schema stays 2.',
   },
   {
+    id: 'counted-tries',
+    prompt: 308,
+    kind: 'progress-store',
+    plans:
+      'the value sets of a measure step already counted as a try, kept as `counted` (`<lesson>:<sid>` to the sets and the slip each drew), a top-level field of the progress record written only while one is held, so a reload does not count the same reading again',
+    mutate: doc => ({
+      ...clone(doc),
+      counted: { 'tides:guess': { '[["1.2","c"]]': '' } },
+    }),
+    // 2.0.0 opens the record and reads nothing from the field.
+    expect: 'ignored',
+    note: 'not a boundary: 2.0.0 ignores a top-level field it does not know (unknownFields: ignored), so a record with it opens there with the same answers, attempts and position; the same reading is then counted again there, as it was before. The field is never in `responses`, so no answer, report row, backup or submission token carries it. The schema stays 2.',
+  },
+  {
     id: 'progress-link',
     prompt: 363,
     kind: 'progress-store',

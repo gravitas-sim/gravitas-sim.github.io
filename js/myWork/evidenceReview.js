@@ -39,7 +39,6 @@ import {
 } from '../compare/estimates.js';
 
 const DATA_SOURCES = new Set(['pipeline', 'guide']);
-const DAY = 86400000;
 
 /**
  * Where in the student's work an entry was kept, as a key to filter on and the
@@ -90,12 +89,13 @@ export function reviewRows(entries) {
  * @returns {{from: ?number, to: ?number}}
  */
 export function dayBounds(from, to) {
-  const at = s => {
+  const at = (s, plus = 0) => {
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s ?? '');
-    return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : null;
+    return m ? new Date(+m[1], +m[2] - 1, +m[3] + plus).getTime() : null;
   };
-  const [a, b] = [at(from), at(to)];
-  return { from: a, to: b === null ? null : b + DAY - 1 };
+  // Calendar arithmetic: a day is 23 or 25 hours long where the clock changes.
+  const b = at(to, 1);
+  return { from: at(from), to: b === null ? null : b - 1 };
 }
 
 /**

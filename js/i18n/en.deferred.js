@@ -748,6 +748,7 @@ export const EN_DEFERRED = {
   'inv.run.running': 'Running {run}. The scene comes back after.',
   'inv.run.done': 'Run {run} finished: {readings}.',
   'inv.run.canceled': 'Run canceled. The scene is back as it was.',
+  'inv.run.failed': 'The run did not finish. Try again.',
   'inv.run.none': 'There is no scene to run. Go back a step, then return.',
   'inv.run.same': 'Change {param} before the next run.',
   'inv.run.all': 'Every run is made. Clear them to start again.',

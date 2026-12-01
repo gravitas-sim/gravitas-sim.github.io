@@ -644,6 +644,7 @@ export const resetSaid = step => resetWords().then(m => m.resetSaid(step));
 
 onLocaleChange(() => {
   draw();
+  paint();
   if (shown) paintReset(shown);
   if (leaving) railWords();
   lateWords();

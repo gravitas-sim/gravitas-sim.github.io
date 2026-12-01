@@ -107,14 +107,23 @@ export function sections(records, { t, esc, lang }) {
   const lines = claims.map(r => {
     const cr = stated.get(r.fingerprint);
     const file = files.find(f => f.report.digest === cr.d);
+    const real = file?.report.sections.length;
     return `<li>${esc(
       t(
         !file
           ? 'sub.composed.stated'
-          : file.verified
-            ? 'sub.composed.matched'
-            : 'sub.composed.matchedBad',
-        { name: nameOf(r), n: cr.n, digest: short(cr.d), file: file?.label }
+          : !file.verified
+            ? 'sub.composed.matchedBad'
+            : real === cr.n
+              ? 'sub.composed.matched'
+              : 'sub.composed.matchedCount',
+        {
+          name: nameOf(r),
+          n: cr.n,
+          m: real,
+          digest: short(cr.d),
+          file: file?.label,
+        }
       )
     )}</li>`;
   });
