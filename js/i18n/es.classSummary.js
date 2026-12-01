@@ -12,7 +12,7 @@ export const ES_CLASSSUMMARY = {
   'sub.sum.limits.misconception':
     'Una idea errónea se nombra solo cuando quien creó la investigación la escribió para esa respuesta, con sus palabras en inglés. Una respuesta incorrecta sin ella se muestra tal como se dio y no se explica.',
   'sub.sum.limits.time':
-    'El tiempo va desde la primera apertura hasta el último guardado que registra un informe, en franjas. Incluye todas las horas fuera y no es tiempo dedicado a la tarea.',
+    'El tiempo va desde la primera apertura hasta el último guardado que registra un informe, en franjas. Incluye todas las horas fuera y no es tiempo de trabajo efectivo.',
   'sub.sum.limits.evidence':
     'Una tabla de evidencia que no coincide con su huella se deja fuera de las magnitudes medidas, y se cuenta cuántas se dejaron fuera.',
   'sub.sum.empty': 'Lea al menos un informe para ver el resumen de la clase.',
