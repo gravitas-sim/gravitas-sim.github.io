@@ -593,6 +593,103 @@
     );
   }
 
+  /* The Overlays More sits on the View heading's line while shut. The Tools
+     group fits a 900px window with ten pixels to spare, so a row of its own
+     would not fit (e2e/presentation.spec.js). The summary's target is 24px
+     tall and overlaps only the empty margins around the heading. */
+  .ui-container .rail-view-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+  }
+
+  .ui-container .rail-view-head > .rail-subhead {
+    margin: 0 0 2px;
+  }
+
+  .ui-container .rail-view-head > details {
+    flex: 0 0 auto;
+  }
+
+  .ui-container .rail-view-head > details[open] {
+    flex: 1 0 100%;
+  }
+
+  .ui-container .rail-view-head > details > summary {
+    min-height: 24px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 5px var(--space-2);
+    font-size: var(--text-2xs);
+    line-height: 13px;
+  }
+
+  .ui-container .rail-view-head > details[open] > summary {
+    margin: 0;
+  }
+
+  /* The Overlays list: views as chips, then one row per overlay. */
+  .ui-container .overlay-views {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .ui-container .overlay-views > .rail-chip {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  .ui-container .overlay-list {
+    list-style: none;
+    margin: var(--space-2) 0 0;
+    padding: 0;
+  }
+
+  .ui-container .overlay-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 3px 0;
+  }
+
+  .ui-container .overlay-row > .toggle-button {
+    box-sizing: border-box;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* The list uses the rail's width, not the More's own side padding. */
+  .ui-container #overlayMore > .more-body {
+    padding-inline: 0;
+  }
+
+  .ui-container .overlay-row > .rail-chip {
+    width: auto;
+    justify-self: start;
+    background: none;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .ui-container .overlay-row > .rail-field-note {
+    margin: 0;
+  }
+
+  .ui-container .overlay-row > .rail-field-note:empty {
+    display: none;
+  }
+
+  .ui-container .overlay-row [aria-disabled] {
+    opacity: 0.6;
+  }
+
   /* Three of a kind, one per row. Three columns fits in 57px each, and
      "Protractor" does not fit in 57px in either language - the labels came out
      clipped, which is a worse answer than three tidy rows. */
@@ -1879,7 +1976,33 @@
     body.investigation-open .investigation-panel {
       max-height: var(--lesson-sheet);
     }
-
+    /* A quiet canvas: the controls follow the picture, ahead of the note and
+       the readout, so the sliders that move a mark are the first thing to
+       scroll into view and the picture stays beside them. Focus order is
+       unchanged: the note and the readout are not focusable. */
+    body[data-lesson-canvas='quiet'].investigation-aux:not(
+        .investigation-split
+      )
+      #investigationTool:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+    }
+    body[data-lesson-canvas='quiet'].investigation-aux
+      #investigationTool
+      > * {
+      flex: none;
+      order: 2;
+    }
+    body[data-lesson-canvas='quiet'].investigation-aux
+      #investigationTool
+      > :is(.inv-plot-panel-head, canvas) {
+      order: 0;
+    }
+    body[data-lesson-canvas='quiet'].investigation-aux
+      #investigationTool
+      > :is(.inv-tool-controls, .inv-tool-actions, .more, .inv-presets) {
+      order: 1;
+    }
   }
 
   /* The footer. On a phone the lesson's sheet stands on the transport bar
@@ -1905,6 +2028,12 @@
       --lesson-col: min(380px, 46vw);
       --dock-left: calc(var(--lesson-col) + var(--space-3) + var(--space-2));
       --dock-room: min(var(--lesson-band), 252px);
+    }
+    /* A quiet canvas has no scene behind the dock, so the instrument is the
+       thing the student looks at and takes the room above the step, as far
+       as the band reaches. */
+    body[data-lesson-canvas='quiet'].investigation-open {
+      --dock-room: var(--lesson-band);
     }
     body.investigation-open .investigation-panel {
       top: calc(var(--space-3) + var(--shell-height, 0px));
@@ -1967,6 +2096,30 @@
     body.investigation-lightcurve .investigation-panel,
     body.investigation-open.observing .investigation-panel {
       height: var(--lesson-sheet);
+    }
+    /* A quiet canvas: nothing is behind the dock, so the sheet and the dock
+       share every pixel between the menu button (44 px and the gaps around
+       it) and the transport bar. The dock keeps what the instrument's picture
+       and its heading need (300 px) and the step's sheet takes the rest, so
+       the picture shows whole and the step's words stay readable beside it.
+       Lowering the sheet by its handle gives the dock up to 480 px, as much
+       as the screen holds (the picture and the first slider in full at 812 px,
+       the second a short scroll below). The instrument is the subject here;
+       the criterion for a scene does not apply. A short screen keeps the
+       rule that follows. */
+    @media (min-height: 561px) {
+      body[data-lesson-canvas='quiet'].investigation-aux {
+        --stage-room: calc(
+          100vh - var(--shell-height, 0px) - var(--transport-reserve, 76px) -
+            44px - env(safe-area-inset-top, 0px) - var(--space-2) * 4
+        );
+        --lesson-sheet: max(calc(var(--stage-room) - 300px), 180px);
+        --dock-sheet: min(300px, calc(var(--stage-room) - var(--lesson-sheet)));
+      }
+      body[data-lesson-canvas='quiet'].investigation-aux.lesson-peek {
+        --lesson-sheet: 150px;
+        --dock-sheet: min(480px, calc(var(--stage-room) - var(--lesson-sheet)));
+      }
     }
     /* A screen this short (a phone held sideways, a laptop at 200% zoom) leaves
        the band so little that the sheet came out at 88px (a floor of 150px: the
@@ -2164,6 +2317,63 @@
       overflow: hidden;
       clip-path: inset(50%);
       white-space: nowrap;
+    }
+  }
+}
+
+/* ==========================================================================
+   A step's instrument on a phone and a tablet
+   --------------------------------------------------------------------------
+   The band above is shared by the step's sheet and what the step docks, and a
+   scene still has to keep its third of the window, so the dock is a short
+   scroller there (167 px at 375x812 for every instrument, whose contents run
+   from 750 to 2,100 px). Three general rules, for every step that docks a
+   tool or a plot, whatever the canvas:
+   - the readout and the note go after the sliders, presets and buttons, so the
+     first scroll of the box brings the picture and what moves it together
+     (neither is focusable: focus order is unchanged);
+   - the sheet's step line (the same words are in the step's own head) leaves
+     the sheet on a phone, so its few rows hold more of the step;
+   - lowering the sheet by its handle (the announced action) gives the dock
+     what the sheet gave up, up to 480 px, as the Moon image's dock does under
+     a quiet canvas (which keeps its own, stronger rules above); and a tablet's
+     dock may be 320 px, the most that keeps a third of the window open.
+   ========================================================================== */
+@layer overrides {
+  @media (max-width: 900px) {
+    body.investigation-aux #investigationTool:not([hidden]) {
+      display: flex;
+      flex-direction: column;
+    }
+    body.investigation-aux #investigationTool > * {
+      flex: none;
+    }
+    body.investigation-aux
+      #investigationTool
+      > :is(.inv-tool-readout, .inv-plot-note) {
+      order: 2;
+    }
+  }
+  @media (min-width: 768px) and (max-width: 900px) {
+    body.investigation-aux:not(.investigation-lightcurve) {
+      --dock-room: min(var(--lesson-band), 320px);
+    }
+  }
+  @media (max-width: 767px) {
+    body.investigation-aux .inv-where-row {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) and (min-height: 561px) {
+    body.investigation-aux {
+      --stage-room: calc(
+        100vh - var(--shell-height, 0px) - var(--transport-reserve, 76px) -
+          44px - env(safe-area-inset-top, 0px) - var(--space-2) * 4
+      );
+    }
+    body.investigation-aux.investigation-open.lesson-peek {
+      --lesson-sheet: 160px;
+      --dock-sheet: min(480px, calc(var(--stage-room) - 160px));
     }
   }
 }

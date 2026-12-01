@@ -320,11 +320,12 @@ const GRAVITY_ASSIST = {
       type: 'question',
       kind: 'choice',
       title: 'How can both of those be true?',
-      body: `Relative to the planet: 4.343 km/s before, 4.343 km/s after — the
-             panel reports the change as three parts in a hundred billion, which
-             is zero to any precision that matters.
-             \n\nRelative to everything else: 3.32 km/s before, 5.89 km/s after.
-             An increase of seventy-eight per cent.
+      body: `Look at the four speeds you wrote down. Relative to the planet, the
+             speed before and the speed after are the same, and the panel
+             reports the change as far too small to matter.
+             \n\nRelative to everything else, the speed after is much larger
+             than the speed before. Work out by how much, as a percentage of the
+             speed before.
              \n\nBoth measurements are of the same spacecraft at the same two
              moments.`,
       prompt: 'The reason these disagree is:',
@@ -468,9 +469,9 @@ const GRAVITY_ASSIST = {
       kind: 'choice',
       title: 'Why is the loss smaller than the gain?',
       body: `Both columns are still on screen, which is the point of running
-             them together. Passing behind, the spacecraft went from 3.32 to
-             5.89 km/s: a gain of 2.57. Passing in front, it went from 3.32 to
-             1.64: a loss of 1.67.
+             them together. Take the gain you wrote down for the pass behind and
+             the loss you wrote down for the pass in front, and compare their
+             sizes.
              \n\nSame planet, same approach speed, same closest approach to
              within a part in 10¹², same deflection to within a part in 10¹²,
              mirror-image geometry — and the two changes are not the same
@@ -501,15 +502,18 @@ const GRAVITY_ASSIST = {
       },
       sid: 'the-ceiling',
       bind: ASSIST,
+      // The ceiling is worked from the student's own relative-speed column.
+      requires: ['write-down-both-columns'],
       type: 'question',
       kind: 'numeric',
       title: 'How much is there to take?',
       body: `There is a hard limit on what any single flyby can do, and it falls
              straight out of the picture on the last screen. The most the
              encounter can do is reverse the relative velocity completely — a
-             180-degree turn, which needs a grazing pass. In that case the
-             change in velocity is twice the approach speed.
-             \n\nYour spacecraft approached at 4.343 km/s relative to the planet.`,
+             180-degree turn, which needs a grazing pass.
+             \n\nYour own columns have the approach speed: the speed of your
+             spacecraft relative to the planet, before the encounter. Work out
+             from it the largest change in velocity a reversal could make.`,
       prompt:
         'The largest velocity change any flyby of this planet at this approach speed could produce, in km/s',
       answer: 8.686,

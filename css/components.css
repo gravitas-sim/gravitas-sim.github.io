@@ -3865,7 +3865,8 @@
 
   /* The verdict on a held prediction, shown on the step where the result
      arrives rather than on the one the reader has already left. */
-  .inv-verdict {
+  .inv-verdict,
+  .inv-tray {
     margin: var(--space-3) 0 0;
     padding: var(--space-3);
     border-radius: var(--radius-sm);
@@ -3900,6 +3901,24 @@
   .inv-verdict .inv-because {
     background: none;
     padding: var(--space-2) 0 0;
+  }
+
+  .inv-tray-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .inv-tray-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    padding: var(--space-2) 0;
+    border-top: 1px solid var(--border);
+  }
+  .inv-tray-how {
+    flex: 1 1 12rem;
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
   }
 
   .inv-because {
@@ -4520,6 +4539,57 @@
     border-radius: var(--radius-sm);
     cursor: pointer;
   }
+  .inv-explore-row[hidden] {
+    display: none;
+  }
+  .inv-explore-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+  }
+  .inv-explore-row .ui-button {
+    min-height: 32px;
+  }
+
+  /* The copy of a lesson's scene: one line of chrome over the canvas. */
+  .exploration-bar {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + var(--space-2));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: var(--z-toast);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2) var(--space-3);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--space-4));
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--text-primary);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+  }
+  .exploration-bar[hidden] {
+    display: none;
+  }
+  .exploration-bar p {
+    margin: 0;
+    flex: 1 1 14rem;
+    text-align: center;
+  }
+  .exploration-bar .ui-button {
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: var(--space-3);
+  }
+
   .inv-reset-scenario:hover {
     color: var(--text-primary);
     background: var(--button-hover-bg);
@@ -6829,6 +6899,119 @@
   font-size: var(--text-xs);
 }
 
+/* Compare table for two or more pinned cards, and the rail's Bodies list. The
+   chosen row has a mark and a heavier name as well as its ground. */
+.insp-compare {
+  width: auto;
+  max-width: min(640px, calc(100vw - 2 * var(--space-3)));
+  overflow: auto;
+}
+
+.insp-compare:focus-visible,
+.bodies-list:focus-visible {
+  outline: 2px solid var(--accent);
+}
+
+.insp-compare-table {
+  border-collapse: collapse;
+  font-size: var(--text-xs);
+}
+
+.insp-compare-table :is(th, td) {
+  padding: 2px var(--space-2);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.insp-compare-kind {
+  display: block;
+}
+
+.insp-compare-kind,
+.bodies-kind,
+.bodies-count,
+.bodies-hint {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.bodies-panel {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.bodies-panel > * {
+  min-width: 0;
+}
+
+.bodies-panel input {
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.bodies-step {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.bodies-count,
+.bodies-hint {
+  margin: 0;
+}
+
+.bodies-list {
+  max-height: 28vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+}
+
+.bodies-group {
+  padding: 2px var(--space-2);
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.bodies-row {
+  display: grid;
+  grid-template-columns: 1em 1fr auto;
+  column-gap: var(--space-2);
+  padding: 4px var(--space-2);
+  min-height: 44px;
+  align-items: center;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+}
+
+.bodies-row.is-active {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.bodies-row.is-selected {
+  border-left-color: var(--accent);
+  background: var(--surface-3);
+  font-weight: var(--weight-semibold);
+}
+
+.bodies-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bodies-kind {
+  grid-column: 2;
+}
+
+.bodies-mass {
+  grid-column: 3;
+  grid-row: 1 / 3;
+}
+
 @media (max-width: 767px) {
   /* One narrow column of cards would leave no room for the panel they are
      being compared against, so on a phone they span the width and stack. */
@@ -7835,9 +8018,14 @@
     font-size: 0.82em;
     color: var(--text-muted);
   }
+  /* What the step assesses, and the reason it was added, each on a line of
+     its own under the step's title. */
+  .assignment-kind,
   .assignment-why {
     flex-basis: 100%;
     padding-left: 26px;
+  }
+  .assignment-why {
     color: var(--accent-warm, var(--c6));
   }
   .assignment-problem:not(:empty) {

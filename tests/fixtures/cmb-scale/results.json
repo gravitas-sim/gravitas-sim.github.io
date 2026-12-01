@@ -1,7 +1,7 @@
 {
  "format": "gravitas.cmb-scale-gate-results/1",
- "thresholdsSha256": "ace5d09b2306676687e04b802f6b73641fb4c05c52fd0069306c8c389d90a231",
- "oracleSha256": "89ea59bf82042a9d0cf86c9c60a1a532c3051465d33f1bdee494ba3662e9fbe9",
+ "thresholdsSha256": "085d50f111f430c293f8618d1daa55b45d18dfa78363b86ec2ca55ab0784829e",
+ "oracleSha256": "3e175ca692856bd41e195d7835f20106d8dd9ec5f6b500e663f8b4a232d1c2d8",
  "planckExtractionSha256": "32d58ab4c512f939a4307219f11e4e00dbc204a97abfa6a5e3b1cca6c733a46e",
  "node": "v22.23.4",
  "seconds": 2,
@@ -35,7 +35,7 @@
    "id": "I1.fixtures",
    "status": "pass",
    "measured": {
-    "thresholdsSha256": "ace5d09b2306676687e04b802f6b73641fb4c05c52fd0069306c8c389d90a231",
+    "thresholdsSha256": "085d50f111f430c293f8618d1daa55b45d18dfa78363b86ec2ca55ab0784829e",
     "planckSha256": "32d58ab4c512f939a4307219f11e4e00dbc204a97abfa6a5e3b1cca6c733a46e",
     "shaMatch": true,
     "streamFirstFiveDiff": 0,

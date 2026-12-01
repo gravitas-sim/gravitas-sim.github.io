@@ -262,6 +262,12 @@ export const NEVER_PRECACHED = [
   // The controlled-run code: fetched by a lesson step that declares a variation
   // and kept by the service worker after that, not installed (first-visit tier).
   /^js\/lesson\/runs\.js$/,
+  // The Spanish check messages of the five computing lessons: fetched with the
+  // Spanish words of one of them and kept by the service worker after that, not
+  // installed (the idle tier has no room under a data-budget ceiling the
+  // standing size approval does not cover). Offline before a first visit the
+  // messages stay English.
+  /^js\/i18n\/computingMessagesEs\.js$/,
   // The Worker pool (Prompt 153, WORKER_POOL.md): no shipped module imports it
   // yet, so no page can fetch it and an install has no use for it, and the
   // first-visit tier has 49 bytes of room (the adoption is a wait: its
@@ -676,6 +682,11 @@ export const NEVER_PRECACHED = [
   // under a data-budget ceiling the standing size approval does not cover.
   /^js\/(orbitGeometry|orbitGeometryOverlay|sizeStatement|twoBodyModel|twoBodySettings)\.js$/,
   /^js\/i18n\/(en|es)\.orbitGeometry\.js$/,
+  // The rail's Overlays list, its registry and the Roche, Hill and grid drawing, and their words
+  // (D-R4-468-06): fetched when the list is first opened or a ring first asked for; kept by the
+  // service worker after that first online use, not installed, for the same reason.
+  /^js\/(overlayRegistry|overlayList|overlayRings)\.js$/,
+  /^js\/i18n\/(en|es)\.overlayViews\.js$/,
   // The scene's words and the Tools barycenter marker (D-R4-449-06): fetched by the canvas
   // description's first rebuild, with the source names and their two word files; kept after
   // their first online use, not installed, for the same reason.

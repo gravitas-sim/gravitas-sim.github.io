@@ -1,9 +1,9 @@
 {
  "format": "gravitas.bao-followup-results/1",
- "thresholdsFollowupSha256": "0a06ef70dd0628192feaa5ad6d0cb75632b7c7dd36df2dbed4874be0c60dd105",
- "parentThresholdsSha256": "ca68ea56449bd37526f7b5f9540c3e26150f61b6b804b66ce9f27f2fa530307f",
- "parentResultsSha256": "3e8abedd85be9cba490c878f48cd732946f9df04839128af78e3304c6aab5c75",
- "oracleSha256": "0a03e1690357e48fcd0d40fca56c7f880340352310cb59d4729e1c3426513c0f",
+ "thresholdsFollowupSha256": "d1658e3698c9c3f295d09551a57d5e232108245b69b2d7eca77d776d28d2f001",
+ "parentThresholdsSha256": "bb52b332126ed3e421118b7667f7d4011efd8ef26e2c785aa5f6f858075ab73f",
+ "parentResultsSha256": "5d97c8646b77d0015c514d2e9aab901187326fe95cfcbe4ad64e8d99a9dac8b3",
+ "oracleSha256": "dc6b43145eb37545c6b85b8b7a3d62111969a47657cdcc83786e3bf8e9d24d64",
  "node": "v22.23.4",
  "seconds": 12.3,
  "counts": {

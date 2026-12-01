@@ -102,6 +102,7 @@ current, and the orchestrator checks it.
 | `evaluation-summary.mjs` | npm run evaluation:summary -- <files...> | `npm run evaluation:summary` |
 | `events-trace.mjs` | The engine's events, in the order they fire, with their payloads |  |
 | `evidence-status.mjs` | The evidence-status record (Roadmap III, Prompt 122, rule 7.5.10) |  |
+| `evidence-tray-list.mjs` | Which written answers carry an evidence tray, as a table |  |
 | `exoplanet-reference.mjs` | The Exoplanet Observatory's reference run, and its answer key | `npm run guides:key` |
 | `experiment-bench.mjs` | npm run bench:experiments - how fast experiments run, and what they cost | `npm run bench:experiments` |
 | `experiment-ensemble-child.mjs` | (no header) |  |
@@ -173,6 +174,7 @@ current, and the orchestrator checks it.
 | `label-golden-investigations.mjs` | npm run label:golden:investigations [-- --regenerate-label-golden] | `npm run label:golden:investigations` |
 | `label-golden.mjs` | npm run label:golden [-- --regenerate-label-golden] | `npm run label:golden` |
 | `lensing2-validate.mjs` | The enclosed-mass lensing extension against its committed thresholds (Prompt 251) | `npm run lensing2:validate` |
+| `lesson-branch-withheld.mjs` | Where "Explore this scene freely" is withheld, as a table |  |
 | `lesson-coverage.mjs` | npm run lesson:coverage | `npm run lesson:coverage` |
 | `lesson-framing-legibility.mjs` | Label size and overlap on each scenario the lessons load and on the stage lessons |  |
 | `lesson-framing-table.mjs` | Measure how every lesson scene is framed, at three sizes, into a table |  |
@@ -249,6 +251,7 @@ current, and the orchestrator checks it.
 | `route-overlay.mjs` | Publish named routes from the build, over the committed tree |  |
 | `route-walks.mjs` | The walk from a lesson link to its first accepted reading | `npm run perf:walks` |
 | `scenario-review-compact.mjs` | The compact-object and black-hole scenarios, measured |  |
+| `scenario-review-planetary.mjs` | The planetary-system and exoplanet-detection scenarios, measured |  |
 | `scenario-review.mjs` | The binary, three-body, flyby and slingshot scenarios, measured |  |
 | `scenario-stability.mjs` | Scenario stability probe | `npm run validate:scenarios` |
 | `scene-capture.mjs` | Capture a scene record at its exact simulated time | `npm run scene:capture` |
