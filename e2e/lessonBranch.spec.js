@@ -447,7 +447,7 @@ test.describe('the copy is withheld where an answer is held', () => {
     }
     await expect(held).toHaveCount(1);
     const button = page.locator('#investigationExplore');
-    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
     await expect(page.locator('#investigationExploreWhy')).toContainText(
       'would show the answer'
     );

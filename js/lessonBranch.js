@@ -203,10 +203,15 @@ function paintExplore() {
   if (!s.shown) return;
   button.textContent = t('inv.explore.button');
   button.title = t('inv.explore.hint');
-  button.disabled = Boolean(s.withheld);
-  if (s.withheld)
+  // aria-disabled, not disabled: a disabled button cannot take focus, and the
+  // reason it is withheld is read from the button when it is focused.
+  if (s.withheld) {
+    button.setAttribute('aria-disabled', 'true');
     button.setAttribute('aria-describedby', 'investigationExploreWhy');
-  else button.removeAttribute('aria-describedby');
+  } else {
+    button.removeAttribute('aria-disabled');
+    button.removeAttribute('aria-describedby');
+  }
   if (why) {
     why.textContent = s.withheld ? t('inv.explore.withheld') : '';
     why.hidden = !s.withheld;
