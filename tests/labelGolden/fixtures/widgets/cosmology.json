@@ -23,9 +23,9 @@
    },
    "canvas": {
     "calls": 30,
-    "distinct": 5,
-    "digest": "a40c59836af0d50d",
-    "samples": [["0","0.5","1","1.5","2","Distance (Mpc)","Velocity cz (km/s)"],["0","2000","4000","6000","Distance (Mpc)","Velocity cz (km/s)"],["0","1000","2000","3000","Distance (Mpc)","Velocity cz (km/s)"],["0","100","200","300","400","Distance (Mpc)","Velocity cz (km/s)"],["0","500","1000","1500","2000","Distance (Mpc)","Velocity cz (km/s)"]]
+    "distinct": 7,
+    "digest": "973f68877e4f4029",
+    "samples": [["0","0.5","1","1.5","2","0","500","1000","Distance (Mpc)","Velocity cz (km/s)"],["0","2000","4000","6000","0","50000","100000","150000","Distance (Mpc)","Velocity cz (km/s)"],["0","1000","2000","3000","0","20000","40000","60000","80000","Distance (Mpc)","Velocity cz (km/s)"],["0","2000","4000","6000","0","20000","40000","60000","80000","Distance (Mpc)","Velocity cz (km/s)"],["0","100","200","300","400","0","10000","20000","30000","Distance (Mpc)","Velocity cz (km/s)"],["0","500","1000","1500","2000","0","10000","20000","30000","40000","50000","Distance (Mpc)","Velocity cz (km/s)"],["0","500","1000","1500","2000","0","20000","40000","60000","Distance (Mpc)","Velocity cz (km/s)"]]
    },
    "controls": {
     "calls": 30,
@@ -63,9 +63,9 @@
    },
    "canvas": {
     "calls": 30,
-    "distinct": 5,
-    "digest": "c0720cb9f88738b0",
-    "samples": [["0","0.5","1","1.5","2","Distancia (Mpc)","Velocidad cz (km/s)"],["0","2000","4000","6000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","1000","2000","3000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","100","200","300","400","Distancia (Mpc)","Velocidad cz (km/s)"],["0","500","1000","1500","2000","Distancia (Mpc)","Velocidad cz (km/s)"]]
+    "distinct": 7,
+    "digest": "61324afc0bc3c0aa",
+    "samples": [["0","0.5","1","1.5","2","0","500","1000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","2000","4000","6000","0","50000","100000","150000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","1000","2000","3000","0","20000","40000","60000","80000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","2000","4000","6000","0","20000","40000","60000","80000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","100","200","300","400","0","10000","20000","30000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","500","1000","1500","2000","0","10000","20000","30000","40000","50000","Distancia (Mpc)","Velocidad cz (km/s)"],["0","500","1000","1500","2000","0","20000","40000","60000","Distancia (Mpc)","Velocidad cz (km/s)"]]
    },
    "controls": {
     "calls": 30,
@@ -103,8 +103,8 @@
    "canvas": {
     "calls": 49,
     "distinct": 2,
-    "digest": "ae8ea705aa3334f3",
-    "samples": [["0","0.2","0.4","0.6","0.8","1","Redshift","Distance modulus (mag)"],["0","0.2","0.4","0.6","0.8","1","Redshift","Distance modulus minus an empty universe (mag)"]]
+    "digest": "9635a8dba4d5f120",
+    "samples": [["0","0.2","0.4","0.6","0.8","1","35","40","45","Redshift","Distance modulus (mag)"],["0","0.2","0.4","0.6","0.8","1","-0.4","-0.2","0","0.2","0.4","Redshift","Distance modulus minus an empty universe (mag)"]]
    },
    "controls": {
     "calls": 49,
@@ -140,8 +140,8 @@
    "canvas": {
     "calls": 49,
     "distinct": 2,
-    "digest": "9033251613bedab1",
-    "samples": [["0","0.2","0.4","0.6","0.8","1","Corrimiento al rojo","Módulo de distancia (mag)"],["0","0.2","0.4","0.6","0.8","1","Corrimiento al rojo","Módulo menos el de un universo vacío (mag)"]]
+    "digest": "773b3a4f3c67f590",
+    "samples": [["0","0.2","0.4","0.6","0.8","1","35","40","45","Corrimiento al rojo","Módulo de distancia (mag)"],["0","0.2","0.4","0.6","0.8","1","-0.4","-0.2","0","0.2","0.4","Corrimiento al rojo","Módulo menos el de un universo vacío (mag)"]]
    },
    "controls": {
     "calls": 49,
@@ -178,9 +178,9 @@
    },
    "canvas": {
     "calls": 35,
-    "distinct": 5,
-    "digest": "5ca3f22a15195ea5",
-    "samples": [["-200","0","200","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-100","0","100","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-100","-50","0","50","100","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["100","150","200","250","300","350","400","Distance (Mpc)","Galaxies per 10^6 cubic Mpc"],["-200","-100","0","100","200","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"]]
+    "distinct": 7,
+    "digest": "624509c7ff44868a",
+    "samples": [["-200","0","200","0","100","200","300","400","500","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-100","-50","0","50","100","0","50","100","150","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["100","150","200","250","300","350","400","0","5000","10000","15000","Distance (Mpc)","Galaxies per 10^6 cubic Mpc"],["-100","0","100","0","50","100","150","200","250","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-200","-100","0","100","200","0","100","200","300","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-200","-100","0","100","200","0","100","200","300","400","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"],["-100","0","100","0","100","200","300","Across the line of sight (Mpc)","Distance along the line of sight (Mpc)"]]
    },
    "controls": {
     "calls": 35,
@@ -215,9 +215,9 @@
    },
    "canvas": {
     "calls": 35,
-    "distinct": 5,
-    "digest": "a2b889e9a0f8a622",
-    "samples": [["-200","0","200","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-100","0","100","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-100","-50","0","50","100","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["100","150","200","250","300","350","400","Distancia (Mpc)","Galaxias por 10^6 Mpc cúbicos"],["-200","-100","0","100","200","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"]]
+    "distinct": 7,
+    "digest": "ac16053c2d207f49",
+    "samples": [["-200","0","200","0","100","200","300","400","500","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-100","-50","0","50","100","0","50","100","150","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["100","150","200","250","300","350","400","0","5000","10000","15000","Distancia (Mpc)","Galaxias por 10^6 Mpc cúbicos"],["-100","0","100","0","50","100","150","200","250","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-200","-100","0","100","200","0","100","200","300","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-200","-100","0","100","200","0","100","200","300","400","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"],["-100","0","100","0","100","200","300","Transversal a la línea de visión (Mpc)","Distancia a lo largo de la línea de visión (Mpc)"]]
    },
    "controls": {
     "calls": 35,
