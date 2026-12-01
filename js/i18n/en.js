@@ -1422,6 +1422,7 @@ export const EN = {
   'inv.action.back': 'Back',
   'inv.action.back.hint': 'Previous step (Shift + Left arrow)',
   'reset.scene': 'Reset the scene',
+  'reset.done': 'Scene reset.',
   'reset.scene.hint':
     "Rebuilds this step's scene. Your answers are not changed.",
   'reset.scene.none':

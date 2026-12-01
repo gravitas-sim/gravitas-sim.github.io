@@ -21,7 +21,7 @@
 // parameter sweep builds the same world once per trial.
 // =============================================================================
 
-import { describe, test, expect, beforeEach } from '@jest/globals';
+import { describe, test, expect, beforeEach, jest } from '@jest/globals';
 import { announce, toast } from '../js/notify.js';
 
 const NBSP = '\u00a0';
@@ -189,5 +189,22 @@ describe('toast()', () => {
     expect(document.getElementById('gravitasToast').textContent).toBe(
       'Link copied.'
     );
+  });
+
+  test('a long message stays up longer than a short one, never past nine seconds', () => {
+    jest.useFakeTimers();
+    try {
+      const el = () => document.getElementById('gravitasToast');
+      toast('x'.repeat(150));
+      jest.advanceTimersByTime(2300);
+      expect(el().classList.contains('is-visible')).toBe(true);
+      jest.advanceTimersByTime(7000);
+      expect(el().classList.contains('is-visible')).toBe(false);
+      toast('Short.');
+      jest.advanceTimersByTime(2300);
+      expect(el().classList.contains('is-visible')).toBe(false);
+    } finally {
+      jest.useRealTimers();
+    }
   });
 });

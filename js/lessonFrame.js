@@ -499,10 +499,13 @@ let has = false;
 let said = '';
 let el = null;
 
-/** Say a note by message id, or clear it with ''. */
-const say = key => {
-  said = key;
-  if (!el?.isConnected)
+/**
+ * The scene note's live region, made when a step is first drawn so it is
+ * already in the page when it is filled: a status paragraph made and filled in
+ * one task may not be announced.
+ */
+const region = () => {
+  if (!el?.isConnected) {
     el = $('investigationSaveStatus')?.insertAdjacentElement(
       'afterend',
       Object.assign(document.createElement('p'), {
@@ -510,8 +513,16 @@ const say = key => {
         hidden: true,
       })
     );
-  el?.setAttribute('role', 'status');
-  el?.setAttribute('data-state', 'scene');
+    el?.setAttribute('role', 'status');
+    el?.setAttribute('data-state', 'scene');
+  }
+  return el;
+};
+
+/** Say a note by message id, or clear it with ''. */
+const say = key => {
+  said = key;
+  region();
   draw();
 };
 /** The same action as Reset the scene, worded for a student who went exploring. */
@@ -584,6 +595,7 @@ function noteScene({ scene }) {
     window.addEventListener('pointerdown', acted, true);
     window.addEventListener('keydown', acted, true);
   }
+  region();
   const { id, n, i } = sceneNow();
   const again = id === open && i === at;
   // Said on a return when the scene was altered on the way out, and when that

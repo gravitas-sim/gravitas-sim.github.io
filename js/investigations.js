@@ -1910,8 +1910,8 @@ async function changeDepth(by) {
   ({ depth, deepest, depthName } = r);
   depthChoice = depth;
   active = r.lesson;
-  toast(r.said);
   goToStep(r.at);
+  toast(r.said);
 }
 
 /**
@@ -2443,7 +2443,7 @@ function resetStepScene() {
   for (const k in responses)
     if (k.startsWith(`${stepId(stepIndex)}:tool:`)) delete responses[k];
   goToStep(stepIndex, { rebuild: true });
-  resetSaid(kit).then(toast, () => {});
+  resetSaid(kit).then(toast, () => toast(t('reset.done')));
 }
 
 // --- Wiring -------------------------------------------------------------------

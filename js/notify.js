@@ -46,7 +46,8 @@ export function announce(message, again = true, region) {
 let toastTimer = null;
 
 /**
- * Show a brief status message; with an action, wait ten seconds for it.
+ * Show a brief status message, longer for a longer one (60 ms a character, at
+ * most 9 s); with an action, wait ten seconds for it.
  * @param {string} message - Text to display
  * @param {{label: string, run: Function}} [action] - A button to offer
  */
@@ -81,7 +82,10 @@ export function toast(message, action) {
   }
   announce(message);
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(hide, action ? 10000 : 2200);
+  toastTimer = setTimeout(
+    hide,
+    action ? 10000 : Math.min(9000, Math.max(2200, message.length * 60))
+  );
 }
 
 /** A link was refused: the dialog (js/assignments/linkNotice.js), or a toast without one. */
