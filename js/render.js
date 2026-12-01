@@ -2267,27 +2267,10 @@ function renderOrbitPreview(preview) {
     ctx.restore();
   }
 
-  // Label for stable orbit preview
-  if (preview.snapped) {
-    let top = null;
-    for (let i = 0; i < preview.points.length; i++) {
-      const s = world_to_screen(preview.points[i]);
-      if (!top || s.y < top.y) top = s;
-    }
-    if (top) {
-      ctx.save();
-      ctx.font = labelFont(14, 'sans-serif', 'bold');
-      ctx.fillStyle = 'rgba(90, 160, 255, 0.95)';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'bottom';
-      ctx.shadowColor = 'rgba(0,0,0,0.35)';
-      ctx.shadowBlur = 4;
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 1;
-      ctx.fillText(t('overlay.stableOrbit'), top.x, top.y - 8);
-      ctx.restore();
-    }
-  }
+  // What the path assumes, in words beside it: the horizon, which bodies pull,
+  // that the others move; and, where the circular snap or the helper drew it,
+  // the body it orbits and what its class and perturbers mean.
+  preview.drawNotes?.(ctx, world_to_screen);
 
   // Last, over the path: what is being placed, and which way it is being
   // thrown. Both are what the reader is deciding about.

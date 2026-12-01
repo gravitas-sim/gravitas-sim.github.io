@@ -66,101 +66,99 @@ import {
   mountFragment,
   unmountFragment,
 } from './i18n/deferredMessages.js';
-import { EV_OBJECT_PLACED, EV_SIMULATION_RESET } from './names.js';
+import {
+  EV_OBJECT_PLACED,
+  EV_SIMULATION_RESET,
+  EV_ORBIT_HELPER_REQUESTED,
+} from './names.js';
+import {
+  launchVelocity,
+  ensureLaunchPreview,
+  loadedLaunchPreview,
+} from './preview.js';
+import {
+  massChoice,
+  formatMass,
+  takeMass,
+  resetMassStream,
+} from './place/massChoice.js';
+import { getWorldSeed } from './rng.js';
+/** Fetch the placement catalog (a lazy file: only an armed placement needs it). */
+const ensurePlacementMessages = () =>
+  import('./place/messages.js').then(m => m.ensurePlacementMessages());
 
 let canvas = null; // set by initPlacement(ctx)
 
-// No global annotation helpers in clean state
-// Return attractors sorted by gravitational influence m/r^2
-function getDominantAttractors(startPos, limit = 1) {
-  const candidates = [...bh_list, ...stars, ...neutron_stars, ...white_dwarfs];
-  const G = SETTINGS.gravitational_constant;
-  const scored = candidates
-    .filter(b => b && b.alive)
-    .map(b => {
-      const dx = b.pos.x - startPos.x;
-      const dy = b.pos.y - startPos.y;
-      const r2 = Math.max(1e-6, dx * dx + dy * dy);
-      return { body: b, influence: (G * b.mass) / r2 };
-    })
-    .sort((a, b) => b.influence - a.influence);
-  return scored.slice(0, Math.max(1, limit)).map(s => s.body);
+/** What placeBody hands a constructor: the type's unit, a hole in simulation units. */
+const placeBodyMass = (type, value) =>
+  type === 'BlackHole' ? value * SOLAR_MASS_UNIT : value;
+
+/**
+ * Forget the hold a press, a touch or the keyboard's aim set: the flags the
+ * preview reads and the sticky snap's state.
+ */
+export function clearHold() {
+  state.isHolding = false;
+  state.holdStart = null;
+  state.holdCurrent = null;
+  state.stickyOrbit.active = false;
+  state.stickyOrbit.centralId = null;
+  state.stickyOrbit.snappedVel = null;
 }
 
-function computeCircularVelocity(startPos, body) {
-  const G = SETTINGS.gravitational_constant;
-  const dx = startPos.x - body.pos.x;
-  const dy = startPos.y - body.pos.y;
-  const dist = Math.max(1e-6, Math.hypot(dx, dy));
-  const v = Math.sqrt((G * body.mass) / dist);
-  const angle = Math.atan2(startPos.y - body.pos.y, startPos.x - body.pos.x);
-  const tangent = angle + Math.PI / 2;
-  return { x: v * Math.cos(tangent), y: v * Math.sin(tangent) };
+/**
+ * The velocity a release gives: the launch rule's, unless the preview showed
+ * the circular snap (then its velocity) or Shift asks for it. Mouse, touch and
+ * keyboard all release through here, so one gesture is one launch vector.
+ *
+ * @param {{x: number, y: number}} at - Where the body starts, world
+ * @param {{x: number, y: number}} end - Where the drag ended, world
+ * @param {object} [options]
+ * @param {boolean} [options.shift] - Shift was held (the circular snap)
+ * @returns {{x: number, y: number}} The initial velocity
+ */
+export function releaseVelocity(at, end, { shift = false } = {}) {
+  if (state.stickyOrbit.active && state.stickyOrbit.snappedVel) {
+    return { ...state.stickyOrbit.snappedVel };
+  }
+  const vel = launchVelocity(at, end);
+  if (shift && state.orbit_helper.enabled) {
+    const snap = loadedLaunchPreview()?.shiftSnap({
+      at,
+      toward: vel,
+      type: SETTINGS.input_object_type,
+    });
+    if (snap) {
+      announce(t('place.snap.shift', { primary: snap.primaryName }));
+      return { ...snap.vel };
+    }
+  }
+  return vel;
 }
 
-// Integrate a short trajectory preview under dominant attractors
-function computeTrajectoryPreview(
-  startPos,
-  initialVel,
-  useCircularSnap = false
-) {
-  const bodies = getDominantAttractors(startPos, 1);
-  if (bodies.length === 0) return null;
-  let vel = { x: initialVel.x, y: initialVel.y };
-  // If snapping, replace initial velocity with circular around most influential body
-  if (useCircularSnap && bodies[0]) {
-    vel = computeCircularVelocity(startPos, bodies[0]);
+/**
+ * Place the armed type where a gesture ended and say what was placed: the
+ * type, its mass and its speed, as the keyboard has always said it. The one
+ * call the mouse release, the touch release and the keyboard commit share.
+ *
+ * @param {{x: number, y: number}} at - Where, world
+ * @param {{x: number, y: number}} vel - The launch velocity (releaseVelocity)
+ * @returns {?object} The body, or null
+ */
+export function placeFromGesture(at, vel) {
+  const type = SETTINGS.input_object_type;
+  const mass = massChoice(type).value;
+  const obj = placeBody(at, vel);
+  if (obj) {
+    announce(
+      t('place.keyboard.placed', {
+        type: typeName(type),
+        mass: formatMass(type, mass),
+        speed: Math.hypot(vel.x, vel.y).toFixed(1),
+      })
+    );
   }
-  const points = [];
-  let p = { x: startPos.x, y: startPos.y };
-  const dt = 0.12; // preview integration step in sim seconds
-  // Adaptive number of steps: fewer when moving slowly, more when fast
-  const vPreviewMag = Math.hypot(vel.x, vel.y);
-  const stepsBase = 120;
-  const stepsK = 0.8; // sensitivity; tune if needed
-  const steps = Math.max(
-    80,
-    Math.min(300, Math.floor(stepsBase + stepsK * vPreviewMag))
-  );
-  const softening2 = 1e-3;
-  const G = SETTINGS.gravitational_constant;
-  for (let i = 0; i < steps; i++) {
-    const b = bodies[0];
-    const dx = b.pos.x - p.x;
-    const dy = b.pos.y - p.y;
-    const r2 = dx * dx + dy * dy + softening2;
-    const invR = 1 / Math.sqrt(r2);
-    const aMag = (G * b.mass) / r2;
-    const ax = aMag * dx * invR;
-    const ay = aMag * dy * invR;
-    vel.x += ax * dt;
-    vel.y += ay * dt;
-    p.x += vel.x * dt;
-    p.y += vel.y * dt;
-    points.push({ x: p.x, y: p.y });
-    // Early stop if far off-screen to save work
-    if (Math.abs(p.x) > 1e6 || Math.abs(p.y) > 1e6) break;
-  }
-  return { points, velSuggested: vel, attractor: bodies[0] };
-}
-
-// Update orbit helper preview during drag (reflects trajectory if released now)
-export function updateOrbitHelper(shiftSnap) {
-  if (!state.adding_mass || !state.orbit_helper.enabled) {
-    state.orbit_helper.preview = null;
-    return;
-  }
-  // Compute initial velocity from current drag vector (same scaling as placement)
-  const current = screen_to_world(state.mouse);
-  const initialVel = {
-    x: (current.x - state.add_start_world.x) * 3,
-    y: (current.y - state.add_start_world.y) * 3,
-  };
-  state.orbit_helper.preview = computeTrajectoryPreview(
-    state.add_start_world,
-    initialVel,
-    !!shiftSnap
-  );
+  return obj;
 }
 
 // =============================================================================
@@ -207,6 +205,12 @@ export function beginKeyboardPlacement() {
   state.mouse.x = at.x;
   state.mouse.y = at.y;
   state.adding_mass = true;
+  // The same hold state a press sets, so the aim draws the same preview.
+  state.isHolding = true;
+  state.holdStart = { ...state.add_start_world };
+  state.holdCurrent = { ...state.add_start_world };
+  state.stickyOrbit.active = false;
+  ensureLaunchPreview();
   keyboardAim = { ...at };
   announce(
     t('place.keyboard.started', { type: typeName(SETTINGS.input_object_type) })
@@ -219,7 +223,7 @@ export function cancelKeyboardPlacement({ quiet = false } = {}) {
   if (!keyboardAim) return false;
   keyboardAim = null;
   state.adding_mass = false;
-  state.orbit_helper.preview = null;
+  clearHold();
   if (!quiet) announce(t('place.keyboard.canceled'));
   return true;
 }
@@ -227,33 +231,22 @@ export function cancelKeyboardPlacement({ quiet = false } = {}) {
 /**
  * Commit what is aimed.
  *
- * The velocity is the same expression the mouse path uses - the aim offset in
- * world units, times 1.5 - so a keyboard placement and a drag of the same
- * length produce the same orbit.
+ * The velocity is the launch rule's (js/preview.js) - the aim offset in
+ * world units times LAUNCH_SCALE - so a keyboard placement, a mouse drag and a
+ * touch drag of the same length produce the same orbit; a snapped aim (the
+ * preview within the circular cone) takes the snapped velocity.
  *
  * @returns {?object} The body, or null
  */
 export function commitKeyboardPlacement() {
   if (!keyboardAim) return null;
   const end = screen_to_world({ x: state.mouse.x, y: state.mouse.y });
-  const vel = {
-    x: (end.x - state.add_start_world.x) * 1.5,
-    y: (end.y - state.add_start_world.y) * 1.5,
-  };
   const at = { ...state.add_start_world };
+  const vel = releaseVelocity(at, end);
   keyboardAim = null;
   state.adding_mass = false;
-  state.orbit_helper.preview = null;
-  const obj = placeBody(at, vel);
-  if (obj) {
-    announce(
-      t('place.keyboard.placed', {
-        type: typeName(SETTINGS.input_object_type),
-        speed: Math.hypot(vel.x, vel.y).toFixed(1),
-      })
-    );
-  }
-  return obj;
+  clearHold();
+  return placeFromGesture(at, vel);
 }
 
 /**
@@ -270,6 +263,7 @@ function moveKeyboardAim(dx, dy, scale = 1) {
   const { width, height } = canvas;
   state.mouse.x = Math.max(0, Math.min(width, state.mouse.x + dx * step));
   state.mouse.y = Math.max(0, Math.min(height, state.mouse.y + dy * step));
+  state.holdCurrent = screen_to_world({ x: state.mouse.x, y: state.mouse.y });
 }
 
 /**
@@ -281,10 +275,12 @@ function moveKeyboardAim(dx, dy, scale = 1) {
  * load-bearing and asserted in tests/bodyPlacement.test.js: Comet before Planet,
  * every branch an `else if`.
  *
- * `mass` defaults to null, which every constructor but BlackHole's treats as
- * "randomize", so a click is unchanged to the bit. Only the precise-placement
- * dialog passes a number, in the unit js/place/preciseFields.js names for the
- * type (BlackHole takes simulation units, converted at that call site).
+ * `mass` defaults to the mass the student chose for the type (js/place/
+ * massChoice.js: the dialog's typical value, an edited one, or the next seeded
+ * draw if "Random mass" is on), the value the armed pill showed. Pass `null`
+ * for a constructor's own default draw (the System Builder does, through
+ * constructBody), or a number in the unit js/place/preciseFields.js names for
+ * the type (BlackHole takes simulation units).
  *
  * @param {{x: number, y: number}} at - Where, in world coordinates
  * @param {{x: number, y: number}} vel - Initial velocity, world units
@@ -296,7 +292,7 @@ export function placeBody(
   at,
   vel,
   type = SETTINGS.input_object_type,
-  mass = null
+  mass = undefined
 ) {
   if (
     !Number.isFinite(at?.x) ||
@@ -308,7 +304,9 @@ export function placeBody(
     return null;
   }
 
-  const obj = constructBody(at, vel, type, mass);
+  // Not given: the chosen mass, taken now so a seeded draw moves on.
+  const given = mass === undefined ? placeBodyMass(type, takeMass(type)) : mass;
+  const obj = constructBody(at, vel, type, given);
   if (!obj) return null;
 
   // Announced rather than called directly: controls.js already imports ui.js,
@@ -626,9 +624,29 @@ let addArmed = false;
  * tools/check-architecture.mjs exists to refuse.
  */
 let precisePlacementModule = null;
-async function openPrecisePlacementDialog(trigger) {
+async function openPrecisePlacementDialog(trigger, prefill) {
   precisePlacementModule ??= await import('./precisePlacement.js');
-  await precisePlacementModule.openPrecisePlacement({ placeBody, trigger });
+  await precisePlacementModule.openPrecisePlacement({
+    placeBody,
+    trigger,
+    prefill,
+  });
+}
+
+/**
+ * The Orbit helper, fetched the first time it is asked for (from the
+ * inspector's button, through an event, or from the rail). The precise dialog
+ * is a button inside it, opened with the proposed state filled in.
+ */
+let orbitHelperModule = null;
+async function openOrbitHelperDialog({ bodyId, trigger } = {}) {
+  orbitHelperModule ??= await import('./orbitHelperPanel.js');
+  await orbitHelperModule.openOrbitHelper({
+    placeBody,
+    openPrecise: openPrecisePlacementDialog,
+    bodyId,
+    trigger,
+  });
 }
 
 const objectPickerOpen = () => Boolean(objectPicker && !objectPicker.hidden);
@@ -688,11 +706,42 @@ const setAddArmed = on => {
   }
   updateObjectTypeButton();
   syncPlacementStatus();
+  if (addArmed) {
+    ensureLaunchPreview();
+    // Registering messages re-translates the page's data-i18n attributes,
+    // which resets the rail button's own armed label: set it again after.
+    ensurePlacementMessages()
+      .then(() => {
+        updateObjectTypeButton();
+        syncPlacementStatus();
+      })
+      .catch(() => {});
+  }
 };
 
 /** Whether a press on empty canvas should create something. */
 export const placementArmed = () =>
   addArmed && SETTINGS.interactive_add !== false;
+
+/**
+ * The mass row of the pill: its code is a lazy file (js/placementPill.js),
+ * fetched the first time placement is armed and wired once.
+ */
+let pillModule = null;
+function syncPill(type) {
+  const again = () => placementArmed() && syncPlacementStatus();
+  if (pillModule) {
+    pillModule.syncPillMass(type, again);
+    return;
+  }
+  import('./placementPill.js')
+    .then(m => {
+      pillModule = m;
+      m.initPillMass(syncPlacementStatus);
+      again();
+    })
+    .catch(() => {});
+}
 
 function syncPlacementStatus() {
   const el = document.getElementById('placementStatus');
@@ -705,6 +754,7 @@ function syncPlacementStatus() {
   if (glyph) glyph.innerHTML = glyphMarkup(type);
   const name = el.querySelector('.placement-status-type');
   if (name) name.textContent = typeName(type);
+  syncPill(type);
   positionPlacementStatus();
 }
 
@@ -817,6 +867,28 @@ const buildObjectPicker = () => {
     dismissRailAfterChoice();
   };
   objectPicker.appendChild(stop);
+
+  // The Orbit helper, reached from the rail's own picker: a row here costs the
+  // rail no height (it has none to spare), and the picker already has the arrow
+  // keys and Escape. The selected body is the first primary offered.
+  const orbit = document.createElement('button');
+  orbit.type = 'button';
+  orbit.id = 'orbitHelperBtn';
+  orbit.className = 'object-picker-orbit';
+  orbit.setAttribute('role', 'menuitem');
+  orbit.setAttribute('aria-haspopup', 'dialog');
+  orbit.textContent = t('rail.orbitHelper');
+  orbit.title = t('rail.orbitHelper.hint');
+  orbit.onclick = () => {
+    const trigger = document.getElementById('objectTypeBtn');
+    closeObjectPicker();
+    dismissRailAfterChoice();
+    openOrbitHelperDialog({
+      bodyId: state.selectedObject?.object?.id,
+      trigger,
+    });
+  };
+  objectPicker.appendChild(orbit);
 };
 /**
  * Zoom the view about a point of the canvas, keeping the world position under
@@ -846,6 +918,21 @@ function zoomAbout(anchor, zoom) {
  */
 export function initPlacement(ctx) {
   ({ canvas } = ctx);
+  // The seeded "Random mass" stream starts again with each world, from the
+  // world's own seed, so the same world and the same placements draw the same
+  // masses.
+  const restartMassStream = () =>
+    resetMassStream(getWorldSeed(), () =>
+      bh_list.length
+        ? Math.max(...bh_list.map(bh => bh.mass)) / SOLAR_MASS_UNIT
+        : SETTINGS.bh_mass
+    );
+  restartMassStream();
+  window.addEventListener(EV_SIMULATION_RESET, restartMassStream);
+  // The seeded stream moved on with the placement: show the next value.
+  window.addEventListener(EV_OBJECT_PLACED, () => {
+    if (placementArmed()) syncPlacementStatus();
+  });
 
   // Its own listener, in the capture phase and before the general shortcut
   // handler, because while a placement is being aimed the arrow keys belong to it
@@ -966,7 +1053,10 @@ export function initPlacement(ctx) {
     // coming. A preview is a promise about what releasing the mouse will do.
     if (!placementArmed()) return;
 
-    // Begin hold for orbit preview on empty space only
+    // Begin hold for orbit preview on empty space only. The preview's code and
+    // words are fetched on the first armed press.
+    ensureLaunchPreview();
+    ensurePlacementMessages().catch(() => {});
     state.isHolding = true;
     state.holdStart = { ...worldPos };
     state.holdCurrent = { ...worldPos };
@@ -1007,7 +1097,6 @@ export function initPlacement(ctx) {
       state.cameraTouchedAt = Date.now();
     }
     if (state.adding_mass) {
-      updateOrbitHelper(e.shiftKey);
       // Update drag preview current
       const worldPos = screen_to_world(moved);
       state.dragCurrent = worldPos;
@@ -1045,33 +1134,13 @@ export function initPlacement(ctx) {
         return;
       }
 
-      let vel = {
-        x: (add_end_world.x - state.add_start_world.x) * 1.5,
-        y: (add_end_world.y - state.add_start_world.y) * 1.5,
-      };
-      // If sticky orbit was active at release, use the snapped velocity for stable orbit
-      if (state.stickyOrbit.active && state.stickyOrbit.snappedVel) {
-        vel = { ...state.stickyOrbit.snappedVel };
-      }
-      // Snap to circular around dominant body if Shift key is held
-      if (state.orbit_helper.enabled && e.shiftKey) {
-        const prev = state.orbit_helper.preview;
-        if (prev && prev.attractor) {
-          vel = computeCircularVelocity(state.add_start_world, prev.attractor);
-        }
-      }
-      placeBody(state.add_start_world, vel);
+      const vel = releaseVelocity(state.add_start_world, add_end_world, {
+        shift: e.shiftKey,
+      });
+      placeFromGesture(state.add_start_world, vel);
 
-      // Clear helper after placement
-      state.orbit_helper.preview = null;
-      // Clear holding flags
-      state.isHolding = false;
-      state.holdStart = null;
-      state.holdCurrent = null;
-      // Clear sticky state after placement
-      state.stickyOrbit.active = false;
-      state.stickyOrbit.centralId = null;
-      state.stickyOrbit.snappedVel = null;
+      // Clear the hold and the sticky snap after placement
+      clearHold();
     }
   });
 
@@ -1198,6 +1267,10 @@ export function initObjectPicker() {
     ?.addEventListener('click', event => {
       openPrecisePlacementDialog(event.currentTarget);
     });
+  // From the inspector's button.
+  window.addEventListener(EV_ORBIT_HELPER_REQUESTED, event => {
+    openOrbitHelperDialog(event.detail || {});
+  });
   window.addEventListener('resize', repositionIfOpen);
   window.addEventListener('orientationchange', repositionIfOpen);
   window.addEventListener('scroll', repositionIfOpen, true);
@@ -1267,7 +1340,7 @@ export function initObjectPicker() {
       if (!keys.includes(event.key)) return;
       const items = [
         ...objectPicker.querySelectorAll(
-          '.object-picker-item, .object-picker-stop'
+          '.object-picker-item, .object-picker-stop, .object-picker-orbit'
         ),
       ];
       if (!items.length) return;
