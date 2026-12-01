@@ -881,14 +881,13 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     velocity_stddev: 3,
     gravitational_constant: 1.0,
     sim_speed: 1.0, // Start at 1x for Solar System
+    max_timestep: 0.05, // bounded, so Mercury's e does not grow at 30 fps
     enable_star_merging: true,
     show_trails: true,
     trail_length: 20,
     sim_size: 'Large', // Neptune sits 30 AU out at true scale
-    // At 100 units per AU, Neptune is 3007 units from the Sun and no zoom
-    // shows it alongside a legible inner system. This frames Mercury out to
-    // Saturn, where the planets are clearly separated; scroll out for the ice
-    // giants.
+    // At 100 units per AU Neptune is 3007 units out, and no zoom shows it with a
+    // legible inner system. This frames Mercury to Saturn; scroll out for more.
     preset_zoom: 0.25,
   },
   'earth-moon-system': {

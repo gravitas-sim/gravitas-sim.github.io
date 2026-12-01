@@ -955,7 +955,7 @@ export const ES = {
   // meet in every paper and every press release in any language.
   'scenario.solar-system.title': 'Sistema solar',
   'scenario.solar-system.summary':
-    'Una simulación de nuestro sistema solar con los planetas reales y sus masas, distancias orbitales, diámetros y colores correctos. Incluye Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno con sus propiedades reales, además de asteroides auténticos (Ceres, Vesta, Palas) y cometas célebres (Halley, Hale-Bopp, Hyakutake) con sus períodos orbitales y características verdaderas.',
+    'Una simulación de nuestro sistema solar con los planetas reales y sus masas, distancias orbitales, diámetros y colores correctos. Incluye Mercurio, Venus, la Tierra, Marte, Júpiter, Saturno, Urano y Neptuno con sus propiedades reales, además de asteroides auténticos (Ceres, Vesta, Palas) y cometas célebres (Halley, Hale-Bopp, Hyakutake) con sus períodos orbitales y características verdaderas; Halley se acerca al Sol en el primer minuto, e ISON y Lovejoy se mantienen a 0,2 UA.',
   'scenario.retrograde-mars.title':
     'Marte retrógrado: el bucle que exigió epiciclos',
   'scenario.retrograde-mars.summary':

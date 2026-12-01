@@ -1218,10 +1218,10 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 - **Instruments:** none.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** tail-predict → watch-the-tails, orbit-ends, heat-at-the-ends → watch-the-tails; halley-heat-predict → the-real-halley → the-real-halley.
+- **Prediction loops:** tail-predict → watch-the-tails, orbit-ends, heat-at-the-ends → watch-the-tails; ison-heat-predict → the-real-ison → the-real-ison.
 - **Recovery:** wrong body: the step binds the object by name, so there is none; reset: rebuilds the scenario on arrival; null result: the probe names what is missing; missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand; ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** 1 step(s) on arrival (a-dirty-snowball).
-- **Accepted central experiment** (reviewed 2026-09-11): object `sun`, control the canvas: pause the model comets, select one that comes inside 3 AU, read its tail against the line to the Sun, then take its closest and furthest distance from the readout, measures the closest and furthest distance from the Sun of the comet the student selects, whether its tail is drawn (closer than 3 AU), its bare-body temperature at each end (275.5 K at 1 AU) and the real Halley at 360 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `sun`, control the canvas: pause the comets, select one that comes inside 3 AU, read its tail against the line to the Sun, then take its closest and furthest distance from the readout, measures the closest and furthest distance from the Sun of the comet the student selects, whether its tail is drawn (closer than 3 AU), its bare-body temperature at each end (275.5 K at 1 AU) and the real ISON at about 2,500 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a Telescope Resolves (`what-a-telescope-resolves`)
 

@@ -89,6 +89,7 @@ import {
 } from '../scenarios.js';
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
+import { cometStart, cometStartRevision1 } from './comets.js';
 
 // Every type, for a declaration that replaces none of the generated population.
 // prettier-ignore
@@ -1212,6 +1213,7 @@ const famousComets = [
     perihelion: 0.586,
     aphelion: 35.1,
     diameter: 11,
+    yearsBeforePerihelion: 1, // its pass within a minute at speed 1
   },
   {
     name: 'Hale-Bopp',
@@ -2309,14 +2311,12 @@ export const buildWorld = ctx => {
           i++
         ) {
           const c = famousComets[i];
-          // The semi-major axis, 100 units per AU as everywhere else.
-          const r = ((c.perihelion + c.aphelion) / 2) * 100;
-          const theta = Math.random() * 2 * Math.PI;
-          const v = Math.sqrt((G * stars[0].mass) / r) * 0.7; // slower
+          const theta = Math.random() * 2 * Math.PI; // drawn in either revision
           yield {
             type: 'Comet',
-            pos: { x: r * Math.cos(theta), y: r * Math.sin(theta) },
-            vel: { x: -v * Math.sin(theta), y: v * Math.cos(theta) },
+            ...(ctx.revision === 1
+              ? cometStartRevision1(c, G * stars[0].mass, theta)
+              : cometStart(c, G * stars[0].mass, (2 * Math.PI * i) / 12)),
             assign: {
               name: c.name,
               period: c.period,

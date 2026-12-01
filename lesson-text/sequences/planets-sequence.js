@@ -330,7 +330,7 @@ export const THE_SCALE_OF_THE_SOLAR_SYSTEM_ES = {
 export const COMETS_AND_THE_SUN_ES = {
   title: 'Los cometas y el Sol',
   subtitle:
-    'La órbita de un cometa modelo en el sandbox, cuánto se calienta en cada extremo, el Halley real como caso de transferencia y hacia dónde apuntan sus colas',
+    'La órbita de un cometa en el sandbox, cuánto se calienta en cada extremo, el rozador del Sol ISON como caso de transferencia y hacia dónde apuntan sus colas',
   objectives: [
     'Leer la distancia mínima y máxima al Sol de un cometa que elijas, en su órbita del sandbox',
     'Estimar la temperatura de un núcleo cometario desnudo en cada extremo de su órbita, con la temperatura de emisión y su ley de la raíz cuadrada inversa',
@@ -340,7 +340,7 @@ export const COMETS_AND_THE_SUN_ES = {
   steps: {
     'a-dirty-snowball': {
       title: 'Una bola de nieve sucia',
-      body: 'Un cometa son unos kilómetros de hielo y polvo en una órbita larga. Lejos del Sol está oscuro e inerte. Cerca del Sol el hielo pasa a gas, y el gas y el polvo escapan y forman una <strong>coma</strong> y dos colas. El sandbox tiene el Sol, los ocho planetas y cometas. Llevan los nombres de cometas famosos, pero el sandbox coloca cada uno a la distancia de su órbita media con el 70 por ciento de la velocidad de una órbita circular, así que son <strong>cometas modelo en órbitas propias</strong>, no las órbitas reales.',
+      body: 'Un cometa son unos kilómetros de hielo y polvo en una órbita larga. Lejos del Sol está oscuro e inerte. Cerca del Sol el hielo pasa a gas, y el gas y el polvo escapan y forman una <strong>coma</strong> y dos colas. El sandbox tiene el Sol, los ocho planetas y doce cometas famosos, cada uno en una órbita con el periodo y la distancia mínima al Sol del cometa real. Halley empieza un año antes de su máxima aproximación; los demás, en ella. Dos que pasan casi a través del Sol, ISON y Lovejoy, se alejan hasta 0,2 UA para que no empiecen dentro del Sol tal como lo dibuja el sandbox.',
       tip: 'Los cometas se mueven deprisa. Pausa para leer un número; reanuda para ver las colas.',
     },
     'tail-predict': {
@@ -359,7 +359,7 @@ export const COMETS_AND_THE_SUN_ES = {
     },
     'watch-the-tails': {
       title: 'Mira las colas',
-      body: 'Las colas solo se ven donde un cometa está a menos de unas 3 UA del Sol, y la lectura dice cuándo lo está el cometa que seleccionas. Halley se queda más allá de 5,8 UA. Wild 2 y Hartley 2 llegan a 1,1 UA y Shoemaker-Levy 9 a 2,1 (tenue; en un equipo más lento, el único). Pausa la escena, haz clic en un cometa y vuelve a reanudarla.',
+      body: 'Las colas solo se ven donde un cometa está a menos de unas 3 UA del Sol, y la lectura dice cuándo lo está el cometa que seleccionas. Halley llega a 0,59 UA, Wild 2 a 1,59 y Hartley 2 a 1,05; Shoemaker-Levy 9 se queda más allá de 5,4 UA y nunca echa cola. Pausa la escena, haz clic en un cometa y vuelve a reanudarla.',
       checklist: [
         'Selecciona un cometa que llegue a menos de 3 UA y acércate a él',
         'Páusalo en tres puntos que elijas: de camino hacia el Sol, cerca de su máxima aproximación y de camino hacia fuera',
@@ -403,22 +403,22 @@ export const COMETS_AND_THE_SUN_ES = {
         { label: 'Temperatura en la máxima distancia' },
       ],
     },
-    'halley-heat-predict': {
-      title: '¿Cuánto calor hace en el Halley real?',
-      body: 'El cometa que el sandbox llama Halley no está en la órbita de Halley. El cometa real se acerca a unos <strong>0,586 UA</strong> del Sol en su punto más cercano, dentro de la órbita de Venus.',
+    'ison-heat-predict': {
+      title: '¿Cuánto calor hace en un rozador del Sol?',
+      body: 'El cometa que el sandbox llama ISON empieza a 0,2 UA, alejado para que no empiece dentro del Sol tal como lo dibuja el sandbox. El cometa ISON real llegó a <strong>0,012 UA</strong> del centro del Sol en noviembre de 2013, unos dos radios solares por encima de su superficie.',
       prompt: 'A esa distancia un núcleo desnudo está a unos&hellip;',
-      options: ['120 K', '200 K', '360 K', '700 K'],
+      options: ['360 K', '620 K', '2500 K', '25 000 K'],
       hints: [
-        'Más cerca del Sol que 1 UA significa más caliente que la temperatura a 1 UA.',
+        '0,012 es más o menos una centésima, y la raíz cuadrada de una centésima es una décima.',
       ],
       because:
-        'Unos 360 K: la temperatura a 1 UA dividida entre la raíz cuadrada de 0,586 es 360 K, muy por encima de los 160 K a los que el hielo pasa a gas.',
+        'Unos 2500 K: la temperatura a 1 UA dividida entre la raíz cuadrada de 0,012 es 2515 K. La roca se funde por debajo de eso; el ISON real se deshizo en su máxima aproximación.',
     },
-    'the-real-halley': {
-      title: 'El Halley real',
-      body: 'Aplica la misma estimación a la aproximación mínima real de Halley, la distancia del paso anterior, y compárala con tu predicción.',
+    'the-real-ison': {
+      title: 'El ISON real',
+      body: 'Aplica la misma estimación a la aproximación mínima real de ISON, la distancia del paso anterior, y compárala con tu predicción.',
       fields: [
-        { label: 'La aproximación mínima del Halley real' },
+        { label: 'La aproximación mínima del ISON real' },
         { label: 'Temperatura en la aproximación mínima real' },
       ],
     },
@@ -445,7 +445,7 @@ export const COMETS_AND_THE_SUN_ES = {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'La órbita de un cometa tiene dos extremos, aquí leídos en el sandbox; un núcleo desnudo está más caliente, en el extremo cercano, en la raíz cuadrada del cociente de esas distancias; el hielo pasa a gas hacia los 160 K, que un núcleo desnudo alcanza a unas 3 UA, donde el sandbox empieza a dibujar colas. El Halley modelo, a 5,79 UA y 114 K, se queda por debajo, un cometa que llega a menos de 3 UA sube por encima, y el Halley real, a 0,586 UA, llega a 360 K. La cola de iones apunta siempre lejos del Sol, así que un cometa vuela con la cola por delante al alejarse. Un cometa real añade lo que esta estimación deja fuera: su reflectividad, la energía gastada en pasar el hielo a gas y su giro.',
+      body: 'La órbita de un cometa tiene dos extremos, aquí leídos en el sandbox; un núcleo desnudo está más caliente, en el extremo cercano, en la raíz cuadrada del cociente de esas distancias; el hielo pasa a gas hacia los 160 K, que un núcleo desnudo alcanza a unas 3 UA, donde el sandbox empieza a dibujar colas. Halley, a 0,586 UA, llega a 360 K y echa cola; Shoemaker-Levy 9, nunca a menos de 5,4 UA, sigue helado; y un rozador del Sol como el ISON real, a 0,012 UA, pasaría de 2500 K. La cola de iones apunta siempre lejos del Sol, así que un cometa vuela con la cola por delante al alejarse. Un cometa real añade lo que esta estimación deja fuera: su reflectividad, la energía gastada en pasar el hielo a gas y su giro.',
     },
   },
 };

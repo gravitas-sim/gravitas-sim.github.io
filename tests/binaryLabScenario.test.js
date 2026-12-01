@@ -134,8 +134,8 @@ describe('switching between the labs', () => {
   test('an unrelated scenario is untouched by any of this', () => {
     const s = load(fresh(), 'Binary Planet Lab');
     s.max_timestep = 0.25;
-    load(s, 'Solar System');
-    load(s, 'Solar System');
+    load(s, 'Kuiper Belt');
+    load(s, 'Kuiper Belt');
     expect(s.max_timestep).toBe(DEFAULT_SETTINGS.max_timestep);
   });
 });

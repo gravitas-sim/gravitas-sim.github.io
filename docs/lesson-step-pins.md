@@ -564,7 +564,7 @@ is not pinned. Closing the lesson lifts the pin.
 | comets-and-the-sun | 4 | going-out | question | Solar System | inherited | 1/60 s |
 | comets-and-the-sun | 5 | orbit-ends | measure | Solar System | inherited | 1/60 s |
 | comets-and-the-sun | 6 | heat-at-the-ends | measure | Solar System | inherited | 1/60 s |
-| comets-and-the-sun | 7 | halley-heat-predict | predict | Solar System | inherited | 1/60 s |
-| comets-and-the-sun | 8 | the-real-halley | measure | Solar System | inherited | 1/60 s |
+| comets-and-the-sun | 7 | ison-heat-predict | predict | Solar System | inherited | 1/60 s |
+| comets-and-the-sun | 8 | the-real-ison | measure | Solar System | inherited | 1/60 s |
 | comets-and-the-sun | 9 | why-a-tail-near-the-sun | question | Solar System | inherited | 1/60 s |
 | comets-and-the-sun | 10 | what-you-worked-out | read | Solar System | inherited | none (holds the clock) |

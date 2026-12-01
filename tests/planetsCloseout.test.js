@@ -360,35 +360,42 @@ describe('Comets and the Sun', () => {
       .temperature;
   test('the emission temperature is 275.5 K at 1 AU for an albedo of 0.04, and falls as the inverse square root of the distance', () => {
     near(T(1), 275.5, 0.1);
-    for (const r of [0.586, 3, 5.79, 17.84])
-      near(T(r), 275.5 / Math.sqrt(r), 0.1);
+    for (const r of [0.012, 0.586, 3, 35.3])
+      near(T(r), 275.5 / Math.sqrt(r), 1e-4 * T(r));
     near(T(0.586), 360, 0.5);
     near(T(3), 159, 0.5);
-    near(T(5.79), 114.5, 0.3);
-    near(T(17.84), 65.2, 0.3);
+    near(T(35.3), 46.4, 0.3);
+    near(T(0.012), 2515, 1);
+    near(T(0.2), 616, 1);
   });
 
   test('a bare nucleus is at 160 K at 2.96 AU, where the sandbox starts to draw tails (a ninth of the Earth’s sunlight, 3 AU)', () => {
     near((275.5 / 160) ** 2, 2.96, 0.01);
     near(1 / 9 ** 0.5, 1 / 3, 1e-12);
     near(T(3), 159, 0.5);
-    // the model comets: Halley never reaches 160 K, Wild 2 and Hartley 2 do
-    expect(T(5.79)).toBeLessThan(160);
-    expect(T(1.12)).toBeGreaterThan(160);
-    near(T(1.12), 260, 1);
-    expect(T(2.1)).toBeGreaterThan(160);
+    // the comets on their table orbits: Halley, Wild 2 and Hartley 2 pass 160 K
+    // at their closest approach; Shoemaker-Levy 9, never inside 5.4 AU, does not
+    expect(T(0.586)).toBeGreaterThan(160);
+    expect(T(1.59)).toBeGreaterThan(160);
+    expect(T(1.05)).toBeGreaterThan(160);
+    expect(T(5.4)).toBeLessThan(160);
   });
 
-  test('the real Halley is predicted, then worked out by the student, and 0.586 AU gives 360 K', () => {
-    const p = step('comets-and-the-sun', 'halley-heat-predict');
-    expect(p.reveal).toBe('the-real-halley');
-    expect(p.options[p.answer]).toBe('360 K');
+  test('the real ISON is predicted, then worked out by the student, and 0.012 AU gives about 2,500 K', () => {
+    const p = step('comets-and-the-sun', 'ison-heat-predict');
+    expect(p.reveal).toBe('the-real-ison');
+    expect(p.options[p.answer]).toBe('2,500 K');
     expect(p.because).not.toMatch(/275/);
-    const s = step('comets-and-the-sun', 'the-real-halley');
+    const s = step('comets-and-the-sun', 'the-real-ison');
     const t = r => 275.5 / Math.sqrt(r);
-    expect(s.validate({ q: 0.586, t_q: t(0.586) }).level).toBe('ok');
-    expect(s.validate({ q: 0.586, t_q: t(1.0) }).level).toBe('error');
-    expect(s.validate({ q: 0.586, t_q: NaN })).toBeNull();
+    expect(s.validate({ q: 0.012, t_q: t(0.012) }).level).toBe('ok');
+    expect(s.validate({ q: 0.012, t_q: t(0.2) }).level).toBe('error');
+    expect(s.validate({ q: 0.012, t_q: NaN })).toBeNull();
+    // the retired Halley steps name their successors
+    const l = lesson('comets-and-the-sun');
+    expect(l.retired['halley-heat-predict'].to).toBe('ison-heat-predict');
+    expect(l.retired['the-real-halley'].to).toBe('the-real-ison');
+    expect(l.steps.map(x => x.sid)).not.toContain('the-real-halley');
   });
 
   test('the orbit steps take the chosen comet’s distances, graded against its live orbit within four percent', () => {
@@ -476,7 +483,7 @@ describe('Comets and the Sun', () => {
     ).toBeNull();
   });
 
-  test('the Halley step cites no number the tail statements contradict', () => {
+  test('the ISON step cites no number the tail statements contradict', () => {
     const l = lesson('comets-and-the-sun');
     const text = l.steps
       .map(x => [x.body, x.because, ...(x.hints || [])].join(' '))

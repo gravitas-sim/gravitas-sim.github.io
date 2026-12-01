@@ -16,8 +16,8 @@
       "stepsPerPeriod": {
         "watched": "Mercury (the fastest planet)",
         "period": 47.835,
-        "step": 0.0833333,
-        "stepsPerPeriod": 574.021,
+        "step": 0.0416667,
+        "stepsPerPeriod": 1148.04,
         "minimum": 200,
         "finding": false
       },
@@ -106,14 +106,14 @@
           "seed": "audit",
           "claim": "planet-years",
           "value": [
-            0.24083,
-            0.614801,
-            1.00001,
-            1.8814,
+            0.240755,
+            0.614766,
+            0.999999,
+            1.88139,
             11.8715,
             29.6655,
-            84.0719,
-            164.89
+            84.0712,
+            164.892
           ],
           "bound": {
             "values": [
@@ -138,14 +138,14 @@
           "rate": 30,
           "seed": "audit",
           "claim": "planets-circular",
-          "value": 0.0213005,
+          "value": 0.00546466,
           "bound": {
             "bound": 0.02,
             "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "largest of the eight at t = 0 and at the end: 0.0213"
+          "pass": true,
+          "status": "pass",
+          "note": "largest of the eight at t = 0 and at the end: 0.00546"
         },
         {
           "rate": 30,
@@ -199,16 +199,16 @@
           "seed": "audit",
           "claim": "comet-periods",
           "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
           ],
           "bound": {
             "values": [
@@ -225,25 +225,33 @@
             ],
             "unit": "yr",
             "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
             "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "comet-perihelion",
           "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
           ],
           "bound": {
             "values": [
@@ -260,37 +268,37 @@
             "tolerance": 0.02,
             "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "comets-clear-sun",
-          "value": 14.2781,
+          "value": 1.7,
           "bound": {
             "bound": 1,
             "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
           },
           "pass": true,
           "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
+          "note": "smallest perihelion is 1.7 of the Sun's radius (0.1 AU)"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "halley-return",
-          "value": 40.6207,
+          "value": 76.0617,
           "bound": {
             "value": 76,
             "unit": "yr",
             "tolerance": 0.02,
             "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.621 yr"
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
         },
         {
           "rate": 30,
@@ -303,7 +311,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "10 of 10 comets alive at the end"
+          "note": "9 of 10 comets alive at the end"
         },
         {
           "rate": 30,
@@ -324,22 +332,26 @@
           "rate": 30,
           "seed": "audit",
           "claim": "event",
-          "value": 807.067,
+          "value": 39.7417,
           "bound": {
             "bound": 60,
             "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (24212 steps, 1 to a frame)"
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 4 to a frame)"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -432,14 +444,14 @@
           "seed": "audit",
           "claim": "planet-years",
           "value": [
-            0.240769,
-            0.614774,
-            1,
+            0.240755,
+            0.614766,
+            0.999999,
             1.88139,
             11.8715,
             29.6655,
-            84.0715,
-            164.891
+            84.0712,
+            164.892
           ],
           "bound": {
             "values": [
@@ -464,14 +476,14 @@
           "rate": 60,
           "seed": "audit",
           "claim": "planets-circular",
-          "value": 0.0109014,
+          "value": 0.00546466,
           "bound": {
             "bound": 0.02,
             "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run"
           },
           "pass": true,
           "status": "pass",
-          "note": "largest of the eight at t = 0 and at the end: 0.0109"
+          "note": "largest of the eight at t = 0 and at the end: 0.00546"
         },
         {
           "rate": 60,
@@ -525,16 +537,16 @@
           "seed": "audit",
           "claim": "comet-periods",
           "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
           ],
           "bound": {
             "values": [
@@ -551,25 +563,33 @@
             ],
             "unit": "yr",
             "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
             "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "comet-perihelion",
           "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
           ],
           "bound": {
             "values": [
@@ -586,37 +606,37 @@
             "tolerance": 0.02,
             "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "comets-clear-sun",
-          "value": 14.2781,
+          "value": 1.7,
           "bound": {
             "bound": 1,
             "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
           },
           "pass": true,
           "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
+          "note": "smallest perihelion is 1.7 of the Sun's radius (0.1 AU)"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "halley-return",
-          "value": 40.6203,
+          "value": 76.0617,
           "bound": {
             "value": 76,
             "unit": "yr",
             "tolerance": 0.02,
             "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.62 yr"
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
         },
         {
           "rate": 60,
@@ -629,7 +649,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "10 of 10 comets alive at the end"
+          "note": "9 of 10 comets alive at the end"
         },
         {
           "rate": 60,
@@ -650,22 +670,26 @@
           "rate": 60,
           "seed": "audit",
           "claim": "event",
-          "value": 807.083,
+          "value": 39.7417,
           "bound": {
             "bound": 60,
             "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (48425 steps, 1 to a frame)"
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 2 to a frame)"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -851,16 +875,16 @@
           "seed": "audit",
           "claim": "comet-periods",
           "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
           ],
           "bound": {
             "values": [
@@ -877,25 +901,33 @@
             ],
             "unit": "yr",
             "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
             "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "comet-perihelion",
           "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
           ],
           "bound": {
             "values": [
@@ -912,37 +944,37 @@
             "tolerance": 0.02,
             "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "comets-clear-sun",
-          "value": 14.2781,
+          "value": 1.7,
           "bound": {
             "bound": 1,
             "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
           },
           "pass": true,
           "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
+          "note": "smallest perihelion is 1.7 of the Sun's radius (0.1 AU)"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "halley-return",
-          "value": 40.6201,
+          "value": 76.0617,
           "bound": {
             "value": 76,
             "unit": "yr",
             "tolerance": 0.02,
             "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.62 yr"
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
         },
         {
           "rate": 120,
@@ -955,7 +987,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "10 of 10 comets alive at the end"
+          "note": "9 of 10 comets alive at the end"
         },
         {
           "rate": 120,
@@ -976,22 +1008,26 @@
           "rate": 120,
           "seed": "audit",
           "claim": "event",
-          "value": 807.083,
+          "value": 39.7417,
           "bound": {
             "bound": 60,
             "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (96850 steps, 1 to a frame)"
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 1 to a frame)"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -1084,340 +1120,352 @@
           "seed": "audit-2",
           "claim": "planet-years",
           "value": [
-            0.24083,
-            0.614801,
-            1.00001,
-            1.8814,
-            11.8715,
-            29.6655,
-            84.0719,
-            164.89
-          ],
-          "bound": {
-            "values": [
-              0.2408,
-              0.6152,
-              1,
-              1.8808,
-              11.862,
-              29.457,
-              84.02,
-              164.8
-            ],
-            "unit": "yr",
-            "tolerance": 0.02,
-            "measure": "run time divided by the turns of the heliocentric angle swept over the run (a year is the Kepler year at the row's G)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "over 16000 t; worst relative departure 0.00708"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "planets-circular",
-          "value": 0.0213005,
-          "bound": {
-            "bound": 0.02,
-            "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "largest of the eight at t = 0 and at the end: 0.0213"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "real-eccentricity",
-          "value": [
-            1.65192e-7,
-            0.00000244784,
-            0.00000300348,
-            3.21373e-7,
-            0.000953599,
-            0.00028585,
-            0.0000435487,
-            0.000051357
-          ],
-          "bound": {
-            "measure": "recorded, not judged: eccentricity of each planet at t = 0 beside its real value 0.206, 0.007, 0.017, 0.093, 0.049, 0.057, 0.046, 0.009"
-          },
-          "pass": null,
-          "status": "recorded",
-          "note": "real: 0.206, 0.007, 0.017, 0.093, 0.049, 0.057, 0.046, 0.009"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "asteroids-named",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "of the three named asteroids built"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "comets-named",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "of the three named comets built"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "comet-periods",
-          "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
-          ],
-          "bound": {
-            "values": [
-              76,
-              2533,
-              113783,
-              11.3,
-              400000,
-              314,
-              92,
-              110000,
-              133,
-              33
-            ],
-            "unit": "yr",
-            "tolerance": 0.02,
-            "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "comet-perihelion",
-          "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
-          ],
-          "bound": {
-            "values": [
-              0.586,
-              0.914,
-              0.23,
-              5.4,
-              0.17,
-              0.3,
-              0.96,
-              0.98
-            ],
-            "unit": "AU",
-            "tolerance": 0.02,
-            "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "comets-clear-sun",
-          "value": 14.2781,
-          "bound": {
-            "bound": 1,
-            "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "halley-return",
-          "value": 40.6207,
-          "bound": {
-            "value": 76,
-            "unit": "yr",
-            "tolerance": 0.02,
-            "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.621 yr"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "comets-kept",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "of the three named comets alive at the end of the run"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "10 of 10 comets alive at the end"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "stable",
-          "value": {
-            "lost": [],
-            "ejected": []
-          },
-          "bound": {
-            "measure": "no body lost, merged or ejected over the run, for the eight planets and the named asteroids; comets are held by comets-kept"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "eight planets and three named asteroids over 80.53 yr"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "event",
-          "value": 807.067,
-          "bound": {
-            "bound": 60,
-            "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (24212 steps, 1 to a frame)"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "card-parity",
-          "value": {
-            "en": [],
-            "es": []
-          },
-          "bound": {
-            "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "every English figure is in the Spanish card"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "planet-count",
-          "value": 8,
-          "bound": {
-            "value": 8,
-            "what": "planets and gas giants"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "planet-masses",
-          "value": [
-            0.055,
-            0.815,
-            1,
-            0.107,
-            317.8,
-            95.2,
-            14.5,
-            17.1
-          ],
-          "bound": {
-            "values": [
-              0.0553,
-              0.815,
-              1,
-              0.107,
-              317.8,
-              95.16,
-              14.54,
-              17.15
-            ],
-            "unit": "Mearth",
-            "tolerance": 0.02,
-            "measure": "the eight masses in order, Mercury to Neptune, against NASA planetary fact sheet values"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "worst relative departure 0.00542"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "planet-distances",
-          "value": [
-            0.387,
-            0.722998,
-            0.999997,
-            1.524,
-            5.19904,
-            9.58026,
-            19.1902,
-            30.0685
-          ],
-          "bound": {
-            "values": [
-              0.3871,
-              0.7233,
-              1,
-              1.5237,
-              5.2026,
-              9.5549,
-              19.218,
-              30.11
-            ],
-            "unit": "AU",
-            "tolerance": 0.02,
-            "measure": "semi-major axis about the Sun at t = 0, Mercury to Neptune, against JPL mean orbital elements"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "worst relative departure 0.00265"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "planet-years",
-          "value": [
-            0.240769,
-            0.614774,
-            1,
+            0.240755,
+            0.614766,
+            0.999999,
             1.88139,
             11.8715,
             29.6655,
-            84.0715,
-            164.891
+            84.0712,
+            164.892
+          ],
+          "bound": {
+            "values": [
+              0.2408,
+              0.6152,
+              1,
+              1.8808,
+              11.862,
+              29.457,
+              84.02,
+              164.8
+            ],
+            "unit": "yr",
+            "tolerance": 0.02,
+            "measure": "run time divided by the turns of the heliocentric angle swept over the run (a year is the Kepler year at the row's G)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "over 16000 t; worst relative departure 0.00708"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "planets-circular",
+          "value": 0.00546466,
+          "bound": {
+            "bound": 0.02,
+            "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "largest of the eight at t = 0 and at the end: 0.00546"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "real-eccentricity",
+          "value": [
+            1.65192e-7,
+            0.00000244784,
+            0.00000300348,
+            3.21373e-7,
+            0.000953599,
+            0.00028585,
+            0.0000435487,
+            0.000051357
+          ],
+          "bound": {
+            "measure": "recorded, not judged: eccentricity of each planet at t = 0 beside its real value 0.206, 0.007, 0.017, 0.093, 0.049, 0.057, 0.046, 0.009"
+          },
+          "pass": null,
+          "status": "recorded",
+          "note": "real: 0.206, 0.007, 0.017, 0.093, 0.049, 0.057, 0.046, 0.009"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "asteroids-named",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "of the three named asteroids built"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "comets-named",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "of the three named comets built"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "comet-periods",
+          "value": [
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
+          ],
+          "bound": {
+            "values": [
+              76,
+              2533,
+              113783,
+              11.3,
+              400000,
+              314,
+              92,
+              110000,
+              133,
+              33
+            ],
+            "unit": "yr",
+            "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
+            "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "comet-perihelion",
+          "value": [
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
+          ],
+          "bound": {
+            "values": [
+              0.586,
+              0.914,
+              0.23,
+              5.4,
+              0.17,
+              0.3,
+              0.96,
+              0.98
+            ],
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "comets-clear-sun",
+          "value": 1.13333,
+          "bound": {
+            "bound": 1,
+            "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "smallest perihelion is 1.13 of the Sun's radius (0.15 AU)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "halley-return",
+          "value": 76.0617,
+          "bound": {
+            "value": 76,
+            "unit": "yr",
+            "tolerance": 0.02,
+            "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "comets-kept",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "of the three named comets alive at the end of the run"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "10 of 10 comets alive at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stable",
+          "value": {
+            "lost": [],
+            "ejected": []
+          },
+          "bound": {
+            "measure": "no body lost, merged or ejected over the run, for the eight planets and the named asteroids; comets are held by comets-kept"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "eight planets and three named asteroids over 80.53 yr"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "event",
+          "value": 39.7417,
+          "bound": {
+            "bound": 60,
+            "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 4 to a frame)"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "card-parity",
+          "value": {
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
+          },
+          "bound": {
+            "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "every English figure is in the Spanish card"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planet-count",
+          "value": 8,
+          "bound": {
+            "value": 8,
+            "what": "planets and gas giants"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planet-masses",
+          "value": [
+            0.055,
+            0.815,
+            1,
+            0.107,
+            317.8,
+            95.2,
+            14.5,
+            17.1
+          ],
+          "bound": {
+            "values": [
+              0.0553,
+              0.815,
+              1,
+              0.107,
+              317.8,
+              95.16,
+              14.54,
+              17.15
+            ],
+            "unit": "Mearth",
+            "tolerance": 0.02,
+            "measure": "the eight masses in order, Mercury to Neptune, against NASA planetary fact sheet values"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "worst relative departure 0.00542"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planet-distances",
+          "value": [
+            0.387,
+            0.722998,
+            0.999997,
+            1.524,
+            5.19904,
+            9.58026,
+            19.1902,
+            30.0685
+          ],
+          "bound": {
+            "values": [
+              0.3871,
+              0.7233,
+              1,
+              1.5237,
+              5.2026,
+              9.5549,
+              19.218,
+              30.11
+            ],
+            "unit": "AU",
+            "tolerance": 0.02,
+            "measure": "semi-major axis about the Sun at t = 0, Mercury to Neptune, against JPL mean orbital elements"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "worst relative departure 0.00265"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "planet-years",
+          "value": [
+            0.240755,
+            0.614766,
+            0.999999,
+            1.88139,
+            11.8715,
+            29.6655,
+            84.0712,
+            164.892
           ],
           "bound": {
             "values": [
@@ -1442,14 +1490,14 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "planets-circular",
-          "value": 0.0109014,
+          "value": 0.00546466,
           "bound": {
             "bound": 0.02,
             "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run"
           },
           "pass": true,
           "status": "pass",
-          "note": "largest of the eight at t = 0 and at the end: 0.0109"
+          "note": "largest of the eight at t = 0 and at the end: 0.00546"
         },
         {
           "rate": 60,
@@ -1503,16 +1551,16 @@
           "seed": "audit-2",
           "claim": "comet-periods",
           "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
           ],
           "bound": {
             "values": [
@@ -1529,25 +1577,33 @@
             ],
             "unit": "yr",
             "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
             "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "comet-perihelion",
           "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
           ],
           "bound": {
             "values": [
@@ -1564,37 +1620,37 @@
             "tolerance": 0.02,
             "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "comets-clear-sun",
-          "value": 14.2781,
+          "value": 1.13333,
           "bound": {
             "bound": 1,
             "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
           },
           "pass": true,
           "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
+          "note": "smallest perihelion is 1.13 of the Sun's radius (0.15 AU)"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "halley-return",
-          "value": 40.6203,
+          "value": 76.0617,
           "bound": {
             "value": 76,
             "unit": "yr",
             "tolerance": 0.02,
             "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.62 yr"
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
         },
         {
           "rate": 60,
@@ -1628,22 +1684,26 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "event",
-          "value": 807.083,
+          "value": 39.7417,
           "bound": {
             "bound": 60,
             "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (48425 steps, 1 to a frame)"
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 2 to a frame)"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -1829,16 +1889,16 @@
           "seed": "audit-2",
           "claim": "comet-periods",
           "value": [
-            40.6197,
-            1365.54,
-            61375.9,
-            9.13799,
-            3758150,
-            374.852,
-            104.894,
-            385640,
-            71.7788,
-            17.9191
+            76,
+            2533,
+            113783,
+            16.9557,
+            400000,
+            314,
+            92,
+            110000,
+            133,
+            33
           ],
           "bound": {
             "values": [
@@ -1855,25 +1915,33 @@
             ],
             "unit": "yr",
             "tolerance": 0.02,
+            "exceptions": [
+              {
+                "index": 3,
+                "comet": "Shoemaker-Levy 9",
+                "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+                "register": "D-R4-462-05"
+              }
+            ],
             "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "period from the start state; worst relative departure 8.4"
+          "pass": true,
+          "status": "pass",
+          "note": "period from the start state; worst relative departure 2.04e-8; Shoemaker-Levy 9 16.96 excepted (D-R4-462-05)"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "comet-perihelion",
           "value": [
-            5.79011,
-            60.3112,
-            762.421,
-            2.14172,
-            10.8984,
-            2596.08,
-            8.46305,
-            3.35536
+            0.586,
+            0.914,
+            0.23,
+            5.4,
+            0.17,
+            0.3,
+            0.96,
+            0.98
           ],
           "bound": {
             "values": [
@@ -1890,37 +1958,37 @@
             "tolerance": 0.02,
             "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "perihelion from the start state; worst relative departure 8650"
+          "pass": true,
+          "status": "pass",
+          "note": "perihelion from the start state; worst relative departure 7.48e-13"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "comets-clear-sun",
-          "value": 14.2781,
+          "value": 1.13333,
           "bound": {
             "bound": 1,
             "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)"
           },
           "pass": true,
           "status": "pass",
-          "note": "smallest perihelion is 14.3 of the Sun's radius (0.15 AU)"
+          "note": "smallest perihelion is 1.13 of the Sun's radius (0.15 AU)"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "halley-return",
-          "value": 40.6201,
+          "value": 76.0617,
           "bound": {
             "value": 76,
             "unit": "yr",
             "tolerance": 0.02,
             "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "one full turn at 40.62 yr"
+          "pass": true,
+          "status": "pass",
+          "note": "one full turn at 76.062 yr"
         },
         {
           "rate": 120,
@@ -1954,22 +2022,26 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "event",
-          "value": 807.083,
+          "value": 39.7417,
           "bound": {
             "bound": 60,
             "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "Halley's first perihelion after 807.1 s of play (96850 steps, 1 to a frame)"
+          "pass": true,
+          "status": "pass",
+          "note": "Halley's first perihelion after 39.74 s of play (4769 steps, 1 to a frame)"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "0.2"
+            ],
+            "es": [
+              "0.2"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -1984,21 +2056,18 @@
         "control": "select Halley and read its speed near the Sun and far from it (the inspector's speed readout)",
         "existsToday": true,
         "holds": true,
-        "result": "Halley's speed ranged from 0.524 to 1.615 u/t over the run, a ratio of 3.082 (as the world is built; its orbit is not the real one)"
+        "result": "Halley's speed ranged from 0.09614 to 5.794 u/t over the run, a ratio of 60.27 (as the world is built; its orbit is not the real one)"
       },
       "scene": {
         "zoom": 0.25,
         "rule": "its distance from the canvas centre at t = 0 is at most half the shorter side, and no other named body is within 4 px",
         "viewports": {
           "1366x800": {
-            "findable": 7,
+            "findable": 10,
             "named": 14,
             "offCanvas": [
               "Uranus",
-              "Neptune",
-              "Halley",
-              "Hale-Bopp",
-              "Hyakutake"
+              "Neptune"
             ],
             "unresolved": [
               "Ceres",
@@ -2010,7 +2079,7 @@
                 "built": true,
                 "fromCentrePx": 9.675,
                 "onCanvas": true,
-                "nearestNamedPx": 13.15,
+                "nearestNamedPx": 8.428,
                 "findable": true
               },
               {
@@ -2018,7 +2087,7 @@
                 "built": true,
                 "fromCentrePx": 18.07,
                 "onCanvas": true,
-                "nearestNamedPx": 13.15,
+                "nearestNamedPx": 7.138,
                 "findable": true
               },
               {
@@ -2042,7 +2111,7 @@
                 "built": true,
                 "fromCentrePx": 130.1,
                 "onCanvas": true,
-                "nearestNamedPx": 125.7,
+                "nearestNamedPx": 18.43,
                 "findable": true
               },
               {
@@ -2050,7 +2119,7 @@
                 "built": true,
                 "fromCentrePx": 239.6,
                 "onCanvas": true,
-                "nearestNamedPx": 185.1,
+                "nearestNamedPx": 170.2,
                 "findable": true
               },
               {
@@ -2096,39 +2165,36 @@
               {
                 "name": "Halley",
                 "built": true,
-                "fromCentrePx": 446.1,
-                "onCanvas": false,
-                "nearestNamedPx": 219.2,
-                "findable": false
+                "fromCentrePx": 122.9,
+                "onCanvas": true,
+                "nearestNamedPx": 18.43,
+                "findable": true
               },
               {
                 "name": "Hale-Bopp",
                 "built": true,
-                "fromCentrePx": 4646,
-                "onCanvas": false,
-                "nearestNamedPx": 4255,
-                "findable": false
+                "fromCentrePx": 22.85,
+                "onCanvas": true,
+                "nearestNamedPx": 7.138,
+                "findable": true
               },
               {
                 "name": "Hyakutake",
                 "built": true,
-                "fromCentrePx": 58740,
-                "onCanvas": false,
-                "nearestNamedPx": 55680,
-                "findable": false
+                "fromCentrePx": 5.75,
+                "onCanvas": true,
+                "nearestNamedPx": 8.428,
+                "findable": true
               }
             ]
           },
           "375x812": {
-            "findable": 6,
+            "findable": 9,
             "named": 14,
             "offCanvas": [
               "Saturn",
               "Uranus",
-              "Neptune",
-              "Halley",
-              "Hale-Bopp",
-              "Hyakutake"
+              "Neptune"
             ],
             "unresolved": [
               "Ceres",
@@ -2140,7 +2206,7 @@
                 "built": true,
                 "fromCentrePx": 9.675,
                 "onCanvas": true,
-                "nearestNamedPx": 13.15,
+                "nearestNamedPx": 8.428,
                 "findable": true
               },
               {
@@ -2148,7 +2214,7 @@
                 "built": true,
                 "fromCentrePx": 18.07,
                 "onCanvas": true,
-                "nearestNamedPx": 13.15,
+                "nearestNamedPx": 7.138,
                 "findable": true
               },
               {
@@ -2172,7 +2238,7 @@
                 "built": true,
                 "fromCentrePx": 130.1,
                 "onCanvas": true,
-                "nearestNamedPx": 125.7,
+                "nearestNamedPx": 18.43,
                 "findable": true
               },
               {
@@ -2180,7 +2246,7 @@
                 "built": true,
                 "fromCentrePx": 239.6,
                 "onCanvas": false,
-                "nearestNamedPx": 185.1,
+                "nearestNamedPx": 170.2,
                 "findable": false
               },
               {
@@ -2226,48 +2292,36 @@
               {
                 "name": "Halley",
                 "built": true,
-                "fromCentrePx": 446.1,
-                "onCanvas": false,
-                "nearestNamedPx": 219.2,
-                "findable": false
+                "fromCentrePx": 122.9,
+                "onCanvas": true,
+                "nearestNamedPx": 18.43,
+                "findable": true
               },
               {
                 "name": "Hale-Bopp",
                 "built": true,
-                "fromCentrePx": 4646,
-                "onCanvas": false,
-                "nearestNamedPx": 4255,
-                "findable": false
+                "fromCentrePx": 22.85,
+                "onCanvas": true,
+                "nearestNamedPx": 7.138,
+                "findable": true
               },
               {
                 "name": "Hyakutake",
                 "built": true,
-                "fromCentrePx": 58740,
-                "onCanvas": false,
-                "nearestNamedPx": 55680,
-                "findable": false
+                "fromCentrePx": 5.75,
+                "onCanvas": true,
+                "nearestNamedPx": 8.428,
+                "findable": true
               }
             ]
           }
         }
       },
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "planets-circular",
-          "comet-periods",
-          "comet-perihelion",
-          "halley-return",
-          "event"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "planets-circular": "CORRECT",
-          "comet-periods": "REFRAME",
-          "comet-perihelion": "REFRAME",
-          "halley-return": "REFRAME",
-          "event": "CORRECT"
-        }
+        "leans": {}
       }
     },
     "retrograde-mars": {

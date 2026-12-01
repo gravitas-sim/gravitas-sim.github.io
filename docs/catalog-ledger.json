@@ -9022,8 +9022,8 @@
       "family": "hand-placed single-star systems",
       "planning": "REVIEW",
       "owner": 462,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT the comets (all ten start at the table's semi-major axis at 0.7 of circular speed, e = 0.51: Halley 40.6 years against 76 and perihelion 5.79 AU against 0.586; Halley's first perihelion is 807 s of play away) and a step cap (Mercury's e reaches 0.0213 at 30 frames a second); the planets hold (masses 0.54%, distances 0.27%, years 0.71%) (D-R4-462-02, D-R4-462-03)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (comets, step and card, both languages; the comets-and-the-sun lesson): every comet started at the table's semi-major axis at 0.7 of circular speed (e = 0.51). Revision 2 starts each on the ellipse of its table period with its table perihelion (Halley a year short of perihelion, its pass in 40 s of play), keeps ISON and Lovejoy 0.2 AU out, and bounds the step at 0.05. Shoemaker-Levy 9's period is an explicit exception (D-R4-462-05). Revision 1 is retained. D-R4-462-04.",
       "pr": null
     },
     {

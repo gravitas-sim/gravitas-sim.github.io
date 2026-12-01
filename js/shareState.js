@@ -146,6 +146,23 @@ export const SCENARIO_REVISIONS = {
       1: { place: [{ rule: { name: 'inspiral-pair', params: { separation: 100, perturbation: 0.9 } } }] },
     },
   },
+  // Revision 2 starts each famous comet on the ellipse of its table period with
+  // its table perihelion (Halley a year short of perihelion), moves ISON and
+  // Lovejoy out to 0.2 AU so they do not start inside the drawn Sun, and bounds
+  // the step. Revision 1 started every comet at its table semi-major axis at
+  // 0.7 of circular speed (e = 0.51 for all ten), with an unbounded step.
+  'solar-system': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      // Revision 1's row: the table's, without the step bound.
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['solar-system'] };
+        delete row.max_timestep;
+        return row;
+      })(),
+    },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>
