@@ -7,6 +7,8 @@
 //           percentile by linear interpolation of the sorted rates: AM1 of the thresholds);
 //   a bin   is ELEVATED when the lower end of its exact Poisson interval at level
 //           0.9973 exceeds `factor` times q (factor 3);
+//           where q is 0 (a faint series) the empty bins' exact Poisson upper bound over their
+//           pooled exposure stands in for it, so one stray count is not an outburst;
 //   a run   is `minBins` (3) or more consecutive live bins that are elevated, the gap
 //           between neighbours at most `maxGap` (default: the median bin width);
 //   refusal if more than half of the live bins are elevated, there is no quiet level to
@@ -64,6 +66,20 @@ export function detectOutbursts(
     );
   const rates = live.map(i => bc.src[i] / view.exposure[i]);
   const q = lowerQuartile(rates);
+  // A quiet level of zero (a faint series) would make any bin with a count
+  // elevated. The level then stands at the upper Poisson bound of the empty
+  // bins' pooled exposure: no count in them, so no more than this.
+  let floor = q;
+  if (!(q > 0)) {
+    let empty = 0;
+    for (let k = 0; k < live.length; k++)
+      if (!(rates[k] > 0)) empty += view.exposure[live[k]];
+    floor = poissonInterval([0], {
+      exposure: empty,
+      level,
+      method: 'garwood',
+    }).hi;
+  }
   const gapMax = maxGap ?? median(live.map(i => view.width[i]));
 
   const lo = new Array(live.length);
@@ -79,7 +95,7 @@ export function detectOutbursts(
     });
     lo[k] = iv.lo;
     hi[k] = iv.hi;
-    elevated[k] = iv.lo > factor * q;
+    elevated[k] = iv.lo > factor * floor;
     if (elevated[k]) nElev++;
   }
   if (nElev > 0.5 * live.length)
@@ -125,6 +141,7 @@ export function detectOutbursts(
       rule: 'lower-quartile quiet level; elevated when the exact Poisson lower bound exceeds factor times it; a run is minBins or more consecutive elevated bins',
       band: bc.ids,
       quietRate: q,
+      quietBound: floor,
       factor,
       level,
       minBins,

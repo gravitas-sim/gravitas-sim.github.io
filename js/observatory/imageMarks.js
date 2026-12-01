@@ -595,6 +595,16 @@ export function mountMarks(root, ctx) {
       kind === 'reference-pair' && value > 0
         ? { value, unit: unit.value, sigma: 0 }
         : undefined;
+    if (
+      kind === 'reference-pair' &&
+      !(Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) > 0)
+    ) {
+      ui.pending = [];
+      ui.draft = false;
+      drawOverlay();
+      say(t('obs.im.pairCoincident'));
+      return;
+    }
     const next = place(store.state, {
       kind,
       frame: ui.frame,

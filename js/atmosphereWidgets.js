@@ -231,7 +231,7 @@ const BALANCE = {
       {
         label: t('atmW.b.row.reading'),
         value: t(
-          `atmW.b.reading.${BODIES[f.id].kind}${BODIES[f.id].kind === 'terrestrial' && c.differenceK < 0 ? '.below' : ''}`
+          `atmW.b.reading.${BODIES[f.id].kind}${BODIES[f.id].kind === 'terrestrial' ? readingSuffix(c.differenceK) : ''}`
         ),
       },
       {
@@ -243,6 +243,16 @@ const BALANCE = {
     ];
   },
 };
+
+/** A measured minus equilibrium temperature within this many kelvin reads as no difference. */
+export const NEUTRAL_K = 1;
+/** '' warmer than sunlight gives, '.neutral' within the tolerance, '.below' colder. */
+export const readingSuffix = differenceK =>
+  !Number.isFinite(differenceK) || Math.abs(differenceK) <= NEUTRAL_K
+    ? '.neutral'
+    : differenceK < 0
+      ? '.below'
+      : '';
 
 // ----------------------------------------------------------------------------
 // atmosphere-greenhouse

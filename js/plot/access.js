@@ -205,6 +205,7 @@ export function attach(chart, host, fill = false) {
     button.textContent = w().play;
   }
 
+  let resuming = false;
   async function play() {
     const d = refresh();
     const words = w();
@@ -216,7 +217,17 @@ export function attach(chart, host, fill = false) {
     // One thing sounding at a time: the gravitational-wave audio steps aside.
     window.dispatchEvent(new window.CustomEvent(EV_STOP_SIGNAL_AUDIO));
     ctx ??= new AC();
-    if (ctx.state === 'suspended') await ctx.resume().catch(() => {});
+    if (ctx.state === 'suspended') {
+      // A second press while the context resumes would start a second sound
+      // and leave the first without an owner.
+      if (resuming) return;
+      resuming = true;
+      try {
+        await ctx.resume().catch(() => {});
+      } finally {
+        resuming = false;
+      }
+    }
     const made = makeSource(
       ctx,
       ctx.destination,

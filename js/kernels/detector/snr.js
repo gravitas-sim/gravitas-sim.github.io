@@ -269,6 +269,7 @@ export function planExposure(a) {
     !a.source
   )
     return refuse('bad-input');
+  if (Number.isNaN(airmass)) return refuse('bad-input');
   if (!(airmass < Infinity)) return refuse('below-horizon');
   if (!(airmass >= 1)) return refuse('bad-input');
   const ext = extinctionMag(k, airmass);

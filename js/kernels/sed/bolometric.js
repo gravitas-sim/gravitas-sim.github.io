@@ -197,6 +197,9 @@ const refused = r => ({
   message: r.message,
 });
 
+/** The data-range label of the model-residual integration: the flux is the fitted blackbody's plus the residuals', not the points alone. */
+export const RESIDUAL_LABEL =
+  'the fitted blackbody plus the integral of the residuals between the shortest and the longest wavelength; nothing outside them is included';
 export const DATA_ONLY_LABEL =
   'the integral of the points alone between the shortest and the longest wavelength; nothing outside them is included';
 export const TAIL_LABEL =
@@ -401,9 +404,14 @@ export function bolometricLuminosity(rawPoints, opts = {}) {
             : "the data-range flux is model-dependent: the blackbody is not an adequate fit, so the residuals are large and the flux is the data's only through their trapezoid",
         }
       : {}),
-    label: includeModelTails
-      ? `${base.label}; plus the model tails, ${TAIL_LABEL}`
-      : base.label,
+    label: (label =>
+      includeModelTails
+        ? `${label}; plus the model tails, ${TAIL_LABEL}`
+        : label)(
+      residual
+        ? base.label.replace(DATA_ONLY_LABEL, RESIDUAL_LABEL)
+        : base.label
+    ),
     luminosity: {
       watts,
       solar: watts / L_SUN_W,

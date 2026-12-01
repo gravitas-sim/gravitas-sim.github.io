@@ -424,7 +424,7 @@
           "regime": {
             "test": "T2 peak depth",
             "tested": true,
-            "tau0": 1.6704512260937388,
+            "tau0": 2.1800152080155497,
             "passed": false
           }
         },
