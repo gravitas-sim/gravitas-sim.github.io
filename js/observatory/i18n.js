@@ -83,6 +83,10 @@ export function setLanguage(id) {
     /* the page still works; the choice just will not survive a reload */
   }
   document.documentElement.setAttribute('lang', current);
+  // The header's select says what the page is in: a catalog that failed to
+  // load leaves the page in English, and the select must not stay on Español.
+  const select = document.querySelector('[data-gs-lang]');
+  if (select) select.value = current;
   return current;
 }
 

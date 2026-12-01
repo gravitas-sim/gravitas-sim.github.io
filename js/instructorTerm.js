@@ -85,6 +85,19 @@ export function titleWithTerm(text, term, was = null) {
 }
 
 /**
+ * A term's slug. A label with no ASCII letters or digits (a label written in
+ * another script) has none, so a short hash of it stands in: each term's copy
+ * still gets an id of its own.
+ */
+function slugOf(term) {
+  const slug = termSlug(term);
+  if (slug) return slug;
+  let h = 2166136261;
+  for (const ch of String(term)) h = Math.imul(h ^ ch.codePointAt(0), 16777619);
+  return `t${(h >>> 0).toString(36)}`;
+}
+
+/**
  * A course's public id with its term, so each term's copy is a draft of its own
  * and last term's stays where it was: `intro-astronomy` becomes
  * `intro-astronomy-spring-2027`, and a later term replaces that suffix.
@@ -95,9 +108,9 @@ export function titleWithTerm(text, term, was = null) {
  */
 export function idWithTerm(id, term, was = null) {
   let base = String(id);
-  const old = was ? termSlug(was) : '';
+  const old = was ? slugOf(was) : '';
   if (old && base.endsWith(`-${old}`)) base = base.slice(0, -old.length - 1);
-  const slug = term ? termSlug(term) : '';
+  const slug = term ? slugOf(term) : '';
   return slug ? `${base}-${slug}` : base;
 }
 

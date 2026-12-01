@@ -192,8 +192,11 @@ export function describeComparison(result, t, { locale, unit = '' } = {}) {
   const head = t('compareW.est.result', {
     diff: `${diff}${u}`,
     n: formatNumber(result.nSigma, { sig: 3, locale }),
+    // The floor is written the way the locale writes a number: "< 0,0001".
     p:
-      result.p < 1e-4 ? '< 0.0001' : formatNumber(result.p, { sig: 2, locale }),
+      result.p < 1e-4
+        ? `< ${(1e-4).toLocaleString(locale || 'en', { minimumFractionDigits: 4 })}`
+        : formatNumber(result.p, { sig: 2, locale }),
   });
   const why = result.assumptions.map(a => t(`compareW.est.assume.${a}`));
   return [head, ...why].join(' ');

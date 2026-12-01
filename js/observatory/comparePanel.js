@@ -17,6 +17,17 @@
 // =============================================================================
 
 import { parseNumber } from '../answerParse.js';
+
+/** The refusals js/forward/system3d.js gives a reason in words for. */
+const FILE3D_CODES = [
+  'needsScale',
+  'noStar',
+  'massless',
+  'badObserver',
+  'noPlanet',
+  'needsRadii',
+  'eccentricTransit',
+];
 import { roundSig } from '../format.js';
 import { EN_INFERENCE } from '../i18n/en.inference.js';
 import { ES_INFERENCE } from '../i18n/es.inference.js';
@@ -482,7 +493,11 @@ export function mountComparePanel(root, ctx) {
       observer: sys3d.observer,
     });
     if (!r.ok) {
-      status.textContent = t('obs.cmp.file3d.refused', { why: r.code });
+      status.textContent = t('obs.cmp.file3d.refused', {
+        why: FILE3D_CODES.includes(r.code)
+          ? t(`obs.cmp.file3d.why.${r.code}`)
+          : r.code,
+      });
       return false;
     }
     base = state = r.state;

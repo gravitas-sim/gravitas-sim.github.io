@@ -91,6 +91,8 @@ function keepRows(o, keep) {
 
 /** A column's unit, parsed; null when not stated. */
 const unitOf = c => parseUnit(c.unit).unit;
+const sameUnit = (a, b) =>
+  a === b || (!!a && !!b && a.id === b.id && a.scale === b.scale);
 
 /** The formula engine, once ./formulaPanel.js has loaded and registered it. */
 let engine = null;
@@ -468,6 +470,10 @@ export const OPS = {
         if (dim !== undefined && d !== dim)
           return 'every column in a sum must be the same kind of quantity';
         dim = d;
+        const first = unitOf(columnOf(o, terms[0].column));
+        const why = cannotConvert(unitOf(c), first);
+        if (why && !sameUnit(unitOf(c), first))
+          return `${c.name} cannot be added to ${columnOf(o, terms[0].column).name}: ${why}`;
       }
       return null;
     },
@@ -504,8 +510,17 @@ export const OPS = {
         };
       }
       const cols = terms.map(t => columnOf(o, t.column));
+      // Every term in the first column's unit: nm and Angstrom, Jy and mJy,
+      // ppm and % are one dimension at different scales.
+      const first = unitOf(cols[0]);
+      const conv = cols.map(c =>
+        sameUnit(unitOf(c), first) ? 1 : conversionFactor(unitOf(c), first)
+      );
       const values = Float64Array.from({ length: n }, (_, i) =>
-        terms.reduce((s, t, k) => s + t.factor * cols[k].values[i], constant)
+        terms.reduce(
+          (s, t, k) => s + t.factor * conv[k] * cols[k].values[i],
+          constant
+        )
       );
       next.columns.push({
         id,
@@ -527,7 +542,7 @@ export const OPS = {
           values: Float64Array.from({ length: n }, (_, i) =>
             Math.sqrt(
               errs.reduce(
-                (s, e, k) => s + (terms[k].factor * e.values[i]) ** 2,
+                (s, e, k) => s + (terms[k].factor * conv[k] * e.values[i]) ** 2,
                 0
               )
             )

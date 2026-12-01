@@ -100,6 +100,16 @@ function persist() {
 // chosen: nothing is written over it.
 let held = false;
 
+/**
+ * A refused import: shown as the save status, except while an unreadable
+ * notebook is held, where the hold's own status stays (nothing is being saved,
+ * and that is what the reader must keep seeing).
+ */
+function refuseImport(reason) {
+  if (!held) lastSave = { ok: false, reason };
+  render();
+}
+
 /** Read the stored notebook into memory. Called once, when the panel loads. */
 export function loadNotebook() {
   const result = store.load();
@@ -682,22 +692,19 @@ export async function downloadReport() {
  */
 export async function restoreFrom(file) {
   if (file.size > MAX_BACKUP_BYTES) {
-    lastSave = { ok: false, reason: 'tooLarge' };
-    render();
+    refuseImport('tooLarge');
     return { ok: false, reason: 'tooLarge' };
   }
   let data;
   try {
     data = parseDocument(await file.text());
   } catch {
-    lastSave = { ok: false, reason: 'notJson' };
-    render();
+    refuseImport('notJson');
     return { ok: false, reason: 'notJson' };
   }
   const verdict = validateBackup(data);
   if (!verdict.ok) {
-    lastSave = { ok: false, reason: verdict.reason };
-    render();
+    refuseImport(verdict.reason);
     return verdict;
   }
   const { entries: restored, tampered } = restoreBackup(data);

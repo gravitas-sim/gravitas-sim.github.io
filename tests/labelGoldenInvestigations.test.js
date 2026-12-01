@@ -42,7 +42,7 @@ beforeAll(async () => {
 
 /** The calls no recording reaches, and why each one cannot be reached here. */
 const UNREACHED = {
-  'js/observatory/fitPanel.js:745':
+  'js/observatory/fitPanel.js:755':
     'the seconds a fit took, read from the clock when the run ends',
   'js/observatory/guidePanel.js:334':
     'a rounding inside the guide panel, which needs a mounted observation',

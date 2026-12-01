@@ -19,6 +19,7 @@ import {
   correlationsOf,
   derivedEntry,
   namedQuantities,
+  uncertaintyStateOf,
 } from './derivedEntry.js';
 
 // No number reader is registered here: the shared one (js/answerParse.js) would
@@ -87,12 +88,7 @@ export function mountDerivedPanel(host, ctx) {
     for (const q of qs)
       inputs[q.name] = {
         unit: q.unit,
-        uncertainty:
-          q.kind === 'interval'
-            ? 'interval'
-            : q.sigma === null
-              ? 'none'
-              : 'sigma',
+        uncertainty: uncertaintyStateOf(q),
       };
     return { inputs };
   };
