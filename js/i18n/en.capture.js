@@ -9,6 +9,7 @@
 // =============================================================================
 
 export const EN_CAPTURE = {
+  'capture.cite.nasaFactSheets': 'NASA fact sheets',
   'capture.caption.sources': 'parameters: {sources}',
   'capture.caption.approximate.some': 'some approximate',
   'capture.caption.approximate.all': 'approximate, unsourced',

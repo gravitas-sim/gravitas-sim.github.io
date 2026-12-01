@@ -105,15 +105,54 @@ const writeDraft = draft => {
   }
 };
 
-const say = text => {
-  const el = $('ekSaid');
-  if (el) el.textContent = text;
+/** A bilingual pair, the way the markup writes one: the page's language picks. */
+const pair = (en, es) => {
+  const out = document.createDocumentFragment();
+  const a = document.createElement('span');
+  a.className = 'gs-en';
+  a.textContent = en;
+  const b = document.createElement('span');
+  b.className = 'gs-es';
+  b.lang = 'es';
+  b.textContent = es;
+  out.append(a, b);
+  return out;
 };
 
+const say = (en, es) => {
+  const el = $('ekSaid');
+  if (el) el.replaceChildren(pair(en, es));
+};
+
+/** The id of an item's question text, given one if it has none. */
+function questionId(host) {
+  const q = host?.querySelector('.ek-q');
+  if (!q) return '';
+  if (!q.id) q.id = `${host.id || `ek-item-${++questionCount}`}-q`;
+  return q.id;
+}
+let questionCount = 0;
+
+/** The printed options of an item, per language, without the tick-box glyph. */
+function printedOptions(host, lang) {
+  return [...(host?.querySelectorAll(`.ek-opts .gs-${lang} > span`) || [])].map(
+    el => el.textContent.replace(/^[\s\u2610]+/, '').trim()
+  );
+}
+
 /** Build one radio group and attach it under a static item. */
-function radios(name, labels, draft, onChange) {
+function radios(name, labels, draft, onChange, host = null) {
   const wrap = document.createElement('div');
   wrap.className = 'ek-answer ek-noprint';
+  wrap.setAttribute('role', 'radiogroup');
+  const qid = questionId(host);
+  if (qid) wrap.setAttribute('aria-labelledby', qid);
+  // The printed options carry the words in both languages; the controls take
+  // them, so a choice reads as its text and not as a bare letter.
+  const en = printedOptions(host, 'en');
+  const es = printedOptions(host, 'es');
+  const worded = en.length === labels.length && es.length === labels.length;
+  const choices = host?.querySelectorAll('.ek-choices > li') || [];
   labels.forEach((label, index) => {
     const id = `${name}-${index}`;
     const input = document.createElement('input');
@@ -125,14 +164,21 @@ function radios(name, labels, draft, onChange) {
     input.addEventListener('change', () => onChange(name, String(index)));
     const lab = document.createElement('label');
     lab.htmlFor = id;
-    lab.textContent = ` ${label} `;
+    lab.id = `${id}-l`;
+    if (worded) lab.append(' ', pair(en[index], es[index]), ' ');
+    else lab.textContent = ` ${label} `;
+    const option = choices.length === labels.length ? choices[index] : null;
+    if (option) {
+      if (!option.id) option.id = `${id}-opt`;
+      input.setAttribute('aria-labelledby', `${lab.id} ${option.id}`);
+    }
     wrap.append(input, lab);
   });
   return wrap;
 }
 
 /** Build one free-text field and attach it under a static item. */
-function textField(name, draft, onChange) {
+function textField(name, draft, onChange, host = null) {
   const wrap = document.createElement('div');
   wrap.className = 'ek-answer ek-noprint';
   const input = document.createElement('textarea');
@@ -140,7 +186,8 @@ function textField(name, draft, onChange) {
   input.rows = 2;
   input.className = 'ek-text';
   input.value = draft[name] ?? '';
-  input.setAttribute('aria-label', name);
+  const qid = questionId(host);
+  if (qid) input.setAttribute('aria-labelledby', qid);
   input.addEventListener('input', () => onChange(name, input.value));
   wrap.append(input);
   return wrap;
@@ -159,13 +206,13 @@ function enhance() {
   for (const id of CONCEPT_IDS) {
     const host = document.getElementById(id);
     if (!host) continue;
-    host.append(radios(id, ['a', 'b', 'c', 'd'], draft, onChange));
+    host.append(radios(id, ['a', 'b', 'c', 'd'], draft, onChange, host));
   }
   // The draft concept/2 items, by their own ids.
   for (const id of CONCEPT_V2_IDS) {
     const host = document.getElementById(id);
     if (!host) continue;
-    host.append(radios(id, ['a', 'b', 'c', 'd'], draft, onChange));
+    host.append(radios(id, ['a', 'b', 'c', 'd'], draft, onChange, host));
   }
 
   // Fidelity and usability are appended to their lists in order, because their
@@ -179,8 +226,8 @@ function enhance() {
       if (!id) return;
       li.append(
         FIDELITY_CHOICES[id]
-          ? radios(id, FIDELITY_CHOICES[id], draft, onChange)
-          : textField(id, draft, onChange)
+          ? radios(id, FIDELITY_CHOICES[id], draft, onChange, li)
+          : textField(id, draft, onChange, li)
       );
     });
   }
@@ -194,9 +241,10 @@ function enhance() {
               id,
               Array.from({ length: AGREE_POINTS }, (_, k) => `${k + 1}`),
               draft,
-              onChange
+              onChange,
+              li
             )
-          : textField(id, draft, onChange)
+          : textField(id, draft, onChange, li)
       );
     });
   }
@@ -245,7 +293,10 @@ function download(name, text, type) {
   link.click();
   link.remove();
   URL.revokeObjectURL(url);
-  say(`Saved ${name} to your downloads. Nothing was sent anywhere.`);
+  say(
+    `Saved ${name} to your downloads. Nothing was sent anywhere.`,
+    `Se guardó ${name} en tus descargas. No se envió nada a ningún sitio.`
+  );
 }
 
 const stamp = () => new Date().toISOString().slice(0, 10);
@@ -260,7 +311,10 @@ function wire(draft) {
     if (field) field.value = code;
     const shown = $('ekCode');
     if (shown) shown.textContent = code;
-    say('Write this on a slip the student keeps. Nobody here records it.');
+    say(
+      'Write this on a slip the student keeps. Nobody here records it.',
+      'Escribe esto en un papel que se quede el estudiante. Nadie aquí lo registra.'
+    );
   });
 
   $('ekCsv')?.addEventListener('click', () => {
@@ -337,7 +391,7 @@ function wire(draft) {
       else input.value = '';
     }
     for (const key of Object.keys(draft)) delete draft[key];
-    say('Cleared from this browser.');
+    say('Cleared from this browser.', 'Borrado de este navegador.');
   });
 
   const columns = $('ekColumns');

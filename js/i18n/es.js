@@ -850,7 +850,10 @@ export const ES = {
     'Este navegador no lo guardó. Libera espacio o descarga una copia desde Mi trabajo.',
   'share.link.copied': 'Enlace copiado',
   'share.link.copyFailed': 'Pulsar Ctrl/Cmd + C para copiar el enlace',
+  'dm.realGalaxyNote':
+    'Una curva parecida a la de una espiral, calculada con parámetros inventados y no medida. Compara la línea naranja, que es toda la masa que puedes ver, con la verde, que las estrellas tendrían que obedecer.',
   'share.link.failed': 'No se pudo abrir ese enlace.',
+  'share.link.notPlainData': 'Ese enlace contiene datos que Gravitas no leerá.',
   'share.link.opened': {
     one: 'Se abrió una simulación compartida: {scenario}, {n} objeto.',
     other: 'Se abrió una simulación compartida: {scenario}, {n} objetos.',

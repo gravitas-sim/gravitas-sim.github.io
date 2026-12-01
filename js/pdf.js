@@ -289,10 +289,14 @@ export function toWinAnsi(text) {
  * machine-readable field.
  *
  * @param {string} text - The token
+ * @param {boolean} [spaces] - Keep spaces, for a printed line of groups
  * @returns {string} The same characters, minus anything outside the alphabet
  */
-function tokenSafe(text) {
-  return String(text ?? '').replace(/[^A-Za-z0-9\-_]/g, '');
+function tokenSafe(text, spaces = false) {
+  return String(text ?? '').replace(
+    spaces ? /[^A-Za-z0-9\-_ ]/g : /[^A-Za-z0-9\-_]/g,
+    ''
+  );
 }
 
 /**
@@ -393,8 +397,15 @@ export function createDocument({
     if (y - height < MARGIN + 24) startPage();
   };
 
-  const drawText = (text, size, bold, indent = 0, color = null) => {
-    const safe = toWinAnsi(text);
+  const drawText = (
+    text,
+    size,
+    bold,
+    indent = 0,
+    color = null,
+    raw = false
+  ) => {
+    const safe = raw ? text : toWinAnsi(text);
     const font = bold ? '/F2' : '/F1';
     const fill = color ? `${color} rg\n` : '0 0 0 rg\n';
     put(
@@ -429,15 +440,25 @@ export function createDocument({
     /**
      * A paragraph of body text.
      * @param {string} text - Paragraph text
-     * @param {Object} [opts] - {size, indent, gap, color}
+     * @param {Object} [opts] - {size, indent, gap, color, token}; `token`
+     *   draws a machine-readable string as it is (see tokenSafe), where
+     *   toWinAnsi would fold a run of underscores into one
      */
-    paragraph(text, { size = 10, indent = 0, gap = 8, color = null } = {}) {
-      const lines = wrapText(toWinAnsi(text), CONTENT_W - indent, size, false);
+    paragraph(
+      text,
+      { size = 10, indent = 0, gap = 8, color = null, token = false } = {}
+    ) {
+      const lines = wrapText(
+        token ? tokenSafe(text, true) : toWinAnsi(text),
+        CONTENT_W - indent,
+        size,
+        false
+      );
       const lead = size * 1.42;
       block('P');
       for (const line of lines) {
         need(lead);
-        drawText(line, size, false, indent, color);
+        drawText(line, size, false, indent, color, token);
         y -= lead;
       }
       y -= gap;

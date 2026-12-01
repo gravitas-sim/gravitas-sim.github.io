@@ -143,4 +143,12 @@ export const EN_REPORT = {
   'led.ids': 'Evidence envelopes',
   'led.app': 'Application',
   'led.formats': 'Formats',
+  'rp.noAnswer': '(no answer given)',
+  'rp.fig.name': '{y} against {x}',
+  'rp.fig.series': '{label}, {n} points',
+  'rp.fig.unnamed': 'series',
+  'rp.fig.below': 'The numbers are in the table below.',
+  'rp.fig.data': 'The data it draws:',
+  'rp.fig.unc': 'Uncertainty',
+  'rp.fig.point': 'Point',
 };

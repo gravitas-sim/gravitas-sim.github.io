@@ -74,7 +74,8 @@ export function comaOf(pack) {
 /**
  * The Pantheon+SH0ES table (pack `pantheon-plus-hd`, no licence stated,
  * credited; DECISION_REGISTER.md D-RIGHTS-04): redshift, SH0ES-scale modulus,
- * its covariance-diagonal error (plotting only), the Cepheid-calibrator flag
+ * its published error column MU_SH0ES_ERR_DIAG (not the covariance's
+ * diagonal; plotting only), the Cepheid-calibrator flag
  * and the survey code. Fetched on its own, so no caller of loadCosmologyData
  * pays for it.
  */
