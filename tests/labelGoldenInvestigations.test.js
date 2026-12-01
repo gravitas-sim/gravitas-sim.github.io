@@ -90,7 +90,8 @@ describe('the recording', () => {
     // a computed field is the one place Spanish writes it, and a figure's ticks
     // and tables are the same in both languages.
     expect(all.surfaces.fieldNumbers.es).not.toBe('same');
-    expect(all.surfaces.plots.es).toBe('same');
+    // The fit line's name is a word, so a plot reads differently in Spanish.
+    expect(all.surfaces.plots.es).not.toBe('same');
     expect(all.surfaces.fieldNumbers.es[2][2][1]).toBe('1,00');
   });
 
@@ -221,8 +222,8 @@ describe('what the recording can tell apart', () => {
     const at = site => all.hazards[site] ?? { hyphen: false, nonFinite: false };
     for (const site of [
       'js/investigations/plotView.js:26:9',
-      'js/investigations/plotView.js:425:32',
-      'js/investigations/stepView.js:928:13',
+      'js/investigations/plotView.js:426:14',
+      'js/investigations/stepView.js:930:13',
       'js/observatory/guides/core.js:361:27',
     ])
       expect(at(site).hyphen).toBe(true);
