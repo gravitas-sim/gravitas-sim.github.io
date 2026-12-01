@@ -86,7 +86,7 @@ and the version rule. The table, not this list, is the authority.
 | The share dialog (`js/share.js`) | capture of the live world | the world's revision: 3 with `r` at revision 2 or more, else prefix 2 |
 | The lesson's help link (`js/investigations.js`) | setup | `payloadFromSetup` stamps the current revision; else prefix 2 |
 | The lesson's step setup (`js/investigations.js`, not encoded) | setup, or declaration when the compiler stated a revision | read, not written |
-| The lesson's entry capture (`js/investigations.js`), exit restore | capture, kept in memory | the world's revision; never written to storage |
+| The lesson's entry capture (`js/lessonScene.js`), exit restore and exploration copy | capture, kept in memory | the world's revision; never written to storage |
 | The report's links (`js/investigations/finish.js`) | setup | as the help link |
 | The lesson's runs (`js/lesson/runs.js`) | capture (kept in memory) and setup | as above |
 | The course's scenario item (`js/course/links.js`) | declaration: the item's `revision`, 1 if none | 3 with `r` when the item states 2 or more, else prefix 2 |
