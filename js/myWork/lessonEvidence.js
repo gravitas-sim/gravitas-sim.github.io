@@ -97,7 +97,7 @@ export function summarize(groups) {
  * @param {Array<object>} p.items - Lessons and assignments of the My work model
  *   ({key, id, lessonId, title, href, answered}) with their `record`
  * @param {(id: string) => Promise<object>} p.load - Reads a lesson
- * @returns {Promise<Array<object>>} Groups with at least one row
+ * @returns {Promise<Array<object>>} One group per lesson that could be read
  */
 export async function groupsOf({ items, load }) {
   const out = [];
@@ -110,9 +110,9 @@ export async function groupsOf({ items, load }) {
       continue;
     }
     if (!lesson) continue;
-    const rows = rowsOf({ lesson, record: it.record });
-    if (rows.readings.length || rows.earlier.length)
-      out.push({ ...it, ...rows });
+    // Every lesson read is kept, so the summary counts all current answers; the page
+    // draws only the groups that have a reading or an earlier answer.
+    out.push({ ...it, ...rowsOf({ lesson, record: it.record }) });
   }
   return out;
 }
@@ -129,7 +129,9 @@ const esc = s =>
  * way a record is removed.
  * @param {object} page
  */
+let latest = 0;
 export async function show(page) {
+  const mine = ++latest;
   const { L, pick, num, state: s } = page;
   const box = document.getElementById('mwReadings');
   if (!box) return;
@@ -157,15 +159,24 @@ export async function show(page) {
   } catch {
     groups = [];
   }
+  // A later call (a language change, a refresh) has started: this one's answer is out of date.
+  if (mine !== latest) return;
+  const sum = summarize(groups);
+  groups = groups.filter(g => g.readings.length || g.earlier.length);
   if (!groups.length) {
     box.hidden = true;
     return;
   }
-  const sum = summarize(groups);
   box.hidden = false;
+  // 1 reading, 2 readings; 1 lectura, 2 lecturas.
+  const nReadings = n =>
+    L(
+      `${num(n)} ${n === 1 ? 'reading' : 'readings'}`,
+      `${num(n)} ${n === 1 ? 'lectura' : 'lecturas'}`
+    );
   box.querySelector('.mw-summary').textContent = L(
-    `From lessons: ${num(sum.readings)} readings. Answers to the current steps: ${num(sum.answers)}. Answered in an earlier version: ${num(sum.earlier)} (counted apart, and never compared with the current key).`,
-    `De lecciones: ${num(sum.readings)} lecturas. Respuestas a los pasos actuales: ${num(sum.answers)}. Respondidas en una versión anterior: ${num(sum.earlier)} (se cuentan aparte y nunca se comparan con la clave actual).`
+    `From lessons: ${nReadings(sum.readings)}. Answers to the current steps: ${num(sum.answers)}. Answered in an earlier version: ${num(sum.earlier)} (counted apart, and never compared with the current key).`,
+    `De lecciones: ${nReadings(sum.readings)}. Respuestas a los pasos actuales: ${num(sum.answers)}. Respondidas en una versión anterior: ${num(sum.earlier)} (se cuentan aparte y nunca se comparan con la clave actual).`
   );
   const how = r =>
     r.how === 'typed'
@@ -199,10 +210,10 @@ export async function show(page) {
       : '';
     const ids = JSON.stringify([g.key]);
     return `<li class="mw-item"><div class="mw-what"><div class="mw-title">${esc(title)}</div><div class="mw-facts"><span>${esc(
-      L(`${g.readings.length} readings`, `${g.readings.length} lecturas`)
+      nReadings(g.readings.length)
     )}</span>${
       g.earlier.length
-        ? `<span>${esc(L(`${g.earlier.length} answered in an earlier version`, `${g.earlier.length} respondidas en una versión anterior`))}</span>`
+        ? `<span>${esc(L(`${g.earlier.length} answered in an earlier version`, `${g.earlier.length} ${g.earlier.length === 1 ? 'respondida' : 'respondidas'} en una versión anterior`))}</span>`
         : ''
     }</div>${table}${earlier}</div><div class="mw-actions">${
       g.href

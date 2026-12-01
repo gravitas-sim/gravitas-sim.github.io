@@ -447,9 +447,8 @@ function render() {
   }
   // Import is off while it cannot succeed, and the reason is said beside it.
   const block = importBlock(s.kept, e);
-  // A label cannot be disabled: the file input is, which stops the picker, and the label says so.
-  $('mwFile').disabled = Boolean(block);
-  $('mwImport').setAttribute('aria-disabled', String(Boolean(block)));
+  // The file input stays focusable (a disabled one cannot be reached) and says it is unavailable; its click is refused below.
+  $('mwFile').setAttribute('aria-disabled', String(Boolean(block)));
   const why = $('mwImportWhy');
   why.hidden = !block;
   why.textContent = !block
@@ -509,6 +508,7 @@ function showMade() {
     import('./myWork/lessonEvidence.js').then(m =>
       m.show({ L, pick, num, state: s })
     );
+  else $('mwReadings').hidden = true;
   if (s.model.made.length)
     import('./myWork/madeView.js').then(m =>
       m.show({ item, state: s, refresh })
@@ -899,6 +899,10 @@ function wire() {
   $('mwDialogGo').addEventListener('click', async () => {
     $('mwDialog').close();
     await remove(s.pending);
+  });
+  $('mwFile').addEventListener('click', e => {
+    if (e.currentTarget.getAttribute('aria-disabled') === 'true')
+      e.preventDefault();
   });
   $('mwFile').addEventListener('change', e => {
     const f = e.target.files[0];

@@ -75,9 +75,22 @@
         padding: var(--space-2) var(--space-3);
         border-inline-start: 3px solid var(--border-strong);
       }
-      #mwImport[aria-disabled='true'] {
+      /* The file input is visually hidden but not removed: a keyboard reaches it and a screen reader hears its state. */
+      #mwFile {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .mw-actions:has(#mwFile[aria-disabled='true']) #mwImport {
         opacity: 0.55;
         cursor: not-allowed;
+      }
+      .mw-actions:has(#mwFile:focus-visible) #mwImport {
+        outline: var(--focus-ring);
+        outline-offset: var(--focus-ring-offset);
       }
       .mw-units {
         flex-basis: 100%;
@@ -278,7 +291,7 @@ try {
         <h2 id="mwTransferTitle"><span class="gs-en">Import, move or clear</span><span class="gs-es" lang="es">Importar, trasladar o borrar</span></h2>
         <div class="mw-actions">
           <label class="ui-button" id="mwImport" for="mwFile"><span class="gs-en">Import from a file</span><span class="gs-es" lang="es">Importar desde un archivo</span></label>
-          <input id="mwFile" class="ui-file" type="file" accept="application/json,.json" aria-describedby="mwImportWhy" hidden />
+          <input id="mwFile" class="ui-file" type="file" accept="application/json,.json" aria-describedby="mwImportWhy" />
           <button type="button" class="ui-button" id="mwDelete"><span class="gs-en">Delete everything from this device</span><span class="gs-es" lang="es">Borrar todo de este dispositivo</span></button>
         </div>
         <p id="mwImportWhy" class="ui-hint" hidden></p>

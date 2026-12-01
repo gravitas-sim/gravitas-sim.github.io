@@ -338,7 +338,7 @@ test.describe('My work', () => {
     await expect(rows).toContainText('Answered in an earlier version');
     await expect(rows).toContainText('a=1.52');
     await expect(rows.locator('.mw-summary')).toContainText(
-      /1 readings.*Answered in an earlier version: 1/
+      /1 reading\..*Answered in an earlier version: 1/
     );
     // The assignment opens at its own link and shows no score.
     const act = page
@@ -369,6 +369,63 @@ test.describe('My work', () => {
     await page.locator('#mwDialogGo').click();
     await expect(rows).toBeHidden();
     await expect(page.locator('#mwLessons .mw-none')).toBeVisible();
+  });
+
+  test('the readings go when the last record is deleted, and counts say 1 reading, not 1 readings', async ({
+    page,
+  }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      r.responses = {
+        [`${lesson}:find-the-foci:f_peri`]: '1.38',
+        [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+          k: 't',
+          r: '1',
+        }),
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+    }, LESSON);
+    await open(page);
+    const rows = page.locator('#mwReadings');
+    await expect(rows).toContainText('1 reading');
+    await expect(rows).not.toContainText('1 readings');
+    await page
+      .locator('#mwLessons')
+      .getByRole('button', { name: /Delete from this device: .*Kepler/i })
+      .click();
+    await page.locator('#mwDialogExport').click();
+    await expect(page.locator('#mwDialogGo')).toBeEnabled();
+    await page.locator('#mwDialogGo').click();
+    await expect(page.locator('#mwLessons .mw-none')).toBeVisible();
+    await expect(rows).toBeHidden();
+  });
+
+  test('a language change while the rows are loading leaves the rows in the last language', async ({
+    page,
+  }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      r.responses = {
+        [`${lesson}:find-the-foci:f_peri`]: '1.38',
+        [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+          k: 't',
+          r: '1',
+        }),
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+    }, LESSON);
+    await open(page);
+    await page.locator('[data-gs-lang]').selectOption('es');
+    await page.locator('[data-gs-lang]').selectOption('en');
+    await page.locator('[data-gs-lang]').selectOption('es');
+    await expect(page.locator('#mwReadings')).toContainText('1 lectura', {
+      timeout: 15_000,
+    });
+    await expect(page.locator('#mwReadings')).not.toContainText('Taken from');
   });
 
   test('the same rows in Spanish', async ({ page }) => {
@@ -404,7 +461,10 @@ test.describe('My work', () => {
     baseURL,
   }) => {
     await open(page);
-    await expect(page.locator('#mwFile')).toBeEnabled();
+    await expect(page.locator('#mwFile')).toHaveAttribute(
+      'aria-disabled',
+      'false'
+    );
     await expect(page.locator('#mwImportWhy')).toBeHidden();
     const full = await (await browser.newContext({ baseURL })).newPage();
     await full.addInitScript(() => {
@@ -415,10 +475,6 @@ test.describe('My work', () => {
     });
     await open(full);
     await expect(full.locator('#mwFile')).toBeDisabled();
-    await expect(full.locator('#mwImport')).toHaveAttribute(
-      'aria-disabled',
-      'true'
-    );
     await expect(full.locator('#mwImportWhy')).toContainText(
       /Import is off: .*no room/
     );

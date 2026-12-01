@@ -128,6 +128,22 @@ describe('groups', () => {
     expect(mayHaveRows(record, L)).toBe(true);
   });
 
+  test('every lesson read is a group, so the summary counts all current answers', async () => {
+    const answered = {
+      responses: { [`${L}:${keplers.steps[0].sid}`]: 'x' },
+    };
+    const g = await groupsOf({
+      items: [
+        { key: 'a', lessonId: L, record: answered },
+        { key: 'b', lessonId: L, record: record },
+      ],
+      load: async () => keplers,
+    });
+    expect(g).toHaveLength(2);
+    expect(g[0].readings).toEqual([]);
+    expect(summarize(g).answers).toBe(1);
+  });
+
   test('a lesson that cannot be read gives no group and no error', async () => {
     const g = await groupsOf({
       items: [{ key: 'k', lessonId: L, record }],
