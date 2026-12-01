@@ -174,6 +174,7 @@ current, and the orchestrator checks it.
 | `label-golden-investigations.mjs` | npm run label:golden:investigations [-- --regenerate-label-golden] | `npm run label:golden:investigations` |
 | `label-golden.mjs` | npm run label:golden [-- --regenerate-label-golden] | `npm run label:golden` |
 | `lensing2-validate.mjs` | The enclosed-mass lensing extension against its committed thresholds (Prompt 251) | `npm run lensing2:validate` |
+| `lesson-branch-withheld.mjs` | Where "Explore this scene freely" is withheld, as a table |  |
 | `lesson-coverage.mjs` | npm run lesson:coverage | `npm run lesson:coverage` |
 | `lesson-framing-legibility.mjs` | Label size and overlap on each scenario the lessons load and on the stage lessons |  |
 | `lesson-framing-table.mjs` | Measure how every lesson scene is framed, at three sizes, into a table |  |
