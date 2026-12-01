@@ -177,7 +177,6 @@
   },
   "parsing": {
     "js/computePage.js": 1,
-    "js/mission/lab/curriculum.js": 1,
     "js/missionLabPage.js": 1,
     "js/missionPage.js": 2,
     "js/observatory/guides/core.js": 1,
