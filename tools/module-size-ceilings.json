@@ -29,9 +29,9 @@
     "js/gwWidgets.js": 2180,
     "js/habitabilityWidgets.js": 1699,
     "js/i18n/en.deferred.js": 3998,
-    "js/i18n/en.js": 1502,
+    "js/i18n/en.js": 1505,
     "js/i18n/es.deferred.js": 4350,
-    "js/i18n/es.js": 1503,
+    "js/i18n/es.js": 1506,
     "js/investigations.js": 2908,
     "js/lab3d/guides/curriculum.js": 2237,
     "js/lab3dLab.js": 1656,
@@ -39,11 +39,11 @@
     "js/observatory/measurePanel.js": 2023,
     "js/observatoryPage.js": 1542,
     "js/radialVelocity.js": 1569,
-    "js/render.js": 2605,
+    "js/render.js": 2615,
     "js/scenarios.js": 1999,
     "js/stellarEvolutionWidgets.js": 1674,
     "js/stellarWidgets.js": 2201,
     "js/tidalWidgets.js": 1655,
-    "js/world/build.js": 2568
+    "js/world/build.js": 2577
   }
 }
