@@ -123,4 +123,10 @@ export const EN_PLACEMENT = {
     'Placed a {type} of {mass} on an orbit about {primary}.',
   'place.helper.noPrimary':
     'Nothing here can be orbited yet. Add a star or a black hole first.',
+  'place.helper.field.a': 'size',
+  'place.helper.field.e': 'eccentricity',
+  'place.helper.field.bearing': 'bearing',
+  'place.helper.badNumber':
+    'Enter a number in: {fields}. Nothing can be placed until it is fixed.',
+  'place.helper.perturber': 'The strongest other pull here is {by}.',
 };

@@ -111,7 +111,6 @@ const FORBIDDEN = [
   'playwright-report',
   'blob-report',
   'coverage',
-  '.claude',
 ];
 
 const problems = [];

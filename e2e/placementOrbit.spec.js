@@ -321,3 +321,106 @@ test.describe('Orbit this body', () => {
     await expect(page.locator('#orbitHelperDialog')).toBeHidden();
   });
 });
+
+test.describe('after a placement and in the helper (review fixes)', () => {
+  test('with Random mass on, the pill shows the next seeded value after each placement', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    await emptySky(app);
+    await armType(page, 'Planet');
+    await page.locator('#placementMassRandom').click();
+    const input = page.locator('#placementMass');
+    const box = await page.locator('#simulationCanvas').boundingBox();
+    const seen = [];
+    for (const dy of [0, 60, 120]) {
+      const shown = Number(await input.inputValue());
+      await page.mouse.move(
+        box.x + box.width * 0.3,
+        box.y + box.height * 0.3 + dy
+      );
+      await page.mouse.down();
+      await page.mouse.move(
+        box.x + box.width * 0.3 + 40,
+        box.y + box.height * 0.3 + dy,
+        { steps: 3 }
+      );
+      await page.mouse.up();
+      const placed = (await newest(page, 'planets')).massInEarths;
+      expect(Math.abs(placed - shown) / shown).toBeLessThan(1e-3);
+      seen.push(shown);
+    }
+    expect(new Set(seen).size).toBe(3);
+  });
+
+  async function openHelperWithStar(page, app) {
+    await app.boot();
+    await emptySky(app);
+    await page.evaluate(async () => {
+      const place = await import('/js/placement.js');
+      const { SETTINGS } = await import('/js/appState.js');
+      SETTINGS.mutual_gravity = false;
+      place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star', 1);
+    });
+    const btn = page.locator('#orbitHelperBtn');
+    await expect(async () => {
+      if (!(await btn.isVisible()))
+        await page.locator('#mobileMenuToggle').click({ timeout: 2000 });
+      await btn.click({ timeout: 2000 });
+    }).toPass({ timeout: 20_000 });
+    await expect(page.locator('#orbitHelperDialog')).toBeVisible();
+  }
+
+  test('an unreadable eccentricity or bearing shows an error and disables Place', async ({
+    page,
+    app,
+  }) => {
+    await openHelperWithStar(page, app);
+    await page.locator('#orbitHelper-type').selectOption('Planet');
+    await expect(page.locator('#orbitHelper-place')).toBeEnabled();
+    for (const field of ['e', 'bearing']) {
+      await page.locator(`#orbitHelper-${field}`).fill('0,5x');
+      await expect(page.locator(`#orbitHelper-${field}`)).toHaveAttribute(
+        'aria-invalid',
+        'true'
+      );
+      await expect(page.locator('#orbitHelper-place')).toBeDisabled();
+      await expect(page.locator('#orbitHelper-status')).toContainText(
+        /number/i
+      );
+      await page.locator(`#orbitHelper-${field}`).fill('');
+      await expect(page.locator('#orbitHelper-place')).toBeEnabled();
+    }
+  });
+
+  test('changing the type keeps focus on the type select', async ({
+    page,
+    app,
+  }) => {
+    await openHelperWithStar(page, app);
+    await page.locator('#orbitHelper-type').focus();
+    await page.locator('#orbitHelper-type').selectOption('GasGiant');
+    await expect(page.locator('#orbitHelper-type')).toBeFocused();
+  });
+
+  test('Place with Random mass on shows the next draw in the dialog, and the live region is not rewritten per keystroke', async ({
+    page,
+    app,
+  }) => {
+    await openHelperWithStar(page, app);
+    await page.locator('#orbitHelper-type').selectOption('Planet');
+    await page.locator('#orbitHelper-random').check();
+    const mass = page.locator('#orbitHelper-mass');
+    const first = await mass.inputValue();
+    await page.locator('#orbitHelper-place').click();
+    await expect(mass).not.toHaveValue(first);
+    // Typing a size changes the speed line but not what is spoken.
+    const live = page.locator('#orbitHelper-live');
+    const before = await live.textContent();
+    await page.locator('#orbitHelper-a').fill('120');
+    await page.locator('#orbitHelper-a').fill('130');
+    expect(await live.textContent()).toBe(before);
+    await expect(live).not.toBeEmpty();
+  });
+});

@@ -902,6 +902,10 @@ export function initPlacement(ctx) {
     );
   restartMassStream();
   window.addEventListener(EV_SIMULATION_RESET, restartMassStream);
+  // The seeded stream moved on with the placement: show the next value.
+  window.addEventListener(EV_OBJECT_PLACED, () => {
+    if (placementArmed()) syncPlacementStatus();
+  });
 
   // Its own listener, in the capture phase and before the general shortcut
   // handler, because while a placement is being aimed the arrow keys belong to it

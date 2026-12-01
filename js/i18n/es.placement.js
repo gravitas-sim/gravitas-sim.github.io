@@ -131,4 +131,11 @@ export const ES_PLACEMENT = {
     'Se coloc\u00f3 un {type} de {mass} en \u00f3rbita alrededor de {primary}.',
   'place.helper.noPrimary':
     'Todav\u00eda no hay nada que orbitar. A\u00f1ade antes una estrella o un agujero negro.',
+  'place.helper.field.a': 'tama\u00f1o',
+  'place.helper.field.e': 'excentricidad',
+  'place.helper.field.bearing': 'rumbo',
+  'place.helper.badNumber':
+    'Escribe un n\u00famero en: {fields}. No se puede colocar nada hasta corregirlo.',
+  'place.helper.perturber':
+    'La mayor otra atracci\u00f3n aqu\u00ed es la de {by}.',
 };

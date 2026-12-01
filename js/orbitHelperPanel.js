@@ -53,6 +53,8 @@ const form = {
 /** The deps and the primary of the open dialog. */
 let deps = null;
 let primaryId = null;
+/** Redraws the mass field from the chosen mass (set when the fields are built). */
+let resyncMass = () => {};
 
 /** A number out of what was typed; NaN when it is not one. */
 const num = raw => typedNumber(String(raw ?? ''), getLocale());
@@ -102,11 +104,22 @@ function select(options, value) {
   return el;
 }
 
-/** The request the form describes, or null while a number is not one. */
+/**
+ * The request the form describes. `bad` names the fields whose text is not a
+ * number (blank eccentricity and bearing mean 0, as the hints say).
+ */
 function readRequest() {
-  const a = num($(fid('a'))?.value);
-  const e = num($(fid('e'))?.value);
-  const bearingDeg = num($(fid('bearing'))?.value);
+  const field = (key, blankIs) => {
+    const raw = String($(fid(key))?.value ?? '').trim();
+    return raw === '' ? blankIs : num(raw);
+  };
+  const a = field('a', NaN);
+  const e = field('e', 0);
+  const bearingDeg = field('bearing', 0);
+  const bad = [];
+  if (Number.isNaN(a)) bad.push('a');
+  if (Number.isNaN(e)) bad.push('e');
+  if (Number.isNaN(bearingDeg)) bad.push('bearing');
   return {
     primaryId,
     type: $(fid('type'))?.value,
@@ -115,8 +128,12 @@ function readRequest() {
     bearing: ((Number.isNaN(bearingDeg) ? 0 : bearingDeg) * Math.PI) / 180,
     ccw: $(fid('ccw'))?.value !== 'cw',
     point: $(fid('point'))?.value,
+    bad,
   };
 }
+
+/** What a screen reader hears: said again only when this text changes. */
+let lastSpoken = '';
 
 /** Say what the pair is, or why there is no orbit; keep the canvas in step. */
 function refresh() {
@@ -136,9 +153,19 @@ function refresh() {
   $(fid('point')).disabled = !(req.e > 0);
   const got = proposalFor(req);
   const lines = [];
+  const spoken = [];
   let offered = false;
-  if (!got) {
+  for (const key of ['a', 'e', 'bearing']) {
+    const el = $(fid(key));
+    el?.setAttribute('aria-invalid', String(req.bad.includes(key)));
+  }
+  if (req.bad.length) {
+    const names = req.bad.map(k => t(`place.helper.field.${k}`)).join(', ');
+    lines.push(t('place.helper.badNumber', { fields: names }));
+    spoken.push(lines[0]);
+  } else if (!got) {
     lines.push(t('place.helper.noPrimary'));
+    spoken.push(lines[0]);
   } else {
     const p = got.proposal;
     const vars = { ...p.reasonVars, type: typeLabel(req.type).toLowerCase() };
@@ -176,16 +203,43 @@ function refresh() {
       );
     }
   }
+  if (got && !req.bad.length) {
+    const p = got.proposal;
+    // Said on a change of class, reason or label, not on each keystroke.
+    spoken.length = 0;
+    if (!p.offered) spoken.push(lines[0]);
+    else {
+      spoken.push(lines[0]);
+      for (const label of p.labels)
+        spoken.push(
+          label.code === 'halo'
+            ? t('place.preview.label.halo')
+            : t('place.preview.label.perturbed', { primary: p.primaryName })
+        );
+      const by = p.labels.find(l => l.code === 'perturbed')?.by;
+      if (by) {
+        const line = t('place.helper.perturber', { by });
+        lines.push(line);
+        spoken.push(line);
+      }
+    }
+  }
+  const say = spoken.join(' ');
+  if (say !== lastSpoken) {
+    lastSpoken = say;
+    const live = $(fid('live'));
+    if (live) live.textContent = say;
+  }
   status.textContent = '';
   for (const line of lines) {
     const para = document.createElement('p');
     para.textContent = line;
     status.append(para);
   }
-  placeBtn.disabled = !offered;
-  preciseBtn.disabled = !offered;
+  placeBtn.disabled = !offered || req.bad.length > 0;
+  preciseBtn.disabled = placeBtn.disabled;
   // The canvas draws the proposal while the dialog is open.
-  state.orbit_helper.request = offered ? req : null;
+  state.orbit_helper.request = offered && !req.bad.length ? req : null;
 }
 
 /** Put the proposed state in the world through placeBody. */
@@ -205,6 +259,7 @@ function place() {
       primary: p.primaryName,
     })
   );
+  resyncMass();
   refresh();
 }
 
@@ -226,8 +281,13 @@ function build() {
   const status = document.createElement('div');
   status.id = fid('status');
   status.className = 'precise-status';
-  status.setAttribute('role', 'status');
-  status.setAttribute('aria-live', 'polite');
+  // Looked at, not read out on every keystroke: the live region beside it
+  // carries the sentences that matter when they change.
+  const live = document.createElement('div');
+  live.id = fid('live');
+  live.className = 'visually-hidden';
+  live.setAttribute('role', 'status');
+  live.setAttribute('aria-live', 'polite');
   const actions = document.createElement('div');
   actions.className = 'precise-actions';
   const mk = (key, text, primary) => {
@@ -243,7 +303,7 @@ function build() {
     mk('precise', t('place.helper.precise')),
     mk('close', t('place.helper.close'))
   );
-  panel.append(h, intro, fields, status, actions);
+  panel.append(h, intro, fields, status, live, actions);
   document.body.append(panel);
   return panel;
 }
@@ -279,6 +339,7 @@ function renderFields() {
   random.id = fid('random');
   randomLabel.htmlFor = random.id;
   randomRow.append(random, randomLabel);
+  resyncMass = () => syncMass();
   const syncMass = () => {
     const c = massChoice(type.value);
     random.checked = c.random;
@@ -330,6 +391,8 @@ function renderFields() {
   type.addEventListener('change', () => {
     form.type = type.value;
     renderFields();
+    // The rebuild replaced the select the reader was on: put focus back.
+    $(fid('type'))?.focus();
     refresh();
   });
   mass.addEventListener('change', () => {
