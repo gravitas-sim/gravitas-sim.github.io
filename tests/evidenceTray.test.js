@@ -256,6 +256,37 @@ describe('the tray on screen', () => {
     ).toMatch(/Saved on this device; the scene they came from is not/);
   });
 
+  test('a span statistic and a selection reading never print a missing readout name or a bound as a body', () => {
+    responses[`${key('read')}:p`] = '3.2';
+    responses[`${key('read')}:p:src`] = JSON.stringify({
+      k: 's',
+      r: 'read',
+      x: '3.2',
+      a: 1,
+      b: 9.5,
+      n: 4,
+    });
+    responses[`${key('read')}:q`] = '1.5';
+    responses[`${key('read')}:q:src`] = JSON.stringify({
+      k: 'c',
+      r: 'selection',
+      x: '1.5',
+      b: 'Kepler Star',
+      t: 86400,
+    });
+    visited.add('read');
+    go('why');
+    const rows = [...body.querySelectorAll('.inv-tray-row')];
+    expect(rows).toHaveLength(2);
+    expect(body.textContent).not.toContain('undefined');
+    expect(rows[0].textContent).not.toContain('Taken from');
+    expect(rows[0].textContent).not.toContain('Body');
+    expect(rows[0].textContent).toContain('In “Measure”.');
+    expect(rows[1].textContent).not.toContain('Taken from');
+    expect(rows[1].textContent).toContain('Body: Kepler Star.');
+    expect(rows[1].textContent).toContain('In “Measure”.');
+  });
+
   test('a field left empty is not listed, and an empty tray says what will appear', () => {
     go('why');
     expect(body.querySelectorAll('.inv-tray-row')).toHaveLength(0);

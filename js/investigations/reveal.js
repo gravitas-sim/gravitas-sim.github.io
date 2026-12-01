@@ -30,6 +30,7 @@ const draft = {};
 let arrived = '';
 // The evidence tray beside a written answer, fetched with the first short-answer step (js/investigations/tray.js).
 let trayModule = null;
+let trayFailed = false;
 
 /** The estimate boxes: committed values are shown, held and never marked. */
 export function estimate(step, c) {
@@ -119,8 +120,26 @@ export const tray = (step, c) => trayModule?.tray(step, c, kit) ?? '';
 export function bind(h, body) {
   const id = h.stepId();
   if (trayModule) trayModule.bind(h, body, kit);
-  else if (h.currentStep()?.kind === 'short')
-    import('./tray.js').then(m => ((trayModule = m), h.renderStep()));
+  else if (h.currentStep()?.kind === 'short' && !trayFailed) {
+    // A failed fetch (offline, stale cache) is recorded and not retried on every redraw.
+    import('./tray.js').then(
+      m => {
+        trayModule = m;
+        // Redrawing the step would drop the caret from a box being typed in; the tray joins at the next draw then.
+        const a = body.ownerDocument.activeElement;
+        if (!(
+          a &&
+          a !== body &&
+          body.contains(a) &&
+          a.matches('textarea,input')
+        ))
+          h.renderStep();
+      },
+      () => {
+        trayFailed = true;
+      }
+    );
+  }
   const shown = body.querySelector('[data-verdict]');
   if (!shown) arrived = '';
   else if (arrived !== id) {
