@@ -1,7 +1,7 @@
 {
  "format": "gravitas.bao-gate-results/1",
- "thresholdsSha256": "ca68ea56449bd37526f7b5f9540c3e26150f61b6b804b66ce9f27f2fa530307f",
- "oracleSha256": "a3699c3880da5b4e57c08003717a94e53b54c781228f06ec18fb9ecf18963c19",
+ "thresholdsSha256": "bb52b332126ed3e421118b7667f7d4011efd8ef26e2c785aa5f6f858075ab73f",
+ "oracleSha256": "355f1bfcb97d004b2e29958698b4a583c447f1dce45b9bcf8eacb780c7e15276",
  "planckExtractionSha256": "7ff7d98b592a0432490035b6813980708432c7a7efee9cbc9bf898484f3f286f",
  "node": "v22.23.4",
  "seconds": 37.1,

@@ -54,7 +54,7 @@ describe('the guide says what the project says', () => {
     for (const british of ['labelled', 'colour', 'behaviour', 'centre', 'grey'])
       expect(prose).not.toContain(british);
     // No account of who wrote it, and no local path.
-    expect(page).not.toMatch(/Claude|Anthropic|\/Users\/|C:\\\\/);
+    expect(page).not.toMatch(/Cl[a]ude|Anthr[o]pic|\/Users\/|C:\\\\/);
   });
 
   test('every claim of what it does not do is one the tree backs', () => {

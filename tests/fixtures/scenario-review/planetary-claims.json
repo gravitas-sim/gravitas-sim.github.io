@@ -1,0 +1,932 @@
+{
+  "format": "gravitas.scenario-claims/1",
+  "prompt": "462",
+  "family": "planetary systems and exoplanet detection (families 1 and 2 of the scenario inventory)",
+  "committed": "2026-11-30, in a documentation commit that precedes tools/scenario-review-planetary.mjs, its record and its test. No run of these eleven scenarios by that runner existed when these claims and tolerances were written; the numbers known beforehand are the planning leads in the roadmap inventory (comets all at e = 0.51, the Kuiper ladder, the card figure for the star orbit radius, the transfer speed), which chose what to measure, not what passes. A claim that fails is recorded as failing with its numbers; no tolerance is widened, made conditional or made non-fatal after a run. A later change that corrects a member flips its own row in its own change.",
+  "rules": {
+    "cardNumber": "A number the card states is confirmed when the built world matches it within 2% of the card's value (a relative tolerance), read at t = 0 from the built bodies unless its measure names the run.",
+    "count": "A count the card states is confirmed by equality at t = 0 (or at the end of the run where the claim says so).",
+    "stable": "'Stable' means no body is lost, merged or ejected over the run unless the card says so.",
+    "pattern": "A pattern claim is judged by the measure written in its own line, never by eye. Its bound is the line's: a measure that must stay below it (bound), above it (threshold or a bound of 1 where the line says above 1 passes), or inside a range.",
+    "recorded": "A recorded claim is measured and printed and decides nothing; it is a number a later change must be able to read.",
+    "rates": "Each member runs from its own row (its sim_speed and max_timestep, its integrator) for the time in its line, once at 30, 60 and 120 frames a second, stepped the way the page steps it (js/timestep.js frameAdvance, then substepPlan, one updatePhysics per piece), under seed 1 where the world draws nothing and under 'audit' and 'audit-2' where it does. A claim holds only when it holds at all three rates.",
+    "watched": "The fastest body the member's story watches must take at least 200 steps a period at the row's speed and cap; fewer is a finding.",
+    "scene": "The browser checks (findable at open; the event within 60 s; at 1366x800 and 375x812 on the scene record) are recorded separately and are NOT RUN where no browser run is recorded.",
+    "verdicts": "KEEP is REVIEWED CLEAR. REFRAME (card text in both languages, zoom, speed, cap) and CORRECT (initial conditions, population, generator, settings) are REVISED. The runner suggests a verdict mechanically; a person decides."
+  },
+  "members": {
+    "solar-system": {
+      "duration": {
+        "years": 80,
+        "t": 16000
+      },
+      "claims": [
+        {
+          "id": "planet-count",
+          "kind": "count",
+          "card": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune",
+          "value": 8,
+          "what": "planets and gas giants"
+        },
+        {
+          "id": "planet-masses",
+          "kind": "cardNumber",
+          "card": "correct masses",
+          "values": [0.0553, 0.815, 1, 0.107, 317.8, 95.16, 14.54, 17.15],
+          "unit": "Mearth",
+          "tolerance": 0.02,
+          "measure": "the eight masses in order, Mercury to Neptune, against NASA planetary fact sheet values"
+        },
+        {
+          "id": "planet-distances",
+          "kind": "cardNumber",
+          "card": "correct orbital distances",
+          "values": [0.3871, 0.7233, 1, 1.5237, 5.2026, 9.5549, 19.218, 30.11],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "semi-major axis about the Sun at t = 0, Mercury to Neptune, against JPL mean orbital elements"
+        },
+        {
+          "id": "planet-years",
+          "kind": "cardNumber",
+          "card": "correct orbital distances and authentic orbital periods",
+          "values": [0.2408, 0.6152, 1, 1.8808, 11.862, 29.457, 84.02, 164.8],
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "run time divided by the turns of the heliocentric angle swept over the run (a year is the Kepler year at the row's G)"
+        },
+        {
+          "id": "planets-circular",
+          "kind": "pattern",
+          "card": "the planets' orbits (the card names no eccentricity; Mercury's real e is 0.21)",
+          "measure": "largest eccentricity of the eight planets about the Sun, at t = 0 and at the end of the run",
+          "bound": 0.02
+        },
+        {
+          "id": "real-eccentricity",
+          "kind": "recorded",
+          "card": "their actual properties",
+          "measure": "recorded, not judged: eccentricity of each planet at t = 0 beside its real value 0.206, 0.007, 0.017, 0.093, 0.049, 0.057, 0.046, 0.009"
+        },
+        {
+          "id": "asteroids-named",
+          "kind": "count",
+          "card": "Ceres, Vesta, Pallas",
+          "value": 3,
+          "what": "of the three named asteroids built"
+        },
+        {
+          "id": "comets-named",
+          "kind": "count",
+          "card": "Halley, Hale-Bopp, Hyakutake",
+          "value": 3,
+          "what": "of the three named comets built"
+        },
+        {
+          "id": "comet-periods",
+          "kind": "cardNumber",
+          "card": "authentic orbital periods",
+          "values": [76, 2533, 113783, 11.3, 400000, 314, 92, 110000, 133, 33],
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
+        },
+        {
+          "id": "comet-perihelion",
+          "kind": "cardNumber",
+          "card": "authentic orbital ... characteristics",
+          "values": [0.586, 0.914, 0.23, 5.4, 0.17, 0.3, 0.96, 0.98],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "perihelion distance at t = 0 of the eight comets of that table whose perihelion lies outside the Sun's drawn radius (not ISON 0.012 and Lovejoy 0.005)"
+        },
+        {
+          "id": "comets-clear-sun",
+          "kind": "pattern",
+          "card": "a comet that would touch the Sun is kept outside it",
+          "measure": "smallest perihelion distance of the ten comets at t = 0, as a fraction of the Sun's drawn radius (a comet whose perihelion is inside it fails)",
+          "bound": 1
+        },
+        {
+          "id": "halley-return",
+          "kind": "cardNumber",
+          "card": "Halley with an authentic orbital period",
+          "value": 76,
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "time for Halley's heliocentric angle to sweep one full turn from t = 0, which is its return to the start point and so to perihelion"
+        },
+        {
+          "id": "comets-kept",
+          "kind": "count",
+          "card": "famous comets (Halley, Hale-Bopp, Hyakutake)",
+          "value": 3,
+          "what": "of the three named comets alive at the end of the run"
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "real planets, real asteroids",
+          "measure": "no body lost, merged or ejected over the run, for the eight planets and the named asteroids; comets are held by comets-kept"
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "Halley is back at perihelion within 60 s of play (at the row's speed of 1)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.solar-system.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "CORRECT (comets only)",
+      "discovery": "A comet moves fastest when it is nearest the Sun."
+    },
+    "retrograde-mars": {
+      "duration": {
+        "t": 1000
+      },
+      "claims": [
+        {
+          "id": "distances",
+          "kind": "cardNumber",
+          "card": "their real distances",
+          "values": [1, 1.5237],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "semi-major axis about the Sun at t = 0, Earth then Mars"
+        },
+        {
+          "id": "periods",
+          "kind": "cardNumber",
+          "card": "their real periods",
+          "values": [1, 1.8808],
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "run time divided by turns of the heliocentric angle, Earth then Mars"
+        },
+        {
+          "id": "nothing-else",
+          "kind": "count",
+          "card": "and nothing else",
+          "value": 3,
+          "what": "bodies in the world (Sun, Earth, Mars)"
+        },
+        {
+          "id": "never-turns-back",
+          "kind": "pattern",
+          "card": "both planets go round the Sun the same way and never turn back",
+          "measure": "smallest heliocentric angular rate over the run, Earth and Mars, in the Sun's frame; positive means never turning back",
+          "bound": 0
+        },
+        {
+          "id": "reversals",
+          "kind": "count",
+          "card": "Mars ... starts drawing a loop that doubles back on itself",
+          "value": 2,
+          "what": "sign changes of Mars's apparent longitude rate in the Earth frame in each complete retrograde episode of the run (counted over every complete episode; each must be 2)"
+        },
+        {
+          "id": "episodes",
+          "kind": "recorded",
+          "card": "a loop",
+          "measure": "recorded, not judged: the retrograde episodes in the run and the length of each, in days"
+        },
+        {
+          "id": "control-words",
+          "kind": "pattern",
+          "card": "Switch the reference frame to Earth, in Tools",
+          "measure": "in each language the card contains that language's rail.railTools label and its overlay.referenceFrame label, compared without case",
+          "bound": 2
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "the first reversal happens within 60 s of play (at the row's speed of 4)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.retrograde-mars.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP",
+      "discovery": "Mars goes backwards against the stars only when it is seen from Earth."
+    },
+    "keplers-2nd-law": {
+      "duration": {
+        "t": 1200
+      },
+      "claims": [
+        {
+          "id": "circular-orbiter",
+          "kind": "pattern",
+          "card": "a planet in a nearly circular orbit",
+          "measure": "eccentricity of the first planet at t = 0 and at the end of the run",
+          "bound": 0.05
+        },
+        {
+          "id": "eccentric-orbiter",
+          "kind": "pattern",
+          "card": "an eccentric orbiter",
+          "measure": "eccentricity of the second planet at t = 0",
+          "range": [0.3, 0.95]
+        },
+        {
+          "id": "equal-areas",
+          "kind": "pattern",
+          "card": "wedges change shape but maintain equal area",
+          "measure": "the area swept by the eccentric body in each of 40 equal windows of time over the run, largest relative departure from the mean",
+          "bound": 0.01
+        },
+        {
+          "id": "faster-at-periapsis",
+          "kind": "cardNumber",
+          "card": "objects move faster at periapsis than at apoapsis",
+          "value": 1,
+          "unit": "ratio of measured to (1 + e) / (1 - e)",
+          "tolerance": 0.02,
+          "measure": "greatest speed over the run divided by least, over (1 + e) / (1 - e) of the osculating orbit"
+        },
+        {
+          "id": "clears-star",
+          "kind": "pattern",
+          "card": "orbiter around a central star",
+          "measure": "periapsis distance of the eccentric body divided by the star's drawn radius, at t = 0 (it must exceed 1; the prompt expects 3.6)",
+          "bound": 1
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "an orbit keeps its shape",
+          "measure": "no body lost, merged or ejected, and the eccentric orbit's eccentricity at the end within 0.01 of its start"
+        },
+        {
+          "id": "sweep-starts",
+          "kind": "pattern",
+          "card": "the area sweep visualization starts automatically for the eccentric body",
+          "measure": "a browser check of the overlay at open: NOT RUN headless",
+          "bound": 1
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "one full orbit of the eccentric body takes at most 60 s of play (speed 5, cap 0.05)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.keplers-2nd-law.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP",
+      "discovery": "A body sweeps out equal areas in equal times, so it moves faster when it is nearer the star."
+    },
+    "habitable-zone-lab": {
+      "duration": {
+        "t": 1000
+      },
+      "claims": [
+        {
+          "id": "distances",
+          "kind": "cardNumber",
+          "card": "Venus, Earth, Mars and Ceres on their real orbits",
+          "values": [0.7233, 1, 1.5237, 2.77],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "semi-major axis about the Sun at t = 0"
+        },
+        {
+          "id": "periods",
+          "kind": "cardNumber",
+          "card": "on their real orbits",
+          "values": [0.6152, 1, 1.8808, 4.6],
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "run time divided by turns of the heliocentric angle over the run"
+        },
+        {
+          "id": "masses",
+          "kind": "cardNumber",
+          "card": "the planets (the card gives none; the brief and the published table give them)",
+          "values": [0.815, 1, 0.107, 0.000157],
+          "unit": "Mearth",
+          "tolerance": 0.02,
+          "measure": "mass at t = 0 against NASA planetary fact sheet values (Ceres 9.38e20 kg)"
+        },
+        {
+          "id": "count",
+          "kind": "count",
+          "card": "Venus, Earth, Mars and Ceres",
+          "value": 4,
+          "what": "planets"
+        },
+        {
+          "id": "venus-inside",
+          "kind": "pattern",
+          "card": "Venus sits inside the inner edge (conservative)",
+          "measure": "Venus's distance divided by the conservative inner edge computed by js/habitability.js for the star as built; below 1 passes",
+          "bound": 1
+        },
+        {
+          "id": "mars-outside",
+          "kind": "pattern",
+          "card": "Mars outside the outer one (conservative)",
+          "measure": "Mars's distance divided by the conservative outer edge; above 1 passes",
+          "bound": 1
+        },
+        {
+          "id": "optimistic-past-mars",
+          "kind": "pattern",
+          "card": "the optimistic band, which reaches out past Mars",
+          "measure": "the optimistic outer edge divided by Mars's distance; above 1 passes",
+          "bound": 1
+        },
+        {
+          "id": "setting-name",
+          "kind": "pattern",
+          "card": "the Habitable Zone Model setting",
+          "measure": "the card contains settings.label.habitableZoneOptimism in each language",
+          "bound": 2
+        },
+        {
+          "id": "inert",
+          "kind": "pattern",
+          "card": "star-only gravity keeps the planets from pulling each other",
+          "measure": "largest change in any planet's semi-major axis over the run, as a fraction of its start",
+          "bound": 0.001
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "on their real orbits",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "Mars completes one orbit within 60 s of play (speed 3, cap 0.05)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.habitable-zone-lab.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "CORRECT (masses)",
+      "discovery": "Switching the Habitable Zone Model to optimistic moves the outer edge past Mars."
+    },
+    "interstellar-visitor": {
+      "duration": {
+        "t": 800
+      },
+      "claims": [
+        {
+          "id": "perihelion",
+          "kind": "cardNumber",
+          "card": "perihelion inside Mercury",
+          "value": 0.255,
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "smallest distance from the Sun over the run"
+        },
+        {
+          "id": "speed-at-perihelion",
+          "kind": "cardNumber",
+          "card": "87.7 km/s at closest approach",
+          "value": 87.7,
+          "unit": "km/s",
+          "tolerance": 0.02,
+          "measure": "speed at the smallest distance, at the page's time unit (js/units.js timeUnitSeconds)"
+        },
+        {
+          "id": "eccentricity",
+          "kind": "cardNumber",
+          "card": "eccentricity 1.20",
+          "value": 1.2,
+          "unit": "",
+          "tolerance": 0.02,
+          "measure": "eccentricity of the visitor about the Sun at t = 0"
+        },
+        {
+          "id": "energy-positive",
+          "kind": "pattern",
+          "card": "the sign of its total energy: it is positive",
+          "measure": "smallest specific orbital energy of the visitor about the Sun over the run (above 0 passes)",
+          "bound": 0
+        },
+        {
+          "id": "earth-for-scale",
+          "kind": "count",
+          "card": "Earth is shown for scale",
+          "value": 1,
+          "what": "planets named Earth"
+        },
+        {
+          "id": "not-back",
+          "kind": "pattern",
+          "card": "it will not be back",
+          "measure": "distance from the Sun at the end of the run divided by its start distance (above 1 passes: it is leaving)",
+          "bound": 1
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "Earth keeps its orbit",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "perihelion is reached within 60 s of play (speed 0.8, cap 0.01)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.interstellar-visitor.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP",
+      "discovery": "The visitor's total energy is positive, so it is not bound to the Sun and leaves."
+    },
+    "trappist-1-system": {
+      "duration": {
+        "t": 100,
+        "bOrbits": 1000
+      },
+      "claims": [
+        {
+          "id": "planet-count",
+          "kind": "count",
+          "card": "seven Earth-sized worlds",
+          "value": 7,
+          "what": "planets"
+        },
+        {
+          "id": "b-period",
+          "kind": "cardNumber",
+          "card": "a compact planetary system (the b period 1.5109 d is published; 0.818 t at the page's time unit)",
+          "value": 1.5109,
+          "unit": "d",
+          "tolerance": 0.02,
+          "measure": "run time divided by turns of planet b's angle about the star, in days at the page's time unit"
+        },
+        {
+          "id": "axes",
+          "kind": "cardNumber",
+          "card": "packed close to their tiny sun",
+          "values": "js/data/trappist1.js",
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "semi-major axis of each planet about the star at t = 0 against js/data/trappist1.js TRAPPIST1_PLANETS"
+        },
+        {
+          "id": "masses",
+          "kind": "cardNumber",
+          "card": "seven Earth-sized worlds",
+          "values": "js/data/trappist1.js",
+          "unit": "Mearth",
+          "tolerance": 0.02,
+          "measure": "mass of each planet at t = 0 against js/data/trappist1.js"
+        },
+        {
+          "id": "in-zone",
+          "kind": "pattern",
+          "card": "several in the habitable zone",
+          "measure": "planets whose distance lies inside the conservative zone computed by js/habitability.js for the star's luminosity and temperature in js/data/trappist1.js",
+          "bound": 3
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "can you keep this delicate system stable? (as shipped: star-only gravity, 100 t)",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "stable-with-mutual-gravity",
+          "kind": "stable",
+          "card": "can you keep this delicate system stable? (with the planets pulling each other)",
+          "measure": "no body lost, merged or ejected over 1,000 orbits of planet b, the row with mutual gravity on and star-only off, the step unchanged"
+        },
+        {
+          "id": "planets-pull",
+          "kind": "pattern",
+          "card": "can you keep this system stable (the question needs the planets to be able to disturb each other)",
+          "measure": "largest change in any planet's semi-major axis over the run, as a fraction of its start, for the row as shipped; above the bound means a disturbance is possible",
+          "bound": 0.001
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "planet b completes one orbit within 60 s of play (speed 0.01, cap 0.0006)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.trappist-1-system.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "REFRAME (if the chain holds with mutual gravity)",
+      "discovery": "The innermost planet goes round in a day and a half while the outermost takes about 19 days."
+    },
+    "kuiper-belt": {
+      "duration": {
+        "t": 50000
+      },
+      "claims": [
+        {
+          "id": "named-eight",
+          "kind": "count",
+          "card": "Pluto, Eris, Haumea, Makemake; Quaoar, Sedna, Orcus, Varuna",
+          "value": 8,
+          "what": "of the eight named bodies built"
+        },
+        {
+          "id": "named-small",
+          "kind": "count",
+          "card": "Ixion, Huya, 2002 AW197",
+          "value": 3,
+          "what": "of the three named small bodies built"
+        },
+        {
+          "id": "distances",
+          "kind": "cardNumber",
+          "card": "accurate ... realistic orbital properties (distance)",
+          "values": [39.17, 39.48, 42.92, 43.13, 43.69, 45.43, 67.78, 506.8],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "semi-major axis about the star at t = 0 of Orcus, Pluto, Varuna, Haumea, Quaoar, Makemake, Eris, Sedna (the real values the bodies carry as semi_major_axis_au)"
+        },
+        {
+          "id": "eccentricities",
+          "kind": "cardNumber",
+          "card": "realistic orbital properties (shape)",
+          "values": [0.227, 0.249, 0.051, 0.195, 0.04, 0.16, 0.44, 0.85],
+          "unit": "",
+          "tolerance": 0.02,
+          "measure": "eccentricity at t = 0, same order, against Minor Planet Center elements"
+        },
+        {
+          "id": "pluto-period",
+          "kind": "cardNumber",
+          "card": "accurate (Pluto's period at the row's G)",
+          "value": 247.9,
+          "unit": "yr",
+          "tolerance": 0.02,
+          "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+        },
+        {
+          "id": "small-bodies-in-belt",
+          "kind": "pattern",
+          "card": "smaller objects in the Kuiper Belt",
+          "measure": "fraction of the 300 small bodies whose distance lies between 30 and 55 AU at t = 0",
+          "threshold": 0.9
+        },
+        {
+          "id": "masses",
+          "kind": "cardNumber",
+          "card": "realistic masses",
+          "values": [
+            0.000106, 0.00218, 0.0000619, 0.000671, 0.000201, 0.000519, 0.00276,
+            0.00017
+          ],
+          "unit": "Mearth",
+          "tolerance": 0.02,
+          "measure": "mass of the eight at t = 0 against the published values the builder cites"
+        },
+        {
+          "id": "schematic-stated",
+          "kind": "pattern",
+          "card": "an accurate simulation",
+          "measure": "a card that says \"accurate\" also says in each language that the spacing is schematic or not to scale (the words schematic, not to scale, esquem or no a escala); one that does not fails",
+          "bound": 2
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "with mutual gravity on",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "eight-apart",
+          "kind": "pattern",
+          "card": "the eight shown apart at the opening zoom",
+          "measure": "a browser check at 1366x800 and 375x812: NOT RUN headless",
+          "bound": 1
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.kuiper-belt.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "CORRECT (propose) or REFRAME",
+      "discovery": "Eris and Sedna sit far beyond Pluto, and Sedna's orbit is the most eccentric."
+    },
+    "orbital-transfer-lab": {
+      "duration": {
+        "t": 200,
+        "transfers": 1
+      },
+      "claims": [
+        {
+          "id": "radii",
+          "kind": "cardNumber",
+          "card": "a circular orbit at 1 AU and a circular orbit at 2.5 AU",
+          "values": [1, 2.5],
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "distance from the star of the spacecraft then the station at t = 0"
+        },
+        {
+          "id": "circular",
+          "kind": "pattern",
+          "card": "circular orbits",
+          "measure": "larger eccentricity of the two at t = 0",
+          "bound": 0.01
+        },
+        {
+          "id": "single-star",
+          "kind": "count",
+          "card": "a single sunlike star with nothing else in the system",
+          "value": 3,
+          "what": "bodies in the world (star, spacecraft, station)"
+        },
+        {
+          "id": "transfer-time",
+          "kind": "cardNumber",
+          "card": "checked against the arithmetic (pi sqrt(a^3 / mu))",
+          "value": 1,
+          "unit": "ratio",
+          "tolerance": 0.01,
+          "measure": "time at which the probe, after the planned first burn from the start, reaches the outer radius apoapsis (its radial speed first turns from outward to inward), divided by pi sqrt(a^3/mu) of the transfer ellipse"
+        },
+        {
+          "id": "arrives-at-station",
+          "kind": "pattern",
+          "card": "a burn planned by hand can be checked",
+          "measure": "distance between probe and station at the transfer time, as a fraction of the outer orbit radius, with the station started at the lead angle the lab variable transfer_target_phase_deg takes for the planned transfer",
+          "bound": 0.02
+        },
+        {
+          "id": "watchable",
+          "kind": "pattern",
+          "card": "a transfer can be watched",
+          "measure": "seconds of play one transfer takes at the row's speed of 60 and cap 0.4, at each frame rate",
+          "threshold": 5
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "before and after the burn",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.orbital-transfer-lab.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "REFRAME (speed)",
+      "discovery": "A transfer takes half a circuit of the transfer ellipse, longer than either orbit's quarter."
+    },
+    "transit-lab": {
+      "duration": {
+        "t": 20
+      },
+      "claims": [
+        {
+          "id": "star-radius",
+          "kind": "cardNumber",
+          "card": "the star is 1.155 solar radii",
+          "value": 1.155,
+          "unit": "Rsun",
+          "tolerance": 0.02,
+          "measure": "the star's radiusInSuns"
+        },
+        {
+          "id": "planet-radius",
+          "kind": "cardNumber",
+          "card": "the planet 1.38 Jupiter radii",
+          "value": 1.38,
+          "unit": "Rjup",
+          "tolerance": 0.02,
+          "measure": "the planet's radiusInJupiters"
+        },
+        {
+          "id": "radius-ratio",
+          "kind": "cardNumber",
+          "card": "a 12% radius ratio",
+          "value": 12,
+          "unit": "percent",
+          "tolerance": 0.02,
+          "measure": "planet radius over star radius, in percent, from the two radii in solar radii"
+        },
+        {
+          "id": "period",
+          "kind": "cardNumber",
+          "card": "a 3.5-day orbit",
+          "value": 3.5,
+          "unit": "d",
+          "tolerance": 0.02,
+          "measure": "run time divided by turns of the planet's angle, in days at the page's time unit"
+        },
+        {
+          "id": "depth",
+          "kind": "cardNumber",
+          "card": "the 1.8% dip",
+          "value": 1.8,
+          "unit": "percent",
+          "tolerance": 0.02,
+          "measure": "one minus the smallest flux the Light Curve model (js/lightCurve.js currentBrightness) returns over the run, in percent"
+        },
+        {
+          "id": "dip-repeats",
+          "kind": "count",
+          "card": "watch the dip repeat",
+          "value": 11,
+          "what": "distinct dips in 20 t (an orbit is 1.92 t and the planet starts a quarter orbit before its first transit, so transits fall at 0.48 + 1.92 k t, k = 0 to 10), counted as separate runs of flux below 0.995"
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "the first dip within 60 s of play (speed 0.03, cap 0.0004)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.transit-lab.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP or one card fix",
+      "discovery": "The dip is a little deeper than the radius ratio squared, because the star is darker toward its edge."
+    },
+    "exoplanet-characterization-lab": {
+      "duration": {
+        "t": 20
+      },
+      "claims": [
+        {
+          "id": "same-system",
+          "kind": "pattern",
+          "card": "HD 209458 again",
+          "measure": "the star's mass, radius and the planet's mass and distance equal those of transit-lab at t = 0, within 0.1%",
+          "bound": 0.001
+        },
+        {
+          "id": "star-free",
+          "kind": "pattern",
+          "card": "the star free to move",
+          "measure": "the star's speed at t = 0 is above zero",
+          "bound": 0
+        },
+        {
+          "id": "common-centre",
+          "kind": "pattern",
+          "card": "both bodies orbit their common center of mass",
+          "measure": "drift of the pair's mass-weighted centre over the run, as a fraction of the star's orbit radius",
+          "bound": 0.01
+        },
+        {
+          "id": "star-orbit-radius",
+          "kind": "cardNumber",
+          "card": "the star circles a point 2.7 millionths of an AU away",
+          "value": 0.0000027,
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "the star's distance from the pair's centre of mass at t = 0"
+        },
+        {
+          "id": "star-speed",
+          "kind": "cardNumber",
+          "card": "at 84 meters per second",
+          "value": 84,
+          "unit": "m/s",
+          "tolerance": 0.02,
+          "measure": "greatest speed of the star about the centre over the run, at the page's time unit"
+        },
+        {
+          "id": "period-matches-transit-lab",
+          "kind": "pattern",
+          "card": "the coarser step keeps the period",
+          "measure": "relative difference of the planet's period (turns of its angle about the star) from transit-lab's over the same run",
+          "bound": 0.01
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "one full cycle of the wobble within 60 s of play (speed 0.03, cap 0.005)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.exoplanet-characterization-lab.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP with one card fix (the figure)",
+      "discovery": "The star moves back and forth by about 84 meters a second while the planet is far larger in its orbit."
+    },
+    "blended-binary": {
+      "duration": {
+        "t": 20
+      },
+      "claims": [
+        {
+          "id": "same-host",
+          "kind": "pattern",
+          "card": "the same star and planet as the Transit Lab",
+          "measure": "the star's mass, radius and the planet's mass, radius and distance equal those of transit-lab at t = 0, within 0.1%",
+          "bound": 0.001
+        },
+        {
+          "id": "companion-separation",
+          "kind": "cardNumber",
+          "card": "a second star ... 300 AU away",
+          "value": 300,
+          "unit": "AU",
+          "tolerance": 0.02,
+          "measure": "distance between the two stars at t = 0"
+        },
+        {
+          "id": "companion-faintness",
+          "kind": "cardNumber",
+          "card": "half a magnitude fainter",
+          "value": 0.5,
+          "unit": "mag",
+          "tolerance": 0.02,
+          "measure": "2.5 log10 of the host's luminosity over the companion's, from js/lightCurve.js's luminosity weight"
+        },
+        {
+          "id": "diluted-depth",
+          "kind": "cardNumber",
+          "card": "its light fills in part of the dip, so the transit measures shallower",
+          "value": 0.6131,
+          "unit": "ratio of this depth to transit-lab's",
+          "tolerance": 0.02,
+          "measure": "the smallest-flux depth of this scenario over the run divided by transit-lab's over the same run; the value is host flux over total flux for a companion half a magnitude fainter, 1 / (1 + 10^-0.2)"
+        },
+        {
+          "id": "planet-looks-smaller",
+          "kind": "recorded",
+          "card": "the planet looks smaller than it is",
+          "measure": "recorded, not judged: the radius ratio a reader would infer from the blended depth, as a fraction of the true ratio"
+        },
+        {
+          "id": "dilution-control",
+          "kind": "pattern",
+          "card": "correcting for exactly this effect",
+          "measure": "with the companion removed from the built world the depth equals transit-lab's within 0.1%",
+          "bound": 0.001
+        },
+        {
+          "id": "event",
+          "kind": "pattern",
+          "card": "the first dip within 60 s of play (speed 0.03, cap 0.0004)",
+          "measure": "seconds of play, at the row's speed and cap and each frame rate, until the event: the page frames it takes divided by the frame rate",
+          "bound": 60
+        },
+        {
+          "id": "stable",
+          "kind": "stable",
+          "card": "the companion stays bound over the run",
+          "measure": "no body lost, merged or ejected"
+        },
+        {
+          "id": "card-parity",
+          "kind": "pattern",
+          "card": "the numbers of scenario.blended-binary.summary in Spanish",
+          "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
+        }
+      ],
+      "expected": "KEEP",
+      "discovery": "The same planet makes a shallower dip when a second star shares the light."
+    }
+  }
+}
