@@ -120,6 +120,8 @@ export const ES_SUBMISSIONS = {
     '{name} declara un informe compuesto de {n} secciones, resumen {digest}. Su archivo no se ha leído aquí.',
   'sub.composed.matched':
     '{name} declara un informe compuesto de {n} secciones, resumen {digest}: el archivo {file} coincide.',
+  'sub.composed.matchedCount':
+    '{name} declara un informe compuesto de {n} secciones, resumen {digest}: el archivo {file} produce ese resumen pero tiene {m} secciones.',
   'sub.composed.matchedBad':
     '{name} declara el resumen {digest}; el archivo {file} afirma ese resumen y su contenido no lo produce.',
   'sub.composed.summary': '{file}: {title}, {n} secciones, {state}',

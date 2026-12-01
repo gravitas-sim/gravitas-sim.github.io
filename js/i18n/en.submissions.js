@@ -118,6 +118,8 @@ export const EN_SUBMISSIONS = {
     '{name} states a composed report of {n} sections, digest {digest}. Its file has not been read here.',
   'sub.composed.matched':
     '{name} states a composed report of {n} sections, digest {digest}: the file {file} matches it.',
+  'sub.composed.matchedCount':
+    '{name} states a composed report of {n} sections, digest {digest}: the file {file} hashes to that digest but has {m} sections.',
   'sub.composed.matchedBad':
     '{name} states digest {digest}; the file {file} claims that digest and does not hash to it.',
   'sub.composed.summary': '{file}: {title}, {n} sections, {state}',

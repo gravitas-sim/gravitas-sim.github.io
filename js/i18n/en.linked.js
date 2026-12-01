@@ -5,6 +5,7 @@
 
 export const EN_LINKED = {
   'inv.plot.row': 'Row',
+  'inv.plot.slope': 'slope {n}',
   'inv.plot.missing': 'missing',
   'inv.plot.read': '{point}: {xl} {x}, {yl} {y}',
   'inv.plot.described':

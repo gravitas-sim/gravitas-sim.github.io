@@ -744,6 +744,7 @@ export const ES_DEFERRED = {
   'inv.run.running': 'Ejecutando {run}. La escena vuelve después.',
   'inv.run.done': 'Ejecución {run} terminada: {readings}.',
   'inv.run.canceled': 'Ejecución cancelada. La escena está como estaba.',
+  'inv.run.failed': 'La ejecución no terminó. Inténtalo de nuevo.',
   'inv.run.none': 'No hay escena que ejecutar. Vuelve un paso y regresa.',
   'inv.run.same': 'Cambia {param} antes de la siguiente ejecución.',
   'inv.run.all': 'Ya están todas. Bórralas para empezar.',

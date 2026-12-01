@@ -202,6 +202,12 @@ export function removeSaved(itemId) {
   });
 }
 
+/** Empty the student's own collection (Teach's editor, last item removed). */
+export function clearSaved() {
+  const have = readCollections();
+  return write({ saved: null, received: have.received });
+}
+
 /** Replace the student's own collection with this one (Teach's editor). */
 export function replaceSaved(pack) {
   if (!readsAsCollection(pack)) return false;

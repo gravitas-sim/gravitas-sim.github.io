@@ -921,7 +921,9 @@ export function bindStepInputs(h) {
       .catch(() => {});
   }
   if (els.body.querySelector('[data-recover]'))
-    import('./recovery.js').then(m => m.fill(h, announce, getLocale, hintsFor));
+    import('./recovery.js')
+      .then(m => m.fill(h, announce, getLocale, hintsFor))
+      .catch(() => {});
 }
 
 // --- Measured values ----------------------------------------------------------
@@ -1099,6 +1101,12 @@ export function save() {
     link,
   });
   if (Object.keys(typed).length) payload.drafts = typed;
+  // The value sets already counted as a try, so a reload does not count the same reading again.
+  const counted = {};
+  for (const [k, m] of seen)
+    if (k.startsWith(`${active.id}:`) && m.size)
+      counted[k] = Object.fromEntries(m);
+  if (Object.keys(counted).length) payload.counted = counted;
   if (isPeek()) payload.sheet = 'peek';
 
   // This tab's copy, always, and before the disk is asked. It is what makes
@@ -1329,6 +1337,18 @@ function read(id, lesson) {
   for (const [k, v] of Object.entries(data?.drafts ?? {}))
     if (k.startsWith(`${id}:`) && typeof v === 'string')
       typed[k] = v.slice(0, 99);
+  // The sets already counted as tries: rebuilt, so the same reading is not a new try.
+  for (const [k, v] of Object.entries(data?.counted ?? {}))
+    if (k.startsWith(`${id}:`) && v && typeof v === 'object')
+      seen.set(
+        k,
+        new Map(
+          Object.entries(v).map(([s, slip]) => [
+            s,
+            typeof slip === 'string' ? slip : '',
+          ])
+        )
+      );
 
   // Keep the original: a positional migration cannot tell from the payload
   // whether the lesson was reordered since the save.

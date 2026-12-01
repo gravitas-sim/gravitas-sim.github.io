@@ -422,7 +422,9 @@ function fitMark(v, g, st, { sx, sy }, slope, b0, say) {
   const [mx, my] = at(0.5);
   const lean = Math.abs((ey - my) / (ex - mx || 1));
   const k = v.k;
-  const words = `slope ${slope.toFixed(3).replace('-0.000', '0.000')}`;
+  const words = t('inv.plot.slope', {
+    n: slope.toFixed(3).replace('-0.000', '0.000'),
+  });
   say(words, {
     x: slope >= 0 ? ex : ex + 8 * k,
     y:

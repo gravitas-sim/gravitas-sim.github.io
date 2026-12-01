@@ -15,6 +15,7 @@
 
 import { endingRows, plain } from '../lesson/opening.js';
 import { handInName } from '../handInName.js';
+import { lessonText } from '../i18n/lesson.js';
 import { whatNext } from './next.js';
 
 const fill = (pattern, values) =>
@@ -76,7 +77,7 @@ export function ending(host, steps, ctx) {
         how.k === 't'
           ? t('inv.take.typed')
           : how.l
-            ? t('inv.take.from', { what: how.l })
+            ? t('inv.take.from', { what: plain(lessonText(how.o ?? how.l)) })
             : '';
       const rows = endingRows(steps, responses, s =>
         host.stepId(active.steps.indexOf(s))
