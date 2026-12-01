@@ -272,6 +272,54 @@ export const COMPUTING_ES = {
   // Those are the numbers of the baseline run, cutoff #. You chose #: set the cutoff to # on the compute page and run again.
   '1h77en5':
     'Esos son los números de la ejecución de referencia, con umbral 3. Has elegido {1}: pon el umbral en {2} en la página de cálculo y ejecuta de nuevo.',
+  // listening-to-spacetime/two-crests-per-orbit
+  // You have # peaks per orbit. Check the interval: the two counts have to cover exactly the same stretch of the playhead.
+  '101xlv1':
+    'Tienes {0} picos por órbita. Comprueba el intervalo: los dos recuentos tienen que cubrir exactamente el mismo tramo del cursor de reproducción.',
+  // listening-to-spacetime/compare-two-different-binaries
+  // You have # and #. Check the masses you entered for each pair, and read the chirp mass again.
+  '1xo86im':
+    'Tienes {0} y {1}. Comprueba las masas que pusiste en cada par y vuelve a leer la masa de chirrido.',
+  // listening-to-spacetime/compare-two-different-binaries
+  // About # for both, although neither the masses nor the totals match. The inspiral is governed by this one combination of the two masses, so two binaries that share a chirp mass produce almost the same signal. That is why the chirp mass is the first thing a detection reports, and the individual masses are much harder to pin down.
+  qnkm1:
+    'Unos {0} para los dos, aunque ni las masas ni los totales coinciden. La espiral de aproximación la gobierna esta única combinación de las dos masas, así que dos binarias que comparten masa de chirrido producen casi la misma señal. Por eso la masa de chirrido es lo primero que informa una detección, y las masas individuales son mucho más difíciles de fijar.',
+  // listening-to-spacetime/test-distance
+  // Your ratio is #. Doubling the distance should halve the strain, so this should come out near #.
+  vhwev7:
+    'Tu cociente es {0}. Al duplicar la distancia la deformación debería reducirse a la mitad, así que debería salir cerca de 2.',
+  // listening-to-spacetime/edge-on
+  // Your ratio is #. Edge-on should be about half as strong.
+  '7elytw':
+    'Tu cociente es {0}. De canto debería ser aproximadamente la mitad de intenso.',
+  // listening-to-spacetime/edge-on
+  // The readout should give about # Mpc at #° with the source at #. You have #.
+  xutucc:
+    'El panel debería dar unos 800 Mpc a 90° con la fuente a 400. Tienes {3}.',
+  // orbital-energy/bracket-the-dividing-speed
+  // Your dividing speed is # km/s, give or take #. The line is inside your gap, but that is a wide uncertainty: fire speeds between the two and keep the last that comes back and the first that leaves to close it.
+  '4mx2kc':
+    'Tu velocidad divisoria es {0} km/s, más o menos {1}. La línea está dentro de tu hueco, pero es una incertidumbre grande: dispara velocidades entre las dos y quédate con la última que vuelve y la primera que se va para cerrarlo.',
+  // orbital-energy/bracket-the-dividing-speed
+  // Your dividing speed is # km/s, give or take #. The line is inside your gap, but the speed you gave as coming back is far below it: fire speeds between the two and keep the last that comes back, to close the gap from below.
+  '71se4m':
+    'Tu velocidad divisoria es {0} km/s, más o menos {1}. La línea está dentro de tu hueco, pero la velocidad que diste como la que vuelve queda muy por debajo: dispara velocidades entre las dos y quédate con la última que vuelve, para cerrar el hueco desde abajo.',
+  // orbital-energy/bracket-the-dividing-speed
+  // Your dividing speed is # km/s, give or take #. The line is inside your gap, but the speed you gave as leaving is far above it: fire speeds between the two and keep the first that leaves, to close the gap from above.
+  '11mhdxq':
+    'Tu velocidad divisoria es {0} km/s, más o menos {1}. La línea está dentro de tu hueco, pero la velocidad que diste como la que se va queda muy por encima: dispara velocidades entre las dos y quédate con la primera que se va, para cerrar el hueco desde arriba.',
+  // orbital-energy/bracket-the-dividing-speed
+  // Your dividing speed is # km/s, give or take #. From this height the escape speed is # km/s, and it sits inside your gap, which is what a measurement with an honest uncertainty looks like.
+  '15p0edu':
+    'Tu velocidad divisoria es {0} km/s, más o menos {1}. Desde esta altura la velocidad de escape es 10,9 km/s, y queda dentro de tu hueco, que es el aspecto de una medida con una incertidumbre honesta.',
+  // goldilocks-question/three-distances-yours
+  // Row # has a distance that is not where the slider was when you took its reading. Type the distance you set, or take the reading again.
+  bc02va:
+    'La fila {0} tiene una distancia que no es donde estaba el control deslizante cuando tomaste su lectura. Escribe la distancia que fijaste, o toma la lectura de nuevo.',
+  // goldilocks-question/three-distances-yours
+  // Three readings, taken where you said, over a factor of # in distance. Look at the points on the graph before you read on.
+  otmjr9:
+    'Tres lecturas, tomadas donde dijiste, con un factor de {0} en distancia. Mira los puntos del gráfico antes de seguir leyendo.',
 };
 
 /**

@@ -84,7 +84,7 @@ export const ES_DEFERRED = {
   'assist.caveat.helio':
     'La velocidad respecto del planeta cambió un {residual}% en este encuentro, y en la versión aislada no cambia nada en absoluto. Ese residuo es la aproximación: el planeta acelera, así que su sistema no es inercial, y la estrella también tira de la nave. Las lecturas se tomaron a {gate} AU, frente a un radio de Hill de {hill} AU: la distancia más allá de la cual lo que la nave orbita de verdad es la estrella y no el planeta. Esto es la aproximación de cónicas empalmadas, y es la que usan de verdad quienes diseñan misiones.',
   'assist.hint':
-    'Las dos columnas describen el mismo encuentro en los mismos dos instantes. La de la izquierda no puede cambiar, porque en el sistema del propio planeta este no realiza trabajo sobre la nave. La de la derecha cambia porque se ha rotado un vector de longitud fija y luego se ha sumado a la velocidad del planeta. No se crea nada: el planeta se frena exactamente en el momento lineal que gana la nave.',
+    'Las dos columnas describen el mismo encuentro en los mismos dos instantes. La de la izquierda no puede cambiar, porque en el sistema del propio planeta este no realiza trabajo sobre la nave. La de la derecha cambia porque se ha rotado un vector de longitud fija y luego se ha sumado a la velocidad del planeta. No se crea nada: el momento lineal pasa del planeta a la nave, y el retroceso del planeta es minúsculo porque es mucho más pesado. Con la estrella presente el balance solo se cumple de forma aproximada.',
   'assist.exp.cancel': 'Detener',
   'assist.exp.keep': 'Guardar en el cuaderno',
   'assist.exp.running': 'Paso {done} de {total}\u2026',
@@ -698,7 +698,7 @@ export const ES_DEFERRED = {
   'burn.twoBody':
     'La orbita prevista es la orbita osculadora de dos cuerpos alrededor de este primario: es lo que ocurriria si estos fueran los dos unicos cuerpos del universo. Se ignoran todos los demas, asi que en un sistema donde otra masa cuenta la trayectoria real se apartara de esta prediccion, y deprisa si esa masa esta cerca.',
   'burn.apply': 'Aplicar impulso',
-  'burn.undo': 'Deshacer el ultimo impulso',
+  'burn.undo': 'Deshacer el último impulso',
   'burn.export': 'Exportar el registro de impulsos',
   'burn.logRow':
     'Impulso {n}: {body} en t = {time}, radial {radial}, transversal {transverse}.',
@@ -4274,4 +4274,56 @@ export const ES_DEFERRED = {
     'Temperatura de Hawking, frente a 10 M☉',
   'lessonFn.evaporationLifetimeAgainst10M35':
     'Vida hasta la evaporación, frente a 10 M☉',
+  'lessonFn.countAtLeastOneWholeOrbit31':
+    'Cuenta al menos una órbita completa.',
+  'lessonFn.countThePeaksOnTheStrain58':
+    'Cuenta los picos del gráfico de deformación en el mismo intervalo.',
+  'lessonFn.twoPeaksPerOrbitHalfA255':
+    'Dos picos por órbita. Media vuelta deja a los dos cuerpos en extremos opuestos de la misma recta, y la onda que calcula este modelo se repite con esa recta y no con ninguno de los cuerpos, así que se repite dos veces por órbita: la frecuencia de la onda es el doble de la frecuencia orbital.',
+  'lessonFn.takeTheChirpMassReadingFor43':
+    'Toma la lectura de la masa de chirrido de los dos pares.',
+  'lessonFn.bothReadingsCameFromNearlyThe181':
+    'Las dos lecturas salieron de casi las mismas masas. Este paso trata de dos binarias distintas que comparten una misma masa de chirrido: pon el segundo par en 50 y 21,6 y toma su lectura de nuevo.',
+  'lessonFn.readTheAmplitudeAtAllThree200':
+    'Lee la amplitud a las tres distancias. El panel la da en la línea marcada «Amplitud de la deformación», no en «Deformación ahora», que es el valor instantáneo con signo y pasa por cero dos veces por ciclo.',
+  'lessonFn.anAmplitudeCannotBeZeroOr174':
+    'Una amplitud no puede ser cero ni negativa. Es la señal de haber leído «Deformación ahora», que es el valor con signo en un instante: usa en su lugar la línea «Amplitud de la deformación».',
+  'lessonFn.recordWhereTheModelStopsAt50':
+    'Anota también dónde se detiene el modelo a cada distancia.',
+  'lessonFn.thoseTwoShouldBeTheSame127':
+    'Esos dos deberían ser el mismo número. La frecuencia en la que se detiene el modelo depende de las masas, no de lo lejos que estés.',
+  'lessonFn.readThePeakStrainAtBoth36':
+    'Lee la deformación máxima en los dos ángulos.',
+  'lessonFn.theDistanceLineInTheReadout78':
+    'La línea Distancia del panel da la distancia efectiva. Léela a 90°.',
+  'lessonFn.bothSpeedsInKmSThe91':
+    'Las dos velocidades, en km/s: el disparo más rápido que viste volver y el más lento que no volvió.',
+  'lessonFn.theSpeedThatLeftHasTo90':
+    'La velocidad del que se fue tiene que ser la mayor de las dos. Revisa qué número fue en cada casilla.',
+  'lessonFn.bothOfThoseShotsStillCome147':
+    'Esos dos disparos siguen volviendo, así que la línea está más arriba que cualquiera de los dos. Dispara más rápido que tu velocidad mayor y mira la línea «¿Vuelve?».',
+  'lessonFn.bothOfThoseShotsLeaveFor146':
+    'Esos dos disparos se van para siempre, así que la línea está más abajo que cualquiera de los dos. Dispara más lento que tu velocidad menor y mira la línea «¿Vuelve?».',
+  'lessonFn.chooseThreeDifferentDistancesTwoOf93':
+    'Elige tres distancias distintas: dos de las tuyas son iguales, así que forman un punto, no dos.',
+  'lessonFn.yourRowsAgreeWithEachOther117':
+    'Tus filas concuerdan entre sí pero no con el panel. Lee cada luz estelar en el panel a la distancia que tiene al lado.',
+  'lessonFn.theseReadingsDoNotBelongTogether183':
+    'Estas lecturas no van juntas. La causa habitual es una luz estelar leída a una distancia distinta de la que tiene al lado: comprueba cada fila con la posición del control deslizante que la produjo.',
+  'lessonFn.yourDistancesAreTooCloseTogether122':
+    'Tus distancias están demasiado juntas para que se vea una curva. Sepáralas de modo que la más lejana sea al menos el doble de la más cercana.',
+  'lessonFn.yourReadingsAgreeYourPredictionWas117':
+    'Tus lecturas concuerdan. Tu predicción era de unas dos veces la distancia, así que haz que una de tus tres distancias sea el doble de otra.',
+  'lessonFn.readRunawayGreenhouseAndMaximumGreenhouse133':
+    'Lee «Efecto invernadero desbocado» y «Invernadero máximo» en el panel para el Sol. Cada fila empieza con la cantidad de luz estelar, en Tierras.',
+  'lessonFn.chooseTheMDwarf3200K116':
+    'Elige la enana M (3200 K) y lee la fila «Efecto invernadero desbocado»: primero la cantidad de luz estelar y luego la distancia.',
+  'lessonFn.useThe1Gyr457117':
+    'Usa los botones de 1 Gyr, 4,57 Gyr y 8 Gyr y lee «Zona conservadora» cada vez: el primer número es el borde interior.',
+  'lessonFn.choose02SolarMassesSet129':
+    'Elige 0,2 masas solares, pon la edad en 5 Gyr y Q = 100, y lee «Radio de acoplamiento» y el primer número de «Zona conservadora».',
+  'lessonFn.choose05SolarMassesSet130':
+    'Elige 0,5 masas solares, pon la edad en 5 Gyr y Q = 100, y lee «Radio de acoplamiento» y el segundo número de «Zona conservadora».',
+  'lessonFn.keep05SolarMasses5104':
+    'Mantén 0,5 masas solares, 5 Gyr y Q = 100, y lee los dos extremos discontinuos del rango en «Radio de acoplamiento».',
 };

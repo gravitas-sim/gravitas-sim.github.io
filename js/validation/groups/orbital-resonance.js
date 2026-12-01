@@ -618,7 +618,7 @@ export default async function run({ physics, resonance, systems, add, lab }) {
     name: 'A probe one degree from L3 does not stay there',
     measured: trojans.classify('L3 probe').span > 100,
     expected: true,
-    why: "L3 is an equilibrium and an unstable one: the linearised growth time is about 3.2 Jupiter years, so a one degree displacement reaches a hundred and eighty in roughly twenty-five. The contrast with the L4 probe - identical construction, identical integrator, one of them motionless and the other gone - is what the investigation uses to separate 'equilibrium' from 'stable'.",
+    why: "L3 is an equilibrium and an unstable one: the linearised growth time is about 3.2 Jupiter years, so a one degree displacement reaches a hundred and eighty in roughly twenty. The contrast with the L4 probe - identical construction, identical integrator, one of them motionless and the other gone - is what the investigation uses to separate 'equilibrium' from 'stable'.",
     source: 'Murray & Dermott, Solar System Dynamics (1999) §3.8',
   });
 

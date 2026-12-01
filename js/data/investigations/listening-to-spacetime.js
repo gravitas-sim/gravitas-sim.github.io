@@ -684,7 +684,7 @@ const LISTENING_TO_SPACETIME = {
           decimals: 1,
         },
       ],
-      validate: v => {
+      validate: (v, _ctx, got = {}) => {
         if (!Number.isFinite(v.mc_a) || !Number.isFinite(v.mc_b)) {
           return {
             level: 'warn',
@@ -697,10 +697,25 @@ const LISTENING_TO_SPACETIME = {
             message: `You have ${v.mc_a.toFixed(1)} and ${v.mc_b.toFixed(1)}. Check the masses you entered for each pair, and read the chirp mass again.`,
           };
         }
+        // The settings each reading was taken at, where it was taken from the
+        // readout and not typed: two readings of one binary, or of two that
+        // match in mass, would agree whatever the chirp mass does.
+        const a = got.mc_a?.s;
+        const b = got.mc_b?.s;
+        if (
+          [a?.m1, a?.m2, b?.m1, b?.m2].every(Number.isFinite) &&
+          (Math.abs(a.m1 + a.m2 - (b.m1 + b.m2)) <= 1 ||
+            Math.abs(a.m1 - b.m1) <= 1)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'Both readings came from nearly the same masses. This step is about two different binaries that share one chirp mass: set the second pair to 50 and 21.6, then take its reading again.',
+          };
+        }
         return {
           level: 'ok',
-          message:
-            'About 28.1 for both, although neither the masses nor the totals match. The inspiral is governed by this one combination of the two masses, so two binaries that share a chirp mass produce almost the same signal. That is why the chirp mass is the first thing a detection reports, and the individual masses are much harder to pin down.',
+          message: `About ${Math.round(((v.mc_a + v.mc_b) / 2) * 10) / 10} for both, although neither the masses nor the totals match. The inspiral is governed by this one combination of the two masses, so two binaries that share a chirp mass produce almost the same signal. That is why the chirp mass is the first thing a detection reports, and the individual masses are much harder to pin down.`,
         };
       },
       tool: lab({
