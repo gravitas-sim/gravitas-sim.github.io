@@ -1067,7 +1067,7 @@ export const MANIFEST = [
     id: 'comets-and-the-sun',
     title: 'Comets and the Sun',
     subtitle:
-      'A model comet’s orbit from the sandbox, how hot it gets at each end, the real Halley as a transfer case, and which way its tails point',
+      'A comet’s orbit from the sandbox, how hot it gets at each end, the sungrazer ISON as a transfer case, and which way its tails point',
     duration: '15-25 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/scenarios/solar-system.webp',

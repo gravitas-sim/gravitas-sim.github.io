@@ -1076,7 +1076,7 @@ export const MANIFEST = [
     id: 'comets-and-the-sun',
     title: 'Los cometas y el Sol',
     subtitle:
-      'La órbita de un cometa modelo en el sandbox, cuánto se calienta en cada extremo, el Halley real como caso de transferencia y hacia dónde apuntan sus colas',
+      'La órbita de un cometa en el sandbox, cuánto se calienta en cada extremo, el rozador del Sol ISON como caso de transferencia y hacia dónde apuntan sus colas',
     duration: '15-25 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/scenarios/solar-system.webp',

@@ -292,8 +292,8 @@ const FLOW = {
     },
     {
       from: 'orbit-ends',
-      to: 'the-real-halley',
-      text: 'The two ends of the orbit, the temperature at each, and the real Halley as a transfer case, predicted before it is read.',
+      to: 'the-real-ison',
+      text: 'The two ends of the orbit, the temperature at each, and the real sungrazer ISON as a transfer case, predicted before it is read.',
     },
     {
       from: 'why-a-tail-near-the-sun',
@@ -336,11 +336,11 @@ const EXPECTATIONS = {
   },
   'comets-and-the-sun': {
     'orbit-ends':
-      'The closest and furthest distance of the comet the student selected, taken with Take reading, each within four percent of its live orbit (the model Halley: 5.79 and 17.84 AU).',
+      'The closest and furthest distance of the comet the student selected, taken with Take reading, each within four percent of its live orbit (Halley: 0.59 and 35.30 AU).',
     'heat-at-the-ends':
-      'The two distances of the step before, from which the page computes 275.5 K over the square root of each (the model Halley: 114 K and 65 K).',
-    'the-real-halley':
-      'A closest approach of 0.586 AU and a temperature of 360 K, both computed by the page and set beside the student’s prediction.',
+      'The two distances of the step before, from which the page computes 275.5 K over the square root of each (Halley: 360 K and 46 K).',
+    'the-real-ison':
+      'A closest approach of 0.012 AU and a temperature of about 2,500 K (2,515 K), the closest approach computed by the page and the temperature by the student, set beside the prediction.',
   },
   'moons-of-the-giants': {
     'three-periods':

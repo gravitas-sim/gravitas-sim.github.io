@@ -1105,13 +1105,13 @@
     "comets-and-the-sun": {
       "centralExperimentId": "ce.comets-and-the-sun",
       "object": "sun",
-      "control": "the canvas: pause the model comets, select one that comes inside 3 AU, read its tail against the line to the Sun, then take its closest and furthest distance from the readout",
-      "quantity": "the closest and furthest distance from the Sun of the comet the student selects, whether its tail is drawn (closer than 3 AU), its bare-body temperature at each end (275.5 K at 1 AU) and the real Halley at 360 K",
+      "control": "the canvas: pause the comets, select one that comes inside 3 AU, read its tail against the line to the Sun, then take its closest and furthest distance from the readout",
+      "quantity": "the closest and furthest distance from the Sun of the comet the student selects, whether its tail is drawn (closer than 3 AU), its bare-body temperature at each end (275.5 K at 1 AU) and the real ISON at about 2,500 K",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["tail-predict", "watch-the-tails"],
       "evidenceFrom": "engine",
-      "decision": "Which comet to follow (one that comes inside 3 AU shows a tail), the three points of its orbit at which to pause and read the tail, which comet to take the two distances from, and what temperature the real Halley will reach before it is worked out.",
+      "decision": "Which comet to follow (one that comes inside 3 AU shows a tail), the three points of its orbit at which to pause and read the tail, which comet to take the two distances from, and what temperature the real ISON will reach before it is worked out.",
       "leakFree": true
     },
     "what-is-in-this-field": {

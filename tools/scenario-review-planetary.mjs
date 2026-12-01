@@ -131,15 +131,22 @@ const msPerUnit = G => UNIT_M / (3.15576e7 / yearAt(G));
 
 /** One card number per body held to the claim's tolerance (the claim's own bound is recorded). */
 function numbers(c, got, want, note = '') {
-  const ok = got.every((m, i) => within(m, want[i], c.tolerance));
+  // A value the claim lists under `exceptions` (a scope reduction with its
+  // reason and register row) is recorded and not judged.
+  const skip = new Set((c.exceptions || []).map(x => x.index));
+  const judged = got.map((m, i) => i).filter(i => !skip.has(i));
+  const ok = judged.every(i => within(got[i], want[i], c.tolerance));
   const worst = Math.max(
-    ...got.map((m, i) => Math.abs(m - want[i]) / Math.abs(want[i]))
+    ...judged.map(i => Math.abs(got[i] - want[i]) / Math.abs(want[i]))
   );
+  const except = (c.exceptions || [])
+    .map(x => `${x.comet} ${sig(got[x.index], 4)} excepted (${x.register})`)
+    .join('; ');
   return pass(
     c,
     got,
     ok,
-    `${note}${note ? '; ' : ''}worst relative departure ${sig(worst, 3)}`
+    `${note}${note ? '; ' : ''}worst relative departure ${sig(worst, 3)}${except ? `; ${except}` : ''}`
   );
 }
 

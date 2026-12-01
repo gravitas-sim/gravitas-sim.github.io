@@ -913,7 +913,7 @@ export const EN = {
   // cannot drift away from the scenario it describes.
   'scenario.solar-system.title': 'Solar System',
   'scenario.solar-system.summary':
-    'A simulation of our Solar System featuring real planets with correct masses, orbital distances, diameters, and colors. Includes Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune with their actual properties, plus real asteroids (Ceres, Vesta, Pallas) and famous comets (Halley, Hale-Bopp, Hyakutake) with authentic orbital periods and characteristics.',
+    'A simulation of our Solar System featuring real planets with correct masses, orbital distances, diameters, and colors. Includes Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune with their actual properties, plus real asteroids (Ceres, Vesta, Pallas) and famous comets (Halley, Hale-Bopp, Hyakutake) with authentic orbital periods and characteristics; Halley nears the Sun within a minute, and ISON and Lovejoy are kept 0.2 AU out.',
   'scenario.retrograde-mars.title':
     'Retrograde Mars: the loop that needed epicycles',
   'scenario.retrograde-mars.summary':

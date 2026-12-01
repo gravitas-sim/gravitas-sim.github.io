@@ -35,6 +35,7 @@ const BOUND_KEYS = [
   'range',
   'threshold',
   'what',
+  'exceptions',
 ];
 const within = (m, v, tol) => Math.abs(m - v) <= tol * Math.abs(v);
 const ELEVEN = [
@@ -125,9 +126,12 @@ describe('the record follows the committed claims', () => {
             ) {
               const got = Array.isArray(r.value) ? r.value : [r.value];
               const want = claim.values ?? got.map(() => claim.value);
+              const skip = new Set((claim.exceptions || []).map(x => x.index));
               const ok =
                 got.length === want.length &&
-                got.every((m, i) => within(m, want[i], claim.tolerance));
+                got.every(
+                  (m, i) => skip.has(i) || within(m, want[i], claim.tolerance)
+                );
               expect(r.pass).toBe(ok);
             } else if (claim.kind === 'count' && typeof r.value === 'number') {
               expect(r.pass).toBe(r.value === claim.value);

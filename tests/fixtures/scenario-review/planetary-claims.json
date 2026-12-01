@@ -89,7 +89,15 @@
           "values": [76, 2533, 113783, 11.3, 400000, 314, 92, 110000, 133, 33],
           "unit": "yr",
           "tolerance": 0.02,
-          "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)"
+          "measure": "period of each of the ten comets from its position and velocity at t = 0 (js/world/build.js famousComets, in table order)",
+          "exceptions": [
+            {
+              "index": 3,
+              "comet": "Shoemaker-Levy 9",
+              "reason": "Jupiter-bound: its 11.3-year period cannot be a heliocentric one with a 5.4 AU perihelion (an 11.3-year ellipse has a semi-major axis of 5.04 AU), so the world keeps the table's perihelion and aphelion (17.0 years)",
+              "register": "D-R4-462-05"
+            }
+          ]
         },
         {
           "id": "comet-perihelion",
