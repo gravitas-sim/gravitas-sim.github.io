@@ -33,6 +33,7 @@ import {
   slots,
   stepMarkup,
   storageKey,
+  subtitleOf,
 } from './investigations/stepView.js';
 // The public readers of the saved record, as they were exported from here.
 export { getStudentName } from './investigations/progressSchema.js';
@@ -2101,13 +2102,7 @@ export async function openInvestigation(id, opts = {}) {
   els.more.ontoggle(); // "You may want X first" (Prompt 276), behind More
   els.title.textContent = assignment?.t || inv.title;
   // The lesson it was cut from stays visible: eight steps of Tides, not Week 3.
-  els.subtitle.textContent = assignment
-    ? t('assign.subtitle', {
-        lesson: inv.title,
-        n: active.steps.length,
-        total: inv.steps.length,
-      })
-    : inv.subtitle;
+  els.subtitle.textContent = subtitleOf(inv, assignment, active);
   document.body.classList.add('investigation-open');
   railLeavesScene(true);
   closeBrowser({ restoreFocus: false });
@@ -2508,7 +2503,7 @@ onLocaleChange(() => {
     renderBrowser();
   if (active && els?.panel && !els.panel.hidden) {
     els.title.textContent = assignment?.t || active.title;
-    if (!assignment) els.subtitle.textContent = active.subtitle;
+    els.subtitle.textContent = subtitleOf(active, assignment, active);
     renderStep();
   }
 });

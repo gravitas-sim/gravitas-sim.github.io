@@ -75,6 +75,23 @@ export const misconceptionText = missed =>
 export const SHORT_ANSWER_MIN = 40;
 
 /**
+ * The line under the panel's title: the lesson's own, or, for an assignment,
+ * how many of its steps are set. Read again when the language changes.
+ * @param {object} inv - The lesson
+ * @param {?object} assignment - The open assignment, if any
+ * @param {{steps: Array}} active - The steps in force
+ * @returns {string} The subtitle
+ */
+export const subtitleOf = (inv, assignment, active) =>
+  assignment
+    ? t('assign.subtitle', {
+        lesson: inv.title,
+        n: active.steps.length,
+        total: inv.steps.length,
+      })
+    : inv.subtitle;
+
+/**
  * Six places a lazy module adds to a step (an empty slot is the step as it was),
  * filled when a lesson opens: field (importFromSelection, source, take, span),
  * runs (variation), reveal, time, canvas, feedback.
