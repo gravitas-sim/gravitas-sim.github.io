@@ -2376,7 +2376,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fee7718c3f3328c91e85bc22530046194bbd6a76f98d2f1a22440a658a9f5f03"
+      "hash": "9e54fc660f9e21b6cdcdb6d26a2f3b0d131016eeac89cad004e99239708809c7"
     },
     {
       "id": "investigation:gravity-assist",
@@ -2438,7 +2438,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d2d79c88e2c5c2d72af81b3c02136fe073a2b6082016310c8c07864948fa0ca8"
+      "hash": "f6e6d4fd05490d72660fd2e216ac939492518d89618ff8ed6e29a7a049a18cb0"
     },
     {
       "id": "investigation:hohmann-transfer",
@@ -3825,7 +3825,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "938f13ccf4f4f0b1e98099d517e099501bd1e984922c7b21d3f4d97e5787ff26"
+      "hash": "82a5211e20850dd1677b859f4b88c8c034ba3d88ac8f0c03db093406d617ad93"
     },
     {
       "id": "investigation:lives-of-stars",
@@ -4543,7 +4543,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e33e1510c95964bcdcb4d4916ae4682e74bcc39610908293ddb809f26a413425"
+      "hash": "4edee7c68a48e0eb96a2df2785da1df6fd594bc5d34920f21f2d43560671b43f"
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -8054,7 +8054,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "42d1a077754044ad3f59f72ee97a3bcd11e5508929a30640462f11fa68411586"
+      "hash": "69a0cf6951c98c26ae350d42ea05924ee8445a3e9ab8e9fdb054fa717a2fddee"
     },
     {
       "id": "investigation:when-the-method-must-refuse",
