@@ -189,6 +189,39 @@ test.describe('the same seed builds the same world', () => {
   });
 });
 
+test('a gallery load is one Undo away from the world it replaced', async ({
+  page,
+  app,
+}) => {
+  await app.boot();
+  await page.evaluate(install);
+  await app.loadScenario('solar-system', SEED, { run: false });
+  await placeOne(page);
+  const edited = await read(page);
+  await page.evaluate(async () => {
+    (await import('/js/ui.js')).state.paused = true;
+  });
+  // What the gallery's card does.
+  await page.evaluate(async () => {
+    (await import('/js/ui.js')).loadScenarioByKey('star-cluster', {
+      record: true,
+    });
+  });
+  expect((await read(page)).scenario).toBe('star-cluster');
+  await expect(page.locator('#undoBtn')).toBeEnabled();
+  await expect(page.locator('.toast')).toContainText(
+    'This world has changes you made. Undo brings them back.'
+  );
+  const undone = await pressed(page, 'undoBtn', () =>
+    page.locator('#undoBtn').click()
+  );
+  await expect(page.locator('.toast')).toContainText(
+    'Undone: loading a scenario'
+  );
+  expect(undone.scenario).toBe('solar-system');
+  expect(undone.bodies).toBe(edited.bodies);
+});
+
 const VIEWS = [
   { name: 'keyboard at 1366 px', width: 1366, height: 800, touch: false },
   { name: 'touch at 375 px', width: 375, height: 812, touch: true },

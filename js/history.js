@@ -133,6 +133,12 @@ function apply(e, undo, ctx) {
       if (k === 'pos' || k === 'vel') Object.assign(obj[k], v);
       else obj[k] = v;
     if (to.mass !== undefined) clearObjectEnergyHistory(obj.id);
+    // The inspector's slider and readouts were built from the old values.
+    const picked = state.selectedObject;
+    if (picked?.object === obj)
+      import('./inspectorGate.js')
+        .then(m => m.showObjectInspector(picked.object, picked.type))
+        .catch(() => {});
     return true;
   }
   if (e.k === 'kind') {
@@ -196,6 +202,7 @@ export function paintSeed(seed, draws, key) {
   const random = draws > 0 && !FIXED.has(key);
   text.textContent = random ? t('seed.line', { seed }) : t('seed.none');
   copy.textContent = t('seed.copy');
+  copy.setAttribute('aria-label', t('seed.copyLabel'));
   copy.hidden = !random;
   copy.dataset.seed = seed;
 }

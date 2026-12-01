@@ -1112,8 +1112,11 @@ export function initWorld() {
   );
   onClick('openedBtn', backToOpened);
   onClick('scenarioSeedCopy', ({ currentTarget: { dataset } }) => {
-    const said = () => toast(t('seed.copied', { seed: dataset.seed }));
-    navigator.clipboard?.writeText(dataset.seed).then(said, said);
+    const failed = () => toast(t('seed.copyFailed', { seed: dataset.seed }));
+    if (!navigator.clipboard?.writeText) return failed();
+    navigator.clipboard
+      .writeText(dataset.seed)
+      .then(() => toast(t('seed.copied', { seed: dataset.seed })), failed);
   });
   document
     .getElementById('scenarioInfoBox')

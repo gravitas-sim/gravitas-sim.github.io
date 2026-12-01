@@ -7,7 +7,9 @@ export const EN_HISTORY = {
   'seed.none':
     'This scenario has no random choices: every build of it is the same.',
   'seed.copy': 'Copy',
+  'seed.copyLabel': 'Copy seed',
   'seed.copied': 'Seed {seed} copied.',
+  'seed.copyFailed': 'Could not copy. The seed is {seed}.',
   'history.handmade': 'This world has changes you made. Undo brings them back.',
   'history.undone': 'Undone: {what}.',
   'history.redone': 'Redone: {what}.',
