@@ -88,6 +88,7 @@ import { scenarioTitle } from './i18n/scenario.js';
 /** A scenario id, as opposed to 'None', the sentinel for a hand-built world. */
 const SCENARIO_KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 import { announce } from './notify.js';
+import { kindWord, bodyName } from './bodyNames.js';
 
 /** How often the description may be rewritten, in milliseconds. */
 const REFRESH_MS = 1500;
@@ -97,34 +98,13 @@ let lastText = '';
 let lastAt = 0;
 // What was last *announced*, as opposed to described. Only these three things
 // interrupt a reader, and only when they actually change.
-let announced = { scenario: null, running: null, selected: null };
+let announced = { scenario: null, running: null, selected: null, name: '' };
 let primed = false;
 // A selection is said once the reader has stopped changing it: a key held down
 // the Bodies list says where it stopped, not every body it passed. (The rule of
 // settledAnnouncer in js/interaction.js, which is not on the start-up path.)
 let selectionTimer = 0;
 const SELECTION_SETTLE_MS = 400;
-
-/**
- * A kind's name in the singular, from the plural phrases above (the count of
- * one, with its number taken off), so the announcement needs no words of its own.
- */
-const KIND_PHRASE = {
-  BlackHole: 'summary.count.blackHoles',
-  Star: 'summary.count.stars',
-  NeutronStar: 'summary.count.neutronStars',
-  WhiteDwarf: 'summary.count.whiteDwarfs',
-  GasGiant: 'summary.count.gasGiants',
-  Planet: 'summary.count.planets',
-  Asteroid: 'summary.count.asteroids',
-  Comet: 'summary.count.comets',
-  Galaxy: 'summary.count.galaxies',
-};
-const kindWord = type =>
-  t(KIND_PHRASE[type] ?? 'summary.count.planets', { n: 1 }).replace(
-    /^1\s+/,
-    ''
-  );
 
 /** The body kinds worth counting, in the order a person would say them. */
 const KINDS = [
@@ -173,7 +153,9 @@ export function summaryText() {
   parts.push(
     selected
       ? t('summary.selected', {
-          name: selected.name || t('summary.unnamedBody'),
+          name:
+            bodyName(selected, state.selectedObject?.type) ||
+            t('summary.unnamedBody'),
         })
       : t('summary.noSelection')
   );
@@ -264,7 +246,10 @@ function announceChanges() {
   const now = {
     scenario: current_scenario_name || null,
     running: !state.paused,
-    selected: selected ? selected.name || t('summary.unnamedBody') : null,
+    // The body itself, not its name: unnamed bodies, or two with the same
+    // name, are different selections all the same.
+    selected: selected ?? null,
+    name: selected?.name || '',
   };
 
   if (announced.scenario !== null && now.scenario !== announced.scenario) {
@@ -274,7 +259,10 @@ function announceChanges() {
     announce(t('summary.announce.scenario', { name }));
   } else if (announced.running !== null && now.running !== announced.running) {
     announce(now.running ? t('summary.running') : t('summary.paused'));
-  } else if (primed && now.selected !== announced.selected) {
+  } else if (
+    primed &&
+    (now.selected !== announced.selected || now.name !== announced.name)
+  ) {
     // By name and kind, once the reader has stopped changing it: a key held
     // down the list says where it stopped, not every body it passed. A body
     // chosen from the first nothing-selected state is announced too.
@@ -282,7 +270,7 @@ function announceChanges() {
       const type = state.selectedObject?.type;
       clearTimeout(selectionTimer);
       const words = t('summary.announce.selected', {
-        name: now.selected,
+        name: bodyName(now.selected, type) || t('summary.unnamedBody'),
         kind: kindWord(type),
       });
       selectionTimer = setTimeout(() => announce(words), SELECTION_SETTLE_MS);
@@ -316,8 +304,8 @@ export function updateCanvasSummary(now = Date.now()) {
   const discrete =
     (current_scenario_name || null) !== announced.scenario ||
     !state.paused !== announced.running ||
-    (selected ? selected.name || t('summary.unnamedBody') : null) !==
-      announced.selected;
+    (selected ?? null) !== announced.selected ||
+    (selected?.name || '') !== announced.name;
 
   if (!discrete && now - lastAt < REFRESH_MS) return;
   lastAt = now;

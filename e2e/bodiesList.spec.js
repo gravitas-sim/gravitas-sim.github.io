@@ -157,6 +157,24 @@ test('the next and previous body keys walk every body', async ({
   expect(after).not.toBe(before);
 });
 
+test('Space on a list row chooses the body and does not pause or resume the run', async ({
+  page,
+  app,
+}) => {
+  await boot(page, app);
+  await openBodies(page);
+  expect(await app.isPaused()).toBe(true);
+  await page.locator('#bodiesList').focus();
+  await page.keyboard.press('ArrowDown');
+  const target = await page
+    .locator('#bodiesList .bodies-row.is-active .bodies-name')
+    .textContent();
+  await page.keyboard.press(' ');
+  await expect.poll(async () => (await app.selection())?.name).toBe(target);
+  await quiet(page, 300);
+  expect(await app.isPaused()).toBe(true);
+});
+
 test('a chosen body is announced once, by name and kind', async ({
   page,
   app,
