@@ -45,7 +45,6 @@ import { state } from './appState.js';
 // A deletion goes on the sandbox's Undo stack where there is one.
 import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
-import { followBody } from './referenceFrame.js';
 import { EV_MANEUVER_REQUESTED, EV_ORBIT_HELPER_REQUESTED } from './names.js';
 
 /**
@@ -338,9 +337,10 @@ export const hideObjectInspector = () => {
   releaseEnergyChart();
 
   state.selectedObject = null;
-  // The follow button lives on this card: with the card closed a follow would
-  // have no visible state and no way to stop it, so closing it ends the follow.
-  followBody(null);
+  // The follow outlasts the card: on a phone the card covers the menu, and a
+  // reader closes it to reach the frame control with the follow still on.
+  // Selecting the body again shows the toggle pressed, and a Follow Mode or a
+  // new world ends it.
   door.paintFrameControls();
 };
 
