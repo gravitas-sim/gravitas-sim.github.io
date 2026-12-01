@@ -181,3 +181,42 @@ describe('the HTML document builder', () => {
     expect(html).toContain('href="https://example.org/"');
   });
 });
+
+describe('figures in the page report', () => {
+  const figures = locale => {
+    const doc = createHtmlDocument({
+      lang: locale === 'es' ? 'es-ES' : 'en-US',
+    });
+    for (const n of [1, 2])
+      doc.figure({
+        series: [
+          {
+            label: `s${n}`,
+            points: [
+              [0, 0],
+              [1, 2],
+            ],
+          },
+        ],
+        xLabel: 'x',
+        yLabel: 'y',
+      });
+    return doc.build();
+  };
+
+  test('each figure has its own title and description ids', () => {
+    const ids = tags(figures('en'))
+      .map(n => n.attrs.find(a => a.name === 'id')?.value)
+      .filter(Boolean);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toEqual(expect.arrayContaining(['fig1-t', 'fig2-d']));
+  });
+
+  test('the Spanish page has no English figure words, and no fixed inks', () => {
+    const html = figures('es');
+    expect(html).toContain('y frente a x');
+    expect(html).toContain('Los números están en la tabla de abajo.');
+    expect(html).not.toMatch(/against|The data it draws/);
+    expect(html).not.toMatch(/(?:stroke|fill)="#[0-9a-f]{6}"/i);
+  });
+});

@@ -74,8 +74,19 @@ export function provenanceLines(step) {
   return lines;
 }
 
-/** The note, as plain text: what SUPPORT.md says a report needs. */
-export async function problemNote({ lesson, n, total, depth, link, spent }) {
+/**
+ * The note, as plain text: what SUPPORT.md says a report needs. `n` indexes
+ * every step; `seen` is the steps shown at the reader's depth.
+ */
+export async function problemNote({
+  lesson,
+  n,
+  seen = lesson.steps,
+  total = seen.length,
+  depth,
+  link,
+  spent,
+}) {
   let build = 'not installed (no service worker)';
   try {
     const names = (await globalThis.caches.keys()).filter(k =>
@@ -86,10 +97,13 @@ export async function problemNote({ lesson, n, total, depth, link, spent }) {
     /* no Cache API */
   }
   const step = lesson.steps[n];
+  // The position among the steps the reader's depth shows, as the where line
+  // counts it; n is an index into every step.
+  const place = Math.max(0, seen.indexOf(step)) + 1;
   const nav = globalThis.navigator;
   const lines = [
     `Investigation: ${lesson.id} (${lesson.title})`,
-    `Step: ${step?.sid ?? '?'} (${n + 1} of ${total}), depth ${depth}, ${Math.floor(spent / 60)} min in`,
+    `Step: ${step?.sid ?? '?'} (${place} of ${total}), depth ${depth}, ${Math.floor(spent / 60)} min in`,
     `Link: ${(await link()) || `${location.origin}/#investigation=${lesson.id}`}`,
     `App build: ${build}`,
     `Platform API: ${PLATFORM_API}`,

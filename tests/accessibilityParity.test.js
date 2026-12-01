@@ -268,6 +268,20 @@ describe('a table and its download are the same bytes', () => {
     expect(headingFor('mass_solar').unit).toBe('solar masses');
   });
 
+  test("the unit is in the reader's language once the catalog is in", async () => {
+    const { registerMessages, setLocale } = await import('../js/i18n/index.js');
+    const { ES_PLACEMENT } = await import('../js/i18n/es.placement.js');
+    registerMessages('es', ES_PLACEMENT);
+    await setLocale('es', { persist: false });
+    try {
+      expect(headingFor('t_days').unit).toBe('días');
+      expect(headingFor('mass_solar').unit).toBe('masas solares');
+      expect(headingFor('r_au').unit).toBe('UA');
+    } finally {
+      await setLocale('en', { persist: false });
+    }
+  });
+
   test('both catalogs name every column the exporters write', () => {
     // The fallback turns `t_days` into "t", which is a legible last resort and
     // not a heading anybody should see. The catalog is what makes it "Time",

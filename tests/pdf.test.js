@@ -226,3 +226,15 @@ describe('createDocument', () => {
     }
   });
 });
+
+describe('a printed submission token', () => {
+  test('keeps a double underscore that prose would fold', () => {
+    const draw = opts => {
+      const doc = createDocument({ title: 't' });
+      doc.paragraph('AB__CD EF_-GH', opts);
+      return asText(doc.build());
+    };
+    expect(draw({ token: true })).toContain('(AB__CD EF_-GH)');
+    expect(draw({})).toContain('(AB_CD EF_-GH)');
+  });
+});

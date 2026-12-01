@@ -2667,7 +2667,7 @@ export function initInvestigations({ signal } = {}) {
         (await import('./investigations/guidance.js')).help(() => ({
           lesson: active,
           n: stepIndex,
-          total: shown().length,
+          seen: shown(),
           depth,
           spent,
           link: async () => {

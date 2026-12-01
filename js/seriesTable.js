@@ -91,21 +91,26 @@ export function sampleRows(rows, limit = MAX_ROWS) {
  * @returns {{label: string, unit: string}} Pieces for the heading
  */
 export function headingFor(column) {
+  // Column suffix to [catalog key, English word]. The key is series.unit.* so
+  // a heading is in the reader's language; the word is what shows when the
+  // catalog has not arrived.
   const UNITS = {
-    days: 'days',
-    d: 'days',
-    au: 'AU',
-    kms: 'km/s',
-    ms: 'm/s',
-    solar: 'solar masses',
-    deg: 'degrees',
-    relative: 'relative',
-    pc: 'parsecs',
-    mas: 'milliarcseconds',
+    days: ['days', 'days'],
+    d: ['days', 'days'],
+    au: ['au', 'AU'],
+    kms: ['kms', 'km/s'],
+    ms: ['ms', 'm/s'],
+    solar: ['solar', 'solar masses'],
+    deg: ['deg', 'degrees'],
+    relative: ['relative', 'relative'],
+    pc: ['pc', 'parsecs'],
+    mas: ['mas', 'milliarcseconds'],
   };
   const parts = String(column).split('_');
   const tail = parts.length > 1 ? parts[parts.length - 1] : '';
-  const unit = UNITS[tail] || '';
+  const [unitKey, plain] = UNITS[tail] || ['', ''];
+  const said = unitKey ? t(`series.unit.${unitKey}`) : '';
+  const unit = said === `series.unit.${unitKey}` ? plain : said;
   const stem = unit ? parts.slice(0, -1).join(' ') : parts.join(' ');
   const label = t(`series.column.${column}`);
   return {

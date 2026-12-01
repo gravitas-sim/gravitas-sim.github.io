@@ -81,7 +81,7 @@
     "title": "What the speed tells you about the mass",
     "note": "Top: orbital speed against radius. Bottom: the mass that must lie inside that radius, which is the same measurement rearranged — M(&lt;r) = v²·r/G. Drag the radius marker and watch both.",
     "controls": [{"id":"shape","label":"Rotation curve","unit":null,"min":0,"max":2,"step":1,"value":0,"decimals":0},{"id":"radius","label":"Radius marker","unit":"kpc","min":2,"max":30,"step":0.5,"value":10,"decimals":1}],
-    "presets": [{"label":"Falling curve","values":{"shape":"0","radius":"10"},"note":"Drag the marker out. The speed drops and the enclosed mass stops growing: everything is already inside."},{"label":"Flat curve","values":{"shape":"1","radius":"10"},"note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"label":"A real galaxy","values":{"shape":"2","radius":"20"},"note":"The measured curve of a spiral. Compare the orange line, which is all the mass you can see, with the green one that the stars are actually obeying."}],
+    "presets": [{"label":"Falling curve","values":{"shape":"0","radius":"10"},"note":"Drag the marker out. The speed drops and the enclosed mass stops growing: everything is already inside."},{"label":"Flat curve","values":{"shape":"1","radius":"10"},"note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"label":"A real galaxy","values":{"shape":"2","radius":"20"},"note":"A spiral-like curve, computed from invented parameters rather than measured. Compare the orange line, which is all the mass you can see, with the green one that the stars would have to obey."}],
     "actions": [],
     "defaults": {"shape":"0","radius":"10"}
    },
@@ -109,8 +109,8 @@
    "phases": {
     "calls": 3,
     "distinct": 3,
-    "digest": "0d9a721fc08ec5a0",
-    "samples": [{"preset":"Falling curve","note":"Drag the marker out. The speed drops and the enclosed mass stops growing: everything is already inside."},{"preset":"Flat curve","note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"preset":"A real galaxy","note":"The measured curve of a spiral. Compare the orange line, which is all the mass you can see, with the green one that the stars are actually obeying."}]
+    "digest": "a61e48dcb509be46",
+    "samples": [{"preset":"Falling curve","note":"Drag the marker out. The speed drops and the enclosed mass stops growing: everything is already inside."},{"preset":"Flat curve","note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"preset":"A real galaxy","note":"A spiral-like curve, computed from invented parameters rather than measured. Compare the orange line, which is all the mass you can see, with the green one that the stars would have to obey."}]
    }
   },
   "es": {
@@ -118,7 +118,7 @@
     "title": "Qué te dice la velocidad sobre la masa",
     "note": "Top: orbital speed against radius. Bottom: the mass that must lie inside that radius, which is the same measurement rearranged — M(&lt;r) = v²·r/G. Drag the radius marker and watch both.",
     "controls": [{"id":"shape","label":"Curva de rotación","unit":null,"min":0,"max":2,"step":1,"value":0,"decimals":0},{"id":"radius","label":"Marcador de radio","unit":"kpc","min":2,"max":30,"step":0.5,"value":10,"decimals":1}],
-    "presets": [{"label":"Curva descendente","values":{"shape":"0","radius":"10"},"note":"Arrastra el marcador hacia fuera. La velocidad cae y la masa encerrada deja de crecer: todo está ya dentro."},{"label":"Curva plana","values":{"shape":"1","radius":"10"},"note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"label":"Una galaxia real","values":{"shape":"2","radius":"20"},"note":"The measured curve of a spiral. Compare the orange line, which is all the mass you can see, with the green one that the stars are actually obeying."}],
+    "presets": [{"label":"Curva descendente","values":{"shape":"0","radius":"10"},"note":"Arrastra el marcador hacia fuera. La velocidad cae y la masa encerrada deja de crecer: todo está ya dentro."},{"label":"Curva plana","values":{"shape":"1","radius":"10"},"note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"label":"Una galaxia real","values":{"shape":"2","radius":"20"},"note":"Una curva parecida a la de una espiral, calculada con parámetros inventados y no medida. Compara la línea naranja, que es toda la masa que puedes ver, con la verde, que las estrellas tendrían que obedecer."}],
     "actions": [],
     "defaults": {"shape":"0","radius":"10"}
    },
@@ -146,8 +146,8 @@
    "phases": {
     "calls": 3,
     "distinct": 3,
-    "digest": "f5b19da680238fb5",
-    "samples": [{"preset":"Curva descendente","note":"Arrastra el marcador hacia fuera. La velocidad cae y la masa encerrada deja de crecer: todo está ya dentro."},{"preset":"Curva plana","note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"preset":"Una galaxia real","note":"The measured curve of a spiral. Compare the orange line, which is all the mass you can see, with the green one that the stars are actually obeying."}]
+    "digest": "4a5f1e20aa2000f9",
+    "samples": [{"preset":"Curva descendente","note":"Arrastra el marcador hacia fuera. La velocidad cae y la masa encerrada deja de crecer: todo está ya dentro."},{"preset":"Curva plana","note":"Now drag it out. The speed does not change, so the enclosed mass has to keep climbing — in direct proportion to the radius."},{"preset":"Una galaxia real","note":"Una curva parecida a la de una espiral, calculada con parámetros inventados y no medida. Compara la línea naranja, que es toda la masa que puedes ver, con la verde, que las estrellas tendrían que obedecer."}]
    }
   }
  },
