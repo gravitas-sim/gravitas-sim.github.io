@@ -16,12 +16,13 @@ export default {
     const { gradeSubmission, resultsJson } = await load(
       'js/submission/results.js'
     );
-    const { lesson, submission } = await submissionFor(load);
+    const { lesson, submission } = await submissionFor(load, { earlier: true });
     const record = gradeSubmission(submission, lesson, {
       kind: 'pdf',
       label: 'report.pdf',
       evidence: null,
     });
+    // With an answer to a retired step and the tries record in the token it grades (`earlier`).
     // With a composed report read on the page: the additive top-level field `composedReports`, which a reader from
     // before it must read past (this kind measures that, against 2.0.0 and the 3.0 tag).
     return JSON.parse(

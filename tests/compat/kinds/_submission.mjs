@@ -1,6 +1,13 @@
 // A student's submission, built the way tests/submissionResults.test.js builds
 // one: a real lesson, a real backup, answers stored under the engine's keys.
-export async function submissionFor(load, { evidence = false } = {}) {
+// `earlier` adds what a class summary across a revision reads: an answer kept
+// under a step the lesson retired (`use-the-law`, replaced by
+// `check-the-estimate` in 3.1) with its tries, and the `:tries` record beside a
+// current answer. Both are keys the engine already writes into a backup.
+export async function submissionFor(
+  load,
+  { evidence = false, earlier = false } = {}
+) {
   const { buildBackup } = await load('js/investigations/progressBackup.js');
   const { buildSubmission } = await load('js/submission/submissionToken.js');
   const { stepKey } = await load('js/investigations/progressSchema.js');
@@ -19,8 +26,16 @@ export async function submissionFor(load, { evidence = false } = {}) {
       [`${key('measure-four-planets')}:p1_a:locale`]: 'en',
       [`${key('measure-four-planets')}:p1_a:src`]:
         '{"k":"c","r":"selection","x":"1.772","b":"Eccentric Orbiter"}',
+      ...(earlier
+        ? {
+            [key('use-the-law')]: '5.2',
+            [`${key('where-is-the-star')}:tries`]: '0',
+          }
+        : {}),
     },
-    attempts: {},
+    attempts: earlier
+      ? { [key('use-the-law')]: 4, [key('where-is-the-star')]: 2 }
+      : {},
     visited,
     stepSid: visited.at(-1),
     startedAt: '2026-09-01T10:00:00.000Z',

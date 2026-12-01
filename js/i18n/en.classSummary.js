@@ -11,6 +11,13 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.title': 'Class summary',
   'sub.sum.note':
     'This is what the reports you opened here say about the class, worked out in this page and nowhere else: nothing is sent and nothing is kept. It has no names, roster ids or file names. Each report counts once and an exact duplicate not at all. It never changes a mark, a score or a gradebook file, and it describes the reports in front of you; it is not a study of learning.',
+  'sub.sum.limits.title': 'What this summary does not say',
+  'sub.sum.limits.misconception':
+    'A misconception is named only where the investigation’s author wrote one for that answer, in the author’s English words. A wrong answer with none is shown as given and not explained.',
+  'sub.sum.limits.time':
+    'Time runs from the first opening to the last save a report records, in bands. It includes every hour away and is not time on task.',
+  'sub.sum.limits.evidence':
+    'An evidence table that does not match its digest is left out of the measured quantities, and the number left out is counted.',
   'sub.sum.empty': 'Read at least one report to see the class summary.',
   'sub.sum.counts':
     '{n} reports counted on {date}; {dup} exact duplicates left out; {rep} of the reports are repeated attempts, and each attempt counts.',
@@ -24,9 +31,31 @@ export const EN_CLASSSUMMARY = {
   'sub.sum.steps': 'Steps, in order',
   'sub.sum.col.step': 'Step',
   'sub.sum.col.answered': 'Answered',
-  'sub.sum.col.right': 'Right, of the answers Gravitas can check',
+  'sub.sum.col.right':
+    'Right, of the current version’s answers Gravitas can check',
   'sub.sum.col.written': 'Written answers marked',
   'sub.sum.col.mark': 'Mean mark',
+  'sub.sum.col.version': 'Version answered',
+  'sub.sum.version.current': '{m} the current one',
+  'sub.sum.version.both':
+    '{n} answered the earlier version, {m} the current one',
+  'sub.sum.version.retired':
+    '{n} answered the earlier version; no step replaced it',
+  'sub.sum.version.release': 'revised in {r}',
+  'sub.sum.version.note':
+    'Some reports answered a step before it was revised. Those answers are shown and counted here as the earlier version; they are never marked against the current question, and the share right counts only answers to the current version. A report that answered both versions is counted in both.',
+  'sub.sum.tries': 'Tries a step took',
+  'sub.sum.col.tries.n': 'Reports that recorded tries',
+  'sub.sum.col.tries.median': 'Median tries',
+  'sub.sum.col.tries.over': 'Needed more than three tries',
+  'sub.sum.version.of.current': 'Current version',
+  'sub.sum.version.of.earlier': 'Earlier version',
+  'sub.sum.tries.note':
+    'A try is one time the step was answered, as the report recorded it. This describes how hard a step was for the reports in front of you. It is not a ranking and does not order or name any student; a report that records no tries is left out of this table.',
+  'sub.earlier.summary': 'Answers to an earlier version of a step: {n}',
+  'sub.earlier.note':
+    'These steps were revised after this report was made. The answers are shown as given and are not marked against the question now asked.',
+  'sub.earlier.release': 'revised in {r}',
   'sub.sum.of': '{a} of {n}',
   'sub.sum.stale':
     '{n} answers belong to steps this build no longer has and are not counted above.',

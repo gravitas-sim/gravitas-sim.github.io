@@ -54,8 +54,9 @@ student's own result, with only a class (matched, differed, inside, outside) and
 never the key; answers given to a step a later release replaced, under "Answered
 in an earlier version" with the release, never marked against the new question;
 and the table of a controlled run. The tries count stays as it was. The attempts
-record itself (the wrong numbers typed) is not printed: the decision that would
-let the report or the class summary read it is still held (D-R10-276-03).
+record itself (the wrong numbers typed) is not printed. The class summary reads
+how many were kept (see "The local class summary"); the numbers are not shown
+anywhere (D-R10-276-03).
 
 The review page's results file records each composed report it read as a digest
 and counts (`composedReports`), and its archive keeps the report file
@@ -254,6 +255,35 @@ Per investigation handed in it shows:
   plotted; a table that does not match its digest is left out altogether and
   counted; a quantity with a single value is not a distribution and is said
   so. Gravitas does not combine the reports' values into one.
+
+- **across a revision**: when a step was revised and some students answered the
+  version before, the review page lists each such answer under its report in its
+  own group ("Answers to an earlier version of a step"), with what that step asked
+  (the lesson's `retired[id].was`, in the page's language), the release that
+  replaced it and the answer as given. It carries no verdict, key or points. The
+  summary's steps table gains a column of versions when any report in the
+  investigation did so ("2 answered the earlier version, 2 the current one";
+  "no step replaced it" for a step retired with nothing to take its place), and
+  the share right counts the current version only, as its header says. The
+  version is read from what the task-change contract already writes (an answer
+  under an id the lesson's `retired` map names); a report with no such answer,
+  including one made before versions existed, reads as the current version and
+  no version is invented. A report that answered both versions is counted in
+  both. An answer under an id nothing names is still only counted as an answer to
+  a step this build no longer has. A step reworded in place under its own id is
+  not a new version and is graded as it always was (its report still carries
+  `step_changed`);
+- **tries**: the times each step was answered, as the report recorded them (the
+  token's `attempts`; where a report has only the `:tries` record of D-R10-276-03,
+  the number of wrong numbers it kept, at most eight). For each step and version,
+  the median and how many reports needed more than three tries, as a table with
+  headers. It describes the step, not the students: nobody is named, ordered or
+  ranked, and a report with no tries record is left out of it. The numbers typed
+  are not read into the summary;
+- **what it does not say**, stated on the summary in both languages: a
+  misconception only where the author wrote a `say`, in English words; time as the
+  span from first opening to last save, in bands, not time on task; and an evidence
+  table that fails its digest left out and counted.
 
 No name, roster id or file name appears in the summary, its markup or its CSV;
 an exact duplicate is not counted and a repeated attempt is, each once, and the
