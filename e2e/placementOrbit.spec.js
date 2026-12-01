@@ -20,7 +20,9 @@ async function boot(app, page) {
   await page.evaluate(async () => {
     (await import('/js/ui.js')).SETTINGS.quality_tier = 'full';
   });
-  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r())));
+  await page.evaluate(
+    () => new Promise(r => window.requestAnimationFrame(() => r()))
+  );
 }
 
 const emptySky = app => app.emptyWorld('placement', { run: false });
