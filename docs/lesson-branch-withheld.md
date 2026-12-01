@@ -86,7 +86,7 @@ of each lesson, for a reader who walks it in order.
 | how-hot-is-the-day-side | 10 | 1 | planet-y-predict |
 | phases-and-albedo | 7 | 1 | planet-q-predict |
 | the-scale-of-the-solar-system | 8 | 2 | light-time-predict, earth-as-a-marble |
-| comets-and-the-sun | 10 | 2 | tail-predict, halley-heat-predict |
+| comets-and-the-sun | 10 | 2 | tail-predict, ison-heat-predict |
 | what-a-telescope-resolves | 7 | 2 | smallest-aperture-predict, faint-star-predict |
 | why-two-lines-become-one | 6 | 1 | smallest-r-predict |
 | the-saturated-star | 9 | 2 | bright-star-predict, trail-predict |
