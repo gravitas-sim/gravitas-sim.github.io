@@ -19,7 +19,8 @@ import { EN_CLASSSUMMARY } from '../js/i18n/en.classSummary.js';
 import { ES_CLASSSUMMARY } from '../js/i18n/es.classSummary.js';
 import { EN_SUBMISSIONS } from '../js/i18n/en.submissions.js';
 import { ES_SUBMISSIONS } from '../js/i18n/es.submissions.js';
-import { classRecords, tides } from './classVersionsFixtures.js';
+import { annotate, gradeSubmission } from '../js/submission/results.js';
+import { classRecords, make, tides } from './classVersionsFixtures.js';
 
 if (!globalThis.crypto?.subtle)
   Object.defineProperty(globalThis, 'crypto', {
@@ -274,5 +275,73 @@ describe('the three limits are on the summary itself', () => {
     const empty = summaryHtml(classSummary([], { stepOf }), words(lang));
     for (const html of [full, empty])
       for (const p of parts) expect(html).toContain(p);
+  });
+});
+
+describe('one report, two retired steps, one replacement; a retired step with none', () => {
+  // `guess` and `guess-b` were both replaced by `guess-2`; `old` by nothing,
+  // and the lesson keeps its words in English only.
+  const lesson = {
+    ...tides,
+    retired: {
+      ...tides.retired,
+      'guess-b': {
+        to: 'guess-2',
+        release: '3.1',
+        was: { en: 'B', es: 'B es' },
+      },
+      old: { to: null, release: '3.2', was: { en: 'The old question' } },
+    },
+  };
+  const eli = make({
+    name: 'Eli',
+    responses: { 'tides:guess': '0', 'tides:guess-b': '1', 'tides:old': '2' },
+    attempts: { 'tides:guess': 4, 'tides:guess-b': 7, 'tides:old': 5 },
+  });
+  const summaryOf = () =>
+    classSummary(
+      annotate([gradeSubmission(eli, lesson, { kind: 'token', label: 'x' })]),
+      { stepOf }
+    );
+
+  test('the report counts once, with its highest tries', () => {
+    const g = step(summaryOf(), 'guess-2');
+    expect(g.versions.earlier).toBe(1);
+    expect(g.tries).toEqual([{ version: 'earlier', n: 1, median: 7, over: 1 }]);
+  });
+
+  test('a retired step with no successor is a row of its own, titled in the page language', () => {
+    const s = summaryOf();
+    const old = step(s, 'old');
+    expect(old).toMatchObject({
+      earlierOnly: true,
+      retired: true,
+      number: null,
+      versions: { earlier: 1, current: 0, release: '3.2' },
+    });
+    const en = summaryHtml(s, { ...words('en'), lang: 'en' });
+    expect(en).toContain('The old question (Earlier version)');
+    // No Spanish words kept: the Spanish page does not show English as if it
+    // were Spanish; it says what the row is.
+    const es = summaryHtml(s, { ...words('es'), lang: 'es' });
+    expect(es).not.toContain('The old question');
+    expect(es).toContain('Versión anterior');
+  });
+
+  test('a retired step the lesson keeps in Spanish is shown in Spanish', () => {
+    const l2 = {
+      ...lesson,
+      retired: {
+        ...lesson.retired,
+        old: { to: null, release: '3.2', was: { en: 'Old', es: 'La antigua' } },
+      },
+    };
+    const s = classSummary(
+      annotate([gradeSubmission(eli, l2, { kind: 'token', label: 'x' })]),
+      { stepOf }
+    );
+    expect(summaryHtml(s, { ...words('es'), lang: 'es' })).toContain(
+      'La antigua (Versión anterior)'
+    );
   });
 });

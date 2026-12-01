@@ -978,6 +978,7 @@ const currentSummary = records => classSummary(records, { stepOf, marks });
 /** What the summary's markup and plots need from this page. */
 const summaryWords = () => ({
   t,
+  lang: language(),
   number: num,
   date: stamp(),
   uncertainty: uncertaintyText,

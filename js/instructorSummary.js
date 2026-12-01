@@ -307,14 +307,16 @@ export function classSummary(
     // the reports that gave one, each once, and the release that replaced it.
     // Never marked: they are only counted.
     const earlierBy = new Map();
-    // Tries by step and version: one number a report, the times that report
-    // answered the step. A distribution of steps, never a list of students.
+    // Tries by step and version: one number a report, the most times that
+    // report answered the step (two retired steps replaced by one step are one
+    // report, not two). A distribution of steps, never a list of students.
     const triesBy = new Map();
-    const tried = (sid, version, q) => {
+    const tried = (sid, version, r, q) => {
       if (!Number.isFinite(q.tries) || q.tries < 1) return;
       const key = `${sid}\u0000${version}`;
-      if (!triesBy.has(key)) triesBy.set(key, []);
-      triesBy.get(key).push(q.tries);
+      if (!triesBy.has(key)) triesBy.set(key, new Map());
+      const by = triesBy.get(key);
+      by.set(r, Math.max(by.get(r) ?? 0, q.tries));
     };
 
     for (const r of L.records) {
@@ -326,14 +328,24 @@ export function classSummary(
               earlierBy.set(id, {
                 sid: id,
                 retired: q.earlier.to === null,
-                title: plain(
-                  q.earlier.was?.en ?? q.earlier.was ?? q.title ?? q.sid
+                // What the retired step asked, in each language the lesson
+                // keeps it in; the page picks its own (a plain string is
+                // every language's).
+                titles: Object.fromEntries(
+                  ['en', 'es'].map(l => [
+                    l,
+                    plain(
+                      typeof q.earlier.was === 'string'
+                        ? q.earlier.was
+                        : (q.earlier.was?.[l] ?? '')
+                    ),
+                  ])
                 ),
                 release: q.earlier.release,
                 reports: new Set(),
               });
             earlierBy.get(id).reports.add(r);
-            tried(id, 'earlier', q);
+            tried(id, 'earlier', r, q);
           } else stale++;
           continue;
         }
@@ -355,7 +367,7 @@ export function classSummary(
             rubricOf: 0,
           });
         const row = steps.get(q.sid);
-        tried(q.sid, 'current', q);
+        tried(q.sid, 'current', r, q);
         row.of++;
         row[q.verdict]++;
         const step = stepOf(r, q.sid);
@@ -415,7 +427,8 @@ export function classSummary(
         steps.set(e.sid, {
           sid: e.sid,
           number: null,
-          title: e.title,
+          title: e.titles.en || e.sid,
+          titles: e.titles,
           type: null,
           of: L.records.length,
           correct: 0,
@@ -427,7 +440,8 @@ export function classSummary(
           markShares: [],
           rubricShares: [],
           rubricOf: 0,
-          retired: true,
+          retired: e.retired,
+          earlierOnly: true,
         });
     const stepRows = [...steps.values()].sort(
       (a, b) => (a.number ?? Infinity) - (b.number ?? Infinity)
@@ -493,8 +507,13 @@ export function classSummary(
         // `release` names the revision. A step retired with nothing to take
         // its place has only earlier answers.
         retired: s.retired === true,
+        // A row made only to count earlier answers: its title, by language.
+        earlierOnly: s.earlierOnly === true,
+        titles: s.titles ?? null,
         tries: ['current', 'earlier'].flatMap(version => {
-          const xs = triesBy.get(`${s.sid}\u0000${version}`) ?? [];
+          const xs = [
+            ...(triesBy.get(`${s.sid}\u0000${version}`)?.values() ?? []),
+          ];
           return xs.length
             ? [
                 {
@@ -508,7 +527,7 @@ export function classSummary(
         }),
         versions: {
           earlier: earlierBy.get(s.sid)?.reports.size ?? 0,
-          current: s.retired === true ? 0 : s.of - s.incomplete,
+          current: s.earlierOnly === true ? 0 : s.of - s.incomplete,
           release: earlierBy.get(s.sid)?.release ?? '',
         },
       })),

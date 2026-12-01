@@ -71,6 +71,18 @@ function bandLabel(b, t) {
   return t('sub.sum.band.between', { from: unit(b.from), to: unit(b.to) });
 }
 
+/**
+ * A step's title in the page's language. A step made only to count earlier
+ * answers has the retired step's own words where the lesson keeps them in that
+ * language, and a label that says so otherwise.
+ */
+function titleOf(s, t, lang) {
+  if (!s.earlierOnly) return s.title;
+  const asked = s.titles?.[lang];
+  const label = t('sub.sum.version.of.earlier');
+  return asked ? `${asked} (${label})` : label;
+}
+
 /** Which version the reports answered, for one step: both where both exist. */
 function versionCell(s, t) {
   const { earlier, current, release } = s.versions;
@@ -84,7 +96,7 @@ function versionCell(s, t) {
 }
 
 /** One investigation's block. */
-function lessonHtml(L, { t, number }) {
+function lessonHtml(L, { t, number, lang = 'en' }) {
   const parts = [
     `<h3>${esc(
       t(L.reports === 1 ? 'sub.sum.lesson.one' : 'sub.sum.lesson.many', {
@@ -128,7 +140,7 @@ function lessonHtml(L, { t, number }) {
       L.steps.map(s => {
         const checked = s.correct + s.incorrect;
         return [
-          s.title,
+          titleOf(s, t, lang),
           t('sub.sum.of', { a: s.answered, n: s.of }),
           ...(versioned ? [versionCell(s, t)] : []),
           checked
@@ -156,7 +168,7 @@ function lessonHtml(L, { t, number }) {
           t('sub.sum.col.tries.over'),
         ],
         tries.map(({ s, x }) => [
-          s.title,
+          titleOf(s, t, lang),
           t(`sub.sum.version.of.${x.version}`),
           String(x.n),
           number(x.median),

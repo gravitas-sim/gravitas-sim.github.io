@@ -53,7 +53,7 @@ export const tides = {
   ],
 };
 
-const make = ({ name, responses, attempts, schema }) => {
+export const make = ({ name, responses, attempts, schema }) => {
   const backup = buildBackup({
     lesson: tides,
     responses,
