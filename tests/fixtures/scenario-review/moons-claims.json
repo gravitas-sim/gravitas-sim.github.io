@@ -1,0 +1,106 @@
+{
+  "format": "gravitas.scenario-claims/1",
+  "prompt": "464",
+  "family": "moons, rings and resonances (family 4 of the scenario inventory)",
+  "committed": "2026-12-01, in a documentation commit that precedes tools/scenario-review-moons.mjs, its record and its test. No run of these seven scenarios by that runner existed when these claims and tolerances were written. The numbers known beforehand are the planning leads of the inventory (the Earth-Moon separation of 2.9 drawn Earth radii, the held failed legs s2, s3 and s4b of tests/fixtures/tides/display-record.json, the Pluto wanderer's name) and the published values in js/resonance/systems.js; they chose what to measure, not what passes. A claim that fails is recorded as failing with its numbers; no tolerance is widened, made conditional or made non-fatal after a run. A later change that corrects a member flips its own row in its own change.",
+  "rules": {
+    "cardNumber": "A number the card states is confirmed when the built world matches it within 2% of the card's value (relative). A figure the card rounds to fewer digits than that (for example 0.03%) is confirmed within half a unit of its last stated digit instead. It is read at t = 0 from the built bodies unless its measure names the run.",
+    "count": "A count the card states is confirmed by equality at t = 0 (or at the end of the run where the claim says so).",
+    "stable": "'Stable' means no body is lost, merged or ejected over the run unless the card says so.",
+    "pattern": "A pattern claim is judged by the measure written in its own line, never by eye; its bound is the line's.",
+    "recorded": "A recorded claim is measured and printed and decides nothing.",
+    "rates": "Each gravitational member runs from its own row (sim_speed, max_timestep, integrator) for the time in its line, at 30, 60 and 120 frames a second, stepped the way the page steps it (js/timestep.js frameAdvance, then substepPlan, one updatePhysics per piece). The ring members keep the procedure of tools/tides-scenarios.mjs and its committed bounds (tests/fixtures/tides/display-thresholds.json), which this file only refers to and does not move.",
+    "watched": "The fastest body the member's story watches must take at least 200 steps a period at the row's speed and cap; fewer is a finding.",
+    "scene": "The browser checks (findable at open; the event within 60 s; 1366x800 and 375x812 on the scene record) are NOT RUN where no browser run is recorded.",
+    "verdicts": "KEEP is REVIEWED CLEAR. REFRAME and CORRECT are REVISED. The runner suggests a verdict mechanically; a person decides."
+  },
+  "members": {
+    "earth-moon-system": {
+      "duration": { "lunarPeriods": 3, "t": 750 },
+      "claims": [
+        { "id": "bodies", "kind": "count", "card": "the Earth-Moon system", "value": 2, "what": "bodies (no star)" },
+        { "id": "mass-ratio", "kind": "cardNumber", "card": "accurate masses", "value": 0.0123, "tolerance": 0.02, "measure": "Moon mass over Earth mass at t = 0" },
+        { "id": "size-ratio", "kind": "cardNumber", "card": "realistic appearances", "value": 0.2727, "tolerance": 0.02, "measure": "drawn Moon radius over drawn Earth radius at t = 0 (real: 1737.4 / 6371 km)" },
+        { "id": "separation-radii", "kind": "cardNumber", "card": "accurate ... orbital mechanics", "value": 60.3, "tolerance": 0.02, "measure": "Earth-Moon distance at t = 0 over the drawn Earth radius (real: 384400 / 6371)" },
+        { "id": "period-ratio", "kind": "cardNumber", "card": "accurate ... orbital mechanics", "value": 0.0748, "tolerance": 0.02, "measure": "the Moon's period about the barycenter over the Kepler year at the row's G (1 AU about 1 solar mass); real 27.32 d / 365.25 d" },
+        { "id": "stable", "kind": "stable", "card": "orbital dynamics", "measure": "both bodies alive and the Moon's separation within 2% of its start (circular) over three lunar periods" },
+        { "id": "inspector-radius", "kind": "recorded", "card": "accurate masses", "measure": "recorded, not judged: the Earth radius in km that the inspector prints (461 owns readouts)" }
+      ]
+    },
+    "galilean-resonance": {
+      "duration": { "ioOrbits": 46 },
+      "claims": [
+        { "id": "bodies", "kind": "count", "card": "Io, Europa, Ganymede and Callisto", "value": 4, "what": "moons about Jupiter" },
+        { "id": "periods", "kind": "cardNumber", "card": "the 4:2:1 chain", "values": [1, 2.0073, 4.0441, 9.4331], "tolerance": 0.005, "measure": "period of each moon over Io's, from the turns of its angle about Jupiter over the run" },
+        { "id": "axes", "kind": "cardNumber", "card": "a scale model", "values": [1, 1.591, 2.538, 4.463], "tolerance": 0.005, "measure": "semi-major axis of each moon over Io's, osculating, at t = 0" },
+        { "id": "europa-excess", "kind": "cardNumber", "card": "Europa takes 0.37% longer than two Io years", "value": 0.37, "unit": "percent", "tolerance": 0.0136, "measure": "(P_Europa / P_Io / 2 - 1) in percent, from the built periods; half a unit of the last stated digit of 0.37 is 0.005 percent points (1.4%)" },
+        { "id": "callisto-near-7-3", "kind": "cardNumber", "card": "within 0.03% of 7:3 with Ganymede", "value": 0.03, "unit": "percent", "absolute": 0.005, "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit" },
+        { "id": "scale", "kind": "cardNumber", "card": "100 times life size", "value": 100, "tolerance": 0.02, "measure": "Io's semi-major axis in km at the row's length unit over its real 421800 km, with the AU as 100 length units" },
+        { "id": "laplace-librates", "kind": "pattern", "card": "the Laplace argument ... stays near 180 degrees instead of running through every value", "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)", "centerTolDeg": 10, "bound": 90 },
+        { "id": "stable", "kind": "stable", "card": "what holds them", "measure": "all four moons alive and each semi-major axis within 5% of its start" },
+        { "id": "primary-kind", "kind": "recorded", "card": "Jupiter", "measure": "recorded, not judged: the kind Jupiter is built as and the count the panel gives (461 owns the wording; 470 the drawing)" }
+      ]
+    },
+    "broken-laplace-resonance": {
+      "duration": { "ioOrbits": 46 },
+      "claims": [
+        { "id": "bodies", "kind": "count", "card": "the same four moons", "value": 4, "what": "moons about Jupiter" },
+        { "id": "europa-out", "kind": "cardNumber", "card": "Europa starts one percent further from Jupiter", "value": 1.01, "tolerance": 0.002, "measure": "Europa's semi-major axis here over that of galilean-resonance, at t = 0, osculating" },
+        { "id": "laplace-circulates-once", "kind": "pattern", "card": "going all the way round, once every forty-six Io orbits", "measure": "the unwrapped Laplace argument over 46 Io orbits turns by 360 degrees within 20 percent (288 to 432), in one direction", "range": [288, 432] },
+        { "id": "rate-estimate", "kind": "pattern", "card": "once every forty-six Io orbits", "measure": "degrees per Io orbit from a straight-line fit of the unwrapped argument over at least 10 Io orbits, against 360/46 = 7.83 within 20 percent", "value": 7.826, "tolerance": 0.2 },
+        { "id": "stable", "kind": "stable", "card": "the same four moons", "measure": "all four moons alive and each semi-major axis within 5% of its start" }
+      ]
+    },
+    "pluto-and-neptune": {
+      "duration": { "t": 37500 },
+      "claims": [
+        { "id": "bodies", "kind": "count", "card": "Pluto, Neptune and a third body", "value": 3, "what": "planets, with one star" },
+        { "id": "neptune-axis", "kind": "cardNumber", "card": "true scale", "value": 30.07, "unit": "AU", "tolerance": 0.02, "measure": "Neptune's semi-major axis about the Sun at t = 0" },
+        { "id": "pluto-axis", "kind": "cardNumber", "card": "true scale; the 3:2", "value": 39.403, "unit": "AU", "tolerance": 0.02, "measure": "Pluto's semi-major axis about the Sun at t = 0 (the exact 3:2 value of the table)" },
+        { "id": "period-ratio", "kind": "cardNumber", "card": "Pluto goes round twice for every three Neptune years", "value": 1.5, "tolerance": 0.01, "measure": "Pluto's period over Neptune's from the turns of each heliocentric angle over the run" },
+        { "id": "years-per-second", "kind": "cardNumber", "card": "one second is about 270 years", "value": 270, "tolerance": 0.02, "measure": "model years (the real Neptune period read as 164.79 model years) elapsed in one second of play at 60 frames a second" },
+        { "id": "argument-librates", "kind": "pattern", "card": "the resonant argument librates about 180 degrees rather than circulating", "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees", "centerTolDeg": 10, "bound": 150 },
+        { "id": "stable", "kind": "stable", "card": "they have never come close", "measure": "no body lost; Pluto-Neptune minimum separation over the run above 10 AU" },
+        { "id": "wanderer-bound", "kind": "recorded", "card": "the third body, named 'Unbound Wanderer' in the geometry", "measure": "recorded, not judged: its specific orbital energy about the Sun by the vis-viva sign (negative is bound) and its semi-major axis over Neptune's" }
+      ]
+    },
+    "jupiter-trojans": {
+      "duration": { "jupiterYears": 25, "t": 41500 },
+      "claims": [
+        { "id": "bodies", "kind": "count", "card": "four probes and Patroclus", "value": 4, "what": "probes besides Jupiter (L4 probe, Patroclus, L3 probe, wide orbit probe)" },
+        { "id": "l4-holds", "kind": "pattern", "card": "A probe placed exactly at L4 does not move in Jupiter's rotating frame", "measure": "largest departure of the L4 probe's longitude from Jupiter's, less 60 degrees, over the run", "bound": 1 },
+        { "id": "l3-start", "kind": "cardNumber", "card": "starts one degree from L3", "value": 1, "unit": "degree", "tolerance": 0.02, "measure": "180 minus the L3 probe's angle from Jupiter at t = 0" },
+        { "id": "l3-leaves", "kind": "pattern", "card": "an equilibrium too, and unstable - and leaves", "measure": "the L3 probe's longitude from Jupiter's departs from 180 degrees by more than 20 degrees at some time in the run", "threshold": 20 },
+        { "id": "patroclus-period", "kind": "cardNumber", "card": "loops around L5 once every twelve and a half Jupiter years", "value": 12.5, "unit": "Jupiter years", "tolerance": 0.02, "measure": "mean time between successive same-direction crossings of Patroclus's extremum of longitude from Jupiter, in Jupiter years of the row" },
+        { "id": "wide-circulates", "kind": "pattern", "card": "is in no resonance at all", "measure": "the wide orbit probe's unwrapped longitude from Jupiter turns through at least 360 degrees over the run" },
+        { "id": "stable", "kind": "stable", "card": "places a body can sit still relative to Jupiter forever", "measure": "the Sun, Jupiter and the four probes alive at the end except where the card says the L3 probe leaves (it must still be alive)" }
+      ]
+    },
+    "ring-gap": {
+      "duration": { "orbitsOfResonantMoon": 20 },
+      "claims": [
+        { "id": "planet-mass", "kind": "cardNumber", "card": "A Saturn-mass planet", "value": 95.16, "unit": "Mearth", "tolerance": 0.02, "measure": "the planet's mass at t = 0" },
+        { "id": "ring-count", "kind": "count", "card": "a ring of 200 particles", "value": 200, "what": "ring particles" },
+        { "id": "resonance-inside-ring", "kind": "pattern", "card": "a resonant moon whose 2:1 resonance falls inside the ring", "measure": "the 2:1 radius of the resonant moon lies between the ring's inner and outer particle radii", "inside": true },
+        { "id": "shepherd-inside-ring", "kind": "pattern", "card": "a shepherd moon inside it", "measure": "the shepherd's orbital radius lies between the ring's inner and outer particle radii", "inside": true },
+        { "id": "moons-heavier", "kind": "pattern", "card": "both moons are far heavier than Mimas and Pan", "measure": "each moon's mass ratio to the planet over the real ratio (Mimas 6.6e-8, Pan 8.7e-12), at least 100", "threshold": 100 },
+        { "id": "ring-thins", "kind": "pattern", "card": "The ring thins at the resonance", "measure": "s3.thinning of tests/fixtures/tides/display-thresholds.json: particles in the window about the 2:1 radius over the mean of the flanks after the run, at most 0.75", "bound": 0.75 },
+        { "id": "lane", "kind": "pattern", "card": "clears a lane about the shepherd", "measure": "s4b.lane: particles 2 to 4 Hill radii from the shepherd's orbit after the run over the same count at the start, at most 0.6", "bound": 0.6 },
+        { "id": "resonance-excites", "kind": "pattern", "card": "the ring thins at the resonance (the cause)", "measure": "s2.eccentricity: mean eccentricity in the window over the flanks, at least 3", "threshold": 3 },
+        { "id": "not-empty", "kind": "pattern", "card": "it does not empty", "measure": "s6.bodies: at least 90 percent of the particles alive and finite after the run", "threshold": 0.9 },
+        { "id": "control", "kind": "pattern", "card": "the ring is stable by itself", "measure": "s5.control: with no moon the window ratio stays at least 0.85 and the window eccentricity below 0.01", "threshold": 0.85 }
+      ]
+    },
+    "roche-pass": {
+      "duration": { "freeFallTimesAfterPeriapsis": 1 },
+      "claims": [
+        { "id": "particles", "kind": "count", "card": "a loose clump of 60 particles", "value": 60, "what": "clump particles" },
+        { "id": "periapsis", "kind": "cardNumber", "card": "1.3 planet radii from the planet's center", "value": 1.3, "unit": "planet radii", "tolerance": 0.02, "measure": "the clump's periapsis from the built state, over the planet's drawn radius" },
+        { "id": "inside-limits", "kind": "pattern", "card": "inside both the rigid and the fluid Roche limit", "measure": "r1.limits: the periapsis is below the rigid limit (1.68) and the fluid limit (3.26) of the tides kernel for the clump's density" },
+        { "id": "stretch", "kind": "pattern", "card": "drawn into a stream at the pass", "measure": "r2.stretch: the clump's extent after one free-fall time after periapsis over its start, at least 4", "threshold": 4 },
+        { "id": "control", "kind": "pattern", "card": "the control", "measure": "r3.control: the same clump at 1.5 times the fluid limit grows less than 2", "bound": 2 },
+        { "id": "unbound-start", "kind": "recorded", "card": "loosens slowly by itself", "measure": "recorded, not judged: the particles that start unbound (specific energy against the clump's own potential) and where they come from" }
+      ]
+    }
+  }
+}
