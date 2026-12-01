@@ -24,14 +24,12 @@ export function applyTheme(id) {
 /**
  * Wire the shell up.
  * @param {object} [o]
- * @param {string} [o.lang] - The language the page is in, where that is not
- *   the stored choice (its catalog could not be loaded)
  * @param {(lang: string) => void} [o.onLanguage] - Re-translate in place;
  *   without it the page reloads, and reads the stored choice as it opens
  * @param {(id: string) => void} [o.onTheme] - Apply a theme; the default
  *   sets the attribute and remembers it
  */
-export function mountShell({ lang: shown, onLanguage, onTheme } = {}) {
+export function mountShell({ onLanguage, onTheme } = {}) {
   const head = document.querySelector('.gs-shell');
   if (!head) return;
   head.classList.add('gs-js');
@@ -62,19 +60,13 @@ export function mountShell({ lang: shown, onLanguage, onTheme } = {}) {
 
   const lang = head.querySelector('[data-gs-lang]');
   // The stored choice, which an English-only page cannot follow.
-  const want = shown || store(KEY_LOCALE) || root.lang;
+  const want = store(KEY_LOCALE) || root.lang;
   lang.value = want.startsWith('es') ? 'es' : 'en';
   lang.addEventListener('change', () => {
     store(KEY_LOCALE, lang.value);
     if (!onLanguage) return location.reload();
-    const before = root.lang;
     root.lang = lang.value;
-    // A language that could not be loaded leaves the page in the one it was
-    // in, and the select says so.
-    Promise.resolve(onLanguage(lang.value)).catch(() => {
-      root.lang = before;
-      lang.value = before.startsWith('es') ? 'es' : 'en';
-    });
+    onLanguage(lang.value);
   });
 
   const theme = head.querySelector('[data-gs-theme]');

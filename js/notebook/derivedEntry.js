@@ -16,6 +16,7 @@
 // =============================================================================
 
 import { evaluate } from '../formula/engine.js';
+import { FormulaError } from '../formula/parse.js';
 import { checkCorrelations, derivationEnvelope } from '../formula/evidence.js';
 import { artifactEntry } from './artifactEntry.js';
 import { SOURCE } from './entry.js';
@@ -118,6 +119,10 @@ export async function derivedEntry({
   quantities,
   context = null,
 }) {
+  // The engine refuses the other states by name; a model's own error floor is
+  // refused here, in its own words.
+  const floored = quantities.find(q => q.kind === 'model-limited');
+  if (floored) throw new FormulaError('modelLimited', { name: floored.name });
   const inputs = {};
   for (const q of quantities)
     inputs[q.name] = {

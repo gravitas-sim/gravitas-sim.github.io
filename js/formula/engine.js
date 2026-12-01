@@ -30,7 +30,6 @@ const REFUSED = {
   'not-constrained': 'notConstrained',
   failed: 'failed',
   limit: 'limit',
-  'model-limited': 'modelLimited',
 };
 
 const MATH = {

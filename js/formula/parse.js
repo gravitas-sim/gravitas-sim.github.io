@@ -71,7 +71,6 @@ export const CODES = Object.freeze([
   'notConstrained',
   'failed',
   'limit',
-  'modelLimited',
   'limitMixed',
   'limitNonMonotone',
   'correlation',
