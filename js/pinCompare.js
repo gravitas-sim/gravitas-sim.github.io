@@ -14,6 +14,7 @@
 // =============================================================================
 
 import { bodyWords } from './bodiesWords.js';
+import { getLocale } from './i18n/index.js';
 
 const escapeHtml = value =>
   String(value).replace(
@@ -103,7 +104,18 @@ export function patchCompare(el, pins) {
   const rows = compareRows(pins);
   const trs = el.querySelectorAll('tbody tr');
   if (trs.length !== rows.length) return false;
-  if (el.querySelectorAll('thead th').length !== pins.length + 1) return false;
+  const heads = el.querySelectorAll('thead th');
+  if (heads.length !== pins.length + 1) return false;
+  // Swapped pins or a renamed body: the headers say whose column it is.
+  for (let c = 0; c < pins.length; c++) {
+    const name = heads[c + 1].querySelector('.insp-compare-name')?.textContent;
+    const kind = heads[c + 1].querySelector('.insp-compare-kind')?.textContent;
+    if (
+      name !== String(pins[c].view.name) ||
+      kind !== String(pins[c].view.kind)
+    )
+      return false;
+  }
   for (let i = 0; i < rows.length; i++) {
     const tds = trs[i].querySelectorAll('td');
     if (tds.length !== pins.length) return false;
@@ -128,13 +140,17 @@ export async function syncCompare(host, el, pins) {
     el?.remove();
     return null;
   }
-  if (el && patchCompare(el, pins)) return el;
+  // The title and caption are in the language of the build, so a change of
+  // language is a rebuild.
+  if (el && el.dataset.locale === getLocale() && patchCompare(el, pins))
+    return el;
   const say = await bodyWords();
   const card = el ?? document.createElement('div');
   card.className = 'insp-pin insp-compare';
   card.setAttribute('role', 'region');
   card.setAttribute('aria-label', say('compare.title'));
   card.tabIndex = 0;
+  card.dataset.locale = getLocale();
   card.innerHTML = renderCompare(pins, say);
   if (!card.isConnected) host.appendChild(card);
   return card;

@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 768.4,
+    limit: 769.3,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -149,7 +149,8 @@ const BUDGETS = [
       '\n\nThe instrument band laid out on a phone (D-R4-741-01): raised from 765.4 to 766.3 KB, carried as the CI measurement of the branch over the previous v4 (782,388 bytes, 848 bytes over that base), rounded up to 0.1 KB, until CI measures the merged head.' +
       '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 766.3 to 766.5 KB, the measurement by CI of the branch (head 79d0e3bb8): 784,871 bytes (766.47 KB), rounded up to 0.1 KB.' +
       '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 766.5 to 767.6 KB, the measurement by CI of the branch (head 2624b07f3): 785,972 bytes, rounded up to 0.1 KB.' +
-      '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 767.6 to 768.4 KB, the measurement by CI of the branch (head b7fd92633): 786,807 bytes (768.37 KB), rounded up to 0.1 KB.',
+      '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 767.6 to 768.4 KB, the measurement by CI of the branch (head b7fd92633): 786,807 bytes (768.37 KB), rounded up to 0.1 KB.' +
+      '\n\nThe bodies list start-up module (D-R4-779-01): raised from 768.4 to 769.3 KB, the measurement by CI of the branch (787,755 bytes, 769.29 KB), rounded up to 0.1 KB.',
   },
   {
     id: 'deferred',
