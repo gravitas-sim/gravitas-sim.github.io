@@ -34,7 +34,9 @@
 // somewhere.
 // =============================================================================
 
-import { t, getLocale, registerMessages } from './i18n/index.js';
+import { t } from './i18n/index.js';
+import { ensurePlacementMessages } from './place/messages.js';
+import { massFieldText } from './place/massChoice.js';
 import { openDialog, closeDialog, releaseDialog } from './dialog.js';
 import {
   fragmentMounted,
@@ -55,26 +57,7 @@ import {
   validatePlacement,
 } from './place/preciseFields.js';
 
-/**
- * Bring in this feature's own strings, for the locale in use.
- *
- * They are not in the deferred catalog, and that is deliberate: four separate
- * bundles embed that catalog, so fifty strings added there are downloaded four
- * times by the reader who needs them and three times by readers who cannot
- * reach the feature at all. That accounted for the whole of a deferred-budget
- * overrun when these strings first landed. The same split js/i18n/en.activities.js
- * made, for the same reason.
- *
- * @returns {Promise<void>} Resolves once t() can answer
- */
-export async function ensurePlacementMessages() {
-  const locale = getLocale();
-  const module =
-    locale === 'es'
-      ? await import('./i18n/es.placement.js')
-      : await import('./i18n/en.placement.js');
-  registerMessages(locale, module.ES_PLACEMENT || module.EN_PLACEMENT);
-}
+export { ensurePlacementMessages };
 
 const $ = id => document.getElementById(id);
 
@@ -313,9 +296,11 @@ function submit(placeBody) {
 
   // BlackHole is the one constructor that counts in simulation units. Converted
   // here and nowhere else, which is what js/place/preciseFields.js says.
+  // Blank is the mass chosen for the type (placeBody's default, which takes the
+  // seeded draw if Random mass is on), not a constructor's random one.
   const mass =
     verdict.mass === null
-      ? null
+      ? undefined
       : type === 'BlackHole'
         ? verdict.mass * SOLAR_MASS_UNIT
         : verdict.mass;
@@ -357,7 +342,11 @@ function submit(placeBody) {
  * @param {Function} deps.placeBody - js/ui.js's placeBody, the one creation path
  * @param {HTMLElement} [deps.trigger] - What to give focus back to
  */
-export async function openPrecisePlacement({ placeBody, trigger } = {}) {
+export async function openPrecisePlacement({
+  placeBody,
+  trigger,
+  prefill,
+} = {}) {
   if (typeof placeBody !== 'function') return;
   // Awaited before anything is rendered: a form whose labels are message ids
   // for a moment is worse than one that takes a moment to appear. The markup
@@ -367,7 +356,21 @@ export async function openPrecisePlacement({ placeBody, trigger } = {}) {
   const panel = $('precisePlaceDialog');
   if (!panel) return;
 
+  // The Orbit helper hands its proposed state over: the form opens with it, for
+  // a reader who wants to see and edit the numbers (a mass that is the one
+  // chosen is left to the pill, so the field stays blank).
+  if (prefill) {
+    remembered = {
+      x: String(prefill.x),
+      y: String(prefill.y),
+      vx: String(prefill.vx),
+      vy: String(prefill.vy),
+      mass: prefill.mass == null ? '' : massFieldText(prefill.mass, 6),
+    };
+  }
   const select = $('precisePlaceType');
+  if (select && prefill?.type && PLACEABLE_TYPES.includes(prefill.type))
+    select.value = prefill.type;
   if (select && !select.dataset.ready) {
     renderTypes(select);
     select.addEventListener('change', () => {
@@ -376,6 +379,8 @@ export async function openPrecisePlacement({ placeBody, trigger } = {}) {
       renderFields(select.value);
     });
     select.dataset.ready = '1';
+    if (prefill?.type && PLACEABLE_TYPES.includes(prefill.type))
+      select.value = prefill.type;
   }
   renderFields(select?.value || 'Planet');
 

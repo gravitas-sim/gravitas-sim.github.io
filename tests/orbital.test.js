@@ -392,3 +392,58 @@ describe('twoBodyModel', () => {
     expect(s.inverseSquare).toBe(true);
   });
 });
+
+describe('an orbit placed with the pair class (Prompt 477)', () => {
+  // The numbers of docs/placing-bodies.md: M = 1, m = 0.1, G = 1, r = 100.
+  const settings = {
+    gravitational_constant: 1,
+    mutual_gravity: false,
+    star_only_gravity: false,
+    bh_behavior: 'Static',
+    softening: 5,
+    mondA0: 0,
+    haloAt: null,
+  };
+  const sun = { kind: 'StarObject', ...star(1) };
+
+  test('under one-way gravity a speed from G(M+m) reads as e = m/M, the helper’s G M reads as a circle', async () => {
+    const { proposeOrbit } = await import('../js/orbitHelper.js');
+    const primary = { ...sun, id: 's', name: 'Sun' };
+    const out = proposeOrbit({
+      primary,
+      type: 'Planet',
+      mass: 0.1,
+      settings,
+      a: 100,
+      e: 0,
+    });
+    expect(out.pairClass).toBe('one-way');
+    const body = { pos: out.pos, vel: out.vel, mass: 0.1 };
+    // Read with the pair's own mu: a circle.
+    expect(orbitalElements(body, primary, out.mu / 1.1).e).toBeLessThan(1e-9);
+    // A speed from G(M+m), the default reading's circle, is a body the primary
+    // pulls with G M only: read with the mu that motion has, it is e = m/M.
+    const wrong = {
+      pos: out.pos,
+      vel: { x: 0, y: Math.sqrt((1 * 1.1) / 100) },
+      mass: 0.1,
+    };
+    expect(orbitalElements(wrong, primary, 1 / 1.1).e).toBeCloseTo(0.1, 9);
+  });
+
+  test('a reciprocal pair reads as a circle with the default mu, which is its own', async () => {
+    const { proposeOrbit } = await import('../js/orbitHelper.js');
+    const out = proposeOrbit({
+      primary: { ...sun, id: 's', name: 'Sun' },
+      type: 'Planet',
+      mass: 0.1,
+      settings: { ...settings, mutual_gravity: true },
+      a: 100,
+      e: 0,
+    });
+    expect(out.pairClass).toBe('mutual');
+    expect(
+      orbitalElements({ pos: out.pos, vel: out.vel, mass: 0.1 }, sun, 1).e
+    ).toBeLessThan(1e-9);
+  });
+});

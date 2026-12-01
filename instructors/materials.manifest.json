@@ -1,5 +1,5 @@
 {
-  "version": "November 2026",
+  "version": "December 2026",
   "generated": "2026-12-01",
   "documents": 1222,
   "inventory": {
@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "b977072d5a59f0a4a88fa4eaf2016ebfd6818d5ede35ce13a1eaa8576d960d75",
+  "sourceDigest": "af81c8e7fb8ec50677f0ac72c661a71d2a0b795aa54faee95258b7c1eb8b67fe",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -296,7 +296,7 @@
     "js/i18n/en.activities.js": "f20cf171d13a956aed5e7f15319f7ef93a918ccbc803fd441e5b08394488d5d5",
     "js/i18n/en.exoplanet.js": "a87e5ac1dae771959915b86b2c4caee978f5c47facb593ca5371bda37e0528b3",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
-    "js/i18n/en.js": "280800598e2177fc34f03e16680c738a1eeac8e6a66eb14117fd08bb182b070a",
+    "js/i18n/en.js": "77c3fc728fa6989264ad779730b99c6268a2630d8b894006e2291d24d5e2e3b6",
     "js/i18n/en.lab3dGuides.js": "16c0b1b8e69ec216b5a57a361e90aa854e3fef39b86242612370c7c71aaf7520",
     "js/i18n/en.missionLabGuides.js": "6c859aefad385c14245218a4d53514fb35ce1443c1fcb3b055575137a6a6d086",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "7da387d462839f06109bb04e6d37d3e08c2801b344b30066e61a7db599750242"
+  "contentDigest": "dc4bffcc09fef5d25fbdb6f212329a13f4b6e5538b7b8a05bb5bc23bc1882a32"
 }

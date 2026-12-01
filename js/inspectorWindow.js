@@ -45,7 +45,7 @@ import { state } from './appState.js';
 // A deletion goes on the sandbox's Undo stack where there is one.
 import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
-import { EV_MANEUVER_REQUESTED } from './names.js';
+import { EV_MANEUVER_REQUESTED, EV_ORBIT_HELPER_REQUESTED } from './names.js';
 
 /**
  * What the gate (js/inspectorGate.js) holds that the card reads: the lesson's
@@ -911,6 +911,20 @@ export function wireInspectorControls(services) {
       window.dispatchEvent(
         new CustomEvent(EV_MANEUVER_REQUESTED, {
           detail: { bodyId: target.id },
+        })
+      );
+    };
+  }
+  // The Orbit helper, opened about this body as the primary. An event, as the
+  // planner's is: js/placement.js answers it and loads the panel on first use.
+  const inspectorOrbitBtn = document.getElementById('inspectorOrbitHelper');
+  if (inspectorOrbitBtn) {
+    inspectorOrbitBtn.onclick = () => {
+      const target = state.selectedObject?.object;
+      if (!target) return;
+      window.dispatchEvent(
+        new CustomEvent(EV_ORBIT_HELPER_REQUESTED, {
+          detail: { bodyId: target.id, trigger: inspectorOrbitBtn },
         })
       );
     };

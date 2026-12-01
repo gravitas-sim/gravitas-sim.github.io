@@ -21,6 +21,8 @@ export const EV_OBJECT_PLACED = 'gravitasObjectPlaced';
 export const EV_WORKER_FAILED = 'gravitasWorkerFailed';
 export const EV_SIGNAL_AUDIO = 'gravitasSignalAudio';
 export const EV_MANEUVER_REQUESTED = 'gravitasManeuverRequested';
+/** The Orbit helper was asked for, from the inspector or the rail; detail.bodyId names the primary. */
+export const EV_ORBIT_HELPER_REQUESTED = 'gravitasOrbitHelperRequested';
 export const EV_LIGHT_CURVE_TOGGLED = 'gravitasLightCurveToggled';
 export const EV_GALAXY_GRAVITY_CHANGED = 'gravitasGalaxyGravityChanged';
 export const EV_SETTINGS_APPLIED = 'gravitasSettingsApplied';

@@ -529,6 +529,11 @@ export const paintInspectorHeader = view => {
   if (burn) {
     burn.hidden = !ORBITING_TYPES.includes(state.selectedObject?.type);
   }
+  // The Orbit helper takes the selected body as the primary; a comet never
+  // pulls, so it is not offered for one (the dialog still lets any body be
+  // chosen, and says why when a pair is not supported).
+  const orbitHelper = document.getElementById('inspectorOrbitHelper');
+  if (orbitHelper) orbitHelper.hidden = state.selectedObject?.type === 'Comet';
 };
 
 export const massControlModel = (object, type) => {
