@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->14908<!--/fact--> strings, and
+of <!--fact:uiStrings-->14986<!--/fact--> strings, and
 all <!--fact:investigations-->124<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->23851<!--/fact--> tests across <!--fact:jestSuites-->735<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->23921<!--/fact--> tests across <!--fact:jestSuites-->738<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -365,9 +365,9 @@ reports what the browser downloads at start-up separately from what is deferred:
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| CSS                    | <!--fact:buildCss-->217<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->551<!--/fact--> KB           | <!--fact:buildStartupFiles-->56<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9280<!--/fact--> KB         | <!--fact:buildDeferredChunks-->881<!--/fact--> |
+| CSS                    | <!--fact:buildCss-->218<!--/fact--> KB                 | 1                                             |
+| JavaScript at start-up | <!--fact:buildStartupJs-->550<!--/fact--> KB           | <!--fact:buildStartupFiles-->57<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9307<!--/fact--> KB         | <!--fact:buildDeferredChunks-->888<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->768<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
@@ -489,8 +489,8 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4528<!--/fact--> tests
-in <!--fact:e2eFiles-->280<!--/fact--> files and takes several minutes in
+The suite is <!--fact:e2eTests-->4552<!--/fact--> tests
+in <!--fact:e2eFiles-->281<!--/fact--> files and takes several minutes in
 Chromium.
 
 Some notes on how it is put together, because two of the choices are not

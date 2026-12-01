@@ -220,6 +220,8 @@ export const EN = {
   'place.precise.field.type': 'Object type',
   'place.precise.submit': 'Add body',
   'place.precise.close': 'Done',
+  'rail.orbitHelper': 'Orbit this body',
+  'rail.orbitHelper.hint': 'Place a body in orbit about one you choose',
   'rail.precisePlace.hint':
     'Add a body by typing its position, velocity and mass',
   'rail.systemBuilder': 'Orbital System Builder',
@@ -1193,7 +1195,7 @@ export const EN = {
     'Choose an object type first, from Add in the controls.',
   'place.keyboard.started':
     'Placing a {type}. Arrow keys aim it, Enter places it, Escape cancels. Hold Shift to aim faster or Alt to aim finely.',
-  'place.keyboard.placed': 'Placed a {type} at speed {speed}.',
+  'place.keyboard.placed': 'Placed a {type} of {mass} at speed {speed}.',
   'place.keyboard.canceled': 'Placement canceled. Nothing was added.',
   'shortcut.snap': 'Snap to a circular orbit',
   'shortcut.lecture': 'Lecture Mode (projection)',

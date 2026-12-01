@@ -71,8 +71,32 @@ function bandLabel(b, t) {
   return t('sub.sum.band.between', { from: unit(b.from), to: unit(b.to) });
 }
 
+/**
+ * A step's title in the page's language. A step made only to count earlier
+ * answers has the retired step's own words where the lesson keeps them in that
+ * language, and a label that says so otherwise.
+ */
+function titleOf(s, t, lang) {
+  if (!s.earlierOnly) return s.title;
+  const asked = s.titles?.[lang];
+  const label = t('sub.sum.version.of.earlier');
+  return asked ? `${asked} (${label})` : label;
+}
+
+/** Which version the reports answered, for one step: both where both exist. */
+function versionCell(s, t) {
+  const { earlier, current, release } = s.versions;
+  if (!earlier) return t('sub.sum.version.current', { m: current });
+  const text = s.retired
+    ? t('sub.sum.version.retired', { n: earlier })
+    : t('sub.sum.version.both', { n: earlier, m: current });
+  return release
+    ? `${text} (${t('sub.sum.version.release', { r: release })})`
+    : text;
+}
+
 /** One investigation's block. */
-function lessonHtml(L, { t, number }) {
+function lessonHtml(L, { t, number, lang = 'en' }) {
   const parts = [
     `<h3>${esc(
       t(L.reports === 1 ? 'sub.sum.lesson.one' : 'sub.sum.lesson.many', {
@@ -99,12 +123,16 @@ function lessonHtml(L, { t, number }) {
     }</p>`,
   ];
 
+  // A column for the version answered appears only when some report in this
+  // investigation answered a step before it was revised.
+  const versioned = L.steps.some(s => s.versions.earlier > 0);
   parts.push(
     table(
       t('sub.sum.steps'),
       [
         t('sub.sum.col.step'),
         t('sub.sum.col.answered'),
+        ...(versioned ? [t('sub.sum.col.version')] : []),
         t('sub.sum.col.right'),
         t('sub.sum.col.written'),
         t('sub.sum.col.mark'),
@@ -112,8 +140,9 @@ function lessonHtml(L, { t, number }) {
       L.steps.map(s => {
         const checked = s.correct + s.incorrect;
         return [
-          s.title,
+          titleOf(s, t, lang),
           t('sub.sum.of', { a: s.answered, n: s.of }),
+          ...(versioned ? [versionCell(s, t)] : []),
           checked
             ? `${percent(s.correct / checked)} (${s.correct}/${checked})`
             : '-',
@@ -125,6 +154,31 @@ function lessonHtml(L, { t, number }) {
       })
     )
   );
+  const tries = L.steps.flatMap(s => s.tries.map(x => ({ s, x })));
+  if (tries.length)
+    parts.push(
+      `<h4>${esc(t('sub.sum.tries'))}</h4>`,
+      table(
+        t('sub.sum.tries'),
+        [
+          t('sub.sum.col.step'),
+          t('sub.sum.col.version'),
+          t('sub.sum.col.tries.n'),
+          t('sub.sum.col.tries.median'),
+          t('sub.sum.col.tries.over'),
+        ],
+        tries.map(({ s, x }) => [
+          titleOf(s, t, lang),
+          t(`sub.sum.version.of.${x.version}`),
+          String(x.n),
+          number(x.median),
+          String(x.over),
+        ])
+      ),
+      `<p class="ui-note">${esc(t('sub.sum.tries.note'))}</p>`
+    );
+  if (versioned)
+    parts.push(`<p class="ui-note">${esc(t('sub.sum.version.note'))}</p>`);
   if (L.stale)
     parts.push(
       `<p class="ui-note">${esc(t('sub.sum.stale', { n: L.stale }))}</p>`
@@ -331,8 +385,17 @@ export function summaryHtml(summary, words) {
   const head = `<h2 id="sumTitle">${esc(t('sub.sum.title'))}</h2><p class="ui-note">${esc(
     t('sub.sum.note')
   )}</p>`;
+  // The three limits of D-R10-41, stated once on the summary itself; each is
+  // also said beside the table it limits.
+  const limits = `<p class="ui-note sr-limits-title"><strong>${esc(t('sub.sum.limits.title'))}</strong></p><ul class="ui-note sr-limits">${[
+    'misconception',
+    'time',
+    'evidence',
+  ]
+    .map(k => `<li>${esc(t(`sub.sum.limits.${k}`))}</li>`)
+    .join('')}</ul>`;
   if (!summary.reports)
-    return `${head}<p class="ui-state is-empty">${esc(t('sub.sum.empty'))}</p>`;
+    return `${head}${limits}<p class="ui-state is-empty">${esc(t('sub.sum.empty'))}</p>`;
   return `${head}<p role="status">${esc(
     t('sub.sum.counts', {
       n: summary.reports,
@@ -340,7 +403,7 @@ export function summaryHtml(summary, words) {
       rep: summary.repeated,
       date,
     })
-  )}</p><div class="ui-toolbar sr-noprint"><button id="sumCsv" type="button" class="ui-button">${esc(
+  )}</p>${limits}<div class="ui-toolbar sr-noprint"><button id="sumCsv" type="button" class="ui-button">${esc(
     t('sub.sum.csv')
   )}</button><button id="sumPrint" type="button" class="ui-button">${esc(
     t('sub.sum.print')

@@ -14,7 +14,10 @@ export default {
   unknownFields: 'n/a',
   async make(load) {
     const { encodeSubmission } = await load('js/submission/submissionToken.js');
-    const { submission } = await submissionFor(load, { evidence: true });
+    const { submission } = await submissionFor(load, {
+      evidence: true,
+      earlier: true,
+    });
     return { token: (await encodeSubmission(submission)).token };
   },
   async read(load, fx) {
