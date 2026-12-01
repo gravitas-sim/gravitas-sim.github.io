@@ -1733,8 +1733,9 @@ export const INSTRUCTOR_CONTENT = {
       \n\nThe spacecraft is a millionth of the planet's mass, about 10^22 kg and some 10^19 times a real probe. This is the one
       deliberately unrealistic number in the investigation and it is called out at the closing screen.
       It is chosen so the planet's recoil is 4 mm/s - ten orders of magnitude above floating
-      point noise, and therefore a number a student can read - rather than 10^-25 m/s, which is
-      true, unreadable, and would reduce the momentum ledger to an assertion. At a mass ratio of
+      point noise, and therefore a number a student can read - rather than the real mass ratio of
+      10^-25, a recoil of about 4x10^-22 m/s, which is true, unreadable, and would reduce the
+      momentum ledger to an assertion. At a mass ratio of
       10^-6 the test-particle scattering formula still holds to far better than anything here is
       measured to.
       \n\nEverything is coplanar. Real flybys are aimed in three dimensions and the out-of-plane
