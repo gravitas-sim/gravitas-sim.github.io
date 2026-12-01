@@ -9,6 +9,20 @@
 
 import { test, expect } from './workflow.js';
 
+/**
+ * Boot with the quality tier pinned. On 'auto' a loaded machine demotes the
+ * tier mid-test and the canvas backing store changes size (0.7 of native), so
+ * the same 60 px drag is 42 or 85 world units on either side of the change:
+ * the launch numbers then report the machine, not the placement.
+ */
+async function boot(app, page) {
+  await app.boot();
+  await page.evaluate(async () => {
+    (await import('/js/ui.js')).SETTINGS.quality_tier = 'full';
+  });
+  await page.evaluate(() => new Promise(r => requestAnimationFrame(() => r())));
+}
+
 const emptySky = app => app.emptyWorld('placement', { run: false });
 
 /** Arm a type through the rail's own picker (as e2e/bodyPlacement.spec.js). */
@@ -69,12 +83,25 @@ test.describe('one launch vector per gesture', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await armType(page, 'Planet');
     // The launch vector as it was handed to the body, read at the moment of
     // placement (the placement event), not later.
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
+      const { state } = await import('/js/appState.js');
+      // What the drag had drawn when the finger lifted (the browser delivers
+      // touch moves on its own schedule, so this is read, not assumed).
+      document.getElementById('simulationCanvas').addEventListener(
+        'touchend',
+        () => {
+          window.__lifted = {
+            start: { ...state.add_start_world },
+            at: { ...state.dragCurrent },
+          };
+        },
+        true
+      );
       window.__launched = [];
       window.addEventListener('gravitasObjectPlaced', e =>
         window.__launched.push({
@@ -102,8 +129,11 @@ test.describe('one launch vector per gesture', () => {
     );
     expect(after).toBe(before + 1);
     const [mouse, touch] = await page.evaluate(() => window.__launched);
-    expect(touch.vx).toBeCloseTo(mouse.vx, 9);
-    expect(touch.vy).toBeCloseTo(mouse.vy, 9);
+    // The touch release is the launch rule applied to the last point the drag
+    // drew: 1.5 times it, exactly.
+    const lifted = await page.evaluate(() => window.__lifted);
+    expect(touch.vx).toBeCloseTo((lifted.at.x - lifted.start.x) * 1.5, 9);
+    expect(touch.vy).toBeCloseTo((lifted.at.y - lifted.start.y) * 1.5, 9);
     // The drag was 60 px right and 20 px down: 1.5 times it, in world units.
     expect(mouse.vx).toBeCloseTo(90, 9);
     // ... and it is the drag times the one scale (js/launchRule.js).
@@ -119,7 +149,7 @@ test.describe('the chosen mass', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await armType(page, 'Planet');
     const input = page.locator('#placementMass');
@@ -150,7 +180,7 @@ test.describe('the chosen mass', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await armType(page, 'Planet');
     const input = page.locator('#placementMass');
@@ -191,7 +221,7 @@ test.describe('the preview on touch, at phone width', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await page.evaluate(async () => {
       const place = await import('/js/placement.js');
@@ -248,7 +278,7 @@ test.describe('Orbit this body', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     const G = await page.evaluate(async () => {
       const place = await import('/js/placement.js');
@@ -279,7 +309,7 @@ test.describe('Orbit this body', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await page.evaluate(async () => {
       const place = await import('/js/placement.js');
@@ -303,7 +333,7 @@ test.describe('Orbit this body', () => {
   });
 
   test('is reachable and operable by keyboard alone', async ({ page, app }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await page.evaluate(async () => {
       const place = await import('/js/placement.js');
@@ -327,7 +357,7 @@ test.describe('after a placement and in the helper (review fixes)', () => {
     page,
     app,
   }) => {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await armType(page, 'Planet');
     await page.locator('#placementMassRandom').click();
@@ -355,7 +385,7 @@ test.describe('after a placement and in the helper (review fixes)', () => {
   });
 
   async function openHelperWithStar(page, app) {
-    await app.boot();
+    await boot(app, page);
     await emptySky(app);
     await page.evaluate(async () => {
       const place = await import('/js/placement.js');
