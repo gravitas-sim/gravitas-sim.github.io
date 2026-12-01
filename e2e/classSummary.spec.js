@@ -443,7 +443,7 @@ test.describe('the class summary across a revision', () => {
       'Versión respondida',
       '2 respondieron la versión anterior, 1 la actual',
       'Respuestas a una versión anterior de un paso: 1',
-      'no es tiempo dedicado',
+      'no es tiempo de trabajo efectivo',
     ],
   ]) {
     test(`${lang}: counts by version, shows the earlier answers apart, states the limits`, async ({

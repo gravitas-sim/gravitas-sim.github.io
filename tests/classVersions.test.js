@@ -263,7 +263,7 @@ describe('the three limits are on the summary itself', () => {
       'es',
       [
         'solo cuando quien creó la investigación',
-        'no es tiempo dedicado',
+        'no es tiempo de trabajo efectivo',
         'no coincide con su huella',
       ],
     ],
