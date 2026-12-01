@@ -143,4 +143,12 @@ export const ES_REPORT = {
   'led.ids': 'Sobres de evidencia',
   'led.app': 'Aplicación',
   'led.formats': 'Formatos',
+  'rp.noAnswer': '(sin respuesta)',
+  'rp.fig.name': '{y} frente a {x}',
+  'rp.fig.series': '{label}, {n} puntos',
+  'rp.fig.unnamed': 'serie',
+  'rp.fig.below': 'Los números están en la tabla de abajo.',
+  'rp.fig.data': 'Los datos que dibuja:',
+  'rp.fig.unc': 'Incertidumbre',
+  'rp.fig.point': 'Punto',
 };

@@ -34,6 +34,8 @@ export const ES_FORMULA = {
     '{name} no tiene resultado: el análisis que debía producirlo falló. Una fórmula no puede usarlo.',
   'formula.err.limit':
     '{name} es un límite superior o inferior, que esta regla no puede llevar a través de una fórmula. Una derivación hace pasar un único límite por una fórmula cuyas demás entradas son exactas.',
+  'formula.err.modelLimited':
+    '{name} está limitado por el piso de error de su propio modelo, no por una dispersión medida, y esta regla no puede propagarlo. Usa en su lugar la incertidumbre indicada en el ajuste.',
   'formula.err.limitMixed':
     '{name} es un límite superior o inferior, y un límite solo atraviesa una fórmula cuando es el único límite en ella y todas las demás entradas son exactas. De lo contrario el resultado no sería ni un límite ni un valor.',
   'formula.err.limitNonMonotone':

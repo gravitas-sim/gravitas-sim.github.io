@@ -82,8 +82,13 @@ function plot(canvas, xr, yr, labels, { base = 260 } = {}) {
   g.strokeRect(r.x + 0.5, r.y + 0.5, r.w - 1, r.h - 1);
   g.font = typeAt(TYPE.TICK);
   g.fillStyle = colors.muted;
-  const ticks = (lo, hi) => {
+  // A range may run either way (the callers pass magnitude axes high to low):
+  // the ticks are the same set of values, wherever the axis puts them.
+  const ticks = (from, to) => {
+    const lo = Math.min(from, to);
+    const hi = Math.max(from, to);
     const raw = (hi - lo) / 6;
+    if (!(raw > 0)) return [];
     const mag = 10 ** Math.floor(Math.log10(raw));
     const step = [1, 2, 5, 10].map(k => k * mag).find(s => s >= raw);
     const out = [];

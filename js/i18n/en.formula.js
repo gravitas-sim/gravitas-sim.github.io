@@ -39,6 +39,8 @@ export const EN_FORMULA = {
     '{name} has no result: the analysis that was to produce it failed. A formula cannot use it.',
   'formula.err.limit':
     '{name} is an upper or lower limit, which this rule cannot carry through. A derivation passes one limit through a formula whose other inputs are exact.',
+  'formula.err.modelLimited':
+    '{name} is limited by its model’s own error floor, not by a measured spread, which this rule cannot propagate. Use the value’s stated uncertainty in the fit instead.',
   'formula.err.limitMixed':
     '{name} is an upper or lower limit, and a limit only passes through a formula when it is the one limit in it and every other input is exact. Otherwise the result would be neither a limit nor a value.',
   'formula.err.limitNonMonotone':

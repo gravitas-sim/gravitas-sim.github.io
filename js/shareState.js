@@ -794,10 +794,15 @@ export async function decodePayload(fragment) {
   try {
     payload = parseDocument(json);
   } catch (err) {
-    throw new Error(
-      err?.code === 'notPlainData'
-        ? 'That link holds data Gravitas will not read.'
-        : INCOMPLETE
+    // The page that shows it says it in the reader's language by `code`
+    // (js/share.js); this module stays free of the message catalog.
+    throw Object.assign(
+      new Error(
+        err?.code === 'notPlainData'
+          ? 'That link holds data Gravitas will not read.'
+          : INCOMPLETE
+      ),
+      { code: err?.code === 'notPlainData' ? 'notPlainData' : 'incomplete' }
     );
   }
   if (!payload || typeof payload !== 'object' || !payload.s) {

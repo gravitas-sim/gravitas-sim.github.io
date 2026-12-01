@@ -752,15 +752,16 @@ const ENCLOSED = {
         return t('dmW.aRealGalaxy');
       },
       values: { shape: 2, radius: 20 },
-      note: 'The measured curve of a spiral. Compare the orange line, which is all the mass you can see, with the green one that the stars are actually obeying.',
+      get note() {
+        return t('dm.realGalaxyNote');
+      },
     },
   ],
   compute(v) {
     const shape = ENCLOSED_CURVES[Math.round(v.shape)]?.key ?? 'kepler';
     const r = v.radius;
 
-    // The three curves are set up to agree at 10 kpc, so that switching between
-    // them changes the shape and not the scale.
+    // The three curves agree at 10 kpc: switching changes the shape, not the scale.
     const V0 = 150;
     const R0 = 10;
     const model = {
@@ -786,10 +787,8 @@ const ENCLOSED = {
     const speed = speedAt(r);
     const enclosed = enclosedMassFromSpeed(r, speed);
     // The comparison that makes the point: what does doubling the radius do?
-    const doubled = enclosedMassFromSpeed(
-      Math.min(30, r * 2),
-      speedAt(Math.min(30, r * 2))
-    );
+    const far = Math.min(30, r * 2);
+    const doubled = enclosedMassFromSpeed(far, speedAt(far));
     return {
       shape,
       r,

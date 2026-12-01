@@ -528,7 +528,7 @@ export function buildLabReport({
       // size chosen in tokenLines() so none of them re-wraps - a wrapped line
       // would put a break where there is no space, and the reader strips only
       // whitespace.
-      doc.paragraph(line, { size: 8.5, gap: 1 });
+      doc.paragraph(line, { size: 8.5, gap: 1, token: true });
     }
   }
 

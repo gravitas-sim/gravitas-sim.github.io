@@ -123,7 +123,11 @@ export async function applySharedLinkFromUrl() {
     return true;
   } catch (err) {
     console.warn('Could not open shared link:', err);
-    toast(err.message || t('share.link.failed'));
+    toast(
+      err.code === 'notPlainData'
+        ? t('share.link.notPlainData')
+        : err.message || t('share.link.failed')
+    );
     return false;
   }
 }

@@ -666,6 +666,13 @@ export function mountFitPanel(root, ctx) {
       ...(m.data.used < 5
         ? [t('obs.fit.refuse.fewRows', { rows: m.data.used })]
         : []),
+      // A settings field that is not a number is said so, not turned into the
+      // default it would have been left blank for.
+      ...[exposure, supersample, dilution]
+        .filter(c => !c.closest('label').hidden && Number.isNaN(read(c)))
+        .map(c =>
+          t('obs.fit.refuse.field', { field: c.closest('label').textContent })
+        ),
       ...(MODELS[modelSelect.value].requires?.(data())
         ? [t('obs.fit.refuse.xPositive')]
         : []),
@@ -714,7 +721,9 @@ export function mountFitPanel(root, ctx) {
       );
     const started = performance.now();
     // Hashed while the fit runs; the fit's document names what it read.
-    const identity = observationDigest(o);
+    // Where the browser has no crypto.subtle (a page served over plain http
+    // from a LAN address) there is no digest; the fit still finishes.
+    const identity = observationDigest(o).catch(() => null);
     job = runInference({
       request: req,
       data: {
@@ -737,41 +746,60 @@ export function mountFitPanel(root, ctx) {
         progress.value = Math.round(p.fraction * 1000);
       },
     });
-    Promise.all([job.done, identity]).then(([out, digest]) => {
-      job = null;
-      cancel.hidden = true;
-      progress.hidden = true;
-      run.disabled = false;
-      const seconds = ((performance.now() - started) / 1000).toFixed(1);
-      if (out.status !== 'ok') {
+    Promise.all([job.done, identity])
+      .then(([out, digest]) => {
+        job = null;
+        cancel.hidden = true;
+        progress.hidden = true;
+        run.disabled = false;
+        const seconds = ((performance.now() - started) / 1000).toFixed(1);
+        if (out.status !== 'ok') {
+          status.textContent = t('obs.fit.failed', {
+            status: out.status,
+            why: out.error || '',
+          });
+          price();
+          return;
+        }
+        last = {
+          manifest: { ...m, data: { ...m.data, digest } },
+          out,
+          data: d,
+        };
+        render(out, d);
+        if (digest === null) {
+          // Every export names the digest of the data it read, so without one
+          // the result is shown and not kept.
+          status.textContent = t('obs.fit.noDigest', { seconds });
+          last = null;
+          return;
+        }
+        status.textContent = t('obs.fit.done', { seconds });
+        exportBtn.hidden = false;
+        keepBtn.hidden = false;
+        // The measurement pipeline lists a fit the reader ran, as exported.
+        const doc = exported();
+        ctx.record?.(doc);
+        history.push({
+          label: fitLabel(req, history.length + 1),
+          fit: out.fit,
+          request: req,
+          data: d,
+          document: doc,
+        });
+        renderCompare();
+      })
+      .catch(err => {
+        job = null;
+        cancel.hidden = true;
+        progress.hidden = true;
+        run.disabled = false;
         status.textContent = t('obs.fit.failed', {
-          status: out.status,
-          why: out.error || '',
+          status: 'error',
+          why: err?.message || '',
         });
         price();
-        return;
-      }
-      last = {
-        manifest: { ...m, data: { ...m.data, digest } },
-        out,
-        data: d,
-      };
-      status.textContent = t('obs.fit.done', { seconds });
-      render(out, d);
-      exportBtn.hidden = false;
-      keepBtn.hidden = false;
-      // The measurement pipeline lists a fit the reader ran, as exported.
-      const doc = exported();
-      ctx.record?.(doc);
-      history.push({
-        label: fitLabel(req, history.length + 1),
-        fit: out.fit,
-        request: req,
-        data: d,
-        document: doc,
       });
-      renderCompare();
-    });
   });
 
   listen(cancel, 'click', () => job?.cancel(t('obs.fit.canceled')));

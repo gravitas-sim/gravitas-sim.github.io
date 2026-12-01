@@ -499,8 +499,13 @@ $('lb-file').addEventListener('change', () =>
 );
 $('lb-bench-go').addEventListener('click', bench);
 // A Spanish reader's catalog, before anything is written in it.
-loadLanguage(preferred()).then(() => {
-  useLanguage(preferred());
-  status(t('lab3d.status.idle'));
-  document.documentElement.dataset.ready = 'true';
-});
+// A catalog that cannot be fetched leaves the page in English, not blank.
+loadLanguage(preferred())
+  .then(
+    () => useLanguage(preferred()),
+    () => useLanguage('en')
+  )
+  .then(() => {
+    status(t('lab3d.status.idle'));
+    document.documentElement.dataset.ready = 'true';
+  });

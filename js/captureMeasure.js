@@ -315,7 +315,12 @@ const captureCaption = () => {
       : cited.approximate === 'some'
         ? t('capture.caption.approximate.some')
         : '';
-  const sources = [cited.cites, approximate].filter(Boolean).join('; ');
+  // Source names that are words, not names, are in the catalog.
+  const cites = cited.cites.replace(
+    'NASA fact sheets',
+    t('capture.cite.nasaFactSheets')
+  );
+  const sources = [cites, approximate].filter(Boolean).join('; ');
   // Drawn as a second, smaller line under the title (js/sandboxTools.js).
   return `${title}\n${t('capture.caption.sources', { sources })}`;
 };

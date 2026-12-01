@@ -18,8 +18,7 @@
 
 export const EN = {
   // --- Locale and the language picker ---------------------------------------
-  // How much of a locale is translated, for the picker: specific about *what*
-  // is, so "partially translated" does not leave a student wondering.
+  // How much of a locale is translated, for the picker: specific about what.
   'locale.coverage.es': 'Spanish interface and investigations.',
   'locale.coverage.complete': 'Fully translated.',
 
@@ -433,9 +432,12 @@ export const EN = {
     'This browser would not keep it. Free some room or download a backup from My work.',
   'share.link.copied': 'Link copied',
   'share.link.copyFailed': 'Press Ctrl/Cmd + C to copy the link',
+  'dm.realGalaxyNote':
+    'A spiral-like curve, computed from invented parameters rather than measured. Compare the orange line, which is all the mass you can see, with the green one that the stars would have to obey.',
   'share.link.failed': 'That link could not be opened.',
   'share.link.tooLarge':
     'This is too large to carry in a link. Save it as a file instead.',
+  'share.link.notPlainData': 'That link holds data Gravitas will not read.',
   'share.link.opened': {
     one: 'Opened a shared simulation: {scenario}, {n} object.',
     other: 'Opened a shared simulation: {scenario}, {n} objects.',
