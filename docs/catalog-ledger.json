@@ -1723,7 +1723,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b54039ef7ce08c45c6f730d674ef8e2356abb7bf56296f8fdf6001475feeca5c",
+      "hash": "96614a7b99278dd5074464b341523592a547f984571fa377cecfbca402bda7cc",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -3964,7 +3964,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a611d918bb0790349afd925899386c3243edd181c6acff8292e954d447249783"
+      "hash": "a0cba2965388e64bbe29ee5a4a4fcbd0f9e6bcab92585f500d9d2b64489dad70"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -4209,7 +4209,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ed5451c25ca0a4076dca186e6bcb9ee1353f8b5df6cb9a306b02ea89151a3cba",
+      "hash": "568d3a2a0e32df54450a068b987fb6c63af48bb44e634ee382f9ca6a2958db0b",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -5306,7 +5306,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "f4601ff9a686149a5006da947f86c50571a14d5fd3b9da23090c457b9a5b4d3c",
+      "hash": "79ae728fe56d21a7e4cc51af2d91d58bcd77298de648d08d8693042e9f41d2e2",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
