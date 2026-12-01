@@ -1,6 +1,6 @@
 {
-  "version": "November 2026",
-  "generated": "2026-11-30",
+  "version": "December 2026",
+  "generated": "2026-12-01",
   "documents": 1222,
   "inventory": {
     "documents": 1222,
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "7da387d462839f06109bb04e6d37d3e08c2801b344b30066e61a7db599750242"
+  "contentDigest": "dc4bffcc09fef5d25fbdb6f212329a13f4b6e5538b7b8a05bb5bc23bc1882a32"
 }
