@@ -9440,8 +9440,8 @@
       "family": "compact-object pairs and systems",
       "planning": "CORRECT",
       "owner": 465,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (1,400 Msun a star, merged at the first step) and REFRAME of 'spiral' (D-R4-465-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (the mass step and this scenario's one geometry entry) and REFRAME (the card, both languages): each star weighed 1,400 solar masses and the pair merged at the first step; now 1.4 solar masses each (2,800 units together) on a bound orbit whose periapsis (2.7 u) is inside contact (6 u), merging at t = 17.7 after 4.4 s of play at every rate under both seeds; the card no longer says the stars spiral or that the run makes gamma-ray bursts and heavy elements (D-R4-465-03)",
       "pr": null
     },
     {
@@ -9462,8 +9462,8 @@
       "family": "compact-object pairs and systems",
       "planning": "CORRECT",
       "owner": 465,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (relative start speed 40 u/t against an escape speed near 5, unbound from the first step; no merger in 300 t; no mass moves between the dwarfs; 5% to 31% of the 80 debris bodies are bound at the end) and REFRAME of the accretion and supernova sentences (D-R4-465-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (this scenario's one geometry entry) and REFRAME (the card, both languages): the pair started at 40 u/t relative against an escape speed near 5 and was unbound from the first step; now 1 u/t relative, bound for every drawn mass, merging on its first pass at t = 47 to 49 (about 12 s of play) into a neutron star at every rate under both seeds, with 96% of the 80 debris bodies still bound; the card no longer promises accretion or a supernova (D-R4-465-04)",
       "pr": null
     },
     {

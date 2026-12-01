@@ -18,6 +18,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import * as physics from '../js/physics.js';
 import * as events from '../js/engine/events.js';
+import { SCENARIO_REVISIONS } from '../js/shareState.js';
 
 const golden = JSON.parse(
   readFileSync(
@@ -26,6 +27,8 @@ const golden = JSON.parse(
   )
 );
 
+// The golden is the world as first recorded; a corrected scenario keeps it as
+// revision 1 (SCENARIO_REVISIONS.md).
 const trace = (key, seed) =>
   execFileSync(
     process.execPath,
@@ -34,6 +37,7 @@ const trace = (key, seed) =>
       key,
       String(seed),
       '1500',
+      ...(SCENARIO_REVISIONS[key] ? ['1'] : []),
     ],
     { maxBuffer: 1 << 28, encoding: 'utf8' }
   );

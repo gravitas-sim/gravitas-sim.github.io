@@ -13,11 +13,16 @@
 // engine, so it can be compared across checkouts: run it on the commit before
 // a move and on the commit after.
 //
-//   node tools/events-trace.mjs stellar-graveyard 5 [300]
+//   node tools/events-trace.mjs stellar-graveyard 5 [300 [revision]]
+//
+// A corrected scenario keeps its earlier revision behind the revision gate
+// (SCENARIO_REVISIONS.md); the golden was recorded on that world, so the test
+// asks for revision 1 of a corrected id.
 // =============================================================================
 
 import * as physics from '../js/physics.js';
 import { applyPreset } from '../js/scenarios.js';
+import { geometryFor, rowFor } from '../js/shareState.js';
 import { buildWorld } from '../js/world/build.js';
 import { DEFAULT_SETTINGS, setScenarioName } from '../js/appState.js';
 import { withSeed } from '../js/rng.js';
@@ -63,7 +68,7 @@ function canon(v, depth = 0) {
  * @param {number} frames - Steps of 0.01
  * @returns {{events: object[], listenerCalls: number, merges: object[]}}
  */
-export function trace(key, seed, frames) {
+export function trace(key, seed, frames, revision) {
   const events = [];
   globalThis.window = {
     CustomEvent: class {
@@ -101,9 +106,12 @@ export function trace(key, seed, frames) {
   });
   withSeed(seed, () => {
     buildWorld({
+      revision,
+      geometryFor,
       settings,
       state,
-      applyPreset: () => applyPreset(settings, DEFAULT_SETTINGS, state),
+      applyPreset: () =>
+        applyPreset(settings, DEFAULT_SETTINGS, state, rowFor(key, revision)),
       takePendingSettings: () => null,
       setScenarioName,
       hideObjectInspector: noop,
@@ -128,8 +136,15 @@ if (
   process.argv[1] &&
   import.meta.url.endsWith(process.argv[1].split('/').pop())
 ) {
-  const [key, seed, frames = '300'] = process.argv.slice(2);
+  const [key, seed, frames = '300', revision] = process.argv.slice(2);
   process.stdout.write(
-    JSON.stringify(trace(key, Number(seed), Number(frames)))
+    JSON.stringify(
+      trace(
+        key,
+        Number(seed),
+        Number(frames),
+        revision === undefined ? undefined : Number(revision)
+      )
+    )
   );
 }
