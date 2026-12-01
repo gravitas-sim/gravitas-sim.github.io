@@ -166,7 +166,9 @@ function build() {
       )
     );
     if (o.perBody) meaning.append(el('p', {}, t('overlay.perBody')));
-    const status = el('p', { class: 'rail-field-note', 'aria-live': 'polite' });
+    // Not a live region: the ring distances change every refresh, and a polite
+    // region would read them out again and again while the list is open.
+    const status = el('p', { class: 'rail-field-note' });
     listen(info, 'click', () => {
       const open = info.getAttribute('aria-expanded') !== 'true';
       info.setAttribute('aria-expanded', String(open));
