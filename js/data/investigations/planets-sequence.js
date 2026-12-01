@@ -331,7 +331,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '1.7682',
           source: { tool: 'period' },
-          misconceptions: moonSlips(1),
         },
         {
           id: 'e1',
@@ -339,7 +338,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00010',
           source: { tool: 'sigma' },
-          misconceptions: moonSlips(1),
         },
         {
           id: 'q2',
@@ -347,7 +345,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '3.5480',
           source: { tool: 'period' },
-          misconceptions: moonSlips(2),
         },
         {
           id: 'e2',
@@ -355,7 +352,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00025',
           source: { tool: 'sigma' },
-          misconceptions: moonSlips(2),
         },
         {
           id: 'q3',
@@ -363,7 +359,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '7.1413',
           source: { tool: 'period' },
-          misconceptions: moonSlips(3),
         },
         {
           id: 'e3',
@@ -371,7 +366,6 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00047',
           source: { tool: 'sigma' },
-          misconceptions: moonSlips(3),
         },
         {
           id: 'n1',
@@ -414,9 +408,22 @@ export const MOONS_OF_THE_GIANTS = {
           decimals: 3,
         },
       ],
-      validate: v => {
+      validate: (v, ctx, how) => {
         if (![v.q1, v.q2, v.q3, v.e1, v.e2, v.e3].every(Number.isFinite))
           return null;
+        // A reading taken with another moon selected is not that moon's.
+        const MOON = { q1: 1, e1: 1, q2: 2, e2: 2, q3: 3, e3: 3 };
+        if (
+          Object.keys(MOON).some(
+            id =>
+              how?.[id]?.s?.moon !== undefined && how[id].s.moon !== MOON[id]
+          )
+        )
+          return {
+            level: 'error',
+            message:
+              'A reading was taken with another moon selected. Set Moon to 1 for Io, 2 for Europa and 3 for Ganymede, and take that moon’s reading again.',
+          };
         if (near(v.q1, 2.3018, 0.05)) {
           return {
             level: 'error',
@@ -1419,90 +1426,12 @@ export const MOONS_OF_THE_GIANTS_ES = {
       title: '¿Qué seguridad tiene la suma?',
       body: 'Elige el <strong>Muestreo</strong> en el que confías: 0 es una imagen por noche, 1 la secuencia diseñada con tres noches horarias. Luego toma cada luna por turno con <strong>Luna</strong>, y pulsa <strong>Tomar la lectura</strong> junto a su periodo y junto a su incertidumbre. La página convierte cada periodo en un movimiento, forma el de Ío menos tres veces el de Europa más dos veces el de Ganímedes, y combina las tres incertidumbres: la de cada movimiento es 360&deg; × la incertidumbre del periodo ÷ el periodo al cuadrado, y las tres se suman en cuadratura, con pesos 1, 3 y 2.',
       fields: [
-        {
-          label: 'Periodo de Ío',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
-        {
-          label: 'Incertidumbre del periodo de Ío',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
-        {
-          label: 'Periodo de Europa',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
-        {
-          label: 'Incertidumbre del periodo de Europa',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
-        {
-          label: 'Periodo de Ganímedes',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
-        {
-          label: 'Incertidumbre del periodo de Ganímedes',
-          misconceptions: [
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
-            },
-            {
-              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
-            },
-          ],
-        },
+        { label: 'Periodo de Ío' },
+        { label: 'Incertidumbre del periodo de Ío' },
+        { label: 'Periodo de Europa' },
+        { label: 'Incertidumbre del periodo de Europa' },
+        { label: 'Periodo de Ganímedes' },
+        { label: 'Incertidumbre del periodo de Ganímedes' },
         { label: 'Movimiento de Ío, grados por día' },
         { label: 'Movimiento de Europa, grados por día' },
         { label: 'Movimiento de Ganímedes, grados por día' },
