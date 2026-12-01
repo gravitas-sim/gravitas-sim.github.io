@@ -391,6 +391,33 @@ test.describe('exploring a copy of a lesson scene', () => {
     await expect.poll(() => census(page)).toEqual(copyNames);
   });
 
+  test('focus goes to the lesson on return, and the bar follows the language', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    await boot(page, app);
+    await buildWorld(page);
+    await openLesson(page, 'black-holes');
+    await openMore(page);
+    await page.locator('#investigationExplore').click();
+    const bar = page.locator('#explorationBar');
+    await expect(bar).toBeVisible();
+    await expect(bar.locator('p')).toContainText('Exploring a copy of');
+    // A switch of language rewrites the bar's titles too, not only its words.
+    await page.evaluate(async () => {
+      const i18n = await import('/js/i18n/index.js');
+      await i18n.setLocale('es', { persist: true });
+    });
+    await expect(bar.locator('p')).toContainText('Explorando una copia de');
+    await expect(bar.locator('p')).not.toContainText(
+      'Black Holes by the Numbers'
+    );
+    await bar.locator('#explorationBack').click();
+    await expect(page.locator('#investigationPanel')).toBeVisible();
+    await expect(page.locator('#investigationTitle')).toBeFocused();
+  });
+
   test('a lesson’s reset keeps its meaning', async ({ page, app }) => {
     test.slow();
     await boot(page, app);
@@ -437,7 +464,10 @@ test.describe('the copy is withheld where an answer is held', () => {
     await boot(page, app);
     await openLesson(page, 'keplers-laws');
     // The first step holds nothing: the copy is offered.
-    await expect(page.locator('#investigationExplore')).toBeEnabled();
+    await expect(page.locator('#investigationExplore')).not.toHaveAttribute(
+      'aria-disabled',
+      'true'
+    );
     // Walk to the first step that holds an answer.
     const held = page.locator('#investigationPanel[data-answer-held]');
     for (let i = 0; i < 12 && !(await held.count()); i++) {
@@ -447,7 +477,13 @@ test.describe('the copy is withheld where an answer is held', () => {
     }
     await expect(held).toHaveCount(1);
     const button = page.locator('#investigationExplore');
-    await expect(button).toBeDisabled();
+    // Dimmed, not disabled: it stays reachable by keyboard, so its reason can be read, and pressing it does nothing.
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await openMore(page);
+    await button.focus();
+    await expect(button).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#explorationBar')).toHaveCount(0);
     await expect(page.locator('#investigationExploreWhy')).toContainText(
       'would show the answer'
     );

@@ -4552,6 +4552,10 @@
   .inv-explore-row .ui-button {
     min-height: 32px;
   }
+  .inv-explore-row .ui-button[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
 
   /* The copy of a lesson's scene: one line of chrome over the canvas. */
   .exploration-bar {

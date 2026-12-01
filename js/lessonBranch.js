@@ -34,6 +34,7 @@ import {
   surfaceClasses,
 } from './lessonScene.js';
 import { fitWanted, requestFit } from './lessonFrame.js';
+import { loadInvestigation } from './data/investigations/loaders.js';
 import { getWorldGeneration } from './physics.js';
 import { adoptStage, stageMemo } from './lesson/stageGate.js';
 import { branchWithheld, worldNoticeKey } from './lesson/branchContract.js';
@@ -82,7 +83,7 @@ export function initBranch(h, signal) {
     () => !(applying || branching || returning) && end(),
     opts
   );
-  onLocaleChange(() => (paintBar(), paintExplore()));
+  onLocaleChange(() => (renamed(), paintExplore()));
 }
 
 // --- Going in -------------------------------------------------------------------
@@ -203,7 +204,9 @@ function paintExplore() {
   if (!s.shown) return;
   button.textContent = t('inv.explore.button');
   button.title = t('inv.explore.hint');
-  button.disabled = Boolean(s.withheld);
+  // Dimmed, not disabled: a disabled button cannot be reached, and its reason is read from it.
+  if (s.withheld) button.setAttribute('aria-disabled', 'true');
+  else button.removeAttribute('aria-disabled');
   if (s.withheld)
     button.setAttribute('aria-describedby', 'investigationExploreWhy');
   else button.removeAttribute('aria-describedby');
@@ -245,6 +248,7 @@ export async function explore() {
     memo,
     id: lesson.id,
     opts: was?.opts ?? {},
+    sid: lesson.step.sid,
     scene: lesson.step.title,
     lesson: lesson.title,
   };
@@ -254,6 +258,28 @@ export async function explore() {
 }
 
 // --- The chrome -----------------------------------------------------------------
+
+/** The titles in the bar follow the language: resolved again from the ids, then drawn. */
+async function renamed() {
+  const c = copy;
+  if (c) {
+    try {
+      const inv = await loadInvestigation(c.id);
+      const n = {
+        lesson: inv?.title,
+        scene: inv?.steps.find(s => s.sid === c.sid)?.title,
+      };
+      if (copy === c)
+        Object.assign(c, {
+          scene: n.scene ?? c.scene,
+          lesson: n.lesson ?? c.lesson,
+        });
+    } catch (err) {
+      console.warn(err);
+    }
+  }
+  paintBar();
+}
 
 function paintBar() {
   if (!copy) {
@@ -307,15 +333,17 @@ export async function back() {
   const c = copy;
   if (!c || returning) return false;
   returning = true;
+  let opened = false;
   try {
     const r = await host.open(c.id, c.opts);
-    if (r?.ok === false || !host.lesson()) {
+    opened = Boolean(host.lesson());
+    if (r?.ok === false || !opened) {
       toast(t('inv.explore.backFailed'));
       return false;
     }
     apply(c.memo);
     // The step's roles follow the bodies just restored: a stage by id, a bound step by its matchers.
-    const onStage = c.memo.stage.entries.length > 0;
+    const onStage = (c.memo.stage?.entries.length ?? 0) > 0;
     if (onStage) adoptStage(c.memo.stage, allBodies());
     else requestFit(c.memo.fit);
     host.restored(onStage);
@@ -325,10 +353,30 @@ export async function back() {
     returning = false;
     end();
     announce(t('inv.explore.returned'));
+    // The button that was pressed is gone with the bar: focus goes to the lesson.
+    $('investigationTitle')?.focus?.();
     return true;
   } catch (err) {
     console.warn(err);
+    // A lesson half reopened and a copy cannot both be live: close the lesson,
+    // keeping what it borrowed, and stand the copy up again.
+    if (opened && host.lesson()) {
+      branching = true;
+      try {
+        host.close();
+      } catch (e) {
+        console.warn(e);
+      } finally {
+        branching = false;
+      }
+      try {
+        apply(c.memo);
+      } catch (e) {
+        console.warn(e);
+      }
+    }
     toast(t('inv.explore.backFailed'));
+    bar?.querySelector('button')?.focus();
     return false;
   } finally {
     returning = false;
