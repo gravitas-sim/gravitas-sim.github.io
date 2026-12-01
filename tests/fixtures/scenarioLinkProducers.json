@@ -41,15 +41,21 @@
       "rule": "the world's revision: 3 with r from 2, else prefix 2"
     },
     {
-      "site": "The lesson's help link, the lesson's step setup and the lesson's entry capture",
+      "site": "The lesson's help link and the lesson's step setup",
       "file": "js/investigations.js",
       "calls": {
         "encodePayload": 1,
-        "captureShareState": 1,
         "payloadFromSetup": 2
       },
-      "origin": "setup, declaration (a compiled setup that states revision) and capture (memory only)",
-      "rule": "payloadFromSetup stamps the current revision, or the stated one for a declaration; the capture stamps the world's"
+      "origin": "setup, and declaration (a compiled setup that states revision)",
+      "rule": "payloadFromSetup stamps the current revision, or the stated one for a declaration"
+    },
+    {
+      "site": "The lesson's entry capture, kept in memory for the exit restore and the exploration copy",
+      "file": "js/lessonScene.js",
+      "calls": {},
+      "origin": "capture (memory only)",
+      "rule": "the capture stamps the world's revision; never written to storage"
     },
     {
       "site": "The report's links",
