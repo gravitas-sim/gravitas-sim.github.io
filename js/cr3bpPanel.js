@@ -955,9 +955,8 @@ const inLesson = () =>
 
 /**
  * The pair is a restricted problem, tracer or not (the test puts one back),
- * and it is the lab's own world: only that scenario's rebuild reads the
- * lagrange_tracer_* settings the test writes, so in any other world with two
- * massive bodies the rebuild would discard the world and place nothing.
+ * in the lab's own world: only its rebuild reads the lagrange_tracer_*
+ * settings the test writes; elsewhere it would discard the world.
  */
 const pairHolds = system =>
   Boolean(
