@@ -90,12 +90,7 @@
           "id": "periods",
           "kind": "cardNumber",
           "card": "the 4:2:1 chain",
-          "values": [
-            1,
-            2.0073,
-            4.0441,
-            9.4331
-          ],
+          "values": [1, 2.0073, 4.0441, 9.4331],
           "tolerance": 0.005,
           "measure": "period of each moon over Io's, from the turns of its angle about Jupiter over the run"
         },
@@ -103,12 +98,7 @@
           "id": "axes",
           "kind": "cardNumber",
           "card": "a scale model",
-          "values": [
-            1,
-            1.591,
-            2.538,
-            4.463
-          ],
+          "values": [1, 1.591, 2.538, 4.463],
           "tolerance": 0.005,
           "measure": "semi-major axis of each moon over Io's, osculating, at t = 0"
         },
@@ -185,10 +175,7 @@
           "kind": "pattern",
           "card": "going all the way round, once every forty-six Io orbits",
           "measure": "the unwrapped Laplace argument over 46 Io orbits turns by 360 degrees within 20 percent (288 to 432), in one direction",
-          "range": [
-            288,
-            432
-          ]
+          "range": [288, 432]
         },
         {
           "id": "rate-estimate",

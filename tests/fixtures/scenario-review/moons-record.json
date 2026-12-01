@@ -599,6 +599,18 @@
           "note": "the Earth body's diameter field is 12742 km and its drawn radius 12 u"
         }
       ],
+      "discovery": {
+        "sentence": "The Moon's pull raises the tide on the near side of the Earth, and in this diagram the cramped orbit makes that pull far stronger than the real one.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "REFRAME",
+        "status": "REVISED",
+        "reason": "The card's claim, not the world, was wrong: 'accurate ... orbital mechanics' sits over a Moon drawn 2.9 Earth radii out (60.3 real) with G = 9000. The card now says which quantities are true (masses, diameters) and which are not (the distance, and G that carries it). A CORRECT world (about 725 u, G re-derived for a stated period) was not built: the tides lessons read this world's numbers, and no capture of both was taken (NOT RUN); the maintainer's choice."
+      },
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
@@ -716,7 +728,8 @@
           "bound": {
             "value": 0.03,
             "unit": "percent",
-            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit",
+            "absolute": 0.005
           },
           "pass": true,
           "status": "pass",
@@ -746,7 +759,8 @@
           ],
           "bound": {
             "bound": 90,
-            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -865,7 +879,8 @@
           "bound": {
             "value": 0.03,
             "unit": "percent",
-            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit",
+            "absolute": 0.005
           },
           "pass": true,
           "status": "pass",
@@ -895,7 +910,8 @@
           ],
           "bound": {
             "bound": 90,
-            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -1014,7 +1030,8 @@
           "bound": {
             "value": 0.03,
             "unit": "percent",
-            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit"
+            "measure": "|P_Callisto / P_Ganymede / (7/3) - 1| in percent; half a unit of the last stated digit",
+            "absolute": 0.005
           },
           "pass": true,
           "status": "pass",
@@ -1044,7 +1061,8 @@
           ],
           "bound": {
             "bound": 90,
-            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)"
+            "measure": "phi = lambda_Io - 3 lambda_Europa + 2 lambda_Ganymede, from osculating mean longitudes, over the run: the mean is within 10 degrees of 180 and the largest departure from 180 is below 90 degrees (it never circulates)",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -1080,6 +1098,18 @@
           "note": ""
         }
       ],
+      "discovery": {
+        "sentence": "The Laplace argument stays near 180 degrees while the periods are only near 4:2:1.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "REFRAME",
+        "status": "REVISED",
+        "reason": "One card number: Europa takes 0.3647% longer than two Io years from the built periods, and the card said 0.37%, outside half a unit of its last digit. The card says 0.36%. The world is untouched. Jupiter stays a star in the model: a run with Jupiter built as a gas giant of the same mass gave the same periods, axes and argument to every printed digit, so a CORRECT row was possible, but it moves broken-laplace-resonance's row, which makes no change here; 470 draws the star as a giant and 461 words the count."
+      },
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
@@ -1332,6 +1362,18 @@
           "note": ""
         }
       ],
+      "discovery": {
+        "sentence": "Move Europa one percent out and the Laplace argument runs through every value once in 46 Io orbits.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "KEEP",
+        "status": "REVIEWED CLEAR",
+        "reason": "The argument turns by 367 to 368 degrees in 46 Io orbits (committed 288 to 432), a fit of 8.0 degrees an Io orbit against 7.83. No row change."
+      },
       "verdictSuggested": {
         "verdict": "KEEP",
         "failing": [],
@@ -1438,7 +1480,8 @@
           ],
           "bound": {
             "bound": 150,
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": false,
           "status": "fail",
@@ -1470,7 +1513,8 @@
           "bound": {
             "bound": 150,
             "supersedes": "argument-librates",
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -1602,7 +1646,8 @@
           ],
           "bound": {
             "bound": 150,
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": false,
           "status": "fail",
@@ -1634,7 +1679,8 @@
           "bound": {
             "bound": 150,
             "supersedes": "argument-librates",
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -1766,7 +1812,8 @@
           ],
           "bound": {
             "bound": 150,
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over the run: mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": false,
           "status": "fail",
@@ -1798,7 +1845,8 @@
           "bound": {
             "bound": 150,
             "supersedes": "argument-librates",
-            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees"
+            "measure": "3 lambda_Pluto - 2 lambda_Neptune - varpi_Pluto over two libration periods (39,340 model years): mean within 10 degrees of 180 and largest departure from 180 below 150 degrees",
+            "centerTolDeg": 10
           },
           "pass": true,
           "status": "pass",
@@ -1850,6 +1898,18 @@
           "note": "bound (negative specific energy): the name misleads"
         }
       ],
+      "discovery": {
+        "sentence": "Pluto's resonant argument swings about 180 degrees and never circulates, so conjunctions stay near its aphelion.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "REFRAME",
+        "status": "REVISED",
+        "reason": "The world passes every committed claim once the run is long enough to hold a libration (two published libration periods, 39,340 model years; the first-run readings failed for the reason in the addendum of moons-claims.json). The third body is bound (specific energy -0.244, axis 1.36 Neptune's); its name misleads, and the when-orbits-lock lesson names it, so the geometry name stays and the card says so, in both languages. A published libration period is 73.7 s of play at the card's pace: the swing is seen over minutes, not within 60 s."
+      },
       "verdictSuggested": {
         "verdict": "KEEP",
         "failing": [],
@@ -2159,6 +2219,18 @@
           "note": ""
         }
       ],
+      "discovery": {
+        "sentence": "A probe at L4 stays in place in the rotating frame while a probe near L3 leaves.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "KEEP",
+        "status": "REVIEWED CLEAR",
+        "reason": "L4 holds to 1e-6 degrees, the L3 probe leaves (to 157 degrees from L3), Patroclus loops in 12.44 Jupiter years against 12.5, the wide probe circulates. No change."
+      },
       "verdictSuggested": {
         "verdict": "KEEP",
         "failing": [],
@@ -2211,7 +2283,8 @@
           "claim": "resonance-inside-ring",
           "value": 62.9961,
           "bound": {
-            "measure": "the 2:1 radius of the resonant moon lies between the ring's inner and outer particle radii"
+            "measure": "the 2:1 radius of the resonant moon lies between the ring's inner and outer particle radii",
+            "inside": true
           },
           "pass": true,
           "status": "pass",
@@ -2223,7 +2296,8 @@
           "claim": "shepherd-inside-ring",
           "value": 72,
           "bound": {
-            "measure": "the shepherd's orbital radius lies between the ring's inner and outer particle radii"
+            "measure": "the shepherd's orbital radius lies between the ring's inner and outer particle radii",
+            "inside": true
           },
           "pass": true,
           "status": "pass",
@@ -2308,6 +2382,18 @@
           "note": "leg s5.control.thinning of display-record.json, procedure of tools/tides-scenarios.mjs (seed 1)"
         }
       ],
+      "discovery": {
+        "sentence": "A resonant moon thins a ring at its 2:1 radius a little, and a heavier shepherd does not reliably clear a lane.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "REFRAME",
+        "status": "REVISED",
+        "reason": "The card said the shepherd clears a lane and the ring thins at the resonance; the held legs show neither (lane 0.94 against 0.6, thinning 0.776 against 0.75, excitation 1.12 against 3), and the investigation already says so. A scan of the shepherd's mass ratio at the committed run (3e-5 now: lane 0.94; 1e-4: 0.82; 1.5e-4: 0.43; 2e-4: 0.61; 2.5e-4: 0.69; 3e-4: 0.54; 1e-3: 0.67; 3e-3: 0.68; the control s5 passes at every value) gives no monotone value, so a passing mass would be a lucky draw of one seed and would move the lesson's quoted counts. The card now says what the legs show; the failed list is unchanged."
+      },
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
@@ -2413,6 +2499,18 @@
           "note": "recorded by the tides tool"
         }
       ],
+      "discovery": {
+        "sentence": "A loose clump inside the Roche limit is drawn into a stream at periapsis; the same clump farther out is not.",
+        "control": "NOT RUN: a control run by a student in the browser is left to 476 or 477"
+      },
+      "scene": {
+        "status": "NOT RUN: no browser run is recorded for this member; the scene record of tools/scene-record.mjs at 1366x800 and 375x812 is left to the browser checks"
+      },
+      "disposition": {
+        "disposition": "KEEP",
+        "status": "REVIEWED CLEAR",
+        "reason": "Every committed leg passes (stretch 16.2 against 4, control 1.24 against 2). The decision on this scenario's control is not recorded on v4, so it stays REVIEWED and unchanged."
+      },
       "verdictSuggested": {
         "verdict": "KEEP",
         "failing": [],

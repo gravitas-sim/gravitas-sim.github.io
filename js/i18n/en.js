@@ -926,7 +926,7 @@ export const EN = {
     'The Sun, Earth and Mars at their real distances and periods, and nothing else. Watched from outside, both planets go round the Sun the same way and never turn back. Switch the reference frame to Earth, in Tools, and Mars stops circling and starts drawing a loop that doubles back on itself. Nothing about the physics changed; only the frame did. That loop is the observation Ptolemy built epicycles to reproduce and Copernicus explained away, and here you can turn it on and off with one control.',
   'scenario.earth-moon-system.title': 'Earth-Moon System',
   'scenario.earth-moon-system.summary':
-    'A detailed simulation of the Earth-Moon system with accurate masses, orbital mechanics, and realistic appearances. Features Earth with its blue oceans and green continents, and the Moon with its characteristic gray surface and craters. Perfect for studying orbital dynamics and tidal effects.',
+    'Earth and the Moon with their real masses (the Moon has 0.0123 of the Earth mass), diameters and a circular orbit, but not their real distance: the Moon is drawn 2.9 Earth radii away where the truth is 60, and the gravitational constant is raised to carry that exaggeration, so read the distances as in a diagram. Earth is drawn 12 units across and the Moon 3, a ratio of 0.25 against the real 0.27. Use it to see an orbit and a tide-raising pull, not the true Earth-Moon scale.',
   'scenario.trappist-1-system.title': 'TRAPPIST-1 System',
   'scenario.trappist-1-system.summary':
     'A compact planetary system with seven Earth-sized worlds orbiting a cool red dwarf star just 40 light-years away. All planets are packed close to their tiny sun, with several in the habitable zone. Can you keep this delicate system stable?',
@@ -936,7 +936,7 @@ export const EN = {
     'Three six-solar-mass stars at the corners of an equilateral triangle, rotating rigidly about their common center. This is an exact solution of the three-body problem, found by Lagrange in 1772, and for three equal masses it is unstable: the triangle holds for a few turns and then comes apart. Built for one experiment - run it twice from starts that differ by fifteen hundred kilometers in a system a hundred and thirty million kilometers across, and watch how long the two runs stay together.',
   'scenario.galilean-resonance.title': 'Galilean Resonance: the Laplace lock',
   'scenario.galilean-resonance.summary':
-    'Io, Europa and Ganymede on the 4:2:1 chain Laplace explained in 1805, with Callisto outside it for contrast. The periods are not exactly 4:2:1 — Europa takes 0.37% longer than two Io years — and that near miss is the point: what holds them is the Laplace argument, which stays near 180 degrees instead of running through every value, so the three are never all in conjunction. Callisto sits within 0.03% of 7:3 with Ganymede and is in no resonance at all. A scale model, 100 times life size.',
+    'Io, Europa and Ganymede on the 4:2:1 chain Laplace explained in 1805, with Callisto outside it for contrast. The periods are not exactly 4:2:1 — Europa takes 0.36% longer than two Io years — and that near miss is the point: what holds them is the Laplace argument, which stays near 180 degrees instead of running through every value, so the three are never all in conjunction. Callisto sits within 0.03% of 7:3 with Ganymede and is in no resonance at all. A scale model, 100 times life size.',
   'scenario.broken-laplace-resonance.title':
     'Broken Laplace Resonance: one percent out',
   'scenario.broken-laplace-resonance.summary':
@@ -944,7 +944,7 @@ export const EN = {
   'scenario.pluto-and-neptune.title':
     'Pluto and Neptune: the 3:2 that protects',
   'scenario.pluto-and-neptune.summary':
-    "Pluto's orbit crosses Neptune's, and they have never come close. The 3:2 resonance is why: Pluto goes round twice for every three Neptune years, and the resonant argument librates about 180 degrees rather than circulating — so every conjunction happens near Pluto's aphelion, far outside Neptune's reach. A third body runs almost the same orbit from outside the resonance; watch what becomes of it. True scale; one second is about 270 years.",
+    "Pluto's orbit crosses Neptune's, and they have never come close. The 3:2 resonance is why: Pluto goes round twice for every three Neptune years, and the resonant argument librates about 180 degrees rather than circulating — so every conjunction happens near Pluto's aphelion, far outside Neptune's reach. A third body, the Unbound Wanderer, runs an orbit 4% wider, outside the resonance; its name misleads, as it is bound to the Sun. Watch where it goes. True scale; one second is about 270 years.",
   'scenario.jupiter-trojans.title':
     'Jupiter Trojans: the 1:1 co-orbital resonance',
   'scenario.jupiter-trojans.summary':
@@ -1030,7 +1030,7 @@ export const EN = {
     "An accurate simulation of our Solar System's Kuiper Belt featuring real dwarf planets (Pluto, Eris, Haumea, Makemake), large KBOs (Quaoar, Sedna, Orcus, Varuna), and smaller objects (Ixion, Huya, 2002 AW197) with realistic masses and orbital properties.",
   'scenario.ring-gap.title': 'Ring Gap: a moon and a ring',
   'scenario.ring-gap.summary':
-    'A Saturn-mass planet, a ring of 200 particles, a resonant moon whose 2:1 resonance falls inside the ring and a shepherd moon inside it. A scale model: lengths are stretched and G carries the exaggeration, and both moons are far heavier than Mimas and Pan so that twenty orbits can show the effect. The ring thins at the resonance and clears a lane about the shepherd; it does not empty, because its particles do not collide.',
+    'A Saturn-mass planet, a ring of 200 particles, a resonant moon whose 2:1 resonance falls inside the ring and a shepherd moon inside it. A scale model: lengths are stretched and G carries the exaggeration, and both moons are far heavier than Mimas and Pan so that twenty orbits can show something. The honest result is modest: the ring thins somewhat at the resonance, the shepherd opens no clear lane, and the ring does not empty, because its particles do not collide.',
   'scenario.roche-pass.title': 'Roche Pass: a clump inside the limit',
   'scenario.roche-pass.summary':
     'A planet and a loose clump of 60 particles on an orbit whose closest point is 1.3 planet radii from the planet’s center, inside both the rigid and the fluid Roche limit for the clump’s density, as Shoemaker-Levy 9 was at Jupiter. A scale model with Newtonian gravity only: the clump is a softened swarm, so it is drawn into a stream at the pass and also loosens slowly by itself.',
