@@ -874,7 +874,7 @@ const buildObjectPicker = () => {
   const orbit = document.createElement('button');
   orbit.type = 'button';
   orbit.id = 'orbitHelperBtn';
-  orbit.className = 'object-picker-stop';
+  orbit.className = 'object-picker-orbit';
   orbit.setAttribute('role', 'menuitem');
   orbit.setAttribute('aria-haspopup', 'dialog');
   orbit.textContent = t('rail.orbitHelper');
@@ -1340,7 +1340,7 @@ export function initObjectPicker() {
       if (!keys.includes(event.key)) return;
       const items = [
         ...objectPicker.querySelectorAll(
-          '.object-picker-item, .object-picker-stop'
+          '.object-picker-item, .object-picker-stop, .object-picker-orbit'
         ),
       ];
       if (!items.length) return;

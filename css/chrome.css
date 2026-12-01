@@ -2717,7 +2717,8 @@
     white-space: nowrap;
   }
 
-  .object-picker-stop {
+  .object-picker-stop,
+  .object-picker-orbit {
     width: 100%;
     margin-top: var(--space-2);
     padding: var(--space-2);
@@ -2731,7 +2732,9 @@
   }
 
   .object-picker-stop:hover,
-  .object-picker-stop:focus-visible {
+  .object-picker-stop:focus-visible,
+  .object-picker-orbit:hover,
+  .object-picker-orbit:focus-visible {
     background: var(--surface-3);
     color: var(--text-primary);
   }
