@@ -4088,7 +4088,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "e09761405699cb795b24238ed76d7c05bfdee391303a0f0e3dc5fcc925493e82",
+      "hash": "e471c0d8ac5ed5bcbc357b6703a87a5f77ca07787c5606ee813cc46a7ea03a29",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
