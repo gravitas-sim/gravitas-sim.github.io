@@ -16,7 +16,7 @@ import {
   escapeHtml as escape,
   prose,
 } from '../lessonMarkup.js';
-import { announce } from '../notify.js';
+import { announce, loadFailed } from '../notify.js';
 import { formatTime } from '../units.js';
 import { checkAnswer, gradeAnswer, toleranceFor } from '../answerCheck.js';
 import {
@@ -101,21 +101,28 @@ export function runsModule(m) {
   return (slots.runs = m);
 }
 
-let lost = false; // a lazy module failed to load: Next stops waiting for the estimate box
+const lost = new Set(); // lazy modules that failed to load, by slot; cleared when one later arrives
 /** Fetch the run and reveal code with the step that needs it: offline, the lesson opens. */
 export function fetchSeams(step, again) {
-  const get = (needed, load, use) =>
+  const get = (name, needed, load, use) =>
     needed &&
     load().then(
-      m => (use(m), again()),
-      () => (lost = true)
+      m => (lost.delete(name), use(m), again()),
+      err => {
+        lost.add(name);
+        for (const p of document.querySelectorAll('[data-est-wait]'))
+          p.textContent = t('failure.load');
+        loadFailed(() => fetchSeams(step, again), err);
+      }
     );
   get(
+    'runs',
     step.variation && !slots.runs,
     () => import('../lesson/runs.js'),
     runsModule
   );
   get(
+    'reveal',
     (step.evidence || ['estimate', 'short'].includes(step.kind)) &&
       !slots.reveal,
     () => import('./reveal.js'),
@@ -248,7 +255,7 @@ export function stepMarkup(step, c) {
   if (step.kind === 'estimate')
     parts.push(
       slots.reveal?.estimate(step, c) ??
-        `<p class="inv-held" data-est-wait>${escape(t('inv.card.loading'))}</p>`
+        `<p class="inv-held" data-est-wait>${escape(t(lost.has('reveal') ? 'failure.load' : 'inv.card.loading'))}</p>`
     );
   else if (step.type === 'predict' || step.kind === 'choice') {
     const locked = saved !== undefined;
@@ -1386,7 +1393,7 @@ export function roleEchoesName(label, name) {
 export const estimateHolds = () =>
   bound?.currentStep()?.kind === 'estimate' &&
   !slots.reveal &&
-  !lost &&
+  !lost.has('reveal') &&
   (announce(t('inv.card.loading')), true);
 
 /** Reset a docked panel's "What am I looking at?" button for the step drawn (words: js/explainers.js). */

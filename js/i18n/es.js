@@ -1428,6 +1428,7 @@ export const ES = {
   'inv.action.back': 'Atrás',
   'inv.action.back.hint': 'Paso anterior (Mayús + flecha izquierda)',
   'reset.scene': 'Restablecer la escena',
+  'reset.done': 'Escena restablecida.',
   'reset.scene.hint':
     'Reconstruye la escena de este paso. Tus respuestas no cambian.',
   'reset.scene.none':
