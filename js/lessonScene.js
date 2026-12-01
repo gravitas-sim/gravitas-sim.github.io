@@ -413,6 +413,30 @@ export function evidenceSnapshot({
   });
 }
 
+/**
+ * Take down the life-stage illustration, on a step change as well as on close:
+ * the overlay names a body and a moment, and both belong to one screen, so a
+ * cloud left around a restaged star would look like a rendering bug.
+ * @returns {void}
+ */
+export function clearEvolutionScene() {
+  const o = state.evolutionOverlay;
+  if (!o) return;
+  o.active = false;
+  o.bodyId = null;
+  o.frame = null;
+  o.lostFraction = 0;
+  o.stillFrame = false;
+}
+
+/** Take the wave crests off the canvas. */
+export function clearWavefronts() {
+  const o = state.gwWaveOverlay;
+  if (!o) return;
+  o.active = false;
+  o.crests = [];
+}
+
 /** Drop everything. Tests only: a page has one lesson panel. */
 export function resetLessonSceneForTests() {
   releaseModelOwnership();
@@ -420,6 +444,39 @@ export function resetLessonSceneForTests() {
   leaveScope(scope);
   owned = [];
   setBodySelector(null);
+}
+
+/**
+ * The whole world in the share-link format, with the camera and the clock: the
+ * one capture a lesson's entry and the exploration copy are both made from.
+ * @returns {?object} The payload, or null when the capture failed
+ */
+export function captureSandbox() {
+  try {
+    return command('captureShareState')({
+      kind: 'full',
+      includeCamera: true,
+      forExperiment: true,
+    });
+  } catch (err) {
+    console.warn(err);
+    return null;
+  }
+}
+
+/** A planet's surface class by body id: drawn, but not in the share-link codec. */
+export const surfaceClasses = () =>
+  allBodies().flatMap(b =>
+    b.density === undefined ? [] : [[b.id, b.density]]
+  );
+
+/** Put the surface classes from surfaceClasses() back on the bodies now in the world. */
+export function applySurfaceClasses(list) {
+  const all = allBodies();
+  for (const [id, density] of list || []) {
+    const b = all.find(x => x.id === id);
+    if (b) b.density = density;
+  }
 }
 
 /** Put the reader's own world back (the pairs from leaveLessonScope()); true if it was. */
@@ -430,6 +487,7 @@ export function restoreSandbox(saved) {
   if (!Array.isArray(payload.b) || payload.b.length === 0) return false;
   try {
     command('applyShareState')(JSON.parse(JSON.stringify(payload)));
+    applySurfaceClasses(saved.density);
     return true;
   } catch (err) {
     console.warn(err);

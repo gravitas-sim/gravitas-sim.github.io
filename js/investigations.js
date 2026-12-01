@@ -198,6 +198,8 @@ import {
   allBodies,
   bindRoles,
   boundRoles,
+  clearEvolutionScene,
+  clearWavefronts,
   restoreSandbox,
   restoreSelection,
   roleBody,
@@ -212,6 +214,7 @@ import {
   selectRole,
   selectableBodies,
 } from './lessonScene.js';
+import * as branch from './lessonBranch.js';
 
 export { checkAnswer };
 export { closeBrowser, openBrowser };
@@ -588,7 +591,8 @@ function bindStepRoles(force, fresh) {
   canvasMod?.enterCanvas(canvas, force);
   if (quiet) return;
   if (stage) {
-    const { problems } = applyStage(stage, { force });
+    const { problems, built } = applyStage(stage, { force });
+    if (built) timeline.resetTimeline();
     // Its fit is asked for here and taken on the panel's tick, after layout and
     // after the boot has finished with the camera.
     warn(problems, 'staged star');
@@ -628,30 +632,6 @@ function applyLocks() {
   // A lesson can refuse the overlay its borrowed scenario switches on.
   const sweepOk = step?.wedgeOf || step?.showAreaSweep;
   setAreaSweepSuppressed(lock.areaSweep === false && !sweepOk);
-}
-
-/**
- * Take down the life-stage illustration, on a step change as well as on close:
- * the overlay names a body and a moment, and both belong to one screen, so a
- * cloud left around a restaged star would look like a rendering bug.
- * @returns {void}
- */
-function clearEvolutionScene() {
-  const o = state.evolutionOverlay;
-  if (!o) return;
-  o.active = false;
-  o.bodyId = null;
-  o.frame = null;
-  o.lostFraction = 0;
-  o.stillFrame = false;
-}
-
-/** Take the wave crests off the canvas. */
-function clearWavefronts() {
-  const o = state.gwWaveOverlay;
-  if (!o) return;
-  o.active = false;
-  o.crests = [];
 }
 
 /** Hand the simulation back to the user when a lesson closes. */
@@ -882,7 +862,9 @@ function renderStep() {
   renderProbe();
   figures?.point(step, { roleBody, announce, objects: els.objects });
   renderFooter();
-  syncReset(resetKit(step));
+  const kit = resetKit(step);
+  syncReset(kit);
+  branch.syncExplore(kit);
   bindStepInputs({
     els: () => els,
     responses: () => responses,
@@ -2116,30 +2098,8 @@ export async function openInvestigation(id, opts = {}) {
   if (infoBox) infoBox.classList.remove('showUI', 'show');
   // What the lesson borrows, saved once (entering is idempotent), so "close the
   // lesson and you are back where you were" is true rather than nearly true.
-  enterLessonScope({
-    selection: state.selectedObject
-      ? { id: state.selectedObject.object?.id ?? null, generation: null }
-      : null,
-    paused: state.paused,
-    zoom: state.zoom,
-    pan: state.pan ? { ...state.pan } : null,
-    // The whole world, in the share-link format, captured once here.
-    sandbox: (() => {
-      try {
-        return captureShareState({
-          kind: 'full',
-          includeCamera: true,
-          forExperiment: true,
-        });
-      } catch (err) {
-        console.warn(err);
-        return null;
-      }
-    })(),
-    // What the sandbox was, so a restore can tell whether it is putting back
-    // the world it saved or trampling one the reader has since chosen.
-    sandboxGeneration: getWorldGeneration(),
-  });
+  const values = branch.entering(id, opts);
+  if (enterLessonScope(values)) branch.opened(values.sandbox);
   // rebuild: the simulation on screen belongs to whatever the student was doing
   // before, not to the step they are resuming at.
   try {
@@ -2197,7 +2157,9 @@ export function closeInvestigation() {
   // Then the stage goes, or its bodies are still on the canvas when the
   // restored world arrives and the reader gets both.
   clearStage();
-  if (ours && restoreSandbox(saved)) restoreSelection(saved.selection);
+  // A branch to a copy keeps what was borrowed for the way back instead.
+  if (!branch.take(saved) && ours && restoreSandbox(saved))
+    restoreSelection(saved.selection);
   appliedSetup = null;
   pinLessonStep(null);
   if (els.objectsWrap) els.objectsWrap.hidden = true;
@@ -2430,6 +2392,26 @@ const restartHost = {
   },
   go: (index, rebuild) => goToStep(index, { rebuild }),
   kept: { drafts, earlierFor, forgetKept, keepEarlier },
+};
+
+/** What the exploration copy asks of the lesson (js/lessonBranch.js). */
+const branchHost = {
+  lesson: () =>
+    active && !authoring
+      ? {
+          id: active.id,
+          title: active.title,
+          steps: active.steps,
+          step: currentStep(),
+          visited,
+        }
+      : null,
+  close: closeInvestigation,
+  open: (id, opts) => openInvestigation(id, opts),
+  restored: onStage => {
+    if (!onStage) bindStepRoles(false);
+    timeline.setParkedPause(state.paused);
+  },
 };
 
 /** Put what this step shows (scene, instrument) back to its start; answers stay. */
@@ -2741,6 +2723,7 @@ export function initInvestigations({ signal } = {}) {
   });
 
   els.resetScenario?.addEventListener('click', resetStepScene);
+  branch.initBranch(branchHost, signal);
   initSheet({ announce, save }, signal);
 
   els.finishClose?.addEventListener('click', closeFinish);
