@@ -77,7 +77,7 @@ export function reportOf(
     .filter(id => !guide.steps.some(s => s.id === id))
     .sort()
     .map(id => {
-      const { typed, choice, passed } = old[id];
+      const { typed, choice, passed } = old[id] ?? {};
       const r = Object.hasOwn(guide.retired ?? {}, id) ? guide.retired[id] : {};
       return {
         step: id,

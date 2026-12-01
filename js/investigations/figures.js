@@ -194,6 +194,8 @@ let kit = {};
 export const setKit = k => (kit = k);
 
 const SRC = ':src';
+/** A reading's source label, in the language now in use where the lesson gave one to translate. */
+export const sourceLabel = s => plain(kit.lessonText(s.o ?? s.l));
 const NUMBER = /[−+-]?\d+(?:[.,]\d+)*(?:e[+-]?\d+)?/i;
 const plain = s => String(s ?? '').replace(/<[^>]*>/g, '');
 const attr = x => escape(x).replace(/"/g, '&quot;');
@@ -238,7 +240,7 @@ const note = raw => {
   return s
     ? s.k === 't'
       ? t('inv.take.typed')
-      : t('inv.take.from', { what: s.l })
+      : t('inv.take.from', { what: sourceLabel(s) })
     : '';
 };
 
@@ -365,6 +367,7 @@ function rowFor(host, src) {
       src.probe !== undefined
         ? step.probe?.(host.probeContext())?.map(r => ({
             ...r,
+            raw: r.label,
             label: kit.lessonText(r.label),
             value: kit.lessonText(String(r.value)),
           }))
@@ -410,6 +413,8 @@ function takeField(host, el, fid) {
           r: src.probe ?? src.tool,
           x: text,
           l: plain(row.label),
+          // The label as the lesson wrote it, translated when drawn.
+          ...(typeof row.raw === 'string' ? { o: row.raw } : {}),
           b: ctx.selected?.name,
           t: ctx.clock?.(),
           s: tool?.values,

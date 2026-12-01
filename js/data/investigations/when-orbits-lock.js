@@ -1408,8 +1408,8 @@ const WHEN_ORBITS_LOCK = {
       body: `A colleague sends you a newly discovered pair of bodies. The period
              ratio is 1.9987 — 0.065% from 2:1, about twelve times closer than
              chance. They have integrated the system for the equivalent of forty
-             conjunction cycles and the 2:1 resonant argument stayed within 30°
-             of a constant value the whole time, drifting slowly in one
+             conjunction cycles and the 2:1 resonant argument stayed inside a
+             total span of 30° the whole time, drifting slowly in one
              direction.`,
       prompt: 'What should the paper claim?',
       options: [

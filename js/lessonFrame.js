@@ -456,7 +456,14 @@ const acted = e => {
 };
 let armed = false;
 const bodies = () => allBodies().length;
-const massOf = () => new Map(allBodies().map(b => [b.id, b.mass]));
+// A model-owned body's mass is the instrument's (a lives-of-stars playhead
+// rewrites it on every repaint), never the student's change.
+const massOf = () =>
+  new Map(
+    allBodies()
+      .filter(b => !b.model_owned)
+      .map(b => [b.id, b.mass])
+  );
 /**
  * Whether the student changed the bodies this step drew (placed, launched,
  * removed, burned or reweighed one), as opposed to running or pausing the
@@ -623,6 +630,8 @@ export function syncReset(step) {
   shown = step;
   noteScene(step);
   paintReset(step);
+  // The note is drawn hidden with the step (a redraw for a language or an instrument arriving): say it again.
+  noteAltered(document.querySelector('[data-altered]'));
 }
 
 function paintReset(step) {
@@ -656,6 +665,7 @@ export const resetSaid = step => resetWords().then(m => m.resetSaid(step));
 
 onLocaleChange(() => {
   draw();
+  paint();
   if (shown) paintReset(shown);
   if (leaving) railWords();
   lateWords();

@@ -111,6 +111,7 @@ export function openCartridgePanel(ctx) {
               checked: notes,
               onchange: e => {
                 notes = e.target.checked;
+                made = '';
                 draw();
                 host.querySelector('#cc-notes')?.focus();
               },

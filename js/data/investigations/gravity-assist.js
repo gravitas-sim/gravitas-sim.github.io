@@ -187,8 +187,8 @@ const GRAVITY_ASSIST = {
       title: 'The simplest possible flyby',
       body: `On screen is the least cluttered version of that maneuver anybody
              could build. A planet of five Jupiter masses, drifting through
-             empty space at 2.83 kilometers per second. An Earth-mass spacecraft
-             crossing its path. <strong>Nothing else at all</strong> — no star,
+             empty space at 2.83 kilometers per second. A spacecraft with a millionth
+             of the planet's mass crossing its path. <strong>Nothing else at all</strong> — no star,
              no other planets, no light.
              \n\nThe missing star is the important part. With nothing else in the
              universe, the planet travels in a perfectly straight line at a
@@ -465,6 +465,7 @@ const GRAVITY_ASSIST = {
     {
       sid: 'why-not-mirror-image',
       bind: ASSIST,
+      requires: ['write-down-both-columns'],
       type: 'question',
       kind: 'choice',
       title: 'Why is the loss smaller than the gain?',

@@ -228,8 +228,12 @@ function progressItems() {
       )
       .join('')}</li>`;
   const top = readResume()[0];
+  const topName = top
+    ? pick(top.title) ||
+      L('The last item you opened', 'El último elemento que abriste')
+    : '';
   const lead = top
-    ? `<li class="mw-item"><div class="mw-what"><div class="mw-title">${esc(L('Where you left off', 'Donde lo dejaste'))}</div><div class="mw-facts"><span><a href="${esc(top.route)}" aria-label="${esc(L('Open', 'Abrir'))}: ${esc(pick(top.title) || top.id)}">${esc(pick(top.title) || top.id)}</a></span></div></div></li>`
+    ? `<li class="mw-item"><div class="mw-what"><div class="mw-title">${esc(L('Where you left off', 'Donde lo dejaste'))}</div><div class="mw-facts"><span><a href="${esc(top.route)}" aria-label="${esc(L('Open', 'Abrir'))}: ${esc(topName)}">${esc(topName)}</a></span></div></div></li>`
     : '';
   return [
     ...(lead ? [lead] : []),

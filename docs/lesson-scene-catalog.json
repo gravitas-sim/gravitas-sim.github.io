@@ -36291,7 +36291,9 @@
      "actions": [
       "choose-an-option"
      ],
-     "requires": [],
+     "requires": [
+      "write-down-both-columns"
+     ],
      "reveal": null,
      "asks": {
       "choice": true,

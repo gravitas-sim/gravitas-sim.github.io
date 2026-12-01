@@ -3,6 +3,7 @@
 
 export const ES_LINKED = {
   'inv.plot.row': 'Fila',
+  'inv.plot.slope': 'pendiente {n}',
   'inv.plot.missing': 'sin valor',
   'inv.plot.read': '{point}: {xl} {x}, {yl} {y}',
   'inv.plot.described':

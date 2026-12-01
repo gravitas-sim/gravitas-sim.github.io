@@ -325,9 +325,16 @@ async function reuse() {
     for (const n of notes) n.setAttribute('role', 'note');
     $('kitReuseRevised').replaceChildren(...notes);
     $('kitReuseRevised').hidden = !notes.length;
+    // A revised step has a successor offered below: it is counted as revised,
+    // not as removed (its id is still the one the check found missing).
+    const revisedN = words.revisedSteps(a, here).filter(x => x.toTitle).length;
     out.textContent = r.clean
       ? T('reuse.clean', { n: r.present })
-      : `${T('reuse.dirty', { ...r, revised: '' })} ${r.reissued ? T('reuse.reissued') : ''}`;
+      : `${T('reuse.dirty', {
+          ...r,
+          missing: r.missing - revisedN,
+          revised: revisedN ? T('reuse.revisedCount', { n: revisedN }) : '',
+        })} ${r.reissued ? T('reuse.reissued') : ''}`;
     $('kitReuseUse').hidden = !reissued;
   } catch {
     out.textContent = T('reuse.failed');

@@ -14,7 +14,7 @@
 import { setSimGravitationalConstant } from '../units.js';
 import { clearFrameHistory } from '../referenceFrame.js';
 import { SOLAR_MASS_KG, SOLAR_MASS_UNIT } from '../constants.js';
-import { currentTier } from '../quality.js';
+import { currentTier, worldReplaced } from '../quality.js';
 import { trailReferenceStep, trailSpanTime } from '../trailSpan.js';
 
 // Global state variables
@@ -547,6 +547,7 @@ let interventionEpoch = 0;
 /** Invalidate the physics caches. Call after repopulating the object lists. */
 export const bumpWorldGeneration = () => {
   worldGeneration++;
+  worldReplaced();
 };
 
 /**

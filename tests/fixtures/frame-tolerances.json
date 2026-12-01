@@ -11,7 +11,7 @@
     "alsoJudged": "the pair frame's origin against an independent mass-weighted mean (plain sums) at every tick, same bound"
   },
   "leg2": {
-    "what": "engine: lagrange-point-lab as built (seed 1; primary 1, secondary 0.03 solar masses, so mu = 0.0291 under ROUTH_MU = 0.0385; tracer fraction 1e-9 under MAX_TRACER_FRACTION = 1e-6; the pair placed on a circular orbit, eccentricity within MAX_ECCENTRICITY = 0.01), with the tracer moved to L4 from lagrangePoints(mu) at rest in the rotating frame, stepped as the page steps it (frameAdvance then substepPlan, inside the engine's seeded stream) for five periods of the pair; the tracer's displacement in the rotating frame from its starting rotating position",
+    "what": "engine: lagrange-point-lab as built (seed 1; primary 1, secondary 0.03 solar masses, so mu = 0.0291 under ROUTH_MU = 0.0385; tracer fraction 1e-12 under MAX_TRACER_FRACTION = 1e-6; the pair placed on a circular orbit, eccentricity within MAX_ECCENTRICITY = 0.01), with the tracer moved to L4 from lagrangePoints(mu) at rest in the rotating frame, stepped as the page steps it (frameAdvance then substepPlan, inside the engine's seeded stream) for five periods of the pair; the tracer's displacement in the rotating frame from its starting rotating position",
     "scenario": "lagrange-point-lab",
     "seed": 1,
     "periods": 5,
