@@ -263,4 +263,96 @@ describe('the Compare table', () => {
     pins.push(view('C', [row('Mass', '4')]));
     expect(patchCompare(card, pins)).toBe(false);
   });
+
+  test('swapped pins or a renamed body are a rebuild, not stale headers', () => {
+    const say = id => id;
+    const pins = [view('A', [row('Mass', '1')]), view('B', [row('Mass', '2')])];
+    const card = document.createElement('div');
+    card.innerHTML = renderCompare(pins, say);
+    expect(patchCompare(card, [pins[1], pins[0]])).toBe(false);
+    const renamed = [view('A2', [row('Mass', '1')]), pins[1]];
+    expect(patchCompare(card, renamed)).toBe(false);
+  });
+});
+
+describe('the list follows the scene', () => {
+  const flush = () => new Promise(r => setTimeout(r, 0));
+
+  test('Space on the list does not reach the pause shortcut', async () => {
+    body(planets, 'Planet', 'Earth', 1);
+    const host = document.createElement('div');
+    document.body.append(host);
+    await syncBodiesPanel(host, true);
+    let reached = 0;
+    const spy = () => reached++;
+    window.addEventListener('keydown', spy);
+    const list = host.querySelector('#bodiesList');
+    list.dispatchEvent(
+      new KeyboardEvent('keydown', {
+        key: ' ',
+        bubbles: true,
+        cancelable: true,
+      })
+    );
+    window.removeEventListener('keydown', spy);
+    expect(reached).toBe(0);
+    await syncBodiesPanel(host, false);
+  });
+
+  test('a close that comes while the words load leaves nothing open', async () => {
+    body(planets, 'Planet', 'Earth', 1);
+    const host = document.createElement('div');
+    const opening = syncBodiesPanel(host, true);
+    await syncBodiesPanel(host, false);
+    await opening;
+    expect(bodiesPanelOpen()).toBe(false);
+    expect(host.childElementCount).toBe(0);
+  });
+
+  test('unnamed bodies are numbered the way the announcement says them', () => {
+    const a = body(planets, 'Planet', '', 2);
+    const b = body(planets, 'Planet', '', 1);
+    const names = rankedBodies().map(e => [e.body, e.name]);
+    expect(names).toEqual([
+      [a, 'planet 1'],
+      [b, 'planet 2'],
+    ]);
+    return import('../js/bodyNames.js').then(m => {
+      expect(m.bodyName(a, 'Planet')).toBe('planet 1');
+      expect(m.bodyName(b, 'Planet')).toBe('planet 2');
+    });
+  });
+
+  test('a merge ahead of the cursor does not move it or choose the removed body', async () => {
+    const heavy = body(planets, 'Planet', 'Heavy', 9);
+    const mid = body(planets, 'Planet', 'Mid', 5);
+    body(planets, 'Planet', 'Light', 1);
+    const chosen = [];
+    setBodySelector(b => chosen.push(b));
+    const host = document.createElement('div');
+    document.body.append(host);
+    await syncBodiesPanel(host, true);
+    const list = host.querySelector('#bodiesList');
+    const key = k =>
+      list.dispatchEvent(
+        new KeyboardEvent('keydown', {
+          key: k,
+          bubbles: true,
+          cancelable: true,
+        })
+      );
+    key('ArrowDown'); // on Mid
+    // Heavy merges away and a render follows.
+    heavy.alive = false;
+    planets.splice(planets.indexOf(heavy), 1);
+    host.querySelector('#bodiesSearch').dispatchEvent(new Event('input'));
+    await flush();
+    await flush();
+    expect(
+      host.querySelector('.bodies-row.is-active .bodies-name').textContent
+    ).toBe('Mid');
+    key('Enter');
+    expect(chosen[0]).toBe(mid);
+    await syncBodiesPanel(host, false);
+  });
 });

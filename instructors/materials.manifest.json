@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "0d347a0a882a154202e292d2061f6de4d4b32ab987ca73572c223dcd9e4d7970",
+  "sourceDigest": "af81c8e7fb8ec50677f0ac72c661a71d2a0b795aa54faee95258b7c1eb8b67fe",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -239,8 +239,8 @@
     "js/data/investigations/phases-and-eclipses.js": "80696f8ad21b26df2bbb508da4c8e95ea03dd88e839cb8abca4907b961d51d2b",
     "js/data/investigations/photometric-calibration-sequence.js": "5d41f7404360b798ae64cec372a0d7b2b2cee8ef6e166ed14b54be1bfe960219",
     "js/data/investigations/plan-a-night.js": "aad44979cf3537bb327573adccac95bf8612aa788ccbdcbcf5108124daa86bac",
-    "js/data/investigations/planets-guides.js": "4ab2d8473f25cc18576c48c3bffbe0e0785e8a1b99440d1f2856db10e68b6825",
-    "js/data/investigations/planets-sequence.js": "a5650956c8efd5d11a44f5d61319d17ca7cac63a5915233f03190e0fda8ef6da",
+    "js/data/investigations/planets-guides.js": "87b4dd4d101e5d5604e3a04a1abfca17e12b3687f473dd8e1fc0dabf8082120a",
+    "js/data/investigations/planets-sequence.js": "e5be47aa837ae8aeb08e3113d3dda94cc0e7b6822f1a37946d13bf63e1a8cbc3",
     "js/data/investigations/power-law-gravity.js": "0241b8aad06dcc34b466b80c8764ee54495897a10ed40d4f622fd0fbb989e2e1",
     "js/data/investigations/radial-velocity.js": "8b7e65d273265060bd542f37277c27a6d64e4e921530672c4c55585747e4a1af",
     "js/data/investigations/refitting-a-transit.js": "232cef3db5c38d2eb2abc9dd1a49b53b9ed8a3c33aa23522e4b30cc3d23ed6d9",
@@ -296,7 +296,7 @@
     "js/i18n/en.activities.js": "f20cf171d13a956aed5e7f15319f7ef93a918ccbc803fd441e5b08394488d5d5",
     "js/i18n/en.exoplanet.js": "a87e5ac1dae771959915b86b2c4caee978f5c47facb593ca5371bda37e0528b3",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
-    "js/i18n/en.js": "046c234525079f1e707a3eba03a601fe6b95ceea69a141138ac8b5d899957d31",
+    "js/i18n/en.js": "77c3fc728fa6989264ad779730b99c6268a2630d8b894006e2291d24d5e2e3b6",
     "js/i18n/en.lab3dGuides.js": "16c0b1b8e69ec216b5a57a361e90aa854e3fef39b86242612370c7c71aaf7520",
     "js/i18n/en.missionLabGuides.js": "6c859aefad385c14245218a4d53514fb35ce1443c1fcb3b055575137a6a6d086",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "c3ff0f514d343fa192e30d16cbb29e1ceb7d92c4b0514d296f087040aef2319e"
+  "contentDigest": "dc4bffcc09fef5d25fbdb6f212329a13f4b6e5538b7b8a05bb5bc23bc1882a32"
 }

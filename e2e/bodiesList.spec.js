@@ -47,8 +47,19 @@ async function openBodies(page) {
 const rowNames = page =>
   page.locator('#bodiesList .bodies-name').allTextContents();
 
-/** The scenario, paused, in the language asked for. */
-async function boot(page, app, locale = 'en', scenario = 'solar-system') {
+/**
+ * The scenario, paused, in the language asked for. `fullTier` pins the quality
+ * tier before the world is built: the measurement behind the automatic tier
+ * drops a loaded runner to the low tier, which caps the population a scenario
+ * builds, and a test about a crowd cannot have its crowd depend on the load.
+ */
+async function boot(
+  page,
+  app,
+  locale = 'en',
+  scenario = 'solar-system',
+  { fullTier = false } = {}
+) {
   await page.addInitScript(l => {
     try {
       window.localStorage.setItem('gravitas_locale', l);
@@ -57,6 +68,16 @@ async function boot(page, app, locale = 'en', scenario = 'solar-system') {
     }
   }, locale);
   await app.boot();
+  if (fullTier) {
+    await page.evaluate(async () => {
+      const ui = await import('/js/ui.js');
+      ui.SETTINGS.quality_tier = 'full';
+    });
+    // The page pushes the setting into the sampler on its next frame.
+    await page.evaluate(
+      () => new Promise(done => requestAnimationFrame(() => done()))
+    );
+  }
   await app.loadScenario(scenario, null, { run: false });
 }
 
@@ -155,6 +176,24 @@ test('the next and previous body keys walk every body', async ({
     async () => (await import('/js/appState.js')).SETTINGS.body_labels
   );
   expect(after).not.toBe(before);
+});
+
+test('Space on a list row chooses the body and does not pause or resume the run', async ({
+  page,
+  app,
+}) => {
+  await boot(page, app);
+  await openBodies(page);
+  expect(await app.isPaused()).toBe(true);
+  await page.locator('#bodiesList').focus();
+  await page.keyboard.press('ArrowDown');
+  const target = await page
+    .locator('#bodiesList .bodies-row.is-active .bodies-name')
+    .textContent();
+  await page.keyboard.press(' ');
+  await expect.poll(async () => (await app.selection())?.name).toBe(target);
+  await quiet(page, 300);
+  expect(await app.isPaused()).toBe(true);
 });
 
 test('a chosen body is announced once, by name and kind', async ({
@@ -280,9 +319,33 @@ test('a crowded scene builds at most fifty rows and opens inside a frame budget'
   page,
   app,
 }) => {
-  await boot(page, app, 'en', 'star-cluster');
-  const bodies = await page.evaluate(async () => {
-    const p = await import('/js/physics.js');
+  await boot(page, app, 'en', 'star-cluster', { fullTier: true });
+  // The module's namespace is live: its body arrays are reassigned, so each
+  // read goes through it afresh, and the predicate is synchronous.
+  await page.evaluate(async () => {
+    window.__physicsNs = await import('/js/physics.js');
+  });
+  await page.waitForFunction(
+    () => {
+      const p = window.__physicsNs;
+      return (
+        [
+          p.bh_list,
+          p.stars,
+          p.planets,
+          p.gas_giants,
+          p.asteroids,
+          p.comets,
+          p.neutron_stars,
+          p.white_dwarfs,
+        ].reduce((n, l) => n + l.length, 0) > 100
+      );
+    },
+    null,
+    { timeout: 20_000 }
+  );
+  const bodies = await page.evaluate(() => {
+    const p = window.__physicsNs;
     return [
       p.bh_list,
       p.stars,
