@@ -1723,7 +1723,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b54039ef7ce08c45c6f730d674ef8e2356abb7bf56296f8fdf6001475feeca5c",
+      "hash": "96614a7b99278dd5074464b341523592a547f984571fa377cecfbca402bda7cc",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -2376,7 +2376,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fee7718c3f3328c91e85bc22530046194bbd6a76f98d2f1a22440a658a9f5f03"
+      "hash": "9e54fc660f9e21b6cdcdb6d26a2f3b0d131016eeac89cad004e99239708809c7"
     },
     {
       "id": "investigation:gravity-assist",
@@ -2438,7 +2438,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d2d79c88e2c5c2d72af81b3c02136fe073a2b6082016310c8c07864948fa0ca8"
+      "hash": "f6e6d4fd05490d72660fd2e216ac939492518d89618ff8ed6e29a7a049a18cb0"
     },
     {
       "id": "investigation:hohmann-transfer",
@@ -3825,7 +3825,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "938f13ccf4f4f0b1e98099d517e099501bd1e984922c7b21d3f4d97e5787ff26"
+      "hash": "82a5211e20850dd1677b859f4b88c8c034ba3d88ac8f0c03db093406d617ad93"
     },
     {
       "id": "investigation:lives-of-stars",
@@ -3964,7 +3964,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a611d918bb0790349afd925899386c3243edd181c6acff8292e954d447249783"
+      "hash": "a0cba2965388e64bbe29ee5a4a4fcbd0f9e6bcab92585f500d9d2b64489dad70"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -4088,7 +4088,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "e09761405699cb795b24238ed76d7c05bfdee391303a0f0e3dc5fcc925493e82",
+      "hash": "e471c0d8ac5ed5bcbc357b6703a87a5f77ca07787c5606ee813cc46a7ea03a29",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -4209,7 +4209,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ed5451c25ca0a4076dca186e6bcb9ee1353f8b5df6cb9a306b02ea89151a3cba",
+      "hash": "e39cc876befdf9172626a6c37044f480164a76be7f17d8b27d9b7b8ba7650396",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -4543,7 +4543,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e33e1510c95964bcdcb4d4916ae4682e74bcc39610908293ddb809f26a413425"
+      "hash": "4edee7c68a48e0eb96a2df2785da1df6fd594bc5d34920f21f2d43560671b43f"
     },
     {
       "id": "investigation:phases-and-albedo",
@@ -5306,7 +5306,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "f4601ff9a686149a5006da947f86c50571a14d5fd3b9da23090c457b9a5b4d3c",
+      "hash": "79ae728fe56d21a7e4cc51af2d91d58bcd77298de648d08d8693042e9f41d2e2",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8054,7 +8054,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "42d1a077754044ad3f59f72ee97a3bcd11e5508929a30640462f11fa68411586"
+      "hash": "69a0cf6951c98c26ae350d42ea05924ee8445a3e9ab8e9fdb054fa717a2fddee"
     },
     {
       "id": "investigation:when-the-method-must-refuse",
@@ -9440,8 +9440,8 @@
       "family": "compact-object pairs and systems",
       "planning": "CORRECT",
       "owner": 465,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (1,400 Msun a star, merged at the first step) and REFRAME of 'spiral' (D-R4-465-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (the mass step and this scenario's one geometry entry) and REFRAME (the card, both languages): each star weighed 1,400 solar masses and the pair merged at the first step; now 1.4 solar masses each (2,800 units together) on a bound orbit whose periapsis (2.7 u) is inside contact (6 u), merging at t = 17.7 after 4.4 s of play at every rate under both seeds; the card no longer says the stars spiral or that the run makes gamma-ray bursts and heavy elements (D-R4-465-03)",
       "pr": null
     },
     {
@@ -9462,8 +9462,8 @@
       "family": "compact-object pairs and systems",
       "planning": "CORRECT",
       "owner": 465,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (relative start speed 40 u/t against an escape speed near 5, unbound from the first step; no merger in 300 t; no mass moves between the dwarfs; 5% to 31% of the 80 debris bodies are bound at the end) and REFRAME of the accretion and supernova sentences (D-R4-465-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (this scenario's one geometry entry) and REFRAME (the card, both languages): the pair started at 40 u/t relative against an escape speed near 5 and was unbound from the first step; now 1 u/t relative, bound for every drawn mass, merging on its first pass at t = 47 to 49 (about 12 s of play) into a neutron star at every rate under both seeds, with 96% of the 80 debris bodies still bound; the card no longer promises accretion or a supernova (D-R4-465-04)",
       "pr": null
     },
     {

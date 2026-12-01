@@ -263,11 +263,6 @@ const setOverlayMinimized = (overlay, btn, minimized) => {
 // both are driven from one subscription rather than each trying to keep the
 // other in step.
 
-// A scene word when the scene's catalog has arrived (js/sceneStatement.js
-// registers it on first use), and the English the markup carries until then.
-const sceneWord = (id, vars, english) =>
-  hasMessage(id) ? t(id, vars) : english;
-
 /**
  * The name to show for a frame, and what choosing it does.
  *
@@ -342,24 +337,26 @@ export const paintFrameControls = () => {
   const shown = describeFrame(frame);
 
   const select = document.getElementById('referenceFrameSelect');
+  const sel = state.selectedObject?.object;
+  const pair = selectedPair();
   if (select) {
     // A body frame and the pair frames are only choices when there is a body
     // (and a pair) to build them on. Offering them otherwise would set a frame
     // with no origin.
-    const sel = state.selectedObject?.object;
-    const pair = selectedPair();
     const option = value => select.querySelector(`option[value="${value}"]`);
     const objectOption = option(OBJECT);
     if (objectOption) {
       objectOption.disabled = !sel;
       if (sel) {
-        const body = sel.name || 'object';
-        objectOption.textContent = sceneWord(
-          'frame.centred',
-          { body },
-          `Centered on ${body}`
-        );
+        // Until the scene's words arrive the markup's own (translated) label
+        // stays, rather than an English sentence in another language.
+        if (hasMessage('frame.centred'))
+          objectOption.textContent = t('frame.centred', {
+            body: sel.name || t('frame.object'),
+          });
       }
+      objectOption.title =
+        !sel && hasMessage('frame.need.body') ? t('frame.need.body') : '';
     }
     for (const [value, id] of [
       [PAIR, 'frame.pair'],
@@ -369,9 +366,11 @@ export const paintFrameControls = () => {
       if (!o) continue;
       o.disabled = !pair;
       if (pair) {
-        const [a, b] = pair.map(x => x.name || '');
+        const [a, b] = pair.map(x => x.name || t('frame.object'));
         o.textContent = t(id, { a, b });
       }
+      o.title =
+        !pair && hasMessage('frame.need.pair') ? t('frame.need.pair') : '';
     }
     select.value = shown.value;
   }
@@ -381,13 +380,15 @@ export const paintFrameControls = () => {
     // Only shown while a frame is active. It is a reminder that every number on
     // screen is now measured against something other than the scenario's own
     // coordinates, and in the world frame there is nothing to remind anyone of.
-    note.textContent = shown.note;
-    note.hidden = !shown.active;
+    // With no frame active, the note instead says why an option is off.
+    const why = !sel ? 'frame.need.body' : !pair ? 'frame.need.pair' : null;
+    const reason = !shown.active && why && hasMessage(why) ? t(why) : '';
+    note.textContent = reason || shown.note;
+    note.hidden = !shown.active && !reason;
   }
 
   const btn = document.getElementById('frameToggleBtn');
   if (btn) {
-    const sel = state.selectedObject?.object;
     const on = !!sel && frame.mode === OBJECT && frame.objectId === sel.id;
     btn.setAttribute('data-state', on ? 'on' : 'off');
     btn.setAttribute('aria-checked', on ? 'true' : 'false');
@@ -406,7 +407,11 @@ export const setupReferenceFrameControl = () => {
         setFrame(sel ? OBJECT : WORLD, sel ? sel.id : null);
       } else if (value === PAIR || value === ROTATING) {
         const pair = selectedPair();
-        setFrame(pair ? value : WORLD, pair ? pair.map(b => b.id) : null);
+        setFrame(
+          pair ? value : WORLD,
+          pair ? pair.map(b => b.id) : null,
+          barycenterBodies()
+        );
       } else {
         setFrame(value === BARYCENTER ? BARYCENTER : WORLD);
       }

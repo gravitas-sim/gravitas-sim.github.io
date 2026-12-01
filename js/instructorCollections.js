@@ -2,6 +2,7 @@ import './library/collectionsDeps.js';
 import {
   itemsOfCollection,
   readCollections,
+  clearSaved,
   replaceSaved,
 } from './library/collections.js';
 import { entryIdOfItem } from './library/format.js';
@@ -182,16 +183,27 @@ export async function mountMaker(host) {
   /** The order, notes and depths go back to the saved collection as they change. */
   const persist = () => {
     const have = readCollections().saved;
-    if (!have || !state.items.length) return;
+    if (!have) return;
+    if (!state.items.length) {
+      clearSaved();
+      return;
+    }
+    // A note is English, or English with its Spanish: the package's locales
+    // say so, as a shared collection's do. A Spanish text with no English one
+    // stays in the form until one is typed.
     const items = state.items.map(item => {
       const { note, ...rest } = item;
+      const en = note?.en?.trim();
+      const es = note?.es?.trim();
       return {
         ...rest,
-        ...(note?.en?.trim() ? { studentNote: { en: note.en.trim() } } : {}),
+        ...(en ? { studentNote: { en, ...(es ? { es } : {}) } } : {}),
       };
     });
+    const spanish = items.some(i => i.studentNote?.es);
     replaceSaved({
       ...have,
+      locales: spanish ? ['en', 'es'] : ['en'],
       units: [{ ...have.units[0], items }],
     });
   };

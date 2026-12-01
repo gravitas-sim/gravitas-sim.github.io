@@ -51,6 +51,10 @@ export const EN_EXPOSURE = {
   'expW.row.budget.read': 'Noise budget: the read noise',
   'expW.v.budget': '{v} electrons squared, {p} percent',
   'expW.row.limit': 'Faintest object this exposure reaches (5σ)',
+  'expW.row.limitSurface':
+    'Faintest surface brightness this exposure reaches (5σ)',
+  'expW.v.limitSurface':
+    '{m} mag per square arcsec in the band, for this sky and seeing',
   'expW.v.limit': 'magnitude {m} in the band, for this sky and seeing',
   'expW.row.peak': 'Brightest pixel in one exposure',
   'expW.v.peak': '{p} electrons',

@@ -47,6 +47,7 @@ import {
   correctOption,
   evaluate,
   parseAnswer,
+  answerReadings,
   stepsOn,
   wordCount,
 } from '../js/mission/lab/curriculum.js';
@@ -422,6 +423,13 @@ describe('the guides', () => {
     expect(wordCount('La Tierra sigue atrayendo, ¿no?')).toBe(5);
     expect(parseAnswer(' 1,5 ')).toBe(1.5);
     expect(parseAnswer('1.2.3')).toBeNull();
+    // Grouping the lab itself prints, in either style.
+    expect(parseAnswer('10,340')).toBe(10340);
+    expect(parseAnswer('1,234,567.5')).toBe(1234567.5);
+    expect(parseAnswer('1.234.567,5')).toBe(1234567.5);
+    expect(parseAnswer('10 340,5')).toBe(10340.5);
+    expect(answerReadings('10.340')).toEqual([10.34, 10340]);
+    expect(parseAnswer('1,2,3')).toBeNull();
     // A "do" step's own go passes its check.
     const phase = orbit.steps.find(s => s.id === 'phase');
     const plan = { ...state.plan, ...phase.go(state) };

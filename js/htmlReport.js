@@ -15,6 +15,16 @@
 // =============================================================================
 
 import { formatNumber } from './format.js';
+import { EN_REPORT } from './i18n/en.report.js';
+import { ES_REPORT } from './i18n/es.report.js';
+
+/** A report string in the document's own language (English if missing). */
+const words = (locale, id, vars) =>
+  String(
+    (locale === 'es' ? ES_REPORT[id] : undefined) ?? EN_REPORT[id] ?? id
+  ).replace(/\{(\w+)\}/g, (whole, k) =>
+    vars && k in vars ? String(vars[k]) : whole
+  );
 
 const esc = s =>
   String(s ?? '').replace(
@@ -26,8 +36,8 @@ const esc = s =>
   );
 
 const CSS = `
-:root{color-scheme:light dark;--fg:#16181d;--bg:#fff;--muted:#4a4f5a;--rule:#c9ced8;--accent:#0b6b8a;--shade:#eef1f6}
-@media (prefers-color-scheme:dark){:root{--fg:#e8eaf0;--bg:#14161b;--muted:#b3b8c4;--rule:#3a3f4b;--accent:#6cc4e0;--shade:#1f232b}}
+:root{color-scheme:light dark;--fg:#16181d;--bg:#fff;--muted:#4a4f5a;--rule:#c9ced8;--accent:#0b6b8a;--shade:#eef1f6;--s0:#0b6b8a;--s1:#b4501b;--s2:#5a4fb0;--s3:#2d7d46}
+@media (prefers-color-scheme:dark){:root{--fg:#e8eaf0;--bg:#14161b;--muted:#b3b8c4;--rule:#3a3f4b;--accent:#6cc4e0;--shade:#1f232b;--s0:#6cc4e0;--s1:#f09a62;--s2:#b4aaf0;--s3:#6fcf8c}}
 body{margin:0 auto;max-width:46rem;padding:1.5rem 1rem 3rem;background:var(--bg);color:var(--fg);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
 h1{font-size:1.7rem;line-height:1.25;margin:0 0 .25rem}
 h2{font-size:1.3rem;margin:2rem 0 .5rem}
@@ -47,6 +57,8 @@ th,td{border-bottom:1px solid var(--rule);padding:.3rem .5rem;text-align:left;ve
 thead th{background:var(--shade)}
 figure{margin:1rem 0}
 figcaption{color:var(--muted);font-size:.9rem}
+.l0{stroke:var(--s0)}.l1,.slope{stroke:var(--s1)}.l2{stroke:var(--s2)}.l3{stroke:var(--s3)}
+.c0{fill:var(--s0)}.c1{fill:var(--s1)}.c2{fill:var(--s2)}.c3{fill:var(--s3)}
 svg{max-width:100%;height:auto;background:var(--bg);border:1px solid var(--rule)}
 details{margin:.25rem 0 1rem}
 summary{cursor:pointer}
@@ -65,7 +77,15 @@ const px = v => Math.round(v * 10) / 10;
  * description so it reads as an image with text; the numbers are in the table
  * beside it, which is what a reader who cannot see it is given.
  */
-function plotSvg({ series, xLabel, yLabel, title, slope = null, locale }) {
+function plotSvg({
+  series,
+  xLabel,
+  yLabel,
+  title,
+  slope = null,
+  locale,
+  id = 1,
+}) {
   const W = 560;
   const H = 300;
   const L = 56;
@@ -82,11 +102,10 @@ function plotSvg({ series, xLabel, yLabel, title, slope = null, locale }) {
   if (!(y1 > y0)) [y0, y1] = [y0 - 0.5, y1 + 0.5];
   const X = v => L + ((v - x0) / (x1 - x0)) * (W - L - R);
   const Y = v => H - B - ((v - y0) / (y1 - y0)) * (H - B - T);
-  const ink = ['#0b6b8a', '#b4501b', '#5a4fb0', '#2d7d46'];
   const parts = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="t d">`,
-    `<title id="t">${esc(title)}</title>`,
-    `<desc id="d">${esc(`${yLabel} against ${xLabel}: ${series.map(s => `${s.label || 'series'}, ${s.points.length} points`).join('; ')}. The numbers are in the table below.`)}</desc>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="fig${id}-t fig${id}-d">`,
+    `<title id="fig${id}-t">${esc(title)}</title>`,
+    `<desc id="fig${id}-d">${esc(`${words(locale, 'rp.fig.name', { y: yLabel, x: xLabel })}: ${series.map(s => words(locale, 'rp.fig.series', { label: s.label || words(locale, 'rp.fig.unnamed'), n: s.points.length })).join('; ')}. ${words(locale, 'rp.fig.below')}`)}</desc>`,
     `<g stroke="currentColor" fill="none" stroke-width="1" opacity=".6"><path d="M${L} ${T}V${H - B}H${W - R}"/></g>`,
     `<g fill="currentColor" font-size="11" font-family="system-ui,sans-serif">`,
     `<text x="${L}" y="${H - B + 14}">${esc(num(x0, locale))}</text>`,
@@ -98,21 +117,21 @@ function plotSvg({ series, xLabel, yLabel, title, slope = null, locale }) {
     `</g>`,
   ];
   series.forEach((s, k) => {
-    const color = ink[k % ink.length];
+    const n = k % 4;
     const pts = s.points.map(p => `${px(X(p[0]))},${px(Y(p[1]))}`);
     if (s.style === 'dashed' || s.line)
       parts.push(
-        `<polyline points="${pts.join(' ')}" fill="none" stroke="${color}" stroke-width="1.5"${s.style === 'dashed' ? ' stroke-dasharray="6 4"' : ''}/>`
+        `<polyline points="${pts.join(' ')}" fill="none" class="l${n}" stroke-width="1.5"${s.style === 'dashed' ? ' stroke-dasharray="6 4"' : ''}/>`
       );
     else
       for (const p of s.points)
         parts.push(
-          `<circle cx="${px(X(p[0]))}" cy="${px(Y(p[1]))}" r="3" fill="${color}"/>`
+          `<circle cx="${px(X(p[0]))}" cy="${px(Y(p[1]))}" r="3" class="c${n}"/>`
         );
   });
   if (Number.isFinite(slope))
     parts.push(
-      `<line x1="${X(Math.max(0, x0))}" y1="${Y(slope * Math.max(0, x0))}" x2="${X(x1)}" y2="${Y(slope * x1)}" stroke="#b4501b" stroke-width="1.5" stroke-dasharray="6 4"/>`
+      `<line x1="${X(Math.max(0, x0))}" y1="${Y(slope * Math.max(0, x0))}" x2="${X(x1)}" y2="${Y(slope * x1)}" class="slope" stroke-width="1.5" stroke-dasharray="6 4"/>`
     );
   parts.push('</svg>');
   return parts.join('');
@@ -140,6 +159,7 @@ export function createHtmlDocument({
   let rows = [];
   let level = 0; // the deepest heading level used so far
   let figures = 0;
+  let figureId = 0;
   const flush = () => {
     if (!rows.length) return;
     out.push(`<dl>${rows.join('')}</dl>`);
@@ -174,7 +194,7 @@ export function createHtmlDocument({
     field(label, value) {
       const v = String(value ?? '').trim();
       add(
-        `<div class="field"><strong>${esc(label)}</strong><p${v ? '' : ' class="muted"'}>${esc(v || '(no answer given)')}</p></div>`
+        `<div class="field"><strong>${esc(label)}</strong><p${v ? '' : ' class="muted"'}>${esc(v || words(locale, 'rp.noAnswer'))}</p></div>`
       );
       return api;
     },
@@ -233,12 +253,17 @@ export function createHtmlDocument({
       const kept = series.filter(s => s?.points?.length);
       if (!kept.length) return api;
       figures += 1;
-      const name = `${yLabel} against ${xLabel}`;
+      figureId += 1;
+      const name = words(locale, 'rp.fig.name', { y: yLabel, x: xLabel });
       const tables = kept
         .map(s => {
           const hasErr = Array.isArray(s.errors);
-          const head = [xLabel, yLabel, ...(hasErr ? ['Uncertainty'] : [])];
-          const label = labels ? ['Point'] : [];
+          const head = [
+            xLabel,
+            yLabel,
+            ...(hasErr ? [words(locale, 'rp.fig.unc')] : []),
+          ];
+          const label = labels ? [words(locale, 'rp.fig.point')] : [];
           const body = s.points.map((p, i) => [
             ...(labels ? [labels[i] || String(i + 1)] : []),
             num(p[0], locale),
@@ -256,7 +281,7 @@ export function createHtmlDocument({
         })
         .join('');
       add(
-        `<figure>${plotSvg({ series: kept, xLabel, yLabel, title: name, slope, locale })}<figcaption>${esc(name)}. The data it draws:</figcaption>${tables}</figure>`
+        `<figure>${plotSvg({ series: kept, xLabel, yLabel, title: name, slope, locale, id: figureId })}<figcaption>${esc(name)}. ${esc(words(locale, 'rp.fig.data'))}</figcaption>${tables}</figure>`
       );
       return api;
     },

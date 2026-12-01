@@ -673,11 +673,19 @@ export function drawInstrumentation(
     ctx.fillText(captionTitle, pad + 4, pad + 10);
     if (captionSources) {
       ctx.font = `${narrow ? 10 : 11}px ${INSTRUMENT_MONO}`;
-      const sw = ctx.measureText(captionSources).width;
+      // Clipped to the canvas with an ellipsis, not run off its edge.
+      let shownSources = captionSources;
+      const room = W - 2 * pad - 8;
+      while (
+        shownSources.length > 1 &&
+        ctx.measureText(shownSources).width > room
+      )
+        shownSources = `${shownSources.slice(0, -2).trimEnd()}\u2026`;
+      const sw = ctx.measureText(shownSources).width;
       ctx.fillStyle = 'rgba(6, 10, 20, 0.55)';
       ctx.fillRect(pad - 4, pad + 22, Math.min(sw + 16, W - 2 * pad + 8), 16);
       ctx.fillStyle = 'rgba(210, 224, 245, 0.95)';
-      ctx.fillText(captionSources, pad + 4, pad + 30);
+      ctx.fillText(shownSources, pad + 4, pad + 30);
       underTitle += 16;
     }
     ctx.restore();

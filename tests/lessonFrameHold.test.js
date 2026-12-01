@@ -84,6 +84,18 @@ describe('whenLessonShown', () => {
     expect(await settled(held, 80)).toBe(true);
   });
 
+  test.each(['pointerdown', 'wheel', 'touchstart', 'scroll'])(
+    'a first %s releases it as a click does',
+    async type => {
+      window.location.hash = '#investigation=keplers-laws';
+      const held = whenLessonShown(100, 60000);
+      document.getElementById('investigationPanel').hidden = false;
+      expect(await settled(held, 5)).toBe(false);
+      window.dispatchEvent(new Event(type));
+      expect(await settled(held, 80)).toBe(true);
+    }
+  );
+
   test('holds nothing when the panel came up quickly', async () => {
     now.mockReturnValue(900);
     window.location.hash = '#investigation=keplers-laws';

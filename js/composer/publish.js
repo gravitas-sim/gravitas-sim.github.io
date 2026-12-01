@@ -67,7 +67,11 @@ export async function publishLink(c) {
   await settled(c);
   c.$('cp-link').value = link.url;
   c.$('cp-link-note').textContent = c.t(
-    link.comfortable ? 'composer.publish.ok' : 'composer.publish.long',
+    link.tooLarge
+      ? 'share.link.tooLarge'
+      : link.comfortable
+        ? 'composer.publish.ok'
+        : 'composer.publish.long',
     { length: link.length, limit: link.limit }
   );
 }
@@ -76,8 +80,9 @@ export async function publishLink(c) {
 export async function preview(c) {
   await settled(c);
   if (!c.ok()) return c.setStatus(c.t('studio.status.fixFirst'));
-  const { url } = await publish(c.doc());
+  const { url, tooLarge } = await publish(c.doc());
   await settled(c);
+  if (tooLarge) return c.setStatus(c.t('share.link.tooLarge'));
   c.$('cp-preview').src = url;
   c.setStatus(c.t('composer.status.previewed'));
 }

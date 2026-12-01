@@ -321,7 +321,8 @@ describe("the id of a term's copy", () => {
     expect(idWithTerm('intro-astronomy-fall-2026', null, 'Fall 2026')).toBe(
       'intro-astronomy'
     );
-    expect(idWithTerm('intro-astronomy', '!!!')).toBe('intro-astronomy');
+    // A label with no letters or digits still gives the copy an id of its own.
+    expect(idWithTerm('intro-astronomy', '!!!')).not.toBe('intro-astronomy');
     const { pack, report } = startTerm(INTRO_ASTRONOMY, facts, {
       term: 'Spring 2027',
       today: TODAY,

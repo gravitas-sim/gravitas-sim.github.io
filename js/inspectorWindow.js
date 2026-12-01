@@ -337,6 +337,10 @@ export const hideObjectInspector = () => {
   releaseEnergyChart();
 
   state.selectedObject = null;
+  // The follow outlasts the card: on a phone the card covers the menu, and a
+  // reader closes it to reach the frame control with the follow still on.
+  // Selecting the body again shows the toggle pressed, and a Follow Mode or a
+  // new world ends it.
   door.paintFrameControls();
 };
 

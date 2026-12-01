@@ -82,7 +82,7 @@ export const EN_DEFERRED = {
   'assist.caveat.helio':
     'The speed relative to the planet changed by {residual}% across this encounter, and in the isolated version it changes by nothing at all. That residual is the approximation: the planet is accelerating, so its frame is not inertial, and the star pulls on the spacecraft too. Readings were taken {gate} AU out, against a Hill radius of {hill} AU \u2014 the distance beyond which the star, not the planet, is what the spacecraft is really orbiting. This is the patched-conic approximation, and it is what mission designers actually use.',
   'assist.hint':
-    'The two columns describe the same encounter at the same two moments. The left one cannot change, because the planet does no work on the spacecraft in the planet\u2019s own frame. The right one changes because a vector of fixed length has been rotated and then added to the planet\u2019s velocity. Nothing is created: the planet is slowed by exactly the momentum the spacecraft gains.',
+    'The two columns describe the same encounter at the same two moments. The left one cannot change, because the planet does no work on the spacecraft in the planet\u2019s own frame. The right one changes because a vector of fixed length has been rotated and then added to the planet\u2019s velocity. Nothing is created: momentum passes from the planet to the spacecraft, and the planet\u2019s recoil is tiny because it is so much heavier. With the star present the balance holds only approximately.',
   // --- The retained comparison, and the optional sweep ---------------------
   'assist.exp.cancel': 'Stop',
   'assist.exp.keep': 'Keep in the notebook',
@@ -748,6 +748,7 @@ export const EN_DEFERRED = {
   'inv.run.running': 'Running {run}. The scene comes back after.',
   'inv.run.done': 'Run {run} finished: {readings}.',
   'inv.run.canceled': 'Run canceled. The scene is back as it was.',
+  'inv.run.failed': 'The run did not finish. Try again.',
   'inv.run.none': 'There is no scene to run. Go back a step, then return.',
   'inv.run.same': 'Change {param} before the next run.',
   'inv.run.all': 'Every run is made. Clear them to start again.',

@@ -66,7 +66,7 @@ Seed `tier-table`, no settings beyond the scenario's own. "Gallery" marks the sc
 | binary-bh | yes | - | 2 BH, 10 planet, 2 giant, 30 asteroid (44) | 2 BH, 10 planet, 2 giant, 30 asteroid (44) | no | identical |
 | neutron-star-collision | yes | - | 5 planet, 1 giant, 20 asteroid, 2 NS (28) | 5 planet, 1 giant, 20 asteroid, 2 NS (28) | no | identical |
 | pulsar-system | yes | - | 3 planet, 15 asteroid, 1 NS (19) | 3 planet, 15 asteroid, 1 NS (19) | no | identical |
-| white-dwarf-binary | yes | - | 80 asteroid, 2 WD (82) | 40 asteroid, 2 WD (42) | yes: asteroid 80 to 40 | same places and masses; every velocity shifted by 2.5e-8 (under 0.001% of the median speed) |
+| white-dwarf-binary | yes | - | 80 asteroid, 2 WD (82) | 40 asteroid, 2 WD (42) | yes: asteroid 80 to 40 | identical |
 | stellar-graveyard | yes | - | 3 BH, 10 planet, 3 giant, 200 asteroid, 5 NS, 8 WD (229) | 3 BH, 10 planet, 3 giant, 40 asteroid, 5 NS, 8 WD (69) | yes: asteroid 200 to 40 | same places and masses; every velocity shifted by 7.4e-9 (under 0.001% of the median speed) |
 | galactic-center | yes | - | 1 BH, 30 planet, 8 giant, 100 asteroid, 8 NS, 15 WD (162) | 1 BH, 12 planet, 4 giant, 40 asteroid, 8 NS, 15 WD (80) | yes: planet 30 to 12; giant 8 to 4; asteroid 100 to 40 | same places and masses; every velocity shifted by 0.00037 (under 0.001% of the median speed) |
 | supernova-remnant | yes | - | 5 planet, 2 giant, 200 asteroid, 1 NS (208) | 5 planet, 2 giant, 40 asteroid, 1 NS (48) | yes: asteroid 200 to 40 | same places and masses; every velocity shifted by 5.2e-8 (under 0.001% of the median speed) |

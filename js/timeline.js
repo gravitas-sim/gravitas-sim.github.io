@@ -81,9 +81,23 @@ const ALL_LISTS = () => [
   ['Galaxy', galaxies],
 ];
 
-// Rows are numbers only; a galaxy's kind and name are kept by id as long as the
-// recording (Blank Simulation does not reset it).
-const galaxyIdentity = new Map();
+// Rows are numbers only; what a body is (its name, colour, kind-specific fields)
+// is kept by id, from the first moment it is recorded, as long as the recording
+// (Blank Simulation does not reset it). A body a merger removed is rebuilt from
+// it when the view goes back before the merger.
+const identity = new Map();
+const IDENTITY_SKIP = ['id', 'pos', 'vel', 'mass', 'radius', 'alive'];
+
+/** What a body is, apart from where it is: a copy, safe to keep. */
+function identityOf(o) {
+  const s = o.get_state?.() ?? {};
+  const keep = {};
+  for (const [k, v] of Object.entries(s))
+    if (!IDENTITY_SKIP.includes(k) && v !== undefined)
+      keep[k] =
+        v !== null && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v;
+  return keep;
+}
 
 // --- Capture budget -----------------------------------------------------------
 // About 24 MB of Float64 at the ceiling; dense scenarios record fewer frames.
@@ -116,7 +130,7 @@ let ui = null;
 export function resetTimeline() {
   frames.length = 0;
   frameTimes.length = 0;
-  galaxyIdentity.clear();
+  identity.clear();
   writeIndex = 0;
   frameCount = 0;
   lastCaptureAt = -Infinity;
@@ -172,9 +186,7 @@ function capture() {
       row[b + F_MASS] = o.mass;
       row[b + F_RADIUS] = o.radius;
       row[b + F_ALIVE] = o.alive === false ? 0 : 1;
-      if (kind === 'Galaxy') {
-        galaxyIdentity.set(o.id, { galaxyType: o.galaxyType, name: o.name });
-      }
+      if (!identity.has(o.id)) identity.set(o.id, identityOf(o));
       i++;
     }
   }
@@ -273,9 +285,17 @@ function restore(offset) {
         row[b + F_MASS]
       );
       if (!obj) continue;
-      // set_state: a galaxy's drawing is turned by its id.
-      if (kind === 'Galaxy') obj.set_state({ id, ...galaxyIdentity.get(id) });
-      else obj.id = id;
+      // set_state: a galaxy's drawing is turned by its id, and a body keeps the
+      // name, colour and fields it had rather than the constructor's draw.
+      obj.set_state({
+        ...identity.get(id),
+        id,
+        pos: { x: row[b + F_X], y: row[b + F_Y] },
+        vel: { x: row[b + F_VX], y: row[b + F_VY] },
+        mass: row[b + F_MASS],
+        radius: row[b + F_RADIUS],
+        alive: true,
+      });
     }
 
     obj.pos.x = row[b + F_X];
@@ -315,6 +335,7 @@ function restoreHeld() {
     const obj = hit?.obj ?? construct(kind, s.pos, s.vel, s.mass);
     if (!obj) continue;
     obj.set_state(s);
+    Object.assign(obj, held.glow.get(s.id));
     obj.alive = true;
     maxId = Math.max(maxId, obj.id ?? 0);
     rebuilt.get(kind)?.push(obj);
@@ -332,7 +353,17 @@ function leaveLive() {
     // Ids keep a selection or followed body on the same object.
     forExperiment: true,
   });
+  // A black hole's glow and jet are not in the packed state; kept beside it.
+  const glow = new Map();
+  for (const o of bh_list)
+    glow.set(o.id, {
+      accretion_intensity: o.accretion_intensity,
+      jet_intensity: o.jet_intensity,
+      disk_growth: o.disk_growth,
+      time_since_last_accretion: o.time_since_last_accretion,
+    });
   held = {
+    glow,
     states: payload.b ?? [],
     paused: state.paused,
     clock: getSimulationTime(),

@@ -357,6 +357,8 @@ export function populationCaps() {
 
 // The world a tier built, for the readout. Set once per build by js/world/build.js.
 let builtNote = null;
+// Set by a build, spent by the bump that follows it.
+let builtFresh = false;
 
 /** Record a build: bodies made and, if capped, what the full tier would have made. `pop` is the builder's count function (null if uncapped). The note is the world as built; bodies a reader adds, removes or merges later do not change it. */
 export function recordBuild(pop, settings, starsAlready, lists) {
@@ -377,10 +379,17 @@ export function recordBuild(pop, settings, starsAlready, lists) {
       micro(pop('num_micro_stars'));
   }
   builtNote = cut > 0 ? { built, wanted: built + cut } : null;
+  builtFresh = true;
 }
 
 /** @returns {?{built: number, wanted: number}} Set when this tier built fewer bodies */
 export const builtPopulation = () => builtNote;
+
+/** The world was replaced (js/engine/state.js, on every repopulation): the note described the one before. The first replacement after a build is that build's own bump (the page and the tools make one after buildWorld), which keeps its note. */
+export const worldReplaced = () => {
+  if (builtFresh) builtFresh = false;
+  else builtNote = null;
+};
 
 /**
  * Render features switched off at the low tier.

@@ -76,6 +76,8 @@ export const ES_IMAGEMARKS = {
   'obs.im.copied': '{id} copiado a la imagen {k}',
   'obs.im.selected': '{id} elegido, punto {h}',
   'obs.im.cancelled': 'Cancelado',
+  'obs.im.pairCoincident':
+    'Los dos puntos del par de referencia están en el mismo lugar. Mueve uno.',
   'obs.im.kept': 'Guardado: {n} cantidades',
   'obs.im.reopened': 'Reabierto: {n} marcas',
   'obs.im.ledgerEntry': 'Marcas: {title}',

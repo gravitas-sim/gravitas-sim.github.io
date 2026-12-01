@@ -123,7 +123,11 @@ export async function applySharedLinkFromUrl() {
     return true;
   } catch (err) {
     console.warn('Could not open shared link:', err);
-    toast(err.message || t('share.link.failed'));
+    toast(
+      err.code === 'notPlainData'
+        ? t('share.link.notPlainData')
+        : err.message || t('share.link.failed')
+    );
     return false;
   }
 }
@@ -229,7 +233,18 @@ async function refresh() {
     experiment,
   });
 
-  const fragment = await encodePayload(payload);
+  let fragment;
+  try {
+    fragment = await encodePayload(payload);
+  } catch (err) {
+    if (err?.code !== 'tooLarge') throw err;
+    // Too big for a link: say so, and offer no link rather than one that will
+    // not open.
+    lastUrl = '';
+    els.url.value = '';
+    toast(t('share.link.tooLarge'));
+    return;
+  }
   lastPayload = payload;
   lastFragment = fragment;
   lastUrl = shareUrl(fragment);

@@ -246,6 +246,18 @@ describe('the note that the scene is rebuilt', () => {
     expect(note().hidden).toBe(true);
   });
 
+  test('is in the page, empty, before it is first said, and keeps the same element', () => {
+    syncReset(scene);
+    const before = note();
+    expect(before.getAttribute('role')).toBe('status');
+    expect(before.textContent).toBe('');
+    state.paused = true;
+    window.dispatchEvent(new Event('pointerdown'));
+    jest.advanceTimersByTime(1100);
+    expect(note()).toBe(before);
+    expect(before.textContent).toBe(EN['saved.scene.leave']);
+  });
+
   test('is not shown for a step without a scene, even when the run is paused', () => {
     syncReset({ scene: false, tool: true });
     state.paused = true;

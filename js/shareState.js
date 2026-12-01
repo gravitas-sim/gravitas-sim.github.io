@@ -103,6 +103,32 @@ export const SCENARIO_REVISIONS = {
       ] },
     },
   },
+  // Revision 2 gives each star the 1.4 solar masses its card states (revision 1
+  // weighed 1,400 solar masses each: the row's mass was multiplied twice) and
+  // starts the pair 100 units apart at 0.75 units a time unit each, a bound
+  // orbit whose periapsis is 2.7 units, inside contact (6 units). Revision 1's
+  // 15 units a time unit was unbound at 1.4 solar masses.
+  'neutron-star-collision': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { keep: ['Star', 'Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 15 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] },
+    },
+  },
+  // Revision 2 starts the two dwarfs 160 units apart at 0.5 units a time unit
+  // each. Revision 1 started them at 20 each: 40 relative against an escape speed near 5 for the
+  // masses drawn (0.5 to 1.1 solar masses each), so the pair left at once; at
+  // 0.5 the pair is bound for every drawn mass and its periapsis (about 4 to 10
+  // units) is inside contact (16 units).
+  'white-dwarf-binary': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 20 } } }] },
+    },
+  },
   slingshot: {
     revision: 2,
     earlier: { 1: 'retained' },
@@ -194,6 +220,11 @@ export const COMFORTABLE_URL_LENGTH = 8000;
 
 /** The most a link may inflate to (Prompt 67): a course link is a sixth. */
 export const MAX_INFLATED_BYTES = 8 * COMFORTABLE_URL_LENGTH;
+/** Why a link was not made, in both languages (see encodeTagged). */
+export const ENCODE_TOO_LARGE = Object.freeze({
+  en: 'This is too large to carry in a link. Save it as a file instead.',
+  es: 'Esto es demasiado grande para un enlace. Guárdalo como archivo.',
+});
 const TOO_LARGE =
   'That link holds more than a link can carry. Ask for it as a file.';
 
@@ -638,6 +669,13 @@ export async function encodePayload(payload) {
 export async function encodeTagged(tag, version, payload) {
   const json = JSON.stringify(payload);
   const raw = new TextEncoder().encode(json);
+  // The reader refuses a link that inflates past MAX_INFLATED_BYTES, so do not
+  // make one it would refuse to open.
+  if (raw.length > MAX_INFLATED_BYTES)
+    throw Object.assign(new Error(ENCODE_TOO_LARGE.en), {
+      code: 'tooLarge',
+      messages: ENCODE_TOO_LARGE,
+    });
   const packed = await deflate(raw);
   // Compression can lose on very short payloads: deflate has overhead and a
   // 120-byte seeded link has little to find. Keep whichever is shorter.
@@ -773,10 +811,15 @@ export async function decodePayload(fragment) {
   try {
     payload = parseDocument(json);
   } catch (err) {
-    throw new Error(
-      err?.code === 'notPlainData'
-        ? 'That link holds data Gravitas will not read.'
-        : INCOMPLETE
+    // The page that shows it says it in the reader's language by `code`
+    // (js/share.js); this module stays free of the message catalog.
+    throw Object.assign(
+      new Error(
+        err?.code === 'notPlainData'
+          ? 'That link holds data Gravitas will not read.'
+          : INCOMPLETE
+      ),
+      { code: err?.code === 'notPlainData' ? 'notPlainData' : 'incomplete' }
     );
   }
   if (!payload || typeof payload !== 'object' || !payload.s) {

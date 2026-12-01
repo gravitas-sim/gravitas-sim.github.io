@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 770.1,
+    limit: 774.4,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -144,19 +144,20 @@ const BUDGETS = [
       "\n\nSame-seed restart, one undo stack and Back to How It Opened (D-R4-478-02): restacked on v4 ecc732ae7 at 756.6 KB and raised to 759.1 KB by the measured overrun, until CI measures the merged branch, 2,581 bytes of start-up JavaScript (the recording half of the undo stack, the named restores, the new rail names; the applying half and its words load on first use) over v4 72367dd1f on one machine, added to CI's 767,908 bytes for v4: 770,489 bytes, rounded up to 0.1 KB, until CI measures the branch. Under the standing approval of 2026-10-10." +
       '\n\nThe assessed-step lines, revision notices and Teach start merged with v4 6f3aab7fb (D-R4-371-10): raised from 759.1 to 759.2 KB, the measurement by CI of the branch (head a2a922cbb): 777,345 bytes (759.126 KB), rounded up to 0.1 KB. The 759.1 it replaces was the estimate carried until CI measured a merged branch. Under the standing approval of 2026-10-10.' +
       '\n\nThe bodies list, the pin comparison and the keys that move along the list (D-R4-475-02): raised from 759.2 to 762.2 KB, the measurement by CI of the branch (head 1640ac90f): 780,471 bytes, rounded up to 0.1 KB.' +
-      '\n\nThe Moon marking picture shown whole on a phone (D-R4-737-02): raised from 762.2 to 763.3 KB, the measurement by CI of the branch (head 8553f0ead): 781,540 bytes (763.22 KB), rounded up to 0.1 KB.' +
+      '\n\nThe Moon marking picture shown whole on a phone (D-R4-432-02): raised from 762.2 to 763.3 KB, the measurement by CI of the branch (head 8553f0ead): 781,540 bytes (763.22 KB), rounded up to 0.1 KB.' +
       '\n\nThe overlay list and named views (D-R4-468-08): raised from 763.3 to 765.4 KB, carried as the CI measurement of the branch (782,686 bytes) plus the 1,069 bytes the Moon picture added, rounded up to 0.1 KB, until CI measures the merged head.' +
       '\n\nThe instrument band laid out on a phone (D-R4-741-01): raised from 765.4 to 766.3 KB, carried as the CI measurement of the branch over the previous v4 (782,388 bytes, 848 bytes over that base), rounded up to 0.1 KB, until CI measures the merged head.' +
       '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 766.3 to 766.5 KB, the measurement by CI of the branch (head 79d0e3bb8): 784,871 bytes (766.47 KB), rounded up to 0.1 KB.' +
       '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 766.5 to 767.6 KB, the measurement by CI of the branch (head 2624b07f3): 785,972 bytes, rounded up to 0.1 KB.' +
       '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 767.6 to 768.4 KB, the measurement by CI of the branch (head b7fd92633): 786,807 bytes (768.37 KB), rounded up to 0.1 KB.' +
       '\n\nThe bodies list start-up module (D-R4-779-01): raised from 768.4 to 769.3 KB, the measurement by CI of the branch (787,755 bytes, 769.29 KB), rounded up to 0.1 KB.' +
-      '\n\nThe Solar System comets (D-R4-778-01): raised from 769.3 to 770.1 KB, the measurement by CI of the branch over v4 d9e94c362 (788,568 bytes; 770.1 KB is 788,582 bytes, over it), rounded up to 0.1 KB.',
+      '\n\nThe Solar System comets (D-R4-778-01): raised from 769.3 to 770.1 KB, the measurement by CI of the branch over v4 d9e94c362 (788,568 bytes; 770.1 KB is 788,582 bytes, over it), rounded up to 0.1 KB.' +
+      '\n\nThe reference-frame and share-link work, the interface fixes, the lesson text fixes and the lesson panel fixes combined (D-R4-SUPERTRAIN-02): raised from 770.1 to 774.4 KB, the measurement by CI of the branch (792,897 bytes; 774.3 KB is 792,883 bytes, under it), rounded up to 0.1 KB. The interface fixes add a dynamic import of inspectorGate.js, which splits it into its own start-up chunk (58 to 59 start-up files). Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3351.4,
+    limit: 3358.2,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -811,7 +812,8 @@ const BUDGETS = [
       '\n\nThe Spanish check messages of the five computing lessons (D-R4-362-22): raised from 3330.7 to 3335.7 KB, the measurement by CI of the branch (3,415,659 bytes, 3335.6 KB, rounded up to 0.1 KB), a grant of 5.0 KB with the cumulative cap raised to match, until CI measures the merged head.' +
       '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 3335.7 to 3339.0 KB, the measurement by CI of the branch (3,419,037 bytes, 3338.9 KB, 3 bytes short, so 3339.0 KB), a grant of 3.3 KB with the cumulative cap raised to match.' +
       '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 3339.0 to 3351.0 KB, the measurement by CI of the branch (head b7fd92633): 3,431,333 bytes (3350.9 KB, 3350.911 exactly), rounded up to 0.1 KB, a grant of 12.0 KB with the cumulative cap raised to match.' +
-      '\n\nThe Solar System comets (D-R4-778-01): raised from 3351.0 to 3351.4 KB, the measurement by CI of the branch over v4 d9e94c362 (3,431,821 bytes, 3351.4 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised to match.',
+      '\n\nThe Solar System comets (D-R4-778-01): raised from 3351.0 to 3351.4 KB, the measurement by CI of the branch over v4 d9e94c362 (3,431,821 bytes, 3351.4 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised to match.' +
+      '\n\nThe combined fix branches (D-R4-SUPERTRAIN-02): raised from 3351.4 to 3358.2 KB, the measurement by CI of the branch, rounded up to 0.1 KB, a grant of 6.8 KB with the cumulative cap raised to match. Under the standing approval of 2026-10-10.',
   },
 ];
 

@@ -314,7 +314,7 @@ export default {
       'two-runs-one-orbit':
         'Any two runs at one semi-major axis, one circular (100% of the year inside the zone at 1.2 AU) and one eccentric enough to leave it, with the fraction taken from the panel (the panel works out the year; the planet on the canvas stays at e 0.45), both at a semi-major axis of 1.2 AU. At 1.2 AU: e 0.2 gives 89%, 0.3 gives 78%, 0.45 gives 56%, 0.6 gives 38%. The check names a fraction that was typed rather than taken, a typed eccentricity that is not where the control was, and readings at two semi-major axes or away from 1.2 AU.',
       'all-seven-planets':
-        'Insolations: b 4.15, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
+        'Insolations: b 4.18, c 2.22, d 1.11, e 0.65, f 0.37, g 0.25, h 0.14 Earths. The conservative zone runs 0.0254 to 0.0499 AU, putting e, f and g inside. Switching to optimistic brings d in as well.',
       'watch-it-run':
         'The whole system fits inside the ring plus a little either side. Orbital periods from the inspector: b about 1.5 days, c 2.4, d 4.0, e 6.1, f 9.2, g 12.4, h 18.8. TRAPPIST-1b completes about twelve laps for each one of h. Seven planets on their real orbits, with the zone drawn at the same scale. The caution printed on the ring matters: TRAPPIST-1 at 2,566 K is below the temperature range the published fit covers, so the model is evaluated at its own lower limit rather than extrapolated.',
       'take-the-readings-yourself':

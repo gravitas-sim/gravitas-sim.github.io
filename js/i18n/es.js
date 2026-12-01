@@ -853,7 +853,12 @@ export const ES = {
     'Este navegador no lo guardó. Libera espacio o descarga una copia desde Mi trabajo.',
   'share.link.copied': 'Enlace copiado',
   'share.link.copyFailed': 'Pulsar Ctrl/Cmd + C para copiar el enlace',
+  'dm.realGalaxyNote':
+    'Una curva parecida a la de una espiral, calculada con parámetros inventados y no medida. Compara la línea naranja, que es toda la masa que puedes ver, con la verde, que las estrellas tendrían que obedecer.',
   'share.link.failed': 'No se pudo abrir ese enlace.',
+  'share.link.tooLarge':
+    'Esto es demasiado grande para un enlace. Guárdalo como archivo.',
+  'share.link.notPlainData': 'Ese enlace contiene datos que Gravitas no leerá.',
   'share.link.opened': {
     one: 'Se abrió una simulación compartida: {scenario}, {n} objeto.',
     other: 'Se abrió una simulación compartida: {scenario}, {n} objetos.',
@@ -1083,13 +1088,13 @@ export const ES = {
     'Un agujero negro errante (30 M☉) atraviesa un sistema planetario estable con 12 planetas, 4 gigantes gaseosos y asteroides. Se ve cómo engulle algunos planetas y expulsa otros del sistema mientras el intruso siembra el caos.',
   'scenario.neutron-star-collision.title': 'Fusión de estrellas de neutrones',
   'scenario.neutron-star-collision.summary':
-    'Dos estrellas de neutrones (1,4 M☉ cada una) caen en espiral la una hacia la otra en una danza mortal. Este suceso poco frecuente produce ondas gravitatorias, estallidos de rayos gamma y elementos pesados mediante nucleosíntesis por proceso r. Inspirado en el suceso GW170817 detectado por LIGO.',
+    'Dos estrellas de neutrones (1,4 M☉ cada una) parten en una órbita ligada y se fusionan en su primer paso cercano, con una onda gravitatoria y un destello de kilonova. El modelo no produce estallido de rayos gamma ni elementos pesados. Inspirado en GW170817, de LIGO.',
   'scenario.pulsar-system.title': 'Púlsar con planetas',
   'scenario.pulsar-system.summary':
     'Una estrella de neutrones en rotación rápida con 3 planetas en órbitas cerradas. El intenso campo magnético y la radiación del púlsar crean un entorno hostil. Inspirado en los primeros exoplanetas confirmados, descubiertos alrededor de PSR B1257+12.',
   'scenario.white-dwarf-binary.title': 'Binaria de enanas blancas',
   'scenario.white-dwarf-binary.summary':
-    'Dos enanas blancas en un sistema binario cerrado con acreción entre ellas. Una va robando material a su compañera, lo que puede acabar en una supernova de tipo Ia. Incluye disco de restos y remanentes estelares.',
+    'Dos enanas blancas (de 0,5 a 1,1 M☉ cada una, al azar) parten en una órbita ligada y se fusionan en su primer paso. Antes no se traspasa masa, y una fusión sobre 1,4 M☉ deja una estrella de neutrones, no una supernova. Un disco de restos las rodea.',
   'scenario.stellar-graveyard.title': 'Cementerio estelar',
   'scenario.stellar-graveyard.summary':
     'Un conjunto dinámico de remanentes estelares: 3 agujeros negros, 5 estrellas de neutrones y 8 enanas blancas con planetas supervivientes y extensos campos de restos. Estos cadáveres estelares interaccionan en su última danza gravitatoria.',
@@ -1428,6 +1433,7 @@ export const ES = {
   'inv.action.back': 'Atrás',
   'inv.action.back.hint': 'Paso anterior (Mayús + flecha izquierda)',
   'reset.scene': 'Restablecer la escena',
+  'reset.done': 'Escena restablecida.',
   'reset.scene.hint':
     'Reconstruye la escena de este paso. Tus respuestas no cambian.',
   'reset.scene.none':

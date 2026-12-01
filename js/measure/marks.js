@@ -35,6 +35,11 @@ export function place(state, { kind, frame = 0, tag = '', pts, length }) {
   if (!ARITY[kind]) throw new Error(`unknown mark kind ${kind}`);
   if (kind === 'polygon' ? pts.length < 3 : pts.length !== ARITY[kind])
     throw new Error(`${kind} needs ${ARITY[kind]} points`);
+  if (
+    kind === 'reference-pair' &&
+    !(Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]) > 0)
+  )
+    throw new Error('a reference pair needs two different points');
   const mark = {
     id: `m${state.nextId}`,
     kind,

@@ -822,6 +822,11 @@ export async function mountCalibration(box, ctx) {
     view?.id === obs?.id ? currentBlock().then(b => b ?? saved) : null;
 
   function update() {
+    // A save read back after the tool was mounted leaves its block here.
+    if (ctx.marks.savedCal) {
+      saved = ctx.marks.savedCal;
+      delete ctx.marks.savedCal;
+    }
     const o = ctx.state.view;
     if (o?.kind !== 'image') return;
     if (obs?.id !== o.id) {

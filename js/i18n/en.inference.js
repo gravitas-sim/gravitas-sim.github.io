@@ -55,6 +55,9 @@ export const EN_INFERENCE = {
   'obs.fit.nb.failed': 'It could not be kept in the notebook: {why}.',
   'obs.fit.running': 'Fitting…',
   'obs.fit.done': 'Fitted in {seconds} s.',
+  'obs.fit.noDigest':
+    'Fitted in {seconds} s. This page cannot fingerprint the data (it needs https or localhost), so the result is shown but cannot be exported or kept.',
+  'obs.fit.refuse.field': '{field}: this is not a number.',
   'obs.fit.lowTier':
     'Computed at the low tier: {used} profile points where the full tier uses {full}. The intervals come from a coarser grid; the fit itself is unchanged.',
   'obs.fit.lowTier.full': 'Compute at the full tier',
@@ -270,6 +273,16 @@ export const EN_INFERENCE = {
   'obs.cmp.file3d.bad': 'That file is not a 3-D system ({why}).',
   'obs.cmp.file3d.refused':
     'This 3-D system cannot be observed as it is ({why}). Solar, SI or astronomical units are needed, with the star as its heaviest body.',
+  'obs.cmp.file3d.why.needsScale':
+    'the system is in code units, which name no length, time or mass',
+  'obs.cmp.file3d.why.noStar': 'there is no such star in the system',
+  'obs.cmp.file3d.why.massless': 'the star has no mass',
+  'obs.cmp.file3d.why.badObserver': 'the line of sight is not a direction',
+  'obs.cmp.file3d.why.noPlanet': 'no body is in a bound orbit about the star',
+  'obs.cmp.file3d.why.needsRadii':
+    'a transit needs a size for the star and each planet',
+  'obs.cmp.file3d.why.eccentricTransit':
+    'the transit model needs circular orbits and this system has an eccentric one',
   'obs.cmp.el.inc3d': 'Observer inclination (deg)',
   'obs.cmp.el.pa3d': 'Observer direction around the system (deg)',
   'obs.cmp.observed': 'Observed through',

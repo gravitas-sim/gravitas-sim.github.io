@@ -38,6 +38,8 @@ export const ES_ATMOSPHERES = {
   'atmW.b.row.reading': 'Qué dice la diferencia',
   'atmW.b.reading.terrestrial':
     'La superficie está más cálida de lo que da la luz solar por sí sola: la atmósfera retiene calor.',
+  'atmW.b.reading.terrestrial.neutral':
+    'La superficie está casi tan cálida como da la luz solar por sí sola: la diferencia es demasiado pequeña para leerla como efecto invernadero.',
   'atmW.b.reading.terrestrial.below':
     'La superficie no está más cálida de lo que da la luz solar por sí sola.',
   'atmW.b.reading.giant':

@@ -61,6 +61,12 @@ export function ensureInvestigations() {
       mod.initInvestigations({ signal: signal ?? undefined });
       return mod;
     });
+    // A failed load is not kept: the next call tries again, so a transient
+    // network failure does not break the lessons until the page is reloaded.
+    const attempt = loading;
+    attempt.catch(() => {
+      if (loading === attempt) loading = null;
+    });
   }
   return loading;
 }
@@ -97,8 +103,20 @@ export function whenLessonShown(ticks = 400, settleMs = 4000) {
       // the visitor does, and 1.5 s after it, so that its answer is not
       // queued behind the first frames.
       setTimeout(done, settleMs);
-      for (const type of ['click', 'keydown'])
-        addEventListener(type, () => setTimeout(done, 1500), { once: true });
+      // Any first touch of the page counts: scroll does not bubble, so capture.
+      for (const type of [
+        'click',
+        'keydown',
+        'pointerdown',
+        'wheel',
+        'touchstart',
+        'scroll',
+      ])
+        addEventListener(type, () => setTimeout(done, 1500), {
+          once: true,
+          capture: true,
+          passive: true,
+        });
     };
     const poll = setInterval(
       () =>

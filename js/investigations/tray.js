@@ -1,5 +1,5 @@
 // The student's own readings and revealed predictions beside a written answer. Fetched by reveal.js with the first
-// short-answer step, so a lesson without one pays nothing for it. Words: the `tray.*` keys of en.reveal.js.
+// short-answer step, so a lesson without one pays nothing for it. Words: the `tray.*` keys of en.tray.js and es.tray.js.
 
 import { registerMessages, t } from '../i18n/index.js';
 import { EN_TRAY } from '../i18n/en.tray.js';
@@ -56,9 +56,14 @@ export function tray(step, c, kit) {
         ),
         how && how.k !== 't'
           ? [
-              t('inv.take.from', { what: how.l }),
-              how.b && t('tray.of', { body: how.b }),
-              Number.isFinite(how.t) &&
+              typeof how.l === 'string' &&
+                how.l &&
+                t('inv.take.from', { what: how.l }),
+              how.k === 'c' &&
+                typeof how.b === 'string' &&
+                t('tray.of', { body: how.b }),
+              how.k === 'c' &&
+                Number.isFinite(how.t) &&
                 t('tray.clock', { time: kit.formatTime(how.t) }),
             ]
           : [t('inv.take.typed')]

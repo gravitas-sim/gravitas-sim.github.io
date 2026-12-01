@@ -52,6 +52,9 @@ export const ES_INFERENCE = {
   'obs.fit.nb.failed': 'No se pudo guardar en el cuaderno: {why}.',
   'obs.fit.running': 'Ajustando…',
   'obs.fit.done': 'Ajustado en {seconds} s.',
+  'obs.fit.noDigest':
+    'Ajustado en {seconds} s. Esta página no puede calcular la huella de los datos (necesita https o localhost), así que el resultado se muestra pero no se puede exportar ni guardar.',
+  'obs.fit.refuse.field': '{field}: no es un número.',
   'obs.fit.lowTier':
     'Calculado en el nivel bajo: {used} puntos de perfil donde el nivel completo usa {full}. Los intervalos salen de una rejilla más gruesa; el ajuste en sí no cambia.',
   'obs.fit.lowTier.full': 'Calcular en el nivel completo',
@@ -268,6 +271,17 @@ export const ES_INFERENCE = {
   'obs.cmp.file3d.bad': 'Ese archivo no es un sistema 3D ({why}).',
   'obs.cmp.file3d.refused':
     'Este sistema 3D no puede observarse tal cual ({why}). Hacen falta unidades solares, SI o astronómicas, con la estrella como cuerpo más pesado.',
+  'obs.cmp.file3d.why.needsScale':
+    'el sistema está en unidades de código, que no nombran longitud, tiempo ni masa',
+  'obs.cmp.file3d.why.noStar': 'no hay tal estrella en el sistema',
+  'obs.cmp.file3d.why.massless': 'la estrella no tiene masa',
+  'obs.cmp.file3d.why.badObserver': 'la línea de visión no es una dirección',
+  'obs.cmp.file3d.why.noPlanet':
+    'ningún cuerpo está en una órbita ligada a la estrella',
+  'obs.cmp.file3d.why.needsRadii':
+    'un tránsito necesita un tamaño para la estrella y para cada planeta',
+  'obs.cmp.file3d.why.eccentricTransit':
+    'el modelo de tránsito necesita órbitas circulares y este sistema tiene una excéntrica',
   'obs.cmp.el.inc3d': 'Inclinación del observador (grados)',
   'obs.cmp.el.pa3d': 'Dirección del observador alrededor del sistema (grados)',
   'obs.cmp.observed': 'Observado mediante',

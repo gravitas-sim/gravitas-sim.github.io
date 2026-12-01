@@ -538,7 +538,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScenarioBrowser({
       onScenarioSelected: async key => {
         const { loadScenarioByKey } = await import('./ui.js');
-        loadScenarioByKey(key);
+        loadScenarioByKey(key, { record: true });
       },
     });
     // An assignment link names a lesson rather than a world, so it is checked

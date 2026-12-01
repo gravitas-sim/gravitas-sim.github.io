@@ -115,3 +115,18 @@ describe('the problem note says where the record came from', () => {
     expect(lines.at(-1)).toBe('What I expected instead: ');
   });
 });
+
+describe('the problem note counts the steps the reader sees', () => {
+  test('the visible index, never past the visible count', async () => {
+    const steps = [{ sid: 'a' }, { sid: 'b' }, { sid: 'c' }];
+    const note = await problemNote({
+      lesson: { id: 'x', title: 'X', steps },
+      n: 2,
+      seen: [steps[0], steps[2]],
+      depth: 1,
+      spent: 0,
+      link: async () => '',
+    });
+    expect(note).toContain('Step: c (2 of 2)');
+  });
+});

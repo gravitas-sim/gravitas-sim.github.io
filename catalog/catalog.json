@@ -877,7 +877,7 @@
       ],
       "citations": [],
       "offline": "on-demand",
-      "bytes": 1040231
+      "bytes": 1040645
     },
     {
       "id": "gravitas.lesson.power-law-gravity",
@@ -964,7 +964,7 @@
         }
       ],
       "offline": "on-demand",
-      "bytes": 509029
+      "bytes": 510855
     },
     {
       "id": "gravitas.power-law-instruments",
@@ -1004,7 +1004,7 @@
       ],
       "citations": [],
       "offline": "precache",
-      "bytes": 54693
+      "bytes": 55586
     },
     {
       "id": "gravitas.sdss-dr18-spectra",

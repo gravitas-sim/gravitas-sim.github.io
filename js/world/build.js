@@ -308,9 +308,9 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   'triple-bh-system': { place: [{ rule: { name: 'triangle-holes', params: { radius: 150, speed: 15 } } }] },
   // The two stars are placed in the layout and named at the end, whatever the layout.
   // prettier-ignore
-  'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 15 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] },
+  'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
   // prettier-ignore
-  'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 20 } } }] },
+  'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
 });
 
@@ -1373,7 +1373,7 @@ const placeDeclared = (steps, G) => {
  * @param {Object} settings_dict - Settings object to modify with preset values
  */
 
-export const applyPlacement = (SETTINGS, current_scenario_name) => {
+export const applyPlacement = (SETTINGS, current_scenario_name, retained) => {
   const placement = SETTINGS.placement;
   const sim_size = SETTINGS.sim_size;
 
@@ -1612,7 +1612,9 @@ export const applyPlacement = (SETTINGS, current_scenario_name) => {
   // The pairs and triangle a scenario places by hand are its declaration's
   // `place` steps (SCENARIO_GEOMETRY.md, slice 5), run here: after the layout
   // and before the balance below, as the code they replace ran.
-  const place = ENGINE_GEOMETRY[current_scenario_name]?.place;
+  // A retained earlier revision's declaration, when the build is asked for one
+  // (SCENARIO_REVISIONS.md), places its own pair.
+  const place = (retained ?? ENGINE_GEOMETRY[current_scenario_name])?.place;
   if (place) placeDeclared(place, SETTINGS.gravitational_constant);
 
   zeroNetMomentum();
@@ -1686,7 +1688,8 @@ export const buildWorld = ctx => {
   // Physics settings: the page's door (ctx.pushSettings), else headless.
   (ctx.pushSettings || updatePhysicsSettings)(SETTINGS);
 
-  state.zoom = SETTINGS.preset_zoom || 1.5; // Use preset zoom or default to 1.5
+  // The preset is in CSS pixels; the canvas may be denser or coarser.
+  state.zoom = (SETTINGS.preset_zoom || 1.5) * (state.viewScale || 1);
   state.pan = { x: 0.0, y: 0.0 };
   // Clear all arrays instead of reassigning them
   bh_list.length = 0;
@@ -1791,13 +1794,15 @@ export const buildWorld = ctx => {
   ) {
     for (let i = 0; i < SETTINGS.num_neutron_stars; i++) {
       const mass = SETTINGS.ns_masses[i] || 1.4; // Default to 1.4 M☉ if not specified
+      // The constructor takes solar masses and multiplies by SOLAR_MASS_UNIT
+      // itself. Revision 1 of the neutron star merger multiplied first, so each
+      // star weighed 1,000 times what its card says (SCENARIO_REVISIONS.md).
+      const scale =
+        starting_preset === 'neutron-star-collision' && ctx.revision === 1
+          ? SOLAR_MASS_UNIT
+          : 1;
       neutron_stars.push(
-        new NeutronStar(
-          { x: 0, y: 0 },
-          { x: 0, y: 0 },
-          mass * SOLAR_MASS_UNIT,
-          null
-        )
+        new NeutronStar({ x: 0, y: 0 }, { x: 0, y: 0 }, mass * scale, null)
       );
     }
   } else {
@@ -1820,7 +1825,11 @@ export const buildWorld = ctx => {
   fill(comets, 'num_comets', Comet);
 
   // Apply placement patterns to position objects
-  applyPlacement(SETTINGS, starting_preset);
+  applyPlacement(
+    SETTINGS,
+    starting_preset,
+    ctx.geometryFor?.(starting_preset, ctx.revision)
+  );
 
   // The micro-star cloud.
   //

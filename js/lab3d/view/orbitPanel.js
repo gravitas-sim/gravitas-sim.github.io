@@ -176,7 +176,9 @@ export function createOrbitPanel(root, lab) {
 
   const ui = { body: 0, other: 0, resBody: [1, 2], loaded: false };
   let uncertainty = null;
-  const seen = { lo: Infinity, hi: -Infinity };
+  // The argument as a continuous angle (each step the shortest way round), so a
+  // libration about 180 degrees is not read as a circulation across the wrap.
+  const seen = { lo: Infinity, hi: -Infinity, prev: null, u: 0 };
 
   const system = () => lab.exactSystem();
   const names = () => lab.read().ids;
@@ -697,8 +699,15 @@ export function createOrbitPanel(root, lab) {
       out.textContent = tr('o.resNone');
       return;
     }
-    seen.lo = Math.min(seen.lo, phi);
-    seen.hi = Math.max(seen.hi, phi);
+    if (seen.prev === null) seen.u = phi;
+    else {
+      let d = phi - seen.prev;
+      d -= 2 * Math.PI * Math.round(d / (2 * Math.PI));
+      seen.u += d;
+    }
+    seen.prev = phi;
+    seen.lo = Math.min(seen.lo, seen.u);
+    seen.hi = Math.max(seen.hi, seen.u);
     out.textContent = tr('o.resRead', {
       j,
       jm: j - 1,
@@ -743,16 +752,19 @@ export function createOrbitPanel(root, lab) {
         ui.resBody[k] = chosen(e.target);
         seen.lo = Infinity;
         seen.hi = -Infinity;
+        seen.prev = null;
         update();
       });
     $('l3o-res-j').addEventListener('change', () => {
       seen.lo = Infinity;
       seen.hi = -Infinity;
+      seen.prev = null;
       update();
     });
     $('l3o-res-reset').addEventListener('click', () => {
       seen.lo = Infinity;
       seen.hi = -Infinity;
+      seen.prev = null;
       update();
     });
     $('l3o-load').addEventListener('click', () => {

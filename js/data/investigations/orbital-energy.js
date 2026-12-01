@@ -368,6 +368,17 @@ const ENERGY = {
         // The pair brackets the line. A bracket is a measurement whose
         // uncertainty is its width, so a wide one is valid, and says so.
         if (gap > 0.5 + 1e-9) {
+          // Which end is the loose one, said without saying where the line is.
+          const farBack = line - v.back > 0.5;
+          const farGone = v.gone - line > 0.5;
+          if (farBack !== farGone) {
+            return {
+              level: 'ok',
+              message: farBack
+                ? `Your dividing speed is ${mid} km/s, give or take ${half}. The line is inside your gap, but the speed you gave as coming back is far below it: fire speeds between the two and keep the last that comes back, to close the gap from below.`
+                : `Your dividing speed is ${mid} km/s, give or take ${half}. The line is inside your gap, but the speed you gave as leaving is far above it: fire speeds between the two and keep the first that leaves, to close the gap from above.`,
+            };
+          }
           return {
             level: 'ok',
             message: `Your dividing speed is ${mid} km/s, give or take ${half}. The line is inside your gap, but that is a wide uncertainty: fire speeds between the two and keep the last that comes back and the first that leaves to close it.`,

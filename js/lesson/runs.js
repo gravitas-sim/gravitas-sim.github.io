@@ -101,6 +101,8 @@ const letter = n => String.fromCharCode(65 + n);
 let run = null;
 /** Whether the last start was refused because the scene it reads is not on the canvas. */
 let refused = false;
+/** Whether the last start gave no run for want of a clock that moved or a scene that built, as against a cancel. */
+let trouble = false;
 /** The value index each step has selected, by response-key prefix. */
 const chosen = new Map();
 /** The frame source; tests replace it. */
@@ -180,7 +182,7 @@ function advance(r, frames) {
       if (now - start >= (frames - 0.5) * dt) return resolve(true);
       idle = now === last ? idle + 1 : 0;
       last = now;
-      if (idle > STALL) return resolve(false);
+      if (idle > STALL) return ((r.stalled = true), resolve(false));
       env.raf(tick);
     };
     env.raf(tick);
@@ -206,6 +208,7 @@ export async function start(h, index) {
   const scene = sceneIn(h.steps(), step);
   const loc = locate(scene, v.param);
   refused = false;
+  trouble = false;
   if (run || !loc || !usable(v, scene)) return null;
   if (loc.kind === 'stage' && !h.runs.stageUp())
     return ((refused = true), null);
@@ -242,7 +245,8 @@ export async function start(h, index) {
     h.paint();
     const frames = framesFor(v.runFor);
     if (await advance(r, frames)) {
-      const rows = (h.runs.probe(step) || []).map(printed);
+      // Stored as the lesson gave them: translated when drawn, so a language switch is followed.
+      const rows = h.runs.probe(step) || [];
       record = {
         v: value,
         f: frames,
@@ -250,14 +254,15 @@ export async function start(h, index) {
           const row = rows.find(x => x.id === want);
           return {
             r: want,
-            l: String(row?.label ?? want).replace(/<[^>]*>/g, ''),
-            x: row?.value ?? '',
+            l: String(row?.label ?? want),
+            x: String(row?.value ?? ''),
           };
         }),
       };
-    }
+    } else if (r.stalled) trouble = true;
   } catch (err) {
     console.warn(err);
+    trouble = true;
   }
   // Canceled from outside: release() has already put the scene back.
   if (run !== r) return null;
@@ -268,20 +273,23 @@ export async function start(h, index) {
 
 // --- Markup and wiring ---------------------------------------------------------
 
-const said = rec => rec.r.map(x => `${x.l} ${x.x}`).join('; ');
+/** A saved reading's label and value in the language now in use. */
+const label = x => String(K.lessonText(x.l)).replace(/<[^>]*>/g, '');
+const value = x => String(K.lessonText(x.x));
+const said = rec => rec.r.map(x => `${label(x)} ${value(x)}`).join('; ');
 
 /** The table of runs, empty when there are none. */
 function table(step, rows) {
   if (!rows.length)
     return `<p class="inv-import-hint">${escape(t('inv.run.empty'))}</p>`;
   const head = rows[0].r
-    .map(x => `<th scope="col">${escape(x.l)}</th>`)
+    .map(x => `<th scope="col">${escape(label(x))}</th>`)
     .join('');
   const body = rows
     .map(
       (rec, i) =>
         `<tr><th scope="row" tabindex="-1" data-run-row="${i + 1}">${letter(i)}</th><td>${escape(formatNumber(rec.v))}</td>${rec.r
-          .map(x => `<td>${escape(x.x)}</td>`)
+          .map(x => `<td>${escape(value(x))}</td>`)
           .join('')}</tr>`
     )
     .join('');
@@ -390,8 +398,8 @@ export function mount(h) {
       if (h.stepId() !== id) return;
       if (!record) {
         paint();
-        if (refused) {
-          const m = t('inv.run.none');
+        if (refused || trouble) {
+          const m = t(refused ? 'inv.run.none' : 'inv.run.failed');
           const el = secEl()?.querySelector('[data-runs-status]');
           if (el) el.textContent = m;
           announce(m);

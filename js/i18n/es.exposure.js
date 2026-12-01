@@ -52,6 +52,10 @@ export const ES_EXPOSURE = {
   'expW.row.budget.read': 'Presupuesto de ruido: el ruido de lectura',
   'expW.v.budget': '{v} electrones al cuadrado, {p} por ciento',
   'expW.row.limit': 'Objeto más débil que alcanza esta exposición (5σ)',
+  'expW.row.limitSurface':
+    'Brillo superficial más débil que alcanza esta exposición (5σ)',
+  'expW.v.limitSurface':
+    '{m} mag por segundo de arco cuadrado en la banda, para este cielo y este seeing',
   'expW.v.limit': 'magnitud {m} en la banda, para este cielo y este seeing',
   'expW.row.peak': 'Píxel más brillante en una exposición',
   'expW.v.peak': '{p} electrones',

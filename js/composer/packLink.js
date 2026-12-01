@@ -44,13 +44,30 @@ export const isPackFragment = hash => /^#?i\d+[zr]./.test(String(hash || ''));
  * @param {?object} [options.base] - For a remix, remixInvestigation()'s pack
  *   for its original, so the link can carry the difference
  * @returns {Promise<{url: string, fragment: string, length: number,
- *   comfortable: boolean, limit: number, form: 'pack'|'delta'}>}
+ *   comfortable: boolean, limit: number, form: 'pack'|'delta',
+ *   tooLarge?: true}>} A pack too large for any link has url '' and tooLarge
  */
 export async function packLink(pack, { root, base = null }) {
   const form = pack.derivedFrom && base ? 'delta' : 'pack';
   const payload =
     form === 'delta' ? { d: remixDelta(pack, base) } : { p: withVersion(pack) };
-  const fragment = await encodeTagged(PACK_TAG, packVersion(pack), payload);
+  let fragment;
+  try {
+    fragment = await encodeTagged(PACK_TAG, packVersion(pack), payload);
+  } catch (err) {
+    if (err?.code !== 'tooLarge') throw err;
+    // A pack that inflates past what a link may carry gets no link at all (the
+    // reader would refuse it unread); the page says so and offers the file.
+    return {
+      url: '',
+      fragment: '',
+      length: 0,
+      comfortable: false,
+      limit: COMFORTABLE_URL_LENGTH,
+      form,
+      tooLarge: true,
+    };
+  }
   const url = `${root}#${fragment}`;
   return {
     url,

@@ -375,6 +375,26 @@ describe('a run', () => {
     expect(record.r[0].l).toBe('Planet x');
   });
 
+  test('records a reading as the lesson wrote it, to be translated when drawn', async () => {
+    const step = stepFor(50);
+    const probe = step.probe;
+    step.probe = () =>
+      probe().map(r => (r.id === 'x' ? { ...r, label: 'Planet <i>x</i>' } : r));
+    openScene(step);
+    drive();
+    const record = await runs.start(hostFor(step, {}), 1);
+    expect(record.r[0].l).toBe('Planet <i>x</i>');
+    expect(typeof record.r[0].x).toBe('string');
+    const c = {
+      id: 'L:run-a',
+      responses: { 'L:run-a:run:1': JSON.stringify(record) },
+      active: { steps: [step] },
+      visited: new Set(),
+    };
+    // The table prints it without the markup.
+    expect(runs.markup(step, c)).toMatch(/<th scope="col">Planet x<\/th>/);
+  });
+
   test('pins the step while it runs', async () => {
     const step = stepFor(50);
     openScene(step);

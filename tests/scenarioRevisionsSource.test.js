@@ -109,6 +109,8 @@ describe('what ships', () => {
       'binary-star-system',
       'lagrange-point-lab',
       'rogue-encounter',
+      'neutron-star-collision',
+      'white-dwarf-binary',
       'slingshot',
       'solar-system',
     ]);

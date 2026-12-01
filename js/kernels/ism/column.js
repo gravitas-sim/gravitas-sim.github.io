@@ -54,6 +54,24 @@ export function linearRegimeRatio(tau0) {
   return (s * h) / 3 / (tau0 * Math.sqrt(2 * Math.PI));
 }
 
+/**
+ * The peak optical depth tau0 of a Gaussian-in-tau line whose equivalent width over
+ * sqrt(2 pi) sigma is `target`: tau0 * linearRegimeRatio(tau0) = target, by bisection
+ * (the left side rises with tau0). Infinity where the target is past tau0 = 60.
+ */
+function intrinsicTau0(target) {
+  const f = x => x * linearRegimeRatio(x);
+  if (!(target < f(60))) return Infinity;
+  let lo = 0;
+  let hi = 60;
+  for (let k = 0; k < 60; k++) {
+    const mid = 0.5 * (lo + hi);
+    if (f(mid) < target) lo = mid;
+    else hi = mid;
+  }
+  return 0.5 * (lo + hi);
+}
+
 const strength = l => l.f * l.lambdaNm * l.lambdaNm;
 
 /**
@@ -75,7 +93,13 @@ function peakDepthTest(fit) {
     };
   if (!(fit.peakDepth > 0))
     return { tested: false, why: 'not an absorption line' };
-  const tau0 = fit.peakDepth >= 1 ? Infinity : -Math.log(1 - fit.peakDepth);
+  // The fitted peak is the instrument-broadened one; the cut is defined for the
+  // line's own depth. Convolution keeps the equivalent width, so the line's own
+  // peak optical depth is the one whose Gaussian-in-tau line of the intrinsic
+  // width has that width.
+  const sigmaIntrinsic = Math.sqrt(fit.sigmaNm ** 2 - sigmaLsf ** 2);
+  const target = (fit.peakDepth * fit.sigmaNm) / sigmaIntrinsic;
+  const tau0 = intrinsicTau0(target);
   return { tested: true, tau0, passed: tau0 <= TAU0_MAX };
 }
 

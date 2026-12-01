@@ -100,7 +100,13 @@ function syncControls() {
 function integratorAsked(typedNumber) {
   const scheme = $('lb-scheme').value;
   if (!scheme) return undefined;
-  const value = typedNumber($('lb-step').value, language());
+  const input = $('lb-step');
+  // The shipped default is written with a point whatever the language; read
+  // it as such, since a Spanish reader would take that point for grouping.
+  const value = typedNumber(
+    input.value,
+    input.value === input.defaultValue ? 'en' : language()
+  );
   if (!(value > 0)) return null;
   return scheme === 'dopri5' ? { scheme, tol: value } : { scheme, h: value };
 }
@@ -493,8 +499,13 @@ $('lb-file').addEventListener('change', () =>
 );
 $('lb-bench-go').addEventListener('click', bench);
 // A Spanish reader's catalog, before anything is written in it.
-loadLanguage(preferred()).then(() => {
-  useLanguage(preferred());
-  status(t('lab3d.status.idle'));
-  document.documentElement.dataset.ready = 'true';
-});
+// A catalog that cannot be fetched leaves the page in English, not blank.
+loadLanguage(preferred())
+  .then(
+    () => useLanguage(preferred()),
+    () => useLanguage('en')
+  )
+  .then(() => {
+    status(t('lab3d.status.idle'));
+    document.documentElement.dataset.ready = 'true';
+  });

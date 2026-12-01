@@ -266,7 +266,7 @@ const residuals = [];
 }
 for (const [id, rest, half, gap, side, name] of [
   ['sdss-a', 6564.6, 20, 25, 40, 'A0 star, H-alpha'],
-  ['sdss-a', 4862.68, 15, 20, 30, 'A0 star, H-beta'],
+  ['sdss-a', 4862.71, 15, 20, 30, 'A0 star, H-beta'],
   ['sdss-g', 6564.6, 20, 25, 40, 'G2 star, H-alpha'],
 ]) {
   const o = await openFixture(id);

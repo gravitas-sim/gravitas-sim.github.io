@@ -409,6 +409,7 @@ const LIVES_OF_STARS = {
         const hot = v['teff' + l] / v['teff' + e] - 1;
         // Three significant figures, written without toPrecision.
         const say = x => {
+          if (x === 0) return '0';
           const k = Math.floor(Math.log10(x)) - 2;
           return String(
             k >= 0
@@ -425,7 +426,7 @@ const LIVES_OF_STARS = {
               (hot > 0 ? 'left' : 'right');
         return {
           level: 'ok',
-          message: `From ${say(v['age' + e])} to ${say(v['age' + l])} billion years the luminosity changed by a factor of ${say(v['lum' + l] / v['lum' + e])}, the radius by ${say(v['rad' + l] / v['rad' + e])}, and the surface temperature ${hot > 0 ? 'rose' : 'fell'} by ${say(Math.abs(hot) * 100)} per cent. On the H-R diagram that is ${side}. Whether those two moments show the change you meant to claim is the decision: a pair closer together on one stage shows less, and a pair on different stages shows the changes the next steps are about.`,
+          message: `From ${say(v['age' + e])} to ${say(v['age' + l])} billion years the luminosity changed by a factor of ${say(v['lum' + l] / v['lum' + e])}, the radius by ${say(v['rad' + l] / v['rad' + e])}, and the surface temperature ${hot === 0 ? 'stayed exactly the same' : `${hot > 0 ? 'rose' : 'fell'} by ${say(Math.abs(hot) * 100)} per cent`}. On the H-R diagram that is ${side}. Whether those two moments show the change you meant to claim is the decision: a pair closer together on one stage shows less, and a pair on different stages shows the changes the next steps are about.`,
         };
       },
       tool: evol({

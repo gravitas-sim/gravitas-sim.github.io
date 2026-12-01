@@ -265,12 +265,25 @@ const RADIAL_VELOCITY = {
           source: { tool: 'aStar' },
         },
       ],
-      validate: v => {
+      validate: (v, ctx, how) => {
         if (![v.light, v.heavy].every(Number.isFinite)) return null;
         if (v.light <= 0 || v.heavy <= 0) {
           return {
             level: 'error',
             message: 'Each reading is a distance, so it has to be above zero.',
+          };
+        }
+        // Only the planet's mass may change between the readings: a preset or the
+        // orbit-size slider moves the orbit too, and then the two do not compare.
+        const orbits = [how?.light?.s?.a, how?.heavy?.s?.a];
+        if (
+          orbits.every(Number.isFinite) &&
+          Math.abs(orbits[0] - orbits[1]) > 1e-9 * Math.max(...orbits)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'The two readings were taken at different orbit sizes. Leave the orbit size alone, change only the planet’s mass, and take both readings again.',
           };
         }
         if (v.light === v.heavy) {

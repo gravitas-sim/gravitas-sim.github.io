@@ -385,11 +385,17 @@ export function runPrecession({
   let aPrev2 = NaN;
   let aPrev1 = NaN;
   const maxSteps = 8e6;
+  // The direction accumulated across the run, so an advance above half a turn
+  // per radial period is not folded back modulo a full turn.
+  let ang = 0;
+  let rawPrev = Math.atan2(s.y, s.x);
 
   for (let i = 0; i < maxSteps && apses.length <= revolutions; i++) {
     rk4Step(s, dt, mu, n, r0);
     const r = Math.hypot(s.x, s.y);
-    const ang = Math.atan2(s.y, s.x);
+    const rawNow = Math.atan2(s.y, s.x);
+    ang += wrapPi(rawNow - rawPrev);
+    rawPrev = rawNow;
     closestApproach = Math.min(closestApproach, r);
     worstEnergy = Math.max(
       worstEnergy,
@@ -418,7 +424,7 @@ export function runPrecession({
     referenceRadius: r0,
     periapsisCount: apses.length,
     closestApproach: Number.isFinite(closestApproach) ? closestApproach : null,
-    precession: meanAngularAdvance(apses),
+    precession: meanApsidalAdvance(apses),
     energyDrift: worstEnergy,
     angularDrift: worstAngular,
   };
@@ -459,6 +465,22 @@ export function meanAngularAdvance(angles) {
   for (let i = 1; i < angles.length; i++)
     total += wrapPi(angles[i] - angles[i - 1]);
   return total / (angles.length - 1);
+}
+
+/**
+ * Mean apsidal advance per radial period from apsis directions accumulated
+ * across the run (not wrapped), in radians: the swept angle per period beyond
+ * one full turn. Unlike meanAngularAdvance this stays correct above half a
+ * turn per period. Null for fewer than three apsides.
+ *
+ * @param {Array<number>} swept - Accumulated apsis directions in order
+ * @returns {number|null} Mean advance beyond a full turn, radians
+ */
+export function meanApsidalAdvance(swept) {
+  if (!Array.isArray(swept) || swept.length < 3) return null;
+  return (
+    (swept[swept.length - 1] - swept[0]) / (swept.length - 1) - 2 * Math.PI
+  );
 }
 
 /**

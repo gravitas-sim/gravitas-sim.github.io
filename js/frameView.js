@@ -17,6 +17,8 @@ import {
   resetFrame,
   noteTrailGap,
 } from './referenceFrame.js';
+import { t } from './i18n/index.js';
+import { announce } from './notify.js';
 
 /**
  * Resolve the frame for the picture about to be drawn and write it into the
@@ -33,6 +35,7 @@ export function resolveView(view, bodies) {
     // is no origin any more, so say so and fall back rather than leaving the
     // rail claiming a frame that no longer exists.
     resetFrame();
+    announce(t('frame.ended'));
     origin = null;
   }
   view.frameOffset.x = origin ? origin.now.x : 0;
@@ -91,8 +94,13 @@ export function framedTrail(trail, shifts, newestTick) {
       break;
     }
   }
-  // Two points or more left out of a trail that is drawn: a gap worth saying.
-  if (start > 1 && trail.length - start > 1) noteTrailGap(true);
+  // Two points or more left out of a trail that is drawn, or a trail left out
+  // altogether: a gap worth saying.
+  if (
+    (start > 1 && trail.length - start > 1) ||
+    (trail.length > 1 && start >= trail.length)
+  )
+    noteTrailGap(true);
 
   const turn = shifts.cos;
   const now = shifts.now;

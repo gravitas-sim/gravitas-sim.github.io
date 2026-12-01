@@ -54,11 +54,9 @@ export function shortRoute(lesson) {
   const core = (lesson?.steps || []).filter(
     s => !s.depth || s.depth === 'core'
   );
-  const picks = KINDS.map(is => core.find(s => is(s))).filter(Boolean);
-  let chosen = [...new Set(picks.map(s => s.sid))];
+  const by = new Map(core.map(s => [s.sid, s]));
   const run = list => {
     const sids = resolveSelection(lesson, list, 'core').sids;
-    const by = new Map(core.map(s => [s.sid, s]));
     return {
       sids,
       minutes: Math.round(
@@ -66,11 +64,21 @@ export function shortRoute(lesson) {
       ),
     };
   };
+  // One step of each kind, in order. A step that needs a long chain of earlier
+  // steps would push the route past its limit, so the next step of the same
+  // kind is tried before the kind is given up.
+  let chosen = [];
   let result = run(chosen);
-  // Too long: drop the last kind first, but never the last step standing.
-  while (result.minutes > SHORT_ROUTE_MAX && chosen.length > 1) {
-    chosen = chosen.slice(0, -1);
-    result = run(chosen);
+  for (const is of KINDS) {
+    for (const step of core.filter(is)) {
+      if (chosen.includes(step.sid)) break;
+      const next = run([...chosen, step.sid]);
+      if (next.minutes <= SHORT_ROUTE_MAX || !chosen.length) {
+        chosen = [...chosen, step.sid];
+        result = next;
+        break;
+      }
+    }
   }
   if (!chosen.length && core.length) {
     chosen = [core[0].sid];

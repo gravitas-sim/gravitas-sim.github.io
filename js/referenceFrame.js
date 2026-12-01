@@ -33,7 +33,12 @@
 // can be tested directly and used from physics, render and ui without a cycle.
 // =============================================================================
 
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_FRAME } from './i18n/en.frame.js';
+import { ES_FRAME } from './i18n/es.frame.js';
+
+registerMessages('en', EN_FRAME, true);
+registerMessages('es', ES_FRAME, true);
 
 /** Positions as the scenario integrates them. No transform. */
 export const WORLD = 'world';
@@ -137,9 +142,11 @@ export function isWorldFrame() {
  * @param {string} mode - WORLD, BARYCENTER, OBJECT, PAIR or ROTATING
  * @param {?number|Array<number>} [objectId] - A body for OBJECT; [A, B] for
  *   PAIR and ROTATING
+ * @param {Array} [bodies] - Bodies to backfill a pair frame's history from
+ *   their recorded trails, so a pair frame chosen while paused has trails
  * @returns {{mode: string, objectId: ?number}} The frame actually set
  */
-export function setFrame(mode, objectId = null) {
+export function setFrame(mode, objectId = null, bodies = null) {
   let next = { mode: WORLD, objectId: null, pair: null };
   if (mode === OBJECT && objectId !== null && objectId !== undefined) {
     next = { mode: OBJECT, objectId, pair: null };
@@ -160,9 +167,34 @@ export function setFrame(mode, objectId = null) {
   if (next.mode === frame.mode && next.objectId === frame.objectId && samePair)
     return;
   frame = next;
-  pairHistory = [];
+  pairHistory = next.pair && bodies ? backfillPair(bodies) : [];
   trailGap = false;
   notify();
+}
+
+/**
+ * The chosen pair's history from the two bodies' own trails, which carry the
+ * tick of each point. Masses are today's, as everywhere a pair is posed.
+ *
+ * @param {Array} bodies - Bodies to look the pair up in
+ * @returns {Array<object>} Samples, oldest first, for every tick both trails share
+ */
+function backfillPair(bodies) {
+  const pair = findPair(bodies);
+  if (!pair) return [];
+  const [a, b] = pair;
+  if (!Array.isArray(a.trail) || !Array.isArray(b.trail)) return [];
+  const out = [];
+  for (const pa of a.trail) {
+    const pb = sampleAtTick(b.trail, pa.tick);
+    if (!pb) continue;
+    const pose = pairPose([
+      { pos: pa, mass: a.mass },
+      { pos: pb, mass: b.mass },
+    ]);
+    out.push({ tick: pa.tick, x: pose.x, y: pose.y, c: pose.c, s: pose.s });
+  }
+  return out;
 }
 
 /** Return to the world frame. */
@@ -199,9 +231,12 @@ export function transferFrame(fromIds, toId) {
     // A pair whose member merged. Into the other member: the pair is one body
     // now, and the honest continuation is a frame centered on it. Into a new
     // body beside a member that is still there: the new body takes its place.
+    // A merger can keep one progenitor (a star falling into a black hole
+    // leaves the hole): it is still there, so it has not gone.
     const [a, b] = frame.pair;
-    const goneA = fromIds.includes(a);
-    const goneB = fromIds.includes(b);
+    const left = fromIds.filter(id => id !== toId);
+    const goneA = left.includes(a);
+    const goneB = left.includes(b);
     if (!goneA && !goneB) return false;
     if ((goneA && goneB) || toId === a || toId === b) {
       setFrame(OBJECT, toId);

@@ -596,8 +596,11 @@ function noteDepth(el, r, assignment, change) {
       'aria-label',
       t('inv.depth.keepAll', { saved: adj(r.kept) })
     );
-    keep.onclick = () =>
+    keep.onclick = () => {
+      // The note hides as the switch starts: focus a heading that stays.
+      document.getElementById('investigationTitle')?.focus();
       change(DEPTHS.indexOf(r.kept) - DEPTHS.indexOf(r.depth));
+    };
   }
   return text;
 }

@@ -3,7 +3,7 @@
  "calls": 12,
  "reached": 8,
  "unreached": [
-  "js/observatory/fitPanel.js:745:62",
+  "js/observatory/fitPanel.js:755:64",
   "js/observatory/guidePanel.js:334:53",
   "js/observatory/measurePanel.js:491:29",
   "js/observatoryPage.js:542:50"
@@ -12,10 +12,10 @@
   "js/investigations/plotView.js:26:9": [
    "hyphen"
   ],
-  "js/investigations/plotView.js:425:32": [
+  "js/investigations/plotView.js:426:14": [
    "hyphen"
   ],
-  "js/investigations/stepView.js:928:13": [
+  "js/investigations/stepView.js:954:13": [
    "hyphen"
   ],
   "js/observatory/guides/core.js:361:27": [

@@ -211,6 +211,21 @@ describe('carriedStage', () => {
     expect(carriedStage(steps, 3, shown)).toBeNull();
     expect(carriedStage(steps, 6, shown)).toBe(steps[5].stage);
   });
+  test('a bind step between ends it as a setup does', () => {
+    const bound = [
+      { sid: 'a', stage },
+      { sid: 'b', bind: { star: {} } },
+      { sid: 'c' },
+    ];
+    expect(carriedStage(bound, 2, shown)).toBeNull();
+    expect(
+      carriedStage(
+        bound.filter(s => !s.bind),
+        1,
+        shown
+      )
+    ).toBe(stage);
+  });
   test('a step of another depth is not on the path', () => {
     const deeper = [
       { sid: 'a', setup: {} },

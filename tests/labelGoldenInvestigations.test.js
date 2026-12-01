@@ -42,7 +42,7 @@ beforeAll(async () => {
 
 /** The calls no recording reaches, and why each one cannot be reached here. */
 const UNREACHED = {
-  'js/observatory/fitPanel.js:745':
+  'js/observatory/fitPanel.js:755':
     'the seconds a fit took, read from the clock when the run ends',
   'js/observatory/guidePanel.js:334':
     'a rounding inside the guide panel, which needs a mounted observation',
@@ -90,7 +90,8 @@ describe('the recording', () => {
     // a computed field is the one place Spanish writes it, and a figure's ticks
     // and tables are the same in both languages.
     expect(all.surfaces.fieldNumbers.es).not.toBe('same');
-    expect(all.surfaces.plots.es).toBe('same');
+    // The fit line's name is a word, so a plot reads differently in Spanish.
+    expect(all.surfaces.plots.es).not.toBe('same');
     expect(all.surfaces.fieldNumbers.es[2][2][1]).toBe('1,00');
   });
 
@@ -164,7 +165,9 @@ const originalToFixed = Number.prototype.toFixed;
 function swapped(digits) {
   const x = Number(this);
   if (!Number.isFinite(x)) return '';
-  const text = originalToFixed.call(x, digits);
+  let text = originalToFixed.call(x, digits);
+  // fixed() gives a value that rounds to zero no sign.
+  if (/^-0(\.0*)?$/.test(text)) text = text.slice(1);
   return text.startsWith('-') ? `−${text.slice(1)}` : text;
 }
 
@@ -221,8 +224,8 @@ describe('what the recording can tell apart', () => {
     const at = site => all.hazards[site] ?? { hyphen: false, nonFinite: false };
     for (const site of [
       'js/investigations/plotView.js:26:9',
-      'js/investigations/plotView.js:425:32',
-      'js/investigations/stepView.js:928:13',
+      'js/investigations/plotView.js:426:14',
+      'js/investigations/stepView.js:954:13',
       'js/observatory/guides/core.js:361:27',
     ])
       expect(at(site).hyphen).toBe(true);

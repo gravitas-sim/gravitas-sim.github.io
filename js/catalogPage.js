@@ -594,8 +594,12 @@ async function start() {
   document.documentElement.dataset.ready = 'true';
 }
 
-loadLanguage(preferred()).then(() => {
-  setLanguage(preferred());
-  translateAll();
-  start();
-});
+loadLanguage(preferred())
+  .then(
+    () => setLanguage(preferred()),
+    () => setLanguage('en')
+  )
+  .then(() => {
+    translateAll();
+    start();
+  });
