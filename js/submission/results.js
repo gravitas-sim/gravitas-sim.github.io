@@ -52,7 +52,7 @@ import { stepFingerprint } from '../investigations/progressBackup.js';
 const DEPTHS = ['core', 'quantitative', 'advanced'];
 const rank = d => Math.max(0, DEPTHS.indexOf(d));
 const inDepth = (s, d) => rank(s?.depth) <= rank(d);
-import { answersOf, attemptsOf, helpOf } from './submissionToken.js';
+import { answersOf, attemptsOf, byStep, helpOf } from './submissionToken.js';
 import { plainDataProblem } from '../platform/common.js';
 import { symbolOf } from '../units/registry.js';
 import { ID_SUBMISSION_RESULTS } from '../names.js';
@@ -332,6 +332,32 @@ export function lessonVersionOf(steps) {
 }
 
 /**
+ * How many wrong numbers were kept at each step, by sid, from the `:tries`
+ * sub-key the engine writes beside an answer (one number a line, as typed, at
+ * most eight; D-R10-276-03). Only the count is read: the numbers themselves are
+ * not a field of any result and no record here carries them. A report from
+ * before the record existed has none and says so by having no entry.
+ *
+ * @param {object} submission - A validated payload
+ * @returns {Map<string, number>} Steps that kept any, with how many
+ */
+export function triedOf(submission) {
+  const steps = byStep(
+    submission?.b?.progress?.responses,
+    submission?.b?.lesson?.id
+  );
+  const out = new Map();
+  for (const [sid, entry] of steps) {
+    const n =
+      typeof entry.sub.tries === 'string'
+        ? entry.sub.tries.split('\n').filter(l => l.trim() !== '').length
+        : 0;
+    if (n > 0) out.set(sid, Math.min(n, 8));
+  }
+  return out;
+}
+
+/**
  * Grade one submission against the lesson it names.
  *
  * Every graded step of the lesson gets a row, answered or not, so "did not
@@ -366,6 +392,11 @@ export function gradeSubmission(
   const answers = new Map(answersOf(submission, lesson).map(a => [a.sid, a]));
   const attempts = attemptsOf(submission);
   const help = helpOf(submission);
+  const tried = triedOf(submission);
+  // The tries the summary reads: the times the step was answered, or, where a
+  // report has only the record of wrong numbers, how many of those it kept
+  // (at least that many tries). Not a field of any export.
+  const triesAt = sid => attempts.get(sid) ?? tried.get(sid) ?? null;
 
   // Which steps have been rewritten under their own id since the report was
   // saved. The backup keeps each step's fingerprint for exactly this.
@@ -419,11 +450,15 @@ export function gradeSubmission(
       unit: typeof step.unit === 'string' ? step.unit : null,
       points: verdict === 'correct' ? worth : verdict === 'unmarked' ? null : 0,
       attempts: attempts.get(step.sid) ?? null,
+      tries: triesAt(step.sid),
       hints: help.get(step.sid)?.hints ?? 0,
       workedShown: help.get(step.sid)?.revealed ?? false,
       locale: has ? answer.locale : null,
       changed: changed.has(step.sid),
       earlier: null,
+      // Which version of the step the answer was given to: a step the lesson has
+      // is the current one, whatever the token's age (a 3.0 token has no marks).
+      version: 'current',
       response: has ? String(answer.value) : null,
     });
   }
@@ -436,7 +471,17 @@ export function gradeSubmission(
     const gone =
       Object.hasOwn(lesson.retired ?? {}, sid) && lesson.retired[sid];
     questions.push({
-      earlier: gone ? { to: gone.to, release: gone.release } : null,
+      earlier: gone
+        ? {
+            to: typeof gone.to === 'string' ? gone.to : null,
+            release: String(gone.release ?? ''),
+            // What that step asked, as the lesson says it (never a key).
+            was: gone.was ?? null,
+          }
+        : null,
+      // Read from the retired map the task-change contract writes; an answer
+      // under an id nothing names is stale, with no version invented for it.
+      version: gone ? 'earlier' : null,
       stepNumber: null,
       sid,
       type: null,
@@ -447,6 +492,7 @@ export function gradeSubmission(
       unit: null,
       points: null,
       attempts: attempts.get(sid) ?? null,
+      tries: triesAt(sid),
       hints: help.get(sid)?.hints ?? 0,
       workedShown: help.get(sid)?.revealed ?? false,
       locale: answer.locale,

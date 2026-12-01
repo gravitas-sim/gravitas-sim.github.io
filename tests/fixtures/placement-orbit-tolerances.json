@@ -1,0 +1,63 @@
+{
+  "schema": "gravitas.placement-orbit-tolerances/1",
+  "about": "Fixed before any code that meets them (docs/placing-bodies.md). A criterion that fails is reported with its numbers; no bound here is moved, widened or made conditional after a result.",
+  "a": {
+    "what": "the placed state read by orbitalElements with the pair class's own mu (the mu the helper used) against the request: a, e, and the periapsis distance",
+    "aRelative": 1e-9,
+    "eAbsolute": 1e-9,
+    "classes": ["mutual", "one-way"],
+    "note": "closed formulas in double precision; an error above these is a bug, not round-off"
+  },
+  "b": {
+    "what": "isolated pair on the engine: the separation from the primary over one period, max |r - r0| / r0, for the state the helper placed",
+    "pairs": [
+      {
+        "class": "mutual",
+        "M": 1,
+        "m": 0.1,
+        "r": 100,
+        "G": 1,
+        "mu": 1.1
+      },
+      {
+        "class": "one-way",
+        "M": 1,
+        "m": 0.1,
+        "r": 100,
+        "G": 1,
+        "mu": 1,
+        "note": "G(M+m) would give e = m/M = 0.1; the helper uses G M"
+      }
+    ],
+    "integrator": "Velocity Verlet",
+    "step": 0.1,
+    "span": "one period, 2 pi sqrt(r^3 / mu)",
+    "bound": "2 (omega dt)^2, omega = 2 pi / period",
+    "source": "tests/fixtures/orbit-geometry-tolerances.json, d.engine (the 445 commitment for a circle on the engine at this step); no looser"
+  },
+  "preview": {
+    "what": "the launch preview's path against a real run of the placed body on the engine, same world, same step, same integrator: max point-to-point distance over the preview, divided by the path's extent (the largest distance from the start)",
+    "bound": 1e-9,
+    "worlds": ["one star and a thrown body", "a star with a moving, mutually pulling planet", "a binary star and a thrown body"],
+    "note": "the preview is the engine's step done on copies, so the two differ by rounding only; the bound is far inside (b)"
+  },
+  "c": {
+    "what": "an unsupported pair (the primary does not pull on that type): no proposal, and a reason that names the primary, the type and the Mutual Gravity setting, with no setting changed"
+  },
+  "d": {
+    "what": "a perturbed pair (a member of a binary star as primary; a moon of a planet that orbits a star): the perturbation label is present and names the body; the initial elements meet (a); circular motion over a period is not asserted"
+  },
+  "e": {
+    "cases": [
+      "two reciprocal stars, M = 1 and m = 0.1, G = 1, r = 1, softening length 5: no proposal (its point-force speed 1.0488 is 11.18 times the local circular speed 0.0938)",
+      "a MOND world: no proposal",
+      "a halo world with the halo's pull at or above 1 percent of the primary's at the orbit point: offered, labelled approximate",
+      "a halo world below that line: offered, no label"
+    ]
+  },
+  "launch": {
+    "what": "one launch vector per gesture on every input: the mouse release, the touch release, the keyboard commit and the preview agree for the same drag",
+    "scale": 1.5,
+    "tolerance": 0
+  }
+}

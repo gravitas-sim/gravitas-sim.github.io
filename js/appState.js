@@ -330,7 +330,10 @@ export const state = {
   // Orbit helper state
   orbit_helper: {
     enabled: true,
-    preview: null, // { center:{x,y}, radius:number, points:[{x,y}], vel:{x,y} }
+    preview: null, // retired: the launch preview is js/launchPreview.js's
+    // What the Orbit helper dialog asks to have drawn while it is open:
+    // {primaryId, type, a, e, bearing, ccw, point}, or null.
+    request: null,
   },
   /**
    * When the reader last moved the camera themselves, as a frame-clock stamp.

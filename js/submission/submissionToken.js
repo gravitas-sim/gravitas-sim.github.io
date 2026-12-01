@@ -321,7 +321,7 @@ function splitResponseKey(key, lessonId) {
  * @returns {Map<string, {key: ?string, value: *, sub: Object<string, *>}>} Per
  *   step: the key its own value was found under, that value, and its sub-keys
  */
-function byStep(table, lessonId) {
+export function byStep(table, lessonId) {
   const parsed = Object.entries(table || {}).map(([key, value]) => ({
     key,
     value,

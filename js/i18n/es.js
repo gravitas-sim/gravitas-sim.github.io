@@ -188,6 +188,9 @@ export const ES = {
   'place.precise.field.type': 'Tipo de objeto',
   'place.precise.submit': 'A\u00f1adir cuerpo',
   'place.precise.close': 'Listo',
+  'rail.orbitHelper': 'Poner este cuerpo en \u00f3rbita',
+  'rail.orbitHelper.hint':
+    'Colocar un cuerpo en \u00f3rbita alrededor de un cuerpo que elijas, circular o con excentricidad',
   'rail.precisePlace.hint':
     'A\u00f1adir un cuerpo escribiendo su posici\u00f3n, velocidad y masa',
   'rail.systemBuilder': 'Constructor de sistemas orbitales',
@@ -1190,7 +1193,7 @@ export const ES = {
     'Elige primero un tipo de objeto, en Añadir dentro de los controles.',
   'place.keyboard.started':
     'Colocando un {type}. Las flechas apuntan, Enter coloca, Escape cancela. Manten Shift para apuntar mas rapido o Alt para apuntar con precision.',
-  'place.keyboard.placed': 'Se coloco un {type} a velocidad {speed}.',
+  'place.keyboard.placed': 'Se coloco un {type} de {mass} a velocidad {speed}.',
   'place.keyboard.canceled': 'Colocacion cancelada. No se anadio nada.',
   'shortcut.snap': 'Ajustar a una órbita circular',
   'shortcut.lecture': 'Modo presentación (proyección)',
