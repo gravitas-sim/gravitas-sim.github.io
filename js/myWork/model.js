@@ -154,6 +154,12 @@ export function describe(records, library = new Map()) {
         // ENTRY_LINK holds the same shape): a record made before it has none.
         ...(isKeptLink(value?.link) ? { href: `/${value.link}` } : {}),
         title: e?.title ?? value?.lesson ?? key,
+        // The instructor's name for it and its due date, only where the record
+        // has them (an older record, and today's writer, have neither). No score.
+        ...(text(value?.name) ? { name: text(value.name) } : {}),
+        ...(iso(Date.parse(text(value?.due)))
+          ? { due: iso(Date.parse(text(value.due))) }
+          : {}),
         seen: count(value?.visited),
         answered: isObj(value?.responses)
           ? Object.keys(value.responses).length
@@ -394,4 +400,47 @@ export function progressGroups(library, sequences, lessons) {
     .map((g, i) => [g, i])
     .sort((a, b) => Number(begun(b[0])) - Number(begun(a[0])) || a[1] - b[1])
     .map(([g]) => g);
+}
+
+// -----------------------------------------------------------------------------
+// Import in My work (Roadmap IV, Prompt 370)
+// -----------------------------------------------------------------------------
+
+/**
+ * Why an import cannot succeed right now, or null when it can. The two
+ * refusals js/myWork/made.js names (`reasonOf`): the browser keeps nothing
+ * ('unavailable', a private window or blocked site data) and it has no room
+ * left before the reserve ('quota', the store's estimate says 0 can be used).
+ * Little room is not none: a small file still fits, and the preview says
+ * whether this one does.
+ *
+ * @param {boolean} kept - Whether the browser keeps what is written
+ * @param {?{known: boolean, available: number}} estimate - The store's estimate
+ * @returns {?('unavailable'|'quota')}
+ */
+export const importBlock = (kept, estimate) =>
+  !kept
+    ? 'unavailable'
+    : estimate?.known && estimate.available <= 0
+      ? 'quota'
+      : null;
+
+/**
+ * What a progress record's responses hold, as the restart dialog counts it
+ * (js/investigations/restart.js `countSaved`) but without the lesson: an answer
+ * is a step whose own key holds something, a reading is a field with a record
+ * of how it was taken. Answers kept from an earlier version are included.
+ *
+ * @param {object} responses - A progress record's `responses`
+ * @returns {{answers: number, readings: number}}
+ */
+export function savedCount(responses) {
+  let answers = 0;
+  let readings = 0;
+  for (const [k, v] of Object.entries(isObj(responses) ? responses : {})) {
+    const parts = k.split(':');
+    if (parts.length === 2 && String(v ?? '').trim() !== '') answers += 1;
+    else if (k.endsWith(':src') && parts.length === 4) readings += 1;
+  }
+  return { answers, readings };
 }

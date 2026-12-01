@@ -19,7 +19,9 @@ import {
   DEPTH_NAMES,
   SURFACE_ROUTE,
   describe,
+  importBlock,
   progressGroups,
+  savedCount,
   surfaceOf,
   total,
 } from './myWork/model.js';
@@ -147,7 +149,10 @@ function item({
 <div class="mw-actions">${href ? `<a class="ui-button is-small" href="${esc(href)}" aria-label="${esc(`${open}: ${title}`)}">${open}</a>` : ''}${
     buttons
       ? act('export', L('Export', 'Exportar')) +
-        act('delete', L('Delete', 'Borrar'))
+        act(
+          'delete',
+          L('Delete from this device', 'Borrar de este dispositivo')
+        )
       : ''
   }</div></li>`;
 }
@@ -196,7 +201,10 @@ function lessonItem(x) {
 
 /** Where the student stands in each sequence and course (Prompt 276). */
 function progressItems() {
-  const groups = progressGroups(s.library, s.sequences, s.model.lessons);
+  const all = progressGroups(s.library, s.sequences, s.model.lessons);
+  // Before anything is begun there is no progress to show, and the list of every
+  // sequence would put dozens of controls in the first screen: the section says so instead.
+  const groups = all.some(g => g.counts.done + g.counts.doing) ? all : [];
   const dep = d => L(...DEPTH_NAMES[d]);
   const state = i =>
     i.state === 'done'
@@ -243,8 +251,9 @@ function sections() {
   out.mwLessons = m.lessons.map(lessonItem);
   out.mwAssignments = m.assignments.map(a =>
     item({
-      title: pick(a.title),
+      title: a.name ? `${a.name}: ${pick(a.title)}` : pick(a.title),
       facts: [
+        a.due ? L(`due ${day(a.due)}`, `entrega el ${day(a.due)}`) : '',
         L(`${a.answered} answers kept`, `${a.answered} respuestas guardadas`),
         L(`${a.seen} steps seen`, `${a.seen} pasos vistos`),
         since(a.since),
@@ -436,6 +445,23 @@ function render() {
   if (!note.hidden) {
     note.innerHTML = `${esc(s.notice || (!s.kept ? L('This browser is not keeping your work (a private window does this). Download a backup before you leave.', 'Este navegador no está guardando tu trabajo (una ventana privada hace esto). Descarga una copia antes de salir.') : L('This device has little room left. New work may stop saving. Download a backup, then free some space or work in another browser.', 'A este dispositivo le queda poco espacio. El trabajo nuevo podría dejar de guardarse. Descarga una copia y luego libera espacio o trabaja en otro navegador.')))} <button type="button" class="ui-button is-small" data-act="export-all">${esc(L('Download everything', 'Descargar todo'))}</button>`;
   }
+  // Import is off while it cannot succeed, and the reason is said beside it.
+  const block = importBlock(s.kept, e);
+  // The file input stays focusable (a disabled one cannot be reached) and says it is unavailable; its click is refused below.
+  $('mwFile').setAttribute('aria-disabled', String(Boolean(block)));
+  const why = $('mwImportWhy');
+  why.hidden = !block;
+  why.textContent = !block
+    ? ''
+    : block === 'unavailable'
+      ? L(
+          'Import is off: this browser is not keeping anything, so an imported file would be lost when you close the tab.',
+          'La importación está desactivada: este navegador no guarda nada, así que un archivo importado se perdería al cerrar la pestaña.'
+        )
+      : L(
+          'Import is off: this browser has no room left for new work. Free some space, then import again.',
+          'La importación está desactivada: este navegador no tiene espacio para trabajo nuevo. Libera espacio y vuelve a importar.'
+        );
   $('main').removeAttribute('aria-busy');
 }
 
@@ -476,6 +502,13 @@ async function fillPackages() {
 
 /** The scenarios and experiments made: drawn by a lazy module, when there are any. */
 function showMade() {
+  // The readings and earlier-version answers of the lessons (Prompt 370): read
+  // from the progress records already loaded; the lessons they name load only here.
+  if (s.model.lessons.length || s.model.assignments.length)
+    import('./myWork/lessonEvidence.js').then(m =>
+      m.show({ L, pick, num, state: s })
+    );
+  else $('mwReadings').hidden = true;
   if (s.model.made.length)
     import('./myWork/madeView.js').then(m =>
       m.show({ item, state: s, refresh })
@@ -754,7 +787,10 @@ function ask({ title, text, ids, sub, label, all }) {
     'Download a copy first',
     'Descargar una copia primero'
   );
-  $('mwDialogGo').textContent = L('Delete', 'Borrar');
+  $('mwDialogGo').textContent = L(
+    'Delete from this device',
+    'Borrar de este dispositivo'
+  );
   $('mwDialogCancel').textContent = L('Cancel', 'Cancelar');
   const ready = () =>
     all
@@ -816,14 +852,23 @@ function wire() {
         render();
       }
     } else if (act === 'delete') {
+      const rec = s.records.find(r => r.id === ids[0]);
+      const n =
+        ids.length === 1 && rec?.value?.responses
+          ? savedCount(rec.value.responses)
+          : null;
+      const kept =
+        n && n.answers + n.readings
+          ? L(
+              ` It holds saved answers and readings: answers ${n.answers}, readings ${n.readings}.`,
+              ` Contiene respuestas y lecturas guardadas: respuestas ${n.answers}, lecturas ${n.readings}.`
+            )
+          : '';
       ask({
-        title: L(
-          'Delete this from this device?',
-          '¿Borrar esto de este dispositivo?'
-        ),
+        title: L('Delete from this device?', '¿Borrar de este dispositivo?'),
         text: L(
-          `"${row}" will be removed from this browser. It cannot be undone. Download a copy first; you can import it again later.`,
-          `«${row}» se quitará de este navegador. No se puede deshacer. Descarga primero una copia; podrás importarla de nuevo después.`
+          `"${row}" will be removed from this device.${kept} It cannot be undone. Download a copy first; you can import it again later.`,
+          `«${row}» se quitará de este dispositivo.${kept} No se puede deshacer. Descarga primero una copia; podrás importarla de nuevo después.`
         ),
         ids,
         sub,
@@ -854,6 +899,10 @@ function wire() {
   $('mwDialogGo').addEventListener('click', async () => {
     $('mwDialog').close();
     await remove(s.pending);
+  });
+  $('mwFile').addEventListener('click', e => {
+    if (e.currentTarget.getAttribute('aria-disabled') === 'true')
+      e.preventDefault();
   });
   $('mwFile').addEventListener('change', e => {
     const f = e.target.files[0];
