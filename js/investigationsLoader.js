@@ -61,6 +61,12 @@ export function ensureInvestigations() {
       mod.initInvestigations({ signal: signal ?? undefined });
       return mod;
     });
+    // A failed load is not kept: the next call tries again, so a transient
+    // network failure does not break the lessons until the page is reloaded.
+    const attempt = loading;
+    attempt.catch(() => {
+      if (loading === attempt) loading = null;
+    });
   }
   return loading;
 }

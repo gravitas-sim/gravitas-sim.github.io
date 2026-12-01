@@ -1010,7 +1010,12 @@ for (const sid of [
 ])
   $(`${sid}-export`).addEventListener('click', () => save(sid));
 // A Spanish reader's catalog, before anything is written in it.
-loadLanguage(preferred()).then(() => {
-  useLanguage(preferred());
-  document.documentElement.dataset.ready = 'true';
-});
+// A catalog that cannot be fetched leaves the page in English, not blank.
+loadLanguage(preferred())
+  .then(
+    () => useLanguage(preferred()),
+    () => useLanguage('en')
+  )
+  .then(() => {
+    document.documentElement.dataset.ready = 'true';
+  });

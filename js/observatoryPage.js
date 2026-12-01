@@ -1506,14 +1506,12 @@ function begin(lang) {
   setLanguage(lang);
   translateAll();
   mountShell({
+    lang,
     onLanguage: id =>
-      loadLanguage(id).then(
-        () => {
-          setLanguage(id);
-          translateAll();
-        },
-        () => setLanguage(language())
-      ),
+      loadLanguage(id).then(() => {
+        setLanguage(id);
+        translateAll();
+      }),
   });
   document.documentElement.dataset.ready = 'true';
   // ?installed=<package id> (from the catalog): js/catalog/installed.js opens the pack.

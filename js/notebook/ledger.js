@@ -52,8 +52,12 @@ export function unitOf(unit) {
   // first, and stays whole.
   const m = /^(\S+)\s+(.+)$/.exec(unit);
   const scale = m ? Number(m[1].replace(/^10\^/, '1e')) : NaN;
-  if (m && Number.isFinite(scale) && scale > 0)
-    return { id: unitIdOf(m[2]) ?? null, scale };
+  // A scale is applied only to a unit the registry knows: "1e-3 foo" is left
+  // whole and unscaled (and warned about), so the value shown is the value kept.
+  if (m && Number.isFinite(scale) && scale > 0) {
+    const id = unitIdOf(m[2]);
+    if (id !== undefined) return { id, scale };
+  }
   return { id: unitIdOf(unit) ?? null, scale: 1 };
 }
 

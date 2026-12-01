@@ -990,6 +990,11 @@ export function systemFromFile(data) {
   if (!Array.isArray(data.bodies)) {
     return { ok: false, key: 'builder.file.notSystem' };
   }
+  // A body is an object: a null or a number in the list is a file that is not
+  // a system, said so rather than thrown at.
+  if (data.bodies.some(b => !b || typeof b !== 'object' || Array.isArray(b))) {
+    return { ok: false, key: 'builder.file.notSystem' };
+  }
   return { ok: true, system: { bodies: data.bodies } };
 }
 
@@ -1017,6 +1022,8 @@ export function initialStateMatches(data, built) {
   return built.bodies.every((b, i) => {
     const r = recorded[i];
     return (
+      r !== null &&
+      typeof r === 'object' &&
       close(r.x, b.pos.x, posScale) &&
       close(r.y, b.pos.y, posScale) &&
       close(r.vx, b.vel.x, velScale) &&

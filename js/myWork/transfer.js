@@ -104,9 +104,9 @@ export function merged(file, here, mode) {
           ...r,
           value: {
             ...r.value,
+            // The notebook is oldest first, and the cap keeps the newest.
             entries: union(mine.entries, r.value.entries, e => e?.id).slice(
-              0,
-              60
+              -60
             ),
           },
         };

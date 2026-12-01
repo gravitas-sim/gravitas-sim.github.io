@@ -34,6 +34,7 @@ import {
   ledgerDigest,
   ledgerRecord,
   observedRows,
+  quantityIds,
 } from './ledger.js';
 import { getLocale } from '../i18n/index.js';
 
@@ -248,6 +249,14 @@ function fillEvidenceReport(
 
     if (snap.quantities.length) {
       doc.heading(t('nb.report.results'), { size: 10, spaceBefore: 8 });
+      // The envelope drops a quantity with no value, so the two lists drift:
+      // join by the id each carries, and by place only while they are the
+      // same length.
+      const envQs = snap.artifact?.quantities ?? [];
+      const ids = quantityIds(snap.quantities);
+      const envFor = i =>
+        envQs.find(e => e.id === ids[i]) ??
+        (envQs.length === snap.quantities.length ? envQs[i] : undefined);
       doc.table({
         columns: [
           t('nb.report.colQuantity'),
@@ -258,8 +267,7 @@ function fillEvidenceReport(
         widths: [0.3, 0.2, 0.15, 0.35],
         rows: snap.quantities.map((q, i) => [
           q.label,
-          quantityText(q, snap.artifact?.quantities?.[i], t, getLocale())
-            ?.line ??
+          quantityText(q, envFor(i), t, getLocale())?.line ??
             (q.uncertainty
               ? `${valueText(q.value, '')} ± ${valueText(q.uncertainty, q.unit)}`
               : valueText(q.value, q.unit)),

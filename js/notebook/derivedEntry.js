@@ -52,6 +52,26 @@ export function namedQuantities(entries) {
   return out;
 }
 
+const REFUSED_KINDS = [
+  'interval',
+  'limit',
+  'not-constrained',
+  'failed',
+  'model-limited',
+];
+
+/**
+ * The uncertainty state a formula input is given: the envelope's own kind where
+ * the formula refuses it (an upper limit is not an exact value), else sigma or
+ * none by whether a standard deviation is stated.
+ * @param {{kind?: string, sigma: ?number}} q - From namedQuantities()
+ * @returns {string}
+ */
+export function uncertaintyStateOf(q) {
+  if (REFUSED_KINDS.includes(q.kind)) return q.kind;
+  return q.sigma === null ? 'none' : 'sigma';
+}
+
 /**
  * The coefficients between the named quantities that their envelopes state
  * (`correlatedWith`, by quantity id within one envelope), by name, for the
@@ -62,14 +82,22 @@ export function namedQuantities(entries) {
  */
 export function correlationsOf(quantities) {
   const out = [];
-  for (const q of quantities)
+  const seen = new Set();
+  // Either side may state the coefficient (envelopes are written one-sided),
+  // and the order is the notebook's, not the names' (q10 sorts before q9).
+  quantities.forEach((q, i) => {
     for (const c of q.correlatedWith ?? []) {
-      const other = quantities.find(
+      const j = quantities.findIndex(
         x => x.entry === q.entry && x.envId === c.id
       );
-      if (other && q.name < other.name)
-        out.push({ a: q.name, b: other.name, rho: c.rho });
+      if (j < 0 || j === i) continue;
+      const [lo, hi] = i < j ? [i, j] : [j, i];
+      const key = `${lo}|${hi}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({ a: quantities[lo].name, b: quantities[hi].name, rho: c.rho });
     }
+  });
   return out;
 }
 
@@ -96,12 +124,7 @@ export async function derivedEntry({
       value: q.value,
       unit: q.unit,
       sigma: q.sigma,
-      uncertainty:
-        q.kind === 'interval'
-          ? 'interval'
-          : q.sigma === null
-            ? 'none'
-            : 'sigma',
+      uncertainty: uncertaintyStateOf(q),
     };
   const correlations = correlationsOf(quantities);
   const result = evaluate(formula, inputs, { locale, correlations });

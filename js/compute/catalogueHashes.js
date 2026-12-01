@@ -45,9 +45,9 @@ export const HASHES = Object.freeze({
   },
   'population-at-scale': {
     cellsSha256:
-      'e07073e00f8352a369a13095ae1275d16a624497484bbec1f505a138730f9be6',
+      'b43242eb0b9675428d073e365c9f6256350d79335950037cafe1a398b3827381',
     fileSha256:
-      '29ecead6b406fd43bbee8724c56bb58847aa82f3d37320d4c8a1672b29fa09fe',
+      '75037212cff3b65d1eea6556cea8fb9130ba41bc07429d1b4ec5f7e690607320',
     cells: 5,
     example: {
       sha256:

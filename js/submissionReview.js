@@ -373,9 +373,9 @@ async function takeFile(file) {
   if (/\.pdf$/i.test(name)) {
     // The token rides in the PDF's /Keywords entry, which is why it is there:
     // reading the bytes cannot be mangled the way copying text off a page can.
-    const text = new TextDecoder('latin1').decode(
-      await file.arrayBuffer().catch(() => '')
-    );
+    const bytes = await file.arrayBuffer().catch(() => null);
+    if (bytes === null) return refuse(name, 'unreadable');
+    const text = new TextDecoder('latin1').decode(bytes);
     const match = /\/Keywords\s*\(([^)]*)\)/.exec(text);
     if (!match) return refuse(name, 'noTokenInPdf');
     return accept(name, match[1], 'pdf');
