@@ -4,7 +4,6 @@
 // of the prediction after it.
 import { describe, test, expect } from '@jest/globals';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
-import { matchMisconception } from '../js/answerFeedback.js';
 import { answerKeyFor } from '../js/answerKey.js';
 
 const lesson = id => INVESTIGATIONS.find(i => i.id === id);
@@ -30,21 +29,25 @@ describe('reading checks', () => {
 
   test('how-sure-is-the-sum names a reading taken on the wrong moon', () => {
     const s = step('moons-of-the-giants', 'how-sure-is-the-sum');
-    for (const [id, moon] of [
-      ['q1', 1],
-      ['e1', 1],
-      ['q2', 2],
-      ['e2', 2],
-      ['q3', 3],
-      ['e3', 3],
-    ]) {
-      const f = s.fields.find(x => x.id === id);
-      const from = n => ({ src: cap(1, { moon: n, cadence: 1 }) });
-      expect(matchMisconception(f, NaN, 0, from(moon))).toBeNull();
-      expect(matchMisconception(f, NaN, 0, from(moon + 1))?.message).toMatch(
-        /another moon/
+    const v = {
+      q1: 1.7682,
+      e1: 0.0001,
+      q2: 3.548,
+      e2: 0.00025,
+      q3: 7.1413,
+      e3: 0.00047,
+    };
+    const moons = { q1: 1, e1: 1, q2: 2, e2: 2, q3: 3, e3: 3 };
+    const how = bad =>
+      Object.fromEntries(
+        Object.entries(moons).map(([id, m]) => [
+          id,
+          cap(1, { moon: id === bad ? m + 1 : m, cadence: 1 }),
+        ])
       );
-    }
+    expect(s.validate(v, {}, how(null)).level).toBe('ok');
+    for (const id of Object.keys(moons))
+      expect(s.validate(v, {}, how(id)).message).toMatch(/another moon/);
   });
 
   test('identical temperatures are said to match, not NaN', () => {
