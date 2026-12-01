@@ -331,6 +331,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '1.7682',
           source: { tool: 'period' },
+          misconceptions: moonSlips(1),
         },
         {
           id: 'e1',
@@ -338,6 +339,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00010',
           source: { tool: 'sigma' },
+          misconceptions: moonSlips(1),
         },
         {
           id: 'q2',
@@ -345,6 +347,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '3.5480',
           source: { tool: 'period' },
+          misconceptions: moonSlips(2),
         },
         {
           id: 'e2',
@@ -352,6 +355,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00025',
           source: { tool: 'sigma' },
+          misconceptions: moonSlips(2),
         },
         {
           id: 'q3',
@@ -359,6 +363,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '7.1413',
           source: { tool: 'period' },
+          misconceptions: moonSlips(3),
         },
         {
           id: 'e3',
@@ -366,6 +371,7 @@ export const MOONS_OF_THE_GIANTS = {
           unit: 'd',
           want: '0.00047',
           source: { tool: 'sigma' },
+          misconceptions: moonSlips(3),
         },
         {
           id: 'n1',
@@ -1413,12 +1419,90 @@ export const MOONS_OF_THE_GIANTS_ES = {
       title: '¿Qué seguridad tiene la suma?',
       body: 'Elige el <strong>Muestreo</strong> en el que confías: 0 es una imagen por noche, 1 la secuencia diseñada con tres noches horarias. Luego toma cada luna por turno con <strong>Luna</strong>, y pulsa <strong>Tomar la lectura</strong> junto a su periodo y junto a su incertidumbre. La página convierte cada periodo en un movimiento, forma el de Ío menos tres veces el de Europa más dos veces el de Ganímedes, y combina las tres incertidumbres: la de cada movimiento es 360&deg; × la incertidumbre del periodo ÷ el periodo al cuadrado, y las tres se suman en cuadratura, con pesos 1, 3 y 2.',
       fields: [
-        { label: 'Periodo de Ío' },
-        { label: 'Incertidumbre del periodo de Ío' },
-        { label: 'Periodo de Europa' },
-        { label: 'Incertidumbre del periodo de Europa' },
-        { label: 'Periodo de Ganímedes' },
-        { label: 'Incertidumbre del periodo de Ganímedes' },
+        {
+          label: 'Periodo de Ío',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
+        {
+          label: 'Incertidumbre del periodo de Ío',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
+        {
+          label: 'Periodo de Europa',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
+        {
+          label: 'Incertidumbre del periodo de Europa',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
+        {
+          label: 'Periodo de Ganímedes',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
+        {
+          label: 'Incertidumbre del periodo de Ganímedes',
+          misconceptions: [
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura se tomó con otra luna seleccionada. Pon Luna en 1 para Ío, 2 para Europa y 3 para Ganímedes, y toma el periodo otra vez.',
+            },
+            {
+              say: 'Esa lectura usó el muestreo de una vez por noche (0). Este paso pide el muestreo diseñado, 1.',
+            },
+          ],
+        },
         { label: 'Movimiento de Ío, grados por día' },
         { label: 'Movimiento de Europa, grados por día' },
         { label: 'Movimiento de Ganímedes, grados por día' },

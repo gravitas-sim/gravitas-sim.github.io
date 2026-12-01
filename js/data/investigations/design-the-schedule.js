@@ -307,6 +307,8 @@ const DESIGN_THE_SCHEDULE = {
         'periodIrregular',
         'kIrregular',
       ].map(field => ({ step: 'read-the-comparison', field })),
+      compare:
+        'Every observation of the even schedule lands at the same orbital phase, so the star does the same thing each time you look and the velocities come back nearly identical. A run that cannot see the velocity change cannot measure a period. Nothing about the planet changed; the even schedule never looked at the other side of the orbit.',
       body: `The comparison quotes a "worst window peak" for each schedule:
              about <strong>100%</strong> for the regular cadence and about
              <strong>57%</strong> for the irregular one.
