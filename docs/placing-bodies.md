@@ -40,7 +40,7 @@ A placed body took an unseeded random mass from its constructor:
 
 ## The decision
 
-**One launch rule.** `LAUNCH_SCALE = 1.5` (`js/launchRule.js`), the scale the
+**One launch rule.** `LAUNCH_SCALE = 1.5` (`js/preview.js`), the scale the
 typed-launch test records ("a typed launch is the recorded drag",
 `e2e/interactionContract.spec.js`). Mouse, touch, keyboard and the preview use
 `launchVelocity`. A typed velocity in the precise dialog is the launch vector

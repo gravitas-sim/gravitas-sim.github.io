@@ -138,9 +138,9 @@ test.describe('one launch vector per gesture', () => {
     expect(touch.vy).toBeCloseTo((lifted.at.y - lifted.start.y) * 1.5, 9);
     // The drag was 60 px right and 20 px down: 1.5 times it, in world units.
     expect(mouse.vx).toBeCloseTo(90, 9);
-    // ... and it is the drag times the one scale (js/launchRule.js).
+    // ... and it is the drag times the one scale (js/preview.js).
     const scale = await page.evaluate(
-      async () => (await import('/js/launchRule.js')).LAUNCH_SCALE
+      async () => (await import('/js/preview.js')).LAUNCH_SCALE
     );
     expect(scale).toBe(1.5);
   });
@@ -266,12 +266,14 @@ test.describe('the preview on touch, at phone width', () => {
 });
 
 test.describe('Orbit this body', () => {
+  /** Open the helper from the rail's picker, as a reader does. */
   async function openHelper(page) {
-    const btn = page.locator('#orbitHelperBtn');
+    const type = page.locator('#objectTypeBtn');
     await expect(async () => {
-      if (!(await btn.isVisible()))
+      if (!(await type.isVisible()))
         await page.locator('#mobileMenuToggle').click({ timeout: 2000 });
-      await btn.click({ timeout: 2000 });
+      await type.click({ timeout: 2000 });
+      await page.locator('#orbitHelperBtn').click({ timeout: 2000 });
     }).toPass({ timeout: 20_000 });
     await expect(page.locator('#orbitHelperDialog')).toBeVisible();
   }
@@ -341,6 +343,8 @@ test.describe('Orbit this body', () => {
       const place = await import('/js/placement.js');
       place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star', 1);
     });
+    await page.locator('#objectTypeBtn').focus();
+    await page.keyboard.press('Enter');
     await page.locator('#orbitHelperBtn').focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#orbitHelperDialog')).toBeVisible();
@@ -395,11 +399,12 @@ test.describe('after a placement and in the helper (review fixes)', () => {
       SETTINGS.mutual_gravity = false;
       place.placeBody({ x: 0, y: 0 }, { x: 0, y: 0 }, 'Star', 1);
     });
-    const btn = page.locator('#orbitHelperBtn');
+    const type = page.locator('#objectTypeBtn');
     await expect(async () => {
-      if (!(await btn.isVisible()))
+      if (!(await type.isVisible()))
         await page.locator('#mobileMenuToggle').click({ timeout: 2000 });
-      await btn.click({ timeout: 2000 });
+      await type.click({ timeout: 2000 });
+      await page.locator('#orbitHelperBtn').click({ timeout: 2000 });
     }).toPass({ timeout: 20_000 });
     await expect(page.locator('#orbitHelperDialog')).toBeVisible();
   }

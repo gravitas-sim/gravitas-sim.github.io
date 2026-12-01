@@ -16,11 +16,7 @@ import {
   dominantSource,
 } from '../js/orbitHelper.js';
 import { simulateLaunch } from '../js/launchSim.js';
-import {
-  LAUNCH_SCALE,
-  launchVelocity,
-  dragForSpeed,
-} from '../js/launchRule.js';
+import { LAUNCH_SCALE, launchVelocity } from '../js/preview.js';
 import {
   massChoice,
   chooseMass,
@@ -67,7 +63,6 @@ describe('the launch rule', () => {
     expect(LAUNCH_SCALE).toBe(TOL.launch.scale);
     const v = launchVelocity({ x: 10, y: 20 }, { x: 14, y: 17 });
     expect(v).toEqual({ x: 4 * 1.5, y: -3 * 1.5 });
-    expect(dragForSpeed(Math.hypot(v.x, v.y))).toBeCloseTo(5, 12);
   });
 });
 

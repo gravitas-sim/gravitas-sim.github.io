@@ -14,7 +14,23 @@
 import { planets, asteroids, comets, gas_giants } from './physics.js';
 import { orbitalElements } from './orbital.js';
 import { state, SETTINGS } from './appState.js';
-import { launchVelocity } from './launchRule.js';
+
+/**
+ * The one launch rule: a drag, in world units, times LAUNCH_SCALE, for every
+ * input (mouse, touch, keyboard, preview). 1.5 is the scale the typed launch is
+ * recorded against ("a typed launch is the recorded drag").
+ */
+export const LAUNCH_SCALE = 1.5;
+
+/**
+ * @param {{x: number, y: number}} start - Where the press or aim began, world
+ * @param {{x: number, y: number}} end - Where it ended or is aimed, world
+ * @returns {{x: number, y: number}} The launch velocity
+ */
+export const launchVelocity = (start, end) => ({
+  x: (end.x - start.x) * LAUNCH_SCALE,
+  y: (end.y - start.y) * LAUNCH_SCALE,
+});
 
 // How far the orbit may drift before the drawn wedges stop describing it.
 // Generous enough to survive ordinary integrator wobble, tight enough that a
@@ -61,7 +77,7 @@ export const checkAreaSweepValidity = () => {
 };
 
 // Expose drag preview for rendering: returns { position, velocity } or null.
-// The velocity is the launch rule's (js/launchRule.js), the one every input
+// The velocity is the launch rule's (above), the one every input
 // releases with.
 export function getDragPreview() {
   if (!state.isDragging) return null;

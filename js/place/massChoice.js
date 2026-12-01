@@ -22,13 +22,44 @@
 // the unit constants, so the pill, the dialog and the tests share it.
 // =============================================================================
 
-import { MASS_FIELD, PLACEABLE_TYPES } from './preciseFields.js';
 import { mulberry32, normalizeSeed } from '../rng.js';
 import { t } from '../i18n/index.js';
 import { formatNumber } from '../format.js';
 
 // Bound once: free globals are 8-25x slower in Jest's vm context.
 const { Math } = globalThis;
+
+/**
+ * The mass field for each type: which unit it is counted in, and what the
+ * class does when nobody says.
+ *
+ * `perUnit` is how many simulation mass units one of them is, or the string
+ * 'native' for the one class that is handed simulation units directly. Every
+ * other class takes the physical number and converts internally, so the dialog
+ * passes the physical number straight through.
+ *
+ * @type {Readonly<Record<string, {unit: string, min: number, max: number, placeholder: number}>>}
+ */
+export const MASS_FIELD = Object.freeze(
+  Object.fromEntries(
+    Object.entries({
+      Star: ['suns', 0.02, 150, 1],
+      Planet: ['earths', 0.001, 4000, 1],
+      GasGiant: ['jupiters', 0.01, 80, 1],
+      Asteroid: ['ceres', 1e-6, 100, 1],
+      Comet: ['halleys', 1e-6, 1000, 0.01],
+      WhiteDwarf: ['suns', 0.1, 1.44, 0.6],
+      NeutronStar: ['suns', 1.1, 2.9, 1.4],
+      BlackHole: ['suns', 1, 1e9, 10],
+    }).map(([k, [unit, min, max, placeholder]]) => [
+      k,
+      { unit, min, max, placeholder },
+    ])
+  )
+);
+
+/** The types this form can build: exactly the eight placeBody() knows. */
+export const PLACEABLE_TYPES = Object.freeze(Object.keys(MASS_FIELD));
 
 /** The constructor kind of each placeable type, as the engine's `kind`. */
 export const TYPE_KIND = Object.freeze({

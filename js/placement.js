@@ -71,8 +71,11 @@ import {
   EV_SIMULATION_RESET,
   EV_ORBIT_HELPER_REQUESTED,
 } from './names.js';
-import { launchVelocity } from './launchRule.js';
-import { ensureLaunchPreview, loadedLaunchPreview } from './preview.js';
+import {
+  launchVelocity,
+  ensureLaunchPreview,
+  loadedLaunchPreview,
+} from './preview.js';
 import {
   massChoice,
   formatMass,
@@ -80,7 +83,9 @@ import {
   resetMassStream,
 } from './place/massChoice.js';
 import { getWorldSeed } from './rng.js';
-import { ensurePlacementMessages } from './place/messages.js';
+/** Fetch the placement catalog (a lazy file: only an armed placement needs it). */
+const ensurePlacementMessages = () =>
+  import('./place/messages.js').then(m => m.ensurePlacementMessages());
 
 let canvas = null; // set by initPlacement(ctx)
 
@@ -226,7 +231,7 @@ export function cancelKeyboardPlacement({ quiet = false } = {}) {
 /**
  * Commit what is aimed.
  *
- * The velocity is the launch rule's (js/launchRule.js) - the aim offset in
+ * The velocity is the launch rule's (js/preview.js) - the aim offset in
  * world units times LAUNCH_SCALE - so a keyboard placement, a mouse drag and a
  * touch drag of the same length produce the same orbit; a snapped aim (the
  * preview within the circular cone) takes the snapped velocity.
@@ -862,6 +867,28 @@ const buildObjectPicker = () => {
     dismissRailAfterChoice();
   };
   objectPicker.appendChild(stop);
+
+  // The Orbit helper, reached from the rail's own picker: a row here costs the
+  // rail no height (it has none to spare), and the picker already has the arrow
+  // keys and Escape. The selected body is the first primary offered.
+  const orbit = document.createElement('button');
+  orbit.type = 'button';
+  orbit.id = 'orbitHelperBtn';
+  orbit.className = 'object-picker-stop';
+  orbit.setAttribute('role', 'menuitem');
+  orbit.setAttribute('aria-haspopup', 'dialog');
+  orbit.textContent = t('rail.orbitHelper');
+  orbit.title = t('rail.orbitHelper.hint');
+  orbit.onclick = () => {
+    const trigger = document.getElementById('objectTypeBtn');
+    closeObjectPicker();
+    dismissRailAfterChoice();
+    openOrbitHelperDialog({
+      bodyId: state.selectedObject?.object?.id,
+      trigger,
+    });
+  };
+  objectPicker.appendChild(orbit);
 };
 /**
  * Zoom the view about a point of the canvas, keeping the world position under
@@ -1240,31 +1267,6 @@ export function initObjectPicker() {
     ?.addEventListener('click', event => {
       openPrecisePlacementDialog(event.currentTarget);
     });
-  // From the rail: the selected body is the first primary offered. Built here,
-  // beside the precise button, because index.html is held to a served-size
-  // ceiling it is already at.
-  const preciseBtn = document.getElementById('precisePlaceBtn');
-  if (preciseBtn) {
-    const orbitBtn = document.createElement('button');
-    orbitBtn.id = 'orbitHelperBtn';
-    orbitBtn.type = 'button';
-    orbitBtn.className = 'ui-button rail-icon-btn';
-    orbitBtn.setAttribute('aria-haspopup', 'dialog');
-    orbitBtn.innerHTML = '<span aria-hidden="true">&#9737;</span>';
-    const name = () => {
-      orbitBtn.setAttribute('aria-label', t('rail.orbitHelper'));
-      orbitBtn.title = t('rail.orbitHelper.hint');
-    };
-    name();
-    onLocaleChange(name);
-    preciseBtn.after(orbitBtn);
-    orbitBtn.addEventListener('click', event => {
-      openOrbitHelperDialog({
-        bodyId: state.selectedObject?.object?.id,
-        trigger: event.currentTarget,
-      });
-    });
-  }
   // From the inspector's button.
   window.addEventListener(EV_ORBIT_HELPER_REQUESTED, event => {
     openOrbitHelperDialog(event.detail || {});
