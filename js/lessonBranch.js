@@ -329,6 +329,8 @@ export async function back() {
     state.cameraTouchedAt = c.memo.touched;
     returning = false;
     end();
+    // The bar, and the button that was pressed in it, are gone.
+    document.getElementById('investigationTitle')?.focus();
     announce(t('inv.explore.returned'));
     return true;
   } catch (err) {
