@@ -6,7 +6,9 @@ export const ES_HISTORY = {
   'seed.none':
     'Este escenario no tiene elecciones aleatorias: todas sus construcciones son iguales.',
   'seed.copy': 'Copiar',
+  'seed.copyLabel': 'Copiar semilla',
   'seed.copied': 'Semilla {seed} copiada.',
+  'seed.copyFailed': 'No se pudo copiar. La semilla es {seed}.',
   'history.handmade':
     'Este mundo tiene cambios que hiciste. Deshacer los recupera.',
   'history.undone': 'Deshecho: {what}.',
