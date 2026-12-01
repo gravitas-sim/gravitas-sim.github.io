@@ -4,32 +4,32 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 1990.3,
-        "requests": 111
+        "kb": 1993.2,
+        "requests": 112
       },
       "sandbox": {
-        "kb": 1990.3,
-        "requests": 111
+        "kb": 1993.2,
+        "requests": 112
       },
       "kepler": {
-        "kb": 2743.8,
-        "requests": 146
+        "kb": 2746.7,
+        "requests": 147
       },
       "transit": {
-        "kb": 2748.9,
-        "requests": 146,
-        "toolKb": 2996.8,
-        "toolRequests": 172
+        "kb": 2751.8,
+        "requests": 147,
+        "toolKb": 2999.8,
+        "toolRequests": 173
       },
       "power-law": {
-        "kb": 2709.0,
-        "requests": 146,
-        "toolKb": 2784.8,
-        "toolRequests": 153
+        "kb": 2711.9,
+        "requests": 147,
+        "toolKb": 2787.8,
+        "toolRequests": 154
       },
       "largest-lesson": {
-        "kb": 2996.4,
-        "requests": 154
+        "kb": 2999.3,
+        "requests": 155
       },
       "teaching": {
         "kb": 248.1,
@@ -44,8 +44,8 @@
         "requests": 44
       },
       "figure": {
-        "kb": 2277.0,
-        "requests": 131
+        "kb": 2279.9,
+        "requests": 132
       },
       "experiments": {
         "kb": 1114.2,
@@ -130,32 +130,32 @@
     },
     "build": {
       "front-door": {
-        "kb": 564.6,
-        "requests": 61
+        "kb": 565.5,
+        "requests": 62
       },
       "sandbox": {
-        "kb": 564.6,
-        "requests": 61
+        "kb": 565.5,
+        "requests": 62
       },
       "kepler": {
-        "kb": 966.7,
-        "requests": 82
+        "kb": 967.7,
+        "requests": 83
       },
       "transit": {
-        "kb": 974.2,
-        "requests": 82,
-        "toolKb": 1091.1,
-        "toolRequests": 103
+        "kb": 975.2,
+        "requests": 83,
+        "toolKb": 1092.1,
+        "toolRequests": 104
       },
       "power-law": {
-        "kb": 943.9,
-        "requests": 82,
-        "toolKb": 968.1,
-        "toolRequests": 86
+        "kb": 944.9,
+        "requests": 83,
+        "toolKb": 969.1,
+        "toolRequests": 87
       },
       "largest-lesson": {
-        "kb": 1074.2,
-        "requests": 87
+        "kb": 1075.2,
+        "requests": 88
       },
       "teaching": {
         "kb": 110.8,
@@ -170,8 +170,8 @@
         "requests": 2
       },
       "figure": {
-        "kb": 704.6,
-        "requests": 63
+        "kb": 705.5,
+        "requests": 64
       },
       "experiments": {
         "kb": 303.7,
