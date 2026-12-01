@@ -1000,7 +1000,7 @@ export const EN = {
   'scenario.habitable-zone-lab.title':
     'Habitable Zone Lab: the inner Solar System, with the zone drawn',
   'scenario.habitable-zone-lab.summary':
-    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. On the conservative definition Venus sits inside the inner edge and Mars, at 1.52 AU, just inside the outer one at 1.69 AU; only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band, which reaches out past Mars.',
+    'The Sun with Venus, Earth, Mars and Ceres on their real orbits, and the circumstellar habitable zone drawn around the star from a published prescription. On the conservative definition Venus sits inside the inner edge and Mars (1.52 AU) inside the outer one (1.69 AU); only one of the four has liquid water on its surface today. Switch the Habitable Zone Model setting to see the optimistic band, which reaches out past Mars.',
   'scenario.keplers-2nd-law.title': "Kepler's 2nd Law - Equal Areas",
   'scenario.keplers-2nd-law.summary':
     'A planet in a nearly circular orbit and an eccentric orbiter around a central star. The area sweep visualization starts automatically for the eccentric body - watch how the wedges change shape but maintain equal area, showing why objects move faster at periapsis than at apoapsis.',
