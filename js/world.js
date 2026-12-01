@@ -1129,11 +1129,29 @@ export function initWorld() {
   );
   onClick('openedBtn', backToOpened);
   onClick('scenarioSeedCopy', ({ currentTarget: { dataset } }) => {
-    const failed = () => toast(t('seed.copyFailed', { seed: dataset.seed }));
+    const said = () => toast(t('seed.copied', { seed: dataset.seed }));
+    // The clipboard API is refused outside a secure context and where the page
+    // has no permission for it; the older copy command still works inside this
+    // click, so try it before saying the copy failed.
+    const failed = () => {
+      const field = document.createElement('textarea');
+      field.value = dataset.seed;
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;left:-9999px;top:0';
+      document.body.append(field);
+      field.select();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        copied = false;
+      }
+      field.remove();
+      if (copied) said();
+      else toast(t('seed.copyFailed', { seed: dataset.seed }));
+    };
     if (!navigator.clipboard?.writeText) return failed();
-    navigator.clipboard
-      .writeText(dataset.seed)
-      .then(() => toast(t('seed.copied', { seed: dataset.seed })), failed);
+    navigator.clipboard.writeText(dataset.seed).then(said, failed);
   });
   document
     .getElementById('scenarioInfoBox')
