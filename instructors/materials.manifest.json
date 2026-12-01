@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "bcc8a27fd86551540a8eab18185759255da02d017c5e0749ddfc8c370b636cbe",
+  "sourceDigest": "d4046f09e181da11dd7e1dfe5b2309090106608ed045be422db07e8268650ea3",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -44,7 +44,7 @@
     "js/data/activityTeaching.js": "7694fc798f8c4130e5aead5357e69bab04d6a5d386013d009430dba9a1c31008",
     "js/data/exoplanetAnswerKey.js": "40af66407b9736f06d5fd9edbd962c34701453edd4e97bae82a1f886f6b32bb0",
     "js/data/instructorContent.es.js": "471a388f9e2abfbe837cdad387388f52f0a547d2ae5f466e66fa5680866d5d3c",
-    "js/data/instructorContent.js": "7eb77af4f111f10faa8bad83510a62446eeb7b9f69ca6edcf7865a3deee80650",
+    "js/data/instructorContent.js": "872d5bf96573609424797ead9a1330718352d8f21893cddc93476f24e6a2ceb1",
     "js/data/instructorExpectations.es.js": "5ec751fabe0ed60f692799c260ab8f383ffae25379c4b426efdd4351e0ae00ee",
     "js/data/instructorExpectations.js": "f1684d3d9af15d90155b1c77c5cc98c1bc9daaa8ab275848e7be6c12cc69c5cf",
     "js/data/instructorFlow.es.js": "f1c087e5240114351245f6a7fa7ad9b3efd269ec6d415183fd945ac95534fd86",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "6549e50141f991de0bc08a87c0425486297816c4d47c8538e6a7a5cf2cf22a1f"
+  "contentDigest": "8edad2be030f4a8e2e96c98c299e4da9c0ae86af7d2fb133a2692b170eb9aa39"
 }
