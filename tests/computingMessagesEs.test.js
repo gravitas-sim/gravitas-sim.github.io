@@ -15,6 +15,9 @@ import EXTENDING from '../js/data/investigations/extending-an-experiment.js';
 import PERIODOGRAMS from '../js/data/investigations/two-periodograms.js';
 import SAMPLING from '../js/data/investigations/sampling-a-posterior.js';
 import REFITTING from '../js/data/investigations/refitting-a-transit.js';
+import LISTENING from '../js/data/investigations/listening-to-spacetime.js';
+import ENERGY from '../js/data/investigations/orbital-energy.js';
+import GOLDILOCKS from '../js/data/investigations/goldilocks-question.js';
 
 // =============================================================================
 // The check messages of the five computing lessons, in Spanish
@@ -29,6 +32,58 @@ import REFITTING from '../js/data/investigations/refitting-a-transit.js';
 // =============================================================================
 
 const LESSONS = [INTEGRATORS, EXTENDING, PERIODOGRAMS, SAMPLING, REFITTING];
+
+/**
+ * Sentences of three other lessons' checks that carry a number the student
+ * typed or read, with the values (and the readings' recorded settings) that
+ * make each check return them. Their other sentences have no number in them
+ * and are translated by the keyed catalog (js/i18n/lesson.js).
+ */
+const ELSEWHERE = [
+  [LISTENING, 'two-crests-per-orbit', { orbits: 2, crests: 1 }],
+  [LISTENING, 'compare-two-different-binaries', { mc_a: 28.1, mc_b: 29.5 }],
+  [
+    LISTENING,
+    'compare-two-different-binaries',
+    { mc_a: 28.1, mc_b: 28.1 },
+    {
+      mc_a: { s: { m1: 36, m2: 29 } },
+      mc_b: { s: { m1: 50, m2: 21.6 } },
+    },
+  ],
+  [LISTENING, 'test-distance', { h_400: 1, h_800: 1, h_1600: 1 }],
+  [LISTENING, 'edge-on', { h_face: 1, h_edge: 1 }],
+  [LISTENING, 'edge-on', { h_face: 2, h_edge: 1, eff_edge: 100 }],
+  [ENERGY, 'bracket-the-dividing-speed', { back: 5, gone: 20 }],
+  [ENERGY, 'bracket-the-dividing-speed', { back: 5, gone: 11 }],
+  [ENERGY, 'bracket-the-dividing-speed', { back: 10.5, gone: 20 }],
+  [ENERGY, 'bracket-the-dividing-speed', { back: 10.8, gone: 11 }],
+  [
+    GOLDILOCKS,
+    'three-distances-yours',
+    { d1: 1, s1: 1, d2: 2, s2: 0.25, d3: 3, s3: 1 / 9 },
+    { s2: { s: { distance: 1.5 } } },
+  ],
+  [
+    GOLDILOCKS,
+    'three-distances-yours',
+    { d1: 1, s1: 1, d2: 2, s2: 0.25, d3: 3, s3: 1 / 9 },
+  ],
+];
+
+/** What those checks return, by lesson. */
+function elsewhere() {
+  return ELSEWHERE.map(([lesson, sid, values, got]) => {
+    const step = lesson.steps.find(x => x.sid === sid);
+    return {
+      lesson: lesson.id,
+      sid,
+      values,
+      got,
+      m: step.validate(values, {}, got).message,
+    };
+  });
+}
 
 /** The numerals of a sentence, as a check writes them (an independent oracle). */
 const NUMERAL = /−?\d+(?:,\d{3})+(?:\.\d+)?|−?\d+(?:\.\d+)?/g;
@@ -221,6 +276,8 @@ describe('the sentences the five checks can return', () => {
       const used = new Set(
         [...all.keys()].map(m => templateKey(m.replace(NUMERAL, '#')))
       );
+      for (const { m } of elsewhere())
+        used.add(templateKey(m.replace(NUMERAL, '#')));
       expect(Object.keys(COMPUTING_ES).filter(k => !used.has(k))).toEqual([]);
     });
 
@@ -299,6 +356,21 @@ describe('the sentences the five checks can return', () => {
       expect(negative).toMatch(/debería ser de unos −0,5\.$/);
     });
 
+    test('the numbered sentences of three other lessons are Spanish, numbers in Spanish form', async () => {
+      const lessons = {};
+      for (const l of [LISTENING, ENERGY, GOLDILOCKS])
+        lessons[l.id] = await loadInvestigation(l.id, 'es');
+      for (const { lesson, sid, values, got, m } of elsewhere()) {
+        const es = lessons[lesson].steps
+          .find(x => x.sid === sid)
+          .validate(values, {}, got).message;
+        expect([m, es === m]).toEqual([m, false]);
+        const want = numerals(m).map(spanish).sort();
+        const have = (es.match(SPANISH_NUMERAL) ?? []).sort();
+        expect([m, have]).toEqual([m, want]);
+      }
+    });
+
     test('an unknown sentence stays as it was', () => {
       expect(
         computingMessage('Some new sentence about 12 steps.')
@@ -319,13 +391,15 @@ describe('the sentences the five checks can return', () => {
             : []
       );
 
-    test('only the Spanish words of the five lessons import it', () => {
+    test('only the Spanish words of the lessons it speaks for import it', () => {
       const importers = walk('js')
         .filter(f => readFileSync(f, 'utf8').includes('computingMessagesEs'))
         .filter(f => f !== 'js/i18n/computingMessagesEs.js')
         .sort();
       expect(importers).toEqual(
-        LESSONS.map(l => `js/data/investigations/es/${l.id}.js`).sort()
+        [...LESSONS, LISTENING, ENERGY, GOLDILOCKS]
+          .map(l => `js/data/investigations/es/${l.id}.js`)
+          .sort()
       );
     });
 

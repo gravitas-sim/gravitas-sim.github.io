@@ -105,9 +105,10 @@ test.describe('the Jacobi constant, through the real integrator', () => {
     });
 
     expect(Number.isFinite(out.first)).toBe(true);
-    // Four hundred time units, several orbits of the pair. Velocity Verlet at
-    // this step holds the constant to a few parts in a hundred thousand; the
-    // scenario picks that integrator for exactly this reason.
+    // Four hundred time units, several orbits of the pair. The fourth-order
+    // Runge-Kutta integrator at this step holds the constant to a few parts
+    // in a hundred thousand; the scenario picks that integrator for exactly
+    // this reason.
     expect(Math.abs(out.second - out.first) / Math.abs(out.first)).toBeLessThan(
       1e-4
     );

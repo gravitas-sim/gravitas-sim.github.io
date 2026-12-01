@@ -917,7 +917,7 @@ export default {
              de periodos es 1,9987: a un 0,065 % de 2:1, unas doce veces más
              cerca que el azar. Han integrado el sistema durante el equivalente a
              cuarenta ciclos de conjunción y el argumento resonante 2:1 se
-             mantuvo dentro de 30° de un valor constante todo el tiempo,
+             mantuvo dentro de una amplitud total de 30° todo el tiempo,
              derivando lentamente en un sentido.`,
       prompt: '¿Qué debería afirmar el artículo?',
       options: [

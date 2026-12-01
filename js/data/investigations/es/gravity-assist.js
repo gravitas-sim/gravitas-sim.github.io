@@ -48,7 +48,7 @@ export default {
       body: `En pantalla está la versión menos recargada de esa maniobra que
              podría construirse. Un planeta de cinco masas de Júpiter, a la
              deriva por el espacio vacío a 2,83 kilómetros por segundo. Una nave
-             de una masa terrestre que cruza su camino. <strong>Nada más en
+             con una millonésima parte de la masa del planeta que cruza su camino. <strong>Nada más en
              absoluto</strong>: ni estrella, ni otros planetas, ni luz.
              \n\nLa estrella ausente es lo importante. Sin nada más en el
              universo, el planeta viaja en línea perfectamente recta a velocidad
