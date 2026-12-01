@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 8, OPEN 61.
+Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 9, OPEN 60.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -238,7 +238,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:binary-planet-lab`              | Binary Planet Lab: a planet around one star of a pair                | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
 | `scenario:circumbinary-planet-lab`        | Circumbinary Planet Lab: a planet around both stars at once          | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
 | `scenario:black-hole-lab`                 | Black Hole Lab: a ten solar mass hole, and four things orbiting it   | black hole with hand-placed orbiters                  | REVIEW   |   465 | OPEN        |
-| `scenario:habitable-zone-lab`             | Habitable Zone Lab: the inner Solar System, with the zone drawn      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
+| `scenario:habitable-zone-lab`             | Habitable Zone Lab: the inner Solar System, with the zone drawn      | hand-placed single-star systems                       | REVIEW   |   462 | REVISED     |
 | `scenario:keplers-2nd-law`                | Kepler's 2nd Law - Equal Areas                                       | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
 | `scenario:gw150914`                       | GW150914: First Gravitational Wave Merger                            | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |
 | `scenario:binary-bh`                      | Binary Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |

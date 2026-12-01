@@ -858,14 +858,12 @@ async function habitableZone({ rate, seed }) {
       `Venus ${sig(a0[0] / AU, 4)} AU; inner edge ${sig(cons.innerAU, 4)} AU`
     )
   );
+  // mars-outside is superseded by mars-inside (D-R4-462-07): recorded, not judged.
+  const marsNote = `Mars ${sig(a0[2] / AU, 4)} AU; outer edge ${sig(cons.outerAU, 4)} AU`;
   rows.push(
-    pass(
-      c['mars-outside'],
-      m,
-      m > 1,
-      `Mars ${sig(a0[2] / AU, 4)} AU; outer edge ${sig(cons.outerAU, 4)} AU`
-    )
+    recorded(c['mars-outside'], m, `${marsNote} (superseded by mars-inside)`)
   );
+  rows.push(pass(c['mars-inside'], m, m < 1, marsNote));
   rows.push(
     pass(
       c['optimistic-past-mars'],

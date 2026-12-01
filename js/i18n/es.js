@@ -1036,7 +1036,7 @@ export const ES = {
   'scenario.habitable-zone-lab.title':
     'Laboratorio de zona habitable: el sistema solar interior, con la zona dibujada',
   'scenario.habitable-zone-lab.summary':
-    'El Sol con Venus, la Tierra, Marte y Ceres en sus órbitas reales, y la zona habitable circunestelar dibujada alrededor de la estrella según una prescripción publicada. Venus queda dentro del borde interior y Marte fuera del exterior en la definición conservadora, y solo uno de los cuatro tiene hoy agua líquida en su superficie. Cambiando el ajuste Modelo de zona habitable se ve la franja optimista, que llega más allá de Marte.',
+    'El Sol con Venus, la Tierra, Marte y Ceres en sus órbitas reales, y la zona habitable circunestelar dibujada alrededor de la estrella según una prescripción publicada. En la definición conservadora Venus queda dentro del borde interior y Marte, a 1,52 UA, justo dentro del exterior, a 1,69 UA; solo uno de los cuatro tiene hoy agua líquida en su superficie. Cambiando el ajuste Modelo de zona habitable se ve la franja optimista, que llega más allá de Marte.',
   'scenario.keplers-2nd-law.title': 'Segunda ley de Kepler: áreas iguales',
   'scenario.keplers-2nd-law.summary':
     'Un planeta en órbita casi circular y otro en órbita excéntrica alrededor de una estrella central. La visualización del barrido de áreas se activa automáticamente para el cuerpo excéntrico: conviene observar cómo las cuñas cambian de forma pero conservan la misma área, lo que explica por qué los objetos se mueven más deprisa en el periastro que en el apoastro.',

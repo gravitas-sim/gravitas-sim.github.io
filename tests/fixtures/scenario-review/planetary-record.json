@@ -3393,7 +3393,7 @@
             0.722998,
             0.999997,
             1.524,
-            2.76999
+            2.77
           ],
           "bound": {
             "values": [
@@ -3408,7 +3408,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "worst relative departure 0.000418"
+          "note": "worst relative departure 0.000417"
         },
         {
           "rate": 30,
@@ -3440,10 +3440,10 @@
           "seed": 1,
           "claim": "masses",
           "value": [
+            0.815,
             1,
-            1,
-            1,
-            1
+            0.107,
+            0.000157
           ],
           "bound": {
             "values": [
@@ -3456,9 +3456,9 @@
             "tolerance": 0.02,
             "measure": "mass at t = 0 against NASA planetary fact sheet values (Ceres 9.38e20 kg)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "worst relative departure 6370"
+          "pass": true,
+          "status": "pass",
+          "note": "worst relative departure 0"
         },
         {
           "rate": 30,
@@ -3490,20 +3490,33 @@
           "rate": 30,
           "seed": 1,
           "claim": "mars-outside",
-          "value": 0.901896,
+          "value": 0.901898,
           "bound": {
             "bound": 1,
             "measure": "Mars's distance divided by the conservative outer edge; above 1 passes"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": null,
+          "status": "recorded",
+          "note": "Mars 1.524 AU; outer edge 1.69 AU (superseded by mars-inside)"
+        },
+        {
+          "rate": 30,
+          "seed": 1,
+          "claim": "mars-inside",
+          "value": 0.901898,
+          "bound": {
+            "bound": 1,
+            "measure": "Mars's distance divided by the conservative outer edge; below 1 passes"
+          },
+          "pass": true,
+          "status": "pass",
           "note": "Mars 1.524 AU; outer edge 1.69 AU"
         },
         {
           "rate": 30,
           "seed": 1,
           "claim": "optimistic-past-mars",
-          "value": 1.15948,
+          "value": 1.15947,
           "bound": {
             "bound": 1,
             "measure": "the optimistic outer edge divided by Mars's distance; above 1 passes"
@@ -3529,7 +3542,7 @@
           "rate": 30,
           "seed": 1,
           "claim": "inert",
-          "value": 0.00000203773,
+          "value": 0.00000203905,
           "bound": {
             "bound": 0.001,
             "measure": "largest change in any planet's semi-major axis over the run, as a fraction of its start"
@@ -3571,8 +3584,14 @@
           "seed": 1,
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "1.52",
+              "1.69"
+            ],
+            "es": [
+              "1.52",
+              "1.69"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -3589,7 +3608,7 @@
             0.722998,
             0.999997,
             1.524,
-            2.76999
+            2.77
           ],
           "bound": {
             "values": [
@@ -3604,7 +3623,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "worst relative departure 0.000418"
+          "note": "worst relative departure 0.000417"
         },
         {
           "rate": 60,
@@ -3636,10 +3655,10 @@
           "seed": 1,
           "claim": "masses",
           "value": [
+            0.815,
             1,
-            1,
-            1,
-            1
+            0.107,
+            0.000157
           ],
           "bound": {
             "values": [
@@ -3652,9 +3671,9 @@
             "tolerance": 0.02,
             "measure": "mass at t = 0 against NASA planetary fact sheet values (Ceres 9.38e20 kg)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "worst relative departure 6370"
+          "pass": true,
+          "status": "pass",
+          "note": "worst relative departure 0"
         },
         {
           "rate": 60,
@@ -3686,20 +3705,33 @@
           "rate": 60,
           "seed": 1,
           "claim": "mars-outside",
-          "value": 0.901896,
+          "value": 0.901898,
           "bound": {
             "bound": 1,
             "measure": "Mars's distance divided by the conservative outer edge; above 1 passes"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": null,
+          "status": "recorded",
+          "note": "Mars 1.524 AU; outer edge 1.69 AU (superseded by mars-inside)"
+        },
+        {
+          "rate": 60,
+          "seed": 1,
+          "claim": "mars-inside",
+          "value": 0.901898,
+          "bound": {
+            "bound": 1,
+            "measure": "Mars's distance divided by the conservative outer edge; below 1 passes"
+          },
+          "pass": true,
+          "status": "pass",
           "note": "Mars 1.524 AU; outer edge 1.69 AU"
         },
         {
           "rate": 60,
           "seed": 1,
           "claim": "optimistic-past-mars",
-          "value": 1.15948,
+          "value": 1.15947,
           "bound": {
             "bound": 1,
             "measure": "the optimistic outer edge divided by Mars's distance; above 1 passes"
@@ -3725,7 +3757,7 @@
           "rate": 60,
           "seed": 1,
           "claim": "inert",
-          "value": 0.00000203773,
+          "value": 0.00000203905,
           "bound": {
             "bound": 0.001,
             "measure": "largest change in any planet's semi-major axis over the run, as a fraction of its start"
@@ -3767,8 +3799,14 @@
           "seed": 1,
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "1.52",
+              "1.69"
+            ],
+            "es": [
+              "1.52",
+              "1.69"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -3785,7 +3823,7 @@
             0.722998,
             0.999997,
             1.524,
-            2.76999
+            2.77
           ],
           "bound": {
             "values": [
@@ -3800,7 +3838,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "worst relative departure 0.000418"
+          "note": "worst relative departure 0.000417"
         },
         {
           "rate": 120,
@@ -3832,10 +3870,10 @@
           "seed": 1,
           "claim": "masses",
           "value": [
+            0.815,
             1,
-            1,
-            1,
-            1
+            0.107,
+            0.000157
           ],
           "bound": {
             "values": [
@@ -3848,9 +3886,9 @@
             "tolerance": 0.02,
             "measure": "mass at t = 0 against NASA planetary fact sheet values (Ceres 9.38e20 kg)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "worst relative departure 6370"
+          "pass": true,
+          "status": "pass",
+          "note": "worst relative departure 0"
         },
         {
           "rate": 120,
@@ -3882,20 +3920,33 @@
           "rate": 120,
           "seed": 1,
           "claim": "mars-outside",
-          "value": 0.901896,
+          "value": 0.901898,
           "bound": {
             "bound": 1,
             "measure": "Mars's distance divided by the conservative outer edge; above 1 passes"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": null,
+          "status": "recorded",
+          "note": "Mars 1.524 AU; outer edge 1.69 AU (superseded by mars-inside)"
+        },
+        {
+          "rate": 120,
+          "seed": 1,
+          "claim": "mars-inside",
+          "value": 0.901898,
+          "bound": {
+            "bound": 1,
+            "measure": "Mars's distance divided by the conservative outer edge; below 1 passes"
+          },
+          "pass": true,
+          "status": "pass",
           "note": "Mars 1.524 AU; outer edge 1.69 AU"
         },
         {
           "rate": 120,
           "seed": 1,
           "claim": "optimistic-past-mars",
-          "value": 1.15948,
+          "value": 1.15947,
           "bound": {
             "bound": 1,
             "measure": "the optimistic outer edge divided by Mars's distance; above 1 passes"
@@ -3921,7 +3972,7 @@
           "rate": 120,
           "seed": 1,
           "claim": "inert",
-          "value": 0.00000141216,
+          "value": 0.00000141326,
           "bound": {
             "bound": 0.001,
             "measure": "largest change in any planet's semi-major axis over the run, as a fraction of its start"
@@ -3963,8 +4014,14 @@
           "seed": 1,
           "claim": "card-parity",
           "value": {
-            "en": [],
-            "es": []
+            "en": [
+              "1.52",
+              "1.69"
+            ],
+            "es": [
+              "1.52",
+              "1.69"
+            ]
           },
           "bound": {
             "measure": "every number written in the English card summary is written in the Spanish one (a decimal comma read as a point; a figure of 1,000 or more read with its thousands separator removed)"
@@ -4090,16 +4147,10 @@
         }
       },
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "masses",
-          "mars-outside"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "masses": "REFRAME",
-          "mars-outside": "CORRECT"
-        }
+        "leans": {}
       }
     },
     "interstellar-visitor": {

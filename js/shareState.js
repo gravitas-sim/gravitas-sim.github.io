@@ -78,6 +78,23 @@ export const SCENARIO_REVISIONS = {
   // constant by 3e-4 on its close pass) and lightens the tracer from 1e-9 to
   // 1e-12 of the pair's mass, so the stars' paths move by under 1e-9 of their
   // separation. The tracer still starts 0.6 separations out, at rest.
+  // Revision 2 gives Venus, Mars and Ceres their published masses (NASA
+  // planetary fact sheets; Ceres 9.38e20 kg); revision 1 gave every world one
+  // Earth mass. Star-only gravity keeps them inert either way.
+  'habitable-zone-lab': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { keep: ['Star'], steps: [
+          { body: { type: 'Star', name: 'Sun', mass: { suns: 1 }, from: { generated: 0 }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, set: { luminosityInSuns: 1, radiusInSuns: 1, temperature: 5772, spectralType: 'G2V', radius: 6, baseColor: '#ffd27f', showHabitableZone: true, persistent: true } } },
+          { body: { type: 'Planet', name: 'Venus', mass: { earths: 1 }, from: { generated: 0 }, orbit: { around: 'Sun', distance: { au: 0.723 }, angle: { rad: 0.4 } }, set: { radius: 4.6, baseColor: '#e8c39e', persistent: true } } },
+          { body: { type: 'Planet', name: 'Earth', mass: { earths: 1 }, from: { generated: 1 }, orbit: { around: 'Sun', distance: { au: 1 }, angle: { rad: 1.9707963267948965 } }, set: { radius: 4.8, baseColor: '#6ec6ff', persistent: true } } },
+          { body: { type: 'Planet', name: 'Mars', mass: { earths: 1 }, from: { generated: 2 }, orbit: { around: 'Sun', distance: { au: 1.524 }, angle: { rad: 3.541592653589793 } }, set: { radius: 3.6, baseColor: '#d9744a', persistent: true } } },
+          { body: { type: 'Planet', name: 'Ceres', mass: { earths: 1 }, from: { generated: 3 }, orbit: { around: 'Sun', distance: { au: 2.77 }, angle: { rad: 5.11238898038469 } }, set: { radius: 2.4, baseColor: '#9aa3b5', persistent: true } } },
+        ] },
+    },
+  },
   'lagrange-point-lab': {
     revision: 2,
     earlier: { 1: 'retained' },

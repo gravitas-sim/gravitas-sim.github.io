@@ -348,9 +348,21 @@
         },
         {
           "id": "mars-outside",
-          "kind": "pattern",
+          "kind": "recorded",
           "card": "Mars outside the outer one (conservative)",
           "measure": "Mars's distance divided by the conservative outer edge; above 1 passes",
+          "bound": 1,
+          "superseded": {
+            "by": "mars-inside",
+            "reason": "the card's sentence was wrong: Mars at 1.52 AU lies inside the conservative outer edge (1.69 AU); the card is reframed to say so, and this claim is recorded, not judged",
+            "register": "D-R4-462-07"
+          }
+        },
+        {
+          "id": "mars-inside",
+          "kind": "pattern",
+          "card": "Mars, at 1.52 AU, just inside the outer one at 1.69 AU (conservative), the reframed card",
+          "measure": "Mars's distance divided by the conservative outer edge; below 1 passes",
           "bound": 1
         },
         {

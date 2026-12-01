@@ -107,6 +107,7 @@ describe('what ships', () => {
   test('the registry ships the corrected ids, each listing every earlier revision', () => {
     expect(Object.keys(SCENARIO_REVISIONS)).toEqual([
       'binary-star-system',
+      'habitable-zone-lab',
       'lagrange-point-lab',
       'rogue-encounter',
       'slingshot',

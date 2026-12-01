@@ -359,12 +359,16 @@ export const SOURCES = {
   'js/world/build.js kuiperBeltObjects Eris': [UNSOURCED],
   'js/world/build.js kuiperBeltObjects Sedna': [UNSOURCED],
   'js/world/build.js ENGINE_GEOMETRY (Habitable Zone Lab) Venus': [
+    { ...FACT_SHEET.Venus, fields: ['earths'] },
     JPL_ELEMENTS,
   ],
   'js/world/build.js ENGINE_GEOMETRY (Habitable Zone Lab) Earth': [
     JPL_ELEMENTS,
   ],
-  'js/world/build.js ENGINE_GEOMETRY (Habitable Zone Lab) Mars': [JPL_ELEMENTS],
+  'js/world/build.js ENGINE_GEOMETRY (Habitable Zone Lab) Mars': [
+    { ...FACT_SHEET.Mars, fields: ['earths'] },
+    JPL_ELEMENTS,
+  ],
   'js/world/build.js ENGINE_GEOMETRY (Habitable Zone Lab) Ceres': [SBDB],
   'js/scenarios.js SCENARIO_GEOMETRY (Retrograde Mars) Earth': [
     { ...FACT_SHEET.Earth, fields: ['earths'] },

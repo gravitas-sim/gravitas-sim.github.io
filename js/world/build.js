@@ -149,15 +149,15 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
     { body: { type: 'Planet', name: 'Outer Orbiter', mass: { earths: 8 }, from: { generated: 3 }, orbit: { around: 'Black Hole', distance: { radii: 12.6 }, angle: { rad: 5.0123889803846895 } }, set: { persistent: true } } },
   ] },
   // The inner Solar System with the habitable zone drawn: real semi-major
-  // axes (Mercury left out), phases i/4 * 2 pi + 0.4 radians, each world one
-  // Earth mass (too small to perturb anything) and drawn large enough to click.
+  // axes (Mercury left out), phases i/4 * 2 pi + 0.4 radians, the published
+  // masses (revision 2; revision 1 gave each one Earth mass) and drawn large.
   // prettier-ignore
   'habitable-zone-lab': { keep: ['Star'], steps: [
     { body: { type: 'Star', name: 'Sun', mass: { suns: 1 }, from: { generated: 0 }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, set: { luminosityInSuns: 1, radiusInSuns: 1, temperature: 5772, spectralType: 'G2V', radius: 6, baseColor: '#ffd27f', showHabitableZone: true, persistent: true } } },
-    { body: { type: 'Planet', name: 'Venus', mass: { earths: 1 }, from: { generated: 0 }, orbit: { around: 'Sun', distance: { au: 0.723 }, angle: { rad: 0.4 } }, set: { radius: 4.6, baseColor: '#e8c39e', persistent: true } } },
+    { body: { type: 'Planet', name: 'Venus', mass: { earths: 0.815 }, from: { generated: 0 }, orbit: { around: 'Sun', distance: { au: 0.723 }, angle: { rad: 0.4 } }, set: { radius: 4.6, baseColor: '#e8c39e', persistent: true } } },
     { body: { type: 'Planet', name: 'Earth', mass: { earths: 1 }, from: { generated: 1 }, orbit: { around: 'Sun', distance: { au: 1 }, angle: { rad: 1.9707963267948965 } }, set: { radius: 4.8, baseColor: '#6ec6ff', persistent: true } } },
-    { body: { type: 'Planet', name: 'Mars', mass: { earths: 1 }, from: { generated: 2 }, orbit: { around: 'Sun', distance: { au: 1.524 }, angle: { rad: 3.541592653589793 } }, set: { radius: 3.6, baseColor: '#d9744a', persistent: true } } },
-    { body: { type: 'Planet', name: 'Ceres', mass: { earths: 1 }, from: { generated: 3 }, orbit: { around: 'Sun', distance: { au: 2.77 }, angle: { rad: 5.11238898038469 } }, set: { radius: 2.4, baseColor: '#9aa3b5', persistent: true } } },
+    { body: { type: 'Planet', name: 'Mars', mass: { earths: 0.107 }, from: { generated: 2 }, orbit: { around: 'Sun', distance: { au: 1.524 }, angle: { rad: 3.541592653589793 } }, set: { radius: 3.6, baseColor: '#d9744a', persistent: true } } },
+    { body: { type: 'Planet', name: 'Ceres', mass: { earths: 0.000157 }, from: { generated: 3 }, orbit: { around: 'Sun', distance: { au: 2.77 }, angle: { rad: 5.11238898038469 } }, set: { radius: 2.4, baseColor: '#9aa3b5', persistent: true } } },
   ] },
   // TRAPPIST-1 from js/data/trappist1.js, which the habitable zone
   // instruments read too, so the scenario and the investigation cannot

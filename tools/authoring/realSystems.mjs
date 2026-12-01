@@ -84,9 +84,8 @@ export async function loadRealSystems() {
   }
   // Real worlds that a scenario's declared geometry (SCENARIO_GEOMETRY in
   // js/scenarios.js) carries: each body's distance in AU is a parameter, and
-  // so is its mass in Earth masses where the scenario means it (Retrograde
-  // Mars); the Habitable Zone Lab gives every world one Earth mass, a choice
-  // that keeps them from perturbing anything, so only the distance is read.
+  // so is its mass in Earth masses (the Habitable Zone Lab's published masses
+  // from its revision 2; its planets are inert under star-only gravity).
   for (const [id, label, names, withMass] of REAL_GEOMETRY) {
     const inEngine = id in ENGINE_GEOMETRY;
     const steps = (SCENARIO_GEOMETRY[id] ?? ENGINE_GEOMETRY[id]).steps;
@@ -118,7 +117,7 @@ const REAL_GEOMETRY = [
     'habitable-zone-lab',
     'Habitable Zone Lab',
     ['Venus', 'Earth', 'Mars', 'Ceres'],
-    false,
+    true,
   ],
 ];
 

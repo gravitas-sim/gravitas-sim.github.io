@@ -9286,8 +9286,8 @@
       "family": "hand-placed single-star systems",
       "planning": "REVIEW",
       "owner": 462,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT the masses (all four are 1 Earth mass; published Venus 0.815, Mars 0.107, Ceres 1.6e-4; inert under star-only gravity) and REFRAME one card sentence (Mars lies inside the conservative zone, outer edge 1.69 AU, Mars 1.52, as the lesson says) (D-R4-462-02, D-R4-462-03)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (masses) and REFRAME (the card's Mars sentence, both languages): all four worlds were one Earth mass; revision 2 gives Venus 0.815, Mars 0.107 and Ceres 0.000157 (inert under star-only gravity), and the card now says Mars, at 1.52 AU, lies just inside the conservative outer edge at 1.69 AU. Revision 1 is retained. D-R4-462-07, D-R4-462-08.",
       "pr": null
     },
     {
