@@ -335,16 +335,24 @@ export function createPool(opts) {
         settle(job, null, JOB.CORRUPT, {
           error: 'the realm’s answer could not be read',
         });
-      const s = job.stream;
-      const msg = message(job, {
-        jobId,
-        generation,
-        ...(s && {
-          stream: { ...s, labels: [...(s.labels || []), job.index] },
-        }),
-      });
-      if (job.transfer?.length) worker.postMessage(msg, job.transfer);
-      else worker.postMessage(msg);
+      try {
+        const s = job.stream;
+        const msg = message(job, {
+          jobId,
+          generation,
+          ...(s && {
+            stream: { ...s, labels: [...(s.labels || []), job.index] },
+          }),
+        });
+        if (job.transfer?.length) worker.postMessage(msg, job.transfer);
+        else worker.postMessage(msg);
+      } catch (err) {
+        // A message that cannot be posted (not cloneable, a bad transfer):
+        // the job fails, and its slot, hold and realm are released.
+        settle(job, null, JOB.WORKER_FAILED, {
+          error: String(err?.message || err),
+        });
+      }
     }
 
     function pump() {

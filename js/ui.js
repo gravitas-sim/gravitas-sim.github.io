@@ -1228,7 +1228,7 @@ document.addEventListener('DOMContentLoaded', () => {
     resetConservationBaseline();
 
     // Reset view to default
-    state.zoom = 1.0;
+    state.zoom = 1.0 * (state.viewScale || 1);
     state.pan = { x: 0.0, y: 0.0 };
     resetFollowCamera(state);
     // The reader chose this view: a lesson's fit leaves it alone.

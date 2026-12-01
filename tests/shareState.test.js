@@ -661,6 +661,18 @@ describe('a link that inflates past what a link can carry', () => {
     );
   });
 
+  test('a payload over the limit is refused at encode, in both languages', async () => {
+    const { encodeTagged } = await import('../js/shareState.js');
+    const big = { v: 1, pad: 'x'.repeat(70000) };
+    const err = await encodeTagged('', 1, big).catch(e => e);
+    expect(err.code).toBe('tooLarge');
+    expect(err.messages.en).toMatch(/too large/);
+    expect(err.messages.es).toMatch(/demasiado grande/);
+    // Just under it still makes a link that opens.
+    const ok = { v: 1, pad: 'x'.repeat(60000) };
+    await expect(encodeTagged('', 1, ok)).resolves.toMatch(/^1[zr]/);
+  });
+
   test('a large world that is still a link opens', async () => {
     const payload = {
       v: 1,

@@ -229,7 +229,18 @@ async function refresh() {
     experiment,
   });
 
-  const fragment = await encodePayload(payload);
+  let fragment;
+  try {
+    fragment = await encodePayload(payload);
+  } catch (err) {
+    if (err?.code !== 'tooLarge') throw err;
+    // Too big for a link: say so, and offer no link rather than one that will
+    // not open.
+    lastUrl = '';
+    els.url.value = '';
+    toast(t('share.link.tooLarge'));
+    return;
+  }
   lastPayload = payload;
   lastFragment = fragment;
   lastUrl = shareUrl(fragment);

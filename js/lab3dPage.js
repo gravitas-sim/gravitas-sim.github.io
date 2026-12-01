@@ -100,7 +100,13 @@ function syncControls() {
 function integratorAsked(typedNumber) {
   const scheme = $('lb-scheme').value;
   if (!scheme) return undefined;
-  const value = typedNumber($('lb-step').value, language());
+  const input = $('lb-step');
+  // The shipped default is written with a point whatever the language; read
+  // it as such, since a Spanish reader would take that point for grouping.
+  const value =
+    input.value === input.defaultValue
+      ? Number(input.value)
+      : typedNumber(input.value, language());
   if (!(value > 0)) return null;
   return scheme === 'dopri5' ? { scheme, tol: value } : { scheme, h: value };
 }

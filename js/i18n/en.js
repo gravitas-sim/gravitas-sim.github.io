@@ -434,6 +434,8 @@ export const EN = {
   'share.link.copied': 'Link copied',
   'share.link.copyFailed': 'Press Ctrl/Cmd + C to copy the link',
   'share.link.failed': 'That link could not be opened.',
+  'share.link.tooLarge':
+    'This is too large to carry in a link. Save it as a file instead.',
   'share.link.opened': {
     one: 'Opened a shared simulation: {scenario}, {n} object.',
     other: 'Opened a shared simulation: {scenario}, {n} objects.',
@@ -1044,13 +1046,13 @@ export const EN = {
     'A wandering black hole (30 M☉) passes through a stable planetary system with 12 planets, 4 gas giants, and asteroids. Watch it swallow some planets and fling others out of the system as the rogue intruder wreaks havoc.',
   'scenario.neutron-star-collision.title': 'Neutron Star Merger',
   'scenario.neutron-star-collision.summary':
-    'Two neutron stars (1.4 M☉ each) spiral toward each other in a death dance. This rare event produces gravitational waves, gamma-ray bursts, and creates heavy elements through r-process nucleosynthesis. Based on the LIGO-detected GW170817 event.',
+    'Two neutron stars (1.4 M☉ each) start on a bound orbit and plunge together on their first close pass. The merger draws a gravitational-wave ripple and a kilonova flash; the model makes no gamma-ray burst and no heavy elements. Based on the LIGO-detected GW170817 event.',
   'scenario.pulsar-system.title': 'Pulsar with Planets',
   'scenario.pulsar-system.summary':
     "A rapidly spinning neutron star with 3 planets in tight orbits. The pulsar's intense magnetic field and radiation create a harsh environment. Based on the first confirmed exoplanets discovered around PSR B1257+12.",
   'scenario.white-dwarf-binary.title': 'White Dwarf Binary',
   'scenario.white-dwarf-binary.summary':
-    'Two white dwarf stars in a close binary system with accretion between them. One star gradually steals material from its companion, potentially leading to a Type Ia supernova. Includes debris disk and stellar remnants.',
+    'Two white dwarfs (0.5 to 1.1 M☉ each, drawn at random) start on a bound orbit and merge on their first close pass. The model moves no mass between them before that, and a merger above 1.4 M☉ leaves a neutron star, not a supernova. A disk of debris circles the pair.',
   'scenario.stellar-graveyard.title': 'Stellar Graveyard',
   'scenario.stellar-graveyard.summary':
     'A dynamic collection of stellar remnants: 3 black holes, 5 neutron stars, and 8 white dwarfs with surviving planets and extensive debris fields. Watch these stellar corpses interact in their final gravitational dance.',

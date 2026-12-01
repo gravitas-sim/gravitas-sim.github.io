@@ -12,7 +12,6 @@ export const ES_SCENE = {
   'rail.barycenterMarker.noPrimary':
     'Selecciona un cuerpo que tenga un primario para marcarlo junto con él.',
   'frame.world': 'Mundo',
-  'frame.object': 'Objeto seleccionado',
   'frame.line': 'Sistema de referencia: {name}',
   'frame.line.trails':
     'Sistema de referencia: {name}. Estelas dibujadas en este sistema',
@@ -22,6 +21,9 @@ export const ES_SCENE = {
   'frame.system': 'Baricentro del sistema',
   'frame.pair': 'Baricentro de {a} y {b}',
   'frame.rotating': 'Girando con {a} y {b}',
+  'frame.need.body': 'Selecciona un cuerpo para centrar el sistema en él.',
+  'frame.need.pair':
+    'Selecciona un cuerpo que tenga un primario para usar los sistemas de la pareja y el giratorio.',
   'frame.note.pair':
     'Posiciones y estelas respecto al centro de masas de la pareja, que ahora queda quieto.',
   'frame.note.rotating':

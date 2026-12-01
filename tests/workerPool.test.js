@@ -225,6 +225,23 @@ describe('a run of jobs', () => {
     ]);
   });
 
+  test('a post that throws fails its job and releases the realm', async () => {
+    const r = realms(m => {
+      if (m.index === 1) throw new Error('not cloneable');
+      return 'ok';
+    });
+    const out = await createPool({ spawn: r.spawn, concurrency: 1 })
+      .batch(jobs(3), { accept })
+      .run();
+    expect(out.trials.map(t => t.status)).toEqual([
+      JOB.OK,
+      JOB.WORKER_FAILED,
+      JOB.OK,
+    ]);
+    expect(out.trials[1].error).toBe('not cloneable');
+    expect(r.active()).toBe(0);
+  });
+
   test('a job past its limit is terminated, and the whole run has its own limit', async () => {
     const t = fakeTime();
     const r = realms(m => (m.index < 2 ? 'ok' : 'hang'));

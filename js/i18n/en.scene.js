@@ -12,7 +12,6 @@ export const EN_SCENE = {
   'rail.barycenterMarker.noPrimary':
     'Select a body that has a primary to mark it and its primary.',
   'frame.world': 'World',
-  'frame.object': 'Selected object',
   'frame.line': 'Frame: {name}',
   'frame.line.trails': 'Frame: {name}. Trails drawn in this frame',
   'frame.line.gap':
@@ -21,6 +20,9 @@ export const EN_SCENE = {
   'frame.system': 'Barycenter of the system',
   'frame.pair': 'Barycenter of {a} and {b}',
   'frame.rotating': 'Rotating with {a} and {b}',
+  'frame.need.body': 'Select a body to center the frame on it.',
+  'frame.need.pair':
+    'Select a body that has a primary to use the pair and rotating frames.',
   'frame.note.pair':
     'Positions and trails relative to the pair\u2019s center of mass, which now sits still.',
   'frame.note.rotating':
