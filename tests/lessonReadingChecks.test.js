@@ -47,7 +47,9 @@ describe('reading checks', () => {
       );
     expect(s.validate(v, {}, how(null)).level).toBe('ok');
     for (const id of Object.keys(moons))
-      expect(s.validate(v, {}, how(id)).message).toMatch(/another moon/);
+      expect(
+        s.validate({ ...v, [id]: v[id] * 50 }, {}, how(id)).message
+      ).toMatch(/another moon/);
   });
 
   test('identical temperatures are said to match, not NaN', () => {

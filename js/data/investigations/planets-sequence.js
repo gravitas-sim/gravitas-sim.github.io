@@ -35,10 +35,8 @@ const fixed = (value, digits) =>
         useGrouping: false,
       })).format(value)
     : '';
-
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
-
 const JF = (values = {}, hide = []) => ({ id: 'moon-frames', values, hide });
 const JP = (values = {}, hide = []) => ({ id: 'moon-fit', values, hide });
 
@@ -411,19 +409,6 @@ export const MOONS_OF_THE_GIANTS = {
       validate: (v, ctx, how) => {
         if (![v.q1, v.q2, v.q3, v.e1, v.e2, v.e3].every(Number.isFinite))
           return null;
-        // A reading taken with another moon selected is not that moon's.
-        const MOON = { q1: 1, e1: 1, q2: 2, e2: 2, q3: 3, e3: 3 };
-        if (
-          Object.keys(MOON).some(
-            id =>
-              how?.[id]?.s?.moon !== undefined && how[id].s.moon !== MOON[id]
-          )
-        )
-          return {
-            level: 'error',
-            message:
-              'A reading was taken with another moon selected. Set Moon to 1 for Io, 2 for Europa and 3 for Ganymede, and take that moon’s reading again.',
-          };
         if (near(v.q1, 2.3018, 0.05)) {
           return {
             level: 'error',
@@ -443,10 +428,12 @@ export const MOONS_OF_THE_GIANTS = {
             message: `Your combination is ${fixed(v.laplace, 3)} degrees a day, with an uncertainty of ${fixed(v.sig, 3)}, against motions of 204, 101 and 50 degrees a day. The four decimals of each period matter: rounded to three they would give 0.05.`,
           };
         }
+        const wrong = Object.entries(how ?? {}).some(
+          ([id, h]) => h.s?.moon > 0 && h.s.moon !== +id[1]
+        );
         return {
           level: 'error',
-          message:
-            'Take the period and its uncertainty for Io, Europa and Ganymede in turn (Moon 1, 2, 3), all with the same sampling.',
+          message: `${wrong ? 'A reading was taken with another moon selected: Io is 1, Europa 2, Ganymede 3. ' : ''}Take the period and its uncertainty for Io, Europa and Ganymede in turn (Moon 1, 2, 3), all with the same sampling.`,
         };
       },
       tool: JP({ moon: 4, cadence: 0 }),
