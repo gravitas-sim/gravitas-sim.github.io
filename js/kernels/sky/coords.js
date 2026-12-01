@@ -66,28 +66,33 @@ export function toEquatorial(altDeg, azDeg, latDeg) {
   return { haDeg: ha * RAD, decDeg: dec * RAD };
 }
 
+/** 1 from -1 degree up, falling linearly to 0 at -1.9 degrees. */
+const taper = h => (h >= -1 ? 1 : Math.max(0, (h + 1.9) / 0.9));
+
 /**
  * Refraction in degrees, true altitude to apparent (Saemundsson 1986, as in
  * Meeus 16.4), for a pressure in hPa and temperature in Celsius.
- * 1.02' / tan(h + 10.3 / (h + 5.11)); zero below -1 degree of true altitude.
+ * 1.02' / tan(h + 10.3 / (h + 5.11)). The fit is about 45' at -1.9 degrees,
+ * so it is tapered linearly to zero between -1 and -1.9 degrees of true
+ * altitude rather than cut off, and is zero below that.
  */
 export function refractionFromTrue(trueAltDeg, pressureHpa = 1010, tempC = 10) {
-  if (trueAltDeg < -1.9) return 0;
-  const h = Math.max(trueAltDeg, -1.9);
+  if (trueAltDeg <= -1.9) return 0;
+  const h = trueAltDeg;
   const r = 1.02 / Math.tan((h + 10.3 / (h + 5.11)) * DEG); // arcminutes
-  return (r * (pressureHpa / 1010) * (283 / (273 + tempC))) / 60;
+  return (r * taper(h) * (pressureHpa / 1010) * (283 / (273 + tempC))) / 60;
 }
 
-/** Refraction in degrees, apparent altitude to true (Bennett 1982, Meeus 16.3). */
+/** Refraction in degrees, apparent altitude to true (Bennett 1982, Meeus 16.3); tapered like refractionFromTrue. */
 export function refractionFromApparent(
   appAltDeg,
   pressureHpa = 1010,
   tempC = 10
 ) {
-  if (appAltDeg < -1.9) return 0;
+  if (appAltDeg <= -1.9) return 0;
   const h = appAltDeg;
   const r = 1 / Math.tan((h + 7.31 / (h + 4.4)) * DEG); // arcminutes
-  return (r * (pressureHpa / 1010) * (283 / (273 + tempC))) / 60;
+  return (r * taper(h) * (pressureHpa / 1010) * (283 / (273 + tempC))) / 60;
 }
 
 export const apparentAltitude = (trueAlt, p, t) =>

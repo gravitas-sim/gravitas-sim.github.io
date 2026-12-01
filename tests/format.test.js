@@ -205,6 +205,11 @@ describe('in the reader’s locale', () => {
   test('a fixed count of decimals, ungrouped, for a field a student edits', () => {
     expect(fixed(0.914, 2)).toBe('0.91');
     expect(fixed(-0.914, 2, 'es')).toBe('\u22120,91');
+    // A value that rounds to zero prints no sign.
+    expect(fixed(-0.001, 2)).toBe('0.00');
+    expect(fixed(-0.001, 2, 'es')).toBe('0,00');
+    expect(fixed(-0.001, 0)).toBe('0');
+    expect(fixed(-0.006, 2)).toBe('\u22120.01');
     expect(fixed(12345.678, 1, 'es')).toBe('12345,7');
     expect(fixed(Number.NaN, 2)).toBe('');
   });

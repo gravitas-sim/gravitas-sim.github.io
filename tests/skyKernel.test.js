@@ -208,6 +208,13 @@ describe('coordinates', () => {
     }
     expect(max(e)).toBeLessThanOrEqual(1);
   });
+  test('refraction has no jump at its lower cutoff', () => {
+    expect(K.refractionFromTrue(-1.9)).toBe(0);
+    expect(K.refractionFromTrue(-1.9 + 1e-9) * 60).toBeLessThan(1e-6);
+    expect(K.refractionFromApparent(-1.9 + 1e-9) * 60).toBeLessThan(1e-6);
+    expect(K.refractionFromTrue(-1) * 60).toBeGreaterThan(30);
+    expect(K.refractionFromTrue(-3)).toBe(0);
+  });
   test('refraction round trip 0.1 arcminute; 34 arcminutes at the horizon; airmass of Kasten and Young', () => {
     let e = 0;
     for (let h = 0; h <= 90; h += 0.05)

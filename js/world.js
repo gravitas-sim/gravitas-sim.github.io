@@ -542,6 +542,22 @@ const addBodyFromState = obj_state => {
   return new_obj;
 };
 
+/** The view in CSS pixels, so it means the same on any display density. */
+const cssView = () => {
+  const k = state.viewScale || 1;
+  return {
+    zoom: state.zoom / k,
+    pan: { x: state.pan.x / k, y: state.pan.y / k },
+  };
+};
+
+/** Set the view from CSS-pixel values. */
+const applyCssView = (zoom, panX, panY) => {
+  const k = state.viewScale || 1;
+  state.zoom = zoom * k;
+  state.pan = { x: panX * k, y: panY * k };
+};
+
 /**
  * Save the current simulation state to localStorage
  * Includes all settings, object states, and view parameters
@@ -550,7 +566,7 @@ const save_simulation_state = () => {
   try {
     const savedState = {
       settings: SETTINGS,
-      view: { zoom: state.zoom, pan: state.pan },
+      view: cssView(),
       objects: allBodies().map(o => o.get_state()),
     };
     localStorage.setItem(SAVE_KEY, JSON.stringify(savedState));
@@ -580,8 +596,7 @@ const load_simulation_state = () => {
       migrateSettings(loadedState.settings) || { ...DEFAULT_SETTINGS }
     );
     const view = loadedState.view || { zoom: 1.5, pan: { x: 0, y: 0 } };
-    state.zoom = view.zoom;
-    state.pan = view.pan;
+    applyCssView(view.zoom, view.pan?.x ?? 0, view.pan?.y ?? 0);
     state.cameraTouchedAt = Date.now(); // a loaded view is the reader's
     commitSettings('saved-world');
     rebuildWorldFromStates(loadedState.objects);
@@ -705,7 +720,7 @@ const captureShareState = ({
     DEFAULT_SETTINGS,
     revision: current_scenario_revision,
     record: forExperiment,
-    camera: includeCamera ? { zoom: state.zoom, pan: state.pan } : null,
+    camera: includeCamera ? cssView() : null,
     bodies:
       resolved === 'full'
         ? allBodies()
@@ -809,9 +824,11 @@ const applyShareState = (payload, origin) => {
 
   if (Array.isArray(payload.c) && payload.c.length === 3) {
     const [zoom, panX, panY] = payload.c;
-    if (Number.isFinite(zoom) && zoom > 0) state.zoom = zoom;
+    if (Number.isFinite(zoom) && zoom > 0)
+      state.zoom = zoom * (state.viewScale || 1);
     if (Number.isFinite(panX) && Number.isFinite(panY)) {
-      state.pan = { x: panX, y: panY };
+      const k = state.viewScale || 1;
+      state.pan = { x: panX * k, y: panY * k };
     }
   }
 

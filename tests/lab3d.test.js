@@ -527,6 +527,21 @@ describe('the engine, on short versions of the corpus', () => {
     expect(checks.filter(c => !passes(c))).toEqual([]);
   });
 
+  test('a merger inside an adaptive run is kept, not undone by the next step', () => {
+    const [ref] = REFERENCES.filter(r => r.id === 'R8');
+    const { system, options } = ref.make();
+    const adaptive = {
+      ...system,
+      integrator: { scheme: 'dopri5', tol: 1e-12 },
+    };
+    const result = runToEnd(adaptive, { ...options, positions: true });
+    expect(result.events.filter(e => e.kind === 'merger')).toHaveLength(1);
+    const ref2 = runToEnd(system, { ...options, positions: true });
+    // Momentum of the merged pair is carried on, as the fixed-step run has it.
+    expect(result.residuals.momentum).toBeLessThan(1e-9);
+    expect(result.residuals.energy).toBeCloseTo(ref2.residuals.energy, 6);
+  });
+
   test('a close approach, a plane crossing and an escape are found', () => {
     const [r7] = REFERENCES.filter(r => r.id === 'R7');
     const made = r7.make();

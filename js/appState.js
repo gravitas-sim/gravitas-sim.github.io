@@ -294,6 +294,10 @@ export const DEFAULT_SETTINGS = {
 
 /** The view state: zoom, pan, selection, interaction. Mutated in place. */
 export const state = {
+  // Zoom and pan are in the canvas's backing pixels. viewScale is the ratio of
+  // those to CSS pixels (set where the canvas is sized), so a view that is
+  // stored, shared or preset in CSS pixels is converted with it.
+  viewScale: 1,
   zoom: 1.0,
   pan: { x: 0.0, y: 0.0 },
   // Where the reference frame's origin currently is, in world units. Every

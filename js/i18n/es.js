@@ -854,6 +854,8 @@ export const ES = {
   'share.link.copied': 'Enlace copiado',
   'share.link.copyFailed': 'Pulsar Ctrl/Cmd + C para copiar el enlace',
   'share.link.failed': 'No se pudo abrir ese enlace.',
+  'share.link.tooLarge':
+    'Esto es demasiado grande para un enlace. Guárdalo como archivo.',
   'share.link.opened': {
     one: 'Se abrió una simulación compartida: {scenario}, {n} objeto.',
     other: 'Se abrió una simulación compartida: {scenario}, {n} objetos.',

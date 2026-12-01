@@ -315,6 +315,22 @@ describe('FITS: what the reader refuses', () => {
     }
   });
 
+  test('a pixel that scales to infinity is refused like an infinite pixel', () => {
+    const buf = file(
+      hdu({ bitpix: 8, axes: [], cards: [['EXTEND', true]] }),
+      hdu({
+        kind: 'IMAGE',
+        bitpix: -32,
+        axes: [2, 2],
+        values: [1, 1e30, 3, 4],
+        cards: [['BSCALE', 1e300]],
+      })
+    );
+    expect(refusal(() => readFits(buf))).toMatchObject({
+      code: 'nonfinite-pixel',
+    });
+  });
+
   test('a refusal leaves the source bytes alone', () => {
     const buf = Buffer.from(REFUSE[5][1]());
     const before = Buffer.from(buf);

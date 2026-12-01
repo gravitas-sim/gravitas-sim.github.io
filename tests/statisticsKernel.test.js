@@ -20,7 +20,10 @@ import * as special from '../js/kernels/statistics/special.js';
 import { crossing } from '../js/inference/fit.js';
 import { fitOnce, profileTask } from '../js/inference/infer.js';
 import { gaussian } from '../js/inference/synthetic.js';
-import { profileInterval } from '../js/kernels/statistics/intervals.js';
+import {
+  profileInterval,
+  poissonInterval,
+} from '../js/kernels/statistics/intervals.js';
 import {
   selection,
   logisticCompleteness,
@@ -331,5 +334,15 @@ describe('the install', () => {
 
   test('the kernel is at its documented size', () => {
     expect(kernelFiles.length).toBe(9);
+  });
+});
+
+describe('the profile Poisson interval at no counts', () => {
+  test('gives the one-sided upper limit, not an empty interval', () => {
+    const r = poissonInterval([0, 0], { exposure: 2, method: 'profile' });
+    expect(r.status).toBe('ok');
+    expect(r.lo).toBe(0);
+    // Deviance 2 L T = chi-square(0.95, 1) = 3.841 over T = 4.
+    expect(r.hi).toBeCloseTo(3.841458820694124 / 2 / 4, 9);
   });
 });

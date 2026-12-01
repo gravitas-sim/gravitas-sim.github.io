@@ -363,14 +363,54 @@ export function turnCost(s) {
 export const stepsOn = (guide, path) =>
   guide.steps.filter(s => s.path === 'both' || s.path === path);
 
-/** A typed number: a decimal comma as well as a point. */
-export function parseAnswer(text) {
-  const s = String(text ?? '')
+/**
+ * The readings of a typed number: a decimal comma or point, and thousands
+ * grouping in either style ("10,340", "10.340", "1.234,5", "1 234,5").
+ * A lone separator followed by exactly three digits could be either, so both
+ * readings are returned, the one a decimal reading of a point (or grouping of
+ * a comma) first. Empty when the text is not a number.
+ */
+export function answerReadings(text) {
+  const raw = String(text ?? '')
     .trim()
-    .replace(/\s+/g, '')
-    .replace(',', '.');
-  if (!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s)) return null;
-  return Number(s);
+    .replace(/\u2212/g, '-')
+    .replace(/[\s\u00a0\u202f]+/g, '');
+  const m = raw.match(/^([-+]?)([\d.,]+?)(e[-+]?\d+)?$/i);
+  if (!m || !/\d/.test(m[2])) return [];
+  const [, sign, body, exp = ''] = m;
+  const done = n => (/^(\d+\.?\d*|\.\d+)$/.test(n) ? [n] : []);
+  const dots = body.split('.').length - 1;
+  const commas = body.split(',').length - 1;
+  let readings;
+  if (dots && commas) {
+    const point = body.lastIndexOf('.') > body.lastIndexOf(',') ? '.' : ',';
+    const group = point === '.' ? ',' : '.';
+    const [whole, frac, ...more] = body.split(point);
+    const grouped = new RegExp(`^\\d{1,3}(\\${group}\\d{3})+$`);
+    readings =
+      more.length || !grouped.test(whole)
+        ? []
+        : done(`${whole.split(group).join('')}.${frac}`);
+  } else if (dots + commas === 0) {
+    readings = done(body);
+  } else {
+    const sep = dots ? '.' : ',';
+    const grouped = new RegExp(`^\\d{1,3}(\\${sep}\\d{3})+$`);
+    const asGroups = grouped.test(body) ? body.split(sep).join('') : null;
+    const asDecimal = dots + commas === 1 ? body.replace(sep, '.') : null;
+    const parts = [];
+    if (sep === ',') parts.push(asGroups, asDecimal);
+    else parts.push(asDecimal, asGroups);
+    readings = parts.filter(p => p !== null).flatMap(done);
+  }
+  return readings
+    .map(r => Number(`${sign === '-' ? '-' : ''}${r}${exp}`))
+    .filter(Number.isFinite);
+}
+
+/** A typed number, by its first reading; null when it is not a number. */
+export function parseAnswer(text) {
+  return answerReadings(text)[0] ?? null;
 }
 
 /** Words in an explanation, in any script. */
@@ -402,11 +442,9 @@ export function evaluate(step, state, input) {
   }
   if (!state.mission?.ok) return { passed: false };
   const expected = step.answer(state);
-  const typed = parseAnswer(input);
+  const tol = step.tolerance + 1e-9 * Math.abs(expected);
   return {
-    passed:
-      typed !== null &&
-      Math.abs(typed - expected) <= step.tolerance + 1e-9 * Math.abs(expected),
+    passed: answerReadings(input).some(v => Math.abs(v - expected) <= tol),
     expected,
   };
 }

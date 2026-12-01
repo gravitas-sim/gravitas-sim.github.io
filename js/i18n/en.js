@@ -434,6 +434,8 @@ export const EN = {
   'share.link.copied': 'Link copied',
   'share.link.copyFailed': 'Press Ctrl/Cmd + C to copy the link',
   'share.link.failed': 'That link could not be opened.',
+  'share.link.tooLarge':
+    'This is too large to carry in a link. Save it as a file instead.',
   'share.link.opened': {
     one: 'Opened a shared simulation: {scenario}, {n} object.',
     other: 'Opened a shared simulation: {scenario}, {n} objects.',

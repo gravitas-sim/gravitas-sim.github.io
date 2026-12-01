@@ -2556,6 +2556,16 @@ function resizeCanvas() {
   const scale = renderScale(cssW, cssH);
   const W = Math.max(1, Math.round(cssW * scale));
   const H = Math.max(1, Math.round(cssH * scale));
+  // Keep the view where it is when the backing store's scale changes (a tier
+  // change, a window moved to another display): zoom and pan are in backing
+  // pixels, so they scale with it.
+  const actual = W / Math.max(1, cssW);
+  const ratio = actual / (state.viewScale || 1);
+  if (cssW > 0 && Math.abs(ratio - 1) > 1e-9) {
+    state.zoom *= ratio;
+    state.pan = { x: state.pan.x * ratio, y: state.pan.y * ratio };
+    state.viewScale = actual;
+  }
   if (canvas.width === W && canvas.height === H) return;
   canvas.width = W;
   canvas.height = H; // sim layer

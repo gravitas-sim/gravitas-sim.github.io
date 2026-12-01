@@ -1684,7 +1684,8 @@ export const buildWorld = ctx => {
   // Physics settings: the page's door (ctx.pushSettings), else headless.
   (ctx.pushSettings || updatePhysicsSettings)(SETTINGS);
 
-  state.zoom = SETTINGS.preset_zoom || 1.5; // Use preset zoom or default to 1.5
+  // The preset is in CSS pixels; the canvas may be denser or coarser.
+  state.zoom = (SETTINGS.preset_zoom || 1.5) * (state.viewScale || 1);
   state.pan = { x: 0.0, y: 0.0 };
   // Clear all arrays instead of reassigning them
   bh_list.length = 0;
