@@ -635,3 +635,64 @@ describe('following a body by id', () => {
     expect(followedBodyId()).toBeNull();
   });
 });
+
+describe('a pair frame across a merger that keeps one progenitor', () => {
+  test('the survivor is not gone: the pair frame is left as it was', () => {
+    setFrame(PAIR, [1, 2]);
+    expect(transferFrame([2, 5], 2)).toBe(false);
+    expect(frameState()).toEqual({
+      mode: PAIR,
+      objectId: null,
+      pair: [1, 2],
+    });
+  });
+
+  test('the member that was absorbed still hands the frame to the survivor', () => {
+    setFrame(ROTATING, [1, 2]);
+    expect(transferFrame([1, 2], 1)).toBe(true);
+    expect(frameState()).toEqual({ mode: OBJECT, objectId: 1 });
+  });
+});
+
+describe('a pair frame chosen with trails already recorded', () => {
+  const a = body(1, 0, 0, 2, {
+    trail: trail([
+      [0, 0],
+      [0, 0],
+      [0, 0],
+    ]),
+  });
+  const b = body(2, 3, 0, 1, {
+    trail: trail(
+      [
+        [3, 0],
+        [3, 0],
+        [3, 0],
+      ],
+      1
+    ),
+  });
+
+  test('its history is backfilled from the two trails, tick by tick', () => {
+    setFrame(PAIR, [1, 2], [a, b]);
+    expect(pairSamples().map(s => s.tick)).toEqual([1, 2]);
+    expect(pairSamples()[0]).toEqual({ tick: 1, x: 1, y: 0, c: 1, s: 0 });
+  });
+
+  test('without bodies there is nothing to backfill from', () => {
+    setFrame(PAIR, [1, 2]);
+    expect(pairSamples()).toHaveLength(0);
+  });
+
+  test('a trail the frame has no record for says so', () => {
+    setFrame(PAIR, [1, 2]);
+    const origin = resolveFrameOrigin([a, b]);
+    const other = trail([
+      [5, 5],
+      [6, 5],
+      [7, 5],
+    ]);
+    framedTrail(other, trailShifts(origin, 2, 3), 2);
+    expect(hasTrailGap()).toBe(true);
+  });
+});

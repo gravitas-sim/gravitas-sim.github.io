@@ -77,18 +77,20 @@ export function paintFollow() {
 
 const nameOf = id => barycenterBodies().find(b => b && b.id === id)?.name || '';
 let lastName = '';
+// A body that has no name is still a body: say "the selected object".
+const spoken = name => name || t('frame.object');
 
 onFollowChange(({ id, why, name }) => {
   paintFollow();
   if (why === 'reset') return;
   const now = id === null ? '' : nameOf(id);
-  const said = {
+  const line = {
     set: ['follow.on', now],
     merged: ['follow.merged', now],
     stop: ['follow.off', lastName],
     lost: ['follow.lost', name || lastName],
     mode: ['follow.mode', lastName],
   }[why];
-  if (said) announce(t(said[0], { body: said[1] }));
+  if (line) announce(t(line[0], { body: spoken(line[1]) }));
   lastName = now;
 });

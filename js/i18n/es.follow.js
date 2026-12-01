@@ -5,7 +5,7 @@
 export const ES_FOLLOW = {
   'follow.label': 'Seguir este cuerpo',
   'follow.hint':
-    'Mantiene este cuerpo en el centro de la vista. Arrastrar mira hacia un lado sin dejar de seguirlo; vuelve a pulsar para dejar de seguirlo.',
+    'Mantiene este cuerpo en el centro de la vista. Arrastrar mira hacia un lado sin dejar de seguirlo; vuelve a pulsar para dejar de seguirlo. Cerrar el inspector también lo detiene.',
   'follow.on': 'Siguiendo a {body}.',
   'follow.off': 'Ya no se sigue a {body}.',
   'follow.lost': 'Ya no se sigue a {body}: ha dejado de existir.',
