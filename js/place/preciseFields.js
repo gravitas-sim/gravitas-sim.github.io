@@ -37,33 +37,11 @@
 /** One simulation length unit as a fraction of an AU. 100 units = 1 AU. */
 const SIM_UNITS_PER_AU = 100;
 
-/**
- * The mass field for each type: which unit it is counted in, and what the
- * class does when nobody says.
- *
- * `perUnit` is how many simulation mass units one of them is, or the string
- * 'native' for the one class that is handed simulation units directly. Every
- * other class takes the physical number and converts internally, so the dialog
- * passes the physical number straight through.
- *
- * @type {Readonly<Record<string, {unit: string, min: number, max: number, placeholder: number}>>}
- */
-export const MASS_FIELD = Object.freeze({
-  Star: { unit: 'suns', min: 0.02, max: 150, placeholder: 1 },
-  Planet: { unit: 'earths', min: 0.001, max: 4000, placeholder: 1 },
-  GasGiant: { unit: 'jupiters', min: 0.01, max: 80, placeholder: 1 },
-  Asteroid: { unit: 'ceres', min: 1e-6, max: 100, placeholder: 1 },
-  Comet: { unit: 'halleys', min: 1e-6, max: 1000, placeholder: 0.01 },
-  WhiteDwarf: { unit: 'suns', min: 0.1, max: 1.44, placeholder: 0.6 },
-  NeutronStar: { unit: 'suns', min: 1.1, max: 2.9, placeholder: 1.4 },
-  // Handed to the constructor in simulation units rather than solar masses,
-  // unlike every other type. The dialog still asks for solar masses and
-  // js/precisePlacement.js multiplies, so a reader is never asked to know that.
-  BlackHole: { unit: 'suns', min: 1, max: 1e9, placeholder: 10 },
-});
+// MASS_FIELD and PLACEABLE_TYPES live in ./massChoice.js, which the sandbox
+// loads at start-up for the chosen mass; the form reads them from there.
+import { MASS_FIELD, PLACEABLE_TYPES } from './massChoice.js';
 
-/** The types this form can build: exactly the eight placeBody() knows. */
-export const PLACEABLE_TYPES = Object.freeze(Object.keys(MASS_FIELD));
+export { MASS_FIELD, PLACEABLE_TYPES };
 
 /**
  * What to call each type, as a message key.

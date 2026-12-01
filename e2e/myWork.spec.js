@@ -227,7 +227,9 @@ test.describe('My work', () => {
   test('delete waits for a copy', async ({ page }) => {
     await seed(page);
     await open(page);
-    await page.getByRole('button', { name: /Delete: .*Kepler/i }).click();
+    await page
+      .getByRole('button', { name: /Delete from this device: .*Kepler/i })
+      .click();
     const go = page.locator('#mwDialogGo');
     await expect(go).toBeDisabled();
     const [d] = await Promise.all([
@@ -260,11 +262,229 @@ test.describe('My work', () => {
       /backup file was made/
     );
     // Escape closes the dialog and focus returns to the page.
-    await page.getByRole('button', { name: /Delete: .*Saved run/ }).focus();
+    await page
+      .getByRole('button', { name: /Delete from this device: .*Saved run/ })
+      .focus();
     await page.keyboard.press('Enter');
     await expect(page.locator('#mwDialog')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(page.locator('#mwDialog')).toBeHidden();
+  });
+
+  for (const [width, height] of [
+    [1280, 800],
+    [390, 844],
+  ]) {
+    for (const lang of ['en', 'es']) {
+      test(`the first action is in the first screen at ${width} px, in ${lang}, before anything is saved`, async ({
+        page,
+      }) => {
+        await page.setViewportSize({ width, height });
+        await page.addInitScript(
+          l => localStorage.setItem('gravitas_locale', l),
+          lang
+        );
+        await open(page);
+        const box = await page.locator('#mwExport').boundingBox();
+        expect(box.y).toBeGreaterThanOrEqual(0);
+        expect(box.y + box.height).toBeLessThanOrEqual(height);
+        // Nothing begun: the progress section says so instead of listing every sequence.
+        await expect(page.locator('#mwProgress .mw-none')).toBeVisible();
+        await expect(page.locator('#mwProgress details')).toHaveCount(0);
+      });
+    }
+  }
+
+  test('lesson readings, an earlier-version answer and an assignment are rows; deleting one goes through the backup dialog, by keyboard', async ({
+    page,
+  }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      const own = `${lesson}:find-the-foci`;
+      r.responses = {
+        [`${own}:f_peri`]: '1.38',
+        [`${own}:f_peri:src`]: JSON.stringify({
+          k: 'p',
+          l: 'Orbit readout',
+          b: 'Mars',
+          t: 5,
+        }),
+        [`${lesson}:use-the-law`]: 'a=1.52',
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+      localStorage.setItem(
+        'gravitas_assignment_abc123',
+        JSON.stringify({
+          schema: 2,
+          lesson: 'tides',
+          link: '#a1zabcdef',
+          visited: ['x'],
+          responses: {},
+          attempts: {},
+          startedAt: '2026-10-05T10:00:00.000Z',
+        })
+      );
+    }, LESSON);
+    await open(page);
+    const rows = page.locator('#mwReadings');
+    await expect(rows).toBeVisible();
+    await expect(rows.locator('ul.mw-readings li')).toHaveCount(1);
+    await expect(rows).toContainText('1.38 AU');
+    await expect(rows).toContainText('Taken from Orbit readout');
+    await expect(rows).toContainText('From a lesson');
+    await expect(rows).not.toContainText(/marked|composed/i);
+    await expect(rows).toContainText('Answered in an earlier version');
+    await expect(rows).toContainText('a=1.52');
+    await expect(rows.locator('.mw-summary')).toContainText(
+      /1 reading\..*Answered in an earlier version: 1/
+    );
+    // The assignment opens at its own link and shows no score.
+    const act = page
+      .locator('#mwAssignments')
+      .getByRole('link', { name: /Resume: / });
+    await expect(act).toHaveAttribute('href', '/#a1zabcdef');
+    await expect(page.locator('#mwAssignments')).not.toContainText(/score/i);
+    // Delete from the keyboard: the dialog, the backup first, then the record goes.
+    const del = rows.getByRole('button', {
+      name: /Delete from this device: .*Kepler/i,
+    });
+    await del.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#mwDialog')).toBeVisible();
+    await expect(page.locator('#mwDialogBody')).toContainText(
+      /answers 1, readings 1/
+    );
+    await expect(page.locator('#mwDialogGo')).toBeDisabled();
+    await expect(page.locator('#mwDialogGo')).toHaveText(
+      'Delete from this device'
+    );
+    const [d] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#mwDialogExport').click(),
+    ]);
+    expect(d.suggestedFilename()).toMatch(/\.json$/);
+    await expect(page.locator('#mwDialogGo')).toBeEnabled();
+    await page.locator('#mwDialogGo').click();
+    await expect(rows).toBeHidden();
+    await expect(page.locator('#mwLessons .mw-none')).toBeVisible();
+  });
+
+  test('the readings go when the last record is deleted, and counts say 1 reading, not 1 readings', async ({
+    page,
+  }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      r.responses = {
+        [`${lesson}:find-the-foci:f_peri`]: '1.38',
+        [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+          k: 't',
+          r: '1',
+        }),
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+    }, LESSON);
+    await open(page);
+    const rows = page.locator('#mwReadings');
+    await expect(rows).toContainText('1 reading');
+    await expect(rows).not.toContainText('1 readings');
+    await page
+      .locator('#mwLessons')
+      .getByRole('button', { name: /Delete from this device: .*Kepler/i })
+      .click();
+    await page.locator('#mwDialogExport').click();
+    await expect(page.locator('#mwDialogGo')).toBeEnabled();
+    await page.locator('#mwDialogGo').click();
+    await expect(page.locator('#mwLessons .mw-none')).toBeVisible();
+    await expect(rows).toBeHidden();
+  });
+
+  test('a language change while the rows are loading leaves the rows in the last language', async ({
+    page,
+  }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      r.responses = {
+        [`${lesson}:find-the-foci:f_peri`]: '1.38',
+        [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+          k: 't',
+          r: '1',
+        }),
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+    }, LESSON);
+    await open(page);
+    await page.locator('[data-gs-lang]').selectOption('es');
+    await page.locator('[data-gs-lang]').selectOption('en');
+    await page.locator('[data-gs-lang]').selectOption('es');
+    await expect(page.locator('#mwReadings')).toContainText('1 lectura', {
+      timeout: 15_000,
+    });
+    await expect(page.locator('#mwReadings')).not.toContainText('Taken from');
+  });
+
+  test('the same rows in Spanish', async ({ page }) => {
+    await seed(page);
+    await page.evaluate(lesson => {
+      const k = `gravitas_investigation_${lesson}`;
+      const r = JSON.parse(localStorage.getItem(k));
+      r.responses = {
+        [`${lesson}:find-the-foci:f_peri`]: '1.38',
+        [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+          k: 't',
+          r: '1',
+        }),
+        [`${lesson}:use-the-law`]: 'a=1.52',
+      };
+      localStorage.setItem(k, JSON.stringify(r));
+      localStorage.setItem('gravitas_locale', 'es');
+    }, LESSON);
+    await open(page);
+    const rows = page.locator('#mwReadings');
+    await expect(rows).toContainText('Lecturas y respuestas anteriores');
+    await expect(rows).toContainText('Escrita por ti');
+    await expect(rows).toContainText('De una lección');
+    await expect(rows).toContainText('Respondido en una versión anterior');
+    await expect(
+      rows.getByRole('button', { name: /Borrar de este dispositivo: / })
+    ).toBeVisible();
+  });
+
+  test('import is off, with its reason beside it, while the browser has no room, and on when it has', async ({
+    page,
+    browser,
+    baseURL,
+  }) => {
+    await open(page);
+    await expect(page.locator('#mwFile')).toHaveAttribute(
+      'aria-disabled',
+      'false'
+    );
+    await expect(page.locator('#mwImportWhy')).toBeHidden();
+    const full = await (await browser.newContext({ baseURL })).newPage();
+    await full.addInitScript(() => {
+      window.navigator.storage.estimate = async () => ({
+        usage: 100,
+        quota: 100,
+      });
+    });
+    await open(full);
+    await expect(full.locator('#mwFile')).toBeDisabled();
+    await expect(full.locator('#mwImportWhy')).toContainText(
+      /Import is off: .*no room/
+    );
+    await expect(full.locator('#mwFile')).toHaveAttribute(
+      'aria-describedby',
+      'mwImportWhy'
+    );
+    // Download and Delete are still there: only the import cannot succeed.
+    await expect(full.locator('#mwExport')).toBeEnabled();
+    await full.context().close();
   });
 
   for (const lang of ['en', 'es']) {
@@ -273,6 +493,34 @@ test.describe('My work', () => {
         page,
       }) => {
         await seed(page);
+        // A reading, an earlier-version answer and an assignment, so the new rows are scanned too.
+        await page.evaluate(lesson => {
+          const k = `gravitas_investigation_${lesson}`;
+          const r = JSON.parse(localStorage.getItem(k));
+          r.responses = {
+            [`${lesson}:find-the-foci:f_peri`]: '1.38',
+            [`${lesson}:find-the-foci:f_peri:src`]: JSON.stringify({
+              k: 'p',
+              l: 'Orbit readout',
+              b: 'Mars',
+              t: 5,
+            }),
+            [`${lesson}:use-the-law`]: 'a=1.52',
+          };
+          localStorage.setItem(k, JSON.stringify(r));
+          localStorage.setItem(
+            'gravitas_assignment_abc123',
+            JSON.stringify({
+              schema: 2,
+              lesson: 'tides',
+              link: '#a1zabcdef',
+              visited: ['x'],
+              responses: {},
+              attempts: {},
+              startedAt: '2026-10-05T10:00:00.000Z',
+            })
+          );
+        }, LESSON);
         await page.addInitScript(
           l => localStorage.setItem('gravitas_locale', l),
           lang
@@ -280,6 +528,7 @@ test.describe('My work', () => {
         await page.setViewportSize({ width, height: 900 });
         await open(page);
         await expect(page.locator('html')).toHaveAttribute('lang', lang);
+        await expect(page.locator('#mwReadings')).toBeVisible();
         const r = await new AxeBuilder({ page })
           .withTags(['wcag2a', 'wcag2aa', 'wcag22aa'])
           .analyze();

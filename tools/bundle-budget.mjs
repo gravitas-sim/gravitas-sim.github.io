@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 767.6,
+    limit: 769.3,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -148,12 +148,14 @@ const BUDGETS = [
       '\n\nThe overlay list and named views (D-R4-468-08): raised from 763.3 to 765.4 KB, carried as the CI measurement of the branch (782,686 bytes) plus the 1,069 bytes the Moon picture added, rounded up to 0.1 KB, until CI measures the merged head.' +
       '\n\nThe instrument band laid out on a phone (D-R4-741-01): raised from 765.4 to 766.3 KB, carried as the CI measurement of the branch over the previous v4 (782,388 bytes, 848 bytes over that base), rounded up to 0.1 KB, until CI measures the merged head.' +
       '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 766.3 to 766.5 KB, the measurement by CI of the branch (head 79d0e3bb8): 784,871 bytes (766.47 KB), rounded up to 0.1 KB.' +
-      '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 766.5 to 767.6 KB, the measurement by CI of the branch (head 2624b07f3): 785,972 bytes, rounded up to 0.1 KB.',
+      '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 766.5 to 767.6 KB, the measurement by CI of the branch (head 2624b07f3): 785,972 bytes, rounded up to 0.1 KB.' +
+      '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 767.6 to 768.4 KB, the measurement by CI of the branch (head b7fd92633): 786,807 bytes (768.37 KB), rounded up to 0.1 KB.' +
+      '\n\nThe bodies list start-up module (D-R4-779-01): raised from 768.4 to 769.3 KB, the measurement by CI of the branch (787,755 bytes, 769.29 KB), rounded up to 0.1 KB.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3339.0,
+    limit: 3351.0,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -806,7 +808,8 @@ const BUDGETS = [
       '\n\nThe evidence tray in the lesson panel (D-R4-368-07): raised from 3324.9 to 3327.6 KB, the measurement by CI of the branch (head 79d0e3bb8): 3,407,454 bytes (3327.59 KB), rounded up to 0.1 KB, a grant of 2.7 KB with the cumulative cap raised to match.' +
       '\n\nThe report of new evidence (D-R4-369-10): raised from 3327.6 to 3330.7 KB, v4 plus the 3.1 KB the branch adds (CI measured the branch at 3,410,560 bytes over v4 d4e8c6c5d, 3,407,454 bytes at #735), a grant of 3.1 KB with the cumulative cap raised to match, until CI measures the merged head.' +
       '\n\nThe Spanish check messages of the five computing lessons (D-R4-362-22): raised from 3330.7 to 3335.7 KB, the measurement by CI of the branch (3,415,659 bytes, 3335.6 KB, rounded up to 0.1 KB), a grant of 5.0 KB with the cumulative cap raised to match, until CI measures the merged head.' +
-      '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 3335.7 to 3339.0 KB, the measurement by CI of the branch (3,419,037 bytes, 3338.9 KB, 3 bytes short, so 3339.0 KB), a grant of 3.3 KB with the cumulative cap raised to match.',
+      '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 3335.7 to 3339.0 KB, the measurement by CI of the branch (3,419,037 bytes, 3338.9 KB, 3 bytes short, so 3339.0 KB), a grant of 3.3 KB with the cumulative cap raised to match.' +
+      '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 3339.0 to 3351.0 KB, the measurement by CI of the branch (head b7fd92633): 3,431,333 bytes (3350.9 KB, 3350.911 exactly), rounded up to 0.1 KB, a grant of 12.0 KB with the cumulative cap raised to match.',
   },
 ];
 

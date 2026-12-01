@@ -417,7 +417,10 @@ function failureRates(records) {
   for (const sub of records) {
     if (sub.duplicateOf !== null) continue;
     for (const q of sub.questions) {
-      if (q.verdict === 'incomplete') continue;
+      // An answer to an earlier version of a step is shown under its report
+      // and counted in the class summary; it is never a right or wrong answer
+      // to the question now asked.
+      if (q.verdict === 'incomplete' || q.version === 'earlier') continue;
       // A pair, stringified: two lessons can use the same sid and a naive
       // join would merge their rows.
       const key = JSON.stringify([sub.lessonId, q.sid]);
@@ -501,6 +504,38 @@ function writtenAnswers(s) {
           ? `<dd class="sr-rubric">${esc(t('sub.written.rubric'))}: ${esc(plain(rubric))}</dd>`
           : ''
       }${criteriaHtml(steps.get(q.sid)) && `<dd>${criteriaHtml(steps.get(q.sid))}</dd>`}`;
+    })
+    .join('')}</dl></details>`;
+}
+
+/**
+ * One submission's answers to an earlier version of a step: what that step
+ * asked (the lesson's own words for it, in the page's language) and the
+ * student's answer as given, with the release that replaced it. Never marked:
+ * no verdict, key or points are shown or read.
+ *
+ * @param {object} s - An annotated record
+ * @returns {string} A disclosure, or '' when there are no earlier answers
+ */
+function earlierAnswers(s) {
+  const earlier = s.questions.filter(
+    q => q.version === 'earlier' && q.response
+  );
+  if (!earlier.length) return '';
+  const lang = language();
+  return `<details class="ui-disclosure sr-earlier"><summary>${esc(
+    t('sub.earlier.summary', { n: earlier.length })
+  )}</summary><p class="ui-note">${esc(t('sub.earlier.note'))}</p><dl>${earlier
+    .map(q => {
+      const was = q.earlier.was;
+      const asked = plain(
+        typeof was === 'string' ? was : (was?.[lang] ?? was?.en ?? q.sid)
+      );
+      return `<dt>${esc(asked)}${
+        q.earlier.release
+          ? ` (${esc(t('sub.earlier.release', { r: q.earlier.release }))})`
+          : ''
+      }</dt><dd>${esc(q.response)}</dd>`;
     })
     .join('')}</dl></details>`;
 }
@@ -943,6 +978,7 @@ const currentSummary = records => classSummary(records, { stepOf, marks });
 /** What the summary's markup and plots need from this page. */
 const summaryWords = () => ({
   t,
+  lang: language(),
   number: num,
   date: stamp(),
   uncertainty: uncertaintyText,
@@ -1019,7 +1055,7 @@ function render() {
           ].filter(Boolean);
           return `<li value="${s.submission}">${esc(s.nameAsTyped || t('sub.read.noName'))} &mdash; ${esc(
             s.lessonTitle
-          )}${notes.map(x => ` &mdash; ${esc(x)}`).join('')}${writtenAnswers(s)}</li>`;
+          )}${notes.map(x => ` &mdash; ${esc(x)}`).join('')}${writtenAnswers(s)}${earlierAnswers(s)}</li>`;
         })
         .join('')}</ol>`
     : '';

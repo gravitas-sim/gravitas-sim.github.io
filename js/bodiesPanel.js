@@ -26,72 +26,34 @@
 // built, and the list is taken down again when its section is shut.
 // =============================================================================
 
-import {
-  bh_list,
-  stars,
-  planets,
-  gas_giants,
-  asteroids,
-  comets,
-  neutron_stars,
-  white_dwarfs,
-  getWorldGeneration,
-} from './physics.js';
+import { getWorldGeneration } from './physics.js';
 import { state } from './appState.js';
-import { t } from './i18n/index.js';
+import { getLocale, onLocaleChange } from './i18n/index.js';
 import { announce } from './notify.js';
 import { moveFocus, returnFocus } from './interaction.js';
 import { selectBodyInScene } from './widgetRuntime.js';
 import { bodyWords } from './bodiesWords.js';
+import {
+  KIND_ORDER,
+  kindWord,
+  bodySources as sources,
+  nameUnnamed,
+} from './bodyNames.js';
 
-/** The kinds, in the order the list shows them and the keys step through. */
-export const KIND_ORDER = Object.freeze([
-  'BlackHole',
-  'Star',
-  'NeutronStar',
-  'WhiteDwarf',
-  'GasGiant',
-  'Planet',
-  'Asteroid',
-  'Comet',
-]);
-
-/** The catalog phrase whose count of one names each kind (see js/canvasSummary.js). */
-const KIND_PHRASE = {
-  BlackHole: 'summary.count.blackHoles',
-  Star: 'summary.count.stars',
-  NeutronStar: 'summary.count.neutronStars',
-  WhiteDwarf: 'summary.count.whiteDwarfs',
-  GasGiant: 'summary.count.gasGiants',
-  Planet: 'summary.count.planets',
-  Asteroid: 'summary.count.asteroids',
-  Comet: 'summary.count.comets',
-};
-
-/** A kind's name in the singular, in the language in use. */
-export const kindWord = type =>
-  t(KIND_PHRASE[type], { n: 1 }).replace(/^1\s+/, '');
+export { KIND_ORDER, kindWord };
 
 /** Rows built at most, whatever the scene holds. */
 export const LIST_CAP = 50;
 
-/**
- * The live lists the bodies are drawn from, each with the type the inspector
- * dispatches on for what is in it (the type a click on the canvas passes).
- */
-const sources = () => [
-  ['BlackHole', bh_list],
-  ['Star', stars],
-  ['Planet', planets],
-  ['GasGiant', gas_giants],
-  ['Asteroid', asteroids],
-  ['Comet', comets],
-  ['NeutronStar', neutron_stars],
-  ['WhiteDwarf', white_dwarfs],
-];
-
 /** @returns {number} How many bodies the scene holds, without building anything */
 const bodyCount = () => sources().reduce((n, [, list]) => n + list.length, 0);
+
+/** The scene's total mass, so an edit of a mass changes what the list was built from. */
+const massSum = () =>
+  sources().reduce(
+    (sum, [, list]) => list.reduce((n, b) => n + (Number(b?.mass) || 0), sum),
+    0
+  );
 
 const massOf = body => Number(body.mass) || 0;
 
@@ -131,15 +93,7 @@ export function rankedBodies() {
       b.mass - a.mass ||
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   );
-  const unnamed = new Map();
-  for (const entry of entries) {
-    if (entry.name) continue;
-    // A body with no name is still a body: "planet 3", by its place among
-    // the unnamed ones of its kind.
-    const n = (unnamed.get(entry.type) ?? 0) + 1;
-    unnamed.set(entry.type, n);
-    entry.name = `${kindWord(entry.type)} ${n}`;
-  }
+  nameUnnamed(entries);
   return entries;
 }
 
@@ -248,6 +202,7 @@ export async function stepBody(direction) {
 const $ = id => document.getElementById(id);
 
 let open = null; // The live panel, or null
+let epoch = 0; // Counts open/shut requests, so a mount can tell it was overtaken
 
 const mass = async entry => {
   const view = await import('./inspectorView.js');
@@ -353,18 +308,30 @@ function buildPanel(host, say) {
  * @param {HTMLElement} host - The section's body
  * @returns {Promise<void>}
  */
-async function mount(host) {
+async function mount(host, wanted = () => true, query = '') {
   if (open?.host === host) return;
   unmount();
   const say = await bodyWords();
+  // The section may have been shut, or opened again, while the words loaded.
+  if (!wanted()) return;
   const parts = buildPanel(host, say);
-  const panel = { host, say, ...parts, cursor: null, signature: '', timer: 0 };
+  parts.search.value = query;
+  const panel = {
+    host,
+    say,
+    ...parts,
+    cursor: null, // The body the cursor is on, not its place in a list
+    signature: '',
+    timer: 0,
+    rowBodies: new Map(),
+    locale: getLocale(),
+  };
   open = panel;
 
   const rowEls = () => [...panel.list.querySelectorAll('[role="option"]')];
   const setCursor = el => {
     for (const row of rowEls()) row.classList.toggle('is-active', row === el);
-    panel.cursor = el?.dataset.bodyIndex ?? null;
+    panel.cursor = panel.rowBodies.get(el)?.body ?? null;
     if (el) {
       panel.list.setAttribute('aria-activedescendant', el.id);
       el.scrollIntoView?.({ block: 'nearest' });
@@ -380,11 +347,11 @@ async function mount(host) {
       chosen
     );
     panel.signature = signature();
-    panel.entries = entries;
     const units = await Promise.all(rows.map(mass));
     if (open !== panel) return;
 
     const fragment = document.createDocumentFragment();
+    panel.rowBodies = new Map();
     let group = null;
     let box = null;
     rows.forEach((entry, i) => {
@@ -404,7 +371,7 @@ async function mount(host) {
       row.id = `bodiesRow-${i}`;
       row.className = 'bodies-row';
       row.setAttribute('role', 'option');
-      row.dataset.bodyIndex = String(entries.indexOf(entry));
+      panel.rowBodies.set(row, entry);
       const isChosen = entry.body === chosen;
       row.setAttribute('aria-selected', String(isChosen));
       // Not colour alone: a mark, and a word for a screen reader.
@@ -451,7 +418,9 @@ async function mount(host) {
               });
 
     const rowsNow = rowEls();
-    const keep = rowsNow.find(r => r.dataset.bodyIndex === panel.cursor);
+    const keep = rowsNow.find(
+      r => panel.rowBodies.get(r)?.body === panel.cursor
+    );
     setCursor(
       keep ??
         rowsNow.find(r => r.classList.contains('is-selected')) ??
@@ -462,12 +431,19 @@ async function mount(host) {
   panel.render = render;
 
   const select = row => {
-    const entry = panel.entries?.[Number(row.dataset.bodyIndex)];
-    if (!entry) return;
+    const shown = panel.rowBodies.get(row);
+    if (!shown) return;
+    // The rows are as old as the last render (up to 400 ms): a body that
+    // merged since is not chosen, the list is brought up to date instead.
+    const entry = rankedBodies().find(e => e.body === shown.body);
+    if (!entry) {
+      panel.render();
+      return;
+    }
     choose(entry);
-    const index = row.dataset.bodyIndex;
+    const body = entry.body;
     followToInspector(() => {
-      const again = rowEls().find(r => r.dataset.bodyIndex === index);
+      const again = rowEls().find(r => panel.rowBodies.get(r)?.body === body);
       returnFocus(again ? panel.list : null, panel.search);
       if (again) setCursor(again);
     });
@@ -496,6 +472,9 @@ async function mount(host) {
     else if (event.key === 'End') go(rows.length - 1);
     else if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
+      // Space is the pause shortcut's key too (js/shortcuts.js), and the
+      // list takes it for itself.
+      if (event.key === ' ') event.stopPropagation();
       if (rows[at]) select(rows[at]);
     }
   });
@@ -515,6 +494,11 @@ async function mount(host) {
   panel.next.addEventListener('click', () => stepBody(1));
 
   await render();
+  if (open !== panel) return;
+  if (!wanted()) {
+    unmount();
+    return;
+  }
   // The list says what the scene holds, so a scene that changes under it
   // (a collision, a loaded scenario, a selection by click) is followed. It
   // looks at three numbers, not at the bodies.
@@ -525,7 +509,7 @@ async function mount(host) {
 
 /** What the list was built from, cheap enough to compare four times a second. */
 const signature = () =>
-  `${getWorldGeneration()}|${bodyCount()}|${selectedBody()?.id ?? ''}`;
+  `${getWorldGeneration()}|${bodyCount()}|${massSum()}|${selectedBody()?.id ?? ''}`;
 
 /** Take the list down; the section's body is empty again. */
 function unmount() {
@@ -543,9 +527,23 @@ function unmount() {
  * @returns {Promise<void>}
  */
 export async function syncBodiesPanel(host, shown) {
-  if (shown) await mount(host);
+  const mine = ++epoch;
+  if (shown) await mount(host, () => mine === epoch);
   else unmount();
 }
+
+// A language change leaves the list's labels, headings and hint in the old
+// words: build it again in the new ones, keeping what was typed.
+onLocaleChange(() => {
+  // Catalogs that load lazily announce themselves here too: only a real
+  // change of language is a rebuild.
+  if (!open || open.locale === getLocale()) return;
+  const { host, search } = open;
+  const query = search.value;
+  const mine = ++epoch;
+  unmount();
+  mount(host, () => mine === epoch, query);
+});
 
 /** @returns {boolean} Whether the list is built, for tests */
 export const bodiesPanelOpen = () => open !== null;

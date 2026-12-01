@@ -51,6 +51,9 @@ export const SUMMARY_COLUMNS = Object.freeze([
   'note',
 ]);
 
+/** More than this many tries is "needed many tries" (the held item's three). */
+export const TRIES_MANY = 3;
+
 /** The elapsed-time bands, in minutes: [from, to), the last unbounded. */
 export const TIME_BANDS = Object.freeze([
   [0, 15],
@@ -299,11 +302,51 @@ export function classSummary(
     const kinds = new Map();
     const wrong = new Map();
     let stale = 0;
+    // Answers given to an earlier version of a step, by the step now asked in
+    // its place (or by the retired step's own id where nothing replaced it):
+    // the reports that gave one, each once, and the release that replaced it.
+    // Never marked: they are only counted.
+    const earlierBy = new Map();
+    // Tries by step and version: one number a report, the most times that
+    // report answered the step (two retired steps replaced by one step are one
+    // report, not two). A distribution of steps, never a list of students.
+    const triesBy = new Map();
+    const tried = (sid, version, r, q) => {
+      if (!Number.isFinite(q.tries) || q.tries < 1) return;
+      const key = `${sid}\u0000${version}`;
+      if (!triesBy.has(key)) triesBy.set(key, new Map());
+      const by = triesBy.get(key);
+      by.set(r, Math.max(by.get(r) ?? 0, q.tries));
+    };
 
     for (const r of L.records) {
       for (const q of r.questions) {
         if (q.verdict === 'stale') {
-          stale++;
+          if (q.version === 'earlier' && q.response) {
+            const id = q.earlier.to ?? q.sid;
+            if (!earlierBy.has(id))
+              earlierBy.set(id, {
+                sid: id,
+                retired: q.earlier.to === null,
+                // What the retired step asked, in each language the lesson
+                // keeps it in; the page picks its own (a plain string is
+                // every language's).
+                titles: Object.fromEntries(
+                  ['en', 'es'].map(l => [
+                    l,
+                    plain(
+                      typeof q.earlier.was === 'string'
+                        ? q.earlier.was
+                        : (q.earlier.was?.[l] ?? '')
+                    ),
+                  ])
+                ),
+                release: q.earlier.release,
+                reports: new Set(),
+              });
+            earlierBy.get(id).reports.add(r);
+            tried(id, 'earlier', r, q);
+          } else stale++;
           continue;
         }
         if (!steps.has(q.sid))
@@ -324,6 +367,7 @@ export function classSummary(
             rubricOf: 0,
           });
         const row = steps.get(q.sid);
+        tried(q.sid, 'current', r, q);
         row.of++;
         row[q.verdict]++;
         const step = stepOf(r, q.sid);
@@ -376,6 +420,29 @@ export function classSummary(
       }
     }
 
+    // A retired step nothing replaced has no row of its own yet: it gets one
+    // that counts the earlier answers and nothing else.
+    for (const e of earlierBy.values())
+      if (!steps.has(e.sid))
+        steps.set(e.sid, {
+          sid: e.sid,
+          number: null,
+          title: e.titles.en || e.sid,
+          titles: e.titles,
+          type: null,
+          of: L.records.length,
+          correct: 0,
+          incorrect: 0,
+          unmarked: 0,
+          incomplete: L.records.length - e.reports.size,
+          written: 0,
+          writtenMarked: 0,
+          markShares: [],
+          rubricShares: [],
+          rubricOf: 0,
+          retired: e.retired,
+          earlierOnly: true,
+        });
     const stepRows = [...steps.values()].sort(
       (a, b) => (a.number ?? Infinity) - (b.number ?? Infinity)
     );
@@ -434,6 +501,35 @@ export function classSummary(
         rubricOf: s.rubricOf,
         rubricComplete: s.rubricShares.length,
         meanRubric: mean(s.rubricShares),
+        // Who answered which version. `current` counts the reports that
+        // answered the step as it is now, `earlier` those that answered the
+        // step it replaced (a report that answered both is in both), and
+        // `release` names the revision. A step retired with nothing to take
+        // its place has only earlier answers.
+        retired: s.retired === true,
+        // A row made only to count earlier answers: its title, by language.
+        earlierOnly: s.earlierOnly === true,
+        titles: s.titles ?? null,
+        tries: ['current', 'earlier'].flatMap(version => {
+          const xs = [
+            ...(triesBy.get(`${s.sid}\u0000${version}`)?.values() ?? []),
+          ];
+          return xs.length
+            ? [
+                {
+                  version,
+                  n: xs.length,
+                  median: quantile(xs, 0.5),
+                  over: xs.filter(x => x > TRIES_MANY).length,
+                },
+              ]
+            : [];
+        }),
+        versions: {
+          earlier: earlierBy.get(s.sid)?.reports.size ?? 0,
+          current: s.earlierOnly === true ? 0 : s.of - s.incomplete,
+          release: earlierBy.get(s.sid)?.release ?? '',
+        },
       })),
       criteria: [...criteria.values()].map(c => ({
         sid: c.sid,
@@ -555,6 +651,33 @@ export function classSummaryCsv(summary) {
         value: share(s.of ? s.answered / s.of : null),
         n: s.of,
       });
+      // Only a step some report answered before a revision has these rows.
+      if (s.versions.earlier)
+        for (const [measure, value] of [
+          ['answered_earlier_version', s.versions.earlier],
+          ['answered_current_version', s.versions.current],
+        ])
+          put({
+            ...step,
+            measure,
+            value,
+            n: s.of,
+            note: s.versions.release
+              ? `earlier version replaced in release ${s.versions.release}`
+              : '',
+          });
+      for (const t of s.tries)
+        for (const [measure, value] of [
+          ['tries_median', num(t.median, 4)],
+          [`tries_over_${TRIES_MANY}`, t.over],
+        ])
+          put({
+            ...step,
+            measure,
+            value,
+            n: t.n,
+            note: `${t.version} version; reports that recorded tries; not a ranking`,
+          });
       const checked = s.correct + s.incorrect;
       for (const k of ['correct', 'incorrect', 'unmarked', 'incomplete'])
         put({ ...step, measure: k, value: s[k], n: s.of });
@@ -563,6 +686,7 @@ export function classSummaryCsv(summary) {
         measure: 'correct_share_of_checked',
         value: share(checked ? s.correct / checked : null),
         n: checked,
+        note: 'current version only',
       });
       if (s.written) {
         put({
