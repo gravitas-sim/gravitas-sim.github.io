@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 10, OPEN 59.
+Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 14, OPEN 52, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -212,74 +212,74 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 
 ## Scenarios
 
-| Scenario                                  | Card title                                                           | Family                                                | Planning | Owner | Disposition |
-| ----------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------- | -------- | ----: | ----------- |
-| `scenario:solar-system`                   | Solar System                                                         | hand-placed single-star systems                       | REVIEW   |   462 | REVISED     |
-| `scenario:retrograde-mars`                | Retrograde Mars: the loop that needed epicycles                      | hand-placed single-star systems                       | KEEP     |   462 | OPEN        |
-| `scenario:earth-moon-system`              | Earth-Moon System                                                    | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
-| `scenario:trappist-1-system`              | TRAPPIST-1 System                                                    | hand-placed single-star systems                       | KEEP     |   462 | OPEN        |
-| `scenario:three-body-sensitivity-lab`     | Three-Body Sensitivity Lab: the same start, twice                    | binaries, circumbinary, three-body                    | REVIEW   |   463 | OPEN        |
-| `scenario:galilean-resonance`             | Galilean Resonance: the Laplace lock                                 | moons, rings, resonances                              | KEEP     |   464 | OPEN        |
-| `scenario:broken-laplace-resonance`       | Broken Laplace Resonance: one percent out                            | moons, rings, resonances                              | KEEP     |   464 | OPEN        |
-| `scenario:pluto-and-neptune`              | Pluto and Neptune: the 3:2 that protects                             | moons, rings, resonances                              | KEEP     |   464 | OPEN        |
-| `scenario:jupiter-trojans`                | Jupiter Trojans: the 1:1 co-orbital resonance                        | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
-| `scenario:binary-pair`                    | Binary Pair: two stars, one balance point                            | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
-| `scenario:interstellar-visitor`           | Interstellar Visitor: 1I/'Oumuamua                                   | hand-placed single-star systems                       | KEEP     |   462 | OPEN        |
-| `scenario:transit-lab`                    | Transit Lab: HD 209458 b                                             | exoplanet detection                                   | KEEP     |   462 | OPEN        |
-| `scenario:spiral-galaxy`                  | Spiral Galaxy: what we expected                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:milky-way-rotation`             | Milky Way Rotation: what we actually see                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:coma-cluster`                   | Coma Cluster: Zwicky, 1933                                           | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:exoplanet-characterization-lab` | Exoplanet Characterization Lab                                       | exoplanet detection                                   | KEEP     |   462 | OPEN        |
-| `scenario:blended-binary`                 | Blended Binary: a hidden companion                                   | exoplanet detection                                   | REVIEW   |   462 | OPEN        |
-| `scenario:gravity-assist-lab`             | Gravity Assist Lab: one planet, one spacecraft, nothing else         | flybys and assists                                    | REVIEW   |   463 | REVISED     |
-| `scenario:gravity-assist-heliocentric`    | Gravity Assist: the same flyby, with a Sun to steal from             | flybys and assists                                    | REVIEW   |   463 | REVISED     |
-| `scenario:lagrange-point-lab`             | Lagrange Point Lab: two stars, one circular orbit, one test particle | binaries, circumbinary, three-body                    | KEEP     |   463 | REVISED     |
-| `scenario:orbital-transfer-lab`           | Orbital Transfer Lab: one star, one spacecraft, one destination      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
-| `scenario:binary-planet-lab`              | Binary Planet Lab: a planet around one star of a pair                | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
-| `scenario:circumbinary-planet-lab`        | Circumbinary Planet Lab: a planet around both stars at once          | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN        |
-| `scenario:black-hole-lab`                 | Black Hole Lab: a ten solar mass hole, and four things orbiting it   | black hole with hand-placed orbiters                  | REVIEW   |   465 | OPEN        |
-| `scenario:habitable-zone-lab`             | Habitable Zone Lab: the inner Solar System, with the zone drawn      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
-| `scenario:keplers-2nd-law`                | Kepler's 2nd Law - Equal Areas                                       | hand-placed single-star systems                       | REVIEW   |   462 | OPEN        |
-| `scenario:gw150914`                       | GW150914: First Gravitational Wave Merger                            | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |
-| `scenario:binary-bh`                      | Binary Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |
-| `scenario:triple-bh-system`               | Triple Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |
-| `scenario:supermassive-bh`                | Supermassive Core                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:star-cluster`                   | Dense Star Cluster                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:kuiper-belt`                    | Kuiper Belt                                                          | hand-placed single-star systems                       | CORRECT  |   462 | OPEN        |
-| `scenario:ring-gap`                       | Ring Gap: a moon and a ring                                          | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
-| `scenario:roche-pass`                     | Roche Pass: a clump inside the limit                                 | moons, rings, resonances                              | REVIEW   |   464 | OPEN        |
-| `scenario:sagittarius-a`                  | Sagittarius A*                                                       | generated populations around one dominant mass        | CORRECT  |   482 | OPEN        |
-| `scenario:binary-star-system`             | Binary Stars                                                         | binaries, circumbinary, three-body                    | REVIEW   |   463 | REVISED     |
-| `scenario:slingshot`                      | Gravity Slingshot                                                    | flybys and assists                                    | REVIEW   |   463 | REVISED     |
-| `scenario:rogue-encounter`                | Rogue Encounter                                                      | flybys and assists                                    | REVIEW   |   463 | REVISED     |
-| `scenario:neutron-star-collision`         | Neutron Star Merger                                                  | compact-object pairs and systems                      | CORRECT  |   465 | REVISED     |
-| `scenario:pulsar-system`                  | Pulsar with Planets                                                  | compact-object pairs and systems                      | CORRECT  |   465 | OPEN        |
-| `scenario:white-dwarf-binary`             | White Dwarf Binary                                                   | compact-object pairs and systems                      | CORRECT  |   465 | REVISED     |
-| `scenario:stellar-graveyard`              | Stellar Graveyard                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:galactic-center`                | Galactic Center                                                      | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:supernova-remnant`              | Supernova Remnant                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:compact-object-zoo`             | Compact Object Zoo                                                   | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:millisecond-pulsar`             | Millisecond Pulsar                                                   | compact-object pairs and systems                      | REVIEW   |   465 | OPEN        |
-| `scenario:tidal-disruption-event`         | Tidal Disruption                                                     | black hole with hand-placed orbiters                  | CORRECT  |   465 | OPEN        |
-| `scenario:intermediate-mass-bh`           | Intermediate Mass BH                                                 | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:galactic-collision`             | Galactic Collision                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:micro-bh-swarm`                 | Micro BH Swarm                                                       | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:exoplanet-lab`                  | Exoplanet Lab                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:quasar-cannon`                  | Quasar Cannon                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN        |
-| `scenario:the-pinwheel-galaxy-core`       | The Pinwheel Galaxy Core                                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:star-frisbee`                   | Star Frisbee                                                         | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN        |
-| `scenario:kessler-cascade`                | Kessler Cascade                                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN        |
-| `scenario:alien-dyson-swarm-collapse`     | Alien Dyson Swarm Collapse                                           | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN        |
-| `scenario:tidal-arm-tango`                | Tidal Arm Tango                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN        |
-| `scenario:hungry-hungry-holes`            | Hungry Hungry Holes                                                  | generated populations around one dominant mass        | CORRECT  |   482 | OPEN        |
-| `scenario:slingshot-gauntlet`             | Slingshot Gauntlet                                                   | flybys and assists                                    | REVIEW   |   463 | REVISED     |
-| `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | OPEN        |
-| `scenario:stellar-nursery`                | Stellar Nursery                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN        |
-| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
-| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN        |
+| Scenario                                  | Card title                                                           | Family                                                | Planning | Owner | Disposition    |
+| ----------------------------------------- | -------------------------------------------------------------------- | ----------------------------------------------------- | -------- | ----: | -------------- |
+| `scenario:solar-system`                   | Solar System                                                         | hand-placed single-star systems                       | REVIEW   |   462 | REVISED        |
+| `scenario:retrograde-mars`                | Retrograde Mars: the loop that needed epicycles                      | hand-placed single-star systems                       | KEEP     |   462 | OPEN           |
+| `scenario:earth-moon-system`              | Earth-Moon System                                                    | moons, rings, resonances                              | REVIEW   |   464 | REVISED        |
+| `scenario:trappist-1-system`              | TRAPPIST-1 System                                                    | hand-placed single-star systems                       | KEEP     |   462 | OPEN           |
+| `scenario:three-body-sensitivity-lab`     | Three-Body Sensitivity Lab: the same start, twice                    | binaries, circumbinary, three-body                    | REVIEW   |   463 | OPEN           |
+| `scenario:galilean-resonance`             | Galilean Resonance: the Laplace lock                                 | moons, rings, resonances                              | KEEP     |   464 | REVISED        |
+| `scenario:broken-laplace-resonance`       | Broken Laplace Resonance: one percent out                            | moons, rings, resonances                              | KEEP     |   464 | REVIEWED CLEAR |
+| `scenario:pluto-and-neptune`              | Pluto and Neptune: the 3:2 that protects                             | moons, rings, resonances                              | KEEP     |   464 | REVISED        |
+| `scenario:jupiter-trojans`                | Jupiter Trojans: the 1:1 co-orbital resonance                        | moons, rings, resonances                              | REVIEW   |   464 | REVIEWED CLEAR |
+| `scenario:binary-pair`                    | Binary Pair: two stars, one balance point                            | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN           |
+| `scenario:interstellar-visitor`           | Interstellar Visitor: 1I/'Oumuamua                                   | hand-placed single-star systems                       | KEEP     |   462 | OPEN           |
+| `scenario:transit-lab`                    | Transit Lab: HD 209458 b                                             | exoplanet detection                                   | KEEP     |   462 | OPEN           |
+| `scenario:spiral-galaxy`                  | Spiral Galaxy: what we expected                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:milky-way-rotation`             | Milky Way Rotation: what we actually see                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:coma-cluster`                   | Coma Cluster: Zwicky, 1933                                           | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:exoplanet-characterization-lab` | Exoplanet Characterization Lab                                       | exoplanet detection                                   | KEEP     |   462 | OPEN           |
+| `scenario:blended-binary`                 | Blended Binary: a hidden companion                                   | exoplanet detection                                   | REVIEW   |   462 | OPEN           |
+| `scenario:gravity-assist-lab`             | Gravity Assist Lab: one planet, one spacecraft, nothing else         | flybys and assists                                    | REVIEW   |   463 | REVISED        |
+| `scenario:gravity-assist-heliocentric`    | Gravity Assist: the same flyby, with a Sun to steal from             | flybys and assists                                    | REVIEW   |   463 | REVISED        |
+| `scenario:lagrange-point-lab`             | Lagrange Point Lab: two stars, one circular orbit, one test particle | binaries, circumbinary, three-body                    | KEEP     |   463 | REVISED        |
+| `scenario:orbital-transfer-lab`           | Orbital Transfer Lab: one star, one spacecraft, one destination      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN           |
+| `scenario:binary-planet-lab`              | Binary Planet Lab: a planet around one star of a pair                | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN           |
+| `scenario:circumbinary-planet-lab`        | Circumbinary Planet Lab: a planet around both stars at once          | binaries, circumbinary, three-body                    | KEEP     |   463 | OPEN           |
+| `scenario:black-hole-lab`                 | Black Hole Lab: a ten solar mass hole, and four things orbiting it   | black hole with hand-placed orbiters                  | REVIEW   |   465 | OPEN           |
+| `scenario:habitable-zone-lab`             | Habitable Zone Lab: the inner Solar System, with the zone drawn      | hand-placed single-star systems                       | REVIEW   |   462 | OPEN           |
+| `scenario:keplers-2nd-law`                | Kepler's 2nd Law - Equal Areas                                       | hand-placed single-star systems                       | REVIEW   |   462 | OPEN           |
+| `scenario:gw150914`                       | GW150914: First Gravitational Wave Merger                            | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
+| `scenario:binary-bh`                      | Binary Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
+| `scenario:triple-bh-system`               | Triple Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
+| `scenario:supermassive-bh`                | Supermassive Core                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:star-cluster`                   | Dense Star Cluster                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:kuiper-belt`                    | Kuiper Belt                                                          | hand-placed single-star systems                       | CORRECT  |   462 | OPEN           |
+| `scenario:ring-gap`                       | Ring Gap: a moon and a ring                                          | moons, rings, resonances                              | REVIEW   |   464 | REVISED        |
+| `scenario:roche-pass`                     | Roche Pass: a clump inside the limit                                 | moons, rings, resonances                              | REVIEW   |   464 | REVIEWED CLEAR |
+| `scenario:sagittarius-a`                  | Sagittarius A*                                                       | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:binary-star-system`             | Binary Stars                                                         | binaries, circumbinary, three-body                    | REVIEW   |   463 | REVISED        |
+| `scenario:slingshot`                      | Gravity Slingshot                                                    | flybys and assists                                    | REVIEW   |   463 | REVISED        |
+| `scenario:rogue-encounter`                | Rogue Encounter                                                      | flybys and assists                                    | REVIEW   |   463 | REVISED        |
+| `scenario:neutron-star-collision`         | Neutron Star Merger                                                  | compact-object pairs and systems                      | CORRECT  |   465 | REVISED        |
+| `scenario:pulsar-system`                  | Pulsar with Planets                                                  | compact-object pairs and systems                      | CORRECT  |   465 | OPEN           |
+| `scenario:white-dwarf-binary`             | White Dwarf Binary                                                   | compact-object pairs and systems                      | CORRECT  |   465 | REVISED        |
+| `scenario:stellar-graveyard`              | Stellar Graveyard                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:galactic-center`                | Galactic Center                                                      | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:supernova-remnant`              | Supernova Remnant                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:compact-object-zoo`             | Compact Object Zoo                                                   | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:millisecond-pulsar`             | Millisecond Pulsar                                                   | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
+| `scenario:tidal-disruption-event`         | Tidal Disruption                                                     | black hole with hand-placed orbiters                  | CORRECT  |   465 | OPEN           |
+| `scenario:intermediate-mass-bh`           | Intermediate Mass BH                                                 | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:galactic-collision`             | Galactic Collision                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:micro-bh-swarm`                 | Micro BH Swarm                                                       | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:exoplanet-lab`                  | Exoplanet Lab                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:quasar-cannon`                  | Quasar Cannon                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:the-pinwheel-galaxy-core`       | The Pinwheel Galaxy Core                                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:star-frisbee`                   | Star Frisbee                                                         | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN           |
+| `scenario:kessler-cascade`                | Kessler Cascade                                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
+| `scenario:alien-dyson-swarm-collapse`     | Alien Dyson Swarm Collapse                                           | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN           |
+| `scenario:tidal-arm-tango`                | Tidal Arm Tango                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN           |
+| `scenario:hungry-hungry-holes`            | Hungry Hungry Holes                                                  | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:slingshot-gauntlet`             | Slingshot Gauntlet                                                   | flybys and assists                                    | REVIEW   |   463 | REVISED        |
+| `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:stellar-nursery`                | Stellar Nursery                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | OPEN           |
+| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
