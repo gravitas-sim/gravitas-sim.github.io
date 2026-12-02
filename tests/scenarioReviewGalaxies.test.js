@@ -1,8 +1,10 @@
 // The galaxy, cluster and swarm review's record, against the claims committed before it
 // was measured (tests/fixtures/scenario-review/galaxies-claims.json). This does
 // not re-run the long simulations: it checks that the record answers every
-// claim at every rate and seed, that no bound moved, that every pass flag
-// follows from its own value and the committed tolerance, and that each
+// claim at every rate and seed, that no bound moved, that a card number or a
+// count passes exactly when it is within its committed tolerance (the other
+// kinds carry the measure in their own line and are judged by the runner, so
+// their pass flags are checked only against their status), and that each
 // member's suggested verdict follows from its rows. Two cheap start-of-run
 // readings are rebuilt from the engine and compared with the record, so a
 // record cannot drift from the code. tools/scenario-review-galaxies.mjs writes

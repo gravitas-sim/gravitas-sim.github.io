@@ -1177,7 +1177,19 @@ const LIMITS = {
   },
 };
 
-export const seedsFor = id => (drawsRandomly(id) ? AUDIT_SEEDS : [1]);
+/** Whether the world differs between the two audit seeds, galaxies included (the shared check does not read that list). */
+function drawsHere(id) {
+  const snap = seed => {
+    buildAt(id, seed);
+    return JSON.stringify(
+      every().map(b => [b.name, b.mass, b.pos.x, b.pos.y, b.vel.x, b.vel.y])
+    );
+  };
+  return snap(AUDIT_SEEDS[0]) !== snap(AUDIT_SEEDS[1]);
+}
+
+export const seedsFor = id =>
+  drawsRandomly(id) || drawsHere(id) ? AUDIT_SEEDS : [1];
 
 export function measureMember(
   id,
