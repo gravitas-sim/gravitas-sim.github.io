@@ -3825,7 +3825,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "82a5211e20850dd1677b859f4b88c8c034ba3d88ac8f0c03db093406d617ad93"
+      "hash": "e94de7ddecec33648a31cde9ad8c1adc63e3d3d0426bef3acd227f4a577b4f42"
     },
     {
       "id": "investigation:lives-of-stars",
@@ -4209,7 +4209,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e39cc876befdf9172626a6c37044f480164a76be7f17d8b27d9b7b8ba7650396",
+      "hash": "eaebc8a5231cebb17381d39890294dddeb42c79198dd5ac80bb8cfbcf05f2f17",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
