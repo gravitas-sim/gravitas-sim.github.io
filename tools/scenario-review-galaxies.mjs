@@ -25,7 +25,7 @@
 // 60 frames a second), so a 'first time' is read to that granularity.
 // =============================================================================
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as physics from '../js/physics.js';
@@ -59,6 +59,7 @@ import {
   drawsRandomly,
   elementsAbout,
   notRun,
+  planFor,
   row,
   run,
   sig,
@@ -475,7 +476,7 @@ const turnDeg = (v0, v1) => {
   );
 };
 
-function holeScene(id, { rate, seed }) {
+function holeScene(id, { rate, seed, stepless = false }) {
   const c = claimsOf(id);
   const settings = buildAt(id, seed);
   const G = settings.gravitational_constant;
@@ -550,6 +551,18 @@ function holeScene(id, { rate, seed }) {
   const sep0 = holes0.length === 2 ? dist(holes0[0], holes0[1]) : 0;
   const v0 = holes0.map(h => ({ ...h.vel }));
   const p0 = holes0.map(h => ({ x: h.pos.x, y: h.pos.y }));
+  if (stepless) {
+    // The start-of-run readings above need no stepping; the rest are NOT RUN.
+    for (const k of ['streams', 'merger', 'within-60s'])
+      if (c[k]) rows.push(notRun(c[k], LIMITS[id].reason));
+    return finish(
+      id,
+      rows,
+      { steps: 0, plan: planFor(settings, rate) },
+      steps200(minPeriod, planFor(settings, rate).step),
+      'the shortest-period bound body about its nearest hole at t = 0'
+    );
+  }
   let maxMove = [0, 0];
   let maxTurn = [0, 0];
   let maxSepChange = 0;
@@ -1151,6 +1164,21 @@ if (
     'galaxies-claims.json and this runner name different members'
   );
 
+/**
+ * Members too slow to step in full at every rate and seed on the machine that
+ * ran this: the 970-body collision costs about an hour per run at 30 frames a
+ * second. Only the listed rate and seed are stepped; every other combination
+ * reads the start of the run and records the stepped claims NOT RUN.
+ */
+const LIMITS = {
+  'galactic-collision': {
+    rates: ['30'],
+    seeds: ['audit'],
+    reason:
+      'not stepped: each 3,000 t run of this 970-body scene costs about an hour at 30 frames a second on the machine that made this record, so only seed audit at 30 frames a second was stepped in full; the start-of-run claims are read for every rate and seed',
+  },
+};
+
 export const seedsFor = id => (drawsRandomly(id) ? AUDIT_SEEDS : [1]);
 
 export function measureMember(
@@ -1164,7 +1192,14 @@ export function measureMember(
   const t0 = Date.now();
   for (const seed of seeds)
     for (const rate of rates) {
-      const res = MEMBERS[id]({ rate, seed });
+      const lim = LIMITS[id];
+      const res = MEMBERS[id]({
+        rate,
+        seed,
+        stepless: Boolean(
+          lim && !(lim.rates.includes(rate) && lim.seeds.includes(seed))
+        ),
+      });
       for (const r of res.rows) rows.push({ rate: Number(rate), seed, ...r });
       if (rate === '60' || spp === null)
         spp = { ...res.spp, watched: res.watched, steps: res.steps.steps };
