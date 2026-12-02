@@ -52,6 +52,22 @@ describe('reading checks', () => {
       ).toMatch(/another moon/);
   });
 
+  test('two binaries that share a wrong chirp mass are refused', () => {
+    const s = step('listening-to-spacetime', 'compare-two-different-binaries');
+    const taken = (a, b) => ({
+      mc_a: cap(1, { m1: 36, m2: 29 }),
+      mc_b: cap(1, { m1: 50, m2: 21.6 }),
+      ...(a && { mc_a: a }),
+      ...(b && { mc_b: b }),
+    });
+    const got = taken();
+    expect(s.validate({ mc_a: 28.1, mc_b: 28.12 }, {}, got).level).toBe('ok');
+    const off = s.validate({ mc_a: 14, mc_b: 14.02 }, {}, got);
+    expect(off.level).toBe('warn');
+    expect(off.message).toMatch(/28\.1/);
+    expect(s.validate({ mc_a: 28.1, mc_b: 28.3 }, {}, got).level).toBe('ok');
+  });
+
   test('identical temperatures are said to match, not NaN', () => {
     const s = step('lives-of-stars', 'compare-two-moments');
     const v = {
