@@ -962,7 +962,7 @@ export const ES = {
     'El Sol, la Tierra y Marte a sus distancias y períodos reales, y nada más. Vistos desde fuera, ambos planetas giran alrededor del Sol en el mismo sentido y nunca retroceden. Al cambiar el sistema de referencia a la Tierra, en Herramientas, Marte deja de describir un círculo y dibuja un bucle que se repliega sobre sí mismo. La física no cambia; solo el sistema de referencia. Ese bucle es la observación que Ptolomeo reprodujo con epiciclos, y aquí se enciende y se apaga con un control.',
   'scenario.earth-moon-system.title': 'Sistema Tierra-Luna',
   'scenario.earth-moon-system.summary':
-    'La Tierra y la Luna con sus masas reales (0,0123 de la terrestre), sus diámetros y una órbita circular, pero no con su distancia real: la Luna se dibuja a 2,9 radios terrestres donde la verdad es 60, y la constante gravitatoria se aumenta para cargar esa exageración, así que las distancias son las de un esquema. La Tierra se dibuja de 12 unidades y la Luna de 3, una razón de 0,25 frente a la real de 0,27. Sirve para ver una órbita y una marea, no la escala real.',
+    'La Tierra y la Luna con sus masas reales (0,0123 de la terrestre), sus diámetros y una órbita circular, pero no con su distancia real: la Luna se dibuja a 2,9 radios terrestres donde la verdad es 60, y la constante gravitatoria se aumenta para cargar esa exageración, así que las distancias son las de un esquema. Sirve para ver una órbita y una marea, no la escala real.',
   'scenario.trappist-1-system.title': 'Sistema TRAPPIST-1',
   'scenario.trappist-1-system.summary':
     'Un sistema planetario compacto con siete mundos del tamaño de la Tierra alrededor de una enana roja fría situada a solo 40 años luz. Todos los planetas se apiñan cerca de su diminuto sol, y varios caen en la zona habitable. ¿Se puede mantener estable un sistema tan delicado?',
@@ -973,7 +973,7 @@ export const ES = {
   'scenario.galilean-resonance.title':
     'Resonancia galileana: el bloqueo de Laplace',
   'scenario.galilean-resonance.summary':
-    'Ío, Europa y Ganímedes en la cadena 4:2:1 que Laplace explicó en 1805, con Calisto fuera como contraste. Los periodos no son exactamente 4:2:1 — Europa tarda un 0,36 % más que dos años de Ío — y ese casi acierto es la cuestión: lo que los une es el argumento de Laplace, que se queda cerca de 180 grados en vez de recorrer todos los valores, así que las tres nunca coinciden en conjunción. Calisto queda a un 0,03 % de 7:3 con Ganímedes y no resuena con nada. Modelo a escala, 100 veces mayor.',
+    'Ío, Europa y Ganímedes en la cadena 4:2:1 que Laplace explicó en 1805, con Calisto fuera como contraste. Los periodos no son exactamente 4:2:1 — Europa tarda un 0,36 % más que dos años de Ío — y ese casi acierto es la cuestión: lo que los une es el argumento de Laplace, que se queda cerca de 180 grados, así que las tres nunca coinciden en conjunción. Calisto queda a un 0,03 % de 7:3 con Ganímedes y no resuena con nada. Modelo a escala, 100 veces mayor.',
   'scenario.broken-laplace-resonance.title':
     'Resonancia de Laplace rota: un uno por ciento fuera',
   'scenario.broken-laplace-resonance.summary':
@@ -981,7 +981,7 @@ export const ES = {
   'scenario.pluto-and-neptune.title':
     'Plutón y Neptuno: la resonancia 3:2 que protege',
   'scenario.pluto-and-neptune.summary':
-    'La órbita de Plutón cruza la de Neptuno, y jamás se han acercado. La resonancia 3:2 es la razón: Plutón da dos vueltas por cada tres años neptunianos, y el argumento resonante libra en torno a 180 grados en vez de circular, así que toda conjunción ocurre cerca del afelio de Plutón, lejos del alcance de Neptuno. Un tercer cuerpo, el Errante No Ligado, recorre una órbita un 4 % más ancha, fuera de la resonancia; su nombre engaña: está ligado al Sol. Escala real; un segundo son unos 270 años.',
+    'La órbita de Plutón cruza la de Neptuno, y jamás se han acercado. La resonancia 3:2 es la razón: Plutón da dos vueltas por cada tres años neptunianos, y el argumento resonante libra en torno a 180 grados en vez de circular, así que toda conjunción ocurre cerca del afelio de Plutón. Un tercer cuerpo, el Errante No Ligado, recorre una órbita un 4 % más ancha, fuera de la resonancia; su nombre engaña: está ligado al Sol. Escala real; un segundo son unos 270 años.',
   'scenario.jupiter-trojans.title':
     'Troyanos de Júpiter: la resonancia coorbital 1:1',
   'scenario.jupiter-trojans.summary':
@@ -1070,7 +1070,7 @@ export const ES = {
     'Una simulación fiel del cinturón de Kuiper de nuestro sistema solar, con planetas enanos reales (Plutón, Eris, Haumea, Makemake), grandes objetos transneptunianos (Quaoar, Sedna, Orcus, Varuna) y cuerpos menores (Ixión, Huya, 2002 AW197), todos con masas y propiedades orbitales realistas.',
   'scenario.ring-gap.title': 'Hueco en el anillo: una luna y un anillo',
   'scenario.ring-gap.summary':
-    'Un planeta con la masa de Saturno, un anillo de 200 partículas, una luna resonante cuya resonancia 2:1 cae dentro del anillo y una luna pastora dentro de él. Es un modelo a escala: las longitudes están estiradas y G carga la exageración, y las dos lunas pesan mucho más que Mimas y Pan para que veinte órbitas muestren algo. El resultado honesto es modesto: el anillo se adelgaza algo en la resonancia, la pastora no abre un carril claro y el anillo no se vacía, porque sus partículas no chocan.',
+    'Un planeta con la masa de Saturno, un anillo de 200 partículas, una luna resonante cuya resonancia 2:1 cae dentro del anillo y una luna pastora dentro de él. Es un modelo a escala: las longitudes están estiradas y G carga la exageración, y las dos lunas pesan mucho más que Mimas y Pan. El anillo se adelgaza en la resonancia, la pastora no abre un carril claro y el anillo no se vacía, porque sus partículas no chocan.',
   'scenario.roche-pass.title': 'Paso de Roche: un cúmulo dentro del límite',
   'scenario.roche-pass.summary':
     'Un planeta y un cúmulo suelto de 60 partículas en una órbita cuyo punto más cercano está a 1,3 radios del centro del planeta, dentro del límite de Roche rígido y del fluido para la densidad del cúmulo, como estuvo Shoemaker-Levy 9 junto a Júpiter. Es un modelo a escala con gravedad newtoniana solamente: el cúmulo es un enjambre suavizado, así que el paso lo estira en un chorro y además se afloja despacio por sí solo.',
