@@ -9177,7 +9177,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "CORRECT (the start overlaps: no two members start within 300 units; revision 2, revision 1 retained) and REFRAME (the card: scale model reaching 87 kpc, about eighteen times the visible mass at the start). The missing-mass lesson's numbers do not move (D-R4-466-03, D-R4-466-04)",
+      "reason": "CORRECT (the start overlaps: no two members start within 300 units; revision 2, revision 1 retained) and REFRAME (the card: scale model reaching 87 kpc, about eighteen times the visible mass at the start). The missing-mass lesson's numbers do not move (D-R4-466-03, D-R4-466-10)",
       "pr": null
     },
     {
@@ -9353,7 +9353,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "REFRAME (the card, both languages; no world change): a bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars, where they crowd they merge and few remain by t = 2,000; the Star-body population was prototyped and not shipped (D-R4-466-08) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate at the end of the run and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three, quiet machine): 1.7 ms at the start and 0.14 ms at the end of 20,000 frames against 1.7 and 0.055 ms with the old box at 375x812; live bodies 255, 198, 189, 187, 189 by quarter against 255 to 156.",
+      "reason": "REFRAME (the card, both languages; no world change): a bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars, where they crowd they merge and few remain by t = 2,000; the Star-body population was prototyped and not shipped (D-R4-466-14) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate at the end of the run and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three, quiet machine): 1.7 ms at the start and 0.14 ms at the end of 20,000 frames against 1.7 and 0.055 ms with the old box at 375x812; live bodies 255, 198, 189, 187, 189 by quarter against 255 to 156.",
       "pr": null
     },
     {
@@ -9595,7 +9595,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "REFRAME (the card, both languages; no world change): the holes are fixed and orbits inside 960 units of a hole are unresolved (D-R4-466-09)",
+      "reason": "REFRAME (the card, both languages; no world change): the holes are fixed and orbits inside 960 units of a hole are unresolved (D-R4-466-15)",
       "pr": null
     },
     {
@@ -9606,7 +9606,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "REFRAME (the card, both languages; no world, row setting or lesson changed): a dense disk of 30 stars outweighs its 10 solar mass hole and collapses to 1 or 2 bodies by t = 50; the hole starts inside the disk, and a prototyped rogue hole made no difference to the collapse, so there is no flyby to promise (D-R4-466-05)",
+      "reason": "REFRAME (the card, both languages; no world, row setting or lesson changed): a dense disk of 30 stars outweighs its 10 solar mass hole and collapses to 1 or 2 bodies by t = 50; the hole starts inside the disk, and a prototyped rogue hole made no difference to the collapse, so there is no flyby to promise (D-R4-466-11)",
       "pr": null
     },
     {
@@ -9617,7 +9617,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "Card REFRAMED (D-R4-466-03); the one start overlap under seed 'audit-2' is left (a placement fix would need a revision gate in the micro-star generator the Dyson swarm shares) (D-R4-466-09)",
+      "reason": "Card REFRAMED (D-R4-466-03); the one start overlap under seed 'audit-2' is left (a placement fix would need a revision gate in the micro-star generator the Dyson swarm shares) (D-R4-466-15)",
       "pr": null
     },
     {
@@ -9628,7 +9628,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "CORRECT (150 satellites of 0.001 solar masses about a 2,000 solar mass hole, none in contact, all bound, about half absorbed by t = 3,000; revision 2, revision 1 retained) and REFRAME (the card: about half fall in at once) (D-R4-466-06)",
+      "reason": "CORRECT (150 satellites of 0.001 solar masses about a 2,000 solar mass hole, none in contact, all bound, about half absorbed by t = 3,000; revision 2, revision 1 retained) and REFRAME (the card: about half fall in at once) (D-R4-466-12)",
       "pr": null
     },
     {
@@ -9639,7 +9639,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "REFRAME (the card, both languages; no world change): the holes are fixed and orbits inside 1,900 units of a hole are unresolved (D-R4-466-09)",
+      "reason": "REFRAME (the card, both languages; no world change): the holes are fixed and orbits inside 1,900 units of a hole are unresolved (D-R4-466-15)",
       "pr": null
     },
     {
@@ -9683,7 +9683,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "REVISED",
-      "reason": "CORRECT (nothing starts in contact: 94 start overlaps to 0, revision 2, revision 1 retained) and REFRAME (the card: touching stars merge, and nearly all have by t = 600; 0 or 1 of 128 original bodies remain) (D-R4-466-07)",
+      "reason": "CORRECT (nothing starts in contact: 94 start overlaps to 0, revision 2, revision 1 retained) and REFRAME (the card: touching stars merge, and nearly all have by t = 600; 0 or 1 of 128 original bodies remain) (D-R4-466-13)",
       "pr": null
     },
     {

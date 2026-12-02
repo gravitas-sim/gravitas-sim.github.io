@@ -90,6 +90,8 @@ import {
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
 import { cometStart, cometStartRevision1 } from './comets.js';
+import { pushApart, separateAll } from './separate.js';
+import { fireSlingshotStar } from './slingshotStar.js';
 
 // Every type, for a declaration that replaces none of the generated population.
 // prettier-ignore
@@ -757,29 +759,8 @@ const populationRules = {
       const speed = vScale * (p.speedFloor + Math.random() * p.speedSpread);
       const phi = Math.random() * 2 * Math.PI;
       const pos = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
-      // With `apart`, a member that starts closer than that to an earlier one
-      // (two drawn radii, so no two start in contact) is moved straight out of it,
-      // or walked out along its own ray; no further draw is made.
-      if (p.apart) {
-        const clear = () =>
-          placed.every(o => Math.hypot(pos.x - o.x, pos.y - o.y) >= p.apart);
-        for (let pass = 0; pass < 50 && !clear(); pass++)
-          for (const o of placed) {
-            const d = Math.hypot(pos.x - o.x, pos.y - o.y);
-            if (d >= p.apart) continue;
-            const a = d > 1e-9 ? Math.atan2(pos.y - o.y, pos.x - o.x) : theta;
-            pos.x = o.x + Math.cos(a) * p.apart;
-            pos.y = o.y + Math.sin(a) * p.apart;
-          }
-        const r0 = Math.hypot(pos.x, pos.y) || 1;
-        const ux = pos.x / r0;
-        const uy = pos.y / r0;
-        for (let rr = r0; !clear(); rr += 1) {
-          pos.x = ux * rr;
-          pos.y = uy * rr;
-        }
-        placed.push({ x: pos.x, y: pos.y });
-      }
+      // With `apart`, a member closer than that to an earlier one is moved out of it.
+      if (p.apart) placed.push(pushApart(pos, placed, p.apart, theta));
       yield {
         type: 'Galaxy',
         ctor: MEMBER,
@@ -873,47 +854,16 @@ const populationRules = {
     return [at(0, -p.x, p.speed), at(1, p.x, -p.speed)];
   },
 
-  // Every drawn body that starts inside another is moved straight out of it, in
-  // the drawn order and away from the first body it overlaps, until nothing is in
-  // contact (`gap` units between collision radii). Each velocity is kept and
-  // nothing is drawn from the seeded generator.
+  // Every drawn body that starts inside another is moved straight out of it
+  // (js/world/separate.js), `gap` units clear; velocities kept, nothing drawn.
   'separate-overlaps': (p, { generated }) => {
     const all = Object.entries(generated).flatMap(([type, list]) =>
       list.map((body, i) => ({ type, i, body }))
     );
-    const at = [];
-    for (let k = 0; k < all.length; k++) {
-      const me = all[k].body;
-      const pos = { x: me.pos.x, y: me.pos.y };
-      const clear = () =>
-        at.every(
-          (o, j) =>
-            Math.hypot(pos.x - o.x, pos.y - o.y) >=
-            me.radius + all[j].body.radius + p.gap
-        );
-      // Nudged out of whatever it overlaps; if that does not settle, walked out
-      // along its own ray from the origin until it is clear of everyone.
-      for (let pass = 0; pass < 50 && !clear(); pass++) {
-        for (let j = 0; j < k; j++) {
-          const reach = me.radius + all[j].body.radius + p.gap;
-          const dx = pos.x - at[j].x;
-          const dy = pos.y - at[j].y;
-          const d = Math.hypot(dx, dy);
-          if (d >= reach) continue;
-          const a = d > 1e-9 ? Math.atan2(dy, dx) : k * 2.399963;
-          pos.x = at[j].x + Math.cos(a) * reach;
-          pos.y = at[j].y + Math.sin(a) * reach;
-        }
-      }
-      const r0 = Math.hypot(pos.x, pos.y) || 1;
-      const ux = pos.x / r0;
-      const uy = pos.y / r0;
-      for (let r = r0; !clear(); r += p.gap + 1) {
-        pos.x = ux * r;
-        pos.y = uy * r;
-      }
-      at.push(pos);
-    }
+    const at = separateAll(
+      all.map(a => a.body),
+      p.gap
+    );
     return all.map(({ type, i, body }, k) => ({
       type,
       from: { generated: i },
@@ -1969,57 +1919,16 @@ export const buildWorld = ctx => {
     }
   }
 
-  // The slingshot test star.
-  //
-  // Slingshot Gauntlet sets init_velocity and velocity_stddev to zero and asks
-  // for one star, so every body in it - the star, fifteen planets, two gas
-  // giants and ten asteroids - was placed at rest and fell straight into the
-  // nearest of the five holes. Its card promises "a fast-moving star fired
-  // through a black hole obstacle course"; what it built was a scenario in
-  // which nothing was fired and nothing slingshotted.
-  //
-  // `test_star_slingshot` has been in DEFAULT_SETTINGS and set by that preset
-  // all along, next to a comment saying it was "handled in initialization".
-  // This is that handling.
-  if (SETTINGS.test_star_slingshot && stars.length > 0) {
-    const holes = [...bh_list, ...neutron_stars, ...white_dwarfs];
-    const totalMass = holes.reduce((sum, h) => sum + (h.mass || 0), 0);
-    const field = Math.max(
-      120,
-      ...holes.map(h => Math.hypot(h.pos.x, h.pos.y) + (h.radius || 0))
-    );
-    // Enter from beyond the field, aimed across it and offset from dead center
-    // so the first hole deflects rather than swallows.
-    const entry = field * 1.5;
-    const star = stars[0];
-    star.pos.x = -entry;
-    // Offset from dead center so the holes deflect it rather than eat it.
-    star.pos.y = field * 0.35;
-    // Fast enough to cross rather than fall in, slow enough to be turned hard.
-    // Measured against the engine over a grid of speeds and impact parameters:
-    // at 1.15x the circular speed of the whole cluster the star is swallowed on
-    // the first pass, and at 2.8x it barely bends, turning nine to twenty-one
-    // degrees. 1.6x threads it - closest approach 49 units, a 95 degree
-    // deflection, and it leaves the field after about seventy-five simulated
-    // seconds.
-    const v =
-      totalMass > 0
-        ? 1.6 * Math.sqrt((SETTINGS.gravitational_constant * totalMass) / field)
-        : 20;
-    star.vel.x = v;
-    star.vel.y = 0;
-    // Nothing else in the scene is meant to be stationary either: a field of
-    // motionless targets is not an obstacle course, it is a queue.
-    for (const body of [...planets, ...gas_giants, ...asteroids]) {
-      const r = Math.hypot(body.pos.x, body.pos.y);
-      if (!(r > 0) || totalMass <= 0) continue;
-      const vCirc = Math.sqrt(
-        (SETTINGS.gravitational_constant * totalMass) / r
-      );
-      body.vel.x = (-body.pos.y / r) * vCirc;
-      body.vel.y = (body.pos.x / r) * vCirc;
-    }
-  }
+  // The slingshot test star (js/world/slingshotStar.js).
+  fireSlingshotStar(SETTINGS, {
+    stars,
+    bh_list,
+    neutron_stars,
+    white_dwarfs,
+    planets,
+    gas_giants,
+    asteroids,
+  });
 
   // Show enhanced scenario info box
   show_enhanced_scenario_info(starting_preset);

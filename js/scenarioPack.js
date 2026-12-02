@@ -564,11 +564,9 @@ export const GENERATED_SCENARIOS = Object.freeze([
   'the-pinwheel-galaxy-core',
   'star-frisbee',
   'kessler-cascade',
-  'alien-dyson-swarm-collapse',
   'tidal-arm-tango',
   'hungry-hungry-holes',
   'slingshot-gauntlet',
-  'stellar-nursery',
 ]);
 
 export { SYSTEM_TYPES, BUILDER_TYPES };
