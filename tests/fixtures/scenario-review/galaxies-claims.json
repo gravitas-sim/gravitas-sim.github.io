@@ -183,6 +183,12 @@
    "claim": "A dense cluster of young stars around a proto-black hole. Watch interactions and ejections as the cluster evolves",
    "evidence": "A `separate-overlaps` placement rule takes the 94 start overlaps to 0 under both review seeds without changing a speed. With the row's slow start, 0 or 1 of the 128 original bodies remain at t = 600 under eight seeds (all 100 stars have merged into the hole or each other), so the survivors claim fails and cannot be met without softening merging, changing the stars' random radii or the speeds, none of which this change may do. Other rows tried (hole 10 solar masses, speeds 40 to 300, Large and Huge boxes) left between 4 and 128 bodies depending on seed and setting, debris included. The card says touching stars merge and nearly all have by t = 600.",
    "change": "placement rule, revision 2 registry entry (retained: an empty place step), card summary in both languages"
+  },
+  "star-cluster": {
+   "verdict": "REFRAME",
+   "claim": "A gravitationally bound collection of main-sequence stars, evolved giants, and stellar remnants ... stellar encounters, binary formation",
+   "evidence": "The world holds 80 planets, 15 gas giants and 150 asteroids standing for stars, with 8 white dwarfs and 2 neutron stars (255 bodies, 26 pairs overlapping at the start). It is bound (total energy -3.5e5) and has encounters (44 new close pairs in 2,000 t), but 7 to 26 bodies remain at t = 2,000 across rates and seeds, debris included, and no bound pair is left. Switching the row to Star bodies (95 stars) collapsed it to 7 to 11 bodies, mostly black holes, and a Huge box with a speed of 100 left about 9 stars of 105; the maintainer decision of 2026-12-02 does not ship a population change, and merging and radii may not be changed. The card now says what the run shows, with no count.",
+   "change": "card summary in both languages; no world change"
   }
  }
 }

@@ -1064,7 +1064,7 @@ export const ES = {
     'Un enorme agujero negro (80 M☉) domina un denso enjambre estelar con 50 planetas, 5 gigantes gaseosos y 100 asteroides. El intenso campo gravitatorio produce espectaculares discos de acreción y sucesos de disrupción por marea. Parecido al entorno que rodea a los agujeros negros supermasivos reales en los centros galácticos.',
   'scenario.star-cluster.title': 'Cúmulo estelar denso',
   'scenario.star-cluster.summary':
-    'Un conjunto ligado gravitatoriamente de estrellas de la secuencia principal, gigantes evolucionadas y remanentes estelares que interaccionan entre sí. Se pueden observar encuentros estelares, formación de binarias y la evolución dinámica de esta comunidad estelar con el tiempo.',
+    'Un cúmulo ligado de cuerpos pequeños que hacen de estrellas, con ocho enanas blancas y dos estrellas de neutrones. Donde se agolpan se fusionan, y quedan pocos en t = 2000.',
   'scenario.kuiper-belt.title': 'Cinturón de Kuiper',
   'scenario.kuiper-belt.summary':
     'Una simulación fiel del cinturón de Kuiper de nuestro sistema solar, con planetas enanos reales (Plutón, Eris, Haumea, Makemake), grandes objetos transneptunianos (Quaoar, Sedna, Orcus, Varuna) y cuerpos menores (Ixión, Huya, 2002 AW197), todos con masas y propiedades orbitales realistas.',

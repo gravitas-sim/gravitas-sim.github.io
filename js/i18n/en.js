@@ -1024,7 +1024,7 @@ export const EN = {
     'One enormous black hole (80 M☉) dominates a dense stellar swarm with 50 planets, 5 gas giants, and 100 asteroids. The intense gravitational field creates spectacular accretion disks and tidal disruption events. Similar to the environment around real supermassive black holes in galactic centers.',
   'scenario.star-cluster.title': 'Dense Star Cluster',
   'scenario.star-cluster.summary':
-    'A gravitationally bound collection of main-sequence stars, evolved giants, and stellar remnants with mutual gravitational interactions. Watch stellar encounters, binary formation, and the dynamic evolution of this stellar community over time.',
+    'A bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars. Where they crowd they merge, and few remain by t = 2,000.',
   'scenario.kuiper-belt.title': 'Kuiper Belt',
   'scenario.kuiper-belt.summary':
     "An accurate simulation of our Solar System's Kuiper Belt featuring real dwarf planets (Pluto, Eris, Haumea, Makemake), large KBOs (Quaoar, Sedna, Orcus, Varuna), and smaller objects (Ixion, Huya, 2002 AW197) with realistic masses and orbital properties.",
