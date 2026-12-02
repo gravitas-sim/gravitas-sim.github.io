@@ -71,6 +71,9 @@ export function verdict(step, c, predicted) {
     kit.stepKey(active.id, sid)
   );
   const row = h => `<p class="inv-verdict-mark">${h}</p>`;
+  // The author's one sentence for this step; without one, the prediction's own
+  // explanation, so the box never drops the reason the plain verdict gives.
+  const why = step.compare || predicted?.because;
   const rows = [];
   if (predicted)
     rows.push(
@@ -110,7 +113,7 @@ export function verdict(step, c, predicted) {
   const inside = said ? fellInside(said, readings[0]?.value) : null;
   if (inside !== null)
     rows.push(escape(t(inside ? 'reveal.inside' : 'reveal.outside')));
-  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4>${rows.map(row).join('')}${step.compare ? `<p class="inv-because">${prose(step.compare)}</p>` : ''}</section>`;
+  return `<section class="inv-verdict ${predicted ? (predicted.right ? 'is-right' : 'is-wrong') : ''}" role="region" aria-labelledby="invVerdictHead" data-verdict><h4 class="inv-verdict-head" id="invVerdictHead">${escape(t('reveal.head'))}</h4>${rows.map(row).join('')}${why ? `<p class="inv-because">${prose(why)}</p>` : ''}</section>`;
 }
 
 /** The tray's markup, once its module has arrived ('' until then, and where a step has nothing to cite). */

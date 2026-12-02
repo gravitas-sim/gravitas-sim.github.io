@@ -586,6 +586,7 @@ function noteDepth(el, r, assignment, change) {
       ? t('inv.depth.set', { depth: adj(r.depth) })
       : '';
   if (!el) return text;
+  delete el.dataset.changed;
   const [p, keep] = el.querySelectorAll('p, button');
   el.hidden = !text;
   p.textContent = text;
@@ -603,6 +604,23 @@ function noteDepth(el, r, assignment, change) {
     };
   }
   return text;
+}
+
+/**
+ * Keep the sentence a switch speaks on the panel, in the depth note, so it
+ * outlasts the announcement: text, not a toast that fades. The investigation
+ * hides it when the reader goes to another step than `at`.
+ * @param {?HTMLElement} el - The depth note
+ * @param {string} said - The sentence
+ * @param {number} at - The step the switch landed on
+ */
+export function noteChanged(el, said, at) {
+  if (!el) return;
+  const [p, keep] = el.querySelectorAll('p, button');
+  p.textContent = said;
+  keep.hidden = true;
+  el.hidden = false;
+  el.dataset.changed = String(at);
 }
 
 /**

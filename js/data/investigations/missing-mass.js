@@ -394,9 +394,8 @@ const DARK_MATTER = {
       checklist: [
         'Start on "Falling curve" and drag the marker from 2 kpc out to 30',
         'Watch the bottom plot go flat: everything is already inside, so there is nothing left to enclose',
-        'Switch to "Flat curve" and drag the marker out again',
-        'Compare the bottom plot with the one you just saw, and read the "go out twice as far" row',
-        'Switch to "A real galaxy" and compare the orange dashed line with the green one',
+        'Read the "go out twice as far" row for this curve, and check it against the top plot',
+        'Leave "Flat curve" and "A real galaxy" for the next step, which asks what a flat curve requires before you see it',
       ],
       tip: 'The bottom plot is not a second measurement. It is the top plot with one line of algebra applied to it.',
     },
@@ -913,15 +912,16 @@ const DARK_MATTER = {
              suspect it of being a bookkeeping trick.
              \n\nIt is not. Here is a single star, launched on a circular orbit at
              the speed a real galaxy gives it at that radius. Watch it hold its
-             orbit, then take the halo away while it runs.`,
+             orbit with the halo on, and leave the halo switched on for now:
+             what happens when it goes is the next prediction, and you should
+             commit to an answer before you see it.`,
       checklist: [
         'Press Run and watch the star complete an orbit with the halo on',
         'Compare the two speeds in the readout: the launch speed, and the speed the visible disc alone could hold',
-        'Now drag the halo slider to OFF, without touching anything else',
-        'Watch what the star does. It has not been given any extra energy: only the mass holding it was removed',
-        'Try relaunching at 8 kpc with the halo off, where the disc still dominates, and compare what the star does there',
+        'Leave the halo slider on: you switch the halo off only after you have committed to a prediction in the next step',
+        'Try relaunching at 8 kpc, where the disc still dominates, and compare the two speeds again',
       ],
-      tip: 'This is exactly the situation the flat rotation curve presents. Real stars at 20 kpc really are moving at this speed, and the visible mass really cannot hold them.',
+      tip: 'This is the situation the flat rotation curve presents: real stars at 20 kpc really are moving at this speed. Whether the visible mass could hold them there is what the next two steps test.',
     },
     {
       sid: 'predict-the-disc-without-its-halo',

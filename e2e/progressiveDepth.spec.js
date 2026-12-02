@@ -234,7 +234,9 @@ test('a link to another version says so, and Keep mine keeps the saved choice', 
   expect((await savedProgress(page, 'keplers-laws')).depth).toBe('core');
   await page.getByRole('button', { name: /^Keep mine/ }).click();
   await expect(where(page)).toContainText('Core version');
-  await expect(note(page)).toBeHidden();
+  // The notice gives way to the sentence the switch speaks, which stays as text.
+  await expect(note(page)).toContainText('Now reading the core version.');
+  await expect(note(page).getByRole('button')).toBeHidden();
   expect((await savedProgress(page, 'keplers-laws')).depth).toBe('core');
 });
 
@@ -270,6 +272,10 @@ test('a switch says what it changes and keeps, and changes no answer in the save
     'Now reading the core version. Switching changes which steps are shown; your answers, the scene and your place in the investigation are kept.'
   );
   await expect(where(page)).toContainText('Core version');
+  // The same sentence stays on the panel, as text, not only in the announcement.
+  await expect(note(page)).toContainText(
+    'Switching changes which steps are shown'
+  );
   const after = await savedProgress(page, 'keplers-laws');
   expect(after.responses).toEqual(before.responses);
   expect(after.attempts).toEqual(before.attempts);
@@ -277,4 +283,7 @@ test('a switch says what it changes and keeps, and changes no answer in the save
   expect(after.depth).toBe('core');
   // The scene is the one that was on screen.
   expect(await readoutBodies(page)).toBe(bodies);
+  // Moving to another step clears the sentence.
+  await page.locator('#investigationNext').click();
+  await expect(note(page)).toBeHidden();
 });

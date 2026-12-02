@@ -33,12 +33,7 @@
 // can be tested directly and used from physics, render and ui without a cycle.
 // =============================================================================
 
-import { t, registerMessages } from './i18n/index.js';
-import { EN_FRAME } from './i18n/en.frame.js';
-import { ES_FRAME } from './i18n/es.frame.js';
-
-registerMessages('en', EN_FRAME, true);
-registerMessages('es', ES_FRAME, true);
+import { t } from './i18n/index.js';
 
 /** Positions as the scenario integrates them. No transform. */
 export const WORLD = 'world';
