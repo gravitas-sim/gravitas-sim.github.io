@@ -29,7 +29,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as physics from '../js/physics.js';
-import { physicsSettings } from '../js/engine/state.js';
+import { physicsSettings, updatePhysicsSettings } from '../js/engine/state.js';
 import { setTier } from '../js/quality.js';
 import {
   AU_METERS,
@@ -334,7 +334,7 @@ function disc(id, { rate, seed }) {
   if (id === 'milky-way-rotation') {
     // The halo off.
     const off = buildAt(id, seed);
-    physicsSettings.galaxy_gravity = 'newtonian';
+    updatePhysicsSettings({ galaxy_gravity: 'newtonian' });
     off.galaxy_gravity = 'newtonian';
     const t0 = curveState();
     const bodies = t0.points.map(p => p.body);
@@ -369,7 +369,7 @@ function disc(id, { rate, seed }) {
     );
     rows.push(withinRow(c['within-60s'], firstSecs, 'the disc coming apart'));
     void o2;
-    physicsSettings.galaxy_gravity = 'halo';
+    updatePhysicsSettings({ galaxy_gravity: 'halo' });
   }
   return finish(
     id,
