@@ -188,7 +188,7 @@ const HOHMANN_TRANSFER = {
         'Check that the specific angular momentum is unchanged',
         'Set it back to 0 without applying',
       ],
-      tip: 'The planner previews without changing anything. Nothing happens to the world until you press Apply.',
+      tip: 'The planner previews without changing anything. Nothing happens to the world until you press Apply burn.',
     },
     {
       sid: 'transverse-is-the-lever',
@@ -376,13 +376,13 @@ const HOHMANN_TRANSFER = {
              \n\nRead the preview before you press anything. The table gives the
              apoapsis the orbit would have after the burn. Decide for yourself
              when it matches the station's orbit, which you saw when you
-             measured the station, and press <strong>Apply</strong> only when
+             measured the station, and press <strong>Apply burn</strong> only when
              it does. A burn that does not match sends the spacecraft to the
              wrong height, and you will see it in the trail.`,
       checklist: [
         'Set radial back to 0 and convert your first burn into simulation units',
         'Read the previewed apoapsis, convert it to AU and compare it with the station’s orbit',
-        'Press Apply only when they match, and watch the trail climb away from the inner orbit',
+        'Press Apply burn only when they match, and watch the trail climb away from the inner orbit',
       ],
       tip: 'If a burn is wrong or comes at the wrong moment, Undo puts the world back exactly as it was — the whole world, not just the velocity.',
     },
@@ -703,7 +703,7 @@ const HOHMANN_TRANSFER = {
              clock stands, wherever the spacecraft is.
              \n\nPut in the same transverse burn as before, in simulation
              units, read the previewed far side, and press
-             <strong>Apply</strong>.`,
+             <strong>Apply burn</strong>.`,
       probe: transferRows,
       allowInspector: true,
       checklist: [

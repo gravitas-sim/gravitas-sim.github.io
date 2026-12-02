@@ -79,7 +79,7 @@ for (const size of SIZES)
       const orbit = list.locator(
         'li[data-overlay="orbit_geometry"] [role="switch"]'
       );
-      await expect(orbit).toHaveAttribute('aria-disabled', '');
+      await expect(orbit).toHaveAttribute('aria-disabled', 'true');
 
       // One press chooses a view, and a change after it reads Custom.
       const forces = page.locator(`#overlayMore [data-view="forces"]`);

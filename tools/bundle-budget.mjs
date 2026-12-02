@@ -157,7 +157,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3358.2,
+    limit: 3358.3,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -813,7 +813,8 @@ const BUDGETS = [
       '\n\nThe sandbox and lesson bridge (D-R4-481-02): raised from 3335.7 to 3339.0 KB, the measurement by CI of the branch (3,419,037 bytes, 3338.9 KB, 3 bytes short, so 3339.0 KB), a grant of 3.3 KB with the cumulative cap raised to match.' +
       '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 3339.0 to 3351.0 KB, the measurement by CI of the branch (head b7fd92633): 3,431,333 bytes (3350.9 KB, 3350.911 exactly), rounded up to 0.1 KB, a grant of 12.0 KB with the cumulative cap raised to match.' +
       '\n\nThe Solar System comets (D-R4-778-01): raised from 3351.0 to 3351.4 KB, the measurement by CI of the branch over v4 d9e94c362 (3,431,821 bytes, 3351.4 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised to match.' +
-      '\n\nThe combined fix branches (D-R4-SUPERTRAIN-02): raised from 3351.4 to 3358.2 KB, the measurement by CI of the branch, rounded up to 0.1 KB, a grant of 6.8 KB with the cumulative cap raised to match. Under the standing approval of 2026-10-10.',
+      '\n\nThe combined fix branches (D-R4-SUPERTRAIN-02): raised from 3351.4 to 3358.2 KB, the measurement by CI of the branch, rounded up to 0.1 KB, a grant of 6.8 KB with the cumulative cap raised to match. Under the standing approval of 2026-10-10.' +
+      '\n\nThe review fixes (D-R4-800-01): raised from 3358.2 to 3358.3 KB, the measurement by CI of the branch (3,438,859 bytes), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1372.5 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 
