@@ -873,7 +873,7 @@ function holeSwarm(id, { rate, seed }) {
   const hole = physics.bh_list[0];
   const swarm0 = nonHoles();
   const until = CLAIMS.members[id].duration.t;
-  rows.push(countRow(c.hole ?? { ...c['hole-count'] }, physics.bh_list.length));
+  if (c.hole) rows.push(countRow(c.hole, physics.bh_list.length));
   rows.push(
     countRow(c['start-overlaps'], overlaps(), 'pairs by collision radius')
   );
@@ -1316,11 +1316,23 @@ async function main() {
     `\nran ${ids.length} member(s) in ${((Date.now() - started) / 1000).toFixed(0)} s`
   );
   if (argv.includes('--write')) {
-    if (only || rates)
-      throw new Error('--write needs every member and every rate');
+    if (rates) throw new Error('--write needs every rate');
+    if (only && !argv.includes('--update'))
+      throw new Error(
+        '--write needs every member; use --update to replace some'
+      );
+    let record = recordFrom(results);
+    if (only) {
+      // --update: replace just these members in the record already on disk.
+      const old = JSON.parse(readFileSync(new URL(RECORD_FILE, ROOT), 'utf8'));
+      record = { ...old, members: { ...old.members, ...record.members } };
+      record.members = Object.fromEntries(
+        MEMBER_IDS.map(id => [id, record.members[id]])
+      );
+    }
     writeFileSync(
       new URL(RECORD_FILE, ROOT),
-      JSON.stringify(recordFrom(results), null, 2) + '\n'
+      JSON.stringify(record, null, 2) + '\n'
     );
     console.log(`wrote ${RECORD_FILE}`);
   }
