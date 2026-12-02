@@ -86,7 +86,11 @@ const full = () => {
 };
 
 function handBuilt() {
-  const star = new physics.StarObject({ x: 0, y: 0 }, { x: 0, y: 0 });
+  // A fixed mass: a star built with none draws one at random, and a draw above
+  // 5 solar masses outshines the 5 solar-mass star the kind-change test adds,
+  // so after Undo (which does not reselect) the instruments would point at this
+  // star instead and the captured observed-star id would differ.
+  const star = new physics.StarObject({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
   const states = [{ ...star.get_state(), type: 'StarObject' }];
   for (let i = 1; i <= 3; i++) {
     const r = 180 * i;

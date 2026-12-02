@@ -290,6 +290,24 @@ test.describe('sandbox.view: the view pad', () => {
       page,
     }) => {
       await open(page, '/', locale.id);
+      // Pin the quality tier, as app.boot() does. This page is opened without
+      // it, and a runner that demotes to the low tier a couple of seconds in
+      // (the canvas drops to 0.7 of native) rescales the zoom by 0.7 between
+      // the presses and the saying: the announcement read 2.05 where the three
+      // presses had made 2.93. The tier is not what this test is about.
+      await page.evaluate(async () => {
+        const ui = await import('/js/ui.js');
+        ui.SETTINGS.quality_tier = 'full';
+        const { state } = await import('/js/appState.js');
+        // Wait for the canvas scale to stop changing: three frames alike.
+        let same = 0;
+        let last = null;
+        while (same < 3) {
+          await new Promise(r => window.requestAnimationFrame(() => r()));
+          same = state.viewScale === last ? same + 1 : 0;
+          last = state.viewScale;
+        }
+      });
       await pressAt(page, '#railTools');
       await pressAt(page, '#viewZoomIn');
       await pressAt(page, '#viewZoomIn');
