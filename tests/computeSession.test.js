@@ -130,6 +130,12 @@ function fake(over = {}) {
   return { connect, log };
 }
 
+// A wait that a good frame answers must be too long to lose a race against a
+// loaded machine (the answer is a message the event loop delivers; a timer set
+// first can come due before it when a CI runner stalls for 100 ms). So every
+// wait is long, and a test about a timeout shortens only the wait that no one
+// will ever answer: that one expires however slow the machine is.
+const WAITS = { connect: 30_000, load: 30_000, run: 30_000 };
 const make = (over = {}, deps = {}) => {
   const f = fake(over);
   const states = [];
@@ -138,8 +144,8 @@ const make = (over = {}, deps = {}) => {
     connect: f.connect,
     pin: PIN,
     onState: x => states.push(x),
-    timeouts: { connect: 100, load: 150, run: 150 },
     ...deps,
+    timeouts: { ...WAITS, ...deps.timeouts },
   });
   return { s, f, states };
 };
@@ -241,7 +247,7 @@ describe('every way it can go wrong, said by name', () => {
     expect(f.log.closed).toBe(true);
   });
   test('the frame never answers its handshake', async () => {
-    const { s, f } = make({ noReady: true });
+    const { s, f } = make({ noReady: true }, { timeouts: { connect: 50 } });
     await fails(s.start(['numpy']), 'handshake-timeout');
     expect(f.log.closed).toBe(true);
   });
@@ -260,12 +266,12 @@ describe('every way it can go wrong, said by name', () => {
     await fails(t.s.start(['numpy']), 'version-mismatch');
   });
   test('loading times out: the frame is removed', async () => {
-    const { s, f } = make({ silent: true });
+    const { s, f } = make({ silent: true }, { timeouts: { load: 50 } });
     await fails(s.start(['numpy']), 'timeout');
     expect(f.log.closed).toBe(true);
   });
   test('a run times out: the frame is removed and the runtime must be started again', async () => {
-    const { s, f } = make({ dropRun: true });
+    const { s, f } = make({ dropRun: true }, { timeouts: { run: 50 } });
     await s.start(['numpy']);
     await fails(s.run(prepared), 'timeout');
     expect(f.log.closed).toBe(true);
@@ -302,9 +308,12 @@ describe('every way it can go wrong, said by name', () => {
     await fails(s.run(prepared), 'busy');
   });
   test('a cancel in the middle of a load rejects it as cancelled', async () => {
-    const { s } = make({ silent: true });
+    const { s, states } = make({ silent: true });
     const p = s.start(['numpy']);
-    await new Promise(r => setTimeout(r, 20));
+    // The load request is in flight once the state says so; wait for that
+    // event, not for a guess of how long the handshake takes.
+    while (!states.includes('loading'))
+      await new Promise(r => setTimeout(r, 1));
     s.cancel();
     await fails(p, 'cancelled');
   });
