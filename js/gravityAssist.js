@@ -6,7 +6,7 @@
 // after - the planet does no work on it in the planet's own frame - and yet the
 // spacecraft leaves the encounter traveling faster around the Sun than it
 // arrived. Nothing is gained from nowhere; the planet is slowed by precisely the
-// momentum the spacecraft gained, and it is 10^19 times heavier, so nobody
+// momentum the spacecraft gained, and here it is a million times heavier (10^25 times a real probe), so nobody
 // notices. But the whole of that sentence lives in the difference between two
 // reference frames, which is why this investigation is built on frames rather
 // than on forces.

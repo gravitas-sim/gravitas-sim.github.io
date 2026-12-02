@@ -4285,6 +4285,8 @@ export const ES_DEFERRED = {
     'Toma la lectura de la masa de chirrido de los dos pares.',
   'lessonFn.bothReadingsCameFromNearlyThe181':
     'Las dos lecturas salieron de casi las mismas masas. Este paso trata de dos binarias distintas que comparten una misma masa de chirrido: pon el segundo par en 50 y 21,6 y toma su lectura de nuevo.',
+  'lessonFn.theTwoReadingsAgreeWithEach191':
+    'Las dos lecturas coinciden entre sí, pero no con la masa de chirrido de estos pares, que es de unos 28,1 M☉. Pon las masas en 36 y 29, lee la masa de chirrido y haz lo mismo para 50 y 21,6.',
   'lessonFn.readTheAmplitudeAtAllThree200':
     'Lee la amplitud a las tres distancias. El panel la da en la línea marcada «Amplitud de la deformación», no en «Deformación ahora», que es el valor instantáneo con signo y pasa por cero dos veces por ciclo.',
   'lessonFn.anAmplitudeCannotBeZeroOr174':
