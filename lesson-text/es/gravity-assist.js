@@ -511,8 +511,9 @@ export default {
              \n\nTres límites antes de llevarte esto a ninguna parte. Es
              <strong>bidimensional</strong>: los sobrevuelos reales se apuntan en
              tres dimensiones y la componente fuera del plano es la mayor parte
-             del problema de diseño. La nave tiene <strong>una masa
-             terrestre</strong>, unas 10²² veces la de una sonda real, elegida
+             del problema de diseño. La nave tiene <strong>una millonésima
+             de la masa del planeta</strong>, unos 10²² kilogramos y unas 10¹⁹
+             veces la de una sonda real, elegida
              para que el retroceso del planeta sea un número que puedas leer y no
              una afirmación que tengas que creerte: la física es idéntica, el
              retroceso no. Y el planeta de aquí es un <strong>punto</strong>: sin

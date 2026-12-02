@@ -22,7 +22,6 @@ export const EN_OVERLAYVIEWS = {
   'overlay.state.on': 'On',
   'overlay.state.off': 'Off',
   'overlay.state.unavailable': 'Unavailable: {why}',
-  'overlay.switch.label': '{name}: {state}',
   'overlay.why.unknown': 'not in this version',
   'overlay.why.select': 'select a body first',
   'overlay.why.star': 'select a star',

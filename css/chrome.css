@@ -2360,7 +2360,9 @@
     }
   }
   @media (max-width: 767px) {
-    body.investigation-aux .inv-where-row {
+    /* Only the step counter's row: the depth note's row beside it carries a
+       button that has to stay reachable. */
+    body.investigation-aux .inv-where-row:has(> #investigationWhere) {
       display: none;
     }
   }

@@ -465,7 +465,8 @@ const GRAVITY_ASSIST = {
     {
       sid: 'why-not-mirror-image',
       bind: ASSIST,
-      requires: ['write-down-both-columns'],
+      // The gain and the loss it compares were read in the step before.
+      requires: ['read-the-comparison'],
       type: 'question',
       kind: 'choice',
       title: 'Why is the loss smaller than the gain?',
@@ -904,10 +905,11 @@ const GRAVITY_ASSIST = {
              \n\nThree limits before you take this anywhere. It is
              <strong>two-dimensional</strong>: real flybys are aimed in three
              and the out-of-plane component is most of the design problem. The
-             spacecraft is an <strong>Earth mass</strong>, some 10²² times a real
-             probe, chosen so the planet's recoil is a number you can read rather
-             than a claim you have to take on trust — the physics is identical,
-             the recoil is not. And the planet here is a
+             spacecraft is a <strong>millionth of the planet's mass</strong>,
+             about 10²² kilograms and some 10¹⁹ times a real probe, chosen so
+             the planet's recoil is a number you can read rather than a claim
+             you have to take on trust — the physics is identical, the recoil
+             is not. And the planet here is a
              <strong>point</strong>: no atmosphere to skim, no moons to avoid,
              and no radiation belt of the sort that nearly ended Galileo.`,
       tip: 'The Parker Solar Probe is the same idea run backwards: seven flybys of Venus on the leading side, each one deliberately removing speed so it can fall closer to the Sun.',
