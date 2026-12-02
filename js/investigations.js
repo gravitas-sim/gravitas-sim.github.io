@@ -1841,6 +1841,11 @@ function goToStep(index, { rebuild = false, open = false } = {}) {
   stepIndex = at;
   const sid = active.steps[stepIndex]?.sid;
   if (sid) visited.add(sid);
+  const dn = els.depthNote;
+  if (dn?.dataset.changed && dn.dataset.changed !== String(at)) {
+    dn.hidden = true;
+    delete dn.dataset.changed;
+  }
 
   // Reload only when the step's scenario is not the one on screen, so work done survives moving between
   // questions about one system. Comparing the setup in force makes going backwards correct (the transit
@@ -1884,9 +1889,15 @@ function renderDepth() {
 
 async function changeDepth(by) {
   if (!active || assignment) return;
-  const r = await (
-    await import('./investigations/depth.js')
-  ).change({ active, depth, deepest, stepIndex, by, locale: getLocale() });
+  const dm = await import('./investigations/depth.js');
+  const r = await dm.change({
+    active,
+    depth,
+    deepest,
+    stepIndex,
+    by,
+    locale: getLocale(),
+  });
   if (!r || r.lesson.id !== active?.id) return;
   await loadSeams(r.lesson);
   if (r.lesson.id !== active?.id) return;
@@ -1894,7 +1905,9 @@ async function changeDepth(by) {
   depthChoice = depth;
   active = r.lesson;
   goToStep(r.at);
-  toast(r.said);
+  // What a switch keeps stays on the panel, as text, until the reader moves on.
+  dm.noteChanged(els.depthNote, r.said, r.at);
+  announce(r.said);
 }
 
 /**

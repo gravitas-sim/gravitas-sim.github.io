@@ -521,6 +521,22 @@ describe('the step on screen, held and revealed', () => {
     expect(box.textContent).not.toContain('You estimated');
   });
 
+  test('the evidence box keeps the prediction explanation when the step has no sentence of its own', () => {
+    l = choiceLesson();
+    delete l.steps[2].compare;
+    responses[key('guess')] = 1;
+    visited = new Set(['guess', 'read']);
+    go('result');
+    const box = body.querySelector('[data-verdict]');
+    expect(box.textContent).toContain('Closer means faster.');
+    l = choiceLesson();
+    responses[key('guess')] = 1;
+    go('result');
+    expect(body.querySelector('[data-verdict]').textContent).not.toContain(
+      'Closer means faster.'
+    );
+  });
+
   test('a choice that names no evidence is drawn as it always was', () => {
     l = choiceLesson();
     delete l.steps[2].evidence;

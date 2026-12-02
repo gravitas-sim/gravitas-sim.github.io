@@ -171,11 +171,11 @@ their ceilings:
 | Module | Lines | Ceiling |
 | --- | ---: | ---: |
 | `js/data/instructorContent.js` | 6,767 | 6,767 |
-| `js/i18n/es.deferred.js` | 4,350 | 4,350 |
+| `js/i18n/es.deferred.js` | 4,352 | 4,352 |
 | `js/i18n/en.deferred.js` | 3,998 | 3,998 |
 | `js/data/investigations/observing-sequence.js` | 3,341 | 3,341 |
 | `js/data/investigations/measurement-sequence.js` | 3,041 | 3,041 |
-| `js/investigations.js` | 2,908 | 2,908 |
+| `js/investigations.js` | 2,921 | 2,921 |
 | `js/data/investigations/stellar-sequence.js` | 2,733 | 2,733 |
 | `js/data/investigations/depth/measurement-sequence.js` | 2,714 | 2,714 |
 <!--/fact-block-->

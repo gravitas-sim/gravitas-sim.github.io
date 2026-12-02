@@ -713,6 +713,16 @@ const LISTENING_TO_SPACETIME = {
               'Both readings came from nearly the same masses. This step is about two different binaries that share one chirp mass: set the second pair to 50 and 21.6, then take its reading again.',
           };
         }
+        // Two readings can agree with each other and both be wrong, so the
+        // value itself is checked: 36 + 29 and 50 + 21.6 solar masses both
+        // have a chirp mass of 28.1 solar masses.
+        if (Math.abs(v.mc_a - 28.1) > 0.3 || Math.abs(v.mc_b - 28.1) > 0.3) {
+          return {
+            level: 'warn',
+            message:
+              'The two readings agree with each other, but not with the chirp mass of these pairs, which is about 28.1 M☉. Set the masses to 36 and 29, read the chirp mass, then do the same for 50 and 21.6.',
+          };
+        }
         return {
           level: 'ok',
           message: `About ${Math.round(((v.mc_a + v.mc_b) / 2) * 10) / 10} for both, although neither the masses nor the totals match. The inspiral is governed by this one combination of the two masses, so two binaries that share a chirp mass produce almost the same signal. That is why the chirp mass is the first thing a detection reports, and the individual masses are much harder to pin down.`,
