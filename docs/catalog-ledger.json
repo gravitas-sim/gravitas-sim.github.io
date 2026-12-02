@@ -9176,8 +9176,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "REVIEW",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Card REFRAMED (scale model reaching 87 kpc, 24 members, about eighteen times the visible mass at the start against Zwicky's hundreds; D-R4-466-03); still OPEN: the 3 to 4 start overlaps are to be corrected (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (the start overlaps: no two members start within 300 units; revision 2, revision 1 retained) and REFRAME (the card: scale model reaching 87 kpc, about eighteen times the visible mass at the start). The missing-mass lesson's numbers do not move (D-R4-466-03, D-R4-466-04)",
       "pr": null
     },
     {
