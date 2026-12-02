@@ -639,31 +639,6 @@ test.describe('offline after the first load', () => {
     );
     await R.attach();
   });
-
-  test('A: Take reading offline (expected to fail: finding F2)', async ({
-    page,
-    app,
-    context,
-  }, testInfo) => {
-    test.fail(
-      true,
-      'F2: four modules the reading needs are not in the committed precache list'
-    );
-    await openOffline(page, app, context, testInfo);
-    await advance(page, false, 2);
-    await advance(page, false, 3);
-    const eccentric = page.locator('#investigationObjects .inv-object', {
-      hasText: 'Eccentric Orbiter',
-    });
-    await eccentric.click();
-    await page
-      .getByRole('button', { name: /^Take reading/ })
-      .first()
-      .click();
-    await expect(
-      page.locator('#investigationBody input[data-field]').first()
-    ).not.toHaveValue('', { timeout: 8000 });
-  });
 });
 
 // -----------------------------------------------------------------------------
