@@ -9605,8 +9605,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "CORRECT",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (no flyby: the hole starts inside the disc; every disc body is lost with or without it) (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "REFRAME (the card, both languages; no world, row setting or lesson changed): a dense disk of 30 stars outweighs its 10 solar mass hole and collapses to 1 or 2 bodies by t = 50; the hole starts inside the disk, and a prototyped rogue hole made no difference to the collapse, so there is no flyby to promise (D-R4-466-05)",
       "pr": null
     },
     {
