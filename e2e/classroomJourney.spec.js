@@ -27,8 +27,7 @@
 // is driven by this file.
 // =============================================================================
 
-import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { readFileSync } from 'node:fs';
 import {
   test,
   expect,
@@ -43,7 +42,6 @@ import { lessonProvider } from '../js/assignments/provider.js';
 import { handInName } from '../js/handInName.js';
 import { buildBackup } from '../js/investigations/progressBackup.js';
 import { stepKey } from '../js/investigations/progressSchema.js';
-import { archiveOld, V3_COMMIT } from '../tests/compat/harness.js';
 
 test.skip(
   process.env.GRAVITAS_E2E_TARGET === 'dist',
@@ -642,69 +640,22 @@ test.describe('offline after the first load', () => {
 });
 
 // -----------------------------------------------------------------------------
-// Old fixtures: what the 3.0 code wrote (the v3.0 tree, unpacked by the compat
-// harness) is opened by this build. The writers are 3.0's; nothing is typed in.
+// Old fixtures: what the 3.0 code wrote (committed in
+// tests/fixtures/classroom-journey) is opened by this build.
 // -----------------------------------------------------------------------------
 test.describe('records written by 3.0', () => {
-  let tree;
-  let cleanup;
-  let made;
-  test.beforeAll(async () => {
-    ({ tree, cleanup } = archiveOld(V3_COMMIT));
-    const load = rel => import(pathToFileURL(path.join(tree, rel)).href);
-    const { loadInvestigation: load30 } = await load(
-      'js/data/investigations/registry.js'
-    );
-    const lesson = await load30(LESSON);
-    const A = await load('js/assignments/assignment.js');
-    const L = await load('js/assignments/assignmentLink.js');
-    const B = await load('js/investigations/progressBackup.js');
-    const S = await load('js/investigations/progressSchema.js');
-    const T = await load('js/submission/submissionToken.js');
-    // The steps the current lesson chooses that 3.0's lesson also had.
-    const current = await loadInvestigation(LESSON);
-    const sids = CHOSEN_AT.map(i => current.steps[i].sid).filter(sid =>
-      lesson.steps.some(x => x.sid === sid)
-    );
-    expect(sids.length).toBeGreaterThanOrEqual(3);
-    const built = A.buildAssignment({
-      lesson,
-      chosen: sids,
-      title: TITLE,
-      fingerprint: B.stepFingerprint,
-    });
-    const link = (await L.assignmentLink(built, 'http://localhost/')).url;
-    const responses = { [S.stepKey(LESSON, sids[1])]: 1 };
-    const progress = S.writeProgress({
-      lesson,
-      responses,
-      attempts: {},
-      visited: sids.slice(0, 2),
-      stepSid: sids[1],
-      startedAt: '2026-09-01T10:00:00.000Z',
-    });
-    const backup = B.buildBackup({
-      lesson,
-      responses,
-      attempts: {},
-      visited: sids.slice(0, 2),
-      stepSid: sids[1],
-      startedAt: '2026-09-01T10:00:00.000Z',
-      studentName: 'Grace Hopper',
-    });
-    const { token } = await T.encodeSubmission(
-      T.buildSubmission({ backup, rosterId: 'S-30', assignmentId: 'wk-30' })
-    );
-    made = {
-      hash: new URL(link).hash,
-      progress,
-      backup,
-      token,
-      count: sids.length,
-      title: lesson.steps.find(x => x.sid === sids[1]).title,
-    };
-  });
-  test.afterAll(() => cleanup?.());
+  // Written once by the 3.0 code (its own writers, nothing typed in) and
+  // committed, so the walk does not need the 3.0 commit in the checkout: CI's
+  // checkout is shallow. The file names the commit and the lesson.
+  const made = JSON.parse(
+    readFileSync(
+      new URL(
+        '../tests/fixtures/classroom-journey/records-3.0.json',
+        import.meta.url
+      ),
+      'utf8'
+    )
+  );
 
   for (const locale of ['en', 'es'])
     test(`the link, the progress record, the token and the backup each open (${locale})`, async ({

@@ -27,7 +27,7 @@ No fix was made in this PR: none of the findings stops a student opening a task,
 
 ## Old fixtures and the instructor side
 
-3.0's own writers (the `v3.0` tree, unpacked by the compat harness) wrote an assignment link, a progress record, a submission token and a backup; each opens in this build (rows "3.0 ..."). Four of the five steps the current assignment chooses exist in 3.0's lesson (3.0 had 23 steps of Kepler's Laws, this build has 26; `find-the-foci` is newer), so the 3.0 link chooses those four. 3.0's own PDF and web-page report were not regenerated: they need a browser run of 3.0's code (NOT RUN); the report a 3.0 student hands in is read through the token and the backup. The instructor builds the assignment, previews it as a student, reads the earlier-version answers of three reports unmarked and sees the summary count by version, in both languages.
+3.0's own writers (the `v3.0` tree) wrote an assignment link, a progress record, a submission token and a backup once into `tests/fixtures/classroom-journey/records-3.0.json`, which the walk reads, so it does not need the 3.0 commit in a shallow checkout; each opens in this build (rows "3.0 ..."). Four of the five steps the current assignment chooses exist in 3.0's lesson (3.0 had 23 steps of Kepler's Laws, this build has 26; `find-the-foci` is newer), so the 3.0 link chooses those four. 3.0's own PDF and web-page report were not regenerated: they need a browser run of 3.0's code (NOT RUN); the report a 3.0 student hands in is read through the token and the backup. The instructor builds the assignment, previews it as a student, reads the earlier-version answers of three reports unmarked and sees the summary count by version, in both languages.
 
 ## NOT RUN
 
