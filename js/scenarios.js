@@ -1024,7 +1024,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_trails: true,
     trail_length: 30,
     enable_star_merging: true,
-    // Special: BH moves at 500 km/s (handled in initialization)
+    // The hole starts at rest in the disc's centre: there is no flyby
     preset_zoom: 1.5,
   },
   'kessler-cascade': {

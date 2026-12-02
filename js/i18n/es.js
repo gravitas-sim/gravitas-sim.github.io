@@ -1135,7 +1135,7 @@ export const ES = {
     'Dos agujeros negros intermedios en el centro de un disco estelar. El disco forma un molinete giratorio a medida que las estrellas son lanzadas a su alrededor.',
   'scenario.star-frisbee.title': 'Disco estelar volador',
   'scenario.star-frisbee.summary':
-    'Un disco estelar denso lanzado junto a un agujero negro errante. ¿Quedará hecho jirones o sobrevivirá al paso?',
+    'Un disco denso de 30 estrellas en torno a un agujero negro de 10 M☉. Pesa más que el agujero y colapsa en segundos.',
   'scenario.kessler-cascade.title': 'Cascada de Kessler',
   'scenario.kessler-cascade.summary':
     '300 microestrellas orbitan un agujero negro de 500 M☉, chocando y fusionándose hasta que quedan pocas.',

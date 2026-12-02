@@ -164,5 +164,13 @@
    "expected": "CORRECT",
    "discovery": "Watch the hole cross the disc and count the stars it takes with it; compare a disc with no hole."
   }
+ },
+ "dispositions": {
+  "star-frisbee": {
+   "verdict": "REFRAME",
+   "claim": "thrown past a rogue black hole; Will it be shredded or survive the flyby?",
+   "evidence": "The hole starts 22 to 27 units from the disc's mass centre (disc radius about 300), so there is no flyby. The 57 disc bodies weigh 46 to 54 solar masses against the hole's 10 (it grows to 17 to 22), and fall to 1 or 2 bodies by t = 50 (about 10 s of play) under both seeds. A prototype with a second, rogue hole fired across the disc at 1.5 times escape speed lost 54 to 56 of 57 disc bodies with it and without it, and the rogue never came nearer than its start: the disc does not survive on its own, so a flyby cannot be told from the collapse without changing the engine's merging or radii. The card now says what the run shows.",
+   "change": "card summary, both languages; the row's stale comment about a 500 km/s hole"
+  }
  }
 }

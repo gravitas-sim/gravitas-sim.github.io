@@ -1093,7 +1093,7 @@ export const EN = {
     'Two intermediate black holes in the center of a stellar disk. The disk forms a rotating pinwheel pattern as stars are slung around.',
   'scenario.star-frisbee.title': 'Star Frisbee',
   'scenario.star-frisbee.summary':
-    'A dense stellar disk thrown past a rogue black hole. Will it be shredded or survive the flyby?',
+    'A dense disk of 30 stars about a 10 M☉ black hole. It outweighs the hole and collapses within seconds.',
   'scenario.kessler-cascade.title': 'Kessler Cascade',
   'scenario.kessler-cascade.summary':
     '300 micro‑stars orbit a 500 M☉ black hole, colliding and merging until few remain.',
