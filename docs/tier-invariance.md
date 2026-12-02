@@ -143,7 +143,7 @@ and, scene by scene, what its own card or instruments say. No lesson, activity, 
 - **galactic-collision**: Its card says "hundreds of stars" (300 planets and 30 gas giants stand for them); the low tier builds 12 and 4. The two black holes keep their stated masses.
 - **hungry-hungry-holes**: Its card says "Four black holes": all four are built at both tiers, in the same places with the same masses.
 - **intermediate-mass-bh**: Its card gives 400 solar masses for the hole, which the tier does not change; it states no count.
-- **kessler-cascade**: Its card says "Hundreds of micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).
+- **kessler-cascade**: Its card says "300 micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).
 - **kuiper-belt**: Its card names Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna, Ixion, Huya and 2002 AW197: all are kept (the eight dwarf planets are planets, uncut; the twelve named small bodies are the first twelve of the forty asteroids the low tier keeps), in the same places at both tiers. The 288 unnamed belt objects cut carry no number the card or an instrument quotes.
 - **micro-bh-swarm**: Its card gives the holes as 0.6 to 1.8 solar masses, which the tier does not change (the twelve holes are uncut).
 - **quasar-cannon**: Its card states no count.

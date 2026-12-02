@@ -176,12 +176,12 @@
           "rate": 30,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -338,12 +338,12 @@
           "rate": 60,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -500,12 +500,12 @@
           "rate": 120,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -662,12 +662,12 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -824,12 +824,12 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -986,12 +986,12 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) "
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         }
       ],
@@ -1000,15 +1000,13 @@
         "failing": [
           "visible-speeds",
           "slope",
-          "stable",
-          "scale-model"
+          "stable"
         ],
         "notRun": [],
         "leans": {
           "visible-speeds": "REFRAME",
           "slope": "CORRECT",
-          "stable": "CORRECT",
-          "scale-model": "CORRECT"
+          "stable": "CORRECT"
         }
       }
     },
@@ -1172,12 +1170,12 @@
           "rate": 30,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -1351,12 +1349,12 @@
           "rate": 60,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -1530,12 +1528,12 @@
           "rate": 120,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -1709,12 +1707,12 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -1888,12 +1886,12 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2067,12 +2065,12 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 1/30 kpc",
+          "value": "present",
           "bound": {
             "measure": "as spiral-galaxy"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2109,13 +2107,11 @@
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "holds-with-halo",
-          "scale-model"
+          "holds-with-halo"
         ],
         "notRun": [],
         "leans": {
-          "holds-with-halo": "CORRECT",
-          "scale-model": "CORRECT"
+          "holds-with-halo": "CORRECT"
         }
       }
     },
@@ -2201,12 +2197,12 @@
           "rate": 30,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2272,12 +2268,12 @@
           "rate": 60,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2343,12 +2339,12 @@
           "rate": 120,
           "seed": "audit",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2414,12 +2410,12 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2485,12 +2481,12 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         },
         {
@@ -2556,12 +2552,12 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "scale-model",
-          "value": "missing: scale model, modelo a escala, 87 kpc, 24 members, 24 miembros",
+          "value": "present",
           "bound": {
             "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "read from js/i18n/en.js and es.js"
         }
       ],
@@ -2570,15 +2566,13 @@
         "failing": [
           "start-overlaps",
           "stable",
-          "mass-ratio",
-          "scale-model"
+          "mass-ratio"
         ],
         "notRun": [],
         "leans": {
           "start-overlaps": "REFRAME",
           "stable": "CORRECT",
-          "mass-ratio": "CORRECT",
-          "scale-model": "CORRECT"
+          "mass-ratio": "CORRECT"
         }
       }
     },
