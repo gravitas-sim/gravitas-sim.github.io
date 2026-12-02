@@ -220,3 +220,25 @@ describe('two start-of-run readings rebuilt from the engine', () => {
     expect(au / 2.7e-6).toBeGreaterThan(9.9);
   });
 });
+
+describe('the kuiper-belt Pluto period', () => {
+  const row = (claim, rate, seed) =>
+    RECORD.members['kuiper-belt'].rows.find(
+      r => r.claim === claim && r.rate === rate && r.seed === seed
+    );
+
+  test('is the Kepler period of the distance recorded beside it, in the years the page shows', () => {
+    // The page's time unit follows G (units.js timeUnitSeconds), so a body at
+    // a AU about one solar mass shows a period of a^1.5 years at any G; the
+    // record once multiplied it by sqrt(G) and quoted 3.42 for 3.26.
+    const { seeds, rates } = RECORD.members['kuiper-belt'];
+    for (const seed of seeds)
+      for (const rate of rates) {
+        const a = row('distances', rate, seed).value[1];
+        const period = row('pluto-period', rate, seed).value;
+        // Within 1 percent (the 30 frames a second row is 0.6 percent long);
+        // the sqrt(1.1) it once carried is 4.9 percent.
+        expect(Math.abs(period / a ** 1.5 - 1)).toBeLessThan(0.01);
+      }
+  });
+});
