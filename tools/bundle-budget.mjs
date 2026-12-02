@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 774.4,
+    limit: 774.1,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -152,12 +152,13 @@ const BUDGETS = [
       '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 767.6 to 768.4 KB, the measurement by CI of the branch (head b7fd92633): 786,807 bytes (768.37 KB), rounded up to 0.1 KB.' +
       '\n\nThe bodies list start-up module (D-R4-779-01): raised from 768.4 to 769.3 KB, the measurement by CI of the branch (787,755 bytes, 769.29 KB), rounded up to 0.1 KB.' +
       '\n\nThe Solar System comets (D-R4-778-01): raised from 769.3 to 770.1 KB, the measurement by CI of the branch over v4 d9e94c362 (788,568 bytes; 770.1 KB is 788,582 bytes, over it), rounded up to 0.1 KB.' +
-      '\n\nThe reference-frame and share-link work, the interface fixes, the lesson text fixes and the lesson panel fixes combined (D-R4-SUPERTRAIN-02): raised from 770.1 to 774.4 KB, the measurement by CI of the branch (792,897 bytes; 774.3 KB is 792,883 bytes, under it), rounded up to 0.1 KB. The interface fixes add a dynamic import of inspectorGate.js, which splits it into its own start-up chunk (58 to 59 start-up files). Under the standing approval of 2026-10-10.',
+      '\n\nThe reference-frame and share-link work, the interface fixes, the lesson text fixes and the lesson panel fixes combined (D-R4-SUPERTRAIN-02): raised from 770.1 to 774.4 KB, the measurement by CI of the branch (792,897 bytes; 774.3 KB is 792,883 bytes, under it), rounded up to 0.1 KB. The interface fixes add a dynamic import of inspectorGate.js, which splits it into its own start-up chunk (58 to 59 start-up files). Under the standing approval of 2026-10-10.' +
+      '\n\nThe start-up catalog recovery (D-R4-STARTUP-02): lowered from 774.4 to 774.1 KB, the measurement by CI of the branch (792,630 bytes), rounded up to 0.1 KB.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3358.3,
+    limit: 3358.4,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -814,7 +815,8 @@ const BUDGETS = [
       '\n\nThe launch rule, the preview, the mass choice and Orbit this body (D-R4-477-06): raised from 3339.0 to 3351.0 KB, the measurement by CI of the branch (head b7fd92633): 3,431,333 bytes (3350.9 KB, 3350.911 exactly), rounded up to 0.1 KB, a grant of 12.0 KB with the cumulative cap raised to match.' +
       '\n\nThe Solar System comets (D-R4-778-01): raised from 3351.0 to 3351.4 KB, the measurement by CI of the branch over v4 d9e94c362 (3,431,821 bytes, 3351.4 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised to match.' +
       '\n\nThe combined fix branches (D-R4-SUPERTRAIN-02): raised from 3351.4 to 3358.2 KB, the measurement by CI of the branch, rounded up to 0.1 KB, a grant of 6.8 KB with the cumulative cap raised to match. Under the standing approval of 2026-10-10.' +
-      '\n\nThe review fixes (D-R4-800-01): raised from 3358.2 to 3358.3 KB, the measurement by CI of the branch (3,438,859 bytes), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1372.5 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe review fixes (D-R4-800-01): raised from 3358.2 to 3358.3 KB, the measurement by CI of the branch (3,438,859 bytes), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1372.5 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe moons, rings and resonances scenario cards (D-R4-801-01): raised from 3358.3 to 3358.4 KB, the measurement by CI of the branch (3,438,975 bytes), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1372.6 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 

@@ -25,6 +25,7 @@ import {
 import { state, command, optionalCommand } from './appState.js';
 import { toast } from './notify.js';
 import { EV_SELECTION_CLEARED } from './names.js';
+import { showObjectInspector } from './inspectorGate.js';
 import { registerMessages, t } from './i18n/index.js';
 import { EN_HISTORY } from './i18n/en.history.js';
 import { ES_HISTORY } from './i18n/es.history.js';
@@ -137,8 +138,8 @@ function apply(e, undo, ctx) {
     // The inspector's slider and readouts were built from the old values.
     const picked = state.selectedObject;
     if (picked?.object === obj)
-      import('./inspectorGate.js')
-        .then(m => m.showObjectInspector(picked.object, picked.type))
+      Promise.resolve()
+        .then(() => showObjectInspector(picked.object, picked.type))
         .catch(() => {});
     return true;
   }
