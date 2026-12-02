@@ -1090,7 +1090,7 @@ export const EN = {
     'A supermassive black hole is actively feeding on a dense star cluster. Watch a beam of light form as stars spiral inward.',
   'scenario.the-pinwheel-galaxy-core.title': 'The Pinwheel Galaxy Core',
   'scenario.the-pinwheel-galaxy-core.summary':
-    'Two intermediate black holes in the center of a stellar disk. The disk forms a rotating pinwheel pattern as stars are slung around.',
+    'Two fixed 100,000 M☉ black holes in a stellar disk, which forms a rotating pinwheel pattern. A scale model: orbits inside 960 units of a hole (under 200 steps each) are unresolved.',
   'scenario.star-frisbee.title': 'Star Frisbee',
   'scenario.star-frisbee.summary':
     'A dense disk of 30 stars about a 10 M☉ black hole. It outweighs the hole and collapses within seconds.',
@@ -1102,7 +1102,7 @@ export const EN = {
     'A hypothetical Dyson swarm of 150 satellites orbits a 2,000 M☉ black hole; about half fall in at once.',
   'scenario.tidal-arm-tango.title': 'Tidal Arm Tango',
   'scenario.tidal-arm-tango.summary':
-    'Two black holes dance past each other, flinging stars into massive tidal arms like colliding galaxies.',
+    'Two fixed 1,000,000 M☉ black holes fling stars into tidal arms. A scale model: orbits inside 1,900 units of a hole (under 200 steps each) are unresolved.',
   'scenario.hungry-hungry-holes.title': 'Hungry Hungry Holes',
   'scenario.hungry-hungry-holes.summary':
     'Four black holes at the corners of a square, pulling stars from a shared central cluster.',

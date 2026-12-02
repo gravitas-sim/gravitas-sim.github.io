@@ -1132,7 +1132,7 @@ export const ES = {
   'scenario.the-pinwheel-galaxy-core.title':
     'Núcleo de la galaxia del Molinete',
   'scenario.the-pinwheel-galaxy-core.summary':
-    'Dos agujeros negros intermedios en el centro de un disco estelar. El disco forma un molinete giratorio a medida que las estrellas son lanzadas a su alrededor.',
+    'Dos agujeros negros fijos de 100 000 M☉ en un disco estelar, que forma un patrón de molinete giratorio. Es un modelo a escala: las órbitas a menos de 960 unidades de un agujero (menos de 200 pasos cada una) no se resuelven.',
   'scenario.star-frisbee.title': 'Disco estelar volador',
   'scenario.star-frisbee.summary':
     'Un disco denso de 30 estrellas en torno a un agujero negro de 10 M☉. Pesa más que el agujero y colapsa en segundos.',
@@ -1145,7 +1145,7 @@ export const ES = {
     'Un enjambre de Dyson hipotético de 150 satélites orbita un agujero negro de 2000 M☉; cerca de la mitad cae de inmediato.',
   'scenario.tidal-arm-tango.title': 'Tango de brazos de marea',
   'scenario.tidal-arm-tango.summary':
-    'Dos agujeros negros bailan al pasar uno junto al otro y lanzan estrellas formando enormes brazos de marea, como galaxias en colisión.',
+    'Dos agujeros negros fijos de 1 000 000 M☉ lanzan estrellas en brazos de marea. Es un modelo a escala: las órbitas a menos de 1900 unidades de un agujero (menos de 200 pasos cada una) no se resuelven.',
   'scenario.hungry-hungry-holes.title': 'Agujeros hambrientos',
   'scenario.hungry-hungry-holes.summary':
     'Cuatro agujeros negros en los vértices de un cuadrado, tirando de las estrellas de un cúmulo central compartido.',

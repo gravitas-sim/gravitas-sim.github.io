@@ -189,6 +189,24 @@
    "claim": "A gravitationally bound collection of main-sequence stars, evolved giants, and stellar remnants ... stellar encounters, binary formation",
    "evidence": "The world holds 80 planets, 15 gas giants and 150 asteroids standing for stars, with 8 white dwarfs and 2 neutron stars (255 bodies, 26 pairs overlapping at the start). It is bound (total energy -3.5e5) and has encounters (44 new close pairs in 2,000 t), but 7 to 26 bodies remain at t = 2,000 across rates and seeds, debris included, and no bound pair is left. Switching the row to Star bodies (95 stars) collapsed it to 7 to 11 bodies, mostly black holes, and a Huge box with a speed of 100 left about 9 stars of 105; the maintainer decision of 2026-12-02 does not ship a population change, and merging and radii may not be changed. The card now says what the run shows, with no count.",
    "change": "card summary in both languages; no world change"
+  },
+  "the-pinwheel-galaxy-core": {
+   "verdict": "REFRAME",
+   "claim": "Two intermediate black holes in the center of a stellar disk. The disk forms a rotating pinwheel pattern as stars are slung around",
+   "evidence": "The holes are Static (the row's default), so they ignore the velocities the layout gives them and do not move: 0 of the starting separation, 0.03 degrees of turn. The second Fourier amplitude of the disc does rise from 0.05 to 1 (within 0.5 s of play), so the pattern claim holds apart from 'near zero' at the start under seed 'audit-2'. The step of 0.0667 gives 0.89 steps for the shortest orbit about a hole (period 0.059); 200 steps an orbit needs a period of 13.3, which for a 100,000 solar mass hole at G = 2 is a radius of about 960 units, so every orbit inside 960 units is unresolved. Setting both holes Orbiting (the existing value) makes the holes merge into one 200,000 solar mass hole and leaves 8 to 9 stars and a few dozen bodies at t = 2,000: tried and not shipped. A step capped for 200 steps an orbit would be about 0.0003, some 7 million steps for the run.",
+   "change": "card summary in both languages; no world change"
+  },
+  "tidal-arm-tango": {
+   "verdict": "REFRAME",
+   "claim": "Two black holes dance past each other, flinging stars into massive tidal arms like colliding galaxies",
+   "evidence": "The holes are Static, so they turn 0.06 and 0.11 degrees and the separation of 1,400 units does not change: they do not dance. Tidal arms do form (12.5% of the bodies beyond three disc radii of both holes at t = 3,000, first reached after 10 s of play). The step of 0.0583 gives 15.9 steps for the shortest orbit; 200 steps an orbit needs a period of 11.7, which for a 1,000,000 solar mass hole at G = 2 is a radius of about 1,900 units, so every orbit inside 1,900 units is unresolved. Setting the holes Orbiting makes them spiral together and merge into one 2,000,000 solar mass hole: tried and not shipped.",
+   "change": "card summary in both languages; no world change"
+  },
+  "kessler-cascade": {
+   "verdict": "REFRAME",
+   "claim": "Hundreds of micro-stars orbiting chaotically, colliding and ejecting like a debris cloud",
+   "evidence": "300 micro-stars about a 500 solar mass hole fall to 12 to 19 bodies by t = 1,000 under both seeds (284 gone, 6 ejected), so there is no debris cloud; one pair overlaps at the start under seed 'audit-2'. The card was reworded in the scale-model change (collide and merge until few remain). The remaining start overlap is a placement fix inside the shared micro-star generator, which also builds the Dyson swarm, so it would need its own revision gate there; it is left, with the card as the honest fix.",
+   "change": "none in this change (card reworded earlier)"
   }
  }
 }
