@@ -12,23 +12,23 @@
         "requests": 113
       },
       "kepler": {
-        "kb": 2764.2,
+        "kb": 2764.6,
         "requests": 148
       },
       "transit": {
-        "kb": 2769.4,
+        "kb": 2769.7,
         "requests": 148,
-        "toolKb": 3018.4,
+        "toolKb": 3018.9,
         "toolRequests": 174
       },
       "power-law": {
-        "kb": 2729.5,
+        "kb": 2729.8,
         "requests": 148,
-        "toolKb": 2806.5,
+        "toolKb": 2806.8,
         "toolRequests": 155
       },
       "largest-lesson": {
-        "kb": 3016.5,
+        "kb": 3016.8,
         "requests": 156
       },
       "teaching": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 759.4,
+        "kb": 760.0,
         "requests": 46
       },
       "sky": {
@@ -138,23 +138,23 @@
         "requests": 63
       },
       "kepler": {
-        "kb": 973.5,
+        "kb": 973.6,
         "requests": 85
       },
       "transit": {
-        "kb": 981.0,
+        "kb": 981.2,
         "requests": 85,
-        "toolKb": 1098.3,
+        "toolKb": 1098.5,
         "toolRequests": 106
       },
       "power-law": {
-        "kb": 950.7,
+        "kb": 950.9,
         "requests": 85,
-        "toolKb": 975.2,
+        "toolKb": 975.3,
         "toolRequests": 89
       },
       "largest-lesson": {
-        "kb": 1080.9,
+        "kb": 1081.1,
         "requests": 90
       },
       "teaching": {
