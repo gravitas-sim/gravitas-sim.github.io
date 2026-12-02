@@ -760,7 +760,7 @@ const populationRules = {
       const phi = Math.random() * 2 * Math.PI;
       const pos = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
       // With `apart`, a member closer than that to an earlier one is moved out of it.
-      if (p.apart) placed.push(pushApart(pos, placed, p.apart, theta));
+      if (p.apart) placed.push(pushApart(pos, placed, () => p.apart, theta));
       yield {
         type: 'Galaxy',
         ctor: MEMBER,
