@@ -1345,6 +1345,9 @@ export const EN = {
   'lightCurve.relativeBrightness': 'Relative Brightness',
   'rail.barycenterMarker.failed': 'Barycenter marker unavailable offline.',
   'frame.barycenter': 'Barycenter',
+  'frame.object': 'Selected object',
+  'frame.ended':
+    'The frame ended: the body it was tied to no longer exists. Showing the world frame.',
   'chrome.canvas.label': 'Gravitational simulation',
   'summary.scenario': 'Scenario: {name}.',
   'summary.scenario.custom': 'A system you have built yourself.',
