@@ -1142,7 +1142,7 @@ export const ES = {
   'scenario.alien-dyson-swarm-collapse.title':
     'Colapso de un enjambre de Dyson alienígena',
   'scenario.alien-dyson-swarm-collapse.summary':
-    'Un hipotético enjambre de Dyson de satélites artificiales cae hacia un agujero negro tras un fallo orbital catastrófico.',
+    'Un enjambre de Dyson hipotético de 150 satélites orbita un agujero negro de 2000 M☉; cerca de la mitad cae de inmediato.',
   'scenario.tidal-arm-tango.title': 'Tango de brazos de marea',
   'scenario.tidal-arm-tango.summary':
     'Dos agujeros negros bailan al pasar uno junto al otro y lanzan estrellas formando enormes brazos de marea, como galaxias en colisión.',
@@ -1157,7 +1157,7 @@ export const ES = {
     'Unos cuantos agujeros negros pequeños orbitando uno supermasivo, perturbándose entre sí y generando un movimiento caótico.',
   'scenario.stellar-nursery.title': 'Guardería estelar',
   'scenario.stellar-nursery.summary':
-    'Un cúmulo denso de estrellas jóvenes alrededor de un protoagujero negro. Permite observar interacciones y expulsiones a medida que el cúmulo evoluciona.',
+    'Estrellas jóvenes en torno a un protoagujero negro. Las que se tocan se fusionan, y casi todas lo han hecho en t = 600.',
 
   // --- Readout header, rail sub-headings ------------------------------------
   'readout.elapsed': 'Transcurrido',

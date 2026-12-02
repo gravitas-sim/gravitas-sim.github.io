@@ -310,6 +310,8 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // prettier-ignore
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
   // prettier-ignore
+  'stellar-nursery': { place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }] }, // Revision 2 (1 in js/shareState.js): nothing starts in contact
+  // prettier-ignore
   'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
 });
@@ -869,6 +871,56 @@ const populationRules = {
       assign: {},
     });
     return [at(0, -p.x, p.speed), at(1, p.x, -p.speed)];
+  },
+
+  // Every drawn body that starts inside another is moved straight out of it, in
+  // the drawn order and away from the first body it overlaps, until nothing is in
+  // contact (`gap` units between collision radii). Each velocity is kept and
+  // nothing is drawn from the seeded generator.
+  'separate-overlaps': (p, { generated }) => {
+    const all = Object.entries(generated).flatMap(([type, list]) =>
+      list.map((body, i) => ({ type, i, body }))
+    );
+    const at = [];
+    for (let k = 0; k < all.length; k++) {
+      const me = all[k].body;
+      const pos = { x: me.pos.x, y: me.pos.y };
+      const clear = () =>
+        at.every(
+          (o, j) =>
+            Math.hypot(pos.x - o.x, pos.y - o.y) >=
+            me.radius + all[j].body.radius + p.gap
+        );
+      // Nudged out of whatever it overlaps; if that does not settle, walked out
+      // along its own ray from the origin until it is clear of everyone.
+      for (let pass = 0; pass < 50 && !clear(); pass++) {
+        for (let j = 0; j < k; j++) {
+          const reach = me.radius + all[j].body.radius + p.gap;
+          const dx = pos.x - at[j].x;
+          const dy = pos.y - at[j].y;
+          const d = Math.hypot(dx, dy);
+          if (d >= reach) continue;
+          const a = d > 1e-9 ? Math.atan2(dy, dx) : k * 2.399963;
+          pos.x = at[j].x + Math.cos(a) * reach;
+          pos.y = at[j].y + Math.sin(a) * reach;
+        }
+      }
+      const r0 = Math.hypot(pos.x, pos.y) || 1;
+      const ux = pos.x / r0;
+      const uy = pos.y / r0;
+      for (let r = r0; !clear(); r += p.gap + 1) {
+        pos.x = ux * r;
+        pos.y = uy * r;
+      }
+      at.push(pos);
+    }
+    return all.map(({ type, i, body }, k) => ({
+      type,
+      from: { generated: i },
+      pos: at[k],
+      vel: { x: body.vel.x, y: body.vel.y },
+      assign: {},
+    }));
   },
 
   // Three black holes on a circle of `radius`, a third of a turn apart, each

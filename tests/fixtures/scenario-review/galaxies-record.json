@@ -4961,9 +4961,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the shortest orbit about the hole at t = 0",
-        "period": 1.71732,
+        "period": 7.10773,
         "step": 0.0666667,
-        "stepsPerPeriod": 25.7598,
+        "stepsPerPeriod": 106.616,
         "minimum": 200,
         "finding": true
       },
@@ -5002,267 +5002,18 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 94,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 30,
-          "seed": "audit",
-          "claim": "survivors",
           "value": 0,
           "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 128 bodies present at the end of 600 t"
-        },
-        {
-          "rate": 30,
-          "seed": "audit",
-          "claim": "ejections",
-          "value": 10,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "10 ejected, 127 gone"
-        },
-        {
-          "rate": 30,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 1.06667,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first ejection after 1.067 s of play"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "young-stars",
-          "value": 100,
-          "bound": {
-            "threshold": 50,
-            "measure": "the Star list holds at least 50 bodies at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "Star bodies at t = 0"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "hole",
-          "value": {
-            "holes": 1,
-            "holeMsun": 1,
-            "heaviestStarMsun": 6.1
-          },
-          "bound": {
-            "value": 1,
-            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "start-overlaps",
-          "value": 94,
-          "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "survivors",
-          "value": 0,
-          "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 128 bodies present at the end of 600 t"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "ejections",
-          "value": 20,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
-          },
           "pass": true,
           "status": "pass",
-          "note": "20 ejected, 127 gone"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.0333333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first ejection after 0.03333 s of play"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "young-stars",
-          "value": 100,
-          "bound": {
-            "threshold": 50,
-            "measure": "the Star list holds at least 50 bodies at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "Star bodies at t = 0"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "hole",
-          "value": {
-            "holes": 1,
-            "holeMsun": 1,
-            "heaviestStarMsun": 6.1
-          },
-          "bound": {
-            "value": 1,
-            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "start-overlaps",
-          "value": 94,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "survivors",
-          "value": 0,
-          "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 128 bodies present at the end of 600 t"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "ejections",
-          "value": 22,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "22 ejected, 127 gone"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.0166667,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first ejection after 0.01667 s of play"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "young-stars",
-          "value": 100,
-          "bound": {
-            "threshold": 50,
-            "measure": "the Star list holds at least 50 bodies at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "Star bodies at t = 0"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "hole",
-          "value": {
-            "holes": 1,
-            "holeMsun": 1,
-            "heaviestStarMsun": 6.212
-          },
-          "bound": {
-            "value": 1,
-            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 81,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
           "note": "pairs by collision radius"
         },
         {
           "rate": 30,
-          "seed": "audit-2",
+          "seed": "audit",
           "claim": "survivors",
           "value": 0.007813,
           "bound": {
@@ -5275,20 +5026,20 @@
         },
         {
           "rate": 30,
-          "seed": "audit-2",
+          "seed": "audit",
           "claim": "ejections",
-          "value": 8,
+          "value": 15,
           "bound": {
             "threshold": 1,
             "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
           },
           "pass": true,
           "status": "pass",
-          "note": "8 ejected, 127 gone"
+          "note": "15 ejected, 127 gone"
         },
         {
           "rate": 30,
-          "seed": "audit-2",
+          "seed": "audit",
           "claim": "within-60s",
           "value": 0.0666667,
           "bound": {
@@ -5302,6 +5053,255 @@
         },
         {
           "rate": 60,
+          "seed": "audit",
+          "claim": "young-stars",
+          "value": 100,
+          "bound": {
+            "threshold": 50,
+            "measure": "the Star list holds at least 50 bodies at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Star bodies at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "hole",
+          "value": {
+            "holes": 1,
+            "holeMsun": 1,
+            "heaviestStarMsun": 6.1
+          },
+          "bound": {
+            "value": 1,
+            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "survivors",
+          "value": 0.007813,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 of 128 bodies present at the end of 600 t"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "ejections",
+          "value": 23,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "23 ejected, 127 gone"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.533333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first ejection after 0.5333 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "young-stars",
+          "value": 100,
+          "bound": {
+            "threshold": 50,
+            "measure": "the Star list holds at least 50 bodies at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Star bodies at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "hole",
+          "value": {
+            "holes": 1,
+            "holeMsun": 1,
+            "heaviestStarMsun": 6.1
+          },
+          "bound": {
+            "value": 1,
+            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "survivors",
+          "value": 0.007813,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 of 128 bodies present at the end of 600 t"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "ejections",
+          "value": 34,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "34 ejected, 127 gone"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.266667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first ejection after 0.2667 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "young-stars",
+          "value": 100,
+          "bound": {
+            "threshold": 50,
+            "measure": "the Star list holds at least 50 bodies at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "Star bodies at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "hole",
+          "value": {
+            "holes": 1,
+            "holeMsun": 1,
+            "heaviestStarMsun": 6.212
+          },
+          "bound": {
+            "value": 1,
+            "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "survivors",
+          "value": 0.007813,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "1 of 128 bodies present at the end of 600 t"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "ejections",
+          "value": 13,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "13 ejected, 127 gone"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 1.06667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first ejection after 1.067 s of play"
+        },
+        {
+          "rate": 60,
           "seed": "audit-2",
           "claim": "young-stars",
           "value": 100,
@@ -5334,13 +5334,13 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 81,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -5360,14 +5360,14 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "ejections",
-          "value": 24,
+          "value": 31,
           "bound": {
             "threshold": 1,
             "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
           },
           "pass": true,
           "status": "pass",
-          "note": "24 ejected, 127 gone"
+          "note": "31 ejected, 127 gone"
         },
         {
           "rate": 60,
@@ -5417,13 +5417,13 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 81,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -5443,20 +5443,20 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "ejections",
-          "value": 30,
+          "value": 38,
           "bound": {
             "threshold": 1,
             "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded"
           },
           "pass": true,
           "status": "pass",
-          "note": "30 ejected, 127 gone"
+          "note": "38 ejected, 127 gone"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 0.516667,
+          "value": 0.266667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -5464,20 +5464,18 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first ejection after 0.5167 s of play"
+          "note": "the first ejection after 0.2667 s of play"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
           "hole",
-          "start-overlaps",
           "survivors"
         ],
         "notRun": [],
         "leans": {
           "hole": "CORRECT",
-          "start-overlaps": "REFRAME",
           "survivors": "CORRECT"
         }
       }
@@ -5494,9 +5492,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the shortest orbit about the hole at t = 0",
-        "period": 3.42934,
+        "period": 5.64829,
         "step": 0.075,
-        "stepsPerPeriod": 45.7246,
+        "stepsPerPeriod": 75.3106,
         "minimum": 200,
         "finding": true
       },
@@ -5518,53 +5516,53 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 150,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.1 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "orbiting-start",
-          "value": 0.2756,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "falls-in",
-          "value": 0.6063,
+          "value": 0.4867,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
-          "pass": true,
-          "status": "pass",
-          "note": "77 of 127 absorbed by 3,000 t; hole present: true"
+          "pass": false,
+          "status": "fail",
+          "note": "73 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 30,
@@ -5597,53 +5595,53 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 150,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.1 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "orbiting-start",
-          "value": 0.2756,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "falls-in",
-          "value": 0.7874,
+          "value": 0.4933,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
-          "pass": true,
-          "status": "pass",
-          "note": "100 of 127 absorbed by 3,000 t; hole present: true"
+          "pass": false,
+          "status": "fail",
+          "note": "74 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 60,
@@ -5676,53 +5674,53 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 150,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.1 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "orbiting-start",
-          "value": 0.2756,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "falls-in",
-          "value": 0.8268,
+          "value": 0.4933,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
-          "pass": true,
-          "status": "pass",
-          "note": "105 of 127 absorbed by 3,000 t; hole present: true"
+          "pass": false,
+          "status": "fail",
+          "note": "74 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 120,
@@ -5755,53 +5753,53 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 154,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.212 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "orbiting-start",
-          "value": 0.2677,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "falls-in",
-          "value": 0.3465,
+          "value": 0.5467,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "44 of 127 absorbed by 3,000 t; hole present: true"
+          "pass": true,
+          "status": "pass",
+          "note": "82 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 30,
@@ -5834,53 +5832,53 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 154,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.212 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "orbiting-start",
-          "value": 0.2677,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "falls-in",
-          "value": 0.6378,
+          "value": 0.5333,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
           "pass": true,
           "status": "pass",
-          "note": "81 of 127 absorbed by 3,000 t; hole present: true"
+          "note": "80 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 60,
@@ -5913,53 +5911,53 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 154,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "satellites",
-          "value": 27,
+          "value": 150,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "bodies of at most 0.01 Msun at t = 0 (127 non-hole bodies; heaviest 6.212 Msun)"
+          "pass": true,
+          "status": "pass",
+          "note": "bodies of at most 0.01 Msun at t = 0 (150 non-hole bodies; heaviest 0.001 Msun)"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "orbiting-start",
-          "value": 0.2677,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "share bound to the hole at t = 0"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "falls-in",
-          "value": 0.8268,
+          "value": 0.54,
           "bound": {
             "threshold": 0.5,
             "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t"
           },
           "pass": true,
           "status": "pass",
-          "note": "105 of 127 absorbed by 3,000 t; hole present: true"
+          "note": "81 of 150 absorbed by 3,000 t; hole present: true"
         },
         {
           "rate": 120,
@@ -5979,16 +5977,10 @@
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "satellites",
-          "start-overlaps",
-          "orbiting-start",
           "falls-in"
         ],
         "notRun": [],
         "leans": {
-          "satellites": "CORRECT",
-          "start-overlaps": "REFRAME",
-          "orbiting-start": "CORRECT",
           "falls-in": "CORRECT"
         }
       }

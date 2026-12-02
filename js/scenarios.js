@@ -1061,22 +1061,16 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     micro_star_mass: 0.1,
     micro_star_high_velocity: true,
   },
+  // prettier-ignore
   'alien-dyson-swarm-collapse': {
-    num_black_holes: 1,
-    bh_mass: 1,
-    num_stars: 100,
-    placement: 'Circular',
-    sim_size: 'Medium',
-    init_velocity: 30,
-    velocity_stddev: 2,
-    show_accretion_disk: false,
-    show_bh_glow: true,
-    sim_speed: 0.9,
-    show_trails: true,
-    trail_length: 18,
-    enable_star_merging: false,
-    preset_zoom: 1.5,
+    // Revision 2: 150 satellites of 0.001 Msun from the micro-star generator about a 2,000 Msun hole (revision 1: 100 stars, 15 planets, 2 giants and 10 asteroids about a 1 Msun hole, 150 pairs overlapping)
+    num_black_holes: 1, bh_mass: 2000, num_stars: 0, num_planets: 0, num_gas_giants: 0, num_neutron_stars: 0,
+    num_white_dwarfs: 0, num_asteroids: 0, num_comets: 0, placement: 'Random', sim_size: 'Medium',
+    num_micro_stars: 150, micro_star_mass: 0.001, micro_star_high_velocity: true,
+    show_accretion_disk: false, show_bh_glow: true, sim_speed: 0.9, show_trails: true, trail_length: 18,
+    enable_star_merging: false, preset_zoom: 1.5,
   },
+
   'tidal-arm-tango': {
     num_black_holes: 2,
     use_individual_bh_masses: true,

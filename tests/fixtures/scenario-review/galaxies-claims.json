@@ -171,6 +171,18 @@
    "claim": "thrown past a rogue black hole; Will it be shredded or survive the flyby?",
    "evidence": "The hole starts 22 to 27 units from the disc's mass centre (disc radius about 300), so there is no flyby. The 57 disc bodies weigh 46 to 54 solar masses against the hole's 10 (it grows to 17 to 22), and fall to 1 or 2 bodies by t = 50 (about 10 s of play) under both seeds. A prototype with a second, rogue hole fired across the disc at 1.5 times escape speed lost 54 to 56 of 57 disc bodies with it and without it, and the rogue never came nearer than its start: the disc does not survive on its own, so a flyby cannot be told from the collapse without changing the engine's merging or radii. The card now says what the run shows.",
    "change": "card summary, both languages; the row's stale comment about a 500 km/s hole"
+  },
+  "alien-dyson-swarm-collapse": {
+   "verdict": "CORRECT (the world) and REFRAME (the card)",
+   "claim": "A hypothetical Dyson swarm of artificial satellites falls into a black hole after a catastrophic orbital failure",
+   "evidence": "Revision 2 builds 150 satellites of 0.001 solar masses from the micro-star generator about a 2,000 solar mass hole: none overlapping, all bound at the start, and 73 to 74 of 150 absorbed by t = 3,000 under seed 'audit' (49%) and 80 to 82 under 'audit-2' (53 to 55%), at 30, 60 and 120 frames a second. The committed claim 'more than half absorbed' fails under 'audit' by one or two bodies, so the card says about half fall in at once, which both seeds show. The existing micro-star generator scatters speed by 30% about circular, so about half plunge on the first pass whatever the hole's mass (500, 2,000 and 5,000 solar masses measured); a larger share needs a speed-fraction setting that is not added here.",
+   "change": "row (satellites and hole), revision 2 registry entry, card summary in both languages"
+  },
+  "stellar-nursery": {
+   "verdict": "CORRECT (placement) and REFRAME (the card)",
+   "claim": "A dense cluster of young stars around a proto-black hole. Watch interactions and ejections as the cluster evolves",
+   "evidence": "A `separate-overlaps` placement rule takes the 94 start overlaps to 0 under both review seeds without changing a speed. With the row's slow start, 0 or 1 of the 128 original bodies remain at t = 600 under eight seeds (all 100 stars have merged into the hole or each other), so the survivors claim fails and cannot be met without softening merging, changing the stars' random radii or the speeds, none of which this change may do. Other rows tried (hole 10 solar masses, speeds 40 to 300, Large and Huge boxes) left between 4 and 128 bodies depending on seed and setting, debris included. The card says touching stars merge and nearly all have by t = 600.",
+   "change": "placement rule, revision 2 registry entry (retained: an empty place step), card summary in both languages"
   }
  }
 }

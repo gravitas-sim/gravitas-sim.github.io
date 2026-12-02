@@ -1099,7 +1099,7 @@ export const EN = {
     '300 micro‑stars orbit a 500 M☉ black hole, colliding and merging until few remain.',
   'scenario.alien-dyson-swarm-collapse.title': 'Alien Dyson Swarm Collapse',
   'scenario.alien-dyson-swarm-collapse.summary':
-    'A hypothetical Dyson swarm of artificial satellites falls into a black hole after a catastrophic orbital failure.',
+    'A hypothetical Dyson swarm of 150 satellites orbits a 2,000 M☉ black hole; about half fall in at once.',
   'scenario.tidal-arm-tango.title': 'Tidal Arm Tango',
   'scenario.tidal-arm-tango.summary':
     'Two black holes dance past each other, flinging stars into massive tidal arms like colliding galaxies.',
@@ -1114,7 +1114,7 @@ export const EN = {
     'A few small black holes orbiting a supermassive one, perturbing each other and creating chaotic motion.',
   'scenario.stellar-nursery.title': 'Stellar Nursery',
   'scenario.stellar-nursery.summary':
-    'A dense cluster of young stars around a proto-black hole. Watch interactions and ejections as the cluster evolves.',
+    'Young stars around a proto-black hole. Touching stars merge, and nearly all have by t = 600.',
 
   // --- Scenario concept tags -------------------------------------------------
   'tag.orbits-kepler.label': 'Orbits & Kepler',

@@ -174,6 +174,26 @@ export const SCENARIO_REVISIONS = {
       1: { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5 } } }] },
     },
   },
+  // Revision 2 swaps 100 stars, 15 planets, 2 giants and 10 asteroids about a
+  // 1 solar mass hole (150 pairs overlapping at the start, nothing a satellite)
+  // for 150 satellites of 0.001 solar masses from the micro-star generator about
+  // a 2,000 solar mass hole. Revision 1's row is kept whole.
+  'alien-dyson-swarm-collapse': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      // prettier-ignore
+      1: { num_black_holes: 1, bh_mass: 1, num_stars: 100, placement: 'Circular', sim_size: 'Medium', init_velocity: 30, velocity_stddev: 2, show_accretion_disk: false, show_bh_glow: true, sim_speed: 0.9, show_trails: true, trail_length: 18, enable_star_merging: false, preset_zoom: 1.5 },
+    },
+  },
+  // Revision 2 moves every body that starts in contact with another out of it
+  // (94 pairs under the review seeds in revision 1), changing no speed and
+  // drawing nothing more. Revision 1's declaration has no placement step.
+  'stellar-nursery': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

@@ -184,6 +184,7 @@ describe('the validator, construct by construct', () => {
       'tidal-infall',
       'circular-binary-stars',
       'pin-pair',
+      'separate-overlaps',
       'triangle-holes',
       'hole-and-planet',
       'name-pair',
