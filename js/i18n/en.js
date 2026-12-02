@@ -967,7 +967,7 @@ export const EN = {
     'The same disc, every star moving at the same speed however far out. That is what telescopes measure in real spiral galaxies, too fast for the visible stars to hold: this scenario starts with a dark-matter halo switched on, because without one the disc does not survive. Open the Rotation Curve panel and switch the halo off to watch it come apart. A scale model: one unit is 1/30 kpc.',
   'scenario.coma-cluster.title': 'Coma Cluster: Zwicky, 1933',
   'scenario.coma-cluster.summary':
-    "24 members swarming in a bound cluster on random orbits, like the Coma Cluster Zwicky measured. Adding up the light and the motions, he found the second answer hundreds of times larger. He called the difference dunkle Materie. Select a galaxy to read its speed, and work his calculation. A scale model reaching 87 kpc from the center: at the start it gives about eighteen times the visible mass, not Zwicky's hundreds.",
+    "24 members swarming in a bound cluster on random orbits, like the Coma Cluster Zwicky measured. Adding up the light and the motions, he found the second answer hundreds of times larger. Select a galaxy to read its speed, and work his calculation. A scale model reaching 87 kpc from the center: at the start it gives about eighteen times the visible mass, not Zwicky's hundreds.",
   'scenario.exoplanet-characterization-lab.title':
     'Exoplanet Characterization Lab',
   'scenario.exoplanet-characterization-lab.summary':
@@ -1078,7 +1078,7 @@ export const EN = {
     'A rare intermediate-mass black hole (400 M☉) in a globular cluster environment with dense stellar populations. These elusive objects bridge the gap between stellar-mass and supermassive black holes.',
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
-    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form, stars be disrupted, and the holes eventually merge.',
+    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
     'A dynamic swarm of small black holes (0.6-1.8 M☉) with planets and gas giants in chaotic orbital dance. Watch as these stellar-mass black holes interact, merge, and create complex gravitational resonances.',
@@ -1090,19 +1090,19 @@ export const EN = {
     'A supermassive black hole is actively feeding on a dense star cluster. Watch a beam of light form as stars spiral inward.',
   'scenario.the-pinwheel-galaxy-core.title': 'The Pinwheel Galaxy Core',
   'scenario.the-pinwheel-galaxy-core.summary':
-    'Two fixed 100,000 M☉ black holes in a stellar disk, which forms a rotating pinwheel pattern. A scale model: orbits inside 960 units of a hole (under 200 steps each) are unresolved.',
+    'Two fixed 100,000 M☉ holes in a stellar disk; stars fall onto them. A scale model: within 960 length units of a hole, orbits span under 200 time steps and drift or kink.',
   'scenario.star-frisbee.title': 'Star Frisbee',
   'scenario.star-frisbee.summary':
-    'A dense disk of 30 stars about a 10 M☉ black hole. It outweighs the hole and collapses within seconds.',
+    'A disk of 30 stars and 27 smaller bodies about a 10 M☉ hole. It outweighs the hole and collapses within seconds.',
   'scenario.kessler-cascade.title': 'Kessler Cascade',
   'scenario.kessler-cascade.summary':
     '300 micro‑stars orbit a 500 M☉ black hole, colliding and merging until few remain.',
   'scenario.alien-dyson-swarm-collapse.title': 'Alien Dyson Swarm Collapse',
   'scenario.alien-dyson-swarm-collapse.summary':
-    'A hypothetical Dyson swarm of 150 satellites orbits a 2,000 M☉ black hole; about half fall in at once.',
+    'A model Dyson swarm: 150 satellites (0.001 M☉, placeholder) orbit a 2,000 M☉ hole; about half fall in at once.',
   'scenario.tidal-arm-tango.title': 'Tidal Arm Tango',
   'scenario.tidal-arm-tango.summary':
-    'Two fixed 1,000,000 M☉ black holes fling stars into tidal arms. A scale model: orbits inside 1,900 units of a hole (under 200 steps each) are unresolved.',
+    'Two fixed 1,000,000 M☉ holes fling stars into tidal arms. A scale model: within 1,900 length units of a hole, orbits span under 200 time steps and drift or kink.',
   'scenario.hungry-hungry-holes.title': 'Hungry Hungry Holes',
   'scenario.hungry-hungry-holes.summary':
     'Four black holes at the corners of a square, pulling stars from a shared central cluster.',

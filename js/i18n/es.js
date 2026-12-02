@@ -1005,7 +1005,7 @@ export const ES = {
     'El mismo disco, con todas las estrellas moviéndose a la misma velocidad por lejos que estén. Eso es lo que miden los telescopios en las galaxias espirales reales, y es demasiado rápido para que las estrellas visibles puedan retenerlas: este escenario arranca con un halo de materia oscura activado, porque sin él el disco no sobrevive. Al abrir el panel de curva de rotación y desactivar el halo se ve cómo se deshace. Es un modelo a escala: una unidad es 1/30 kpc.',
   'scenario.coma-cluster.title': 'Cúmulo de Coma: Zwicky, 1933',
   'scenario.coma-cluster.summary':
-    '24 miembros enjambrando en un cúmulo ligado, en órbitas al azar, como el cúmulo de Coma que midió Zwicky. Sumando la luz y los movimientos, encontró que la segunda respuesta era cientos de veces mayor. Llamó a esa diferencia dunkle Materie. Al seleccionar una galaxia se lee su velocidad, y se puede rehacer su cálculo. Es un modelo a escala que llega a 87 kpc del centro: al inicio da unas dieciocho veces la masa visible, no los cientos de Zwicky.',
+    '24 miembros enjambrando en un cúmulo ligado, en órbitas al azar, como el cúmulo de Coma que midió Zwicky. Sumando la luz y los movimientos, encontró que la segunda respuesta era cientos de veces mayor. Al seleccionar una galaxia se lee su velocidad, y se puede rehacer su cálculo. Es un modelo a escala que llega a 87 kpc del centro: al inicio da unas dieciocho veces la masa visible, no los cientos de Zwicky.',
   'scenario.exoplanet-characterization-lab.title':
     'Laboratorio de caracterización de exoplanetas',
   'scenario.exoplanet-characterization-lab.summary':
@@ -1119,7 +1119,7 @@ export const ES = {
     'Un raro agujero negro de masa intermedia (400 M☉) en el entorno de un cúmulo globular con poblaciones estelares densas. Estos objetos esquivos cubren el hueco entre los agujeros negros de masa estelar y los supermasivos.',
   'scenario.galactic-collision.title': 'Colisión galáctica',
   'scenario.galactic-collision.summary':
-    'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea, disgregarse estrellas y, al final, fusionarse los dos agujeros negros.',
+    'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',
   'scenario.micro-bh-swarm.title': 'Enjambre de microagujeros negros',
   'scenario.micro-bh-swarm.summary':
     'Un enjambre dinámico de pequeños agujeros negros (0,6 a 1,8 M☉) con planetas y gigantes gaseosos en una danza orbital caótica. Estos agujeros negros de masa estelar interaccionan, se fusionan y generan resonancias gravitatorias complejas.',
@@ -1132,20 +1132,20 @@ export const ES = {
   'scenario.the-pinwheel-galaxy-core.title':
     'Núcleo de la galaxia del Molinete',
   'scenario.the-pinwheel-galaxy-core.summary':
-    'Dos agujeros negros fijos de 100 000 M☉ en un disco estelar, que forma un patrón de molinete giratorio. Es un modelo a escala: las órbitas a menos de 960 unidades de un agujero (menos de 200 pasos cada una) no se resuelven.',
+    'Dos agujeros negros fijos de 100 000 M☉ en un disco estelar; las estrellas caen sobre ellos. Es un modelo a escala: a menos de 960 unidades de longitud de un agujero, las órbitas duran menos de 200 pasos de tiempo y se desvían o se quiebran.',
   'scenario.star-frisbee.title': 'Disco estelar volador',
   'scenario.star-frisbee.summary':
-    'Un disco denso de 30 estrellas en torno a un agujero negro de 10 M☉. Pesa más que el agujero y colapsa en segundos.',
+    'Un disco de 30 estrellas y 27 cuerpos menores en torno a un agujero de 10 M☉. Pesa más que el agujero y colapsa en segundos.',
   'scenario.kessler-cascade.title': 'Cascada de Kessler',
   'scenario.kessler-cascade.summary':
     '300 microestrellas orbitan un agujero negro de 500 M☉, chocando y fusionándose hasta que quedan pocas.',
   'scenario.alien-dyson-swarm-collapse.title':
     'Colapso de un enjambre de Dyson alienígena',
   'scenario.alien-dyson-swarm-collapse.summary':
-    'Un enjambre de Dyson hipotético de 150 satélites orbita un agujero negro de 2000 M☉; cerca de la mitad cae de inmediato.',
+    'Un enjambre de Dyson modelo: 150 satélites (0,001 M☉, valor provisional) orbitan un agujero de 2000 M☉; cerca de la mitad cae de inmediato.',
   'scenario.tidal-arm-tango.title': 'Tango de brazos de marea',
   'scenario.tidal-arm-tango.summary':
-    'Dos agujeros negros fijos de 1 000 000 M☉ lanzan estrellas en brazos de marea. Es un modelo a escala: las órbitas a menos de 1900 unidades de un agujero (menos de 200 pasos cada una) no se resuelven.',
+    'Dos agujeros negros fijos de 1 000 000 M☉ lanzan estrellas en brazos de marea. Es un modelo a escala: a menos de 1900 unidades de longitud de un agujero, las órbitas duran menos de 200 pasos de tiempo y se desvían o se quiebran.',
   'scenario.hungry-hungry-holes.title': 'Agujeros hambrientos',
   'scenario.hungry-hungry-holes.summary':
     'Cuatro agujeros negros en los vértices de un cuadrado, tirando de las estrellas de un cúmulo central compartido.',
