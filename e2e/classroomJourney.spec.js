@@ -189,7 +189,11 @@ async function walkAssignment(page, app, testInfo, ctx) {
   await expect(page.locator('#investigationTitle')).toHaveText(TITLE);
   expect((await place(page)).of).toBe(CHOSEN_AT.length);
   expect(await page.locator('html').getAttribute('lang')).toBe(locale);
-  R.row('open the link on a fresh profile', 'PASS', `title "${TITLE}", 1 of 5, html lang ${locale}`);
+  R.row(
+    'open the link on a fresh profile',
+    'PASS',
+    `title "${TITLE}", 1 of 5, html lang ${locale}`
+  );
 
   // 2. The first action: the keyboard reaches it; one press moves on.
   if (keyboard) {
@@ -205,7 +209,11 @@ async function walkAssignment(page, app, testInfo, ctx) {
   const option = page.locator(`[data-option="${WRONG}"]`);
   await press(page, option, keyboard);
   await expect(option).toHaveAttribute('aria-checked', 'true');
-  R.row('predict (wrong on purpose)', 'PASS', 'option A kept, aria-checked true');
+  R.row(
+    'predict (wrong on purpose)',
+    'PASS',
+    'option A kept, aria-checked true'
+  );
   await advance(page, keyboard, 3);
 
   // 4. The measure step: a first reading, a typed wrong number, then Reset the scene.
@@ -214,17 +222,31 @@ async function walkAssignment(page, app, testInfo, ctx) {
   });
   await expect(eccentric).toBeAttached();
   // On a phone the list starts folded (by design); a student opens it first.
-  const opened = await page.locator('#investigationObjectsDisclosure').evaluate(d => d.open);
+  const opened = await page
+    .locator('#investigationObjectsDisclosure')
+    .evaluate(d => d.open);
   if (!opened) {
-    await press(page, page.locator('#investigationObjectsDisclosure summary'), keyboard);
+    await press(
+      page,
+      page.locator('#investigationObjectsDisclosure summary'),
+      keyboard
+    );
     ctx.foldedObjects = true;
   }
   await press(page, eccentric, keyboard);
-  await press(page, page.getByRole('button', { name: new RegExp(`^${take}`) }).first(), keyboard);
+  await press(
+    page,
+    page.getByRole('button', { name: new RegExp(`^${take}`) }).first(),
+    keyboard
+  );
   const fields = page.locator('#investigationBody input[data-field]');
   await expect(fields.first()).not.toHaveValue('');
   const reading = await fields.first().inputValue();
-  R.row('take a first reading', 'PASS', `closest approach ${reading}${ctx.foldedObjects ? '; the objects list was folded on this screen and was opened first' : ''}`);
+  R.row(
+    'take a first reading',
+    'PASS',
+    `closest approach ${reading}${ctx.foldedObjects ? '; the objects list was folded on this screen and was opened first' : ''}`
+  );
   await fields.nth(2).fill('999');
   await fields.nth(2).blur();
   const before = await fields.evaluateAll(a => a.map(x => x.value));
@@ -233,7 +255,10 @@ async function walkAssignment(page, app, testInfo, ctx) {
   const reset = page.locator('#investigationResetScenario');
   await expect(reset).toBeEnabled();
   // Selecting an object opens the inspector, which on a phone lies over the panel's controls.
-  if (ctx.phone && (await page.locator('#objectInspector.visible').isVisible())) {
+  if (
+    ctx.phone &&
+    (await page.locator('#objectInspector.visible').isVisible())
+  ) {
     await reset.scrollIntoViewIfNeeded();
     const covered = await reset.click({ trial: true, timeout: 2000 }).then(
       () => false,
@@ -265,8 +290,14 @@ async function walkAssignment(page, app, testInfo, ctx) {
   await expect(page.locator(`[data-option="${WRONG}"]`)).toBeDisabled();
   const explained = await page.locator('#investigationBody').innerText();
   expect(explained.length).toBeGreaterThan(asked.length + 40);
-  const said = explained.slice(asked.length > 0 ? explained.indexOf('\n', asked.length - 30) : 0).trim();
-  R.row('give a wrong answer and read the feedback', 'PASS', `options lock; the step explains: "${said.replace(/\s+/g, ' ').slice(0, 70)}…"`);
+  const said = explained
+    .slice(asked.length > 0 ? explained.indexOf('\n', asked.length - 30) : 0)
+    .trim();
+  R.row(
+    'give a wrong answer and read the feedback',
+    'PASS',
+    `options lock; the step explains: "${said.replace(/\s+/g, ' ').slice(0, 70)}…"`
+  );
   const stepAtLeaving = await place(page);
   expect(stepAtLeaving).toEqual({ at: 5, of: 5 });
 
@@ -288,7 +319,11 @@ async function walkAssignment(page, app, testInfo, ctx) {
   const rebuilt = await sceneObjects(page);
   expect(rebuilt.length).toBeGreaterThan(0);
   await expect(page.locator('#investigationBody')).toContainText(/\S/);
-  R.row('return from the Library', 'PASS', `step ${stepAtLeaving.at} of ${stepAtLeaving.of}, scene objects ${JSON.stringify(rebuilt)}`);
+  R.row(
+    'return from the Library',
+    'PASS',
+    `step ${stepAtLeaving.at} of ${stepAtLeaving.of}, scene objects ${JSON.stringify(rebuilt)}`
+  );
 
   await page.goto('/my-work/', { waitUntil: 'domcontentloaded' });
   const resume = page.locator('#mwAssignments a[href^="/#a"]').first();
@@ -299,7 +334,11 @@ async function walkAssignment(page, app, testInfo, ctx) {
   });
   expect(await place(page)).toEqual(stepAtLeaving);
   expect((await sceneObjects(page)).length).toBeGreaterThan(0);
-  R.row('return from My work', 'PASS', `step ${stepAtLeaving.at} of ${stepAtLeaving.of}`);
+  R.row(
+    'return from My work',
+    'PASS',
+    `step ${stepAtLeaving.at} of ${stepAtLeaving.of}`
+  );
   // The earlier answers survived both returns.
   expect(await fields.count()).toBe(0); // this step takes a choice, not a number
 
@@ -317,17 +356,29 @@ async function walkAssignment(page, app, testInfo, ctx) {
   expect(text).toContain(W.heading);
   expect(text).toContain(reading);
   expect(text).toContain(W.differs);
-  R.row('report: readings and prediction rows', 'PASS', `${html.name} holds the readings table (${reading}) and "${W.differs}"`);
+  R.row(
+    'report: readings and prediction rows',
+    'PASS',
+    `${html.name} holds the readings table (${reading}) and "${W.differs}"`
+  );
   const pdf = await download(page, () =>
     press(page, page.locator('#investigationDownload'), keyboard)
   );
   expect(pdf.name).toBe(FILE);
   expect(pdf.data.toString('latin1').startsWith('%PDF-')).toBe(true);
-  R.row('produce the hand-in file', 'PASS', `${pdf.name}, equal to handInName(name, lesson id)`);
+  R.row(
+    'produce the hand-in file',
+    'PASS',
+    `${pdf.name}, equal to handInName(name, lesson id)`
+  );
 
   if (ctx.phone) {
     expect(await overflow(page)).toBeLessThanOrEqual(0);
-    R.row('no sideways scrolling on this screen', 'PASS', `${ctx.mode}: page width equals the screen`);
+    R.row(
+      'no sideways scrolling on this screen',
+      'PASS',
+      `${ctx.mode}: page width equals the screen`
+    );
   }
   await R.attach();
   return R.rows;
@@ -345,9 +396,16 @@ async function saveLanguageAt(page, link, locale) {
 async function walkGuide(page, testInfo, ctx) {
   const { locale, keyboard } = ctx;
   const R = recorder(testInfo, locale, ctx.mode);
-  await page.addInitScript(l => localStorage.setItem('gravitas_locale', l), locale);
-  await page.goto(`/observatory/?guide=${GUIDE}`, { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 });
+  await page.addInitScript(
+    l => localStorage.setItem('gravitas_locale', l),
+    locale
+  );
+  await page.goto(`/observatory/?guide=${GUIDE}`, {
+    waitUntil: 'domcontentloaded',
+  });
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
+    timeout: 30_000,
+  });
   const title = page.locator('#gdStepTitle');
   await expect(title).toBeVisible({ timeout: 30_000 });
   await expect(title).toContainText(/1\D+9/);
@@ -359,13 +417,23 @@ async function walkGuide(page, testInfo, ctx) {
   }
   await press(page, page.locator('#gdNext'), keyboard);
   await expect(title).toContainText(/2\D+9/);
-  R.row('find the first action', 'PASS', 'Next, then the step offers "Open" for the observation');
+  R.row(
+    'find the first action',
+    'PASS',
+    'Next, then the step offers "Open" for the observation'
+  );
 
   // The first reading: the guide opens the observation.
   await press(page, page.locator('#gdGo'), keyboard);
-  await expect(page.locator('html')).toHaveAttribute('data-opens', '1', { timeout: 30_000 });
+  await expect(page.locator('html')).toHaveAttribute('data-opens', '1', {
+    timeout: 30_000,
+  });
   await expect(page.locator('#obsTitle')).toContainText('HD 209458');
-  R.row('take a first reading', 'PASS', 'the observation HD 209458 is open in the workspace');
+  R.row(
+    'take a first reading',
+    'PASS',
+    'the observation HD 209458 is open in the workspace'
+  );
 
   // A mistake and its feedback.
   await press(page, page.locator('#gdNext'), keyboard);
@@ -374,27 +442,45 @@ async function walkGuide(page, testInfo, ctx) {
   const feedback = page.locator('#gdFeedback');
   await expect(feedback).toHaveAttribute('data-ok', 'false');
   await expect(page.locator('#gdReveal')).toBeVisible();
-  R.row('give a wrong answer and read the feedback', 'PASS', `"${(await feedback.innerText()).slice(0, 60)}"`);
+  R.row(
+    'give a wrong answer and read the feedback',
+    'PASS',
+    `"${(await feedback.innerText()).slice(0, 60)}"`
+  );
 
   // The guide has no scene reset: nothing in it says "Reset the scene", and its own way back to the
   // observation is the step's button, which leaves the answer where it is.
-  const card = page.locator('#gdStepTitle').locator('xpath=ancestor::*[self::section or self::div][1]');
-  await expect(card.getByRole('button', { name: /Reset the scene|Restablecer la escena/ })).toHaveCount(0);
+  const card = page
+    .locator('#gdStepTitle')
+    .locator('xpath=ancestor::*[self::section or self::div][1]');
+  await expect(
+    card.getByRole('button', { name: /Reset the scene|Restablecer la escena/ })
+  ).toHaveCount(0);
   await press(page, page.locator('#gdGo'), keyboard).catch(() => {});
   await expect(page.locator('#gdAnswer')).toHaveValue('12');
-  R.row('scene reset', 'PASS', 'the guide has no scene to rebuild and offers no reset control; its step button reopens the observation and the typed answer stays');
+  R.row(
+    'scene reset',
+    'PASS',
+    'the guide has no scene to rebuild and offers no reset control; its step button reopens the observation and the typed answer stays'
+  );
 
   // Leave and come back, from the Library and from My work.
   await expect
     .poll(() => page.evaluate(() => localStorage.getItem('gravitas_guides')))
     .toContain('"at":2');
   await page.goto('/library/', { waitUntil: 'domcontentloaded' });
-  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 });
+  await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', {
+    timeout: 30_000,
+  });
   const cardLink = page.locator(`a[href*="guide=${GUIDE}"]`).first();
   await expect(cardLink).toBeVisible({ timeout: 30_000 });
   await press(page, cardLink, keyboard);
   await expect(title).toContainText(/3\D+9/, { timeout: 30_000 });
-  R.row('return from the Library', 'PASS', 'the guide card opens the guide at step 3 of 9');
+  R.row(
+    'return from the Library',
+    'PASS',
+    'the guide card opens the guide at step 3 of 9'
+  );
 
   await page.goto('/my-work/', { waitUntil: 'domcontentloaded' });
   const resume = page.locator(`#mwLessons a[href*="guide=${GUIDE}"]`).first();
@@ -411,10 +497,18 @@ async function walkGuide(page, testInfo, ctx) {
   }
   await expect(page.locator('#gdNotebook')).toBeVisible();
   await press(page, page.locator('#gdNotebook'), keyboard);
-  R.row('report', 'PASS', 'the wrap step adds the guide\'s answers to the evidence notebook as one entry');
+  R.row(
+    'report',
+    'PASS',
+    "the wrap step adds the guide's answers to the evidence notebook as one entry"
+  );
   if (ctx.phone) {
     expect(await overflow(page)).toBeLessThanOrEqual(0);
-    R.row('no sideways scrolling on this screen', 'PASS', `${ctx.mode}: page width equals the screen`);
+    R.row(
+      'no sideways scrolling on this screen',
+      'PASS',
+      `${ctx.mode}: page width equals the screen`
+    );
   }
   await R.attach();
   return R.rows;
@@ -426,14 +520,27 @@ async function walkGuide(page, testInfo, ctx) {
 const MODES = [
   { mode: 'pointer', keyboard: false },
   { mode: 'keyboard', keyboard: true },
-  { mode: 'phone 412x915', keyboard: false, phone: true, size: { width: 412, height: 915 }, touch: true },
-  { mode: 'phone 375x812', keyboard: false, phone: true, size: { width: 375, height: 812 }, touch: true },
+  {
+    mode: 'phone 412x915',
+    keyboard: false,
+    phone: true,
+    size: { width: 412, height: 915 },
+    touch: true,
+  },
+  {
+    mode: 'phone 375x812',
+    keyboard: false,
+    phone: true,
+    size: { width: 375, height: 812 },
+    touch: true,
+  },
   { mode: 'reduced motion', keyboard: false, reduced: true },
 ];
 
 for (const m of MODES) {
   test.describe(`${m.mode}`, () => {
-    if (m.size) test.use({ viewport: m.size, hasTouch: m.touch, isMobile: m.touch });
+    if (m.size)
+      test.use({ viewport: m.size, hasTouch: m.touch, isMobile: m.touch });
     if (m.reduced) test.use({ reducedMotion: 'reduce' });
     for (const locale of ['en', 'es']) {
       test(`A: the assignment, ${locale}`, async ({ page, app }, testInfo) => {
@@ -441,9 +548,14 @@ for (const m of MODES) {
         const started = Date.now();
         if (m.reduced)
           expect(
-            await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+            await page.evaluate(
+              () => matchMedia('(prefers-reduced-motion: reduce)').matches
+            )
           ).toBe(true);
-        const rows = await walkAssignment(page, app, testInfo, { ...m, locale });
+        const rows = await walkAssignment(page, app, testInfo, {
+          ...m,
+          locale,
+        });
         testInfo.annotations.push({
           type: 'walk time',
           description: `${((Date.now() - started) / 1000).toFixed(1)} s, ${rows.length} rows`,
@@ -478,7 +590,9 @@ test.describe('offline after the first load', () => {
     await app.boot();
     const { url } = await fixtureLink(page);
     const status = () =>
-      page.evaluate(async () => (await import('/js/offline.js')).cacheStatus(2000));
+      page.evaluate(async () =>
+        (await import('/js/offline.js')).cacheStatus(2000)
+      );
     await expect
       .poll(
         async () => {
@@ -490,31 +604,64 @@ test.describe('offline after the first load', () => {
       .toBe(true);
     await context.setOffline(true);
     await page.goto(url);
-    await expect(page.locator('#investigationTitle')).toHaveText(TITLE, { timeout: 60_000 });
+    await expect(page.locator('#investigationTitle')).toHaveText(TITLE, {
+      timeout: 60_000,
+    });
   }
 
-  test('A: the link opens, the first action and the prediction work, the measure step is reached', async ({ page, app, context }, testInfo) => {
+  test('A: the link opens, the first action and the prediction work, the measure step is reached', async ({
+    page,
+    app,
+    context,
+  }, testInfo) => {
     const R = recorder(testInfo, 'en', 'offline');
     await openOffline(page, app, context, testInfo);
-    R.row('open the link with the network gone', 'PASS', `title "${TITLE}", 1 of 5`);
+    R.row(
+      'open the link with the network gone',
+      'PASS',
+      `title "${TITLE}", 1 of 5`
+    );
     await advance(page, false, 2);
     await page.locator(`[data-option="${WRONG}"]`).click();
-    await expect(page.locator(`[data-option="${WRONG}"]`)).toHaveAttribute('aria-checked', 'true');
+    await expect(page.locator(`[data-option="${WRONG}"]`)).toHaveAttribute(
+      'aria-checked',
+      'true'
+    );
     await advance(page, false, 3);
-    await expect(page.locator('#investigationObjects .inv-object').first()).toBeAttached();
-    R.row('first action, prediction and the measure step offline', 'PASS', 'step 3 of 5 shown with its objects list');
+    await expect(
+      page.locator('#investigationObjects .inv-object').first()
+    ).toBeAttached();
+    R.row(
+      'first action, prediction and the measure step offline',
+      'PASS',
+      'step 3 of 5 shown with its objects list'
+    );
     await R.attach();
   });
 
-  test('A: Take reading offline (expected to fail: finding F2)', async ({ page, app, context }, testInfo) => {
-    test.fail(true, 'F2: four modules the reading needs are not in the committed precache list');
+  test('A: Take reading offline (expected to fail: finding F2)', async ({
+    page,
+    app,
+    context,
+  }, testInfo) => {
+    test.fail(
+      true,
+      'F2: four modules the reading needs are not in the committed precache list'
+    );
     await openOffline(page, app, context, testInfo);
     await advance(page, false, 2);
     await advance(page, false, 3);
-    const eccentric = page.locator('#investigationObjects .inv-object', { hasText: 'Eccentric Orbiter' });
+    const eccentric = page.locator('#investigationObjects .inv-object', {
+      hasText: 'Eccentric Orbiter',
+    });
     await eccentric.click();
-    await page.getByRole('button', { name: /^Take reading/ }).first().click();
-    await expect(page.locator('#investigationBody input[data-field]').first()).not.toHaveValue('', { timeout: 8000 });
+    await page
+      .getByRole('button', { name: /^Take reading/ })
+      .first()
+      .click();
+    await expect(
+      page.locator('#investigationBody input[data-field]').first()
+    ).not.toHaveValue('', { timeout: 8000 });
   });
 });
 
@@ -529,7 +676,9 @@ test.describe('records written by 3.0', () => {
   test.beforeAll(async () => {
     ({ tree, cleanup } = archiveOld(V3_COMMIT));
     const load = rel => import(pathToFileURL(path.join(tree, rel)).href);
-    const { loadInvestigation: load30 } = await load('js/data/investigations/registry.js');
+    const { loadInvestigation: load30 } = await load(
+      'js/data/investigations/registry.js'
+    );
     const lesson = await load30(LESSON);
     const A = await load('js/assignments/assignment.js');
     const L = await load('js/assignments/assignmentLink.js');
@@ -582,16 +731,25 @@ test.describe('records written by 3.0', () => {
   test.afterAll(() => cleanup?.());
 
   for (const locale of ['en', 'es'])
-    test(`the link, the progress record, the token and the backup each open (${locale})`, async ({ page, app }, testInfo) => {
+    test(`the link, the progress record, the token and the backup each open (${locale})`, async ({
+      page,
+      app,
+    }, testInfo) => {
       const R = recorder(testInfo, locale, 'pointer');
       await app.boot();
       await saveLanguage(page, locale);
 
       // The assignment link: opens on the task, titled, five steps.
       await page.goto(`/${made.hash}`);
-      await expect(page.locator('#investigationTitle')).toHaveText(TITLE, { timeout: 60_000 });
+      await expect(page.locator('#investigationTitle')).toHaveText(TITLE, {
+        timeout: 60_000,
+      });
       expect((await place(page)).of).toBe(made.count);
-      R.row('3.0 assignment link opens', 'PASS', `"${TITLE}", ${made.count} steps, nothing refused`);
+      R.row(
+        '3.0 assignment link opens',
+        'PASS',
+        `"${TITLE}", ${made.count} steps, nothing refused`
+      );
 
       // The progress record: the lesson resumes at its step with the answer in place.
       await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -600,21 +758,51 @@ test.describe('records written by 3.0', () => {
         [`gravitas_investigation_${LESSON}`, JSON.stringify(made.progress)]
       );
       await page.goto(`/#investigation=${LESSON}`);
-      await expect(page.locator('#investigationPanel')).toBeVisible({ timeout: 60_000 });
-      await expect(page.locator('.inv-step-title')).toHaveText(locale === 'en' ? made.title : /\S/, { timeout: 30_000 });
-      await expect(page.locator('[data-option="1"]')).toHaveAttribute('aria-checked', 'true');
-      R.row('3.0 progress record resumes', 'PASS', `step "${made.title}" with the saved answer checked`);
+      await expect(page.locator('#investigationPanel')).toBeVisible({
+        timeout: 60_000,
+      });
+      await expect(page.locator('.inv-step-title')).toHaveText(
+        locale === 'en' ? made.title : /\S/,
+        { timeout: 30_000 }
+      );
+      await expect(page.locator('[data-option="1"]')).toHaveAttribute(
+        'aria-checked',
+        'true'
+      );
+      R.row(
+        '3.0 progress record resumes',
+        'PASS',
+        `step "${made.title}" with the saved answer checked`
+      );
 
       // The token and the backup: the review page reads both.
-      await page.goto('/instructors/submissions/', { waitUntil: 'domcontentloaded' });
+      await page.goto('/instructors/submissions/', {
+        waitUntil: 'domcontentloaded',
+      });
       await expect(page.locator('#sumTitle')).toBeVisible();
       await page.locator('#picker').setInputFiles([
-        { name: 'token.txt', mimeType: 'text/plain', buffer: Buffer.from(made.token) },
-        { name: 'backup.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(made.backup)) },
+        {
+          name: 'token.txt',
+          mimeType: 'text/plain',
+          buffer: Buffer.from(made.token),
+        },
+        {
+          name: 'backup.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from(JSON.stringify(made.backup)),
+        },
       ]);
-      await expect(page.locator('#who')).toContainText('Grace Hopper', { timeout: 30_000 });
-      await expect(page.locator('#who')).not.toContainText(/could not|no se pudo/i);
-      R.row('3.0 submission token and backup read', 'PASS', 'both read on the review page under the student\'s name');
+      await expect(page.locator('#who')).toContainText('Grace Hopper', {
+        timeout: 30_000,
+      });
+      await expect(page.locator('#who')).not.toContainText(
+        /could not|no se pudo/i
+      );
+      R.row(
+        '3.0 submission token and backup read',
+        'PASS',
+        "both read on the review page under the student's name"
+      );
       await R.attach();
     });
 });
@@ -625,26 +813,44 @@ test.describe('records written by 3.0', () => {
 // -----------------------------------------------------------------------------
 test.describe('the instructor', () => {
   for (const locale of ['en', 'es'])
-    test(`builds the assignment, previews it, reads an earlier-version answer unmarked (${locale})`, async ({ page, app }, testInfo) => {
+    test(`builds the assignment, previews it, reads an earlier-version answer unmarked (${locale})`, async ({
+      page,
+      app,
+    }, testInfo) => {
       testInfo.setTimeout(180_000);
       const R = recorder(testInfo, locale, 'pointer');
       await app.boot({ url: `/?assign=${LESSON}` });
       await saveLanguage(page, locale);
       await page.reload({ waitUntil: 'domcontentloaded' });
-      await expect(page.locator('.assignment-step').first()).toBeVisible({ timeout: 30_000 });
+      await expect(page.locator('.assignment-step').first()).toBeVisible({
+        timeout: 30_000,
+      });
       for (const i of CHOSEN_AT)
-        await page.locator('.assignment-step input[type=checkbox]').nth(i).check();
+        await page
+          .locator('.assignment-step input[type=checkbox]')
+          .nth(i)
+          .check();
       await page.locator('#assignName').fill(TITLE);
       await page.locator('#assignBuild').click();
       await expect(page.locator('#assignLink')).not.toHaveValue('');
       const href = await page.locator('#assignPreview').getAttribute('href');
       expect(href).toContain('preview=student');
-      R.row('instructor builds the assignment', 'PASS', 'five steps ticked, link built, preview link offered');
+      R.row(
+        'instructor builds the assignment',
+        'PASS',
+        'five steps ticked, link built, preview link offered'
+      );
 
       await page.goto(href);
-      await expect(page.locator('#investigationTitle')).toHaveText(TITLE, { timeout: 60_000 });
+      await expect(page.locator('#investigationTitle')).toHaveText(TITLE, {
+        timeout: 60_000,
+      });
       expect((await place(page)).of).toBe(CHOSEN_AT.length);
-      R.row('preview as a student', 'PASS', `opens "${TITLE}" with ${CHOSEN_AT.length} steps`);
+      R.row(
+        'preview as a student',
+        'PASS',
+        `opens "${TITLE}" with ${CHOSEN_AT.length} steps`
+      );
 
       // A report from a student who answered a step this lesson has since replaced.
       const lesson = await loadInvestigation(LESSON);
@@ -652,10 +858,16 @@ test.describe('the instructor', () => {
         const b = buildBackup({
           lesson,
           responses: Object.fromEntries(
-            Object.entries(responses).map(([sid, v]) => [stepKey(lesson.id, sid), v])
+            Object.entries(responses).map(([sid, v]) => [
+              stepKey(lesson.id, sid),
+              v,
+            ])
           ),
           attempts: Object.fromEntries(
-            Object.entries(attempts).map(([sid, n]) => [stepKey(lesson.id, sid), n])
+            Object.entries(attempts).map(([sid, n]) => [
+              stepKey(lesson.id, sid),
+              n,
+            ])
           ),
           visited: lesson.steps.slice(0, 6).map(x => x.sid),
           stepSid: lesson.steps[5].sid,
@@ -669,13 +881,21 @@ test.describe('the instructor', () => {
           buffer: Buffer.from(JSON.stringify(b)),
         };
       };
-      await page.goto('/instructors/submissions/', { waitUntil: 'domcontentloaded' });
+      await page.goto('/instructors/submissions/', {
+        waitUntil: 'domcontentloaded',
+      });
       await expect(page.locator('#sumTitle')).toBeVisible();
-      await page.locator('#picker').setInputFiles([
-        mk('Ada', { 'use-the-law': '5.2' }, { 'use-the-law': 4 }),
-        mk('Ben', { 'use-the-law': '8' }, { 'use-the-law': 2 }),
-        mk('Cleo', { 'check-the-estimate:P_calc': '11' }, { 'check-the-estimate': 1 }),
-      ]);
+      await page
+        .locator('#picker')
+        .setInputFiles([
+          mk('Ada', { 'use-the-law': '5.2' }, { 'use-the-law': 4 }),
+          mk('Ben', { 'use-the-law': '8' }, { 'use-the-law': 2 }),
+          mk(
+            'Cleo',
+            { 'check-the-estimate:P_calc': '11' },
+            { 'check-the-estimate': 1 }
+          ),
+        ]);
       const head = locale === 'en' ? 'Version answered' : 'Versión respondida';
       const summary = page.locator('#summary');
       await expect(summary).toContainText(head, { timeout: 30_000 });
@@ -687,9 +907,19 @@ test.describe('the instructor', () => {
       const group = page.locator('.sr-earlier').first();
       await group.locator('summary').click();
       await expect(group).toContainText(/5\.2|8/);
-      await expect(group).not.toContainText(/correct|incorrect|right|wrong|correcto|incorrecto/i);
-      R.row('read an earlier-version answer', 'PASS', 'listed under the report as given, with no verdict');
-      R.row('the summary counts by version', 'PASS', '"2 answered the earlier version, 1 the current one" in this language');
+      await expect(group).not.toContainText(
+        /correct|incorrect|right|wrong|correcto|incorrecto/i
+      );
+      R.row(
+        'read an earlier-version answer',
+        'PASS',
+        'listed under the report as given, with no verdict'
+      );
+      R.row(
+        'the summary counts by version',
+        'PASS',
+        '"2 answered the earlier version, 1 the current one" in this language'
+      );
       await R.attach();
     });
 });
