@@ -5415,16 +5415,16 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "pluto-period",
-          "value": 3.4224,
+          "value": 3.26313,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.2631 Kepler years at G = 1.1; 3.4224 read at G = 1"
+          "note": "3.2631 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 120,
@@ -5627,16 +5627,16 @@
           "rate": 120,
           "seed": "audit",
           "claim": "pluto-period",
-          "value": 3.42246,
+          "value": 3.26319,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.2632 Kepler years at G = 1.1; 3.4225 read at G = 1"
+          "note": "3.2632 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 120,
@@ -5839,16 +5839,16 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "pluto-period",
-          "value": 3.42188,
+          "value": 3.26263,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.2626 Kepler years at G = 1.1; 3.4219 read at G = 1"
+          "note": "3.2626 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 30,
@@ -6054,16 +6054,16 @@
           "rate": 30,
           "seed": "audit",
           "claim": "pluto-period",
-          "value": 3.44329,
+          "value": 3.28305,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.283 Kepler years at G = 1.1; 3.4433 read at G = 1"
+          "note": "3.283 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 30,
@@ -6269,16 +6269,16 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "pluto-period",
-          "value": 3.42285,
+          "value": 3.26356,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.2636 Kepler years at G = 1.1; 3.4228 read at G = 1"
+          "note": "3.2636 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 60,
@@ -6484,16 +6484,16 @@
           "rate": 60,
           "seed": "audit",
           "claim": "pluto-period",
-          "value": 3.42072,
+          "value": 3.26153,
           "bound": {
             "value": 247.9,
             "unit": "yr",
             "tolerance": 0.02,
-            "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+            "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
           },
           "pass": false,
           "status": "fail",
-          "note": "3.2615 Kepler years at G = 1.1; 3.4207 read at G = 1"
+          "note": "3.2615 Kepler years at G = 1.1, the period the page shows (its time unit follows G)"
         },
         {
           "rate": 60,

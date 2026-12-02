@@ -31,17 +31,23 @@ import {
   updateEnergyChart,
   releaseEnergyChart,
 } from './inspectorPanel.js';
-import { clearObjectEnergyHistory } from './physics.js';
+import {
+  clearObjectEnergyHistory,
+  resetConservationBaseline,
+  bumpWorldGeneration,
+} from './physics.js';
 import { debugLog } from './utils.js';
 import {
   objectInfoFor,
   wireInspectorOverlayToggles,
   buildInspectorView,
   paintInspectorHeader,
-  setupMassSliderListeners,
+  setupBodyEditListeners,
   isObjectStillInSimulation,
 } from './inspectorView.js';
-import { state } from './appState.js';
+import { state, command } from './appState.js';
+import { toast } from './notify.js';
+import { t } from './i18n/index.js';
 // A deletion goes on the sandbox's Undo stack where there is one.
 import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
@@ -142,7 +148,7 @@ export const showObjectInspector = (object, type) => {
     inspectorTitle.innerHTML = `<span class="object-icon">${info.icon}</span>${info.title}`;
 
     // Check if this is a new object selection or just a real-time update
-    const existingMassSlider = document.getElementById('massSlider');
+    const existingMassSlider = document.getElementById('bodyEditToggle');
     const currentObjectId =
       state.selectedObject && state.selectedObject.object
         ? String(state.selectedObject.object.id ?? 'unknown')
@@ -151,18 +157,7 @@ export const showObjectInspector = (object, type) => {
     const isNewObject =
       !existingMassSlider || sliderObjectId !== currentObjectId;
 
-    // Don't recreate inspector if it's just a mass update (to preserve energy chart)
-    // TODO: REMOVE - Energy chart preservation logic to be replaced
-    const isMassUpdate =
-      existingMassSlider &&
-      state.selectedObject &&
-      state.selectedObject.object &&
-      sliderObjectId === currentObjectId &&
-      Math.abs(
-        existingMassSlider.valueAsNumber - state.selectedObject.object.mass
-      ) < 0.1;
-
-    if (isNewObject && !isMassUpdate) {
+    if (isNewObject) {
       // Reset energy log when switching to a new object
       state.energyLog = [];
       const view = buildInspectorView(
@@ -174,21 +169,15 @@ export const showObjectInspector = (object, type) => {
       paintInspectorHeader(view);
       detailsTabContent.innerHTML = renderDetails(view);
 
-      // Set up mass slider event listeners
-      setupMassSliderListeners();
+      // The edit form's listeners
+      setupBodyEditListeners();
 
       wireInspectorOverlayToggles();
 
       // Store object ID for future reference
-      const newMassSlider = document.getElementById('massSlider');
+      const newMassSlider = document.getElementById('bodyEditToggle');
       if (newMassSlider && state.selectedObject.object) {
         newMassSlider.dataset.objectId = currentObjectId;
-      }
-    } else if (isNewObject && isMassUpdate) {
-      // Just update the mass slider value without recreating the inspector
-      const existingMassSlider = document.getElementById('massSlider');
-      if (existingMassSlider) {
-        existingMassSlider.value = state.selectedObject.object.mass;
       }
     } else {
       // Ten times a second. Nothing is rebuilt: patchDetails walks the value
@@ -206,7 +195,7 @@ export const showObjectInspector = (object, type) => {
           // The property list changed shape, which means the object became
           // something else. Rebuild rather than mismatch labels to values.
           detailsTabContent.innerHTML = renderDetails(view);
-          setupMassSliderListeners();
+          setupBodyEditListeners();
           wireInspectorOverlayToggles();
         }
       }
@@ -861,6 +850,32 @@ const updatePinnedInspectors = () => {
 };
 
 /**
+ * Delete a body as one Undo entry, with no confirmation (Undo brings it back).
+ *
+ * The world is marked hand-edited, so a seeded link made afterwards does not
+ * rebuild the deleted body; the conservation baseline is taken again, so the
+ * drift readout counts from the world without it.
+ *
+ * @param {Object} object - The body
+ * @param {string} type - Its type name, for the notice
+ */
+export function deleteBody(object, type) {
+  // Clear energy history for the object being deleted
+  if (object.id) {
+    clearObjectEnergyHistory(object.id);
+    debugLog(`Cleared energy history for deleted ${type}: ${object.id}`);
+  }
+  recordDelete(object);
+  // Mark the object as dead so it gets removed in the next physics update
+  object.alive = false;
+  command('markWorldTouched')();
+  resetConservationBaseline();
+  bumpWorldGeneration();
+  toast(t('edit.deleted', { name: object.name || type }));
+  debugLog(`Deleted ${type}: ${object.id}`);
+}
+
+/**
  * Wire the header buttons and the resize handler, and take what the gate holds.
  * Called once, by js/inspectorGate.js, when this module arrives.
  *
@@ -877,24 +892,9 @@ export function wireInspectorControls(services) {
   // Delete object functionality
   const deleteSelectedObject = () => {
     if (state.selectedObject && state.selectedObject.object) {
-      const object = state.selectedObject.object;
-      const type = state.selectedObject.type;
-
-      // Clear energy history for the object being deleted
-      if (object.id) {
-        clearObjectEnergyHistory(object.id);
-        debugLog(`Cleared energy history for deleted ${type}: ${object.id}`);
-      }
-
-      recordDelete(object);
-      // Mark the object as dead so it gets removed in the next physics update
-      object.alive = false;
-
+      deleteBody(state.selectedObject.object, state.selectedObject.type);
       // Close the inspector
       hideObjectInspector();
-
-      // Show a brief notification
-      debugLog(`Deleted ${type}: ${object.id}`);
     }
   };
 
