@@ -163,7 +163,6 @@ describe('the record follows the committed claims', () => {
   }
 });
 
-
 describe('the claims were committed with bounds that need no run', () => {
   test('every claim names a kind and a card line, and a text claim lists what it needs', () => {
     for (const spec of Object.values(CLAIMS.members))

@@ -25,7 +25,7 @@
 // 60 frames a second), so a 'first time' is read to that granularity.
 // =============================================================================
 
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import * as physics from '../js/physics.js';
@@ -66,7 +66,6 @@ import {
   speedOf,
   steps200,
   verdictFrom,
-  within,
   yearAt,
 } from './scenario-review.mjs';
 
@@ -266,7 +265,6 @@ function disc(id, { rate, seed }) {
         )
       : null
   );
-  const spec = { r0: new Map(s0.points.map(p => [p.body, p.r])) };
   // Median radius: the tracer nearest the geometric mean of inner and outer.
   const rs = s0.points.map(p => p.r);
   const rMed = Math.sqrt(Math.min(...rs) * Math.max(...rs));
