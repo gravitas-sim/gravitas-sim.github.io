@@ -251,6 +251,7 @@ current, and the orchestrator checks it.
 | `route-overlay.mjs` | Publish named routes from the build, over the committed tree |  |
 | `route-walks.mjs` | The walk from a lesson link to its first accepted reading | `npm run perf:walks` |
 | `scenario-review-compact.mjs` | The compact-object and black-hole scenarios, measured |  |
+| `scenario-review-galaxies.mjs` | The galaxy, cluster and swarm scenarios, measured |  |
 | `scenario-review-moons.mjs` | The moon, ring and resonance scenarios, measured |  |
 | `scenario-review-planetary.mjs` | The planetary-system and exoplanet-detection scenarios, measured |  |
 | `scenario-review.mjs` | The binary, three-body, flyby and slingshot scenarios, measured |  |

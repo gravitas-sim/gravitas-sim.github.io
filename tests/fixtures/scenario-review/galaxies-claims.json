@@ -1,0 +1,168 @@
+{
+ "format": "gravitas.scenario-claims/1",
+ "prompt": "466",
+ "family": "galaxies, clusters and swarms (family 8 of the scenario inventory)",
+ "committed": "2026-12-02, in a commit that precedes tools/scenario-review-galaxies.mjs, its record and its test. The only numbers known beforehand are the planning leads quoted in the inventory (another harness), which chose what to measure, not what passes; no run of these eleven members by the runner existed when these claims and tolerances were written. A claim that fails is recorded as failing with its numbers; no tolerance is widened, made conditional or made non-fatal after a run.",
+ "rules": {
+  "cardNumber": "A number the card states is confirmed when the built world matches it within 2% of the card's value, read at t = 0 from the built bodies (masses in solar masses, at the row's G).",
+  "count": "A count the card states is confirmed by equality at t = 0.",
+  "stable": "'Stable' (or a card that promises an orbit is kept) means no body is lost, merged or ejected over the run unless the card says so. A body is ejected when it ends more than 10 times its starting distance from the system's mass centre, or with positive energy about the heaviest body present.",
+  "pattern": "A pattern claim (arms form, a curve is flat, a swarm falls in) is judged by the measure written in its own line, never by eye.",
+  "rates": "Each member runs from its own row (its sim_speed and max_timestep) for the time in its line, once at 30, 60 and 120 frames a second, stepped the way the page steps it (js/timestep.js frameAdvance, then substepPlan, one updatePhysics per piece). A claim holds only when it holds at all three.",
+  "seeds": "A member whose world is generated (a random population) runs under seed 'audit' and under seed 'audit-2'; a claim about an event holds only when the event occurs under both. A member whose world is fully written down runs under seed 1.",
+  "stepsPerPeriod": "The fastest body watched completes at most one period per 200 steps of the row's step at 60 frames a second (the step the page takes at the row's speed and cap); fewer than 200 steps per period is recorded as a finding for the member's speed and cap, not as a pass.",
+  "verdicts": "KEEP (every claim within tolerance; ledger REVIEWED CLEAR), REFRAME (the claim is the wrong thing: card text in both languages, zoom, speed or cap; ledger REVISED in its own change), CORRECT (the world is the wrong thing: initial conditions, population, generator rule or settings for this row only; ledger REVISED in its own change). The strongest members stay unless a run contradicts a claim.",
+  "notRun": "A check this runner cannot make (the scene at 1366x800 and 375x812, a body findable in a view) is recorded NOT RUN with the reason, never inferred.",
+  "playTime": "Seconds of play are counted at 60 frames a second: the frames the page takes to reach a time, divided by 60, each frame advancing the clock by frameAdvance(1/60, sim_speed, DT). An event 'within 60 s of play' happens at or before 3,600 such frames, at all three frame rates and every seed.",
+  "overlap": "Two bodies overlap at t = 0 when the distance between their centres is less than the sum of their collision radii (obj.radius). Every list the engine steps is counted, galaxies included.",
+  "tracers": "A disc's tracers are every body but the heaviest one sitting within 5% of the outermost radius of the mass centre (the bulge), as the Rotation Curve panel drops its central body (js/rotationCurveState.js). The slope is js/darkMatter.js fitPowerLaw of tracer speed against radius over radii above a quarter of the outermost, as the panel fits it; the mass centre is massCenter of every body the panel reads.",
+  "fourier": "The second Fourier amplitude of a disc is |sum m exp(2 i phi)| / sum m over the non-hole bodies, phi measured about the mass centre of the black holes. A random placement of N bodies has an expected amplitude near 1 / sqrt(N); 'near zero' is under 0.1.",
+  "stream": "A disc radius R_d is the radius, about the nearest black hole at t = 0, containing 90% of the non-hole bodies. A body is in a stream when it is farther than 3 R_d from every hole.",
+  "virial": "The dynamical mass is js/darkMatter.js virialMass(meanSquareSpeed, R, G) = (5/3) R <v^2> / G, the formula of the Virial instrument and the lesson (js/darkMatterWidgets.js), with <v^2> from velocityDispersion of the members at t = 0 and R the largest member distance from the mass centre at t = 0; the visible mass is the sum of the member masses; the ratio is massDiscrepancy."
+ },
+ "members": {
+  "spiral-galaxy": {
+   "duration": { "orbits": 10, "at": "the median tracer radius (the geometric mean of the inner and outer tracer radii), by the tracer there at t = 0" },
+   "claims": [
+    { "id": "tracers", "kind": "count", "card": "ninety stars orbiting it", "value": 90, "what": "tracers about the bulge at t = 0" },
+    { "id": "visible-speeds", "kind": "cardNumber", "card": "each launched at exactly the speed the visible mass says it should have", "value": 1, "tolerance": 0.02, "unit": "ratio", "measure": "for every tracer, its speed at t = 0 divided by sqrt(G * visible mass inside its radius / radius) (js/darkMatter.js keplerianSpeed about the mass centre), every ratio within 2% of 1" },
+    { "id": "slope", "kind": "pattern", "card": "orbital speed falls away as the inverse square root of radius ... read the slope", "measure": "the Rotation Curve fit exponent (see rules.tracers) is within 0.1 of -0.5 at t = 0 and after 10 orbits at the median radius", "value": -0.5, "bound": 0.1 },
+    { "id": "stable", "kind": "stable", "card": "ninety stars orbiting it", "measure": "no tracer or bulge lost, merged or ejected in 10 orbits at the median radius" },
+    { "id": "scale-model", "kind": "text", "card": "scenario.spiral-galaxy.summary, both languages", "measure": "the English and Spanish summaries each say the scene is a scale model and give its mapping: the text contains 'scale model' (Spanish 'modelo a escala') and '1/30 kpc' (a unit of the scene) ", "needs": ["scale model", "modelo a escala", "1/30 kpc"] }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Open the Rotation Curve panel: the fitted slope reads about -0.5; load Milky Way Rotation and it reads about 0."
+  },
+  "milky-way-rotation": {
+   "duration": { "orbits": 10, "at": "the median tracer radius, as spiral-galaxy" },
+   "claims": [
+    { "id": "flat", "kind": "pattern", "card": "every star moving at the same speed no matter how far out it is", "measure": "with the halo as the row ships it, the Rotation Curve fit exponent (see rules.tracers) is within 0.1 of 0 at t = 0 and after 10 orbits at the median radius", "value": 0, "bound": 0.1 },
+    { "id": "same-speed", "kind": "cardNumber", "card": "every star moving at the same speed", "value": 1, "tolerance": 0.02, "unit": "ratio", "measure": "for every tracer, its speed at t = 0 divided by the mean tracer speed, within 2% of 1" },
+    { "id": "holds-with-halo", "kind": "stable", "card": "this scenario starts with a dark-matter halo switched on, because without one the disc does not survive", "measure": "with the halo on, no tracer or bulge is lost, merged or ejected in 10 orbits at the median radius" },
+    { "id": "comes-apart", "kind": "pattern", "card": "switch the halo off to watch it come apart", "measure": "with galaxy_gravity set to 'newtonian' (the halo off), at least half the tracers are more than twice their starting radius from the mass centre, or ejected, by the end of 10 orbits at the median radius; the time that is first true is recorded", "threshold": 0.5 },
+    { "id": "within-60s", "kind": "pattern", "card": "switch the halo off to watch it come apart", "measure": "seconds of play at 60 frames a second until the comes-apart criterion is first true with the halo off, 3,600 frames at the most", "bound": 60, "unit": "s" },
+    { "id": "scale-model", "kind": "text", "card": "scenario.milky-way-rotation.summary, both languages", "measure": "as spiral-galaxy", "needs": ["scale model", "modelo a escala", "1/30 kpc"] }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Switch the halo off in the Rotation Curve panel and watch the outer stars leave; switch it back on in a fresh load and they stay."
+  },
+  "coma-cluster": {
+   "duration": { "crossings": 10, "at": "a crossing time R / sqrt(<v^2>) with R and <v^2> as in rules.virial, at t = 0" },
+   "claims": [
+    { "id": "members", "kind": "count", "card": "Twenty-four galaxies", "value": 24, "what": "galaxies at t = 0" },
+    { "id": "start-overlaps", "kind": "count", "card": "swarming in a bound cluster (galaxies do not start inside one another)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "stable", "kind": "stable", "card": "a bound cluster", "measure": "no member lost, merged or ejected in 10 crossing times" },
+    { "id": "mass-ratio", "kind": "pattern", "card": "the second answer hundreds of times larger than the first", "measure": "the dynamical to visible mass ratio of rules.virial lies between 100 and 999 inclusive at t = 0 and after 10 crossing times", "range": [100, 999] },
+    { "id": "scale-model", "kind": "text", "card": "scenario.coma-cluster.summary, both languages", "measure": "each summary states the scale: the text contains 'scale model' (Spanish 'modelo a escala'), '87 kpc' and '24 members' (Spanish '24 miembros')", "needs": ["scale model", "modelo a escala", "87 kpc", "24 members", "24 miembros"] }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Select galaxies to read their speeds, work out the virial mass with the instrument and divide by the light: the ratio comes out in the hundreds."
+  },
+  "galactic-collision": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "masses", "kind": "cardNumber", "card": "Two supermassive black holes (1.2M & 1.0M M☉)", "values": [1200000, 1000000], "unit": "Msun", "tolerance": 0.02 },
+    { "id": "holes", "kind": "count", "card": "Two supermassive black holes", "value": 2, "what": "black holes" },
+    { "id": "hundreds", "kind": "pattern", "card": "hundreds of stars representing galactic cores", "measure": "the non-hole bodies number between 100 and 999 inclusive at t = 0", "range": [100, 999] },
+    { "id": "two-galaxies", "kind": "pattern", "card": "galactic cores in collision (two galaxies, one about each hole)", "measure": "at t = 0 each hole has at least 25% of the non-hole bodies bound to it alone (energy about that hole's mass and relative velocity below zero, and nearer to it than to the other hole)", "threshold": 0.25 },
+    { "id": "start-overlaps", "kind": "count", "card": "stellar disruption begins by encounter, not at the start", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "streams", "kind": "pattern", "card": "Witness the formation of tidal streams", "measure": "no body is in a stream (rules.stream) at t = 0 and at least 5% of the non-hole bodies are in a stream at the end of 3,000 t", "threshold": 0.05 },
+    { "id": "merger", "kind": "pattern", "card": "the eventual merger of supermassive black holes", "measure": "the two holes are a bound pair at the end of 3,000 t (energy about each other, with their relative velocity, below zero) or have merged; the merge time, if any, is recorded" },
+    { "id": "within-60s", "kind": "pattern", "card": "Witness the formation of tidal streams", "measure": "seconds of play at 60 frames a second until the streams criterion is first met, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Count the stars about each hole after the first pass; both holes carry a disc and each loses stars into a stream."
+  },
+  "the-pinwheel-galaxy-core": {
+   "duration": { "t": 2000, "until": "2,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "Two intermediate black holes", "value": 2, "what": "black holes" },
+    { "id": "intermediate", "kind": "pattern", "card": "intermediate black holes", "measure": "each hole's mass at t = 0 is between 100 and 100,000 solar masses inclusive", "range": [100, 100000] },
+    { "id": "start-overlaps", "kind": "count", "card": "a stellar disk", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "pinwheel", "kind": "pattern", "card": "The disk forms a rotating pinwheel pattern", "measure": "the second Fourier amplitude of the disc (rules.fourier) is under 0.1 at t = 0 and reaches 0.2 or more at some time in 2,000 t", "threshold": 0.2, "bound": 0.1 },
+    { "id": "slung", "kind": "pattern", "card": "as stars are slung around (the holes move under gravity)", "measure": "each hole's position moves by at least 1% of the starting separation of the two holes over the run, and each hole's velocity direction turns by at least 5 degrees", "threshold": 0.01 },
+    { "id": "within-60s", "kind": "pattern", "card": "The disk forms a rotating pinwheel pattern", "measure": "seconds of play at 60 frames a second until the second Fourier amplitude first reaches 0.2, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the second Fourier amplitude readout (or the eye) as the disc winds up: two arms grow behind the holes."
+  },
+  "tidal-arm-tango": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "Two black holes", "value": 2, "what": "black holes" },
+    { "id": "dance", "kind": "pattern", "card": "Two black holes dance past each other", "measure": "each hole's velocity direction turns by at least 30 degrees over the run, and the separation of the pair changes by more than 20% of its starting value", "threshold": 0.2 },
+    { "id": "start-overlaps", "kind": "count", "card": "flinging stars", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "arms", "kind": "pattern", "card": "flinging stars into massive tidal arms", "measure": "no body is in a stream (rules.stream) at t = 0 and at least 5% of the non-hole bodies are in a stream at the end of 3,000 t", "threshold": 0.05 },
+    { "id": "within-60s", "kind": "pattern", "card": "flinging stars into massive tidal arms", "measure": "seconds of play at 60 frames a second until the arms criterion is first met, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the two holes pass and see which stars leave with each."
+  },
+  "star-cluster": {
+   "duration": { "t": 2000, "until": "2,000 t" },
+   "claims": [
+    { "id": "stars", "kind": "pattern", "card": "main-sequence stars, evolved giants", "measure": "the Star list holds at least 80 bodies at t = 0, and the planet, gas-giant and asteroid lists hold none", "threshold": 80 },
+    { "id": "remnants", "kind": "pattern", "card": "stellar remnants", "measure": "at least one white dwarf and at least one neutron star at t = 0" },
+    { "id": "start-overlaps", "kind": "count", "card": "A gravitationally bound collection", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "bound", "kind": "pattern", "card": "A gravitationally bound collection", "measure": "the total energy (kinetic plus the pairwise potential at the row's G, with softening ignored) of all bodies at t = 0 is below zero" },
+    { "id": "binaries", "kind": "pattern", "card": "binary formation", "measure": "at the end of 2,000 t at least one pair is bound to each other (two-body energy below zero) with a separation under a tenth of the half-mass radius, and each is the other's nearest neighbour", "threshold": 1 },
+    { "id": "encounters", "kind": "pattern", "card": "stellar encounters", "measure": "during the run at least one pair of bodies comes closer than a twentieth of the half-mass radius, the number of such pairs recorded", "threshold": 1 }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Count the stars, the giants and the remnants in the cluster, then watch for pairs that stay together."
+  },
+  "stellar-nursery": {
+   "duration": { "t": 600, "until": "600 t" },
+   "claims": [
+    { "id": "young-stars", "kind": "pattern", "card": "A dense cluster of young stars", "measure": "the Star list holds at least 50 bodies at t = 0", "threshold": 50 },
+    { "id": "hole", "kind": "pattern", "card": "around a proto-black hole", "measure": "exactly one black hole at t = 0 and its mass is at least that of the heaviest star", "value": 1 },
+    { "id": "start-overlaps", "kind": "count", "card": "young stars that interact and eject, not ones that start in contact", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "survivors", "kind": "pattern", "card": "Watch interactions and ejections as the cluster evolves", "measure": "at least half of the bodies present at t = 0 are still present at the end of 600 t", "threshold": 0.5 },
+    { "id": "ejections", "kind": "pattern", "card": "Watch interactions and ejections", "measure": "at least one body is ejected (the 'stable' rule's definition) during 600 t; the number is recorded", "threshold": 1 },
+    { "id": "within-60s", "kind": "pattern", "card": "Watch interactions and ejections", "measure": "seconds of play at 60 frames a second until the first ejection, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the cluster for ejected stars and see how many remain after the hole has pulled the rest in."
+  },
+  "alien-dyson-swarm-collapse": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "satellites", "kind": "pattern", "card": "A hypothetical Dyson swarm of artificial satellites", "measure": "at least 100 bodies of at most 0.01 solar masses each at t = 0", "threshold": 100 },
+    { "id": "hole", "kind": "count", "card": "a black hole", "value": 1, "what": "black holes" },
+    { "id": "start-overlaps", "kind": "count", "card": "a swarm", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "orbiting-start", "kind": "pattern", "card": "after a catastrophic orbital failure (before the failure the swarm orbits)", "measure": "at t = 0 at least 90% of the satellites are bound to the hole (energy about it below zero)", "threshold": 0.9 },
+    { "id": "falls-in", "kind": "pattern", "card": "falls into a black hole", "measure": "more than half the satellites present at t = 0 are absorbed by the hole (gone from the lists while the hole remains) by the end of 3,000 t", "threshold": 0.5 },
+    { "id": "within-60s", "kind": "pattern", "card": "falls into a black hole", "measure": "seconds of play at 60 frames a second until the first satellite is absorbed, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the swarm: the ring of satellites spirals into the hole and the count at the readout falls."
+  },
+  "kessler-cascade": {
+   "duration": { "t": 1000, "until": "1,000 t" },
+   "claims": [
+    { "id": "micro-stars", "kind": "pattern", "card": "Hundreds of micro-stars", "measure": "between 100 and 999 inclusive bodies other than the hole at t = 0", "range": [100, 999] },
+    { "id": "start-overlaps", "kind": "count", "card": "colliding as the run proceeds, not at the start", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "orbiting", "kind": "pattern", "card": "orbiting chaotically", "measure": "at t = 0 at least 90% of the bodies are bound to the hole (energy about it below zero)", "threshold": 0.9 },
+    { "id": "collisions", "kind": "pattern", "card": "colliding", "measure": "at least one merger (the body count falls while the hole remains) in 1,000 t; the merger count is recorded", "threshold": 1 },
+    { "id": "ejections", "kind": "pattern", "card": "ejecting", "measure": "at least one body ejected (the 'stable' rule's definition, with the hole counted in the energy) in 1,000 t; the number is recorded", "threshold": 1 },
+    { "id": "debris-cloud", "kind": "pattern", "card": "like a debris cloud", "measure": "at least 100 bodies other than the hole remain at the end of 1,000 t, the count recorded", "threshold": 100 },
+    { "id": "within-60s", "kind": "pattern", "card": "colliding and ejecting", "measure": "seconds of play at 60 frames a second until the first merger, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "KEEP",
+   "discovery": "Watch the cloud for merging and escaping bodies and read the body count."
+  },
+  "star-frisbee": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "hole", "kind": "count", "card": "a rogue black hole", "value": 1, "what": "black holes" },
+    { "id": "start-overlaps", "kind": "count", "card": "a dense stellar disk", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "speed", "kind": "cardNumber", "card": "the row's comment: the hole moves at 500 km/s", "value": 500, "unit": "km/s", "tolerance": 0.02, "measure": "the hole's speed relative to the disc's mass centre at t = 0, converted with the row's G (a year at that G is 365.25 days)" },
+    { "id": "flyby", "kind": "pattern", "card": "thrown past a rogue black hole", "measure": "the hole starts farther than 3 disc radii (the radius containing 90% of the disc bodies about their mass centre) from the disc's mass centre and comes within one disc radius of it during 3,000 t", "threshold": 3 },
+    { "id": "survival", "kind": "pattern", "card": "Will it be shredded or survive the flyby?", "measure": "the number of disc bodies (every body but the hole) lost, merged or ejected by 3,000 t exceeds the number lost in a control run of the same world with the hole removed, the two counts recorded", "threshold": 1 },
+    { "id": "within-60s", "kind": "pattern", "card": "thrown past", "measure": "seconds of play at 60 frames a second until the hole first comes within one disc radius of the disc, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the hole cross the disc and count the stars it takes with it; compare a disc with no hole."
+  }
+ }
+}

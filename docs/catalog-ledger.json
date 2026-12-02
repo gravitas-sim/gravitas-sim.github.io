@@ -9155,7 +9155,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME the card (scale model and its mapping, both languages); the disc also scatters in 10 orbits (slope -0.44 to -0.80 or -0.37) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9166,7 +9166,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME the card (scale model and its mapping); flat curve confirmed; halo off comes apart in 7.5 s of play (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9177,7 +9177,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (virial mass ratio 17 to 18, not hundreds, at the row's G of 1; 3 to 4 start overlaps) and REFRAME (scale statement, 87 kpc, 24 members) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9353,7 +9353,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate at the end of the run and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three, quiet machine): 1.7 ms at the start and 0.14 ms at the end of 20,000 frames against 1.7 and 0.055 ms with the old box at 375x812; live bodies 255, 198, 189, 187, 189 by quarter against 255 to 156.",
+      "reason": "Measured, not yet revised: CORRECT (no Star bodies; 26 start overlaps; no binary at the end) (D-R4-466-02) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate at the end of the run and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three, quiet machine): 1.7 ms at the start and 0.14 ms at the end of 20,000 frames against 1.7 and 0.055 ms with the old box at 375x812; live bodies 255, 198, 189, 187, 189 by quarter against 255 to 156.",
       "pr": null
     },
     {
@@ -9551,7 +9551,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
+      "reason": "Measured, not yet revised: REFRAME the card for the hole masses (the row holds 1,200 and 1,000 solar masses) and CORRECT the populations (second hole has 7% of the bodies; 3 start overlaps); stepped claims NOT RUN beyond one rate and seed (D-R4-466-02) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
       "pr": null
     },
     {
@@ -9595,7 +9595,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (Static holes do not move; 15 start overlaps; under 1 step an orbit) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9606,7 +9606,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (no flyby: the hole starts inside the disc; every disc body is lost with or without it) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9617,7 +9617,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: REFRAME or CORRECT (300 bodies fall to 12 to 19 in 1,000 t: not a debris cloud) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9628,7 +9628,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (27 light bodies; 150 start overlaps; 28% bound at the start) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9639,7 +9639,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (holes turn 0.1 degrees; 16 steps an orbit); arms form (12.5%) (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9683,7 +9683,7 @@
       "planning": "CORRECT",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "",
+      "reason": "Measured, not yet revised: CORRECT (94 start overlaps; 127 of 128 gone by 600 t; hole lighter than the heaviest star) (D-R4-466-02)",
       "pr": null
     },
     {
