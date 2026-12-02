@@ -1329,6 +1329,27 @@ function runChild(id, rates) {
 async function main() {
   const argv = process.argv.slice(2);
   const arg = n => (argv.includes(n) ? argv[argv.indexOf(n) + 1] : undefined);
+  if (argv.includes('--text-only')) {
+    // Re-read the card-text claims from the catalogs into the record on disk,
+    // without stepping anything: a card change flips its own text rows.
+    const file = new URL(RECORD_FILE, ROOT);
+    const record = JSON.parse(readFileSync(file, 'utf8'));
+    for (const [id, spec] of Object.entries(CLAIMS.members)) {
+      const texts = Object.fromEntries(
+        spec.claims.filter(c => c.kind === 'text').map(c => [c.id, c])
+      );
+      if (!Object.keys(texts).length) continue;
+      const m = record.members[id];
+      m.rows = m.rows.map(r => {
+        const c = texts[r.claim];
+        return c ? { rate: r.rate, seed: r.seed, ...textRow(c, id) } : r;
+      });
+      m.verdictSuggested = verdictFrom(m.rows, spec.claims);
+    }
+    writeFileSync(file, JSON.stringify(record, null, 2) + '\n');
+    console.log(`refreshed the text claims in ${RECORD_FILE}`);
+    return;
+  }
   const rates = arg('--rates')?.split(',');
   if (argv.includes('--member')) {
     const res = measureMember(arg('--member'), {
