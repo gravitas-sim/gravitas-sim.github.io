@@ -245,7 +245,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // them elliptical, on random orbits at 0.55 to 1.05 of the speed the members
   // and the halo together set.
   // prettier-ignore
-  'coma-cluster': { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5 } } }] },
+  'coma-cluster': { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5, apart: 300 } } }] }, // Revision 2 (1 in js/shareState.js): no two members start in contact (twice the 150 u drawn radius)
   // Revision 2 (1 is in js/shareState.js): stars 1.2 AU apart, planets past Holman and Wiegert's 2.43 separations.
   // prettier-ignore
   'binary-star-system': { keep: ['Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], recenter: true, steps: [
@@ -748,16 +748,41 @@ const populationRules = {
     );
     const totalMass = p.members * MEMBER + haloMass;
     const vScale = Math.sqrt((G * totalMass) / p.radius);
+    const placed = [];
     for (let i = 0; i < p.members; i++) {
       const r = p.radius * Math.pow(Math.random(), p.concentration);
       const theta = Math.random() * 2 * Math.PI;
       const speed = vScale * (p.speedFloor + Math.random() * p.speedSpread);
       const phi = Math.random() * 2 * Math.PI;
+      const pos = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
+      // With `apart`, a member that starts closer than that to an earlier one
+      // (two drawn radii, so no two start in contact) is moved straight out of it,
+      // or walked out along its own ray; no further draw is made.
+      if (p.apart) {
+        const clear = () =>
+          placed.every(o => Math.hypot(pos.x - o.x, pos.y - o.y) >= p.apart);
+        for (let pass = 0; pass < 50 && !clear(); pass++)
+          for (const o of placed) {
+            const d = Math.hypot(pos.x - o.x, pos.y - o.y);
+            if (d >= p.apart) continue;
+            const a = d > 1e-9 ? Math.atan2(pos.y - o.y, pos.x - o.x) : theta;
+            pos.x = o.x + Math.cos(a) * p.apart;
+            pos.y = o.y + Math.sin(a) * p.apart;
+          }
+        const r0 = Math.hypot(pos.x, pos.y) || 1;
+        const ux = pos.x / r0;
+        const uy = pos.y / r0;
+        for (let rr = r0; !clear(); rr += 1) {
+          pos.x = ux * rr;
+          pos.y = uy * rr;
+        }
+        placed.push({ x: pos.x, y: pos.y });
+      }
       yield {
         type: 'Galaxy',
         ctor: MEMBER,
         args: [i < p.ellipticals ? 'elliptical' : 'spiral'],
-        pos: { x: r * Math.cos(theta), y: r * Math.sin(theta) },
+        pos,
         vel: { x: speed * Math.cos(phi), y: speed * Math.sin(phi) },
         assign: {},
       };

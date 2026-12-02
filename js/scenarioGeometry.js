@@ -84,7 +84,7 @@ export const GEOMETRY_RULES = Object.freeze({
     namePrefix: T, starColor: C }),
   // Members of a bound cluster in a halo, on random orbits.
   'bound-cluster': spec({ members: N, radius: P, memberMassSuns: P, ellipticals: N,
-    concentration: P, speedFloor: P, speedSpread: P }),
+    concentration: P, speedFloor: P, speedSpread: P, apart: optional(P) }),
   // The generated planets, gas giants and asteroids on circular orbits about the
   // origin, at the speed for the mass of the first `centralStars` stars (or the
   // first `centralHoles` black holes): planets

@@ -2127,9 +2127,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the fastest member crossing the cluster radius",
-        "period": 73.8253,
+        "period": 54.4559,
         "step": 0.00961538,
-        "stepsPerPeriod": 7677.83,
+        "stepsPerPeriod": 5663.41,
         "minimum": 200,
         "finding": false
       },
@@ -2151,13 +2151,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2172,15 +2172,15 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "0 gone, 1 ejected; run 1300.4 t"
+          "note": "0 gone, 1 ejected; run 1302.6 t"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "mass-ratio",
           "value": [
-            18.493,
-            26.775
+            18.523,
+            22.296
           ],
           "bound": {
             "range": [
@@ -2191,7 +2191,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2621.4 u, <v^2> 406.34, dynamical mass 1775.3 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2625.7 u, <v^2> 406.34, dynamical mass 1778.2 Msun, visible 96 Msun"
         },
         {
           "rate": 30,
@@ -2222,13 +2222,13 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2243,15 +2243,15 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "0 gone, 1 ejected; run 1300.4 t"
+          "note": "0 gone, 1 ejected; run 1302.6 t"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "mass-ratio",
           "value": [
-            18.493,
-            25.653
+            18.523,
+            22.093
           ],
           "bound": {
             "range": [
@@ -2262,7 +2262,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2621.4 u, <v^2> 406.34, dynamical mass 1775.3 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2625.7 u, <v^2> 406.34, dynamical mass 1778.2 Msun, visible 96 Msun"
         },
         {
           "rate": 60,
@@ -2293,13 +2293,13 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2314,15 +2314,15 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "0 gone, 1 ejected; run 1300.4 t"
+          "note": "0 gone, 1 ejected; run 1302.6 t"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "mass-ratio",
           "value": [
-            18.493,
-            27.484
+            18.523,
+            29.647
           ],
           "bound": {
             "range": [
@@ -2333,7 +2333,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2621.4 u, <v^2> 406.34, dynamical mass 1775.3 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2625.7 u, <v^2> 406.34, dynamical mass 1778.2 Msun, visible 96 Msun"
         },
         {
           "rate": 120,
@@ -2364,13 +2364,13 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2385,15 +2385,15 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "0 gone, 0 ejected; run 1453.5 t"
+          "note": "0 gone, 0 ejected; run 1454.3 t"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "mass-ratio",
           "value": [
-            16.73,
-            37.419
+            16.739,
+            32.279
           ],
           "bound": {
             "range": [
@@ -2404,7 +2404,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2730.5 u, <v^2> 352.92, dynamical mass 1606.1 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2732.1 u, <v^2> 352.92, dynamical mass 1607 Msun, visible 96 Msun"
         },
         {
           "rate": 30,
@@ -2435,13 +2435,13 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2456,15 +2456,15 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "0 gone, 0 ejected; run 1453.5 t"
+          "note": "0 gone, 0 ejected; run 1454.3 t"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "mass-ratio",
           "value": [
-            16.73,
-            29.288
+            16.739,
+            27.969
           ],
           "bound": {
             "range": [
@@ -2475,7 +2475,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2730.5 u, <v^2> 352.92, dynamical mass 1606.1 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2732.1 u, <v^2> 352.92, dynamical mass 1607 Msun, visible 96 Msun"
         },
         {
           "rate": 60,
@@ -2506,13 +2506,13 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -2527,15 +2527,15 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "0 gone, 0 ejected; run 1453.5 t"
+          "note": "0 gone, 0 ejected; run 1454.3 t"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "mass-ratio",
           "value": [
-            16.73,
-            35.429
+            16.739,
+            35.069
           ],
           "bound": {
             "range": [
@@ -2546,7 +2546,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "ratio at t = 0 and at the end; R 2730.5 u, <v^2> 352.92, dynamical mass 1606.1 Msun, visible 96 Msun"
+          "note": "ratio at t = 0 and at the end; R 2732.1 u, <v^2> 352.92, dynamical mass 1607 Msun, visible 96 Msun"
         },
         {
           "rate": 120,
@@ -2564,13 +2564,11 @@
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "start-overlaps",
           "stable",
           "mass-ratio"
         ],
         "notRun": [],
         "leans": {
-          "start-overlaps": "REFRAME",
           "stable": "CORRECT",
           "mass-ratio": "CORRECT"
         }

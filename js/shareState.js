@@ -163,6 +163,17 @@ export const SCENARIO_REVISIONS = {
       })(),
     },
   },
+  // Revision 2 keeps no two members within 300 units of each other (twice their
+  // drawn radius of 150), so none starts in contact; revision 1 drew three or
+  // four such pairs under the two review seeds. The draws are the same.
+  'coma-cluster': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: {
+      // prettier-ignore
+      1: { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5 } } }] },
+    },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>
