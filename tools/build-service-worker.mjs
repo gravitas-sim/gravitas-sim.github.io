@@ -676,22 +676,19 @@ export const NEVER_PRECACHED = [
   // Its addendum's step-budget rule, in the same position: only the validator and the tests import it.
   /^js\/lab3d\/stepBudget\.js$/,
   // The orbit geometry overlay and the Sizes statement (D-R4-447-08): the two lazy modules, the
-  // geometry, the two-body
-  // model and its settings reader only the overlay imports, and their words. Kept by the service
-  // worker after their first online use, not installed: the first-visit tier has almost no room
-  // under a data-budget ceiling the standing size approval does not cover.
-  /^js\/(orbitGeometry|orbitGeometryOverlay|sizeStatement|twoBodyModel|twoBodySettings)\.js$/,
+  // geometry only the overlay imports, and their words. Kept by the service worker after their
+  // first online use, not installed: the first-visit tier has almost no room under a data-budget
+  // ceiling the standing size approval does not cover. The two-body model and its settings reader
+  // are not here: the object inspector imports them too, so a lesson's Take reading needs them
+  // offline (they are in the idle tier's lesson canvas group). js/orbitGeometry.js is not here
+  // either: the inspector's edit form (js/inspectorEdit.js) imports it statically.
+  /^js\/(orbitGeometryOverlay|sizeStatement)\.js$/,
   /^js\/i18n\/(en|es)\.orbitGeometry\.js$/,
   // The rail's Overlays list, its registry and the Roche, Hill and grid drawing, and their words
   // (D-R4-468-06): fetched when the list is first opened or a ring first asked for; kept by the
   // service worker after that first online use, not installed, for the same reason.
   /^js\/(overlayRegistry|overlayList|overlayRings)\.js$/,
   /^js\/i18n\/(en|es)\.overlayViews\.js$/,
-  // The scene's words and the Tools barycenter marker (D-R4-449-06): fetched by the canvas
-  // description's first rebuild, with the source names and their two word files; kept after
-  // their first online use, not installed, for the same reason.
-  /^js\/(sceneStatement|engine\/sources)\.js$/,
-  /^js\/i18n\/(en|es)\.scene\.js$/,
   // The figures drawn from the model and their declaration list: fetched when a step declares
   // one (no shipped lesson does yet), so an install has no use for them. A lesson that adopts
   // a figure deletes this entry, so its figure works offline from the first visit.
@@ -800,8 +797,13 @@ export const IDLE_TIER = [
     // The lesson canvas (js/lessonCanvas.js), its words and the size facts its
     // description fetches on its first rebuild: the tides lesson declares a
     // quiet canvas, so a lesson nobody opened before the network went needs them.
+    // Also the scene's words and the source names (D-R4-449-06), which the canvas
+    // description's first rebuild and the object inspector fetch, and the two-body model
+    // and its settings reader (D-R4-447-08), which the inspector's orbit rows import:
+    // a lesson's Take reading selects an object and reads these, so a student
+    // offline after the first load needs them (D-R4-OFFLINE-01).
     'lesson canvas',
-    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/i18n\/(en|es)\.(canvas|sizes)\.js)$/,
+    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene)\.js)$/,
   ],
   [
     'data tables',
