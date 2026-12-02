@@ -86,7 +86,8 @@ const COMMON = [
 ];
 const NO_COUNT = 'Its card states no count.';
 const READABLE = {
-  'alien-dyson-swarm-collapse': NO_COUNT,
+  'alien-dyson-swarm-collapse':
+    'Its card says "150 satellites"; the low tier builds 60 (num_micro_stars 150 capped to 60).',
   'black-hole-billiards': NO_COUNT,
   'exoplanet-lab':
     'Its card says "120+ exoplanets"; the low tier builds 12 planets and 4 gas giants.',
@@ -111,7 +112,8 @@ const READABLE = {
     'Its card gives the holes as 60 and 3 solar masses, which the tier does not change; it states no count.',
   'slingshot-gauntlet': NO_COUNT,
   'star-cluster': NO_COUNT,
-  'star-frisbee': NO_COUNT,
+  'star-frisbee':
+    'Its card says "30 stars": all 30 are built at both tiers, in the same places with the same masses.',
   'stellar-graveyard':
     'Its card counts "3 black holes, 5 neutron stars, and 8 white dwarfs", all uncut, so it holds; the 200 asteroids of its "extensive debris fields" become 40.',
   'stellar-nursery': NO_COUNT,
