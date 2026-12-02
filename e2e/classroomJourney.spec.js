@@ -549,7 +549,7 @@ for (const m of MODES) {
         if (m.reduced)
           expect(
             await page.evaluate(
-              () => matchMedia('(prefers-reduced-motion: reduce)').matches
+              () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
             )
           ).toBe(true);
         const rows = await walkAssignment(page, app, testInfo, {
