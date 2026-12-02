@@ -9551,7 +9551,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME the card for the hole masses (the row holds 1,200 and 1,000 solar masses) and CORRECT the populations (second hole has 7% of the bodies; 3 start overlaps); stepped claims NOT RUN beyond one rate and seed (D-R4-466-02)",
+      "reason": "Measured, not yet revised: REFRAME the card for the hole masses (the row holds 1,200 and 1,000 solar masses) and CORRECT the populations (second hole has 7% of the bodies; 3 start overlaps); stepped claims NOT RUN beyond one rate and seed (D-R4-466-02) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
       "pr": null
     },
     {

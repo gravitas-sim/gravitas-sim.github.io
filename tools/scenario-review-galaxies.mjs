@@ -1191,6 +1191,37 @@ function drawsHere(id) {
 export const seedsFor = id =>
   drawsRandomly(id) || drawsHere(id) ? AUDIT_SEEDS : [1];
 
+/**
+ * Rows whose pass reads a state the world already holds at t = 0, not an event
+ * that follows one: the note says so (the status is unchanged; the register
+ * does not cite them as passes).
+ */
+const ARTIFACTS = {
+  'galactic-collision': {
+    merger:
+      'start-overlap artifact, not cited as a pass: the holes merge within the first steps because 3 pairs overlap at t = 0; an event must follow a state absent at t = 0',
+    streams:
+      'one stepped run only (seed audit, 30 frames a second); not cited as a pass',
+    'within-60s':
+      'one stepped run only (seed audit, 30 frames a second), within 4 s of its bound; not cited as a pass',
+  },
+  'star-frisbee': {
+    'within-60s':
+      'start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample',
+  },
+};
+
+/** Add the artifact notes to a member's rows (status and values untouched). */
+export function annotate(id, rows) {
+  const notes = ARTIFACTS[id];
+  if (!notes) return rows;
+  return rows.map(r =>
+    notes[r.claim] && r.pass === true
+      ? { ...r, note: `${r.note}; ${notes[r.claim]}`.replace(/^; /, '') }
+      : r
+  );
+}
+
 export function measureMember(
   id,
   { rates = Object.keys(RATES), log = false } = {}
@@ -1218,7 +1249,7 @@ export function measureMember(
           `[${id}] seed ${seed}, ${rate} fps done (${res.steps.steps} steps, step ${sig(res.steps.plan.step, 4)}) (${((Date.now() - t0) / 1000).toFixed(0)} s)\n`
         );
     }
-  return { id, seeds, rows, stepsPerPeriod: spp };
+  return { id, seeds, rows: annotate(id, rows), stepsPerPeriod: spp };
 }
 
 function table(result) {

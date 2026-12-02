@@ -2693,7 +2693,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "bodies beyond 3 disc radii (R_d 2700.7 u, 90% radius at t = 0) of every hole; 428 of 970 bodies present at the end"
+          "note": "bodies beyond 3 disc radii (R_d 2700.7 u, 90% radius at t = 0) of every hole; 428 of 970 bodies present at the end; one stepped run only (seed audit, 30 frames a second); not cited as a pass"
         },
         {
           "rate": 30,
@@ -2707,7 +2707,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the stream criterion after 56.07 s of play"
+          "note": "the stream criterion after 56.07 s of play; one stepped run only (seed audit, 30 frames a second), within 4 s of its bound; not cited as a pass"
         },
         {
           "rate": 30,
@@ -2719,7 +2719,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "merged at t = 2.1333"
+          "note": "merged at t = 2.1333; start-overlap artifact, not cited as a pass: the holes merge within the first steps because 3 pairs overlap at t = 0; an event must follow a state absent at t = 0"
         },
         {
           "rate": 60,
@@ -6709,7 +6709,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.06667 s of play"
+          "note": "the hole coming within one disc radius after 0.06667 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         },
         {
           "rate": 60,
@@ -6797,7 +6797,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.03333 s of play"
+          "note": "the hole coming within one disc radius after 0.03333 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         },
         {
           "rate": 120,
@@ -6885,7 +6885,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.01667 s of play"
+          "note": "the hole coming within one disc radius after 0.01667 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         },
         {
           "rate": 30,
@@ -6973,7 +6973,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.06667 s of play"
+          "note": "the hole coming within one disc radius after 0.06667 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         },
         {
           "rate": 60,
@@ -7061,7 +7061,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.03333 s of play"
+          "note": "the hole coming within one disc radius after 0.03333 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         },
         {
           "rate": 120,
@@ -7149,7 +7149,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the hole coming within one disc radius after 0.01667 s of play"
+          "note": "the hole coming within one disc radius after 0.01667 s of play; start-state artifact, not cited as a pass: the hole starts 27 u inside a 302 u disc, so it is already within one disc radius at the first sample"
         }
       ],
       "verdictSuggested": {
