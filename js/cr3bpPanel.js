@@ -953,9 +953,14 @@ const inLesson = () =>
   typeof document !== 'undefined' &&
   Boolean(document.querySelector('#investigationPanel:not([hidden])'));
 
-/** The pair is a restricted problem, tracer or not (the test puts one back). */
+/**
+ * The pair is a restricted problem, tracer or not (the test puts one back),
+ * in the lab's own world: only its rebuild reads the lagrange_tracer_*
+ * settings the test writes; elsewhere it would discard the world.
+ */
 const pairHolds = system =>
   Boolean(
+    current_scenario_name === 'lagrange-point-lab' &&
     system?.mu &&
     (system.verdict.violations || []).every(v => v === VIOLATION.NO_TRACER)
   );

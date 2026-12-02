@@ -4,5 +4,5 @@
 export const EN_STEPSTATEMENT = {
   'instrument.stopwatch.step': 'Step',
   'instrument.stopwatch.stepFollowsFrame':
-    'follows the frame rate in this scene: over 100 orbits the Earth ends 0.08, 0.31, 1.2 and 2.8 percent of its orbit’s size off at 120, 60 and 30 frames a second and the slowest frame',
+    'follows the frame rate in this scene. For scale, in a test with the Earth’s orbit over 100 orbits the Earth ends 0.08, 0.31, 1.2 and 2.8 percent of its orbit’s size off at 120, 60 and 30 frames a second and the slowest frame; other scenes differ',
 };
