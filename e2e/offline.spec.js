@@ -16,6 +16,8 @@
 // only these tests want it.
 // =============================================================================
 
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
 import { test, expect, requireScenarioKey } from './fixtures.js';
 
 /* global fetch, navigator, ServiceWorker, requestIdleCallback, caches */
@@ -385,6 +387,14 @@ test.describe('the application survives the network going away', () => {
     page,
     app,
   }) => {
+    // Every URL the page itself asks for. The worker keeps what the page
+    // fetches online, and a few of those modules (the canvas description's
+    // scene words) are also listed in the idle tier, so the cache holding them
+    // says the page used them, not that the worker installed the tier.
+    const requested = new Set();
+    page.on('request', request => {
+      requested.add(new URL(request.url()).pathname);
+    });
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'connection', {
         value: { saveData: true },
@@ -417,12 +427,32 @@ test.describe('the application survives the network going away', () => {
       () =>
         new Promise(r => requestIdleCallback(() => r(), { timeout: 20_000 }))
     );
-    const { asks, status } = await page.evaluate(async () => {
+    const { asks, status, cached } = await page.evaluate(async () => {
       const m = await import('/js/offline.js');
-      return { asks: window.__idleAsks, status: await m.cacheStatus(2000) };
+      const status = await m.cacheStatus(2000);
+      const cache = await caches.open(status.version);
+      const cached = (await cache.keys()).map(r => new URL(r.url).pathname);
+      return { asks: window.__idleAsks, status, cached };
     });
     expect(asks).toBe(0);
-    expect(status.idleCached).toBe(0);
+    // The idle list is the one the worker installs from.
+    const scope = {};
+    vm.runInNewContext(
+      readFileSync(new URL('../sw-manifest.js', import.meta.url), 'utf8'),
+      { self: scope }
+    );
+    const idle = (scope.__GRAVITAS_PRECACHE_IDLE || []).map(
+      url => new URL(url, 'http://localhost/').pathname
+    );
+    expect(idle.length, 'the idle list was not read').toBe(status.idleCount);
+    // Any idle file in the cache is one the page fetched for itself; the
+    // tier's other files, the bulk of it, were never installed.
+    const idleSet = new Set(idle);
+    const unasked = cached.filter(
+      path => idleSet.has(path) && !requested.has(path)
+    );
+    expect(unasked, 'idle files cached without being requested').toEqual([]);
+    expect(status.idleCached).toBeLessThan(status.idleCount / 10);
   });
 
   test('the cache is named for its contents, so a rebuild can invalidate it', async ({
