@@ -24,7 +24,7 @@
         "requests": 115
       },
       "kepler": {
-        "kb": 2765.0,
+        "kb": 2765.1,
         "requests": 150
       },
       "transit": {
@@ -36,7 +36,7 @@
         "requests": 150
       },
       "largest-lesson": {
-        "kb": 3017.3,
+        "kb": 3017.4,
         "requests": 158
       },
       "observatory": "the Observatory with one observation open: read from tools/route-budgets.json"
