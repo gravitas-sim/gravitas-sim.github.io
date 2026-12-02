@@ -15,10 +15,12 @@ the release rather than in the tag.
 
 ### Added
 
+- The inspector edits a body's mass, position and velocity from typed values with units (a decimal comma in Spanish), held until Apply; a refused value says which limit it hit, a typed mass that would turn the body into another kind says so before Apply, the staged orbit is drawn dashed as "if applied", the two-body elements can fill the state, and every edit and a delete can be undone and redone (register row D-R4-476-01; visible). The mass slider is gone and its ranges now come from the placement dialog's.
 - My work shows a student's lesson readings as rows (value, unit, instrument, object, step, simulation clock, "From a lesson") and the answers to a step a lesson has since replaced as "Answered in an earlier version", counted apart and never compared with the current key; assignment rows open the activity at its own link and show a name and due date where the record has them (register row D-R4-370-01; visible).
 
 ### Fixed
 
+- Deleting a body from the inspector now marks the world as hand-edited, so a seeded link made afterwards no longer rebuilds the deleted body (register row D-R4-476-01; visible).
 - The assignment builder's step picker keeps keyboard focus on a step after it is ticked; the list was redrawn and focus fell back to the page (register row D-R4-371-04; visible).
 - The instructor portal's page heading now comes before its first section heading, whichever of the login and the resources is shown (register row D-R4-371-05; visible).
 - The restricted three-body panel's Jacobi constant, open necks and table now follow the tracer after a burn; they were written only when the world was rebuilt, so the Lagrange lesson's "watch C fall in the panel" showed a number that never moved (register row D-R4-350-03; visible).

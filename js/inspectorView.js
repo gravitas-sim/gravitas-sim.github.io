@@ -14,7 +14,6 @@
 // =============================================================================
 import {
   renderDetails,
-  patchDetails,
   splitIdentity,
   ensureChartReady,
   updateEnergyChart,
@@ -60,7 +59,6 @@ import {
   HALLEY_MASS_UNIT,
   CERES_MASS_UNIT,
   JUPITER_MASS_UNIT,
-  GAS_GIANT_TO_STAR_THRESHOLD,
   Planet,
   GasGiant,
   Asteroid,
@@ -68,8 +66,13 @@ import {
   BlackHole,
   NeutronStar,
   clearObjectEnergyHistory,
+  resetConservationBaseline,
+  bumpWorldGeneration,
 } from './physics.js';
-import { debugLog, solarHTML } from './utils.js';
+import { MASS_FIELD } from './place/massChoice.js';
+import { MASS_UNIT_SIM, kindChange } from './propertyTable.js';
+import { mountBodyEdit } from './inspectorEdit.js';
+import { debugLog } from './utils.js';
 import {
   WORLD,
   BARYCENTER,
@@ -537,277 +540,117 @@ export const paintInspectorHeader = view => {
 };
 
 export const massControlModel = (object, type) => {
-  debugLog('Creating mass slider for:', type, object);
-  let currentMass, minMass, maxMass, massUnit, massLabel;
-
+  debugLog('Creating mass readout for:', type, object);
+  const unit = MASS_FIELD[type]?.unit;
+  if (!unit) return null;
+  // The count the class carries where it has one; the mass over the unit
+  // otherwise. The Ceres count of an asteroid is shown in Earth masses, as the
+  // inspector always has.
+  let current;
+  let symbol;
   switch (type) {
-    case 'BlackHole':
-      currentMass = object.mass / SOLAR_MASS_UNIT;
-      minMass = 0.1;
-      maxMass = 1000;
-      massUnit = 'M<sub class="solar-sub">\u2609</sub>';
-      massLabel = 'Object Mass';
-      break;
-    case 'Star':
-      currentMass = object.massInSuns || object.mass / SOLAR_MASS_UNIT;
-      minMass = 0.08; // Lower minimum to allow very low mass stars
-      maxMass = 100;
-      massUnit = 'M<sub class="solar-sub">\u2609</sub>';
-      massLabel = 'Object Mass';
-      break;
-    case 'NeutronStar':
-      currentMass = object.massInSuns || object.mass / SOLAR_MASS_UNIT;
-      minMass = 1.0;
-      maxMass = 3.0;
-      massUnit = 'M<sub class="solar-sub">\u2609</sub>';
-      massLabel = 'Object Mass';
-      break;
-    case 'WhiteDwarf':
-      currentMass = object.massInSuns || object.mass / SOLAR_MASS_UNIT;
-      minMass = 0.1;
-      maxMass = 1.4;
-      massUnit = 'M<sub class="solar-sub">\u2609</sub>';
-      massLabel = 'Object Mass';
+    case 'Asteroid':
+      current = object.mass / EARTH_MASS_UNIT;
+      symbol = 'M<sub class="solar-sub">\u2295</sub>';
       break;
     case 'Planet':
-      currentMass = object.massInEarths || object.mass / EARTH_MASS_UNIT;
-      minMass = 0.01;
-      maxMass = 10;
-      massUnit = 'M<sub class="solar-sub">\u2295</sub>';
-      massLabel = 'Object Mass';
+      current = object.massInEarths || object.mass / EARTH_MASS_UNIT;
+      symbol = 'M<sub class="solar-sub">\u2295</sub>';
       break;
     case 'GasGiant':
-      currentMass = object.massInJupiters || object.mass / JUPITER_MASS_UNIT;
-      minMass = 0.1;
-      maxMass = 100; // Extended to allow transformation to star (threshold is 80 M♃)
-      massUnit = 'M<sub class="solar-sub">\u2643</sub>';
-      massLabel = 'Object Mass';
-      break;
-    case 'Asteroid':
-      currentMass = object.mass / EARTH_MASS_UNIT;
-      minMass = 0.0001;
-      maxMass = 0.1;
-      massUnit = 'M<sub class="solar-sub">\u2295</sub>';
-      massLabel = 'Object Mass';
+      current = object.massInJupiters || object.mass / JUPITER_MASS_UNIT;
+      symbol = 'M<sub class="solar-sub">\u2643</sub>';
       break;
     case 'Comet':
-      currentMass = object.massInComets ?? object.mass / HALLEY_MASS_UNIT;
-      minMass = 0.001;
-      maxMass = 1.0;
-      massUnit = 'C';
-      massLabel = 'Object Mass';
+      current = object.massInComets ?? object.mass / HALLEY_MASS_UNIT;
+      symbol = 'C';
+      break;
+    case 'BlackHole':
+      current = object.mass / SOLAR_MASS_UNIT;
+      symbol = 'M<sub class="solar-sub">\u2609</sub>';
       break;
     default:
-      return null;
+      current = object.massInSuns || object.mass / SOLAR_MASS_UNIT;
+      symbol = 'M<sub class="solar-sub">\u2609</sub>';
   }
-
   // Returns a view model rather than markup: js/inspectorPanel.js owns the
-  // HTML now, and the ranges and units are the part that belongs here, next to
-  // the object types they describe. massLabel is no longer rendered - the
-  // control is labeled "Mass" in one compact row - but the switch above still
-  // sets it, so it is read here to keep the linter honest about the branch.
-  void massLabel;
+  // HTML. The range a typed mass may take is in the property table
+  // (js/place/propertyTable.js), shared with the placement dialog.
   return {
     objectId: object.id ?? 'unknown',
-    min: minMass,
-    max: maxMass,
-    step: (maxMass - minMass) / 100,
-    value: currentMass,
-    display: `${formatNumber(currentMass, { sig: 3 })} ${massUnit}`,
+    type,
+    value: current,
+    display: `${formatNumber(current, { sig: 3 })} ${symbol}`,
   };
 };
 
 /**
- * Set up event listeners for the mass slider
+ * Mount the edit form under the mass row (js/inspectorEdit.js). The form
+ * stages what is typed and calls applyBodyEdit when Apply is chosen.
  */
-export const setupMassSliderListeners = () => {
-  const massSlider = document.getElementById('massSlider');
-  const massValueDisplay = document.getElementById('massValueDisplay');
+export const setupBodyEditListeners = () => {
+  mountBodyEdit({ apply: applyBodyEdit, rerender: repaintInspector });
+};
 
-  if (!massSlider || !massValueDisplay) {
-    return;
+/** Repaint the Details tab for the selected body, as a fresh selection. */
+const repaintInspector = () => {
+  const sel = state.selectedObject;
+  const detailsTab = document.getElementById('detailsTab');
+  if (!sel || !detailsTab) return;
+  const info = objectInfoFor(sel.object, sel.type);
+  if (!info) return;
+  const view = buildInspectorView(sel.object, sel.type, info);
+  if (!view) return;
+  paintInspectorHeader(view);
+  detailsTab.innerHTML = renderDetails(view);
+  setupBodyEditListeners();
+  wireInspectorOverlayToggles();
+  if (energyChartReady()) {
+    ensureChartReady();
+    updateEnergyChart();
   }
+};
 
-  // Flag to track if slider is being dragged
-  let isDragging = false;
+/** Simulation mass units in one of the unit updateObjectMass is given. */
+const updateUnit = type =>
+  type === 'Asteroid' ? EARTH_MASS_UNIT : MASS_UNIT_SIM[MASS_FIELD[type].unit];
 
-  const updateMass = () => {
-    const newMass = massSlider.valueAsNumber;
-    if (!isFinite(newMass) || newMass <= 0) return;
-    const object = state.selectedObject.object;
-    const type = state.selectedObject.type;
-    // Editing a mass by hand puts the world beyond what its seed rebuilds.
-    markWorldTouched();
-
-    // Skip mass update if we're in the middle of a transformation
-    if (state.isTransforming) {
-      return;
-    }
-
-    // Update the object's mass and check for transformation
-    let newType = null;
-    editBody(object, () => {
-      newType = updateObjectMass(object, type, newMass);
-      return state.selectedObject.object;
-    });
-
-    // Clear the energy chart since mass change invalidates energy history
-    // This ensures the chart shows fresh data with the new mass
-    if (energyChartReady()) {
-      debugLog('Clearing energy chart due to mass change');
-      clearEnergyChart();
-    }
-
-    // If object type changed, refresh the entire inspector and stop processing
-    if (newType && newType !== type) {
-      debugLog(`Object transformed from ${type} to ${newType}!`);
-
-      // Set transformation flag to prevent mass updates during the process
-      state.isTransforming = true;
-
-      // Update the selected object type
-      state.selectedObject.type = newType;
-
-      // Reset the slider value to prevent immediate further transformation
-      // For gas giant to star transformation, set slider to the star's actual mass
-      if (type === 'GasGiant' && newType === 'Star') {
-        // Use the new star object, not the old gas giant object
-        const starObject = state.selectedObject.object;
-        const massInSolarMasses =
-          starObject.massInSuns || starObject.mass / SOLAR_MASS_UNIT;
-        // Temporarily set the slider value to the correct star mass
-        setTimeout(() => {
-          const newSlider = document.getElementById('massSlider');
-          if (newSlider) {
-            newSlider.value = massInSolarMasses;
-            const massValueDisplay =
-              document.getElementById('massValueDisplay');
-            if (massValueDisplay) {
-              massValueDisplay.innerHTML = solarHTML(
-                massInSolarMasses.toFixed(3)
-              );
-            }
-          }
-        }, 100);
-      }
-
-      // Refresh the inspector with new object type
-      const inspectorContent = document.getElementById('inspectorContent');
-      if (inspectorContent) {
-        // A mass change turned this object into something else. Same builder,
-        // same renderer as a fresh selection: this path used to carry its own
-        // copy of the markup and the two had already drifted apart.
-        const info = objectInfoFor(state.selectedObject.object, newType);
-        if (!info) return;
-
-        const view = buildInspectorView(
-          state.selectedObject.object,
-          newType,
-          info
-        );
-        const detailsTabContent = document.getElementById('detailsTab');
-        if (view && detailsTabContent) {
-          paintInspectorHeader(view);
-          detailsTabContent.innerHTML = renderDetails(view);
-          setupMassSliderListeners();
-          wireInspectorOverlayToggles();
-        }
-
-        // Energy tab should still be intact since we only updated details tab
-        // Just ensure chart is ready for the new object
-        if (energyChartReady()) {
-          debugLog('Ensuring chart is ready for transformed object');
-          ensureChartReady();
-          updateEnergyChart();
-        }
-
-        // Show transformation notification
-        showTransformationNotification(type, newType);
-
-        // Clear transformation flag after everything is set up
-        setTimeout(() => {
-          state.isTransforming = false;
-        }, 200);
-      }
-      return; // Stop processing after transformation
-    } else {
-      // No transformation, just update the display
-      let massUnit;
-      switch (type) {
-        case 'BlackHole':
-        case 'Star':
-        case 'NeutronStar':
-        case 'WhiteDwarf':
-          massUnit = 'M<sub class="solar-sub">\u2609</sub>';
-          break;
-        case 'Planet':
-        case 'Asteroid':
-          massUnit = 'M<sub class="solar-sub">\u2295</sub>';
-          break;
-        case 'GasGiant':
-          massUnit = 'M<sub class="solar-sub">\u2643</sub>';
-          break;
-        case 'Comet':
-          massUnit = 'C';
-          break;
-      }
-
-      // massUnit carries <sub> markup, so this must be innerHTML - textContent
-      // escaped it and rendered the tags literally.
-      massValueDisplay.innerHTML = `${newMass.toFixed(3)} ${massUnit}`;
-
-      // Update the stats display to reflect the new mass
-      const inspectorContent = document.getElementById('inspectorContent');
-      if (inspectorContent && state.selectedObject) {
-        const info = objectInfoFor(
-          state.selectedObject.object,
-          state.selectedObject.type
-        );
-        if (!info) return;
-
-        // Values only, through the same patcher the live tick uses. This block
-        // used to write the old .stat-row markup by hand, which stopped
-        // matching the DOM the moment the panel was redesigned.
-        const view = buildInspectorView(
-          state.selectedObject.object,
-          state.selectedObject.type,
-          info
-        );
-        const detailsTabContent = document.getElementById('detailsTab');
-        if (view && detailsTabContent) {
-          paintInspectorHeader(view);
-          if (!patchDetails(detailsTabContent, view)) {
-            detailsTabContent.innerHTML = renderDetails(view);
-            setupMassSliderListeners();
-            wireInspectorOverlayToggles();
-          }
-        }
-      }
-    }
-  };
-
-  // Update on slider change
-  massSlider.addEventListener('input', updateMass);
-  massSlider.addEventListener('change', updateMass);
-  massSlider.addEventListener('change', () => endEdit());
-
-  // Prevent inspector updates while dragging
-  massSlider.addEventListener('mousedown', () => {
-    isDragging = true;
-    state.sliderDragging = true; // Global flag for inspector updates
+/**
+ * Apply a checked edit to the selected body as one entry of the Undo stack.
+ *
+ * Position and velocity are set first, so that a body that changes kind is
+ * built with them; the mass goes through updateObjectMass, which makes the
+ * change of kind the table decides. The world is marked hand-edited, the
+ * body's energy history is cleared and the conservation baseline is taken
+ * again, so the drift readout counts from the edited state rather than
+ * reporting the edit as drift.
+ *
+ * @param {Object} object - The body
+ * @param {string} type - Its type
+ * @param {{mass: number, pos: {x: number, y: number},
+ *   vel: {x: number, y: number}}} edit - The checked values, simulation units
+ * @returns {{type: string, object: Object, changed: boolean}} The body and
+ *   type after the edit (new ones after a change of kind)
+ */
+export const applyBodyEdit = (object, type, edit) => {
+  markWorldTouched();
+  let newType = type;
+  editBody(object, () => {
+    object.pos.x = edit.pos.x;
+    object.pos.y = edit.pos.y;
+    object.vel.x = edit.vel.x;
+    object.vel.y = edit.vel.y;
+    newType =
+      updateObjectMass(object, type, edit.mass / updateUnit(type)) ?? type;
+    return state.selectedObject?.object ?? object;
   });
-
-  massSlider.addEventListener('mouseup', () => {
-    isDragging = false;
-    state.sliderDragging = false;
-  });
-
-  massSlider.addEventListener('mouseleave', () => {
-    if (isDragging) {
-      isDragging = false;
-      state.sliderDragging = false;
-    }
-  });
+  endEdit();
+  const after = state.selectedObject?.object ?? object;
+  state.selectedObject.type = newType;
+  resetConservationBaseline();
+  if (energyChartReady()) clearEnergyChart();
+  bumpWorldGeneration();
+  return { type: newType, object: after, changed: newType !== type };
 };
 
 /**
@@ -847,7 +690,7 @@ const updateObjectMass = (object, type, newMass) => {
       object.luminosity = Math.pow(newMass, 3.5);
 
       // Check if star should become a black hole (mass > 20 M☉)
-      if (newMass > 20.0) {
+      if (kindChange(type, object.mass)) {
         debugLog(
           `DEBUG: Star mass ${newMass} exceeds black hole threshold 20.0 - transforming to black hole`
         );
@@ -863,7 +706,7 @@ const updateObjectMass = (object, type, newMass) => {
       object.radius = NEUTRON_STAR_RADIUS;
 
       // Check if neutron star should become a black hole (mass > 3 M☉)
-      if (newMass > 3.0) {
+      if (kindChange(type, object.mass)) {
         newType = 'BlackHole';
         // Transform neutron star to black hole
         transformNeutronStarToBlackHole(object);
@@ -879,7 +722,7 @@ const updateObjectMass = (object, type, newMass) => {
       );
 
       // Check if white dwarf should become a neutron star (mass > 1.4 M☉ - Chandrasekhar limit)
-      if (newMass > 1.4) {
+      if (kindChange(type, object.mass)) {
         newType = 'NeutronStar';
         // Transform white dwarf to neutron star
         transformWhiteDwarfToNeutronStar(object);
@@ -893,7 +736,7 @@ const updateObjectMass = (object, type, newMass) => {
       object.calculateDensity();
 
       // Check if planet should become a gas giant (mass > 10 M⊕)
-      if (newMass > 10.0) {
+      if (kindChange(type, object.mass)) {
         newType = 'GasGiant';
         // Transform planet to gas giant
         transformPlanetToGasGiant(object);
@@ -909,7 +752,7 @@ const updateObjectMass = (object, type, newMass) => {
 
       // Above the star mass limit a gas giant becomes a star; the same limit
       // decides whether a Star-class body lights others (js/bodyDrawSky.js).
-      if (newMass > GAS_GIANT_TO_STAR_THRESHOLD) {
+      if (kindChange(type, object.mass)) {
         newType = 'Star';
         // Transform gas giant to star
         transformGasGiantToStar(object);
@@ -925,7 +768,7 @@ const updateObjectMass = (object, type, newMass) => {
       object.radius = Math.pow(newMass * 1000, 0.33) * ASTEROID_RADIUS;
 
       // Check if asteroid should become a planet (mass > 0.1 M⊕)
-      if (newMass > 0.1) {
+      if (kindChange(type, object.mass)) {
         newType = 'Planet';
         // Transform asteroid to planet
         transformAsteroidToPlanet(object);
@@ -940,7 +783,7 @@ const updateObjectMass = (object, type, newMass) => {
       object.radius = Math.pow(newMass * 10, 0.33) * 2;
 
       // Check if comet should become an asteroid (mass > 1.0 C)
-      if (newMass > 1.0) {
+      if (kindChange(type, object.mass)) {
         newType = 'Asteroid';
         // Transform comet to asteroid
         transformCometToAsteroid(object);
@@ -1188,47 +1031,6 @@ const transformCometToAsteroid = object => {
     }
   }
 };
-/**
- * Show a notification when an object transforms
- * @param {string} oldType - The previous object type
- * @param {string} newType - The new object type
- */
-const showTransformationNotification = (oldType, newType) => {
-  // Clear energy chart when object transforms
-  if (energyChartReady()) {
-    debugLog('Clearing energy chart due to object transformation');
-    clearEnergyChart();
-  }
-
-  // Create notification element
-  const notification = document.createElement('div');
-  notification.className = 'transformation-notification';
-  notification.innerHTML = `
-        <div class="transformation-content">
-            <span class="transformation-icon">✨</span>
-            <span class="transformation-text">${oldType} → ${newType}</span>
-        </div>
-    `;
-
-  // Add to page
-  document.body.appendChild(notification);
-
-  // Animate in
-  setTimeout(() => {
-    notification.classList.add('visible');
-  }, 100);
-
-  // Remove after 3 seconds
-  setTimeout(() => {
-    notification.classList.remove('visible');
-    setTimeout(() => {
-      if (notification.parentNode) {
-        notification.parentNode.removeChild(notification);
-      }
-    }, 500);
-  }, 3000);
-};
-
 // Helper: Get tooltip text for object properties
 function getStatTooltip(statLabel, _objectType, key) {
   // A few rows carry a stable key rather than relying on their English label.

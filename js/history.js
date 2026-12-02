@@ -20,6 +20,7 @@ import {
   galaxies,
   clearObjectEnergyHistory,
   bumpWorldGeneration,
+  resetConservationBaseline,
 } from './physics.js';
 import { state, command, optionalCommand } from './appState.js';
 import { toast } from './notify.js';
@@ -178,6 +179,9 @@ export function step(undo, ctx) {
     const e = from.pop();
     if (!apply(e, undo, ctx)) continue;
     to.push(e);
+    // A hand edit of a body (or its undo) is not drift: count from here.
+    if (e.k === 'edit' || e.k === 'kind' || e.k === 'delete')
+      resetConservationBaseline();
     ctx.refresh();
     toast(t(undo ? 'history.undone' : 'history.redone', { what: describe(e) }));
     return true;

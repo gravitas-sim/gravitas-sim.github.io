@@ -69,38 +69,33 @@ export function splitIdentity(icon, title) {
 }
 
 /**
- * The mass control: label, slider and readout on one row.
+ * The mass row: the mass as it is, and the door to editing the body.
  *
- * The old version was a centered "Object Mass" heading, a full-width slider, a
- * glowing value badge and a permanent line of text reading "Hover for mass
- * adjustment tips". That is four rows for one control. The explanation now
- * hangs off a help affordance instead of occupying the panel forever.
+ * The slider this used to be changed the mass in a hundred steps, crossed the
+ * thresholds where a body becomes another kind without saying so, and had a
+ * range of its own that disagreed with the placement dialog's. Mass, position
+ * and velocity are now typed, staged and applied from the form that
+ * js/inspectorEdit.js mounts under this row; the labels are written there.
  *
  * @param {object} mass - View model for the control
  * @returns {string} HTML
  */
 function renderMass(mass) {
   if (!mass) return '';
-  const help =
-    'Drag to change this object&#39;s mass. More mass means stronger gravity, and a large enough change can turn one kind of object into another.';
   return `
     <div class="insp-mass">
-      <span class="insp-mass-label">
-        <label for="massSlider">Mass</label>
-        <button type="button" class="insp-help" aria-label="About the mass control" title="${help}">i</button>
-      </span>
-      <input
-        type="range"
-        id="massSlider"
-        min="${mass.min}"
-        max="${mass.max}"
-        step="${mass.step}"
-        value="${mass.value}"
+      <span class="insp-mass-label"><span id="massLabel">Mass</span></span>
+      <output class="insp-mass-value" id="massValueDisplay" aria-labelledby="massLabel">${mass.display}</output>
+      <button
+        type="button"
+        id="bodyEditToggle"
+        class="ui-button insp-edit-toggle"
+        aria-expanded="false"
+        aria-controls="bodyEditPanel"
         data-object-id="${escapeHtml(mass.objectId)}"
-        aria-label="Object mass"
-      />
-      <output class="insp-mass-value" id="massValueDisplay" for="massSlider">${mass.display}</output>
-    </div>`;
+      >Edit</button>
+    </div>
+    <div id="bodyEditPanel" class="insp-edit" hidden></div>`;
 }
 
 /**
