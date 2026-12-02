@@ -2438,7 +2438,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "f6e6d4fd05490d72660fd2e216ac939492518d89618ff8ed6e29a7a049a18cb0"
+      "hash": "d28b06967dc4bb92634b8bf910555207fcaac5b931a3039e8cb07c1db3366fb6"
     },
     {
       "id": "investigation:hohmann-transfer",
@@ -2563,7 +2563,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "206673d254ea3a7ec84c20ca7c53187afc143e175010df28115c5af99cc3f1af"
+      "hash": "12b2b4f2ebedbd04a39ccfcabcb6c9f2eef2c9bf9eec05746a6f8e40a54173cb"
     },
     {
       "id": "investigation:how-far-and-how-sure",
@@ -9044,8 +9044,8 @@
       "family": "moons, rings, resonances",
       "planning": "REVIEW",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVISED",
+      "reason": "REFRAME (the card, both languages; no world, row, setting or lesson changed): 'accurate masses, orbital mechanics' sat over a Moon drawn 2.9 Earth radii out (60.3 real), a drawn size ratio of 0.25 (0.2727 real) and G = 9000 (the period in a Kepler year at that G is 118.75, real 0.0748); the card now says masses and diameters are true and the distance and G are a diagram's. A CORRECT world (about 725 u, G re-derived) was not built, no capture of both was taken, left to the maintainer (D-R4-464-03)",
       "pr": null
     },
     {
@@ -9077,8 +9077,8 @@
       "family": "moons, rings, resonances",
       "planning": "KEEP",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVISED",
+      "reason": "REFRAME (one card number, both languages; no world change): Europa's excess over two Io years is 0.3647% from the built periods, the card said 0.37% (outside half a unit of its last digit), now 0.36%; every other claim (periods 1:2.0075:4.043:9.431, axes, Callisto within 0.033% of 7:3, scale 100, the Laplace argument about 183 degrees with a 6 degree swing over 46 Io orbits) is inside tolerance at 30, 60 and 120 frames a second. Jupiter stays a star in the model; a gas giant of the same mass gave identical numbers (D-R4-464-02)",
       "pr": null
     },
     {
@@ -9088,8 +9088,8 @@
       "family": "moons, rings, resonances",
       "planning": "KEEP",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "REVIEWED CLEAR: the argument turns 367 to 368 degrees in 46 Io orbits (committed 288 to 432), 8.0 degrees an Io orbit against 7.83; Europa's axis is 1.01 times the lock's; no body lost; 686 steps an Io period; no change (D-R4-464-02)",
       "pr": null
     },
     {
@@ -9099,8 +9099,8 @@
       "family": "moons, rings, resonances",
       "planning": "KEEP",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVISED",
+      "reason": "REFRAME (card, both languages; geometry name kept because when-orbits-lock names it): the third body is bound (specific energy -0.244, axis 1.36 Neptune's) so 'Unbound Wanderer' misleads and the card now says so; over two libration periods (39,340 model years) the period ratio is 1.50007 and the argument ranges 99.7 to 260.3 degrees about 179.4, as committed; one libration is 73.7 s of play at the card's pace (D-R4-464-02)",
       "pr": null
     },
     {
@@ -9110,8 +9110,8 @@
       "family": "moons, rings, resonances",
       "planning": "REVIEW",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "REVIEWED CLEAR: L4 probe stays within 1e-6 degrees of 60, the L3 probe leaves (to 157 degrees from L3), Patroclus loops in 12.44 Jupiter years (card 12.5), the wide probe circulates; 534 steps a Jupiter year; no change (D-R4-464-02)",
       "pr": null
     },
     {
@@ -9374,8 +9374,8 @@
       "family": "moons, rings, resonances",
       "planning": "REVIEW",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVISED",
+      "reason": "REFRAME (card, both languages; no world change): the held legs s2, s3 and s4b stay failed (excitation 1.12, thinning 0.776, lane 0.94) and the card no longer says the shepherd clears a lane; a scan of the shepherd's mass ratio found no monotone value (lane 0.82, 0.43, 0.61, 0.69, 0.54, 0.67, 0.68 at 1e-4 to 3e-3), so a CORRECT mass would be one lucky draw and would move the investigation's quoted counts (D-R4-464-04)",
       "pr": null
     },
     {
@@ -9385,8 +9385,8 @@
       "family": "moons, rings, resonances",
       "planning": "REVIEW",
       "owner": 464,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "REVIEWED CLEAR: every committed leg passes (stretch 16.2 against 4, control 1.24 against 2, periapsis 1.297 radii against 1.3); the decision on this scenario's control is not recorded on v4, so it stays REVIEWED and unchanged (D-R4-464-05)",
       "pr": null
     },
     {

@@ -77,7 +77,7 @@ export default {
         'Comprueba que el momento angular específico no cambia',
         'Vuelve a ponerla a 0 sin aplicar',
       ],
-      tip: 'El planificador hace la previsión sin cambiar nada. No le pasa nada al mundo hasta que pulsas Aplicar.',
+      tip: 'El planificador hace la previsión sin cambiar nada. No le pasa nada al mundo hasta que pulsas Aplicar impulso.',
     },
     'transverse-is-the-lever': {
       title: 'La palanca va de lado',
@@ -209,13 +209,13 @@ export default {
              \n\nLee la previsión antes de pulsar nada. La tabla da el apoastro
              que tendría la órbita después del impulso. Decide tú cuándo
              coincide con la órbita de la estación, que viste al medirla, y
-             pulsa <strong>Aplicar</strong> solo cuando coincida. Un impulso que
+             pulsa <strong>Aplicar impulso</strong> solo cuando coincida. Un impulso que
              no coincide manda la nave a una altura equivocada, y lo verás en la
              estela.`,
       checklist: [
         'Vuelve a poner la radial a 0 y convierte tu primer impulso a unidades de simulación',
         'Lee el apoastro previsto, conviértelo a UA y compáralo con la órbita de la estación',
-        'Pulsa Aplicar solo cuando coincidan, y mira cómo la estela se aleja de la órbita interior',
+        'Pulsa Aplicar impulso solo cuando coincidan, y mira cómo la estela se aleja de la órbita interior',
       ],
       tip: 'Si un impulso es erróneo o llega en mal momento, Deshacer devuelve el mundo exactamente a como estaba: el mundo entero, no solo la velocidad.',
     },
@@ -407,7 +407,7 @@ export default {
              momento en que está el reloj, esté donde esté la nave.
              \n\nPon el mismo impulso transversal de antes, en unidades de
              simulación, lee el lado lejano previsto y pulsa
-             <strong>Aplicar</strong>.`,
+             <strong>Aplicar impulso</strong>.`,
       checklist: [
         'Anota el reloj, déjalo correr la mitad de tu tiempo de travesía y páralo',
         'Introduce el mismo impulso transversal y lee el lado lejano previsto',

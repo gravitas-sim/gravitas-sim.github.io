@@ -1,6 +1,6 @@
 {
   "version": "December 2026",
-  "generated": "2026-12-01",
+  "generated": "2026-12-02",
   "documents": 1222,
   "inventory": {
     "documents": 1222,
@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "e476f38ac7fe87dbcc32927b43cf1c00a524495b10de13cdb7b252a0d6ee974e",
+  "sourceDigest": "5884959d780e212c489503be8418de92b7d4e1fc32f246ce372b7a17983ea1e2",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -44,7 +44,7 @@
     "js/data/activityTeaching.js": "7694fc798f8c4130e5aead5357e69bab04d6a5d386013d009430dba9a1c31008",
     "js/data/exoplanetAnswerKey.js": "40af66407b9736f06d5fd9edbd962c34701453edd4e97bae82a1f886f6b32bb0",
     "js/data/instructorContent.es.js": "471a388f9e2abfbe837cdad387388f52f0a547d2ae5f466e66fa5680866d5d3c",
-    "js/data/instructorContent.js": "6abcd9ec0c41a6ccb06ce5738252a5ebaa6a7b8b35f148ea8291542fb314d608",
+    "js/data/instructorContent.js": "872d5bf96573609424797ead9a1330718352d8f21893cddc93476f24e6a2ceb1",
     "js/data/instructorExpectations.es.js": "5ec751fabe0ed60f692799c260ab8f383ffae25379c4b426efdd4351e0ae00ee",
     "js/data/instructorExpectations.js": "f1684d3d9af15d90155b1c77c5cc98c1bc9daaa8ab275848e7be6c12cc69c5cf",
     "js/data/instructorFlow.es.js": "f1c087e5240114351245f6a7fa7ad9b3efd269ec6d415183fd945ac95534fd86",
@@ -164,8 +164,8 @@
     "js/data/investigations/es/einstein-rings-and-arcs.js": "ba125a60a4627e3ca44297ecca218e6f6ec584159bda12f3268583276851fd38",
     "js/data/investigations/es/extending-an-experiment.js": "1024fdd570708f95b1687c8f0a1764c41c69b43a2ebc86dc5c2f1ba81f0029df",
     "js/data/investigations/es/goldilocks-question.js": "91587dba0a8387de4e06ca6d5207b2ca51c5339e6b88c30d1891a2236d44f00e",
-    "js/data/investigations/es/gravity-assist.js": "32b397ea2b7b2a98c5401ca778ae9a735c465c5deb794267b53626459d58f80f",
-    "js/data/investigations/es/hohmann-transfer.js": "3b272335978127a1ac54b2960c3148a0f2f4902067d94a4021857d028012943f",
+    "js/data/investigations/es/gravity-assist.js": "9aba1c59d47657bc6bed5428089c26b22861d6096dc2e8da0e16d383f9655dad",
+    "js/data/investigations/es/hohmann-transfer.js": "d7bdc5e0f15b10446f419bb28cca1c727feb008e439522c31b89d81c004b8ad6",
     "js/data/investigations/es/inside-a-star.js": "1bba3479e3339759666a031cb068f1a31afcdd40985ba656dc905d77ff4a36a9",
     "js/data/investigations/es/integrators-in-practice.js": "3d307d5ed7ac6a71f12c5bf7e90b877460e8db54da465fce1a0dab148606a42d",
     "js/data/investigations/es/keplers-laws.js": "3452f660281203ea6ff9246c2fc8f0c31e331690593eb63b0af066a3d5d9491b",
@@ -217,8 +217,8 @@
     "js/data/investigations/extending-an-experiment.js": "8dfe71c6f5b23c75f0ba0406a4193018ce42536197638f51d701ebf89c440729",
     "js/data/investigations/gaia-sequence.js": "5db2311697c0725bd12fa8d12df45ee12d2ade4d36d4879d4a649b4dedc51ae5",
     "js/data/investigations/goldilocks-question.js": "7ebe328468c96fdc9711350b99a925f727c6799d6611b5b5ade2b2f64bb627c9",
-    "js/data/investigations/gravity-assist.js": "047702e15d15b4bedf0b947c2c3da5f0b745e649721df169261b61f8d14ac8cd",
-    "js/data/investigations/hohmann-transfer.js": "d9b24c8d8f94857de482888323ac61742d287938f58e4474863d25495df24a4b",
+    "js/data/investigations/gravity-assist.js": "1d5f3f7ab5a6920d49223aa1807d46c8c46075a9777cd0725d8a700b494e3cb3",
+    "js/data/investigations/hohmann-transfer.js": "f4a6f612171247dd530cc43c1c37501872074fcdfc4d4db08da292d013630eec",
     "js/data/investigations/i18n.js": "a8b8d2d93ab1170aaffd92df42faceb74cbbf32cb67227ed13e3ea67bc759567",
     "js/data/investigations/imaging-sequence.js": "692f28186c7672f124a80e244755ce62d85335424ef0ff069a8bcbfda1a84c84",
     "js/data/investigations/inside-a-star.js": "1d818e86352a2a49d5380253ffc1bbd7b749690cceb95ccb7e8242edcc84cfc8",
@@ -296,7 +296,7 @@
     "js/i18n/en.activities.js": "f20cf171d13a956aed5e7f15319f7ef93a918ccbc803fd441e5b08394488d5d5",
     "js/i18n/en.exoplanet.js": "a87e5ac1dae771959915b86b2c4caee978f5c47facb593ca5371bda37e0528b3",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
-    "js/i18n/en.js": "695c76ff3379244188bc3d4cb231e28bd8827ff562346ba1e025ec6af116b4f6",
+    "js/i18n/en.js": "a8ca36b36d688aacbedb6a66221d871fa9a54de17aab2c1e2b6beb4c2732d14a",
     "js/i18n/en.lab3dGuides.js": "16c0b1b8e69ec216b5a57a361e90aa854e3fef39b86242612370c7c71aaf7520",
     "js/i18n/en.missionLabGuides.js": "6c859aefad385c14245218a4d53514fb35ce1443c1fcb3b055575137a6a6d086",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "5566a00dab79400826ad1bdc83bd7ca695a22712a32ac38f337aac008025e68c"
+  "contentDigest": "8edad2be030f4a8e2e96c98c299e4da9c0ae86af7d2fb133a2692b170eb9aa39"
 }

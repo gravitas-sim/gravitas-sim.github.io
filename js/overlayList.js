@@ -139,6 +139,14 @@ function build() {
       role: 'switch',
       class: 'toggle-button rail-toggle',
     });
+    // The name is the accessible name and aria-checked carries on/off, so the
+    // visible state word is hidden from assistive technology while the switch
+    // can be changed; an unavailable row keeps it, since it says why.
+    const word = el('span', { class: 'overlay-state' });
+    // One wrapper, because the button is a flex box and two children would sit
+    // side by side instead of running on as one line of text.
+    sw.append(el('span', {}, name));
+    sw.firstChild.append(word);
     listen(sw, 'click', async () => {
       if (!availability(o.id).ok) return;
       await setOverlay(o.id, !isOn(o.id));
@@ -166,7 +174,9 @@ function build() {
       )
     );
     if (o.perBody) meaning.append(el('p', {}, t('overlay.perBody')));
-    const status = el('p', { class: 'rail-field-note', 'aria-live': 'polite' });
+    // Not a live region: the ring distances change every refresh, and a polite
+    // region would read them out again and again while the list is open.
+    const status = el('p', { class: 'rail-field-note' });
     listen(info, 'click', () => {
       const open = info.getAttribute('aria-expanded') !== 'true';
       info.setAttribute('aria-expanded', String(open));
@@ -174,7 +184,7 @@ function build() {
     });
     li.append(sw, info, meaning, status);
     list.append(li);
-    rows.set(o.id, { sw, status, name });
+    rows.set(o.id, { sw, status, name, word });
   }
   body.append(views, viewLine, list);
 }
@@ -194,17 +204,22 @@ export function refresh() {
   if (viewLine.textContent !== line) viewLine.textContent = line;
   for (const [id, row] of rows) {
     const words = stateWords(id);
-    const label = t('overlay.switch.label', { name: row.name, state: words });
     const on = String(availability(id).ok && isOn(id));
     if (row.sw.getAttribute('aria-checked') !== on) {
       row.sw.setAttribute('aria-checked', on);
       row.sw.setAttribute('data-state', on === 'true' ? 'on' : 'off');
     }
-    row.sw.toggleAttribute('aria-disabled', !availability(id).ok);
-    if (row.sw.getAttribute('aria-label') !== label)
-      row.sw.setAttribute('aria-label', label);
-    const shown = `${row.name}: ${words}`;
-    if (row.sw.textContent !== shown) row.sw.textContent = shown;
+    // aria-disabled needs a value: a bare attribute is the empty string, which
+    // ARIA reads as false. Absent when the row can be changed.
+    if (availability(id).ok) {
+      row.sw.removeAttribute('aria-disabled');
+      row.word.setAttribute('aria-hidden', 'true');
+    } else {
+      row.sw.setAttribute('aria-disabled', 'true');
+      row.word.removeAttribute('aria-hidden');
+    }
+    const shown = `: ${words}`;
+    if (row.word.textContent !== shown) row.word.textContent = shown;
     const lines = ringLines(id);
     if (row.status.textContent !== lines) row.status.textContent = lines;
   }
