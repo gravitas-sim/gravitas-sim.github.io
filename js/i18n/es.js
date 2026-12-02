@@ -998,14 +998,14 @@ export const ES = {
     'El primer exoplaneta sorprendido cruzando por delante de su estrella, hallado en 1999 gracias a las velocidades radiales. Un júpiter caliente en una órbita de 3,5 días, construido con su tamaño relativo real: la estrella mide 1,155 radios solares y el planeta 1,38 radios de Júpiter, una razón del 12 % que fija la profundidad y la duración de la caída; el planeta se dibuja menor. Al abrir el panel de curva de luz se ve repetirse la caída del 1,8 %.',
   'scenario.spiral-galaxy.title': 'Galaxia espiral: lo que esperábamos',
   'scenario.spiral-galaxy.summary':
-    'Un bulbo galáctico con noventa estrellas orbitándolo, cada una lanzada exactamente a la velocidad que le corresponde según la masa visible. Esto es la predicción, no la observación: con la masa concentrada en el centro, la velocidad orbital decae como la inversa de la raíz cuadrada del radio, igual que ocurre en el sistema solar. Al abrir el panel de curva de rotación se puede leer la pendiente. Después conviene cargar Rotación de la Vía Láctea y volver a leerla.',
+    'Un bulbo galáctico con noventa estrellas orbitándolo, cada una lanzada exactamente a la velocidad que le corresponde según la masa visible. Esto es la predicción, no la observación: con la masa concentrada en el centro, la velocidad orbital decae como la inversa de la raíz cuadrada del radio, igual que ocurre en el sistema solar. Al abrir el panel de curva de rotación se puede leer la pendiente. Después conviene cargar Rotación de la Vía Láctea y volver a leerla. Es un modelo a escala: una unidad de distancia representa 1/30 kpc, de modo que el disco llega a 30 kpc del centro, y la masa visible representa unos 1,4 × 10¹⁰ masas solares. La pendiente que se lee no depende de esa escala.',
   'scenario.milky-way-rotation.title':
     'Rotación de la Vía Láctea: lo que de verdad vemos',
   'scenario.milky-way-rotation.summary':
-    'El mismo disco, con todas las estrellas moviéndose a la misma velocidad por lejos que estén. Eso es lo que miden los telescopios en las galaxias espirales reales, y es demasiado rápido para que las estrellas visibles puedan retenerlas: este escenario arranca con un halo de materia oscura activado, porque sin él el disco no sobrevive. Al abrir el panel de curva de rotación y desactivar el halo se ve cómo se deshace.',
+    'El mismo disco, con todas las estrellas moviéndose a la misma velocidad por lejos que estén. Eso es lo que miden los telescopios en las galaxias espirales reales, y es demasiado rápido para que las estrellas visibles puedan retenerlas: este escenario arranca con un halo de materia oscura activado, porque sin él el disco no sobrevive. Al abrir el panel de curva de rotación y desactivar el halo se ve cómo se deshace. Es un modelo a escala: una unidad de distancia representa 1/30 kpc, de modo que el disco llega a 30 kpc del centro. La velocidad plana y el halo son propios del modelo, elegidos para parecerse a una galaxia real.',
   'scenario.coma-cluster.title': 'Cúmulo de Coma: Zwicky, 1933',
   'scenario.coma-cluster.summary':
-    'Veinticuatro galaxias enjambrando en un cúmulo ligado, en órbitas orientadas al azar, con los nombres de los miembros del cúmulo de Coma real que midió Fritz Zwicky. Sumó la luz, sumó los movimientos y encontró que la segunda respuesta era cientos de veces mayor que la primera. Llamó a esa diferencia dunkle Materie y se le ignoró durante cuarenta años. Al seleccionar una galaxia se lee su velocidad, y se puede rehacer el mismo cálculo que hizo él.',
+    'Un cúmulo ligado de 24 miembros enjambrando en órbitas orientadas al azar, que representa el cúmulo de Coma real que midió Fritz Zwicky. Sumó la luz, sumó los movimientos y encontró que la segunda respuesta era cientos de veces mayor que la primera. Llamó a esa diferencia dunkle Materie y se le ignoró durante cuarenta años. Al seleccionar una galaxia se lee su velocidad, y se puede rehacer el mismo cálculo que hizo él. Es un modelo a escala: mide 87 kpc (una unidad es 1/30 kpc), así que el mismo cálculo da aquí unas dieciocho veces la masa visible, no los cientos de Zwicky.',
   'scenario.exoplanet-characterization-lab.title':
     'Laboratorio de caracterización de exoplanetas',
   'scenario.exoplanet-characterization-lab.summary':
@@ -1119,7 +1119,7 @@ export const ES = {
     'Un raro agujero negro de masa intermedia (400 M☉) en el entorno de un cúmulo globular con poblaciones estelares densas. Estos objetos esquivos cubren el hueco entre los agujeros negros de masa estelar y los supermasivos.',
   'scenario.galactic-collision.title': 'Colisión galáctica',
   'scenario.galactic-collision.summary':
-    'Dos agujeros negros supermasivos (1,2 y 1,0 millones de M☉) con centenares de estrellas que representan núcleos galácticos en colisión. Permite presenciar la formación de corrientes de marea, la disrupción estelar y la fusión final de los dos agujeros negros supermasivos.',
+    'Dos agujeros negros masivos (1 200 y 1 000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite presenciar la formación de corrientes de marea, la disrupción estelar y la fusión final de los dos agujeros negros.',
   'scenario.micro-bh-swarm.title': 'Enjambre de microagujeros negros',
   'scenario.micro-bh-swarm.summary':
     'Un enjambre dinámico de pequeños agujeros negros (0,6 a 1,8 M☉) con planetas y gigantes gaseosos en una danza orbital caótica. Estos agujeros negros de masa estelar interaccionan, se fusionan y generan resonancias gravitatorias complejas.',
@@ -1138,7 +1138,7 @@ export const ES = {
     'Un disco estelar denso lanzado junto a un agujero negro errante. ¿Quedará hecho jirones o sobrevivirá al paso?',
   'scenario.kessler-cascade.title': 'Cascada de Kessler',
   'scenario.kessler-cascade.summary':
-    'Centenares de microestrellas orbitando caóticamente, chocando y saliendo despedidas como una nube de restos.',
+    'Trescientas microestrellas de 0,1 M☉ orbitan un agujero negro de 500 M☉, chocando y fusionándose a su paso. En mil unidades de tiempo la mayoría se han fusionado o han caído, así que la nube se reduce a unos pocos cuerpos en lugar de crecer hasta ser una nube de restos.',
   'scenario.alien-dyson-swarm-collapse.title':
     'Colapso de un enjambre de Dyson alienígena',
   'scenario.alien-dyson-swarm-collapse.summary':

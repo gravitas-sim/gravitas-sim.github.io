@@ -9154,8 +9154,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "REVIEW",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME the card (scale model and its mapping, both languages); the disc also scatters in 10 orbits (slope -0.44 to -0.80 or -0.37) (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "REFRAME (the card, both languages; no world, row, setting or lesson changed): the card now says it is a scale model, one unit being 1/30 kpc and the disc reaching 30 kpc. Measured: the Rotation Curve slope and the halo-off collapse are as the card says; the disc also scatters over 10 orbits (D-R4-466-02, D-R4-466-03)",
       "pr": null
     },
     {
@@ -9165,8 +9165,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "REVIEW",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME the card (scale model and its mapping); flat curve confirmed; halo off comes apart in 7.5 s of play (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "REFRAME (the card, both languages; no world, row, setting or lesson changed): the card now says it is a scale model, one unit being 1/30 kpc and the disc reaching 30 kpc. Measured: the Rotation Curve slope and the halo-off collapse are as the card says; the disc also scatters over 10 orbits (D-R4-466-02, D-R4-466-03)",
       "pr": null
     },
     {
@@ -9177,7 +9177,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (virial mass ratio 17 to 18, not hundreds, at the row's G of 1; 3 to 4 start overlaps) and REFRAME (scale statement, 87 kpc, 24 members) (D-R4-466-02)",
+      "reason": "Card REFRAMED (scale model, 87 kpc, 24 members, about eighteen times the visible mass here against Zwicky's hundreds; D-R4-466-03); still OPEN: the 3 to 4 start overlaps are to be corrected (D-R4-466-02)",
       "pr": null
     },
     {
@@ -9551,7 +9551,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME the card for the hole masses (the row holds 1,200 and 1,000 solar masses) and CORRECT the populations (second hole has 7% of the bodies; 3 start overlaps); stepped claims NOT RUN beyond one rate and seed (D-R4-466-02) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
+      "reason": "Card REFRAMED for the hole masses (1,200 and 1,000 solar masses in this scale model; D-R4-466-03); still OPEN: populations (second hole has 7% of the bodies) and 3 start overlaps to be corrected; stepped claims NOT RUN beyond one rate and seed (D-R4-466-02) | Prompt 496 (D-R4-496-02): stays on branch N (no body removed for leaving the view); it fails 496's cost gate and no escape rule can pass it, so the case is the maintainer's. Engine time a frame (Node 22, median of three): 103 ms at the start and 143 ms at the end of 20,000 frames against 23.7 and 5.7 ms with the old box at 375x812; live bodies 972, 3446, 3739, 3991, 4165 by quarter (3396 debris and 349 asteroids at the end) against 972 to 855.",
       "pr": null
     },
     {
@@ -9617,7 +9617,7 @@
       "planning": "REVIEW",
       "owner": 466,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME or CORRECT (300 bodies fall to 12 to 19 in 1,000 t: not a debris cloud) (D-R4-466-02)",
+      "reason": "Card REFRAMED (300 micro-stars of 0.1 Msun about a 500 Msun hole thin to a few bodies in 1,000 t; D-R4-466-03); still OPEN: start overlaps under one seed (D-R4-466-02)",
       "pr": null
     },
     {
