@@ -15,7 +15,11 @@ import { EN_DEPTH } from '../js/i18n/en.depth.js';
 import { ES_DEPTH } from '../js/i18n/es.depth.js';
 import { EN_LIBRARY } from '../js/i18n/en.library.js';
 import { ES_LIBRARY } from '../js/i18n/es.library.js';
-import { openDepth, resolveDepth } from '../js/investigations/depth.js';
+import {
+  noteChanged,
+  openDepth,
+  resolveDepth,
+} from '../js/investigations/depth.js';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { withAllDepths } from '../js/investigations/depthAll.js';
 import {
@@ -205,6 +209,19 @@ describe('the notice a link or an activity leaves', () => {
     keep.click();
     expect(asked).toEqual([-1]);
     expect(r.said).toBe(note.querySelector('p').textContent);
+  });
+
+  test('the sentence a switch speaks stays on the panel as text', () => {
+    const note = page();
+    note.querySelector('button').hidden = false;
+    noteChanged(note, 'Now reading the core version.', 4);
+    expect(note.hidden).toBe(false);
+    expect(note.querySelector('p').textContent).toBe(
+      'Now reading the core version.'
+    );
+    expect(note.querySelector('button').hidden).toBe(true);
+    expect(note.dataset.changed).toBe('4');
+    expect(() => noteChanged(null, 'x', 0)).not.toThrow();
   });
 
   test('keeping a deeper saved choice goes the other way', async () => {

@@ -24,19 +24,19 @@
         "requests": 113
       },
       "kepler": {
-        "kb": 2764.2,
+        "kb": 2764.6,
         "requests": 148
       },
       "transit": {
-        "kb": 2769.4,
+        "kb": 2769.7,
         "requests": 148
       },
       "power-law": {
-        "kb": 2729.5,
+        "kb": 2729.8,
         "requests": 148
       },
       "largest-lesson": {
-        "kb": 3016.5,
+        "kb": 3016.8,
         "requests": 156
       },
       "observatory": "the Observatory with one observation open: read from tools/route-budgets.json"

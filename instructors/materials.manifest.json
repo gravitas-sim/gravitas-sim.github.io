@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "8d7e0f03b33182adb92f6280a53585715f87159d8409788ca677a83cf769ccb8",
+  "sourceDigest": "4c174d95dfcedec10fdff7f92f64e77ad8baf519f7ddc9c529df2e6da7a16557",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -175,7 +175,7 @@
     "js/data/investigations/es/listening-to-spacetime.js": "5701ab8dcbaeddb111bedc25fcfa2086683401767d306f862174c9b6fb8967de",
     "js/data/investigations/es/lives-of-stars.js": "2bdaad01a6b81590f5ceb77c8b862ea09ab01b0e36bd6758246a5daeac12c2e4",
     "js/data/investigations/es/measurement-sequence.js": "11bf1c67c995c2f99f9aaa48aa89e673773547be6be8077d30da4ce919ec906a",
-    "js/data/investigations/es/missing-mass.js": "f119ea05c21f7fbfbf7568ee72138b79e1f919809803a8defdabe8d47fb7a7b4",
+    "js/data/investigations/es/missing-mass.js": "5e79c0e3fdecb6ebc0e5d72ad6569718542beb01b9c5d3f4991ed3c408bafb6d",
     "js/data/investigations/es/orbital-energy.js": "b08111838b778465e5b9c6fda65a89b7c72121712d759b989d0c8ae9d6e6f643",
     "js/data/investigations/es/phases-and-eclipses.js": "ccf2965de6234f98e6627a8515c7c69584bcaac56362df5c2c70c464b005465a",
     "js/data/investigations/es/plan-a-night.js": "d560bde3e5b69df1750c3352cb6bf7a24605360ae05b289729f969bb6536fcb5",
@@ -228,11 +228,11 @@
     "js/data/investigations/lagrange-points.js": "5a597ed1b645fd36033eda2cc68b1a779dd7595b86a4d959ca77deca424e7281",
     "js/data/investigations/leavitts-law.js": "301201ec610aa8e5f2089482b68c77eb1082f37d71e9f0410b61f652f942ef17",
     "js/data/investigations/lines-and-motion.js": "b0b4d4fce8a53dca84c98787bee6758518bfdce9942a906bf931d26aa768b7b4",
-    "js/data/investigations/listening-to-spacetime.js": "5d420836f9d39901905d9fbb8dad2d660d34bf86bb8865168fa8b218dc368f98",
+    "js/data/investigations/listening-to-spacetime.js": "76a1b93aa70040f56c8116b49c13f0474560add98f80cd760a047e2c5c22e65e",
     "js/data/investigations/lives-of-stars.js": "54d6322dd5073ad5ef526b6ca4e2a039630ba2aabb636fb99cd7c55e3ea55c81",
     "js/data/investigations/measurement-sequence.js": "2b0fee420a6d2fb16a2eeb95065ed13270ca83fab1067531bdcc8b3ce2d03b6b",
     "js/data/investigations/measuring-the-moon.js": "d675e7c4e87a868370d2b5b5487d2598512b3350d8f678ded2740efcba6650b2",
-    "js/data/investigations/missing-mass.js": "783b2a05bcc8ae91779f6032f1e1093b0c47e6b7b4c61bce14c62e60fc00f0d7",
+    "js/data/investigations/missing-mass.js": "34a5f6c5ec1376886dfb75cb367f70c0a1546cd4f36f9e4606350f91c88b8496",
     "js/data/investigations/observing-sequence.js": "fd603c12f41cab43d5a8f763fc04a8d05dab5b0595dda3ffb1370ed402cb5c19",
     "js/data/investigations/occurrence-sequence.js": "e61d6be26574f7f32120eb8e3c9e376480a545d1f8555b857060642c89256387",
     "js/data/investigations/orbital-energy.js": "5586b5fa115644fe28d0c4ea2f4eb52027be14de1ebd1c3e808e81c92505ca73",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "8edad2be030f4a8e2e96c98c299e4da9c0ae86af7d2fb133a2692b170eb9aa39"
+  "contentDigest": "831535f2be4c2d57040894d5f04c4915ab1918977138fc6f69367012b5be2944"
 }
