@@ -78,14 +78,14 @@ describe('Alien Dyson Swarm Collapse: the corrected world', () => {
         ).toHaveLength(150);
       });
 
-      test('about half the swarm falls into the hole within 500 time units', () => {
+      test('about half the swarm falls into the hole within 100 time units', () => {
         const s = buildAt(ID, seed);
         const [hole] = physics.bh_list;
         const swarm = allBodies().filter(b => b !== hole);
-        run(s, 60, seed, 500, () => {});
+        run(s, 60, seed, 100, () => {});
         const here = new Set(allBodies());
         const fell = swarm.filter(b => !here.has(b)).length / swarm.length;
-        // Measured 0.49 to 0.54 by t = 3,000 under both review seeds.
+        // Measured 0.48 and 0.53 at t = 100, and 0.49 to 0.54 at t = 3,000, under the two review seeds.
         expect(fell).toBeGreaterThan(0.4);
         expect(fell).toBeLessThan(0.6);
       });
