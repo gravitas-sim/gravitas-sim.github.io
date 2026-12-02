@@ -54,7 +54,7 @@ generator, settings) are REVISED. A person decides; the record's
 | `habitable-zone-lab` | CORRECT (masses) and REFRAME (one card sentence) | All four planets are 1 Earth mass (Venus 0.815, Mars 0.107, Ceres 1.6e-4 published); and Mars lies inside the conservative zone (outer edge 1.69 AU, Mars 1.52), not outside it as the card says. |
 | `interstellar-visitor` | KEEP | Perihelion 0.256 AU, 87.3 km/s, e = 1.201, energy positive throughout; all within 0.5%. |
 | `trappist-1-system` | REFRAME | The card's stability question has a fixed answer: planets do not pull each other as shipped (a changes by 6.5e-6), and with mutual gravity on the chain holds for 1,000 orbits of b (a changes by 0.12%). |
-| `kuiper-belt` | REFRAME (a schematic statement); the world is not corrected unless the maintainer prefers it | The card says "accurate" of a schematic world: the eight sit on a 2.0 to 3.4 AU ladder (real 39 to 507 AU), circular (e about 2e-5; real 0.04 to 0.85), Pluto goes round in 3.4 years (real 248), and the 300 small bodies lie at 1.5 to 9.9 AU, none in the real belt. No zoom shows the eight apart. |
+| `kuiper-belt` | REFRAME (a schematic statement); the world is not corrected unless the maintainer prefers it | The card says "accurate" of a schematic world: the eight sit on a 2.0 to 3.4 AU ladder (real 39 to 507 AU), circular (e about 2e-5; real 0.04 to 0.85), Pluto goes round in 3.3 years (real 248), and the 300 small bodies lie at 1.5 to 9.9 AU, none in the real belt. No zoom shows the eight apart. |
 | `orbital-transfer-lab` | REFRAME (`sim_speed` only) | A hand-planned burn arrives 0.018 AU from the station (0.7% of the outer radius) at the planned time; one transfer takes 0.54 s of play. |
 | `transit-lab` | KEEP with one card fix | The Light Curve prints a 1.83% dip against the card's 1.8%; the card's "12%" radius ratio is 12.28% (2.3% off, over the 2% bound), so one figure is corrected to 12.3%. |
 | `exoplanet-characterization-lab` | REFRAME (one card figure) | The star's orbit radius is 2.72e-5 AU, ten times the card's "2.7 millionths"; the 84 m/s, the shared centre of mass and the period (0.03% from the Transit Lab's) hold. |
@@ -67,8 +67,8 @@ properties". The masses are the published ones (they hold). The world is a
 schematic ladder (the builder's own comment says so, and each body carries its
 real `semi_major_axis_au`): the eight lie on circular orbits at 2.0, 2.2, 2.4,
 2.6, 2.8, 3.0, 3.2 and 3.4 AU, ordered by real semi-major axis (39.17 to 506.8 AU);
-their eccentricities are about 2e-5 (real 0.04 to 0.85); Pluto's period is 3.4
-years at G = 1.1 read at G = 1 (real 247.9); and the 300 small bodies lie at 1.5 to
+their eccentricities are about 2e-5 (real 0.04 to 0.85); Pluto's period is 3.3
+years, the period the page shows at any G (real 247.9); and the 300 small bodies lie at 1.5 to
 9.9 AU, none between 30 and 55 AU. Five of the card's claims fail (the eight's distances and eccentricities, Pluto's period, the small bodies' places, and the missing schematic statement), and the card
 does not say the spacing is schematic in either language.
 
