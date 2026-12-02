@@ -680,8 +680,9 @@ export const NEVER_PRECACHED = [
   // first online use, not installed: the first-visit tier has almost no room under a data-budget
   // ceiling the standing size approval does not cover. The two-body model and its settings reader
   // are not here: the object inspector imports them too, so a lesson's Take reading needs them
-  // offline (they are in the idle tier's lesson canvas group).
-  /^js\/(orbitGeometry|orbitGeometryOverlay|sizeStatement)\.js$/,
+  // offline (they are in the idle tier's lesson canvas group). js/orbitGeometry.js is not here
+  // either: the inspector's edit form (js/inspectorEdit.js) imports it statically.
+  /^js\/(orbitGeometryOverlay|sizeStatement)\.js$/,
   /^js\/i18n\/(en|es)\.orbitGeometry\.js$/,
   // The rail's Overlays list, its registry and the Roche, Hill and grid drawing, and their words
   // (D-R4-468-06): fetched when the list is first opened or a ring first asked for; kept by the
@@ -802,7 +803,7 @@ export const IDLE_TIER = [
     // a lesson's Take reading selects an object and reads these, so a student
     // offline after the first load needs them (D-R4-OFFLINE-01).
     'lesson canvas',
-    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene)\.js)$/,
+    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene)\.js)$/,
   ],
   [
     'data tables',
