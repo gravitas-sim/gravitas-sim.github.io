@@ -9627,8 +9627,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "CORRECT",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (27 light bodies; 150 start overlaps; 28% bound at the start) (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (150 satellites of 0.001 solar masses about a 2,000 solar mass hole, none in contact, all bound, about half absorbed by t = 3,000; revision 2, revision 1 retained) and REFRAME (the card: about half fall in at once) (D-R4-466-06)",
       "pr": null
     },
     {
@@ -9682,8 +9682,8 @@
       "family": "galaxies, clusters, star swarms",
       "planning": "CORRECT",
       "owner": 466,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (94 start overlaps; 127 of 128 gone by 600 t; hole lighter than the heaviest star) (D-R4-466-02)",
+      "disposition": "REVISED",
+      "reason": "CORRECT (nothing starts in contact: 94 start overlaps to 0, revision 2, revision 1 retained) and REFRAME (the card: touching stars merge, and nearly all have by t = 600; 0 or 1 of 128 original bodies remain) (D-R4-466-07)",
       "pr": null
     },
     {
