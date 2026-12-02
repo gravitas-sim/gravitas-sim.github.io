@@ -967,7 +967,7 @@ export const EN = {
     'The same disc, every star moving at the same speed however far out. That is what telescopes measure in real spiral galaxies, too fast for the visible stars to hold: this scenario starts with a dark-matter halo switched on, because without one the disc does not survive. Open the Rotation Curve panel and switch the halo off to watch it come apart. A scale model: one unit is 1/30 kpc.',
   'scenario.coma-cluster.title': 'Coma Cluster: Zwicky, 1933',
   'scenario.coma-cluster.summary':
-    "24 members swarming in a bound cluster on random orbits, like the Coma Cluster Zwicky measured. Adding up the light and the motions, he found the second answer hundreds of times larger. He called the difference dunkle Materie. Select a galaxy to read its speed, and work his calculation. A scale model reaching 87 kpc from the centre: at the start it gives about eighteen times the visible mass, not Zwicky's hundreds.",
+    "24 members swarming in a bound cluster on random orbits, like the Coma Cluster Zwicky measured. Adding up the light and the motions, he found the second answer hundreds of times larger. He called the difference dunkle Materie. Select a galaxy to read its speed, and work his calculation. A scale model reaching 87 kpc from the center: at the start it gives about eighteen times the visible mass, not Zwicky's hundreds.",
   'scenario.exoplanet-characterization-lab.title':
     'Exoplanet Characterization Lab',
   'scenario.exoplanet-characterization-lab.summary':

@@ -998,7 +998,7 @@ export const ES = {
     'El primer exoplaneta sorprendido cruzando por delante de su estrella, hallado en 1999 gracias a las velocidades radiales. Un júpiter caliente en una órbita de 3,5 días, construido con su tamaño relativo real: la estrella mide 1,155 radios solares y el planeta 1,38 radios de Júpiter, una razón del 12 % que fija la profundidad y la duración de la caída; el planeta se dibuja menor. Al abrir el panel de curva de luz se ve repetirse la caída del 1,8 %.',
   'scenario.spiral-galaxy.title': 'Galaxia espiral: lo que esperábamos',
   'scenario.spiral-galaxy.summary':
-    'Un bulbo galáctico con noventa estrellas orbitándolo, cada una lanzada exactamente a la velocidad que le corresponde según la masa visible. Esto es la predicción, no la observación: con la masa concentrada en el centro, la velocidad orbital decae como la inversa de la raíz cuadrada del radio, igual que ocurre en el sistema solar. Al abrir el panel de curva de rotación se puede leer la pendiente. Después conviene cargar Rotación de la Vía Láctea y volver a leerla. Es un modelo a escala: una unidad es 1/30 kpc.',
+    'Un bulbo galáctico con noventa estrellas orbitándolo, cada una lanzada exactamente a la velocidad que le corresponde según la masa visible. Esto es la predicción, no la observación: con la masa concentrada en el centro, la velocidad orbital decae como la inversa de la raíz cuadrada del radio, como en el sistema solar. En el panel de curva de rotación se lee la pendiente. Después conviene cargar Rotación de la Vía Láctea y volver a leerla. Es un modelo a escala: una unidad es 1/30 kpc.',
   'scenario.milky-way-rotation.title':
     'Rotación de la Vía Láctea: lo que de verdad vemos',
   'scenario.milky-way-rotation.summary':
