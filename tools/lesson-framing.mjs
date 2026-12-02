@@ -383,8 +383,14 @@ export async function openStepInPage(page, lesson, sid) {
       }
       await inv.openInvestigation(id);
       // The fit is taken once the panels can be measured; a body must stand
-      // where the fit saw it when the reading comes.
+      // where the fit saw it when the reading comes. A running scene (a step
+      // that carries the previous one's clock, or starts at speed 7500) has
+      // moved since the build, by as many frames as the machine took to reach
+      // this line, and a step that binds no body is framed on where the bodies
+      // are, not on the ellipses they sweep. So the world is held first and
+      // the fit retaken, and the reading never depends on frame timing.
       (await import('/js/ui.js')).state.paused = true;
+      (await import('/js/lessonFrame.js')).requestFit();
     },
     [lesson, sid]
   );
