@@ -86,9 +86,8 @@ export default {
       checklist: [
         'Empieza en «Curva descendente» y arrastra el marcador de 2 kpc hasta 30',
         'Observa cómo la gráfica de abajo se aplana: todo está ya dentro, así que no queda nada que encerrar',
-        'Cambia a «Curva plana» y vuelve a arrastrar el marcador hacia fuera',
-        'Compara la gráfica de abajo con la que acabas de ver, y lee la fila «ve el doble de lejos»',
-        'Cambia a «Una galaxia real» y compara la línea naranja de puntos con la verde',
+        'Lee la fila «ve el doble de lejos» de esta curva y compárala con la gráfica de arriba',
+        'Deja «Curva plana» y «Una galaxia real» para el paso siguiente, que pregunta qué exige una curva plana antes de que la veas',
       ],
       tip: 'La gráfica de abajo no es una segunda medida. Es la de arriba con una línea de álgebra aplicada.',
     },
@@ -272,15 +271,14 @@ export default {
     },
     'what-the-halo-is-holding': {
       title: 'Qué está sujetando el halo',
-      body: 'Un halo es un término de la ley de fuerzas. No tiene posición, no es un objeto, y no está dibujado en la simulación, lo que hace fácil sospechar que sea un truco contable.\n\nNo lo es. Aquí hay una sola estrella, lanzada en órbita circular a la velocidad que una galaxia real le da a ese radio. Obsérvala mantener su órbita, y después quítale el halo mientras corre.',
+      body: 'Un halo es un término de la ley de fuerzas. No tiene posición, no es un objeto, y no está dibujado en la simulación, lo que hace fácil sospechar que sea un truco contable.\n\nNo lo es. Aquí hay una sola estrella, lanzada en órbita circular a la velocidad que una galaxia real le da a ese radio. Obsérvala mantener su órbita con el halo activado, y deja el halo encendido por ahora: lo que ocurre cuando desaparece es la próxima predicción, y debes comprometerte con una respuesta antes de verlo.',
       checklist: [
         'Pulsa Ejecutar y observa cómo la estrella completa una órbita con el halo activado',
         'Compara las dos velocidades de la lectura: la de lanzamiento, y la que el disco visible por sí solo podría sostener',
-        'Ahora lleva el deslizador del halo a APAGADO, sin tocar nada más',
-        'Observa qué hace la estrella. No se le ha dado energía extra: solo se ha quitado la masa que la sujetaba',
-        'Prueba a relanzarla a 8 kpc con el halo apagado, donde el disco todavía domina, y compara qué hace la estrella allí',
+        'Deja el deslizador del halo encendido: lo apagarás solo después de haberte comprometido con una predicción en el paso siguiente',
+        'Prueba a relanzarla a 8 kpc, donde el disco todavía domina, y compara de nuevo las dos velocidades',
       ],
-      tip: 'Esta es exactamente la situación que plantea la curva de rotación plana. Las estrellas reales a 20 kpc se mueven de verdad a esta velocidad, y la masa visible de verdad no puede sujetarlas.',
+      tip: 'Esta es la situación que plantea la curva de rotación plana: las estrellas reales a 20 kpc se mueven de verdad a esta velocidad. Si la masa visible podría sujetarlas allí es lo que ponen a prueba los dos pasos siguientes.',
     },
     'predict-the-disc-without-its-halo': {
       title: '¿Qué le pasa al disco sin su halo?',

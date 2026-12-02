@@ -88,6 +88,14 @@ describe('reading checks', () => {
     expect(b).not.toMatch(/star leave|see it stay/);
   });
 
+  test('no step before a held prediction has the reader take the answer', () => {
+    const halo = step('missing-mass', 'what-the-halo-is-holding');
+    expect(halo.checklist.join(' ')).not.toMatch(/drag the halo slider to OFF/);
+    expect(halo.body).not.toMatch(/take the halo away/);
+    const speed = step('missing-mass', 'what-the-speed-tells-you');
+    expect(speed.checklist.join(' ')).not.toMatch(/Switch to/);
+  });
+
   test('the comb explanation is shown at the reveal', () => {
     const s = step('design-the-schedule', 'what-the-window-says');
     expect(s.compare).toMatch(/same orbital phase/);
