@@ -45,6 +45,11 @@ import { buildBackup } from '../js/investigations/progressBackup.js';
 import { stepKey } from '../js/investigations/progressSchema.js';
 import { archiveOld, V3_COMMIT } from '../tests/compat/harness.js';
 
+test.skip(
+  process.env.GRAVITAS_E2E_TARGET === 'dist',
+  'reads lesson data and the 3.0 tree through module imports, which only the sources have'
+);
+
 const LESSON = 'keplers-laws';
 const GUIDE = 'exo-star';
 const TITLE = 'Week 3';
@@ -228,14 +233,13 @@ async function walkAssignment(page, app, testInfo, ctx) {
   const reset = page.locator('#investigationResetScenario');
   await expect(reset).toBeEnabled();
   // Selecting an object opens the inspector, which on a phone lies over the panel's controls.
-  const inspector = page.locator('#objectInspector.visible');
-  if (await inspector.isVisible()) {
-    const covers = await reset.evaluate(el => {
-      const r = el.getBoundingClientRect();
-      const top = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
-      return !!top && !el.contains(top);
-    });
-    if (covers) {
+  if (ctx.phone && (await page.locator('#objectInspector.visible').isVisible())) {
+    await reset.scrollIntoViewIfNeeded();
+    const covered = await reset.click({ trial: true, timeout: 2000 }).then(
+      () => false,
+      () => true
+    );
+    if (covered) {
       await press(page, page.locator('#inspectorClose'), keyboard);
       ctx.inspectorCovered = true;
     }
@@ -459,38 +463,58 @@ for (const m of MODES) {
 }
 
 // -----------------------------------------------------------------------------
-// Offline after the first load: fixture A again, with the network gone before
-// the link is opened (the service worker has the pages and the lesson).
+// Offline after the first load: fixture A with the network gone before the link
+// is opened. Run against the sources, whose precache list (sw-manifest.js) is
+// the committed one: four modules the Take reading button loads are not in it
+// (docs/CLASSROOM_JOURNEY.md, finding F2), so the walk stops at the reading. The
+// stages before it are asserted; the reading is a test that is expected to fail
+// and turns red the day it works, so the finding cannot be forgotten.
 // -----------------------------------------------------------------------------
 test.describe('offline after the first load', () => {
   test.use({ serviceWorkers: 'allow' });
-  test('A: the assignment, en, with the network gone', async ({ page, app, context }, testInfo) => {
-    testInfo.setTimeout(300_000);
-    const started = Date.now();
-    const rows = await walkAssignment(page, app, testInfo, {
-      locale: 'en',
-      keyboard: false,
-      mode: 'offline',
-      async beforeOpen(p) {
-        await p.goto('/', { waitUntil: 'domcontentloaded' });
-        const status = () =>
-          p.evaluate(async () => (await import('/js/offline.js')).cacheStatus(2000));
-        await expect
-          .poll(
-            async () => {
-              const st = await status();
-              return !!st && st.cachedCount >= st.precacheCount;
-            },
-            { timeout: 120_000, intervals: [500] }
-          )
-          .toBe(true);
-        await context.setOffline(true);
-      },
-    });
-    testInfo.annotations.push({
-      type: 'walk time',
-      description: `${((Date.now() - started) / 1000).toFixed(1)} s, ${rows.length} rows`,
-    });
+
+  async function openOffline(page, app, context, testInfo) {
+    testInfo.setTimeout(240_000);
+    await app.boot();
+    const { url } = await fixtureLink(page);
+    const status = () =>
+      page.evaluate(async () => (await import('/js/offline.js')).cacheStatus(2000));
+    await expect
+      .poll(
+        async () => {
+          const st = await status();
+          return !!st && st.cachedCount >= st.precacheCount;
+        },
+        { timeout: 120_000, intervals: [500] }
+      )
+      .toBe(true);
+    await context.setOffline(true);
+    await page.goto(url);
+    await expect(page.locator('#investigationTitle')).toHaveText(TITLE, { timeout: 60_000 });
+  }
+
+  test('A: the link opens, the first action and the prediction work, the measure step is reached', async ({ page, app, context }, testInfo) => {
+    const R = recorder(testInfo, 'en', 'offline');
+    await openOffline(page, app, context, testInfo);
+    R.row('open the link with the network gone', 'PASS', `title "${TITLE}", 1 of 5`);
+    await advance(page, false, 2);
+    await page.locator(`[data-option="${WRONG}"]`).click();
+    await expect(page.locator(`[data-option="${WRONG}"]`)).toHaveAttribute('aria-checked', 'true');
+    await advance(page, false, 3);
+    await expect(page.locator('#investigationObjects .inv-object').first()).toBeAttached();
+    R.row('first action, prediction and the measure step offline', 'PASS', 'step 3 of 5 shown with its objects list');
+    await R.attach();
+  });
+
+  test('A: Take reading offline (expected to fail: finding F2)', async ({ page, app, context }, testInfo) => {
+    test.fail(true, 'F2: four modules the reading needs are not in the committed precache list');
+    await openOffline(page, app, context, testInfo);
+    await advance(page, false, 2);
+    await advance(page, false, 3);
+    const eccentric = page.locator('#investigationObjects .inv-object', { hasText: 'Eccentric Orbiter' });
+    await eccentric.click();
+    await page.getByRole('button', { name: /^Take reading/ }).first().click();
+    await expect(page.locator('#investigationBody input[data-field]').first()).not.toHaveValue('', { timeout: 8000 });
   });
 });
 
