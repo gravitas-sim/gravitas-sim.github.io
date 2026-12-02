@@ -17,9 +17,6 @@ const view = (overrides = {}) => ({
   kind: 'PLANET',
   mass: {
     objectId: '7',
-    min: 0.01,
-    max: 10,
-    step: 0.1,
     value: 0.815,
     display: '0.815 M<sub>⊕</sub>',
   },
@@ -87,12 +84,16 @@ describe('renderDetails', () => {
     expect(root.querySelector('.insp-about')).toBeNull();
   });
 
-  test('the mass control carries the range and the object it belongs to', () => {
+  test('the mass row opens the editor and carries the object it belongs to', () => {
+    // The slider is gone: mass, position and velocity are typed in the form
+    // js/inspectorEdit.js mounts under this row, so there is no range here.
     const root = mount(view());
-    const slider = root.querySelector('#massSlider');
-    expect(slider.min).toBe('0.01');
-    expect(slider.max).toBe('10');
-    expect(slider.dataset.objectId).toBe('7');
+    const toggle = root.querySelector('#bodyEditToggle');
+    expect(toggle.dataset.objectId).toBe('7');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(toggle.getAttribute('aria-controls')).toBe('bodyEditPanel');
+    expect(root.querySelector('#bodyEditPanel').hidden).toBe(true);
+    expect(root.querySelector('input[type="range"]')).toBeNull();
   });
 
   test('the mass readout keeps its unit markup rather than escaping it', () => {
@@ -102,9 +103,9 @@ describe('renderDetails', () => {
     expect(root.querySelector('#massValueDisplay sub')).toBeTruthy();
   });
 
-  test('an object with no adjustable mass simply has no slider', () => {
+  test('an object with no adjustable mass simply has no editor', () => {
     const root = mount(view({ mass: null }));
-    expect(root.querySelector('#massSlider')).toBeNull();
+    expect(root.querySelector('#bodyEditToggle')).toBeNull();
     expect(root.querySelectorAll('.insp-prop')).toHaveLength(3);
   });
 
@@ -185,13 +186,15 @@ describe('patchDetails', () => {
     expect(root.querySelector('.insp-about').open).toBe(true);
   });
 
-  test('does not touch the slider the user may be dragging', () => {
+  test('does not touch an editor that is open with values staged', () => {
     const root = mount(view());
-    const slider = root.querySelector('#massSlider');
-    slider.value = '4';
+    const panel = root.querySelector('#bodyEditPanel');
+    panel.hidden = false;
+    panel.innerHTML = '<input id="bodyEdit-mass" value="4" />';
     patchDetails(root, view());
-    expect(root.querySelector('#massSlider')).toBe(slider);
-    expect(slider.value).toBe('4');
+    expect(root.querySelector('#bodyEditPanel')).toBe(panel);
+    expect(root.querySelector('#bodyEdit-mass').value).toBe('4');
+    expect(panel.hidden).toBe(false);
   });
 
   test('refuses when the property list changed shape', () => {
@@ -388,7 +391,7 @@ describe('renderPinnedCard', () => {
   };
 
   test('carries no control that would collide with the inspector', () => {
-    // The inspector addresses its controls by id. A second #massSlider or
+    // The inspector addresses its controls by id. A second #bodyEditToggle or
     // #hzToggleBtn on the page would make every lookup in the app find
     // whichever element came first in the document.
     const root = card(
@@ -398,7 +401,7 @@ describe('renderPinnedCard', () => {
         ],
       })
     );
-    expect(root.querySelector('#massSlider')).toBeNull();
+    expect(root.querySelector('#bodyEditToggle')).toBeNull();
     expect(root.querySelector('#hzToggleBtn')).toBeNull();
     expect(root.querySelector('input')).toBeNull();
   });

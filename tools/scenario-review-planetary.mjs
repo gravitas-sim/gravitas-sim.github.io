@@ -1304,14 +1304,16 @@ async function kuiper({ rate, seed }) {
     )
   );
   const plutoIdx = KB_ORDER.indexOf('Pluto');
+  // The page's time unit follows G (js/units.js timeUnitSeconds), so a period
+  // in Kepler years at the row's G is the period the page shows and depends
+  // on the orbit alone: no rescaling by G.
   const yr = years(periodOf(ws[plutoIdx], sim.reached), G);
-  const real = yr * Math.sqrt(G);
   rows.push(
     pass(
       c['pluto-period'],
-      real,
-      within(real, c['pluto-period'].value, c['pluto-period'].tolerance),
-      `${sig(yr, 5)} Kepler years at G = ${G}; ${sig(real, 5)} read at G = 1`
+      yr,
+      within(yr, c['pluto-period'].value, c['pluto-period'].tolerance),
+      `${sig(yr, 5)} Kepler years at G = ${G}, the period the page shows (its time unit follows G)`
     )
   );
   rows.push(

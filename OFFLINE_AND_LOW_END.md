@@ -52,16 +52,16 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1075 | 16.8 MB |
+| JavaScript | 1073 | 16.8 MB |
 | Images | 121 | 830 KB |
 | Stylesheets | 10 | 520 KB |
 | Fonts | 9 | 140 KB |
 | Panel markup | 11 | 80 KB |
 | Pages | 12 | 340 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1254** | **19.5 MB** |
+| **Total** | **1252** | **19.5 MB** |
 
-Of those, 902 are core (the install fails without them), 129 optional (installed with them; a missing one is reported and costs nothing) and 223 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1031 files.
+Of those, 906 are core (the install fails without them), 129 optional (installed with them; a missing one is reported and costs nothing) and 217 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1035 files.
 
 Gzipped, as Pages serves it, the whole is about 6 MB.
 
@@ -109,7 +109,7 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 | mission lab | 41 | ~230 KB |
 | Sky Lab | 22 | ~170 KB |
 | image measurement | 9 | ~40 KB |
-| lesson canvas | 13 | ~20 KB |
+| lesson canvas | 7 | ~10 KB |
 | Library | 12 | ~120 KB |
 | composed report | 2 | ~20 KB |
 | three.js | 2 | ~240 KB |

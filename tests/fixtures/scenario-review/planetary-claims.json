@@ -600,7 +600,7 @@
           "value": 247.9,
           "unit": "yr",
           "tolerance": 0.02,
-          "measure": "run time divided by turns of Pluto's angle, in Kepler years at G = 1.1 scaled to the real 247.9 years at G = 1"
+          "measure": "run time divided by turns of Pluto's angle, in Kepler years at the row's G (the page's time unit follows G, so this is the period the page shows) against the real 247.9 years"
         },
         {
           "id": "small-bodies-in-belt",
