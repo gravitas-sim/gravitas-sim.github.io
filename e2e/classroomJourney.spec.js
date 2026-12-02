@@ -203,19 +203,22 @@ async function walkAssignment(page, app, testInfo, ctx) {
   await advance(page, keyboard, 3);
 
   // 4. The measure step: a first reading, a typed wrong number, then Reset the scene.
-  await expect(page.locator('#investigationBody')).toContainText(/Eccentric/);
-  await press(
-    page,
-    page.locator('#investigationObjects .inv-object', {
-      hasText: 'Eccentric Orbiter',
-    }),
-    keyboard
-  );
+  const eccentric = page.locator('#investigationObjects .inv-object', {
+    hasText: 'Eccentric Orbiter',
+  });
+  await expect(eccentric).toBeAttached();
+  // On a phone the list starts folded (by design); a student opens it first.
+  const opened = await page.locator('#investigationObjectsDisclosure').evaluate(d => d.open);
+  if (!opened) {
+    await press(page, page.locator('#investigationObjectsDisclosure summary'), keyboard);
+    ctx.foldedObjects = true;
+  }
+  await press(page, eccentric, keyboard);
   await press(page, page.getByRole('button', { name: /^(Take reading|Tomar lectura)/i }).first(), keyboard);
   const fields = page.locator('#investigationBody input[data-field]');
   await expect(fields.first()).not.toHaveValue('');
   const reading = await fields.first().inputValue();
-  R.row('take a first reading', 'PASS', `closest approach ${reading}`);
+  R.row('take a first reading', 'PASS', `closest approach ${reading}${ctx.foldedObjects ? '; the objects list was folded on this screen and was opened first' : ''}`);
   await fields.nth(2).fill('999');
   await fields.nth(2).blur();
   const before = await fields.evaluateAll(a => a.map(x => x.value));
@@ -369,7 +372,7 @@ async function walkGuide(page, testInfo, ctx) {
     .toContain('"at":2');
   await page.goto('/library/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveAttribute('data-ready', 'true', { timeout: 30_000 });
-  const cardLink = page.locator(`#libResults .lib-card a[href*="guide=${GUIDE}"]`).first();
+  const cardLink = page.locator(`#libResults a[href*="guide=${GUIDE}"]`).first();
   await expect(cardLink).toBeVisible({ timeout: 30_000 });
   await press(page, cardLink, keyboard);
   await expect(title).toContainText(/3\D+9/, { timeout: 30_000 });
