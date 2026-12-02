@@ -99,7 +99,7 @@ const READABLE = {
   'intermediate-mass-bh':
     'Its card gives 400 solar masses for the hole, which the tier does not change; it states no count.',
   'kessler-cascade':
-    'Its card says "Three hundred micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).',
+    'Its card says "300 micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).',
   'kuiper-belt':
     'Its card names Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna, Ixion, Huya and 2002 AW197: all are kept (the eight dwarf planets are planets, uncut; the twelve named small bodies are the first twelve of the forty asteroids the low tier keeps), in the same places at both tiers. The 288 unnamed belt objects cut carry no number the card or an instrument quotes.',
   'micro-bh-swarm':

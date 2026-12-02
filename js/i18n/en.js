@@ -960,14 +960,14 @@ export const EN = {
     'The first exoplanet ever caught crossing its star, found in 1999 after radial velocities said where to look. A hot Jupiter on a 3.5-day orbit, built at its real relative size: the star is 1.155 solar radii and the planet 1.38 Jupiter radii, a 12% radius ratio that sets the depth and length of the dip. The planet is drawn smaller. Open the Light Curve panel and watch the 1.8% dip repeat.',
   'scenario.spiral-galaxy.title': 'Spiral Galaxy: what we expected',
   'scenario.spiral-galaxy.summary':
-    'A galactic bulge with ninety stars orbiting it, each launched at exactly the speed the visible mass says it should have. This is the prediction, not the observation: with the mass concentrated in the middle, orbital speed falls away as the inverse square root of radius, the same way it does across the Solar System. Open the Rotation Curve panel and read the slope. Then load Milky Way Rotation and read it again. This is a scale model: one unit of distance stands for 1/30 kpc, so the disc reaches 30 kpc from the centre, and the visible mass stands for about 1.4 × 10¹⁰ solar masses. The slope you read does not depend on that scale.',
+    'A galactic bulge with ninety stars orbiting it, each launched at the speed the visible mass says it should have. This is the prediction, not the observation: with the mass in the middle, speed falls as the inverse square root of radius. Open the Rotation Curve panel and read the slope. Then load Milky Way Rotation and read it again. A scale model: one unit is 1/30 kpc.',
   'scenario.milky-way-rotation.title':
     'Milky Way Rotation: what we actually see',
   'scenario.milky-way-rotation.summary':
-    'The same disc, with every star moving at the same speed no matter how far out it is. That is what telescopes measure in real spiral galaxies, and it is far too fast for the stars you can see to hold on to: this scenario starts with a dark-matter halo switched on, because without one the disc does not survive. Open the Rotation Curve panel and switch the halo off to watch it come apart. This is a scale model: one unit of distance stands for 1/30 kpc, so the disc reaches 30 kpc from the centre. The flat speed and the halo are the model\'s own, chosen to match a real galaxy.',
+    'The same disc, every star moving at the same speed however far out. That is what telescopes measure in real spiral galaxies, too fast for the visible stars to hold: this scenario starts with a dark-matter halo switched on, because without one the disc does not survive. Open the Rotation Curve panel and switch the halo off to watch it come apart. A scale model: one unit is 1/30 kpc.',
   'scenario.coma-cluster.title': 'Coma Cluster: Zwicky, 1933',
   'scenario.coma-cluster.summary':
-    'A cluster of 24 members swarming in a bound cluster, on randomly oriented orbits, standing for the real Coma Cluster that Fritz Zwicky measured. He added up the light, added up the motions, and found the second answer hundreds of times larger than the first. He called the difference dunkle Materie and was ignored for forty years. Select a galaxy to read its speed, and work the same calculation he did. This is a scale model: it is 87 kpc across (one unit is 1/30 kpc), so the same calculation here gives about eighteen times the visible mass, not Zwicky\'s hundreds.',
+    '24 members swarming in a bound cluster on random orbits, like the Coma Cluster Zwicky measured. Adding up the light and the motions, he found the second answer hundreds of times larger. He called the difference dunkle Materie. Select a galaxy to read its speed, and work his calculation. A scale model reaching 87 kpc from the centre: at the start it gives about eighteen times the visible mass, not Zwicky\'s hundreds.',
   'scenario.exoplanet-characterization-lab.title':
     'Exoplanet Characterization Lab',
   'scenario.exoplanet-characterization-lab.summary':
@@ -1078,7 +1078,7 @@ export const EN = {
     'A rare intermediate-mass black hole (400 M☉) in a globular cluster environment with dense stellar populations. These elusive objects bridge the gap between stellar-mass and supermassive black holes.',
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
-    'Two massive black holes (1,200 and 1,000 M☉ in this scale model) with hundreds of stars representing galactic cores in collision. Witness the formation of tidal streams, stellar disruption, and the eventual merger of the two black holes.',
+    'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form, stars be disrupted, and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
     'A dynamic swarm of small black holes (0.6-1.8 M☉) with planets and gas giants in chaotic orbital dance. Watch as these stellar-mass black holes interact, merge, and create complex gravitational resonances.',
@@ -1096,7 +1096,7 @@ export const EN = {
     'A dense stellar disk thrown past a rogue black hole. Will it be shredded or survive the flyby?',
   'scenario.kessler-cascade.title': 'Kessler Cascade',
   'scenario.kessler-cascade.summary':
-    'Three hundred micro‑stars of 0.1 M☉ orbit a 500 M☉ black hole, colliding and merging as they go. Within a thousand time units most have merged or fallen in, so the cloud thins to a few bodies rather than growing into a debris cloud.',
+    '300 micro‑stars orbit a 500 M☉ black hole, colliding and merging until few remain.',
   'scenario.alien-dyson-swarm-collapse.title': 'Alien Dyson Swarm Collapse',
   'scenario.alien-dyson-swarm-collapse.summary':
     'A hypothetical Dyson swarm of artificial satellites falls into a black hole after a catastrophic orbital failure.',
