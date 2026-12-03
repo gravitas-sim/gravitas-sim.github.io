@@ -29,50 +29,112 @@ export {
 } from './dom.js';
 
 /**
- * One catalog per language, each its own chunk, fetched when its language is in
- * use or about to be; a switch fetches the other (setLocalePreparer below).
- * English is not Spanish's fallback: Spanish has every key
- * (tests/deferredByLocale.test.js).
+ * One catalog per language, in two parts, each its own chunk. The opening
+ * part is what a lesson's first screen reads (the lesson panel's own words);
+ * the rest is every other panel's and page's, including the static markup of
+ * the panels a lesson link does not open (which repaints when it arrives). A lesson link
+ * loads the opening part alone and the rest a moment after its first step is
+ * up (investigationsLoader.js); everything else asks for both at once, as it
+ * always asked for the one catalog. A switch fetches the other language
+ * (setLocalePreparer below). English is not Spanish's fallback: Spanish has
+ * every key (tests/deferredByLocale.test.js).
  */
-const LOADERS = {
-  en: () => import('./en.deferred.js').then(m => m.EN_DEFERRED),
-  es: () => import('./es.deferred.js').then(m => m.ES_DEFERRED),
+const OPENING = {
+  en: () => import('./en.opening.js').then(m => m.EN_OPENING),
+  es: () => import('./es.opening.js').then(m => m.ES_OPENING),
+};
+const REST = {
+  en: () => import('./en.rest.js').then(m => m.EN_REST),
+  es: () => import('./es.rest.js').then(m => m.ES_REST),
 };
 
 /**
  * Loads in flight or done, by locale; dropped on failure so the next caller
  * retries. A promise, so a second caller mid-load waits for the same work.
+ * `opening` holds the opening part alone, `loading` the whole catalog.
  *
  * @type {Map<string, Promise<void>>}
  */
 const loading = new Map();
+const opening = new Map();
 
-/** Locales whose strings are actually in the catalogs (not merely asked for). */
+/** Locales whose whole catalog is actually in the catalogs (not merely asked for). */
 const registered_ = new Set();
+
+/**
+ * Languages whose whole catalog is on its way for no one in particular (the
+ * top-up a lesson asks for after its first step): nothing on screen has
+ * waited for these words, so their arrival repaints the static markup and
+ * does not tell the panels. A consumer that asks while it is in flight takes
+ * a place in the queue and is told.
+ */
+const unannounced = new Set();
 
 /** Why the last attempt failed, for a caller that wants to say so. */
 let lastFailure = null;
 
-/** Load one language's deferred strings, once. */
-function ensureFor(id) {
-  if (!loading.has(id))
+/** Repaint the static markup the start-up sweep walked past, for the language on screen only (not in Node, which has no document). */
+const repaint = id =>
+  typeof document !== 'undefined' &&
+  getLocale() === id &&
+  applyTranslations(document);
+
+/**
+ * Load and register one language's opening part, once. `quiet` leaves the
+ * announcement to the caller (the whole-catalog load announces once, at its
+ * end).
+ */
+const openingFor = (id, quiet) =>
+  opening.get(id) ??
+  opening
+    .set(
+      id,
+      Promise.resolve(id)
+        .then(id => OPENING[id]())
+        .then(
+          strings => {
+            registerMessages(id, strings, quiet);
+            repaint(id);
+          },
+          err => {
+            opening.delete(id);
+            throw err;
+          }
+        )
+    )
+    .get(id);
+
+/**
+ * Load one language's whole deferred catalog, once.
+ *
+ * @param {string} id - A locale id
+ * @param {boolean} [background] - Nobody is waiting: do not announce it
+ */
+function ensureFor(id, background) {
+  if (loading.has(id)) {
+    if (!background) unannounced.delete(id);
+  } else {
+    if (background) unannounced.add(id);
     loading.set(
       id,
-      Promise.resolve()
-        .then(() => LOADERS[id]())
-        .then(strings => {
-          registerMessages(id, strings);
+      Promise.all([
+        openingFor(id, true),
+        Promise.resolve(id)
+          .then(id => REST[id]())
+          .then(strings => registerMessages(id, strings, true)),
+      ])
+        .then(() => {
           registered_.add(id);
           lastFailure = null;
           settleDeferredMessages(id);
-          // Repaint the static markup the start-up sweep walked past, for the
-          // language on screen only (not in Node, which has no document).
-          if (typeof document !== 'undefined' && getLocale() === id)
-            applyTranslations(document);
+          // One announcement for both parts, as the one catalog made.
+          if (!unannounced.delete(id)) registerMessages(id, {});
+          repaint(id);
         })
         .catch(async err => {
           // Forget the attempt (a failed fetch may stay failed until reload).
           loading.delete(id);
+          unannounced.delete(id);
           settleDeferredMessages(id);
           console.warn('[i18n] deferred messages did not load:', err);
           // Last resort: English, so panels read words, not ids.
@@ -81,6 +143,7 @@ function ensureFor(id) {
           throw err;
         })
     );
+  }
   return loading.get(id);
 }
 
@@ -102,7 +165,7 @@ export const intendedLocale = () => {
     id ??= globalThis.navigator?.language;
   }
   id = String(id).slice(0, 2);
-  return LOADERS[id] ? id : 'en';
+  return OPENING[id] ? id : 'en';
 };
 
 /**
@@ -113,9 +176,33 @@ export const intendedLocale = () => {
  */
 export const ensureDeferredMessages = () => ensureFor(intendedLocale());
 
-// A switch fetches the new language too once anything has asked.
-setLocalePreparer(
-  locale => loading.size && ensureFor(locale).catch(() => {}) // warned in ensureFor
+/**
+ * Add the opening part of the deferred strings of the language in use to the
+ * catalogs, once: what a lesson's first screen reads and nothing else. The
+ * other namespaces are still held (not reported missing) until
+ * `ensureDeferredMessages()` has settled the whole catalog.
+ *
+ * @returns {Promise<void>} Resolves when the opening strings are usable
+ */
+export const ensureOpeningMessages = () => openingFor(intendedLocale());
+
+/**
+ * Load the rest of the deferred strings when nobody has asked for them: a
+ * lesson link calls this a moment after its first step is on screen, so that
+ * a panel the reader opens next has its words. Does not repaint the panels
+ * (nothing on screen was waiting); a caller that does wait takes the
+ * ordinary route, `ensureDeferredMessages()`, and joins this load.
+ *
+ * @returns {Promise<void>} Resolves when the whole catalog is in
+ */
+export const topUpDeferredMessages = () => ensureFor(intendedLocale(), true);
+
+// A switch fetches the new language too once anything has asked: the whole
+// catalog if the whole catalog was asked for, the opening part if that was.
+setLocalePreparer(locale =>
+  loading.size
+    ? ensureFor(locale).catch(() => {}) // warned in ensureFor
+    : opening.size && openingFor(locale).catch(() => {})
 );
 
 /**
@@ -147,6 +234,7 @@ export async function awaitDeferredMessages() {
 /** Forget everything, so a test can exercise a failure and then a recovery. */
 export function resetDeferredMessagesForTests() {
   loading.clear();
+  opening.clear();
   registered_.clear();
   lastFailure = null;
 }

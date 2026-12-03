@@ -29,6 +29,8 @@ jest.unstable_mockModule('../js/i18n/deferredMessages.js', () => ({
   },
   unmountFragment: () => true,
   ensureDeferredMessages: async () => {},
+  ensureOpeningMessages: async () => {},
+  topUpDeferredMessages: async () => {},
 }));
 jest.unstable_mockModule('../js/investigations.js', () => ({
   initInvestigations: () => {},

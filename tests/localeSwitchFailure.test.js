@@ -10,7 +10,7 @@
 
 import { describe, test, expect, jest } from '@jest/globals';
 
-jest.unstable_mockModule('../js/i18n/es.deferred.js', () => {
+jest.unstable_mockModule('../js/i18n/es.rest.js', () => {
   throw new Error('offline');
 });
 

@@ -48,10 +48,15 @@ export function ensureInvestigations() {
     // The engine's markup is two js/fragments/ files, mounted before it binds
     // and after the deferred words, so it goes in translated
     // (INDEX_DECOMPOSITION.md).
+    //
+    // Only the opening part of those words, which is what the first screen
+    // reads (js/i18n/deferredMessages.js); the rest comes once the first step
+    // is up (topUpWords below), so a lesson link does not download every other
+    // panel's prose before it can be used.
     loading = Promise.all([
       import('./investigations.js'),
       import('./i18n/deferredMessages.js').then(m =>
-        m.ensureDeferredMessages().catch(() => {})
+        m.ensureOpeningMessages().catch(() => {})
       ),
       loadFragment('lesson'),
       loadFragment('lesson-finish'),
@@ -59,6 +64,7 @@ export function ensureInvestigations() {
       const signal = mountFragment('lesson', lesson);
       mountFragment('lesson-finish', finish);
       mod.initInvestigations({ signal: signal ?? undefined });
+      topUpWords();
       return mod;
     });
     // A failed load is not kept: the next call tries again, so a transient
@@ -69,6 +75,37 @@ export function ensureInvestigations() {
     });
   }
   return loading;
+}
+
+/**
+ * Fetch the rest of the deferred words once the lesson's first step is on
+ * screen.
+ *
+ * Nothing the first screen shows is in them, and a panel the reader opens
+ * later asks for them itself, so this only makes them ready sooner. It waits
+ * for the Next button (or the chooser, for a lesson opened from the browser)
+ * so that the request never competes with the first step, and then two more
+ * seconds so that the reader's first touch is answered first.
+ */
+function topUpWords() {
+  if (typeof document === 'undefined') return;
+  let ticks = 150;
+  const poll = setInterval(() => {
+    if (
+      --ticks > 0 &&
+      !document.querySelector('#investigationNext')?.getClientRects().length &&
+      !document.querySelector('#investigationBrowser:not(.hidden)')
+    )
+      return;
+    clearInterval(poll);
+    setTimeout(
+      () =>
+        import('./i18n/deferredMessages.js')
+          .then(m => m.topUpDeferredMessages())
+          .catch(() => {}),
+      2000
+    );
+  }, 200);
 }
 
 /**
