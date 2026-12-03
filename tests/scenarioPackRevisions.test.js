@@ -18,7 +18,14 @@ import { digest } from './scenarioDigest.js';
 // from them (studio.caution.handBuilt), never offering them as an exact copy.
 // =============================================================================
 
-const IDS = ['alien-dyson-swarm-collapse', 'stellar-nursery'];
+const IDS = [
+  'alien-dyson-swarm-collapse',
+  'stellar-nursery',
+  'supermassive-bh',
+  'stellar-graveyard',
+  'micro-bh-swarm',
+  'compact-object-zoo',
+];
 
 describe('packs and links that name a corrected scenario', () => {
   test.each(IDS)('%s is not offered as an exact copy', id => {

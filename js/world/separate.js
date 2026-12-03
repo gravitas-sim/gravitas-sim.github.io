@@ -2,8 +2,10 @@
 // Starting apart: no two bodies begin in contact
 // -----------------------------------------------------------------------------
 // Two helpers the scenario builder uses for the corrected Coma Cluster and
-// Stellar Nursery (SCENARIO_REVISIONS.md). Neither draws from the seeded
-// generator, so the draws that follow are the ones the uncorrected build made.
+// Stellar Nursery (SCENARIO_REVISIONS.md), the declaration that gives other
+// generated scenes the same step, and the geometry applied once the bodies
+// exist. None draws from the seeded generator, so the draws that follow are the
+// ones the uncorrected build made.
 // =============================================================================
 
 /**
@@ -55,4 +57,46 @@ export function separateAll(bodies, gap) {
     )
   );
   return at;
+}
+
+/**
+ * The declarations of the generated scenes that start with nothing in contact:
+ * the Stellar Nursery and the four black-hole populations whose draws overlapped
+ * (revision 2 in js/shareState.js). Each is one place step, `separate-overlaps`
+ * with 10 units clear; the scene's other settings are its row's.
+ */
+const startApart = () => ({
+  place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }],
+});
+export const START_APART = Object.freeze({
+  'stellar-nursery': startApart(),
+  'supermassive-bh': startApart(),
+  'stellar-graveyard': startApart(),
+  'compact-object-zoo': startApart(),
+  'micro-bh-swarm': startApart(),
+});
+
+/**
+ * Apply geometry that can only be set once the objects exist.
+ * Called by initialize_simulation after the scenario has been populated.
+ * @param {Object} SETTINGS - Live settings object
+ * @param {Array} bh_list - The simulation's black holes
+ */
+export function applyPresetLayout(SETTINGS, bh_list) {
+  if (SETTINGS.bh_layout !== 'parabolic-flyby') return;
+  if (bh_list.length < 2) return;
+
+  const sep = 700;
+  const v = 120;
+  bh_list[0].pos.x = -sep;
+  bh_list[0].pos.y = 0;
+  bh_list[1].pos.x = sep;
+  bh_list[1].pos.y = 0;
+  bh_list[0].vel.x = 0;
+  bh_list[0].vel.y = v;
+  bh_list[1].vel.x = 0;
+  bh_list[1].vel.y = -v;
+  // Jets point along the orbital axis: one up, one down
+  bh_list[0].jet_orientation = Math.PI / 2;
+  bh_list[1].jet_orientation = -Math.PI / 2;
 }

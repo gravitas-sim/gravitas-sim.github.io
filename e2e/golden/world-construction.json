@@ -709,7 +709,7 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "36531a44dc254f50",
+    "bodies": "fcd41063945ebaf9",
     "settings": "62d139d3026972c9",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|80000|29.7863290662|0|0|-0.000882186231802|0.000441829519307||",
@@ -1020,7 +1020,7 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "08e3ea319a9af8c5",
+    "bodies": "5496fe1b24edea55",
     "settings": "b798f92069ff5512",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|10000|15.9620985198|0|0|-1.27398090756|-2.60231700758||",
@@ -1093,7 +1093,7 @@
       "NeutronStar": 4,
       "WhiteDwarf": 6
     },
-    "totalMass": 41170.9010346,
+    "totalMass": 53170.9010346,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "compact-object-zoo",
     "presetSentinel": "None",
@@ -1102,12 +1102,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "2a0f7ed3b5c6cc33",
-    "settings": "33d383da74572de8",
+    "bodies": "e952bf1046e736c8",
+    "settings": "2aee276470f96cc2",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|10000|15.9620985198|0|0|-1.92096336015|-2.03314888885||",
-      "bh_list|1|BlackHole|1|Stellar Grave|10000|15.9620985198|-51.332722792|-43.5521070756|0.535975940813|4.60182836637||",
-      "bh_list|2|BlackHole|2|Quantum Abyss|10000|15.9620985198|41.0239394062|107.007255249|3.27489621648|0.775844211175||"
+      "bh_list|0|BlackHole|0|Gravity Beast|6000|13.6941588753|-60.4723478684|-51.3064187176|0.958906489945|5.45416881209||",
+      "bh_list|1|BlackHole|1|Stellar Grave|12000|16.8594871948|45.3145386533|118.198897384|3.69782676562|1.62818465689||",
+      "bh_list|2|BlackHole|2|Quantum Abyss|24000|20.7564634717|0|0|-1.49803281102|-1.18080844314||"
     ]
   },
   "millisecond-pulsar": {
@@ -1233,11 +1233,11 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "e0b6d9fd72e46845",
+    "bodies": "16f7f6c452fb87dc",
     "settings": "eaaf076a287a3a24",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|800|7.48198758258|189.388212563|-122.572634074|-3.98968715458|-4.89079252305||",
-      "bh_list|1|BlackHole|1|Stellar Grave|1100|8.23204607537|21.6046697042|131.580439149|0.407315364729|7.8043854278||",
+      "bh_list|1|BlackHole|1|Stellar Grave|1100|8.23204607537|25.3148094429|181.595403741|0.407315364729|7.8043854278||",
       "bh_list|2|BlackHole|2|Quantum Abyss|900|7.75108928958|92.0590001437|-167.028777705|0.931541725589|-8.45405765568||"
     ]
   },

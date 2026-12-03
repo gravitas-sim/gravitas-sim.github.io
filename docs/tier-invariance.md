@@ -152,7 +152,7 @@ and, scene by scene, what its own card or instruments say. No lesson, activity, 
 - **slingshot-gauntlet**: Its card states no count.
 - **star-cluster**: Its card states no count.
 - **star-frisbee**: Its card says "30 stars": all 30 are built at both tiers, in the same places with the same masses.
-- **stellar-graveyard**: Its card counts "3 black holes, 5 neutron stars, and 8 white dwarfs", all uncut, so it holds; the 200 asteroids of its "extensive debris fields" become 40.
+- **stellar-graveyard**: Its card counts "3 black holes", "5 neutron stars" and "8 white dwarfs", all uncut, so it holds; it states no count of planets or asteroids (the 200 asteroids become 40).
 - **stellar-nursery**: Its card states no count.
 - **supermassive-bh**: Its card says "50 planets, 5 gas giants, and 100 asteroids"; the low tier builds 12, 4 and 40. This is the one card whose stated numbers the low tier contradicts outright.
 - **supernova-remnant**: Its card states no count.

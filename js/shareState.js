@@ -194,6 +194,41 @@ export const SCENARIO_REVISIONS = {
     earlier: { 1: 'retained' },
     geometry: { 1: { place: [] } },
   },
+  // Revision 2 moves every body that starts in contact out of it, as the
+  // nursery's does (3 and 4 pairs in the Supermassive Core, 14 and 6 in the
+  // Stellar Graveyard, 2 and 0 in the Compact Object Zoo, 10 and 22 in the Micro
+  // BH Swarm under the review seeds), changing no speed and drawing nothing more.
+  // Revision 1's declaration has no placement step.
+  'supermassive-bh': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  'stellar-graveyard': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  'micro-bh-swarm': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  // The zoo's three black holes also weigh 6, 12 and 24 solar masses on every
+  // load; revision 1 drew all three at the default 10 and a new draw each time.
+  'compact-object-zoo': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['compact-object-zoo'] };
+        delete row.use_individual_bh_masses;
+        delete row.bh_masses;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

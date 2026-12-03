@@ -593,6 +593,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
   },
   'compact-object-zoo': {
     num_black_holes: 3,
+    use_individual_bh_masses: true,
+    bh_masses: [6, 12, 24], // The same three on every load: "various masses"
     num_neutron_stars: 4,
     num_white_dwarfs: 6,
     num_planets: 10,
@@ -1800,31 +1802,6 @@ export function resetPresetMemory(to = null) {
 }
 
 export { applyPreset };
-
-/**
- * Apply geometry that can only be set once the objects exist.
- * Called by initialize_simulation after the scenario has been populated.
- * @param {Object} SETTINGS - Live settings object
- * @param {Array} bh_list - The simulation's black holes
- */
-export function applyPresetLayout(SETTINGS, bh_list) {
-  if (SETTINGS.bh_layout !== 'parabolic-flyby') return;
-  if (bh_list.length < 2) return;
-
-  const sep = 700;
-  const v = 120;
-  bh_list[0].pos.x = -sep;
-  bh_list[0].pos.y = 0;
-  bh_list[1].pos.x = sep;
-  bh_list[1].pos.y = 0;
-  bh_list[0].vel.x = 0;
-  bh_list[0].vel.y = v;
-  bh_list[1].vel.x = 0;
-  bh_list[1].vel.y = -v;
-  // Jets point along the orbital axis: one up, one down
-  bh_list[0].jet_orientation = Math.PI / 2;
-  bh_list[1].jet_orientation = -Math.PI / 2;
-}
 
 /**
  * Scenarios whose bodies are declared, not coded (SCENARIO_GEOMETRY.md; the

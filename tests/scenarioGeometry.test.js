@@ -72,6 +72,13 @@ const asBuilt = key => (SCENARIO_REVISIONS[key] ? 1 : undefined);
 import { SLICE4_SCENARIOS } from './scenarioSlice4Cases.js';
 import { SLICE5_SCENARIOS } from './scenarioSlice5Cases.js';
 import { SLICE6_SCENARIOS } from './scenarioSlice6Cases.js';
+import { START_APART } from '../js/world/separate.js';
+
+// The generated scenes that start apart: one place step each, held to the world
+// golden and to tests/scenarioClaimsStartApart.test.js (the nursery is slice 5's).
+const STARTS_APART = Object.keys(START_APART).filter(
+  id => !SLICE5_SCENARIOS.includes(id)
+);
 
 /** The data of one body, from a digest row. */
 const fields = row => JSON.parse(row.split('|').slice(3).join('|'));
@@ -115,13 +122,16 @@ describe('the declared scenarios build the world the code built', () => {
         ...SLICE5_SCENARIOS,
         // Slice 6's one, to its (tests/scenarioGeometrySlice6.test.js).
         ...SLICE6_SCENARIOS,
+        // The black-hole populations that start apart, to theirs.
+        ...STARTS_APART,
       ].sort()
     );
     expect(Object.keys(GOLDEN).length).toBe(
       (keys.length -
         SLICE4_SCENARIOS.length -
         SLICE5_SCENARIOS.length -
-        SLICE6_SCENARIOS.length) *
+        SLICE6_SCENARIOS.length -
+        STARTS_APART.length) *
         7
     );
     for (const key of keys) expect(SCENARIO_IDS).toContain(key);

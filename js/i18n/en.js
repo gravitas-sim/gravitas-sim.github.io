@@ -1021,7 +1021,7 @@ export const EN = {
     'A chaotic three-body dance of massive black holes (20, 15, & 10 M☉) in a complex orbital arrangement. This unstable configuration will eventually eject one black hole while the remaining two merge. Demonstrates the chaotic nature of multi-body gravitational systems.',
   'scenario.supermassive-bh.title': 'Supermassive Core',
   'scenario.supermassive-bh.summary':
-    'One enormous black hole (80 M☉) dominates a dense stellar swarm with 50 planets, 5 gas giants, and 100 asteroids. The intense gravitational field creates spectacular accretion disks and tidal disruption events. Similar to the environment around real supermassive black holes in galactic centers.',
+    'One enormous black hole (80 M☉, a scaled-down stand-in for the millions of solar masses in a real galactic nucleus) dominates a dense swarm of 50 planets, 5 gas giants and 100 asteroids, tearing some into tidal debris. Spectacular accretion disks, as around real supermassive black holes.',
   'scenario.star-cluster.title': 'Dense Star Cluster',
   'scenario.star-cluster.summary':
     'A bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars. Where they crowd they merge, and few remain by t = 2,000.',
@@ -1057,7 +1057,7 @@ export const EN = {
     'Two white dwarfs (0.5 to 1.1 M☉ each, at random) start on a bound orbit and merge on their first pass. No mass moves between them before then, and a merger over 1.4 M☉ leaves a neutron star, no supernova. A debris disk circles them.',
   'scenario.stellar-graveyard.title': 'Stellar Graveyard',
   'scenario.stellar-graveyard.summary':
-    'A dynamic collection of stellar remnants: 3 black holes, 5 neutron stars, and 8 white dwarfs with surviving planets and extensive debris fields. Watch these stellar corpses interact in their final gravitational dance.',
+    'Three fixed black holes with 5 neutron stars, 8 white dwarfs, planets and asteroids around them. The holes swallow nearly all of it: about nine in ten bodies are gone within 10 to 20 s of play, and no planet is left.',
   'scenario.galactic-center.title': 'Galactic Center',
   'scenario.galactic-center.summary':
     'A supermassive black hole (4000 M☉) surrounded by high-velocity stars, stellar remnants, and dense stellar populations. Experience the extreme gravitational environment with spectacular accretion, jets, and relativistic effects.',
@@ -1081,7 +1081,7 @@ export const EN = {
     'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
-    'A dynamic swarm of small black holes (0.6-1.8 M☉) with planets and gas giants in chaotic orbital dance. Watch as these stellar-mass black holes interact, merge, and create complex gravitational resonances.',
+    'A swarm of 12 hypothetical black holes of 0.6 to 1.8 M☉, lighter than any a collapsing star leaves, with planets and gas giants in chaotic orbits. The holes interact and merge.',
   'scenario.exoplanet-lab.title': 'Exoplanet Lab',
   'scenario.exoplanet-lab.summary':
     'A diverse collection of 120+ exoplanets, gas giants, and even pulsar planets around various stellar hosts. Explore the incredible diversity of planetary systems with interactive orbital mechanics and planetary interactions.',

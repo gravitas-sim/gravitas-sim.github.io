@@ -1061,7 +1061,7 @@ export const ES = {
     'Una danza caótica de tres cuerpos entre agujeros negros masivos (20, 15 y 10 M☉) en una disposición orbital compleja. Esta configuración inestable acabará expulsando a uno de ellos mientras los otros dos se fusionan. Ilustra la naturaleza caótica de los sistemas gravitatorios de muchos cuerpos.',
   'scenario.supermassive-bh.title': 'Núcleo supermasivo',
   'scenario.supermassive-bh.summary':
-    'Un enorme agujero negro (80 M☉) domina un denso enjambre estelar con 50 planetas, 5 gigantes gaseosos y 100 asteroides. El intenso campo gravitatorio produce espectaculares discos de acreción y sucesos de disrupción por marea. Parecido al entorno que rodea a los agujeros negros supermasivos reales en los centros galácticos.',
+    'Un enorme agujero negro (80 M☉, un sustituto a escala reducida de los millones de masas solares de un núcleo galáctico real) domina un denso enjambre de 50 planetas, 5 gigantes gaseosos y 100 asteroides, y desgarra a algunos en restos de marea. Espectaculares discos de acreción, como en torno a los agujeros negros supermasivos reales.',
   'scenario.star-cluster.title': 'Cúmulo estelar denso',
   'scenario.star-cluster.summary':
     'Un cúmulo ligado de cuerpos pequeños que hacen de estrellas, con ocho enanas blancas y dos estrellas de neutrones. Donde se agolpan se fusionan, y quedan pocos en t = 2000.',
@@ -1097,7 +1097,7 @@ export const ES = {
     'Dos enanas blancas (de 0,5 a 1,1 M☉ cada una, al azar) parten en una órbita ligada y se fusionan en su primer paso. Antes no se traspasa masa, y una fusión sobre 1,4 M☉ deja una estrella de neutrones, no una supernova. Un disco de restos las rodea.',
   'scenario.stellar-graveyard.title': 'Cementerio estelar',
   'scenario.stellar-graveyard.summary':
-    'Un conjunto dinámico de remanentes estelares: 3 agujeros negros, 5 estrellas de neutrones y 8 enanas blancas con planetas supervivientes y extensos campos de restos. Estos cadáveres estelares interaccionan en su última danza gravitatoria.',
+    'Tres agujeros negros fijos con 5 estrellas de neutrones, 8 enanas blancas, planetas y asteroides a su alrededor. Los agujeros se tragan casi todo: en 10 a 20 s de juego han desaparecido nueve de cada diez cuerpos y no queda ningún planeta.',
   'scenario.galactic-center.title': 'Centro galáctico',
   'scenario.galactic-center.summary':
     'Un agujero negro supermasivo (4000 M☉) rodeado de estrellas de alta velocidad, remanentes estelares y densas poblaciones estelares. Permite experimentar un entorno gravitatorio extremo con acreción espectacular, chorros y efectos relativistas.',
@@ -1122,7 +1122,7 @@ export const ES = {
     'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',
   'scenario.micro-bh-swarm.title': 'Enjambre de microagujeros negros',
   'scenario.micro-bh-swarm.summary':
-    'Un enjambre dinámico de pequeños agujeros negros (0,6 a 1,8 M☉) con planetas y gigantes gaseosos en una danza orbital caótica. Estos agujeros negros de masa estelar interaccionan, se fusionan y generan resonancias gravitatorias complejas.',
+    'Un enjambre de 12 agujeros negros hipotéticos de 0,6 a 1,8 M☉, más ligeros que cualquiera que deje una estrella al colapsar, con planetas y gigantes gaseosos en órbitas caóticas. Los agujeros interaccionan y se fusionan.',
   'scenario.exoplanet-lab.title': 'Laboratorio de exoplanetas',
   'scenario.exoplanet-lab.summary':
     'Una colección variada de más de 120 exoplanetas, gigantes gaseosos e incluso planetas de púlsar alrededor de estrellas anfitrionas muy distintas. Permite explorar la increíble diversidad de los sistemas planetarios con mecánica orbital e interacciones planetarias interactivas.',

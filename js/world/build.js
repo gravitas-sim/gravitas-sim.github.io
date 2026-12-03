@@ -81,16 +81,16 @@ import {
   plutoBodies,
   trojanBodies,
 } from '../resonance/systems.js';
-import {
-  SCENARIO_GEOMETRY,
-  applyPresetLayout,
-  expandGeometry,
-  scenarioId,
-} from '../scenarios.js';
+import { SCENARIO_GEOMETRY, expandGeometry, scenarioId } from '../scenarios.js';
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
 import { cometStart, cometStartRevision1 } from './comets.js';
-import { pushApart, separateAll } from './separate.js';
+import {
+  START_APART,
+  applyPresetLayout,
+  pushApart,
+  separateAll,
+} from './separate.js';
 import { fireSlingshotStar } from './slingshotStar.js';
 
 // Every type, for a declaration that replaces none of the generated population.
@@ -311,8 +311,8 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // The two stars are placed in the layout and named at the end, whatever the layout.
   // prettier-ignore
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
-  // prettier-ignore
-  'stellar-nursery': { place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }] }, // Revision 2 (1 in js/shareState.js): nothing starts in contact
+  // Revision 2 (1 in js/shareState.js): nothing starts in contact (js/world/separate.js)
+  ...START_APART,
   // prettier-ignore
   'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
