@@ -547,20 +547,13 @@ export function packFromOrbitalSystem(data) {
  * builds all of them both ways and holds this list to the result.
  */
 export const GENERATED_SCENARIOS = Object.freeze([
-  'supermassive-bh',
   'star-cluster',
-  'sagittarius-a',
   'pulsar-system',
-  'stellar-graveyard',
   'galactic-center',
   'supernova-remnant',
-  'compact-object-zoo',
   'millisecond-pulsar',
-  'intermediate-mass-bh',
   'galactic-collision',
-  'micro-bh-swarm',
   'exoplanet-lab',
-  'quasar-cannon',
   'the-pinwheel-galaxy-core',
   'star-frisbee',
   'kessler-cascade',

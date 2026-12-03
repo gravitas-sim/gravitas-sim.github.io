@@ -2,8 +2,10 @@
 // Starting apart: no two bodies begin in contact
 // -----------------------------------------------------------------------------
 // Two helpers the scenario builder uses for the corrected Coma Cluster and
-// Stellar Nursery (SCENARIO_REVISIONS.md). Neither draws from the seeded
-// generator, so the draws that follow are the ones the uncorrected build made.
+// Stellar Nursery (SCENARIO_REVISIONS.md), the declaration that gives other
+// generated scenes the same step, and the geometry applied once the bodies
+// exist. None draws from the seeded generator, so the draws that follow are the
+// ones the uncorrected build made.
 // =============================================================================
 
 /**
@@ -55,4 +57,100 @@ export function separateAll(bodies, gap) {
     )
   );
   return at;
+}
+
+/**
+ * The declarations of the generated scenes that start with nothing in contact:
+ * the Stellar Nursery and the six black-hole populations whose draws overlapped
+ * (revision 2 in js/shareState.js). Each is one place step, `separate-overlaps`
+ * with 10 units clear; the scene's other settings are its row's.
+ */
+const startApart = () => ({
+  place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }],
+});
+export const START_APART = Object.freeze({
+  'stellar-nursery': startApart(),
+  'supermassive-bh': startApart(),
+  'stellar-graveyard': startApart(),
+  'compact-object-zoo': startApart(),
+  'micro-bh-swarm': startApart(),
+  'intermediate-mass-bh': startApart(),
+  'galactic-center': startApart(),
+});
+
+/**
+ * Apply geometry that can only be set once the objects exist: the
+ * `bh_layout` setting names it (js/platform/scenario.js lists the values).
+ * Called by initialize_simulation after the scenario has been populated. Each
+ * layout draws nothing from the seeded generator.
+ *
+ * - `parabolic-flyby`: two holes 1,400 units apart passing each other.
+ * - `square-corners`: four holes at the corners of a square of side 600 units,
+ *   the stars in a cluster at its centre (Vogel's spiral, 18 units to the
+ *   square root of the star's rank), every body then moved out of contact.
+ * - `expanding-shell`: the planets, giants and asteroids on an annulus 60 to
+ *   240 units about the first neutron star, each moving straight out with a
+ *   speed in proportion to its distance (`init_velocity` at 180 units: the
+ *   homologous expansion of ejecta), the neutron star where it was built.
+ * @param {Object} SETTINGS - Live settings object
+ * @param {Array} bh_list - The simulation's black holes
+ * @param {Object} [lists] - The other lists (stars, planets, gas_giants,
+ *   asteroids, neutron_stars) the square and the shell place
+ */
+export function applyPresetLayout(SETTINGS, bh_list, lists = {}) {
+  const layout = SETTINGS.bh_layout;
+  if (layout === 'square-corners' && bh_list.length === 4) {
+    const S = 300;
+    bh_list.forEach((h, i) => {
+      h.pos.x = i % 3 === 0 ? -S : S;
+      h.pos.y = i < 2 ? -S : S;
+      h.vel.x = h.vel.y = 0;
+    });
+    const stars = lists.stars ?? [];
+    stars.forEach((b, k) => {
+      const r = 18 * Math.sqrt(k + 0.5);
+      b.pos.x = r * Math.cos(k * 2.399963);
+      b.pos.y = r * Math.sin(k * 2.399963);
+    });
+    const all = [...bh_list, ...stars, ...Object.values(lists).flat()];
+    const fixed = [...new Set(all)];
+    const at = separateAll(fixed, 4);
+    fixed.forEach((b, k) => ([b.pos.x, b.pos.y] = [at[k].x, at[k].y]));
+    return;
+  }
+  if (layout === 'expanding-shell' && lists.neutron_stars?.length) {
+    const [core] = lists.neutron_stars;
+    const shell = [lists.planets, lists.gas_giants, lists.asteroids].flatMap(
+      l => l ?? []
+    );
+    shell.forEach((b, k) => {
+      const r = Math.sqrt(3600 + (57600 - 3600) * ((k + 0.5) / shell.length));
+      const a = k * 2.399963;
+      const v = (SETTINGS.init_velocity * r) / 180;
+      b.pos.x = core.pos.x + r * Math.cos(a);
+      b.pos.y = core.pos.y + r * Math.sin(a);
+      b.vel.x = core.vel.x + v * Math.cos(a);
+      b.vel.y = core.vel.y + v * Math.sin(a);
+    });
+    const kept = [core, ...shell];
+    const at = separateAll(kept, 4);
+    kept.forEach((b, k) => ([b.pos.x, b.pos.y] = [at[k].x, at[k].y]));
+    return;
+  }
+  if (layout !== 'parabolic-flyby') return;
+  if (bh_list.length < 2) return;
+
+  const sep = 700;
+  const v = 120;
+  bh_list[0].pos.x = -sep;
+  bh_list[0].pos.y = 0;
+  bh_list[1].pos.x = sep;
+  bh_list[1].pos.y = 0;
+  bh_list[0].vel.x = 0;
+  bh_list[0].vel.y = v;
+  bh_list[1].vel.x = 0;
+  bh_list[1].vel.y = -v;
+  // Jets point along the orbital axis: one up, one down
+  bh_list[0].jet_orientation = Math.PI / 2;
+  bh_list[1].jet_orientation = -Math.PI / 2;
 }

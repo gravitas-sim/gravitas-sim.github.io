@@ -53,17 +53,22 @@ describe('the numbers are the ones the engine gave before the move', () => {
 
   test('the goldens hold absolute values, not only agreement', () => {
     const graveyard = golden['stellar-graveyard:5'].samples;
-    expect(graveyard[0].totals.energy).toBe('-6517309.37878');
-    expect(graveyard[0].totals.angular).toBe('-6505987.4472');
+    expect(graveyard[0].totals.energy).toBe('-6232947.53966');
+    expect(graveyard[0].totals.angular).toBe('-5905179.37656');
     expect(graveyard[0].drift.energyDrift).toBe('0');
     // Re-recorded for D-R10-23: it was -0.000393366119608 when only a hole
     // banked spin; a star that absorbs a small body now banks its share too.
-    expect(graveyard[1].spin).toBe('-0.000303633314114');
-    expect(graveyard[1].discarded.x).toBe('9.59581497618');
+    // Re-recorded again for D-R4-482-03 (-0.000303633314114, discarded x
+    // 9.59581497618): the corrected start moves the bodies out of contact, so
+    // the first absorptions are other ones.
+    expect(graveyard[1].spin).toBe('165.632200149');
+    expect(graveyard[1].discarded.x).toBe('9.56086554465');
     // A moving hole banks spin, a fixed one discards momentum: both occur.
     expect(Number(graveyard[4].spin)).not.toBe(0);
+    // The billiards' small holes now move (D-R4-482-05), so the fixed holes
+    // that discard momentum here are the hungry holes'.
     expect(
-      Number(golden['black-hole-billiards:3'].samples[4].discarded.y)
+      Math.abs(Number(golden['hungry-hungry-holes:3'].samples[4].discarded.y))
     ).toBeGreaterThan(0.8);
     expect(
       Number(golden['galactic-collision:1'].samples[2].spin)

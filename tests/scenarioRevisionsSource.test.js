@@ -116,6 +116,17 @@ describe('what ships', () => {
       'coma-cluster',
       'alien-dyson-swarm-collapse',
       'stellar-nursery',
+      'supermassive-bh',
+      'stellar-graveyard',
+      'micro-bh-swarm',
+      'compact-object-zoo',
+      'hungry-hungry-holes',
+      'supernova-remnant',
+      'black-hole-billiards',
+      'intermediate-mass-bh',
+      'sagittarius-a',
+      'galactic-center',
+      'quasar-cannon',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
       expect(SCENARIO_IDS).toContain(id);

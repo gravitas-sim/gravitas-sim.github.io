@@ -40,10 +40,10 @@
     "js/observatoryPage.js": 1542,
     "js/radialVelocity.js": 1569,
     "js/render.js": 2615,
-    "js/scenarios.js": 1993,
+    "js/scenarios.js": 1970,
     "js/stellarEvolutionWidgets.js": 1674,
     "js/stellarWidgets.js": 2201,
     "js/tidalWidgets.js": 1655,
-    "js/world/build.js": 2563
+    "js/world/build.js": 2537
   }
 }

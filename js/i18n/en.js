@@ -1021,7 +1021,7 @@ export const EN = {
     'A chaotic three-body dance of massive black holes (20, 15, & 10 M☉) in a complex orbital arrangement. This unstable configuration will eventually eject one black hole while the remaining two merge. Demonstrates the chaotic nature of multi-body gravitational systems.',
   'scenario.supermassive-bh.title': 'Supermassive Core',
   'scenario.supermassive-bh.summary':
-    'One enormous black hole (80 M☉) dominates a dense stellar swarm with 50 planets, 5 gas giants, and 100 asteroids. The intense gravitational field creates spectacular accretion disks and tidal disruption events. Similar to the environment around real supermassive black holes in galactic centers.',
+    'One enormous black hole (80 M☉, a scaled-down stand-in for the millions of solar masses in a real galactic nucleus) dominates a dense swarm of 50 planets, 5 gas giants and 100 asteroids, tearing some into tidal debris. Spectacular accretion disks, as around real supermassive black holes.',
   'scenario.star-cluster.title': 'Dense Star Cluster',
   'scenario.star-cluster.summary':
     'A bound cluster of small bodies standing for stars, with eight white dwarfs and two neutron stars. Where they crowd they merge, and few remain by t = 2,000.',
@@ -1036,7 +1036,7 @@ export const EN = {
     'A planet and a loose clump of 60 particles on an orbit whose closest point is 1.3 planet radii from the planet’s center, inside both the rigid and the fluid Roche limit for the clump’s density, as Shoemaker-Levy 9 was at Jupiter. A scale model with Newtonian gravity only: the clump is a softened swarm, so it is drawn into a stream at the pass and also loosens slowly by itself.',
   'scenario.sagittarius-a.title': 'Sagittarius A*',
   'scenario.sagittarius-a.summary':
-    "The Milky Way's central supermassive black hole (4000 M☉, scaled down for simulation) with fast-moving S-stars, compact objects, and debris in extreme orbits. Witness the incredible gravitational forces and relativistic effects near our galaxy's supermassive black hole.",
+    "The Milky Way's central black hole (4000 M☉ for its real 4.3 million, lengths scaled by 0.098) with S-stars, compact objects and debris. S2 keeps its real 16-year period and eccentricity of 0.88 (Gillessen et al. 2017).",
   'scenario.binary-star-system.title': 'Binary Stars',
   'scenario.binary-star-system.summary':
     'Two suns of 1.2 and 0.8 solar masses, 1.2 AU apart, with five planets, two gas giants and 20 asteroids around them. Only the suns pull. Planets start beyond 2.4 times their separation, the closest stable distance (Holman and Wiegert, 1999). Alpha Centauri A and B are about 20 times wider.',
@@ -1057,10 +1057,10 @@ export const EN = {
     'Two white dwarfs (0.5 to 1.1 M☉ each, at random) start on a bound orbit and merge on their first pass. No mass moves between them before then, and a merger over 1.4 M☉ leaves a neutron star, no supernova. A debris disk circles them.',
   'scenario.stellar-graveyard.title': 'Stellar Graveyard',
   'scenario.stellar-graveyard.summary':
-    'A dynamic collection of stellar remnants: 3 black holes, 5 neutron stars, and 8 white dwarfs with surviving planets and extensive debris fields. Watch these stellar corpses interact in their final gravitational dance.',
+    'Three fixed black holes with 5 neutron stars, 8 white dwarfs, planets and asteroids around them. The holes swallow nearly all of it: about nine in ten bodies are gone within 10 to 20 s of play, and no planet is left.',
   'scenario.galactic-center.title': 'Galactic Center',
   'scenario.galactic-center.summary':
-    'A supermassive black hole (4000 M☉) surrounded by high-velocity stars, stellar remnants, and dense stellar populations. Experience the extreme gravitational environment with spectacular accretion, jets, and relativistic effects.',
+    'The same scaled-down 4000 M☉ hole as Sagittarius A*, but feeding: an active nucleus with a jet, surrounded by stars, stellar remnants and debris.',
   'scenario.supernova-remnant.title': 'Supernova Remnant',
   'scenario.supernova-remnant.summary':
     'The explosive aftermath of a massive star death: a neutron star surrounded by high-velocity debris, shocked planets, and disrupted gas giants. Experience the violent and energetic environment left behind by stellar death.',
@@ -1075,19 +1075,19 @@ export const EN = {
     'Multiple objects approach a supermassive black hole (2000 M☉) and are torn apart by extreme tidal forces. Watch as planets and gas giants are stretched, disrupted, and either ejected or accreted, creating spectacular debris streams.',
   'scenario.intermediate-mass-bh.title': 'Intermediate Mass BH',
   'scenario.intermediate-mass-bh.summary':
-    'A rare intermediate-mass black hole (400 M☉) in a globular cluster environment with dense stellar populations. These elusive objects bridge the gap between stellar-mass and supermassive black holes.',
+    "A rare intermediate-mass black hole (400 M☉) among stars on orbits about it. It holds about 70% of the mass, far more than a real cluster's 1%. It bridges stellar-mass and supermassive holes.",
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
     'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',
   'scenario.micro-bh-swarm.title': 'Micro BH Swarm',
   'scenario.micro-bh-swarm.summary':
-    'A dynamic swarm of small black holes (0.6-1.8 M☉) with planets and gas giants in chaotic orbital dance. Watch as these stellar-mass black holes interact, merge, and create complex gravitational resonances.',
+    'A swarm of 12 hypothetical black holes of 0.6 to 1.8 M☉, lighter than any a collapsing star leaves, with planets and gas giants in chaotic orbits. The holes interact and merge.',
   'scenario.exoplanet-lab.title': 'Exoplanet Lab',
   'scenario.exoplanet-lab.summary':
-    'A diverse collection of 120+ exoplanets, gas giants, and even pulsar planets around various stellar hosts. Explore the incredible diversity of planetary systems with interactive orbital mechanics and planetary interactions.',
+    'A diverse collection of 120+ exoplanets and gas giants, with 300 asteroids, going round a pulsar with two white dwarfs among them. There is no ordinary star here; planets pull on one another.',
   'scenario.quasar-cannon.title': 'Quasar Cannon',
   'scenario.quasar-cannon.summary':
-    'A supermassive black hole is actively feeding on a dense star cluster. Watch a beam of light form as stars spiral inward.',
+    'A 1-billion M☉ black hole feeds on a dense star cluster: the stars start at 0.7 of the circular speed and fall in along ellipses, half in about a minute of play and all within three. The jet is drawn, not driven by the infall. Newtonian, at model scale: speeds near 0.3 c are only approximate.',
   'scenario.the-pinwheel-galaxy-core.title': 'The Pinwheel Galaxy Core',
   'scenario.the-pinwheel-galaxy-core.summary':
     'Two fixed 100,000 M☉ holes in a stellar disk; stars fall onto them. A scale model: within 960 length units of a hole, orbits span under 200 time steps and drift or kink.',
@@ -1111,7 +1111,7 @@ export const EN = {
     'A fast star fired past five fixed black holes: each bends its path, none speeds it up.',
   'scenario.black-hole-billiards.title': 'Black Hole Billiards',
   'scenario.black-hole-billiards.summary':
-    'A few small black holes orbiting a supermassive one, perturbing each other and creating chaotic motion.',
+    'Small black holes orbit a supermassive one, perturb each other and merge with it within 40 s of play.',
   'scenario.stellar-nursery.title': 'Stellar Nursery',
   'scenario.stellar-nursery.summary':
     'Young stars around a proto-black hole. Touching stars merge, and nearly all have by t = 600.',

@@ -709,7 +709,7 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "36531a44dc254f50",
+    "bodies": "fcd41063945ebaf9",
     "settings": "62d139d3026972c9",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|80000|29.7863290662|0|0|-0.000882186231802|0.000441829519307||",
@@ -820,16 +820,17 @@
   },
   "sagittarius-a": {
     "error": null,
-    "count": 336,
+    "count": 356,
     "byType": {
       "BlackHole": 1,
+      "StarObject": 20,
       "Planet": 100,
       "GasGiant": 5,
       "Asteroid": 200,
       "NeutronStar": 10,
       "WhiteDwarf": 20
     },
-    "totalMass": 4033766.56823,
+    "totalMass": 4071222.0675,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "sagittarius-a",
     "presetSentinel": "None",
@@ -838,12 +839,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "4f7c2bde470a8a4a",
-    "settings": "a2ee2f6598a468db",
+    "bodies": "40f699e43e4286ae",
+    "settings": "423357335ade3fb9",
     "head": [
-      "bh_list|0|BlackHole|0|Sagittarius A*|4000000|96.3181171695|0|0|0.0448669601088|0.198764750677||",
-      "planets|0|Planet|31|Planet Serenity|0.00271241160631|4.84940931233|240.795292924|0|0.0448669601088|182.471200403||",
-      "planets|1|Planet|32|Cosmic Splendor|0.00293354581555|4.96478020291|229.009932428|74.4098376789|-56.2804132626|173.550152419||"
+      "bh_list|0|BlackHole|20|Sagittarius A*|4000000|96.3181171695|0|0|0.0697046055945|0.288040551164||",
+      "stars|0|StarObject|0|S2|448.674400106|5.05989607756|1185|0|0.0697046055945|113.063535391||",
+      "stars|1|StarObject|1|S12|5133.35819187|40.164404646|-431.577058538|1328.25760808|-71.8311150071|-22.7939742368||"
     ]
   },
   "binary-star-system": {
@@ -1020,7 +1021,7 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "08e3ea319a9af8c5",
+    "bodies": "5496fe1b24edea55",
     "settings": "b798f92069ff5512",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|10000|15.9620985198|0|0|-1.27398090756|-2.60231700758||",
@@ -1030,16 +1031,17 @@
   },
   "galactic-center": {
     "error": null,
-    "count": 162,
+    "count": 182,
     "byType": {
       "BlackHole": 1,
+      "StarObject": 20,
       "Planet": 30,
       "GasGiant": 8,
       "Asteroid": 100,
       "NeutronStar": 8,
       "WhiteDwarf": 15
     },
-    "totalMass": 4026820.76991,
+    "totalMass": 4064203.71846,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "galactic-center",
     "presetSentinel": "None",
@@ -1048,12 +1050,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "a6b2e4d283f43c2e",
-    "settings": "790ba39f87557a2d",
+    "bodies": "b26c3d16caf6a8c2",
+    "settings": "c3938e8fd4c902f5",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|4000000|96.3181171695|0|0|0.0377531819171|-0.176314781035||",
-      "planets|0|Planet|24|Kepler-16b|0.00113147609079|3.73057502368|240.795292924|0|0.0377531819171|172.742500618||",
-      "planets|1|Planet|25|Kepler-34b|0.000503572498062|2.92617816292|229.009932428|74.4098376789|-53.3970994234|164.279251394||"
+      "bh_list|0|BlackHole|20|Spacetime Tear|4000000|96.3181171695|0|0|0.11708247089|-0.295463902477||",
+      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|568.837853691|-413.284892246|59.5968840749|81.5714596586||",
+      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|668.709002691|-217.276726022|31.3874647168|95.944876737||"
     ]
   },
   "supernova-remnant": {
@@ -1074,12 +1076,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "2a00e9faf564011a",
-    "settings": "3fc4c664f275f84a",
+    "bodies": "f3d31c617c869845",
+    "settings": "225f48b2c88d85ce",
     "head": [
-      "planets|0|Planet|1|World Theta|0.000858458917484|3.43398203493|-124.745962222|60.6636670814|-0.584976218773|-3.32875252308||",
-      "planets|1|Planet|2|Gaia Minor|0.00395358460467|5.42974551135|75.5892667181|-72.8220222538|1.23724627254|3.41470377119||",
-      "planets|2|Planet|3|Eden Glorious|0.00405781532398|5.47229935983|222.895223465|-97.6830785417|3.14813304871|-1.25991461685||"
+      "planets|0|Planet|1|World Theta|0.000858458917484|3.43398203493|61.0772853245|0|16.8658909094|0.05953252172||",
+      "planets|1|Planet|2|Gaia Minor|0.00395358460467|5.42974551135|-46.5845746798|42.6753060883|-13.040181314|11.9137842129||",
+      "planets|2|Planet|3|Eden Glorious|0.00405781532398|5.47229935983|5.70088757866|-64.959016263|1.48355820222|-17.9846386625||"
     ]
   },
   "compact-object-zoo": {
@@ -1093,7 +1095,7 @@
       "NeutronStar": 4,
       "WhiteDwarf": 6
     },
-    "totalMass": 41170.9010346,
+    "totalMass": 53170.9010346,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "compact-object-zoo",
     "presetSentinel": "None",
@@ -1102,12 +1104,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "2a0f7ed3b5c6cc33",
-    "settings": "33d383da74572de8",
+    "bodies": "e952bf1046e736c8",
+    "settings": "2aee276470f96cc2",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|10000|15.9620985198|0|0|-1.92096336015|-2.03314888885||",
-      "bh_list|1|BlackHole|1|Stellar Grave|10000|15.9620985198|-51.332722792|-43.5521070756|0.535975940813|4.60182836637||",
-      "bh_list|2|BlackHole|2|Quantum Abyss|10000|15.9620985198|41.0239394062|107.007255249|3.27489621648|0.775844211175||"
+      "bh_list|0|BlackHole|0|Gravity Beast|6000|13.6941588753|-60.4723478684|-51.3064187176|0.958906489945|5.45416881209||",
+      "bh_list|1|BlackHole|1|Stellar Grave|12000|16.8594871948|45.3145386533|118.198897384|3.69782676562|1.62818465689||",
+      "bh_list|2|BlackHole|2|Quantum Abyss|24000|20.7564634717|0|0|-1.49803281102|-1.18080844314||"
     ]
   },
   "millisecond-pulsar": {
@@ -1164,13 +1166,12 @@
     "count": 106,
     "byType": {
       "BlackHole": 1,
-      "Planet": 30,
+      "StarObject": 90,
       "GasGiant": 5,
-      "Asteroid": 60,
       "NeutronStar": 2,
       "WhiteDwarf": 8
     },
-    "totalMass": 409816.04787,
+    "totalMass": 596255.989047,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "intermediate-mass-bh",
     "presetSentinel": "None",
@@ -1179,12 +1180,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "38a0d6da908f950a",
-    "settings": "68fd688f53042c2d",
+    "bodies": "8752e7ab0ade12d1",
+    "settings": "7ca14f7171f52bd3",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|400000|48.2734106924|0|0|-0.282311375386|-0.540087249705||",
-      "planets|0|Planet|11|Eden Glorious|0.000419042902461|2.76923435397|120.683526731|0|-0.282311375386|74.5236978232||",
-      "planets|1|Planet|12|Terra Wonderland|0.00107998857822|3.6788146953|114.776854507|37.293260701|-23.478296625|70.8498146817||"
+      "bh_list|0|BlackHole|90|Space Ripper|400000|48.2734106924|0|0|0.544233176559|1.67710578836||",
+      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|7.38973473604e-15|120.683526731|-74.5195518964|1.67710578836||",
+      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|-54.5443979421|112.04454279|-70.8456687548|-21.5188794613||"
     ]
   },
   "galactic-collision": {
@@ -1233,11 +1234,11 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "e0b6d9fd72e46845",
+    "bodies": "16f7f6c452fb87dc",
     "settings": "eaaf076a287a3a24",
     "head": [
       "bh_list|0|BlackHole|0|Gravity Beast|800|7.48198758258|189.388212563|-122.572634074|-3.98968715458|-4.89079252305||",
-      "bh_list|1|BlackHole|1|Stellar Grave|1100|8.23204607537|21.6046697042|131.580439149|0.407315364729|7.8043854278||",
+      "bh_list|1|BlackHole|1|Stellar Grave|1100|8.23204607537|25.3148094429|181.595403741|0.407315364729|7.8043854278||",
       "bh_list|2|BlackHole|2|Quantum Abyss|900|7.75108928958|92.0590001437|-167.028777705|0.931541725589|-8.45405765568||"
     ]
   },
@@ -1287,12 +1288,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "8eab1cdaaea5f424",
+    "bodies": "14a51ffa98f77652",
     "settings": "8272b721c70be335",
     "head": [
-      "bh_list|0|BlackHole|50|Space Ripper|1000000000000|4009.49786902|0|0|0.0000675768518535|0.00024611860982||",
-      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|7237.04709254|8935.45066855|-10241.6203219|8309.80782026||",
-      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|-9.32244331562|25229.1238358|-8906.50794934|8.92093839252||"
+      "bh_list|0|BlackHole|50|Space Ripper|1000000000000|4009.49786902|0|0|0.0000475007154576|0.000172434532654||",
+      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|7237.04709254|8935.45066855|-7174.03851428|5810.43512879||",
+      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|-9.32244331562|25229.1238358|-6232.49452728|-2.30280398932||"
     ]
   },
   "the-pinwheel-galaxy-core": {
@@ -1443,12 +1444,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "9b1f12374620da4d",
-    "settings": "b5632455b82eb1ef",
+    "bodies": "14ee5f6a77cdba04",
+    "settings": "87590484b2203a08",
     "head": [
-      "bh_list|0|BlackHole|50|Space Ripper|50000|25.8690802631|0|0|1.55173755597|1.75379049361||",
-      "bh_list|1|BlackHole|51|Cosmic Maelstrom|50000|25.8690802631|-19.2883238196|-168.12824764|-0.408579430526|0.0044264647835||",
-      "bh_list|2|BlackHole|52|Warp Core|50000|25.8690802631|63.0578325431|-22.0294090539|-9.02145567718|-1.98438223779||"
+      "bh_list|0|BlackHole|50|Space Ripper|50000|25.8690802631|-300|-300|-0.405098176673|-0.479002697092||",
+      "bh_list|1|BlackHole|51|Cosmic Maelstrom|50000|25.8690802631|300|-300|-0.405098176673|-0.479002697092||",
+      "bh_list|2|BlackHole|52|Warp Core|50000|25.8690802631|300|300|-0.405098176673|-0.479002697092||"
     ]
   },
   "slingshot-gauntlet": {
@@ -1498,7 +1499,7 @@
       "y": 0
     },
     "bodies": "08d320778ad2d4a5",
-    "settings": "32d5c8b0450a7cae",
+    "settings": "563f498b3a6b9669",
     "head": [
       "bh_list|0|BlackHole|14|Stellar Phantom|2000000|78.2346214834|0|0|0.177514029629|-0.631067829495||",
       "bh_list|1|BlackHole|15|Cosmic Maelstrom|25000|21.0122224352|250.350788747|0|0.177514029629|125.771388545||",

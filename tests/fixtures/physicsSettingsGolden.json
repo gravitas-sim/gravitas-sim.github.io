@@ -29,16 +29,16 @@
       "shared": "2f06d149"
     },
     "galactic-center": {
-      "base": "90405d4a",
-      "shared": "28a8159c"
+      "base": "47a02f68",
+      "shared": "3b75eeba"
     },
     "supernova-remnant": {
-      "base": "4644d1e3",
-      "shared": "9fe63851"
+      "base": "8354e711",
+      "shared": "5d7b394b"
     },
     "compact-object-zoo": {
-      "base": "f492c16f",
-      "shared": "f1eac42a"
+      "base": "886474dd",
+      "shared": "03cd70e2"
     },
     "millisecond-pulsar": {
       "base": "5723e7cc",
@@ -49,8 +49,8 @@
       "shared": "332ebdfc"
     },
     "intermediate-mass-bh": {
-      "base": "78b0f89c",
-      "shared": "84018277"
+      "base": "922b69d0",
+      "shared": "7cb08135"
     },
     "galactic-collision": {
       "base": "c95e3ff2",
@@ -81,8 +81,8 @@
       "shared": "713096e0"
     },
     "sagittarius-a": {
-      "base": "12e6fc9e",
-      "shared": "cebf9147"
+      "base": "466d027e",
+      "shared": "7cdd649d"
     },
     "binary-star-system": {
       "base": "c33df294",
@@ -129,16 +129,16 @@
       "shared": "d71a6110"
     },
     "hungry-hungry-holes": {
-      "base": "4d20c9fa",
-      "shared": "609ba338"
+      "base": "dd302d3d",
+      "shared": "4883a03d"
     },
     "slingshot-gauntlet": {
       "base": "77b4d12d",
       "shared": "0c13a7fa"
     },
     "black-hole-billiards": {
-      "base": "16aaf9ef",
-      "shared": "89a091a9"
+      "base": "a80bfa5a",
+      "shared": "00a90990"
     },
     "stellar-nursery": {
       "base": "a3a92913",

@@ -82,7 +82,7 @@ test.describe('every status line says the same words in the same order', () => {
       .poll(() => announced(page))
       .toEqual([
         'st-status: A new scenario. It is saved in this browser as you go.',
-        'st-status: Started from Supermassive Core.',
+        'st-status: Started from Dense Star Cluster.',
       ]);
   });
 

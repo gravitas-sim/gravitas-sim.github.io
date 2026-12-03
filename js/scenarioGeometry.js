@@ -104,6 +104,8 @@ export const GEOMETRY_RULES = Object.freeze({
   'circular-binary-stars': spec({ massesSuns: list(P, 2), separation: P }),
   // The first two neutron stars or white dwarfs at (-x, 0) and (x, 0), at `speed` in opposite directions along y; three black holes on a circle; a black hole at rest at the origin and a planet at (planetX, 0) moving at planetSpeed along y.
   'pin-pair': spec({ type: Object.freeze(['NeutronStar', 'WhiteDwarf']), x: P, speed: P }),
+  // The generated stars at `fraction` of the circular speed about the first generated black hole.
+  'slow-orbits': spec({ fraction: P }),
   // Every drawn body that starts inside another is moved out of it, `gap` clear.
   'separate-overlaps': spec({ gap: P }),
   'triangle-holes': spec({ radius: P, speed: P }), 'hole-and-planet': spec({ planetX: P, planetSpeed: P }),

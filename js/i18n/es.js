@@ -1061,7 +1061,7 @@ export const ES = {
     'Una danza caótica de tres cuerpos entre agujeros negros masivos (20, 15 y 10 M☉) en una disposición orbital compleja. Esta configuración inestable acabará expulsando a uno de ellos mientras los otros dos se fusionan. Ilustra la naturaleza caótica de los sistemas gravitatorios de muchos cuerpos.',
   'scenario.supermassive-bh.title': 'Núcleo supermasivo',
   'scenario.supermassive-bh.summary':
-    'Un enorme agujero negro (80 M☉) domina un denso enjambre estelar con 50 planetas, 5 gigantes gaseosos y 100 asteroides. El intenso campo gravitatorio produce espectaculares discos de acreción y sucesos de disrupción por marea. Parecido al entorno que rodea a los agujeros negros supermasivos reales en los centros galácticos.',
+    'Un enorme agujero negro (80 M☉, un sustituto a escala reducida de los millones de masas solares de un núcleo galáctico real) domina un denso enjambre de 50 planetas, 5 gigantes gaseosos y 100 asteroides, y desgarra a algunos en restos de marea. Espectaculares discos de acreción, como en torno a los agujeros negros supermasivos reales.',
   'scenario.star-cluster.title': 'Cúmulo estelar denso',
   'scenario.star-cluster.summary':
     'Un cúmulo ligado de cuerpos pequeños que hacen de estrellas, con ocho enanas blancas y dos estrellas de neutrones. Donde se agolpan se fusionan, y quedan pocos en t = 2000.',
@@ -1076,7 +1076,7 @@ export const ES = {
     'Un planeta y un cúmulo suelto de 60 partículas en una órbita cuyo punto más cercano está a 1,3 radios del centro del planeta, dentro del límite de Roche rígido y del fluido para la densidad del cúmulo, como estuvo Shoemaker-Levy 9 junto a Júpiter. Es un modelo a escala con gravedad newtoniana solamente: el cúmulo es un enjambre suavizado, así que el paso lo estira en un chorro y además se afloja despacio por sí solo.',
   'scenario.sagittarius-a.title': 'Sagitario A*',
   'scenario.sagittarius-a.summary':
-    'El agujero negro supermasivo central de la Vía Láctea (4000 M☉, reducido para la simulación) con estrellas S de movimiento rápido, objetos compactos y restos en órbitas extremas. Permite presenciar las increíbles fuerzas gravitatorias y los efectos relativistas cerca del agujero negro supermasivo de nuestra galaxia.',
+    'El agujero negro central de la Vía Láctea (4000 M☉ por sus 4,3 millones reales, longitudes a escala 0,098) con estrellas S, objetos compactos y restos. S2 conserva su periodo real de 16 años y su excentricidad de 0,88 (Gillessen et al. 2017).',
   'scenario.binary-star-system.title': 'Estrellas binarias',
   'scenario.binary-star-system.summary':
     'Dos soles de 1,2 y 0,8 masas solares a 1,2 UA, con cinco planetas, dos gigantes gaseosos y 20 asteroides alrededor. Solo atraen los soles. Los planetas empiezan a más de 2,4 veces su separación, la distancia estable mínima (Holman y Wiegert, 1999). Alfa Centauri A y B son un par unas 20 veces más abierto.',
@@ -1097,10 +1097,10 @@ export const ES = {
     'Dos enanas blancas (de 0,5 a 1,1 M☉ cada una, al azar) parten en una órbita ligada y se fusionan en su primer paso. Antes no se traspasa masa, y una fusión sobre 1,4 M☉ deja una estrella de neutrones, no una supernova. Un disco de restos las rodea.',
   'scenario.stellar-graveyard.title': 'Cementerio estelar',
   'scenario.stellar-graveyard.summary':
-    'Un conjunto dinámico de remanentes estelares: 3 agujeros negros, 5 estrellas de neutrones y 8 enanas blancas con planetas supervivientes y extensos campos de restos. Estos cadáveres estelares interaccionan en su última danza gravitatoria.',
+    'Tres agujeros negros fijos con 5 estrellas de neutrones, 8 enanas blancas, planetas y asteroides a su alrededor. Los agujeros se tragan casi todo: en 10 a 20 s de juego han desaparecido nueve de cada diez cuerpos y no queda ningún planeta.',
   'scenario.galactic-center.title': 'Centro galáctico',
   'scenario.galactic-center.summary':
-    'Un agujero negro supermasivo (4000 M☉) rodeado de estrellas de alta velocidad, remanentes estelares y densas poblaciones estelares. Permite experimentar un entorno gravitatorio extremo con acreción espectacular, chorros y efectos relativistas.',
+    'El mismo agujero de 4000 M☉ a escala reducida que Sagitario A*, pero alimentándose: un núcleo activo con un chorro, rodeado de estrellas, remanentes estelares y restos.',
   'scenario.supernova-remnant.title': 'Remanente de supernova',
   'scenario.supernova-remnant.summary':
     'Las consecuencias explosivas de la muerte de una estrella masiva: una estrella de neutrones rodeada de restos a gran velocidad, planetas golpeados por la onda de choque y gigantes gaseosos desbaratados. Permite experimentar el entorno violento y energético que deja tras de sí la muerte estelar.',
@@ -1116,19 +1116,19 @@ export const ES = {
 
   'scenario.intermediate-mass-bh.title': 'Agujero negro de masa intermedia',
   'scenario.intermediate-mass-bh.summary':
-    'Un raro agujero negro de masa intermedia (400 M☉) en el entorno de un cúmulo globular con poblaciones estelares densas. Estos objetos esquivos cubren el hueco entre los agujeros negros de masa estelar y los supermasivos.',
+    'Un raro agujero negro de masa intermedia (400 M☉) entre estrellas que lo orbitan. Tiene el 70 % de la masa, mucho más que el 1 % de un cúmulo real. Une los agujeros negros estelares y los supermasivos.',
   'scenario.galactic-collision.title': 'Colisión galáctica',
   'scenario.galactic-collision.summary':
     'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',
   'scenario.micro-bh-swarm.title': 'Enjambre de microagujeros negros',
   'scenario.micro-bh-swarm.summary':
-    'Un enjambre dinámico de pequeños agujeros negros (0,6 a 1,8 M☉) con planetas y gigantes gaseosos en una danza orbital caótica. Estos agujeros negros de masa estelar interaccionan, se fusionan y generan resonancias gravitatorias complejas.',
+    'Un enjambre de 12 agujeros negros hipotéticos de 0,6 a 1,8 M☉, más ligeros que cualquiera que deje una estrella al colapsar, con planetas y gigantes gaseosos en órbitas caóticas. Los agujeros interaccionan y se fusionan.',
   'scenario.exoplanet-lab.title': 'Laboratorio de exoplanetas',
   'scenario.exoplanet-lab.summary':
-    'Una colección variada de más de 120 exoplanetas, gigantes gaseosos e incluso planetas de púlsar alrededor de estrellas anfitrionas muy distintas. Permite explorar la increíble diversidad de los sistemas planetarios con mecánica orbital e interacciones planetarias interactivas.',
+    'Una colección variada de más de 120 exoplanetas y gigantes gaseosos, con 300 asteroides, en torno a un púlsar con dos enanas blancas entre ellos. Aquí no hay ninguna estrella corriente; los planetas se atraen entre sí.',
   'scenario.quasar-cannon.title': 'Cañón de cuásar',
   'scenario.quasar-cannon.summary':
-    'Un agujero negro supermasivo se alimenta activamente de un cúmulo estelar denso. Se ve formarse un haz de luz a medida que las estrellas caen en espiral hacia el interior.',
+    'Un agujero negro de mil millones de M☉ se alimenta de un cúmulo estelar denso: las estrellas parten a 0,7 de la velocidad circular y caen por elipses, la mitad en un minuto de juego y todas en tres. El chorro se dibuja, no lo impulsa la caída. Modelo newtoniano a escala: las velocidades cercanas a 0,3 c son solo aproximadas.',
   'scenario.the-pinwheel-galaxy-core.title':
     'Núcleo de la galaxia del Molinete',
   'scenario.the-pinwheel-galaxy-core.summary':
@@ -1154,7 +1154,7 @@ export const ES = {
     'Una estrella veloz disparada entre cinco agujeros negros fijos: cada uno curva su trayectoria, ninguno la acelera.',
   'scenario.black-hole-billiards.title': 'Billar de agujeros negros',
   'scenario.black-hole-billiards.summary':
-    'Unos cuantos agujeros negros pequeños orbitando uno supermasivo, perturbándose entre sí y generando un movimiento caótico.',
+    'Pequeños agujeros negros orbitan uno supermasivo, se perturban entre sí y se fusionan con él en 40 s de juego.',
   'scenario.stellar-nursery.title': 'Guardería estelar',
   'scenario.stellar-nursery.summary':
     'Estrellas jóvenes en torno a un protoagujero negro. Las que se tocan se fusionan, y casi todas lo han hecho en t = 600.',

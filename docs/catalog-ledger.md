@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 24, OPEN 42, REVIEWED CLEAR 3.
+Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -243,37 +243,37 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:gw150914`                       | GW150914: First Gravitational Wave Merger                            | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
 | `scenario:binary-bh`                      | Binary Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
 | `scenario:triple-bh-system`               | Triple Black Hole                                                    | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
-| `scenario:supermassive-bh`                | Supermassive Core                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:supermassive-bh`                | Supermassive Core                                                    | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
 | `scenario:star-cluster`                   | Dense Star Cluster                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
 | `scenario:kuiper-belt`                    | Kuiper Belt                                                          | hand-placed single-star systems                       | CORRECT  |   462 | OPEN           |
 | `scenario:ring-gap`                       | Ring Gap: a moon and a ring                                          | moons, rings, resonances                              | REVIEW   |   464 | REVISED        |
 | `scenario:roche-pass`                     | Roche Pass: a clump inside the limit                                 | moons, rings, resonances                              | REVIEW   |   464 | REVIEWED CLEAR |
-| `scenario:sagittarius-a`                  | Sagittarius A*                                                       | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:sagittarius-a`                  | Sagittarius A*                                                       | generated populations around one dominant mass        | CORRECT  |   482 | REVISED        |
 | `scenario:binary-star-system`             | Binary Stars                                                         | binaries, circumbinary, three-body                    | REVIEW   |   463 | REVISED        |
 | `scenario:slingshot`                      | Gravity Slingshot                                                    | flybys and assists                                    | REVIEW   |   463 | REVISED        |
 | `scenario:rogue-encounter`                | Rogue Encounter                                                      | flybys and assists                                    | REVIEW   |   463 | REVISED        |
 | `scenario:neutron-star-collision`         | Neutron Star Merger                                                  | compact-object pairs and systems                      | CORRECT  |   465 | REVISED        |
 | `scenario:pulsar-system`                  | Pulsar with Planets                                                  | compact-object pairs and systems                      | CORRECT  |   465 | OPEN           |
 | `scenario:white-dwarf-binary`             | White Dwarf Binary                                                   | compact-object pairs and systems                      | CORRECT  |   465 | REVISED        |
-| `scenario:stellar-graveyard`              | Stellar Graveyard                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
-| `scenario:galactic-center`                | Galactic Center                                                      | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
-| `scenario:supernova-remnant`              | Supernova Remnant                                                    | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
-| `scenario:compact-object-zoo`             | Compact Object Zoo                                                   | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:stellar-graveyard`              | Stellar Graveyard                                                    | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
+| `scenario:galactic-center`                | Galactic Center                                                      | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
+| `scenario:supernova-remnant`              | Supernova Remnant                                                    | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
+| `scenario:compact-object-zoo`             | Compact Object Zoo                                                   | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
 | `scenario:millisecond-pulsar`             | Millisecond Pulsar                                                   | compact-object pairs and systems                      | REVIEW   |   465 | OPEN           |
 | `scenario:tidal-disruption-event`         | Tidal Disruption                                                     | black hole with hand-placed orbiters                  | CORRECT  |   465 | OPEN           |
-| `scenario:intermediate-mass-bh`           | Intermediate Mass BH                                                 | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:intermediate-mass-bh`           | Intermediate Mass BH                                                 | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
 | `scenario:galactic-collision`             | Galactic Collision                                                   | galaxies, clusters, star swarms                       | REVIEW   |   466 | OPEN           |
-| `scenario:micro-bh-swarm`                 | Micro BH Swarm                                                       | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
-| `scenario:exoplanet-lab`                  | Exoplanet Lab                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
-| `scenario:quasar-cannon`                  | Quasar Cannon                                                        | generated populations around one dominant mass        | REVIEW   |   482 | OPEN           |
+| `scenario:micro-bh-swarm`                 | Micro BH Swarm                                                       | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
+| `scenario:exoplanet-lab`                  | Exoplanet Lab                                                        | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
+| `scenario:quasar-cannon`                  | Quasar Cannon                                                        | generated populations around one dominant mass        | REVIEW   |   482 | REVISED        |
 | `scenario:the-pinwheel-galaxy-core`       | The Pinwheel Galaxy Core                                             | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
 | `scenario:star-frisbee`                   | Star Frisbee                                                         | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
 | `scenario:kessler-cascade`                | Kessler Cascade                                                      | galaxies, clusters, star swarms                       | REVIEW   |   466 | REVISED        |
 | `scenario:alien-dyson-swarm-collapse`     | Alien Dyson Swarm Collapse                                           | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
 | `scenario:tidal-arm-tango`                | Tidal Arm Tango                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
-| `scenario:hungry-hungry-holes`            | Hungry Hungry Holes                                                  | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:hungry-hungry-holes`            | Hungry Hungry Holes                                                  | generated populations around one dominant mass        | CORRECT  |   482 | REVISED        |
 | `scenario:slingshot-gauntlet`             | Slingshot Gauntlet                                                   | flybys and assists                                    | REVIEW   |   463 | REVISED        |
-| `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | OPEN           |
+| `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | REVISED        |
 | `scenario:stellar-nursery`                | Stellar Nursery                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
 | `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
 | `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |

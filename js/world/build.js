@@ -81,16 +81,16 @@ import {
   plutoBodies,
   trojanBodies,
 } from '../resonance/systems.js';
-import {
-  SCENARIO_GEOMETRY,
-  applyPresetLayout,
-  expandGeometry,
-  scenarioId,
-} from '../scenarios.js';
+import { SCENARIO_GEOMETRY, expandGeometry, scenarioId } from '../scenarios.js';
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
 import { cometStart, cometStartRevision1 } from './comets.js';
-import { pushApart, separateAll } from './separate.js';
+import {
+  START_APART,
+  applyPresetLayout,
+  pushApart,
+  separateAll,
+} from './separate.js';
 import { fireSlingshotStar } from './slingshotStar.js';
 
 // Every type, for a declaration that replaces none of the generated population.
@@ -311,8 +311,19 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // The two stars are placed in the layout and named at the end, whatever the layout.
   // prettier-ignore
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
+  // Revision 2 (1 in js/shareState.js): nothing starts in contact (js/world/separate.js)
+  ...START_APART,
+  // Revision 2 (1 in js/shareState.js): the stars at 0.7 of the circular speed, so they fall in
   // prettier-ignore
-  'stellar-nursery': { place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }] }, // Revision 2 (1 in js/shareState.js): nothing starts in contact
+  'quasar-cannon': { keep: KEEP_ALL, steps: [{ rule: { name: 'slow-orbits', params: { fraction: 0.7 } } }] },
+  // Revision 2 (1 in js/shareState.js): S2 on its published orbit, scaled by 0.098
+  // in length (see the card): a = 0.1255 arcsec at 8.32 kpc is 1044 AU, times
+  // (4000 / 4.28e6) ** (1/3) for the row's 4000 solar masses is 102.1 AU, so the
+  // period stays 16.0 years; e = 0.8839, from periapsis at 11.6% of a (Gillessen et
+  // al. 2017, ApJ 837, 30, Table 3). The other stars are named S1, S8 ... by the
+  // naming above, nothing in contact.
+  // prettier-ignore
+  'sagittarius-a': { keep: KEEP_ALL, place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }], steps: [{ body: { type: 'BlackHole', name: 'Sagittarius A*', from: { generated: 0, keepName: true }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } } }, { body: { type: 'Star', name: 'S2', from: { generated: 0, keepName: true }, orbit: { around: 'Sagittarius A*', distance: { units: 1185 }, eccentricity: 0.8839, angle: { deg: 0 } } } }, { rule: { name: 'separate-overlaps', params: { gap: 10 } } }] },
   // prettier-ignore
   'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
@@ -935,6 +946,27 @@ const populationRules = {
       });
     }
     return out;
+  },
+
+  // The generated stars where they are, each at `fraction` of the circular speed
+  // for the first black hole's mass, along the tangent: an ellipse that falls
+  // inward from where it began (periapsis `fraction` squared of the start).
+  'slow-orbits': (p, { G, generated }) => {
+    const hole = generated.BlackHole[0];
+    if (!hole) return [];
+    return generated.Star.map((s, i) => {
+      const dx = s.pos.x - hole.pos.x;
+      const dy = s.pos.y - hole.pos.y;
+      const r = Math.hypot(dx, dy);
+      const v = p.fraction * Math.sqrt((G * hole.mass) / r);
+      return {
+        type: 'Star',
+        from: { generated: i },
+        pos: { x: s.pos.x, y: s.pos.y },
+        vel: { x: hole.vel.x - (dy / r) * v, y: hole.vel.y + (dx / r) * v },
+        assign: {},
+      };
+    });
   },
 
   // One star falling in on a long ellipse whose closest approach is inside the
@@ -1941,28 +1973,8 @@ export const buildWorld = ctx => {
     }
 
     // Add some real S-stars that orbit Sgr A* (the most famous ones)
-    const sStars = [
-      'S2',
-      'S12',
-      'S14',
-      'S1',
-      'S8',
-      'S13',
-      'S9',
-      'S6',
-      'S4',
-      'S7',
-      'S31',
-      'S21',
-      'S24',
-      'S54',
-      'S55',
-      'S60',
-      'S66',
-      'S67',
-      'S83',
-      'S87',
-    ];
+    // prettier-ignore
+    const sStars = ['S2', 'S12', 'S14', 'S1', 'S8', 'S13', 'S9', 'S6', 'S4', 'S7', 'S31', 'S21', 'S24', 'S54', 'S55', 'S60', 'S66', 'S67', 'S83', 'S87'];
 
     // Name some of the stars with real S-star names
     for (let i = 0; i < Math.min(stars.length, sStars.length); i++) {
@@ -1970,16 +1982,8 @@ export const buildWorld = ctx => {
     }
 
     // Name some neutron stars with real names from the galactic center
-    const galacticNeutronStars = [
-      'SGR J1745-2900',
-      'PSR J1745-2900',
-      'PSR J1746-2850',
-      'PSR J1745-2912',
-      'PSR J1746-2849',
-      'PSR J1745-2910',
-      'PSR J1746-2856',
-      'PSR J1745-2909',
-    ];
+    // prettier-ignore
+    const galacticNeutronStars = ['SGR J1745-2900', 'PSR J1745-2900', 'PSR J1746-2850', 'PSR J1745-2912', 'PSR J1746-2849', 'PSR J1745-2910', 'PSR J1746-2856', 'PSR J1745-2909'];
 
     for (
       let i = 0;
@@ -1988,46 +1992,16 @@ export const buildWorld = ctx => {
     ) {
       neutron_stars[i].name = galacticNeutronStars[i];
     }
-  } else if (starting_preset === 'galactic-center') {
-    // Name some neutron stars with real binary star names for Galactic Center scenario
-    const realBinaryStars = [
-      'Alpha Centauri A',
-      'Alpha Centauri B',
-      'Sirius A',
-      'Sirius B',
-      'Procyon A',
-      'Procyon B',
-      'Castor A',
-      'Castor B',
-      'Algol A',
-      'Algol B',
-      'Beta Lyrae A',
-      'Beta Lyrae B',
-      'W Ursae Majoris A',
-      'W Ursae Majoris B',
-      'RS Canum Venaticorum A',
-      'RS Canum Venaticorum B',
-    ];
-
-    // Name the binary stars
+  } else if (starting_preset === 'galactic-center' && ctx.revision === 1) {
+    // Revision 1 only (SCENARIO_REVISIONS.md): binary-star and circumbinary
+    // planet names for bodies about a lone hole. Revision 2 names nothing.
+    // prettier-ignore
+    const realBinaryStars = ['Alpha Centauri A', 'Alpha Centauri B', 'Sirius A', 'Sirius B', 'Procyon A', 'Procyon B', 'Castor A', 'Castor B', 'Algol A', 'Algol B', 'Beta Lyrae A', 'Beta Lyrae B', 'W Ursae Majoris A', 'W Ursae Majoris B', 'RS Canum Venaticorum A', 'RS Canum Venaticorum B'];
     for (let i = 0; i < Math.min(stars.length, 2); i++) {
       stars[i].name = realBinaryStars[i];
     }
-
-    // Name planets with real exoplanet names from binary systems
-    const binaryExoplanets = [
-      'Kepler-16b',
-      'Kepler-34b',
-      'Kepler-35b',
-      'Kepler-38b',
-      'Kepler-47b',
-      'Kepler-47c',
-      'Kepler-64b',
-      'Kepler-413b',
-      'Kepler-453b',
-      'Kepler-1647b',
-    ];
-
+    // prettier-ignore
+    const binaryExoplanets = ['Kepler-16b', 'Kepler-34b', 'Kepler-35b', 'Kepler-38b', 'Kepler-47b', 'Kepler-47c', 'Kepler-64b', 'Kepler-413b', 'Kepler-453b', 'Kepler-1647b'];
     for (
       let i = 0;
       i < Math.min(planets.length, binaryExoplanets.length);
@@ -2529,10 +2503,10 @@ export const buildWorld = ctx => {
     }, 200);
   }
 
-  // Geometry that can only be set once the objects exist - e.g. the Pinwheel
-  // flyby, which previously ran against the *previous* scenario's black holes
-  // and was wiped a few lines later.
-  applyPresetLayout(SETTINGS, bh_list);
+  // Geometry that can only be set once the objects exist (`bh_layout`, in
+  // js/world/separate.js): the Pinwheel flyby, the square, the expanding shell.
+  // prettier-ignore
+  applyPresetLayout(SETTINGS, bh_list, { stars, planets, gas_giants, asteroids, neutron_stars });
 
   // Placement balances the system, and then eight scenarios reposition their
   // own objects afterwards and unbalance it again: Kuiper Belt reassigns every

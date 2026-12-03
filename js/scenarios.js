@@ -551,12 +551,12 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'galactic-center': {
-    // An active nucleus: a feeding supermassive hole with a collimated outflow.
-    bh_environment: 'jet',
+    bh_environment: 'jet', // An active nucleus: a feeding supermassive hole with a collimated outflow.
     bh_disk_inclination: 25,
     num_black_holes: 1,
     bh_mass: 4000,
     bh_behavior: 'Static',
+    num_stars: 20,
     num_neutron_stars: 8,
     num_white_dwarfs: 15,
     num_planets: 30,
@@ -582,6 +582,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     num_gas_giants: 2,
     num_asteroids: 200, // Lots of debris from the explosion
     placement: 'Random',
+    bh_layout: 'expanding-shell', // The debris moving out from the neutron star
     init_velocity: 50, // High-velocity debris
     velocity_stddev: 25,
     mutual_gravity: true,
@@ -593,6 +594,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
   },
   'compact-object-zoo': {
     num_black_holes: 3,
+    use_individual_bh_masses: true,
+    bh_masses: [6, 12, 24], // The same three on every load: "various masses"
     num_neutron_stars: 4,
     num_white_dwarfs: 6,
     num_planets: 10,
@@ -657,11 +660,12 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
   'intermediate-mass-bh': {
     num_black_holes: 1,
     bh_mass: 400,
+    num_stars: 90, // The stars of a dense population (they replace the planets and asteroids)
     num_neutron_stars: 2,
     num_white_dwarfs: 8,
-    num_planets: 30,
+    num_planets: 0,
     num_gas_giants: 5,
-    num_asteroids: 60,
+    num_asteroids: 0,
     placement: 'Multi-Ring',
     init_velocity: 40,
     show_accretion_disk: true,
@@ -755,8 +759,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'supermassive-bh': {
-    // Drawn as a feeding hole because that is what the scenario is for.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // Drawn as a feeding hole because that is what the scenario is for.
     bh_disk_inclination: 70,
     num_black_holes: 1,
     bh_mass: 80,
@@ -814,8 +817,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'sagittarius-a': {
-    // The real Sgr A* accretes at a tiny fraction of the Eddington rate and shows no large-scale jet, so it gets a faint disk and no outflow. It is the nearest thing to a quiescent supermassive hole that is still worth drawing.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // The real Sgr A* accretes at a tiny fraction of the Eddington rate and shows no large-scale jet, so it gets a faint disk and no outflow. It is the nearest thing to a quiescent supermassive hole that is still worth drawing.
     bh_disk_inclination: 30,
     num_black_holes: 1,
     bh_mass: 4000, // Reduced from 4 million to 4000 for better gameplay
@@ -823,7 +825,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_accretion_disk: true,
     show_bh_glow: true,
     show_bh_jets: true,
-    num_planets: 100, // These represent S-stars near Sgr A*
+    num_stars: 20, // The S-stars, named in js/world/build.js; S2 is on its real orbit
+    num_planets: 100, // The generic population about the hole
     num_gas_giants: 5,
     num_asteroids: 200,
     num_neutron_stars: 10,
@@ -1094,8 +1097,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     bh_layout: 'parabolic-flyby',
   },
   'hungry-hungry-holes': {
-    // The scenario is about accretion; the holes are drawn accreting.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // The scenario is about accretion: drawn accreting.
     bh_disk_inclination: 50,
     num_black_holes: 4,
     use_individual_bh_masses: true,
@@ -1111,7 +1113,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_trails: true,
     trail_length: 40,
     enable_star_merging: true,
-    // Special: BHs at square corners, stars in center (handled in initialization)
+    bh_layout: 'square-corners', // The holes at the corners, the stars in the centre
     preset_zoom: 1.5,
   },
   'slingshot-gauntlet': {
@@ -1156,8 +1158,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_trails: true,
     trail_length: 240,
     enable_star_merging: true,
-    // The three light holes are put on explicit orbits in build_simulation;
-    // the comment that used to sit here claimed that already happened.
+    bh_behavior: 'Orbiting', // Static holes cannot perturb one another
+    max_timestep: 0.05, // 200 steps an orbit of the innermost small hole
     preset_zoom: 0.85,
   },
   'stellar-nursery': {
@@ -1800,31 +1802,6 @@ export function resetPresetMemory(to = null) {
 }
 
 export { applyPreset };
-
-/**
- * Apply geometry that can only be set once the objects exist.
- * Called by initialize_simulation after the scenario has been populated.
- * @param {Object} SETTINGS - Live settings object
- * @param {Array} bh_list - The simulation's black holes
- */
-export function applyPresetLayout(SETTINGS, bh_list) {
-  if (SETTINGS.bh_layout !== 'parabolic-flyby') return;
-  if (bh_list.length < 2) return;
-
-  const sep = 700;
-  const v = 120;
-  bh_list[0].pos.x = -sep;
-  bh_list[0].pos.y = 0;
-  bh_list[1].pos.x = sep;
-  bh_list[1].pos.y = 0;
-  bh_list[0].vel.x = 0;
-  bh_list[0].vel.y = v;
-  bh_list[1].vel.x = 0;
-  bh_list[1].vel.y = -v;
-  // Jets point along the orbital axis: one up, one down
-  bh_list[0].jet_orientation = Math.PI / 2;
-  bh_list[1].jet_orientation = -Math.PI / 2;
-}
 
 /**
  * Scenarios whose bodies are declared, not coded (SCENARIO_GEOMETRY.md; the

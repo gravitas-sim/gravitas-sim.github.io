@@ -194,6 +194,146 @@ export const SCENARIO_REVISIONS = {
     earlier: { 1: 'retained' },
     geometry: { 1: { place: [] } },
   },
+  // Revision 2 moves every body that starts in contact out of it, as the
+  // nursery's does (3 and 4 pairs in the Supermassive Core, 14 and 6 in the
+  // Stellar Graveyard, 2 and 0 in the Compact Object Zoo, 10 and 22 in the Micro
+  // BH Swarm under the review seeds), changing no speed and drawing nothing more.
+  // Revision 1's declaration has no placement step.
+  'supermassive-bh': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  'stellar-graveyard': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  'micro-bh-swarm': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
+  // The zoo's three black holes also weigh 6, 12 and 24 solar masses on every
+  // load; revision 1 drew all three at the default 10 and a new draw each time.
+  'compact-object-zoo': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['compact-object-zoo'] };
+        delete row.use_individual_bh_masses;
+        delete row.bh_masses;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
+  // Revision 2 sets the `bh_layout` of the row: the four holes at the corners of
+  // a square 600 units across with the stars in a cluster at its centre, then
+  // every body out of contact (13 and 24 pairs overlapping in revision 1 under
+  // the review seeds, the holes at random and the stars spread over the same
+  // field). Revision 1's row has no layout.
+  'hungry-hungry-holes': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['hungry-hungry-holes'] };
+        delete row.bh_layout;
+        return row;
+      })(),
+    },
+  },
+  // Revision 2 sets the `bh_layout` of the row: the planets, giants and
+  // asteroids on an annulus 60 to 240 units about the neutron star, each moving
+  // straight out at a speed in proportion to its distance (50 at 180 units), and
+  // nothing in contact. Revision 1 drew them at random about the star at the
+  // speed of a circular orbit (half moved outward; 7 and 12 pairs overlapping).
+  'supernova-remnant': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['supernova-remnant'] };
+        delete row.bh_layout;
+        return row;
+      })(),
+    },
+  },
+  // Revision 2 lets the three small holes move (`bh_behavior: 'Orbiting'`) and
+  // bounds the step at 0.05, 200 steps an orbit of the innermost (period 12.1).
+  // Revision 1's holes were Static, so they never moved and could not perturb one
+  // another, at the page's step of 0.075 (162 steps an orbit).
+  'black-hole-billiards': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['black-hole-billiards'] };
+        delete row.bh_behavior;
+        delete row.max_timestep;
+        return row;
+      })(),
+    },
+  },
+  // Revision 2 swaps the 30 planets and 60 asteroids for 90 stars (the stars of a
+  // dense population; 5 gas giants, 2 neutron stars and 8 white dwarfs stay) and
+  // moves every body out of contact (6, 14 and 11 pairs overlap under the review
+  // seeds with the stars). Revision 1: no stars, and the hole held 97.7% of the mass.
+  'intermediate-mass-bh': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['intermediate-mass-bh'] };
+        delete row.num_stars;
+        row.num_planets = 30;
+        row.num_asteroids = 60;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
+  // Revision 2 adds 20 stars (the S-stars of the card: S2, S12 ... are now Star
+  // bodies), puts S2 on its published orbit with its distances scaled by 0.098
+  // (period 16.0 years, eccentricity 0.8839) and moves every body out of contact.
+  // Revision 1 had no star, so no S-star name landed, and every orbit was circular.
+  'sagittarius-a': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['sagittarius-a'] };
+        delete row.num_stars;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
+  // Revision 2 adds 20 stars, moves every body out of contact, and names nothing
+  // for a body it does not hold: revision 1 named ten planets for circumbinary
+  // planets and, with a star, two stars as binaries, about a lone hole.
+  'galactic-center': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['galactic-center'] };
+        delete row.num_stars;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
+  // Revision 2 starts the 50 stars at 0.7 of the circular speed about the hole
+  // instead of at it (an ellipse of periapsis about half the start), as the card's
+  // infall needs. Revision 1's stars were circular.
+  'quasar-cannon': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

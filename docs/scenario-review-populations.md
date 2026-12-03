@@ -6,8 +6,11 @@ through the page's world builder and stepped for the time in their line, at 30,
 before any run. This file is the run record's reading: what each scenario was
 held to, what it did, the verdict it earns, the lessons a correction would move,
 how the corrections divide into pull requests, and what this change did not run.
-It changes no world, card, lesson, registry row, golden or generator. Each
-correction flips its own ledger row in its own change.
+The first change (D-R4-482-01 and -02) changed no world, card, lesson, registry
+row, golden or generator; each correction since flips its own ledger row in its
+own change, and "Revised since" below lists them. The tables headed "as first
+measured" are the reading before any correction; the record is rewritten
+member by member as each is corrected.
 
 | What | Where |
 | --- | --- |
@@ -70,7 +73,7 @@ correction flips its own ledger row in its own change.
   falls from 226 bodies to 4 in 3,000 t, Hungry Hungry Holes from 77 to 0, the
   Compact Object Zoo from 63 to 0.
 
-## The result, member by member
+## The result, member by member (as first measured)
 
 Proposed verdicts: KEEP is REVIEWED CLEAR; REFRAME (card text in both
 languages, zoom, speed, cap) and CORRECT (initial conditions, population,
@@ -92,11 +95,28 @@ figure at 60 frames a second under the seeds `audit` and `audit-2`.
 | `hungry-hungry-holes` | CORRECT | The holes are not at the corners of a square (six distances 126 to 712 u under `audit`, 142 to 333 under `audit-2`) and the stars are no cluster (median 1.2 and 1.1 of the holes' mean distance from the origin); 13 and 24 start overlaps. The comment "handled in initialization" is not handled by anything. 593 steps a period. |
 | `black-hole-billiards` | CORRECT | The three small holes turn 0 radians about the heavy one and change their radius by 0%: Static holes cannot perturb one another. 162 steps a period at the row's step (0.075; the period is 12.1 t), a finding. |
 | `exoplanet-lab` | REFRAME | No Star body: the card's "various stellar hosts" has none (all 145 planets and giants are bound to the neutron star and the two white dwarfs, so the bound-to-hosts claim passes). 120 planets and 25 giants hold the card's "120+"; no start overlap. One step takes 6.0 ms with 447 bodies on this machine (Node 22). |
+| `intermediate-mass-bh` | revision 2: 90 stars replace the planets and asteroids, nothing in contact; the card says the hole holds about 70% of the mass, against 1% in a real cluster | D-R4-482-07 | 90 Star bodies, 0 start overlaps; the hole holds 69.6% and 69.9% of the mass (`proportions`, a committed bar of 5%, still fails as measured and the card no longer claims it); the innermost bound body has 71 steps a period at the row's step, a finding the cap would fix |
+| `sagittarius-a` | revision 2: 20 stars (the S-star names land), S2 on its published orbit with its distances scaled by 0.098, nothing in contact; the card states the scale and S2's period and eccentricity and no longer says 'relativistic effects' | D-R4-482-08 | 20 Star bodies named S2, S12 ...; S2 at e 0.883 and 0.881 (published 0.8839) with a period of 16.07 and 15.72 years (published 16.00); 0 start overlaps; the committed claims pass except `relativistic`: S2 turns its periapsis 0.014 degrees an orbit, the integrator's drift, so the engine has no relativistic term and the card no longer claims one; 198 steps a period for the innermost body, a finding; a step costs about 5.8 ms against 5.2 to 5.8 ms (356 bodies against 336, Node, first 60 time units) |
+| `galactic-center` | revision 2: 20 stars, no circumbinary names, nothing in contact; the card says it is the same scaled-down hole as Sagittarius A*, feeding, with a jet | D-R4-482-08 | 20 Star bodies, 0 planets named for circumbinary planets, 0 start overlaps; every committed claim passes except `relativistic`, NOT RUN (no body has an eccentricity above 0.05) and no longer claimed; 175 steps a period, a finding; a step costs 2.9 to 3.3 ms against 2.4 to 2.6 ms (182 bodies against 162) |
+| `quasar-cannon` | revision 2: the stars start at 0.7 of the circular speed (`slow-orbits`); the card says so, that the jet is drawn and not driven by the infall, and that the model is Newtonian at model scale | D-R4-482-09 | 56 and 55 bodies absorbed, the first within 0.3 s of play, no star before a quarter turn; all 50 stars gone by t = 563 (about 160 s of play), so `spiral-in` reads no survivors and still fails as measured (its median is over survivors); `jet` still fails: the engine's jet intensity is 0 (it follows the mass gained, 3e-9 of the hole a star); 43 steps a period for the innermost body, a finding |
 
 Every claim holds or fails identically at all three rates and both seeds except
 two: the quasar's jet (0 under seed `audit`; 0.11 at some rates under
 `audit-2`) and the zoo's start overlaps (2 under `audit`, 0 under `audit-2`).
 The overlap counts of the other members differ by seed in size, not in verdict.
+
+## Revised since
+
+| Scenario | Change | Register | Re-measured (30, 60 and 120 frames a second, both seeds) |
+| --- | --- | --- | --- |
+| `supermassive-bh` | revision 2: nothing starts in contact; the card says 80 solar masses is a scaled-down stand-in | D-R4-482-03 | 0 start overlaps; every claim passes; bodies stripped of mass by the hole: 7 and 13 of 55 by 3,000 t; 191 steps a period, a finding |
+| `stellar-graveyard` | revision 2: nothing starts in contact; the card says what the run does | D-R4-482-03 | 0 start overlaps; three claims still fail as measured and the card no longer makes them: 0 of 13 planets and 2 to 7 of 200 asteroids survive, the Static holes move 0 of their radii; 90% of the bodies are gone in 10 s (`audit`) and 20 s (`audit-2`) of play |
+| `compact-object-zoo` | revision 2: nothing starts in contact; the holes are 6, 12 and 24 solar masses on every load | D-R4-482-03 | 0 start overlaps; every claim passes, including the same three hole masses under both seeds |
+| `micro-bh-swarm` | revision 2: nothing starts in contact; the card says the holes are hypothetical, lighter than a collapse leaves | D-R4-482-03 | 0 start overlaps; `stellar-mass` still fails as measured (0.6 to 1.8 solar masses) and the card no longer claims it |
+| `hungry-hungry-holes` | revision 2: `bh_layout: 'square-corners'`, the four holes at the corners of a square 600 units across and the stars in a cluster at its centre, nothing in contact | D-R4-482-04 | 0 start overlaps; every claim passes under both seeds at all three rates; 50 of 50 stars gone by 2,000 t, the first within 0.2 s of play; 381 steps a period |
+| `supernova-remnant` | revision 2: `bh_layout: 'expanding-shell'`, the 207 planets, giants and asteroids on an annulus 60 to 240 units about the neutron star moving straight out in proportion to their distance, nothing in contact | D-R4-482-04 | 0 start overlaps; every claim passes: 100% of the debris moves outward, and its median distance is 277 times its start by t = 1,000 (277 under both seeds); no body is bound, so there is no period to step (recorded as a finding) |
+| `black-hole-billiards` | revision 2: the small holes are Orbiting and the step is bounded at 0.05 | D-R4-482-05 | every claim passes under both seeds at all three rates: each small hole sweeps 8.5 to 92 radians about the heavy one, its distance from it changes by 28% to 85% at some time (that includes the default inspiral, `orbit_decay_rate` 0.005), and all three merge into the heavy hole by t = 165 (36.7 s of play); 324 steps an orbit |
+| `exoplanet-lab` | REFRAME: the card says the planets go round a pulsar with two white dwarfs among them and that there is no ordinary star; no world change | D-R4-482-06 | the world is unchanged, so `hosts` (at least 2 Star bodies) still fails as measured and the card no longer claims it; the other six claims pass; a step takes 4.3, 6.0 and 9.2 ms on average over the whole run at 30, 60 and 120 frames a second (448 bodies at the start, about 240 at the end), in Node on this machine; a figure for the record, not 445's instrument |
 
 ## How the corrections divide
 
