@@ -83,9 +83,9 @@ function reference(seed32) {
 }
 
 describe('every moved call site draws what it drew before', () => {
-  test('158 cases, each number Object.is-equal to the earlier modules run in this process', async () => {
+  test('171 cases, each number Object.is-equal to the earlier modules run in this process', async () => {
     const cases = await compareSites();
-    expect(cases).toHaveLength(158);
+    expect(cases).toHaveLength(171);
     expect(cases.filter(c => c.mismatch)).toEqual([]);
     // every case returned numbers, so equal does not mean both were empty
     expect(Math.min(...cases.map(c => c.n))).toBeGreaterThanOrEqual(12);
