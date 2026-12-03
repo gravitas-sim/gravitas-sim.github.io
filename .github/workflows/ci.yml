@@ -177,8 +177,13 @@ jobs:
   # 2026-10-30, chose "Raise to 30 (Recommended)": "Edit ci.yml timeout-minutes
   # for 'Lint, tests and physics validation' from 20 to 30, your words quoted
   # in the commit and a register row, as D-R10-63 did."
+  # 2026-12-03: 30 goes to 40 minutes (D-CI-07). The Jest step took 18m22s on
+  # v4 ae1dda4dd and then the job stopped finishing: #824 was cancelled at the
+  # limit four times running (763 of 764 suites done at 28m), as were v4's own
+  # push runs, because the runners are slower under the concurrency cap and
+  # every suite takes longer. A stopgap until Jest is split across shards.
   #
-  # 2026-12-03 (D-CI-08): the Jest suites leave this job, so the thirty minutes
+  # 2026-12-03 (D-CI-08): the Jest suites leave this job, so the forty minutes
   # above are no longer needed here. About 24,500 tests in one job took about
   # 1,100 of its 1,300 seconds on a good run and passed 30 minutes on a slow
   # runner (the Jest step was cancelled at 28 minutes on two attempts of one
@@ -186,7 +191,7 @@ jobs:
   # job, which keeps everything else exactly once. This job took 162 to 175
   # seconds without them on three runs (47189914658, 47196269069 and
   # 47204014015); its limit is 10 minutes, about three and a half times the
-  # longest, and no timeout in this file is higher than it was.
+  # longest, and no timeout in this file is higher than before this change.
   checks:
     name: Lint and validation
     if: ${{ !github.event.pull_request.draft }}
