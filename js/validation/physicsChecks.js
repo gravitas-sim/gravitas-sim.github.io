@@ -90,6 +90,7 @@ const GROUPS = [
   () => import('./groups/barnes-hut-gravity.js'),
   () => import('./groups/collision-outcomes.js'),
   () => import('./groups/long-term-regression.js'),
+  () => import('./groups/lesson-scenarios.js'),
   () => import('./groups/atmospheres.js'),
   () => import('./groups/interiors.js'),
   () => import('./groups/clusters.js'),
