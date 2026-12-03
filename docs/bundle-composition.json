@@ -1,33 +1,33 @@
 {
- "total": 550573,
+ "total": 563152,
  "modules": [
   {
    "module": "js/i18n/en.js",
-   "bytes": 88002
+   "bytes": 89490
   },
   {
    "module": "js/world/build.js",
-   "bytes": 37313
+   "bytes": 37543
   },
   {
    "module": "js/render.js",
-   "bytes": 26846
+   "bytes": 26627
   },
   {
    "module": "js/scenarios.js",
-   "bytes": 25484
+   "bytes": 25424
+  },
+  {
+   "module": "js/ui.js",
+   "bytes": 15966
   },
   {
    "module": "js/radialVelocity.js",
    "bytes": 15127
   },
   {
-   "module": "js/ui.js",
-   "bytes": 14980
-  },
-  {
    "module": "js/placement.js",
-   "bytes": 14594
+   "bytes": 14730
   },
   {
    "module": "js/engine/bodies.js",
@@ -42,16 +42,20 @@
    "bytes": 12237
   },
   {
-   "module": "js/bodyDrawSky.js",
-   "bytes": 10741
+   "module": "js/controls.js",
+   "bytes": 10924
   },
   {
    "module": "js/world.js",
-   "bytes": 9484
+   "bytes": 10890
   },
   {
-   "module": "js/controls.js",
-   "bytes": 9345
+   "module": "js/bodyDrawSky.js",
+   "bytes": 10739
+  },
+  {
+   "module": "js/shareState.js",
+   "bytes": 9969
   },
   {
    "module": "js/engine/step.js",
@@ -59,19 +63,15 @@
   },
   {
    "module": "js/captureMeasure.js",
-   "bytes": 9145
+   "bytes": 9215
   },
   {
    "module": "js/sandboxTools.js",
-   "bytes": 8642
+   "bytes": 8746
   },
   {
    "module": "js/lightCurve.js",
    "bytes": 8552
-  },
-  {
-   "module": "js/shareState.js",
-   "bytes": 7779
   },
   {
    "module": "js/settingsSchema.js",
@@ -95,43 +95,47 @@
   },
   {
    "module": "js/vectorOverlay.js",
-   "bytes": 6280
+   "bytes": 6282
   },
   {
    "module": "js/data/objectNames.js",
    "bytes": 6197
   },
   {
-   "module": "js/astrometry.js",
-   "bytes": 5705
+   "module": "js/share.js",
+   "bytes": 5817
   },
   {
-   "module": "js/share.js",
-   "bytes": 5662
+   "module": "js/astrometry.js",
+   "bytes": 5705
   },
   {
    "module": "js/bodyVisuals.js",
    "bytes": 5648
   },
   {
+   "module": "js/timeline.js",
+   "bytes": 5574
+  },
+  {
    "module": "js/resonance/systems.js",
    "bytes": 5257
   },
   {
-   "module": "js/timeline.js",
-   "bytes": 5069
+   "module": "js/inspectorGate.js",
+   "bytes": 5075
   },
   {
    "module": "js/main.js",
-   "bytes": 5060
+   "bytes": 5072
   },
   {
    "module": "js/tutorial.js",
    "bytes": 5060
   },
   {
-   "module": "js/inspectorGate.js",
-   "bytes": 5012
+   "module": "js/appState.js",
+   "bytes": 4765
   },
   {
    "module": "js/engine/blackHole.js",
@@ -142,8 +146,8 @@
    "bytes": 4727
   },
   {
-   "module": "js/appState.js",
-   "bytes": 4699
+   "module": "js/referenceFrame.js",
+   "bytes": 4388
   },
   {
    "module": "js/data/scenarioInfo.js",
@@ -151,27 +155,19 @@
   },
   {
    "module": "js/engine/state.js",
-   "bytes": 4198
-  },
-  {
-   "module": "js/referenceFrame.js",
-   "bytes": 4052
+   "bytes": 4203
   },
   {
    "module": "js/darkMatter.js",
    "bytes": 4019
   },
   {
+   "module": "js/canvasSummary.js",
+   "bytes": 3935
+  },
+  {
    "module": "js/bodyEffects.js",
    "bytes": 3907
-  },
-  {
-   "module": "js/canvasSummary.js",
-   "bytes": 3745
-  },
-  {
-   "module": "js/preview.js",
-   "bytes": 3664
   },
   {
    "module": "js/utils.js",
@@ -187,19 +183,19 @@
   },
   {
    "module": "js/quality.js",
-   "bytes": 3103
+   "bytes": 3137
   },
   {
    "module": "js/bodyLabels.js",
    "bytes": 3095
   },
   {
-   "module": "js/exoplanetObservables.js",
-   "bytes": 2607
+   "module": "js/format.js",
+   "bytes": 2615
   },
   {
-   "module": "js/format.js",
-   "bytes": 2578
+   "module": "js/exoplanetObservables.js",
+   "bytes": 2607
   },
   {
    "module": "js/instruments.js",
@@ -215,7 +211,7 @@
   },
   {
    "module": "js/names.js",
-   "bytes": 2321
+   "bytes": 2355
   },
   {
    "module": "js/shortcuts.js",
@@ -224,6 +220,10 @@
   {
    "module": "js/objectGlyphs.js",
    "bytes": 2249
+  },
+  {
+   "module": "js/investigationsLoader.js",
+   "bytes": 2228
   },
   {
    "module": "js/notebookBridge.js",
@@ -235,19 +235,19 @@
   },
   {
    "module": "js/orbital.js",
-   "bytes": 2159
-  },
-  {
-   "module": "js/investigationsLoader.js",
-   "bytes": 2123
+   "bytes": 2183
   },
   {
    "module": "js/stellar/state.js",
    "bytes": 2004
   },
   {
+   "module": "js/place/massChoice.js",
+   "bytes": 1926
+  },
+  {
    "module": "js/world/tidalSystems.js",
-   "bytes": 1870
+   "bytes": 1869
   },
   {
    "module": "js/observationLayout.js",
@@ -271,7 +271,7 @@
   },
   {
    "module": "js/units.js",
-   "bytes": 1424
+   "bytes": 1449
   },
   {
    "module": "js/gravityAssist.js",
@@ -282,12 +282,16 @@
    "bytes": 1310
   },
   {
+   "module": "js/preview.js",
+   "bytes": 1309
+  },
+  {
    "module": "js/notify.js",
-   "bytes": 1185
+   "bytes": 1221
   },
   {
    "module": "js/rng.js",
-   "bytes": 1135
+   "bytes": 1175
   },
   {
    "module": "js/i18n/dom.js",
@@ -312,6 +316,14 @@
   {
    "module": "js/observationChart.js",
    "bytes": 1065
+  },
+  {
+   "module": "js/bodyNames.js",
+   "bytes": 1015
+  },
+  {
+   "module": "js/world/separate.js",
+   "bytes": 986
   },
   {
    "module": "js/lesson/barycenter.js",
@@ -343,11 +355,15 @@
   },
   {
    "module": "js/frameView.js",
-   "bytes": 721
+   "bytes": 769
   },
   {
    "module": "js/data/exoplanetSystems.js",
    "bytes": 685
+  },
+  {
+   "module": "js/world/comets.js",
+   "bytes": 628
   },
   {
    "module": "js/data/tidePresets.js",
@@ -362,6 +378,10 @@
    "bytes": 593
   },
   {
+   "module": "js/world/slingshotStar.js",
+   "bytes": 563
+  },
+  {
    "module": "js/exportBridge.js",
    "bytes": 532
   },
@@ -372,6 +392,10 @@
   {
    "module": "js/timestep.js",
    "bytes": 463
+  },
+  {
+   "module": "js/overlays.js",
+   "bytes": 383
   },
   {
    "module": "js/data/scenarioTags.js",
@@ -396,10 +420,6 @@
   {
    "module": "js/stellar/mainSequence.js",
    "bytes": 200
-  },
-  {
-   "module": "js/overlays.js",
-   "bytes": 191
   },
   {
    "module": "js/lessonLocale.js",
