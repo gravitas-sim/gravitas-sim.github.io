@@ -1125,7 +1125,7 @@ export const ES = {
     'Un enjambre de 12 agujeros negros hipotéticos de 0,6 a 1,8 M☉, más ligeros que cualquiera que deje una estrella al colapsar, con planetas y gigantes gaseosos en órbitas caóticas. Los agujeros interaccionan y se fusionan.',
   'scenario.exoplanet-lab.title': 'Laboratorio de exoplanetas',
   'scenario.exoplanet-lab.summary':
-    'Una colección variada de más de 120 exoplanetas, gigantes gaseosos e incluso planetas de púlsar alrededor de estrellas anfitrionas muy distintas. Permite explorar la increíble diversidad de los sistemas planetarios con mecánica orbital e interacciones planetarias interactivas.',
+    'Una colección variada de más de 120 exoplanetas y gigantes gaseosos, con 300 asteroides, en torno a un púlsar con dos enanas blancas entre ellos. Aquí no hay ninguna estrella corriente; los planetas se atraen entre sí.',
   'scenario.quasar-cannon.title': 'Cañón de cuásar',
   'scenario.quasar-cannon.summary':
     'Un agujero negro supermasivo se alimenta activamente de un cúmulo estelar denso. Se ve formarse un haz de luz a medida que las estrellas caen en espiral hacia el interior.',

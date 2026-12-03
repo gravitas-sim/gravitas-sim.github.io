@@ -1084,7 +1084,7 @@ export const EN = {
     'A swarm of 12 hypothetical black holes of 0.6 to 1.8 M☉, lighter than any a collapsing star leaves, with planets and gas giants in chaotic orbits. The holes interact and merge.',
   'scenario.exoplanet-lab.title': 'Exoplanet Lab',
   'scenario.exoplanet-lab.summary':
-    'A diverse collection of 120+ exoplanets, gas giants, and even pulsar planets around various stellar hosts. Explore the incredible diversity of planetary systems with interactive orbital mechanics and planetary interactions.',
+    'A diverse collection of 120+ exoplanets and gas giants, with 300 asteroids, going round a pulsar with two white dwarfs among them. There is no ordinary star here; planets pull on one another.',
   'scenario.quasar-cannon.title': 'Quasar Cannon',
   'scenario.quasar-cannon.summary':
     'A supermassive black hole is actively feeding on a dense star cluster. Watch a beam of light form as stars spiral inward.',
