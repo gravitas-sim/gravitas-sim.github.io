@@ -26,7 +26,6 @@ import {
   ceil125,
   floor125,
   lessonVariants,
-  mergeVariants,
   MARGIN,
   ROUNDOFF_FLOOR,
 } from '../tools/scenario-numerics.mjs';
@@ -57,12 +56,18 @@ describe('the budget rule', () => {
 });
 
 describe('the budgets are the record, made by the rule', () => {
-  test('the generated module is exactly what the record gives', () => {
-    const text = readFileSync('js/validation/scenarioBudgets.js', 'utf8');
-    // The file is committed after prettier; the generator's text is compared
-    // with white space removed so formatting is not a difference.
-    const squash = s => s.replace(/\s+/g, '');
-    expect(squash(text)).toBe(squash(budgetModule(record)));
+  test('the generated rows are exactly what the record gives', () => {
+    // Compared as data: the file is committed after prettier, which changes
+    // quotes and number spellings but no value.
+    expect(JSON.parse(JSON.stringify(BUDGETS.rows))).toEqual(
+      JSON.parse(JSON.stringify(budgetRows(record)))
+    );
+    expect(BUDGETS.margin).toBe(MARGIN);
+    expect(BUDGETS.roundoffFloor).toBe(ROUNDOFF_FLOOR);
+    // And the text the generator would write names the same ids, in order.
+    const text = budgetModule(record);
+    for (const row of BUDGETS.rows)
+      expect(text).toContain(JSON.stringify(row.id));
   });
 
   test('no budget is below the measurement it was set from', () => {
@@ -92,22 +97,11 @@ describe('the budgets are the record, made by the rule', () => {
 
 describe('every scene a lesson loads has a budget row', () => {
   test('28 scenarios and the stages, each once', async () => {
-    const variants = await mergeVariants(
-      // The seed check needs an engine; the record already says which
-      // scenarios the seed changes, so the merge is replayed from it.
-      await (async () => {
-        const { installDomShim } = await import('../js/validation/domShim.js');
-        installDomShim();
-        const { loadEngine } = await import('../js/validation/scenarioRuns.js');
-        return loadEngine();
-      })(),
-      await lessonVariants()
-    );
-    const scenes = new Set(
-      variants.filter(v => v.primary).map(v => v.scenario ?? v.id)
-    );
-    const rows = new Set(BUDGETS.rows.map(r => r.scenario ?? r.id));
-    expect([...rows].sort()).toEqual([...scenes].sort());
+    const variants = await lessonVariants();
+    const scenes = new Set(variants.map(v => v.scenario ?? v.id));
+    const rows = BUDGETS.rows.map(r => r.scenario ?? r.id);
+    expect(new Set(rows).size).toBe(rows.length);
+    expect([...new Set(rows)].sort()).toEqual([...scenes].sort());
     expect(scenes.size).toBe(28 + STAGE_VARIANTS.length);
   });
 
