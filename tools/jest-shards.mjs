@@ -23,8 +23,8 @@
 // planShards() from Jest's own `--shard` hook.
 //
 // The plan is a longest-first assignment: each suite, slowest first, goes to
-// the shard whose simulated wall time (four workers, slowest suites started
-// first, as the sequencer orders them) grows least by taking it. Nothing is
+// the shard that would finish soonest with it added, by a simulated wall time
+// (four workers, slowest suites started first, as the sequencer orders them). Nothing is
 // pinned: the physics validation suite (tests/physicsValidation.test.js, which
 // runs tools/validate-physics.mjs and writes the report the documentation step
 // reads) lands where the balance puts it, so it is a suite among the others
@@ -152,12 +152,15 @@ export function planShards(files, timings, count, workers = WORKERS) {
     let bestSpan = 0;
     for (const shard of shards) {
       const span = shardSpan([...shard.seconds, s], workers);
-      // The shard whose wall time grows least; then the one with less work;
-      // then the earlier one, so a tie is never decided by chance.
+      // The shard that would finish soonest with this suite added; then the
+      // one with less work; then the earlier one, so a tie is never decided
+      // by chance. (Not the one whose time grows least: a shard with idle
+      // workers grows by nothing for every small suite and would take them
+      // all.)
       if (
         best === null ||
-        span - shard.span < bestSpan - best.span ||
-        (span - shard.span === bestSpan - best.span && shard.work < best.work)
+        span < bestSpan ||
+        (span === bestSpan && shard.work < best.work)
       ) {
         best = shard;
         bestSpan = span;
@@ -219,9 +222,9 @@ const SUMMED = [
  * @returns {number} Seconds, 0 when the report has no timing for it
  */
 function suiteSeconds(result) {
-  const p = result.perfStats;
-  if (p && Number.isFinite(p.end) && Number.isFinite(p.start)) {
-    return (p.end - p.start) / 1000;
+  // The `--json` reporter gives each suite its start and end in milliseconds.
+  if (Number.isFinite(result.startTime) && Number.isFinite(result.endTime)) {
+    return (result.endTime - result.startTime) / 1000;
   }
   return 0;
 }
@@ -363,7 +366,10 @@ export function recordTimings(report, options = {}) {
       'runs. Refresh with: node tools/jest-shards.mjs record <jest --json report>.',
     suites: sorted,
   };
-  writeFileSync(options.file || TIMINGS_FILE, JSON.stringify(out, null, 2) + '\n');
+  writeFileSync(
+    options.file || TIMINGS_FILE,
+    JSON.stringify(out, null, 2) + '\n'
+  );
   return out;
 }
 
@@ -391,7 +397,9 @@ function main(argv) {
     const out = option(rest, '--out');
     const physicsOut = option(rest, '--physics-out');
     if (!Number.isInteger(of) || of < 1 || !dir || !out || !physicsOut) {
-      console.error('Usage: merge --of <n> --dir <dir> --out <file> --physics-out <file>');
+      console.error(
+        'Usage: merge --of <n> --dir <dir> --out <file> --physics-out <file>'
+      );
       return 2;
     }
     const { merged, physics, problems, shards } = mergeReports(
@@ -430,6 +438,9 @@ function main(argv) {
   return 2;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+if (
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)
+) {
   process.exit(main(process.argv.slice(2)));
 }

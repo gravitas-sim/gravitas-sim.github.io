@@ -83,3 +83,4 @@ manual/gravitas-user-manual.pdf
 .generate-state.json
 
 # Anything listed in this file stays on the machine that made it.
+jest-shard/

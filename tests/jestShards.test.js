@@ -81,7 +81,9 @@ describe('planning the shards', () => {
     const spans = plan.map(s => s.span);
     expect(Math.max(...spans) / Math.min(...spans)).toBeLessThan(1.1);
     // And the split is the point: the slowest shard is well under the whole.
-    const whole = shardSpan(files.map(f => timings[f] ?? medianSeconds(timings)));
+    const whole = shardSpan(
+      files.map(f => timings[f] ?? medianSeconds(timings))
+    );
     expect(Math.max(...spans)).toBeLessThan(whole * 0.45);
   });
 
@@ -155,7 +157,8 @@ describe('putting the shards back together', () => {
     openHandles: [],
     testResults: names.map(n => ({
       name: path.join(REPO, n),
-      perfStats: { start: 0, end: 2000 },
+      startTime: 0,
+      endTime: 2000,
     })),
     ...extra,
   });
@@ -224,9 +227,9 @@ describe('putting the shards back together', () => {
     doubled[2].report = report(['tests/b.test.js']);
     const a = merge(doubled);
     expect(a.merged).toBeNull();
-    expect(a.problems.some(m => /ran in shard 2 and again in shard 3/.test(m))).toBe(
-      true
-    );
+    expect(
+      a.problems.some(m => /ran in shard 2 and again in shard 3/.test(m))
+    ).toBe(true);
     expect(a.problems.some(m => /tests\/c\.test\.js is listed/.test(m))).toBe(
       true
     );
@@ -253,7 +256,9 @@ describe('putting the shards back together', () => {
   test('a report from a shard outside the matrix is refused', () => {
     const p = parts();
     p.push({ shard: 4, report: report([]), physics: null });
-    expect(merge(p).problems).toContain('a report names shard 4, outside 1 to 3');
+    expect(merge(p).problems).toContain(
+      'a report names shard 4, outside 1 to 3'
+    );
   });
 });
 
@@ -355,9 +360,7 @@ describe('the workflow wiring', () => {
     const script = jobs.ci.steps[0].run;
     // `require` accepts only 'success'; a matrix with a skipped, cancelled or
     // failed leg has a result that is none of those.
-    expect(script).toMatch(
-      /require jest\s+"\$\{\{ needs\.jest\.result \}\}"/
-    );
+    expect(script).toMatch(/require jest\s+"\$\{\{ needs\.jest\.result \}\}"/);
     expect(script).toMatch(
       /require jest-report\s+"\$\{\{ needs\.jest-report\.result \}\}"/
     );
