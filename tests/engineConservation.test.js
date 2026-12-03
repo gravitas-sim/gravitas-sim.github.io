@@ -65,8 +65,10 @@ describe('the numbers are the ones the engine gave before the move', () => {
     expect(graveyard[1].discarded.x).toBe('9.56086554465');
     // A moving hole banks spin, a fixed one discards momentum: both occur.
     expect(Number(graveyard[4].spin)).not.toBe(0);
+    // The billiards' small holes now move (D-R4-482-05), so the fixed holes
+    // that discard momentum here are the hungry holes'.
     expect(
-      Number(golden['black-hole-billiards:3'].samples[4].discarded.y)
+      Math.abs(Number(golden['hungry-hungry-holes:3'].samples[4].discarded.y))
     ).toBeGreaterThan(0.8);
     expect(
       Number(golden['galactic-collision:1'].samples[2].spin)

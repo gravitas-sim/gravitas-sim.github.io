@@ -1154,7 +1154,7 @@ export const ES = {
     'Una estrella veloz disparada entre cinco agujeros negros fijos: cada uno curva su trayectoria, ninguno la acelera.',
   'scenario.black-hole-billiards.title': 'Billar de agujeros negros',
   'scenario.black-hole-billiards.summary':
-    'Unos cuantos agujeros negros pequeños orbitando uno supermasivo, perturbándose entre sí y generando un movimiento caótico.',
+    'Pequeños agujeros negros orbitan uno supermasivo, se perturban entre sí y se fusionan con él en 40 s de juego.',
   'scenario.stellar-nursery.title': 'Guardería estelar',
   'scenario.stellar-nursery.summary':
     'Estrellas jóvenes en torno a un protoagujero negro. Las que se tocan se fusionan, y casi todas lo han hecho en t = 600.',

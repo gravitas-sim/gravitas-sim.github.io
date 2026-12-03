@@ -1111,7 +1111,7 @@ export const EN = {
     'A fast star fired past five fixed black holes: each bends its path, none speeds it up.',
   'scenario.black-hole-billiards.title': 'Black Hole Billiards',
   'scenario.black-hole-billiards.summary':
-    'A few small black holes orbiting a supermassive one, perturbing each other and creating chaotic motion.',
+    'Small black holes orbit a supermassive one, perturb each other and merge with it within 40 s of play.',
   'scenario.stellar-nursery.title': 'Stellar Nursery',
   'scenario.stellar-nursery.summary':
     'Young stars around a proto-black hole. Touching stars merge, and nearly all have by t = 600.',

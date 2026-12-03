@@ -261,6 +261,22 @@ export const SCENARIO_REVISIONS = {
       })(),
     },
   },
+  // Revision 2 lets the three small holes move (`bh_behavior: 'Orbiting'`) and
+  // bounds the step at 0.05, 200 steps an orbit of the innermost (period 12.1).
+  // Revision 1's holes were Static, so they never moved and could not perturb one
+  // another, at the page's step of 0.075 (162 steps an orbit).
+  'black-hole-billiards': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['black-hole-billiards'] };
+        delete row.bh_behavior;
+        delete row.max_timestep;
+        return row;
+      })(),
+    },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

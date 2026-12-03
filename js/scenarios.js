@@ -1158,8 +1158,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_trails: true,
     trail_length: 240,
     enable_star_merging: true,
-    // The three light holes are put on explicit orbits in build_simulation;
-    // the comment that used to sit here claimed that already happened.
+    bh_behavior: 'Orbiting', // Static holes cannot perturb one another
+    max_timestep: 0.05, // 200 steps an orbit of the innermost small hole
     preset_zoom: 0.85,
   },
   'stellar-nursery': {
