@@ -7183,22 +7183,22 @@
       "stepsPerPeriod": {
         "watched": "the innermost small hole (The Anomaly)",
         "period": 12.1418,
-        "step": 0.075,
-        "stepsPerPeriod": 161.89,
+        "step": 0.0375,
+        "stepsPerPeriod": 323.781,
         "minimum": 200,
-        "finding": true
+        "finding": false
       },
       "run": {
         "seed": "audit",
         "rate": 60,
-        "stepsRun": 26667,
-        "msPerStep": 0.1083,
-        "absorbed": 41,
+        "stepsRun": 53334,
+        "msPerStep": 0.2287,
+        "absorbed": 36,
         "holesStart": 4,
-        "holesEnd": 4,
-        "maxDebris": 97,
-        "maxJetIntensity": 0.9955,
-        "bodiesEnd": 0,
+        "holesEnd": 1,
+        "maxDebris": 163,
+        "maxJetIntensity": 1,
+        "bodiesEnd": 5,
         "bodiesStart": 41
       },
       "rows": [
@@ -7251,16 +7251,16 @@
           "seed": "audit",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            29.4308,
+            14.8305,
+            91.716
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7268,16 +7268,16 @@
           "seed": "audit",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.407756,
+            0.455865,
+            0.804009
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7285,17 +7285,17 @@
           "seed": "audit",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.302417,
+            0.455865,
+            0.795147
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         },
         {
           "rate": 60,
@@ -7346,16 +7346,16 @@
           "seed": "audit",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            29.4308,
+            14.8305,
+            91.716
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7363,16 +7363,16 @@
           "seed": "audit",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.407756,
+            0.455865,
+            0.804009
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7380,17 +7380,17 @@
           "seed": "audit",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.302417,
+            0.455865,
+            0.795147
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         },
         {
           "rate": 120,
@@ -7441,16 +7441,16 @@
           "seed": "audit",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            29.4308,
+            14.8305,
+            91.716
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7458,16 +7458,16 @@
           "seed": "audit",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.407756,
+            0.455865,
+            0.804009
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7475,17 +7475,17 @@
           "seed": "audit",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.302417,
+            0.455865,
+            0.795147
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         },
         {
           "rate": 30,
@@ -7536,16 +7536,16 @@
           "seed": "audit-2",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            17.112,
+            8.53906,
+            91.7952
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7553,16 +7553,16 @@
           "seed": "audit-2",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.284299,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7570,17 +7570,17 @@
           "seed": "audit-2",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.16682,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         },
         {
           "rate": 60,
@@ -7631,16 +7631,16 @@
           "seed": "audit-2",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            17.112,
+            8.53906,
+            91.7952
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7648,16 +7648,16 @@
           "seed": "audit-2",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.284299,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7665,17 +7665,17 @@
           "seed": "audit-2",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.16682,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         },
         {
           "rate": 120,
@@ -7726,16 +7726,16 @@
           "seed": "audit-2",
           "claim": "orbiting",
           "value": [
-            0,
-            0,
-            0
+            17.112,
+            8.53906,
+            91.7952
           ],
           "bound": {
             "threshold": 6.283185307179586,
             "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "angle swept about the heavy hole by each small hole, radians"
         },
         {
@@ -7743,16 +7743,16 @@
           "seed": "audit-2",
           "claim": "perturb",
           "value": [
-            0,
-            0,
-            0
+            0.284299,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "largest change of each small hole's distance from the heavy one, as a fraction of its start"
         },
         {
@@ -7760,32 +7760,24 @@
           "seed": "audit-2",
           "claim": "chaos",
           "value": [
-            0,
-            0,
-            0
+            0.16682,
+            0.449762,
+            0.851784
           ],
           "bound": {
             "threshold": 0.05,
             "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 3 small holes end with a radius changed by at least 5%"
+          "pass": true,
+          "status": "pass",
+          "note": "3 of 3 small holes end with a radius changed by at least 5%"
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "orbiting",
-          "perturb",
-          "chaos"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "orbiting": "CORRECT",
-          "perturb": "CORRECT",
-          "chaos": "CORRECT"
-        }
+        "leans": {}
       }
     },
     "exoplanet-lab": {
