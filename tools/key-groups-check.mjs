@@ -15,7 +15,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { isDeepStrictEqual } from 'node:util';
 import * as esbuild from 'esbuild';
-import { keyGroupsPlugin } from './key-groups.mjs';
+import { GLOBAL, keyGroupsPlugin } from './key-groups.mjs';
 import { keyGroups } from '../js/i18n/keyGroups.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -42,7 +42,7 @@ export async function checkKeyGroups() {
     });
     if (seen.size) rewritten++;
     // js/i18n/en.js publishes the helper in the site; here it stands first.
-    globalThis.__gravitasKeyGroups = keyGroups;
+    globalThis[GLOBAL] = keyGroups;
     const module = { exports: {} };
     new Function('module', 'exports', built.outputFiles[0].text)(
       module,
