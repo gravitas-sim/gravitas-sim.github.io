@@ -606,9 +606,11 @@ function loadFamily(family) {
     // opening words (js/i18n/deferredMessages.js), and a family's labels are
     // read as soon as it draws, so the first instrument of a lesson waits for
     // the rest of them. Most of the time the page's own top-up has them already.
+    // Not announced: the step is drawn when this settles, and an announcement
+    // after a failed family would redraw it into a second attempt.
     const pending = Promise.all([
       n === 0 ? spec.load() : retryImport(spec.path, n),
-      ensureDeferredMessages().catch(() => {}),
+      ensureDeferredMessages(true).catch(() => {}),
     ])
       .then(([m]) => {
         // A family that needs engine state is handed it here rather than

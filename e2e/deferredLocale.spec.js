@@ -97,13 +97,13 @@ test.describe('Spanish first, then a deferred panel', () => {
   });
 });
 
-/** The deferred catalog files a page has requested so far. */
+/** The deferred catalog files a page has requested so far: two a language, the opening part and the rest. */
 function watchCatalogs(page) {
   const seen = { en: 0, es: 0 };
   page.on('request', request => {
     const url = request.url();
-    if (/\/i18n\/en\.deferred\.js/.test(url)) seen.en += 1;
-    if (/\/i18n\/es\.deferred\.js/.test(url)) seen.es += 1;
+    if (/\/i18n\/en\.(opening|rest)\.js/.test(url)) seen.en += 1;
+    if (/\/i18n\/es\.(opening|rest)\.js/.test(url)) seen.es += 1;
   });
   return seen;
 }
@@ -117,7 +117,7 @@ test.describe('one language on the wire', () => {
     await app.boot();
     await openBench(page, app);
     await expect(page.locator('#benchCapture')).toHaveText(DEFERRED.en);
-    expect(seen.en).toBe(1);
+    expect(seen.en).toBe(2);
     expect(seen.es).toBe(0);
   });
 
@@ -132,7 +132,7 @@ test.describe('one language on the wire', () => {
     await app.boot();
     await openBench(page, app);
     await expect(page.locator('#benchCapture')).toHaveText(DEFERRED.es);
-    expect(seen.es).toBe(1);
+    expect(seen.es).toBe(2);
     expect(seen.en).toBe(0);
   });
 
@@ -175,7 +175,7 @@ test.describe('one language on the wire', () => {
       await i18n.setLocale('es');
     });
     await expect(page.locator('#benchCapture')).toHaveText(DEFERRED.es);
-    expect(seen.es).toBe(1);
+    expect(seen.es).toBe(2);
     expect(await page.evaluate(() => window.__ids)).toEqual([]);
   });
 });
@@ -217,7 +217,7 @@ test.describe('when the chunk will not load', () => {
     errors,
   }) => {
     await app.boot();
-    await page.route('**/i18n/en.deferred.js', route => route.abort());
+    await page.route('**/i18n/en.rest.js', route => route.abort());
 
     const failed = await page.evaluate(async () => {
       const mod = await import('/js/i18n/deferredMessages.js');
@@ -238,7 +238,7 @@ test.describe('when the chunk will not load', () => {
     // same: the attempt is forgotten, strings fall back to their ids, and a
     // reload recovers. So this asserts the two outcomes that are allowed, and
     // that when the retry resolves the strings are really there.
-    await page.unroute('**/i18n/en.deferred.js');
+    await page.unroute('**/i18n/en.rest.js');
     const retry = await page.evaluate(async () => {
       const mod = await import('/js/i18n/deferredMessages.js');
       const i18n = await import('/js/i18n/index.js');
@@ -273,8 +273,7 @@ test.describe('when the chunk will not load', () => {
     // Degrading to message ids is recoverable and visible. Refusing to open is
     // neither, so a translation failure must not be able to cause it.
     await app.boot();
-    await page.route('**/i18n/es.deferred.js', route => route.abort());
-    await page.route('**/i18n/en.deferred.js', route => route.abort());
+    await page.route('**/i18n/*.rest.js', route => route.abort());
     await openBench(page, app);
     await expect(page.locator('#experimentPanel')).toBeVisible();
     errors.consoleErrors.length = 0;
