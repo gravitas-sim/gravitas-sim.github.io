@@ -2788,10 +2788,10 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the innermost bound body (Planet Serenity)",
-        "period": 4.60685,
+        "watched": "the innermost bound body (Helios Alpha)",
+        "period": 2.49544,
         "step": 0.0583333,
-        "stepsPerPeriod": 78.9746,
+        "stepsPerPeriod": 42.779,
         "minimum": 200,
         "finding": true
       },
@@ -2799,13 +2799,13 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 34286,
-        "msPerStep": 0.4637,
-        "absorbed": 32,
+        "msPerStep": 0.3073,
+        "absorbed": 56,
         "holesStart": 1,
         "holesEnd": 1,
-        "maxDebris": 457,
+        "maxDebris": 815,
         "maxJetIntensity": 0,
-        "bodiesEnd": 45,
+        "bodiesEnd": 21,
         "bodiesStart": 77
       },
       "rows": [
@@ -2853,36 +2853,36 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "feeding",
-          "value": 33,
+          "value": 54,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "33 bodies absorbed in the run"
+          "note": "54 bodies absorbed in the run"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.1948549341592556,
-            "starsAbsorbed": 29,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -2891,7 +2891,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.195 of its start; 0 of 29 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 30,
@@ -2910,7 +2910,7 @@
           "rate": 30,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 3.66667,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -2918,7 +2918,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 3.667 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 60,
@@ -2964,36 +2964,36 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "feeding",
-          "value": 32,
+          "value": 56,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "32 bodies absorbed in the run"
+          "note": "56 bodies absorbed in the run"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.1944070078245501,
-            "starsAbsorbed": 29,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -3002,7 +3002,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.194 of its start; 0 of 29 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 60,
@@ -3021,7 +3021,7 @@
           "rate": 60,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 22.1667,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -3029,7 +3029,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 22.17 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 120,
@@ -3075,36 +3075,36 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "feeding",
-          "value": 31,
+          "value": 54,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "31 bodies absorbed in the run"
+          "note": "54 bodies absorbed in the run"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.1977842985593743,
-            "starsAbsorbed": 29,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -3113,7 +3113,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.198 of its start; 0 of 29 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 120,
@@ -3132,7 +3132,7 @@
           "rate": 120,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 10.0833,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -3140,7 +3140,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 10.08 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 30,
@@ -3186,36 +3186,36 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "feeding",
-          "value": 38,
+          "value": 57,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "38 bodies absorbed in the run"
+          "note": "57 bodies absorbed in the run"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.2498517295698854,
-            "starsAbsorbed": 35,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -3224,7 +3224,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.25 of its start; 0 of 35 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 30,
@@ -3243,7 +3243,7 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 31,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -3251,7 +3251,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 31 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 60,
@@ -3297,36 +3297,36 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "feeding",
-          "value": 40,
+          "value": 55,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "40 bodies absorbed in the run"
+          "note": "55 bodies absorbed in the run"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.239985056444291,
-            "starsAbsorbed": 35,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -3335,26 +3335,26 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.24 of its start; 0 of 35 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "jet",
-          "value": 0.1095,
+          "value": 0,
           "bound": {
             "threshold": 0.01,
             "measure": "the hole's jet_intensity (js/engine/blackHole.js, raised in proportion to the mass gained) exceeds 0.01 at some step during 2,000 t, and show_bh_jets is true"
           },
-          "pass": true,
-          "status": "pass",
-          "note": "largest jet_intensity 0.1095; show_bh_jets true"
+          "pass": false,
+          "status": "fail",
+          "note": "largest jet_intensity 0; show_bh_jets true"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 14,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -3362,7 +3362,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 14 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 120,
@@ -3408,36 +3408,36 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "feeding",
-          "value": 33,
+          "value": 60,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)"
           },
           "pass": true,
           "status": "pass",
-          "note": "33 bodies absorbed in the run"
+          "note": "60 bodies absorbed in the run"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "spiral-in",
           "value": {
-            "medianRatio": 1.2239625328475618,
-            "starsAbsorbed": 32,
+            "medianRatio": null,
+            "starsAbsorbed": 50,
             "absorbedBeforeAQuarterTurn": 0
           },
           "bound": {
@@ -3446,7 +3446,7 @@
           },
           "pass": false,
           "status": "fail",
-          "note": "median distance of the surviving stars is 1.224 of its start; 0 of 32 absorbed stars fell in before sweeping a quarter turn"
+          "note": "median distance of the surviving stars is NaN of its start; 0 of 50 absorbed stars fell in before sweeping a quarter turn"
         },
         {
           "rate": 120,
@@ -3465,7 +3465,7 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 27.75,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -3473,21 +3473,19 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 27.75 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
           "spiral-in",
-          "jet",
-          "mass-scale"
+          "jet"
         ],
         "notRun": [],
         "leans": {
           "spiral-in": "CORRECT",
-          "jet": "CORRECT",
-          "mass-scale": "CORRECT"
+          "jet": "CORRECT"
         }
       }
     },
