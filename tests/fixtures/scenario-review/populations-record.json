@@ -857,26 +857,26 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the innermost bound body (World Theta)",
-        "period": 10.1018,
+        "watched": "the innermost bound body (Radiant Crown)",
+        "period": 3.54434,
         "step": 0.05,
-        "stepsPerPeriod": 202.035,
+        "stepsPerPeriod": 70.8868,
         "minimum": 200,
-        "finding": false
+        "finding": true
       },
       "run": {
         "seed": "audit",
         "rate": 60,
         "stepsRun": 60000,
-        "msPerStep": 0.4862,
-        "absorbed": 87,
+        "msPerStep": 0.2078,
+        "absorbed": 104,
         "holesStart": 1,
-        "holesEnd": 2,
-        "maxDebris": 324,
-        "maxJetIntensity": 0.08,
-        "bodiesEnd": 18,
+        "holesEnd": 6,
+        "maxDebris": 839,
+        "maxJetIntensity": 1,
+        "bodiesEnd": 1,
         "bodiesStart": 105,
-        "share": 0.97644
+        "share": 0.69623
       },
       "rows": [
         {
@@ -913,27 +913,27 @@
           "rate": 30,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "proportions",
-          "value": 0.976437,
+          "value": 0.696226,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.64% of the total mass"
+          "note": "the hole holds 69.62% of the total mass"
         },
         {
           "rate": 30,
@@ -952,7 +952,7 @@
           "rate": 30,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 4,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -960,7 +960,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 4 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 60,
@@ -996,27 +996,27 @@
           "rate": 60,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "proportions",
-          "value": 0.976437,
+          "value": 0.696226,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.64% of the total mass"
+          "note": "the hole holds 69.62% of the total mass"
         },
         {
           "rate": 60,
@@ -1035,7 +1035,7 @@
           "rate": 60,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 4,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -1043,7 +1043,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 4 s of play"
+          "note": "the first absorption after 0.1667 s of play"
         },
         {
           "rate": 120,
@@ -1079,27 +1079,27 @@
           "rate": 120,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "proportions",
-          "value": 0.976437,
+          "value": 0.696226,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.64% of the total mass"
+          "note": "the hole holds 69.62% of the total mass"
         },
         {
           "rate": 120,
@@ -1118,7 +1118,7 @@
           "rate": 120,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 3.91667,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -1126,7 +1126,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 3.917 s of play"
+          "note": "the first absorption after 0.1667 s of play"
         },
         {
           "rate": 30,
@@ -1162,27 +1162,27 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "proportions",
-          "value": 0.976843,
+          "value": 0.699215,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.68% of the total mass"
+          "note": "the hole holds 69.92% of the total mass"
         },
         {
           "rate": 30,
@@ -1201,7 +1201,7 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 3.66667,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -1209,7 +1209,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 3.667 s of play"
+          "note": "the first absorption after 0.3333 s of play"
         },
         {
           "rate": 60,
@@ -1245,27 +1245,27 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "proportions",
-          "value": 0.976843,
+          "value": 0.699215,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.68% of the total mass"
+          "note": "the hole holds 69.92% of the total mass"
         },
         {
           "rate": 60,
@@ -1284,7 +1284,7 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 3.66667,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -1292,7 +1292,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 3.667 s of play"
+          "note": "the first absorption after 0.1667 s of play"
         },
         {
           "rate": 120,
@@ -1328,27 +1328,27 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 90,
           "bound": {
             "threshold": 50,
             "measure": "the Star list holds at least 50 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies; 30 planets, 5 gas giants, 60 asteroids"
+          "pass": true,
+          "status": "pass",
+          "note": "90 Star bodies; 0 planets, 5 gas giants, 0 asteroids"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "proportions",
-          "value": 0.976843,
+          "value": 0.699215,
           "bound": {
             "threshold": 0.05,
             "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)"
           },
           "pass": false,
           "status": "fail",
-          "note": "the hole holds 97.68% of the total mass"
+          "note": "the hole holds 69.92% of the total mass"
         },
         {
           "rate": 120,
@@ -1367,7 +1367,7 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 3.58333,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -1375,18 +1375,16 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption after 3.583 s of play"
+          "note": "the first absorption after 0.1667 s of play"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "stars",
           "proportions"
         ],
         "notRun": [],
         "leans": {
-          "stars": "CORRECT",
           "proportions": "CORRECT"
         }
       }
