@@ -304,10 +304,11 @@ export async function runVariant(E, v, o = {}) {
     failure: base.failure,
     fixed: base.fixed,
     peak: { energy: 0, angular: 0, readoutEnergy: 0, readoutAngular: 0 },
-    // The same peaks over the part of the run before the first body was lost
-    // (an absorption, a merger, an escape past the cull): up to an event the
-    // drift is the scheme's, after it the books change by design.
+    // The same peaks over the part of the run before the first engine event (a
+    // collision, merger, absorption, collapse or tidal strip): up to an event
+    // the drift is the scheme's, after it the books change by design.
     peakBefore: { energy: 0, angular: 0 },
+    firstEvent: null,
     lostAt: null,
     checkpoints: {},
     samples: [],
@@ -339,7 +340,14 @@ export async function runVariant(E, v, o = {}) {
         simSeconds: E.physics.getSimulationTime() - t0,
       };
     }
-    if (out.lostAt === null) {
+    if (out.firstEvent === null && E.state.engineEvents.count > 0) {
+      out.firstEvent = {
+        frame: frameNow,
+        simSeconds: E.physics.getSimulationTime() - t0,
+        kind: E.state.engineEvents.last,
+      };
+    }
+    if (out.firstEvent === null) {
       out.peakBefore.energy = Math.max(out.peakBefore.energy, e.value);
       out.peakBefore.angular = Math.max(out.peakBefore.angular, l.value);
     }
