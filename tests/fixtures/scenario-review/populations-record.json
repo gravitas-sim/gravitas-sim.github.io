@@ -19,9 +19,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the innermost bound body (Rock Explorer)",
-        "period": 11.1274,
+        "period": 11.1506,
         "step": 0.0583333,
-        "stepsPerPeriod": 190.755,
+        "stepsPerPeriod": 191.153,
         "minimum": 200,
         "finding": true
       },
@@ -29,13 +29,13 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 51429,
-        "msPerStep": 0.7087,
-        "absorbed": 116,
+        "msPerStep": 0.5545,
+        "absorbed": 133,
         "holesStart": 1,
         "holesEnd": 1,
-        "maxDebris": 124,
+        "maxDebris": 113,
         "maxJetIntensity": 0,
-        "bodiesEnd": 39,
+        "bodiesEnd": 22,
         "bodiesStart": 155,
         "ratio": 1737.8
       },
@@ -110,13 +110,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -136,28 +136,28 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "tidal-events",
-          "value": 151,
+          "value": 136,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 151 present at once; 109 bodies absorbed"
+          "note": "Debris made, at most 136 present at once; 128 bodies absorbed"
         },
         {
           "rate": 30,
@@ -243,13 +243,13 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -269,28 +269,28 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "tidal-events",
-          "value": 124,
+          "value": 113,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 124 present at once; 116 bodies absorbed"
+          "note": "Debris made, at most 113 present at once; 133 bodies absorbed"
         },
         {
           "rate": 60,
@@ -376,13 +376,13 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 3,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -402,28 +402,28 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "tidal-events",
-          "value": 135,
+          "value": 136,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 135 present at once; 116 bodies absorbed"
+          "note": "Debris made, at most 136 present at once; 124 bodies absorbed"
         },
         {
           "rate": 120,
@@ -509,13 +509,13 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -535,28 +535,28 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "tidal-events",
-          "value": 78,
+          "value": 101,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 78 present at once; 117 bodies absorbed"
+          "note": "Debris made, at most 101 present at once; 113 bodies absorbed"
         },
         {
           "rate": 30,
@@ -642,13 +642,13 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -668,28 +668,28 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "tidal-events",
-          "value": 61,
+          "value": 89,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 61 present at once; 104 bodies absorbed"
+          "note": "Debris made, at most 89 present at once; 125 bodies absorbed"
         },
         {
           "rate": 60,
@@ -775,13 +775,13 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 4,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -801,28 +801,28 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "tidal-events",
-          "value": 70,
+          "value": 53,
           "bound": {
             "threshold": 1,
             "measure": "at least one Debris body is made during 3,000 t (rules.tidal)"
           },
           "pass": true,
           "status": "pass",
-          "note": "Debris made, at most 70 present at once; 117 bodies absorbed"
+          "note": "Debris made, at most 53 present at once; 116 bodies absorbed"
         },
         {
           "rate": 120,
@@ -840,16 +840,10 @@
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "start-overlaps",
-          "mass-scale"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "start-overlaps": "REFRAME",
-          "mass-scale": "CORRECT"
-        }
+        "leans": {}
       }
     },
     "intermediate-mass-bh": {
@@ -3541,13 +3535,13 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 45001,
-        "msPerStep": 0.1185,
-        "absorbed": 222,
+        "msPerStep": 0.1339,
+        "absorbed": 224,
         "holesStart": 3,
         "holesEnd": 3,
-        "maxDebris": 143,
+        "maxDebris": 169,
         "maxJetIntensity": 0.996,
-        "bodiesEnd": 4,
+        "bodiesEnd": 2,
         "bodiesStart": 226
       },
       "rows": [
@@ -3594,13 +3588,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 14,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -3635,7 +3629,7 @@
           "claim": "holes-move",
           "value": [
             0,
-            0,
+            null,
             0
           ],
           "bound": {
@@ -3703,13 +3697,13 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 14,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -3729,14 +3723,14 @@
           "rate": 60,
           "seed": "audit",
           "claim": "debris",
-          "value": 4,
+          "value": 2,
           "bound": {
             "threshold": 100,
             "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
           },
           "pass": false,
           "status": "fail",
-          "note": "4 of 200 asteroids present at the end"
+          "note": "2 of 200 asteroids present at the end"
         },
         {
           "rate": 60,
@@ -3744,7 +3738,7 @@
           "claim": "holes-move",
           "value": [
             0,
-            0,
+            null,
             0
           ],
           "bound": {
@@ -3812,13 +3806,13 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 14,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -3837,333 +3831,6 @@
         {
           "rate": 120,
           "seed": "audit",
-          "claim": "debris",
-          "value": 4,
-          "bound": {
-            "threshold": 100,
-            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "4 of 200 asteroids present at the end"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "holes-move",
-          "value": [
-            0,
-            0,
-            0
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.0833333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.08333 s of play"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 5,
-          "bound": {
-            "value": 5,
-            "what": "neutron stars"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 8,
-          "bound": {
-            "value": 8,
-            "what": "white dwarfs"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 6,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "survivors",
-          "value": 0,
-          "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 13 planets and gas giants present at the end"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "debris",
-          "value": 2,
-          "bound": {
-            "threshold": 100,
-            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "2 of 200 asteroids present at the end"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "holes-move",
-          "value": [
-            0,
-            0,
-            0
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "within-60s",
-          "value": 0.333333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.3333 s of play"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 5,
-          "bound": {
-            "value": 5,
-            "what": "neutron stars"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 8,
-          "bound": {
-            "value": 8,
-            "what": "white dwarfs"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 6,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "survivors",
-          "value": 0,
-          "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 13 planets and gas giants present at the end"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "debris",
-          "value": 2,
-          "bound": {
-            "threshold": 100,
-            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "2 of 200 asteroids present at the end"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "holes-move",
-          "value": [
-            0,
-            0,
-            0
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "within-60s",
-          "value": 0.166667,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.1667 s of play"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "value": 3,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 5,
-          "bound": {
-            "value": 5,
-            "what": "neutron stars"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 8,
-          "bound": {
-            "value": 8,
-            "what": "white dwarfs"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 6,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "survivors",
-          "value": 0,
-          "bound": {
-            "threshold": 0.5,
-            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "0 of 13 planets and gas giants present at the end"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
           "claim": "debris",
           "value": 3,
           "bound": {
@@ -4176,6 +3843,333 @@
         },
         {
           "rate": 120,
+          "seed": "audit",
+          "claim": "holes-move",
+          "value": [
+            0,
+            null,
+            0
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 0.166667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.1667 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 5,
+          "bound": {
+            "value": 5,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 8,
+          "bound": {
+            "value": 8,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "survivors",
+          "value": 0,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 of 13 planets and gas giants present at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 4,
+          "bound": {
+            "threshold": 100,
+            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "4 of 200 asteroids present at the end"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes-move",
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.3333 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 5,
+          "bound": {
+            "value": 5,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 8,
+          "bound": {
+            "value": 8,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "survivors",
+          "value": 0,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 of 13 planets and gas giants present at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 5,
+          "bound": {
+            "threshold": 100,
+            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "5 of 200 asteroids present at the end"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes-move",
+          "value": [
+            0,
+            0,
+            0
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.166667,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.1667 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "value": 3,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 5,
+          "bound": {
+            "value": 5,
+            "what": "neutron stars"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 8,
+          "bound": {
+            "value": 8,
+            "what": "white dwarfs"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "survivors",
+          "value": 0,
+          "bound": {
+            "threshold": 0.5,
+            "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "0 of 13 planets and gas giants present at the end"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "debris",
+          "value": 6,
+          "bound": {
+            "threshold": 100,
+            "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "6 of 200 asteroids present at the end"
+        },
+        {
+          "rate": 120,
           "seed": "audit-2",
           "claim": "holes-move",
           "value": [
@@ -4195,7 +4189,7 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 0.0833333,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -4203,20 +4197,18 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption or merger after 0.08333 s of play"
+          "note": "the first absorption or merger after 0.1667 s of play"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "start-overlaps",
           "survivors",
           "debris",
           "holes-move"
         ],
         "notRun": [],
         "leans": {
-          "start-overlaps": "REFRAME",
           "survivors": "CORRECT",
           "debris": "CORRECT",
           "holes-move": "CORRECT"
@@ -4234,10 +4226,10 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the shortest-period bound body (Diamond Sentinel)",
-        "period": 17.8853,
+        "watched": "the shortest-period bound body (Cosmic Dust)",
+        "period": 22.0942,
         "step": 0.0583333,
-        "stepsPerPeriod": 306.605,
+        "stepsPerPeriod": 378.758,
         "minimum": 200,
         "finding": false
       },
@@ -4245,11 +4237,11 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 51429,
-        "msPerStep": 0.08155,
+        "msPerStep": 0.06945,
         "absorbed": 63,
         "holesStart": 3,
         "holesEnd": 3,
-        "maxDebris": 36,
+        "maxDebris": 43,
         "maxJetIntensity": 1,
         "bodiesEnd": 0,
         "bodiesStart": 63
@@ -4299,16 +4291,16 @@
           "seed": "audit",
           "claim": "various-masses",
           "value": {
-            "holes": 1,
+            "holes": 3,
             "neutronStars": 4
           },
           "bound": {
             "threshold": 3,
             "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
         },
         {
           "rate": 30,
@@ -4316,14 +4308,14 @@
           "claim": "same-each-load",
           "value": {
             "here": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ],
             "other": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ]
           },
           "bound": {
@@ -4337,13 +4329,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 2,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -4417,16 +4409,16 @@
           "seed": "audit",
           "claim": "various-masses",
           "value": {
-            "holes": 1,
+            "holes": 3,
             "neutronStars": 4
           },
           "bound": {
             "threshold": 3,
             "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
         },
         {
           "rate": 60,
@@ -4434,14 +4426,14 @@
           "claim": "same-each-load",
           "value": {
             "here": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ],
             "other": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ]
           },
           "bound": {
@@ -4455,13 +4447,13 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 2,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -4481,7 +4473,7 @@
           "rate": 60,
           "seed": "audit",
           "claim": "within-60s",
-          "value": 0.166667,
+          "value": 0.333333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -4489,7 +4481,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first absorption or merger after 0.1667 s of play"
+          "note": "the first absorption or merger after 0.3333 s of play"
         },
         {
           "rate": 120,
@@ -4535,16 +4527,16 @@
           "seed": "audit",
           "claim": "various-masses",
           "value": {
-            "holes": 1,
+            "holes": 3,
             "neutronStars": 4
           },
           "bound": {
             "threshold": 3,
             "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
         },
         {
           "rate": 120,
@@ -4552,14 +4544,14 @@
           "claim": "same-each-load",
           "value": {
             "here": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ],
             "other": [
-              10,
-              10,
-              10
+              6,
+              12,
+              24
             ]
           },
           "bound": {
@@ -4573,13 +4565,13 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 2,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -4598,360 +4590,6 @@
         {
           "rate": 120,
           "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.0833333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.08333 s of play"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "threshold": 2,
-            "measure": "at least 2 black holes at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 4,
-          "bound": {
-            "value": 4,
-            "what": "neutron stars (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 6,
-          "bound": {
-            "value": 6,
-            "what": "white dwarfs (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "various-masses",
-          "value": {
-            "holes": 1,
-            "neutronStars": 4
-          },
-          "bound": {
-            "threshold": 3,
-            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "same-each-load",
-          "value": {
-            "here": [
-              10,
-              10,
-              10
-            ],
-            "other": [
-              10,
-              10,
-              10
-            ]
-          },
-          "bound": {
-            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "hole masses under seed audit-2 and under audit"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 0,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "interact",
-          "value": 62,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "62 bodies absorbed or merged, 0 holes merged"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "within-60s",
-          "value": 0.333333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.3333 s of play"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "threshold": 2,
-            "measure": "at least 2 black holes at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 4,
-          "bound": {
-            "value": 4,
-            "what": "neutron stars (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 6,
-          "bound": {
-            "value": 6,
-            "what": "white dwarfs (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "various-masses",
-          "value": {
-            "holes": 1,
-            "neutronStars": 4
-          },
-          "bound": {
-            "threshold": 3,
-            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "same-each-load",
-          "value": {
-            "here": [
-              10,
-              10,
-              10
-            ],
-            "other": [
-              10,
-              10,
-              10
-            ]
-          },
-          "bound": {
-            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "hole masses under seed audit-2 and under audit"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 0,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "interact",
-          "value": 62,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "62 bodies absorbed or merged, 0 holes merged"
-        },
-        {
-          "rate": 60,
-          "seed": "audit-2",
-          "claim": "within-60s",
-          "value": 0.333333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first absorption or merger after 0.3333 s of play"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 3,
-          "bound": {
-            "threshold": 2,
-            "measure": "at least 2 black holes at t = 0"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "neutron-stars",
-          "value": 4,
-          "bound": {
-            "value": 4,
-            "what": "neutron stars (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "white-dwarfs",
-          "value": 6,
-          "bound": {
-            "value": 6,
-            "what": "white dwarfs (the row's count)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "various-masses",
-          "value": {
-            "holes": 1,
-            "neutronStars": 4
-          },
-          "bound": {
-            "threshold": 3,
-            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "1 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "same-each-load",
-          "value": {
-            "here": [
-              10,
-              10,
-              10
-            ],
-            "other": [
-              10,
-              10,
-              10
-            ]
-          },
-          "bound": {
-            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "hole masses under seed audit-2 and under audit"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 0,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
-          "claim": "interact",
-          "value": 63,
-          "bound": {
-            "threshold": 1,
-            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "63 bodies absorbed or merged, 0 holes merged"
-        },
-        {
-          "rate": 120,
-          "seed": "audit-2",
           "claim": "within-60s",
           "value": 0.25,
           "bound": {
@@ -4962,19 +4600,367 @@
           "pass": true,
           "status": "pass",
           "note": "the first absorption or merger after 0.25 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "threshold": 2,
+            "measure": "at least 2 black holes at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "neutron stars (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 6,
+          "bound": {
+            "value": 6,
+            "what": "white dwarfs (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "various-masses",
+          "value": {
+            "holes": 3,
+            "neutronStars": 4
+          },
+          "bound": {
+            "threshold": 3,
+            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "same-each-load",
+          "value": {
+            "here": [
+              6,
+              12,
+              24
+            ],
+            "other": [
+              6,
+              12,
+              24
+            ]
+          },
+          "bound": {
+            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "hole masses under seed audit-2 and under audit"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "interact",
+          "value": 62,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "62 bodies absorbed or merged, 0 holes merged"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.3333 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "threshold": 2,
+            "measure": "at least 2 black holes at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "neutron stars (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 6,
+          "bound": {
+            "value": 6,
+            "what": "white dwarfs (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "various-masses",
+          "value": {
+            "holes": 3,
+            "neutronStars": 4
+          },
+          "bound": {
+            "threshold": 3,
+            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "same-each-load",
+          "value": {
+            "here": [
+              6,
+              12,
+              24
+            ],
+            "other": [
+              6,
+              12,
+              24
+            ]
+          },
+          "bound": {
+            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "hole masses under seed audit-2 and under audit"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "interact",
+          "value": 63,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "63 bodies absorbed or merged, 0 holes merged"
+        },
+        {
+          "rate": 60,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.3333 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 3,
+          "bound": {
+            "threshold": 2,
+            "measure": "at least 2 black holes at t = 0"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "neutron-stars",
+          "value": 4,
+          "bound": {
+            "value": 4,
+            "what": "neutron stars (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "white-dwarfs",
+          "value": 6,
+          "bound": {
+            "value": 6,
+            "what": "white dwarfs (the row's count)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "various-masses",
+          "value": {
+            "holes": 3,
+            "neutronStars": 4
+          },
+          "bound": {
+            "threshold": 3,
+            "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "3 distinct hole masses of 3; 4 distinct neutron-star masses of 4"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "same-each-load",
+          "value": {
+            "here": [
+              6,
+              12,
+              24
+            ],
+            "other": [
+              6,
+              12,
+              24
+            ]
+          },
+          "bound": {
+            "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "hole masses under seed audit-2 and under audit"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "interact",
+          "value": 63,
+          "bound": {
+            "threshold": 1,
+            "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "63 bodies absorbed or merged, 0 holes merged"
+        },
+        {
+          "rate": 120,
+          "seed": "audit-2",
+          "claim": "within-60s",
+          "value": 0.333333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first absorption or merger after 0.3333 s of play"
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "various-masses",
-          "start-overlaps"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "various-masses": "CORRECT",
-          "start-overlaps": "REFRAME"
-        }
+        "leans": {}
       }
     },
     "supernova-remnant": {
@@ -5653,10 +5639,10 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the shortest-period bound body (Stellar Speck)",
-        "period": 10.8281,
+        "watched": "the shortest-period bound body (Eden Glorious)",
+        "period": 9.86506,
         "step": 0.0583333,
-        "stepsPerPeriod": 185.624,
+        "stepsPerPeriod": 169.115,
         "minimum": 200,
         "finding": true
       },
@@ -5664,13 +5650,13 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 51429,
-        "msPerStep": 0.1789,
-        "absorbed": 184,
+        "msPerStep": 0.1387,
+        "absorbed": 187,
         "holesStart": 12,
         "holesEnd": 1,
-        "maxDebris": 91,
-        "maxJetIntensity": 0.161,
-        "bodiesEnd": 24,
+        "maxDebris": 104,
+        "maxJetIntensity": 0.16,
+        "bodiesEnd": 21,
         "bodiesStart": 208
       },
       "rows": [
@@ -5744,13 +5730,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 10,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -5769,6 +5755,402 @@
         {
           "rate": 30,
           "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.33333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first hole merger after 1.333 s of play"
+        },
+        {
+          "rate": 30,
+          "seed": "audit",
+          "claim": "holes-move",
+          "value": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 12,
+          "bound": {
+            "value": 12,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "hole-masses",
+          "value": [
+            0.8,
+            1.1,
+            0.9,
+            1.4,
+            1.6,
+            1.2,
+            0.7,
+            1.3,
+            1,
+            1.5,
+            0.6,
+            1.8
+          ],
+          "bound": {
+            "values": [
+              0.8,
+              1.1,
+              0.9,
+              1.4,
+              1.6,
+              1.2,
+              0.7,
+              1.3,
+              1,
+              1.5,
+              0.6,
+              1.8
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "stellar-mass",
+          "value": 0.6,
+          "bound": {
+            "threshold": 2.5,
+            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "merge",
+          "value": 11,
+          "bound": {
+            "threshold": 1,
+            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "11 hole mergers in the run"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.33333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first hole merger after 1.333 s of play"
+        },
+        {
+          "rate": 60,
+          "seed": "audit",
+          "claim": "holes-move",
+          "value": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "holes",
+          "value": 12,
+          "bound": {
+            "value": 12,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "hole-masses",
+          "value": [
+            0.8,
+            1.1,
+            0.9,
+            1.4,
+            1.6,
+            1.2,
+            0.7,
+            1.3,
+            1,
+            1.5,
+            0.6,
+            1.8
+          ],
+          "bound": {
+            "values": [
+              0.8,
+              1.1,
+              0.9,
+              1.4,
+              1.6,
+              1.2,
+              0.7,
+              1.3,
+              1,
+              1.5,
+              0.6,
+              1.8
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "stellar-mass",
+          "value": 0.6,
+          "bound": {
+            "threshold": 2.5,
+            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "merge",
+          "value": 11,
+          "bound": {
+            "threshold": 1,
+            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "11 hole mergers in the run"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "within-60s",
+          "value": 1.33333,
+          "bound": {
+            "unit": "s",
+            "bound": 60,
+            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "the first hole merger after 1.333 s of play"
+        },
+        {
+          "rate": 120,
+          "seed": "audit",
+          "claim": "holes-move",
+          "value": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "bound": {
+            "threshold": 10,
+            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "displacement over radius for each hole at the end, null where the hole merged"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "holes",
+          "value": 12,
+          "bound": {
+            "value": 12,
+            "what": "black holes"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": ""
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "hole-masses",
+          "value": [
+            0.8,
+            1.1,
+            0.9,
+            1.4,
+            1.6,
+            1.2,
+            0.7,
+            1.3,
+            1,
+            1.5,
+            0.6,
+            1.8
+          ],
+          "bound": {
+            "values": [
+              0.8,
+              1.1,
+              0.9,
+              1.4,
+              1.6,
+              1.2,
+              0.7,
+              1.3,
+              1,
+              1.5,
+              0.6,
+              1.8
+            ],
+            "unit": "Msun",
+            "tolerance": 0.02
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "each hole at t = 0"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "stellar-mass",
+          "value": 0.6,
+          "bound": {
+            "threshold": 2.5,
+            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
+          },
+          "pass": false,
+          "status": "fail",
+          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "start-overlaps",
+          "value": 0,
+          "bound": {
+            "value": 0,
+            "what": "overlapping pairs at t = 0 (rules.overlap)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "pairs by collision radius"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
+          "claim": "merge",
+          "value": 11,
+          "bound": {
+            "threshold": 1,
+            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
+          },
+          "pass": true,
+          "status": "pass",
+          "note": "11 hole mergers in the run"
+        },
+        {
+          "rate": 30,
+          "seed": "audit-2",
           "claim": "within-60s",
           "value": 1,
           "bound": {
@@ -5782,402 +6164,6 @@
         },
         {
           "rate": 30,
-          "seed": "audit",
-          "claim": "holes-move",
-          "value": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "holes",
-          "value": 12,
-          "bound": {
-            "value": 12,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "hole-masses",
-          "value": [
-            0.8,
-            1.1,
-            0.9,
-            1.4,
-            1.6,
-            1.2,
-            0.7,
-            1.3,
-            1,
-            1.5,
-            0.6,
-            1.8
-          ],
-          "bound": {
-            "values": [
-              0.8,
-              1.1,
-              0.9,
-              1.4,
-              1.6,
-              1.2,
-              0.7,
-              1.3,
-              1,
-              1.5,
-              0.6,
-              1.8
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "each hole at t = 0"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "stellar-mass",
-          "value": 0.6,
-          "bound": {
-            "threshold": 2.5,
-            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "start-overlaps",
-          "value": 10,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "merge",
-          "value": 11,
-          "bound": {
-            "threshold": 1,
-            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "11 hole mergers in the run"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.833333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first hole merger after 0.8333 s of play"
-        },
-        {
-          "rate": 60,
-          "seed": "audit",
-          "claim": "holes-move",
-          "value": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "holes",
-          "value": 12,
-          "bound": {
-            "value": 12,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "hole-masses",
-          "value": [
-            0.8,
-            1.1,
-            0.9,
-            1.4,
-            1.6,
-            1.2,
-            0.7,
-            1.3,
-            1,
-            1.5,
-            0.6,
-            1.8
-          ],
-          "bound": {
-            "values": [
-              0.8,
-              1.1,
-              0.9,
-              1.4,
-              1.6,
-              1.2,
-              0.7,
-              1.3,
-              1,
-              1.5,
-              0.6,
-              1.8
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "each hole at t = 0"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "stellar-mass",
-          "value": 0.6,
-          "bound": {
-            "threshold": 2.5,
-            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "start-overlaps",
-          "value": 10,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "merge",
-          "value": 11,
-          "bound": {
-            "threshold": 1,
-            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "11 hole mergers in the run"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "within-60s",
-          "value": 0.833333,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first hole merger after 0.8333 s of play"
-        },
-        {
-          "rate": 120,
-          "seed": "audit",
-          "claim": "holes-move",
-          "value": [
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null,
-            null
-          ],
-          "bound": {
-            "threshold": 10,
-            "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "displacement over radius for each hole at the end, null where the hole merged"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "holes",
-          "value": 12,
-          "bound": {
-            "value": 12,
-            "what": "black holes"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": ""
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "hole-masses",
-          "value": [
-            0.8,
-            1.1,
-            0.9,
-            1.4,
-            1.6,
-            1.2,
-            0.7,
-            1.3,
-            1,
-            1.5,
-            0.6,
-            1.8
-          ],
-          "bound": {
-            "values": [
-              0.8,
-              1.1,
-              0.9,
-              1.4,
-              1.6,
-              1.2,
-              0.7,
-              1.3,
-              1,
-              1.5,
-              0.6,
-              1.8
-            ],
-            "unit": "Msun",
-            "tolerance": 0.02
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "each hole at t = 0"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "stellar-mass",
-          "value": 0.6,
-          "bound": {
-            "threshold": 2.5,
-            "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "lightest hole 0.6 Msun, heaviest 1.8 Msun"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "start-overlaps",
-          "value": 22,
-          "bound": {
-            "value": 0,
-            "what": "overlapping pairs at t = 0 (rules.overlap)"
-          },
-          "pass": false,
-          "status": "fail",
-          "note": "pairs by collision radius"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "merge",
-          "value": 11,
-          "bound": {
-            "threshold": 1,
-            "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "11 hole mergers in the run"
-        },
-        {
-          "rate": 30,
-          "seed": "audit-2",
-          "claim": "within-60s",
-          "value": 1,
-          "bound": {
-            "unit": "s",
-            "bound": 60,
-            "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most"
-          },
-          "pass": true,
-          "status": "pass",
-          "note": "the first hole merger after 1 s of play"
-        },
-        {
-          "rate": 30,
           "seed": "audit-2",
           "claim": "holes-move",
           "value": [
@@ -6272,13 +6258,13 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 22,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6404,13 +6390,13 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 22,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6430,7 +6416,7 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 0.75,
+          "value": 0.833333,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -6438,7 +6424,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first hole merger after 0.75 s of play"
+          "note": "the first hole merger after 0.8333 s of play"
         },
         {
           "rate": 120,
@@ -6470,13 +6456,11 @@
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "stellar-mass",
-          "start-overlaps"
+          "stellar-mass"
         ],
         "notRun": [],
         "leans": {
-          "stellar-mass": "CORRECT",
-          "start-overlaps": "REFRAME"
+          "stellar-mass": "CORRECT"
         }
       }
     },
