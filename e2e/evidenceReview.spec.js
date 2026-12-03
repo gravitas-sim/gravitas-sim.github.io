@@ -202,6 +202,12 @@ test('composes a report from the marked entries: orders it, carries the comparis
   // The comparison, with the correlation the student gives, goes in with it.
   await page.getByRole('checkbox', { name: /Compare.*first night/ }).check();
   await page.getByRole('checkbox', { name: /Compare.*second night/ }).check();
+  // Let the comparison draw before the correlation goes in, as the first test
+  // does: a render still in flight would otherwise land after it and put the
+  // independent result back.
+  await expect(page.locator('[data-rv="result"]')).toContainText(
+    'Independence assumed.'
+  );
   await page.locator('#rv_rho').fill('0.5');
   await page.locator('#rv_rho').blur();
   await expect(page.locator('[data-rv="result"]')).toContainText('2.77 sigma');
