@@ -87,6 +87,25 @@ describe('planning the shards', () => {
     expect(Math.max(...spans)).toBeLessThan(whole * 0.45);
   });
 
+  test('every shard gets a share of the heaviest suites, which slow each other down', () => {
+    // Two CI runs: the heavy suites (child processes on four cores) took
+    // about 50 percent longer beside each other than among light ones, and a
+    // plan that balanced simulated wall time put them all in two shards.
+    const heavy = Object.entries(timings)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 12)
+      .map(([f]) => f);
+    const plan = planShards(files, timings, 3);
+    for (const shard of plan) {
+      const n = heavy.filter(f => shard.files.includes(f)).length;
+      expect(n).toBeGreaterThanOrEqual(3);
+      expect(n).toBeLessThanOrEqual(5);
+    }
+    // And the summed suite time, which is what is balanced, is even.
+    const work = plan.map(s => s.work);
+    expect(Math.max(...work) / Math.min(...work)).toBeLessThan(1.02);
+  });
+
   test('the physics suite is a suite among the others, not pinned and not the last started', () => {
     const plan = planShards(files, timings, 3);
     const physics = 'tests/physicsValidation.test.js';

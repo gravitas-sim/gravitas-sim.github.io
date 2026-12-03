@@ -23,8 +23,10 @@
 // planShards() from Jest's own `--shard` hook.
 //
 // The plan is a longest-first assignment: each suite, slowest first, goes to
-// the shard that would finish soonest with it added, by a simulated wall time
-// (four workers, slowest suites started first, as the sequencer orders them). Nothing is
+// the shard with the least summed suite time so far, so every shard gets a
+// share of the heavy suites and of the light ones. The predicted wall time of
+// a shard (four workers, slowest suites started first, as the sequencer orders
+// them) is reported beside it and is not what is balanced; see planShards. Nothing is
 // pinned: the physics validation suite (tests/physicsValidation.test.js, which
 // runs tools/validate-physics.mjs and writes the report the documentation step
 // reads) lands where the balance puts it, so it is a suite among the others
@@ -151,19 +153,23 @@ export function planShards(files, timings, count, workers = WORKERS) {
   }));
   for (const f of order) {
     const s = secondsOf(f);
+    // The shard with the least work so far; then the one that would finish
+    // soonest; then the earlier one, so a tie is never decided by chance.
+    // Balancing the SUM of suite time, not a simulated wall time, is
+    // deliberate. The heavy suites start child processes and compete for the
+    // runner's four cores, so a suite takes longer beside other heavy ones
+    // (physics validation took 223 s among a mixed shard and 335 s among
+    // heavy ones, in two CI runs). A plan that balanced simulated wall time
+    // put every heavy suite in two shards and every light one in the third;
+    // balancing the sum gives each shard a share of both.
     let best = null;
     let bestSpan = 0;
     for (const shard of shards) {
       const span = shardSpan([...shard.seconds, s], workers);
-      // The shard that would finish soonest with this suite added; then the
-      // one with less work; then the earlier one, so a tie is never decided
-      // by chance. (Not the one whose time grows least: a shard with idle
-      // workers grows by nothing for every small suite and would take them
-      // all.)
       if (
         best === null ||
-        span < bestSpan ||
-        (span === bestSpan && shard.work < best.work)
+        shard.work < best.work ||
+        (shard.work === best.work && span < bestSpan)
       ) {
         best = shard;
         bestSpan = span;
