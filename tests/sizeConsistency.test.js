@@ -299,7 +299,10 @@ describe('the Roche pass: the clump passes 1.3 of the planet’s model radii', (
       'js/data/investigations/satellite-sequence.js',
       'utf8'
     );
-    expect(lesson).toMatch(/passes 1\.3 planet radii/);
+    // The orbit's closest point is 1.3; what the engine's step makes of the
+    // middle of the clump is stated as a range (docs/scenario-numerics.md).
+    expect(lesson).toMatch(/closest point is 1\.3 planet radii/);
+    expect(lesson).toMatch(/between 1\.3 and about 2\.5 planet radii/);
     // On screen the planet is a gas giant drawn at 0.469 of that radius, so
     // the same pass sits nearly three drawn radii out.
     expect(visuals.DISPLAY_FACTOR.GasGiant).toBe(0.469);

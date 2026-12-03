@@ -91,7 +91,7 @@ export default async function run({ add }) {
       track,
       sampleFrames,
     });
-    const run = `${frames} frames at ${row.speed}x, 1/60 s a frame (${base.plan.substeps} steps of ${Number(base.plan.step.toPrecision(4))} each)`;
+    const run = `${frames} frames at ${row.speed}x, 1/60 s a frame (${base.plan.substeps} steps of ${Math.round(base.plan.step * 1e6) / 1e6} each)`;
 
     if (row.failure === null) {
       add({
@@ -127,7 +127,6 @@ export default async function run({ add }) {
             ? `event:${base.firstEvent.kind}`
             : 'none'),
         expected: row.failure,
-        unit: 'the model’s stated reason',
         why: `${row.failure.startsWith('event:') ? `The engine's first event in this scene (a ${row.failure.slice(6)}) comes within ${EARLY_EVENT_FRAMES} frames, ten seconds of play, so no stretch of the run is the scheme alone.` : `This scene's model does not conserve the energy its sum counts (${row.failure}: see js/engine/conservation.js modelEnergyFailure), so a drift here is the model's approximation and says nothing about the step.`} It is given no drift budget; the reason is held exactly so that a scene that starts conserving, or stops, is noticed. The drift measured when the record was made is ${row.measured.energy} before the first engine event and ${row.measured.energyWhole} over the whole run.`,
       });
     }

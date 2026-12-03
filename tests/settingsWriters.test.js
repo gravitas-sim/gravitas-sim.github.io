@@ -77,9 +77,12 @@ describe('the table of writers', () => {
         expect(m[1]).not.toMatch(/application/);
       }
     }
+    // The lesson-scenario group runs the page's own builder headlessly and
+    // sets the declared speed on the engine's copy, as the validation lab does.
     expect([...new Set(files)].sort()).toEqual([
       'js/scenarioPackWorld.js',
       'js/validation/harness.js',
+      'js/validation/scenarioRuns.js',
     ]);
     // The world build takes the page's door from its caller.
     expect(js['js/world/build.js']).toMatch(/ctx\.pushSettings/);
