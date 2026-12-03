@@ -343,9 +343,10 @@ My work is the pilot of this family (Prompt 370). It is composed inside the exis
 
 The sandbox is the pilot of this family (Prompt 452). The hierarchy below is
 what it applies; the family's direction (its first-screen composition, type
-scale and imagery) is **proposed, not chosen**: the maintainer chooses it once,
-from the matched captures and the alternative the pull request shows (rule 7.2
-item 19), and until he does the sandbox's surface row is FOUNDATIONS ONLY.
+scale and imagery) is **chosen**: the proposal this section describes, by
+maintainer decision of 2026-12-03 (register row D-R4-DIRECTION-01, taken on the
+coordinator's recommendation from the matched captures and the alternative the
+pull request showed, rule 7.2 item 19).
 
 **Three tiers.** Every control of the workspace belongs to one.
 
@@ -403,9 +404,10 @@ at 1x zoom, and their shortcut is named for that.
 
 The Teach page (`/teaching/`) is the pilot of this family (Prompt 371); the
 other instructor pages follow it in Prompt 491. As for the workspace, the
-family's direction is **proposed, not chosen**: the maintainer chooses it once
-from the matched captures in the pull request (rule 7.2 item 19), and until he
-does the family's surface rows stay FOUNDATIONS ONLY.
+family's direction is **chosen**: the proposal this section describes, by
+maintainer decision of 2026-12-03 (register row D-R4-DIRECTION-01, taken on the
+coordinator's recommendation from the matched captures in the pull request,
+rule 7.2 item 19).
 
 **The job, first.** An instructor comes to prepare work or to read what came
 back, so the first screen holds the first action of that job and the path that
