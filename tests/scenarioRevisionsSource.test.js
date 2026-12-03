@@ -126,6 +126,7 @@ describe('what ships', () => {
       'intermediate-mass-bh',
       'sagittarius-a',
       'galactic-center',
+      'quasar-cannon',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
       expect(SCENARIO_IDS).toContain(id);

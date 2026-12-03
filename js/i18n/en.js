@@ -1087,7 +1087,7 @@ export const EN = {
     'A diverse collection of 120+ exoplanets and gas giants, with 300 asteroids, going round a pulsar with two white dwarfs among them. There is no ordinary star here; planets pull on one another.',
   'scenario.quasar-cannon.title': 'Quasar Cannon',
   'scenario.quasar-cannon.summary':
-    'A supermassive black hole is actively feeding on a dense star cluster. Watch a beam of light form as stars spiral inward.',
+    'A 1-billion M☉ black hole feeds on a dense star cluster: the stars start at 0.7 of the circular speed and fall in along ellipses, half in about a minute of play and all within three. The jet is drawn, not driven by the infall. Newtonian, at model scale: speeds near 0.3 c are only approximate.',
   'scenario.the-pinwheel-galaxy-core.title': 'The Pinwheel Galaxy Core',
   'scenario.the-pinwheel-galaxy-core.summary':
     'Two fixed 100,000 M☉ holes in a stellar disk; stars fall onto them. A scale model: within 960 length units of a hole, orbits span under 200 time steps and drift or kink.',

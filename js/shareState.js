@@ -326,6 +326,14 @@ export const SCENARIO_REVISIONS = {
     },
     geometry: { 1: { place: [] } },
   },
+  // Revision 2 starts the 50 stars at 0.7 of the circular speed about the hole
+  // instead of at it (an ellipse of periapsis about half the start), as the card's
+  // infall needs. Revision 1's stars were circular.
+  'quasar-cannon': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

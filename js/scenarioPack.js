@@ -554,7 +554,6 @@ export const GENERATED_SCENARIOS = Object.freeze([
   'millisecond-pulsar',
   'galactic-collision',
   'exoplanet-lab',
-  'quasar-cannon',
   'the-pinwheel-galaxy-core',
   'star-frisbee',
   'kessler-cascade',

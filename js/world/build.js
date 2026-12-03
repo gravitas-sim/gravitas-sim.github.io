@@ -313,6 +313,9 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
   // Revision 2 (1 in js/shareState.js): nothing starts in contact (js/world/separate.js)
   ...START_APART,
+  // Revision 2 (1 in js/shareState.js): the stars at 0.7 of the circular speed, so they fall in
+  // prettier-ignore
+  'quasar-cannon': { keep: KEEP_ALL, steps: [{ rule: { name: 'slow-orbits', params: { fraction: 0.7 } } }] },
   // Revision 2 (1 in js/shareState.js): S2 on its published orbit, scaled by 0.098
   // in length (see the card): a = 0.1255 arcsec at 8.32 kpc is 1044 AU, times
   // (4000 / 4.28e6) ** (1/3) for the row's 4000 solar masses is 102.1 AU, so the
@@ -943,6 +946,27 @@ const populationRules = {
       });
     }
     return out;
+  },
+
+  // The generated stars where they are, each at `fraction` of the circular speed
+  // for the first black hole's mass, along the tangent: an ellipse that falls
+  // inward from where it began (periapsis `fraction` squared of the start).
+  'slow-orbits': (p, { G, generated }) => {
+    const hole = generated.BlackHole[0];
+    if (!hole) return [];
+    return generated.Star.map((s, i) => {
+      const dx = s.pos.x - hole.pos.x;
+      const dy = s.pos.y - hole.pos.y;
+      const r = Math.hypot(dx, dy);
+      const v = p.fraction * Math.sqrt((G * hole.mass) / r);
+      return {
+        type: 'Star',
+        from: { generated: i },
+        pos: { x: s.pos.x, y: s.pos.y },
+        vel: { x: hole.vel.x - (dy / r) * v, y: hole.vel.y + (dx / r) * v },
+        assign: {},
+      };
+    });
   },
 
   // One star falling in on a long ellipse whose closest approach is inside the
@@ -1949,28 +1973,8 @@ export const buildWorld = ctx => {
     }
 
     // Add some real S-stars that orbit Sgr A* (the most famous ones)
-    const sStars = [
-      'S2',
-      'S12',
-      'S14',
-      'S1',
-      'S8',
-      'S13',
-      'S9',
-      'S6',
-      'S4',
-      'S7',
-      'S31',
-      'S21',
-      'S24',
-      'S54',
-      'S55',
-      'S60',
-      'S66',
-      'S67',
-      'S83',
-      'S87',
-    ];
+    // prettier-ignore
+    const sStars = ['S2', 'S12', 'S14', 'S1', 'S8', 'S13', 'S9', 'S6', 'S4', 'S7', 'S31', 'S21', 'S24', 'S54', 'S55', 'S60', 'S66', 'S67', 'S83', 'S87'];
 
     // Name some of the stars with real S-star names
     for (let i = 0; i < Math.min(stars.length, sStars.length); i++) {
@@ -1978,16 +1982,8 @@ export const buildWorld = ctx => {
     }
 
     // Name some neutron stars with real names from the galactic center
-    const galacticNeutronStars = [
-      'SGR J1745-2900',
-      'PSR J1745-2900',
-      'PSR J1746-2850',
-      'PSR J1745-2912',
-      'PSR J1746-2849',
-      'PSR J1745-2910',
-      'PSR J1746-2856',
-      'PSR J1745-2909',
-    ];
+    // prettier-ignore
+    const galacticNeutronStars = ['SGR J1745-2900', 'PSR J1745-2900', 'PSR J1746-2850', 'PSR J1745-2912', 'PSR J1746-2849', 'PSR J1745-2910', 'PSR J1746-2856', 'PSR J1745-2909'];
 
     for (
       let i = 0;

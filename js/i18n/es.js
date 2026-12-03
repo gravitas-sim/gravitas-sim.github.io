@@ -1128,7 +1128,7 @@ export const ES = {
     'Una colección variada de más de 120 exoplanetas y gigantes gaseosos, con 300 asteroides, en torno a un púlsar con dos enanas blancas entre ellos. Aquí no hay ninguna estrella corriente; los planetas se atraen entre sí.',
   'scenario.quasar-cannon.title': 'Cañón de cuásar',
   'scenario.quasar-cannon.summary':
-    'Un agujero negro supermasivo se alimenta activamente de un cúmulo estelar denso. Se ve formarse un haz de luz a medida que las estrellas caen en espiral hacia el interior.',
+    'Un agujero negro de mil millones de M☉ se alimenta de un cúmulo estelar denso: las estrellas parten a 0,7 de la velocidad circular y caen por elipses, la mitad en un minuto de juego y todas en tres. El chorro se dibuja, no lo impulsa la caída. Modelo newtoniano a escala: las velocidades cercanas a 0,3 c son solo aproximadas.',
   'scenario.the-pinwheel-galaxy-core.title':
     'Núcleo de la galaxia del Molinete',
   'scenario.the-pinwheel-galaxy-core.summary':

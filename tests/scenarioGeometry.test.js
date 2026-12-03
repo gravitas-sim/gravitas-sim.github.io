@@ -80,6 +80,8 @@ const STARTS_APART = [
   ...Object.keys(START_APART).filter(id => !SLICE5_SCENARIOS.includes(id)),
   // Sagittarius A* also puts S2 on its published orbit (a `steps` entry).
   'sagittarius-a',
+  // The Quasar Cannon starts its stars at half the circular speed (`slow-orbits`).
+  'quasar-cannon',
 ];
 
 /** The data of one body, from a digest row. */
@@ -196,6 +198,7 @@ describe('the validator, construct by construct', () => {
       'tidal-infall',
       'circular-binary-stars',
       'pin-pair',
+      'slow-orbits',
       'separate-overlaps',
       'triangle-holes',
       'hole-and-planet',
