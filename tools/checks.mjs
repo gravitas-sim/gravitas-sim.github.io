@@ -328,7 +328,10 @@ export const CHECKS = [
     label: 'unit tests',
     command: ['npm', 'test'],
     tier: 'slow',
-    ci: 'checks',
+    // Three shards in CI (tools/jest-shards.mjs), one run here: `jest-report`
+    // merges the shards' reports and fails unless every suite ran once, which
+    // is what makes the three together the whole of this check.
+    ci: 'jest',
     group: 'correctness',
   },
   {
@@ -549,8 +552,9 @@ export const CHECKS = [
     tier: 'quick',
     ci: null,
     why:
-      'the cheap subset. CI runs the wider `docs:check:tests` in the same job ' +
-      'and `docs:check:build` in the one that has a dist/; the gate runs ' +
+      'the cheap subset. CI runs the wider `docs:check:tests` in the job that ' +
+      'merges the Jest shards and `docs:check:build` in the one that has a ' +
+      'dist/; the gate runs ' +
       '--full. Kept because it fails in two seconds when a cheap fact moved',
     group: 'generated',
   },
@@ -833,9 +837,10 @@ export const CHECKS = [
   // was claiming 3608 jest tests against 4844 and 579 browser tests against
   // 1061.
   //
-  // It does now, and without running anything twice. The `checks` job writes
-  // the jest and physics reports it produces anyway into .facts/ and
-  // `docs:check:tests` reads them back; the `build` job checks the bundle sizes
+  // It does now, and without running anything twice. The `jest` shards write
+  // the jest and physics reports they produce anyway, `jest-report` merges them
+  // into .facts/ and `docs:check:tests` reads the sums back; the `build` job
+  // checks the bundle sizes
   // against the dist/ it just made. The two groups partition this check's
   // facts, and tests/releaseGate.test.js fails if they ever stop covering all
   // of them. This entry stays as the whole thing, which is what the gate runs.
@@ -844,7 +849,7 @@ export const CHECKS = [
     label: 'documentation counts that cost a test run',
     command: ['npm', 'run', 'docs:check:full'],
     tier: 'slow',
-    ci: 'checks',
+    ci: 'jest-report',
     group: 'generated',
   },
 
@@ -1046,6 +1051,9 @@ export const CI_SETUP_COMMANDS = [
   // themselves are produced by checks that are in the registry; this is the
   // mkdir in front of them.
   'mkdir -p .facts',
+  // The directory a Jest shard leaves its report and the physics report in,
+  // for the artifact `jest-report` reads.
+  'mkdir -p jest-shard',
   'npx playwright install',
   'npx playwright install-deps',
   'npx playwright merge-reports',
@@ -1086,6 +1094,11 @@ export const CI_EQUIVALENTS = {
     'e2e-sources',
   'npx playwright test --test-list shard-tests.txt': 'e2e-sources',
   'node tools/e2e-shards.mjs verify --report e2e-results.json': 'e2e-sources',
+  // The Jest suites, likewise: three shards in CI (`npm test -- --shard=...`,
+  // which the trailing-flags rule already reads as `npm test`), one run in the
+  // gate. `merge` checks the shards' reports are the whole suite, once each.
+  'node tools/jest-shards.mjs merge --of 3 --dir shard-reports --out .facts/jest.json --physics-out .facts/physics.json':
+    'unit',
   // The tablet's lesson walk: weekly in CI as its own job, and inside the
   // gate's whole browser suite, which sets GRAVITAS_E2E_TABLET_WALK.
   'npm run e2e:tablet-walk': 'e2e-sources',

@@ -8,11 +8,17 @@
 #
 # The shape, and why
 # -----------------------------------------------------------------------------
-#   checks       Everything that needs no browser: lint, formatting, the jest
-#                suite, the physics validation table, the link checker, the
-#                thumbnail manifest, and the documentation-drift check. Under
-#                two minutes, and it is the job that catches most mistakes, so
-#                it runs first and independently.
+#   checks       Everything that needs no browser and is not a Jest suite: lint,
+#                formatting, the link checker, the thumbnail manifest, the
+#                lesson, dataset and instructor validations, and the 3-D kernel.
+#                It is the job that catches most mistakes, so it runs first and
+#                independently.
+#
+#   jest         The Jest suites, which include the physics validation table,
+#                in three shards of about equal duration (tools/jest-shards.mjs),
+#                in parallel with checks. jest-report puts their reports back
+#                together and checks that every suite ran in exactly one shard,
+#                then runs the documentation-count check over the sums.
 #
 #   build        Produces dist/ and uploads it. Runs in parallel with checks
 #                rather than after it: a broken build and a lint error are
@@ -171,11 +177,19 @@ jobs:
   # 2026-10-30, chose "Raise to 30 (Recommended)": "Edit ci.yml timeout-minutes
   # for 'Lint, tests and physics validation' from 20 to 30, your words quoted
   # in the commit and a register row, as D-R10-63 did."
+  #
+  # 2026-12-03 (D-CI-07): the Jest suites leave this job, so the thirty minutes
+  # above are no longer needed here. About 24,500 tests in one job took about
+  # 1,100 of its 1,300 seconds on a good run and passed 30 minutes on a slow
+  # runner (the Jest step was cancelled at 28 minutes on two attempts of one
+  # pull request). They run in the `jest` shards below, in parallel with this
+  # job, which keeps everything else exactly once: this job's limit is set from
+  # its measured time (see the register row for both numbers).
   checks:
-    name: Lint, tests and physics validation
+    name: Lint and validation
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
       # The whole history, without old file contents: tests/decisionRegister.test.js
       # checks that every decision's source commit is in history, and a
@@ -195,13 +209,9 @@ jobs:
       - run: npm ci
 
       # Ordered cheapest-first so a formatting mistake does not wait behind a
-      # two-minute test run to be reported.
-      # Where the steps below leave reports for "Documentation counts and links"
-      # to read back rather than re-running a jest suite and a two-minute
-      # physics suite for numbers this job has already computed.
-      - name: A place for the reports the later steps reuse
-        run: mkdir -p .facts
-
+      # longer check to be reported. The Jest suites are not here: they run in
+      # the `jest` shards beside this job, and `jest-report` puts their reports
+      # back together (D-CI-07).
       - name: Formatting
         run: npm run format:check
 
@@ -216,38 +226,6 @@ jobs:
       # across three features because nothing a pull request runs asked it.
       - name: Browser-suite skip policy
         run: npm run test:policy
-
-      # `--json --outputFile` writes the report to .facts/ and leaves the console
-      # reporter alone, so the log is unchanged and "Documentation counts" a few
-      # steps down can read the test count out of the run that just happened
-      # instead of paying for a second one. See tools/docs-facts.mjs.
-      #
-      # The physics validation suite runs once, here: tests/physicsValidation.test.js
-      # runs tools/validate-physics.mjs and fails this step on any failed check,
-      # and GRAVITAS_PHYSICS_REPORT has it leave the report the documentation step
-      # reads. A separate `npm run validate:physics` step ran the same suite a
-      # second time, about two minutes of this job's fifteen (D-CI-02).
-      - name: Unit and integration tests
-        env:
-          GRAVITAS_PHYSICS_REPORT: .facts/physics.json
-        run: npm test -- --json --outputFile=.facts/jest.json
-
-      # Prompt 292 (D-R10-292-05): Jest's counts, a few bytes, for the cost
-      # record the ci-cost job writes. It reads a report the step above wrote
-      # and decides nothing.
-      - name: Keep the Jest counts for the cost record
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        run: node tools/observability.mjs jest-summary .facts/jest.json > jest-counts.json
-
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        continue-on-error: true
-        with:
-          name: jest-counts
-          path: jest-counts.json
-          retention-days: 14
-          if-no-files-found: ignore
 
       # The 3-D kernel's reference problems (LAB3D.md): about a minute, most
       # of it the Kozai-Lidov run.
@@ -420,6 +398,132 @@ jobs:
       - name: Dependency audit
         run: npm run deps:audit
 
+      # And the shipped PDF, which carries the same counts in its metadata.
+      - name: User manual matches the application
+        run: npm run manual:check
+
+  # The Jest suites, split into three jobs of about equal duration (D-CI-07).
+  #
+  # The split is by measured duration, not by file count: Jest's sequencer calls
+  # tools/jest-shards.mjs, which plans every shard from the list of suites and
+  # tools/jest-timings.json, so the three jobs agree without handing each other
+  # anything. The physics validation suite (tests/physicsValidation.test.js)
+  # is one of the suites and lands where the balance puts it; the shard that
+  # runs it leaves the physics report beside its Jest report.
+  #
+  # Three, because each shard's wall time is bounded below by its longest
+  # suite and by the fixed setup every job pays (checkout, node, npm ci): a
+  # fourth shard shortens nothing and costs a runner slot of the roughly twenty
+  # the account runs at once. tools/jest-shards.mjs preview --of N says what N
+  # buys.
+  #
+  # fail-fast is off: one shard's failure must not cancel the others, or the
+  # run would report the first failing suite and hide the rest. `ci` below
+  # requires the whole matrix, and `jest-report` requires every shard's report.
+  jest:
+    name: Unit and integration tests ${{ matrix.shard }}/${{ strategy.job-total }}
+    if: ${{ !github.event.pull_request.draft }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      # The whole history, without old file contents, as `checks` has it:
+      # tests/decisionRegister.test.js checks every decision's source commit.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: A place for this shard's report
+        run: mkdir -p jest-shard
+
+      # `--json --outputFile` leaves the console reporter alone. The physics
+      # validation suite runs once in the whole run, in whichever shard the
+      # plan gives it: GRAVITAS_PHYSICS_REPORT has that shard leave the report
+      # the documentation step reads (D-CI-02), and `jest-report` refuses
+      # unless exactly one shard did.
+      - name: Unit and integration tests
+        env:
+          GRAVITAS_PHYSICS_REPORT: jest-shard/physics.json
+        run: npm test -- --shard=${{ matrix.shard }}/${{ strategy.job-total }} --json --outputFile=jest-shard/jest.json
+
+      # Uploaded whatever the tests did, so the totals include a failing
+      # shard. Not continue-on-error: a shard with no report is a shard
+      # `jest-report` will refuse, and that has to be visible.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: jest-report-${{ matrix.shard }}
+          path: |
+            jest-shard/jest.json
+            jest-shard/physics.json
+          retention-days: 14
+          if-no-files-found: error
+
+  # The shards' reports put back together: one Jest report whose totals are the
+  # sum over the shards, the one physics report, and the checks that need them
+  # (D-CI-07).
+  #
+  # `merge` fails unless every shard from 1 to N left a report, every suite Jest
+  # lists ran in exactly one of them, and exactly one carries the physics
+  # report. That is what keeps a lost, doubled or mis-planned shard from
+  # reading as a smaller or larger suite that passed. Runs when the shards are
+  # done whatever they returned, as the Jest counts always were (a failing run
+  # is a run whose counts the cost record wants); `ci` requires this job and
+  # the whole `jest` matrix.
+  jest-report:
+    name: Unit and integration test totals
+    if: ${{ !cancelled() && !github.event.pull_request.draft }}
+    needs: [jest]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - run: npm ci
+
+      - name: A place for the reports the later steps reuse
+        run: mkdir -p .facts
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: jest-report-*
+          path: shard-reports
+
+      - name: Every shard ran, and every suite ran once
+        run: node tools/jest-shards.mjs merge --of 3 --dir shard-reports --out .facts/jest.json --physics-out .facts/physics.json
+
+      # Prompt 292 (D-R10-292-05): Jest's counts, a few bytes, for the cost
+      # record the ci-cost job writes. They are now the sum over the shards.
+      - name: Keep the Jest counts for the cost record
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node tools/observability.mjs jest-summary .facts/jest.json > jest-counts.json
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        with:
+          name: jest-counts
+          path: jest-counts.json
+          retention-days: 14
+          if-no-files-found: ignore
+
       # Every count the documentation cites is generated from the catalog, the
       # lesson manifest or the test output. This is the job that notices when
       # one of them has drifted - a README that says 43 scenarios over a catalog
@@ -433,17 +537,14 @@ jobs:
       # against 4844, 579 browser tests against 1061.
       #
       # It costs about four seconds more than the cheap form, not five minutes,
-      # because GRAVITAS_FACTS_CACHE points it at the reports the unit-test step
-      # above already wrote. The bundle sizes are the other half and are checked
-      # in the `build` job, which has a dist/ already.
+      # because GRAVITAS_FACTS_CACHE points it at the Jest and physics reports
+      # the merge step above wrote from the shards' reports. The bundle sizes
+      # are the other half and are checked in the `build` job, which has a
+      # dist/ already.
       - name: Documentation counts and links
         env:
           GRAVITAS_FACTS_CACHE: .facts
         run: npm run docs:check:tests
-
-      # And the shipped PDF, which carries the same counts in its metadata.
-      - name: User manual matches the application
-        run: npm run manual:check
 
   build:
     name: Production build
@@ -1221,6 +1322,8 @@ jobs:
     needs:
       [
         checks,
+        jest,
+        jest-report,
         build,
         e2e,
         e2e-coverage,
@@ -1233,6 +1336,10 @@ jobs:
       - name: Report
         run: |
           echo "checks:        ${{ needs.checks.result }}"
+          # One result for the whole Jest matrix, as for the source shards
+          # below: 'success' only when all three shards succeeded.
+          echo "jest (shards): ${{ needs.jest.result }}"
+          echo "jest-report:   ${{ needs.jest-report.result }}"
           echo "build:         ${{ needs.build.result }}"
           # One result for the whole matrix: GitHub rolls the six source
           # shards up into this, and it is 'success' only when every one of
@@ -1291,6 +1398,8 @@ jobs:
           }
 
           require checks        "${{ needs.checks.result }}"
+          require jest          "${{ needs.jest.result }}"   # every shard
+          require jest-report   "${{ needs.jest-report.result }}"
           require build         "${{ needs.build.result }}"
           require e2e           "${{ needs.e2e.result }}"   # every shard
           require e2e-coverage  "${{ needs.e2e-coverage.result }}"
