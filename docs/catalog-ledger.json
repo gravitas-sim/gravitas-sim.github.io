@@ -9396,8 +9396,8 @@
       "family": "generated populations around one dominant mass",
       "planning": "CORRECT",
       "owner": 482,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (no Star body, so no S-star name lands; every orbit circular) and REFRAME (the Spanish card has no scale statement; 'relativistic effects' has nothing behind it) (D-R4-482-02)",
+      "disposition": "REVISED",
+      "reason": "Revised: 20 stars so the S-star names land, S2 on its published orbit (scaled by 0.098), nothing in contact, and the card states the scale (revision 2, the old world retained) (D-R4-482-08)",
       "pr": null
     },
     {
@@ -9484,8 +9484,8 @@
       "family": "generated populations around one dominant mass",
       "planning": "REVIEW",
       "owner": 482,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (no Star body; ten circumbinary planet names about a hole) and REFRAME (no scale statement; 'relativistic effects') (D-R4-482-02)",
+      "disposition": "REVISED",
+      "reason": "Revised: 20 stars, no circumbinary names, nothing in contact, and the card says what separates it from Sagittarius A* (revision 2, the old world retained) (D-R4-482-08)",
       "pr": null
     },
     {
