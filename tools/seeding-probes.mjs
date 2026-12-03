@@ -5,9 +5,9 @@
 // call sites in the forward models, the noise models and the kernels onto named
 // streams (js/random/streams.js) and must not change one draw. The proof runs in
 // one process: tests/fixtures/seedingLegacy/ holds the ten modules as v3 had them
-// at 9847b6e5 and, as v4 had them before they moved too, the radial-velocity
-// modules listed in LATER below (verbatim, only the import specifiers rewritten
-// to reach the unchanged modules), and every probe below is called through the legacy set and
+// at 9847b6e5 and, as v4 had them before they moved too, js/rvSchedule.js,
+// js/rvSurvey.js and js/inference/rvMonteCarlo.js (verbatim, only the import
+// specifiers rewritten to reach the unchanged modules), and every probe below is called through the legacy set and
 // through the current one with thirteen kinds of seed, the odd ones included (a
 // number that is not an integer, a negative one, NaN, null, undefined, the empty
 // text, a word with an accent). The two answers are compared number by number
