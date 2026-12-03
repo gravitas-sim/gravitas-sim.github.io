@@ -4974,10 +4974,10 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the innermost bound body (Space Cobble)",
-        "period": 1.71996,
+        "watched": "the innermost bound body",
+        "period": null,
         "step": 0.0666667,
-        "stepsPerPeriod": 25.7994,
+        "stepsPerPeriod": null,
         "minimum": 200,
         "finding": true
       },
@@ -4985,15 +4985,15 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 15000,
-        "msPerStep": 2.878,
-        "absorbed": 75,
+        "msPerStep": 1.847,
+        "absorbed": 0,
         "holesStart": 0,
         "holesEnd": 0,
-        "maxDebris": 238,
+        "maxDebris": 0,
         "maxJetIntensity": 0,
-        "bodiesEnd": 133,
+        "bodiesEnd": 208,
         "bodiesStart": 208,
-        "medianRatio": 18.3
+        "medianRatio": 276.7
       },
       "rows": [
         {
@@ -5052,40 +5052,40 @@
           "rate": 30,
           "seed": "audit",
           "claim": "outward",
-          "value": 0.505,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "50.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 7,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "expands",
-          "value": 16.2173,
+          "value": 276.728,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 161.5 u at t = 0, 2619 u at the end (124 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49230 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 30,
@@ -5155,40 +5155,40 @@
           "rate": 60,
           "seed": "audit",
           "claim": "outward",
-          "value": 0.505,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "50.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 7,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "expands",
-          "value": 18.2967,
+          "value": 276.711,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 161.5 u at t = 0, 2955 u at the end (126 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49220 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 60,
@@ -5258,40 +5258,40 @@
           "rate": 120,
           "seed": "audit",
           "claim": "outward",
-          "value": 0.505,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "50.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 7,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "expands",
-          "value": 20.3304,
+          "value": 276.73,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 161.5 u at t = 0, 3283 u at the end (123 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49230 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 120,
@@ -5361,40 +5361,40 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "outward",
-          "value": 0.475,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "47.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 12,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "expands",
-          "value": 16.5661,
+          "value": 276.551,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 152.3 u at t = 0, 2522 u at the end (132 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49190 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 30,
@@ -5464,40 +5464,40 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "outward",
-          "value": 0.475,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "47.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 12,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "expands",
-          "value": 16.0829,
+          "value": 276.536,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 152.3 u at t = 0, 2449 u at the end (127 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49190 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 60,
@@ -5567,40 +5567,40 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "outward",
-          "value": 0.475,
+          "value": 1,
           "bound": {
             "threshold": 0.9,
             "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "47.5% of the asteroids move away from the neutron star at t = 0"
+          "pass": true,
+          "status": "pass",
+          "note": "100% of the asteroids move away from the neutron star at t = 0"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 12,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "expands",
-          "value": 19.3532,
+          "value": 276.556,
           "bound": {
             "threshold": 2,
             "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0"
           },
           "pass": true,
           "status": "pass",
-          "note": "median distance from the neutron star 152.3 u at t = 0, 2947 u at the end (126 of 200 asteroids present)"
+          "note": "median distance from the neutron star 177.9 u at t = 0, 49200 u at the end (200 of 200 asteroids present)"
         },
         {
           "rate": 120,
@@ -5616,16 +5616,10 @@
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "outward",
-          "start-overlaps"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "outward": "CORRECT",
-          "start-overlaps": "REFRAME"
-        }
+        "leans": {}
       }
     },
     "micro-bh-swarm": {
@@ -6475,10 +6469,10 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the shortest-period bound body (Radiant Crown)",
-        "period": 39.551,
+        "watched": "the shortest-period bound body (Stellar Utopia)",
+        "period": 25.3844,
         "step": 0.0666667,
-        "stepsPerPeriod": 593.265,
+        "stepsPerPeriod": 380.766,
         "minimum": 200,
         "finding": false
       },
@@ -6486,11 +6480,11 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 30001,
-        "msPerStep": 0.014,
+        "msPerStep": 0.0117,
         "absorbed": 77,
         "holesStart": 4,
-        "holesEnd": 4,
-        "maxDebris": 251,
+        "holesEnd": 6,
+        "maxDebris": 302,
         "maxJetIntensity": 0.996,
         "bodiesEnd": 0,
         "bodiesStart": 77
@@ -6514,33 +6508,33 @@
           "seed": "audit",
           "claim": "square",
           "value": [
-            125.6,
-            335,
-            351.9,
-            362.2,
-            433.3,
-            712.1
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 125.6, 335, 351.9, 362.2, 433.3, 712.1 u; mean position 18.3 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "cluster",
-          "value": 1.24894,
+          "value": 0.253135,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 262.2 u, holes' mean 209.9 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 107.4 u, holes' mean 424.3 u"
         },
         {
           "rate": 30,
@@ -6559,13 +6553,13 @@
           "rate": 30,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 13,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6626,33 +6620,33 @@
           "seed": "audit",
           "claim": "square",
           "value": [
-            125.6,
-            335,
-            351.9,
-            362.2,
-            433.3,
-            712.1
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 125.6, 335, 351.9, 362.2, 433.3, 712.1 u; mean position 18.3 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "cluster",
-          "value": 1.24894,
+          "value": 0.253135,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 262.2 u, holes' mean 209.9 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 107.4 u, holes' mean 424.3 u"
         },
         {
           "rate": 60,
@@ -6671,13 +6665,13 @@
           "rate": 60,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 13,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6738,33 +6732,33 @@
           "seed": "audit",
           "claim": "square",
           "value": [
-            125.6,
-            335,
-            351.9,
-            362.2,
-            433.3,
-            712.1
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 125.6, 335, 351.9, 362.2, 433.3, 712.1 u; mean position 18.3 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "cluster",
-          "value": 1.24894,
+          "value": 0.253135,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 262.2 u, holes' mean 209.9 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 107.4 u, holes' mean 424.3 u"
         },
         {
           "rate": 120,
@@ -6783,13 +6777,13 @@
           "rate": 120,
           "seed": "audit",
           "claim": "start-overlaps",
-          "value": 13,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6850,33 +6844,33 @@
           "seed": "audit-2",
           "claim": "square",
           "value": [
-            142.1,
-            175.3,
-            197.1,
-            202.4,
-            213.6,
-            332.8
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 142.1, 175.3, 197.1, 202.4, 213.6, 332.8 u; mean position 177 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "cluster",
-          "value": 1.0732,
+          "value": 0.258856,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 200.9 u, holes' mean 187.2 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 109.8 u, holes' mean 424.3 u"
         },
         {
           "rate": 30,
@@ -6895,13 +6889,13 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 24,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -6962,33 +6956,33 @@
           "seed": "audit-2",
           "claim": "square",
           "value": [
-            142.1,
-            175.3,
-            197.1,
-            202.4,
-            213.6,
-            332.8
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 142.1, 175.3, 197.1, 202.4, 213.6, 332.8 u; mean position 177 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "cluster",
-          "value": 1.0732,
+          "value": 0.258856,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 200.9 u, holes' mean 187.2 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 109.8 u, holes' mean 424.3 u"
         },
         {
           "rate": 60,
@@ -7007,13 +7001,13 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 24,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -7074,33 +7068,33 @@
           "seed": "audit-2",
           "claim": "square",
           "value": [
-            142.1,
-            175.3,
-            197.1,
-            202.4,
-            213.6,
-            332.8
+            600,
+            600,
+            600,
+            600,
+            848.5,
+            848.5
           ],
           "bound": {
             "tolerance": 0.02,
             "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "six distances 142.1, 175.3, 197.1, 202.4, 213.6, 332.8 u; mean position 177 u from the origin"
+          "pass": true,
+          "status": "pass",
+          "note": "six distances 600, 600, 600, 600, 848.5, 848.5 u; mean position 0 u from the origin"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "cluster",
-          "value": 1.0732,
+          "value": 0.258856,
           "bound": {
             "threshold": 0.5,
             "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "stars' median distance from the origin 200.9 u, holes' mean 187.2 u"
+          "pass": true,
+          "status": "pass",
+          "note": "stars' median distance from the origin 109.8 u, holes' mean 424.3 u"
         },
         {
           "rate": 120,
@@ -7119,13 +7113,13 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "start-overlaps",
-          "value": 24,
+          "value": 0,
           "bound": {
             "value": 0,
             "what": "overlapping pairs at t = 0 (rules.overlap)"
           },
-          "pass": false,
-          "status": "fail",
+          "pass": true,
+          "status": "pass",
           "note": "pairs by collision radius"
         },
         {
@@ -7145,7 +7139,7 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "within-60s",
-          "value": 0.0833333,
+          "value": 0.166667,
           "bound": {
             "unit": "s",
             "bound": 60,
@@ -7153,7 +7147,7 @@
           },
           "pass": true,
           "status": "pass",
-          "note": "the first star after 0.08333 s of play"
+          "note": "the first star after 0.1667 s of play"
         },
         {
           "rate": 120,
@@ -7170,18 +7164,10 @@
         }
       ],
       "verdictSuggested": {
-        "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "square",
-          "cluster",
-          "start-overlaps"
-        ],
+        "verdict": "KEEP",
+        "failing": [],
         "notRun": [],
-        "leans": {
-          "square": "CORRECT",
-          "cluster": "CORRECT",
-          "start-overlaps": "REFRAME"
-        }
+        "leans": {}
       }
     },
     "black-hole-billiards": {
