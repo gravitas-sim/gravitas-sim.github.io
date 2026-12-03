@@ -26,6 +26,7 @@ export const SLICE5_SCENARIOS = [
   'triple-bh-system',
   'neutron-star-collision',
   'white-dwarf-binary',
+  'stellar-nursery',
 ];
 
 export const SLICE5_SEEDS = [
@@ -114,6 +115,18 @@ const SETTING_CASES = {
     { placement: 'Empty', num_neutron_stars: 1 },
     { placement: 'Random', num_neutron_stars: 4 },
     { placement: 'Grid', num_black_holes: 3 },
+    { num_micro_stars: 40 },
+  ],
+  // Declared when its start overlaps were corrected (revision 2): one `place`
+  // step, which reads the radii and positions the layout and the counts gave.
+  'stellar-nursery': [
+    { gravitational_constant: 3 },
+    { bh_mass: 10 },
+    { num_stars: 3, num_planets: 3 },
+    { enable_asteroids: false },
+    { placement: 'Empty', num_stars: 5 },
+    { placement: 'Grid', num_black_holes: 3 },
+    { init_velocity: 60 },
     { num_micro_stars: 40 },
   ],
   'white-dwarf-binary': [

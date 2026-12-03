@@ -84,7 +84,7 @@ export const GEOMETRY_RULES = Object.freeze({
     namePrefix: T, starColor: C }),
   // Members of a bound cluster in a halo, on random orbits.
   'bound-cluster': spec({ members: N, radius: P, memberMassSuns: P, ellipticals: N,
-    concentration: P, speedFloor: P, speedSpread: P }),
+    concentration: P, speedFloor: P, speedSpread: P, apart: optional(P) }),
   // The generated planets, gas giants and asteroids on circular orbits about the
   // origin, at the speed for the mass of the first `centralStars` stars (or the
   // first `centralHoles` black holes): planets
@@ -104,6 +104,8 @@ export const GEOMETRY_RULES = Object.freeze({
   'circular-binary-stars': spec({ massesSuns: list(P, 2), separation: P }),
   // The first two neutron stars or white dwarfs at (-x, 0) and (x, 0), at `speed` in opposite directions along y; three black holes on a circle; a black hole at rest at the origin and a planet at (planetX, 0) moving at planetSpeed along y.
   'pin-pair': spec({ type: Object.freeze(['NeutronStar', 'WhiteDwarf']), x: P, speed: P }),
+  // Every drawn body that starts inside another is moved out of it, `gap` clear.
+  'separate-overlaps': spec({ gap: P }),
   'triangle-holes': spec({ radius: P, speed: P }), 'hole-and-planet': spec({ planetX: P, planetSpeed: P }),
   // Names for the first two neutron stars or white dwarfs.
   'name-pair': spec({ type: Object.freeze(['NeutronStar', 'WhiteDwarf']), names: list(T, 2) }),
@@ -111,7 +113,7 @@ export const GEOMETRY_RULES = Object.freeze({
 
 /** The rules a `place` step may name: they give generated bodies a place. */
 // prettier-ignore
-export const GEOMETRY_PLACE_RULES = Object.freeze(['inspiral-pair', 'pin-pair', 'triangle-holes', 'hole-and-planet']);
+export const GEOMETRY_PLACE_RULES = Object.freeze(['inspiral-pair', 'pin-pair', 'triangle-holes', 'hole-and-planet', 'separate-overlaps']);
 
 /** The types whose generated bodies a geometry may `keep`: every population. */
 // prettier-ignore

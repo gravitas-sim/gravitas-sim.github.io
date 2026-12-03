@@ -91,7 +91,7 @@ Seed `tier-table`, no settings beyond the scenario's own. "Gallery" marks the sc
 | the-pinwheel-galaxy-core | yes | - | 2 BH, 200 star, 15 planet, 2 giant, 10 asteroid (229) | 2 BH, 40 star, 12 planet, 2 giant, 10 asteroid (66) | yes: star 200 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 0.36 (0.060% of the median speed) |
 | star-frisbee | yes | - | 1 BH, 30 star, 15 planet, 2 giant, 10 asteroid (58) | 1 BH, 30 star, 12 planet, 2 giant, 10 asteroid (55) | yes: planet 15 to 12 | same places and masses; every velocity shifted by 2.8e-7 (under 0.001% of the median speed) |
 | kessler-cascade | yes | - | 1 BH, 300 star (301) | 1 BH, 60 star (61) | yes: star 300 to 60 | same places and masses; every velocity shifted by 0.11 (0.20% of the median speed) |
-| alien-dyson-swarm-collapse | yes | - | 1 BH, 100 star, 15 planet, 2 giant, 10 asteroid (128) | 1 BH, 40 star, 12 planet, 2 giant, 10 asteroid (65) | yes: star 100 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 1.3 (14% of the median speed) |
+| alien-dyson-swarm-collapse | yes | - | 1 BH, 150 star (151) | 1 BH, 60 star (61) | yes: star 150 to 60 | same places and masses; every velocity shifted by 0.00042 (under 0.001% of the median speed) |
 | tidal-arm-tango | yes | - | 2 BH, 300 star, 15 planet, 2 giant, 10 asteroid (329) | 2 BH, 40 star, 12 planet, 2 giant, 10 asteroid (66) | yes: star 300 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 0.15 (0.013% of the median speed) |
 | hungry-hungry-holes | yes | - | 4 BH, 50 star, 15 planet, 2 giant, 10 asteroid (81) | 4 BH, 40 star, 12 planet, 2 giant, 10 asteroid (68) | yes: star 50 to 40; planet 15 to 12 | same places and masses; every velocity shifted by 0.45 (5.7% of the median speed) |
 | slingshot-gauntlet | yes | - | 5 BH, 1 star, 15 planet, 2 giant, 10 asteroid (33) | 5 BH, 1 star, 12 planet, 2 giant, 10 asteroid (30) | yes: planet 15 to 12 | same places and masses; every velocity shifted by 3.7e-7 (under 0.001% of the median speed) |
@@ -136,7 +136,7 @@ For every scene below, at the low tier a student reads a different:
 
 and, scene by scene, what its own card or instruments say. No lesson, activity, course pack or Experiment Bench experiment loads any of these scenarios (see the lesson table above; the activities, teaching routes, course packs and js/experiments name only scenarios in it).
 
-- **alien-dyson-swarm-collapse**: Its card states no count.
+- **alien-dyson-swarm-collapse**: Its card says "150 satellites"; the low tier builds 60 (num_micro_stars 150 capped to 60).
 - **black-hole-billiards**: Its card states no count.
 - **exoplanet-lab**: Its card says "120+ exoplanets"; the low tier builds 12 planets and 4 gas giants.
 - **galactic-center**: Its card gives the black hole as 4000 solar masses, which the tier does not change (the hole is uncut and keeps its mass); it states no count.
@@ -151,7 +151,7 @@ and, scene by scene, what its own card or instruments say. No lesson, activity, 
 - **slingshot**: Its card gives the holes as 60 and 3 solar masses, which the tier does not change; it states no count.
 - **slingshot-gauntlet**: Its card states no count.
 - **star-cluster**: Its card states no count.
-- **star-frisbee**: Its card states no count.
+- **star-frisbee**: Its card says "30 stars": all 30 are built at both tiers, in the same places with the same masses.
 - **stellar-graveyard**: Its card counts "3 black holes, 5 neutron stars, and 8 white dwarfs", all uncut, so it holds; the 200 asteroids of its "extensive debris fields" become 40.
 - **stellar-nursery**: Its card states no count.
 - **supermassive-bh**: Its card says "50 planets, 5 gas giants, and 100 asteroids"; the low tier builds 12, 4 and 40. This is the one card whose stated numbers the low tier contradicts outright.

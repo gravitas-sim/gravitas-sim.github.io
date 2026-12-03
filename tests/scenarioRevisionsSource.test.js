@@ -113,6 +113,9 @@ describe('what ships', () => {
       'white-dwarf-binary',
       'slingshot',
       'solar-system',
+      'coma-cluster',
+      'alien-dyson-swarm-collapse',
+      'stellar-nursery',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
       expect(SCENARIO_IDS).toContain(id);

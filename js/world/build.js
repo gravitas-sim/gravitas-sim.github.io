@@ -90,6 +90,8 @@ import {
 import { populationCaps, recordBuild } from '../quality.js';
 import { SIM_UNITS_PER_AU } from '../units.js';
 import { cometStart, cometStartRevision1 } from './comets.js';
+import { pushApart, separateAll } from './separate.js';
+import { fireSlingshotStar } from './slingshotStar.js';
 
 // Every type, for a declaration that replaces none of the generated population.
 // prettier-ignore
@@ -245,7 +247,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // them elliptical, on random orbits at 0.55 to 1.05 of the speed the members
   // and the halo together set.
   // prettier-ignore
-  'coma-cluster': { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5 } } }] },
+  'coma-cluster': { steps: [{ rule: { name: 'bound-cluster', params: { members: 24, radius: 2600, memberMassSuns: 4, ellipticals: 6, concentration: 0.55, speedFloor: 0.55, speedSpread: 0.5, apart: 300 } } }] }, // Revision 2 (1 in js/shareState.js): no two members start in contact (twice the 150 u drawn radius)
   // Revision 2 (1 is in js/shareState.js): stars 1.2 AU apart, planets past Holman and Wiegert's 2.43 separations.
   // prettier-ignore
   'binary-star-system': { keep: ['Planet', 'GasGiant', 'BlackHole', 'Asteroid', 'Comet', 'NeutronStar', 'WhiteDwarf', 'Debris'], recenter: true, steps: [
@@ -309,6 +311,8 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // The two stars are placed in the layout and named at the end, whatever the layout.
   // prettier-ignore
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
+  // prettier-ignore
+  'stellar-nursery': { place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }] }, // Revision 2 (1 in js/shareState.js): nothing starts in contact
   // prettier-ignore
   'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
@@ -748,16 +752,20 @@ const populationRules = {
     );
     const totalMass = p.members * MEMBER + haloMass;
     const vScale = Math.sqrt((G * totalMass) / p.radius);
+    const placed = [];
     for (let i = 0; i < p.members; i++) {
       const r = p.radius * Math.pow(Math.random(), p.concentration);
       const theta = Math.random() * 2 * Math.PI;
       const speed = vScale * (p.speedFloor + Math.random() * p.speedSpread);
       const phi = Math.random() * 2 * Math.PI;
+      const pos = { x: r * Math.cos(theta), y: r * Math.sin(theta) };
+      // With `apart`, a member closer than that to an earlier one is moved out of it.
+      if (p.apart) placed.push(pushApart(pos, placed, () => p.apart, theta));
       yield {
         type: 'Galaxy',
         ctor: MEMBER,
         args: [i < p.ellipticals ? 'elliptical' : 'spiral'],
-        pos: { x: r * Math.cos(theta), y: r * Math.sin(theta) },
+        pos,
         vel: { x: speed * Math.cos(phi), y: speed * Math.sin(phi) },
         assign: {},
       };
@@ -844,6 +852,25 @@ const populationRules = {
       assign: {},
     });
     return [at(0, -p.x, p.speed), at(1, p.x, -p.speed)];
+  },
+
+  // Every drawn body that starts inside another is moved straight out of it
+  // (js/world/separate.js), `gap` units clear; velocities kept, nothing drawn.
+  'separate-overlaps': (p, { generated }) => {
+    const all = Object.entries(generated).flatMap(([type, list]) =>
+      list.map((body, i) => ({ type, i, body }))
+    );
+    const at = separateAll(
+      all.map(a => a.body),
+      p.gap
+    );
+    return all.map(({ type, i, body }, k) => ({
+      type,
+      from: { generated: i },
+      pos: at[k],
+      vel: { x: body.vel.x, y: body.vel.y },
+      assign: {},
+    }));
   },
 
   // Three black holes on a circle of `radius`, a third of a turn apart, each
@@ -1892,57 +1919,16 @@ export const buildWorld = ctx => {
     }
   }
 
-  // The slingshot test star.
-  //
-  // Slingshot Gauntlet sets init_velocity and velocity_stddev to zero and asks
-  // for one star, so every body in it - the star, fifteen planets, two gas
-  // giants and ten asteroids - was placed at rest and fell straight into the
-  // nearest of the five holes. Its card promises "a fast-moving star fired
-  // through a black hole obstacle course"; what it built was a scenario in
-  // which nothing was fired and nothing slingshotted.
-  //
-  // `test_star_slingshot` has been in DEFAULT_SETTINGS and set by that preset
-  // all along, next to a comment saying it was "handled in initialization".
-  // This is that handling.
-  if (SETTINGS.test_star_slingshot && stars.length > 0) {
-    const holes = [...bh_list, ...neutron_stars, ...white_dwarfs];
-    const totalMass = holes.reduce((sum, h) => sum + (h.mass || 0), 0);
-    const field = Math.max(
-      120,
-      ...holes.map(h => Math.hypot(h.pos.x, h.pos.y) + (h.radius || 0))
-    );
-    // Enter from beyond the field, aimed across it and offset from dead center
-    // so the first hole deflects rather than swallows.
-    const entry = field * 1.5;
-    const star = stars[0];
-    star.pos.x = -entry;
-    // Offset from dead center so the holes deflect it rather than eat it.
-    star.pos.y = field * 0.35;
-    // Fast enough to cross rather than fall in, slow enough to be turned hard.
-    // Measured against the engine over a grid of speeds and impact parameters:
-    // at 1.15x the circular speed of the whole cluster the star is swallowed on
-    // the first pass, and at 2.8x it barely bends, turning nine to twenty-one
-    // degrees. 1.6x threads it - closest approach 49 units, a 95 degree
-    // deflection, and it leaves the field after about seventy-five simulated
-    // seconds.
-    const v =
-      totalMass > 0
-        ? 1.6 * Math.sqrt((SETTINGS.gravitational_constant * totalMass) / field)
-        : 20;
-    star.vel.x = v;
-    star.vel.y = 0;
-    // Nothing else in the scene is meant to be stationary either: a field of
-    // motionless targets is not an obstacle course, it is a queue.
-    for (const body of [...planets, ...gas_giants, ...asteroids]) {
-      const r = Math.hypot(body.pos.x, body.pos.y);
-      if (!(r > 0) || totalMass <= 0) continue;
-      const vCirc = Math.sqrt(
-        (SETTINGS.gravitational_constant * totalMass) / r
-      );
-      body.vel.x = (-body.pos.y / r) * vCirc;
-      body.vel.y = (body.pos.x / r) * vCirc;
-    }
-  }
+  // The slingshot test star (js/world/slingshotStar.js).
+  fireSlingshotStar(SETTINGS, {
+    stars,
+    bh_list,
+    neutron_stars,
+    white_dwarfs,
+    planets,
+    gas_giants,
+    asteroids,
+  });
 
   // Show enhanced scenario info box
   show_enhanced_scenario_info(starting_preset);

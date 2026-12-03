@@ -509,5 +509,117 @@
       0
     ],
     "tail": 0.696801403304562
+  },
+  "stellar-nursery@1": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@42": {
+    "rows": {
+      "bh_list": "1:d31168dc",
+      "stars": "100:4b0b50b2",
+      "planets": "15:9e9ac537",
+      "gas_giants": "2:e52f3586",
+      "asteroids": "10:cada4088"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.35532301804050803
+  },
+  "stellar-nursery@1554098974": {
+    "rows": {
+      "bh_list": "1:acbb3235",
+      "stars": "100:3434fca1",
+      "planets": "15:134c9fc1",
+      "gas_giants": "2:64ba5074",
+      "asteroids": "10:24b67346"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.43802873603999615
+  },
+  "stellar-nursery@123456789": {
+    "rows": {
+      "bh_list": "1:e61e969e",
+      "stars": "100:8f3c4a62",
+      "planets": "15:e982477a",
+      "gas_giants": "2:7db183fd",
+      "asteroids": "10:a34f5724"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.05553933489136398
+  },
+  "stellar-nursery@4000000000": {
+    "rows": {
+      "bh_list": "1:cb3d3e17",
+      "stars": "100:9e951edb",
+      "planets": "15:53c2375f",
+      "gas_giants": "2:624396c2",
+      "asteroids": "10:d6959fb8"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.536786132492125
+  },
+  "stellar-nursery@7": {
+    "rows": {
+      "bh_list": "1:ab5e57e1",
+      "stars": "100:60fd8f52",
+      "planets": "15:0f412be3",
+      "gas_giants": "2:e45050f8",
+      "asteroids": "10:5213d0fc"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.6917003141716123
+  },
+  "stellar-nursery@99991": {
+    "rows": {
+      "bh_list": "1:9309ba19",
+      "stars": "100:302cdd4a",
+      "planets": "15:6a186cb2",
+      "gas_giants": "2:0eaf3792",
+      "asteroids": "10:eefcf9ff"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.1694165279623121
   }
 }

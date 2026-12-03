@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 775.3,
+    limit: 776.9,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -154,7 +154,8 @@ const BUDGETS = [
       '\n\nThe Solar System comets (D-R4-778-01): raised from 769.3 to 770.1 KB, the measurement by CI of the branch over v4 d9e94c362 (788,568 bytes; 770.1 KB is 788,582 bytes, over it), rounded up to 0.1 KB.' +
       '\n\nThe reference-frame and share-link work, the interface fixes, the lesson text fixes and the lesson panel fixes combined (D-R4-SUPERTRAIN-02): raised from 770.1 to 774.4 KB, the measurement by CI of the branch (792,897 bytes; 774.3 KB is 792,883 bytes, under it), rounded up to 0.1 KB. The interface fixes add a dynamic import of inspectorGate.js, which splits it into its own start-up chunk (58 to 59 start-up files). Under the standing approval of 2026-10-10.' +
       '\n\nThe start-up catalog recovery (D-R4-STARTUP-02): lowered from 774.4 to 774.1 KB, the measurement by CI of the branch (792,630 bytes), rounded up to 0.1 KB.' +
-      '\n\nThe sandbox body editor (D-R4-476-02): the property table, the staged edit and the typed fields are start-up code; raised from 774.1 to 775.3 KB, the measurement by CI of the branch (head 66f0f0eee): 793,811 bytes, rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe sandbox body editor (D-R4-476-02): the property table, the staged edit and the typed fields are start-up code; raised from 774.1 to 775.3 KB, the measurement by CI of the branch (head 66f0f0eee): 793,811 bytes, rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe galaxy, cluster and swarm scenario corrections (D-R4-466-16): the world builder gained two small start-up modules; raised from 775.3 to 776.9 KB, the measurement by CI of the branch (head 696af2865): 795,525 bytes (776.88 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',

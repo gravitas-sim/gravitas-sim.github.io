@@ -121,6 +121,7 @@ describe('slice 5: the five declared scenarios build the world the code built', 
       'triple-bh-system': [88, 25],
       'neutron-star-collision': [43, 32],
       'white-dwarf-binary': [89, 30],
+      'stellar-nursery': [881, 83],
     };
     for (const [key, [plain, three]] of Object.entries(DRAWS)) {
       expect([key, count(() => digest(key, 1, null, asBuilt(key)))]).toEqual([

@@ -2576,5 +2576,498 @@
       0
     ],
     "tail": 0.735370195703581
+  },
+  "stellar-nursery@{\"gravitational_constant\":3}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "0eb5a995",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"bh_mass\":10}": {
+    "rows": {
+      "bh_list": "1:d9418c0f",
+      "stars": "100:e6ab9146",
+      "planets": "15:7e1a7642",
+      "gas_giants": "2:bcafd086",
+      "asteroids": "10:88f5c864"
+    },
+    "settings": "29ed1dbe",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_stars\":3,\"num_planets\":3}": {
+    "rows": {
+      "bh_list": "1:fb84f3fd",
+      "stars": "3:cb6b8563",
+      "planets": "3:7623b152",
+      "gas_giants": "2:85a7ae94",
+      "asteroids": "10:c8bfda77"
+    },
+    "settings": "f4eccbf5",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.09385255631059408
+  },
+  "stellar-nursery@{\"enable_asteroids\":false}": {
+    "rows": {
+      "bh_list": "1:c9870109",
+      "stars": "100:d56a1dca",
+      "planets": "15:8cc05d87",
+      "gas_giants": "2:2206df71"
+    },
+    "settings": "5686a52f",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.13563945004716516
+  },
+  "stellar-nursery@{\"placement\":\"Empty\",\"num_stars\":5}": {
+    "rows": {
+      "bh_list": "1:83173c09",
+      "stars": "5:9e4a5f23",
+      "planets": "15:48c80570",
+      "gas_giants": "2:68ff1e36",
+      "asteroids": "10:ddfe2520"
+    },
+    "settings": "6a82c70e",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.6772149445023388
+  },
+  "stellar-nursery@{\"placement\":\"Grid\",\"num_black_holes\":3}": {
+    "rows": {
+      "bh_list": "3:09a9d475",
+      "stars": "100:1079fa26",
+      "planets": "15:e84ea621",
+      "gas_giants": "2:fa17aede",
+      "asteroids": "10:30967a8d"
+    },
+    "settings": "52349abf",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.4402238796465099
+  },
+  "stellar-nursery@{\"init_velocity\":60}": {
+    "rows": {
+      "bh_list": "1:22942014",
+      "stars": "100:f2d354bf",
+      "planets": "15:a3d3a992",
+      "gas_giants": "2:2d9ab145",
+      "asteroids": "10:9e2d6bda"
+    },
+    "settings": "69b631d5",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_micro_stars\":40}": {
+    "rows": {
+      "bh_list": "1:90eecdae",
+      "stars": "140:513eeca4",
+      "planets": "15:07c017ab",
+      "gas_giants": "2:5d262dea",
+      "asteroids": "10:7a8dd9f7"
+    },
+    "settings": "5feb2b12",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.15814722189679742
+  },
+  "stellar-nursery@{\"num_stars\":0}": {
+    "rows": {
+      "bh_list": "1:34050b57",
+      "planets": "15:478cd460",
+      "gas_giants": "2:1818451d",
+      "asteroids": "10:dd4279e1"
+    },
+    "settings": "cdf75631",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.1414734951686114
+  },
+  "stellar-nursery@{\"num_stars\":3}": {
+    "rows": {
+      "bh_list": "1:fe6ad670",
+      "stars": "3:e063bc83",
+      "planets": "15:8709113f",
+      "gas_giants": "2:e43d4ed5",
+      "asteroids": "10:86ba067e"
+    },
+    "settings": "8c1d280a",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.11231452925130725
+  },
+  "stellar-nursery@{\"num_planets\":0}": {
+    "rows": {
+      "bh_list": "1:9c2dcd9f",
+      "stars": "100:e63f72c2",
+      "gas_giants": "2:c302d31a",
+      "asteroids": "10:7be718df"
+    },
+    "settings": "361188d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.8018613911699504
+  },
+  "stellar-nursery@{\"num_planets\":3}": {
+    "rows": {
+      "bh_list": "1:6781a04a",
+      "stars": "100:989d78f7",
+      "planets": "3:0e86acaa",
+      "gas_giants": "2:81cd3829",
+      "asteroids": "10:3fa4de32"
+    },
+    "settings": "2960d73f",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.34210358769632876
+  },
+  "stellar-nursery@{\"num_gas_giants\":0}": {
+    "rows": {
+      "bh_list": "1:0922a31d",
+      "stars": "100:36c0d5e0",
+      "planets": "15:4907a100",
+      "asteroids": "10:e67f2994"
+    },
+    "settings": "fd5027fa",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.742948524421081
+  },
+  "stellar-nursery@{\"num_gas_giants\":3}": {
+    "rows": {
+      "bh_list": "1:002f421d",
+      "stars": "100:2f36afcb",
+      "planets": "15:d9829b03",
+      "gas_giants": "3:dad10d32",
+      "asteroids": "10:0c8eff0a"
+    },
+    "settings": "17457e17",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.49332174635492265
+  },
+  "stellar-nursery@{\"num_asteroids\":0}": {
+    "rows": {
+      "bh_list": "1:c9870109",
+      "stars": "100:d56a1dca",
+      "planets": "15:8cc05d87",
+      "gas_giants": "2:2206df71"
+    },
+    "settings": "b0354773",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.13563945004716516
+  },
+  "stellar-nursery@{\"num_asteroids\":3}": {
+    "rows": {
+      "bh_list": "1:74523e9c",
+      "stars": "100:ffd1ab31",
+      "planets": "15:88de86be",
+      "gas_giants": "2:cd5d761d",
+      "asteroids": "3:b8f64727"
+    },
+    "settings": "290ef44a",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.8583916602656245
+  },
+  "stellar-nursery@{\"num_comets\":0}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_comets\":3}": {
+    "rows": {
+      "bh_list": "1:9a101422",
+      "stars": "100:ce731e47",
+      "planets": "15:ff8c9ccb",
+      "gas_giants": "2:5adbde20",
+      "asteroids": "10:5e9f5daa",
+      "comets": "3:0b3ad94d"
+    },
+    "settings": "5ee7d9db",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.14764311164617538
+  },
+  "stellar-nursery@{\"num_black_holes\":0}": {
+    "rows": {
+      "stars": "100:1bbad7f5",
+      "planets": "15:51caf555",
+      "gas_giants": "2:545dc694",
+      "asteroids": "10:1de4778b"
+    },
+    "settings": "3f608a83",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.1956559238024056
+  },
+  "stellar-nursery@{\"num_black_holes\":3}": {
+    "rows": {
+      "bh_list": "3:5fa4e412",
+      "stars": "100:49251201",
+      "planets": "15:080bf003",
+      "gas_giants": "2:a7573c8b",
+      "asteroids": "10:cb118f65"
+    },
+    "settings": "74a53dd6",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.41649100184440613
+  },
+  "stellar-nursery@{\"num_neutron_stars\":0}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_neutron_stars\":3}": {
+    "rows": {
+      "bh_list": "1:220cb2e4",
+      "stars": "100:5fcc9445",
+      "planets": "15:f21c06c6",
+      "gas_giants": "2:c2b97ff9",
+      "asteroids": "10:3aeb426c",
+      "neutron_stars": "3:7d1c960c"
+    },
+    "settings": "5f123c81",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.15651263762265444
+  },
+  "stellar-nursery@{\"num_white_dwarfs\":0}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_white_dwarfs\":3}": {
+    "rows": {
+      "bh_list": "1:2e4dafbd",
+      "stars": "100:8051898d",
+      "planets": "15:6a3c90bc",
+      "gas_giants": "2:0a1ab308",
+      "asteroids": "10:3b97035c",
+      "white_dwarfs": "3:593998be"
+    },
+    "settings": "caa07ae5",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.8018131912685931
+  },
+  "stellar-nursery@{\"num_micro_stars\":0}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"num_micro_stars\":3}": {
+    "rows": {
+      "bh_list": "1:c028330c",
+      "stars": "103:7dbdd4a9",
+      "planets": "15:4e21df9b",
+      "gas_giants": "2:cc03c33f",
+      "asteroids": "10:18c9f96e"
+    },
+    "settings": "6ef451b5",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.47184418025426567
+  },
+  "stellar-nursery@{\"placement\":\"Circular\"}": {
+    "rows": {
+      "bh_list": "1:40803945",
+      "stars": "100:07b8c448",
+      "planets": "15:ebf71004",
+      "gas_giants": "2:b7071d41",
+      "asteroids": "10:bd41275b"
+    },
+    "settings": "91338166",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.861061472678557
+  },
+  "stellar-nursery@{\"placement\":\"Multi-Ring\"}": {
+    "rows": {
+      "bh_list": "1:638f640f",
+      "stars": "100:2e9fdd20",
+      "planets": "15:6efc78bd",
+      "gas_giants": "2:2201f156",
+      "asteroids": "10:1c313a1e"
+    },
+    "settings": "c5a41bdf",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.861061472678557
+  },
+  "stellar-nursery@{\"placement\":\"Random\"}": {
+    "rows": {
+      "bh_list": "1:5cc46c2d",
+      "stars": "100:318cd351",
+      "planets": "15:07923a4f",
+      "gas_giants": "2:308e952b",
+      "asteroids": "10:f3e65925"
+    },
+    "settings": "e41853d0",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.26305869268253446
+  },
+  "stellar-nursery@{\"placement\":\"Grid\"}": {
+    "rows": {
+      "bh_list": "1:dcfe67ce",
+      "stars": "100:d7651012",
+      "planets": "15:9771d9fc",
+      "gas_giants": "2:0c899ac5",
+      "asteroids": "10:88614f8f"
+    },
+    "settings": "a33f67ad",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.33364653470925987
+  },
+  "stellar-nursery@{\"placement\":\"Empty\"}": {
+    "rows": {
+      "bh_list": "1:1f73d335",
+      "stars": "100:14b7fdde",
+      "planets": "15:e31bac71",
+      "gas_giants": "2:18d6607a",
+      "asteroids": "10:fcf660c7"
+    },
+    "settings": "b6ffc0a2",
+    "zoom": 1.5,
+    "pan": [
+      0,
+      0
+    ],
+    "tail": 0.861061472678557
   }
 }
