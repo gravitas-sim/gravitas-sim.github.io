@@ -9671,8 +9671,8 @@
       "family": "generated populations around one dominant mass",
       "planning": "CORRECT",
       "owner": 482,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (Static small holes turn 0 radians and cannot perturb one another) (D-R4-482-02)",
+      "disposition": "REVISED",
+      "reason": "Revised: the small holes are Orbiting with a bounded step and the card says they perturb each other and merge with the heavy hole (revision 2, the old world retained) (D-R4-482-05)",
       "pr": null
     },
     {
