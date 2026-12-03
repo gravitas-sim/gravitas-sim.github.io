@@ -151,8 +151,8 @@ const LAGRANGE_POINTS = {
       title: 'Two stars and a speck',
       time: { speed: 30, paused: true },
       setup: LAB,
-      body: `Two stars orbit each other on a circle: one like the Sun, one about
-             a thirtieth of its mass, eight astronomical units apart. The small
+      body: `Two stars orbit each other on a circle: one like the Sun, one with
+             about three hundredths of its mass, eight astronomical units apart. The small
              red dot is a tracer — a grain of dust, a spacecraft, an asteroid.
              It is light enough that neither star notices it at all.
              \n\nThat arrangement has a name: the <strong>circular restricted

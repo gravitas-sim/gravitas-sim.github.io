@@ -423,11 +423,14 @@ export const WHY_RINGS = {
       time: { speed: 0.4, paused: false },
       setup: { scenario: 'Roche Pass', seed: 'roche-pass', paused: false },
       body: `This is a scale model with Newtonian gravity and nothing else: a planet and a
-             loose clump of 60 particles on an orbit that passes 1.3 planet radii from the
-             planet&rsquo;s center, inside both limits for the clump&rsquo;s density, as
-             Shoemaker-Levy 9 did. Watch the pass. The clump is drawn out into a stream,
-             about sixteen times longer than it was. The clump is a softened swarm, not a
-             rock: it is a picture of the tide, not of the comet&rsquo;s fragments.`,
+             loose clump of 60 particles on an orbit whose closest point is 1.3 planet radii
+             from the planet&rsquo;s center, inside both limits for the clump&rsquo;s density,
+             as Shoemaker-Levy 9 did. Watch the pass. The clump is drawn out into a stream,
+             roughly ten to twenty times longer than it was. How close the middle of the
+             clump actually goes depends on the step the engine takes: measured, it passes
+             between 1.3 and about 2.5 planet radii out, so the stream is what to look for
+             and its exact figures are not. The clump is a softened swarm, not a rock: it is
+             a picture of the tide, not of the comet&rsquo;s fragments.`,
       tip: 'Let it run through the closest point. The line the particles leave is the stream.',
     },
     {

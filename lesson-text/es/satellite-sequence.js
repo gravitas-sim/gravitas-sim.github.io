@@ -124,7 +124,7 @@ export const WHY_RINGS = {
     },
     'a-pass-inside-the-limit': {
       title: 'Un cúmulo en un paso dentro del límite',
-      body: 'Es un modelo a escala con gravedad newtoniana y nada más: un planeta y un cúmulo suelto de 60 partículas en una órbita que pasa a 1,3 radios del centro del planeta, dentro de los dos límites para la densidad del cúmulo, como hizo Shoemaker-Levy 9. Mira el paso. El cúmulo se estira en un chorro, unas dieciséis veces más largo que antes. El cúmulo es un enjambre suavizado, no una roca: es un dibujo de la marea, no de los fragmentos del cometa.',
+      body: 'Es un modelo a escala con gravedad newtoniana y nada más: un planeta y un cúmulo suelto de 60 partículas en una órbita cuyo punto más cercano está a 1,3 radios del centro del planeta, dentro de los dos límites para la densidad del cúmulo, como hizo Shoemaker-Levy 9. Mira el paso. El cúmulo se estira en un chorro, de diez a veinte veces más largo que antes. Cuánto se acerca de verdad el centro del cúmulo depende del paso que da el motor: medido, pasa entre 1,3 y unos 2,5 radios del planeta, así que lo que hay que buscar es el chorro y no sus cifras exactas. El cúmulo es un enjambre suavizado, no una roca: es un dibujo de la marea, no de los fragmentos del cometa.',
       tip: 'Déjalo correr por el punto más cercano. La línea que dejan las partículas es el chorro.',
     },
     'where-the-gap-falls': {

@@ -3085,7 +3085,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "538d500ebb916f2f56ca1fc95cd9f84c78c37b2f4052dc136fe84baec171301b",
+      "hash": "0b0ff8a192b776e2fbfac420719667e118393ff242d345a10e61916d0a57a66e",
       "depth_guidance": {
         "quantitative": {
           "en": "Students judge how far an interior sits from the heating maximum and how wide the band of acceptable Q is at fixed k2.",
@@ -3658,7 +3658,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "59ad3def8e0060271d480c85a5e19373de2b36a5756f105b4e0043f6c5ee6891"
+      "hash": "72ee3e45c3efb3e264ceb04ca5086fe7f898bba699f0a62890e066136dd2e7d0"
     },
     {
       "id": "investigation:leavitts-law",
@@ -6736,7 +6736,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "8b9082ca7fe85fb5f3d77957725a03d11ee38b29e3707d847271da1576bebe11",
+      "hash": "bbd1c340ae0172f142e1d48ea47865007f264766d5abd86c592acc3048edb3f7",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",
