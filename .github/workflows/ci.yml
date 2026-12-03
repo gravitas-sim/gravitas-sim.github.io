@@ -183,9 +183,10 @@ jobs:
   # 1,100 of its 1,300 seconds on a good run and passed 30 minutes on a slow
   # runner (the Jest step was cancelled at 28 minutes on two attempts of one
   # pull request). They run in the `jest` shards below, in parallel with this
-  # job, which keeps everything else exactly once. This job took 175 seconds on
-  # run 47189914658 without them; its limit is 10 minutes, about three times
-  # that, and no timeout in this file is higher than it was.
+  # job, which keeps everything else exactly once. This job took 162 to 175
+  # seconds without them on three runs (47189914658, 47196269069 and
+  # 47204014015); its limit is 10 minutes, about three and a half times the
+  # longest, and no timeout in this file is higher than it was.
   checks:
     name: Lint and validation
     if: ${{ !github.event.pull_request.draft }}
@@ -425,10 +426,11 @@ jobs:
     name: Unit and integration tests ${{ matrix.shard }}/${{ strategy.job-total }}
     if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
-    # The longest shard job took 527 seconds (8.8 minutes) on run 47189914658,
-    # 345 to 498 of them the tests. Fifteen minutes is 1.7 times that, and more
-    # than the 1.55 times a slow runner took the old single step (1,692 seconds
-    # against 1,100 on 47154685746).
+    # The shard jobs took 341, 416 and 500 seconds on run 47204014015 (the
+    # tests 304, 386 and 478 of them) and at worst 710 on 47196269069, which had
+    # an earlier plan. Fifteen minutes is 1.8 times the longest of the final
+    # plan, 1.27 times that worst, and more than the 1.55 times a slow runner
+    # took the old single step (1,692 seconds against 1,100 on 47154685746).
     timeout-minutes: 15
     strategy:
       fail-fast: false
@@ -491,7 +493,7 @@ jobs:
     if: ${{ !cancelled() && !github.event.pull_request.draft }}
     needs: [jest]
     runs-on: ubuntu-24.04
-    # 42 seconds on run 47189914658, of which 15 the documentation check.
+    # 35 to 43 seconds on the three runs, 13 to 15 of them the documentation check.
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
