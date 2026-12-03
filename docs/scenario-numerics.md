@@ -5,15 +5,15 @@ lesson quotes, over a lesson-length run at the speed the lesson declares and the
 step the lesson pins (1/60 s a frame, `docs/lesson-step-pins.md`), and what
 happens to each of those when the step is halved and doubled.
 
-| What | Where |
-| --- | --- |
-| The method (committed before any number) | `js/validation/scenarioRuns.js`, `js/validation/scenarioSpecs.js`, `tools/scenario-numerics.mjs` |
-| The record | `tests/fixtures/scenario-numerics/record.json` |
-| The lesson figures, from the engine | `tools/scenario-lesson-numbers.mjs` (rows in the same record) |
-| The budgets | `js/validation/scenarioBudgets.js`, written by `node tools/scenario-numerics.mjs --budgets` |
-| The check | the group "Lesson scenario numerics" of `npm run validate:physics` (`js/validation/groups/lesson-scenarios.js`) |
-| Tests | `tests/scenarioNumerics.test.js` |
-| Register | D-R4-345-01 to D-R4-345-07 |
+| What                                     | Where                                                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| The method (committed before any number) | `js/validation/scenarioRuns.js`, `js/validation/scenarioSpecs.js`, `tools/scenario-numerics.mjs`                |
+| The record                               | `tests/fixtures/scenario-numerics/record.json`                                                                  |
+| The lesson figures, from the engine      | `tools/scenario-lesson-numbers.mjs` (rows in the same record)                                                   |
+| The budgets                              | `js/validation/scenarioBudgets.js`, written by `node tools/scenario-numerics.mjs --budgets`                     |
+| The check                                | the group "Lesson scenario numerics" of `npm run validate:physics` (`js/validation/groups/lesson-scenarios.js`) |
+| Tests                                    | `tests/scenarioNumerics.test.js`                                                                                |
+| Register                                 | D-R4-345-01 to D-R4-345-07                                                                                      |
 
 ## The method
 
@@ -75,7 +75,59 @@ failure; a failure is reported.
 
 ## What was measured
 
-<!--tables-->
+Every budgeted scene, read over its lesson run (energy and angular momentum: the largest relative drift before the first engine event; "Halved" and "Doubled": the relative change in the central reading when the engine's step is halved and doubled; "Model": whether the model conserves what the sum counts):
+
+| Scene                                            | Lesson steps | Speed | Step the engine takes | Run             | Energy drift | Angular momentum drift | Central reading         |     Halved |    Doubled | Model                       |
+| ------------------------------------------------ | -----------: | ----: | --------------------- | --------------- | -----------: | ---------------------: | ----------------------- | ---------: | ---------: | --------------------------- |
+| keplers-2nd-law                                  |            3 |     5 | 9 x 0.0463            | 120 s           |      0.00139 |               7.42e-15 | Eccentric Orbiter       |  0.0000151 | 0.00000628 | closed                      |
+| retrograde-mars                                  |            1 |     4 | 4 x 0.0833            | 120 s           |   0.00000661 |                6.4e-15 | Mars                    |  0.0000319 |  0.0000618 | closed                      |
+| transit-lab                                      |            1 |  0.03 | 7 x 0.000357          | 120 s           |   0.00000137 |               1.49e-14 | HD 209458 b             |  0.0000167 |  0.0000319 | closed                      |
+| blended-binary                                   |            1 |  0.03 | 7 x 0.000357          | 120 s           |   0.00000239 |                 0.0333 | HD 209458 b             |  0.0000167 |  0.0000319 | not conserved: movingSource |
+| interstellar-visitor                             |            1 |   0.8 | 7 x 0.00952           | 120 s           |      9.17e-8 |               2.47e-14 | Earth                   |  0.0000184 |  0.0000368 | closed                      |
+| exoplanet-characterization-lab                   |           15 |  0.03 | 1 x 0.0025            | 120 s           |    0.0000671 |               6.87e-15 | HD 209458 b             |  0.0000876 |   0.000105 | closed                      |
+| habitable-zone-lab@3:habitable_zone_optimism=1.7 |            1 |     3 | 5 x 0.05              | 120 s           |   0.00000355 |               1.06e-14 | Earth                   |    3.66e-7 | 0.00000337 | closed                      |
+| trappist-1-system@0.03:habitable_zone_optimism=1 |            3 |  0.03 | 5 x 0.0005            | 120 s           |   0.00000746 |               4.97e-15 | TRAPPIST-1b             | 0.00000779 |  0.0000313 | closed                      |
+| spiral-galaxy                                    |            1 |     2 | 17 x 0.0098           | 30 s            |      0.00363 |                1.8e-15 | Disc star 1             |     0.0479 |     0.0659 | closed                      |
+| milky-way-rotation                               |            3 |     2 | 17 x 0.0098           | 30 s            |        0.179 |                0.00879 | Disc star 1             |    0.00396 |     0.0573 | not conserved: halo         |
+| coma-cluster                                     |            1 |   1.5 | 13 x 0.00962          | 120 s           |        0.358 |                   2.18 | IC 3949                 |          0 |          0 | not conserved: halo         |
+| earth-moon-system                                |            1 |     1 | 1 x 0.0833            | 120 s           |   0.00000443 |                9.6e-15 | Luna                    |   0.000127 |   0.000249 | closed                      |
+| three-body-sensitivity-lab                       |            2 |     1 | 1 x 0.0833            | 200 s of play   |     0.000385 |               1.93e-15 | Alpha                   |   0.000821 |   0.000367 | closed                      |
+| binary-pair                                      |            1 |    20 | 12 x 0.139            | 120 s           |   0.00000121 |               1.49e-14 | Star B                  |    4.44e-7 |    3.85e-7 | closed                      |
+| galilean-resonance@250                           |            4 |   250 | 21 x 0.992            | 120 s           |      1.93e-7 |               1.28e-14 | Io                      |  0.0000204 |  0.0000817 | closed                      |
+| broken-laplace-resonance                         |            1 |   250 | 21 x 0.992            | 120 s           |       1.9e-7 |               2.53e-14 | Io                      |  0.0000212 |  0.0000848 | closed                      |
+| pluto-and-neptune                                |            2 |  7500 | 11 x 56.8             | 120 s           |   0.00000206 |               2.44e-14 | Pluto                   |  0.0000602 |   0.000236 | closed                      |
+| jupiter-trojans                                  |            2 |   150 | 4 x 3.13              | 120 s           |      4.81e-9 |               1.03e-14 | L4 probe                |  0.0000347 |   0.000139 | closed                      |
+| binary-planet-lab                                |            7 |   750 | 63 x 0.992            | 47700 s of play |   0.00000171 |               1.32e-14 | Planet                  |  0.0000901 |   0.000353 | closed                      |
+| circumbinary-planet-lab                          |            4 |  1500 | 63 x 1.98             | 47700 s of play |   0.00000684 |               5.13e-15 | Planet                  |    5.05e-7 | 0.00000202 | closed                      |
+| gravity-assist-lab                               |            4 |   400 | 64 x 0.521            | 30 s            |        2e-12 |               6.01e-11 | Spacecraft              | 0.00000202 | 0.00000809 | closed                      |
+| gravity-assist-heliocentric                      |            2 |     3 | 1 x 0.25              | 120 s           |     1.52e-11 |               1.05e-14 | Spacecraft              |  0.0000046 |  0.0000184 | closed                      |
+| orbital-transfer-lab                             |            1 |    60 | 13 x 0.385            | 120 s           |      4.44e-9 |               3.06e-14 | Spacecraft              |  0.0000739 |   0.000295 | closed                      |
+| lagrange-point-lab                               |            3 |    30 | 9 x 0.278             | 120 s           |     6.23e-14 |               3.09e-14 | Tracer                  |    6.32e-9 |       2e-7 | closed                      |
+| stage:starPair-2-2                               |            1 |     1 | 1 x 0.0833            | 120 s           |      8.68e-7 |               6.77e-15 | Star B                  | 0.00000575 |  0.0000107 | closed                      |
+| stage:starPair-3-1                               |            1 |     1 | 1 x 0.0833            | 120 s           |      8.68e-7 |               4.69e-15 | Star B                  | 0.00000575 |  0.0000107 | closed                      |
+| stage:hole                                       |            1 |     1 | 1 x 0.0833            | 120 s           |     0.000232 |               5.54e-15 | Orbiter 1               |    0.00012 |   0.000721 | closed                      |
+| stage:system                                     |            1 |     1 | 1 x 0.0833            | 120 s           |    0.0000139 |               8.26e-15 | Test planet             |  0.0000716 |    0.00013 | closed                      |
+| tidal-disruption-event                           |            1 |   0.5 | 1 x 0.0417            | 120 s           |            0 |                      0 | Doomed star             |    0.00466 |     0.0702 | events: 2316 absorption     |
+| solar-system@1:seed=Solar System                 |            1 |     1 | 2 x 0.0417            | 120 s           |      1.41e-7 |               3.05e-15 | Earth                   |    6.48e-7 | 0.00000313 | events: 1 collision         |
+| roche-pass                                       |            1 |   0.4 | 2 x 0.0167            | 120 s           |      0.00104 |               3.57e-16 | Rubble 1                |      0.502 |      0.533 | events: 99143 collision     |
+| ring-gap                                         |            1 |     4 | 4 x 0.0833            | 120 s           |      1.45e-9 |               2.13e-15 | Resonant moon           | 0.00000487 |  0.0000196 | events: 27858 collision     |
+| stage:equalMass                                  |            1 |     1 | 1 x 0.0833            | 120 s           |        0.102 |                    1.8 | Orbiting the black hole |    0.00119 |     0.0129 | not conserved: movingSource |
+
+| Chaotic scene              | Spread over step, half, double | Halved step parts from the step by 0.1%, 1%, 10% of the system (simulated s) | The same in periods of the central body | Final distance between them (share of the system) |
+| -------------------------- | -----------------------------: | ---------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------: |
+| three-body-sensitivity-lab |                       0.000822 | 1.67, 6.67, -                                                                | 0.0624, 0.25, -                         |                                             0.077 |
+| galilean-resonance@250     |                       0.000102 | 18100, -, -                                                                  | 26.6, -, -                              |                                           0.00812 |
+| broken-laplace-resonance   |                       0.000106 | 17900, -, -                                                                  | 26.3, -, -                              |                                           0.00847 |
+| pluto-and-neptune          |                       0.000296 | 62500, 519000, -                                                             | 1.8, 14.9, -                            |                                            0.0771 |
+| jupiter-trojans            |                       0.000173 | 9130, 70400, -                                                               | 5.47, 42.2, -                           |                                            0.0119 |
+| binary-planet-lab          |                       0.000443 | 3130, 30000, -                                                               | 8.82, 84.6, -                           |                                            0.0165 |
+| circumbinary-planet-lab    |                     0.00000253 | -, -, -                                                                      | -, -, -                                 |                                          0.000118 |
+| lagrange-point-lab         |                        2.06e-7 | -, -, -                                                                      | -, -, -                                 |                                        0.00000125 |
+
+A dash in the parting columns means the halved run never parts from the unhalved by
+that much in the run. A scene whose model does not conserve energy by design
+(`not conserved` or `events` in the last column) is given no drift budget: its
+figures are the model's, and the scheme's cannot be read from them.
 
 The two-body, planetary and stage scenes are the scheme alone: energy drift from
 1e-13 to 1.4e-3 (the Kepler 2nd Law scene, symplectic Euler at its 0.05 cap, is
@@ -141,19 +193,19 @@ band its `validate` accepts, the figure its rubric says. 60 of the 71 rows that
 say within or outside are within; the 11 that are outside are two findings, below.
 The tables list what is graded; the rest is in the record.
 
-| Lesson | Step | Scene | The figure | The lesson says | The engine gives |
-| --- | --- | --- | --- | --- | --- |
-| missing-mass | weigh-the-cluster-by-its | coma-cluster | dynamical mass (M☉) | 1756 +- 180 | 1758 |
-| missing-mass | now-compare | coma-cluster | dynamical over visible mass | 18.3 +- 4 | 18.31 |
-| comets-and-the-sun | orbit-ends | solar-system | Halley, closest and furthest (AU) | 0.59 and 35.30 (4% accepted) | 0.586 and 35.30 |
-| comets-and-the-sun | temperature-at-the-ends | solar-system | Halley, K at each end | 360 and 46 (2% accepted) | 359.9 and 46.4 |
-| comets-and-the-sun | watch-the-tails | solar-system | Wild 2, Hartley 2, Shoemaker-Levy 9 closest (AU) | 1.59, 1.05, beyond 5.4 | 1.59, 1.05, 5.40 |
-| lagrange-points | read-the-constant | lagrange-point-lab | change in the Jacobi constant over the run | read to three figures | 7.5e-8 |
-| butterfly-effect | how-long-does-a-prediction | three-body-sensitivity-lab | e-folding time, 11.5 tau = 95 s +- 12 | 7.2 to 9.3 s | 8.258 (step), 8.247 (half), 8.282 (double), 8.240 (Velocity Verlet) |
-| butterfly-effect | linear-in-numbers | binary-pair | the control's separation, and that it is refused a tau | linear; "suppose" 100,000 km | 79,730 km after four orbits at every step, linear, no tau |
-| when-orbits-lock | record-the-laplace-libration | galilean-resonance | centre, amplitude, period | 180 (within 20), near 26, 1200 to 3200 days | 179.5, 26.4, 2165 at the step; 27.2 and 23.3 at half and double the step |
-| when-orbits-lock | measure-the-four-periods | galilean-resonance | Europa over Io period | 2.0075 | 2.0075 |
-| when-orbits-lock | capture-pluto-s-libration | pluto-and-neptune | centre, amplitude, period, ratio | 180, near 80, 12,000 to 30,000 y, 1.5 | 180.0, 80.2, 19,558 y, 1.5003; the same at half and double the step |
+| Lesson             | Step                         | Scene                      | The figure                                             | The lesson says                             | The engine gives                                                         |
+| ------------------ | ---------------------------- | -------------------------- | ------------------------------------------------------ | ------------------------------------------- | ------------------------------------------------------------------------ |
+| missing-mass       | weigh-the-cluster-by-its     | coma-cluster               | dynamical mass (M☉)                                    | 1756 +- 180                                 | 1758                                                                     |
+| missing-mass       | now-compare                  | coma-cluster               | dynamical over visible mass                            | 18.3 +- 4                                   | 18.31                                                                    |
+| comets-and-the-sun | orbit-ends                   | solar-system               | Halley, closest and furthest (AU)                      | 0.59 and 35.30 (4% accepted)                | 0.586 and 35.30                                                          |
+| comets-and-the-sun | temperature-at-the-ends      | solar-system               | Halley, K at each end                                  | 360 and 46 (2% accepted)                    | 359.9 and 46.4                                                           |
+| comets-and-the-sun | watch-the-tails              | solar-system               | Wild 2, Hartley 2, Shoemaker-Levy 9 closest (AU)       | 1.59, 1.05, beyond 5.4                      | 1.59, 1.05, 5.40                                                         |
+| lagrange-points    | read-the-constant            | lagrange-point-lab         | change in the Jacobi constant over the run             | read to three figures                       | 7.5e-8                                                                   |
+| butterfly-effect   | how-long-does-a-prediction   | three-body-sensitivity-lab | e-folding time, 11.5 tau = 95 s +- 12                  | 7.2 to 9.3 s                                | 8.258 (step), 8.247 (half), 8.282 (double), 8.240 (Velocity Verlet)      |
+| butterfly-effect   | linear-in-numbers            | binary-pair                | the control's separation, and that it is refused a tau | linear; "suppose" 100,000 km                | 79,730 km after four orbits at every step, linear, no tau                |
+| when-orbits-lock   | record-the-laplace-libration | galilean-resonance         | centre, amplitude, period                              | 180 (within 20), near 26, 1200 to 3200 days | 179.5, 26.4, 2165 at the step; 27.2 and 23.3 at half and double the step |
+| when-orbits-lock   | measure-the-four-periods     | galilean-resonance         | Europa over Io period                                  | 2.0075                                      | 2.0075                                                                   |
+| when-orbits-lock   | capture-pluto-s-libration    | pluto-and-neptune          | centre, amplitude, period, ratio                       | 180, near 80, 12,000 to 30,000 y, 1.5       | 180.0, 80.2, 19,558 y, 1.5003; the same at half and double the step      |
 
 **Two figures the engine does not give as the lesson said.**
 
@@ -201,13 +253,13 @@ The tables list what is graded; the rest is in the record.
 
 ## Consuming the sandbox science changes (458 to 461 and 496)
 
-| Prompt | State | Lesson figures it recorded as moved |
-| --- | --- | --- |
-| 458 (step policy) | **NOT RUN**: conditional on the step-policy gate, which did not run | none |
-| 459 (what pulls on what) | landed | none: its table counts 86 setup steps over 28 scenarios and changes readers, not readings |
-| 460 (encounter rules) | landed | none: "no lesson quotes a simulated fragment count" (D-R4-460-04) |
-| 461 (readouts) | landed | none: "no lesson reading moved: the label, lesson and investigation goldens pass unchanged" (D-R4-461-01) |
-| 496 (the camera never changes the world) | landed | none quoted; the cull no longer removes bodies |
+| Prompt                                   | State                                                               | Lesson figures it recorded as moved                                                                       |
+| ---------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| 458 (step policy)                        | **NOT RUN**: conditional on the step-policy gate, which did not run | none                                                                                                      |
+| 459 (what pulls on what)                 | landed                                                              | none: its table counts 86 setup steps over 28 scenarios and changes readers, not readings                 |
+| 460 (encounter rules)                    | landed                                                              | none: "no lesson quotes a simulated fragment count" (D-R4-460-04)                                         |
+| 461 (readouts)                           | landed                                                              | none: "no lesson reading moved: the label, lesson and investigation goldens pass unchanged" (D-R4-461-01) |
+| 496 (the camera never changes the world) | landed                                                              | none quoted; the cull no longer removes bodies                                                            |
 
 Checked rather than taken from the rows: each of the 28 scenarios was built as the
 lesson builds it at v4 2a33b0102 (the tip at which 459's table was counted, before
@@ -225,24 +277,24 @@ apart, D-R4-466-10).
 
 ## The scenario prompts' lesson tables (462 to 466, 482)
 
-| Prompt | Lessons a correction moved | Confirmed against this run |
-| --- | --- | --- |
-| 462 (planetary) | `comets-and-the-sun`: Halley 0.59 and 35.30 AU, 360 K and 46 K, the contrast moved to ISON (steps revised under new ids, #778) | agreement: 0.586 and 35.30 AU, 359.9 and 46.4 K, the 4% and 2% bands hold; Halley's least distance through its first perihelion is 0.58600, 0.58600 and 0.58599 at the step, half and double; the other rows were "none" |
-| 463 (binaries, flybys) | `lagrange-points` (mu 0.0291; the "thirtieth" listed and not changed); the gravity-assist cards only; `binary-star-system` is named by no lesson | agreement on mu and the Jacobi constant; the "thirtieth" repaired here (above) |
-| 464 (moons, rings) | none moved | agreement on 2.0075 and the Laplace and Pluto figures; **disagreement found on Roche Pass**, repaired here (above) |
-| 465 (compact objects) | none: no lesson names the scenes | nothing to confirm |
-| 466 (galaxies, swarms) | `missing-mass` (the Coma members start apart); the disc cards only | agreement: 1758 against 1756 +- 180, 18.31 against 18.3 +- 4; the quoted R is 0.12% stale and inside |
-| 482 (black-hole populations) | none: no lesson, investigation or course names any of its twelve scenes | confirmed: none of the 28 lesson scenarios or the 5 stages is one of them |
+| Prompt                       | Lessons a correction moved                                                                                                                       | Confirmed against this run                                                                                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 462 (planetary)              | `comets-and-the-sun`: Halley 0.59 and 35.30 AU, 360 K and 46 K, the contrast moved to ISON (steps revised under new ids, #778)                   | agreement: 0.586 and 35.30 AU, 359.9 and 46.4 K, the 4% and 2% bands hold; Halley's least distance through its first perihelion is 0.58600, 0.58600 and 0.58599 at the step, half and double; the other rows were "none" |
+| 463 (binaries, flybys)       | `lagrange-points` (mu 0.0291; the "thirtieth" listed and not changed); the gravity-assist cards only; `binary-star-system` is named by no lesson | agreement on mu and the Jacobi constant; the "thirtieth" repaired here (above)                                                                                                                                           |
+| 464 (moons, rings)           | none moved                                                                                                                                       | agreement on 2.0075 and the Laplace and Pluto figures; **disagreement found on Roche Pass**, repaired here (above)                                                                                                       |
+| 465 (compact objects)        | none: no lesson names the scenes                                                                                                                 | nothing to confirm                                                                                                                                                                                                       |
+| 466 (galaxies, swarms)       | `missing-mass` (the Coma members start apart); the disc cards only                                                                               | agreement: 1758 against 1756 +- 180, 18.31 against 18.3 +- 4; the quoted R is 0.12% stale and inside                                                                                                                     |
+| 482 (black-hole populations) | none: no lesson, investigation or course names any of its twelve scenes                                                                          | confirmed: none of the 28 lesson scenarios or the 5 stages is one of them                                                                                                                                                |
 
 ## Recorded engine limits against the lessons
 
-| Limit | What the lesson scenes do |
-| --- | --- |
+| Limit                                                               | What the lesson scenes do                                                                                                                                                                                                                                           |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | A fast rocky collision loses a tenth of each body's mass (D-R10-13) | The engine makes debris above relative speed 15; the only debris in any two-minute lesson run is the tidal event's 12 fragments (not a rocky collision); the Roche Pass, ring and Solar System runs register contacts and make none. No lesson number depends on it |
-| Inspiral is unvalidated (D-R10-13) | No lesson scene has a hole that can move and decay: every lesson hole is Static |
-| The canvas-size cull (D-DECOMP-34), removed by 496 | No body leaves a lesson run for leaving the view (the Solar System count above) |
-| The black hole's grace-period clock (D-DECOMP-34) | The clock runs only for a hole made during a run (`isNewlyCreated`); no lesson run makes one: the hole count is the same before and after in all 40 runs. The equal-mass pair's star is absorbed by its static hole at 235 s of play, which makes no hole |
-| The Roche Pass control's sensitivity (D-R10-88) | The one lesson figure that depends on it: stated in the step (above) |
+| Inspiral is unvalidated (D-R10-13)                                  | No lesson scene has a hole that can move and decay: every lesson hole is Static                                                                                                                                                                                     |
+| The canvas-size cull (D-DECOMP-34), removed by 496                  | No body leaves a lesson run for leaving the view (the Solar System count above)                                                                                                                                                                                     |
+| The black hole's grace-period clock (D-DECOMP-34)                   | The clock runs only for a hole made during a run (`isNewlyCreated`); no lesson run makes one: the hole count is the same before and after in all 40 runs. The equal-mass pair's star is absorbed by its static hole at 235 s of play, which makes no hole           |
+| The Roche Pass control's sensitivity (D-R10-88)                     | The one lesson figure that depends on it: stated in the step (above)                                                                                                                                                                                                |
 
 ## Not run, and gaps
 
@@ -257,4 +309,3 @@ apart, D-R4-466-10).
 - Node 22.23.5 measured these figures; CI runs another Node. The figures that
   depend on the last bit (the chaotic parting times, the swarms' drift) carry a
   factor of three and, for the parting times, a floor a third of the measurement.
-

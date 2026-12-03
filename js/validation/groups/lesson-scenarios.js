@@ -103,7 +103,7 @@ export default async function run({ add }) {
         unit: `relative; ${run}`,
         tolerance: row.energy,
         toleranceKind: 'absolute',
-        why: `The energy the model conserves, relative to its start (to the sum of its terms where the start is nearly zero), at its largest over ${run}${base.firstEvent ? ', up to the first engine event' : ''}. Measured ${row.measured.energy} when the budget was set; the budget is three times that, rounded up. A symplectic or Verlet step has a drift that is bounded and shrinks with the step; a budget that fails means the engine, the scenario or the step changed.`,
+        why: `The energy the model conserves, relative to its start (to the sum of its terms where the start is nearly zero), at its largest over ${run}${base.firstEvent ? ', up to the first engine event' : ''}. Measured ${row.measured.energy} when the budget was set; the budget is three times that, rounded up. The schemes in use (symplectic Euler, Velocity Verlet, RK4) have an error that shrinks with the step; a budget that fails means the engine, the scenario or the step changed.`,
       });
       add({
         group: GROUP,
