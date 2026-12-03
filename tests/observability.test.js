@@ -361,7 +361,7 @@ describe('the workflow step that writes the record', () => {
   });
 
   test('the Jest report job only summarises the merged report it already wrote, and cannot fail', () => {
-    // The counts are the sum over the Jest shards (D-CI-07): the job that
+    // The counts are the sum over the Jest shards (D-CI-08): the job that
     // merges their reports writes the summary, after the merge.
     const steps = workflow.jobs['jest-report'].steps;
     const i = steps.findIndex(s =>

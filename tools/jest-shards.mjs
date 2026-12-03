@@ -3,7 +3,7 @@
 // Splitting the Jest run into shards of equal duration, and putting it back
 // -----------------------------------------------------------------------------
 // One CI job ran every Jest suite, about 1,100 seconds of a 1,300-second job,
-// and on a slow runner it passed the thirty-minute limit (D-CI-07). The run is
+// and on a slow runner it passed the thirty-minute limit (D-CI-08). The run is
 // now split across `jest` matrix jobs and put back together by `jest-report`.
 //
 // Jest's own `--shard=i/n` splits the list of files into n runs of equal FILE

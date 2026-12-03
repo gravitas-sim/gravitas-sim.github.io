@@ -178,7 +178,7 @@ jobs:
   # for 'Lint, tests and physics validation' from 20 to 30, your words quoted
   # in the commit and a register row, as D-R10-63 did."
   #
-  # 2026-12-03 (D-CI-07): the Jest suites leave this job, so the thirty minutes
+  # 2026-12-03 (D-CI-08): the Jest suites leave this job, so the thirty minutes
   # above are no longer needed here. About 24,500 tests in one job took about
   # 1,100 of its 1,300 seconds on a good run and passed 30 minutes on a slow
   # runner (the Jest step was cancelled at 28 minutes on two attempts of one
@@ -211,7 +211,7 @@ jobs:
       # Ordered cheapest-first so a formatting mistake does not wait behind a
       # longer check to be reported. The Jest suites are not here: they run in
       # the `jest` shards beside this job, and `jest-report` puts their reports
-      # back together (D-CI-07).
+      # back together (D-CI-08).
       - name: Formatting
         run: npm run format:check
 
@@ -402,7 +402,7 @@ jobs:
       - name: User manual matches the application
         run: npm run manual:check
 
-  # The Jest suites, split into three jobs of about equal duration (D-CI-07).
+  # The Jest suites, split into three jobs of about equal duration (D-CI-08).
   #
   # The split is by measured duration, not by file count: Jest's sequencer calls
   # tools/jest-shards.mjs, which plans every shard from the list of suites and
@@ -472,7 +472,7 @@ jobs:
 
   # The shards' reports put back together: one Jest report whose totals are the
   # sum over the shards, the one physics report, and the checks that need them
-  # (D-CI-07).
+  # (D-CI-08).
   #
   # `merge` fails unless every shard from 1 to N left a report, every suite Jest
   # lists ran in exactly one of them, and exactly one carries the physics
