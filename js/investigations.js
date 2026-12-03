@@ -108,6 +108,7 @@ import {
   toolFold,
   openingValues,
   startButton,
+  topUpWords,
 } from './widgets.js';
 import { wireMore } from './settingsSchema.js';
 import {
@@ -141,8 +142,7 @@ import { payloadFromSetup } from './shareState.js';
 // dynamic-imports the loader, the loader this) that a convenience re-export alone made.
 import { toast, announce, loadFailed, refuseLink } from './notify.js';
 import { captureToNotebook, setEvidenceContext } from './widgetRuntime.js';
-// Lives in its own module so the instructor answer keys, which are generated
-// in Node, can grade with the identical function this page grades with.
+// Its own module, so the instructor answer keys (generated in Node) grade with the same function.
 import { checkAnswer } from './answerCheck.js';
 import {
   UNITS,
@@ -216,8 +216,7 @@ import {
 } from './lessonScene.js';
 import * as branch from './lessonBranch.js';
 
-export { checkAnswer };
-export { closeBrowser, openBrowser };
+export { checkAnswer, closeBrowser, openBrowser };
 
 const applyShareState = command('applyShareState');
 const captureShareState = command('captureShareState');
@@ -2887,6 +2886,7 @@ export function initInvestigations({ signal } = {}) {
     },
     opts
   );
+  topUpWords();
 }
 
 /**

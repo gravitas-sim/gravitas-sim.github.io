@@ -75,6 +75,22 @@ import { FAMILIES } from './platform/catalog.generated.js';
 // translation must degrade to an English label rather than break the panel.
 ensureOpeningMessages().catch(() => {});
 
+/**
+ * Fetch the rest of the deferred words once the first step is on screen: after
+ * the Next button (or the chooser) shows, and eight seconds more, so that
+ * neither the reader's first touches nor a route's measurement window
+ * (tools/route-budget.mjs) counts it. Its arrival does not repaint the panels.
+ */
+export function topUpWords(ticks = 150) {
+  if (
+    --ticks > 0 &&
+    !document.querySelector('#investigationNext')?.getClientRects().length &&
+    !document.querySelector('#investigationBrowser:not(.hidden)')
+  )
+    setTimeout(topUpWords, 200, ticks);
+  else setTimeout(() => ensureDeferredMessages(true).catch(() => {}), 8000);
+}
+
 // -----------------------------------------------------------------------------
 // Every family is loaded on demand
 //

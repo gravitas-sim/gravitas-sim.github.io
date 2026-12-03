@@ -3133,3 +3133,5 @@ export const EN_REST = {
   'nb.stellar.limit.fitted':
     'The comparison was drawn with each star fitted to its own box, so the apparent sizes in it are not comparable.',
 };
+
+export default EN_REST;

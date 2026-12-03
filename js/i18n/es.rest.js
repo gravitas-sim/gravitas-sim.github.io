@@ -3506,3 +3506,5 @@ export const ES_REST = {
   'lessonFn.twoRunsWithTheSameAverage146':
     'Dos ejecuciones con la misma distancia media y dos fracciones distintas del año dentro de la zona. La pantalla siguiente las pone junto a tu predicción.',
 };
+
+export default ES_REST;

@@ -1,15 +1,11 @@
 // =============================================================================
 // Loading the investigation system on demand
 // -----------------------------------------------------------------------------
-// The guided lessons are half the application by weight: the six lessons'
-// content alone is 225KB of the production bundle, and the engine and its
-// instruments add another 125KB on top. Almost nobody who opens Gravitas opens
-// a lesson in the same visit, and until they do, none of it is needed.
-//
-// So the whole system loads the first time it is actually wanted: the
-// Investigations button, the keyboard shortcut, a `#investigation=` link, or
-// the front door's browse action. This module is the only part of it the
-// start-up path imports, and everything behind it arrives as its own chunk.
+// The guided lessons are half the application by weight, and almost nobody who
+// opens Gravitas opens one in the same visit. So the whole system loads the
+// first time it is wanted: the Investigations button, the keyboard shortcut, a
+// `#investigation=` link, or the front door's browse action. This module is the
+// only part of it the start-up path imports; everything behind it is a chunk.
 //
 // Loading is idempotent, and initInvestigations() runs before the promise
 // resolves, so callers never have to think about ordering.
@@ -17,6 +13,7 @@
 
 /* global addEventListener */
 import {
+  ensureOpeningMessages,
   loadFragment,
   mountFragment,
   unmountFragment,
@@ -49,22 +46,16 @@ export function ensureInvestigations() {
     // and after the deferred words, so it goes in translated
     // (INDEX_DECOMPOSITION.md).
     //
-    // Only the opening part of those words, which is what the first screen
-    // reads (js/i18n/deferredMessages.js); the rest comes once the first step
-    // is up (topUpWords below), so a lesson link does not download every other
-    // panel's prose before it can be used.
+    // Only the opening part of those words; the rest follows the first step.
     loading = Promise.all([
       import('./investigations.js'),
-      import('./i18n/deferredMessages.js').then(m =>
-        m.ensureOpeningMessages().catch(() => {})
-      ),
+      ensureOpeningMessages().catch(() => {}),
       loadFragment('lesson'),
       loadFragment('lesson-finish'),
     ]).then(([mod, , lesson, finish]) => {
       const signal = mountFragment('lesson', lesson);
       mountFragment('lesson-finish', finish);
       mod.initInvestigations({ signal: signal ?? undefined });
-      topUpWords();
       return mod;
     });
     // A failed load is not kept: the next call tries again, so a transient
@@ -78,49 +69,14 @@ export function ensureInvestigations() {
 }
 
 /**
- * Fetch the rest of the deferred words once the lesson's first step is on
- * screen.
- *
- * Nothing the first screen shows is in them, and a panel the reader opens
- * later asks for them itself, so this only makes them ready sooner. It waits
- * for the Next button (or the chooser, for a lesson opened from the browser)
- * so that the request never competes with the first step, and then two more
- * seconds so that the reader's first touch is answered first.
- */
-function topUpWords() {
-  if (typeof document === 'undefined') return;
-  let ticks = 150;
-  const poll = setInterval(() => {
-    if (
-      --ticks > 0 &&
-      !document.querySelector('#investigationNext')?.getClientRects().length &&
-      !document.querySelector('#investigationBrowser:not(.hidden)')
-    )
-      return;
-    clearInterval(poll);
-    setTimeout(
-      () =>
-        import('./i18n/deferredMessages.js')
-          .then(m => m.topUpDeferredMessages())
-          .catch(() => {}),
-      2000
-    );
-  }, 200);
-}
-
-/**
  * Hold the sandbox's frame loop until a lesson link's first screen is up.
  *
- * Nothing the sandbox draws while a lesson link opens is wanted: the lesson
- * stages its own world on its first step, and the canvas is not yet shown while
- * the splash plays. On a throttled phone each of those frames costs a few
- * hundred milliseconds and queues the lesson's own downloads and module
- * evaluation behind it, which was most of the time a lesson link took to be
- * usable. The promise resolves when the lesson's panel (or the chooser a link
- * to no lesson falls back to) is shown, when the engine failed to load, or
- * after a backstop, so the sandbox never stands still because a lesson did not
- * arrive. A load that names no lesson, or whose panel is up within 4 s, resolves
- * at once.
+ * The lesson stages its own world on its first step, and on a throttled phone
+ * each frame the sandbox draws meanwhile queues the lesson's own downloads
+ * behind it, which was most of the time a link took to be usable. Resolves
+ * when the panel (or the chooser a link to no lesson falls back to) is shown,
+ * when the engine failed to load, or after a backstop; at once for a load
+ * that names no lesson or whose panel is up within 4 s.
  *
  * @param {number} [ticks] - The longest the frames are held for a lesson that
  *   does not arrive, in 50 ms polls (20 s)

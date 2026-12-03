@@ -7,10 +7,13 @@
 // the opening part (the lesson panel's own words) and the rest.
 // This file holds the line between them and the three ways of asking:
 //
-//   ensureOpeningMessages()   the opening part, and the panels are told;
-//   topUpDeferredMessages()   the rest, for no one in particular: the static
-//                             markup repaints and the panels are not told;
-//   ensureDeferredMessages()  both, as the one catalog was asked for.
+//   ensureOpeningMessages()        the opening part, and the panels are told;
+//   ensureDeferredMessages(true)   the whole catalog for no one in particular
+//                                  (the top-up a lesson makes after its first
+//                                  step): the static markup repaints and the
+//                                  panels are not told;
+//   ensureDeferredMessages()       the whole catalog, as the one catalog was
+//                                  asked for, announced once.
 //
 // tests/deferredOpeningJoin.test.js holds the case of a caller that asks for
 // the whole catalog while a top-up is on its way.
@@ -22,7 +25,6 @@ import {
   deferredMessagesReady,
   ensureDeferredMessages,
   ensureOpeningMessages,
-  topUpDeferredMessages,
 } from '../js/i18n/deferredMessages.js';
 import { EN_OPENING } from '../js/i18n/en.opening.js';
 import { ES_OPENING } from '../js/i18n/es.opening.js';
@@ -88,7 +90,7 @@ describe('asking for the opening part alone', () => {
   test('the top-up brings the rest in without telling the panels', async () => {
     told = 0;
     const off = onLocaleChange(() => told++);
-    await topUpDeferredMessages();
+    await ensureDeferredMessages(true);
     off();
     expect(t(REST_KEY)).toBe(EN_REST[REST_KEY]);
     expect(t(OPEN_KEY)).toBe(EN_OPENING[OPEN_KEY]);
