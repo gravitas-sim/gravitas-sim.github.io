@@ -123,6 +123,7 @@ describe('what ships', () => {
       'hungry-hungry-holes',
       'supernova-remnant',
       'black-hole-billiards',
+      'intermediate-mass-bh',
     ]);
     for (const [id, entry] of Object.entries(SCENARIO_REVISIONS)) {
       expect(SCENARIO_IDS).toContain(id);

@@ -1075,7 +1075,7 @@ export const EN = {
     'Multiple objects approach a supermassive black hole (2000 M☉) and are torn apart by extreme tidal forces. Watch as planets and gas giants are stretched, disrupted, and either ejected or accreted, creating spectacular debris streams.',
   'scenario.intermediate-mass-bh.title': 'Intermediate Mass BH',
   'scenario.intermediate-mass-bh.summary':
-    'A rare intermediate-mass black hole (400 M☉) in a globular cluster environment with dense stellar populations. These elusive objects bridge the gap between stellar-mass and supermassive black holes.',
+    "A rare intermediate-mass black hole (400 M☉) among stars on orbits about it. It holds about 70% of the mass, far more than a real cluster's 1%. It bridges stellar-mass and supermassive holes.",
   'scenario.galactic-collision.title': 'Galactic Collision',
   'scenario.galactic-collision.summary':
     'Two massive black holes (1,200 & 1,000 M☉ in this scale model) with hundreds of stars standing for galactic cores in collision. Watch tidal streams form and the holes eventually merge.',

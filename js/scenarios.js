@@ -551,8 +551,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'galactic-center': {
-    // An active nucleus: a feeding supermassive hole with a collimated outflow.
-    bh_environment: 'jet',
+    bh_environment: 'jet', // An active nucleus: a feeding supermassive hole with a collimated outflow.
     bh_disk_inclination: 25,
     num_black_holes: 1,
     bh_mass: 4000,
@@ -660,11 +659,12 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
   'intermediate-mass-bh': {
     num_black_holes: 1,
     bh_mass: 400,
+    num_stars: 90, // The stars of a dense population (they replace the planets and asteroids)
     num_neutron_stars: 2,
     num_white_dwarfs: 8,
-    num_planets: 30,
+    num_planets: 0,
     num_gas_giants: 5,
-    num_asteroids: 60,
+    num_asteroids: 0,
     placement: 'Multi-Ring',
     init_velocity: 40,
     show_accretion_disk: true,

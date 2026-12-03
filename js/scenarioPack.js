@@ -553,7 +553,6 @@ export const GENERATED_SCENARIOS = Object.freeze([
   'galactic-center',
   'supernova-remnant',
   'millisecond-pulsar',
-  'intermediate-mass-bh',
   'galactic-collision',
   'exoplanet-lab',
   'quasar-cannon',

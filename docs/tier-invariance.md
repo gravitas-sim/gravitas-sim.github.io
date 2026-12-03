@@ -73,7 +73,7 @@ Seed `tier-table`, no settings beyond the scenario's own. "Gallery" marks the sc
 | compact-object-zoo | yes | - | 3 BH, 10 planet, 3 giant, 40 asteroid, 4 NS, 6 WD (66) | 3 BH, 10 planet, 3 giant, 40 asteroid, 4 NS, 6 WD (66) | no | identical |
 | millisecond-pulsar | yes | - | 2 planet, 25 asteroid, 1 NS, 1 WD (29) | 2 planet, 25 asteroid, 1 NS, 1 WD (29) | no | identical |
 | tidal-disruption-event | yes | tides | 1 BH, 1 star (2) | 1 BH, 1 star (2) | no | identical |
-| intermediate-mass-bh | yes | - | 1 BH, 30 planet, 5 giant, 60 asteroid, 2 NS, 8 WD (106) | 1 BH, 12 planet, 4 giant, 40 asteroid, 2 NS, 8 WD (67) | yes: planet 30 to 12; giant 5 to 4; asteroid 60 to 40 | same places and masses; every velocity shifted by 0.00064 (0.0012% of the median speed) |
+| intermediate-mass-bh | yes | - | 1 BH, 90 star, 5 giant, 2 NS, 8 WD (106) | 1 BH, 40 star, 4 giant, 2 NS, 8 WD (55) | yes: star 90 to 40; giant 5 to 4 | same places and masses; every velocity shifted by 0.81 (1.3% of the median speed) |
 | galactic-collision | yes | - | 2 BH, 300 planet, 30 giant, 600 asteroid, 15 NS, 25 WD (972) | 2 BH, 12 planet, 4 giant, 40 asteroid, 15 NS, 25 WD (98) | yes: planet 300 to 12; giant 30 to 4; asteroid 600 to 40 | same places and masses; every velocity shifted by 0.0037 (0.0056% of the median speed) |
 | micro-bh-swarm | yes | - | 12 BH, 50 planet, 8 giant, 150 asteroid (220) | 12 BH, 12 planet, 4 giant, 40 asteroid (68) | yes: planet 50 to 12; giant 8 to 4; asteroid 150 to 40 | same places and masses; every velocity shifted by 0.0099 (0.20% of the median speed) |
 | exoplanet-lab | yes | - | 120 planet, 25 giant, 300 asteroid, 1 NS, 2 WD (448) | 12 planet, 4 giant, 40 asteroid, 1 NS, 2 WD (59) | yes: planet 120 to 12; giant 25 to 4; asteroid 300 to 40 | same places and masses; every velocity shifted by 0.028 (1.2% of the median speed) |
@@ -142,7 +142,7 @@ and, scene by scene, what its own card or instruments say. No lesson, activity, 
 - **galactic-center**: Its card gives the black hole as 4000 solar masses, which the tier does not change (the hole is uncut and keeps its mass); it states no count.
 - **galactic-collision**: Its card says "hundreds of stars" (300 planets and 30 gas giants stand for them); the low tier builds 12 and 4. The two black holes keep their stated masses.
 - **hungry-hungry-holes**: Its card says "Four black holes": all four are built at both tiers, in the same places with the same masses.
-- **intermediate-mass-bh**: Its card gives 400 solar masses for the hole, which the tier does not change; it states no count.
+- **intermediate-mass-bh**: Its card gives 400 solar masses for the hole, which the tier does not change, and "about 70% of the mass" for it, which holds at the full tier only: the low tier builds 40 of the 90 stars, so the hole holds more. It states no count.
 - **kessler-cascade**: Its card says "300 micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).
 - **kuiper-belt**: Its card names Pluto, Eris, Haumea, Makemake, Quaoar, Sedna, Orcus, Varuna, Ixion, Huya and 2002 AW197: all are kept (the eight dwarf planets are planets, uncut; the twelve named small bodies are the first twelve of the forty asteroids the low tier keeps), in the same places at both tiers. The 288 unnamed belt objects cut carry no number the card or an instrument quotes.
 - **micro-bh-swarm**: Its card gives the holes as 0.6 to 1.8 solar masses, which the tier does not change (the twelve holes are uncut).

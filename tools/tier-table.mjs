@@ -98,7 +98,7 @@ const READABLE = {
   'hungry-hungry-holes':
     'Its card says "Four black holes": all four are built at both tiers, in the same places with the same masses.',
   'intermediate-mass-bh':
-    'Its card gives 400 solar masses for the hole, which the tier does not change; it states no count.',
+    'Its card gives 400 solar masses for the hole, which the tier does not change, and "about 70% of the mass" for it, which holds at the full tier only: the low tier builds 40 of the 90 stars, so the hole holds more. It states no count.',
   'kessler-cascade':
     'Its card says "300 micro-stars"; the low tier builds 60 (num_micro_stars 300 capped to 60).',
   'kuiper-belt':

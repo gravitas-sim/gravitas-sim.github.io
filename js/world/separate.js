@@ -61,7 +61,7 @@ export function separateAll(bodies, gap) {
 
 /**
  * The declarations of the generated scenes that start with nothing in contact:
- * the Stellar Nursery and the four black-hole populations whose draws overlapped
+ * the Stellar Nursery and the five black-hole populations whose draws overlapped
  * (revision 2 in js/shareState.js). Each is one place step, `separate-overlaps`
  * with 10 units clear; the scene's other settings are its row's.
  */
@@ -74,6 +74,7 @@ export const START_APART = Object.freeze({
   'stellar-graveyard': startApart(),
   'compact-object-zoo': startApart(),
   'micro-bh-swarm': startApart(),
+  'intermediate-mass-bh': startApart(),
 });
 
 /**

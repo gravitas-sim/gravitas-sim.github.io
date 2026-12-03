@@ -1116,7 +1116,7 @@ export const ES = {
 
   'scenario.intermediate-mass-bh.title': 'Agujero negro de masa intermedia',
   'scenario.intermediate-mass-bh.summary':
-    'Un raro agujero negro de masa intermedia (400 M☉) en el entorno de un cúmulo globular con poblaciones estelares densas. Estos objetos esquivos cubren el hueco entre los agujeros negros de masa estelar y los supermasivos.',
+    'Un raro agujero negro de masa intermedia (400 M☉) entre estrellas que lo orbitan. Tiene el 70 % de la masa, mucho más que el 1 % de un cúmulo real. Une los agujeros negros estelares y los supermasivos.',
   'scenario.galactic-collision.title': 'Colisión galáctica',
   'scenario.galactic-collision.summary':
     'Dos agujeros negros masivos (1200 y 1000 M☉ en este modelo a escala) con centenares de estrellas que representan núcleos galácticos en colisión. Permite ver formarse corrientes de marea y, al final, fusionarse los dos agujeros negros.',

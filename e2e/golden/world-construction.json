@@ -1164,13 +1164,12 @@
     "count": 106,
     "byType": {
       "BlackHole": 1,
-      "Planet": 30,
+      "StarObject": 90,
       "GasGiant": 5,
-      "Asteroid": 60,
       "NeutronStar": 2,
       "WhiteDwarf": 8
     },
-    "totalMass": 409816.04787,
+    "totalMass": 596255.989047,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "intermediate-mass-bh",
     "presetSentinel": "None",
@@ -1179,12 +1178,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "38a0d6da908f950a",
-    "settings": "68fd688f53042c2d",
+    "bodies": "8752e7ab0ade12d1",
+    "settings": "7ca14f7171f52bd3",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|400000|48.2734106924|0|0|-0.282311375386|-0.540087249705||",
-      "planets|0|Planet|11|Eden Glorious|0.000419042902461|2.76923435397|120.683526731|0|-0.282311375386|74.5236978232||",
-      "planets|1|Planet|12|Terra Wonderland|0.00107998857822|3.6788146953|114.776854507|37.293260701|-23.478296625|70.8498146817||"
+      "bh_list|0|BlackHole|90|Space Ripper|400000|48.2734106924|0|0|0.544233176559|1.67710578836||",
+      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|7.38973473604e-15|120.683526731|-74.5195518964|1.67710578836||",
+      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|-54.5443979421|112.04454279|-70.8456687548|-21.5188794613||"
     ]
   },
   "galactic-collision": {

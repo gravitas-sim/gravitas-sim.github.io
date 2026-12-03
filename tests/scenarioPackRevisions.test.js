@@ -25,6 +25,7 @@ const IDS = [
   'stellar-graveyard',
   'micro-bh-swarm',
   'compact-object-zoo',
+  'intermediate-mass-bh',
 ];
 
 describe('packs and links that name a corrected scenario', () => {

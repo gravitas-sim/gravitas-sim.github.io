@@ -277,6 +277,24 @@ export const SCENARIO_REVISIONS = {
       })(),
     },
   },
+  // Revision 2 swaps the 30 planets and 60 asteroids for 90 stars (the stars of a
+  // dense population; 5 gas giants, 2 neutron stars and 8 white dwarfs stay) and
+  // moves every body out of contact (6, 14 and 11 pairs overlap under the review
+  // seeds with the stars). Revision 1: no stars, and the hole held 97.7% of the mass.
+  'intermediate-mass-bh': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['intermediate-mass-bh'] };
+        delete row.num_stars;
+        row.num_planets = 30;
+        row.num_asteroids = 60;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>
