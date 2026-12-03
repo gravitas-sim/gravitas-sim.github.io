@@ -17,7 +17,7 @@ import { readFile, writeFile, mkdir, cp, rm } from 'node:fs/promises';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import path from 'node:path';
-import { blankRuntimeImports } from './tools/blank-runtime-imports.mjs';
+import { stripRuntimeImports } from './tools/strip-runtime-imports.mjs';
 import { keyGroupsPlugin } from './tools/key-groups.mjs';
 import { proseWhitespacePlugin } from './tools/prose-whitespace.mjs';
 import { threeShadersPlugin } from './tools/three-shaders.mjs';
@@ -40,8 +40,8 @@ const OUTPUTS = {};
 async function bundle(options) {
   const result = await esbuild.build({ ...options, metafile: true });
   const outputs = result.metafile.outputs;
-  // Before anything below reads the imports (tools/blank-runtime-imports.mjs).
-  blankRuntimeImports(outputs);
+  // Before anything below reads the imports (tools/strip-runtime-imports.mjs).
+  stripRuntimeImports(outputs);
   const rel = f => path.relative(OUT, f);
   for (const [file, out] of Object.entries(outputs))
     if (file.endsWith('.js'))
