@@ -12,7 +12,7 @@ reason for every tolerance.
 npm run validate:physics
 ```
 
-That is <!--fact:physicsChecks-->442<!--/fact--> checks, about two minutes, and a
+That is <!--fact:physicsChecks-->517<!--/fact--> checks, about two minutes, and a
 PASS/FAIL table with measured error against stated tolerance. Add `--verbose` to print the rationale for each tolerance,
 `--json` for machine-readable output, or `--group "Conservation"` to run one
 section. Exit status is 0 only if everything passes, so it works in CI unchanged.
@@ -65,6 +65,7 @@ are two front ends onto it.
 | Barnes-Hut gravity | 7 | 2 analytic, 2 integrated, 3 approximation |
 | Collision outcomes | 19 | 7 analytic, 9 integrated, 3 approximation |
 | Long-term regression | 2 | 2 integrated |
+| Lesson scenario numerics | 75 | 68 integrated, 7 approximation |
 | Atmospheres | 12 | 9 analytic, 2 published, 1 approximation |
 | Interiors | 4 | 3 analytic, 1 published |
 | Cluster fitting | 4 | 2 analytic, 2 published |
@@ -82,7 +83,7 @@ are two front ends onto it.
 | Galaxy clusters: membership, dispersion and virial mass | 6 | 6 analytic |
 | Active galactic nuclei: the Eddington bound and the size bound | 5 | 5 analytic |
 | Cosmology II: late-time FLRW depth | 8 | 8 analytic |
-| **Total** | **442** | 223 analytic, 125 integrated, 67 published, 24 approximation, 1 empirical, 2 recovery |
+| **Total** | **517** | 223 analytic, 193 integrated, 67 published, 31 approximation, 1 empirical, 2 recovery |
 <!--/fact-block-->
 
 Nothing here reads a pixel. Every check is a deterministic number-in,

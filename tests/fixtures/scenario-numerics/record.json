@@ -1,0 +1,6862 @@
+{
+ "format": "gravitas.scenario-numerics/1",
+ "frames": 7200,
+ "longFrames": 36000,
+ "node": "v22.23.5",
+ "variants": [
+  {
+   "id": "keplers-2nd-law",
+   "scenario": "keplers-2nd-law",
+   "primary": true,
+   "lessonSteps": [
+    "keplers-laws:eight-minutes-of-arc",
+    "orbital-energy:how-hard-would-you-have",
+    "orbital-energy:around-a-real-orbit"
+   ],
+   "stretchSteps": 12,
+   "waits": [
+    [
+     "keplers-laws:fast-and-slow-in-numbers",
+     13.6
+    ],
+    [
+     "orbital-energy:around-a-real-orbit",
+     13.6
+    ]
+   ],
+   "seed": "kepler-lab",
+   "settings": null,
+   "speed": 5,
+   "plan": {
+    "substeps": 9,
+    "step": 0.046296296296296294,
+    "speed": 5
+   },
+   "frames": 7200,
+   "simSeconds": 3000,
+   "declaredRun": null,
+   "central": "Eccentric Orbiter",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.001394,
+    "angular": 7.421e-15,
+    "beforeEvent": {
+     "energy": 0.001394,
+     "angular": 7.421e-15
+    },
+    "readoutEnergy": 0.001394,
+    "readoutAngular": 3.503e-06,
+    "atSeconds": {
+     "20": {
+      "energy": 0.001386,
+      "angular": 6.859e-15
+     },
+     "60": {
+      "energy": 0.001394,
+      "angular": 6.859e-15
+     },
+     "120": {
+      "energy": 0.001394,
+      "angular": 7.421e-15
+     },
+     "300": {
+      "energy": 0.001394,
+      "angular": 1.732e-14
+     },
+     "600": {
+      "energy": 0.001395,
+      "angular": 3.576e-14
+     }
+    },
+    "half": {
+     "energy": 0.000694,
+     "angular": 2.519e-14
+    },
+    "double": {
+     "energy": 0.002811,
+     "angular": 7.871e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Eccentric Orbiter",
+    "omega": 0.018074567,
+    "halfChange": 1.508e-05,
+    "doubleChange": 6.285e-06,
+    "worstBody": "Circular Orbiter",
+    "worstHalfChange": 1.494e-05,
+    "worstDoubleChange": 2.981e-05,
+    "population": {
+     "n": 2,
+     "medianR": 332.64967864457736,
+     "medianV": 2.530570001670117,
+     "sigmaV": 1.5002117652810225
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 332.64259429906593,
+     "medianV": 2.5335879941236006,
+     "sigmaV": 1.501273909509504
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 332.66389371132567,
+     "medianV": 2.5202664416805836,
+     "sigmaV": 1.496507414018891
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "trappist-1-system@0.01:enable_asteroids=false,num_asteroids=0,num_comets=0",
+   "scenario": "trappist-1-system",
+   "primary": false,
+   "lessonSteps": [
+    "keplers-laws:what-newton-added"
+   ],
+   "stretchSteps": 6,
+   "waits": [],
+   "seed": "newton-lab",
+   "settings": {
+    "enable_asteroids": false,
+    "num_asteroids": 0,
+    "num_comets": 0
+   },
+   "speed": 0.01,
+   "plan": {
+    "substeps": 2,
+    "step": 0.0004166666666666667,
+    "speed": 0.01
+   },
+   "frames": 7200,
+   "simSeconds": 6,
+   "declaredRun": null,
+   "central": "TRAPPIST-1b",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 5.162e-06,
+    "angular": 3.868e-15,
+    "beforeEvent": {
+     "energy": 5.162e-06,
+     "angular": 3.868e-15
+    },
+    "readoutEnergy": 0.000118,
+    "readoutAngular": 0.0002177,
+    "atSeconds": {
+     "20": {
+      "energy": 4.828e-06,
+      "angular": 2.578e-15
+     },
+     "60": {
+      "energy": 5.162e-06,
+      "angular": 3.868e-15
+     },
+     "120": {
+      "energy": 5.162e-06,
+      "angular": 3.868e-15
+     },
+     "300": {
+      "energy": 5.182e-06,
+      "angular": 3.868e-15
+     },
+     "600": {
+      "energy": 5.184e-06,
+      "angular": 5.525e-15
+     }
+    },
+    "half": {
+     "energy": 1.29e-06,
+     "angular": 7.919e-15
+    },
+    "double": {
+     "energy": 2.065e-05,
+     "angular": 2.394e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 7,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 7,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "TRAPPIST-1b",
+    "omega": 7.6848316,
+    "halfChange": 4.771e-05,
+    "doubleChange": 8.497e-05,
+    "worstBody": "TRAPPIST-1h",
+    "worstHalfChange": 6.426e-05,
+    "worstDoubleChange": 0.0001284,
+    "population": {
+     "n": 7,
+     "medianR": 2.921064827889394,
+     "medianV": 5.543555644699388,
+     "sigmaV": 4.2791452886030195
+    },
+    "populationHalf": {
+     "n": 7,
+     "medianR": 2.920532300999602,
+     "medianV": 5.5445663300565196,
+     "sigmaV": 4.278783736260675
+    },
+    "populationDouble": {
+     "n": 7,
+     "medianR": 2.922130562837399,
+     "medianV": 5.541534326673119,
+     "sigmaV": 4.27990454615146
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "retrograde-mars",
+   "scenario": "retrograde-mars",
+   "primary": true,
+   "lessonSteps": [
+    "retrograde-motion:the-wandering-stars"
+   ],
+   "stretchSteps": 32,
+   "waits": [],
+   "seed": "retrograde-lab",
+   "settings": null,
+   "speed": 4,
+   "plan": {
+    "substeps": 4,
+    "step": 0.08333333333333334,
+    "speed": 4
+   },
+   "frames": 7200,
+   "simSeconds": 2400,
+   "declaredRun": null,
+   "central": "Mars",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 6.613e-06,
+    "angular": 6.402e-15,
+    "beforeEvent": {
+     "energy": 6.613e-06,
+     "angular": 6.402e-15
+    },
+    "readoutEnergy": 6.658e-06,
+    "readoutAngular": 7.204e-07,
+    "atSeconds": {
+     "20": {
+      "energy": 6.559e-06,
+      "angular": 3.924e-15
+     },
+     "60": {
+      "energy": 6.603e-06,
+      "angular": 6.402e-15
+     },
+     "120": {
+      "energy": 6.613e-06,
+      "angular": 6.402e-15
+     },
+     "300": {
+      "energy": 6.616e-06,
+      "angular": 9.087e-15
+     },
+     "600": {
+      "energy": 6.617e-06,
+      "angular": 9.087e-15
+     }
+    },
+    "half": {
+     "energy": 1.654e-06,
+     "angular": 1.9e-14
+    },
+    "double": {
+     "energy": 2.646e-05,
+     "angular": 6.402e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Mars",
+    "omega": 0.016825894,
+    "halfChange": 3.19e-05,
+    "doubleChange": 6.176e-05,
+    "worstBody": "Mars",
+    "worstHalfChange": 3.19e-05,
+    "worstDoubleChange": 6.176e-05,
+    "population": {
+     "n": 2,
+     "medianR": 152.25289716864808,
+     "medianV": 3.1642618958933535,
+     "sigmaV": 1.9029261545899068
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 152.27634709698034,
+     "medianV": 3.1632699738376577,
+     "sigmaV": 1.9027456734218124
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 152.2065964762808,
+     "medianV": 3.16624190914567,
+     "sigmaV": 1.903117979967419
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "transit-lab",
+   "scenario": "transit-lab",
+   "primary": true,
+   "lessonSteps": [
+    "transit-photometry:a-firefly-beside-a-lighthouse"
+   ],
+   "stretchSteps": 26,
+   "waits": [
+    [
+     "transit-photometry:your-first-transit",
+     12.8
+    ],
+    [
+     "transit-photometry:the-shape-of-the-dip",
+     12.8
+    ]
+   ],
+   "seed": "transit-lab",
+   "settings": null,
+   "speed": 0.03,
+   "plan": {
+    "substeps": 7,
+    "step": 0.0003571428571428572,
+    "speed": 0.03
+   },
+   "frames": 7200,
+   "simSeconds": 18,
+   "declaredRun": null,
+   "central": "HD 209458 b",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.369e-06,
+    "angular": 1.49e-14,
+    "beforeEvent": {
+     "energy": 1.369e-06,
+     "angular": 1.49e-14
+    },
+    "readoutEnergy": 1.369e-06,
+    "readoutAngular": 1.52e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.369e-06,
+      "angular": 6.282e-15
+     },
+     "60": {
+      "energy": 1.369e-06,
+      "angular": 1.49e-14
+     },
+     "120": {
+      "energy": 1.369e-06,
+      "angular": 1.49e-14
+     },
+     "300": {
+      "energy": 1.369e-06,
+      "angular": 2.148e-14
+     },
+     "600": {
+      "energy": 1.369e-06,
+      "angular": 3.068e-14
+     }
+    },
+    "half": {
+     "energy": 3.422e-07,
+     "angular": 2.484e-14
+    },
+    "double": {
+     "energy": 5.476e-06,
+     "angular": 9.935e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "HD 209458 b",
+    "omega": 3.2760971,
+    "halfChange": 1.666e-05,
+    "doubleChange": 3.19e-05,
+    "worstBody": "HD 209458 b",
+    "worstHalfChange": 1.666e-05,
+    "worstDoubleChange": 3.19e-05,
+    "population": {
+     "n": 1,
+     "medianR": 4.74517142467481,
+     "medianV": 15.55710853347184,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 4.746083784326193,
+     "medianV": 15.554111796150815,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 4.7433580579757955,
+     "medianV": 15.563080540399332,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "blended-binary",
+   "scenario": "blended-binary",
+   "primary": true,
+   "lessonSteps": [
+    "transit-photometry:compare-the-two-curves"
+   ],
+   "stretchSteps": 4,
+   "waits": [],
+   "seed": "transit-lab",
+   "settings": null,
+   "speed": 0.03,
+   "plan": {
+    "substeps": 7,
+    "step": 0.0003571428571428572,
+    "speed": 0.03
+   },
+   "frames": 7200,
+   "simSeconds": 18,
+   "declaredRun": null,
+   "central": "HD 209458 b",
+   "chaotic": false,
+   "model": {
+    "failure": "movingSource",
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 2.391e-06,
+    "angular": 0.03335,
+    "beforeEvent": {
+     "energy": 2.391e-06,
+     "angular": 0.03335
+    },
+    "readoutEnergy": 2.391e-06,
+    "readoutAngular": 0.03335,
+    "atSeconds": {
+     "20": {
+      "energy": 1.194e-06,
+      "angular": 0.03335
+     },
+     "60": {
+      "energy": 1.194e-06,
+      "angular": 0.03335
+     },
+     "120": {
+      "energy": 2.391e-06,
+      "angular": 0.03335
+     },
+     "300": {
+      "energy": 6.109e-06,
+      "angular": 0.03335
+     },
+     "600": {
+      "energy": 1.223e-05,
+      "angular": 0.03335
+     }
+    },
+    "half": {
+     "energy": 2.39e-06,
+     "angular": 0.03334
+    },
+    "double": {
+     "energy": 5.177e-06,
+     "angular": 0.03337
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "HD 209458 b",
+    "omega": 3.2760971,
+    "halfChange": 1.666e-05,
+    "doubleChange": 3.19e-05,
+    "worstBody": "HD 209458 b",
+    "worstHalfChange": 1.666e-05,
+    "worstDoubleChange": 3.19e-05,
+    "population": {
+     "n": 2,
+     "medianR": 29999.99999999233,
+     "medianV": 15.557093516399737,
+     "sigmaV": 5.563200600982412
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 29999.99999999617,
+     "medianV": 15.554096785277869,
+     "sigmaV": 5.562174152527391
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 29999.99999998466,
+     "medianV": 15.56306551205831,
+     "sigmaV": 5.565251826471159
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "interstellar-visitor",
+   "scenario": "interstellar-visitor",
+   "primary": true,
+   "lessonSteps": [
+    "orbital-energy:something-that-came-from-outside"
+   ],
+   "stretchSteps": 4,
+   "waits": [],
+   "seed": "visitor",
+   "settings": null,
+   "speed": 0.8,
+   "plan": {
+    "substeps": 7,
+    "step": 0.009523809523809526,
+    "speed": 0.8
+   },
+   "frames": 7200,
+   "simSeconds": 480,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 9.172e-08,
+    "angular": 2.466e-14,
+    "beforeEvent": {
+     "energy": 9.172e-08,
+     "angular": 2.466e-14
+    },
+    "readoutEnergy": 9.171e-08,
+    "readoutAngular": 1.556e-11,
+    "atSeconds": {
+     "20": {
+      "energy": 8.229e-08,
+      "angular": 8.767e-15
+     },
+     "60": {
+      "energy": 9.172e-08,
+      "angular": 1.344e-14
+     },
+     "120": {
+      "energy": 9.172e-08,
+      "angular": 2.466e-14
+     },
+     "300": {
+      "energy": 9.172e-08,
+      "angular": 4.243e-14
+     },
+     "600": {
+      "energy": 9.172e-08,
+      "angular": 4.757e-14
+     }
+    },
+    "half": {
+     "energy": 2.323e-08,
+     "angular": 3.203e-14
+    },
+    "double": {
+     "energy": 3.646e-07,
+     "angular": 1.029e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031623944,
+    "halfChange": 1.844e-05,
+    "doubleChange": 3.679e-05,
+    "worstBody": "Earth",
+    "worstHalfChange": 1.844e-05,
+    "worstDoubleChange": 3.679e-05,
+    "population": {
+     "n": 2,
+     "medianR": 1339.7991163965523,
+     "medianV": 3.162517752268698,
+     "sigmaV": 2.197682583331634
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 1339.7926962150452,
+     "medianV": 3.1623977660977065,
+     "sigmaV": 2.1976388979683463
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 1339.811964088754,
+     "medianV": 3.162757365952426,
+     "sigmaV": 2.1977697834932854
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "exoplanet-characterization-lab",
+   "scenario": "exoplanet-characterization-lab",
+   "primary": true,
+   "lessonSteps": [
+    "radial-velocity:the-planet-you-already-measured",
+    "radial-velocity:which-one-moves",
+    "radial-velocity:open-the-real-instrument",
+    "radial-velocity:read-k-off-the-panel",
+    "detect-this-planet:twelve-nights",
+    "detect-this-planet:do-it-to-the-real",
+    "design-the-schedule:eight-nights",
+    "design-the-schedule:set-the-run-up",
+    "design-the-schedule:run-both-schedules",
+    "design-the-schedule:break-your-own-result",
+    "design-the-schedule:lose-a-fortnight",
+    "design-the-schedule:type-the-dates",
+    "twelve-nights:the-allocation",
+    "twelve-nights:look-at-the-windows",
+    "twelve-nights:commit-and-observe"
+   ],
+   "stretchSteps": 25,
+   "waits": [
+    [
+     "radial-velocity:measure-the-period",
+     12.8
+    ]
+   ],
+   "seed": "tug",
+   "settings": null,
+   "speed": 0.03,
+   "plan": {
+    "substeps": 1,
+    "step": 0.0025000000000000005,
+    "speed": 0.03
+   },
+   "frames": 7200,
+   "simSeconds": 18,
+   "declaredRun": null,
+   "central": "HD 209458 b",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 6.711e-05,
+    "angular": 6.869e-15,
+    "beforeEvent": {
+     "energy": 6.711e-05,
+     "angular": 6.869e-15
+    },
+    "readoutEnergy": 6.711e-05,
+    "readoutAngular": 6.869e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 6.711e-05,
+      "angular": 1.608e-15
+     },
+     "60": {
+      "energy": 6.711e-05,
+      "angular": 2.777e-15
+     },
+     "120": {
+      "energy": 6.711e-05,
+      "angular": 6.869e-15
+     },
+     "300": {
+      "energy": 6.712e-05,
+      "angular": 6.869e-15
+     },
+     "600": {
+      "energy": 6.712e-05,
+      "angular": 8.184e-15
+     }
+    },
+    "half": {
+     "energy": 1.678e-05,
+     "angular": 4.969e-15
+    },
+    "double": {
+     "energy": 0.0002685,
+     "angular": 3.654e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "HD 209458 b",
+    "omega": 3.2775763,
+    "halfChange": 8.757e-05,
+    "doubleChange": 0.0001051,
+    "worstBody": "HD 209458 b",
+    "worstHalfChange": 8.757e-05,
+    "worstDoubleChange": 0.0001051,
+    "population": {
+     "n": 1,
+     "medianR": 4.734752714866236,
+     "medianV": 15.58727245819125,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 4.740789022951044,
+     "medianV": 15.567117260570635,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 4.723125585503796,
+     "medianV": 15.626896541193704,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "habitable-zone-lab@3:habitable_zone_optimism=1",
+   "scenario": "habitable-zone-lab",
+   "primary": false,
+   "lessonSteps": [
+    "goldilocks-question:now-put-it-round-the"
+   ],
+   "stretchSteps": 6,
+   "waits": [],
+   "seed": "goldilocks",
+   "settings": {
+    "habitable_zone_optimism": 1
+   },
+   "speed": 3,
+   "plan": {
+    "substeps": 5,
+    "step": 0.05,
+    "speed": 3
+   },
+   "frames": 7200,
+   "simSeconds": 1800,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 3.553e-06,
+    "angular": 1.063e-14,
+    "beforeEvent": {
+     "energy": 3.553e-06,
+     "angular": 1.063e-14
+    },
+    "readoutEnergy": 7.723e-06,
+    "readoutAngular": 1.345e-05,
+    "atSeconds": {
+     "20": {
+      "energy": 3.433e-06,
+      "angular": 4.332e-15
+     },
+     "60": {
+      "energy": 3.467e-06,
+      "angular": 8.467e-15
+     },
+     "120": {
+      "energy": 3.553e-06,
+      "angular": 1.063e-14
+     },
+     "300": {
+      "energy": 3.553e-06,
+      "angular": 1.063e-14
+     },
+     "600": {
+      "energy": 3.566e-06,
+      "angular": 1.103e-14
+     }
+    },
+    "half": {
+     "energy": 8.882e-07,
+     "angular": 1.024e-14
+    },
+    "double": {
+     "energy": 1.421e-05,
+     "angular": 2.757e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622781,
+    "halfChange": 3.661e-07,
+    "doubleChange": 3.37e-06,
+    "worstBody": "Venus",
+    "worstHalfChange": 1.15e-05,
+    "worstDoubleChange": 1.585e-05,
+    "population": {
+     "n": 4,
+     "medianR": 152.45876512666553,
+     "medianV": 3.163187097228699,
+     "sigmaV": 1.9951080815027407
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 152.42937599387233,
+     "medianV": 3.1627324051925387,
+     "sigmaV": 1.9955797185320567
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 152.5175835067925,
+     "medianV": 3.164095867078935,
+     "sigmaV": 1.9940779869740106
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "habitable-zone-lab@3:habitable_zone_optimism=1.7",
+   "scenario": "habitable-zone-lab",
+   "primary": true,
+   "lessonSteps": [
+    "goldilocks-question:the-wider-definition-on-the"
+   ],
+   "stretchSteps": 7,
+   "waits": [],
+   "seed": "goldilocks",
+   "settings": {
+    "habitable_zone_optimism": 1.7
+   },
+   "speed": 3,
+   "plan": {
+    "substeps": 5,
+    "step": 0.05,
+    "speed": 3
+   },
+   "frames": 7200,
+   "simSeconds": 1800,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 3.553e-06,
+    "angular": 1.063e-14,
+    "beforeEvent": {
+     "energy": 3.553e-06,
+     "angular": 1.063e-14
+    },
+    "readoutEnergy": 7.723e-06,
+    "readoutAngular": 1.345e-05,
+    "atSeconds": {
+     "20": {
+      "energy": 3.433e-06,
+      "angular": 4.332e-15
+     },
+     "60": {
+      "energy": 3.467e-06,
+      "angular": 8.467e-15
+     },
+     "120": {
+      "energy": 3.553e-06,
+      "angular": 1.063e-14
+     },
+     "300": {
+      "energy": 3.553e-06,
+      "angular": 1.063e-14
+     },
+     "600": {
+      "energy": 3.566e-06,
+      "angular": 1.103e-14
+     }
+    },
+    "half": {
+     "energy": 8.882e-07,
+     "angular": 1.024e-14
+    },
+    "double": {
+     "energy": 1.421e-05,
+     "angular": 2.757e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622781,
+    "halfChange": 3.661e-07,
+    "doubleChange": 3.37e-06,
+    "worstBody": "Venus",
+    "worstHalfChange": 1.15e-05,
+    "worstDoubleChange": 1.585e-05,
+    "population": {
+     "n": 4,
+     "medianR": 152.45876512666553,
+     "medianV": 3.163187097228699,
+     "sigmaV": 1.9951080815027407
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 152.42937599387233,
+     "medianV": 3.1627324051925387,
+     "sigmaV": 1.9955797185320567
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 152.5175835067925,
+     "medianV": 3.164095867078935,
+     "sigmaV": 1.9940779869740106
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "trappist-1-system@0.03:habitable_zone_optimism=1",
+   "scenario": "trappist-1-system",
+   "primary": true,
+   "lessonSteps": [
+    "goldilocks-question:a-real-system-forty-light",
+    "goldilocks-question:all-seven-planets",
+    "goldilocks-question:watch-it-run"
+   ],
+   "stretchSteps": 7,
+   "waits": [],
+   "seed": "goldilocks",
+   "settings": {
+    "habitable_zone_optimism": 1
+   },
+   "speed": 0.03,
+   "plan": {
+    "substeps": 5,
+    "step": 0.0005000000000000001,
+    "speed": 0.03
+   },
+   "frames": 7200,
+   "simSeconds": 18,
+   "declaredRun": null,
+   "central": "TRAPPIST-1b",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 7.46e-06,
+    "angular": 4.973e-15,
+    "beforeEvent": {
+     "energy": 7.46e-06,
+     "angular": 4.973e-15
+    },
+    "readoutEnergy": 0.0001178,
+    "readoutAngular": 0.0002177,
+    "atSeconds": {
+     "20": {
+      "energy": 7.423e-06,
+      "angular": 1.473e-15
+     },
+     "60": {
+      "energy": 7.46e-06,
+      "angular": 2.947e-15
+     },
+     "120": {
+      "energy": 7.46e-06,
+      "angular": 4.973e-15
+     },
+     "300": {
+      "energy": 7.514e-06,
+      "angular": 1.252e-14
+     },
+     "600": {
+      "energy": 7.514e-06,
+      "angular": 1.842e-14
+     }
+    },
+    "half": {
+     "energy": 1.865e-06,
+     "angular": 1.565e-14
+    },
+    "double": {
+     "energy": 2.985e-05,
+     "angular": 4.604e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 7,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 7,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "TRAPPIST-1b",
+    "omega": 7.6839921,
+    "halfChange": 7.79e-06,
+    "doubleChange": 3.126e-05,
+    "worstBody": "TRAPPIST-1e",
+    "worstHalfChange": 2.636e-05,
+    "worstDoubleChange": 5.179e-05,
+    "population": {
+     "n": 7,
+     "medianR": 2.919499196246315,
+     "medianV": 5.54653064451211,
+     "sigmaV": 4.2768666776461
+    },
+    "populationHalf": {
+     "n": 7,
+     "medianR": 2.919748672775129,
+     "medianV": 5.546054973093573,
+     "sigmaV": 4.27718011447594
+    },
+    "populationDouble": {
+     "n": 7,
+     "medianR": 2.91900574406529,
+     "medianV": 5.547475286436438,
+     "sigmaV": 4.276086631369374
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "spiral-galaxy",
+   "scenario": "spiral-galaxy",
+   "primary": true,
+   "lessonSteps": [
+    "missing-mass:now-a-galaxy"
+   ],
+   "stretchSteps": 2,
+   "waits": [],
+   "seed": "missing-mass",
+   "settings": null,
+   "speed": 2,
+   "plan": {
+    "substeps": 17,
+    "step": 0.009803921568627453,
+    "speed": 2
+   },
+   "frames": 1800,
+   "simSeconds": 300,
+   "declaredRun": {
+    "seconds": 30
+   },
+   "central": "Disc star 1",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.003627,
+    "angular": 1.795e-15,
+    "beforeEvent": {
+     "energy": 0.003627,
+     "angular": 1.795e-15
+    },
+    "readoutEnergy": 0.1432,
+    "readoutAngular": 1.795e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 0.003627,
+      "angular": 1.795e-15
+     },
+     "60": {
+      "energy": 0.004876,
+      "angular": 2.543e-15
+     },
+     "120": {
+      "energy": 0.005606,
+      "angular": 2.693e-15
+     }
+    },
+    "half": {
+     "energy": 0.003444,
+     "angular": 1.945e-15
+    },
+    "double": {
+     "energy": 0.003438,
+     "angular": 1.346e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 91,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 91,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Disc star 1",
+    "omega": 0.041327547,
+    "halfChange": 0.04791,
+    "doubleChange": 0.06593,
+    "worstBody": "Disc star 1",
+    "worstHalfChange": 0.04791,
+    "worstDoubleChange": 0.06593,
+    "population": {
+     "n": 90,
+     "medianR": 457.54938112835555,
+     "medianV": 5.429572257090808,
+     "sigmaV": 4.774662599606745
+    },
+    "populationHalf": {
+     "n": 90,
+     "medianR": 460.03591655407973,
+     "medianV": 5.364513755622869,
+     "sigmaV": 4.788033757986035
+    },
+    "populationDouble": {
+     "n": 90,
+     "medianR": 480.7224463498695,
+     "medianV": 5.1422750966398905,
+     "sigmaV": 4.536149117309598
+    },
+    "swarm": {
+     "measure": "medianV",
+     "value": 5.43,
+     "halfChange": 0.01198,
+     "doubleChange": 0.05291
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "missing-mass",
+     "energy": 0.003627,
+     "angular": 1.795e-15,
+     "omega": 0.041327547,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 0.00218,
+     "angular": 2.703e-15,
+     "omega": 0.053991311,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 0.002867,
+     "angular": 1.496e-15,
+     "omega": 0.073284984,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "milky-way-rotation",
+   "scenario": "milky-way-rotation",
+   "primary": true,
+   "lessonSteps": [
+    "missing-mass:what-rubin-and-ford-found",
+    "missing-mass:predict-the-disc-without-its-halo",
+    "missing-mass:take-the-halo-away-from"
+   ],
+   "stretchSteps": 11,
+   "waits": [],
+   "seed": "missing-mass",
+   "settings": null,
+   "speed": 2,
+   "plan": {
+    "substeps": 17,
+    "step": 0.009803921568627453,
+    "speed": 2
+   },
+   "frames": 1800,
+   "simSeconds": 300,
+   "declaredRun": {
+    "seconds": 30
+   },
+   "central": "Disc star 1",
+   "chaotic": false,
+   "model": {
+    "failure": "halo",
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.1793,
+    "angular": 0.008786,
+    "beforeEvent": {
+     "energy": 0.1793,
+     "angular": 0.008786
+    },
+    "readoutEnergy": 0.2677,
+    "readoutAngular": 0.008786,
+    "atSeconds": {
+     "20": {
+      "energy": 0.1793,
+      "angular": 0.008786
+     },
+     "60": {
+      "energy": 0.1945,
+      "angular": 0.008786
+     },
+     "120": {
+      "energy": 0.206,
+      "angular": 0.01474
+     }
+    },
+    "half": {
+     "energy": 0.1803,
+     "angular": 0.008783
+    },
+    "double": {
+     "energy": 0.1791,
+     "angular": 0.008703
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 91,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 91,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Disc star 1",
+    "omega": 0.053713941,
+    "halfChange": 0.003957,
+    "doubleChange": 0.05732,
+    "worstBody": "Disc star 1",
+    "worstHalfChange": 0.003957,
+    "worstDoubleChange": 0.05732,
+    "population": {
+     "n": 90,
+     "medianR": 388.67866333362247,
+     "medianV": 10.817415493040379,
+     "sigmaV": 7.550471775073241
+    },
+    "populationHalf": {
+     "n": 90,
+     "medianR": 394.609757943327,
+     "medianV": 10.709397764543352,
+     "sigmaV": 7.403578064118599
+    },
+    "populationDouble": {
+     "n": 90,
+     "medianR": 405.8299336473803,
+     "medianV": 10.743226091604052,
+     "sigmaV": 7.499252211778702
+    },
+    "swarm": {
+     "measure": "medianV",
+     "value": 10.82,
+     "halfChange": 0.009986,
+     "doubleChange": 0.006858
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "missing-mass",
+     "energy": 0.1793,
+     "angular": 0.008786,
+     "omega": 0.053713941,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 0.1768,
+     "angular": 0.004324,
+     "omega": 0.05115467,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 0.1851,
+     "angular": 0.001205,
+     "omega": 0.055199798,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "coma-cluster",
+   "scenario": "coma-cluster",
+   "primary": true,
+   "lessonSteps": [
+    "missing-mass:forty-years-earlier"
+   ],
+   "stretchSteps": 8,
+   "waits": [],
+   "seed": "zwicky",
+   "settings": null,
+   "speed": 1.5,
+   "plan": {
+    "substeps": 13,
+    "step": 0.009615384615384616,
+    "speed": 1.5
+   },
+   "frames": 7200,
+   "simSeconds": 900,
+   "declaredRun": null,
+   "central": "IC 3949",
+   "chaotic": false,
+   "model": {
+    "failure": "halo",
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.3585,
+    "angular": 2.184,
+    "beforeEvent": {
+     "energy": 0.3585,
+     "angular": 2.184
+    },
+    "readoutEnergy": 0.3585,
+    "readoutAngular": 2.184,
+    "atSeconds": {
+     "20": {
+      "energy": 0.1093,
+      "angular": 1.893
+     },
+     "60": {
+      "energy": 0.318,
+      "angular": 2.159
+     },
+     "120": {
+      "energy": 0.3585,
+      "angular": 2.184
+     }
+    },
+    "half": {
+     "energy": 0.4896,
+     "angular": 2.489
+    },
+    "double": {
+     "energy": 0.5696,
+     "angular": 2.592
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 24
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 24
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "IC 3949",
+    "omega": 0,
+    "halfChange": 0,
+    "doubleChange": 0,
+    "worstBody": "NGC 4839",
+    "worstHalfChange": 1.88,
+    "worstDoubleChange": 1.902,
+    "population": {
+     "n": 23,
+     "medianR": 1909.2313122795501,
+     "medianV": 14.720877574671537,
+     "sigmaV": 12.850291859028209
+    },
+    "populationHalf": {
+     "n": 23,
+     "medianR": 2545.036690584535,
+     "medianV": 19.646886511126628,
+     "sigmaV": 14.192864199355547
+    },
+    "populationDouble": {
+     "n": 23,
+     "medianR": 2280.3387086842013,
+     "medianV": 18.48522367029558,
+     "sigmaV": 15.159903754134357
+    },
+    "swarm": {
+     "measure": "sigmaV",
+     "value": 12.85,
+     "halfChange": 0.09459,
+     "doubleChange": 0.1524
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "zwicky",
+     "energy": 0.3585,
+     "angular": 2.184,
+     "omega": 0,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 0.5481,
+     "angular": 0.9246,
+     "omega": -0.0063567411,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 0.423,
+     "angular": 1.438,
+     "omega": 0.0065150378,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "earth-moon-system",
+   "scenario": "earth-moon-system",
+   "primary": true,
+   "lessonSteps": [
+    "tides:twice-a-day-everywhere"
+   ],
+   "stretchSteps": 32,
+   "waits": [],
+   "seed": "tides-lab",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Luna",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 4.432e-06,
+    "angular": 9.6e-15,
+    "beforeEvent": {
+     "energy": 4.432e-06,
+     "angular": 9.6e-15
+    },
+    "readoutEnergy": 4.432e-06,
+    "readoutAngular": 9.6e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 4.035e-06,
+      "angular": 2.688e-15
+     },
+     "60": {
+      "energy": 4.432e-06,
+      "angular": 6.528e-15
+     },
+     "120": {
+      "energy": 4.432e-06,
+      "angular": 9.6e-15
+     },
+     "300": {
+      "energy": 4.432e-06,
+      "angular": 1.363e-14
+     },
+     "600": {
+      "energy": 4.432e-06,
+      "angular": 2.918e-14
+     }
+    },
+    "half": {
+     "energy": 1.108e-06,
+     "angular": 9.024e-15
+    },
+    "double": {
+     "energy": 1.773e-05,
+     "angular": 2.688e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Luna",
+    "omega": 0.025269542,
+    "halfChange": 0.0001265,
+    "doubleChange": 0.0002487,
+    "worstBody": "Luna",
+    "worstHalfChange": 0.0001265,
+    "worstDoubleChange": 0.0002487,
+    "population": {
+     "n": 1,
+     "medianR": 34.98094431937379,
+     "medianV": 0.8739428321002584,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 34.990421211068664,
+     "medianV": 0.8737048813166647,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 34.96229394474233,
+     "medianV": 0.8744140505157166,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "tides-lab",
+     "energy": 4.432e-06,
+     "angular": 9.6e-15,
+     "omega": 0.025269542,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 4.432e-06,
+     "angular": 2.88e-15,
+     "omega": 0.025269542,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 4.432e-06,
+     "angular": 4.416e-15,
+     "omega": 0.025269542,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "three-body-sensitivity-lab",
+   "scenario": "three-body-sensitivity-lab",
+   "primary": true,
+   "lessonSteps": [
+    "butterfly-effect:a-word-that-has-been",
+    "butterfly-effect:back-to-the-triangle"
+   ],
+   "stretchSteps": 18,
+   "waits": [],
+   "seed": "chaos-lab",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 2400,
+   "simSeconds": 200,
+   "declaredRun": {
+    "simSeconds": 200
+   },
+   "central": "Alpha",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.0003848,
+    "angular": 1.934e-15,
+    "beforeEvent": {
+     "energy": 0.0003848,
+     "angular": 1.934e-15
+    },
+    "readoutEnergy": 0.0003848,
+    "readoutAngular": 1.934e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 0.0003846,
+      "angular": 7.033e-16
+     },
+     "60": {
+      "energy": 3.864,
+      "angular": 2.989e-15
+     },
+     "120": {
+      "energy": 3.864,
+      "angular": 1.514e-13
+     },
+     "300": {
+      "energy": 3.864,
+      "angular": 7.713e-13
+     },
+     "600": {
+      "energy": 3.864,
+      "angular": 4.172e-12
+     }
+    },
+    "half": {
+     "energy": 9.623e-05,
+     "angular": 1.934e-15
+    },
+    "double": {
+     "energy": 0.001539,
+     "angular": 8.791e-16
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 3,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 3,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Alpha",
+    "omega": 0.23538715,
+    "halfChange": 0.0008212,
+    "doubleChange": 0.0003671,
+    "worstBody": "Gamma",
+    "worstHalfChange": 0.001596,
+    "worstDoubleChange": 0.0008117,
+    "population": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 49.9,
+    "period": 26.69,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      1.667,
+      6.667,
+      null
+     ],
+     "periods": [
+      0.06244,
+      0.2498,
+      null
+     ],
+     "finalFraction": 0.07705
+    },
+    "double": {
+     "times": [
+      0.8333,
+      4.167,
+      null
+     ],
+     "periods": [
+      0.03122,
+      0.1561,
+      null
+     ],
+     "finalFraction": 0.03916
+    },
+    "spread": 0.0008219
+   }
+  },
+  {
+   "id": "binary-pair",
+   "scenario": "binary-pair",
+   "primary": true,
+   "lessonSteps": [
+    "butterfly-effect:a-control-before-the-interesting"
+   ],
+   "stretchSteps": 5,
+   "waits": [],
+   "seed": "chaos-binary",
+   "settings": null,
+   "speed": 20,
+   "plan": {
+    "substeps": 12,
+    "step": 0.13888888888888887,
+    "speed": 20
+   },
+   "frames": 7200,
+   "simSeconds": 12000,
+   "declaredRun": null,
+   "central": "Star B",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.206e-06,
+    "angular": 1.491e-14,
+    "beforeEvent": {
+     "energy": 1.206e-06,
+     "angular": 1.491e-14
+    },
+    "readoutEnergy": 1.206e-06,
+    "readoutAngular": 1.491e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.205e-06,
+      "angular": 4.602e-15
+     },
+     "60": {
+      "energy": 1.206e-06,
+      "angular": 1.491e-14
+     },
+     "120": {
+      "energy": 1.206e-06,
+      "angular": 1.491e-14
+     },
+     "300": {
+      "energy": 1.206e-06,
+      "angular": 1.491e-14
+     },
+     "600": {
+      "energy": 1.206e-06,
+      "angular": 1.73e-14
+     }
+    },
+    "half": {
+     "energy": 3.014e-07,
+     "angular": 3.35e-14
+    },
+    "double": {
+     "energy": 4.823e-06,
+     "angular": 6.995e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Star B",
+    "omega": 0.0079057045,
+    "halfChange": 4.436e-07,
+    "doubleChange": 3.846e-07,
+    "worstBody": "Star B",
+    "worstHalfChange": 4.436e-07,
+    "worstDoubleChange": 3.846e-07,
+    "population": {
+     "n": 1,
+     "medianR": 399.8723408758485,
+     "medianV": 1.581643616551975,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 399.936160259049,
+     "medianV": 1.5813912211808214,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 399.7447912449634,
+     "medianV": 1.582148309149718,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "galilean-resonance@250",
+   "scenario": "galilean-resonance",
+   "primary": true,
+   "lessonSteps": [
+    "when-orbits-lock:four-moons-and-a-suspicious",
+    "when-orbits-lock:measure-the-four-periods",
+    "when-orbits-lock:where-do-the-line-ups",
+    "when-orbits-lock:the-awkward-case"
+   ],
+   "stretchSteps": 10,
+   "waits": [],
+   "seed": "resonance-lab",
+   "settings": null,
+   "speed": 250,
+   "plan": {
+    "substeps": 21,
+    "step": 0.9920634920634922,
+    "speed": 250
+   },
+   "frames": 7200,
+   "simSeconds": 150000,
+   "declaredRun": null,
+   "central": "Io",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.93e-07,
+    "angular": 1.284e-14,
+    "beforeEvent": {
+     "energy": 1.93e-07,
+     "angular": 1.284e-14
+    },
+    "readoutEnergy": 1.93e-07,
+    "readoutAngular": 1.284e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.736e-07,
+      "angular": 7.857e-15
+     },
+     "60": {
+      "energy": 1.874e-07,
+      "angular": 1.284e-14
+     },
+     "120": {
+      "energy": 1.93e-07,
+      "angular": 1.284e-14
+     },
+     "300": {
+      "energy": 2.023e-07,
+      "angular": 2.913e-14
+     },
+     "600": {
+      "energy": 2.039e-07,
+      "angular": 4.197e-14
+     }
+    },
+    "half": {
+     "energy": 4.8e-08,
+     "angular": 5.979e-14
+    },
+    "double": {
+     "energy": 7.894e-07,
+     "angular": 1.265e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Io",
+    "omega": 0.0092301067,
+    "halfChange": 2.042e-05,
+    "doubleChange": 8.165e-05,
+    "worstBody": "Io",
+    "worstHalfChange": 2.042e-05,
+    "worstDoubleChange": 8.165e-05,
+    "population": {
+     "n": 4,
+     "medianR": 71.61668767386489,
+     "medianV": 0.2043210685140392,
+     "sigmaV": 0.09957125964739585
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 71.6168565941278,
+     "medianV": 0.20433268069676308,
+     "sigmaV": 0.09911239648334962
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 71.61599440038077,
+     "medianV": 0.204277555509414,
+     "sigmaV": 0.10151231581833779
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 97.95,
+    "period": 680.7,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      18130,
+      null,
+      null
+     ],
+     "periods": [
+      26.63,
+      null,
+      null
+     ],
+     "finalFraction": 0.008119
+    },
+    "double": {
+     "times": [
+      4583,
+      44580,
+      null
+     ],
+     "periods": [
+      6.733,
+      65.49,
+      null
+     ],
+     "finalFraction": 0.03244
+    },
+    "spread": 0.0001021
+   }
+  },
+  {
+   "id": "broken-laplace-resonance",
+   "scenario": "broken-laplace-resonance",
+   "primary": true,
+   "lessonSteps": [
+    "when-orbits-lock:break-it"
+   ],
+   "stretchSteps": 2,
+   "waits": [],
+   "seed": "resonance-lab",
+   "settings": null,
+   "speed": 250,
+   "plan": {
+    "substeps": 21,
+    "step": 0.9920634920634922,
+    "speed": 250
+   },
+   "frames": 7200,
+   "simSeconds": 150000,
+   "declaredRun": null,
+   "central": "Io",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.903e-07,
+    "angular": 2.528e-14,
+    "beforeEvent": {
+     "energy": 1.903e-07,
+     "angular": 2.528e-14
+    },
+    "readoutEnergy": 1.903e-07,
+    "readoutAngular": 2.528e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.674e-07,
+      "angular": 9.386e-15
+     },
+     "60": {
+      "energy": 1.903e-07,
+      "angular": 2.069e-14
+     },
+     "120": {
+      "energy": 1.903e-07,
+      "angular": 2.528e-14
+     },
+     "300": {
+      "energy": 1.903e-07,
+      "angular": 3.141e-14
+     },
+     "600": {
+      "energy": 1.925e-07,
+      "angular": 3.141e-14
+     }
+    },
+    "half": {
+     "energy": 4.751e-08,
+     "angular": 2.567e-14
+    },
+    "double": {
+     "energy": 7.681e-07,
+     "angular": 2.394e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Io",
+    "omega": 0.0092299311,
+    "halfChange": 2.12e-05,
+    "doubleChange": 8.484e-05,
+    "worstBody": "Io",
+    "worstHalfChange": 2.12e-05,
+    "worstDoubleChange": 8.484e-05,
+    "population": {
+     "n": 4,
+     "medianR": 71.69956342908546,
+     "medianV": 0.20856705857003968,
+     "sigmaV": 0.11048296608793781
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 71.69972833805316,
+     "medianV": 0.20857267142000188,
+     "sigmaV": 0.1096934063469474
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 71.69891447432863,
+     "medianV": 0.20854391424888896,
+     "sigmaV": 0.1135803229490355
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 97.91,
+    "period": 680.7,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      17920,
+      null,
+      null
+     ],
+     "periods": [
+      26.32,
+      null,
+      null
+     ],
+     "finalFraction": 0.008469
+    },
+    "double": {
+     "times": [
+      4583,
+      44580,
+      null
+     ],
+     "periods": [
+      6.733,
+      65.49,
+      null
+     ],
+     "finalFraction": 0.03386
+    },
+    "spread": 0.000106
+   }
+  },
+  {
+   "id": "pluto-and-neptune",
+   "scenario": "pluto-and-neptune",
+   "primary": true,
+   "lessonSteps": [
+    "when-orbits-lock:the-orbit-that-crosses-and",
+    "when-orbits-lock:measure-pluto-s-resonance"
+   ],
+   "stretchSteps": 4,
+   "waits": [],
+   "seed": "resonance-lab",
+   "settings": null,
+   "speed": 7500,
+   "plan": {
+    "substeps": 11,
+    "step": 56.81818181818182,
+    "speed": 7500
+   },
+   "frames": 7200,
+   "simSeconds": 4500000,
+   "declaredRun": null,
+   "central": "Pluto",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 2.058e-06,
+    "angular": 2.44e-14,
+    "beforeEvent": {
+     "energy": 2.058e-06,
+     "angular": 2.44e-14
+    },
+    "readoutEnergy": 2.058e-06,
+    "readoutAngular": 2.44e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 2.057e-06,
+      "angular": 2.047e-14
+     },
+     "60": {
+      "energy": 2.058e-06,
+      "angular": 2.44e-14
+     },
+     "120": {
+      "energy": 2.058e-06,
+      "angular": 2.44e-14
+     },
+     "300": {
+      "energy": 2.627e-06,
+      "angular": 4.863e-09
+     },
+     "600": {
+      "energy": 5.99e-06,
+      "angular": 1.564e-08
+     }
+    },
+    "half": {
+     "energy": 5.118e-07,
+     "angular": 5.612e-14
+    },
+    "double": {
+     "energy": 8.395e-06,
+     "angular": 2.868e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 3,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 3,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Pluto",
+    "omega": 0.0001807786,
+    "halfChange": 6.019e-05,
+    "doubleChange": 0.0002362,
+    "worstBody": "Neptune",
+    "worstHalfChange": 6.047e-05,
+    "worstDoubleChange": 0.0002419,
+    "population": {
+     "n": 3,
+     "medianR": 4394.009742539188,
+     "medianV": 0.6358602030827598,
+     "sigmaV": 0.43106366658924633
+    },
+    "populationHalf": {
+     "n": 3,
+     "medianR": 4363.739041345026,
+     "medianV": 0.6407921093862273,
+     "sigmaV": 0.43015758176999735
+    },
+    "populationDouble": {
+     "n": 3,
+     "medianR": 4508.231292899702,
+     "medianV": 0.6175186427954079,
+     "sigmaV": 0.4349102294783119
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 2878,
+    "period": 34760,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      62500,
+      518700,
+      null
+     ],
+     "periods": [
+      1.798,
+      14.93,
+      null
+     ],
+     "finalFraction": 0.07709
+    },
+    "double": {
+     "times": [
+      12500,
+      150000,
+      1331000
+     ],
+     "periods": [
+      0.3596,
+      4.316,
+      38.3
+     ],
+     "finalFraction": 0.3071
+    },
+    "spread": 0.0002963
+   }
+  },
+  {
+   "id": "jupiter-trojans",
+   "scenario": "jupiter-trojans",
+   "primary": true,
+   "lessonSteps": [
+    "when-orbits-lock:sixty-degrees-ahead",
+    "when-orbits-lock:the-rotating-frame"
+   ],
+   "stretchSteps": 9,
+   "waits": [],
+   "seed": "resonance-lab",
+   "settings": null,
+   "speed": 150,
+   "plan": {
+    "substeps": 4,
+    "step": 3.125,
+    "speed": 150
+   },
+   "frames": 7200,
+   "simSeconds": 90000,
+   "declaredRun": null,
+   "central": "L4 probe",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 4.807e-09,
+    "angular": 1.028e-14,
+    "beforeEvent": {
+     "energy": 4.807e-09,
+     "angular": 1.028e-14
+    },
+    "readoutEnergy": 4.807e-09,
+    "readoutAngular": 1.028e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 4.807e-09,
+      "angular": 4.437e-15
+     },
+     "60": {
+      "energy": 4.807e-09,
+      "angular": 9.108e-15
+     },
+     "120": {
+      "energy": 4.807e-09,
+      "angular": 1.028e-14
+     },
+     "300": {
+      "energy": 4.807e-09,
+      "angular": 1.611e-14
+     },
+     "600": {
+      "energy": 4.807e-09,
+      "angular": 3.445e-14
+     }
+    },
+    "half": {
+     "energy": 3.005e-10,
+     "angular": 2.966e-14
+    },
+    "double": {
+     "energy": 7.687e-08,
+     "angular": 1.016e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "L4 probe",
+    "omega": 0.0037683058,
+    "halfChange": 3.469e-05,
+    "doubleChange": 0.0001387,
+    "worstBody": "L3 probe",
+    "worstHalfChange": 4.286e-05,
+    "worstDoubleChange": 0.0002251,
+    "population": {
+     "n": 5,
+     "medianR": 520.4401587068346,
+     "medianV": 1.9603148701258668,
+     "sigmaV": 1.3053700869647054
+    },
+    "populationHalf": {
+     "n": 5,
+     "medianR": 520.4400379528346,
+     "medianV": 1.9603329087990928,
+     "sigmaV": 1.3053957332965318
+    },
+    "populationDouble": {
+     "n": 5,
+     "medianR": 520.4407522283615,
+     "medianV": 1.9596199764722675,
+     "sigmaV": 1.3066643696486795
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 636.7,
+    "period": 1667,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      9125,
+      70380,
+      null
+     ],
+     "periods": [
+      5.473,
+      42.21,
+      null
+     ],
+     "finalFraction": 0.01192
+    },
+    "double": {
+     "times": [
+      2500,
+      22880,
+      null
+     ],
+     "periods": [
+      1.499,
+      13.72,
+      null
+     ],
+     "finalFraction": 0.06261
+    },
+    "spread": 0.0001734
+   }
+  },
+  {
+   "id": "binary-planet-lab",
+   "scenario": "binary-planet-lab",
+   "primary": true,
+   "lessonSteps": [
+    "binary-star-planets:two-suns",
+    "binary-star-planets:run-the-default",
+    "binary-star-planets:run-it-at-030",
+    "binary-star-planets:run-the-sweep",
+    "binary-star-planets:resolve-the-edge",
+    "binary-star-planets:energy-drift-as-a-screen",
+    "binary-star-planets:the-case-that-matters"
+   ],
+   "stretchSteps": 6,
+   "waits": [],
+   "seed": "binary",
+   "settings": null,
+   "speed": 750,
+   "plan": {
+    "substeps": 63,
+    "step": 0.9920634920634921,
+    "speed": 750
+   },
+   "frames": 764,
+   "simSeconds": 47750,
+   "declaredRun": {
+    "simSeconds": 47686
+   },
+   "central": "Planet",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.71e-06,
+    "angular": 1.322e-14,
+    "beforeEvent": {
+     "energy": 1.71e-06,
+     "angular": 1.322e-14
+    },
+    "readoutEnergy": 1.71e-06,
+    "readoutAngular": 1.322e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.711e-06,
+      "angular": 2.8e-14
+     },
+     "60": {
+      "energy": 1.711e-06,
+      "angular": 4.605e-14
+     },
+     "120": {
+      "energy": 1.711e-06,
+      "angular": 1.271e-13
+     },
+     "300": {
+      "energy": 1.711e-06,
+      "angular": 2.155e-13
+     },
+     "600": {
+      "energy": 1.711e-06,
+      "angular": 2.181e-13
+     }
+    },
+    "half": {
+     "energy": 4.275e-07,
+     "angular": 2.909e-14
+    },
+    "double": {
+     "energy": 6.839e-06,
+     "angular": 1.447e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Planet",
+    "omega": 0.017725072,
+    "halfChange": 9.01e-05,
+    "doubleChange": 0.0003531,
+    "worstBody": "Planet",
+    "worstHalfChange": 9.01e-05,
+    "worstDoubleChange": 0.0003531,
+    "population": {
+     "n": 2,
+     "medianR": 1250.3220630781889,
+     "medianV": 3.0016660992999364,
+     "sigmaV": 1.2381174325425384
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 1250.3464546928324,
+     "medianV": 3.0311002457762415,
+     "sigmaV": 1.2564683004404813
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 1250.224478528273,
+     "medianV": 2.870464398245053,
+     "sigmaV": 1.1537442663308093
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 599.9,
+    "period": 354.5,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      3125,
+      30000,
+      null
+     ],
+     "periods": [
+      8.816,
+      84.63,
+      null
+     ],
+     "finalFraction": 0.01651
+    },
+    "double": {
+     "times": [
+      1250,
+      7500,
+      null
+     ],
+     "periods": [
+      3.526,
+      21.16,
+      null
+     ],
+     "finalFraction": 0.06659
+    },
+    "spread": 0.0004432
+   }
+  },
+  {
+   "id": "circumbinary-planet-lab",
+   "scenario": "circumbinary-planet-lab",
+   "primary": true,
+   "lessonSteps": [
+    "binary-star-planets:around-both",
+    "binary-star-planets:run-the-circumbinary",
+    "binary-star-planets:sweep-the-circumbinary",
+    "binary-star-planets:where-the-fit-disagrees"
+   ],
+   "stretchSteps": 4,
+   "waits": [],
+   "seed": "binary",
+   "settings": null,
+   "speed": 1500,
+   "plan": {
+    "substeps": 63,
+    "step": 1.9841269841269842,
+    "speed": 1500
+   },
+   "frames": 382,
+   "simSeconds": 47750,
+   "declaredRun": {
+    "simSeconds": 47686
+   },
+   "central": "Planet",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 6.841e-06,
+    "angular": 5.134e-15,
+    "beforeEvent": {
+     "energy": 6.841e-06,
+     "angular": 5.134e-15
+    },
+    "readoutEnergy": 6.841e-06,
+    "readoutAngular": 5.134e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 6.841e-06,
+      "angular": 3.656e-14
+     },
+     "60": {
+      "energy": 6.841e-06,
+      "angular": 3.765e-14
+     },
+     "120": {
+      "energy": 6.841e-06,
+      "angular": 4.885e-14
+     },
+     "300": {
+      "energy": 6.841e-06,
+      "angular": 7.654e-14
+     },
+     "600": {
+      "energy": 6.841e-06,
+      "angular": 1.083e-13
+     }
+    },
+    "half": {
+     "energy": 1.71e-06,
+     "angular": 6.067e-15
+    },
+    "double": {
+     "energy": 2.736e-05,
+     "angular": 7.467e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Planet",
+    "omega": 0.0001589637,
+    "halfChange": 5.052e-07,
+    "doubleChange": 2.021e-06,
+    "worstBody": "Planet",
+    "worstHalfChange": 5.052e-07,
+    "worstDoubleChange": 2.021e-06,
+    "population": {
+     "n": 1,
+     "medianR": 3940.6038849551874,
+     "medianV": 0.6180006058379209,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 3940.603641719967,
+     "medianV": 0.6180022550029733,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 3940.6048810286147,
+     "medianV": 0.6179939941621614,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 2730,
+    "period": 39530,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      null,
+      null,
+      null
+     ],
+     "periods": [
+      null,
+      null,
+      null
+     ],
+     "finalFraction": 0.0001181
+    },
+    "double": {
+     "times": [
+      null,
+      null,
+      null
+     ],
+     "periods": [
+      null,
+      null,
+      null
+     ],
+     "finalFraction": 0.0004725
+    },
+    "spread": 2.527e-06
+   }
+  },
+  {
+   "id": "gravity-assist-lab",
+   "scenario": "gravity-assist-lab",
+   "primary": true,
+   "lessonSteps": [
+    "gravity-assist:voyager-left-faster",
+    "gravity-assist:fly-the-gaining-pass",
+    "gravity-assist:the-other-side",
+    "gravity-assist:sweep-the-impact-parameter"
+   ],
+   "stretchSteps": 7,
+   "waits": [],
+   "seed": "assist",
+   "settings": null,
+   "speed": 400,
+   "plan": {
+    "substeps": 64,
+    "step": 0.5208333333333334,
+    "speed": 400
+   },
+   "frames": 1800,
+   "simSeconds": 60000,
+   "declaredRun": {
+    "seconds": 30
+   },
+   "central": "Spacecraft",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 2.001e-12,
+    "angular": 6.015e-11,
+    "beforeEvent": {
+     "energy": 2.001e-12,
+     "angular": 6.015e-11
+    },
+    "readoutEnergy": 2.001e-12,
+    "readoutAngular": 6.015e-11,
+    "atSeconds": {
+     "20": {
+      "energy": 2.001e-12,
+      "angular": 1.439e-11
+     },
+     "60": {
+      "energy": 2.001e-12,
+      "angular": 5.664e-10
+     },
+     "120": {
+      "energy": 1.123e-11,
+      "angular": 9.663e-09
+     },
+     "300": {
+      "energy": 7.699e-11,
+      "angular": 1.508e-07
+     },
+     "600": {
+      "energy": 1.164e-10,
+      "angular": 3.386e-07
+     }
+    },
+    "half": {
+     "energy": 6.903e-13,
+     "angular": 1.275e-10
+    },
+    "double": {
+     "energy": 8.088e-12,
+     "angular": 1.12e-11
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Spacecraft",
+    "omega": -6.9222122e-05,
+    "halfChange": 2.024e-06,
+    "doubleChange": 8.095e-06,
+    "worstBody": "Spacecraft",
+    "worstHalfChange": 2.024e-06,
+    "worstDoubleChange": 8.095e-06,
+    "population": {
+     "n": 1,
+     "medianR": 23887.54803953408,
+     "medianV": 0.6234076407979136,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 23887.5479682363,
+     "medianV": 0.6234094154714693,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 23887.54832471849,
+     "medianV": 0.6234005421111276,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "gravity-assist-heliocentric",
+   "scenario": "gravity-assist-heliocentric",
+   "primary": true,
+   "lessonSteps": [
+    "gravity-assist:now-with-a-sun",
+    "gravity-assist:fly-it-heliocentric"
+   ],
+   "stretchSteps": 3,
+   "waits": [],
+   "seed": "assist",
+   "settings": null,
+   "speed": 3,
+   "plan": {
+    "substeps": 1,
+    "step": 0.25,
+    "speed": 3
+   },
+   "frames": 7200,
+   "simSeconds": 1800,
+   "declaredRun": null,
+   "central": "Spacecraft",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.521e-11,
+    "angular": 1.053e-14,
+    "beforeEvent": {
+     "energy": 1.521e-11,
+     "angular": 1.053e-14
+    },
+    "readoutEnergy": 1.521e-11,
+    "readoutAngular": 1.053e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.521e-11,
+      "angular": 4.186e-15
+     },
+     "60": {
+      "energy": 1.521e-11,
+      "angular": 4.186e-15
+     },
+     "120": {
+      "energy": 1.521e-11,
+      "angular": 1.053e-14
+     },
+     "300": {
+      "energy": 1.521e-11,
+      "angular": 1.053e-14
+     },
+     "600": {
+      "energy": 1.521e-11,
+      "angular": 2.039e-14
+     }
+    },
+    "half": {
+     "energy": 3.808e-12,
+     "angular": 1.742e-14
+    },
+    "double": {
+     "energy": 6.088e-11,
+     "angular": 9.182e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 1,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Spacecraft",
+    "omega": 0.0018599388,
+    "halfChange": 4.596e-06,
+    "doubleChange": 1.838e-05,
+    "worstBody": "Spacecraft",
+    "worstHalfChange": 4.596e-06,
+    "worstDoubleChange": 1.838e-05,
+    "population": {
+     "n": 2,
+     "medianR": 1743.481815584974,
+     "medianV": 1.4134300020394168,
+     "sigmaV": 0.8079857648566144
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 1743.491781696157,
+     "medianV": 1.4134300888228541,
+     "sigmaV": 0.8079892425971376
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 1743.4419495243374,
+     "medianV": 1.41342965490528,
+     "sigmaV": 0.8079718524019003
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "orbital-transfer-lab",
+   "scenario": "orbital-transfer-lab",
+   "primary": true,
+   "lessonSteps": [
+    "hohmann-transfer:the-problem"
+   ],
+   "stretchSteps": 27,
+   "waits": [
+    [
+     "hohmann-transfer:watch-the-coast",
+     0.5
+    ]
+   ],
+   "seed": "transfer",
+   "settings": null,
+   "speed": 60,
+   "plan": {
+    "substeps": 13,
+    "step": 0.38461538461538464,
+    "speed": 60
+   },
+   "frames": 7200,
+   "simSeconds": 36000,
+   "declaredRun": null,
+   "central": "Spacecraft",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 4.44e-09,
+    "angular": 3.057e-14,
+    "beforeEvent": {
+     "energy": 4.44e-09,
+     "angular": 3.057e-14
+    },
+    "readoutEnergy": 4.44e-09,
+    "readoutAngular": 3.057e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 4.432e-09,
+      "angular": 1.742e-14
+     },
+     "60": {
+      "energy": 4.436e-09,
+      "angular": 1.742e-14
+     },
+     "120": {
+      "energy": 4.44e-09,
+      "angular": 3.057e-14
+     },
+     "300": {
+      "energy": 4.446e-09,
+      "angular": 3.438e-14
+     },
+     "600": {
+      "energy": 4.446e-09,
+      "angular": 4.361e-14
+     }
+    },
+    "half": {
+     "energy": 2.777e-10,
+     "angular": 1.927e-14
+    },
+    "double": {
+     "energy": 7.083e-08,
+     "angular": 4.165e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Spacecraft",
+    "omega": 0.044716954,
+    "halfChange": 7.388e-05,
+    "doubleChange": 0.0002954,
+    "worstBody": "Spacecraft",
+    "worstHalfChange": 7.388e-05,
+    "worstDoubleChange": 0.0002954,
+    "population": {
+     "n": 2,
+     "medianR": 250.0006608193033,
+     "medianV": 4.4718504048724315,
+     "sigmaV": 2.428235015259597
+    },
+    "populationHalf": {
+     "n": 2,
+     "medianR": 250.0001644564656,
+     "medianV": 4.472062143723746,
+     "sigmaV": 2.4741107023337743
+    },
+    "populationDouble": {
+     "n": 2,
+     "medianR": 250.00265398049316,
+     "medianV": 4.4711486017849,
+     "sigmaV": 2.1695725185499075
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "lagrange-point-lab",
+   "scenario": "lagrange-point-lab",
+   "primary": true,
+   "lessonSteps": [
+    "lagrange-points:two-stars-and-a-speck",
+    "lagrange-points:one-region-two-directions",
+    "lagrange-points:watch-it-not-cross"
+   ],
+   "stretchSteps": 10,
+   "waits": [],
+   "seed": "lagrange",
+   "settings": null,
+   "speed": 30,
+   "plan": {
+    "substeps": 9,
+    "step": 0.2777777777777778,
+    "speed": 30
+   },
+   "frames": 7200,
+   "simSeconds": 18000,
+   "declaredRun": null,
+   "central": "Tracer",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 6.234e-14,
+    "angular": 3.094e-14,
+    "beforeEvent": {
+     "energy": 6.234e-14,
+     "angular": 3.094e-14
+    },
+    "readoutEnergy": 6.234e-14,
+    "readoutAngular": 3.094e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.933e-14,
+      "angular": 9.73e-15
+     },
+     "60": {
+      "energy": 2.88e-14,
+      "angular": 1.421e-14
+     },
+     "120": {
+      "energy": 6.234e-14,
+      "angular": 3.094e-14
+     },
+     "300": {
+      "energy": 7.219e-14,
+      "angular": 3.6e-14
+     },
+     "600": {
+      "energy": 7.219e-14,
+      "angular": 3.6e-14
+     }
+    },
+    "half": {
+     "energy": 3.392e-14,
+     "angular": 1.712e-14
+    },
+    "double": {
+     "energy": 2.672e-14,
+     "angular": 1.343e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Tracer",
+    "omega": 0.0094127379,
+    "halfChange": 6.316e-09,
+    "doubleChange": 1.996e-07,
+    "worstBody": "Tracer",
+    "worstHalfChange": 6.316e-09,
+    "worstDoubleChange": 1.996e-07,
+    "population": {
+     "n": 1,
+     "medianR": 368.5397709427013,
+     "medianV": 1.8614992044413545,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 368.5393989172216,
+     "medianV": 1.8615017619276002,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 368.5527887494236,
+     "medianV": 1.8614086896656297,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 433.9,
+    "period": 667.5,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      null,
+      null,
+      null
+     ],
+     "periods": [
+      null,
+      null,
+      null
+     ],
+     "finalFraction": 1.249e-06
+    },
+    "double": {
+     "times": [
+      null,
+      null,
+      null
+     ],
+     "periods": [
+      null,
+      null,
+      null
+     ],
+     "finalFraction": 4.154e-05
+    },
+    "spread": 2.059e-07
+   }
+  },
+  {
+   "id": "galilean-resonance@750",
+   "scenario": "galilean-resonance",
+   "primary": false,
+   "lessonSteps": [
+    "ios-fire:a-moon-that-melts"
+   ],
+   "stretchSteps": 7,
+   "waits": [],
+   "seed": "resonance-lab",
+   "settings": null,
+   "speed": 750,
+   "plan": {
+    "substeps": 63,
+    "step": 0.9920634920634921,
+    "speed": 750
+   },
+   "frames": 7200,
+   "simSeconds": 450000,
+   "declaredRun": null,
+   "central": "Io",
+   "chaotic": true,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 2.017e-07,
+    "angular": 4.714e-14,
+    "beforeEvent": {
+     "energy": 2.017e-07,
+     "angular": 4.714e-14
+    },
+    "readoutEnergy": 2.017e-07,
+    "readoutAngular": 4.714e-14,
+    "atSeconds": {
+     "20": {
+      "energy": 1.831e-07,
+      "angular": 7.474e-15
+     },
+     "60": {
+      "energy": 1.93e-07,
+      "angular": 2.453e-14
+     },
+     "120": {
+      "energy": 2.017e-07,
+      "angular": 4.714e-14
+     },
+     "300": {
+      "energy": 2.032e-07,
+      "angular": 5.232e-14
+     },
+     "600": {
+      "energy": 2.053e-07,
+      "angular": 8.624e-14
+     }
+    },
+    "half": {
+     "energy": 5.032e-08,
+     "angular": 6.056e-14
+    },
+    "double": {
+     "energy": 8.235e-07,
+     "angular": 5.711e-14
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Io",
+    "omega": 0.009229657,
+    "halfChange": 1.891e-05,
+    "doubleChange": 7.584e-05,
+    "worstBody": "Io",
+    "worstHalfChange": 1.891e-05,
+    "worstDoubleChange": 7.584e-05,
+    "population": {
+     "n": 4,
+     "medianR": 71.59063675355607,
+     "medianV": 0.20578871324143444,
+     "sigmaV": 0.13534736521285196
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 71.58975555413237,
+     "medianV": 0.20589706265449875,
+     "sigmaV": 0.13540675627575416
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 71.59450759749238,
+     "medianV": 0.20537114280020885,
+     "sigmaV": 0.1343532245252453
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false,
+   "divergence": {
+    "size": 104.5,
+    "period": 680.8,
+    "eps": [
+     0.001,
+     0.01,
+     0.1
+    ],
+    "half": {
+     "times": [
+      19380,
+      198100,
+      null
+     ],
+     "periods": [
+      28.46,
+      291,
+      null
+     ],
+     "finalFraction": 0.02127
+    },
+    "double": {
+     "times": [
+      5000,
+      48130,
+      null
+     ],
+     "periods": [
+      7.345,
+      70.69,
+      null
+     ],
+     "finalFraction": 0.08487
+    },
+    "spread": 9.475e-05
+   }
+  },
+  {
+   "id": "stage:starPair-2-2",
+   "scenario": null,
+   "stage": {
+    "starPair": {
+     "m1": 2,
+     "m2": 2,
+     "separation": 400,
+     "fit": true
+    }
+   },
+   "primary": true,
+   "lessonSteps": [
+    "weighing-stars"
+   ],
+   "stretchSteps": 0,
+   "waits": [],
+   "seed": "stage",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Star B",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 8.681e-07,
+    "angular": 6.768e-15,
+    "beforeEvent": {
+     "energy": 8.681e-07,
+     "angular": 6.768e-15
+    },
+    "readoutEnergy": 8.681e-07,
+    "readoutAngular": 6.768e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 2.446e-07,
+      "angular": 6.117e-15
+     },
+     "60": {
+      "energy": 8.681e-07,
+      "angular": 6.768e-15
+     },
+     "120": {
+      "energy": 8.681e-07,
+      "angular": 6.768e-15
+     },
+     "300": {
+      "energy": 8.681e-07,
+      "angular": 9.371e-15
+     },
+     "600": {
+      "energy": 8.681e-07,
+      "angular": 1.25e-14
+     }
+    },
+    "half": {
+     "energy": 2.17e-07,
+     "angular": 8.981e-15
+    },
+    "double": {
+     "energy": 3.472e-06,
+     "angular": 4.165e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Star B",
+    "omega": -0.011180472,
+    "halfChange": 5.754e-06,
+    "doubleChange": 1.066e-05,
+    "worstBody": "Star B",
+    "worstHalfChange": 5.754e-06,
+    "worstDoubleChange": 1.066e-05,
+    "population": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "stage:starPair-3-1",
+   "scenario": null,
+   "stage": {
+    "starPair": {
+     "m1": 3,
+     "m2": 1,
+     "separation": 400,
+     "fit": true
+    }
+   },
+   "primary": true,
+   "lessonSteps": [
+    "weighing-stars"
+   ],
+   "stretchSteps": 0,
+   "waits": [],
+   "seed": "stage",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Star B",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 8.681e-07,
+    "angular": 4.686e-15,
+    "beforeEvent": {
+     "energy": 8.681e-07,
+     "angular": 4.686e-15
+    },
+    "readoutEnergy": 8.681e-07,
+    "readoutAngular": 4.686e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 2.446e-07,
+      "angular": 2.43e-15
+     },
+     "60": {
+      "energy": 8.681e-07,
+      "angular": 3.124e-15
+     },
+     "120": {
+      "energy": 8.681e-07,
+      "angular": 4.686e-15
+     },
+     "300": {
+      "energy": 8.681e-07,
+      "angular": 9.718e-15
+     },
+     "600": {
+      "energy": 8.681e-07,
+      "angular": 1.18e-14
+     }
+    },
+    "half": {
+     "energy": 2.17e-07,
+     "angular": 4.165e-15
+    },
+    "double": {
+     "energy": 3.472e-06,
+     "angular": 6.942e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 2,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Star B",
+    "omega": -0.011180472,
+    "halfChange": 5.754e-06,
+    "doubleChange": 1.066e-05,
+    "worstBody": "Star B",
+    "worstHalfChange": 5.754e-06,
+    "worstDoubleChange": 1.066e-05,
+    "population": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 0,
+     "medianR": 0,
+     "medianV": 0,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "stage:hole",
+   "scenario": null,
+   "stage": {
+    "hole": {
+     "massSun": 10,
+     "fit": true
+    }
+   },
+   "primary": true,
+   "lessonSteps": [
+    "black-holes"
+   ],
+   "stretchSteps": 0,
+   "waits": [],
+   "seed": "stage",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Orbiter 1",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.0002321,
+    "angular": 5.539e-15,
+    "beforeEvent": {
+     "energy": 0.0002321,
+     "angular": 5.539e-15
+    },
+    "readoutEnergy": 0.0002321,
+    "readoutAngular": 2.158e-10,
+    "atSeconds": {
+     "20": {
+      "energy": 0.0002203,
+      "angular": 1.895e-15
+     },
+     "60": {
+      "energy": 0.0002321,
+      "angular": 2.478e-15
+     },
+     "120": {
+      "energy": 0.0002321,
+      "angular": 5.539e-15
+     },
+     "300": {
+      "energy": 0.0002321,
+      "angular": 5.539e-15
+     },
+     "600": {
+      "energy": 0.0002321,
+      "angular": 9.766e-15
+     }
+    },
+    "half": {
+     "energy": 5.794e-05,
+     "angular": 2.478e-15
+    },
+    "double": {
+     "energy": 0.0009292,
+     "angular": 2.332e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 1,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 4,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 1,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 4,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Orbiter 1",
+    "omega": 0.2576158,
+    "halfChange": 0.0001201,
+    "doubleChange": 0.0007208,
+    "worstBody": "Orbiter 1",
+    "worstHalfChange": 0.0001201,
+    "worstDoubleChange": 0.0007208,
+    "population": {
+     "n": 4,
+     "medianR": 147.11665379655915,
+     "medianV": 14.029827073767,
+     "sigmaV": 8.61288292236237
+    },
+    "populationHalf": {
+     "n": 4,
+     "medianR": 146.98201803154598,
+     "medianV": 14.011035193234312,
+     "sigmaV": 8.607479760617434
+    },
+    "populationDouble": {
+     "n": 4,
+     "medianR": 147.39646128169983,
+     "medianV": 14.065652092721262,
+     "sigmaV": 8.66471723623685
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "stage:system",
+   "scenario": null,
+   "stage": {
+    "system": {
+     "starName": "Test star",
+     "planets": [
+      {
+       "name": "Test planet",
+       "role": "planet",
+       "aAU": 1,
+       "ecc": 0
+      }
+     ],
+     "fit": true
+    }
+   },
+   "primary": true,
+   "lessonSteps": [
+    "keplers-laws"
+   ],
+   "stretchSteps": 0,
+   "waits": [],
+   "seed": "stage",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Test planet",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.389e-05,
+    "angular": 8.265e-15,
+    "beforeEvent": {
+     "energy": 1.389e-05,
+     "angular": 8.265e-15
+    },
+    "readoutEnergy": 1.389e-05,
+    "readoutAngular": 8.266e-15,
+    "atSeconds": {
+     "20": {
+      "energy": 1.389e-05,
+      "angular": 4.959e-15
+     },
+     "60": {
+      "energy": 1.389e-05,
+      "angular": 7.935e-15
+     },
+     "120": {
+      "energy": 1.389e-05,
+      "angular": 8.265e-15
+     },
+     "300": {
+      "energy": 1.389e-05,
+      "angular": 1.091e-14
+     },
+     "600": {
+      "energy": 1.389e-05,
+      "angular": 1.091e-14
+     }
+    },
+    "half": {
+     "energy": 3.472e-06,
+     "angular": 1.802e-14
+    },
+    "double": {
+     "energy": 5.556e-05,
+     "angular": 3.802e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 1,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Test planet",
+    "omega": 0.044727967,
+    "halfChange": 7.16e-05,
+    "doubleChange": 0.0001295,
+    "worstBody": "Test planet",
+    "worstHalfChange": 7.16e-05,
+    "worstDoubleChange": 0.0001295,
+    "population": {
+     "n": 1,
+     "medianR": 99.81604926364278,
+     "medianV": 4.480387687457579,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 99.90781646796101,
+     "medianV": 4.4762648243429854,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 99.63375891828268,
+     "medianV": 4.488615719975457,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "solar-system@1:enable_asteroids=false,num_asteroids=0,num_comets=0",
+   "scenario": "solar-system",
+   "primary": false,
+   "lessonSteps": [
+    "keplers-laws:kepler-s-third-law",
+    "the-scale-of-the-solar-system:a-picture-you-have-seen"
+   ],
+   "stretchSteps": 8,
+   "waits": [],
+   "seed": "kepler-lab",
+   "settings": {
+    "enable_asteroids": false,
+    "num_asteroids": 0,
+    "num_comets": 0
+   },
+   "speed": 1,
+   "plan": {
+    "substeps": 2,
+    "step": 0.04166666666666667,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.493e-07,
+    "angular": 7.108e-15,
+    "beforeEvent": {
+     "energy": 1.493e-07,
+     "angular": 7.108e-15
+    },
+    "readoutEnergy": 0.0002414,
+    "readoutAngular": 0.000586,
+    "atSeconds": {
+     "20": {
+      "energy": 1.409e-07,
+      "angular": 3.046e-15
+     },
+     "60": {
+      "energy": 1.409e-07,
+      "angular": 6.905e-15
+     },
+     "120": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     },
+     "300": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     },
+     "600": {
+      "energy": 1.527e-07,
+      "angular": 1.056e-14
+     }
+    },
+    "half": {
+     "energy": 3.734e-08,
+     "angular": 6.295e-15
+    },
+    "double": {
+     "energy": 5.973e-07,
+     "angular": 4.265e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622755,
+    "halfChange": 6.479e-07,
+    "doubleChange": 3.126e-06,
+    "worstBody": "Mars",
+    "worstHalfChange": 6.184e-05,
+    "worstDoubleChange": 0.000123,
+    "population": {
+     "n": 8,
+     "medianR": 520.3711346934382,
+     "medianV": 2.5610265689190177,
+     "sigmaV": 1.9153494825517967
+    },
+    "populationHalf": {
+     "n": 8,
+     "medianR": 520.3855665119535,
+     "medianV": 2.5613023193790556,
+     "sigmaV": 1.915850385186157
+    },
+    "populationDouble": {
+     "n": 8,
+     "medianR": 520.3422760661241,
+     "medianV": 2.560473658804012,
+     "sigmaV": 1.9143771250566826
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "solar-system@1:seed=goldilocks",
+   "scenario": "solar-system",
+   "primary": false,
+   "lessonSteps": [
+    "goldilocks-question:what-does-earth-get-from"
+   ],
+   "stretchSteps": 13,
+   "waits": [],
+   "seed": "goldilocks",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 2,
+    "step": 0.04166666666666667,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.493e-07,
+    "angular": 7.108e-15,
+    "beforeEvent": {
+     "energy": 1.493e-07,
+     "angular": 7.108e-15
+    },
+    "readoutEnergy": 0.0002414,
+    "readoutAngular": 0.000586,
+    "atSeconds": {
+     "20": {
+      "energy": 1.409e-07,
+      "angular": 3.046e-15
+     },
+     "60": {
+      "energy": 1.409e-07,
+      "angular": 6.905e-15
+     },
+     "120": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     }
+    },
+    "half": {
+     "energy": 3.734e-08,
+     "angular": 6.295e-15
+    },
+    "double": {
+     "energy": 5.973e-07,
+     "angular": 4.265e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622755,
+    "halfChange": 6.479e-07,
+    "doubleChange": 3.126e-06,
+    "worstBody": "Mars",
+    "worstHalfChange": 6.184e-05,
+    "worstDoubleChange": 0.000123,
+    "population": {
+     "n": 34,
+     "medianR": 349.69602883887495,
+     "medianV": 1.696509355250297,
+     "sigmaV": 1.3366782930683054
+    },
+    "populationHalf": {
+     "n": 34,
+     "medianR": 349.7002045467425,
+     "medianV": 1.6964912429455208,
+     "sigmaV": 1.3366601485414962
+    },
+    "populationDouble": {
+     "n": 34,
+     "medianR": 349.6877086000331,
+     "medianV": 1.696545477500463,
+     "sigmaV": 1.3368362653682568
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "goldilocks",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 1.493e-07,
+     "angular": 7.311e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-system@1:seed=missing-mass",
+   "scenario": "solar-system",
+   "primary": false,
+   "lessonSteps": [
+    "missing-mass:two-ways-to-weigh-a"
+   ],
+   "stretchSteps": 8,
+   "waits": [],
+   "seed": "missing-mass",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 2,
+    "step": 0.04166666666666667,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.493e-07,
+    "angular": 7.108e-15,
+    "beforeEvent": {
+     "energy": 1.493e-07,
+     "angular": 7.108e-15
+    },
+    "readoutEnergy": 0.0002414,
+    "readoutAngular": 0.000586,
+    "atSeconds": {
+     "20": {
+      "energy": 1.409e-07,
+      "angular": 3.046e-15
+     },
+     "60": {
+      "energy": 1.409e-07,
+      "angular": 6.905e-15
+     },
+     "120": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     }
+    },
+    "half": {
+     "energy": 3.734e-08,
+     "angular": 6.295e-15
+    },
+    "double": {
+     "energy": 5.973e-07,
+     "angular": 4.265e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622755,
+    "halfChange": 6.479e-07,
+    "doubleChange": 3.126e-06,
+    "worstBody": "Mars",
+    "worstHalfChange": 6.184e-05,
+    "worstDoubleChange": 0.000123,
+    "population": {
+     "n": 34,
+     "medianR": 356.81238260884317,
+     "medianV": 1.7067400463878184,
+     "sigmaV": 1.3473601369247943
+    },
+    "populationHalf": {
+     "n": 34,
+     "medianR": 356.8179632194939,
+     "medianV": 1.7067261295244158,
+     "sigmaV": 1.3475460696088337
+    },
+    "populationDouble": {
+     "n": 34,
+     "medianR": 356.8012507274677,
+     "medianV": 1.7067677720227472,
+     "sigmaV": 1.34718517162974
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "missing-mass",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 1.493e-07,
+     "angular": 7.311e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "tidal-disruption-event",
+   "scenario": "tidal-disruption-event",
+   "primary": true,
+   "lessonSteps": [
+    "tides:the-extreme-case-running-live"
+   ],
+   "stretchSteps": 4,
+   "waits": [],
+   "seed": "tides-lab",
+   "settings": null,
+   "speed": 0.5,
+   "plan": {
+    "substeps": 1,
+    "step": 0.04166666666666667,
+    "speed": 0.5
+   },
+   "frames": 7200,
+   "simSeconds": 300,
+   "declaredRun": null,
+   "central": "Doomed star",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.8728,
+    "angular": 0.8689,
+    "beforeEvent": {
+     "energy": 0,
+     "angular": 0
+    },
+    "readoutEnergy": 0.8728,
+    "readoutAngular": 0.8688,
+    "atSeconds": {
+     "20": {
+      "energy": 0.3841,
+      "angular": 0.3635
+     },
+     "60": {
+      "energy": 0.6773,
+      "angular": 0.6456
+     },
+     "120": {
+      "energy": 0.8728,
+      "angular": 0.8689
+     },
+     "300": {
+      "energy": 0.9915,
+      "angular": 0.9913
+     },
+     "600": {
+      "energy": 1,
+      "angular": 1
+     }
+    },
+    "half": {
+     "energy": 0.8707,
+     "angular": 0.8692
+    },
+    "double": {
+     "energy": 0.8571,
+     "angular": 0.8433
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": {
+    "frame": 10,
+    "simSeconds": 0.4166666666666668,
+    "kind": "tidal"
+   },
+   "events": {
+    "count": 2316,
+    "last": "absorption",
+    "before": {
+     "bh_list": 1,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 1,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 0,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 12
+   },
+   "reading": {
+    "body": "Doomed star",
+    "omega": 0.18283636,
+    "halfChange": 0.004658,
+    "doubleChange": 0.0702,
+    "worstBody": "Doomed star",
+    "worstHalfChange": 0.004658,
+    "worstDoubleChange": 0.0702,
+    "population": {
+     "n": 1,
+     "medianR": 450.76746646827155,
+     "medianV": 100.15563105258015,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 604.2547187111409,
+     "medianV": 73.69326188831299,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 192.84493870508257,
+     "medianV": 181.2622764398787,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "tides-lab",
+     "energy": 0.8728,
+     "angular": 0.8689,
+     "omega": 0.18283636,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 0.8728,
+     "angular": 0.8689,
+     "omega": 0.18283636,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 0.8728,
+     "angular": 0.8689,
+     "omega": 0.18283636,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-system@1:seed=Solar System",
+   "scenario": "solar-system",
+   "primary": true,
+   "lessonSteps": [
+    "power-law-gravity:the-exactly"
+   ],
+   "stretchSteps": 22,
+   "waits": [],
+   "seed": "Solar System",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 2,
+    "step": 0.04166666666666667,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.493e-07,
+    "angular": 7.108e-15,
+    "beforeEvent": {
+     "energy": 1.409e-07,
+     "angular": 3.046e-15
+    },
+    "readoutEnergy": 0.0002414,
+    "readoutAngular": 0.000586,
+    "atSeconds": {
+     "20": {
+      "energy": 1.409e-07,
+      "angular": 3.046e-15
+     },
+     "60": {
+      "energy": 1.409e-07,
+      "angular": 6.905e-15
+     },
+     "120": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     }
+    },
+    "half": {
+     "energy": 3.734e-08,
+     "angular": 6.295e-15
+    },
+    "double": {
+     "energy": 5.973e-07,
+     "angular": 4.265e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": {
+    "frame": 900,
+    "simSeconds": 74.99999999999979,
+    "kind": "collision"
+   },
+   "events": {
+    "count": 1,
+    "last": "collision",
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 16,
+     "comets": 10,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622755,
+    "halfChange": 6.479e-07,
+    "doubleChange": 3.126e-06,
+    "worstBody": "Mars",
+    "worstHalfChange": 6.184e-05,
+    "worstDoubleChange": 0.000123,
+    "population": {
+     "n": 34,
+     "medianR": 349.78958113625725,
+     "medianV": 1.6952508741235701,
+     "sigmaV": 1.3596267038545446
+    },
+    "populationHalf": {
+     "n": 34,
+     "medianR": 349.7937761009756,
+     "medianV": 1.6952322674346518,
+     "sigmaV": 1.3597265514401695
+    },
+    "populationDouble": {
+     "n": 34,
+     "medianR": 349.7812164419778,
+     "medianV": 1.6952879858517065,
+     "sigmaV": 1.3605884813322817
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "Solar System",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 1.493e-07,
+     "angular": 7.108e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 1.493e-07,
+     "angular": 7.311e-15,
+     "omega": 0.031622755,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "roche-pass",
+   "scenario": "roche-pass",
+   "primary": true,
+   "lessonSteps": [
+    "why-rings:a-pass-inside-the-limit"
+   ],
+   "stretchSteps": 1,
+   "waits": [],
+   "seed": "roche-pass",
+   "settings": null,
+   "speed": 0.4,
+   "plan": {
+    "substeps": 2,
+    "step": 0.01666666666666667,
+    "speed": 0.4
+   },
+   "frames": 7200,
+   "simSeconds": 240,
+   "declaredRun": null,
+   "central": "Rubble 1",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 0.1761,
+    "angular": 0.01287,
+    "beforeEvent": {
+     "energy": 0.00104,
+     "angular": 3.569e-16
+    },
+    "readoutEnergy": 0.961,
+    "readoutAngular": 0.01287,
+    "atSeconds": {
+     "20": {
+      "energy": 0.1396,
+      "angular": 0.01287
+     },
+     "60": {
+      "energy": 0.1745,
+      "angular": 0.01287
+     },
+     "120": {
+      "energy": 0.1761,
+      "angular": 0.01287
+     }
+    },
+    "half": {
+     "energy": 0.1998,
+     "angular": 0.0137
+    },
+    "double": {
+     "energy": 0.022,
+     "angular": 0.01286
+    }
+   },
+   "bodiesLost": 1,
+   "firstLoss": {
+    "frame": 230,
+    "simSeconds": 7.666666666666645
+   },
+   "firstEvent": {
+    "frame": 20,
+    "simSeconds": 0.6666666666666671,
+    "kind": "collision"
+   },
+   "events": {
+    "count": 99143,
+    "last": "collision",
+    "before": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 1,
+     "asteroids": 60,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 1,
+     "asteroids": 59,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Rubble 1",
+    "omega": 0.047073473,
+    "halfChange": 0.5025,
+    "doubleChange": 0.5331,
+    "worstBody": "Rubble 1",
+    "worstHalfChange": 0.5025,
+    "worstDoubleChange": 0.5331,
+    "population": {
+     "n": 59,
+     "medianR": 201.36730970094544,
+     "medianV": 3.0313493695030607,
+     "sigmaV": 1.9648886887703878
+    },
+    "populationHalf": {
+     "n": 59,
+     "medianR": 256.88546028118316,
+     "medianV": 2.5816819557096573,
+     "sigmaV": 2.313304631217514
+    },
+    "populationDouble": {
+     "n": 59,
+     "medianR": 572.4792120127445,
+     "medianV": 2.4489384158071346,
+     "sigmaV": 2.716904411459518
+    },
+    "swarm": {
+     "measure": "medianR",
+     "value": 201.4,
+     "halfChange": 0.2161,
+     "doubleChange": 0.6483
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "roche-pass",
+     "energy": 0.1761,
+     "angular": 0.01287,
+     "omega": 0.047073473,
+     "bodiesLost": 1
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 0.1127,
+     "angular": 0.01414,
+     "omega": 0.023209321,
+     "bodiesLost": 1
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 0.05682,
+     "angular": 0.01027,
+     "omega": 0.075004627,
+     "bodiesLost": 1
+    }
+   ]
+  },
+  {
+   "id": "ring-gap",
+   "scenario": "ring-gap",
+   "primary": true,
+   "lessonSteps": [
+    "why-rings:a-ring-with-a-resonance"
+   ],
+   "stretchSteps": 1,
+   "waits": [],
+   "seed": "ring-gap",
+   "settings": null,
+   "speed": 4,
+   "plan": {
+    "substeps": 4,
+    "step": 0.08333333333333334,
+    "speed": 4
+   },
+   "frames": 7200,
+   "simSeconds": 2400,
+   "declaredRun": null,
+   "central": "Resonant moon",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.514e-07,
+    "angular": 1.549e-09,
+    "beforeEvent": {
+     "energy": 1.449e-09,
+     "angular": 2.126e-15
+    },
+    "readoutEnergy": 1.514e-07,
+    "readoutAngular": 1.549e-09,
+    "atSeconds": {
+     "20": {
+      "energy": 3.012e-08,
+      "angular": 6.343e-12
+     },
+     "60": {
+      "energy": 8.063e-08,
+      "angular": 1.7e-11
+     },
+     "120": {
+      "energy": 1.514e-07,
+      "angular": 1.549e-09
+     }
+    },
+    "half": {
+     "energy": 1.168e-07,
+     "angular": 3.526e-11
+    },
+    "double": {
+     "energy": 2.678e-07,
+     "angular": 3.757e-09
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": {
+    "frame": 100,
+    "simSeconds": 33.33333333333319,
+    "kind": "collision"
+   },
+   "events": {
+    "count": 27858,
+    "last": "collision",
+    "before": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 1,
+     "asteroids": 200,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 2,
+     "gas_giants": 1,
+     "asteroids": 200,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Resonant moon",
+    "omega": 0.053488947,
+    "halfChange": 4.873e-06,
+    "doubleChange": 1.957e-05,
+    "worstBody": "Ring particle 200",
+    "worstHalfChange": 4.876e-05,
+    "worstDoubleChange": 0.0602,
+    "population": {
+     "n": 202,
+     "medianR": 63.19560895909268,
+     "medianV": 6.760511009379669,
+     "sigmaV": 4.7396986406505714
+    },
+    "populationHalf": {
+     "n": 202,
+     "medianR": 62.88267150979611,
+     "medianV": 6.783721383219356,
+     "sigmaV": 4.734717797840769
+    },
+    "populationDouble": {
+     "n": 202,
+     "medianR": 62.69052666445459,
+     "medianV": 6.780203070218668,
+     "sigmaV": 4.769795644080012
+    },
+    "swarm": {
+     "measure": "medianR",
+     "value": 63.2,
+     "halfChange": 0.004952,
+     "doubleChange": 0.007992
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": true,
+   "seeds": [
+    {
+     "seed": "ring-gap",
+     "energy": 1.514e-07,
+     "angular": 1.549e-09,
+     "omega": 0.053488947,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-1",
+     "energy": 1.528e-07,
+     "angular": 3.031e-09,
+     "omega": 0.053490718,
+     "bodiesLost": 0
+    },
+    {
+     "seed": "alt-seed-2",
+     "energy": 2.141e-07,
+     "angular": 1.178e-10,
+     "omega": 0.053500773,
+     "bodiesLost": 0
+    }
+   ]
+  },
+  {
+   "id": "solar-system@1:enable_asteroids=false,num_asteroids=0,num_comets=12",
+   "scenario": "solar-system",
+   "primary": false,
+   "lessonSteps": [
+    "comets-and-the-sun:a-dirty-snowball"
+   ],
+   "stretchSteps": 10,
+   "waits": [],
+   "seed": "comets-and-the-sun",
+   "settings": {
+    "enable_asteroids": false,
+    "num_asteroids": 0,
+    "num_comets": 12
+   },
+   "speed": 1,
+   "plan": {
+    "substeps": 2,
+    "step": 0.04166666666666667,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Earth",
+   "chaotic": false,
+   "model": {
+    "failure": null,
+    "fixedField": true,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1.493e-07,
+    "angular": 7.108e-15,
+    "beforeEvent": {
+     "energy": 1.493e-07,
+     "angular": 7.108e-15
+    },
+    "readoutEnergy": 0.0002414,
+    "readoutAngular": 0.000586,
+    "atSeconds": {
+     "20": {
+      "energy": 1.409e-07,
+      "angular": 3.046e-15
+     },
+     "60": {
+      "energy": 1.409e-07,
+      "angular": 6.905e-15
+     },
+     "120": {
+      "energy": 1.493e-07,
+      "angular": 7.108e-15
+     }
+    },
+    "half": {
+     "energy": 3.734e-08,
+     "angular": 6.295e-15
+    },
+    "double": {
+     "energy": 5.973e-07,
+     "angular": 4.265e-15
+    }
+   },
+   "bodiesLost": 0,
+   "firstLoss": null,
+   "firstEvent": null,
+   "events": {
+    "count": 0,
+    "last": null,
+    "before": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 0,
+     "comets": 12,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 0,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 4,
+     "gas_giants": 4,
+     "asteroids": 0,
+     "comets": 12,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Earth",
+    "omega": 0.031622755,
+    "halfChange": 6.479e-07,
+    "doubleChange": 3.126e-06,
+    "worstBody": "Mars",
+    "worstHalfChange": 6.184e-05,
+    "worstDoubleChange": 0.000123,
+    "population": {
+     "n": 20,
+     "medianR": 958.2872977942053,
+     "medianV": 1.3171241507461289,
+     "sigmaV": 1.393335961139093
+    },
+    "populationHalf": {
+     "n": 20,
+     "medianR": 958.2936488691267,
+     "medianV": 1.3158836480192284,
+     "sigmaV": 1.3934537367471533
+    },
+    "populationDouble": {
+     "n": 20,
+     "medianR": 958.2745958122442,
+     "medianV": 1.3201704684004127,
+     "sigmaV": 1.39335508525693
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  },
+  {
+   "id": "stage:equalMass",
+   "scenario": null,
+   "stage": {
+    "equalMass": {
+     "massSun": 8,
+     "fit": true
+    }
+   },
+   "primary": true,
+   "lessonSteps": [
+    "black-holes"
+   ],
+   "stretchSteps": 0,
+   "waits": [],
+   "seed": "stage",
+   "settings": null,
+   "speed": 1,
+   "plan": {
+    "substeps": 1,
+    "step": 0.08333333333333334,
+    "speed": 1
+   },
+   "frames": 7200,
+   "simSeconds": 600,
+   "declaredRun": null,
+   "central": "Orbiting the black hole",
+   "chaotic": false,
+   "model": {
+    "failure": "movingSource",
+    "fixedField": false,
+    "energyConditioned": true,
+    "angularConditioned": true
+   },
+   "drift": {
+    "energy": 1,
+    "angular": 1.803,
+    "beforeEvent": {
+     "energy": 0.1021,
+     "angular": 1.803
+    },
+    "readoutEnergy": 6.6,
+    "readoutAngular": 5.899,
+    "atSeconds": {
+     "20": {
+      "energy": 0.0001263,
+      "angular": 1.138
+     },
+     "60": {
+      "energy": 1,
+      "angular": 1.803
+     },
+     "120": {
+      "energy": 1,
+      "angular": 1.803
+     },
+     "300": {
+      "energy": 1,
+      "angular": 1.803
+     },
+     "600": {
+      "energy": 1,
+      "angular": 1.803
+     }
+    },
+    "half": {
+     "energy": 1,
+     "angular": 1.806
+    },
+    "double": {
+     "energy": 1,
+     "angular": 1.798
+    }
+   },
+   "bodiesLost": 2,
+   "firstLoss": {
+    "frame": 2820,
+    "simSeconds": 235.00000000000924
+   },
+   "firstEvent": {
+    "frame": 2820,
+    "simSeconds": 235.00000000000924,
+    "kind": "merger"
+   },
+   "events": {
+    "count": 4,
+    "last": "absorption",
+    "before": {
+     "bh_list": 1,
+     "stars": 1,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 2,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "after": {
+     "bh_list": 1,
+     "stars": 0,
+     "neutron_stars": 0,
+     "white_dwarfs": 0,
+     "planets": 0,
+     "gas_giants": 0,
+     "asteroids": 1,
+     "comets": 0,
+     "galaxies": 0
+    },
+    "debris": 0
+   },
+   "reading": {
+    "body": "Orbiting the black hole",
+    "omega": 0.019404907,
+    "halfChange": 0.001192,
+    "doubleChange": 0.01289,
+    "worstBody": "Orbiting the black hole",
+    "worstHalfChange": 0.001192,
+    "worstDoubleChange": 0.01289,
+    "population": {
+     "n": 1,
+     "medianR": 3254.7427135943285,
+     "medianV": 7.865255910289191,
+     "sigmaV": 0
+    },
+    "populationHalf": {
+     "n": 1,
+     "medianR": 3248.413148344657,
+     "medianV": 7.8457604488497585,
+     "sigmaV": 0
+    },
+    "populationDouble": {
+     "n": 1,
+     "medianR": 3267.265650566101,
+     "medianV": 7.903795795034501,
+     "sigmaV": 0
+    }
+   },
+   "deterministic": true,
+   "seedChangesWorld": false
+  }
+ ],
+ "guidedPairs": {
+  "triple": {
+   "step": {
+    "step": 0.083333,
+    "simSeconds": 40,
+    "behavior": "exponential",
+    "tau": 8.258,
+    "r2": 0.991,
+    "growth": 230.1,
+    "window": {
+     "from": 4.5,
+     "to": 30,
+     "points": 52
+    },
+    "reason": null,
+    "finalSeparationUnits": 0.2323,
+    "finalSeparationKm": 347400
+   },
+   "half": {
+    "step": 0.041667,
+    "simSeconds": 40,
+    "behavior": "exponential",
+    "tau": 8.247,
+    "r2": 0.991,
+    "growth": 227.3,
+    "window": {
+     "from": 4.5,
+     "to": 30,
+     "points": 52
+    },
+    "reason": null,
+    "finalSeparationUnits": 0.2293,
+    "finalSeparationKm": 343100
+   },
+   "double": {
+    "step": 0.16667,
+    "simSeconds": 40,
+    "behavior": "exponential",
+    "tau": 8.282,
+    "r2": 0.9911,
+    "growth": 235.2,
+    "window": {
+     "from": 4.5,
+     "to": 30,
+     "points": 52
+    },
+    "reason": null,
+    "finalSeparationUnits": 0.2376,
+    "finalSeparationKm": 355500
+   },
+   "verlet": {
+    "step": 0.083333,
+    "simSeconds": 40,
+    "behavior": "exponential",
+    "tau": 8.24,
+    "r2": 0.9909,
+    "growth": 224.2,
+    "window": {
+     "from": 4.5,
+     "to": 30,
+     "points": 52
+    },
+    "reason": null,
+    "finalSeparationUnits": 0.2261,
+    "finalSeparationKm": 338200
+   }
+  },
+  "binary": {
+   "step": {
+    "step": 0.13889,
+    "simSeconds": 3180,
+    "behavior": "linear",
+    "tau": null,
+    "r2": 0,
+    "growth": 49.2,
+    "window": {
+     "ok": false,
+     "points": [],
+     "from": null,
+     "to": null,
+     "efolds": 0,
+     "reason": "too-few-points"
+    },
+    "reason": "too-few-points",
+    "finalSeparationUnits": 0.0533,
+    "finalSeparationKm": 79730
+   },
+   "half": {
+    "step": 0.069444,
+    "simSeconds": 3180,
+    "behavior": "linear",
+    "tau": null,
+    "r2": 0,
+    "growth": 49.21,
+    "window": {
+     "ok": false,
+     "points": [],
+     "from": null,
+     "to": null,
+     "efolds": 0,
+     "reason": "too-few-points"
+    },
+    "reason": "too-few-points",
+    "finalSeparationUnits": 0.0533,
+    "finalSeparationKm": 79730
+   },
+   "double": {
+    "step": 0.27778,
+    "simSeconds": 3180,
+    "behavior": "linear",
+    "tau": null,
+    "r2": 0,
+    "growth": 49.18,
+    "window": {
+     "ok": false,
+     "points": [],
+     "from": null,
+     "to": null,
+     "efolds": 0,
+     "reason": "too-few-points"
+    },
+    "reason": "too-few-points",
+    "finalSeparationUnits": 0.05329,
+    "finalSeparationKm": 79720
+   },
+   "verlet": {
+    "step": 0.13889,
+    "simSeconds": 3180,
+    "behavior": "linear",
+    "tau": null,
+    "r2": 0,
+    "growth": 49.22,
+    "window": {
+     "ok": false,
+     "points": [],
+     "from": null,
+     "to": null,
+     "efolds": 0,
+     "reason": "too-few-points"
+    },
+    "reason": "too-few-points",
+    "finalSeparationUnits": 0.0533,
+    "finalSeparationKm": 79740
+   }
+  }
+ },
+ "lessonNumbers": [
+  {
+   "lessonId": "missing-mass",
+   "scene": "coma-cluster",
+   "time": "t = 0",
+   "step": "weigh-the-cluster-by-its",
+   "what": "dynamical mass, M = (5/3) R sigma^2 / G (solar masses)",
+   "says": 1756,
+   "tolerance": 180,
+   "measured": 1758,
+   "within": true
+  },
+  {
+   "lessonId": "missing-mass",
+   "scene": "coma-cluster",
+   "time": "t = 0",
+   "step": "now-compare",
+   "what": "dynamical over visible mass",
+   "says": 18.3,
+   "tolerance": 4,
+   "measured": 18.313,
+   "within": true
+  },
+  {
+   "lessonId": "missing-mass",
+   "scene": "coma-cluster",
+   "time": "t = 0",
+   "step": "weigh-the-cluster-by-its (the text)",
+   "what": "sigma quoted in the worked answer",
+   "says": 20.46,
+   "tolerance": 0.005,
+   "measured": 20.463,
+   "note": "quoted to four figures in the because text",
+   "within": true
+  },
+  {
+   "lessonId": "missing-mass",
+   "scene": "coma-cluster",
+   "time": "t = 0",
+   "step": "weigh-the-cluster-by-its (the text)",
+   "what": "R quoted in the worked answer (simulation units)",
+   "says": 2516,
+   "tolerance": 0.5,
+   "measured": 2519,
+   "note": "quoted to four figures in the because text; the panel reads 2519 after the correction that starts no two members in contact; the answer it leads to is inside the answer tolerance",
+   "within": false
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "orbit-ends",
+   "what": "Halley: closest approach (AU)",
+   "says": 0.59,
+   "tolerance": 0.03,
+   "measured": 0.586,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "orbit-ends",
+   "what": "Halley: furthest distance (AU)",
+   "says": 35.3,
+   "tolerance": 1.4119361149543956,
+   "measured": 35.298,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "temperature-at-the-ends",
+   "what": "Halley: temperature at closest approach (K)",
+   "says": 360,
+   "tolerance": 7.197849982362835,
+   "measured": 359.89,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "temperature-at-the-ends",
+   "what": "Halley: temperature at the furthest distance (K)",
+   "says": 46,
+   "tolerance": 0.927414904286371,
+   "measured": 46.371,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "watch-the-tails",
+   "what": "Wild 2: closest approach in the step's text (AU)",
+   "says": 1.59,
+   "tolerance": 0.06360000000000002,
+   "measured": 1.59,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "watch-the-tails",
+   "what": "Hartley 2: closest approach in the step's text (AU)",
+   "says": 1.05,
+   "tolerance": 0.042,
+   "measured": 1.05,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "watch-the-tails",
+   "what": "Shoemaker-Levy 9: closest approach, \"stays beyond 5.4 AU\" (AU)",
+   "says": 5.4,
+   "tolerance": 0.2,
+   "measured": 5.4,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "through the first perihelion, step x0.5",
+   "step": "orbit-ends",
+   "what": "Halley: least distance reached, against the step's own",
+   "says": 0.5859958185440495,
+   "tolerance": 0.03,
+   "measured": 0.586,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "through the first perihelion, step x2",
+   "step": "orbit-ends",
+   "what": "Halley: least distance reached, against the step's own",
+   "says": 0.5859958185440495,
+   "tolerance": 0.03,
+   "measured": 0.58599,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "through the first perihelion, step x1",
+   "step": "orbit-ends",
+   "what": "Halley: least distance reached, against the quoted 0.59 AU",
+   "says": 0.59,
+   "tolerance": 0.03,
+   "measured": 0.586,
+   "within": true
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Halley: closest and furthest distance (AU)",
+   "measured": [
+    0.586,
+    35.3
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Hale-Bopp: closest and furthest distance (AU)",
+   "measured": [
+    0.914,
+    370.7
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Hyakutake: closest and furthest distance (AU)",
+   "measured": [
+    0.23,
+    4696
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Shoemaker-Levy 9: closest and furthest distance (AU)",
+   "measured": [
+    5.4,
+    7.8
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Comet ISON: closest and furthest distance (AU)",
+   "measured": [
+    0.2,
+    10860
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Lovejoy: closest and furthest distance (AU)",
+   "measured": [
+    0.2,
+    92.2
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "McNaught: closest and furthest distance (AU)",
+   "measured": [
+    0.17,
+    40.59
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Pan-STARRS: closest and furthest distance (AU)",
+   "measured": [
+    0.3,
+    4591
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Swift-Tuttle: closest and furthest distance (AU)",
+   "measured": [
+    0.96,
+    51.15
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Tempel-Tuttle: closest and furthest distance (AU)",
+   "measured": [
+    0.98,
+    19.6
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Wild 2: closest and furthest distance (AU)",
+   "measured": [
+    1.59,
+    5.304
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "comets-and-the-sun",
+   "scene": "solar-system",
+   "time": "t = 0",
+   "step": "(the twelve comets)",
+   "what": "Hartley 2: closest and furthest distance (AU)",
+   "measured": [
+    1.05,
+    5.887
+   ],
+   "within": null
+  },
+  {
+   "lessonId": "lagrange-points",
+   "scene": "lagrange-point-lab",
+   "time": "t = 0",
+   "step": "the lesson computes with mu",
+   "what": "mass ratio m2 / (m1 + m2)",
+   "says": 0.0291,
+   "tolerance": 5e-05,
+   "measured": 0.029126,
+   "within": true
+  },
+  {
+   "lessonId": "lagrange-points",
+   "scene": "lagrange-point-lab",
+   "time": "t = 0",
+   "step": "two-stars-and-a-speck (the text: \"about a thirtieth\")",
+   "what": "mass ratio against one thirtieth",
+   "says": 0.03333333333333333,
+   "tolerance": 0.005,
+   "measured": 0.029126,
+   "note": "the text says about a thirtieth; the world gives 1/34.3 (15 percent under the unrounded figure)",
+   "within": true
+  },
+  {
+   "lessonId": "lagrange-points",
+   "scene": "lagrange-point-lab",
+   "time": "the 120 s lesson run",
+   "step": "read-the-constant",
+   "what": "largest change in the tracer\u2019s Jacobi constant (the lesson reads it to three figures)",
+   "says": 0,
+   "tolerance": 0.0018017439079568225,
+   "measured": 7.5124e-08,
+   "note": "C starts at 3.60349; the bound is half a part in a thousand of it",
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x1",
+   "step": "record-the-laplace-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 3,
+   "measured": 179.48,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x0.5",
+   "step": "record-the-laplace-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 3,
+   "measured": 179.48,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x2",
+   "step": "record-the-laplace-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 3,
+   "measured": 179.53,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x1",
+   "step": "record-the-laplace-libration",
+   "what": "amplitude (degrees, the rubric: near 26)",
+   "says": 26,
+   "tolerance": 6,
+   "measured": 26.404,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x0.5",
+   "step": "record-the-laplace-libration",
+   "what": "amplitude (degrees, the rubric: near 26)",
+   "says": 26,
+   "tolerance": 6,
+   "measured": 27.202,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x2",
+   "step": "record-the-laplace-libration",
+   "what": "amplitude (degrees, the rubric: near 26)",
+   "says": 26,
+   "tolerance": 6,
+   "measured": 23.257,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x1",
+   "step": "record-the-laplace-libration",
+   "what": "period (days, accepted band 1200 to 3200, quoted 2100)",
+   "says": 2100,
+   "tolerance": 800,
+   "measured": 2164.7,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x0.5",
+   "step": "record-the-laplace-libration",
+   "what": "period (days, accepted band 1200 to 3200, quoted 2100)",
+   "says": 2100,
+   "tolerance": 800,
+   "measured": 2164.9,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits, step x2",
+   "step": "record-the-laplace-libration",
+   "what": "period (days, accepted band 1200 to 3200, quoted 2100)",
+   "says": 2100,
+   "tolerance": 800,
+   "measured": 2219.9,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "1400 Io orbits",
+   "step": "measure-the-four-periods (the text: ratio 2.0075, 0.37% from 2)",
+   "what": "Europa period over Io period",
+   "says": 2.0075,
+   "tolerance": 0.0005,
+   "measured": 2.0075,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "step x0.5 against step x1",
+   "step": "the libration verdict",
+   "what": "the verdict",
+   "measured": [
+    "libration",
+    "libration"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "galilean-resonance",
+   "time": "step x2 against step x1",
+   "step": "the libration verdict",
+   "what": "the verdict",
+   "measured": [
+    "libration",
+    "libration"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x1",
+   "step": "capture-pluto-s-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 2,
+   "measured": 179.97,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x0.5",
+   "step": "capture-pluto-s-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 2,
+   "measured": 179.93,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x2",
+   "step": "capture-pluto-s-libration",
+   "what": "centre (degrees)",
+   "says": 180,
+   "tolerance": 2,
+   "measured": 180.1,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x1",
+   "step": "capture-pluto-s-libration",
+   "what": "amplitude (degrees, the rubric: near 80)",
+   "says": 80,
+   "tolerance": 5,
+   "measured": 80.185,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x0.5",
+   "step": "capture-pluto-s-libration",
+   "what": "amplitude (degrees, the rubric: near 80)",
+   "says": 80,
+   "tolerance": 5,
+   "measured": 80.152,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x2",
+   "step": "capture-pluto-s-libration",
+   "what": "amplitude (degrees, the rubric: near 80)",
+   "says": 80,
+   "tolerance": 5,
+   "measured": 80.333,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x1",
+   "step": "capture-pluto-s-libration",
+   "what": "period (years, accepted band 12000 to 30000, quoted 19670)",
+   "says": 19670,
+   "tolerance": 7000,
+   "measured": 19558,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x0.5",
+   "step": "capture-pluto-s-libration",
+   "what": "period (years, accepted band 12000 to 30000, quoted 19670)",
+   "says": 19670,
+   "tolerance": 7000,
+   "measured": 19558,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits, step x2",
+   "step": "capture-pluto-s-libration",
+   "what": "period (years, accepted band 12000 to 30000, quoted 19670)",
+   "says": 19670,
+   "tolerance": 7000,
+   "measured": 19554,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "357 Neptune orbits",
+   "step": "the 3:2 (Pluto over Neptune period)",
+   "what": "Pluto period over Neptune period",
+   "says": 1.5,
+   "tolerance": 0.002,
+   "measured": 1.5003,
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "step x0.5 against step x1",
+   "step": "the libration verdict",
+   "what": "the verdict",
+   "measured": [
+    "libration",
+    "libration"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "when-orbits-lock",
+   "scene": "pluto-and-neptune",
+   "time": "step x2 against step x1",
+   "step": "the libration verdict",
+   "what": "the verdict",
+   "measured": [
+    "libration",
+    "libration"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.3702,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 17.128,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.3762,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 21.072,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.3959,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "roche-pass, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 20.201,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.4074,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 12.871,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 1.3076,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 9.2619,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 1.2999,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-1, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 16.869,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.4886,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x1 (0.01667), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 12.702,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.5178,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x0.5 (0.008333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 12.767,
+   "within": true
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "clump periapsis in planet radii (the step says 1.3)",
+   "says": 1.3,
+   "tolerance": 0.026,
+   "measured": 2.5003,
+   "within": false
+  },
+  {
+   "lessonId": "why-rings",
+   "scene": "roche-pass",
+   "time": "alt-seed-2, step x2 (0.03333), to the return to the start distance",
+   "step": "a-pass-inside-the-limit",
+   "what": "stream length over the clump\u2019s start (the step says about sixteen; the review\u2019s bound is at least 4)",
+   "says": 16,
+   "tolerance": 4,
+   "measured": 14.768,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, step (0.083333 per step)",
+   "step": "how-long-does-a-prediction",
+   "what": "e-folding time (s); the answer 95 s within 12 is 11.5 tau",
+   "says": 8.26086956521739,
+   "tolerance": 1.0434782608695652,
+   "measured": 8.258,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, step",
+   "step": "write-down-what-you-measured",
+   "what": "fit quality r-squared (the step wants about 0.99)",
+   "says": 0.99,
+   "tolerance": 0.01,
+   "measured": 0.991,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, half (0.041667 per step)",
+   "step": "how-long-does-a-prediction",
+   "what": "e-folding time (s); the answer 95 s within 12 is 11.5 tau",
+   "says": 8.26086956521739,
+   "tolerance": 1.0434782608695652,
+   "measured": 8.247,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, half",
+   "step": "write-down-what-you-measured",
+   "what": "fit quality r-squared (the step wants about 0.99)",
+   "says": 0.99,
+   "tolerance": 0.01,
+   "measured": 0.991,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, double (0.16667 per step)",
+   "step": "how-long-does-a-prediction",
+   "what": "e-folding time (s); the answer 95 s within 12 is 11.5 tau",
+   "says": 8.26086956521739,
+   "tolerance": 1.0434782608695652,
+   "measured": 8.282,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, double",
+   "step": "write-down-what-you-measured",
+   "what": "fit quality r-squared (the step wants about 0.99)",
+   "says": 0.99,
+   "tolerance": 0.01,
+   "measured": 0.9911,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, verlet (0.083333 per step)",
+   "step": "how-long-does-a-prediction",
+   "what": "e-folding time (s); the answer 95 s within 12 is 11.5 tau",
+   "says": 8.26086956521739,
+   "tolerance": 1.0434782608695652,
+   "measured": 8.24,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "three-body-sensitivity-lab",
+   "time": "the guided pair, verlet",
+   "step": "write-down-what-you-measured",
+   "what": "fit quality r-squared (the step wants about 0.99)",
+   "says": 0.99,
+   "tolerance": 0.01,
+   "measured": 0.9909,
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "binary-pair",
+   "time": "the guided control, step (0.13889 per step), four orbits",
+   "step": "linear-in-numbers",
+   "what": "separation after four orbits (km; the step supposes about 100,000) and the behaviour",
+   "measured": [
+    79730,
+    "linear"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "binary-pair",
+   "time": "the guided control, half (0.069444 per step), four orbits",
+   "step": "linear-in-numbers",
+   "what": "separation after four orbits (km; the step supposes about 100,000) and the behaviour",
+   "measured": [
+    79730,
+    "linear"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "binary-pair",
+   "time": "the guided control, double (0.27778 per step), four orbits",
+   "step": "linear-in-numbers",
+   "what": "separation after four orbits (km; the step supposes about 100,000) and the behaviour",
+   "measured": [
+    79720,
+    "linear"
+   ],
+   "within": true
+  },
+  {
+   "lessonId": "butterfly-effect",
+   "scene": "binary-pair",
+   "time": "the guided control, verlet (0.13889 per step), four orbits",
+   "step": "linear-in-numbers",
+   "what": "separation after four orbits (km; the step supposes about 100,000) and the behaviour",
+   "measured": [
+    79740,
+    "linear"
+   ],
+   "within": true
+  }
+ ]
+}

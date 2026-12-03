@@ -28,7 +28,7 @@ export default {
     'two-stars-and-a-speck': {
       title: 'Dos estrellas y una mota',
       body: `Dos estrellas se orbitan mutuamente en un círculo: una como el Sol y
-             otra de una treintava parte de su masa, separadas ocho unidades
+             otra con unas tres centésimas de su masa, separadas ocho unidades
              astronómicas. El puntito rojo es un trazador: un grano de polvo, una
              nave, un asteroide. Es tan ligero que ninguna de las dos lo nota.
              \n\nEsa disposición tiene nombre: el <strong>problema restringido

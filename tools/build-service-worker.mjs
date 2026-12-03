@@ -513,8 +513,10 @@ export const NEVER_PRECACHED = [
   // visit has kept them (13 KB the first-visit tier has no room for under Carl's data-budget ceiling).
   /^images\/scenarios\/(ring-gap|roche-pass)\.webp$/,
   // The validation suite's groups and harness: fetched when the suite runs,
-  // like physicsChecks.js itself (ON_DEMAND_ONLY below).
-  /^js\/validation\/(groups\/|harness\.js$)/,
+  // like physicsChecks.js itself (ON_DEMAND_ONLY below). The lesson-scenario
+  // group's three helpers (the run, the table of what each scene is read by,
+  // the generated budgets) are fetched with it.
+  /^js\/validation\/(groups\/|harness\.js$|scenario(Runs|Specs|Budgets)\.js$)/,
   // The interiors kernel and its packs (Prompt 203, INTERIORS.md): imported by no
   // shipped page yet, so no page can fetch them and an install has no use for them.
   /^js\/kernels\/interiors\//,
