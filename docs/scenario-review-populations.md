@@ -6,8 +6,11 @@ through the page's world builder and stepped for the time in their line, at 30,
 before any run. This file is the run record's reading: what each scenario was
 held to, what it did, the verdict it earns, the lessons a correction would move,
 how the corrections divide into pull requests, and what this change did not run.
-It changes no world, card, lesson, registry row, golden or generator. Each
-correction flips its own ledger row in its own change.
+The first change (D-R4-482-01 and -02) changed no world, card, lesson, registry
+row, golden or generator; each correction since flips its own ledger row in its
+own change, and "Revised since" below lists them. The tables headed "as first
+measured" are the reading before any correction; the record is rewritten
+member by member as each is corrected.
 
 | What | Where |
 | --- | --- |
@@ -70,7 +73,7 @@ correction flips its own ledger row in its own change.
   falls from 226 bodies to 4 in 3,000 t, Hungry Hungry Holes from 77 to 0, the
   Compact Object Zoo from 63 to 0.
 
-## The result, member by member
+## The result, member by member (as first measured)
 
 Proposed verdicts: KEEP is REVIEWED CLEAR; REFRAME (card text in both
 languages, zoom, speed, cap) and CORRECT (initial conditions, population,
@@ -97,6 +100,15 @@ Every claim holds or fails identically at all three rates and both seeds except
 two: the quasar's jet (0 under seed `audit`; 0.11 at some rates under
 `audit-2`) and the zoo's start overlaps (2 under `audit`, 0 under `audit-2`).
 The overlap counts of the other members differ by seed in size, not in verdict.
+
+## Revised since
+
+| Scenario | Change | Register | Re-measured (30, 60 and 120 frames a second, both seeds) |
+| --- | --- | --- | --- |
+| `supermassive-bh` | revision 2: nothing starts in contact; the card says 80 solar masses is a scaled-down stand-in | D-R4-482-03 | 0 start overlaps; every claim passes; bodies stripped of mass by the hole: 7 and 13 of 55 by 3,000 t; 191 steps a period, a finding |
+| `stellar-graveyard` | revision 2: nothing starts in contact; the card says what the run does | D-R4-482-03 | 0 start overlaps; three claims still fail as measured and the card no longer makes them: 0 of 13 planets and 2 to 7 of 200 asteroids survive, the Static holes move 0 of their radii; 90% of the bodies are gone in 10 s (`audit`) and 20 s (`audit-2`) of play |
+| `compact-object-zoo` | revision 2: nothing starts in contact; the holes are 6, 12 and 24 solar masses on every load | D-R4-482-03 | 0 start overlaps; every claim passes, including the same three hole masses under both seeds |
+| `micro-bh-swarm` | revision 2: nothing starts in contact; the card says the holes are hypothetical, lighter than a collapse leaves | D-R4-482-03 | 0 start overlaps; `stellar-mass` still fails as measured (0.6 to 1.8 solar masses) and the card no longer claims it |
 
 ## How the corrections divide
 
