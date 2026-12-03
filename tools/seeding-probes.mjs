@@ -55,6 +55,7 @@ export async function loadSites(which) {
     light,
     schedule,
     rvSurvey,
+    rvMonteCarlo,
   ] = await Promise.all([
     get('inference/synthetic.js'),
     // v3's own file; now the same function is defined in microlensing.js
@@ -73,6 +74,7 @@ export async function loadSites(which) {
     get('light/model.js'),
     get('rvSchedule.js'),
     get('rvSurvey.js'),
+    get('inference/rvMonteCarlo.js'),
   ]);
   return {
     synthetic,
@@ -87,6 +89,7 @@ export async function loadSites(which) {
     light,
     schedule,
     rvSurvey,
+    rvMonteCarlo,
   };
 }
 
@@ -187,6 +190,11 @@ export const PROBES = [
     'rvSurvey.gaussianAt',
     SEEDS,
     (m, s) => Array.from({ length: 12 }, (_, i) => m.rvSurvey.gaussianAt(s, i)),
+  ],
+  [
+    'rvMonteCarlo.gaussianStream',
+    SEEDS,
+    (m, s) => draws(m.rvMonteCarlo.gaussianStream(s)),
   ],
 ];
 
