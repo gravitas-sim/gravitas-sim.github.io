@@ -129,7 +129,7 @@ export const SETTING_RULES = Object.freeze({
   bh_layout: {
     group: 'population',
     kind: 'option',
-    options: [null, 'parabolic-flyby'],
+    options: [null, 'parabolic-flyby', 'square-corners', 'expanding-shell'],
   },
   init_velocity: { group: 'population', kind: 'number', min: 0, max: 500 },
   velocity_stddev: { group: 'population', kind: 'number', min: 0, max: 100 },

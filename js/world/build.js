@@ -2529,10 +2529,10 @@ export const buildWorld = ctx => {
     }, 200);
   }
 
-  // Geometry that can only be set once the objects exist - e.g. the Pinwheel
-  // flyby, which previously ran against the *previous* scenario's black holes
-  // and was wiped a few lines later.
-  applyPresetLayout(SETTINGS, bh_list);
+  // Geometry that can only be set once the objects exist (`bh_layout`, in
+  // js/world/separate.js): the Pinwheel flyby, the square, the expanding shell.
+  // prettier-ignore
+  applyPresetLayout(SETTINGS, bh_list, { stars, planets, gas_giants, asteroids, neutron_stars });
 
   // Placement balances the system, and then eight scenarios reposition their
   // own objects afterwards and unbalance it again: Kuiper Belt reassigns every

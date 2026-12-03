@@ -582,6 +582,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     num_gas_giants: 2,
     num_asteroids: 200, // Lots of debris from the explosion
     placement: 'Random',
+    bh_layout: 'expanding-shell', // The debris moving out from the neutron star
     init_velocity: 50, // High-velocity debris
     velocity_stddev: 25,
     mutual_gravity: true,
@@ -1096,8 +1097,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     bh_layout: 'parabolic-flyby',
   },
   'hungry-hungry-holes': {
-    // The scenario is about accretion; the holes are drawn accreting.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // The scenario is about accretion: drawn accreting.
     bh_disk_inclination: 50,
     num_black_holes: 4,
     use_individual_bh_masses: true,
@@ -1113,7 +1113,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_trails: true,
     trail_length: 40,
     enable_star_merging: true,
-    // Special: BHs at square corners, stars in center (handled in initialization)
+    bh_layout: 'square-corners', // The holes at the corners, the stars in the centre
     preset_zoom: 1.5,
   },
   'slingshot-gauntlet': {

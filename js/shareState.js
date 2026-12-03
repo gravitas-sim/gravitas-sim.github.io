@@ -229,6 +229,38 @@ export const SCENARIO_REVISIONS = {
     },
     geometry: { 1: { place: [] } },
   },
+  // Revision 2 sets the `bh_layout` of the row: the four holes at the corners of
+  // a square 600 units across with the stars in a cluster at its centre, then
+  // every body out of contact (13 and 24 pairs overlapping in revision 1 under
+  // the review seeds, the holes at random and the stars spread over the same
+  // field). Revision 1's row has no layout.
+  'hungry-hungry-holes': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['hungry-hungry-holes'] };
+        delete row.bh_layout;
+        return row;
+      })(),
+    },
+  },
+  // Revision 2 sets the `bh_layout` of the row: the planets, giants and
+  // asteroids on an annulus 60 to 240 units about the neutron star, each moving
+  // straight out at a speed in proportion to its distance (50 at 180 units), and
+  // nothing in contact. Revision 1 drew them at random about the star at the
+  // speed of a circular orbit (half moved outward; 7 and 12 pairs overlapping).
+  'supernova-remnant': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['supernova-remnant'] };
+        delete row.bh_layout;
+        return row;
+      })(),
+    },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>
