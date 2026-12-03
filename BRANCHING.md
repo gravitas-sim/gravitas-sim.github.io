@@ -42,7 +42,7 @@ deploy:
 A push to any other branch satisfies the first term and fails the second. A pull
 request fails the first. A manual `workflow_dispatch` fails the first. There is
 no path through it for any ref but `main`. `on.push.branches` lists `main` and
-the integration trains (`v3`, `v4`), which get CI on each merge and nothing else. GitHub resolves a `push` event against the workflow file on the pushed
+`v3`, which gets CI on each merge and nothing else. The open train (`v4`) gets no push run; a green record for its tip is made by dispatching the workflow on the branch (D-R4-CI-08). GitHub resolves a `push` event against the workflow file on the pushed
 ref, so `main`'s copy of `ci.yml` governs `main`. The tags and both DOIs are
 immutable: nothing on a branch can disturb what has been archived.
 
