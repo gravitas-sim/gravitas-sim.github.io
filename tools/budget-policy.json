@@ -24,16 +24,16 @@
         "requests": 115
       },
       "kepler": {
-        "kb": 2781.3,
-        "requests": 150
+        "kb": 2600.8,
+        "requests": 149
       },
       "transit": {
-        "kb": 2786.4,
-        "requests": 150
+        "kb": 2605.9,
+        "requests": 149
       },
       "power-law": {
-        "kb": 2746.5,
-        "requests": 150
+        "kb": 2565.8,
+        "requests": 149
       },
       "largest-lesson": {
         "kb": 3033.6,
