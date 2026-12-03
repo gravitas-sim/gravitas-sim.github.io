@@ -9495,8 +9495,8 @@
       "family": "generated populations around one dominant mass",
       "planning": "REVIEW",
       "owner": 482,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (about half the debris moves outward; 7 and 12 start overlaps) (D-R4-482-02)",
+      "disposition": "REVISED",
+      "reason": "Revised: the debris on an annulus about the neutron star moving straight out, nothing in contact (revision 2, the old world retained) (D-R4-482-04)",
       "pr": null
     },
     {
@@ -9649,8 +9649,8 @@
       "family": "generated populations around one dominant mass",
       "planning": "CORRECT",
       "owner": 482,
-      "disposition": "OPEN",
-      "reason": "Measured, not yet revised: CORRECT (no square, no central cluster, 13 and 24 start overlaps) (D-R4-482-02)",
+      "disposition": "REVISED",
+      "reason": "Revised: the four holes at the corners of a square with the stars in a central cluster, nothing in contact (revision 2, the old world retained) (D-R4-482-04)",
       "pr": null
     },
     {
