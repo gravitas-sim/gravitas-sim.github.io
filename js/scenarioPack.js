@@ -548,7 +548,6 @@ export function packFromOrbitalSystem(data) {
  */
 export const GENERATED_SCENARIOS = Object.freeze([
   'star-cluster',
-  'sagittarius-a',
   'pulsar-system',
   'galactic-center',
   'supernova-remnant',

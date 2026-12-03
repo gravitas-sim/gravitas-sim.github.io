@@ -1076,7 +1076,7 @@ export const ES = {
     'Un planeta y un cúmulo suelto de 60 partículas en una órbita cuyo punto más cercano está a 1,3 radios del centro del planeta, dentro del límite de Roche rígido y del fluido para la densidad del cúmulo, como estuvo Shoemaker-Levy 9 junto a Júpiter. Es un modelo a escala con gravedad newtoniana solamente: el cúmulo es un enjambre suavizado, así que el paso lo estira en un chorro y además se afloja despacio por sí solo.',
   'scenario.sagittarius-a.title': 'Sagitario A*',
   'scenario.sagittarius-a.summary':
-    'El agujero negro supermasivo central de la Vía Láctea (4000 M☉, reducido para la simulación) con estrellas S de movimiento rápido, objetos compactos y restos en órbitas extremas. Permite presenciar las increíbles fuerzas gravitatorias y los efectos relativistas cerca del agujero negro supermasivo de nuestra galaxia.',
+    'El agujero negro central de la Vía Láctea (4000 M☉ por sus 4,3 millones reales, longitudes a escala 0,098) con estrellas S, objetos compactos y restos. S2 conserva su periodo real de 16 años y su excentricidad de 0,88 (Gillessen et al. 2017).',
   'scenario.binary-star-system.title': 'Estrellas binarias',
   'scenario.binary-star-system.summary':
     'Dos soles de 1,2 y 0,8 masas solares a 1,2 UA, con cinco planetas, dos gigantes gaseosos y 20 asteroides alrededor. Solo atraen los soles. Los planetas empiezan a más de 2,4 veces su separación, la distancia estable mínima (Holman y Wiegert, 1999). Alfa Centauri A y B son un par unas 20 veces más abierto.',
@@ -1100,7 +1100,7 @@ export const ES = {
     'Tres agujeros negros fijos con 5 estrellas de neutrones, 8 enanas blancas, planetas y asteroides a su alrededor. Los agujeros se tragan casi todo: en 10 a 20 s de juego han desaparecido nueve de cada diez cuerpos y no queda ningún planeta.',
   'scenario.galactic-center.title': 'Centro galáctico',
   'scenario.galactic-center.summary':
-    'Un agujero negro supermasivo (4000 M☉) rodeado de estrellas de alta velocidad, remanentes estelares y densas poblaciones estelares. Permite experimentar un entorno gravitatorio extremo con acreción espectacular, chorros y efectos relativistas.',
+    'El mismo agujero de 4000 M☉ a escala reducida que Sagitario A*, pero alimentándose: un núcleo activo con un chorro, rodeado de estrellas, remanentes estelares y restos.',
   'scenario.supernova-remnant.title': 'Remanente de supernova',
   'scenario.supernova-remnant.summary':
     'Las consecuencias explosivas de la muerte de una estrella masiva: una estrella de neutrones rodeada de restos a gran velocidad, planetas golpeados por la onda de choque y gigantes gaseosos desbaratados. Permite experimentar el entorno violento y energético que deja tras de sí la muerte estelar.',

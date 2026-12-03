@@ -295,6 +295,37 @@ export const SCENARIO_REVISIONS = {
     },
     geometry: { 1: { place: [] } },
   },
+  // Revision 2 adds 20 stars (the S-stars of the card: S2, S12 ... are now Star
+  // bodies), puts S2 on its published orbit with its distances scaled by 0.098
+  // (period 16.0 years, eccentricity 0.8839) and moves every body out of contact.
+  // Revision 1 had no star, so no S-star name landed, and every orbit was circular.
+  'sagittarius-a': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['sagittarius-a'] };
+        delete row.num_stars;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
+  // Revision 2 adds 20 stars, moves every body out of contact, and names nothing
+  // for a body it does not hold: revision 1 named ten planets for circumbinary
+  // planets and, with a star, two stars as binaries, about a lone hole.
+  'galactic-center': {
+    revision: 2,
+    earlier: { 1: 'retained' },
+    rows: {
+      1: (() => {
+        const row = { ...SCENARIO_PRESETS['galactic-center'] };
+        delete row.num_stars;
+        return row;
+      })(),
+    },
+    geometry: { 1: { place: [] } },
+  },
 };
 const REVISED = id => Object.hasOwn(SCENARIO_REVISIONS, id);
 export const currentRevision = id =>

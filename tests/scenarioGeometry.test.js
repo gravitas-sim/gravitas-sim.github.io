@@ -76,9 +76,11 @@ import { START_APART } from '../js/world/separate.js';
 
 // The generated scenes that start apart: one place step each, held to the world
 // golden and to tests/scenarioClaimsStartApart.test.js (the nursery is slice 5's).
-const STARTS_APART = Object.keys(START_APART).filter(
-  id => !SLICE5_SCENARIOS.includes(id)
-);
+const STARTS_APART = [
+  ...Object.keys(START_APART).filter(id => !SLICE5_SCENARIOS.includes(id)),
+  // Sagittarius A* also puts S2 on its published orbit (a `steps` entry).
+  'sagittarius-a',
+];
 
 /** The data of one body, from a digest row. */
 const fields = row => JSON.parse(row.split('|').slice(3).join('|'));

@@ -556,6 +556,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     num_black_holes: 1,
     bh_mass: 4000,
     bh_behavior: 'Static',
+    num_stars: 20,
     num_neutron_stars: 8,
     num_white_dwarfs: 15,
     num_planets: 30,
@@ -758,8 +759,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'supermassive-bh': {
-    // Drawn as a feeding hole because that is what the scenario is for.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // Drawn as a feeding hole because that is what the scenario is for.
     bh_disk_inclination: 70,
     num_black_holes: 1,
     bh_mass: 80,
@@ -817,8 +817,7 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     preset_zoom: 1.5,
   },
   'sagittarius-a': {
-    // The real Sgr A* accretes at a tiny fraction of the Eddington rate and shows no large-scale jet, so it gets a faint disk and no outflow. It is the nearest thing to a quiescent supermassive hole that is still worth drawing.
-    bh_environment: 'accreting',
+    bh_environment: 'accreting', // The real Sgr A* accretes at a tiny fraction of the Eddington rate and shows no large-scale jet, so it gets a faint disk and no outflow. It is the nearest thing to a quiescent supermassive hole that is still worth drawing.
     bh_disk_inclination: 30,
     num_black_holes: 1,
     bh_mass: 4000, // Reduced from 4 million to 4000 for better gameplay
@@ -826,7 +825,8 @@ export const SCENARIO_PRESETS = /* @__PURE__ */ Object.freeze({
     show_accretion_disk: true,
     show_bh_glow: true,
     show_bh_jets: true,
-    num_planets: 100, // These represent S-stars near Sgr A*
+    num_stars: 20, // The S-stars, named in js/world/build.js; S2 is on its real orbit
+    num_planets: 100, // The generic population about the hole
     num_gas_giants: 5,
     num_asteroids: 200,
     num_neutron_stars: 10,

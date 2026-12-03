@@ -313,6 +313,14 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   'neutron-star-collision': { keep: KEEP_ALL, place: [{ rule: { name: 'pin-pair', params: { type: 'NeutronStar', x: 50, speed: 0.75 } } }], steps: [{ rule: { name: 'name-pair', params: { type: 'NeutronStar', names: ['GW170817-A', 'GW170817-B'] } } }] }, // Revision 2 (1 in js/shareState.js): 1.4 solar masses a star, and a bound orbit whose periapsis (2.7 u) is inside contact (6 u)
   // Revision 2 (1 in js/shareState.js): nothing starts in contact (js/world/separate.js)
   ...START_APART,
+  // Revision 2 (1 in js/shareState.js): S2 on its published orbit, scaled by 0.098
+  // in length (see the card): a = 0.1255 arcsec at 8.32 kpc is 1044 AU, times
+  // (4000 / 4.28e6) ** (1/3) for the row's 4000 solar masses is 102.1 AU, so the
+  // period stays 16.0 years; e = 0.8839, from periapsis at 11.6% of a (Gillessen et
+  // al. 2017, ApJ 837, 30, Table 3). The other stars are named S1, S8 ... by the
+  // naming above, nothing in contact.
+  // prettier-ignore
+  'sagittarius-a': { keep: KEEP_ALL, place: [{ rule: { name: 'separate-overlaps', params: { gap: 10 } } }], steps: [{ body: { type: 'BlackHole', name: 'Sagittarius A*', from: { generated: 0, keepName: true }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 } } }, { body: { type: 'Star', name: 'S2', from: { generated: 0, keepName: true }, orbit: { around: 'Sagittarius A*', distance: { units: 1185 }, eccentricity: 0.8839, angle: { deg: 0 } } } }, { rule: { name: 'separate-overlaps', params: { gap: 10 } } }] },
   // prettier-ignore
   'white-dwarf-binary': { place: [{ rule: { name: 'pin-pair', params: { type: 'WhiteDwarf', x: 80, speed: 0.5 } } }] }, // Revision 2 (1 in js/shareState.js): a bound orbit for any pair of drawn masses, periapsis inside contact
   ...TIDAL_GEOMETRY,
@@ -1988,46 +1996,16 @@ export const buildWorld = ctx => {
     ) {
       neutron_stars[i].name = galacticNeutronStars[i];
     }
-  } else if (starting_preset === 'galactic-center') {
-    // Name some neutron stars with real binary star names for Galactic Center scenario
-    const realBinaryStars = [
-      'Alpha Centauri A',
-      'Alpha Centauri B',
-      'Sirius A',
-      'Sirius B',
-      'Procyon A',
-      'Procyon B',
-      'Castor A',
-      'Castor B',
-      'Algol A',
-      'Algol B',
-      'Beta Lyrae A',
-      'Beta Lyrae B',
-      'W Ursae Majoris A',
-      'W Ursae Majoris B',
-      'RS Canum Venaticorum A',
-      'RS Canum Venaticorum B',
-    ];
-
-    // Name the binary stars
+  } else if (starting_preset === 'galactic-center' && ctx.revision === 1) {
+    // Revision 1 only (SCENARIO_REVISIONS.md): binary-star and circumbinary
+    // planet names for bodies about a lone hole. Revision 2 names nothing.
+    // prettier-ignore
+    const realBinaryStars = ['Alpha Centauri A', 'Alpha Centauri B', 'Sirius A', 'Sirius B', 'Procyon A', 'Procyon B', 'Castor A', 'Castor B', 'Algol A', 'Algol B', 'Beta Lyrae A', 'Beta Lyrae B', 'W Ursae Majoris A', 'W Ursae Majoris B', 'RS Canum Venaticorum A', 'RS Canum Venaticorum B'];
     for (let i = 0; i < Math.min(stars.length, 2); i++) {
       stars[i].name = realBinaryStars[i];
     }
-
-    // Name planets with real exoplanet names from binary systems
-    const binaryExoplanets = [
-      'Kepler-16b',
-      'Kepler-34b',
-      'Kepler-35b',
-      'Kepler-38b',
-      'Kepler-47b',
-      'Kepler-47c',
-      'Kepler-64b',
-      'Kepler-413b',
-      'Kepler-453b',
-      'Kepler-1647b',
-    ];
-
+    // prettier-ignore
+    const binaryExoplanets = ['Kepler-16b', 'Kepler-34b', 'Kepler-35b', 'Kepler-38b', 'Kepler-47b', 'Kepler-47c', 'Kepler-64b', 'Kepler-413b', 'Kepler-453b', 'Kepler-1647b'];
     for (
       let i = 0;
       i < Math.min(planets.length, binaryExoplanets.length);

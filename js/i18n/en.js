@@ -1036,7 +1036,7 @@ export const EN = {
     'A planet and a loose clump of 60 particles on an orbit whose closest point is 1.3 planet radii from the planet’s center, inside both the rigid and the fluid Roche limit for the clump’s density, as Shoemaker-Levy 9 was at Jupiter. A scale model with Newtonian gravity only: the clump is a softened swarm, so it is drawn into a stream at the pass and also loosens slowly by itself.',
   'scenario.sagittarius-a.title': 'Sagittarius A*',
   'scenario.sagittarius-a.summary':
-    "The Milky Way's central supermassive black hole (4000 M☉, scaled down for simulation) with fast-moving S-stars, compact objects, and debris in extreme orbits. Witness the incredible gravitational forces and relativistic effects near our galaxy's supermassive black hole.",
+    "The Milky Way's central black hole (4000 M☉ for its real 4.3 million, lengths scaled by 0.098) with S-stars, compact objects and debris. S2 keeps its real 16-year period and eccentricity of 0.88 (Gillessen et al. 2017).",
   'scenario.binary-star-system.title': 'Binary Stars',
   'scenario.binary-star-system.summary':
     'Two suns of 1.2 and 0.8 solar masses, 1.2 AU apart, with five planets, two gas giants and 20 asteroids around them. Only the suns pull. Planets start beyond 2.4 times their separation, the closest stable distance (Holman and Wiegert, 1999). Alpha Centauri A and B are about 20 times wider.',
@@ -1060,7 +1060,7 @@ export const EN = {
     'Three fixed black holes with 5 neutron stars, 8 white dwarfs, planets and asteroids around them. The holes swallow nearly all of it: about nine in ten bodies are gone within 10 to 20 s of play, and no planet is left.',
   'scenario.galactic-center.title': 'Galactic Center',
   'scenario.galactic-center.summary':
-    'A supermassive black hole (4000 M☉) surrounded by high-velocity stars, stellar remnants, and dense stellar populations. Experience the extreme gravitational environment with spectacular accretion, jets, and relativistic effects.',
+    'The same scaled-down 4000 M☉ hole as Sagittarius A*, but feeding: an active nucleus with a jet, surrounded by stars, stellar remnants and debris.',
   'scenario.supernova-remnant.title': 'Supernova Remnant',
   'scenario.supernova-remnant.summary':
     'The explosive aftermath of a massive star death: a neutron star surrounded by high-velocity debris, shocked planets, and disrupted gas giants. Experience the violent and energetic environment left behind by stellar death.',

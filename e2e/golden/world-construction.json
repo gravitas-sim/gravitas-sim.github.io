@@ -820,16 +820,17 @@
   },
   "sagittarius-a": {
     "error": null,
-    "count": 336,
+    "count": 356,
     "byType": {
       "BlackHole": 1,
+      "StarObject": 20,
       "Planet": 100,
       "GasGiant": 5,
       "Asteroid": 200,
       "NeutronStar": 10,
       "WhiteDwarf": 20
     },
-    "totalMass": 4033766.56823,
+    "totalMass": 4071222.0675,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "sagittarius-a",
     "presetSentinel": "None",
@@ -838,12 +839,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "4f7c2bde470a8a4a",
-    "settings": "a2ee2f6598a468db",
+    "bodies": "40f699e43e4286ae",
+    "settings": "423357335ade3fb9",
     "head": [
-      "bh_list|0|BlackHole|0|Sagittarius A*|4000000|96.3181171695|0|0|0.0448669601088|0.198764750677||",
-      "planets|0|Planet|31|Planet Serenity|0.00271241160631|4.84940931233|240.795292924|0|0.0448669601088|182.471200403||",
-      "planets|1|Planet|32|Cosmic Splendor|0.00293354581555|4.96478020291|229.009932428|74.4098376789|-56.2804132626|173.550152419||"
+      "bh_list|0|BlackHole|20|Sagittarius A*|4000000|96.3181171695|0|0|0.0697046055945|0.288040551164||",
+      "stars|0|StarObject|0|S2|448.674400106|5.05989607756|1185|0|0.0697046055945|113.063535391||",
+      "stars|1|StarObject|1|S12|5133.35819187|40.164404646|-431.577058538|1328.25760808|-71.8311150071|-22.7939742368||"
     ]
   },
   "binary-star-system": {
@@ -1030,16 +1031,17 @@
   },
   "galactic-center": {
     "error": null,
-    "count": 162,
+    "count": 182,
     "byType": {
       "BlackHole": 1,
+      "StarObject": 20,
       "Planet": 30,
       "GasGiant": 8,
       "Asteroid": 100,
       "NeutronStar": 8,
       "WhiteDwarf": 15
     },
-    "totalMass": 4026820.76991,
+    "totalMass": 4064203.71846,
     "momentumResidual": "cancels into rounding error",
     "scenarioName": "galactic-center",
     "presetSentinel": "None",
@@ -1048,12 +1050,12 @@
       "x": 0,
       "y": 0
     },
-    "bodies": "a6b2e4d283f43c2e",
-    "settings": "790ba39f87557a2d",
+    "bodies": "b26c3d16caf6a8c2",
+    "settings": "c3938e8fd4c902f5",
     "head": [
-      "bh_list|0|BlackHole|0|Gravity Beast|4000000|96.3181171695|0|0|0.0377531819171|-0.176314781035||",
-      "planets|0|Planet|24|Kepler-16b|0.00113147609079|3.73057502368|240.795292924|0|0.0377531819171|172.742500618||",
-      "planets|1|Planet|25|Kepler-34b|0.000503572498062|2.92617816292|229.009932428|74.4098376789|-53.3970994234|164.279251394||"
+      "bh_list|0|BlackHole|20|Spacetime Tear|4000000|96.3181171695|0|0|0.11708247089|-0.295463902477||",
+      "stars|0|StarObject|0|Plasma Heart|448.674400106|5.05989607756|568.837853691|-413.284892246|59.5968840749|81.5714596586||",
+      "stars|1|StarObject|1|Plasma Overlord|5133.35819187|40.164404646|668.709002691|-217.276726022|31.3874647168|95.944876737||"
     ]
   },
   "supernova-remnant": {
