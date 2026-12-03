@@ -50,7 +50,10 @@
 //   node tools/jest-shards.mjs preview --of 3
 //   node tools/jest-shards.mjs merge --of 3 --dir shard-reports \
 //        --out .facts/jest.json --physics-out .facts/physics.json
-//   node tools/jest-shards.mjs record report.json [--of 3]
+//   node tools/jest-shards.mjs record report.json
+//
+// `--root <dir>` names the checkout a report was written in, for a report
+// downloaded from CI and read somewhere else.
 // =============================================================================
 
 import { execFileSync } from 'node:child_process';
@@ -347,13 +350,14 @@ export function readParts(dir, of) {
  * Write the timings from a report: each suite's seconds, to a tenth.
  *
  * @param {object} report - A Jest `--json` report
- * @param {{of?: number, file?: string, measuredOn?: string}} [options]
+ * @param {{root?: string, file?: string}} [options]
  * @returns {object} What was written
  */
 export function recordTimings(report, options = {}) {
+  const root = options.root || REPO;
   const suites = {};
   for (const r of report.testResults || []) {
-    suites[relativeSuite(r.name)] = Math.round(suiteSeconds(r) * 10) / 10;
+    suites[relativeSuite(r.name, root)] = Math.round(suiteSeconds(r) * 10) / 10;
   }
   const sorted = Object.fromEntries(
     Object.entries(suites).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1))
@@ -404,7 +408,7 @@ function main(argv) {
     }
     const { merged, physics, problems, shards } = mergeReports(
       readParts(dir, of),
-      { of, listed: listSuites() }
+      { of, listed: listSuites(), root: option(rest, '--root') || REPO }
     );
     for (const s of shards) {
       console.log(
@@ -427,10 +431,12 @@ function main(argv) {
   if (command === 'record') {
     const file = rest.find(a => !a.startsWith('--'));
     if (!file) {
-      console.error('Usage: record <jest --json report>');
+      console.error('Usage: record <jest --json report> [--root <dir>]');
       return 2;
     }
-    const out = recordTimings(JSON.parse(readFileSync(file, 'utf8')));
+    const out = recordTimings(JSON.parse(readFileSync(file, 'utf8')), {
+      root: option(rest, '--root') || REPO,
+    });
     console.log(`Recorded ${Object.keys(out.suites).length} suites.`);
     return 0;
   }

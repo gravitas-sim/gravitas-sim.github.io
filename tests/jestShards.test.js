@@ -373,6 +373,17 @@ describe('the workflow wiring', () => {
     );
   });
 
+  test('the limits come from the measured durations, and none is above what it was', () => {
+    // 175 s, 527 s and 42 s on the measuring run; the old single job had 30
+    // minutes, the browser shards keep theirs.
+    expect(jobs.checks['timeout-minutes']).toBe(10);
+    expect(jest['timeout-minutes']).toBe(15);
+    expect(jobs['jest-report']['timeout-minutes']).toBe(5);
+    for (const name of ['checks', 'jest', 'jest-report']) {
+      expect(jobs[name]['timeout-minutes']).toBeLessThanOrEqual(30);
+    }
+  });
+
   test('the pull-request class reads only the job that runs instructors:check', () => {
     expect(jobs['pr-class'].needs).toEqual(['checks']);
     expect(
