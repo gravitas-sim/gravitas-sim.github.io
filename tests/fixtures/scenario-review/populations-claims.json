@@ -1,0 +1,205 @@
+{
+ "format": "gravitas.scenario-claims/1",
+ "prompt": "482",
+ "family": "generated populations around one dominant mass (family 7a of the scenario inventory)",
+ "committed": "2026-12-03, in a commit that precedes tools/scenario-review-populations.mjs, its record and its test. The only numbers known beforehand are the planning leads quoted in the inventory (another harness: start overlaps, Static holes, hole masses of 80, 4000, 1e5 and 1e9 solar masses, 81 to 4 bodies in ten seconds), which chose what to measure, not what passes; no run of these twelve members by this runner existed when these claims and tolerances were written. A claim that fails is recorded as failing with its numbers; no tolerance is widened, made conditional or made non-fatal after a run.",
+ "rules": {
+  "cardNumber": "A number the card states is confirmed when the built world matches it within 2% of the card's value, read at t = 0 from the built bodies (masses in solar masses, at the row's G).",
+  "count": "A count the card states is confirmed by equality at t = 0.",
+  "stable": "'Stable' (or a card that promises something is kept) means no body is lost, merged or ejected over the run unless the card says so.",
+  "pattern": "A pattern claim is judged by the measure written in its own line, never by eye.",
+  "rates": "Each member runs from its own row (its sim_speed and max_timestep) for the time in its line, once at 30, 60 and 120 frames a second, stepped the way the page steps it (js/timestep.js frameAdvance, then substepPlan, one updatePhysics per piece). A claim holds only when it holds at all three.",
+  "seeds": "A member whose world is generated (a random population) runs under seed 'audit' and under seed 'audit-2'; a claim about an event holds only when the event occurs under both. A member whose world is fully written down runs under seed 1.",
+  "stepsPerPeriod": "The fastest body watched completes at most one period per 200 steps of the row's step at 60 frames a second (the step the page takes at the row's speed and cap); fewer than 200 steps per period is recorded as a finding for the member's speed and cap, not as a pass.",
+  "verdicts": "KEEP (every claim within tolerance; ledger REVIEWED CLEAR), REFRAME (the claim is the wrong thing: card text in both languages, zoom, speed or cap; ledger REVISED in its own change), CORRECT (the world is the wrong thing: initial conditions, population, generator rule or settings for this row only; ledger REVISED in its own change). The strongest members stay unless a run contradicts a claim.",
+  "notRun": "A check this runner cannot make (the scene at 1366x800 and 375x812, a body findable in a view, a student's control run) is recorded NOT RUN with the reason, never inferred.",
+  "playTime": "Seconds of play are counted at 60 frames a second: the frames the page takes to reach a time, divided by 60, each frame advancing the clock by frameAdvance(1/60, sim_speed, DT). An event 'within 60 s of play' happens at or before 3,600 such frames, at all three frame rates and every seed. The event is read every 10 page frames.",
+  "overlap": "Two bodies overlap at t = 0 when the distance between their centres is less than the sum of their collision radii (obj.radius). Every list the engine steps is counted.",
+  "massRatio": "The hole to swarm mass ratio is the summed mass of the black holes divided by the summed mass of every other body, at t = 0.",
+  "absorbed": "A body is absorbed when it leaves its list while a black hole remains; the count is the fall in the non-hole lists' total length, a merger of two non-hole bodies counted once. A hole merger is a fall in the black-hole list's length.",
+  "tidal": "A tidal event is a Debris body made (the engine's tidal stripping sheds fixed-mass Debris fragments; js/engine/blackHole.js) during the run. Tidal disruption is applied only to Star bodies.",
+  "scale": "A card states its mass scale when its English summary contains the word 'scale', 'scaled' or 'stand-in' and its Spanish summary contains 'escala', 'escal' or 'sustituto', each read case-insensitively from js/i18n/en.js and js/i18n/es.js.",
+  "names": "A body named S followed by digits (S2, S12) is an S-star: it must be a Star body. A planet named like a circumbinary planet (Kepler-16b) is a claim of a binary host: it needs at least two Star bodies named as a pair (names ending ' A' and ' B') in the same world.",
+  "precession": "A relativistic effect is read as periapsis precession: all bodies but the black hole and the bound body of shortest period (eccentricity above 0.05) are removed from a copy of the built world, the body is stepped for three periods, and the angle its periapsis turns each period is read from its Laplace-Runge-Lenz vector. Newtonian gravity gives 0 within 0.5 degrees an orbit; a relativistic term would give more.",
+  "bound": "A body is bound to a host when its two-body energy about the host (speed squared over two, minus G times the host's mass over the distance) is below zero.",
+  "named": "A body the card names is findable at open when it exists at t = 0 in the built world with the name or kind the card gives it. Findability in a view (1366 x 800 and 375 x 812) is read from 445's scene record in a browser and is recorded NOT RUN where no browser run was made."
+ },
+ "members": {
+  "supermassive-bh": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "hole-mass", "kind": "cardNumber", "card": "One enormous black hole (80 M☉)", "value": 80, "unit": "Msun", "tolerance": 0.02 },
+    { "id": "planets", "kind": "count", "card": "50 planets", "value": 50, "what": "planets" },
+    { "id": "gas-giants", "kind": "count", "card": "5 gas giants", "value": 5, "what": "gas giants" },
+    { "id": "asteroids", "kind": "count", "card": "100 asteroids", "value": 100, "what": "asteroids" },
+    { "id": "dominates", "kind": "pattern", "card": "One enormous black hole dominates a dense stellar swarm", "measure": "the hole to swarm mass ratio (rules.massRatio) is at least 10; the ratio is recorded", "threshold": 10 },
+    { "id": "start-overlaps", "kind": "count", "card": "a dense stellar swarm (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "disk", "kind": "pattern", "card": "spectacular accretion disks", "measure": "bh_environment is 'accreting' and show_accretion_disk is true in the built settings" },
+    { "id": "tidal-events", "kind": "pattern", "card": "tidal disruption events", "measure": "at least one Debris body is made during 3,000 t (rules.tidal)", "threshold": 1 },
+    { "id": "within-60s", "kind": "pattern", "card": "tidal disruption events", "measure": "seconds of play at 60 frames a second until the first Debris body is made, 3,600 frames at the most", "bound": 60, "unit": "s" },
+    { "id": "mass-scale", "kind": "pattern", "card": "Supermassive Core; similar to the environment around real supermassive black holes", "measure": "the card states its mass scale (rules.scale)" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Count the tidal debris and the bodies the hole absorbs, and compare the hole's mass with the swarm's."
+  },
+  "intermediate-mass-bh": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "hole-mass", "kind": "cardNumber", "card": "an intermediate-mass black hole (400 M☉)", "value": 400, "unit": "Msun", "tolerance": 0.02 },
+    { "id": "intermediate", "kind": "pattern", "card": "bridge the gap between stellar-mass and supermassive black holes", "measure": "the hole is between 100 and 100,000 solar masses at t = 0", "range": [100, 100000] },
+    { "id": "stars", "kind": "pattern", "card": "dense stellar populations", "measure": "the Star list holds at least 50 bodies at t = 0", "threshold": 50 },
+    { "id": "proportions", "kind": "pattern", "card": "in a globular cluster environment", "measure": "the hole holds at most 5% of the summed mass of all bodies at t = 0 (a hole near 1% is the observed scale for a globular cluster; the fraction is recorded)", "threshold": 0.05 },
+    { "id": "start-overlaps", "kind": "count", "card": "a dense stellar population (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "within-60s", "kind": "pattern", "card": "a dense population around the hole", "measure": "seconds of play at 60 frames a second until the first body is absorbed by the hole, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Compare the hole's share of the total mass with the share of its neighbours, and watch what falls in."
+  },
+  "sagittarius-a": {
+   "duration": { "t": 4000, "until": "4,000 t" },
+   "claims": [
+    { "id": "hole-mass", "kind": "cardNumber", "card": "4000 M☉, scaled down for simulation", "value": 4000, "unit": "Msun", "tolerance": 0.02 },
+    { "id": "s-stars", "kind": "pattern", "card": "fast-moving S-stars", "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)", "threshold": 10 },
+    { "id": "extreme-orbit", "kind": "pattern", "card": "extreme orbits", "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)", "threshold": 0.8 },
+    { "id": "compact", "kind": "pattern", "card": "compact objects", "measure": "at least one neutron star and one white dwarf at t = 0" },
+    { "id": "debris", "kind": "pattern", "card": "debris", "measure": "at least 100 Asteroid bodies at t = 0", "threshold": 100 },
+    { "id": "relativistic", "kind": "pattern", "card": "relativistic effects", "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)", "bound": 0.5, "unit": "deg per orbit" },
+    { "id": "start-overlaps", "kind": "count", "card": "extreme orbits (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "mass-scale", "kind": "pattern", "card": "scaled down for simulation", "measure": "the card states its mass scale (rules.scale)" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Find S2 and read its orbit's period and eccentricity in the inspector."
+  },
+  "galactic-center": {
+   "duration": { "t": 4000, "until": "4,000 t" },
+   "claims": [
+    { "id": "hole-mass", "kind": "cardNumber", "card": "A supermassive black hole (4000 M☉)", "value": 4000, "unit": "Msun", "tolerance": 0.02 },
+    { "id": "stars", "kind": "pattern", "card": "surrounded by high-velocity stars", "measure": "the Star list holds at least 10 bodies at t = 0", "threshold": 10 },
+    { "id": "remnants", "kind": "pattern", "card": "stellar remnants", "measure": "at least one neutron star and one white dwarf at t = 0" },
+    { "id": "names", "kind": "pattern", "card": "every name is a body the world holds", "measure": "no body is named for a body the world does not hold (rules.names)" },
+    { "id": "jets", "kind": "pattern", "card": "spectacular accretion, jets", "measure": "bh_environment is 'jet' and show_bh_jets and show_accretion_disk are true in the built settings" },
+    { "id": "relativistic", "kind": "pattern", "card": "relativistic effects", "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)", "bound": 0.5, "unit": "deg per orbit" },
+    { "id": "start-overlaps", "kind": "count", "card": "dense stellar populations (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "mass-scale", "kind": "pattern", "card": "A supermassive black hole (4000 M☉)", "measure": "the card states its mass scale (rules.scale)" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Read the names of the stars and planets in the inspector and ask what each one orbits."
+  },
+  "quasar-cannon": {
+   "duration": { "t": 2000, "until": "2,000 t" },
+   "claims": [
+    { "id": "supermassive", "kind": "pattern", "card": "A supermassive black hole", "measure": "the hole is at least 100,000 solar masses at t = 0", "threshold": 100000 },
+    { "id": "cluster", "kind": "pattern", "card": "a dense star cluster", "measure": "the Star list holds at least 50 bodies at t = 0", "threshold": 50 },
+    { "id": "feeding", "kind": "pattern", "card": "actively feeding", "measure": "at least 10 bodies are absorbed by the hole during 2,000 t (rules.absorbed)", "threshold": 10 },
+    { "id": "spiral-in", "kind": "pattern", "card": "stars spiral inward", "measure": "the median distance of the Star bodies from the hole at the end of 2,000 t is below 0.8 of its value at t = 0, and no Star body is absorbed before it has turned through a quarter of a turn (angle swept about the hole of at least pi/2)", "threshold": 0.8 },
+    { "id": "jet", "kind": "pattern", "card": "a beam of light forms", "measure": "the hole's jet_intensity (js/engine/blackHole.js, raised in proportion to the mass gained) exceeds 0.01 at some step during 2,000 t, and show_bh_jets is true", "threshold": 0.01 },
+    { "id": "start-overlaps", "kind": "count", "card": "a dense star cluster (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "within-60s", "kind": "pattern", "card": "stars spiral inward", "measure": "seconds of play at 60 frames a second until the first body is absorbed, 3,600 frames at the most", "bound": 60, "unit": "s" },
+    { "id": "mass-scale", "kind": "pattern", "card": "A supermassive black hole", "measure": "the card states its mass scale (rules.scale)" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the stars and read the jet's brightness as the hole swallows them."
+  },
+  "stellar-graveyard": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "3 black holes", "value": 3, "what": "black holes" },
+    { "id": "neutron-stars", "kind": "count", "card": "5 neutron stars", "value": 5, "what": "neutron stars" },
+    { "id": "white-dwarfs", "kind": "count", "card": "8 white dwarfs", "value": 8, "what": "white dwarfs" },
+    { "id": "start-overlaps", "kind": "count", "card": "a collection of stellar remnants (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "survivors", "kind": "pattern", "card": "surviving planets", "measure": "at least half of the planets and gas giants present at t = 0 (13) are still present at the end of 3,000 t", "threshold": 0.5 },
+    { "id": "debris", "kind": "pattern", "card": "extensive debris fields", "measure": "at least 100 of the 200 asteroids present at t = 0 are still present at the end of 3,000 t", "threshold": 100 },
+    { "id": "holes-move", "kind": "pattern", "card": "A dynamic collection; stellar corpses interact in their final gravitational dance", "measure": "every black hole ends at least 10 of its own radii from where it started in 3,000 t", "threshold": 10 },
+    { "id": "within-60s", "kind": "pattern", "card": "stellar corpses interact", "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Count the planets and the asteroids that are still present, and watch whether the black holes move."
+  },
+  "compact-object-zoo": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "pattern", "card": "multiple black holes", "measure": "at least 2 black holes at t = 0", "threshold": 2 },
+    { "id": "neutron-stars", "kind": "count", "card": "neutron stars", "value": 4, "what": "neutron stars (the row's count)" },
+    { "id": "white-dwarfs", "kind": "count", "card": "white dwarfs", "value": 6, "what": "white dwarfs (the row's count)" },
+    { "id": "various-masses", "kind": "pattern", "card": "of various masses", "measure": "the black holes have at least 3 distinct masses at t = 0 and the neutron stars at least 2", "threshold": 3 },
+    { "id": "same-each-load", "kind": "pattern", "card": "of various masses", "measure": "the black holes' masses at t = 0 are the same list under seed 'audit' and seed 'audit-2'" },
+    { "id": "start-overlaps", "kind": "count", "card": "a dense environment (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "interact", "kind": "pattern", "card": "interacting", "measure": "at least one body is absorbed or merged during 3,000 t (rules.absorbed)", "threshold": 1 },
+    { "id": "within-60s", "kind": "pattern", "card": "interacting", "measure": "seconds of play at 60 frames a second until the first body is absorbed or merged, 3,600 frames at the most", "bound": 60, "unit": "s" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Read the mass of each black hole in the inspector, reload the scenario and read them again."
+  },
+  "supernova-remnant": {
+   "duration": { "t": 1000, "until": "1,000 t" },
+   "claims": [
+    { "id": "neutron-star", "kind": "count", "card": "a neutron star", "value": 1, "what": "neutron stars" },
+    { "id": "planets", "kind": "count", "card": "shocked planets (the row's count)", "value": 5, "what": "planets" },
+    { "id": "gas-giants", "kind": "count", "card": "disrupted gas giants (the row's count)", "value": 2, "what": "gas giants" },
+    { "id": "debris-count", "kind": "count", "card": "high-velocity debris (the row's count)", "value": 200, "what": "asteroids" },
+    { "id": "outward", "kind": "pattern", "card": "high-velocity debris from an explosion", "measure": "at least 90% of the asteroids have a positive radial velocity about the neutron star at t = 0", "threshold": 0.9 },
+    { "id": "expands", "kind": "pattern", "card": "the explosive aftermath", "measure": "the median distance of the asteroids from the neutron star at the end of 1,000 t is at least twice its value at t = 0", "threshold": 2 },
+    { "id": "start-overlaps", "kind": "count", "card": "the explosive aftermath (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "neutron-star-kept", "kind": "pattern", "card": "a neutron star surrounded by debris", "measure": "the neutron star is still present at the end of 1,000 t" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Find the median distance of the debris from the neutron star at the start and again later."
+  },
+  "micro-bh-swarm": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "a swarm of small black holes (the row's count)", "value": 12, "what": "black holes" },
+    { "id": "hole-masses", "kind": "cardNumber", "card": "small black holes (0.6-1.8 M☉)", "values": [0.8, 1.1, 0.9, 1.4, 1.6, 1.2, 0.7, 1.3, 1.0, 1.5, 0.6, 1.8], "unit": "Msun", "tolerance": 0.02 },
+    { "id": "stellar-mass", "kind": "pattern", "card": "these stellar-mass black holes", "measure": "every hole is at least 2.5 solar masses at t = 0 (above the heaviest neutron star, about 2.2 to 2.5 solar masses, so a stellar collapse can leave it)", "threshold": 2.5 },
+    { "id": "start-overlaps", "kind": "count", "card": "a dynamic swarm (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "merge", "kind": "pattern", "card": "interact, merge", "measure": "the black-hole list falls in length at least once during 3,000 t (rules.absorbed)", "threshold": 1 },
+    { "id": "within-60s", "kind": "pattern", "card": "interact, merge", "measure": "seconds of play at 60 frames a second until the first hole merger, 3,600 frames at the most", "bound": 60, "unit": "s" },
+    { "id": "holes-move", "kind": "pattern", "card": "chaotic orbital dance", "measure": "every black hole ends at least 10 of its own radii from where it started, or has merged, in 3,000 t", "threshold": 10 }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Read each hole's mass in the inspector and compare it with the smallest black hole a star can leave."
+  },
+  "hungry-hungry-holes": {
+   "duration": { "t": 2000, "until": "2,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "Four black holes", "value": 4, "what": "black holes" },
+    { "id": "square", "kind": "pattern", "card": "at the corners of a square", "measure": "the four holes' six distances at t = 0 are four equal sides and two equal diagonals of the sides times the square root of 2, each within 2%, and their mean position is within 2% of a side from the origin", "tolerance": 0.02 },
+    { "id": "cluster", "kind": "pattern", "card": "a shared central cluster", "measure": "the median distance of the 50 stars from the origin is below half the holes' mean distance from the origin at t = 0", "threshold": 0.5 },
+    { "id": "stars", "kind": "count", "card": "stars", "value": 50, "what": "stars" },
+    { "id": "start-overlaps", "kind": "count", "card": "a shared central cluster (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "pulls", "kind": "pattern", "card": "pulling stars", "measure": "at least half of the stars are absorbed by the end of 2,000 t (rules.absorbed)", "threshold": 0.5 },
+    { "id": "within-60s", "kind": "pattern", "card": "pulling stars", "measure": "seconds of play at 60 frames a second until the first star is absorbed, 3,600 frames at the most", "bound": 60, "unit": "s" },
+    { "id": "holes-hold", "kind": "pattern", "card": "at the corners of a square", "measure": "no hole moves more than half its own radius from where it started in 2,000 t, so it stays at its corner", "threshold": 0.5 }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the four holes pull on the cluster and count the stars that remain."
+  },
+  "black-hole-billiards": {
+   "duration": { "t": 2000, "until": "2,000 t" },
+   "claims": [
+    { "id": "holes", "kind": "count", "card": "a few small black holes orbiting a supermassive one (3 small, 1 heavy)", "value": 4, "what": "black holes" },
+    { "id": "small-holes", "kind": "pattern", "card": "a few small black holes", "measure": "three holes of 25 solar masses and one of 2,000 at t = 0, each within 2%", "tolerance": 0.02 },
+    { "id": "orbiting", "kind": "pattern", "card": "orbiting a supermassive one", "measure": "each small hole sweeps at least 2 pi about the heavy hole in 2,000 t", "threshold": 6.283185307179586 },
+    { "id": "perturb", "kind": "pattern", "card": "perturbing each other", "measure": "each small hole's distance from the heavy hole changes by at least 5% of its starting value at some time in 2,000 t", "threshold": 0.05 },
+    { "id": "chaos", "kind": "pattern", "card": "creating chaotic motion", "measure": "the radius at the end of the run differs from the radius at t = 0 by at least 5% for at least two of the three small holes", "threshold": 0.05 },
+    { "id": "start-overlaps", "kind": "count", "card": "a few small black holes (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" }
+   ],
+   "expected": "CORRECT",
+   "discovery": "Watch the three small holes' distances from the heavy one change as they pass each other."
+  },
+  "exoplanet-lab": {
+   "duration": { "t": 3000, "until": "3,000 t" },
+   "claims": [
+    { "id": "exoplanets", "kind": "pattern", "card": "120+ exoplanets", "measure": "the Planet list holds at least 120 bodies at t = 0", "threshold": 120 },
+    { "id": "pulsar", "kind": "pattern", "card": "pulsar planets", "measure": "at least one neutron star at t = 0, with at least one planet bound to it (rules.bound)" },
+    { "id": "hosts", "kind": "pattern", "card": "around various stellar hosts", "measure": "at least 2 Star bodies at t = 0", "threshold": 2 },
+    { "id": "bound-to-hosts", "kind": "pattern", "card": "planetary systems around hosts", "measure": "at least 90% of the planets and gas giants are bound to the nearest Star, NeutronStar or WhiteDwarf body (rules.bound)", "threshold": 0.9 },
+    { "id": "interactions", "kind": "pattern", "card": "planetary interactions", "measure": "mutual_gravity is true and star_only_gravity is false in the built settings" },
+    { "id": "start-overlaps", "kind": "count", "card": "planetary systems (no pair starts in contact)", "value": 0, "what": "overlapping pairs at t = 0 (rules.overlap)" },
+    { "id": "frame-time", "kind": "pattern", "card": "interactive orbital mechanics", "measure": "the time one step takes in the 447-body world on this machine, recorded in milliseconds with the body count; it passes or fails nothing" }
+   ],
+   "expected": "REFRAME",
+   "discovery": "Find the stars, if any, that the planets go round."
+  }
+ }
+}
