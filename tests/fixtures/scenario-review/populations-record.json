@@ -1401,9 +1401,9 @@
       ],
       "stepsPerPeriod": {
         "watched": "the innermost bound body (Cosmic Harmony)",
-        "period": 8.30055,
+        "period": 8.26825,
         "step": 0.0416667,
-        "stepsPerPeriod": 199.213,
+        "stepsPerPeriod": 198.438,
         "minimum": 200,
         "finding": true
       },
@@ -1411,20 +1411,14 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 96001,
-        "msPerStep": 5.372,
-        "absorbed": 310,
+        "msPerStep": 2.222,
+        "absorbed": 342,
         "holesStart": 1,
-        "holesEnd": 5,
-        "maxDebris": 1131,
+        "holesEnd": 15,
+        "maxDebris": 424,
         "maxJetIntensity": 1,
-        "bodiesEnd": 25,
-        "bodiesStart": 335,
-        "precessionProbe": {
-          "body": "World Delta",
-          "e": 0.36,
-          "degPerOrbit": 0.349,
-          "note": "innermost body at 0.8 of circular speed, alone with the hole, three orbits; a Newtonian orbit gives 0 apart from the integrator's own drift"
-        }
+        "bodiesEnd": 13,
+        "bodiesStart": 355
       },
       "rows": [
         {
@@ -1445,27 +1439,27 @@
           "rate": 30,
           "seed": "audit",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.882781,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8828"
         },
         {
           "rate": 30,
@@ -1511,28 +1505,28 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.0292112,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "S2 (e 0.883, period 2257 t) turns 0.0292 degrees an orbit over three orbits"
         },
         {
           "rate": 60,
@@ -1552,27 +1546,27 @@
           "rate": 60,
           "seed": "audit",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.882781,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8828"
         },
         {
           "rate": 60,
@@ -1618,28 +1612,28 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.013653,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "S2 (e 0.883, period 2257 t) turns 0.0137 degrees an orbit over three orbits"
         },
         {
           "rate": 120,
@@ -1659,27 +1653,27 @@
           "rate": 120,
           "seed": "audit",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.882781,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8828"
         },
         {
           "rate": 120,
@@ -1725,28 +1719,28 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.0351685,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "S2 (e 0.883, period 2257 t) turns 0.0352 degrees an orbit over three orbits"
         },
         {
           "rate": 30,
@@ -1766,27 +1760,27 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.881113,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8811"
         },
         {
           "rate": 30,
@@ -1832,28 +1826,28 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
           "seed": "audit-2",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.0049043,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "Cosmic Shower (e 0.077, period 110.5 t) turns 0.0049 degrees an orbit over three orbits"
         },
         {
           "rate": 60,
@@ -1873,27 +1867,27 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.881113,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8811"
         },
         {
           "rate": 60,
@@ -1939,28 +1933,28 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
           "seed": "audit-2",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.00659236,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "Cosmic Shower (e 0.077, period 110.5 t) turns 0.00659 degrees an orbit over three orbits"
         },
         {
           "rate": 120,
@@ -1980,27 +1974,27 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "s-stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "at least 10 bodies named S followed by digits exist at t = 0 and every one is a Star body (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 bodies named S-number, 0 of them not Star bodies; 0 Star bodies in all"
+          "pass": true,
+          "status": "pass",
+          "note": "20 bodies named S-number, 0 of them not Star bodies; 20 Star bodies in all"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "extreme-orbit",
-          "value": "no Star bodies",
+          "value": 0.881113,
           "bound": {
             "threshold": 0.8,
             "measure": "at least one Star body has an eccentricity of at least 0.8 about the hole at t = 0 (S2: 0.88)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "there is no star to have an orbit"
+          "pass": true,
+          "status": "pass",
+          "note": "largest Star eccentricity about the hole at t = 0, 0.8811"
         },
         {
           "rate": 120,
@@ -2046,44 +2040,38 @@
           "claim": "mass-scale",
           "value": {
             "en": true,
-            "es": false
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English states a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
           "seed": "audit-2",
           "claim": "relativistic",
-          "value": null,
+          "value": 0.00686233,
           "bound": {
             "unit": "deg per orbit",
             "bound": 0.5,
             "measure": "the periapsis of a lone bound body turns by more than 0.5 degrees an orbit (rules.precession)"
           },
-          "pass": null,
-          "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 335 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "pass": false,
+          "status": "fail",
+          "note": "Cosmic Shower (e 0.077, period 110.5 t) turns 0.00686 degrees an orbit over three orbits"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
         "failing": [
-          "s-stars",
-          "extreme-orbit",
-          "mass-scale"
-        ],
-        "notRun": [
           "relativistic"
         ],
+        "notRun": [],
         "leans": {
-          "s-stars": "CORRECT",
-          "extreme-orbit": "CORRECT",
-          "mass-scale": "CORRECT"
+          "relativistic": "CORRECT"
         }
       }
     },
@@ -2098,7 +2086,7 @@
         120
       ],
       "stepsPerPeriod": {
-        "watched": "the innermost bound body (Kepler-413b)",
+        "watched": "the innermost bound body (Cosmic Harmony)",
         "period": 8.74955,
         "step": 0.05,
         "stepsPerPeriod": 174.991,
@@ -2109,18 +2097,18 @@
         "seed": "audit",
         "rate": 60,
         "stepsRun": 80000,
-        "msPerStep": 0.3304,
-        "absorbed": 155,
+        "msPerStep": 0.5009,
+        "absorbed": 178,
         "holesStart": 1,
-        "holesEnd": 5,
-        "maxDebris": 216,
+        "holesEnd": 8,
+        "maxDebris": 319,
         "maxJetIntensity": 0.997,
-        "bodiesEnd": 6,
-        "bodiesStart": 161,
+        "bodiesEnd": 3,
+        "bodiesStart": 181,
         "precessionProbe": {
-          "body": "Kepler-34b",
+          "body": "New Arcadia",
           "e": 0.36,
-          "degPerOrbit": 0.46,
+          "degPerOrbit": 0.457,
           "note": "innermost body at 0.8 of circular speed, alone with the hole, three orbits; a Newtonian orbit gives 0 apart from the integrator's own drift"
         }
       },
@@ -2143,14 +2131,14 @@
           "rate": 30,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 30,
@@ -2169,16 +2157,16 @@
           "seed": "audit",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 30,
@@ -2210,15 +2198,15 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
@@ -2232,7 +2220,7 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00119): every body starts on a circular orbit, so the lone-body measure has no body to read"
         },
         {
           "rate": 60,
@@ -2252,14 +2240,14 @@
           "rate": 60,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 60,
@@ -2278,16 +2266,16 @@
           "seed": "audit",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 60,
@@ -2319,15 +2307,15 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
@@ -2341,7 +2329,7 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00119): every body starts on a circular orbit, so the lone-body measure has no body to read"
         },
         {
           "rate": 120,
@@ -2361,14 +2349,14 @@
           "rate": 120,
           "seed": "audit",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 120,
@@ -2387,16 +2375,16 @@
           "seed": "audit",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 120,
@@ -2428,15 +2416,15 @@
           "seed": "audit",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
@@ -2450,7 +2438,7 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000482): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00119): every body starts on a circular orbit, so the lone-body measure has no body to read"
         },
         {
           "rate": 30,
@@ -2470,14 +2458,14 @@
           "rate": 30,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 30,
@@ -2496,16 +2484,16 @@
           "seed": "audit-2",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 30,
@@ -2537,15 +2525,15 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 30,
@@ -2559,7 +2547,7 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00148): every body starts on a circular orbit, so the lone-body measure has no body to read"
         },
         {
           "rate": 60,
@@ -2579,14 +2567,14 @@
           "rate": 60,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 60,
@@ -2605,16 +2593,16 @@
           "seed": "audit-2",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 60,
@@ -2646,15 +2634,15 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 60,
@@ -2668,7 +2656,7 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00148): every body starts on a circular orbit, so the lone-body measure has no body to read"
         },
         {
           "rate": 120,
@@ -2688,14 +2676,14 @@
           "rate": 120,
           "seed": "audit-2",
           "claim": "stars",
-          "value": 0,
+          "value": 20,
           "bound": {
             "threshold": 10,
             "measure": "the Star list holds at least 10 bodies at t = 0"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "0 Star bodies"
+          "pass": true,
+          "status": "pass",
+          "note": "20 Star bodies"
         },
         {
           "rate": 120,
@@ -2714,16 +2702,16 @@
           "seed": "audit-2",
           "claim": "names",
           "value": {
-            "keplerNamed": 10,
+            "keplerNamed": 0,
             "binaryPair": false,
             "sNamedNotStar": 0
           },
           "bound": {
             "measure": "no body is named for a body the world does not hold (rules.names)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "10 planets carry circumbinary names; the world holds 0 Star bodies, none named as a pair"
+          "pass": true,
+          "status": "pass",
+          "note": "0 planets carry circumbinary names; the world holds 20 Star bodies, none named as a pair"
         },
         {
           "rate": 120,
@@ -2755,15 +2743,15 @@
           "seed": "audit-2",
           "claim": "mass-scale",
           "value": {
-            "en": false,
-            "es": false
+            "en": true,
+            "es": true
           },
           "bound": {
             "measure": "the card states its mass scale (rules.scale)"
           },
-          "pass": false,
-          "status": "fail",
-          "note": "English does not state a scale; Spanish does not state one"
+          "pass": true,
+          "status": "pass",
+          "note": "English states a scale; Spanish states one"
         },
         {
           "rate": 120,
@@ -2777,24 +2765,16 @@
           },
           "pass": null,
           "status": "NOT RUN",
-          "note": "no bound body has an eccentricity above 0.05 (the largest of 161 bound bodies is 0.000486): every body starts on a circular orbit, so the lone-body measure has no body to read"
+          "note": "no bound body has an eccentricity above 0.05 (the largest of 181 bound bodies is 0.00148): every body starts on a circular orbit, so the lone-body measure has no body to read"
         }
       ],
       "verdictSuggested": {
         "verdict": "REFRAME or CORRECT",
-        "failing": [
-          "stars",
-          "names",
-          "mass-scale"
-        ],
+        "failing": [],
         "notRun": [
           "relativistic"
         ],
-        "leans": {
-          "stars": "CORRECT",
-          "names": "CORRECT",
-          "mass-scale": "CORRECT"
-        }
+        "leans": {}
       }
     },
     "quasar-cannon": {
