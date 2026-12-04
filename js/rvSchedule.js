@@ -43,7 +43,8 @@
 // schedules needs the half that is only the schedule.
 // =============================================================================
 
-import { mulberry32, normalizeSeed } from './rng.js';
+import { normalizeSeed } from './rng.js';
+import { state } from './random/streams.js';
 import { fnvBase36 } from './hash.js';
 
 /** The shapes a schedule can take. */
@@ -443,7 +444,7 @@ function irregularOffsets(n, baseline, jitter, seed) {
   // A salt, so this stream is not the observing-noise stream. Without it,
   // switching from regular to irregular would redraw every measurement's error
   // as well as moving its epoch, and the comparison would confound the two.
-  const rand = mulberry32((normalizeSeed(seed) ^ 0x5c4e21d3) >>> 0);
+  const rand = state('forward', (normalizeSeed(seed) ^ 0x5c4e21d3) >>> 0);
   const out = base.map((offset, i) => {
     if (i === 0 || i === n - 1) return offset;
     return offset + (rand() - 0.5) * 2 * amount * step;

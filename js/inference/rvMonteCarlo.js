@@ -51,7 +51,8 @@
 // interval would be about a fit nobody ran.
 // =============================================================================
 
-import { mulberry32, normalizeSeed } from '../rng.js';
+import { normalizeSeed } from '../rng.js';
+import { stream } from '../random/streams.js';
 import {
   fitAtPeriod,
   periodSearch,
@@ -118,7 +119,7 @@ export const ASSUMPTIONS = Object.freeze([
  * @returns {Function} () => a standard normal deviate
  */
 export function gaussianStream(seed) {
-  const uniform = mulberry32(normalizeSeed(seed));
+  const uniform = stream('noise', seed);
   let spare = null;
   return function normal() {
     if (spare !== null) {

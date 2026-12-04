@@ -34,7 +34,7 @@ contains. A range here means two builds of one commit can differ.
 | Package | Why exact |
 | --- | --- |
 | `three` | Vendored into `vendor/three/` by `npm run vendor`; the bytes the 3-D views load |
-| `@fontsource/inter`, `@fontsource/poppins`, `@fontsource/roboto-mono` | The faces in `vendor/fonts/` are generated from them |
+| `@fontsource-variable/inter`, `@fontsource/poppins`, `@fontsource/roboto-mono` | The faces in `vendor/fonts/` are generated from them |
 | `esbuild` | Produces `dist/`, the production bundle every route budget measures |
 | `playwright`, `@playwright/test` | The version selects the browser builds the support statement names ([`SUPPORT.md`](SUPPORT.md)) |
 | `axe-core`, `@axe-core/playwright` | The accessibility verdicts depend on the rule set |

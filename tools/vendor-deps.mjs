@@ -192,12 +192,18 @@ for (const target of TARGETS) {
 // English and Spanish need including the accents and the inverted marks;
 // `latin-ext` covers alphabets Gravitas is not translated into and would double
 // the bytes for nothing.
+//
+// Inter is one variable file (its weight axis) instead of four static ones:
+// 48 KB against 98 KB and one request against four on every page that shows
+// the four weights. The face is declared for 400 to 700 only, the range the
+// four static faces covered, so a request for 300 or 800 resolves to the same
+// weights it did before and no text changes weight.
 const FONT_FACES = [
   {
-    package: '@fontsource/inter',
+    package: '@fontsource-variable/inter',
     family: 'Inter',
     file: 'inter',
-    weights: [400, 500, 600, 700],
+    variable: { name: 'inter-latin-wght-normal.woff2', range: '400 700' },
   },
   {
     package: '@fontsource/poppins',
@@ -243,8 +249,22 @@ let fontBytes = 0;
 for (const font of FONT_FACES) {
   const dir = packageDirOf(font.package);
   const version = versionOf(font.package);
-  for (const weight of font.weights) {
-    const name = `${font.file}-latin-${weight}-normal.woff2`;
+  // A static family lists its weights; a variable one names its one file and
+  // the weight range the face is declared for.
+  const faces = font.variable
+    ? [
+        {
+          name: font.variable.name,
+          weight: font.variable.range,
+          label: `${font.variable.range} variable`,
+        },
+      ]
+    : font.weights.map(w => ({
+        name: `${font.file}-latin-${w}-normal.woff2`,
+        weight: w,
+        label: String(w),
+      }));
+  for (const { name, weight, label } of faces) {
     fontCopies.push({
       from: `${dir}/files/${name}`,
       to: `vendor/fonts/${name}`,
@@ -252,7 +272,7 @@ for (const font of FONT_FACES) {
     fontBytes += statSync(`${dir}/files/${name}`).size;
     faceRules.push(
       [
-        `/* ${font.family} ${weight} - ${font.package}@${version} */`,
+        `/* ${font.family} ${label} - ${font.package}@${version} */`,
         '@font-face {',
         `  font-family: '${font.family}';`,
         '  font-style: normal;',

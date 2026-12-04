@@ -171,8 +171,9 @@ describe('the readout and the audio cannot drift apart', () => {
   });
 
   test('both catalogs carry every string the panel asks for', () => {
-    const en = read('js/i18n/en.deferred.js');
-    const es = read('js/i18n/es.deferred.js');
+    // The deferred catalog is two files a language (opening and rest).
+    const en = read('js/i18n/en.opening.js') + read('js/i18n/en.rest.js');
+    const es = read('js/i18n/es.opening.js') + read('js/i18n/es.rest.js');
     for (const key of [
       'sound.voices.title',
       'sound.voices.reference',
@@ -188,8 +189,9 @@ describe('the readout and the audio cannot drift apart', () => {
   test('no translated string carries markup', () => {
     // These go in through textContent, so a tag in a translation renders as
     // literal angle brackets. That has happened here before.
-    const en = read('js/i18n/en.deferred.js');
-    const es = read('js/i18n/es.deferred.js');
+    // The deferred catalog is two files a language (opening and rest).
+    const en = read('js/i18n/en.opening.js') + read('js/i18n/en.rest.js');
+    const es = read('js/i18n/es.opening.js') + read('js/i18n/es.rest.js');
     for (const catalog of [en, es]) {
       for (const line of catalog.split('\n')) {
         if (!line.includes('sound.voices.')) continue;

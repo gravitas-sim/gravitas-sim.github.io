@@ -301,6 +301,14 @@ The author route's budgets (23.1 s measured, 69.4 s budget on the desktop; 81.8 
 the phone) are unchanged, and the spec still judges them. `npm run budget:routes` and `npm run budget:check`
 are untouched: this change loads nothing differently.
 
+## After the lesson words were split
+
+`docs/LOADING_II.md` repeats the harness on the same profile after the lesson's
+words were split, Inter became one file and the helper imports were cut: the
+cold lesson reads 9.9 s (10.5 s before, on the machine that wrote that file) in
+158 requests and 1,115 kB (163 and 1,225), and the home page 14.7 s. The
+figures above are the earlier machine's and stay as they were.
+
 ## Not run, and unknown
 
 - **Any real device, any radio, the host's HTTP/2, the live site.** NOT RUN. Real-device rows stay empty
