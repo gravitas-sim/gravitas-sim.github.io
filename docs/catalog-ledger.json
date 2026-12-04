@@ -3279,7 +3279,7 @@
         "T2: the star, fastest-point and period predictions return at their reveal steps beside the readings.",
         "T3: one controlled run of one planet around two star masses.",
         "T4: an orbit nobody measured is predicted, then checked against the nearest planet.",
-        "T5: authored feedback for the wrong panel points, the centre of the ellipse, a reading from the wrong body, and a period without the square root.",
+        "T5: authored feedback for the wrong panel points, the center of the ellipse, a reading from the wrong body, and a period without the square root.",
         "T6: the medium is the live orbit view (a scene medium; the canvas mode is unchanged).",
         "T9: the first step opens with the lesson's question and the action in the live orbit view; the finish dialog returns to the question with the student's own predictions, readings and words."
       ],
@@ -4157,12 +4157,12 @@
         "Q1": "The student finds the Moon's diameter by placing a pair on the photograph themselves, sees a too-short pair refused with the scale it implies, then finds that the plain they measure is squeezed along the line of sight (about 96 percent): none of that is a paragraph's job.",
         "Q2": "The quiet canvas leaves the photograph and one instrument; each step says which two marks to place and what the readout rows (pair, scale, diameter, foreshortening) mean at that moment, and the held predictions return at the reveal step.",
         "Q3": "The pair, scale, diameter and share the fields capture are the instrument's own readout rows (ids pair, scale, diameterKm, foreshort); the 3474.8 km figure, the 4.45 percent foreshortening and the plain's offset were re-derived from the image.",
-        "Q4": "The student decides where the two marks go (the instrument opens at a short pair on purpose), when a pair is long enough, which plain to measure and where to centre the squeeze; a short pair, a wrong plain and an unsqueezed diameter each get authored feedback (e2e/imageLessons.spec.js).",
+        "Q4": "The student decides where the two marks go (the instrument opens at a short pair on purpose), when a pair is long enough, which plain to measure and where to center the squeeze; a short pair, a wrong plain and an unsqueezed diameter each get authored feedback (e2e/imageLessons.spec.js).",
         "Q5": "The quantitative step asks for the diameter with the squeeze and the uncertainty the student produced (660 +/- up to 60); the advanced steps keep the limb and the slant as reasoning about a model limit."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js, which now names a-diameter-with-the-squeeze); the expected value is the field's `want`, which no page reads.",
-        "L2": "HOLDS: the pair instrument opens at 60 and 440, which the validator refuses, and the squeeze instrument opens at the disc centre, not at the plain (`tool.start`); tests/neutralStart.test.js.",
+        "L2": "HOLDS: the pair instrument opens at 60 and 440, which the validator refuses, and the squeeze instrument opens at the disc center, not at the plain (`tool.start`); tests/neutralStart.test.js.",
         "L3": "HOLDS: the predictions predict-the-scale and predict-the-plain come before any body states the scale, the foreshortening or the plain's diameter; the first hint of predict-the-plain only locates the control.",
         "L4": "HOLDS: no body states 634 km, the 96 percent or the 660 km before its measuring step; the first rung of each hint never hands over a value.",
         "L5": "HOLDS: the readout rows and the instructor text visible to students carry no held answer; the instructor expectations name the answers only in the instructor guide."
@@ -4201,7 +4201,7 @@
         },
         {
           "sid": "squeezed-at-the-plain",
-          "change": "NEW: the share along the line of sight is captured from the foreshort row (96 within 3); the instrument opens at the disc centre."
+          "change": "NEW: the share along the line of sight is captured from the foreshort row (96 within 3); the instrument opens at the disc center."
         },
         {
           "sid": "a-diameter-with-the-squeeze",
@@ -7395,7 +7395,7 @@
       },
       "task_rule_items": [
         "T4: the transfer is what-would-actually-fix-it (a second longitude); no second case is added.",
-        "PATTERN WORTH COPYING (placement beats count): the student predicts the comb, measures the window power of two placements, runs both on the live spectrograph with one seed, and is shown a measured four-row table of twelve and sixty epochs at the window centre and both ends.",
+        "PATTERN WORTH COPYING (placement beats count): the student predicts the comb, measures the window power of two placements, runs both on the live spectrograph with one seed, and is shown a measured four-row table of twelve and sixty epochs at the window center and both ends.",
         "OPEN (355): the hand copy of the epoch list in commit-the-schedule at 375 px wide is recorded in the handoff, not changed."
       ],
       "editorial": "REVISED",
@@ -7711,12 +7711,12 @@
         "Q1": "The student finds the start, end and length of Mars's loop, the day it moves westward fastest by scanning the rate row and the elongation there, then predicts and measures Saturn's loop and compares the days between two Jupiter loops with the rule. A paragraph could only assert them.",
         "Q2": "Each step names its row: “Motion on the sky”, “Change of longitude”, “Elongation from the Sun”; the linked sky and top-down panels stay; the held prediction of the loop returns beside the measured length, and that of Saturn beside its loop.",
         "Q3": "Instrument, readout and prose use the same words and units: days from 1 October 2024, degrees of elongation, degrees per day.",
-        "Q4": "The student chooses the day of fastest westward motion, found by scanning the rate row (any day inside 0.005 degrees a day of the lowest passes; a day off the bottom is told to keep stepping), which planet to try next and which loops to compare; deeper, which point of a loop is its centre. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
-        "Q5": "Quantitative reads the days between two Jupiter loop centres and takes Mars's from the periods (its second loop falls beyond the 800-day slider). The westward-rate step stays as the model-limit step: 0.36 from circular orbits against the instrument's 0.40 (PARTLY arithmetic)."
+        "Q4": "The student chooses the day of fastest westward motion, found by scanning the rate row (any day inside 0.005 degrees a day of the lowest passes; a day off the bottom is told to keep stepping), which planet to try next and which loops to compare; deeper, which point of a loop is its center. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative reads the days between two Jupiter loop centers and takes Mars's from the periods (its second loop falls beyond the 800-day slider). The westward-rate step stays as the model-limit step: 0.36 from circular orbits against the instrument's 0.40 (PARTLY arithmetic)."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "HOLDS (377): the instrument opens at day 0 at the prediction, the Mars scan, the transfer and the rule question; the openings at the Jupiter centre (day 68) and the Mars minimum (day 60) are gone.",
+        "L2": "HOLDS (377): the instrument opens at day 0 at the prediction, the Mars scan, the transfer and the rule question; the openings at the Jupiter center (day 68) and the Mars minimum (day 60) are gone.",
         "L3": "HOLDS (377): the opposition sentence of when-retrograde is deleted, and the hint ladder of the fastest-westward step starts at the rate row.",
         "L4": "HOLDS (377): no body gives the loop's dates, the elongation or the day of the fastest motion before the step that measures them.",
         "L5": "HOLDS (377): the rate and elongation rows gain ids (rate, elong); no row text names an answer."
@@ -7745,11 +7745,11 @@
         },
         {
           "sid": "when-retrograde",
-          "change": "REWORDED: the body no longer says the loop is centred on opposition."
+          "change": "REWORDED: the body no longer says the loop is centered on opposition."
         },
         {
           "sid": "jupiter-loop-gap",
-          "change": "REVISED (was synodic-period, quantitative): the student finds the days between two Jupiter loop centres in the 800-day slider, then takes Mars's synodic period from the periods."
+          "change": "REVISED (was synodic-period, quantitative): the student finds the days between two Jupiter loop centers in the 800-day slider, then takes Mars's synodic period from the periods."
         },
         {
           "sid": "westward-rate",
@@ -7758,7 +7758,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2622e677211779391b057a7fc6b445372c05d92c77e813782392d8b364aa8ed7"
+      "hash": "7f2595225ae1135b73791b3b80e2116bfb87284df156a64302d58af3df118fa5"
     },
     {
       "id": "investigation:weighing-jupiter",
@@ -8599,18 +8599,18 @@
         "Q1": "The student watches the Laplace angle refuse a verdict, then turn back, on the running Galilean system, ranks the period ratios against the figure that says how close chance would get, and reads the same instrument for Callisto, Pluto, a broken Laplace system, the Trojans and a wide probe: evidence a paragraph could not show.",
         "Q2": "Each instrument opens held under Reduced motion and Step by step with a named Run button; the steps name the instrument, the control, what to watch and where a run takes about three and a half minutes (the Fast button shortens it); the app's inspector periods are said to be 1000 times too long.",
         "Q3": "Scene, instrument, readout and prose name the same four moons, the same angle and the same units (days for the moons, years for Pluto and Patroclus), and the instrument converts the scale model while the inspector does not.",
-        "Q4": "The student ranks the three ratios, decides when the run is long enough to capture a centre, amplitude and period (an amplitude that is still a bound cannot be captured, and a small typed one is refused), converts Pluto's days to years, and predicts the wide probe before its readout; each can be done badly.",
+        "Q4": "The student ranks the three ratios, decides when the run is long enough to capture a center, amplitude and period (an amplitude that is still a bound cannot be captured, and a small typed one is refused), converts Pluto's days to years, and predicts the wide probe before its readout; each can be done badly.",
         "Q5": "Not applicable: the lesson has no deeper steps and none was added; the core already asks for the three-state verdict, the controlled pair of runs and the transfer to the wide probe."
       },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral, and the ranking fields hold ranks (the expected values are each field's `want`, which no page reads).",
         "L2": "HOLDS: the instruments open without a verdict; under Reduced motion and Step by step they also open held, and every instrument step says so in one tip.",
-        "L3": "HOLDS (349): the Laplace and wide-probe predictions come before their readouts and no earlier body, tip or explanation states the centre, the amplitude or the ratio verdict; the prediction before one-last-ratio is new.",
+        "L3": "HOLDS (349): the Laplace and wide-probe predictions come before their readouts and no earlier body, tip or explanation states the center, the amplitude or the ratio verdict; the prediction before one-last-ratio is new.",
         "L4": "HOLDS (349): which-is-the-impressive-one and the-best-ratio-in-the no longer state the offsets or which moon is resonant, the Laplace explanation gives no 180 or 26 before the capture step, and what-180-means no longer gives the algebra.",
         "L5": "UNCHANGED (349): the answer-key rubrics are instructor-only; the readout rows added for capture are the instrument's own."
       },
       "task_rule_items": [
-        "T1: the ranking asks for a decision, not a retyped figure; the libration centre, amplitude and period are captured from the instrument (K1), with a bound refused; Pluto's period is the student's conversion.",
+        "T1: the ranking asks for a decision, not a retyped figure; the libration center, amplitude and period are captured from the instrument (K1), with a bound refused; Pluto's period is the student's conversion.",
         "T2: the Laplace and wide-probe predictions are held and revealed at the steps that run them.",
         "T4: the wide probe is the transfer, predicted before it is read.",
         "T5: authored feedback on the-best-ratio-in-the, why-the-sky-is-the and two-equilibria-one-survivor; the three capture steps refuse a reading taken too soon in words.",
@@ -8627,15 +8627,15 @@
         },
         {
           "sid": "capture-the-laplace-libration",
-          "change": "REVISED: replaces record-the-laplace-libration (retired); centre, amplitude and period are captured, and an amplitude that is still a bound is refused."
+          "change": "REVISED: replaces record-the-laplace-libration (retired); center, amplitude and period are captured, and an amplitude that is still a bound is refused."
         },
         {
           "sid": "capture-pluto-s-libration",
-          "change": "REVISED: replaces record-pluto-s-libration (retired); centre and amplitude are captured, the period in years is the student's conversion of the days shown."
+          "change": "REVISED: replaces record-pluto-s-libration (retired); center and amplitude are captured, the period in years is the student's conversion of the days shown."
         },
         {
           "sid": "capture-the-tadpole",
-          "change": "REVISED: replaces record-the-tadpole (retired); centre, amplitude and period are captured for Patroclus, and the period is in years (the instrument now reports it)."
+          "change": "REVISED: replaces record-the-tadpole (retired); center, amplitude and period are captured for Patroclus, and the period is in years (the instrument now reports it)."
         },
         {
           "sid": "predict-the-wide-probe",
@@ -9810,7 +9810,7 @@
       "planning": "KEEP",
       "owner": 462,
       "disposition": "OPEN",
-      "reason": "Measured, not yet revised: REFRAME one card figure (the star's orbit radius is 2.72e-5 AU, ten times the card's 2.7 millionths; 84.4 m/s, the shared centre of mass and the period within 0.034% of the Transit Lab's hold) (D-R4-462-02, D-R4-462-03)",
+      "reason": "Measured, not yet revised: REFRAME one card figure (the star's orbit radius is 2.72e-5 AU, ten times the card's 2.7 millionths; 84.4 m/s, the shared center of mass and the period within 0.034% of the Transit Lab's hold) (D-R4-462-02, D-R4-462-03)",
       "pr": null
     },
     {

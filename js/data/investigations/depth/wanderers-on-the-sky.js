@@ -22,7 +22,7 @@ export default {
     {
       sid: 'jupiter-loop-gap',
       decides:
-        'which point of a loop to call its centre, and which two loops to compare',
+        'which point of a loop to call its center, and which two loops to compare',
       after: 'when-retrograde',
       depth: 'quantitative',
       type: 'measure',
@@ -30,25 +30,25 @@ export default {
       body: `Earth gains a lap on a slower planet once per <em>synodic period</em>
              S, and a loop comes round once per S, with
              1/S = 1/P<sub>Earth</sub> − 1/P<sub>planet</sub>. With Jupiter
-             selected, find the day at the centre of its first loop and the day
-             at the centre of the next one (the date slider runs to day 800),
+             selected, find the day at the center of its first loop and the day
+             at the center of the next one (the date slider runs to day 800),
              and take the days between them. Mars’s second loop falls beyond
              the slider, so for Mars use the rule: its orbital period is
              686.98 days and Earth’s is 365.256.`,
       fields: [
         {
           id: 'c1',
-          label: 'Day at the centre of Jupiter’s first loop',
+          label: 'Day at the center of Jupiter’s first loop',
           decimals: 0,
         },
         {
           id: 'c2',
-          label: 'Day at the centre of Jupiter’s next loop',
+          label: 'Day at the center of Jupiter’s next loop',
           decimals: 0,
         },
         {
           id: 'gap',
-          label: 'Days between the two loop centres',
+          label: 'Days between the two loop centers',
           decimals: 0,
           compute: v => v.c2 - v.c1,
         },
@@ -72,7 +72,7 @@ export default {
           return {
             level: 'warn',
             message:
-              'The two centres are not the same point of two loops. Choose one rule for the centre and use it for both loops.',
+              'The two centers are not the same point of two loops. Choose one rule for the center and use it for both loops.',
           };
         }
         if (Math.abs(v.mars - 780) > 5) {

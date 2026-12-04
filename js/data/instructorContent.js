@@ -771,7 +771,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative finds the days between two Jupiter loop centres and computes Mars’s synodic period from the periods; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
+        text: 'Quantitative finds the days between two Jupiter loop centers and computes Mars’s synodic period from the periods; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
       },
     ],
     misconceptions: [
@@ -3949,7 +3949,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'The period-radius slope as a discriminator',
-        body: 'For a central acceleration going as r^-n, circular orbits satisfy P proportional to r^((n+1)/2), so the slope of log P against log r reads the exponent directly. What makes this the investigation’s quantitative centrepiece is that changing G shifts the line without tilting it. Almost everything else measurable about an orbit responds to gravity simply being stronger or weaker; the slope responds only to the exponent, which is exactly the property that makes a measurement evidence about the form of a law.',
+        body: 'For a central acceleration going as r^-n, circular orbits satisfy P proportional to r^((n+1)/2), so the slope of log P against log r reads the exponent directly. What makes this the investigation’s quantitative centerpiece is that changing G shifts the line without tilting it. Almost everything else measurable about an orbit responds to gravity simply being stronger or weaker; the slope responds only to the exponent, which is exactly the property that makes a measurement evidence about the form of a law.',
       },
       {
         heading: 'Refinement as the test of a simulated result',

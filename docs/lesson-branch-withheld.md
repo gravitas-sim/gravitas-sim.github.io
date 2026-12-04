@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-250 steps in 101 lessons (of 1330 scene steps in those lessons).
+247 steps in 99 lessons (of 1309 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -36,8 +36,6 @@ of each lesson, for a reader who walks it in order.
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
 | color-and-temperature | 11 | 1 | predict-the-peak |
-| phases-and-eclipses | 10 | 2 | predict-the-quarter, predict-the-eclipses |
-| wanderers-on-the-sky | 11 | 1 | predict-the-loop |
 | lines-and-motion | 11 | 1 | predict-the-shift |
 | what-a-spectrum-is-made-of | 10 | 1 | predict-the-cloud |
 | the-suns-motion | 10 | 1 | predict-the-mean |

@@ -457,7 +457,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-loop", "retrograde-window"],
       "evidenceFrom": "model",
-      "decision": "Which day is the fastest westward motion, found by scanning the change-of-longitude row (any day inside 0.005 degrees a day of the lowest passes, a day off the bottom is told to keep stepping), and, on the transfer, which planet to try next and which two loops to compare; the deeper steps name which point of a loop is its centre.",
+      "decision": "Which day is the fastest westward motion, found by scanning the change-of-longitude row (any day inside 0.005 degrees a day of the lowest passes, a day off the bottom is told to keep stepping), and, on the transfer, which planet to try next and which two loops to compare; the deeper steps name which point of a loop is its center.",
       "leakFree": true
     },
     "plan-a-night": {
