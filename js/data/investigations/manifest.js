@@ -1239,8 +1239,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/from-star-to-remnant.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 5,
+    stepCount: 8,
+    gradedCount: 6,
     objectiveCount: 4,
   },
   {
