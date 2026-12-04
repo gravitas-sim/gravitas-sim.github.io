@@ -28,7 +28,7 @@ import {
   roleEchoesName,
   roleLabel,
   save,
-  sessionProgress,
+  peekDepth,
   setEntryLink,
   slots,
   stepMarkup,
@@ -55,6 +55,7 @@ import {
   loadInvestigation,
   provideLessonLoaders,
 } from './data/investigations/loaders.js';
+import { movedInto, retiredTo } from './data/retiredInvestigations.js';
 // Capability-package lessons load through the platform resolver on import.
 import {
   state,
@@ -1956,16 +1957,6 @@ function next() {
 // top of them when it lands.
 let openGeneration = 0;
 
-function peekDepth(id) {
-  try {
-    const p =
-      sessionProgress.get(storageKey(id)) ?? JSON.parse(get(storageKey(id)));
-    return { ...p, level: get('gravitas_course_level') };
-  } catch {
-    return {};
-  }
-}
-
 /**
  * Start or resume an investigation.
  * @param {string} id - Investigation id
@@ -1973,6 +1964,8 @@ function peekDepth(id) {
  */
 export async function openInvestigation(id, opts = {}) {
   const generation = ++openGeneration;
+  const [was, moved] = [id, retiredTo(id)];
+  id = moved?.to ?? id;
   // The one await in the panel's life: below it, the lesson is fully in hand.
   let inv = await loadInvestigation(id);
   if (generation !== openGeneration) return;
@@ -2054,6 +2047,12 @@ export async function openInvestigation(id, opts = {}) {
     fullSteps = 0;
     active = inv;
   }
+  const carried =
+    (moved || movedInto(id).length) &&
+    !authoring &&
+    (await import('./investigations/retiredFrom.js'));
+  if (generation !== openGeneration) return;
+  carried?.carryOver(inv, assignment && assignmentKey);
   // An authoring preview reads no saved progress: an author is shown a clean
   // lesson, and the position they asked for cannot be silently overridden.
   const saved = authoring ? (forgetKept(id), null) : load(id, active);
@@ -2123,6 +2122,7 @@ export async function openInvestigation(id, opts = {}) {
   if (generation !== openGeneration) return;
   startProbeLoop();
   announce(`${t('inv.announce.started', { title: inv.title })} ${depthSaid}`);
+  if (moved) carried?.say(was, moved, inv, getLocale());
 }
 
 /**

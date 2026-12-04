@@ -9,6 +9,10 @@
 // =============================================================================
 
 import { MANIFEST } from '../data/investigations/manifest.js';
+import {
+  RETIRED_INVESTIGATIONS,
+  retiredTo,
+} from '../data/retiredInvestigations.js';
 import { MANIFEST as MANIFEST_ES } from '../data/investigations/manifest.es.js';
 import { SEQUENCES } from '../data/investigations/sequences.js';
 import { SCENARIO_INFO, scenarioId } from '../data/scenarioInfo.js';
@@ -69,7 +73,10 @@ export function datasetsOf(catalog) {
 export function courseApi(catalog) {
   return {
     locales: [...LOCALES],
-    lessons: MANIFEST.map(m => m.id),
+    lessons: [
+      ...MANIFEST.map(m => m.id),
+      ...Object.keys(RETIRED_INVESTIGATIONS),
+    ],
     scenarios: Object.keys(SCENARIO_INFO),
     scenarioId,
     datasets: [...datasetsOf(catalog).keys()],
@@ -133,13 +140,20 @@ export async function courseFacts(
 ) {
   const ids = new Set();
   for (const { item } of itemsOf(pack)) if (item?.lesson) ids.add(item.lesson);
-  const have = new Set(MANIFEST.map(m => m.id));
+  // A retired id is a lesson that moved: its facts are the lesson's it moved into.
+  const have = new Set([
+    ...MANIFEST.map(m => m.id),
+    ...Object.keys(RETIRED_INVESTIGATIONS),
+  ]);
   const lessons = new Map();
   // One at a time: a course names a handful, and Jest's module linker loses
   // a module several dynamic imports reach at once.
   for (const id of ids) {
     if (!have.has(id)) continue;
-    if (!known.has(id)) known.set(id, lessonFacts(await load(id)));
+    if (!known.has(id)) {
+      const facts = lessonFacts(await load(id));
+      known.set(id, retiredTo(id) ? { ...facts, movedTo: facts.id } : facts);
+    }
     lessons.set(id, known.get(id));
   }
 

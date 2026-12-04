@@ -131,10 +131,20 @@ id, so an id is a promise that the task is the same. Four edits, and only these:
   question. A retired id is never reused.
 - **Insert, reorder or remove**: allowed (the Spanish follows by sid). A removal
   is a retirement with `to: null`.
-- **Merge or retire a whole investigation**: only by the consolidation gate. No
-  investigation has been retired, so there is no record of one and no reader for
-  it yet (a link to an old id, a course item and My work); the gate that retires
-  the first adds the record `{old-id: {to, release}}` and those readers with it.
+- **Merge or retire a whole investigation**: only by the consolidation gate
+  (`docs/consolidation-gate.md`), which writes the id into the retired-
+  investigation record, `js/data/retiredInvestigations.js`, as
+  `{old-id: {to, release}}` (never into `js/data/sequenceAliases.js`, which holds
+  sequence ids only), adds its title and Library line to
+  `js/data/retiredInvestigationWords.js`, and writes each of its step ids into
+  the `retired` map of the lesson it moved into, so that the answers under them
+  read as earlier ones. The readers carry it: the loader opens the lesson route
+  on the lesson it moved into with a line saying so; saved progress, an
+  assignment's progress and a backup are re-keyed to it; an assignment link, a
+  course pin and a report made under the old id still read, and the instructor
+  is told in words that the lesson moved; the Library entry and its teaching
+  page stay for the period, marked as moved. `tests/retiredInvestigation.test.js`
+  and `e2e/retiredLesson.spec.js` hold a test for each reader.
 
 What a reader does: saved answers under a retired id stay readable and are shown
 as "answered in an earlier version", never marked against the new step (lesson

@@ -211,7 +211,48 @@ function entry(e) {
     route: e.route,
     // A built-in course's units, for /my-work/'s per-unit progress.
     ...(e.units ? { units: e.units } : {}),
+    ...(e.movedTo ? { movedTo: e.movedTo } : {}),
   };
+}
+
+/**
+ * The entries of lessons that were retired into others (js/data/retiredInvestigations.js):
+ * the entry stays for the support period, says where the lesson went, and opens
+ * through its old route, which the lesson route answers as the lesson it moved
+ * into. It has no steps of its own and belongs to no sequence.
+ *
+ * @param {object} record - RETIRED_INVESTIGATIONS, `{ old-id: { to, release } }`
+ * @param {object} said - RETIRED_INVESTIGATION_WORDS, `{ old-id: { title, summary } }`
+ * @param {Map<string, object>} byId - The Library's entries so far, by id
+ * @returns {Array<object>} One entry per retired id, in record order
+ */
+export function retiredEntries(record, said, byId) {
+  return Object.entries(record).map(([old, { to }]) => {
+    const w = said[old];
+    const target = byId.get(`investigation:${to}`);
+    if (!w?.title || !w?.summary)
+      throw new Error(`no words for retired lesson "${old}"`);
+    if (!target)
+      throw new Error(
+        `retired lesson "${old}" moved into "${to}", which is no entry`
+      );
+    return entry({
+      id: `investigation:${old}`,
+      kind: 'investigation',
+      format: 'lesson',
+      source: 'js/data/retiredInvestigations.js',
+      title: w.title,
+      summary: w.summary,
+      level: target.level,
+      courseLevel: target.courseLevel,
+      subjects: target.subjects,
+      prerequisites: [],
+      textbook: target.textbook,
+      thumbnail: target.thumbnail,
+      route: `/#investigation=${old}`,
+      movedTo: target.id,
+    });
+  });
 }
 
 /**
@@ -360,6 +401,21 @@ export async function buildLibrary() {
       })
     );
   }
+
+  // --- Investigations: lessons retired into others (they stay for the period) --
+  const { RETIRED_INVESTIGATIONS } = await load(
+    'js/data/retiredInvestigations.js'
+  );
+  const { RETIRED_INVESTIGATION_WORDS } = await load(
+    'js/data/retiredInvestigationWords.js'
+  );
+  entries.push(
+    ...retiredEntries(
+      RETIRED_INVESTIGATIONS,
+      RETIRED_INVESTIGATION_WORDS,
+      new Map(entries.map(e => [e.id, e]))
+    )
+  );
 
   // --- Investigations: the guided investigations of the other surfaces --------
   const guideSets = [

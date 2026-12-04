@@ -1211,6 +1211,17 @@ let saidLater = 0;
 /** This tab's copy of every lesson's progress, written on every save. */
 export const sessionProgress = new Map();
 
+/** What a lesson's saved record says of the depth, and the course level, for opening it. */
+export function peekDepth(id) {
+  try {
+    const p =
+      sessionProgress.get(storageKey(id)) ?? JSON.parse(get(storageKey(id)));
+    return { ...p, level: get('gravitas_course_level') };
+  } catch {
+    return {};
+  }
+}
+
 /**
  * A number typed and not yet checked, by step key, for the open lesson: kept so
  * that leaving a step half-typed loses nothing. Never an answer, so never in

@@ -146,6 +146,8 @@ export const EN_COURSE = {
   'course.standing.major': 'a new major version of its package.',
   'course.standing.moved': 'now comes from another package.',
   'course.standing.unpinned': 'not pinned yet.',
+  'course.standing.retired':
+    'this lesson moved into another one: upgrading names that lesson in its place and moves the pin to it.',
   'course.standing.missing': 'no longer in Gravitas.',
   'course.standing.unchecked':
     'not checked here: open it in the investigations check.',

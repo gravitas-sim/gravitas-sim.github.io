@@ -147,6 +147,8 @@ export const ES_COURSE = {
   'course.standing.major': 'una nueva versión principal de su paquete.',
   'course.standing.moved': 'ahora viene de otro paquete.',
   'course.standing.unpinned': 'aún sin fijar.',
+  'course.standing.retired':
+    'esta lección pasó a otra: al actualizar se nombra esa lección en su lugar y el anclaje pasa a ella.',
   'course.standing.missing': 'ya no está en Gravitas.',
   'course.standing.unchecked':
     'no se comprueba aquí: ábrelo en la comprobación de investigaciones.',

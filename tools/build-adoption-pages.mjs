@@ -261,6 +261,15 @@ const W = {
   placement: ['Where it fits', 'Dónde encaja'],
   topic: ['What it is about', 'De qué trata'],
   back: ['Back to Teach', 'Volver a Enseñar'],
+  movedHeading: ['Where it went', 'Adónde fue'],
+  movedNote: [
+    'This lesson was retired and its steps moved into another. The link below still opens, on that lesson, with a line saying so. Answers saved under the old steps stay readable as an earlier version, and assignments and course pins made before are told that the lesson moved.',
+    'Esta lección se retiró y sus pasos pasaron a otra. El enlace de abajo sigue abriéndose, en esa lección, con una línea que lo dice. Las respuestas guardadas con los pasos antiguos siguen siendo legibles como de una versión anterior, y las asignaciones y anclajes de curso hechos antes reciben el aviso de que la lección se movió.',
+  ],
+  movedOpen: [
+    'Open the lesson it moved into',
+    'Abrir la lección a la que pasó',
+  ],
   yes: ['Yes', 'Sí'],
   afterInstall: [
     'Yes, once its data package has been installed from the catalog (it stays in the browser).',
@@ -823,7 +832,59 @@ function instrumentsOf(S, outline) {
   return { ids, families: families.map(([f]) => f) };
 }
 
+/** The page of a lesson that was retired into another: where it went, and nothing it no longer has. */
+export function movedPage(S, entry) {
+  const id = entry.id.replace('investigation:', '');
+  const target = S.library.entries.find(e => e.id === entry.movedTo);
+  const file = `${BASE}/investigation/${id}/index.html`;
+  const title = entry.title;
+  const body = [
+    section(
+      'moved',
+      w('movedHeading'),
+      `<p>${w('movedNote')}</p>\n<p><a class="ui-button is-primary" href="${html(entry.route)}">${w('movedOpen')}</a> <a href="/${BASE}/investigation/${entry.movedTo.replace('investigation:', '')}/">${plain(target.title)}</a></p>`
+    ),
+    `<p><a href="/teaching/find/">${w('back')}</a></p>`,
+  ].join('\n');
+  const text = pageHtml({
+    file,
+    title: { en: title.en, es: title.es, html: plain(title) },
+    description: `${title.en}: ${entry.summary.en}`,
+    eyebrow: w('eyebrowInv'),
+    lede: plain(entry.summary),
+    body,
+    script: `    <script type="module">\n      import { mountShell } from '/js/shell.js';\n      // The page is written in both languages: show the one this browser chose.\n      try {\n        if ((localStorage.getItem('gravitas_locale') || '').startsWith('es'))\n          document.documentElement.lang = 'es';\n      } catch {\n        /* storage blocked: English */\n      }\n      mountShell({ onLanguage: () => {} });\n    </script>\n`,
+  });
+  return {
+    file,
+    html: finish(file, text),
+    row: {
+      id: entry.id,
+      slug: id,
+      kind: 'investigation',
+      format: entry.format,
+      title: entry.title,
+      summary: entry.summary,
+      level: entry.level,
+      courseLevel: entry.courseLevel,
+      length: null,
+      duration: null,
+      mathematics: null,
+      subjects: entry.subjects || [],
+      chapter: entry.textbook?.chapter ?? null,
+      data: [],
+      offline: true,
+      url: `/${BASE}/investigation/${id}/`,
+      counts: { steps: 0, auto: 0, judge: 0, record: 0 },
+      datasets: [],
+      instruments: [],
+      movedTo: entry.movedTo,
+    },
+  };
+}
+
 function investigationPage(S, entry) {
+  if (entry.movedTo) return movedPage(S, entry);
   const id = entry.id.replace('investigation:', '');
   const lesson = S.INVESTIGATIONS.find(l => l.id === id);
   const guide = S.guides.get(id);

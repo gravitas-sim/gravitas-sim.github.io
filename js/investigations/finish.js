@@ -353,7 +353,11 @@ export async function restoreBackup(host, file) {
     return;
   }
 
-  if (data.lesson.id !== active.id) {
+  // A backup made under a retired id restores into the lesson it moved into.
+  if (
+    data.lesson.id !== active.id &&
+    !(await import('./retiredFrom.js')).movedInto(data.lesson.id, active.id)
+  ) {
     toast(
       t('inv.backup.wrongLesson', {
         backup: data.lesson.title || data.lesson.id,

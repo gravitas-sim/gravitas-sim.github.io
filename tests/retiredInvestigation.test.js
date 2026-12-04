@@ -1,0 +1,456 @@
+import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
+import {
+  RETIRED_INVESTIGATIONS,
+  movedInto,
+  retiredTo,
+} from '../js/data/retiredInvestigations.js';
+import { RETIRED_INVESTIGATION_WORDS } from '../js/data/retiredInvestigationWords.js';
+import {
+  hasInvestigation,
+  loadInvestigation,
+  provideLessonLoaders,
+} from '../js/data/investigations/loaders.js';
+import {
+  carryOver,
+  movedLine,
+  rekeySubmission,
+} from '../js/investigations/retiredFrom.js';
+import {
+  readProgress,
+  writeProgress,
+} from '../js/investigations/progressSchema.js';
+import {
+  buildBackup,
+  restoreProgress,
+  stepFingerprint,
+} from '../js/investigations/progressBackup.js';
+import { earlierAnswers, earlierLine } from '../js/investigations/stepView.js';
+import { buildAssignment, stepBindings } from '../js/assignments/assignment.js';
+import { assignmentLink } from '../js/assignments/assignmentLink.js';
+import { readAssignmentLink } from '../js/assignments/assignmentLink.js';
+import { movedSentence } from '../js/assignments/revisionText.js';
+import { courseApi, courseFacts } from '../js/course/api.js';
+import {
+  reviewCoursePack,
+  upgradeCoursePack,
+  pinFor,
+} from '../js/course/review.js';
+import {
+  buildSubmission,
+  encodeSubmission,
+  readSubmissionToken,
+} from '../js/submission/submissionToken.js';
+import { gradeSubmission } from '../js/submission/results.js';
+import { retiredEntries } from '../tools/build-library.mjs';
+import { movedPage } from '../tools/build-adoption-pages.mjs';
+
+// =============================================================================
+// The retired-investigation record: one test for each reader of a lesson id
+// -----------------------------------------------------------------------------
+// js/data/retiredInvestigations.js holds `{ old-id: { to, release } }`; this
+// puts a made-up id in it, `retired-demo`, moved into a made-up lesson,
+// `moved-demo`, whose `retired` map names the old lesson's steps. Each reader
+// is then handed what a student, an instructor or a build would hold under the
+// old id: the link (the loader, which the lesson route opens through), the saved
+// progress, a backup, an assignment link, a course pin, a report, and the Library
+// entry and teaching page that stay for the period.
+// =============================================================================
+
+const OLD = 'retired-demo';
+const NEW = 'moved-demo';
+const WAS = {
+  'old-guess': {
+    en: 'Which bulges?',
+    es: '¿Cuál se abulta?',
+  },
+};
+
+const survivor = () => ({
+  id: NEW,
+  title: 'Moved Demo',
+  retired: {
+    'old-guess': { to: 'guess', release: '3.1', was: WAS['old-guess'] },
+    'old-size': {
+      to: null,
+      release: '3.1',
+      was: { en: 'How big?', es: '¿Qué tamaño?' },
+    },
+  },
+  steps: [
+    { sid: 'intro', type: 'read' },
+    {
+      sid: 'guess',
+      type: 'predict',
+      prompt: 'Which is bigger?',
+      options: ['a', 'b'],
+      answer: 0,
+    },
+    {
+      sid: 'ask',
+      type: 'question',
+      kind: 'choice',
+      options: ['x', 'y', 'z'],
+      answer: 2,
+    },
+  ],
+});
+
+const old = () => ({
+  id: OLD,
+  title: 'Retired Demo',
+  steps: [
+    { sid: 'old-intro', type: 'read' },
+    {
+      sid: 'old-guess',
+      type: 'predict',
+      prompt: 'Which bulges?',
+      options: ['a', 'b'],
+      answer: 0,
+    },
+    { sid: 'old-size', type: 'measure', fields: [{ id: 'd' }] },
+  ],
+});
+
+const oldAnswers = {
+  [`${OLD}:old-guess`]: 1,
+  [`${OLD}:old-size:d`]: '4.2',
+};
+
+beforeAll(() => {
+  RETIRED_INVESTIGATIONS[OLD] = { to: NEW, release: '3.1' };
+  RETIRED_INVESTIGATION_WORDS[OLD] = {
+    title: { en: 'Retired Demo', es: 'Demostración retirada' },
+    summary: {
+      en: 'Moved into Moved Demo.',
+      es: 'Pasó a la demostración movida.',
+    },
+  };
+  provideLessonLoaders(NEW, {
+    lesson: () => Promise.resolve({ default: survivor() }),
+  });
+});
+afterAll(() => {
+  delete RETIRED_INVESTIGATIONS[OLD];
+  delete RETIRED_INVESTIGATION_WORDS[OLD];
+});
+
+describe('the record', () => {
+  test('answers where an id went and which ids moved into a lesson', () => {
+    expect(retiredTo(OLD)).toEqual({ to: NEW, release: '3.1' });
+    expect(retiredTo('keplers-laws')).toBeNull();
+    expect(movedInto(NEW)).toEqual([OLD]);
+    expect(movedInto('keplers-laws')).toEqual([]);
+  });
+});
+
+describe('the link and the lesson route (the loader)', () => {
+  test('a retired id exists, and loads as the lesson it moved into', async () => {
+    expect(hasInvestigation(OLD)).toBe(true);
+    const lesson = await loadInvestigation(OLD, 'en');
+    expect(lesson.id).toBe(NEW);
+    expect(lesson.steps.map(s => s.sid)).toEqual(['intro', 'guess', 'ask']);
+    expect(hasInvestigation('no-such-lesson')).toBe(false);
+    expect(await loadInvestigation('no-such-lesson')).toBeUndefined();
+  });
+
+  test('the notice names both lessons and the release, in each language', () => {
+    expect(movedLine(OLD, 'Moved Demo', '3.1', 'en')).toBe(
+      '“Retired Demo” moved into “Moved Demo” in version 3.1. Answers you gave to its steps are kept as an earlier version.'
+    );
+    expect(movedLine(OLD, 'Demostración movida', '3.1', 'es')).toContain(
+      '«Demostración retirada» pasó a «Demostración movida» en la versión 3.1'
+    );
+  });
+});
+
+describe('saved progress', () => {
+  const lessonKey = id => `gravitas_investigation_${id}`;
+  const saved = () =>
+    writeProgress({
+      lesson: old(),
+      responses: oldAnswers,
+      attempts: { [`${OLD}:old-guess`]: 2 },
+      visited: new Set(['old-intro', 'old-guess']),
+      stepSid: 'old-guess',
+      startedAt: '2026-10-01T00:00:00.000Z',
+    });
+
+  test('the answers come across as earlier ones and mark no step of the lesson', () => {
+    globalThis.localStorage.clear();
+    globalThis.localStorage.setItem(lessonKey(OLD), JSON.stringify(saved()));
+    carryOver({ id: NEW });
+    expect(globalThis.localStorage.getItem(lessonKey(OLD))).toBeNull();
+    const here = JSON.parse(globalThis.localStorage.getItem(lessonKey(NEW)));
+    const read = readProgress(here, survivor());
+    expect(read.responses).toEqual({});
+    expect(read.visited.size).toBe(0);
+    expect(Object.keys(read.earlier.responses).sort()).toEqual([
+      `${NEW}:old-guess`,
+      `${NEW}:old-size:d`,
+    ]);
+    const lines = earlierAnswers(survivor(), read.earlier.responses);
+    expect(lines.map(l => l.id).sort()).toEqual(['old-guess', 'old-size']);
+    expect(
+      earlierLine(
+        lines.find(l => l.id === 'old-guess'),
+        'es'
+      )
+    ).toBe('"¿Cuál se abulta?": 1 (3.1)');
+    // Said once: a second open finds nothing left to move.
+    carryOver({ id: NEW });
+    expect(JSON.parse(globalThis.localStorage.getItem(lessonKey(NEW)))).toEqual(
+      here
+    );
+  });
+
+  test('answers the lesson already holds win, and the earlier ones sit beside them', () => {
+    globalThis.localStorage.clear();
+    globalThis.localStorage.setItem(lessonKey(OLD), JSON.stringify(saved()));
+    globalThis.localStorage.setItem(
+      lessonKey(NEW),
+      JSON.stringify(
+        writeProgress({
+          lesson: survivor(),
+          responses: { [`${NEW}:guess`]: 0, [`${NEW}:old-guess`]: 0 },
+          attempts: {},
+          visited: new Set(['intro']),
+          stepSid: 'guess',
+          startedAt: '2026-10-02T00:00:00.000Z',
+        })
+      )
+    );
+    carryOver({ id: NEW });
+    const read = readProgress(
+      JSON.parse(globalThis.localStorage.getItem(lessonKey(NEW))),
+      survivor()
+    );
+    expect(read.responses[`${NEW}:guess`]).toBe(0);
+    expect(read.visited.has('intro')).toBe(true);
+    expect(read.earlier.responses[`${NEW}:old-guess`]).toBe(0);
+    expect(read.earlier.responses[`${NEW}:old-size:d`]).toBe('4.2');
+  });
+
+  test('a backup made under the old id restores into the lesson as earlier answers', () => {
+    const backup = buildBackup({
+      lesson: old(),
+      responses: oldAnswers,
+      attempts: {},
+      visited: ['old-intro', 'old-guess'],
+      stepSid: 'old-guess',
+      startedAt: '2026-10-01T00:00:00.000Z',
+    });
+    const r = restoreProgress(backup, survivor());
+    expect(r.responses).toEqual({});
+    expect(r.earlier.responses).toEqual({
+      [`${NEW}:old-guess`]: 1,
+      [`${NEW}:old-size:d`]: '4.2',
+    });
+  });
+});
+
+describe('an assignment link', () => {
+  test('a link made under the old id still reads as it was made, and its steps read as retired', async () => {
+    const link = await assignmentLink(
+      buildAssignment({
+        lesson: old(),
+        chosen: ['old-guess', 'old-size'],
+        title: 'Week 3',
+        fingerprint: stepFingerprint,
+        provider: null,
+      }),
+      'https://example.test/'
+    );
+    const read = await readAssignmentLink(link.fragment);
+    expect(read.ok).toBe(true);
+    expect(read.assignment.l).toBe(OLD);
+    expect(read.assignment.s).toEqual(['old-guess', 'old-size']);
+    // The link opens the lesson it moved into (the loader), and its steps are
+    // the retired ones the lesson names.
+    const lesson = await loadInvestigation(read.assignment.l, 'en');
+    const b = stepBindings(read.assignment, lesson, stepFingerprint);
+    expect(b.bindings.map(x => `${x.sid}:${x.status}`)).toEqual([
+      'old-guess:missing',
+      'old-size:missing',
+    ]);
+    expect(b.bindings.map(x => x.retired?.to)).toEqual(['guess', null]);
+  });
+
+  test('the instructor is told in words that the lesson moved, in both languages', () => {
+    const moved = retiredTo(OLD);
+    expect(movedSentence(moved, 'Moved Demo', 'en')).toContain(
+      'This lesson moved into “Moved Demo” in version 3.1'
+    );
+    expect(movedSentence(moved, 'Demostración movida', 'es')).toContain(
+      'Esta lección pasó a «Demostración movida» en la versión 3.1'
+    );
+  });
+
+  test('the progress an assignment holds under the old link is re-keyed in place', () => {
+    globalThis.localStorage.clear();
+    const key = 'gravitas_assignment_000000demo';
+    globalThis.localStorage.setItem(
+      key,
+      JSON.stringify(
+        writeProgress({
+          lesson: old(),
+          responses: oldAnswers,
+          attempts: {},
+          visited: new Set(),
+          stepSid: null,
+          startedAt: null,
+        })
+      )
+    );
+    carryOver({ id: NEW }, key);
+    const read = readProgress(
+      JSON.parse(globalThis.localStorage.getItem(key)),
+      survivor()
+    );
+    expect(Object.keys(read.earlier.responses).sort()).toEqual([
+      `${NEW}:old-guess`,
+      `${NEW}:old-size:d`,
+    ]);
+  });
+});
+
+describe('a course pin', () => {
+  const pack = () => ({
+    pinning: 'exact',
+    units: [
+      {
+        items: [
+          {
+            id: 'lesson-1',
+            kind: 'lesson',
+            lesson: OLD,
+            pin: { fp: 'old', n: 3 },
+          },
+        ],
+      },
+    ],
+  });
+
+  test('the course page accepts the old id, and its item reads as moved and needing review', async () => {
+    expect(courseApi().lessons).toContain(OLD);
+    const facts = await courseFacts(pack(), {
+      load: id => loadInvestigation(id, 'en'),
+    });
+    const [item] = reviewCoursePack(pack(), facts);
+    expect(item.detail.movedTo).toBe(NEW);
+    expect(item.needsReview).toBe(true);
+    expect(item.status).toBe('retired');
+  });
+
+  test('the reviewed upgrade names the lesson it moved into and pins it', async () => {
+    const facts = await courseFacts(pack(), {
+      load: id => loadInvestigation(id, 'en'),
+    });
+    const up = upgradeCoursePack(pack(), facts, ['lesson-1'], {
+      today: '2026-12-04',
+      newAssignmentId: () => 'x',
+    });
+    expect(up.upgraded).toEqual(['lesson-1']);
+    const item = up.pack.units[0].items[0];
+    expect(item.lesson).toBe(NEW);
+    expect(item.pin).toEqual(pinFor(item, facts.lessons.get(OLD)));
+    expect(up.bump).toBe('major');
+  });
+});
+
+describe('a report', () => {
+  test('a token made under the old id is graded against the lesson it moved into, its old answers earlier ones', async () => {
+    const backup = buildBackup({
+      lesson: old(),
+      responses: oldAnswers,
+      attempts: {},
+      visited: ['old-intro'],
+      stepSid: 'old-guess',
+      startedAt: '2026-10-01T00:00:00.000Z',
+    });
+    backup.savedAt = '2026-10-01T00:30:00.000Z';
+    const { token } = await encodeSubmission(buildSubmission({ backup }));
+    const read = await readSubmissionToken(token);
+    expect(read.submission.b.lesson.id).toBe(OLD);
+    const submission = rekeySubmission(read.submission, retiredTo(OLD).to);
+    expect(submission.b.lesson.id).toBe(NEW);
+    const graded = gradeSubmission(submission, survivor(), {
+      kind: 'token',
+      label: 't',
+    });
+    // The step's own answer is recognized as an earlier one; a measure field's
+    // sub-key is not (nothing in the lesson says which sub-keys were fields), as
+    // for any retired step.
+    const earlier = graded.questions.filter(q => q.earlier);
+    expect(earlier.map(q => q.sid)).toEqual(['old-guess']);
+    expect(earlier.map(q => q.version)).toEqual(['earlier']);
+    // Nothing is marked against a step the lesson has.
+    expect(
+      graded.questions.filter(q => q.stepNumber && q.response !== null)
+    ).toEqual([]);
+    // A report made under the lesson's own id is returned as it is.
+    expect(rekeySubmission(submission, NEW)).toBe(submission);
+  });
+});
+
+describe('the Library entry and the teaching page', () => {
+  const entries = new Map([
+    [
+      `investigation:${NEW}`,
+      {
+        id: `investigation:${NEW}`,
+        level: 'intro',
+        courseLevel: 'majors',
+        subjects: ['stars'],
+        textbook: { chapter: 21, section: null },
+        thumbnail: null,
+        title: { en: 'Moved Demo', es: 'Demostración movida' },
+      },
+    ],
+  ]);
+
+  test('an entry stays, marked as moved, with the old route and words in both languages', () => {
+    const [e] = retiredEntries(
+      RETIRED_INVESTIGATIONS,
+      RETIRED_INVESTIGATION_WORDS,
+      entries
+    );
+    expect(e.id).toBe(`investigation:${OLD}`);
+    expect(e.movedTo).toBe(`investigation:${NEW}`);
+    expect(e.route).toBe(`/#investigation=${OLD}`);
+    expect(e.title).toEqual({
+      en: 'Retired Demo',
+      es: 'Demostración retirada',
+    });
+    expect(e.steps).toBeNull();
+  });
+
+  test('an entry for an id with no words, or with no lesson to move into, is refused', () => {
+    expect(() => retiredEntries({ [OLD]: { to: NEW } }, {}, entries)).toThrow(
+      /no words/
+    );
+    expect(() =>
+      retiredEntries(
+        RETIRED_INVESTIGATIONS,
+        RETIRED_INVESTIGATION_WORDS,
+        new Map()
+      )
+    ).toThrow(/no entry/);
+  });
+
+  test('the teaching page stays at its address, says where the lesson went, and is a row of the sitemap list', () => {
+    const [e] = retiredEntries(
+      RETIRED_INVESTIGATIONS,
+      RETIRED_INVESTIGATION_WORDS,
+      entries
+    );
+    const library = { entries: [...entries.values(), e] };
+    const page = movedPage({ library }, e);
+    expect(page.file).toBe(`teaching/investigation/${OLD}/index.html`);
+    expect(page.row.url).toBe(`/teaching/investigation/${OLD}/`);
+    expect(page.row.movedTo).toBe(`investigation:${NEW}`);
+    expect(page.html).toContain(`href="/#investigation=${OLD}"`);
+    expect(page.html).toContain('Where it went');
+    expect(page.html).toContain('Adónde fue');
+    expect(page.html).toContain(`/teaching/investigation/${NEW}/`);
+  });
+});

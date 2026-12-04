@@ -566,6 +566,8 @@ describe('pins against the lessons as they are', () => {
       ['moved', true, true],
       ['unpinned', true, false],
       ['missing', true, true],
+      // A lesson that moved into another: the instructor looks, whatever the pinning.
+      ['retired', true, true],
       // An investigation pack no page here opened: said, not asked about.
       ['unchecked', false, false],
     ]);

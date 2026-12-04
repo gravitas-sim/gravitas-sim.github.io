@@ -18,6 +18,7 @@
 // =============================================================================
 
 import { mergeTranslation } from './i18n.js';
+import { retiredTo } from '../retiredInvestigations.js';
 // Re-exported for the registry and the engine: reached only through this
 // module, the two pure helpers share its chunk instead of making their own.
 export { gradedSteps, positionIn } from './catalog.js';
@@ -387,8 +388,9 @@ export const onLessonLocale = listen => void listeners.add(listen);
 /** @returns {string} The language lessons are currently loaded in */
 export const getLessonLocale = () => lessonLocale;
 
-/** @param {string} id - Investigation id @returns {boolean} True if it exists */
-export const hasInvestigation = id => Object.hasOwn(LOADERS, id);
+/** @param {string} id - Investigation id @returns {boolean} True if it exists, or moved into one that does */
+export const hasInvestigation = id =>
+  Object.hasOwn(LOADERS, id) || !!retiredTo(id);
 
 /**
  * Loaders a capability package supplies for a lesson.
@@ -436,6 +438,9 @@ export const loadedInvestigation = (id, locale = lessonLocale) =>
  *   such lesson exists
  */
 export function loadInvestigation(id, locale = lessonLocale, spoken = true) {
+  // A retired id answers as the lesson it moved into (js/data/retiredInvestigations.js).
+  const moved = retiredTo(id);
+  if (moved) return loadInvestigation(moved.to, locale, spoken);
   const loader = LOADERS[id];
   if (!loader) return Promise.resolve(undefined);
 
