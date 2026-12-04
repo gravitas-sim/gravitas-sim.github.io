@@ -825,16 +825,18 @@ export default {
         'Offset +2 percent: fold period 0.6736 days (within 0.0008).',
       'a-second-star':
         'Eta Aquilae: period 7.226 (within 0.04), error 0.030 (within 0.01), 3.68 cycles (within 0.06).',
-      'once-a-night':
-        'Seen once a night: highest peak 1.972 days (within 0.02), width 0.212 (within 0.03).',
-      'the-false-periods':
-        'Whole run aliases: 1.945 days (within 0.01) and 0.3977 (within 0.004).',
+      'the-nightly-peak':
+        'Whole run: highest peak 0.6604 days (within 0.002). Seen once a night: highest peak 1.972 days (within 0.02), width 0.212 (within 0.03).',
+      'which-peaks-vanish':
+        'Whole run aliases: 1.945 days (within 0.01) and 0.3977 (within 0.004); two of the three marked periods are not a peak of the whole run.',
     },
     'leavitts-law': {
       'the-calibration':
         'Large Magellanic Cloud: slope −3.29 (within 0.03; a positive entry is refused) and 12.60 at 10 days (within 0.03).',
       'how-tight':
         'Scatter 0.089 mag (within 0.005) and dust left 0.040 (within 0.004).',
+      'a-period-of-your-own':
+        'Any period from 3 to 150 days: the line value 12.60 − 3.29 (log₁₀ P − 1) within 0.05 mag, and a miss by eye between 0.03 and 0.25 mag (the scatter is 0.089).',
     },
     'the-first-rung': {
       'a-maser-galaxy':

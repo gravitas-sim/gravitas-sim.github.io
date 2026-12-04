@@ -16,15 +16,8 @@
 // and the bootstrap treats points as independent, so its error is a floor.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'rrlyrae', name: 'SU Draconis', teffK: 6800, lumSun: 50 },
-    { role: 'cepheid', name: 'Eta Aquilae', teffK: 5700, lumSun: 2000 },
-  ],
-};
+// The canvas is quiet for the whole lesson: the instrument is the subject, and
+// two model stars it does not drive would only look like part of it.
 const FOLD = (values = {}) => ({ id: 'variable-fold', values });
 const SEARCH = { star: 0, view: 1, multiple: 1, offset: 0 };
 
@@ -44,6 +37,25 @@ const THE_BEAT_OF_A_STAR = {
   prerequisites: ['lives-of-stars'],
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'once-a-night': {
+      to: 'the-nightly-peak',
+      release: '3.1',
+      was: {
+        en: 'Choose “SU Draconis, seen once a night” with the period search. Read the period at the highest peak and the width of that peak.',
+        es: 'Elegir “SU Draconis, vista una vez por noche” con la búsqueda de periodo. Leer el periodo del pico más alto y la anchura de ese pico.',
+      },
+    },
+    'the-false-periods': {
+      to: 'which-peaks-vanish',
+      release: '3.1',
+      was: {
+        en: 'Go back to the whole run of SU Draconis and read the two aliases the instrument lists: the periods that a once-a-day sampling would confuse with the true one.',
+        es: 'Volver a toda la serie de SU Draconis y leer los dos alias que lista el instrumento: los periodos que un muestreo de una vez al día confundiría con el verdadero.',
+      },
+    },
+  },
   objectives: [
     'Find a pulsating star’s period from a light curve with a period search, and fold the light on it',
     'Give a period with an error, and say why a run of few cycles gives a wider peak and a larger error',
@@ -53,7 +65,7 @@ const THE_BEAT_OF_A_STAR = {
   steps: [
     {
       sid: 'a-star-that-repeats',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
       title: 'A star that repeats',
       body: `Some stars swell and shrink on a schedule, and their brightness
@@ -73,7 +85,6 @@ const THE_BEAT_OF_A_STAR = {
     },
     {
       sid: 'the-first-period',
-      stage: STARS,
       type: 'measure',
       title: 'The first period',
       body: `With “SU Draconis, the whole run” and the picture set to “The
@@ -81,8 +92,20 @@ const THE_BEAT_OF_A_STAR = {
              and the <strong>width of that peak</strong> at half its height. The
              width says how well the run can tell one period from a nearby one.`,
       fields: [
-        { id: 'peak', label: 'Highest peak', unit: 'd', want: '0.6604' },
-        { id: 'width', label: 'Width of the peak', unit: 'd', want: '0.0167' },
+        {
+          id: 'peak',
+          label: 'Highest peak',
+          unit: 'd',
+          want: '0.6604',
+          source: { tool: 'peak' },
+        },
+        {
+          id: 'width',
+          label: 'Width of the peak',
+          unit: 'd',
+          want: '0.0167',
+          source: { tool: 'width' },
+        },
       ],
       validate: v => {
         if (![v.peak, v.width].every(Number.isFinite)) return null;
@@ -102,11 +125,10 @@ const THE_BEAT_OF_A_STAR = {
             'Pick “SU Draconis (an RR Lyrae star), the whole run” and “The period search”, then read “Highest peak of the period search” and “Width of that peak (at half power)”, both in days.',
         };
       },
-      tool: FOLD(SEARCH),
+      tool: FOLD({ star: 1, view: 1, multiple: 1, offset: 0 }),
     },
     {
       sid: 'fold-it',
-      stage: STARS,
       type: 'measure',
       title: 'Fold it, and give an error',
       body: `The peak of the search is a first guess. The instrument refines it by
@@ -117,9 +139,27 @@ const THE_BEAT_OF_A_STAR = {
              and the star’s <strong>amplitude</strong>, the full height of the
              folded curve in magnitudes.`,
       fields: [
-        { id: 'period', label: 'Period', unit: 'd', want: '0.66041' },
-        { id: 'error', label: 'Period error', unit: 'd', want: '0.00015' },
-        { id: 'amp', label: 'Amplitude', unit: 'mag', want: '0.712' },
+        {
+          id: 'period',
+          label: 'Period',
+          unit: 'd',
+          want: '0.66041',
+          source: { tool: 'period' },
+        },
+        {
+          id: 'error',
+          label: 'Period error',
+          unit: 'd',
+          want: '0.00015',
+          source: { tool: 'error' },
+        },
+        {
+          id: 'amp',
+          label: 'Amplitude',
+          unit: 'mag',
+          want: '0.712',
+          source: { tool: 'amplitude' },
+        },
       ],
       validate: v => {
         if (![v.period, v.error, v.amp].every(Number.isFinite)) return null;
@@ -140,11 +180,10 @@ const THE_BEAT_OF_A_STAR = {
             'Choose “Folded on a period” (or stay on the search) and read “Period (refined with a Fourier series)”, “Period error (bootstrap)” and “Amplitude, peak to peak”.',
         };
       },
-      tool: FOLD({ star: 0, view: 2, multiple: 1, offset: 0 }),
+      tool: FOLD({ star: 1, view: 2, multiple: 1, offset: 0 }),
     },
     {
       sid: 'predict-twice-the-period',
-      stage: STARS,
       type: 'predict',
       reveal: 'fold-on-twice-the-period',
       title: 'Fold on twice the period',
@@ -162,23 +201,23 @@ const THE_BEAT_OF_A_STAR = {
         'Two true cycles now fit in each fold. Are the two cycles different from each other?',
       ],
       because:
-        'The same shape twice in each fold. Every true cycle is the same, so two of them side by side make a curve that repeats once inside the fold. A fold on twice the period (or any whole multiple) is not wrong, only redundant: this is why the shortest period that folds the curve onto itself is the one to report. The next step puts it on the screen.',
+        'The same shape twice in each fold. Every true cycle is the same, so two of them side by side make a curve that repeats once inside the fold. The next step puts it on the screen.',
       tool: FOLD({ star: 0, view: 2, multiple: 1, offset: 0 }),
     },
     {
       sid: 'fold-on-twice-the-period',
-      stage: STARS,
       type: 'measure',
       title: 'Twice the period',
       body: `Set “Fold on” to <strong>twice the period</strong> and read the
-             period the fold uses. Look at the picture: it shows two cycles of
-             phase, so the shape should appear four times.`,
+             period the fold uses. Look at the picture and count how many
+             times the shape appears.`,
       fields: [
         {
           id: 'fold',
           label: 'Period the fold uses',
           unit: 'd',
           want: '1.3208',
+          source: { tool: 'fold' },
         },
       ],
       validate: v => {
@@ -187,7 +226,7 @@ const THE_BEAT_OF_A_STAR = {
           return {
             level: 'ok',
             message:
-              '1.3208 days, twice 0.66041. The curve is as thin as before and now repeats inside the fold. Try “half the period” as well: each fold then covers half a cycle, and the two halves of the true curve land on top of each other as a band, not a single curve.',
+              '1.3208 days, twice 0.66041. The curve is as thin as before and now repeats inside the fold: a fold on twice the period (or any whole multiple) is not wrong, only redundant, which is why the shortest period that folds the curve onto itself is the one to report. Try “half the period” as well: each fold then covers half a cycle, and the two halves of the true curve land on top of each other as a band, not a single curve.',
           };
         }
         return {
@@ -196,11 +235,10 @@ const THE_BEAT_OF_A_STAR = {
             'Set “Fold on” to “twice the period”, with “Folded on a period” as the picture, then read “Period the fold uses”.',
         };
       },
-      tool: FOLD({ star: 0, view: 2, multiple: 2, offset: 0 }),
+      tool: FOLD({ star: 0, view: 2, multiple: 1, offset: 0 }),
     },
     {
       sid: 'a-slightly-wrong-period',
-      stage: STARS,
       type: 'measure',
       title: 'A period that is two percent off',
       body: `Back to “the period”. Move the slider “Period, above or below the
@@ -212,6 +250,7 @@ const THE_BEAT_OF_A_STAR = {
           label: 'Period the fold uses',
           unit: 'd',
           want: '0.6736',
+          source: { tool: 'fold' },
         },
       ],
       validate: v => {
@@ -229,11 +268,10 @@ const THE_BEAT_OF_A_STAR = {
             'Set “Fold on” to “the period”, “Period, above or below the best one” to +2.0 %, and read “Period the fold uses”.',
         };
       },
-      tool: FOLD({ star: 0, view: 2, multiple: 1, offset: 2 }),
+      tool: FOLD({ star: 0, view: 2, multiple: 1, offset: 0 }),
     },
     {
       sid: 'a-second-star',
-      stage: STARS,
       type: 'measure',
       title: 'A second star',
       body: `Eta Aquilae is a Cepheid, a much larger star that pulses far more
@@ -241,9 +279,27 @@ const THE_BEAT_OF_A_STAR = {
              the <strong>error</strong> on it, and the <strong>number of
              cycles</strong> the run covers.`,
       fields: [
-        { id: 'period', label: 'Period', unit: 'd', want: '7.226' },
-        { id: 'error', label: 'Period error', unit: 'd', want: '0.030' },
-        { id: 'cycles', label: 'Cycles in the run', unit: '', want: '3.68' },
+        {
+          id: 'period',
+          label: 'Period',
+          unit: 'd',
+          want: '7.226',
+          source: { tool: 'period' },
+        },
+        {
+          id: 'error',
+          label: 'Period error',
+          unit: 'd',
+          want: '0.030',
+          source: { tool: 'error' },
+        },
+        {
+          id: 'cycles',
+          label: 'Cycles in the run',
+          unit: '',
+          want: '3.68',
+          source: { tool: 'cycles' },
+        },
       ],
       validate: v => {
         if (![v.period, v.error, v.cycles].every(Number.isFinite)) return null;
@@ -264,16 +320,15 @@ const THE_BEAT_OF_A_STAR = {
             'Choose “Eta Aquilae (a Cepheid), the whole run” and read “Period (refined with a Fourier series)”, “Period error (bootstrap)” and “Cycles in the run”.',
         };
       },
-      tool: FOLD({ star: 1, view: 1, multiple: 1, offset: 0 }),
+      tool: FOLD({ star: 0, view: 1, multiple: 1, offset: 0 }),
     },
     {
       sid: 'why-the-error-is-bigger',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why the larger error',
-      body: `Eta Aquilae’s period is known to 0.4 percent and SU Draconis’s to
-             0.02 percent, from the same telescope and the same method.`,
+      body: `Eta Aquilae’s period is known far less well than SU Draconis’s,
+             from the same telescope and the same method.`,
       prompt: 'Which statement explains the difference best?',
       options: [
         'Cepheids pulse less regularly than RR Lyrae stars',
@@ -303,14 +358,14 @@ const THE_BEAT_OF_A_STAR = {
     },
     {
       sid: 'predict-once-a-night',
-      stage: STARS,
       type: 'predict',
-      reveal: 'once-a-night',
+      reveal: 'the-nightly-peak',
       title: 'A telescope on the ground',
       body: `A telescope on the ground sees SU Draconis once a night, at about
              the same hour, because the Sun gets in the way the rest of the day.
              The instrument keeps only one bin a day of the same TESS data, 178
-             points. Do not change the instrument yet.`,
+             points. The light curve on the screen is the whole run. Do not
+             change the instrument yet.`,
       prompt: 'The highest peak of the period search will be&hellip;',
       options: [
         'at 0.66 days again: the points still carry the same information',
@@ -320,86 +375,144 @@ const THE_BEAT_OF_A_STAR = {
       ],
       answer: 1,
       hints: [
-        'Think about what a once-a-night observer would see if the star repeated exactly once per day.',
+        'One cycle of this star takes 0.66 days, and the observer looks once every day. How many cycles does the star go through between one look and the next?',
+        'Only the part of a cycle beyond a whole number shows. Where in its cycle is the star at the second look, the third, the fourth?',
+        'A star that gained exactly one whole cycle between looks, or none, would look the same to this observer. What does that do to a search for the period?',
       ],
       because:
         'At a different period, with the true one nearly as high. Sampling once a day cannot tell a rhythm from the same rhythm shifted by one cycle per day, so the data fit several periods about equally. The next step reads them.',
-      tool: FOLD({ star: 2, view: 1, multiple: 1, offset: 0 }),
+      tool: FOLD({ star: 0, view: 0, multiple: 1, offset: 0 }),
     },
     {
-      sid: 'once-a-night',
-      stage: STARS,
+      sid: 'the-nightly-peak',
       type: 'measure',
       title: 'Once a night',
-      body: `Choose “SU Draconis, seen once a night” with the period search.
-             Read the <strong>period at the highest peak</strong> and the
+      body: `Start from the whole run of SU Draconis with the period search,
+             where the true period is not in doubt, and read the
+             <strong>period at its highest peak</strong>. Then choose “SU
+             Draconis, seen once a night” and read the <strong>period at the
+             highest peak</strong> of that search, and the
              <strong>width of that peak</strong>.`,
       fields: [
-        { id: 'peak', label: 'Highest peak', unit: 'd', want: '1.972' },
-        { id: 'width', label: 'Width of the peak', unit: 'd', want: '0.212' },
+        {
+          id: 'whole',
+          label: 'Highest peak, whole run',
+          unit: 'd',
+          want: '0.6604',
+          source: { tool: 'peak' },
+        },
+        {
+          id: 'peak',
+          label: 'Highest peak, once a night',
+          unit: 'd',
+          want: '1.972',
+          source: { tool: 'peak' },
+        },
+        {
+          id: 'width',
+          label: 'Width of that peak',
+          unit: 'd',
+          want: '0.212',
+          source: { tool: 'width' },
+        },
       ],
-      validate: v => {
-        if (![v.peak, v.width].every(Number.isFinite)) return null;
+      validate: (v, _ctx, got = {}) => {
+        if (![v.whole, v.peak, v.width].every(Number.isFinite)) return null;
+        const at = k => got[k]?.s?.star;
         if (
+          (at('whole') !== undefined && at('whole') !== 0) ||
+          (at('peak') !== undefined && at('peak') !== 2) ||
+          (at('width') !== undefined && at('width') !== 2)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'A reading was taken at a different star than its row names. Take the first at “SU Draconis, the whole run”, and the other two at “SU Draconis, seen once a night”, both with the period search.',
+          };
+        }
+        if (
+          Math.abs(v.whole - 0.6604) <= 0.002 &&
           Math.abs(v.peak - 1.972) <= 0.02 &&
           Math.abs(v.width - 0.212) <= 0.03
         ) {
           return {
             level: 'ok',
             message:
-              'The highest peak is at 1.97 days, three times the star’s true period, and it is the wrong answer. The search also has peaks at 0.66 and 0.40 days that are within about two percent of it in power; with these data nothing in the numbers says which is the star. Folded on 1.97 days the star seems to vary by 1.45 magnitudes, twice the 0.71 of the whole run.',
+              'The whole run peaks at the true period; seen once a night the highest peak is at 1.97 days, three times the star’s true period, and it is the wrong answer. The search also has peaks at 0.66 and 0.40 days that are within about two percent of it in power; with these data nothing in the numbers says which is the star. Folded on 1.97 days the star seems to vary by 1.45 magnitudes, twice the 0.71 of the whole run. The 0.21 days of width is how closely 178 nightly points can place a peak, so the 1.97 stands for any period inside it, and the next step finds the false periods that fall there.',
           };
         }
         return {
           level: 'error',
           message:
-            'Choose “SU Draconis, seen once a night” and “The period search”, then read “Highest peak of the period search” and “Width of that peak (at half power)”.',
+            'Choose “SU Draconis, the whole run” with “The period search” and read “Highest peak of the period search”; then choose “SU Draconis, seen once a night” and read “Highest peak of the period search” and “Width of that peak (at half power)”.',
         };
       },
-      tool: FOLD({ star: 2, view: 1, multiple: 1, offset: 0 }),
+      tool: FOLD(SEARCH),
     },
     {
-      sid: 'the-false-periods',
-      stage: STARS,
+      sid: 'which-peaks-vanish',
       type: 'measure',
       title: 'Where the false peaks fall',
-      body: `Go back to the whole run of SU Draconis, where the true period is
-             not in doubt, and read the two <strong>aliases</strong> the
-             instrument lists: the periods that a once-a-day sampling would
-             confuse with it, one per day longer in frequency and one per day
-             shorter.`,
+      body: `Go back to the whole run of SU Draconis with the period search.
+             Besides the true period the instrument marks two more periods, the
+             <strong>aliases</strong>: the periods that a once-a-day sampling
+             would confuse with it, one per day longer in frequency and one per
+             day shorter. Read both. Then change between the whole run and the
+             once-a-night data and count how many of the <strong>three marked
+             periods are not a peak</strong> of the whole run’s search.`,
       fields: [
-        { id: 'a1', label: 'First alias', unit: 'd', want: '1.945' },
-        { id: 'a2', label: 'Second alias', unit: 'd', want: '0.3977' },
+        {
+          id: 'a1',
+          label: 'First alias',
+          unit: 'd',
+          want: '1.945',
+          source: { tool: 'alias1' },
+        },
+        {
+          id: 'a2',
+          label: 'Second alias',
+          unit: 'd',
+          want: '0.3977',
+          source: { tool: 'alias2' },
+        },
+        {
+          id: 'gone',
+          label: 'Marked periods that are not a peak of the whole run',
+          unit: '',
+          want: '2',
+        },
       ],
       validate: v => {
-        if (![v.a1, v.a2].every(Number.isFinite)) return null;
-        if (
-          Math.abs(v.a1 - 1.945) <= 0.01 &&
-          Math.abs(v.a2 - 0.3977) <= 0.004
-        ) {
+        if (![v.a1, v.a2, v.gone].every(Number.isFinite)) return null;
+        if (Math.abs(v.a1 - 1.945) > 0.01 || Math.abs(v.a2 - 0.3977) > 0.004) {
           return {
-            level: 'ok',
+            level: 'error',
             message:
-              '1.945 and 0.398 days: peaks near exactly those periods stand in the once-a-night search, one of them the highest. An alias is a frequency that differs from the true one by a whole number of samplings per day. The true frequency is 1.514 per day, and 1.514 − 1 and 1.514 + 1 give 1.945 days and 0.398 days.',
+              'Choose “SU Draconis (an RR Lyrae star), the whole run”, then read “First alias, 1 per day longer” and “Second alias, 1 per day shorter”.',
+          };
+        }
+        if (v.gone !== 2) {
+          return {
+            level: 'error',
+            message:
+              'Look at the whole run’s search: only the tall peak at the true period stands; the other two marks sit on an almost empty search. Then look at the once-a-night search, where peaks stand on all three.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Choose “SU Draconis (an RR Lyrae star), the whole run”, then read “First alias, 1 per day longer” and “Second alias, 1 per day shorter”.',
+            '1.945 and 0.398 days: peaks near exactly those periods stand in the once-a-night search, one of them the highest, and they vanish from the whole run, where only the true period is a peak. They belong to the sampling, not to the star. An alias is a frequency that differs from the true one by a whole number of samplings per day. The true frequency is 1.514 per day, and 1.514 − 1 and 1.514 + 1 give 1.945 days and 0.398 days.',
         };
       },
       tool: FOLD(SEARCH),
     },
     {
       sid: 'why-aliases',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why aliases',
-      body: `The false peaks sit at 1.945 and 0.398 days, and the true period is
-             0.660 days.`,
+      body: `The once-a-night search has peaks that the whole run’s search does
+             not.`,
       prompt: 'What makes a once-a-night search produce them?',
       options: [
         'Noise in the data that happens to repeat',
@@ -429,7 +542,6 @@ const THE_BEAT_OF_A_STAR = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A period search scores every trial period and peaks at the star’s;
