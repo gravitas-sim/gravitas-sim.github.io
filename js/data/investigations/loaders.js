@@ -178,7 +178,6 @@ const LOADERS = {
     import('./planning-a-transit-campaign.js'),
   'populations-i-and-ii': () => import('./two-clusters-two-ages.js'),
 };
-/** The lessons that others were retired into: their saved work is carried over. */
 export const MOVED_INTO = new Set(['two-clusters-two-ages']);
 // </generated:loaders>
 

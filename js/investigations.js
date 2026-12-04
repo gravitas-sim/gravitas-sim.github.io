@@ -1968,7 +1968,6 @@ export async function openInvestigation(id, opts = {}) {
   let inv = await loadInvestigation(id);
   if (generation !== openGeneration) return;
   if (!inv) return { ok: false, reason: 'noLesson' };
-  // An id retired into this lesson opens it, and says so below.
   const was = id;
   id = inv.id;
   // A question whose expected value is a formula over the student's own

@@ -541,7 +541,6 @@ const renderLoaders = ({ lessons }, retired) =>
       l => `${key(l.id)}: () => import(${str(`./${l.file}.js`)}),`
     ),
     '};',
-    '/** The lessons that others were retired into: their saved work is carried over. */',
     `export const MOVED_INTO = new Set([${[...new Set(retired.map(l => str(l.file)))].join(', ')}]);`,
   ].join('\n');
 

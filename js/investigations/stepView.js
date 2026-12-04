@@ -1215,7 +1215,6 @@ let saidLater = 0;
 /** This tab's copy of every lesson's progress, written on every save. */
 export const sessionProgress = new Map();
 
-/** What a lesson's saved record says of the depth, and the course level, for opening it. */
 export function peekDepth(id) {
   try {
     const p =
