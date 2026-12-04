@@ -246,7 +246,8 @@ describe('the instructor expectations record', () => {
     // 562: the four-factor readings step of Black Holes by the Numbers (its scaling step replaces three-measurements one for one), over v4's 561.
     // 565: the late-burn run of Getting There From Here adds three, the undo, the run and the reading, over v4's 562.
     // 568: three more for the stellar-interior lessons (the four settings, the wrong law both ways, the hunt against a measured star), over v4's 565.
-    expect(total).toBe(568);
+    // 569: one more for the crater lessons, over v4's 568.
+    expect(total).toBe(569);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

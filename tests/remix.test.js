@@ -31,6 +31,11 @@ beforeAll(async () => {
   const pack = f => JSON.parse(readFileSync(`sky/${f}.json`, 'utf8'));
   const { provideModel } = await import('../js/jovianWidgets.js');
   provideModel(openGalilean(pack('galilean-moons'), pack('ephemeris')));
+  // The crater instruments read the region lists the page fetches.
+  const { provideRegions, craterReady } =
+    await import('../js/craterWidgets.js');
+  await craterReady;
+  provideRegions(pack('../frames/craters-regions'));
 }, 120000);
 const IDS = MANIFEST.map(m => m.id);
 
