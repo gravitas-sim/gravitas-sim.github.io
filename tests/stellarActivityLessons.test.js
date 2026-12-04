@@ -360,6 +360,30 @@ describe('the lessons are graded and structured', () => {
   });
 });
 
+describe('the retired steps', () => {
+  test('each retired id names a successor that exists and says what it asked, in both languages', () => {
+    for (const [core, deep, gone] of [
+      [SPIN, SPIN_DEEP, 'the-sun-turns-unevenly'],
+      [FLARES, FLARES_DEEP, 'move-the-floor'],
+    ]) {
+      const sids = new Set([...core.steps, ...deep.steps].map(s => s.sid));
+      expect(Object.keys(core.retired)).toEqual([gone]);
+      const entry = core.retired[gone];
+      expect(sids.has(entry.to)).toBe(true);
+      expect(sids.has(gone)).toBe(false);
+      expect(entry.release).toBe('3.1');
+      expect(entry.was.en).toMatch(/\S/);
+      expect(entry.was.es).toMatch(/\S/);
+    }
+  });
+  test('no step names a retired id as the one it hangs on', () => {
+    for (const s of [...SPIN_DEEP.steps, ...FLARES_DEEP.steps])
+      expect(['the-sun-turns-unevenly', 'move-the-floor']).not.toContain(
+        s.after
+      );
+  });
+});
+
 describe('the two languages agree', () => {
   const same = (en, es) => {
     expect(es.steps).toHaveLength(en.steps.length);
