@@ -5,11 +5,13 @@
    "units": [
     ["steps.the-calibration.fields.0.unit",""],
     ["steps.the-calibration.fields.1.unit","mag"],
-    ["steps.a-cepheid-at-thirty-days.unit","mag"],
     ["steps.how-tight.fields.0.unit","mag"],
     ["steps.how-tight.fields.1.unit",""],
-    ["steps.one-star-in-distance.unit","%"],
-    ["steps.the-brightness-ratio.unit",""],
+    ["steps.a-period-of-your-own.fields.0.unit","d"],
+    ["steps.a-period-of-your-own.fields.1.unit",""],
+    ["steps.a-period-of-your-own.fields.2.unit",""],
+    ["steps.your-miss-in-distance.fields.0.unit",""],
+    ["steps.your-miss-in-distance.fields.1.unit",""],
     ["steps.many-stars.unit","mag"]
    ],
    "numbered": [
@@ -25,24 +27,6 @@
  },
  "numeric": {
   "answers": [
-   {
-    "sid": "a-cepheid-at-thirty-days",
-    "answer": "11.03",
-    "tolerance": "0.03",
-    "unit": "mag"
-   },
-   {
-    "sid": "one-star-in-distance",
-    "answer": "4.1",
-    "tolerance": "0.2",
-    "unit": "%"
-   },
-   {
-    "sid": "the-brightness-ratio",
-    "answer": "20.7",
-    "tolerance": "0.7",
-    "unit": ""
-   },
    {
     "sid": "many-stars",
     "answer": "0.0049",
@@ -60,6 +44,12 @@
    },
    "how-tight": {
     "validate": {"calls":232,"distinct":2,"digest":"47f9619adcfb6488","samples":[null,{"level":"error","message":"Read “Scatter about the relation” and “Dust left in a Wesenheit magnitude, per magnitude of A_V” with the calibration selected."}]}
+   },
+   "a-period-of-your-own": {
+    "validate": {"calls":242,"distinct":3,"digest":"38b615e7ae85b397","samples":[null,{"level":"error","message":"The plotted Cepheids run from about 3 days to about 150 days. Choose a period inside that range, so there are stars near it to compare with."},{"level":"error","message":"The line’s magnitude is the zero point plus the slope times (log₁₀ of your period minus 1): the slope is negative, so a period longer than 10 days gives a magnitude smaller than the zero point."}]}
+   },
+   "your-miss-in-distance": {
+    "validate": {"calls":232,"distinct":3,"digest":"60693a7c5edf3521","samples":[null,{"level":"error","message":"Multiply your miss, in magnitudes, by 0.4605 and by 100 to get a percent."},{"level":"ok","message":"The distance is wrong by a few percent for one star: 0.4605 times the miss, as a share. A hundred independent Cepheids would give a tenth of that, which is why a galaxy’s whole sample is used, and why the real limit is the errors that do not average down."}]}
    }
   },
   "es": "same"
