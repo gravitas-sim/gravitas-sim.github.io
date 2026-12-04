@@ -1675,7 +1675,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "20dd774de05542a24d932a52dbcace13e7013609cc432bb45c0db9fa0d36e0ee"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -4307,7 +4307,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "e471c0d8ac5ed5bcbc357b6703a87a5f77ca07787c5606ee813cc46a7ea03a29",
+      "hash": "9fe5910aa982b8b5fd044f2def93284ba1df2aace87da0c68f55e2f3fd863aac",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -8160,7 +8160,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "0e63fb513bf76281624ff74cac7b83689103348de333dff37b08484a3568292d"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -9091,7 +9091,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "978fc464e86e9eff6568824b8b6bc0100ac2ab707526dc8d6fc3360a43b1d5d6"
     },
     {
       "id": "investigation:who-gets-counted",
