@@ -7552,7 +7552,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "84e69e6843e88eba1afc07713f052585210335207f81dbf9efe47052e698c1f7"
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -7827,7 +7827,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "74ecda72edc3748b2efc7b2a427bb812bc0c1dd153ff78fe22366fe59984af23"
     },
     {
       "id": "investigation:what-a-ccd-records",
