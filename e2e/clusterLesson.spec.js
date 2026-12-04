@@ -55,7 +55,7 @@ const CASES = [
   {
     id: 'two-clusters-two-ages',
     depth: 'quantitative',
-    sid: 'change-the-metallicity',
+    sid: 'the-difference-at-zero',
     row: /Distance modulus/i,
     rowEs: /Módulo de distancia/i,
     title: /^Fit a synthetic cluster/i,

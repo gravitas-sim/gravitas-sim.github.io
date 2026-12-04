@@ -198,7 +198,7 @@ export const LESSON_BANDS = Object.freeze({
   },
   'cluster-membership': {
     core: 'medium',
-    quantitative: 'long',
+    quantitative: 'medium',
     advanced: 'long',
   },
   'inside-a-star': {

@@ -17,7 +17,11 @@
 // them loads. tests/retiredInvestigation.test.js holds a test for each reader.
 // =============================================================================
 
-export const RETIRED_INVESTIGATIONS = {};
+export const RETIRED_INVESTIGATIONS = {
+  // Maintainer decision, 2026-11-28 (the consolidation gate, group c): its steps
+  // are in the `retired` map of Two Clusters, Two Ages.
+  'populations-i-and-ii': { to: 'two-clusters-two-ages', release: '3.1' },
+};
 
 /** @returns {?{to: string, release: string}} Where a retired id went, or null */
 export const retiredTo = id =>

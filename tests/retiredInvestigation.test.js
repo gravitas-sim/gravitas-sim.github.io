@@ -278,10 +278,10 @@ describe('an assignment link', () => {
   test('the instructor is told in words that the lesson moved, in both languages', () => {
     const moved = retiredTo(OLD);
     expect(movedSentence(moved, 'Moved Demo', 'en')).toContain(
-      'This lesson moved into “Moved Demo” in version 3.1'
+      'This investigation moved into “Moved Demo” in version 3.1'
     );
     expect(movedSentence(moved, 'Demostración movida', 'es')).toContain(
-      'Esta lección pasó a «Demostración movida» en la versión 3.1'
+      'Esta investigación pasó a «Demostración movida» en la versión 3.1'
     );
   });
 
@@ -393,6 +393,8 @@ describe('a report', () => {
 });
 
 describe('the Library entry and the teaching page', () => {
+  // The made-up id alone: the record also holds the real retired lessons.
+  const ONLY = { [OLD]: { to: NEW, release: '3.1' } };
   const entries = new Map([
     [
       `investigation:${NEW}`,
@@ -409,11 +411,7 @@ describe('the Library entry and the teaching page', () => {
   ]);
 
   test('an entry stays, marked as moved, with the old route and words in both languages', () => {
-    const [e] = retiredEntries(
-      RETIRED_INVESTIGATIONS,
-      RETIRED_INVESTIGATION_WORDS,
-      entries
-    );
+    const [e] = retiredEntries(ONLY, RETIRED_INVESTIGATION_WORDS, entries);
     expect(e.id).toBe(`investigation:${OLD}`);
     expect(e.movedTo).toBe(`investigation:${NEW}`);
     expect(e.route).toBe(`/#investigation=${OLD}`);
@@ -429,20 +427,12 @@ describe('the Library entry and the teaching page', () => {
       /no words/
     );
     expect(() =>
-      retiredEntries(
-        RETIRED_INVESTIGATIONS,
-        RETIRED_INVESTIGATION_WORDS,
-        new Map()
-      )
+      retiredEntries(ONLY, RETIRED_INVESTIGATION_WORDS, new Map())
     ).toThrow(/no entry/);
   });
 
   test('the teaching page stays at its address, says where the lesson went, and is a row of the sitemap list', () => {
-    const [e] = retiredEntries(
-      RETIRED_INVESTIGATIONS,
-      RETIRED_INVESTIGATION_WORDS,
-      entries
-    );
+    const [e] = retiredEntries(ONLY, RETIRED_INVESTIGATION_WORDS, entries);
     const library = { entries: [...entries.values(), e] };
     const page = movedPage({ library }, e);
     expect(page.file).toBe(`teaching/investigation/${OLD}/index.html`);
@@ -452,5 +442,35 @@ describe('the Library entry and the teaching page', () => {
     expect(page.html).toContain('Where it went');
     expect(page.html).toContain('Adónde fue');
     expect(page.html).toContain(`/teaching/investigation/${NEW}/`);
+  });
+});
+
+describe('the lesson retired for real: Populations I and II', () => {
+  test('its id opens Two Clusters, Two Ages, and each of its steps is named there', async () => {
+    expect(retiredTo('populations-i-and-ii')).toEqual({
+      to: 'two-clusters-two-ages',
+      release: '3.1',
+    });
+    expect(hasInvestigation('populations-i-and-ii')).toBe(true);
+    const lesson = await loadInvestigation('populations-i-and-ii', 'en');
+    expect(lesson.id).toBe('two-clusters-two-ages');
+    const live = new Set(lesson.steps.map(x => x.sid));
+    for (const sid of [
+      'two-kinds-of-star',
+      'what-minus-half-means',
+      'the-same-stars-three-ways',
+      'why-older-when-poor',
+      'who-is-left',
+      'what-this-does-not-show',
+    ])
+      expect(live.has(sid)).toBe(false);
+    expect(RETIRED_INVESTIGATION_WORDS['populations-i-and-ii'].title.es).toBe(
+      'Poblaciones I y II'
+    );
+    expect(
+      movedLine('populations-i-and-ii', 'Dos cúmulos, dos edades', '3.1', 'es')
+    ).toBe(
+      '«Poblaciones I y II» pasó a «Dos cúmulos, dos edades» en la versión 3.1. Las respuestas que diste a sus pasos se conservan como de una versión anterior.'
+    );
   });
 });

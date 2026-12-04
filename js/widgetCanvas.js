@@ -26,6 +26,13 @@ export function token(name, fallback) {
  * @returns {{ctx: CanvasRenderingContext2D, w: number, h: number}} Context and size
  */
 export function surface(canvas, height) {
+  // The lesson's instrument canvas: a plot an earlier panel put beside it, and
+  // hid the canvas for (data-plot-host), goes, and the canvas is this panel's.
+  if (canvas.id === 'investigationToolCanvas') {
+    canvas.style.display = '';
+    for (const el of canvas.parentNode.querySelectorAll('[data-plot-host]'))
+      el.style.display = 'none';
+  }
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   const w = canvas.clientWidth || 420;
   canvas.width = Math.round(w * dpr);

@@ -682,8 +682,6 @@ export const ES_OPENING = {
     'Un par eclipsante: los radios y los límites de lo que identifica la curva de luz.',
   'inv.seq.light.weighing-the-stars-for-real':
     'Masas y radios a partir de velocidades y eclipses juntos, con sus intervalos.',
-  'inv.seq.light.populations-i-and-ii':
-    'Estrellas ricas y pobres en metales: lo que hace a una edad la metalicidad supuesta y qué estrellas viejas sobreviven.',
   'inv.seq.light.how-fast-does-the-star-spin':
     'El período de rotación de una estrella a partir de sus manchas, con los alias que engañan.',
   'inv.seq.light.flares':

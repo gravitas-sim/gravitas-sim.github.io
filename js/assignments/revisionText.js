@@ -43,7 +43,7 @@ export function revisedSteps(activity, lesson) {
 const WORDS = {
   en: {
     moved: (title, release) =>
-      `This lesson moved into “${title}” in version ${release}. Students who open the link get that lesson, and see their answers to the old steps as an earlier version. Set the work again from “${title}” to choose its steps?`,
+      `This investigation moved into “${title}” in version ${release}. Students who open the link get that investigation, and see their answers to the old steps as an earlier version. Set the activity again from “${title}” to choose its steps?`,
     revised: (release, title) =>
       `This step was revised in version ${release}. Students who answered before see their answer as an earlier version. Use “${title}” instead?`,
     retired: release =>
@@ -51,7 +51,7 @@ const WORDS = {
   },
   es: {
     moved: (title, release) =>
-      `Esta lección pasó a «${title}» en la versión ${release}. Quien abre el enlace recibe esa lección y ve sus respuestas a los pasos antiguos como de una versión anterior. ¿Volver a asignar el trabajo desde «${title}» para elegir sus pasos?`,
+      `Esta investigación pasó a «${title}» en la versión ${release}. Quien abre el enlace recibe esa investigación y ve sus respuestas a los pasos antiguos como de una versión anterior. ¿Volver a crear la actividad desde «${title}» para elegir sus pasos?`,
     revised: (release, title) =>
       `Este paso se revisó en la versión ${release}. Quien respondió antes ve su respuesta como de una versión anterior. ¿Usar «${title}» en su lugar?`,
     retired: release =>

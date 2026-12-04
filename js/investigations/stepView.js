@@ -53,7 +53,11 @@ import {
   stepKey,
   writeProgress,
 } from './progressSchema.js';
-import { KEY_ASSIGNMENT_PREFIX, KEY_INVESTIGATION_PREFIX } from '../names.js';
+import {
+  KEY_ASSIGNMENT_PREFIX,
+  KEY_COURSE_LEVEL,
+  KEY_INVESTIGATION_PREFIX,
+} from '../names.js';
 import {
   bindSceneContext,
   isPeek,
@@ -1216,7 +1220,7 @@ export function peekDepth(id) {
   try {
     const p =
       sessionProgress.get(storageKey(id)) ?? JSON.parse(get(storageKey(id)));
-    return { ...p, level: get('gravitas_course_level') };
+    return { ...p, level: get(KEY_COURSE_LEVEL) };
   } catch {
     return {};
   }

@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-244 steps in 95 lessons (of 1282 scene steps in those lessons).
+241 steps in 93 lessons (of 1264 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -42,7 +42,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-spectrum-is-made-of | 10 | 1 | predict-the-cloud |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| cluster-membership | 11 | 1 | predict-the-clump |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
@@ -88,7 +87,6 @@ of each lesson, for a reader who walks it in order.
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
 | two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| two-clusters-two-ages | 7 | 2 | which-is-older, fit-a |
 | weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
 | how-fast-does-the-star-spin | 7 | 1 | how-many-dips |
 | flares | 6 | 1 | rise-or-fall |

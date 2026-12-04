@@ -520,6 +520,7 @@
       "leakFree": true
     },
     "cluster-membership": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.cluster-membership",
       "object": "panel:cluster-members",
       "control": "cluster-members/threshold",
@@ -528,7 +529,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-clump", "measure-the-cluster"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which membership probability to count the cluster at, and whether a count above a threshold is the same thing as a label: the student predicts where the cluster shows up, reads its motion at 0.5, then moves the threshold and reads the count again.",
       "leakFree": true
     },
     "who-gets-counted": {
@@ -1291,15 +1292,16 @@
       "leakFree": true
     },
     "two-clusters-two-ages": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.two-clusters-two-ages",
       "object": "panel:cluster-fit",
       "control": "cluster-fit/feh",
-      "quantity": "the age of cluster B in gigayears from a fit of isochrones at the assumed metallicity: 3.16 at [Fe/H] -0.25 and 2.24 at 0, the metallicity being stated and never fitted",
+      "quantity": "the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-is-older", "fit-b"],
+      "loop": ["predict-the-metallicity", "ages-at-two-assumptions"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Whether assuming the stars more metal-poor makes the fitted age older or younger and whether the two clusters swap order, committed before any reading, and then which readings to take from the panel to settle it (age and distance at each assumed metallicity).",
       "leakFree": true
     },
     "two-stars-eclipsing": {
@@ -1531,18 +1533,6 @@
       "loop": ["where-the-energy-goes", "your-share-in-the-blast"],
       "evidenceFrom": "model",
       "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
-      "leakFree": true
-    },
-    "populations-i-and-ii": {
-      "centralExperimentId": "ce.populations-i-and-ii",
-      "object": "panel:cluster-fit",
-      "control": "cluster-fit/feh",
-      "quantity": "the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["what-minus-half-means", "the-same-stars-three-ways"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
       "leakFree": true
     },
     "spectra-tell-temperature-and-gravity": {

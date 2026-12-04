@@ -5098,7 +5098,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the distance by hand and the members’ internal speed spread (about 1 km/s). Advanced: the expected number of field stars (487) and what parallax adds to a proper-motion-only fit (the borderline stars go from 8 to 4).',
+        text: 'Quantitative: the members’ internal speed spread (about 1 km/s; the reciprocal of the parallax is read in the core). Advanced: the expected number of field stars (487) and what parallax adds to a proper-motion-only fit (the borderline stars go from 8 to 4).',
       },
       {
         name: 'The Observatory',

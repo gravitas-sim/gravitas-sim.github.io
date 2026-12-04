@@ -94,3 +94,17 @@ for (const [locale, line, title] of [
     expect(kept.now.responses['keplers-laws:old-step']).toBe(2);
   });
 }
+
+test('the old link of Populations I and II opens Two Clusters, Two Ages and says so', async ({
+  page,
+  app,
+}) => {
+  await app.boot({ url: '/#investigation=populations-i-and-ii' });
+  await expect(page.locator('#investigationPanel')).toBeVisible();
+  await expect(page.locator('#investigationTitle')).toHaveText(
+    'Two Clusters, Two Ages'
+  );
+  await expect(page.locator('#gravitasToast')).toContainText(
+    '“Populations I and II” moved into “Two Clusters, Two Ages” in version 3.1.'
+  );
+});

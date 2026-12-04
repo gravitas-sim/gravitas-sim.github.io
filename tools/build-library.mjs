@@ -245,6 +245,7 @@ export function retiredEntries(record, said, byId) {
       summary: w.summary,
       level: target.level,
       courseLevel: target.courseLevel,
+      mathematics: target.mathematics,
       subjects: target.subjects,
       prerequisites: [],
       textbook: target.textbook,

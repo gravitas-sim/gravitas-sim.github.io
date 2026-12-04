@@ -26,6 +26,7 @@ function hostOf(canvas, label) {
   let h = hosts.get(canvas);
   if (!h) {
     h = { el: document.createElement('div') };
+    h.el.dataset.plotHost = 'cluster-fit';
     canvas.after(h.el);
     canvas.style.display = 'none';
     h.chart = createChart(h.el, {
@@ -123,7 +124,11 @@ const CLUSTER_FIT = {
       yRange: [-21, -14],
       series,
     };
-    hostOf(canvas, t('clW.title')).chart.draw(spec);
+    // The plot sits beside the canvas it hides, and comes back if another panel put it away.
+    const host = hostOf(canvas, t('clW.title'));
+    host.el.style.display = '';
+    canvas.style.display = 'none';
+    host.chart.draw(spec);
     return spec;
   },
   readout(v) {
@@ -146,6 +151,9 @@ const CLUSTER_FIT = {
     ];
     const open = iv.logAge.status !== 'ok';
     rows.push({
+      id: 'age',
+      // The age in gigayears, for a reading taken from the row.
+      text: fixed(gyr(f.best.logAge), 2),
       label: t('clW.row.age'),
       value: open
         ? t('clW.v.ageOpen', { a: fixed(gyr(f.best.logAge), 2) })
@@ -166,6 +174,9 @@ const CLUSTER_FIT = {
       emphasis: true,
     });
     rows.push({
+      id: 'distance',
+      // The distance in parsecs, for a reading taken from the row.
+      text: fixed(10 ** (f.best.dm / 5 + 1), 0),
       label: t('clW.row.distance'),
       value: t('clW.v.distance', {
         d: fixed(10 ** (f.best.dm / 5 + 1), 0),

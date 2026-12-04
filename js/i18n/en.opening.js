@@ -698,8 +698,6 @@ export const EN_OPENING = {
     'An eclipsing pair: radii and the limits of what the light curve identifies.',
   'inv.seq.light.weighing-the-stars-for-real':
     'Masses and radii from velocities and eclipses together, with their intervals.',
-  'inv.seq.light.populations-i-and-ii':
-    'Metal-rich and metal-poor stars: what the assumed metallicity does to an age and which old stars survive.',
   'inv.seq.light.how-fast-does-the-star-spin':
     'A star’s rotation period from its spots, with the aliases that mislead.',
   'inv.seq.light.flares':

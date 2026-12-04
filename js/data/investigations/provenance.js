@@ -67,7 +67,6 @@ export const EVIDENCE_FROM = Object.freeze({
   'plan-an-exposure': 'model',
   'planet-or-not': 'model',
   'planning-a-transit-campaign': 'model',
-  'populations-i-and-ii': 'model',
   'power-law-gravity': 'model',
   'propose-an-observation': 'model',
   'radial-velocity': 'model',

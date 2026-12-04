@@ -263,12 +263,12 @@ const W = {
   back: ['Back to Teach', 'Volver a Enseñar'],
   movedHeading: ['Where it went', 'Adónde fue'],
   movedNote: [
-    'This lesson was retired and its steps moved into another. The link below still opens, on that lesson, with a line saying so. Answers saved under the old steps stay readable as an earlier version, and assignments and course pins made before are told that the lesson moved.',
-    'Esta lección se retiró y sus pasos pasaron a otra. El enlace de abajo sigue abriéndose, en esa lección, con una línea que lo dice. Las respuestas guardadas con los pasos antiguos siguen siendo legibles como de una versión anterior, y las asignaciones y anclajes de curso hechos antes reciben el aviso de que la lección se movió.',
+    'This investigation was retired and its steps moved into another. The link below still opens, on that investigation, with a line saying so. Answers saved under the old steps stay readable as an earlier version, and activities and course pins made before are told that the investigation moved.',
+    'Esta investigación se retiró y sus pasos pasaron a otra. El enlace de abajo sigue abriéndose, en esa investigación, con una línea que lo dice. Las respuestas guardadas con los pasos antiguos siguen siendo legibles como de una versión anterior, y las actividades y los anclajes de curso hechos antes reciben el aviso de que la investigación se movió.',
   ],
   movedOpen: [
-    'Open the lesson it moved into',
-    'Abrir la lección a la que pasó',
+    'Open the investigation it moved into',
+    'Abrir la investigación a la que pasó',
   ],
   yes: ['Yes', 'Sí'],
   afterInstall: [
@@ -869,7 +869,7 @@ export function movedPage(S, entry) {
       courseLevel: entry.courseLevel,
       length: null,
       duration: null,
-      mathematics: null,
+      mathematics: entry.mathematics,
       subjects: entry.subjects || [],
       chapter: entry.textbook?.chapter ?? null,
       data: [],

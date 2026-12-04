@@ -128,16 +128,17 @@ const PARSES = {
   ],
   'js/storage/local.js': [1, 'none', 'the storage layer'],
   'js/experiments/store.js': [2, 'none', OWN + '; migrate checks it'],
-  'js/investigations.js': [
-    1,
-    'none',
-    OWN + ' (the sandbox restore reads progress)',
-  ],
-  'js/investigations/stepView.js': [
-    2,
+  'js/investigations/retiredFrom.js': [
+    3,
     'none',
     OWN +
-      ' (load reads progress; the second keeps the link, checked for shape)',
+      ' (a lesson that other ids moved into carries its answers across: the old id’s record, the lesson’s own, and an activity’s, each inside a try that leaves the lesson opening as if nothing was saved)',
+  ],
+  'js/investigations/stepView.js': [
+    3,
+    'none',
+    OWN +
+      ' (load reads progress; the second keeps the link, checked for shape; the third is the sandbox restore’s read of the saved depth)',
   ],
   'js/investigations/figures.js': [
     1,

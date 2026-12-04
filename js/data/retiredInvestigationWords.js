@@ -7,4 +7,12 @@
 // Library and teaching-page builds, never by the lesson route itself.
 // =============================================================================
 
-export const RETIRED_INVESTIGATION_WORDS = {};
+export const RETIRED_INVESTIGATION_WORDS = {
+  'populations-i-and-ii': {
+    title: { en: 'Populations I and II', es: 'Poblaciones I y II' },
+    summary: {
+      en: 'This investigation moved into Two Clusters, Two Ages, which now teaches what a metallicity of minus a half means, what a different assumed metallicity does to a cluster’s age and distance, and which stars are left in a population twelve billion years old.',
+      es: 'Esta investigación pasó a Dos cúmulos, dos edades, que ahora enseña qué significa una metalicidad de menos un medio, qué hace una metalicidad supuesta distinta a la edad y la distancia de un cúmulo, y qué estrellas quedan en una población de doce mil millones de años.',
+    },
+  },
+};

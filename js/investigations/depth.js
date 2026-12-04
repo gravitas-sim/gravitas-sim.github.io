@@ -173,8 +173,6 @@ const EXTENSIONS = {
     import('../data/investigations/depth/a-stars-life-in-numbers.js'),
   'when-a-star-explodes': () =>
     import('../data/investigations/depth/when-a-star-explodes.js'),
-  'populations-i-and-ii': () =>
-    import('../data/investigations/depth/populations-i-and-ii.js'),
   'spectra-tell-temperature-and-gravity': () =>
     import('../data/investigations/depth/spectra-tell-temperature-and-gravity.js'),
   'one-planet-every-method': () =>
@@ -356,8 +354,6 @@ const WORDS = {
       import('../data/investigations/depth/es/a-stars-life-in-numbers.js'),
     'when-a-star-explodes': () =>
       import('../data/investigations/depth/es/when-a-star-explodes.js'),
-    'populations-i-and-ii': () =>
-      import('../data/investigations/depth/es/populations-i-and-ii.js'),
     'spectra-tell-temperature-and-gravity': () =>
       import('../data/investigations/depth/es/spectra-tell-temperature-and-gravity.js'),
     'one-planet-every-method': () =>

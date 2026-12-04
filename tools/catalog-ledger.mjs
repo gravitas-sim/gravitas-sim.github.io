@@ -297,7 +297,14 @@ export async function readInventory(root = ROOT) {
       units: e.units,
     });
 
-    if (e.kind === 'investigation' && e.format === 'lesson') {
+    if (e.movedTo) {
+      // A lesson retired into another (js/data/retiredInvestigations.js): it has
+      // no steps of its own, and what a reader of its id needs is the record.
+      row.source = [
+        'js/data/retiredInvestigations.js',
+        'js/data/retiredInvestigationWords.js',
+      ];
+    } else if (e.kind === 'investigation' && e.format === 'lesson') {
       const own = `${LESSON_DIR}/${name}.js`;
       const depth = `${LESSON_DIR}/depth/${name}.js`;
       const es = `${LESSON_DIR}/es/${name}.js`;

@@ -3372,11 +3372,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'two-clusters-two-ages',
       title:
-        'two-clusters-two-ages: the fitted age of cluster B is 3.16 Gyr at an assumed [Fe/H] of -0.25 and 2.24 at 0 @accepts:ce.two-clusters-two-ages',
+        'two-clusters-two-ages: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.two-clusters-two-ages',
       row: /^Age$/i,
       values: [
-        [-0.25, 3.16, 0.08],
-        [0, 2.24, 0.07],
+        [-0.5, 3.35, 0.1],
+        [0, 1.47, 0.06],
       ],
     },
     // ---- Binary masses (Roadmap III, Prompt 218) ------------------------------------
@@ -3613,16 +3613,6 @@ test.describe('the central experiment of each investigation', () => {
       values: [
         [-0.25, 12.1, 0.04],
         [0, 12.43, 0.04],
-      ],
-    },
-    {
-      id: 'populations-i-and-ii',
-      title:
-        'populations-i-and-ii: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.populations-i-and-ii',
-      row: /^Age$/i,
-      values: [
-        [-0.5, 3.35, 0.09],
-        [0, 1.47, 0.06],
       ],
     },
     // ---- Exoplanet closeout (Roadmap III, Prompt 231) ---------------------------------

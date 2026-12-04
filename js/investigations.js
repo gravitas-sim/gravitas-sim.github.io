@@ -2048,9 +2048,9 @@ export async function openInvestigation(id, opts = {}) {
     active = inv;
   }
   const carried =
-    (moved || movedInto(id).length) &&
-    !authoring &&
-    (await import('./investigations/retiredFrom.js'));
+    (moved || movedInto(id).length) && !authoring
+      ? await import('./investigations/retiredFrom.js')
+      : null;
   if (generation !== openGeneration) return;
   carried?.carryOver(inv, assignment && assignmentKey);
   // An authoring preview reads no saved progress: an author is shown a clean

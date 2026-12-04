@@ -194,7 +194,7 @@ export function upgradeCoursePack(pack, facts, accepted, opts) {
   const upgraded = [];
   const refused = [];
   let breaking = false;
-  for (const { item } of itemsOf(out)) {
+  for (const { item, unit } of itemsOf(out)) {
     if (!want.has(item.id)) continue;
     if (!['lesson', 'assignment', 'pack'].includes(item.kind)) continue;
     const v = reviewItem(item, facts, out.pinning);
@@ -231,10 +231,20 @@ export function upgradeCoursePack(pack, facts, accepted, opts) {
       v.detail.missingSteps?.length
     )
       breaking = true;
-    // The reviewed upgrade names the lesson it moved into (and its steps').
+    // The reviewed upgrade names the lesson it moved into, or leaves the item out
+    // when the course already has that lesson (a duplicate item is not left).
     if (lesson.movedTo) {
-      item.lesson = lesson.movedTo;
       breaking = true;
+      if (
+        itemsOf(out).some(
+          x => x.item !== item && x.item.lesson === lesson.movedTo
+        )
+      ) {
+        unit.items.splice(unit.items.indexOf(item), 1);
+        upgraded.push(item.id);
+        continue;
+      }
+      item.lesson = lesson.movedTo;
     }
     item.pin = pinFor(item, lesson);
     upgraded.push(item.id);
