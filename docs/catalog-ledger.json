@@ -4871,7 +4871,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "c7dae370737422148820fbd4909929171e5733de47c5ed2a106babf4405b3848"
     },
     {
       "id": "investigation:plan-a-night",
@@ -4931,7 +4931,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "869854cf80e458928f1a393bae75db21333a7de609e4161f2d909b05f748ea1f"
+      "hash": "fd09784e2afff1d73be05b9fb6c522f94d869d596798913aeaf6f65e6b538602"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -6792,7 +6792,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "6b102c940368aa34ae6bd866cf0e411ae354e5d8a738cd6b4d9dccf2e55c373e"
+      "hash": "cdeef56a526b6bdbf5b96f926c8c87d49199438893e4614d5b918b9c4ee93d0d"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -7015,7 +7015,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3044ed4a83352d9776f130d1e32f8c00056d5a1fd698d1214b5c72ad5e924a0d"
+      "hash": "10756c276d8edf1bf20b7f5958555dc8ff83a323aab15bf248fb80d99622a63f"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -7758,7 +7758,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2622e677211779391b057a7fc6b445372c05d92c77e813782392d8b364aa8ed7"
     },
     {
       "id": "investigation:weighing-jupiter",
