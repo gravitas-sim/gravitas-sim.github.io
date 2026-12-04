@@ -1195,13 +1195,13 @@ export const MANIFEST = [
     id: 'how-fast-does-the-star-spin',
     title: 'How Fast Does the Star Spin?',
     subtitle:
-      'Read a star’s rotation period from the dimming of its starspots, see why the light alone can leave a second answer open, and measure two real stars',
+      'Read a star’s rotation period from the dimming of its starspots, change one setting of the model at a time to see what the light can and cannot tell, and measure two real stars',
     duration: '14-28 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/how-fast-does-the-star-spin.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 5,
+    stepCount: 11,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {

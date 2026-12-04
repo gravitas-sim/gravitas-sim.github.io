@@ -40,7 +40,7 @@ export const EN_ACTIVITY = {
   // ---- the spot panel
   'actW.s.title': 'A spotted star turning',
   'actW.s.note':
-    'A star with one or two dark spots, turning once every 4.00 days at its equator, seen at the tilt you choose; the light curve is the star’s light against time, 16 days of it, with a little noise. A spot facing us dims the star; as it turns away the star brightens, and the pattern repeats once a turn. The periodogram finds the period; the panel says what the period it finds could also be. The star, the spots and the noise are a model, and the data are synthetic.',
+    'A star with one or two dark spots, turning at its equator at a steady rate, seen at the tilt you choose; the light curve is the star’s light against time, 16 days of it, with a little noise. A spot facing us dims the star, and as it turns away the star brightens. The periodogram finds the period; the panel says what the period it finds could also be. The star, the spots and the noise are a model, and the data are synthetic.',
   'actW.s.control.lat': 'Spot latitude',
   'actW.s.control.size': 'Spot radius',
   'actW.s.control.contrast': 'Spot brightness, against the star',
@@ -102,7 +102,7 @@ export const EN_ACTIVITY = {
   // ---- the flare panel
   'actW.f.title': 'Flares on a red dwarf',
   'actW.f.note':
-    'AU Microscopii again, at the telescope’s two-minute cadence. A flare is a sudden brightening that rises in minutes and fades over longer: the panel marks every brightening the rule finds, a point three standard deviations above the star’s quiet level with at least two more following, and states for each its equivalent duration, the time the star at its quiet level would take to give out the same light, in seconds, with its uncertainty.',
+    'AU Microscopii again, at the telescope’s two-minute cadence. A flare is a sudden brightening of the star: the panel marks every brightening the rule finds, a point three standard deviations above the star’s quiet level with at least two more following, and states for each its equivalent duration, the time the star at its quiet level would take to give out the same light, in seconds, with its uncertainty.',
   'actW.f.control.view': 'Show',
   'actW.f.control.day': 'Day of the sector',
   'actW.f.control.flare': 'Flare, largest first',
@@ -137,6 +137,10 @@ export const EN_ACTIVITY = {
   'actW.d.floor.0': 'completeness',
   'actW.d.floor.1': 'best fit',
   'actW.d.floor.2': 'none',
+  'actW.d.floor.3': '12 s',
+  'actW.d.floor.4': '15 s',
+  'actW.d.floor.5': '20 s',
+  'actW.d.floor.6': '25 s',
   'actW.d.row.found': 'Flares found',
   'actW.d.v.found': '{n} in {d} days',
   'actW.d.row.floor': 'Floor',

@@ -138,7 +138,7 @@ compare a number the student committed with the one they read.
 | two-stars-eclipsing | 1 | 0 |
 | two-clusters-two-ages | 1 | 0 |
 | weighing-the-stars-for-real | 1 | 0 |
-| how-fast-does-the-star-spin | 1 | 0 |
+| how-fast-does-the-star-spin | 2 | 0 |
 | flares | 1 | 0 |
 | how-old-is-this-white-dwarf | 1 | 0 |
 | from-star-to-remnant | 1 | 0 |

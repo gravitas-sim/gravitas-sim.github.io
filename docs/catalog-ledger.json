@@ -2271,12 +2271,11 @@
       ],
       "shadows": [
         "js/data/investigations/depth/es/flares.js",
-        "js/data/investigations/es/flares.js",
-        "js/data/investigations/stellar-activity-sequence.js"
+        "js/data/investigations/es/flares.js"
       ],
       "instrument_files": ["js/activityWidgets.js"],
-      "depths": { "core": 6, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 5 },
+      "depths": { "core": 6, "quantitative": 5, "advanced": 2 },
+      "spanish_steps": { "core": 6, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 20 },
@@ -2303,22 +2302,67 @@
           "note": "Maintainer to rule on the alternative G3 reading of the stellar-activity gate"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which half of a flare is quicker from a day of the star's light before any close-up is opened, and, deeper, which way the fitted slope moves as the floor rises, then takes the slope at three floors of their own; a paragraph could not show the plateau of slopes above the completeness limit.",
+        "Q2": "The canvas is quiet; the panels name the view and the flare as the controls of the close-up and the floor of the fit (now with four stops above the completeness limit) as the control of the fit, and the rows that carry the answers (Equivalent duration, Floor, Slope alpha); each step says which control to move and which rows to read.",
+        "Q3": "The equivalent durations, the counts and the slopes come from one rule over one light curve (the kernel's detection and maximum-likelihood fit); the windows in the checks are recomputed in tests/stellarActivityLessons.test.js, including the slope at every floor.",
+        "Q4": "The student decides which half of a flare is quicker (before the close-up), which way the slope moves as the floor rises (before any floor is moved), which three floors from the completeness limit up to fit above (a floor below the limit, a repeat or the synthetic star is refused in words, and any three from the limit up pass), and what the smallest flares do to the fit. Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides` in the source): the slope at the completeness limit is a reading; the prediction, the three floors and the explanation of the bend below the limit are the student's; the interval from the best-fitting floor and the number of flares that halve the interval are judged, not copied."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: the close-up's reading step opens at the answer on purpose, after the prediction (a pure reading of the panel); the floors step opens at the completeness limit, which its check accepts as one of the three floors, and the other two are the student's; tools/neutral-start-map.json needs no entry.",
+        "L3": "HOLDS: `rise-or-fall` is made on the day view and its verdict is held until `read-a-flare`; `predict-the-floor` is made before any floor is moved and its verdict is held until `what-the-smallest-flares-do`; the first step no longer states that a flare brightens fast and fades slowly, nor the card paragraph the 118 s and the 76.",
+        "L4": "HOLDS: no step states the answer of the step after it: the plateau of slopes and the 1.27 below the limit appear only in the explanation after the question, and the move-the-floor body that named the direction is gone.",
+        "L5": "HOLDS: the panels' notes and readout rows print only the model's rows and name no result of a step (the flare panel's note no longer says a flare rises in minutes and fades over longer); the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T3: the floor is moved to three settings of the student's own, one at a time, and a slope taken below the completeness limit is refused with a pointer to the plateau (K6 as its stand-in, three captured fields); T6: the medium is the flare panels over a quiet canvas (K7); K1 slopes by button, K3 two held predictions with their verdicts."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "a-flare-is-a-spike",
+          "change": "REWORDED: no longer states that a flare brightens fast and fades slowly."
+        },
+        {
+          "step": "rise-or-fall",
+          "change": "REWORDED: the prediction is made on the day of light, before the close-up, and its verdict is held until read-a-flare."
+        },
+        {
+          "step": "read-a-flare",
+          "change": "REWORDED: the error message names no value."
+        },
+        {
+          "step": "count-the-flares",
+          "change": "REWORDED: the error message names no value."
+        },
+        {
+          "step": "move-the-floor",
+          "change": "Retired with successor choose-three-floors (release 3.1): a question about a floor the student did not choose and a direction the prompt named."
+        },
+        {
+          "step": "predict-the-floor",
+          "change": "New prediction: which way the slope moves as the floor rises, held until what-the-smallest-flares-do."
+        },
+        {
+          "step": "choose-three-floors",
+          "change": "Replaces move-the-floor: the slope taken at three floors the student chooses; the plateau above the completeness limit is the finding."
+        },
+        {
+          "step": "what-the-smallest-flares-do",
+          "change": "New question: what including the smallest flares does to the fit, with the prediction beside the three slopes; the prompt names no direction."
+        },
+        {
+          "step": "the-slope",
+          "change": "`decides` recorded (and for the four other deeper steps)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "6c76d7549ae27b8668b9c08b5183baaa87eeab54d7cf00cd039f70bb5cce7c78"
     },
     {
       "id": "investigation:from-photons-to-a-number",
@@ -2932,12 +2976,11 @@
       ],
       "shadows": [
         "js/data/investigations/depth/es/how-fast-does-the-star-spin.js",
-        "js/data/investigations/es/how-fast-does-the-star-spin.js",
-        "js/data/investigations/stellar-activity-sequence.js"
+        "js/data/investigations/es/how-fast-does-the-star-spin.js"
       ],
       "instrument_files": ["js/activityWidgets.js"],
-      "depths": { "core": 7, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 5 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 19 },
@@ -2958,22 +3001,75 @@
         "register": ["D-R10-220-02", "D-R10-220-07"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student reads the period from the periodogram, predicts how many dips the record will show before the light curve is opened, then tips the spin axis alone and moves the spot alone, taking the dimming and the period each time; a paragraph could not show the period holding under a tilt while the dimming moves, nor the same dimming at two tilts.",
+        "Q2": "The canvas is quiet; the panel names the tilt of the spin axis and the spot latitude as the settings to change, the rows that carry the answers (Period found, Dimming from the spots, Period of the spot's latitude) and a button that returns the instrument to its starting position; each step says which control to move and which rows to read, and the panel's note states the window of days and no period.",
+        "Q3": "The rows, the captured readings and the checks use one model (a sphere with round dark spots, quadratic limb darkening and one rotation axis); the windows in the checks are recomputed from the kernel in tests/stellarActivityLessons.test.js over fifteen tilt and latitude settings, and the period of the chosen latitude is the model's own rule.",
+        "Q4": "The student decides how many dips the record will show (from the period they read), what tipping the axis alone will do, which tilt (30 degrees or less) and which latitude (60 degrees or more) to take the two readings at, one setting moved at a time (a pair taken with a second setting moved, or with a setting that did not move far enough, is refused in words), and which latitude and differential rotation to read an unevenly turning star at (any setting whose readings agree with the model); and they say which reading a light curve recovers (the period) and which it cannot separate (a tilt, a size and a brightness from the dimming alone). Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides` in the source): the readings of the second star are the instrument's and the step says so; the reason for the widened interval, the fold on twice the period, the alias the baseline cannot test and the equator behind a spot's period are each judged from readings the student takes or from what the model's rule needs, and none is a copied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-21); editorial pass still OPEN.",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `read-the-period` reads the panel as it opens and says `prepared: true`; the tilt-and-latitude step opens at a state (axis 70 degrees, spot 30 degrees, differential rotation 0.20) whose readings its check refuses, so no field is filled at the answer; the chosen latitude and shear step opens with no differential rotation; tools/neutral-start-map.json needs no entry.",
+        "L3": "HOLDS: `how-many-dips` precedes the light curve and its verdict is held until `the-dips-counted`; `predict-the-amplitude` precedes the tilt readings and its verdict is held until `what-the-light-recovers`; neither the period nor the window is in any body (the panel's note names the window), and the 2.00 day peak is out of the body of `two-spots`.",
+        "L4": "HOLDS: no step states the answer of the step after it: `a-spot-turns-with-the-star` states no period or window, the tilt, latitude and floor readings appear nowhere before the student's own reading, and the dimming at two tilts is stated only in the explanation after the question.",
+        "L5": "HOLDS: the panel's note, accessible description and readout rows print only the model's rows and name no result of a step; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T3: the student changes one setting at a time and a pair of readings taken with two settings moved is refused in words (K6 as its stand-in, four captured fields, because controlled runs exist for scene stages only); T6: the medium is the spot model and the periodograms over a quiet canvas (K7); K1 readings by button, K2 the tilt step opens away from its answer, K3 two held predictions with their verdicts."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "",
+      "step_revisions": [
+        {
+          "step": "a-spot-turns-with-the-star",
+          "change": "REWORDED: states no period and no window; opens on the periodogram."
+        },
+        {
+          "step": "read-the-period",
+          "change": "REWORDED: moved before the prediction; the two readings are taken by button from the panel as it opens (`prepared`); the error message gives no value."
+        },
+        {
+          "step": "how-many-dips",
+          "change": "REWORDED: states neither the period nor the window; the prediction is made on the periodogram, before the light curve, and its verdict is held until the-dips-counted."
+        },
+        {
+          "step": "the-dips-counted",
+          "change": "New read step: the light curve is opened and the dips counted against the prediction."
+        },
+        {
+          "step": "two-spots",
+          "change": "REWORDED: the body no longer states the 2.00 day peak; the options name no period."
+        },
+        {
+          "step": "predict-the-amplitude",
+          "change": "New prediction: what tipping the axis alone does to the dimming and the period, held until what-the-light-recovers."
+        },
+        {
+          "step": "which-changes-the-period",
+          "change": "New step: the tilt moved alone, then the latitude moved alone with differential rotation on, the dimming and the period taken after each; two settings moved at once are refused."
+        },
+        {
+          "step": "what-the-light-recovers",
+          "change": "New question: the period survives a tilt, the dimming does not say tilt, size or brightness apart; the prediction and the four readings are set beside each other."
+        },
+        {
+          "step": "the-sun-turns-unevenly",
+          "change": "Retired with successor choose-the-latitude-and-shear (release 3.1): the student chose no setting."
+        },
+        {
+          "step": "choose-the-latitude-and-shear",
+          "change": "Replaces the-sun-turns-unevenly: the student chooses the latitude and the differential rotation and reads the spot's period against the equator's; any setting the model agrees with passes."
+        },
+        {
+          "step": "a-baseline-too-short",
+          "change": "After the new step; `decides` recorded (and for the four other deeper steps)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "fccb466f873033195f434278ffc58caebc02046cc8e11145f24579be691dfc6e"
     },
     {
       "id": "investigation:how-hot-is-the-day-side",

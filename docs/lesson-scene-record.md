@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1560 steps: 1300 steps
+Across 124 investigations and 1564 steps: 1287 steps
 declare a scene, 169 let a reader change one, 181 read the
-running integration, 1019 show a prescribed model result, 164 draw
-on a stored dataset, 886 put a self-contained panel beside the text,
-407 keep something, and 83 are prose.
-Of 213 prediction loops, 213 are returned to,
-211 produce a measurement before they are answered, and
+running integration, 1023 show a prescribed model result, 164 draw
+on a stored dataset, 890 put a self-contained panel beside the text,
+408 keep something, and 83 are prose.
+Of 214 prediction loops, 214 are returned to,
+212 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-210 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 219; 1312 state none.
+211 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 236; 1299 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1360,31 +1360,33 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 219;
 
 ## How Fast Does the Star Spin? (`how-fast-does-the-star-spin`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-spots, activity-period.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** how-many-dips → read-the-period, two-spots, a-real-star, the-sun-turns-unevenly, why-no-age → read-the-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** how-many-dips → the-dips-counted, two-spots, a-real-star → the-dips-counted; predict-the-amplitude → which-changes-the-period, what-the-light-recovers, choose-the-latitude-and-shear, why-no-age → what-the-light-recovers.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/second, measures the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/inc, measures the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Flares (`flares`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-flares, activity-ffd.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** rise-or-fall → read-a-flare, what-is-an-equivalent-duration, count-the-flares, a-time-not-an-energy → read-a-flare.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Old Is This White Dwarf? (`how-old-is-this-white-dwarf`)
 

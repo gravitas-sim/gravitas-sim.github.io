@@ -23,15 +23,15 @@ import {
 import { ACTIVITY_WIDGETS } from '../js/activityWidgets.js';
 import {
   HOW_FAST_DOES_THE_STAR_SPIN as SPIN,
-  HOW_FAST_DOES_THE_STAR_SPIN_ES as SPIN_ES,
   HOW_FAST_DOES_THE_STAR_SPIN_DEEPER as SPIN_DEEP,
-  HOW_FAST_DOES_THE_STAR_SPIN_DEEPER_ES as SPIN_DEEP_ES,
   FLARES,
-  FLARES_ES,
   FLARES_DEEPER as FLARES_DEEP,
-  FLARES_DEEPER_ES as FLARES_DEEP_ES,
-  INSTRUCTOR,
 } from '../js/data/investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR } from '../js/data/investigations/stellar-activity-guides.js';
+import SPIN_ES from '../js/data/investigations/es/how-fast-does-the-star-spin.js';
+import SPIN_DEEP_ES from '../js/data/investigations/depth/es/how-fast-does-the-star-spin.js';
+import FLARES_ES from '../js/data/investigations/es/flares.js';
+import FLARES_DEEP_ES from '../js/data/investigations/depth/es/flares.js';
 
 const read = p =>
   JSON.parse(readFileSync(new URL(`../${p}`, import.meta.url), 'utf8'));
@@ -87,11 +87,97 @@ describe('How Fast Does the Star Spin?: the numbers the steps state', () => {
     expect(r.alias.p).toBeGreaterThan(0.5);
     expect(r.alias.p).toBeLessThan(0.7);
   });
-  test('the unevenly turning star: 4.00 days at the equator and 4.71 at 60 degrees', () => {
-    const m = spotsView({ lat: 60, shear: 0.2 });
-    ok('the-sun-turns-unevenly', { a: m.periodEq, b: m.spotPeriod });
-    expect(Math.abs(m.rotation.period - m.spotPeriod)).toBeLessThan(0.02);
-    bad('the-sun-turns-unevenly', { a: 4, b: 4 });
+  test('the unevenly turning star: a chosen latitude and k, and the period the panel reads', () => {
+    for (const [lat, k] of [
+      [60, 0.2],
+      [45, 0.1],
+      [80, 0.4],
+      [30, 0.3],
+    ]) {
+      const m = spotsView({ lat, shear: k });
+      ok('choose-the-latitude-and-shear', {
+        lat,
+        k,
+        a: m.periodEq,
+        b: Number(m.spotPeriod.toFixed(2)),
+      });
+      expect(Math.abs(m.rotation.period - m.spotPeriod)).toBeLessThan(0.02);
+    }
+    bad('choose-the-latitude-and-shear', { lat: 60, k: 0.2, a: 4, b: 4 });
+    // a setting with no shear, or a spot at the equator, is asked for again, not marked wrong
+    const warn = v =>
+      expect(step('choose-the-latitude-and-shear').validate(v).level).toBe(
+        'warn'
+      );
+    warn({ lat: 60, k: 0, a: 4, b: 4 });
+    warn({ lat: 0, k: 0.2, a: 4, b: 4 });
+  });
+  test('the tilt and the latitude, one at a time: the period holds under a tilt and the dimming does not', () => {
+    const open = { lat: 30, size: 15, contrast: 0.65, inc: 70, second: 0 };
+    const at = o => spotsView({ ...open, shear: 0.2, ...o });
+    const read = (m, key) => ({
+      [key + 'a']: 100 * m.amplitude,
+      [key + 'p']: m.rotation.period,
+    });
+    for (const inc of [20, 25, 30]) {
+      for (const lat of [60, 65, 70, 75, 80]) {
+        const t = at({ inc });
+        const l = at({ lat });
+        // the period does not move with the tilt, the dimming falls
+        expect(
+          Math.abs(t.rotation.period - at({}).rotation.period)
+        ).toBeLessThan(0.01);
+        expect(t.amplitude).toBeLessThan(at({}).amplitude);
+        // the spot moved toward the pole turns slower, and dims less
+        expect(l.rotation.period).toBeGreaterThan(at({}).rotation.period + 0.4);
+        const a = read(t, 'tilt');
+        const b = read(l, 'lat');
+        ok('which-changes-the-period', {
+          a1: a.tilta,
+          p1: a.tiltp,
+          a2: b.lata,
+          p2: b.latp,
+        });
+      }
+    }
+    // the same dimming at two tilts: the amplitude does not say a tilt
+    expect(at({ inc: 50 }).amplitude).toBeCloseTo(at({ inc: 70 }).amplitude, 3);
+    // a radius or a brightness moves the dimming and not the period
+    expect(at({ size: 20 }).amplitude).toBeGreaterThan(at({}).amplitude);
+    expect(at({ contrast: 0.4 }).amplitude).toBeGreaterThan(at({}).amplitude);
+    expect(
+      Math.abs(at({ size: 20 }).rotation.period - at({}).rotation.period)
+    ).toBeLessThan(0.01);
+  });
+  test('a change of both settings at once is refused with the authored message', () => {
+    const v = { a1: 2.0, p1: 4.21, a2: 1.5, p2: 4.8 };
+    const s = (extra, key = 'a1') => ({
+      [key]: {
+        s: {
+          lat: 30,
+          size: 15,
+          contrast: 0.65,
+          inc: 70,
+          second: 0,
+          shear: 0.2,
+          ...extra,
+        },
+      },
+    });
+    const v1 = step('which-changes-the-period').validate;
+    // the first pair taken with the tilt and the latitude both moved
+    let r = v1(v, null, s({ inc: 30, lat: 60 }));
+    expect(r.level).toBe('warn');
+    expect(r.message).toMatch(/more than one setting moved/);
+    // the second pair taken with the spot and the radius both moved
+    r = v1(v, null, s({ lat: 60, size: 20 }, 'a2'));
+    expect(r.level).toBe('warn');
+    expect(r.message).toMatch(/second pair/);
+    // one setting each, moved far enough: accepted
+    r = v1(v, null, { ...s({ inc: 30 }), ...s({ lat: 60 }, 'a2') });
+    expect(r.level).toBe('ok');
+    // a tilt that did not move far enough is asked for again
+    expect(v1(v, null, s({ inc: 50 })).level).toBe('warn');
   });
   test('EK Draconis: 2.555 days, 2.532 to 2.579, a widening of 6.2', () => {
     const r = rotationView({ star: 1 }).rotation;
@@ -150,6 +236,61 @@ describe('Flares: the numbers the steps state', () => {
     expect(s.fit.alpha).toBeGreaterThan(m.fit.interval[0]);
     expect(s.fit.alpha).toBeLessThan(m.fit.interval[1]);
     expect(s.edMin).toBeCloseTo(6.1, 1);
+  });
+  test('the floors above the completeness limit: slopes that stay inside the first interval', () => {
+    const base = ffdView({});
+    const floors = [3, 4, 5, 6].map(floor => ffdView({ floor }));
+    expect(floors.map(m => m.edMin)).toEqual([12, 15, 20, 25]);
+    for (const m of floors) {
+      expect(m.fit.alpha).toBeGreaterThan(base.fit.interval[0]);
+      expect(m.fit.alpha).toBeLessThan(base.fit.interval[1]);
+      expect(m.fit.n).toBeLessThan(base.fit.n);
+    }
+    // the interval widens as flares are dropped
+    const width = m => m.fit.interval[1] - m.fit.interval[0];
+    expect(width(floors[3])).toBeGreaterThan(width(base));
+    // the floor control now has seven stops, and the three old ones keep their meaning
+    expect(ACTIVITY_WIDGETS[3].controls[1].max).toBe(6);
+    expect(ffdView({ floor: 7 }).edMin).toBe(25);
+  });
+  test('any three valid floors pass; a floor below the completeness limit is refused with a pointer to the plateau', () => {
+    const check = step('choose-three-floors').validate;
+    const reading = floor => ({
+      alpha: ffdView({ floor }).fit.alpha,
+      s: { source: 0, floor },
+    });
+    const take = floors => {
+      const rs = floors.map(reading);
+      return check(
+        { s1: rs[0].alpha, s2: rs[1].alpha, s3: rs[2].alpha },
+        null,
+        { s1: rs[0], s2: rs[1], s3: rs[2] }
+      );
+    };
+    for (const floors of [
+      [0, 3, 4],
+      [3, 4, 5],
+      [4, 5, 6],
+      [0, 5, 6],
+      [0, 3, 6],
+    ])
+      expect(take(floors).level).toBe('ok');
+    for (const floors of [
+      [0, 3, 2],
+      [1, 3, 4],
+      [2, 1, 0],
+    ]) {
+      const r = take(floors);
+      expect(r.level).toBe('warn');
+      expect(r.message).toMatch(/completeness limit/);
+      expect(r.message).toMatch(/plateau/);
+    }
+    // a repeat is asked for again; a slope typed over is judged by its value
+    expect(take([0, 3, 3]).level).toBe('warn');
+    const typed = a => check({ s1: a[0], s2: a[1], s3: a[2] }, null, {});
+    expect(typed([1.92, 2.06, 2.15]).level).toBe('ok');
+    expect(typed([1.27, 2.06, 2.15]).level).toBe('warn');
+    expect(typed([1.5, 2.06, 2.15]).level).toBe('error');
   });
   test('the synthetic star: slope 1.74 (1.55 to 1.96) from 48 flares, the truth 1.80 inside', () => {
     const m = ffdView({ source: 1 });
@@ -216,6 +357,30 @@ describe('the lessons are graded and structured', () => {
         expect(['quantitative', 'advanced']).toContain(s.depth);
       }
     }
+  });
+});
+
+describe('the retired steps', () => {
+  test('each retired id names a successor that exists and says what it asked, in both languages', () => {
+    for (const [core, deep, gone] of [
+      [SPIN, SPIN_DEEP, 'the-sun-turns-unevenly'],
+      [FLARES, FLARES_DEEP, 'move-the-floor'],
+    ]) {
+      const sids = new Set([...core.steps, ...deep.steps].map(s => s.sid));
+      expect(Object.keys(core.retired)).toEqual([gone]);
+      const entry = core.retired[gone];
+      expect(sids.has(entry.to)).toBe(true);
+      expect(sids.has(gone)).toBe(false);
+      expect(entry.release).toBe('3.1');
+      expect(entry.was.en).toMatch(/\S/);
+      expect(entry.was.es).toMatch(/\S/);
+    }
+  });
+  test('no step names a retired id as the one it hangs on', () => {
+    for (const s of [...SPIN_DEEP.steps, ...FLARES_DEEP.steps])
+      expect(['the-sun-turns-unevenly', 'move-the-floor']).not.toContain(
+        s.after
+      );
   });
 });
 

@@ -308,9 +308,11 @@ describe('the service worker manifest is current', () => {
     // provenance.js is generated infrastructure, not a lesson body - it is in
     // this directory because the lesson engine imports it. So is discovery.js,
     // the course-planning metadata generated with the manifest.
+    // stellar-activity-guides.js is the instructor guide text of the stellar
+    // activity lessons, split out of their sequence module; it is not a lesson.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides)\.js$/.test(
           p
         )
     );

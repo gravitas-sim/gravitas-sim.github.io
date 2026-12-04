@@ -13,8 +13,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { test, expect } from './fixtures.js';
 import {
+  commitPredictionHeld,
+  expectVerdictRevealed,
   lessonPlan,
   openInvestigation,
+  readout,
+  reading,
+  setControl,
   settled,
   walkToSid,
 } from './centralExperiment.js';
@@ -182,3 +187,35 @@ for (const c of CASES) {
     });
   }
 }
+
+test('flares at the quantitative depth: predict which way the slope moves, take three floors, and the verdict comes after', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  await open(page, app, 'flares', null, 'quantitative');
+  const plan = await deepPlan(page, 'flares');
+  const predict = await walkToSid(page, plan, 'predict-the-floor');
+  await commitPredictionHeld(page, predict);
+
+  await walkToSid(page, plan, 'choose-three-floors');
+  const seen = [];
+  // The completeness limit and two fixed floors above it: each slope stays inside the first interval.
+  for (const [floor, want] of [
+    [0, 1.92],
+    [3, 2.06],
+    [6, 2.27],
+  ]) {
+    await setControl(page, 'floor', floor);
+    await expect
+      .poll(
+        async () =>
+          reading(await readout(page), /^Slope alpha of the power law$/i),
+        { timeout: 8000 }
+      )
+      .toBeCloseTo(want, 1);
+    seen.push(reading(await readout(page), /^Slope alpha of the power law$/i));
+  }
+  expect(new Set(seen).size).toBe(3);
+  await expectVerdictRevealed(page, plan, predict);
+});
