@@ -553,6 +553,7 @@ export const INSTRUCTOR_CONTENT = {
       'Why does the rising time of the Sun not shift by four minutes a day?',
     ],
     extensions: [
+      'Compare Vega at latitudes 60 and 20.',
       'Open the Sky Lab at /sky/ and reproduce a rising time with the rise, transit and set tool.',
     ],
     modelNotes:
@@ -607,7 +608,7 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'It is warmer in summer because the Earth is closer to the Sun.',
         response:
-          'Step 7. The readout shows the Sun farther away in June, and the southern hemisphere has winter then.',
+          'Step 7. The readout shows the Sun farther away in June, and the south has winter then.',
       },
       {
         claim: 'The seasons are the same everywhere.',
@@ -622,13 +623,14 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'A larger tilt would make no difference to the year.',
         response:
-          'Steps 4 and 5. With a smaller tilt the noon altitude range shrinks; with none the Sun never leaves the equator and there are no seasons.',
+          'Steps 4 and 5. With a smaller tilt the noon altitude range shrinks; with none there are no seasons.',
       },
     ],
     teachingNotes: [
+      'At 65° north the June day runs about 22 hours.',
       'The No tilt and Real tilt presets are the experiment; let students step through the year with each and say what changed.',
-      'Noon altitude is geometric, with no refraction, so a student who reads a printed almanac will differ by a fraction of a degree.',
-      'The tilt slider replaces the obliquity in the Sun’s declination only; the Earth’s distance and orbit are unchanged. Say so if asked.',
+      'Noon altitude is geometric, with no refraction: an almanac differs slightly.',
+      'The tilt slider changes only the Sun’s declination, not the distance or orbit.',
     ],
     discussion: [
       'What would the seasons be on a planet with a tilt of 80 degrees?',
