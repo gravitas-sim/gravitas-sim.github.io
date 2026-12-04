@@ -15,7 +15,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_ES = {
     },
     'ten-times-fainter': {
       title: 'Diez veces más débil',
-      body: 'Una enana blanca de 0,6 masas solares con una milésima de la luminosidad del Sol lleva enfriándose algo menos de mil millones de años. Se sigue enfriando hasta ser diez veces más débil, con una diezmilésima.',
+      body: 'Una enana blanca de 0,6 masas solares tiene una milésima de la luminosidad del Sol. Se sigue enfriando hasta ser diez veces más débil, con una diezmilésima.',
       prompt:
         'Comparada con su edad con una milésima, su edad con una diezmilésima será&hellip;',
       options: [
@@ -201,7 +201,7 @@ export const FROM_STAR_TO_REMNANT_ES = {
   objectives: [
     'Decir que la mayor parte de la masa de una estrella se pierde antes de ser enana blanca, y leer la masa final a partir de la masa inicial',
     'Decir que la masa final de las enanas blancas se dispersa en torno a la relación, y que eso es real',
-    'Decir que las masas en que cambia la clase de remanente solo se conocen como intervalos, así que la respuesta cerca de ellas es una probabilidad',
+    'Hallar el intervalo de masas en que cambia la clase de remanente, y decir qué son y qué no son las probabilidades dentro de él',
     'Decir por qué una estrella de neutrones puede ser más pesada que el límite de una enana blanca',
   ],
   steps: {
@@ -223,16 +223,16 @@ export const FROM_STAR_TO_REMNANT_ES = {
         'Una estrella acaba soltando sus capas exteriores. ¿Cuánto de la estrella hay en ellas?',
       ],
       because:
-        'Unas 0,75 masas solares. La estrella pierde la mayor parte de su masa en vientos y en la envoltura que expulsa al final, y lo que queda es el núcleo, una cuarta parte de lo que tenía al empezar. La relación leída de enanas blancas de cúmulos da 0,745.',
+        'Unas 0,75 masas solares. La estrella pierde la mayor parte de su masa en vientos y en la envoltura que expulsa al final, y lo que queda es el núcleo, una cuarta parte de lo que tenía al empezar. El paso siguiente lee la cifra del propio panel, para ponerla junto a la tuya.',
     },
     'read-the-final-mass': {
       title: 'Lee la masa final',
-      body: 'El panel está puesto en una estrella de 3 masas solares y la relación de los modelos estelares MIST. Lee la <strong>masa final</strong> y la <strong>masa perdida</strong> como porcentaje de la masa inicial.',
+      body: 'Pon la masa inicial en 3 masas solares, con la relación de los modelos estelares MIST. Lee la <strong>masa final</strong> y la <strong>masa perdida</strong> como porcentaje de la masa inicial.',
       fields: [{ label: 'Masa final' }, { label: 'Masa perdida' }],
     },
     'a-star-near-a-threshold': {
       title: 'Una estrella cerca de un umbral',
-      body: 'Muestra las <strong>probabilidades</strong> y pon la masa inicial en 8,25 masas solares. En algún punto entre 7 y 9,5 masas solares una estrella deja de dejar una enana blanca y empieza a explotar, y las estimaciones publicadas difieren en tanto.',
+      body: 'Muestra las <strong>probabilidades</strong> y pon la masa inicial en 8,25 masas solares, en la mitad de la zona que hallaste. En algún punto de esa zona una estrella deja de dejar una enana blanca y empieza a explotar, y las estimaciones publicadas difieren en más o menos tanto.',
       prompt: '¿Qué dice el panel que deja una estrella de 8,25 masas solares?',
       options: [
         'Una enana blanca o una estrella de neutrones, con las mismas probabilidades: nadie puede decir cuál',
@@ -249,10 +249,40 @@ export const FROM_STAR_TO_REMNANT_ES = {
         },
       ],
     },
-    'read-the-odds': {
-      title: 'Lee las probabilidades',
-      body: 'Pon la masa inicial en 25 masas solares, mostrando todavía las probabilidades. Lee la probabilidad de una <strong>estrella de neutrones</strong> y de un <strong>agujero negro</strong>, como porcentajes.',
-      fields: [{ label: 'Estrella de neutrones' }, { label: 'Agujero negro' }],
+    'find-the-threshold-zone': {
+      title: 'Encuentra la zona',
+      body: 'Muestra las <strong>probabilidades</strong> y sube la <strong>masa inicial</strong> desde 1 masa solar, mirando las probabilidades de una enana blanca y de una estrella de neutrones. Al principio una enana blanca es segura. Halla la mayor masa con la que todavía lo es y la menor con la que una estrella de neutrones ha pasado a serlo del todo, y anota ambas. Mueve el control de cuarto en cuarto de masa solar.',
+      fields: [
+        { label: 'Mayor masa con enana blanca segura' },
+        { label: 'Menor masa con estrella de neutrones segura' },
+      ],
+    },
+    'what-the-odds-are': {
+      title: 'Lo que son las probabilidades',
+      body: 'Con 8,25 masas solares el panel dio un 50 por ciento de enana blanca y un 50 por ciento de estrella de neutrones. Esa masa está en la mitad de la zona que hallaste. El panel saca sus probabilidades solo de la zona: el cambio se sitúa en algún punto de un intervalo de masas, y cada masa del intervalo se toma como igual de probable.',
+      prompt: '¿Qué es ese 50 por ciento, y qué no es?',
+      options: [
+        'Es cuánto del intervalo queda a cada lado de 8,25: el cambio no se conoce mejor que la zona. No es un recuento de estrellas, y el mapa real de las explosiones puede no ser suave ni siquiera dentro de ella',
+        'Una probabilidad medida: de muchas estrellas reales de 8,25 masas solares, la mitad se vio acabar como enana blanca',
+        'Un cara o cruz: cada estrella de esta masa se decide al azar cuando muere',
+        'La parte de la masa de la estrella que acaba como enana blanca y la que acaba como estrella de neutrones',
+      ],
+      hints: [
+        '¿De dónde sacó el panel la zona? ¿Alguien contó estrellas para obtener las probabilidades dentro de ella?',
+      ],
+      because:
+        'Es una afirmación sobre lo que se sabe. El cambio de enana blanca a estrella de neutrones está en algún punto de un intervalo de 2,5 masas solares, el panel toma cada masa del intervalo como igual de probable, y 8,25 tiene la mitad del intervalo a cada lado. Otro tratamiento del intervalo daría otras probabilidades, y los artículos hallan además que para estrellas más pesadas masas vecinas pueden acabar de otra manera, así que ningún mapa suave es el verdadero.',
+      misconceptions: [
+        {
+          say: 'No se contó ningún conjunto de estrellas para obtenerlo. Sale del intervalo que da la literatura para el lugar donde ocurre el cambio.',
+        },
+        {
+          say: 'Aquí nada es aleatorio: la misma masa recibe siempre las mismas probabilidades, porque describen cuán bien se conoce el borde, no lo que hace una estrella.',
+        },
+        {
+          say: 'Las probabilidades son sobre qué remanente deja la estrella entera, no sobre partes de su masa.',
+        },
+      ],
     },
     'a-limit-for-a-white-dwarf': {
       title: 'Un límite para una enana blanca',
@@ -275,7 +305,7 @@ export const FROM_STAR_TO_REMNANT_ES = {
     },
     'what-the-odds-say': {
       title: 'Lo que dicen las probabilidades',
-      body: `La masa con que nace una estrella solo fija lo que deja como probabilidades. La relación entre masa inicial y masa final da la masa de la enana blanca con una dispersión de 0,06 masas solares que es real y no un error de medida. Una estrella de unas 8 masas solares puede dejar una enana blanca o una estrella de neutrones, y una de 20 a 40 una estrella de neutrones o un agujero negro, porque los umbrales solo se conocen como rangos; por eso el panel nombra un desenlace solo cuando sus probabilidades son de nueve de cada diez o más. Una estrella de neutrones puede ser más pesada que el límite de una enana blanca, porque ese límite es de los electrones y no de los neutrones.`,
+      body: `La masa con que nace una estrella solo fija lo que deja hasta un intervalo: las probabilidades que da el panel salen del intervalo de masas en que se sitúa el cambio, y no son un recuento de estrellas reales. La relación entre masa inicial y masa final da la masa de la enana blanca con una dispersión de 0,06 masas solares que es real y no un error de medida. Una estrella de unas 8 masas solares puede dejar una enana blanca o una estrella de neutrones, y una de 20 a 40 una estrella de neutrones o un agujero negro, porque los umbrales solo se conocen como rangos; por eso el panel nombra un desenlace solo cuando sus probabilidades son de nueve de cada diez o más. Una estrella de neutrones puede ser más pesada que el límite de una enana blanca, porque ese límite es de los electrones y no de los neutrones.`,
     },
   },
 };
@@ -305,27 +335,6 @@ export const FROM_STAR_TO_REMNANT_DEEPER_ES = {
       misconceptions: [
         {
           say: 'Ninguna es una medida: cada una es un ajuste a enanas blancas cuyas masas iniciales dependen de los modelos usados para obtenerlas.',
-        },
-      ],
-    },
-    'ranges-not-edges': {
-      title: 'Intervalos, no bordes',
-      body: 'Con 30 masas solares el panel da una probabilidad de agujero negro del 50 por ciento. Sale de un intervalo, de 20 a 40 masas solares, en el que el trabajo publicado sitúa el cambio a agujeros negros, y el panel trata cada masa del intervalo como igual de probable.',
-      prompt: '¿Qué es ese 50 por ciento, y qué no es?',
-      options: [
-        'Una manera de decir que la masa del cambio no se conoce mejor que el intervalo; no es una probabilidad medida, y los artículos hallan además que por encima de 20 masas solares que una estrella explote ni siquiera es una función regular de su masa',
-        'La probabilidad, medida, de que una estrella real de 30 masas solares acabe como agujero negro',
-        'La fracción de la estrella que cae en el agujero',
-        'La precisión de la masa',
-      ],
-      hints: [
-        'La probabilidad sale de un intervalo de masas, no de contar estrellas.',
-      ],
-      because:
-        'Es la manera que tiene el panel de decir que el cambio está en algún punto de un intervalo de 20. Tratar el intervalo como uniforme es una simplificación del panel; los artículos dan el intervalo y afirman que, por encima de 20 masas solares, estrellas de masas vecinas pueden acabar de otra manera, en islas de explosión entre la formación de agujeros negros, así que ninguna probabilidad suave es el mapa verdadero.',
-      misconceptions: [
-        {
-          say: 'No se contó ningún conjunto observado de estrellas para obtenerlo. Sale de los intervalos que da la literatura.',
         },
       ],
     },

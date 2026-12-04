@@ -409,6 +409,11 @@ test.describe('the Investigation Composer', () => {
     // A new investigation takes the bank's questions; the same bank again
     // adds nothing; a changed question with the same id is refused.
     await page.locator('#cp-new').click();
+    // The click loads the panel before it starts the draft: open the bank only
+    // once the new draft is on screen, or the draft replaces the merge.
+    await expect(page.locator('#cp-status')).toHaveText(
+      'A new investigation. It is saved in this browser as you go.'
+    );
     await openFile(page, 'bank.json', bank);
     await expect(page.locator('#cp-status')).toHaveText(
       'Added 1 question(s) to the bank.'

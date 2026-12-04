@@ -12,6 +12,8 @@ export default {
   steps: [
     {
       sid: 'power-and-size',
+      decides:
+        'Which ratio to square and which to raise to the fourth power. The step is arithmetic on a given radius and temperature; it is not an inference.',
       after: 'real-stars-differ',
       depth: 'quantitative',
       type: 'question',
@@ -41,6 +43,8 @@ export default {
     },
     {
       sid: 'size-from-light',
+      decides:
+        'How to turn the luminosity relation around for the radius. The step is arithmetic on given values; it is not an inference.',
       after: 'power-and-size',
       depth: 'quantitative',
       type: 'question',
@@ -67,6 +71,8 @@ export default {
     },
     {
       sid: 'color-in-two-bands',
+      decides:
+        'Which bands to set, and so which of two color systems the number belongs to.',
       after: 'size-from-light',
       depth: 'advanced',
       type: 'question',
@@ -90,6 +96,8 @@ export default {
     },
     {
       sid: 'two-systems',
+      decides:
+        'Which of two causes accounts for two different numbers for one blackbody: the bands and zero points, or the measurement.',
       after: 'color-in-two-bands',
       depth: 'advanced',
       type: 'question',

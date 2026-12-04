@@ -31,12 +31,12 @@ async function open(page, app, locale) {
     await page.waitForFunction(() => window.splashScreenEnded === true);
   }
   const plan = await lessonPlan(page, ID);
-  await walkToSid(page, plan, 'rise-shift');
+  await walkToSid(page, plan, 'shift-on-two-stars');
 }
 
 for (const [locale, title, row] of [
-  [undefined, /Measure the shift/i, /Sidereal time at midnight/i],
-  ['es', /Mide el adelanto/i, /Tiempo sidéreo a medianoche/i],
+  [undefined, /Measure the shift on two stars/i, /Sidereal time at midnight/i],
+  ['es', /Mide el adelanto en dos estrellas/i, /Tiempo sidéreo a medianoche/i],
 ]) {
   test(`the instrument and the lesson are in ${locale || 'en'}`, async ({
     page,

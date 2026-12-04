@@ -9,11 +9,22 @@
     ["steps.the-ratio-by-hand.unit",""],
     ["steps.low-mass-stars.fields.0.unit",""],
     ["steps.low-mass-stars.fields.1.unit",""],
-    ["steps.the-wrong-law.fields.0.unit",""],
-    ["steps.the-wrong-law.fields.1.unit","dex"],
+    ["steps.the-wrong-law-both-ways.fields.0.unit","dex"],
+    ["steps.the-wrong-law-both-ways.fields.1.unit","dex"],
+    ["steps.predict-the-lightest-star.unit","L☉"],
+    ["steps.read-the-lightest-star.fields.0.unit",""],
+    ["steps.read-the-lightest-star.fields.1.unit","L☉"],
+    ["steps.read-the-lightest-star.fields.2.unit","L☉"],
+    ["steps.read-the-lightest-star.fields.3.unit","dex"],
+    ["steps.where-the-exponent-bends.fields.0.unit","M☉"],
+    ["steps.where-the-exponent-bends.fields.1.unit","M☉"],
+    ["steps.where-the-exponent-bends.fields.2.unit","M☉"],
+    ["steps.where-the-exponent-bends.fields.3.unit","L☉"],
+    ["steps.where-the-exponent-bends.fields.4.unit","L☉"],
+    ["steps.where-the-exponent-bends.fields.5.unit","L☉"],
+    ["steps.where-the-exponent-bends.fields.6.unit",""],
     ["steps.radius-scaling.fields.0.unit",""],
     ["steps.radius-scaling.fields.1.unit",""],
-    ["steps.the-effective-exponent.unit",""],
     ["steps.lifetimes.fields.0.unit",""],
     ["steps.lifetimes.fields.1.unit",""],
     ["steps.the-suns-clock.fields.0.unit","Gyr"],
@@ -23,7 +34,12 @@
     ["steps.the-prediction.fields.1.label","Fitted exponent, 2 to 40 M☉"],
     ["steps.the-prediction.fields.2.label","Scatter, 2 to 40 M☉"],
     ["steps.low-mass-stars.fields.1.label","Fitted exponent, 0.5 to 2 M☉"],
-    ["steps.the-wrong-law.fields.1.label","Scatter, 2 to 40 M☉"],
+    ["steps.the-wrong-law-both-ways.fields.0.label","Scatter of 2 to 40 M☉ about the low-mass law"],
+    ["steps.the-wrong-law-both-ways.fields.1.label","Scatter of 0.5 to 2 M☉ about the massive-star law"],
+    ["steps.read-the-lightest-star.fields.0.label","Your fitted exponent, 0.5 to 2 M☉"],
+    ["steps.read-the-lightest-star.fields.1.label","Luminosity of the 0.5 M☉ model"],
+    ["steps.read-the-lightest-star.fields.2.label","Luminosity of the 0.2 M☉ model"],
+    ["steps.read-the-lightest-star.fields.3.label","Residual at 0.2 M☉"],
     ["steps.radius-scaling.fields.1.label","Fitted exponent, 2 to 40 M☉"],
     ["steps.lifetimes.fields.1.label","Fitted exponent, 2 to 40 M☉"]
    ]
@@ -34,7 +50,12 @@
     ["steps.the-prediction.fields.1.label","Exponente ajustado, 2 a 40 M☉"],
     ["steps.the-prediction.fields.2.label","Dispersión, 2 a 40 M☉"],
     ["steps.low-mass-stars.fields.1.label","Exponente ajustado, 0,5 a 2 M☉"],
-    ["steps.the-wrong-law.fields.1.label","Dispersión, 2 a 40 M☉"],
+    ["steps.the-wrong-law-both-ways.fields.0.label","Dispersión de 2 a 40 M☉ en torno a la ley de poca masa"],
+    ["steps.the-wrong-law-both-ways.fields.1.label","Dispersión de 0,5 a 2 M☉ en torno a la ley de las masivas"],
+    ["steps.read-the-lightest-star.fields.0.label","Tu exponente ajustado, 0,5 a 2 M☉"],
+    ["steps.read-the-lightest-star.fields.1.label","Luminosidad del modelo de 0,5 M☉"],
+    ["steps.read-the-lightest-star.fields.2.label","Luminosidad del modelo de 0,2 M☉"],
+    ["steps.read-the-lightest-star.fields.3.label","Residuo en 0,2 M☉"],
     ["steps.radius-scaling.fields.1.label","Exponente ajustado, 2 a 40 M☉"],
     ["steps.lifetimes.fields.1.label","Exponente ajustado, 2 a 40 M☉"]
    ]
@@ -47,15 +68,14 @@
     "answer": "5.29",
     "tolerance": "0.08",
     "unit": ""
-   },
-   {
-    "sid": "the-effective-exponent",
-    "answer": "2.4",
-    "tolerance": "0.04",
-    "unit": ""
    }
   ],
-  "decimals": []
+  "decimals": [
+   [
+    "read-the-lightest-star.fit",
+    2
+   ]
+  ]
  },
  "precision": [],
  "steps": {
@@ -66,8 +86,14 @@
    "low-mass-stars": {
     "validate": {"calls":232,"distinct":2,"digest":"c7c2fa2b01a5d47a","samples":[null,{"level":"error","message":"Use the second preset (“Luminosity of low-mass stars”), then read “Exponent the scaling predicts” and “Exponent fitted over 0.5 to 2 solar masses”."}]}
    },
-   "the-wrong-law": {
-    "validate": {"calls":232,"distinct":2,"digest":"51178c54eff15940","samples":[null,{"level":"error","message":"Choose luminosity, “Kramers” for the opacity law and the CNO cycle for the energy source, then read the predicted exponent and the scatter for 2 to 40 solar masses."}]}
+   "the-wrong-law-both-ways": {
+    "validate": {"calls":232,"distinct":2,"digest":"01da198c574d26a0","samples":[null,{"level":"error","message":"Choose luminosity, Kramers opacity and the proton-proton chain and read the scatter for 2 to 40 solar masses; then electron scattering and the CNO cycle and read the scatter for 0.5 to 2 solar masses."}]}
+   },
+   "read-the-lightest-star": {
+    "validate": {"calls":242,"distinct":2,"digest":"d46bc78c4a56bee3","samples":[null,{"level":"error","message":"Select the 0.5 solar-mass model and read “Its luminosity”, then select the 0.2 solar-mass model and read it again."}]}
+   },
+   "where-the-exponent-bends": {
+    "validate": {"calls":242,"distinct":6,"digest":"1cdb2184b3c293fb","samples":[null,{"level":"warn","message":"Choose three different masses in increasing order, so that there is an interval below the second mass and one above it."},{"level":"warn","message":"The change does not follow from your readings. Take log(L₂ ÷ L₁) ÷ log(M₂ ÷ M₁) for each interval from your own numbers, then subtract the first from the second."},{"level":"error","message":"The luminosity in row 2 is not the model’s at the mass beside it. Select that model and read “Its luminosity”."},{"level":"error","message":"The luminosity in row 1 is not the model’s at the mass beside it. Select that model and read “Its luminosity”."}]}
    },
    "radius-scaling": {
     "validate": {"calls":232,"distinct":2,"digest":"c9e1e6484859e402","samples":[null,{"level":"error","message":"Use the third preset (“Radius of massive stars”), then read the predicted exponent and the exponent fitted over 2 to 40 solar masses."}]}

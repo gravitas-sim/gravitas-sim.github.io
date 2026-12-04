@@ -22,7 +22,7 @@ export default {
     },
     'equivalent-width': {
       title: 'Cuánta luz quita la línea',
-      body: 'El <strong>ancho equivalente</strong> de una línea es el ancho de un rectángulo tan alto como el continuo que tiene la misma área que la línea: la luz que quita la línea, en Å. El demostrador lo mide con el mismo nodo que el visor de espectros. Pon una fuente de 6.000&nbsp;K vista a través de una nube de 4.000&nbsp;K con gas 3, acércate a H-alfa y léelo.',
+      body: 'El <strong>ancho equivalente</strong> es la luz que quita una línea, en Å, como se definió en Líneas y movimiento. El demostrador lo mide con el mismo nodo que el visor de espectros. Pon una fuente de 6.000&nbsp;K vista a través de una nube de 4.000&nbsp;K con gas 3, acércate a H-alfa y léelo.',
       prompt: 'El ancho equivalente de H-alfa',
       hints: ['Es la fila «Ancho equivalente de H-alfa».'],
       worked:

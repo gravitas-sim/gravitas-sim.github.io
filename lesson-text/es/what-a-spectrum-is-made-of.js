@@ -12,7 +12,7 @@ export default {
   steps: {
     'a-hot-solid': {
       title: 'Una fuente caliente y densa',
-      body: 'Un sólido, un líquido o un gas espeso y caliente brilla en todas las longitudes de onda, y el espectro que hace es una curva suave: un <strong>continuo</strong>. Conociste su forma en Color y temperatura, la curva del cuerpo negro. Las capas interiores, calientes y densas, de una estrella hacen uno.\n\nEl demostrador de abajo es un modelo: un cuerpo negro caliente, una nube de hidrógeno tenue y un detector. Empieza con la fuente sola. Todo lo que dibuja y cada número de su lista está calculado, no medido; las imágenes de estrellas de arriba son marcadores.',
+      body: 'Un sólido, un líquido o un gas espeso y caliente brilla en todas las longitudes de onda, y el espectro que hace es una curva suave: un <strong>continuo</strong>. Conociste su forma en Color y temperatura, la curva del cuerpo negro. Las capas interiores, calientes y densas, de una estrella hacen uno.\n\nEl demostrador de abajo es un modelo: un cuerpo negro caliente, una nube de hidrógeno tenue y un detector. Empieza con la fuente sola. Todo lo que dibuja y cada número de su lista está calculado, no medido.',
     },
     'predict-the-cloud': {
       title: 'Pon una nube en medio',

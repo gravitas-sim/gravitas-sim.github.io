@@ -118,7 +118,7 @@ export const BROWSE_META = {
   },
   'the-sun-through-the-year': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'phases-and-eclipses': {
     tags: ['observing', 'solar-system'],

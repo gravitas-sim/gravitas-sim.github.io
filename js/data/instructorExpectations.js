@@ -163,10 +163,12 @@ export default {
         'Synthetic star 1 reads about +86 ± 5 km/s and star 2 about −143 ± 5 km/s from H-alpha. The true values, +85 and −142, are accepted within 12 km/s. The velocity is positive for a redshift (a line at a longer wavelength than rest): a student who reports star 2 as +143 has dropped the sign.',
     },
     'color-and-temperature': {
-      'three-peaks':
-        'Peaks near 966, 483 and 241.5 nm: each doubling of temperature halves the peak, and peak × temperature comes out near 2.9 million nm·K. The validator accepts readings within 1.5 percent.',
+      'choose-three-peaks':
+        'Any three temperatures are accepted whose peak × temperature is 2.898 million nm·K within 1.5 percent each, if the hottest is at least three times the coolest; close ones get a message asking for a wider spread. 3,000, 6,000 and 12,000 K give peaks near 966, 483 and 241.5 nm.',
       'three-colors':
         'B − V (Vega system) of about 1.69 at 3,000 K, 0.60 at 6,000 K and 0.15 at 10,000 K. Within 0.05 is accepted; a student who reads the g − r row instead will be a little off at every temperature.',
+      'which-thermometer':
+        'The peak of 414.0 nm is a 7,000 K blackbody’s (2,897,772 ÷ 414.0) and the B − V of 0.676 a 5,600 K one’s, accepted within 150 K and 250 K. No single blackbody gives both: the synthetic star does not behave as one. The next step asks what to conclude.',
     },
     'keplers-laws': {
       'find-the-foci':
@@ -717,22 +719,22 @@ export default {
         'Momentum and angular-momentum drift around 1e-15 at both exponents, with no systematic difference between them. Energy drift is around 1e-5, larger than the other two because that bench uses a first-order scheme; it is bounded rather than growing, which is the point.',
     },
     'the-turning-sky': {
-      'rise-shift':
-        'Arcturus at 40 degrees north rises near 738.5 minutes after noon on night 0 and 620.6 on night 30: 3.93 minutes earlier a night. The validator accepts each within 3 minutes and says so when the second number is larger.',
+      'shift-on-two-stars':
+        'Any rising star, any latitude: 3.93 minutes a night, within 0.1. A star rising just after noon on night 0 shows its next rising on night 30; the check allows for it.',
       'sidereal-clock':
         'Sidereal time at midnight is about 6.79 h on night 0 and 8.76 h on night 30, an advance of 1.97 h. The validator accepts each within 0.04 h.',
-      'a-month-on':
-        '122 minutes (31 × 3.93), within 4. A student who gives hours has left out the conversion.',
+      'when-it-rises-earlier':
+        '30.5 nights (120 ÷ 3.93), within 1.5. A student who gives hours skipped the conversion.',
       'height-at-the-meridian':
         '69.1 degrees, within 0.5. Students who give 69.2 used the rounded declination; both pass.',
     },
     'the-sun-through-the-year': {
-      'three-noons':
-        'About 50.0, 73.4 and 26.6 degrees at 40 degrees north, accepted within 0.5; the range is 46.9. A student who reads the declination instead has the wrong row.',
+      'highest-and-lowest-noon':
+        '73.4° at the June solstice, 26.6° at the December one, each within 0.5; an equinox date (50.0) is refused.',
       'three-day-lengths':
         '12.1, 15.0 and 22.0 hours on the June solstice at latitudes 0, 40 and 65, accepted within 0.15 h.',
-      'what-if-the-tilt':
-        '60 degrees, from 90 minus 40 plus 10. The instrument gives 60.0 with the tilt slider at 10.',
+      'set-the-tilt':
+        'Any tilt but the real one: the June-solstice noon altitude is 90° − |40° − tilt| (60.0 at 10°), within 0.6.',
       'equinox-longitude':
         '180 degrees within 3; the noon Sun on 22 September is at 179.8 degrees.',
     },
@@ -774,8 +776,10 @@ export default {
         'n = 3, mass 1, radius 1: central density 76.4 g/cm³ (within 0.8) and 11.8 million kelvin (within 0.3).',
       'half-the-mass':
         'n = 3: half the mass inside 0.283 of the radius (within 0.012) and a central-to-mean density ratio of 54.2 (within 0.4).',
-      'twice-the-mass':
-        'Mass 2, radius 1: central density 153 g/cm³ (within 1.6) and 23.5 million kelvin (within 0.5).',
+      'choose-the-settings':
+        'Any four settings at n = 3, one of mass and radius changed between each, each temperature within 4 percent of 11.76 M ÷ R, each range spread twofold.',
+      'state-the-law':
+        'Exponent of the mass 1 and of the radius −1 (each within 0.12).',
       'a-red-dwarf':
         'n = 3/2, 0.2 solar masses, 0.22 solar radii: 6.74 million kelvin (within 0.15) and a ratio of 5.99 (within 0.06).',
       'no-concentration':
@@ -786,8 +790,10 @@ export default {
         'Luminosity, electron scattering and CNO: predicted exponent 3.00 (within 0.01), fitted 3.16 over 2 to 40 solar masses (within 0.03), scatter 0.143 dex (within 0.01).',
       'low-mass-stars':
         'Kramers and proton-proton: predicted 5.46 (within 0.03), fitted 4.43 over 0.5 to 2 solar masses (within 0.03).',
-      'the-wrong-law':
-        'Kramers with CNO on massive stars: predicted 5.16 (within 0.03), scatter 0.917 dex (within 0.03).',
+      'the-wrong-law-both-ways':
+        'Kramers with proton-proton, 2 to 40 solar masses: 1.05 dex (within 0.04); electron scattering with CNO, 0.5 to 2: 0.352 (within 0.02).',
+      'read-the-lightest-star':
+        'Luminosity 0.0394 at 0.5 and 0.00474 at 0.2 solar masses (within 4 percent); residual from the student’s own fit, about 0.84 dex.',
       'radius-scaling':
         'Radius, electron scattering and CNO: predicted 0.789 (within 0.01), fitted 0.546 over 2 to 40 solar masses (within 0.02).',
       lifetimes:
@@ -805,6 +811,8 @@ export default {
       'hydrogen-would-be-different':
         'μₑ = 1: limiting mass 5.82 (within 0.03).',
       'an-iron-core': 'μₑ = 2.15: limiting mass 1.26 (within 0.006).',
+      'against-a-measured-star':
+        'Any density from 10^7.4 to 10^7.6 (radius 0.008 within 0.0005): mass about 1.02 (within 0.06).',
     },
     'the-beat-of-a-star': {
       'the-first-period':
