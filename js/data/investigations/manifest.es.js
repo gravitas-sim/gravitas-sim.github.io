@@ -1204,14 +1204,14 @@ export const MANIFEST = [
     id: 'how-fast-does-the-star-spin',
     title: '¿Con qué rapidez gira la estrella?',
     subtitle:
-      'Lee el periodo de rotación de una estrella a partir de la atenuación de sus manchas, mira por qué la luz sola puede dejar abierta una segunda respuesta y mide dos estrellas reales',
+      'Lee el periodo de rotación de una estrella a partir de la atenuación de sus manchas, cambia un ajuste del modelo cada vez para ver qué puede y qué no puede decir la luz, y mide dos estrellas reales',
     duration: '14-28 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/how-fast-does-the-star-spin.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 5,
-    objectiveCount: 4,
+    stepCount: 11,
+    gradedCount: 8,
+    objectiveCount: 5,
   },
   {
     id: 'flares',

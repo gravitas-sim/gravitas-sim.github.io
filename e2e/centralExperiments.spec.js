@@ -3384,27 +3384,6 @@ test.describe('the central experiment of each investigation', () => {
         [52, 1.19, 0.03],
       ],
     },
-    // ---- Stellar rotation and flares (Roadmap III, Prompt 220) ----------------------
-    {
-      id: 'how-fast-does-the-star-spin',
-      title:
-        'how-fast-does-the-star-spin: a star that turns once in 4.00 days shows a period of 4.00 days with one spot and 2.00 with a second on the other side @accepts:ce.how-fast-does-the-star-spin',
-      row: /^Period found$/i,
-      values: [
-        [0, 4.0, 0.05],
-        [1, 2.0, 0.05],
-      ],
-    },
-    {
-      id: 'flares',
-      title:
-        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100 @accepts:ce.flares',
-      row: /^Equivalent duration$/i,
-      values: [
-        [2, 118.3, 3],
-        [3, 100.4, 3],
-      ],
-    },
     // ---- Remnants (Roadmap III, Prompt 222) -----------------------------------------
     {
       id: 'how-old-is-this-white-dwarf',
@@ -3692,6 +3671,59 @@ test.describe('the central experiment of each investigation', () => {
         seen.push(await take());
       }
       expect(new Set(seen).size).toBe(seen.length);
+    });
+  }
+  // Stellar rotation and flares: the student predicts, then moves the control and reads the panel.
+  const ACTIVITY = [
+    {
+      id: 'how-fast-does-the-star-spin',
+      title:
+        'how-fast-does-the-star-spin: tipping the axis alone dims the star less and leaves its period at 4.21 days @accepts:ce.how-fast-does-the-star-spin',
+      rows: [
+        [/^Dimming from the spots$/i, [2.75, 2.21], 0.1],
+        [/^Period found$/i, [4.21, 4.21], 0.05],
+      ],
+      values: [70, 30],
+    },
+    {
+      id: 'flares',
+      title:
+        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100, read after the quicker half is predicted @accepts:ce.flares',
+      rows: [[/^Equivalent duration$/i, [118.3, 100.4], 3]],
+      values: [2, 3],
+    },
+  ];
+  for (const c of ACTIVITY) {
+    test(c.title, async ({ page, app }) => {
+      test.slow();
+      const entry = declared(c.id);
+      const { control } = controlOf(entry);
+      const [predictSid, measureSid] = entry.loop;
+
+      await openInvestigation(page, app, c.id);
+      const plan = await lessonPlan(page, c.id);
+
+      const predict = await walkToSid(page, plan, predictSid);
+      await commitPredictionHeld(page, predict);
+
+      await walkToSid(page, plan, measureSid);
+      const seen = [];
+      for (const [i, value] of c.values.entries()) {
+        await setControl(page, control, value);
+        for (const [match, wants, tol] of c.rows) {
+          await expect
+            .poll(async () => reading(await readout(page), match), {
+              timeout: 5000,
+            })
+            .not.toBeNaN();
+          const got = reading(await readout(page), match);
+          expect(Math.abs(got - wants[i])).toBeLessThan(tol);
+          if (match === c.rows[0][0]) seen.push(got);
+        }
+      }
+      expect(seen[0]).not.toEqual(seen[1]);
+
+      await expectVerdictRevealed(page, plan, predict);
     });
   }
   // The evolution playback parks each step on the start of a phase and a change of track

@@ -28,6 +28,7 @@ import {
   ffdView,
   lawRate,
   foldPhase,
+  FIXED_FLOORS,
   provideCurves,
   curvesIn,
 } from './activityField.js';
@@ -142,10 +143,16 @@ function periodRows(rot, labels) {
     a: rot.interval ? fixed(rot.interval[0], 3) : '',
     b: rot.interval ? fixed(rot.interval[1], 3) : '',
   });
-  rows.push({ label: labels.period, value: text, emphasis: true });
+  rows.push({
+    id: 'period',
+    label: labels.period,
+    value: text,
+    emphasis: true,
+  });
   const others = rot.candidates.filter(c => c.status !== 'primary');
   for (const c of others)
     rows.push({
+      id: 'alias',
       label: labels.alias,
       value: t('actW.v.cand', {
         p: fixed(c.period, 3),
@@ -299,6 +306,7 @@ const SPOTS = {
     const rows = [
       { label: t('actW.s.row.model'), value: t('actW.s.m.spots') },
       {
+        id: 'amp',
         label: t('actW.s.row.amp'),
         value: t('actW.s.v.amp', { a: pct(m.amplitude, 1) }),
       },
@@ -307,7 +315,9 @@ const SPOTS = {
         alias: t('actW.s.row.alias'),
       }),
       {
+        id: 'spot',
         label: t('actW.s.row.spot'),
+        text: fixed(m.spotPeriod, 2),
         value: t('actW.s.v.spot', {
           p: fixed(m.spotPeriod, 2),
           e: fixed(m.periodEq, 2),
@@ -583,7 +593,12 @@ const FFD = {
   animated: false,
   controls: [
     choice('source', 'actW.d.control.source', 'actW.d.source', 2),
-    choice('floor', 'actW.d.control.floor', 'actW.d.floor', 3),
+    choice(
+      'floor',
+      'actW.d.control.floor',
+      'actW.d.floor',
+      3 + FIXED_FLOORS.length
+    ),
   ],
   draw(canvas, v) {
     last = { redraw: () => FFD.draw(canvas, v) };
@@ -644,10 +659,12 @@ const FFD = {
       rows.push({ label: t('actW.d.row.none'), value: '', emphasis: true });
     } else {
       rows.push({
+        id: 'floor',
         label: t('actW.d.row.floor'),
         value: t('actW.d.v.floor', { e: fixed(m.edMin, 1), n: m.fit.n }),
       });
       rows.push({
+        id: 'alpha',
         label: t('actW.d.row.alpha'),
         value: t('actW.d.v.alpha', {
           a: fixed(m.fit.alpha, 2),

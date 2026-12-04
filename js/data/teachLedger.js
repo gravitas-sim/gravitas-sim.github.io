@@ -22,9 +22,11 @@ export const TEACH_LEDGER = {
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
+  flares: { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'how-fast-does-the-star-spin': { decision: true },
   'integrators-in-practice': { decision: true },
   'ios-fire': {
     decision: true,

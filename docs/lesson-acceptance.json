@@ -156,10 +156,7 @@
       "centralExperimentId": "ce.tides",
       "object": "moon",
       "control": "tide-strength/dist",
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "quantity": "tidal stretch at four distances the student chooses, at least a factor of four apart, with the companion's mass held, and at three masses with the distance held; the stretch is taken from the panel, which gives one over the distance cubed and the mass once",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -380,7 +377,10 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": ["quiet", "scene"],
+      "canvas": [
+        "quiet",
+        "scene"
+      ],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -1323,25 +1323,27 @@
     "how-fast-does-the-star-spin": {
       "centralExperimentId": "ce.how-fast-does-the-star-spin",
       "object": "panel:activity-spots",
-      "control": "activity-spots/second",
-      "quantity": "the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be",
+      "control": "activity-spots/inc",
+      "canvas": ["quiet"],
+      "quantity": "the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["how-many-dips", "read-the-period"],
+      "loop": ["predict-the-amplitude", "which-changes-the-period"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which dimming and period to take after tipping the axis alone and after moving the spot alone (any tilt of 30 degrees or less and any latitude of 60 degrees or more; a pair taken with a second setting moved, or a tilt or latitude that did not move far enough, is refused in words); the latitude and the differential rotation to read an unevenly turning star at (any setting the readings agree with); and, deeper, nothing is chosen at the readings of a second star, and the student decides which explanation, which fold and which alias statement the readings support.",
+      "leakFree": true
     },
     "flares": {
       "centralExperimentId": "ce.flares",
       "object": "panel:activity-flares",
       "control": "activity-flares/flare",
-      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added",
+      "canvas": ["quiet"],
+      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["rise-or-fall", "read-a-flare"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which half of a flare is quicker, before the close-up is opened; which flare to open and read (any flare from the list, whose equivalent duration the panel gives); and, deeper, which way the fitted slope moves as the floor rises (predicted before any floor is moved), which three floors from the completeness limit up to fit above (a floor below the limit or a repeat is refused in words, any three from the limit up pass), and what the smallest flares do to the fit.",
       "leakFree": true
     },
     "how-old-is-this-white-dwarf": {
