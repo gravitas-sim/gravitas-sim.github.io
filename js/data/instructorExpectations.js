@@ -717,22 +717,22 @@ export default {
         'Momentum and angular-momentum drift around 1e-15 at both exponents, with no systematic difference between them. Energy drift is around 1e-5, larger than the other two because that bench uses a first-order scheme; it is bounded rather than growing, which is the point.',
     },
     'the-turning-sky': {
-      'rise-shift':
-        'Arcturus at 40 degrees north rises near 738.5 minutes after noon on night 0 and 620.6 on night 30: 3.93 minutes earlier a night. The validator accepts each within 3 minutes and says so when the second number is larger.',
+      'shift-on-two-stars':
+        'Any rising star, any latitude: 3.93 minutes a night, within 0.1. A star rising just after noon on night 0 shows its next rising on night 30; the check allows for it.',
       'sidereal-clock':
         'Sidereal time at midnight is about 6.79 h on night 0 and 8.76 h on night 30, an advance of 1.97 h. The validator accepts each within 0.04 h.',
-      'a-month-on':
-        '122 minutes (31 × 3.93), within 4. A student who gives hours has left out the conversion.',
+      'when-it-rises-earlier':
+        '30.5 nights (120 ÷ 3.93), within 1.5. A student who gives hours skipped the conversion.',
       'height-at-the-meridian':
         '69.1 degrees, within 0.5. Students who give 69.2 used the rounded declination; both pass.',
     },
     'the-sun-through-the-year': {
-      'three-noons':
-        'About 50.0, 73.4 and 26.6 degrees at 40 degrees north, accepted within 0.5; the range is 46.9. A student who reads the declination instead has the wrong row.',
+      'highest-and-lowest-noon':
+        '73.4° at the June solstice, 26.6° at the December one, each within 0.5; an equinox date (50.0) is refused.',
       'three-day-lengths':
         '12.1, 15.0 and 22.0 hours on the June solstice at latitudes 0, 40 and 65, accepted within 0.15 h.',
-      'what-if-the-tilt':
-        '60 degrees, from 90 minus 40 plus 10. The instrument gives 60.0 with the tilt slider at 10.',
+      'set-the-tilt':
+        'Any tilt but the real one: the June-solstice noon altitude is 90° − |40° − tilt| (60.0 at 10°), within 0.6.',
       'equinox-longitude':
         '180 degrees within 3; the noon Sun on 22 September is at 179.8 degrees.',
     },

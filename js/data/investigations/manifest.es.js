@@ -325,7 +325,7 @@ export const MANIFEST = [
   {
     id: 'the-turning-sky',
     title: 'El cielo que gira',
-    subtitle: 'Mide por qué una estrella sale cuatro minutos antes cada noche',
+    subtitle: 'Mide cómo varía la salida de una estrella de noche en noche',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-turning-sky.webp',
@@ -343,8 +343,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-sun-through-the-year.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 5,
   },
   {
