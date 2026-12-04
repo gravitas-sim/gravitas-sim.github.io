@@ -291,7 +291,7 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
       title: 'Tip the axis, then move the spot',
       body: `The panel opens with the axis tilted, the spot at 30 degrees latitude and the differential rotation on.
              First move <strong>only</strong> the <strong>Tilt of the spin axis</strong> to 30 degrees or less and take
-             the dimming and the period. Then press <em>Back to start</em>, move <strong>only</strong> the
+             the dimming and the period. Then use <em>Return the instrument to its starting position</em>, move <strong>only</strong> the
              <strong>Spot latitude</strong> to 60 degrees or more, and take the same two readings.`,
       fields: [
         {
@@ -321,17 +321,17 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
       ],
       validate: (v, _ctx, got = {}) => {
         if (![v.a1, v.p1, v.a2, v.p2].every(Number.isFinite)) return null;
-        const first = moved(got.a1?.s ?? got.p1?.s, 'inc');
-        const second = moved(got.a2?.s ?? got.p2?.s, 'lat');
-        if (first.length || second.length) {
+        const tilts = [got.a1?.s, got.p1?.s].filter(Boolean);
+        const spots = [got.a2?.s, got.p2?.s].filter(Boolean);
+        const first = tilts.some(x => moved(x, 'inc').length);
+        const second = spots.some(x => moved(x, 'lat').length);
+        if (first || second) {
           return {
             level: 'warn',
-            message: `The ${first.length ? 'first' : 'second'} pair of readings was taken with more than one setting moved, so it cannot say which one changed the light. Press Back to start, move only the ${first.length ? 'tilt of the spin axis' : 'spot latitude'}, and take the two readings again.`,
+            message: `The ${first ? 'first' : 'second'} pair of readings was taken with more than one setting moved, so it cannot say which one changed the light. Return the instrument to its starting position, move only the ${first ? 'tilt of the spin axis' : 'spot latitude'}, and take the two readings again. If a button says it already holds that reading, type the number into its box again.`,
           };
         }
-        const tilt = got.a1?.s ?? got.p1?.s;
-        const lat = got.a2?.s ?? got.p2?.s;
-        if ((tilt && tilt.inc > 30) || (lat && lat.lat < 60)) {
+        if (tilts.some(x => x.inc > 30) || spots.some(x => x.lat < 60)) {
           return {
             level: 'warn',
             message:

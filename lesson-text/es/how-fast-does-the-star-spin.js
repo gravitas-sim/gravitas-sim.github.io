@@ -104,7 +104,7 @@ export default {
     },
     'which-changes-the-period': {
       title: 'Inclina el eje y luego mueve la mancha',
-      body: 'El panel se abre con el eje inclinado, la mancha a 30 grados de latitud y la rotación diferencial activada. Primero mueve <strong>solo</strong> la <strong>Inclinación del eje de giro</strong> a 30 grados o menos y toma la atenuación y el periodo. Luego pulsa <em>Volver al inicio</em>, mueve <strong>solo</strong> la <strong>Latitud de la mancha</strong> a 60 grados o más, y toma las mismas dos lecturas.',
+      body: 'El panel se abre con el eje inclinado, la mancha a 30 grados de latitud y la rotación diferencial activada. Primero mueve <strong>solo</strong> la <strong>Inclinación del eje de giro</strong> a 30 grados o menos y toma la atenuación y el periodo. Luego usa <em>Devolver el instrumento a su posición inicial</em>, mueve <strong>solo</strong> la <strong>Latitud de la mancha</strong> a 60 grados o más, y toma las mismas dos lecturas.',
       fields: [
         {
           label: 'Atenuación tras inclinar el eje, por ciento',

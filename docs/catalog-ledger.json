@@ -2288,7 +2288,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "eba88ef602d39391ee4802e8b7ae662386c08d541764f781e60bbb92d57a9445"
     },
     {
       "id": "investigation:from-photons-to-a-number",
@@ -2883,7 +2883,7 @@
       "open_items": [],
       "questions": {
         "Q1": "Yes: the student reads the period from the periodogram, predicts how many dips the record will show before the light curve is opened, then tips the spin axis alone and moves the spot alone, taking the dimming and the period each time; a paragraph could not show the period holding under a tilt while the dimming moves, nor the same dimming at two tilts.",
-        "Q2": "The canvas is quiet; the panel names the tilt of the spin axis and the spot latitude as the settings to change, the rows that carry the answers (Period found, Dimming from the spots, Period of the spot's latitude) and a Back to start button; each step says which control to move and which rows to read, and the panel's note states the window of days and no period.",
+        "Q2": "The canvas is quiet; the panel names the tilt of the spin axis and the spot latitude as the settings to change, the rows that carry the answers (Period found, Dimming from the spots, Period of the spot's latitude) and a button that returns the instrument to its starting position; each step says which control to move and which rows to read, and the panel's note states the window of days and no period.",
         "Q3": "The rows, the captured readings and the checks use one model (a sphere with round dark spots, quadratic limb darkening and one rotation axis); the windows in the checks are recomputed from the kernel in tests/stellarActivityLessons.test.js over fifteen tilt and latitude settings, and the period of the chosen latitude is the model's own rule.",
         "Q4": "The student decides how many dips the record will show (from the period they read), what tipping the axis alone will do, which tilt (30 degrees or less) and which latitude (60 degrees or more) to take the two readings at, one setting moved at a time (a pair taken with a second setting moved, or with a setting that did not move far enough, is refused in words), and which latitude and differential rotation to read an unevenly turning star at (any setting whose readings agree with the model); and they say which reading a light curve recovers (the period) and which it cannot separate (a tilt, a size and a brightness from the dimming alone). Decision flag: YES.",
         "Q5": "Each deeper step names what the student decides (`decides` in the source): the readings of the second star are the instrument's and the step says so; the reason for the widened interval, the fold on twice the period, the alias the baseline cannot test and the equator behind a spot's period are each judged from readings the student takes or from what the model's rule needs, and none is a copied number."
@@ -2949,7 +2949,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "418a64b8d3a457f48be42e8c9b959724d924a8eaac7b6d6234fb66f7848becbe"
     },
     {
       "id": "investigation:how-hot-is-the-day-side",
