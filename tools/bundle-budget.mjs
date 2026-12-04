@@ -162,7 +162,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3364.7,
+    limit: 3367.1,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -823,7 +823,8 @@ const BUDGETS = [
       '\n\nThe moons, rings and resonances scenario cards (D-R4-801-01): raised from 3358.3 to 3358.4 KB, the measurement by CI of the branch (3,438,975 bytes), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1372.6 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox body editor (D-R4-476-02): raised from 3358.4 to 3364.4 KB, the measurement by CI of the branch (head 66f0f0eee): 3,445,138 bytes gzipped, rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised to 1378.6 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe scale-model card wording (D-R4-466-04): raised from 3364.4 to 3364.5 KB, the measurement by CI of the branch (head 928c1eb3d): 3,445,165 bytes gzipped, rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised to 1378.7 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe lesson-scene numerics (D-R4-345-09): raised from 3364.5 to 3364.7 KB, the measurement by CI of the branch (head ff94616cd): 3,445,392 bytes gzipped (3364.64 KB), rounded up to 0.1 KB, a grant of 0.2 KB with the cumulative cap raised to 1378.9 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe lesson-scene numerics (D-R4-345-09): raised from 3364.5 to 3364.7 KB, the measurement by CI of the branch (head ff94616cd): 3,445,392 bytes gzipped (3364.64 KB), rounded up to 0.1 KB, a grant of 0.2 KB with the cumulative cap raised to 1378.9 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe stellar interiors lessons (D-R4-379-CI-02): raised from 3364.7 to 3367.1 KB, the measurement by CI of the branch (head f847e3a2b, run 47333144458): 3,447,841 bytes gzipped (3367.03 KB), rounded up to 0.1 KB, a grant of 2.4 KB with the cumulative cap raised to 1381.3 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 
