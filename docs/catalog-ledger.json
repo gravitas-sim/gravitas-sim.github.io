@@ -2299,7 +2299,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "074a9951032350562432b05159597bb05cb796cbe2914ae1fa1940e2d60af37a"
+      "hash": "c98bf191b34cd8481a209fe5e2170b6ec7971906ad4e7e1348133f1a7fb8c41e"
     },
     {
       "id": "investigation:goldilocks-question",
@@ -2993,7 +2993,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "262ca3b58448a55f29bbc612c63f119eff51af41b2f676e3c805f980ec12a90b"
+      "hash": "9ecd2f74d36ebf208eb4f2e3021dff9651d6142c83d90cc8b7379d91152fa9e5"
     },
     {
       "id": "investigation:inside-a-star",
@@ -8058,7 +8058,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "0d3fee0920269cbf46057e663359d66e06d6ec75f9103b7972243b8180d9d778"
+      "hash": "97cb9156e4407f4cc54ea3f96998b86e5a73627664665c7030deffd6b27585b0"
     },
     {
       "id": "investigation:when-orbits-lock",
