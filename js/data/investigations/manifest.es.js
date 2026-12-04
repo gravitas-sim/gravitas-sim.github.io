@@ -318,8 +318,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/color-and-temperature.webp',
     depths: 3,
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 13,
+    gradedCount: 11,
     objectiveCount: 5,
   },
   {

@@ -156,10 +156,7 @@
       "centralExperimentId": "ce.tides",
       "object": "moon",
       "control": "tide-strength/dist",
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "quantity": "tidal stretch at four distances the student chooses, at least a factor of four apart, with the companion's mass held, and at three masses with the distance held; the stretch is taken from the panel, which gives one over the distance cubed and the mass once",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -397,15 +394,16 @@
       "leakFree": true
     },
     "color-and-temperature": {
+      "canvas": ["portrait", "quiet"],
       "centralExperimentId": "ce.color-and-temperature",
       "object": "panel:blackbody",
       "control": "blackbody/T",
-      "quantity": "the peak wavelength at three temperatures, and its product with the temperature",
+      "quantity": "the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-peak", "three-peaks"],
+      "loop": ["predict-the-peak", "choose-three-peaks"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which three temperatures to set (any three whose hottest is at least three times the coolest are accepted) and when to take each peak; then how to turn a synthetic star's peak wavelength and B − V into two temperatures, whether the star behaves as a blackbody when they disagree, and which reading a faint star can use.",
       "leakFree": true
     },
     "the-turning-sky": {
@@ -469,6 +467,7 @@
       "leakFree": true
     },
     "lines-and-motion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.lines-and-motion",
       "object": "panel:spectrum-viewer",
       "control": "spectrum-viewer/src",
@@ -477,10 +476,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-shift", "measure-one-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which synthetic star to open and which line to zoom on, how to read each star's shift from its H-alpha line, whether a shift is larger than its own uncertainty, and what to do to settle a star whose shift is not.",
       "leakFree": true
     },
     "what-a-spectrum-is-made-of": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-spectrum-is-made-of",
       "object": "panel:kirchhoff",
       "control": "kirchhoff/Tc",
@@ -489,7 +489,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-cloud", "measure-two-clouds"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which cloud temperature to set against a 6,000 K source and which line to read, what to compare the center of the line with, and what a cloud at the source's own temperature leaves.",
       "leakFree": false
     },
     "the-suns-motion": {

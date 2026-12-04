@@ -1,0 +1,1257 @@
+{
+ "id": "color-and-temperature",
+ "locale": "es",
+ "title": "Color y temperatura",
+ "steps": 17,
+ "depths": [
+  [
+   "core",
+   13
+  ],
+  [
+   "quantitative",
+   15
+  ],
+  [
+   "advanced",
+   17
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "predict-the-peak",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "peak-of-4000",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 15,
+   "grades": [
+    [
+     "724,4",
+     true,
+     "correct",
+     724.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "731,9",
+     true,
+     "correct",
+     731.9,
+     null,
+     false,
+     null
+    ],
+    [
+     "769,4",
+     false,
+     "incorrect",
+     769.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "724,4 nm",
+     true,
+     "correct",
+     724.4,
+     "nm",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "temperature-from-peak",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 150,
+   "grades": [
+    [
+     "7626",
+     true,
+     "correct",
+     7626,
+     null,
+     false,
+     null
+    ],
+    [
+     "7701",
+     true,
+     "correct",
+     7701,
+     null,
+     false,
+     null
+    ],
+    [
+     "8076",
+     false,
+     "incorrect",
+     8076,
+     null,
+     false,
+     null
+    ],
+    [
+     "7626 K",
+     true,
+     "correct",
+     7626,
+     "K",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "why-not-green",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "temperature-from-color",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 250,
+   "grades": [
+    [
+     "5000",
+     true,
+     "correct",
+     5000,
+     null,
+     false,
+     null
+    ],
+    [
+     "5125",
+     true,
+     "correct",
+     5125,
+     null,
+     false,
+     null
+    ],
+    [
+     "5750",
+     false,
+     "incorrect",
+     5750,
+     null,
+     false,
+     null
+    ],
+    [
+     "5000 K",
+     true,
+     "correct",
+     5000,
+     "K",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "which-to-trust",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "real-stars-differ",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "power-and-size",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.01,
+   "grades": [
+    [
+     "0,216",
+     true,
+     "correct",
+     0.216,
+     null,
+     false,
+     null
+    ],
+    [
+     "0,221",
+     true,
+     "correct",
+     0.221,
+     null,
+     false,
+     null
+    ],
+    [
+     "0,246",
+     false,
+     "incorrect",
+     0.246,
+     null,
+     false,
+     null
+    ],
+    [
+     "0,216 L☉",
+     true,
+     "correct",
+     0.216,
+     "L☉",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "size-from-light",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 25,
+   "grades": [
+    [
+     "813",
+     true,
+     "correct",
+     813,
+     null,
+     false,
+     null
+    ],
+    [
+     "825,5",
+     true,
+     "correct",
+     825.5,
+     null,
+     false,
+     null
+    ],
+    [
+     "888",
+     false,
+     "incorrect",
+     888,
+     null,
+     false,
+     null
+    ],
+    [
+     "813 R☉",
+     true,
+     "correct",
+     813,
+     "R☉",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "color-in-two-bands",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.03,
+   "grades": [
+    [
+     "0,91",
+     true,
+     "correct",
+     0.91,
+     null,
+     false,
+     null
+    ],
+    [
+     "0,925",
+     true,
+     "correct",
+     0.925,
+     null,
+     false,
+     null
+    ],
+    [
+     "1",
+     false,
+     "incorrect",
+     1,
+     null,
+     false,
+     null
+    ],
+    [
+     "0,91 mag",
+     true,
+     "correct",
+     0.91,
+     "mag",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "two-systems",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "one-sentence",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "color-and-temperature",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": "724,4",
+    "color-and-temperature:peak-of-4000:locale": "es",
+    "color-and-temperature:temperature-from-peak": "7626",
+    "color-and-temperature:temperature-from-peak:locale": "es",
+    "color-and-temperature:why-not-green": 0,
+    "color-and-temperature:temperature-from-color": "5000",
+    "color-and-temperature:temperature-from-color:locale": "es",
+    "color-and-temperature:which-to-trust": 0,
+    "color-and-temperature:real-stars-differ": 0,
+    "color-and-temperature:power-and-size": "0,216",
+    "color-and-temperature:power-and-size:locale": "es",
+    "color-and-temperature:size-from-light": "813",
+    "color-and-temperature:size-from-light:locale": "es",
+    "color-and-temperature:color-in-two-bands": "0,91",
+    "color-and-temperature:color-in-two-bands:locale": "es",
+    "color-and-temperature:two-systems": 1,
+    "color-and-temperature:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": 1,
+    "color-and-temperature:temperature-from-peak": 1,
+    "color-and-temperature:why-not-green": 1,
+    "color-and-temperature:temperature-from-color": 1,
+    "color-and-temperature:which-to-trust": 1,
+    "color-and-temperature:real-stars-differ": 1,
+    "color-and-temperature:power-and-size": 1,
+    "color-and-temperature:size-from-light": 1,
+    "color-and-temperature:color-in-two-bands": 1,
+    "color-and-temperature:two-systems": 1
+   },
+   "visited": [
+    "everything-glows",
+    "predict-the-peak",
+    "choose-three-peaks",
+    "peak-of-4000",
+    "temperature-from-peak",
+    "why-not-green",
+    "three-colors",
+    "temperature-from-color",
+    "which-thermometer",
+    "which-to-trust",
+    "real-stars-differ",
+    "power-and-size",
+    "size-from-light",
+    "color-in-two-bands",
+    "two-systems",
+    "one-sentence",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": "724,4",
+    "color-and-temperature:peak-of-4000:locale": "es",
+    "color-and-temperature:temperature-from-peak": "7626",
+    "color-and-temperature:temperature-from-peak:locale": "es",
+    "color-and-temperature:why-not-green": 0,
+    "color-and-temperature:temperature-from-color": "5000",
+    "color-and-temperature:temperature-from-color:locale": "es",
+    "color-and-temperature:which-to-trust": 0,
+    "color-and-temperature:real-stars-differ": 0,
+    "color-and-temperature:power-and-size": "0,216",
+    "color-and-temperature:power-and-size:locale": "es",
+    "color-and-temperature:size-from-light": "813",
+    "color-and-temperature:size-from-light:locale": "es",
+    "color-and-temperature:color-in-two-bands": "0,91",
+    "color-and-temperature:color-in-two-bands:locale": "es",
+    "color-and-temperature:two-systems": 1,
+    "color-and-temperature:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": 1,
+    "color-and-temperature:temperature-from-peak": 1,
+    "color-and-temperature:why-not-green": 1,
+    "color-and-temperature:temperature-from-color": 1,
+    "color-and-temperature:which-to-trust": 1,
+    "color-and-temperature:real-stars-differ": 1,
+    "color-and-temperature:power-and-size": 1,
+    "color-and-temperature:size-from-light": 1,
+    "color-and-temperature:color-in-two-bands": 1,
+    "color-and-temperature:two-systems": 1
+   },
+   "visited": [
+    "choose-three-peaks",
+    "color-in-two-bands",
+    "everything-glows",
+    "one-sentence",
+    "peak-of-4000",
+    "power-and-size",
+    "predict-the-peak",
+    "real-stars-differ",
+    "size-from-light",
+    "temperature-from-color",
+    "temperature-from-peak",
+    "three-colors",
+    "two-systems",
+    "what-you-worked-out",
+    "which-thermometer",
+    "which-to-trust",
+    "why-not-green"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "color-and-temperature",
+    "title": "Color y temperatura",
+    "stepCount": 17
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "everything-glows",
+     "predict-the-peak",
+     "choose-three-peaks",
+     "peak-of-4000",
+     "temperature-from-peak",
+     "why-not-green",
+     "three-colors",
+     "temperature-from-color",
+     "which-thermometer",
+     "which-to-trust",
+     "real-stars-differ",
+     "power-and-size",
+     "size-from-light",
+     "color-in-two-bands",
+     "two-systems",
+     "one-sentence",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "color-and-temperature:predict-the-peak": 1,
+     "color-and-temperature:peak-of-4000": "724,4",
+     "color-and-temperature:peak-of-4000:locale": "es",
+     "color-and-temperature:temperature-from-peak": "7626",
+     "color-and-temperature:temperature-from-peak:locale": "es",
+     "color-and-temperature:why-not-green": 0,
+     "color-and-temperature:temperature-from-color": "5000",
+     "color-and-temperature:temperature-from-color:locale": "es",
+     "color-and-temperature:which-to-trust": 0,
+     "color-and-temperature:real-stars-differ": 0,
+     "color-and-temperature:power-and-size": "0,216",
+     "color-and-temperature:power-and-size:locale": "es",
+     "color-and-temperature:size-from-light": "813",
+     "color-and-temperature:size-from-light:locale": "es",
+     "color-and-temperature:color-in-two-bands": "0,91",
+     "color-and-temperature:color-in-two-bands:locale": "es",
+     "color-and-temperature:two-systems": 1,
+     "color-and-temperature:one-sentence": "A fixed sentence for the golden."
+    },
+    "attempts": {
+     "color-and-temperature:predict-the-peak": 1,
+     "color-and-temperature:peak-of-4000": 1,
+     "color-and-temperature:temperature-from-peak": 1,
+     "color-and-temperature:why-not-green": 1,
+     "color-and-temperature:temperature-from-color": 1,
+     "color-and-temperature:which-to-trust": 1,
+     "color-and-temperature:real-stars-differ": 1,
+     "color-and-temperature:power-and-size": 1,
+     "color-and-temperature:size-from-light": 1,
+     "color-and-temperature:color-in-two-bands": 1,
+     "color-and-temperature:two-systems": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "everything-glows",
+     "fingerprint": "read|-|blackbody|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "predict-the-peak",
+     "fingerprint": "predict|-|blackbody|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 2,
+     "sid": "choose-three-peaks",
+     "fingerprint": "measure|-|blackbody|-|t1+p1+t2+p2+t3+p3+prod|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "peak-of-4000",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=724.4;t=15;u=nm",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "temperature-from-peak",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=7626;t=150;u=K",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "why-not-green",
+     "fingerprint": "question|choice|blackbody|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 6,
+     "sid": "three-colors",
+     "fingerprint": "measure|-|blackbody|-|c3+c6+c10|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "temperature-from-color",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=5000;t=250;u=K",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "which-thermometer",
+     "fingerprint": "measure|-|blackbody|-|tpeak+tcolor|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "which-to-trust",
+     "fingerprint": "question|choice|blackbody|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 10,
+     "sid": "real-stars-differ",
+     "fingerprint": "question|choice|blackbody|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 11,
+     "sid": "power-and-size",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=0.216;t=0.01;u=L☉",
+     "optionCount": null
+    },
+    {
+     "index": 12,
+     "sid": "size-from-light",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=813;t=25;u=R☉",
+     "optionCount": null
+    },
+    {
+     "index": 13,
+     "sid": "color-in-two-bands",
+     "fingerprint": "question|numeric|blackbody|-|-|-|a=0.91;t=0.03;u=mag",
+     "optionCount": null
+    },
+    {
+     "index": 14,
+     "sid": "two-systems",
+     "fingerprint": "question|choice|blackbody|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 15,
+     "sid": "one-sentence",
+     "fingerprint": "question|short|blackbody|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 16,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|-|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": "724,4",
+    "color-and-temperature:peak-of-4000:locale": "es",
+    "color-and-temperature:temperature-from-peak": "7626",
+    "color-and-temperature:temperature-from-peak:locale": "es",
+    "color-and-temperature:why-not-green": 0,
+    "color-and-temperature:temperature-from-color": "5000",
+    "color-and-temperature:temperature-from-color:locale": "es",
+    "color-and-temperature:which-to-trust": 0,
+    "color-and-temperature:real-stars-differ": 0,
+    "color-and-temperature:power-and-size": "0,216",
+    "color-and-temperature:power-and-size:locale": "es",
+    "color-and-temperature:size-from-light": "813",
+    "color-and-temperature:size-from-light:locale": "es",
+    "color-and-temperature:color-in-two-bands": "0,91",
+    "color-and-temperature:color-in-two-bands:locale": "es",
+    "color-and-temperature:two-systems": 1,
+    "color-and-temperature:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "color-and-temperature:predict-the-peak": 1,
+    "color-and-temperature:peak-of-4000": 1,
+    "color-and-temperature:temperature-from-peak": 1,
+    "color-and-temperature:why-not-green": 1,
+    "color-and-temperature:temperature-from-color": 1,
+    "color-and-temperature:which-to-trust": 1,
+    "color-and-temperature:real-stars-differ": 1,
+    "color-and-temperature:power-and-size": 1,
+    "color-and-temperature:size-from-light": 1,
+    "color-and-temperature:color-in-two-bands": 1,
+    "color-and-temperature:two-systems": 1
+   },
+   "visited": [
+    "choose-three-peaks",
+    "color-in-two-bands",
+    "everything-glows",
+    "one-sentence",
+    "peak-of-4000",
+    "power-and-size",
+    "predict-the-peak",
+    "real-stars-differ",
+    "size-from-light",
+    "temperature-from-color",
+    "temperature-from-peak",
+    "three-colors",
+    "two-systems",
+    "what-you-worked-out",
+    "which-thermometer",
+    "which-to-trust",
+    "why-not-green"
+   ],
+   "stepIndex": 16,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-color-and-temperature",
+  "record": {
+   "ids": [
+    "golden-color-and-temperature"
+   ],
+   "rows": [
+    [
+     "golden-color-and-temperature",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "841733c3f433421293bdc6df6cdba40730b97351331b7e521df2bdec32acd31f"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-peak",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "peak-of-4000",
+     "value": "724,4",
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-peak",
+     "value": "7626",
+     "locale": "es"
+    },
+    {
+     "sid": "why-not-green",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-color",
+     "value": "5000",
+     "locale": "es"
+    },
+    {
+     "sid": "which-to-trust",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "real-stars-differ",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "power-and-size",
+     "value": "0,216",
+     "locale": "es"
+    },
+    {
+     "sid": "size-from-light",
+     "value": "813",
+     "locale": "es"
+    },
+    {
+     "sid": "color-in-two-bands",
+     "value": "0,91",
+     "locale": "es"
+    },
+    {
+     "sid": "two-systems",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-peak",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "peak-of-4000",
+     "value": "724,4",
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-peak",
+     "value": "7626",
+     "locale": "es"
+    },
+    {
+     "sid": "why-not-green",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-color",
+     "value": "5000",
+     "locale": "es"
+    },
+    {
+     "sid": "which-to-trust",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "real-stars-differ",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "power-and-size",
+     "value": "0,216",
+     "locale": "es"
+    },
+    {
+     "sid": "size-from-light",
+     "value": "813",
+     "locale": "es"
+    },
+    {
+     "sid": "color-in-two-bands",
+     "value": "0,91",
+     "locale": "es"
+    },
+    {
+     "sid": "two-systems",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "841733c3f433421293bdc6df6cdba40730b97351331b7e521df2bdec32acd31f",
+     "i": [
+      "golden-color-and-temperature"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-color-and-temperature",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-peak",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "peak-of-4000",
+     "value": "724,4",
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-peak",
+     "value": "7626",
+     "locale": "es"
+    },
+    {
+     "sid": "why-not-green",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-color",
+     "value": "5000",
+     "locale": "es"
+    },
+    {
+     "sid": "which-to-trust",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "real-stars-differ",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "power-and-size",
+     "value": "0,216",
+     "locale": "es"
+    },
+    {
+     "sid": "size-from-light",
+     "value": "813",
+     "locale": "es"
+    },
+    {
+     "sid": "color-in-two-bands",
+     "value": "0,91",
+     "locale": "es"
+    },
+    {
+     "sid": "two-systems",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-peak",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "peak-of-4000",
+     "value": "724,4",
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-peak",
+     "value": "7626",
+     "locale": "es"
+    },
+    {
+     "sid": "why-not-green",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "temperature-from-color",
+     "value": "5000",
+     "locale": "es"
+    },
+    {
+     "sid": "which-to-trust",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "real-stars-differ",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "power-and-size",
+     "value": "0,216",
+     "locale": "es"
+    },
+    {
+     "sid": "size-from-light",
+     "value": "813",
+     "locale": "es"
+    },
+    {
+     "sid": "color-in-two-bands",
+     "value": "0,91",
+     "locale": "es"
+    },
+    {
+     "sid": "two-systems",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "es"
+    }
+   ]
+  }
+ }
+}

@@ -18,6 +18,8 @@ export default {
   steps: [
     {
       sid: 'planck-floor',
+      decides:
+        'Which brightness the center of a thick line settles at: the source’s or the cloud’s own.',
       after: 'what-flipped-it',
       depth: 'quantitative',
       type: 'question',
@@ -52,14 +54,14 @@ export default {
     },
     {
       sid: 'equivalent-width',
+      decides: 'Which settings and which row give the light a line removes.',
       after: 'planck-floor',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'How much light the line removes',
-      body: `The <strong>equivalent width</strong> of a line is the width of a
-             rectangle as tall as the continuum that holds the same area as the
-             line: the light the line removes, in Å. The demonstrator measures
+      body: `The <strong>equivalent width</strong> is the light a line removes,
+             in Å, as defined in Lines and Motion. The demonstrator measures
              it with the same node as the spectrum viewer. Set a 6,000&nbsp;K
              source seen through a 4,000&nbsp;K cloud with gas 3, zoom on
              H-alpha, and read it.`,
@@ -79,6 +81,8 @@ export default {
     },
     {
       sid: 'ew-zero',
+      decides:
+        'At what cloud temperature a line changes from dark to bright, and why there.',
       after: 'equivalent-width',
       depth: 'quantitative',
       type: 'question',
@@ -112,6 +116,8 @@ export default {
     },
     {
       sid: 'boltzmann-ratio',
+      decides:
+        'Which two cloud temperatures to compare, and in which order, to count how many more atoms can absorb.',
       after: 'ew-zero',
       depth: 'quantitative',
       type: 'question',
@@ -146,6 +152,7 @@ export default {
     },
     {
       sid: 'same-patch',
+      decides: 'Which quantity stays fixed while the line changes sign.',
       after: 'boltzmann-ratio',
       depth: 'advanced',
       type: 'question',
@@ -176,6 +183,8 @@ export default {
     },
     {
       sid: 'real-balmer-ratio',
+      decides:
+        'Which two stars’ widths to set against the model, and which way up the ratio goes.',
       after: 'same-patch',
       depth: 'advanced',
       type: 'question',
@@ -203,6 +212,8 @@ export default {
     },
     {
       sid: 'model-misses',
+      decides:
+        'Which two effects account for the gap between the model and the stars.',
       after: 'real-balmer-ratio',
       depth: 'advanced',
       type: 'question',

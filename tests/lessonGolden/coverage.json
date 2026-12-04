@@ -14,6 +14,7 @@
     "weighing-stars",
     "a-night-at-the-telescope",
     "butterfly-effect",
+    "color-and-temperature",
     "extending-an-experiment",
     "propose-an-observation",
     "retrograde-motion",
@@ -228,6 +229,9 @@
     "butterfly-effect": [
       "key:explore.rubric"
     ],
+    "color-and-temperature": [
+      "key:measure.picture"
+    ],
     "extending-an-experiment": [
       "key:measure.compute"
     ],
@@ -310,16 +314,16 @@
   ],
   "totals": {
     "investigations": 124,
-    "steps": 2015,
+    "steps": 2017,
     "activityCuts": 6,
-    "lessonTokens": 184,
+    "lessonTokens": 185,
     "activityTokens": 29,
     "stepTypes": {
       "read": 379,
       "predict": 213,
-      "measure": 529,
+      "measure": 530,
       "ellipse": 1,
-      "question": 750,
+      "question": 751,
       "explore": 142,
       "wedges": 1
     }

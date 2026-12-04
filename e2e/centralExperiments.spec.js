@@ -168,12 +168,14 @@ test.describe('the central experiment of each investigation', () => {
     expect(at[6000] / at[12000]).toBeCloseTo(2, 2);
     expect(at[6000] * 6000).toBeCloseTo(2897772, -3);
 
-    // 4. the evidence, written down and kept
-    const evidence = {
-      p3: at[3000].toFixed(1),
-      p6: at[6000].toFixed(1),
-      p12: at[12000].toFixed(1),
-    };
+    // 4. the evidence, written down and kept: three temperatures of the
+    // student's own choosing, each with the peak the instrument gave
+    const temperatures = [3000, 6000, 12000];
+    const evidence = {};
+    temperatures.forEach((T, i) => {
+      evidence[`t${i + 1}`] = String(T);
+      evidence[`p${i + 1}`] = at[T].toFixed(1);
+    });
     await recordFields(page, id, measureSid, evidence);
     await expectEvidenceRetained(page, id, measureSid, evidence);
 

@@ -1356,8 +1356,8 @@
         "js/data/investigations/es/color-and-temperature.js"
       ],
       "instrument_files": ["js/lightWidgets.js"],
-      "depths": { "core": 11, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 11, "deeper": 4 },
+      "depths": { "core": 13, "quantitative": 2, "advanced": 2 },
+      "spanish_steps": { "core": 13, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 0 }],
       "courses": [
@@ -1377,22 +1377,96 @@
           "note": "Answer printed to more places than its tolerance resolves; reword the displayed precision only"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what heating does to a blackbody's peak, chooses three temperatures and takes the peak at each from the live blackbody instrument, finds that peak times temperature does not change, then turns a synthetic star's peak wavelength and B − V into two temperatures and decides whether it is a blackbody: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The instrument opens at a temperature that is none of the answers (8,000 K, then 12,000 K where the answer is 7,626 K); each peak has a Take button that reads the instrument's own row; the prediction is held until the student's own three readings; the synthetic star's body says it is synthetic and not observed, and its two numbers are the instrument's output at two different temperatures.",
+        "Q3": "Steps, instrument rows and the portrait speak of the same peak wavelength (nm), temperature (K) and B − V; the star is called synthetic wherever it appears; Spanish uses the decimal comma (414,0 nm, 0,676). The portrait's description names no temperature.",
+        "Q4": "The student chooses the three temperatures (any three whose hottest is at least three times the coolest are accepted) and when to take each peak, how to turn a peak and a color index into two temperatures, whether the star behaves as a blackbody when they disagree, and which reading a faint star can use; each can be done badly (three close temperatures, a peak at another setting, averaging the two, trusting the peak for a star with no spectrum).",
+        "Q5": "Met by the deeper steps: the Stefan-Boltzmann chain (power-and-size, size-from-light) stays arithmetic on given values and says so in its `decides`; the two-band step (color-in-two-bands, two-systems) is the real inference, a number that belongs to a named system. Each deeper step carries a decision."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (378): the instrument opens at 8,000 K on the steps that read a peak and a color (choose-three-peaks, peak-of-4000, why-not-green, which-thermometer, which-to-trust) and at 12,000 K on temperature-from-peak, so no opening state shows the answer (before, peak-of-4000 opened at 4,000 K and temperature-from-peak at 7,626 K, each the answer's own temperature).",
+        "L3": "HOLDS (378): nothing is staged before three-colors; the three stars are drawn in their colors from three-colors on, with neutral names (Star A, B, C) and a description that names no temperature, so no colored, labeled star states the direction before the student has measured a peak or a color.",
+        "L4": "HOLDS (378): why-not-green asks first, from the peak the student reads at the Sun's temperature; the 502 nm and the green moved to its because (verified: 2,897,772 nm·K ÷ 5,772 K = 502.04 nm, the instrument's row, tests/lightInvestigations.test.js). choose-three-peaks and which-thermometer name no result; the verdict on the two thermometers is in the because of which-to-trust.",
+        "L5": "HOLDS (378): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-26); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: three temperatures of the student's own choosing and their peaks taken from the instrument with provenance (Take, source tool `peak`); the synthetic star's two readings are values the instrument gives at two temperatures, not invented.",
+        "T2: the first prediction (predict-the-peak) returns at choose-three-peaks, beside the student's own three readings (K3, fallback form: the existing verdict box).",
+        "T5: authored feedback for three close temperatures (refused with a message that says to spread them; the hottest at least three times the coolest) and for a peak that does not go with its temperature; the verdict step has two named misconceptions (the readings agree; average them).",
+        "T6: canvas quiet to three-colors, a portrait after it (K7).",
+        "T7: the synthetic star is labeled synthetic and not observed in the body of which-thermometer, and nothing about it is presented as a measurement.",
+        "RECORDED: validate messages are English in both languages, as every message of this lesson already was (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student chooses the temperatures and decides which of two readings to trust; the Sun's peak is read before it is explained; the stars are a portrait after the colors are measured (register D-R4-378-01 to 04). Corrections I's rewording of the same steps (D-R4-300-26) is kept.",
+      "step_revisions": [
+        {
+          "sid": "everything-glows",
+          "change": "REWORDED: quiet canvas; the three hypothetical stars and their temperatures are no longer announced; the instrument opens at 8,000 K."
+        },
+        {
+          "sid": "predict-the-peak",
+          "change": "REWORDED: quiet canvas; the held prediction is revealed at choose-three-peaks."
+        },
+        {
+          "sid": "three-peaks",
+          "change": "REVISED: retired, successor choose-three-peaks (3.1); the student no longer reads three prescribed temperatures."
+        },
+        {
+          "sid": "choose-three-peaks",
+          "change": "NEW ID: any three temperatures whose hottest is at least three times the coolest, each with its peak taken from the instrument; authored feedback for a narrow set."
+        },
+        {
+          "sid": "peak-of-4000",
+          "change": "REWORDED: the instrument opens at 8,000 K, not at the temperature whose peak is the answer."
+        },
+        {
+          "sid": "temperature-from-peak",
+          "change": "REWORDED: the instrument opens at 12,000 K, not at the answer's own temperature."
+        },
+        {
+          "sid": "why-not-green",
+          "change": "REWORDED: the student sets the Sun's temperature and reads the peak first; the 502 nm and the word green move to the because. Same question, options and answer."
+        },
+        {
+          "sid": "three-colors",
+          "change": "REWORDED: opens the portrait of three stars in their colors (canvas portrait)."
+        },
+        {
+          "sid": "which-thermometer",
+          "change": "INSERTED: a synthetic star given by a peak wavelength and a B − V, each the instrument's output at a different temperature; the student turns each into a temperature."
+        },
+        {
+          "sid": "which-to-trust",
+          "change": "INSERTED: whether the star behaves as a blackbody and which reading a faint star can use."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: says what a disagreement between the two thermometers means."
+        },
+        {
+          "sid": "power-and-size",
+          "change": "REWORDED: `decides` added (K9 form C); recorded as arithmetic."
+        },
+        {
+          "sid": "size-from-light",
+          "change": "REWORDED: `decides` added (K9 form C); recorded as arithmetic."
+        },
+        {
+          "sid": "color-in-two-bands",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "two-systems",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "47e3aec18462521259dc6bbc5b8ccc5f703a6c39dd959013e725648a86b1f522"
     },
     {
       "id": "investigation:comets-and-the-sun",
@@ -3739,22 +3813,49 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student reads real A- and G-star spectra for the lines they name, predicts which way a recession moves a line, measures two synthetic stars' H-alpha shifts, reads a third star's shift against its own uncertainty and says what would settle it: measured on the live spectrum viewer, which a paragraph could not show.",
+        "Q2": "Each step names the star, the line and the row to read; the prediction is held until the two measurements; the viewer opens on the star the step names.",
+        "Q3": "Viewer, steps and lines speak of the same star numbers, wavelengths in Å and velocities in km/s with the sign for direction; the equivalent width is defined once, here, and what-a-spectrum-is-made-of points back.",
+        "Q4": "The student chooses which star and line to open, reads the sign of each shift from where the line sits against its rest wavelength, decides whether a shift exceeds its uncertainty, and writes what to do about star 3; each can be done badly (the sign dropped, a small shift read as zero).",
+        "Q5": "Met by the deeper steps (the relativistic form, a weighted mean of two lines, the equivalent width, a real star against the catalog, and the frame of the correction); each carries a decision in `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (378): the viewer opens on the source each step names, as before.",
+        "L3": "UNCHANGED (378): predict-the-shift comes before any shift is shown.",
+        "L4": "HOLDS (378): which-way no longer states star 2's velocity or its observed wavelength; the student reads the offset from the line against the rest wavelength, which the step still gives (a laboratory fact), and the because carries the conclusion.",
+        "L5": "UNCHANGED (378): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the shift prediction returns at measure-one-shift, as before; no step was re-tasked.",
+        "T5: star-three's misconception feedback (small is not zero) is unchanged.",
+        "T6: quiet canvas to the end (K7): the three placeholder stars and the sentence that called them placeholders are removed."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. which-way stops stating the answer's evidence; the placeholder stars are gone (quiet canvas); the equivalent width is defined here and pointed to from the next lesson; the deeper steps carry decisions (register D-R4-378-02, -04). star-three, the weighted mean and the catalog comparison are as they were.",
+      "step_revisions": [
+        {
+          "sid": "light-by-wavelength",
+          "change": "REWORDED: the sentence that called the three stars on the canvas placeholders is removed; quiet canvas."
+        },
+        {
+          "sid": "which-way",
+          "change": "REWORDED: the student reads star 2's sign from where its H-alpha line sits against the rest wavelength; the negative velocity and the observed wavelength are no longer stated. Same task, evidence and answer."
+        },
+        {
+          "sid": "how-wide-is-wide",
+          "change": "REWORDED: unchanged text; now the one place where the equivalent width is defined."
+        },
+        {
+          "sid": "fast-galaxy",
+          "change": "REWORDED: `decides` added (K9 form C); likewise two-lines-one-star, how-wide-is-wide, a-real-star-two-lines, against-the-catalog and whose-frame."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2886222a2f13c0db7841a1b87b4e67c4ab4dc999c52fdfdd4beffab4033b02cd"
     },
     {
       "id": "investigation:listening-to-spacetime",
@@ -7435,22 +7536,45 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what a cool cloud does to a hot source, measures the center of H-alpha through a cool and a hot cloud on the live demonstrator, sees the same gas make a dark and a bright line, and sets the model against two real stars: measured on the demonstrator, which a paragraph could not show.",
+        "Q2": "Each step names the source, the cloud, the gas and the line, and the row to read; the prediction is held until the two measurements.",
+        "Q3": "Demonstrator, steps and viewer speak of the same temperatures (K), gas amount, percent of the source's brightness and Å; the equivalent width is the one defined in Lines and Motion.",
+        "Q4": "The student chooses the cloud temperature against the source's, which line to zoom on and which row to read, what the center is compared with, and what a cloud at the source's own temperature leaves; each can be done badly (the wrong mode, the wrong line, a thickness mistaken for a temperature).",
+        "Q5": "Met by the deeper steps: the Planck floor, the equivalent width, where it changes sign, the Boltzmann count, the part of the width that does not change sign, and the model against two real stars with the two effects it leaves out; each carries a decision in `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (378): the demonstrator opens on the preset each step names, as before.",
+        "L3": "UNCHANGED (378): predict-the-cloud comes before any cloud is measured.",
+        "L4": "UNCHANGED (378): no step was re-tasked. Two deeper steps, planck-floor and real-balmer-ratio, still contain the number their rules accept; they were left as they are by this prompt (ratchet unchanged).",
+        "L5": "UNCHANGED (378): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the cloud prediction returns at measure-two-clouds, as before.",
+        "T6: quiet canvas to the end (K7): the two placeholder stars and the sentences that called them placeholders are removed.",
+        "CONSIDERED, NOT DONE: a prediction of where the equivalent width crosses zero before ew-zero (the audit's suggestion); a later consolidation that folds a spectrum lesson into another carries it. real-balmer-ratio and model-misses are left as they are."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. The placeholder stars and the sentences calling them placeholders are gone (quiet canvas); the equivalent-width step points back to its definition in Lines and Motion; the deeper steps carry decisions (register D-R4-378-03, -04). The same-temperature step and the Boltzmann model set against two real stars are as they were.",
+      "step_revisions": [
+        {
+          "sid": "a-hot-solid",
+          "change": "REWORDED: the sentence that called the planet and star pictures placeholders is removed; quiet canvas."
+        },
+        {
+          "sid": "equivalent-width",
+          "change": "REWORDED: the definition is a pointer to Lines and Motion, where it is given once."
+        },
+        {
+          "sid": "planck-floor",
+          "change": "REWORDED: `decides` added (K9 form C); likewise ew-zero, boltzmann-ratio, same-patch, real-balmer-ratio and model-misses (nothing else changed in the last two)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "7d8cc904a72e3b2177aa3b2a14fd282c3f6da1c6db02f1beb9483bab40e6ac30"
     },
     {
       "id": "investigation:what-a-telescope-resolves",

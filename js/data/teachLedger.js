@@ -9,6 +9,7 @@ export const TEACH_LEDGER = {
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
+  'color-and-temperature': { decision: true },
   'design-the-schedule': {
     decision: true,
     guidance: {
@@ -50,6 +51,7 @@ export const TEACH_LEDGER = {
     },
   },
   'lagrange-points': { decision: true },
+  'lines-and-motion': { decision: true },
   'listening-to-spacetime': { decision: true },
   'lives-of-stars': { decision: true },
   'measuring-the-moon': {
@@ -104,6 +106,7 @@ export const TEACH_LEDGER = {
     },
   },
   'twelve-nights': { decision: true },
+  'what-a-spectrum-is-made-of': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-orbits-lock': { decision: true },
 };

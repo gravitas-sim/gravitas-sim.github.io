@@ -383,8 +383,8 @@ export default {
     'color-and-temperature': [
       {
         from: 'everything-glows',
-        to: 'three-peaks',
-        text: 'A blackbody and its peak. Students predict how heating moves the peak, then measure three peaks and see that peak times temperature is constant.',
+        to: 'choose-three-peaks',
+        text: 'A blackbody and its peak. Students predict how heating moves the peak, then choose three temperatures that span the range, read the peak at each and see that peak times temperature is constant.',
       },
       {
         from: 'peak-of-4000',
@@ -394,12 +394,12 @@ export default {
       {
         from: 'why-not-green',
         to: 'temperature-from-color',
-        text: 'The Sun’s green peak and why it does not look green, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
+        text: 'The Sun’s peak, read by the student, and why the Sun does not look that color, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
       },
       {
-        from: 'real-stars-differ',
+        from: 'which-thermometer',
         to: 'what-you-worked-out',
-        text: 'The limits of a blackbody as a model of a star, a written comparison of the two methods, and the close.',
+        text: 'Two thermometers for one synthetic star that disagree, so it is not a blackbody; which reading a faint star can use; the limits of the model, a written comparison of the two methods, and the close.',
       },
     ],
     'keplers-laws': [

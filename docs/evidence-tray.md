@@ -45,7 +45,7 @@ after its reveal and never prints an authored answer.
 | lives-of-stars | 25 | why-iron-stops-it |  | yes | 7 | core-in-envelope-out (3), massive-versus-sun (4) | predict-massive-lifetime (revealed at massive-versus-sun) |
 | lives-of-stars | 32 | the-lifecycle-argument |  | yes | 18 | core-in-envelope-out (3), measure-the-giant (4), how-long-was-each-part (3), massive-versus-sun (4), design-a-comparison (4) | three-futures (revealed at the-black-hole) |
 | twelve-nights | 12 | what-would-actually-fix-it |  |  | 6 | measure-the-window (2), measure-the-window-power (2), read-what-you-got (2) | predict-the-comb (revealed at the-three-plans), predict-which-plan-wins (revealed at read-what-you-got) |
-| color-and-temperature | 10 | one-sentence |  |  | 6 | three-peaks (3), three-colors (3) | predict-the-peak (revealed at three-peaks) |
+| color-and-temperature | 12 | one-sentence |  |  | 11 | choose-three-peaks (6), three-colors (3), which-thermometer (2) | predict-the-peak (revealed at choose-three-peaks) |
 | the-turning-sky | 9 | one-sentence |  |  | 4 | rise-shift (2), sidereal-clock (2) | predict-tomorrow (revealed at rise-shift) |
 | the-sun-through-the-year | 8 | one-sentence |  |  | 6 | three-noons (3), three-day-lengths (3) | predict-noon-height (revealed at three-noons) |
 | phases-and-eclipses | 9 | one-sentence |  |  | 6 | four-phases (4), eclipse-table (2) | predict-the-quarter (revealed at four-phases), predict-the-eclipses (revealed at eclipse-table) |

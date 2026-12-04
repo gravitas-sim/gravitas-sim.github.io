@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1546 steps: 1402 steps
+Across 124 investigations and 1548 steps: 1377 steps
 declare a scene, 169 let a reader change one, 181 read the
-running integration, 1005 show a prescribed model result, 159 draw
-on a stored dataset, 872 put a self-contained panel beside the text,
-402 keep something, and 80 are prose.
+running integration, 1007 show a prescribed model result, 159 draw
+on a stored dataset, 874 put a self-contained panel beside the text,
+403 keep something, and 80 are prose.
 Of 209 prediction loops, 209 are returned to,
 207 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 206 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1421 state none.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 130; 1389 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -362,17 +362,18 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Color and Temperature (`color-and-temperature`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** cool, sun, hot.
+- **Objects the steps declare:** first, second, third.
 - **Instruments:** blackbody.
+- **Canvas:** portrait, quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-peak → three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, real-stars-differ, one-sentence → three-peaks.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-peak → choose-three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, which-thermometer, which-to-trust, real-stars-differ, one-sentence → choose-three-peaks.
+- **Recovery:** ambiguous result: the check says in words how close is close enough; wrong body: the object list names what the step staged.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures, and its product with the temperature, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Turning Sky (`the-turning-sky`)
 
@@ -446,29 +447,31 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Lines and Motion (`lines-and-motion`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 11 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, choose-an-option, commit-a-prediction, record-values, answer-in-words.
-- **Objects the steps declare:** one, two, three.
+- **Objects the steps declare:** none.
 - **Instruments:** spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-shift → measure-one-shift, which-way, doppler-arithmetic, star-three, sideways-motion, one-sentence, what-you-worked-out → measure-one-shift.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spectrum-viewer`, control spectrum-viewer/src, measures the Doppler velocity of two synthetic stars from their H-alpha lines, one receding and one approaching, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a Spectrum Is Made Of (`what-a-spectrum-is-made-of`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 1 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** source, cloud.
+- **Objects the steps declare:** none.
 - **Instruments:** kirchhoff, spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-cloud → measure-two-clouds, what-flipped-it, cloud-alone, same-temperature, why-cool-absorbs, the-sun-is-the-cloud, flash-spectrum, what-you-worked-out → measure-two-clouds.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:kirchhoff`, control kirchhoff/Tc, measures the brightness at the H-alpha center against the source's, with the same cloud cooler than the source (a dark line) and hotter (a bright line), evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

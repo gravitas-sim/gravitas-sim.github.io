@@ -28,7 +28,7 @@ the week they are teaching.
 
 **<!--fact:libraryInvestigations-->146<!--/fact--> guided
 investigations**: <!--fact:investigations-->124<!--/fact--> that run in the
-simulation, <!--fact:investigationSteps-->1546<!--/fact--> steps between them
+simulation, <!--fact:investigationSteps-->1548<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab (the Library lists all of them):
 
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24560<!--/fact--> tests across <!--fact:jestSuites-->767<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24572<!--/fact--> tests across <!--fact:jestSuites-->767<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4589<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4591<!--/fact--> tests
 in <!--fact:e2eFiles-->285<!--/fact--> files and takes several minutes in
 Chromium.
 

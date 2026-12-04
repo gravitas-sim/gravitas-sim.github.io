@@ -19,19 +19,6 @@
 // tests/lightInvestigations.test.js.
 // =============================================================================
 
-/**
- * Three placeholder stars on the canvas: a display, not an orbit and not the
- * spectra in the viewer. The viewer is where the light is.
- */
-const STARS = {
-  spacing: 95,
-  fit: true,
-  stars: [
-    { role: 'one', name: 'Star 1', teffK: 5800, lumSun: 1 },
-    { role: 'two', name: 'Star 2', teffK: 5800, lumSun: 1 },
-    { role: 'three', name: 'Star 3', teffK: 5800, lumSun: 1 },
-  ],
-};
 const SP = (values = {}) => ({ id: 'spectrum-viewer', values });
 
 const LINES_AND_MOTION = {
@@ -49,6 +36,8 @@ const LINES_AND_MOTION = {
   prerequisites: ['color-and-temperature'],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The viewer is where the light is: nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Identify hydrogen and calcium lines in real stellar spectra by their wavelengths',
     'Predict how a star’s motion along the line of sight moves its lines, then measure the shift',
@@ -59,7 +48,6 @@ const LINES_AND_MOTION = {
   steps: [
     {
       sid: 'light-by-wavelength',
-      stage: STARS,
       type: 'read',
       title: 'Light split by wavelength',
       body: `A blackbody gives a smooth curve. A real star’s light, spread out by
@@ -77,7 +65,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'hydrogen-in-the-a-star',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Name the lines',
@@ -103,7 +90,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'calcium-in-the-g-star',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A different star, a different list',
@@ -124,7 +110,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'predict-the-shift',
-      stage: STARS,
       type: 'predict',
       reveal: 'measure-one-shift',
       title: 'Predict the shift',
@@ -149,7 +134,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'measure-one-shift',
-      stage: STARS,
       type: 'measure',
       title: 'Measure two shifts',
       body: `Synthetic stars 1 and 2 are computed spectra with a Doppler shift
@@ -190,12 +174,13 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'which-way',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Which way is it going?',
-      body: `Synthetic star 2 has a negative velocity: its H-alpha line sits at
-             6,561.5 Å, short of the rest wavelength of 6,564.6&nbsp;Å.`,
+      body: `Choose synthetic star 2 in the viewer and zoom on
+             <strong>H-alpha</strong>. The rest wavelength of the line is
+             6,564.6&nbsp;Å. Compare it with where the line sits in the list
+             under the plot.`,
       prompt: 'What is star 2 doing?',
       options: [
         'moving toward us',
@@ -211,7 +196,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'doppler-arithmetic',
-      stage: STARS,
       type: 'question',
       kind: 'numeric',
       title: 'From a shift to a speed',
@@ -241,7 +225,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'star-three',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'How sure is the shift?',
@@ -273,7 +256,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'sideways-motion',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Across, not along',
@@ -296,7 +278,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'one-sentence',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -308,7 +289,6 @@ const LINES_AND_MOTION = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `Atoms leave dark lines in a star’s light at wavelengths that belong

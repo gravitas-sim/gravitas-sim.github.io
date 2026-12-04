@@ -19,18 +19,6 @@
 // (tools/authoring/lightModels.mjs).
 // =============================================================================
 
-/**
- * Two placeholder stars on the canvas: a display, not an orbit and not the
- * spectra in the demonstrator. The demonstrator is where the light is.
- */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'source', name: 'Hot source', teffK: 6000, lumSun: 1 },
-    { role: 'cloud', name: 'Cool cloud', teffK: 4000, lumSun: 0.3 },
-  ],
-};
 const KF = (values = {}) => ({ id: 'kirchhoff', values });
 const SP = (values = {}) => ({ id: 'spectrum-viewer', values });
 
@@ -49,6 +37,8 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
   prerequisites: ['lines-and-motion'],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The demonstrator is where the light is: nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'State the three kinds of spectrum a source can make: a continuum, bright lines and dark lines',
     'Predict, then measure, what a cloud of gas does to the light behind it',
@@ -59,7 +49,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
   steps: [
     {
       sid: 'a-hot-solid',
-      stage: STARS,
       type: 'read',
       title: 'A hot, dense source',
       body: `A hot solid, liquid or thick gas glows at every wavelength, and the
@@ -69,12 +58,11 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
              \n\nThe demonstrator below is a model: a hot blackbody, a cloud of
              thin hydrogen gas and a detector. It starts with the source alone.
              Everything it draws and every number in its list is computed, not
-             measured; the planet and star pictures above are placeholders.`,
+             measured.`,
       tool: KF({ mode: 2, view: 0 }),
     },
     {
       sid: 'predict-the-cloud',
-      stage: STARS,
       type: 'predict',
       reveal: 'measure-two-clouds',
       title: 'Put a cloud in the way',
@@ -98,7 +86,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'measure-two-clouds',
-      stage: STARS,
       type: 'measure',
       title: 'Measure two clouds',
       body: `Set the demonstrator to look at <strong>the source, through the
@@ -140,7 +127,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'what-flipped-it',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What flipped the line?',
@@ -173,7 +159,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'cloud-alone',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A cloud with nothing behind it',
@@ -194,7 +179,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'same-temperature',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'The same temperature',
@@ -225,7 +209,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'why-cool-absorbs',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -238,7 +221,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'the-sun-is-the-cloud',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A star’s dark lines',
@@ -269,7 +251,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'flash-spectrum',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'The flash at an eclipse',
@@ -292,7 +273,6 @@ const WHAT_A_SPECTRUM_IS_MADE_OF = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A hot dense source makes a continuum. A thin gas has lines at
