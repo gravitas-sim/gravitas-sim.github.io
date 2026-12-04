@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24582<!--/fact--> tests across <!--fact:jestSuites-->767<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24594<!--/fact--> tests across <!--fact:jestSuites-->767<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
