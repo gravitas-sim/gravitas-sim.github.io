@@ -1143,7 +1143,7 @@ export const INSTRUCTOR = {
       placement:
         'In a survey course after the unit on the terrestrial planets; it needs no earlier investigation. It supports OpenStax Astronomy 2e chapter 10 (section 10.3 on the atmosphere of Venus), and the chapter citation is the author’s and has not been checked against the book.',
       overview:
-        'Students read the equilibrium temperature of Earth (254 K) and see the 34 K gap to its surface, predict and read Venus (229 K, cooler than Earth because it reflects 76 percent of its sunlight, against a surface at 737 K), read why that gap is a greenhouse effect for Venus and Earth but not for Jupiter, raise the emissivity of one absorbing layer to its limit and find that it cannot give Venus more than 272 K, say whether a stack of layers would help, and move the optical depth of the gray model until the ground matches 737 K (about 142, but any depth inside a few kelvin counts). The instrument opens each search at a neutral setting and does not print the answer row. The deeper steps predict and read the albedo-free Earth and ask which assumption of the gray model the fitted depth depends on.',
+        'Students read the equilibrium temperature of Earth (254 K) and see the 34 K gap to its surface, predict and read Venus (229 K, cooler than Earth because it reflects 76 percent of its sunlight, against a surface at 737 K), read why that gap is a greenhouse effect for Venus and Earth but not for Jupiter, raise the emissivity of one absorbing layer to its limit and find that it cannot give Venus more than 272 K, say whether a stack of layers would help, and move the optical depth of the gray model until the ground matches 737 K (about 142, but any depth inside a few kelvin counts). The instrument opens each search at a neutral setting and does not print the answer row. The deeper steps predict and read the albedo-free Earth, ask which assumption of the gray model the fitted depth depends on, and compare the scale heights of Venus and Earth.',
       priorKnowledge: [
         'Planets reflect part of the sunlight and absorb the rest',
         'Temperature and radiated power are linked (hotter radiates more)',
@@ -1170,7 +1170,7 @@ export const INSTRUCTOR = {
         },
         {
           name: 'Depth',
-          text: 'Quantitative: predict, then read, Earth with no albedo. Advanced: which assumption of the gray model the fitted depth depends on.',
+          text: 'Quantitative: predict, then read, Earth with no albedo. Advanced: which assumption of the gray model the fitted depth depends on, and the scale heights of Venus and Earth.',
         },
         {
           name: 'Predictions before answers',

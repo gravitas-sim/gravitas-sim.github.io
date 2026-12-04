@@ -121,7 +121,7 @@ compare a number the student committed with the one they read.
 | the-gaps-in-the-belt | 1 | 0 |
 | how-fast-does-it-spin | 1 | 0 |
 | why-venus-is-hot | 1 | 0 |
-| two-greenhouse-models | 1 | 0 |
+| two-greenhouse-models | 2 | 0 |
 | the-turning-sun | 1 | 0 |
 | the-suns-power | 1 | 0 |
 | how-hot-is-the-day-side | 1 | 0 |

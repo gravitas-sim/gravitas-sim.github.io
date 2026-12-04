@@ -30,7 +30,7 @@ const FIND = (values, start) => GRN(values, { start, withhold: ['need'] });
 /** The step this lesson replaced, with its successor and what it asked, in both languages. */
 const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
-const TWO_GREENHOUSE_MODELS = {
+export const TWO_GREENHOUSE_MODELS = {
   id: 'two-greenhouse-models',
   thumbnail: 'images/investigations/two-greenhouse-models.webp',
   title: 'Two Greenhouse Models',
@@ -65,7 +65,7 @@ const TWO_GREENHOUSE_MODELS = {
     ),
   },
   objectives: [
-    'Fit Earth’s surface temperature with a one-layer emissivity and with a gray optical depth, by moving each slider, and say why the two numbers differ',
+    'Fit Earth’s surface temperature with a one-layer emissivity and with a gray optical depth, and say why the two numbers differ',
     'Say what each model’s free number means and what each leaves out',
     'See which model can reach Venus’s surface temperature and which cannot',
     'Read the temperature profile of a gray atmosphere and the error of the Eddington approximation',

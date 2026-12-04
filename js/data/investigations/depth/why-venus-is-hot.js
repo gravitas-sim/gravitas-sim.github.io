@@ -12,6 +12,12 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
+const SCL = (values = {}, hide = []) => ({
+  id: 'atmosphere-scale',
+  values,
+  hide,
+});
+
 const BAL = (values = {}, more = {}) => ({
   id: 'atmosphere-balance',
   values,
@@ -148,6 +154,50 @@ const WHY_VENUS_IS_HOT_DEEPER = {
         id: 'atmosphere-greenhouse',
         values: { body: 0, tau: 141.6, emissivity: 1 },
       },
+    },
+    {
+      sid: 'how-thick-is-venus',
+      after: 'what-the-depth-depends-on',
+      depth: 'advanced',
+      decides:
+        'Which two planets to read, to compare how quickly their air thins out.',
+      type: 'measure',
+      title: 'How quickly does the air thin out?',
+      body: `In an isothermal atmosphere the pressure falls by the same factor, 1/e or about
+             37 percent, over every <strong>scale height</strong>
+             <em>H</em> = <em>kT</em>/(<em>μm</em><sub>u</sub><em>g</em>). It is not the thickness
+             of the atmosphere: there is no top. Read the scale height of
+             <strong>Venus</strong> at its surface temperature, and of <strong>Earth</strong>.`,
+      fields: [
+        {
+          id: 'venus',
+          label: 'Venus’s scale height',
+          unit: 'km',
+          want: '15.9',
+        },
+        {
+          id: 'earth',
+          label: 'Earth’s scale height',
+          unit: 'km',
+          want: '8.4',
+        },
+      ],
+      validate: v => {
+        if (![v.venus, v.earth].every(Number.isFinite)) return null;
+        if (near(v.venus, 15.9, 0.2) && near(v.earth, 8.43, 0.15)) {
+          return {
+            level: 'ok',
+            message:
+              '15.9 km for Venus and 8.4 km for Earth. Venus’s air is hotter, which raises H, and heavier (carbon dioxide against nitrogen and oxygen), which lowers it; the net is a scale height almost twice Earth’s. The model assumes one temperature all the way up, which neither atmosphere has.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Choose Venus (0) with the planet’s own temperature, read “Scale height”, then Earth (1).',
+        };
+      },
+      tool: SCL({ body: 0, own: 1 }),
     },
   ],
 };

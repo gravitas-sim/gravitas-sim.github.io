@@ -10,7 +10,7 @@ export const WHY_VENUS_IS_HOT = {
     'Decir qué es la temperatura de equilibrio de un planeta y qué no es',
     'Hallar la diferencia entre la temperatura de equilibrio de un planeta y la temperatura medida en su superficie, y leerla como un efecto invernadero solo donde lo es',
     'Ver que Venus, con la temperatura de equilibrio más baja, tiene la superficie más caliente',
-    'Hallar, moviendo los deslizadores del instrumento, lo máximo que puede calentar a Venus una capa y el único número que necesita una atmósfera gris para dar a Venus su temperatura superficial',
+    'Hallar por tanteo el único número que necesita una atmósfera gris para dar a Venus su temperatura superficial, y por qué una capa no puede',
   ],
   steps: {
     'two-temperatures': {
@@ -143,7 +143,7 @@ export const TWO_GREENHOUSE_MODELS = {
   subtitle:
     'Una sola capa y una atmósfera gris, los mismos planetas y por qué los números difieren',
   objectives: [
-    'Ajustar la temperatura superficial de la Tierra con una emisividad de una capa y con una profundidad óptica gris, moviendo cada deslizador, y decir por qué los dos números difieren',
+    'Ajustar la temperatura superficial de la Tierra con una emisividad de una capa y con una profundidad óptica gris, y decir por qué los dos números difieren',
     'Decir qué significa el número libre de cada modelo y qué deja fuera cada uno',
     'Ver qué modelo puede alcanzar la temperatura superficial de Venus y cuál no',
     'Leer el perfil de temperatura de una atmósfera gris y el error de la aproximación de Eddington',

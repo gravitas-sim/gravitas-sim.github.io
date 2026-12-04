@@ -52,7 +52,8 @@ describe('what was not built', () => {
   test('the instructor closure is under its cap and the record names a file with a line ceiling', () => {
     // 310 after the planet lessons' guides moved into planets-guides.js, see tests/instructorDigest.test.js.
     // 312 after the answer key prints what each step assesses (D-R4-371-01): js/assignments/assessed.js and the generated js/data/teachLedger.js, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(313);
+    // 316 after the two greenhouse lessons and their deeper steps moved into files of their own (why-venus-is-hot.js, two-greenhouse-models.js and their depth files), so that the shared atmosphere sequence files fall under their line ceilings instead of rising over them; four closure files, the cap raised by four (see DECISION_REGISTER.md).
+    expect(sourcePathsFor(REPO).length).toBeLessThan(317);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;

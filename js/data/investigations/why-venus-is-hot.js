@@ -37,7 +37,7 @@ const GRN = (values = {}, more = {}) => ({
 /** The step this lesson replaced, with its successor and what it asked, in both languages. */
 const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
-const WHY_VENUS_IS_HOT = {
+export const WHY_VENUS_IS_HOT = {
   id: 'why-venus-is-hot',
   thumbnail: 'images/investigations/why-venus-is-hot.webp',
   title: 'Why Venus Is Hot',
@@ -65,17 +65,12 @@ const WHY_VENUS_IS_HOT = {
       'With the planet set to Venus, read the optical depth that gives the measured surface temperature.',
       'Con el planeta en Venus, leer la profundidad óptica que da la temperatura superficial medida.'
     ),
-    'how-thick-is-venus': WAS(
-      'what-the-depth-depends-on',
-      'Read the scale height of Venus at its surface temperature, and of Earth.',
-      'Leer la altura de escala de Venus a su temperatura superficial, y la de la Tierra.'
-    ),
   },
   objectives: [
     'Say what the equilibrium temperature of a planet is, and what it is not',
     'Find the gap between a planet’s equilibrium temperature and the temperature measured at its surface, and read it as a greenhouse effect only where it is one',
     'See that Venus, with the cooler equilibrium temperature, has the hotter surface',
-    'Find, by moving the instrument’s sliders, the most one layer can warm Venus and the one number a gray atmosphere needs to give Venus its surface temperature',
+    'Find by trial the one number a gray atmosphere needs to give Venus its surface temperature, and why one layer cannot',
   ],
   steps: [
     {

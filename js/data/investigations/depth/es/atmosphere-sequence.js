@@ -52,6 +52,14 @@ export const WHY_VENUS_IS_HOT_DEEPER = {
       because:
         'La profundidad se ajusta bajo el supuesto de que la opacidad es gris, la misma en todas las longitudes de onda, sin convección, sin nubes y sin luz solar absorbida dentro de la atmósfera. La opacidad real depende de la longitud de onda, y la luz solar y el infrarrojo del planeta se absorben de maneras muy distintas, así que la profundidad que reproduce una temperatura superficial depende del supuesto.',
     },
+    {
+      title: '¿Con qué rapidez se enrarece el aire?',
+      body: 'En una atmósfera isoterma la presión baja en el mismo factor, 1/e o un 37 por ciento, en cada <strong>altura de escala</strong> <em>H</em> = <em>kT</em>/(<em>μm</em><sub>u</sub><em>g</em>). No es el grosor de la atmósfera: no hay un tope. Lee la altura de escala de <strong>Venus</strong> a su temperatura superficial, y la de la <strong>Tierra</strong>.',
+      fields: [
+        { label: 'Altura de escala de Venus' },
+        { label: 'Altura de escala de la Tierra' },
+      ],
+    },
   ],
 };
 

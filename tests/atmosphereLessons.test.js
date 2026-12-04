@@ -206,8 +206,12 @@ describe('Why Venus Is Hot: every stated number from the kernel', () => {
         meanMolecularWeight: K.BODIES[id].mu,
         gravity: K.BODIES[id].g,
       }).height / 1000;
-    expect(H('venus')).toBeCloseTo(15.9, 1);
-    expect(H('earth')).toBeCloseTo(8.4, 1);
+    holds(
+      V,
+      'how-thick-is-venus',
+      { venus: H('venus'), earth: H('earth') },
+      { venus: 8, earth: 8 }
+    );
     // the estimate is marked at a read step that sets it beside the reading
     const p = step(V, 'earth-without-clouds-predict');
     expect(p.kind).toBe('estimate');
