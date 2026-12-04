@@ -33,6 +33,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as acorn from 'acorn';
 
+import { RETIRED_INVESTIGATIONS } from '../js/data/retiredInvestigations.js';
 import { MANIFEST } from '../js/data/investigations/manifest.js';
 import { LAZY_FAMILIES } from '../js/widgets.js';
 import {
@@ -157,7 +158,25 @@ describe('the committed registries', () => {
 
   test('lessons: one loader per lesson in the catalog, in its order, and a Spanish shadow where there is a file', () => {
     const ids = MANIFEST.map(m => m.id);
-    const { loaders, translations } = committedLessons();
+    const { loaders: all, translations: allTranslations } = committedLessons();
+    // A lesson retired into another loads the one it moved into (the record is js/data/retiredInvestigations.js).
+    const retired = Object.keys(RETIRED_INVESTIGATIONS);
+    const without = table =>
+      Object.fromEntries(
+        Object.entries(table).filter(([k]) => !retired.includes(k))
+      );
+    const loaders = without(all);
+    const translations = {
+      ...allTranslations,
+      es: without(allTranslations.es),
+    };
+    expect(Object.keys(all)).toEqual([...ids, ...retired]);
+    for (const old of retired) {
+      expect(all[old]).toBe(`./${RETIRED_INVESTIGATIONS[old].to}.js`);
+      expect(allTranslations.es[old]).toBe(
+        `./es/${RETIRED_INVESTIGATIONS[old].to}.js`
+      );
+    }
     expect(Object.keys(loaders)).toEqual(ids);
     for (const id of ids) {
       expect(loaders[id]).toBe(`./${id}.js`);
@@ -269,7 +288,19 @@ describe('the generator reads the same registries the committed files hold', () 
 
   test('lessons: the same lessons, and the same Spanish shadows', () => {
     const { lessons, locales } = lessonEntries(ROOT);
-    const { loaders, translations } = committedLessons();
+    const { loaders: all, translations: allTranslations } = committedLessons();
+    const retired = Object.keys(RETIRED_INVESTIGATIONS);
+    const loaders = Object.fromEntries(
+      Object.entries(all).filter(([k]) => !retired.includes(k))
+    );
+    const translations = Object.fromEntries(
+      Object.entries(allTranslations).map(([loc, t]) => [
+        loc,
+        Object.fromEntries(
+          Object.entries(t).filter(([k]) => !retired.includes(k))
+        ),
+      ])
+    );
     // Compared as sets: the order is the catalog's (checked above), and the
     // hand-written loaders had it in the order the lessons were first imported.
     expect(Object.keys(loaders).sort()).toEqual(lessons.map(l => l.id).sort());

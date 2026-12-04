@@ -1,110 +1,87 @@
 // =============================================================================
 // A link to a lesson that was retired into another, through the lesson route
 // -----------------------------------------------------------------------------
-// js/data/retiredInvestigations.js holds `{ old-id: { to, release } }`. Here the
-// page is served a record with one made-up id, `retired-demo`, moved into
-// Kepler's Laws, so the route is walked without a lesson having to be retired:
-// the old link opens the lesson it moved into, says so in the page's language,
-// and keeps the answers saved under the old id as earlier ones. The readers
-// that need no browser (an assignment, a course pin, a report, the Library) are
-// in tests/retiredInvestigation.test.js.
+// js/data/retiredInvestigations.js holds `{ old-id: { to, release } }`. Populations
+// I and II was retired into Two Clusters, Two Ages: its old link opens that
+// lesson and says so in the page's language, and the answers saved under the old
+// id come across as earlier ones, shown with what the step asked. The readers
+// that need no browser (an assignment, a course pin, a report, a backup, the
+// Library and the teaching page) are in tests/retiredInvestigation.test.js.
 // =============================================================================
 
 import { test, expect } from './fixtures.js';
 
-const RECORD = `
-export const RETIRED_INVESTIGATIONS = {
-  'retired-demo': { to: 'keplers-laws', release: '3.1' },
-};
-export const retiredTo = id =>
-  Object.hasOwn(RETIRED_INVESTIGATIONS, id) ? RETIRED_INVESTIGATIONS[id] : null;
-export const movedInto = id =>
-  Object.keys(RETIRED_INVESTIGATIONS).filter(
-    old => RETIRED_INVESTIGATIONS[old].to === id
-  );
-`;
-const WORDS = `
-export const RETIRED_INVESTIGATION_WORDS = {
-  'retired-demo': {
-    title: { en: 'Retired Demo', es: 'Demostración retirada' },
-    summary: { en: 'Moved.', es: 'Movida.' },
+const SAVED = {
+  schema: 2,
+  lesson: 'populations-i-and-ii',
+  responses: {
+    'populations-i-and-ii:what-minus-half-means': 0,
+    'populations-i-and-ii:the-same-stars-three-ways:poor': '3.35',
   },
+  attempts: {},
+  visited: ['two-kinds-of-star', 'what-minus-half-means'],
+  stepSid: 'what-minus-half-means',
+  startedAt: '2026-10-01T00:00:00.000Z',
 };
-`;
 
-const serve = page =>
-  Promise.all([
-    page.route('**/js/data/retiredInvestigations.js', route =>
-      route.fulfill({ contentType: 'text/javascript', body: RECORD })
-    ),
-    page.route('**/js/data/retiredInvestigationWords.js', route =>
-      route.fulfill({ contentType: 'text/javascript', body: WORDS })
-    ),
-  ]);
-
-for (const [locale, line, title] of [
+for (const [locale, line, title, was] of [
   [
     'en',
-    "“Retired Demo” moved into “Kepler's Laws” in version 3.1.",
-    /Kepler.s Laws/,
+    '“Populations I and II” moved into “Two Clusters, Two Ages” in version 3.1.',
+    'Two Clusters, Two Ages',
+    /A star with \[Fe\/H\] = −0\.5 has/,
   ],
   [
     'es',
-    '«Demostración retirada» pasó a «Las leyes de Kepler» en la versión 3.1.',
-    /Las leyes de Kepler/,
+    '«Poblaciones I y II» pasó a «Dos cúmulos, dos edades» en la versión 3.1.',
+    'Dos cúmulos, dos edades',
+    /Una estrella con \[Fe\/H\] = −0,5 tiene/,
   ],
 ]) {
-  test(`the old link opens the lesson it moved into and says so (${locale})`, async ({
+  test(`the old link opens the lesson it moved into, says so and keeps the saved answers (${locale})`, async ({
     page,
     app,
   }) => {
-    await serve(page);
     await page.addInitScript(
-      ([l, key, record]) => {
+      ([l, record]) => {
         window.localStorage.setItem('gravitas_locale', l);
-        // Work saved under the old id before it moved.
-        window.localStorage.setItem(key, JSON.stringify(record));
+        // Work saved under the old id before it moved: only the first visit puts it there.
+        if (!window.localStorage.getItem('gravitas_moved_seed')) {
+          window.localStorage.setItem('gravitas_moved_seed', '1');
+          window.localStorage.setItem(
+            'gravitas_investigation_populations-i-and-ii',
+            JSON.stringify(record)
+          );
+        }
       },
-      [
-        locale,
-        'gravitas_investigation_retired-demo',
-        {
-          schema: 2,
-          lesson: 'retired-demo',
-          responses: { 'retired-demo:old-step': 2 },
-          attempts: {},
-          visited: [],
-          stepSid: null,
-          startedAt: '2026-10-01T00:00:00.000Z',
-        },
-      ]
+      [locale, SAVED]
     );
-    await app.boot({ url: '/#investigation=retired-demo' });
+    await app.boot({ url: '/#investigation=populations-i-and-ii' });
     await expect(page.locator('#investigationPanel')).toBeVisible();
     await expect(page.locator('#investigationTitle')).toHaveText(title);
     await expect(page.locator('#gravitasToast')).toContainText(line);
     // The answers under the old id are the lesson's own record now, and the old key is gone.
     const kept = await page.evaluate(() => ({
-      old: window.localStorage.getItem('gravitas_investigation_retired-demo'),
+      old: window.localStorage.getItem(
+        'gravitas_investigation_populations-i-and-ii'
+      ),
       now: JSON.parse(
-        window.localStorage.getItem('gravitas_investigation_keplers-laws')
+        window.localStorage.getItem(
+          'gravitas_investigation_two-clusters-two-ages'
+        )
       ),
     }));
     expect(kept.old).toBeNull();
-    expect(kept.now.responses['keplers-laws:old-step']).toBe(2);
+    expect(
+      kept.now.responses['two-clusters-two-ages:what-minus-half-means']
+    ).toBe(0);
+    expect(kept.now.visited).not.toContain('two-kinds-of-star');
+    // They read as an earlier version, with what the step asked, and mark no step.
+    await expect(page.locator('#investigationProgressNotice')).toContainText(
+      was
+    );
+    await expect(page.locator('#investigationProgressNotice')).toContainText(
+      '3.1'
+    );
   });
 }
-
-test('the old link of Populations I and II opens Two Clusters, Two Ages and says so', async ({
-  page,
-  app,
-}) => {
-  await app.boot({ url: '/#investigation=populations-i-and-ii' });
-  await expect(page.locator('#investigationPanel')).toBeVisible();
-  await expect(page.locator('#investigationTitle')).toHaveText(
-    'Two Clusters, Two Ages'
-  );
-  await expect(page.locator('#gravitasToast')).toContainText(
-    '“Populations I and II” moved into “Two Clusters, Two Ages” in version 3.1.'
-  );
-});

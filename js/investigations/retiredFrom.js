@@ -109,9 +109,9 @@ export function movedLine(id, to, release, locale = 'en') {
   return SAY[lang](WORDS[id]?.title?.[lang] ?? id, to, release);
 }
 
-/** Say where an old link went. */
-export function say(id, moved, inv, locale) {
-  const line = movedLine(id, inv.title, moved.release, locale);
+/** Say where an old link went: `id` is the retired id, `inv` the lesson it opened. */
+export function say(id, inv, locale) {
+  const line = movedLine(id, inv.title, retiredTo(id)?.release, locale);
   toast(line);
   announce(line);
 }

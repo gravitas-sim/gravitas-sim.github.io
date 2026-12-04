@@ -6,10 +6,12 @@ import {
 } from '../js/data/retiredInvestigations.js';
 import { RETIRED_INVESTIGATION_WORDS } from '../js/data/retiredInvestigationWords.js';
 import {
+  MOVED_INTO,
   hasInvestigation,
   loadInvestigation,
   provideLessonLoaders,
 } from '../js/data/investigations/loaders.js';
+import { renderRegions } from '../tools/capability-registries.mjs';
 import {
   carryOver,
   movedLine,
@@ -125,9 +127,11 @@ beforeAll(() => {
       es: 'Pasó a la demostración movida.',
     },
   };
-  provideLessonLoaders(NEW, {
-    lesson: () => Promise.resolve({ default: survivor() }),
-  });
+  // What the generated loaders do for a retired id: it loads the lesson it moved into.
+  for (const id of [NEW, OLD])
+    provideLessonLoaders(id, {
+      lesson: () => Promise.resolve({ default: survivor() }),
+    });
 });
 afterAll(() => {
   delete RETIRED_INVESTIGATIONS[OLD];
@@ -144,7 +148,7 @@ describe('the record', () => {
 });
 
 describe('the link and the lesson route (the loader)', () => {
-  test('a retired id exists, and loads as the lesson it moved into', async () => {
+  test('a retired id loads as the lesson it moved into, and an unknown id is not a lesson', async () => {
     expect(hasInvestigation(OLD)).toBe(true);
     const lesson = await loadInvestigation(OLD, 'en');
     expect(lesson.id).toBe(NEW);
@@ -451,7 +455,22 @@ describe('the lesson retired for real: Populations I and II', () => {
       to: 'two-clusters-two-ages',
       release: '3.1',
     });
+    // The loaders are generated from the record (tools/capability-registries.mjs).
     expect(hasInvestigation('populations-i-and-ii')).toBe(true);
+    expect(MOVED_INTO.has('two-clusters-two-ages')).toBe(true);
+    // (Without the made-up id of the tests above, which no lesson of the catalog backs.)
+    const made = RETIRED_INVESTIGATIONS[OLD];
+    delete RETIRED_INVESTIGATIONS[OLD];
+    const regions = (await renderRegions())[
+      'js/data/investigations/loaders.js'
+    ];
+    RETIRED_INVESTIGATIONS[OLD] = made;
+    expect(regions.loaders).toContain(
+      "'populations-i-and-ii': () => import('./two-clusters-two-ages.js')"
+    );
+    expect(regions.translations).toContain(
+      "'populations-i-and-ii': () => import('./es/two-clusters-two-ages.js')"
+    );
     const lesson = await loadInvestigation('populations-i-and-ii', 'en');
     expect(lesson.id).toBe('two-clusters-two-ages');
     const live = new Set(lesson.steps.map(x => x.sid));

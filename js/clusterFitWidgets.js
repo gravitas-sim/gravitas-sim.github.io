@@ -26,7 +26,6 @@ function hostOf(canvas, label) {
   let h = hosts.get(canvas);
   if (!h) {
     h = { el: document.createElement('div') };
-    h.el.dataset.plotHost = 'cluster-fit';
     canvas.after(h.el);
     canvas.style.display = 'none';
     h.chart = createChart(h.el, {
@@ -37,6 +36,11 @@ function hostOf(canvas, label) {
       labels: { legend: label },
       theme: true,
     });
+    // Another panel sizing the canvas to draw on it puts this plot away; the next draw here brings it back.
+    new MutationObserver(() => {
+      h.el.style.display = 'none';
+      canvas.style.display = '';
+    }).observe(canvas, { attributes: true, attributeFilter: ['width'] });
     hosts.set(canvas, h);
   }
   return h;

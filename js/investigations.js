@@ -50,12 +50,12 @@ import { SCENARIO_IDS, scenarioId } from './scenarios.js';
 // The loaders, not the barrel (every lesson) or the registry (every card):
 // opening one lesson fetches that one.
 import {
+  MOVED_INTO,
   gradedSteps,
   hasInvestigation,
   loadInvestigation,
   provideLessonLoaders,
 } from './data/investigations/loaders.js';
-import { movedInto, retiredTo } from './data/retiredInvestigations.js';
 // Capability-package lessons load through the platform resolver on import.
 import {
   state,
@@ -1964,12 +1964,13 @@ let openGeneration = 0;
  */
 export async function openInvestigation(id, opts = {}) {
   const generation = ++openGeneration;
-  const [was, moved] = [id, retiredTo(id)];
-  id = moved?.to ?? id;
   // The one await in the panel's life: below it, the lesson is fully in hand.
   let inv = await loadInvestigation(id);
   if (generation !== openGeneration) return;
   if (!inv) return { ok: false, reason: 'noLesson' };
+  // An id retired into this lesson opens it, and says so below.
+  const was = id;
+  id = inv.id;
   // A question whose expected value is a formula over the student's own
   // measurements (js/formula/grade.js) is bound to read them, so every grader
   // below sees the number that student is owed; the module loads only for a
@@ -2048,7 +2049,7 @@ export async function openInvestigation(id, opts = {}) {
     active = inv;
   }
   const carried =
-    (moved || movedInto(id).length) && !authoring
+    MOVED_INTO.has(id) && !authoring
       ? await import('./investigations/retiredFrom.js')
       : null;
   if (generation !== openGeneration) return;
@@ -2122,7 +2123,7 @@ export async function openInvestigation(id, opts = {}) {
   if (generation !== openGeneration) return;
   startProbeLoop();
   announce(`${t('inv.announce.started', { title: inv.title })} ${depthSaid}`);
-  if (moved) carried?.say(was, moved, inv, getLocale());
+  if (was !== id) carried?.say(was, inv, getLocale());
 }
 
 /**
@@ -2279,18 +2280,6 @@ function closeFinish() {
   dialogs?.closeDialog(els.finishContent);
 }
 
-/** A file the browser saves. */
-function saveFile(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
 /** Put a token in the finish dialog's field, or clear it. */
 function showToken(token) {
   els.token.value = token || '';
@@ -2321,7 +2310,6 @@ const finishHost = () => ({
   stepId,
   setStudentName,
   getStudentName,
-  saveFile,
   restoreInto: restored => {
     progressNotes = [];
     ({ responses, attempts, visited } = restored);

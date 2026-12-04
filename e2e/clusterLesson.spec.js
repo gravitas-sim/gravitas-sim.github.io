@@ -65,8 +65,9 @@ const CASES = [
     id: 'two-clusters-two-ages',
     depth: 'advanced',
     sid: 'add-binaries',
-    row: /What made it/i,
-    rowEs: /Lo que lo hizo/i,
+    // The panel opens with no binaries and no truth shown (a neutral start): the truth's row is the student's to switch on.
+    row: /Distance modulus/i,
+    rowEs: /Módulo de distancia/i,
     title: /^Fit a synthetic cluster/i,
     titleEs: /^Ajusta un cúmulo sintético/i,
   },
