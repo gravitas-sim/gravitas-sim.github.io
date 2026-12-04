@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 148, REVISED 25. Redesign: OPEN 151, REVIEWED CLEAR 7, REVISED 15. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 145, REVISED 28. Redesign: OPEN 148, REVIEWED CLEAR 8, REVISED 17. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -99,7 +99,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:orbital-energy`                       | lesson      |   347 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:phases-and-albedo`                    | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
 | `investigation:phases-and-eclipses`                  | lesson      |   377 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:plan-a-night`                         | lesson      |   376 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:plan-a-night`                         | lesson      |   376 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:plan-an-exposure`                     | lesson      |   407 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic frame (+1)                  |          0 |
 | `investigation:planet-or-not`                        | lesson      |   394 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic light curve                 |          0 |
 | `investigation:planning-a-transit-campaign`          | lesson      |   397 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -133,11 +133,11 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:the-scale-of-the-solar-system`        | lesson      |   361 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-shape-of-expansion`               | lesson      |   402 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-sky-background`                   | lesson      |   407 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:the-sun-through-the-year`             | lesson      |   376 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-sun-through-the-year`             | lesson      |   376 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-suns-motion`                      | lesson      |   398 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-suns-power`                       | lesson      |   388 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-transit-that-was-a-star`          | lesson      |   394 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:the-turning-sky`                      | lesson      |   376 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-turning-sky`                      | lesson      |   376 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-turning-sun`                      | lesson      |   388 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:tides`                                | lesson      |   348 | FOCUSED  | setup scenario          | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:tides-that-move-the-moon`             | lesson      |   331 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |

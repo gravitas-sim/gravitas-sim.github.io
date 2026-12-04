@@ -79,6 +79,7 @@ export const TEACH_LEDGER = {
     },
   },
   'orbital-energy': { decision: true },
+  'plan-a-night': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
     decision: true,
@@ -90,6 +91,8 @@ export const TEACH_LEDGER = {
     },
   },
   'retrograde-motion': { decision: true },
+  'the-sun-through-the-year': { decision: true },
+  'the-turning-sky': { decision: true },
   'tides-that-move-the-moon': {
     decision: true,
     guidance: {
