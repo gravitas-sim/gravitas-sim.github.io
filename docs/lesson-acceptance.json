@@ -436,27 +436,29 @@
       "leakFree": true
     },
     "phases-and-eclipses": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.phases-and-eclipses",
       "object": "panel:sky-phases",
       "control": "sky-phases/day",
-      "quantity": "the lit fraction of the Moon at four ages",
+      "quantity": "the day on which half the disc is lit and the Moon’s elongation there, against the 7.4-day preset",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-quarter", "four-phases"],
+      "loop": ["predict-the-quarter", "find-the-half-day"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which day to stop on, found by scanning the day slider until the lit fraction reads 0.50 (a preset day is refused with its own message, a day with more or less than half lit is told which way to move), and, in the eclipse table, which rows count as inside the limit; the deeper steps name the seasons and the dates they read.",
       "leakFree": true
     },
     "wanderers-on-the-sky": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.wanderers-on-the-sky",
       "object": "panel:sky-wanderers",
       "control": "sky-wanderers/day",
-      "quantity": "the first days of retrograde and of direct motion for Mars",
+      "quantity": "the first days of retrograde and of direct motion for Mars, and the day it moves westward fastest, found by scanning the rate row",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-loop", "retrograde-window"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which day is the fastest westward motion, found by scanning the change-of-longitude row (any day inside 0.005 degrees a day of the lowest passes, a day off the bottom is told to keep stepping), and, on the transfer, which planet to try next and which two loops to compare; the deeper steps name which point of a loop is its center.",
       "leakFree": true
     },
     "plan-a-night": {

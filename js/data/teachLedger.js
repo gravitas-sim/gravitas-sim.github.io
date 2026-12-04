@@ -90,6 +90,7 @@ export const TEACH_LEDGER = {
   },
   'moons-of-the-giants': { decision: true },
   'orbital-energy': { decision: true },
+  'phases-and-eclipses': { decision: true },
   'plan-a-night': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
@@ -124,6 +125,7 @@ export const TEACH_LEDGER = {
   },
   'twelve-nights': { decision: true },
   'two-periodograms': { decision: true },
+  'wanderers-on-the-sky': { decision: true },
   'what-a-spectrum-is-made-of': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-a-star-explodes': { decision: true },

@@ -16,6 +16,7 @@
     "butterfly-effect",
     "color-and-temperature",
     "extending-an-experiment",
+    "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
     "the-saturated-star"
@@ -235,6 +236,9 @@
     "extending-an-experiment": [
       "key:measure.compute"
     ],
+    "phases-and-eclipses": [
+      "key:measure.hints"
+    ],
     "propose-an-observation": [
       "key:measure.plan"
     ],
@@ -314,16 +318,16 @@
   ],
   "totals": {
     "investigations": 124,
-    "steps": 2034,
+    "steps": 2036,
     "activityCuts": 6,
-    "lessonTokens": 185,
+    "lessonTokens": 186,
     "activityTokens": 29,
     "stepTypes": {
       "read": 384,
-      "predict": 219,
-      "measure": 541,
+      "predict": 220,
+      "measure": 545,
       "ellipse": 1,
-      "question": 746,
+      "question": 743,
       "explore": 142,
       "wedges": 1
     }

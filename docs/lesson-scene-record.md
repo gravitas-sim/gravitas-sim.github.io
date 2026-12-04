@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1564 steps: 1287 steps
+Across 124 investigations and 1566 steps: 1266 steps
 declare a scene, 169 let a reader change one, 181 read the
-running integration, 1023 show a prescribed model result, 164 draw
-on a stored dataset, 890 put a self-contained panel beside the text,
-408 keep something, and 83 are prose.
-Of 214 prediction loops, 214 are returned to,
-212 produce a measurement before they are answered, and
+running integration, 1025 show a prescribed model result, 164 draw
+on a stored dataset, 892 put a self-contained panel beside the text,
+410 keep something, and 85 are prose.
+Of 215 prediction loops, 215 are returned to,
+213 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-211 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 236; 1299 state none.
+212 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 259; 1278 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -407,31 +407,33 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 236;
 
 ## Phases and Eclipses (`phases-and-eclipses`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-phases, sky-eclipses.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-quarter → four-phases, phase-from-elongation → four-phases; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-quarter → find-the-half-day, phase-from-elongation → find-the-half-day; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the lit fraction of the Moon at four ages, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the day on which half the disc is lit and the Moon’s elongation there, against the 7.4-day preset, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Wanderers on the Sky (`wanderers-on-the-sky`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-wanderers.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-loop → retrograde-window, fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop, when-retrograde, one-sentence → retrograde-window.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-loop → retrograde-window, find-fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop → retrograde-window; predict-saturn-loop → saturn-loop, when-retrograde, one-sentence → saturn-loop.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, and the day it moves westward fastest, found by scanning the rate row, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Plan a Night at the Telescope (`plan-a-night`)
 

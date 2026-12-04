@@ -369,8 +369,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/wanderers-on-the-sky.webp',
     depths: 3,
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 13,
+    gradedCount: 11,
     objectiveCount: 5,
   },
   {
