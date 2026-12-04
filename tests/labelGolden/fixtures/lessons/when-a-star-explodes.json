@@ -4,15 +4,18 @@
   "en": {
    "units": [
     ["steps.compute-the-bound.unit",""],
-    ["steps.your-share-in-the-blast.fields.0.unit","10^46 J"],
     ["steps.your-share-in-the-blast.fields.1.unit","%"],
     ["steps.compared-with-a-sun.unit",""]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.your-share-in-the-blast.fields.0.label","Binding energy, in 10^46 J"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.your-share-in-the-blast.fields.0.label","Energía de ligadura, en 10^46 J"]
+   ]
   }
  },
  "numeric": {
