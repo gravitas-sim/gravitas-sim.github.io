@@ -12,19 +12,13 @@
 // tools/authoring/skyModels.mjs and held to it by tests/skyInvestigations.test.js.
 // =============================================================================
 
-/** The Sun alone on the canvas: a display, not an orbit. */
-const STAGE = {
-  spacing: 95,
-  fit: true,
-  stars: [{ role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
 const TURN = (values = {}) => ({ id: 'sky-turning', values });
 
 const THE_TURNING_SKY = {
   id: 'the-turning-sky',
   thumbnail: 'images/investigations/the-turning-sky.webp',
   title: 'The Turning Sky',
-  subtitle: 'Measure why a star rises four minutes earlier every night',
+  subtitle: 'Measure how a star’s rise time shifts from night to night',
   duration: '10-20 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -35,6 +29,25 @@ const THE_TURNING_SKY = {
   prerequisites: [],
   tags: ['observing', 'solar-system'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'rise-shift': {
+      to: 'shift-on-two-stars',
+      release: '3.1',
+      was: {
+        en: 'With Arcturus selected at latitude 40°, read the time it rises on night 0 and on night 30, and take the shift each night.',
+        es: 'Con Arcturus seleccionada a latitud 40°, leer la hora a la que sale la noche 0 y la noche 30, y hallar el adelanto de cada noche.',
+      },
+    },
+    'a-month-on': {
+      to: 'when-it-rises-earlier',
+      release: '3.1',
+      was: {
+        en: 'A star rises at 21:30 on 1 March: with the shift you measured, how many minutes earlier does it rise on 1 April, 31 nights later?',
+        es: 'Una estrella sale a las 21:30 el 1 de marzo: con el adelanto que mediste, ¿cuántos minutos antes sale el 1 de abril, 31 noches después?',
+      },
+    },
+  },
   objectives: [
     'Say what horizon coordinates and equatorial coordinates each describe, and which one a star keeps',
     'Measure how much earlier a star rises each night, and explain it',
@@ -45,7 +58,6 @@ const THE_TURNING_SKY = {
   steps: [
     {
       sid: 'a-sky-that-turns',
-      stage: STAGE,
       type: 'read',
       title: 'A sky that turns',
       body: `Stand outside for an hour and the stars wheel over you. Two ways of
@@ -64,16 +76,15 @@ const THE_TURNING_SKY = {
     },
     {
       sid: 'predict-tomorrow',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'rise-shift',
+      reveal: 'shift-on-two-stars',
       title: 'Predict tomorrow night',
-      body: `A star rises at a certain time tonight. Do not move the sliders yet.`,
-      prompt: 'Tomorrow night the same star will rise&hellip;',
+      body: `A star rises at a certain time tonight. Do not move the sliders yet. Think about a second star, at a different latitude, as well.`,
+      prompt: 'Tomorrow night each of them will rise&hellip;',
       options: [
         'at exactly the same time',
-        'about four minutes earlier',
-        'about four minutes later',
+        'a few minutes earlier, by the same amount for every star and every latitude',
+        'a few minutes earlier, by an amount that depends on the star and the latitude',
         'about an hour earlier',
       ],
       answer: 1,
@@ -81,97 +92,145 @@ const THE_TURNING_SKY = {
         'Think of the Sun: it rises at nearly the same clock time every day, and the stars do not.',
       ],
       because:
-        'About four minutes earlier. The stars are a little ahead of the clock each night. The next step measures how much.',
-      tool: TURN({ lat: 40, nights: 0, star: 1 }),
+        'A few minutes earlier, and the same few minutes for any star at any latitude. The stars are a little ahead of the clock each night. The next step measures how much.',
+      tool: TURN({ lat: 40, nights: 0, star: 0 }),
     },
     {
-      sid: 'rise-shift',
-      stage: STAGE,
+      sid: 'shift-on-two-stars',
       type: 'measure',
-      title: 'Measure the shift',
-      body: `Arcturus is selected, at latitude 40°. Read the time it rises
-             in minutes after noon on night&nbsp;0, then move to night&nbsp;30
-             and read it again. (A night starts at noon, so a rising time never
-             wraps through midnight.)`,
+      title: 'Measure the shift on two stars',
+      body: `Choose a star and a latitude. Read the time it rises, in minutes after
+             noon, on night&nbsp;0, then on night&nbsp;30. Then change the star, the
+             latitude or both, and read the same two nights again. (A night
+             starts at noon.) Take each reading from the &ldquo;Rises&rdquo; row.`,
       fields: [
         {
           id: 'r0',
-          label: 'Rises on night 0 (minutes after noon)',
+          label: 'First choice: rises on night 0 (minutes after noon)',
           unit: 'min',
-          want: '738.5',
+          source: { tool: 'rise' },
         },
         {
           id: 'r30',
-          label: 'Rises on night 30 (minutes after noon)',
+          label: 'First choice: rises on night 30 (minutes after noon)',
           unit: 'min',
-          want: '620.6',
+          source: { tool: 'rise' },
         },
         {
-          id: 'shift',
-          label: 'Earlier each night',
+          id: 'r0b',
+          label: 'Second choice: rises on night 0 (minutes after noon)',
+          unit: 'min',
+          source: { tool: 'rise' },
+        },
+        {
+          id: 'r30b',
+          label: 'Second choice: rises on night 30 (minutes after noon)',
+          unit: 'min',
+          source: { tool: 'rise' },
+        },
+        {
+          id: 'shiftA',
+          label: 'First choice: earlier each night',
           unit: 'min',
           decimals: 2,
-          compute: v => (v.r0 - v.r30) / 30,
+          compute: v => ((((v.r0 - v.r30) % 1440) + 1440) % 1440) / 30,
+        },
+        {
+          id: 'shiftB',
+          label: 'Second choice: earlier each night',
+          unit: 'min',
+          decimals: 2,
+          compute: v => ((((v.r0b - v.r30b) % 1440) + 1440) % 1440) / 30,
         },
       ],
-      validate: v => {
-        if (![v.r0, v.r30].every(Number.isFinite)) return null;
-        const ok = (x, want) => Math.abs(x - want) <= 3;
-        if (ok(v.r0, 738.5) && ok(v.r30, 620.6)) {
-          return {
-            level: 'ok',
-            message:
-              'About 3.9 minutes earlier each night. It is the same on any star and at any latitude: a pattern in the sky, not in one star.',
-          };
-        }
-        if (v.r30 > v.r0) {
+      validate: (v, _ctx, got = {}) => {
+        const all = [v.r0, v.r30, v.r0b, v.r30b];
+        if (!all.every(Number.isFinite)) return null;
+        // A star that rose just after noon on night 0 rises before noon on night 30: the window then shows the next rising, a day later and one rising further on.
+        const per = (a, b) => (a >= b ? (a - b) / 30 : (a - b + 1440) / 31);
+        const A = per(v.r0, v.r30);
+        const B = per(v.r0b, v.r30b);
+        const near = x => Math.abs(x - 3.93) <= 0.1;
+        const at = (id, key) => got[id]?.s?.[key];
+        const same = (i, j, key) =>
+          Number.isFinite(at(i, key)) &&
+          Number.isFinite(at(j, key)) &&
+          at(i, key) === at(j, key);
+        const wrapped = v.r30 > v.r0 || v.r30b > v.r0b;
+        if (!near(A) || !near(B)) {
+          const wrong = !near(A) ? 'first' : 'second';
           return {
             level: 'error',
+            message: `The two rising times of the ${wrong} choice do not fit one star rising earlier from night to night. Read the "Rises" row, the minutes after noon, for the same star and latitude on night 0 and again on night 30, and check which number belongs to which night.`,
+          };
+        }
+        if (
+          same('r0', 'r0b', 'star') &&
+          same('r0', 'r0b', 'lat') &&
+          Number.isFinite(at('r0', 'star')) &&
+          Number.isFinite(at('r0b', 'star'))
+        ) {
+          return {
+            level: 'warn',
             message:
-              'The star should rise earlier on night 30, so the second number is the smaller one.',
+              'Both choices are the same star at the same latitude, so the second one cannot test anything the first did not. Change the star, the latitude or both for the second choice.',
+          };
+        }
+        if (
+          (got.r0 &&
+            got.r30 &&
+            (!same('r0', 'r30', 'star') || !same('r0', 'r30', 'lat'))) ||
+          (got.r0b &&
+            got.r30b &&
+            (!same('r0b', 'r30b', 'star') || !same('r0b', 'r30b', 'lat')))
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'A pair of readings has to be for one star at one latitude: the star or the latitude was changed between the two nights.',
           };
         }
         return {
-          level: 'error',
-          message:
-            'Read the “Rises” row, the minutes after noon, with Arcturus selected, at night 0 and again at night 30.',
+          level: 'ok',
+          message: `About ${(Math.round(((A + B) / 2) * 10) / 10).toString()} minutes earlier each night, the same on both choices. It does not depend on the star or the latitude: a pattern in the sky, not in one star.${
+            wrapped
+              ? ' One rising time jumped to the late end of the list on night 30: that star rose just after noon on night 0, so the rising inside the night-30 window is the next one, a day later. The shift is then the two times plus a day, shared over 31 risings.'
+              : ''
+          }`,
         };
       },
-      tool: TURN({ lat: 40, nights: 0, star: 1 }),
+      tool: TURN({ lat: 40, nights: 0, star: 0 }),
     },
     {
-      sid: 'a-month-on',
-      stage: STAGE,
+      sid: 'when-it-rises-earlier',
       type: 'question',
       kind: 'numeric',
-      title: 'A month on',
-      body: `A star rises at 21:30 on 1&nbsp;March. Use the shift you measured.`,
-      prompt:
-        'How many minutes earlier does it rise on 1 April, 31 nights later?',
-      unit: 'min',
-      answer: 122,
-      tolerance: 4,
+      title: 'When it rises earlier',
+      body: `A star rises at 21:00 on 1&nbsp;March. Use the shift you measured.`,
+      prompt: 'After how many nights does it rise at 19:00?',
+      unit: '',
+      answer: 30.5,
+      tolerance: 1.5,
       hints: [
-        'Multiply the shift each night by the number of nights.',
-        'The shift is a little under four minutes.',
+        'How many minutes is it from 21:00 back to 19:00?',
+        'Divide by the shift each night.',
       ],
       worked:
-        '31 nights × 3.93 min per night = 121.9 min, about two hours earlier.',
+        '19:00 is 120 minutes before 21:00. At 3.93 minutes a night that takes 120 ÷ 3.93 = 30.5 nights: about the end of March.',
       feedback: {
         close:
-          'Close. Multiply the nightly shift by 31 and keep the units in minutes.',
+          'Close. Turn the two hours into minutes, then divide by the shift each night.',
         'wrong-order-of-magnitude':
-          'A power of ten out. A few minutes a night, over a month, is a couple of hours.',
-        off: 'Total shift = nightly shift × number of nights.',
+          'A power of ten out. A few minutes a night take about a month to add up to two hours.',
+        off: 'Nights = minutes to shift ÷ shift each night.',
       },
-      tool: TURN({ lat: 40, nights: 30, star: 1 }),
+      tool: TURN({ lat: 40, nights: 30, star: 0 }),
     },
     {
       sid: 'why-four-minutes',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
-      title: 'Why four minutes',
+      title: 'Why the stars run ahead of the clock',
       body: `The shift is the same for every star, so it is not about the stars.
              It is about the clock.`,
       prompt: 'Why do the stars rise earlier by the clock each night?',
@@ -194,11 +253,10 @@ const THE_TURNING_SKY = {
       ],
       because:
         'The Earth turns once relative to the stars in a sidereal day, 23 h 56 min. The Sun is a little behind, because the Earth has also moved about one degree along its orbit; it takes about four minutes more turning to bring the Sun back to the meridian. Clock time follows the Sun.',
-      tool: TURN({ lat: 40, nights: 0, star: 1 }),
+      tool: TURN({ lat: 40, nights: 0, star: 0 }),
     },
     {
       sid: 'sidereal-clock',
-      stage: STAGE,
       type: 'measure',
       title: 'A clock that follows the stars',
       body: `<strong>Sidereal time</strong> counts the Earth's turn against the
@@ -246,7 +304,6 @@ const THE_TURNING_SKY = {
     },
     {
       sid: 'height-at-the-meridian',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'How high does it get',
@@ -273,7 +330,6 @@ const THE_TURNING_SKY = {
     },
     {
       sid: 'never-sets',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A star that never sets',
@@ -288,6 +344,7 @@ const THE_TURNING_SKY = {
       ],
       answer: 1,
       hints: [
+        'Look at the “Does it rise and set here?” row for Vega at this latitude.',
         'A star is circumpolar when its declination is greater than 90° minus the latitude.',
       ],
       because:
@@ -296,7 +353,6 @@ const THE_TURNING_SKY = {
     },
     {
       sid: 'one-sentence',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -309,7 +365,6 @@ const THE_TURNING_SKY = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A star keeps its equatorial coordinates and changes its horizon

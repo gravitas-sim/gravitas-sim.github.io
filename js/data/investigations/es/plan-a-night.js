@@ -21,7 +21,7 @@ export default {
         'Comparada con la noche de enero, la noche de junio tiene una oscuridad astronómica&hellip;',
       options: [
         'de duración parecida',
-        'unas cuatro horas más corta',
+        'unas horas más corta',
         'el doble de larga',
         'ausente por completo',
       ],

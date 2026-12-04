@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-250 steps in 101 lessons (of 1339 scene steps in those lessons).
+244 steps in 95 lessons (of 1282 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -36,19 +36,13 @@ of each lesson, for a reader who walks it in order.
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
 | color-and-temperature | 11 | 1 | predict-the-peak |
-| the-turning-sky | 10 | 1 | predict-tomorrow |
-| the-sun-through-the-year | 9 | 1 | predict-noon-height |
 | phases-and-eclipses | 10 | 2 | predict-the-quarter, predict-the-eclipses |
 | wanderers-on-the-sky | 11 | 1 | predict-the-loop |
-| plan-a-night | 10 | 1 | predict-the-dark |
 | lines-and-motion | 11 | 1 | predict-the-shift |
 | what-a-spectrum-is-made-of | 10 | 1 | predict-the-cloud |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
 | cluster-membership | 11 | 1 | predict-the-clump |
-| inside-a-star | 9 | 1 | predict-the-center |
-| scaling-the-main-sequence | 10 | 1 | predict-the-slope |
-| the-limit | 9 | 1 | predict-the-squeeze |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |

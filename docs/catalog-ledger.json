@@ -1421,22 +1421,68 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student watches comets of their own choosing at three points of the orbit (on the way in, near the closest approach, on the way out) against the line from the Sun through the head, takes the closest and furthest distance of one comet from the readout with Take reading, works the bare-body temperature at each end from their own two distances, and predicts then works the real ISON at 0.012 AU. The distances and the tail are the scene’s; the temperature is a bare-dark-body estimate (275.5 K at 1 AU, falling as one over the square root of the distance) that the lesson says leaves out reflectivity, the energy spent turning ice to gas and spin. The tail direction the student watches is not recorded or checked.",
+        "Q2": "watch-the-tails names the readout’s Tail row, which says whether the selected comet is closer than 3 AU, and the pause and the line from the Sun; orbit-ends names Take reading beside Closest approach to the Sun and Furthest distance from the Sun and says both come from one comet; heat-at-the-ends says the two distances are the ones taken; the tail prediction returns at watch-the-tails and the ISON prediction at the-real-ison.",
+        "Q3": "Closest approach and furthest distance are the same words in the readout rows, the field labels and the prose (perihelion and aphelion named once), distances in AU and temperatures in kelvin; the text and the setup both say twelve comets, as the table has; 275.5 K at 1 AU, 160 K at about 3 AU (2.96), 360 K for Halley at 0.586 AU and about 2,500 K for ISON at 0.012 AU are recomputed in tests/planetsCloseout.test.js. Left uneven: Halley’s closest approach is 0.59 AU in watch-the-tails (the readout’s two decimals) and 0.586 AU in what-you-worked-out.",
+        "Q4": "The student chooses which comet to follow (one that comes inside 3 AU grows a tail, Shoemaker-Levy 9 never does), the three points of its orbit at which to pause and read the tail, and which comet to take the two distances from (a closest approach from one comet and a furthest distance from another is refused); each can be made badly, though nothing refuses a comet that never grows a tail beyond its Tail row reading not drawn.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field’s `want`, which no page reads. The three lessons declare no placeholder or cue of their own.",
+        "L2": "HOLDS: the scene opens paused with no comet selected, so the readout’s Closest approach and Furthest distance rows read a dash until the student selects a comet; the two temperature boxes and the ISON temperature box open empty. Read from the step definitions; not run in a browser.",
+        "L3": "DOES NOT HOLD at two steps: the body of a-dirty-snowball says that near the Sun the ice turns to gas and the gas and dust escape and make a coma and two tails, which is the first option of why-a-tail-near-the-sun; and the explanation of tail-predict, shown on arrival at watch-the-tails before the student pauses a comet, says the ion tail leads the comet on the way out, which is what the checklist asks the student to observe and the answer to going-out. The ISON prediction is asked before the real ISON distance is used, and the Halley prediction it replaced is retired. Not walked in order as a student.",
+        "L4": "DOES NOT HOLD at two steps: the body of watch-the-tails prints the closest approaches of Halley (0.59 AU), Wild 2 (1.59) and Hartley 2 (1.05) and that Shoemaker-Levy 9 stays beyond 5.4 AU, before orbit-ends asks for the closest approach of a comet the student selects (Halley’s 0.59 is the step’s own expected value); and the explanation of ison-heat-predict, shown on arrival at the-real-ison, says 2,515 K, which the box accepts within 2 percent (it accepts 2,500 K, the winning option too). No distance or temperature is printed before the student’s own table for a comet they pick otherwise.",
+        "L5": "HOLDS: the Tail row is the instrument’s reading of the selected comet; the misconception texts (the tail trailing like smoke, air streaming past) and every validate message show only with the verdict; the instructor text is in planets-guides.js, imported by the instructor catalogs and not by the student route (D-R4-361-05)."
+      },
+      "task_rule_items": [
+        "T1: the closest and furthest distances are taken with Take reading from the readout rows for the comet the student selected, provenance kept with the comet’s name so that the graded orbit is the one the reading came from; the temperature step carries those two distances; the real ISON’s 0.012 AU is a stated constant, not a reading.",
+        "T2: the tail prediction (tail-predict, held) returns at watch-the-tails and the ISON prediction (ison-heat-predict, held) at the-real-ison, each as the choice and its explanation on the reveal step.",
+        "T3: the temperature estimate changes the distance only, with the same law and the same 275.5 K at two distances; the lesson is not otherwise a controlled comparison.",
+        "T4: the transfer is the real ISON, a case outside the sandbox’s start orbit, worked with the law from heat-at-the-ends and set beside the student’s prediction; the temperatures at the two ends are worked from the student’s own distances.",
+        "T5: authored feedback for the tail trailing like smoke (going-out) and air streaming past (why-a-tail-near-the-sun); the temperature and ISON steps refuse in words that name the law, and orbit-ends refuses readings from different comets; the two predictions carry none (open).",
+        "T6: the Solar System scene with twelve comets, paused, carries the tail and the readings (the readout says whether a tail is drawn); the temperature steps are arithmetic and say they are a bare-body estimate."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "REDESIGN: the sandbox’s twelve comets start on their table periods and closest approaches, the student chooses a comet and takes both its distances from the readout, works the bare-body temperature from their own two distances, and the model-against-real contrast moves from Halley (now on its real orbit) to the sungrazer ISON, with a held prediction (register D-R4-361-02, D-R4-361-04 and D-R4-361-07; PR 720, with PR 778 for the comets’ start orbits and the ISON steps). Two steps were retired with successors (halley-heat-predict and the-real-halley, to ison-heat-predict and the-real-ison), so the task is REVISED. Four leaks remain and are recorded in the L3 and L4 fields (a sentence or two of text each, left for a wording pass); the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-dirty-snowball",
+          "change": "REWORDED (PR 778): the sandbox has twelve famous comets on the real comet’s period and closest approach, Halley starts a year before its closest approach, and ISON and Lovejoy are moved out to 0.2 AU; it no longer calls them model comets on orbits of their own."
+        },
+        {
+          "sid": "watch-the-tails",
+          "change": "REWORDED: the student selects a comet and pauses it at three points of their choosing, the readout says when its tail is drawn, and (PR 778) the closest approaches of Halley, Wild 2, Hartley 2 and Shoemaker-Levy 9 are the new ones."
+        },
+        {
+          "sid": "orbit-ends",
+          "change": "REWORDED: the student selects a comet and takes both distances with Take reading, graded against the comet the readings came from (the readout used to name the first comet on a closed orbit)."
+        },
+        {
+          "sid": "heat-at-the-ends",
+          "change": "REWORDED: the student works the temperature at the two distances they took (the page used to compute them from retyped distances), and the verdict says whether this comet’s near end is above 160 K."
+        },
+        {
+          "sid": "halley-heat-predict",
+          "change": "REVISED: retired to ison-heat-predict, a held prediction for the real ISON at 0.012 AU in place of the real Halley at 0.586 AU (the sandbox’s Halley is now on Halley’s orbit)."
+        },
+        {
+          "sid": "the-real-halley",
+          "change": "REVISED: retired to the-real-ison, where the student works the temperature at 0.012 AU and sets it beside the prediction."
+        },
+        {
+          "sid": "why-a-tail-near-the-sun",
+          "change": "REWORDED: the hint and the explanation say a bare nucleus reaches 160 K at about 3 AU, where the sandbox starts to draw tails."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: Halley at 0.586 AU reaches 360 K and grows a tail, Shoemaker-Levy 9 stays frozen and a sungrazer like the real ISON would pass 2,500 K."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 720,
+      "hash": "1656c601bb5ac5c52a031a1a6fb1a9b298b14000499bd6a73ada61d8319b5469"
     },
     {
       "id": "investigation:coordinates-and-time",
@@ -2088,22 +2134,56 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student runs the compute page's notebook on twenty seeded planets that the experiment runner ran and finds, from their own run, where the chance of staying bound is a half and how well twenty trials fix it (0.255 of the stars' separation, good to 0.024), that the extension to two hundred thousand synthetic planets gives 0.596 for the default draw but 0.451 for a uniform one, and, by running a cutoff of their own choice and setting the two tables side by side, that changing the definition of bound alone moves the edge and the fraction while every planet stays the same, down to the one trial that changes class: measured on their own runs, typed back and checked against the generated runs, which a paragraph could not show. The lesson stages no scene; the experiment is the notebook on the compute page, online only.",
+        "Q2": "Each run step names the notebook, the settings to change (slope, cutoff) and the quantities to read; the first run is the baseline every cutoff is compared with; the prediction about the edge's uncertainty is held and reveals at the-fit, which is the run; the menu fields say what to choose and that what is right depends on it, a number from another cutoff or the baseline is answered by name, and which-trial-moved sends the student to the 'bound trials' column of the two tables and to the first column for each bin's center. The lesson calls the compute page's settings by short names ('slope', 'cutoff'), not by the page's full labels.",
+        "Q3": "Notebook, tables and prose use one convention: distances are fractions of the stars' separation, the cutoff is a number of starting distances, 'bound' is the notebook's distance cutoff and not the ejection test of the binary-star investigation (said at move-the-definition-yours and again at the end), and the same twenty trials are used in every step; every literal is held to the notebook's answer and the generated runs (tests/computeInvestigations.test.js), the trials that move are the experiment result's own for every pair of cutoffs, and the Spanish says the same with decimal commas. The answer fields carry no unit because the quantities are fractions of the separation, said in the prose; what-you-worked-out says the uniform population's 0.451 is 'where the sample's own 0.6 should have been', which reads as if the sample were wrong, against why-the-sample-differs, which calls 0.6 against 0.45 unremarkable.",
+        "Q4": "The student predicts how large the bootstrap uncertainty of the edge will be (held until the run), chooses a cutoff from a menu (2, 4, 6 or 10: a free choice, every one moves the definition, so it is not counted as a decision that can be made badly), chooses two cutoffs to compare and decides how many trials change class between them and where, including that some pairs move none (a pair that moves none is accepted only as 0 and 'none', a pair that moves one is refused as 'none', and the answer of another pair is named as another pair's), and chooses the best account of why the twenty's fraction differs from the uniform population's; each can be answered badly, and the bug and engine accounts are refused in words.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS (362): the cutoff menu and the pair menus open on 'Choose…' (D-R4-362-08), so no cutoff is chosen for the student; the notebook's own settings (slope 1, 200,000 planets, cutoff 3) are named as the baseline and are not an answer.",
+        "L3": "PARTIAL (362): the edge prediction is held and the figures that answered it (0.25 and 0.34) left the body (tested, English and Spanish); nothing before the-fit states the edge, and no cutoff result is stated before the run. Recorded for the editorial pass, both in the check shown after a correct entry: (1) a-uniform-population's check ends 'the twenty drawn happened to put more planets near the star than a uniform draw does on average', which is the answer to why-the-sample-differs, the next question; (2) move-the-definition-yours's check says a cutoff of 2 makes one trial stop counting as bound and that no trial lies between cutoffs 4 and 10, which gives which-trial-moved its count for 2 against 3 and its 'none' for pairs among 4, 6 and 10 before the student compares the tables. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS (362): the edge, its uncertainty, the fractions and each cutoff's results are not stated in a body before the run that finds them (tested: no 0.255 or 0.289 in the first step, no 0.25 or 0.34 in the prediction); the which-trial-moved checks quote the trial's starting distance only after the student has entered the count and the bin.",
+        "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict; the instructor expectations carry the key for instructors, including the answer for every pair of cutoffs (js/data/instructorExpectations.js, not re-read line by line here); the lesson has no panel readout."
+      },
+      "task_rule_items": [
+        "T1: the readings are the student's own runs of the notebook, typed back from its tables and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-05); the run's capsule records the notebook's hash and the result file's.",
+        "T2: how-well-can-twenty-place-an-edge is held and returns at the-fit as the plain verdict (what the student said, whether it held, and the because); the reveal does not set it beside the student's own uncertainty, which sits in the same step's fields.",
+        "T3: the uniform run changes the slope only (cutoff and size kept); the cutoff runs change the cutoff only (slope back to 1); which-trial-moved compares two runs that differ in the cutoff alone.",
+        "T4: which-trial-moved is answered from the student's own two tables for the pair they chose; the answer key lists the answer for every pair (D-R4-362-01, PR 798).",
+        "T5: authored feedback on why-the-sample-differs (bug and engine) and validate messages that name the slip (another cutoff's numbers named, the same cutoff twice, none for a pair that moves one, another pair's answer); how-well-can-twenty-place-an-edge carries a because only, and the 'bootstrap interval is wrong' option carries no authored message (open).",
+        "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-19) and the experiment is the notebook on /compute/, online only (about 19 MB of Python the first time); how long a run takes on a slow machine was not measured here."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the cutoff that defines bound is the student's own choice from a menu and each choice is run on the compute page and answered by name, the trial that changes class between two cutoffs is found by comparing the two tables rather than chosen from a list of reasons, the edge and the gap leave the body before the prediction that asks for it, and the lesson stays on a quiet canvas to its last step (register D-R4-362-01 to -05, -08, -19, -21; PR 717, with 734 for the canvas and 738 for the Spanish check messages; PR 798 later added the answer-key values for every pair of cutoffs to which-trial-moved without changing a word the student reads). Two steps were retired with successors, so the task is REVISED. L3 carries two recorded residuals. No student walk is claimed; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "twenty-planets",
+          "change": "REWORDED: opens with the question the lesson answers; declares a quiet canvas and names no scenario or clock (the Binary Planet Lab scene is gone)."
+        },
+        {
+          "sid": "how-well-can-twenty-place-an-edge",
+          "change": "REWORDED: the body no longer gives the distances inside which the trials stayed bound (0.25) and beyond which they did not (0.34); it says there is a gap and a few close calls."
+        },
+        {
+          "sid": "move-the-definition",
+          "change": "REVISED: retired to move-the-definition-yours, where the student chooses a cutoff of 2, 4, 6 or 10 from a menu, puts the slope back to 1, runs it and enters their cutoff, the new half-way distance and the bound fraction."
+        },
+        {
+          "sid": "what-moved-it",
+          "change": "REVISED: retired to which-trial-moved, where the student chooses two cutoffs and finds, by setting the bound-trials column of the two tables side by side, how many trials change class and the center of the nearest bin where the count differs (or none)."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: adds that the cutoff the student chose moved the edge and the fraction while every planet stayed the same, and that 'bound' here is a distance cutoff and not the ejection test of the binary-star investigation."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 717,
+      "hash": "b4cbc55ae69aa672fe2ef4e3ab90fabddd322d772f4a87e0f9fede7cf3b80037"
     },
     {
       "id": "investigation:flares",
@@ -3009,8 +3089,8 @@
         "js/data/investigations/es/inside-a-star.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 12, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 6 }],
       "courses": [
@@ -3023,22 +3103,75 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which of two stars (twice the mass, or half the radius) has the hotter centre, reads the Sun's centre, chooses four settings of their own and records the centre temperature at each, and then states how it follows mass and radius; a paragraph could not show that both changes double it.",
+        "Q2": "The canvas is quiet, so nothing but the polytrope instrument is on screen; the instrument names the three things that can be changed (n, mass, radius) and the row that carries the answer, central temperature in millions of kelvin; each step says which row to read and the reading buttons say where a number comes from; the red-dwarf and uniform-ball steps say the instrument has been prepared.",
+        "Q3": "The central temperature row, the four captured readings, the `compare` sentence at the reveal and the check on the law use one quantity (the model's central temperature, which is exactly proportional to mass over radius at n = 3); the 11.76 million kelvin constant in the check is recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides which four settings of mass and radius to read, changing only one of the two between each pair and spreading each over a factor of two or more; a pair that changes both, a repeated setting, a temperature that is not the instrument's, a changed polytropic index or a narrow range is refused in words; and, deeper, whether the by-hand temperature has the same dependence as the student's own law. Decision flag: YES.",
+        "Q5": "The deeper steps compare the by-hand temperature scale (and its 15 percent gap to the polytrope, the shape factor the model carries) with the law the student wrote down, and ask for the central-pressure coefficient, which is arithmetic on the instrument's own row and says so; the quantitative step carries a `decides`, the advanced step is declared arithmetic."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `the-suns-center` and `half-the-mass` open through `tool.start` at other settings than the accepted readings; `choose-the-settings` opens on the Sun and accepts any four settings; the red-dwarf and uniform-ball steps open at their declared states and are marked prepared in the step and in its words.",
+        "L3": "HOLDS: `predict-the-center-temperature` precedes every reading that settles it, its verdict is held until `what-you-predicted-and-found`, and the M ÷ R law is stated in no body, hint or option before the student's own `state-the-law`; `why-the-center-is-hot` asks what the student found rather than restating it.",
+        "L4": "HOLDS: no step before `choose-the-settings` gives a temperature at another setting, the hints of the by-hand and central-pressure steps name no value, and the central-pressure hint ladder starts from what the pressure scales with.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the polytrope instrument over a quiet canvas (K7); the staged model stars that the tool did not drive are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "twice-the-mass",
+          "change": "Retired with successor choose-the-settings (release 3.1): the student now chooses four settings, one slider moved between each pair."
+        },
+        {
+          "step": "predict-the-center-temperature",
+          "change": "New step: a held prediction of which centre is hotter, revealed at what-you-predicted-and-found."
+        },
+        {
+          "step": "choose-the-settings",
+          "change": "Replaces twice-the-mass; four settings of the student's choosing, temperature taken from the row by button, one variable changed between pairs."
+        },
+        {
+          "step": "state-the-law",
+          "change": "New step: the exponents of mass and radius from the student's own pairs."
+        },
+        {
+          "step": "what-you-predicted-and-found",
+          "change": "New read step: the prediction beside the four readings."
+        },
+        {
+          "step": "why-the-center-is-hot",
+          "change": "REWORDED: asks what the student found instead of restating it."
+        },
+        {
+          "step": "a-red-dwarf",
+          "change": "REWORDED: opens as a declared, prepared state."
+        },
+        {
+          "step": "no-concentration",
+          "change": "REWORDED: opens as a declared, prepared state."
+        },
+        {
+          "step": "the-suns-center",
+          "change": "REWORDED: the temperature is read in millions of kelvin from its own row; readings taken by button."
+        },
+        {
+          "step": "the-estimate-by-hand",
+          "change": "REWORDED: compares its dependence with the student's law; the 15 percent gap named as the shape factor; hint ladder without values."
+        },
+        {
+          "step": "the-central-pressure",
+          "change": "REWORDED: said to be arithmetic; hint ladder from what the pressure scales with."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "bf8ee16d404141ffa33f7634273228556848f1c72944e7b04ac8be6881d5932c"
     },
     {
       "id": "investigation:integrators-in-practice",
@@ -3062,22 +3195,65 @@
         "register": ["D-R10-270-03"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student runs the compute page's reviewed notebook on the Kepler-16 system and finds that four ways of taking a step lose very different amounts of energy over the same 10,722 steps (explicit Euler about half the starting energy; symplectic Euler and velocity Verlet a few thousandths of a percent, swinging rather than growing; Runge-Kutta 4 tens of thousands of times better), predicts and then measures, at a second step count of their own choice from a menu, how a smaller or larger step changes velocity Verlet (by the square of the step ratio) and Runge-Kutta 4 (by a higher power), sets the notebook against Gravitas's own engine at the engine's step, and doubles the run to six orbits to see which drift numbers are sizes and which are phases: measured on their own runs of the notebook, typed back and checked against the generated runs, which a paragraph could not show. The lesson stages no scene; the experiment is the notebook on the compute page, online only.",
+        "Q2": "Each run step names the notebook, the setting to change (steps per period, periods of the widest orbit) and the quantities to read; the first run is named the baseline that every later run is compared with; the held predictions reveal at the step that runs them (which-loses-most at four-drifts; predict-the-halving at the-engine, which sets it beside the student's own two improvements from choose-the-second-step); the menu field says what to choose and what is right depends on it, and a number from another choice or from the baseline is answered by the run it belongs to. The lesson calls the compute page's settings by short names ('steps', 'periods'), not by the page's full labels; each maps to one setting.",
+        "Q3": "Notebook, engine and prose give drifts in percent with their signs, steps per period and the step ratio (new count over 500) in one convention, and 'improvement' is always the 500-step drift over the new drift; every literal is held to the notebook's own answer and the generated runs, and the 438-step run to the engine (tests/computeInvestigations.test.js, tests/computeCurriculum.test.js); the Spanish says the same with decimal commas. One quoted figure is not held by any test: phase-luck says the engine gave -0.0022 % for symplectic Euler at about the engine's step (see leaks recorded).",
+        "Q4": "The student predicts which of four methods drifts most and how each of two methods' improvement compares with the step ratio (both held until their run), chooses the second step count from a menu (250, 438, 750 or 1000: a free choice, every one tests the prediction, so it is not counted as a decision that can be made badly), and decides from their own runs what to quote for a symplectic method whose end-of-run drift is one phase of a swing and which method's six-orbit drift is still a fair size of its error; each can be answered badly, and the wrong options are refused in words that name the slip (same step, fourth power, one of them must be wrong, no drift, smallest number is most accurate, bounded means representative, Euler's trend).",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS (362): the second-step menu opens on 'Choose…' (D-R4-362-08), so no step count is chosen for the student; the notebook's own settings (3 periods, 500 steps) are named as the baseline run and are not an answer; the lesson has no widget of its own.",
+        "L3": "PARTIAL (362): the predictions are held and no earlier body, tip or because states their answer (tests/computeInvestigations.test.js holds that nothing before predict-the-halving says fourfold, four times, squared or sixteen); the engine's two figures moved from the body of the-engine into the check that follows the student's run. Recorded for the editorial pass: why-bounded's wrong-option message says Runge-Kutta 4's drift 'does grow, very slowly' before the student has the six-orbit run, which trust-at-six-orbits supports only as 'changes by less than a factor of two' ('two lengths of run cannot show how its drift grows'). Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS (362) with notes: no baseline drift, step count, improvement or engine figure is printed in a body before the student's own table (tested for the four-drifts outputs and for the bodies of choose-the-second-step and the-engine); the six-orbit feedback prints no six-orbit number (tested, English and Spanish). Recorded: which-loses-most says the methods take 'about ten thousand' steps before the student reads the count in four-drifts, and four-drifts' error message gives the order of the drifts ('explicit Euler about 50, the others tiny') after a wrong entry.",
+        "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict; the instructor expectations carry the key for instructors (js/data/instructorExpectations.js, rewritten with these steps and not re-read line by line here); the lesson has no panel readout."
+      },
+      "task_rule_items": [
+        "T1: the readings are the student's own runs of the notebook on the compute page, typed back from its table and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-05); the run's capsule records the notebook's hash and the input's, so a report can cite it.",
+        "T2: which-loses-most is held and returns at four-drifts; predict-the-halving is held and returns at the-engine beside the student's own two improvements (evidence on choose-the-second-step), with the author's one sentence for the step count they chose. The six-orbit question is answered from the student's own two runs, not a held prediction.",
+        "T3: the second run changes the step count only (periods stay at 3), and the six-orbit run changes the periods only (steps back at 500); each is compared with the baseline run.",
+        "T4: the comparison with the engine (the notebook at 438 steps against the engine's step) and the six-orbit question are answered from the student's own runs.",
+        "T5: authored feedback on why-bounded (2 wrong options), phase-luck (2) and trust-at-six-orbits (3), and validate messages that name the slip (the improvement is the old drift over the new one; those are the drifts of another run, named); which-loses-most and predict-the-halving carry a because only.",
+        "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-19) and the experiment is the notebook on /compute/, online only (about 19 MB of Python the first time); how long a run takes on a slow machine was not measured here.",
+        "PATTERN WORTH COPYING (a menu choice with expected values per choice): the choice is a select field of its own step, each choice's expected numbers are literals in the step held to the generated runs, the answer key lists one value per choice (a field's `by`), and a number from another choice is answered by name (D-R4-362-01); the other four computing lessons use it."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "REDESIGN: the second run is the student's own choice of step count from a menu and the held prediction is about the step ratio, so every choice tests it and the prediction returns beside the student's own two improvements; the engine's two figures left the body of the engine step for the check that follows the student's run; a six-orbit question shows which drift numbers are sizes and which are phases; the lesson stays on a quiet canvas to its last step (register D-R4-362-01 to -05, -08, -19, -21; PR 717, with 734 for the canvas and 738 for the Spanish check messages). One step was retired with a successor, so the task is REVISED. The leg A8 left failing in this row's limits (D-R10-270-03) belongs to the ensemble statements of a chaos lesson and to the separate Euler investigation; nothing in this lesson cites an ensemble, a divergence rate or A8 or A8b, and its numbers are held to the notebook's own answer, the generated runs and the engine, so the label does not bear on it. L3 and L4 carry recorded residuals. No student walk is claimed; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "one-system-four-steps",
+          "change": "REWORDED: opens with the question the lesson answers; declares a quiet canvas and names no scenario or clock (the Circumbinary Planet Lab scene is gone)."
+        },
+        {
+          "sid": "four-drifts",
+          "change": "REWORDED: names itself the baseline run that every later choice is compared with, and asks for each method's drift and the step count; 'a hundred thousand times better' becomes 'tens of thousands of times'."
+        },
+        {
+          "sid": "halve-the-step",
+          "change": "REVISED: retired to choose-the-second-step, where the student chooses 250, 438, 750 or 1000 steps per period from a menu, runs it and enters their choice, the two drifts and the two improvements over the baseline."
+        },
+        {
+          "sid": "predict-the-halving",
+          "change": "INSERTED: a held choice about how each method's improvement compares with the step ratio, true at every menu choice, revealed at the-engine."
+        },
+        {
+          "sid": "the-engine",
+          "change": "REWORDED: the engine's two figures move from the body to the check after the student's run; sets the held prediction beside the student's own two improvements."
+        },
+        {
+          "sid": "trust-at-six-orbits",
+          "change": "INSERTED: a second run at six periods and a choice of which method's six-orbit drift is still a fair size of its error, with three authored wrong-option messages that print no six-orbit number."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: corrects the Runge-Kutta 4 ratio, says the step moved velocity Verlet by the square of the step ratio whichever count was chosen, adds the six-orbit finding and what the drift does not cover."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 717,
+      "hash": "62d2b9bc2f5832cd43a946126d3425bf0f8c18242497eb39339668f6b3e8eb5a"
     },
     {
       "id": "investigation:ios-fire",
@@ -4459,22 +4635,84 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds the periods of Io, Europa and Ganymede from sinusoids fitted to synthetic frames made from Horizons positions (the opening says nobody observed them), choosing the moon and the sampling for each reading, divides the periods for the two ratios themselves, finds the Laplace combination of the three motions with its uncertainty from their own periods and uncertainties, sees that one frame a night puts Io’s period on an alias, and predicts then measures Callisto’s ratio to Ganymede. The periods and uncertainties are readings of the fit panel; the motions, the combination and its uncertainty are computed by the page from them.",
+        "Q2": "Each step names the panel and its controls: Moon (1 Io, 2 Europa, 3 Ganymede, 4 Callisto), Sampling (0 once a night, 1 the designed sequence) and Take reading beside the Period and Period uncertainty rows; the ratio step says the periods listed are the ones taken; the Callisto step names Moon 4 and Sampling 1 and says the page divides by Ganymede’s period from step 3; the canvas is quiet and stages nothing, so the panel is the only instrument, and the held predictions return at the steps that settle them.",
+        "Q3": "Panel rows, field labels and prose use the same names (Period, Period uncertainty, Moon, Sampling), days for periods, degrees a day for motions, and the moons in the same order; step 3, which the Callisto step cites, is the three-periods step; the numbers the lesson quotes (1.7682, 3.5480, 7.1413 and 16.624 days; ratios 2.007, 2.013 and 2.33; a combination of 0.022 ± 0.025 degrees a day on the designed sampling and about 47 degrees a day from zero on one frame a night) are recomputed in tests/planetsCloseout.test.js. The computed refusal and verdict messages stay English in Spanish (D-R4-361-06); every step body, label and misconception is in Spanish.",
+        "Q4": "The student chooses the sampling for the periods and uncertainties (one frame a night is refused with the alias named, and how-sure-is-the-sum opens at that sampling), which moon each reading is taken from (a reading with another moon selected is refused by name), and whether Callisto belongs to the chain before its period is read; each can be made badly. The sampling choice is cued by the steps before it, which already ask for the designed sequence, so the decision is weaker than the others.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field’s `want`, which no page reads. The three lessons declare no placeholder or cue of their own.",
+        "L2": "DOES NOT HOLD: three-periods opens the fit panel on Moon 4 at Sampling 1, so by the readout code its Period row shows Callisto’s fitted period, the number callisto-is-not-in-the-chain asks the student to read and, with their own Ganymede period, the ratio callisto-predict asks them to predict. The three periods asked at step 3 are not on screen when it opens (Moon 4 is the one moon not asked there), and how-sure-is-the-sum opens at Sampling 0, the sampling its verdict refuses, with the panel’s own note and sampling-interval row already saying what once-a-night sampling cannot tell apart (the instrument’s statement, not lesson text). Read from the step definitions and js/jovianWidgets.js; not run in a browser.",
+        "L3": "DOES NOT HOLD at two steps: the explanation of three-periods-predict, shown on arrival at three-periods, gives the two ratios (2.007 and 2.013) that the student divides at the-ratios, whose title says ‘not quite two’; and the body of the-laplace-combination says the coefficients 1, −3 and 2 add to zero before it asks whether the combination of exact step is zero. The opening no longer says twice (held by tests/planetsCloseout.test.js), the Callisto prediction is asked before any ratio for Callisto is shown, and consistent-with-zero shows the student’s own combination and uncertainty instead of printing them. Not walked in order as a student.",
+        "L4": "DOES NOT HOLD at one step: the ratios in the explanation of three-periods-predict are the two numbers the-ratios asks the student to type, and the boxes accept 2.007 and 2.013 within 0.004, so the reveal card hands over a value that passes before the student’s own division. The page prints no period or uncertainty before the student’s own table; the body of three-periods-predict says Io goes round in about 1.77 days, the anchor the prediction needs, and the four decimals are not printed.",
+        "L5": "HOLDS: the slip texts (wrong moon, once a night) and misconception texts show only with the verdict, and the alias refusal appears only after a once-a-night reading is entered; the instructor text is in planets-guides.js, imported by the instructor catalogs and not by the student route (D-R4-361-05)."
+      },
+      "task_rule_items": [
+        "T1: every period and uncertainty is taken with Take reading from the fit panel’s Period and Period uncertainty rows (provenance kept, with the moon and sampling it was taken at); the ratios are divided by the student from the periods they took, and the motions, combination and uncertainty are computed from those readings.",
+        "T2: three held predictions return: three-periods-predict at three-periods, the-laplace-combination at consistent-with-zero beside the student’s own combination and uncertainty (evidence), and callisto-predict at callisto-is-not-in-the-chain.",
+        "T3: Moon and Sampling are the two variables and each reading fixes both; the lesson does not require the two samplings to be run side by side, it refuses the once-a-night one and names the alias (D-R4-361-03).",
+        "T4: Callisto’s ratio is the student’s Callisto period over the Ganymede period they took at step 3, and the Laplace combination is formed from their own six readings.",
+        "T5: authored feedback on the wrong moon (two slips) and the once-a-night sampling at each period box, two misconceptions at a-hint-is-not-proof and two at consistent-with-zero, the alias refusal at how-sure-is-the-sum and a refusal naming a reading taken with another moon (PR 798); the three predictions and the ratios carry none (open).",
+        "T6: the canvas is quiet and stages nothing (held by tests/planetsCloseout.test.js); the fit panel carries the experiment. The galilean-resonance scene was not used and a run on it to see whether it shows the periods is still owed (D-R4-361-04)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student now takes the three periods, with a choice of moon and of sampling, and divides them for the ratios; the combination of the three motions is formed from the student’s own periods and uncertainties, and the once-a-night sampling is refused with the alias named; a held prediction on Callisto is settled by a reading and the student’s own Ganymede period (register D-R4-361-03, D-R4-361-04 and D-R4-361-07; PR 720, with PR 798 for the closing refusal naming a reading taken with another moon). One step was retired with its successor (the-motions-together to how-sure-is-the-sum), so the task is REVISED. Leaks remain and are recorded in the L2, L3 and L4 fields (the fit panel opens on a moon before the prediction about it; some explanations and a tolerance carry values the student is asked to find), left for a wording pass; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-family-of-moons",
+          "change": "REWORDED: the opening no longer says each moon takes about twice as long as the one inside it; the placeholder star is removed and the canvas is quiet."
+        },
+        {
+          "sid": "three-periods-predict",
+          "change": "REWORDED: the body says Europa and Ganymede lie further out; the explanation reads 2.007 (it read 2.006)."
+        },
+        {
+          "sid": "three-periods",
+          "change": "REWORDED: the student sets the sampling, chooses each moon and takes its period with Take reading; a wrong moon and a once-a-night reading are named in words."
+        },
+        {
+          "sid": "the-ratios",
+          "change": "REWORDED: the periods are the ones taken at three-periods and the student divides them (the page used to compute the ratios from retyped periods)."
+        },
+        {
+          "sid": "a-hint-is-not-proof",
+          "change": "REWORDED: 2.006 becomes 2.007 in the title, body and option."
+        },
+        {
+          "sid": "the-laplace-combination",
+          "change": "REWORDED: the explanation no longer says the next step puts the measured values in; the reveal moves to consistent-with-zero."
+        },
+        {
+          "sid": "the-motions-together",
+          "change": "REVISED: retired to how-sure-is-the-sum, where the student chooses the sampling, takes each period and its uncertainty, and the page forms the combination and its uncertainty (the old step typed the periods again and was given an uncertainty of 0.025)."
+        },
+        {
+          "sid": "how-sure-is-the-sum",
+          "change": "REWORDED (PR 798): the closing refusal names a reading taken with another moon selected."
+        },
+        {
+          "sid": "consistent-with-zero",
+          "change": "REWORDED: shows the student’s own combination and its uncertainty instead of printing 0.015 and 0.025; a hint and an explanation are added and the misconception names the sampling."
+        },
+        {
+          "sid": "callisto-predict",
+          "change": "INSERTED: a held prediction of Callisto’s period over Ganymede’s, revealed at callisto-is-not-in-the-chain."
+        },
+        {
+          "sid": "callisto-is-not-in-the-chain",
+          "change": "REWORDED: the student takes Callisto’s period and the page divides it by the Ganymede period the student took at step 3 (it used to divide by a typed 7.1413)."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: says the combination came out smaller than its own uncertainty and that the sampling mattered, in place of 0.015 against 0.025."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 720,
+      "hash": "0054608a8299db0216295edf17f79a5f2f2a84dd4149873aacde87e936fd0ccc"
     },
     {
       "id": "investigation:one-planet-every-method",
@@ -4747,22 +4985,35 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds how long the dark lasts at two dates, what a full Moon costs a star, and which of eight stars are worth a night under limits they set: a paragraph could only assert the numbers.",
+        "Q2": "Each step names the row it reads: “Astronomical dark”, the star rows with usable hours, the airmass limit and Moon-distance sliders.",
+        "Q3": "Instrument, readout and prose use the same words: hours of dark, airmass, usable hours, degrees from the Moon.",
+        "Q4": "The student chooses which two dates to compare, the limits to set before counting, and which three targets to put in the plan and in what order, justified by a constraint. DECISION FLAG: recorded in docs/lesson-acceptance.json. The audit's idea of a Moon-forced choice in write-the-plan is considered, not done (polish only).",
+        "Q5": "PARTLY arithmetic: the deeper steps stay (the flat-layer airmass against the Kasten and Young fit, the Sun's lowest altitude at 60 degrees); the flat-versus-fit gap is the one model-limit point."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (376): no instrument state was edited.",
+        "L3": "PARTLY HOLDS (376): the option 'about four hours shorter' of predict-the-dark is now 'a few hours shorter'; the because still gives the figure, after the answer.",
+        "L4": "HOLDS (376): no body gives a number the step accepts as its answer before the reading.",
+        "L5": "UNCHANGED (376): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone; no step was re-tasked."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: polish and leak fixes only (register D-R4-376-04). The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "predict-the-dark",
+          "change": "REWORDED: the option 'about four hours shorter' is 'a few hours shorter'."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "869854cf80e458928f1a393bae75db21333a7de609e4161f2d909b05f748ea1f"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -5457,22 +5708,56 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student predicts, then reads on their own run of the compute page's notebook, that SciPy's optimizer reaches the Observatory fit panel's minimum for the same model and points (period 3.52454 d, Rp/R* 0.11926, reduced chi-square 7.98) to a few thousandths of an error bar; reads Rp/R*'s covariance sigma and the profile intervals and finds the impact parameter's profile lopsided where the sigma is symmetric (0.062 below and 0.046 above its best value, from their own entries); and, with the one setting at 0, holds the limb darkening and finds Rp/R*'s sigma falls to a third (0.0016 to 0.0005) while the value moves by about one old sigma, 3.2 of the new ones, worked out from their own entries: measured on their own runs, typed back and checked against the generated runs, which a paragraph could not show. The lesson stages no scene.",
+        "Q2": "Each run step names the notebook and its one setting (1 to fit the limb darkening, 0 to hold it) and the quantities to read from its table, by column and row label; the first step sends the student to the Observatory's fit panel by name to read what it reports and the prediction's body gives the panel's period and uncertainty; the two predictions are held and reveal at the steps that run them (how-close at the-fit, predict-the-shift at shift-from-your-fit). The lesson names the panel but gives no step-level pointer to its controls, and the compute page by its address (/compute/).",
+        "Q3": "Notebook, panel and prose use the same period, Rp/R*, a/R*, impact parameter and reduced chi-square, sigmas scaled by the reduced chi-square, and the panel's red-noise factor (1.66); the fitted numbers, sigmas, profile ends, the held run (0.11767, 0.0005, 3.2 new sigmas, 0.97 old) and the 0.0027 sigma with the red-noise factor are held to the notebook's answer and the generated runs, and the fit to the Observatory's own fit of the same points (tests/computeInvestigations.test.js, tests/computeCurriculum.test.js); the Spanish says the same with decimal commas. what-you-worked-out says the covariance sigma and the profile interval of the impact parameter 'differ by a fifth of the width' where the figures give about a quarter (profile 0.054 mean half-width against a sigma of 0.071).",
+        "Q4": "The student predicts how close the two fits will be and how far Rp/R* will move when the limb darkening is held, against the sigma they entered (both held until their run), decides from their own interval ends and best value what accounts for the lopsided profile (the optimizer stopped early, a different confidence level and a parameter bound are the wrong options, each refused in words that point at their own entries), and chooses what the table's sigmas do and do not count (discard the fit and the model-fits-better options are refused in words); the shift in new sigmas is worked out from their own two values and checked against them. The student chooses nothing about the run itself: the setting is fixed to 0.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS (362): the lesson has no menu; the notebook's one setting is named at 1 for the fitted run and the held run is asked for by setting it to 0, so no setting opens at the answer; the held run's figures are not in the step that sends the student to make it (tested: no 0.11767, 0.0005, 3.2 or 0.0016 before the because of predict-the-shift).",
+        "L3": "PARTIAL (362): the two predictions are held and return at the steps that run them, and the profile ends and distances left the body of why-they-differ (tested: no 0.062, 0.046, 0.071, 0.368 or 0.476 in its body or options). Recorded for the editorial pass: sigma-and-profile's check, shown after a correct entry, still ends 'The impact parameter’s profile runs 0.062 below its best value, 0.430, and only 0.046 above it', the two distances why-they-differ then asks the student to measure; the test reads the body and options of why-they-differ, not the check before it. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS (362): no fitted number, sigma, interval end or shift is printed in a body before the student's own table; the panel's period and uncertainty are given as the reference to compare with, and the sigma-and-profile check prints the distances only after the student's own entries (recorded under L3).",
+        "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict (the lopsided-interval messages refer to 'the low end you entered'); the instructor expectations carry the key for instructors (js/data/instructorExpectations.js, not re-read line by line here); the lesson has no panel readout."
+      },
+      "task_rule_items": [
+        "T1: the readings are the student's own runs of the notebook, typed back from its table and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-14, -05); the run's capsule records the notebook's hash and the light curve's; the Observatory panel's figures are given in the text, not captured.",
+        "T2: how-close and predict-the-shift are held and return at the-fit and shift-from-your-fit as the plain verdict. For the shift, the prediction is in units of the sigma the student entered (0.97 old sigmas) while the student's field is in new sigmas (3.2); the check makes the comparison with the notebook's figures, not the student's entries, and no field asks for the shift in old sigmas.",
+        "T3: the held run changes the one setting only (limb darkening fitted to held), and the shift is measured against the student's own fitted value.",
+        "T4: the lopsided-interval question is answered from the student's own interval ends and best value, and the shift is worked out from their own two Rp/R* values and their own sigma, accepted for a run entered with a different sigma (D-R4-362-17).",
+        "T5: authored feedback on why-they-differ (3 wrong options) and what-is-not-counted (2), and validate messages that name the slip (enter the fitted run first; that is the fitted run again; the shift from your own entries); the two predictions carry a because only.",
+        "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-12) and the experiment is the notebook on /compute/, online only (about 23 MB of Python the first time); how long a run takes on a slow machine was not measured here."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the profile ends and the distances that show the impact parameter's interval is lopsided leave the question's body, so the student measures them from their own entries, a held prediction of how far Rp/R* moves when the limb darkening is held returns at the step that measures it, the shift is worked out from the student's own fitted value, and the lesson stays on a quiet canvas to its last step (register D-R4-362-10 to -13, -17, -18, -21; PR 717, with 738 for the Spanish check messages). One step was retired with a successor, so the task is REVISED. L3 carries one recorded residual. No student walk is claimed; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "same-model-another-route",
+          "change": "REWORDED: opens with the question the lesson answers, sends the student to the Observatory's fit panel first, glosses least squares and the covariance; declares a quiet canvas and names no scenario or clock (the Transit Lab scene is gone)."
+        },
+        {
+          "sid": "why-they-differ",
+          "change": "REWORDED: the body no longer prints the profile ends or the distances either side of the best value; it asks the student to measure them from their own entries; the bound message refers to the low end the student entered."
+        },
+        {
+          "sid": "hold-the-limb-darkening",
+          "change": "REVISED: retired to shift-from-your-fit, where the student enters their own fitted Rp/R*, the held-run Rp/R* and its sigma, and the shift in new sigmas, worked out from their own entries."
+        },
+        {
+          "sid": "predict-the-shift",
+          "change": "INSERTED: a held choice about how far Rp/R* will move when the limb darkening is held, compared with the sigma the student entered earlier, revealed at shift-from-your-fit."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: adds that what the interval does not cover is correlated noise and everything the model assumes."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 717,
+      "hash": "96b689bc8d67dcb1a2458cd6d8125483ce9246fecbcbd94c8dc990cc3f7497a3"
     },
     {
       "id": "investigation:retrograde-motion",
@@ -5614,22 +5899,68 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student predicts, then reads on their own run of the compute page's notebook, that holding the orbit size a/R* fixed at a value they choose (8, 8.5, 9.21 or 10) gives an interval for Rp/R* about twelve times narrower (half-width) than the fit panel's 0.0016 at every value held while the median moves by many half-widths (0.1175 to 0.1226); checks the three convergence diagnostics of their run; reads the ratios of the posterior's interval width to the profile's, close to one for both parameters; and is asked to test with two runs which step counts the notebook refuses to report (1,000 and 2,000 are refused at 9.21 and 5,000 accepted on the checked build): measured on their own runs, typed back and checked against the generated runs, which a paragraph could not show; the two refusal runs are tried, not typed back. The lesson stages no scene.",
+        "Q2": "Each run step names the notebook, the setting to change (a/R*, steps) and the quantities to read from its table; the width prediction is held and reveals at the-draws-at-your-ratio, the run, after the menu choice; the menu field says what to choose and that what is right depends on it, and a number from another a/R* is answered by name; the refusal step says to reset a/R* to 9.21 before both runs and what the page shows after 'The notebook stopped with an error'. The lesson calls the settings 'a/R*' and 'steps', not by the page's full labels ('Steps per ensemble (the first half is discarded)').",
+        "Q3": "Notebook, table and prose use Rp/R*, the impact parameter, a/R*, 68 percent intervals and widths, R-hat, effective sample size and acceptance in one convention; the fit panel's 0.1193 and 0.0016, the medians and widths for each menu choice, the refusal limits (R-hat under 1.05, 400 effective samples, 50 autocorrelation times; 49 against 50 at 4,000 steps) and the 0.03-standard-deviation agreement with the grid are held to the notebook's answer and the generated runs (tests/computeInvestigations.test.js); the Spanish says the same with decimal commas, a/R* menu options in the reader's mark. The field asks for the width of the interval (0.00026) while the comparison with the panel's 0.0016 is of the half-width (plus or minus 0.00013, about twelve times narrower); the half-width is said in the check for 9.21 and in why-narrower ('plus or minus about 0.00014', 0.00013 at 9.21), not at the field.",
+        "Q4": "The student predicts how wide the interval will be whichever a/R* they hold (held until the run), chooses the a/R* to hold from a menu (a free choice, so it is not counted as a decision that can be made badly), predicts which step counts the notebook will refuse before running any (a graded choice, not held; the short-run-is-fine and edge-of-the-setting options are refused in words), and chooses what the agreement of the posterior and profile intervals shows and why the interval is so much narrower than the panel's (same thing, sampler correct, prior irrelevant, more data, a sampler is more precise are the wrong options, each answered in words except the error-bar one); each can be answered badly.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS (362): the a/R* menu opens on 'Choose…' (D-R4-362-08), so no orbit size is chosen for the student, and a numeric option is written in the reader's decimal mark (D-R4-362-17); the notebook's own settings (8,000 steps, a/R* 9.21) are named as the notebook's defaults and are not an answer; the refusal step tells the student to reset a/R* to 9.21 so the line they test is the one named.",
+        "L3": "PARTIAL (362): the width prediction is held and returns at the-draws-at-your-ratio; the posterior and profile ratios (0.99) and the interval figures left the bodies (tested). Recorded for the editorial pass: (1) the because of pick-the-ratio-predict-the-width, shown at the reveal, gives the cause (the held numbers are correlated with Rp/R* and a fit that frees them carries their uncertainty into it) that why-narrower then asks as a graded choice; (2) did-it-converge's body says 'A sampler's draws mean something only if the chain has run long enough to forget where it started', which is the content of the right option of refuse-a-short-run, a prediction the student has not yet made. Not walked in order as a student against every earlier tip.",
+        "L4": "PARTIAL (362): no median, width or diagnostic is printed in a body before the student's own table; the fit panel's 0.1193 and 0.0016 are given as the reference to compare with, and did-it-converge gives the limits the notebook holds, not the values. Recorded: profile-and-posterior's body says of the two ratios the student is told to read 'both are close to one', and its question then asks what 'that agreement' says.",
+        "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict; the instructor expectations carry the key for instructors (js/data/instructorExpectations.js, not re-read line by line here); the lesson has no panel readout."
+      },
+      "task_rule_items": [
+        "T1: the readings are the student's own runs of the notebook, typed back from its table and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-14, -05); the run's capsule records the notebook's hash and the light curve's. The two refusal runs are not captured.",
+        "T2: pick-the-ratio-predict-the-width is held and returns at the-draws-at-your-ratio as the plain verdict, after the menu choice; the reveal does not set it beside the student's own width, which sits in the same step's fields. refuse-a-short-run is a graded choice answered before the runs, not a held prediction (D-R4-362-17).",
+        "T3: the draws run changes a/R* only; the refusal runs change the step count only, with a/R* reset to 9.21.",
+        "T4: why-narrower and profile-and-posterior are answered from the interval and the ratios the student found in their own run, whichever a/R* they held.",
+        "T5: authored feedback on profile-and-posterior (3 wrong options), why-narrower (2) and refuse-a-short-run (2), and validate messages that name the slip (another a/R*'s medians named; right medians with the width not yet read); the width prediction carries a because only.",
+        "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-12) and the experiment is the notebook on /compute/, online only (about 9 MB of Python the first time, a run about a minute); how long a run takes on a slow machine was not measured here."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the orbit size the notebook holds is the student's own choice from a menu and the width of the interval is predicted before it is run, the profile ratios are read from the student's own run, the refusal question is now a prediction made before two runs with the generated refusal limits in its because, and the lesson stays on a quiet canvas to its last step (register D-R4-362-10 to -14, -17, -18, -21; PR 717, with 738 for the Spanish check messages). Two steps were retired with successors, so the task is REVISED. L3 and L4 carry recorded residuals, and the refusal prediction is a graded choice, not a held one (D-R4-362-17). No student walk is claimed; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "what-a-sampler-does",
+          "change": "REWORDED: opens with the question the lesson answers; a/R* is now held at a value the student chooses, not the panel's; declares a quiet canvas and names no scenario or clock (the Transit Lab scene is gone)."
+        },
+        {
+          "sid": "how-wide",
+          "change": "REVISED: retired to pick-the-ratio-predict-the-width, a held choice about the interval's width taken with the a/R* menu in view, revealed at the-draws-at-your-ratio."
+        },
+        {
+          "sid": "the-draws",
+          "change": "REVISED: retired to the-draws-at-your-ratio, where the student chooses a/R* (8, 8.5, 9.21 or 10) from a menu, holds it, runs the notebook and enters their choice, the median and width of Rp/R* and the same for the impact parameter."
+        },
+        {
+          "sid": "did-it-converge",
+          "change": "REWORDED: says the diagnostics are for the run the student just made."
+        },
+        {
+          "sid": "profile-and-posterior",
+          "change": "REWORDED: the student reads the two ratios of their own run instead of being told they are 0.99; the sampler-correct message gives the grid agreement at every a/R* on the menu."
+        },
+        {
+          "sid": "why-narrower",
+          "change": "REWORDED: refers to the interval the student found, whichever a/R* they held; the because adds that the held a/R* moved the median by many half-widths while the width did not notice."
+        },
+        {
+          "sid": "refuse-a-short-run",
+          "change": "REWORDED: now a choice made before two runs about which step counts the notebook refuses, with new options and wrong-option messages, a/R* reset to 9.21 first, and the because carries the refusal limits generated for 1,000 to 5,000 steps."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: no longer prints the intervals; says the held a/R* moved the median by many half-widths and barely changed the width, so a narrow interval is not a known value."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 717,
+      "hash": "76051a5dfa6ca827a2b46efb3ea312d8d0df5ee674f1fa48a1bc4194cedb9961"
     },
     {
       "id": "investigation:scaling-the-main-sequence",
@@ -5645,8 +5976,8 @@
         "js/data/investigations/es/scaling-the-main-sequence.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 10, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 10, "deeper": 2 },
+      "depths": { "core": 15, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 15, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 7 }],
       "courses": [
@@ -5658,22 +5989,83 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which wrong pairing of law and stars fits worse and by how much, reads both scatters, and carries the low-mass line down to a mass the fits left out and sees how far the model sits from it; a paragraph could show neither the factor of eleven nor the factor of seven.",
+        "Q2": "The canvas is quiet; the instrument names the quantity, the opacity law and the energy source as the three things to change, and the rows that carry the answers (predicted exponent, fitted exponent, scatter); homology, electron scattering, Kramers opacity and the Eddington limit are each defined in the step where they first matter.",
+        "Q3": "The exponent and scatter rows, the captured readings, the `compare` sentences at the two reveals and the check on the residual use one quantity (the MIST zero-age models of eight masses against the homology exponents); the constants in the checks are recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides which law to carry onto which stars (before the toggle), what exponent to carry down to the lightest star, and, deeper, which three of the eight masses to read so that the exponent shows its biggest change; a readings-from-the-wrong-settings, a residual that does not follow from the student's own numbers, a repeated model or a gentle triple are refused in words. Decision flag: YES.",
+        "Q5": "The deeper steps ask which two readings decide whether the scaling or the models describe the top octave of mass (the Eddington limit is defined there) and which three masses to read to find the biggest bend of the effective exponent, tested against every triple of the eight masses; neither is arithmetic on a supplied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `the-prediction`, `low-mass-stars`, `radius-scaling`, `lifetimes` and `the-suns-clock` open through `tool.start` away from their accepted readings; `the-wrong-law-both-ways` opens on the radius with the massive-star law and `read-the-lightest-star` on the Sun's model.",
+        "L3": "HOLDS: `predict-the-slope` no longer says that luminosity grows as M cubed (the exponent is read at `the-prediction`); the two predictions precede the readings that settle them and their verdicts are held until `the-wrong-pairing-and-the-scatter` and `the-lightest-star-compared`.",
+        "L4": "HOLDS: the hints of `the-ratio-by-hand` and the advanced step give no reading and no other step's answer; no step before the reading states 1.05, 0.35, 5.29 or 2.40.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the main-sequence scaling instrument over a quiet canvas (K7); the staged low-mass and massive stars that the tool did not drive are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "the-wrong-law",
+          "change": "Retired with successor the-wrong-law-both-ways (release 3.1): each law is now used on the wrong stars, in both directions."
+        },
+        {
+          "step": "the-effective-exponent",
+          "change": "Retired with successor where-the-exponent-bends (release 3.1): the student chooses three masses and finds the biggest change of the effective exponent."
+        },
+        {
+          "step": "predict-the-wrong-pairing",
+          "change": "New step: a held prediction of which wrong pairing fits worse and by more than a factor of ten."
+        },
+        {
+          "step": "the-wrong-law-both-ways",
+          "change": "Replaces the-wrong-law; two scatters read by button with the settings checked from the capture."
+        },
+        {
+          "step": "the-wrong-pairing-and-the-scatter",
+          "change": "New read step: the prediction beside the two scatters."
+        },
+        {
+          "step": "predict-the-lightest-star",
+          "change": "New step: an estimate of the luminosity at 0.2 solar masses from the student's own fitted line."
+        },
+        {
+          "step": "read-the-lightest-star",
+          "change": "New step: the model read at 0.5 and 0.2 solar masses and the residual from the student's own numbers; where the law stops."
+        },
+        {
+          "step": "the-lightest-star-compared",
+          "change": "New read step: the estimate beside the model."
+        },
+        {
+          "step": "where-the-exponent-bends",
+          "change": "Replaces the-effective-exponent."
+        },
+        {
+          "step": "predict-the-slope",
+          "change": "REWORDED: the exponent 3 is out of the body and options; electron scattering defined."
+        },
+        {
+          "step": "stars-as-scaled-copies",
+          "change": "REWORDED: homology defined."
+        },
+        {
+          "step": "low-mass-stars",
+          "change": "REWORDED: Kramers opacity defined where it first matters."
+        },
+        {
+          "step": "the-ratio-by-hand",
+          "change": "REWORDED: Eddington limit defined; hints give no readings."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "cc7e525f1c50593ce8531b03a40d16da5c5169fd4cdbb7187fd15a9fa36bd104"
     },
     {
       "id": "investigation:signal-noise-and-exposure",
@@ -6118,8 +6510,8 @@
         "js/data/investigations/es/the-limit.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 11, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 11, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 8 }],
       "courses": [
@@ -6132,22 +6524,63 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts whether three hundred times the central density buys three hundred times the mass, reads it, and ends by finding the density at which the model's radius matches a measured white dwarf's and reading the model's mass against the measured one; a paragraph could show neither the factor of two nor the agreement.",
+        "Q2": "The canvas is quiet; the instrument names the central density and the nucleons per electron as the two things to change and the rows that carry the answers (mass, radius, limiting mass, mass divided by the limit); each step says which row to read, and the measured star's figures are stated as approximate, with no published source cited.",
+        "Q3": "The mass, radius and fraction rows, the captured readings, the `compare` sentence at the reveal and the checks on the hunts use one quantity (a cold ideal degenerate electron gas integrated from a central density); the windows in the checks are recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides what a threefold-hundredfold density buys (before reading), at which central density the model's radius matches the measured star's (any density inside the radius tolerance passes; a density that does not belong to the radius or another composition is refused in words), and, deeper, the smallest slider setting at which the mass reaches 99 percent of the limit. Decision flag: YES.",
+        "Q5": "The deeper steps ask for the mean density by hand (arithmetic on two readings, said so) and for the smallest density that reaches 99 percent of the ceiling, found by moving the slider; the second is a search, not a copied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: every measuring step opens through `tool.start` away from its accepted reading, and `against-a-measured-star` opens at 10^6 g/cm³, far from the matching density of 10^7.5; tools/neutral-start-map.json maps the new fields.",
+        "L3": "HOLDS: `predict-the-mass-gain` precedes the reading of the dense dwarf and its verdict is held until `the-mass-gain-compared`; the 37 is out of the body of `why-a-limit`, which asks the student to read the Fermi momentum row.",
+        "L4": "HOLDS: the hunt's matching density and the model's mass at it appear nowhere before the student's own reading; the Sirius B figures are in the step as round, approximate figures.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the white-dwarf instrument over a quiet canvas (K7); T7: the lesson sets the model against a measured star (round figures, approximate; the question of a cited source is recorded in the pull request)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "predict-the-squeeze",
+          "change": "Retired with successor predict-the-mass-gain (release 3.1): the prediction now asks how much mass the squeeze buys."
+        },
+        {
+          "step": "the-diminishing-return",
+          "change": "Retired with successor the-ninety-nine-percent-density (release 3.1): the student finds the smallest density that reaches 99 percent of the ceiling."
+        },
+        {
+          "step": "predict-the-mass-gain",
+          "change": "Replaces predict-the-squeeze."
+        },
+        {
+          "step": "the-mass-gain-compared",
+          "change": "New read step: the prediction beside the mass read."
+        },
+        {
+          "step": "against-a-measured-star",
+          "change": "New step: the model's radius matched to a measured white dwarf's and its mass read against the measured one, from a neutral start."
+        },
+        {
+          "step": "the-ninety-nine-percent-density",
+          "change": "Replaces the-diminishing-return (deeper)."
+        },
+        {
+          "step": "why-a-limit",
+          "change": "REWORDED: the Fermi momentum value is out of the body; the student reads the row."
+        },
+        {
+          "step": "a-typical-dwarf",
+          "change": "REWORDED: readings taken by button."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "07c37fec8c90e69d69e5d5bfa318af89a1c327820770025241530d5f40b71f62"
     },
     {
       "id": "investigation:the-metallicity-term",
@@ -6318,22 +6751,68 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds the distances of Earth, Jupiter and Neptune from the Sun by selecting each planet in the sandbox, which draws the distances at true scale, and pressing Take reading on its Distance from the Sun row; the light time to Neptune is then worked from their own Neptune reading, and the marble model is built at a size they choose, with Neptune found in meters from their own length of one astronomical unit. The distances are readings of the scene; the light time and the model are arithmetic on them, and the lesson says the planets’ sizes are not to scale.",
+        "Q2": "Each step names where to look and what to press: zoom out with the Zoom out button, the wheel or a pinch until Neptune is on the screen, select the planet by clicking it or in the object list, press Take reading beside Distance from the Sun; the light-time and marble steps say the distance is the one taken earlier, and the marble step says its last box is in meters; the held light-time prediction returns at light-time and the marble prediction at choose-your-marble.",
+        "Q3": "Panel row, field labels and prose use the same words (Distance from the Sun, astronomical units, AU) and the light time is in hours in the prediction, the step and the summary; the marble model is in centimeters, meters and kilometers with the box that is in meters named and a kilometer answer told so; the numbers the lesson quotes (1.00, 5.20 and 30.07 AU; 8 min 19 s and 4.17 h; 117.4 m to the Sun and 3,530 m to Neptune for a one-centimeter Earth; 353,000 Earths) are recomputed in tests/planetsCloseout.test.js, and the Spanish no longer says 8 minutos y 20.",
+        "Q4": "Not applicable: the student makes no choice in this lesson that can be made badly. Each distance box names its planet and a reading from another planet is refused, the marble can be any size above zero and every size passes, and the light-time prediction is a held guess, not a decision.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field’s `want`, which no page reads. The three lessons declare no placeholder or cue of their own.",
+        "L2": "HOLDS: the scene opens paused with no planet selected, so the Distance from the Sun row reads a dash until the student selects one and the first view does not show Neptune (the step says so); the hours box and the Neptune-in-the-model box open empty, and the one-astronomical-unit length is computed from the marble size the student enters. Read from the step definitions; not run in a browser.",
+        "L3": "HOLDS for the predictions: the light-time constant is out of the prediction’s body and first appears at light-time (tests/planetsCloseout.test.js holds that the body names no constant), and earth-as-a-marble gives only the Earth’s size and distance, with no model length in a body or tip before its reveal. Two softer overlaps are recorded, not fixed: the verdict of three-distances says Neptune is thirty times as far as the Earth, which is the factor the light-time prediction turns on, and a-picture-you-have-seen says the planets are drawn larger than their true size, which is what what-a-diagram-gets-wrong asks about (kept: the page must say how it draws the planets). Not walked in order as a student.",
+        "L4": "HOLDS: no distance, light time or model length is printed before the student’s own reading or entry. The three distances appear only in the verdict after the readings; the one-astronomical-unit row of choose-your-marble is the page’s arithmetic on the marble size the student typed, and the length to Neptune is the student’s own product. The reveal card at light-time says about four hours, and the box accepts only 4.17 within 0.1 h, so the card’s words do not pass it.",
+        "L5": "HOLDS: the Distance row is the instrument’s reading of the selected body; the misconception texts (a reading from another planet, the distances option) and every validate message show only with the verdict; the instructor text is in planets-guides.js, imported by the instructor catalogs and not by the student route (D-R4-361-05)."
+      },
+      "task_rule_items": [
+        "T1: the three distances are taken from the selected planet with Take reading (the Distance from the Sun row, provenance kept) and checked against the live world, falling back to the table only when there is none; Neptune’s distance is carried into light-time and choose-your-marble, never retyped (register D-R4-361-01 and D-R4-361-07).",
+        "T2: the light-time prediction (light-time-predict, held) returns at light-time and the marble prediction (earth-as-a-marble, held) at choose-your-marble, each as the choice and its explanation on the reveal step; the constant is stated only after the prediction.",
+        "T3: the marble model changes one variable, the Earth’s diameter, and its verdict says halving it halves every distance; the lesson does not ask for two sizes to be compared, so it is not a controlled comparison.",
+        "T4: the light time and Neptune’s place in the model are worked from the student’s own Neptune reading (a student whose reading is another planet’s gets the light time of that distance).",
+        "T5: authored feedback on the three distance boxes (a reading from another planet, named), a kilometer answer in the meter box, a size of zero, and the distances option of what-a-diagram-gets-wrong; the two predictions carry none (open).",
+        "T6: the Solar System sandbox at true scale, paused, carries the readings; the light-time and model steps are arithmetic and say so."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the scale steps take their distances from the planet the student selects in the sandbox, carry Neptune’s distance to the light-time and marble steps instead of asking for it again, put the light-time prediction before the constant (corrected from 8 min 20 s to 8 min 19 s, 499 s an AU), and let the student choose the marble (register D-R4-361-01 and D-R4-361-07; PR 720). One step was retired with its successor (scale-model to choose-your-marble), so the task is REVISED. Read from the files and the pull request’s diff only: no student walk was run and the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-picture-you-have-seen",
+          "change": "REWORDED: no longer tells the student to scroll to find Neptune; it says Neptune is further out than the first view shows, and the zoom moves to three-distances."
+        },
+        {
+          "sid": "three-distances",
+          "change": "REWORDED: the student zooms out, selects each planet and takes its distance with Take reading from the selected planet’s Distance row (the readout used to list three fixed rows); a reading from another planet is refused by name."
+        },
+        {
+          "sid": "light-time-predict",
+          "change": "REWORDED: the 499-second constant leaves the body (it used to be stated before the prediction); the hint no longer says to multiply by thirty; the correct option no longer reads eight minutes."
+        },
+        {
+          "sid": "light-time",
+          "change": "REWORDED: states the constant as 8 min 19 s (499 s, corrected from 8 min 20 s), carries Neptune’s distance from three-distances, and asks the student for the hours (the page used to compute them from a retyped distance)."
+        },
+        {
+          "sid": "earth-as-a-marble",
+          "change": "REWORDED: the four options carry one precision and the explanation no longer says Neptune is thirty times as far; the reveal moves to choose-your-marble."
+        },
+        {
+          "sid": "scale-model",
+          "change": "REVISED: retired to choose-your-marble, where the student chooses the size of their own Earth, the page gives one astronomical unit in that model, and the student finds Neptune in meters from the distance they took (a kilometer answer is told so)."
+        },
+        {
+          "sid": "what-a-diagram-gets-wrong",
+          "change": "REWORDED: the hint points to the student’s own model instead of the marble and the football field."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: says each distance was taken from the planet itself and the model was of the student’s own choosing."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 720,
+      "hash": "7abff6997d4bd93030f253cd20ed399f5603899d9b1579f2f243ab54f902ea69"
     },
     {
       "id": "investigation:the-shape-of-expansion",
@@ -6433,8 +6912,8 @@
         "js/data/investigations/es/the-sun-through-the-year.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 3 },
+      "depths": { "core": 10, "quantitative": 2, "advanced": 1 },
+      "spanish_steps": { "core": 10, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "the-sky", "position": 1 }],
       "courses": [
@@ -6446,22 +6925,58 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds the highest and lowest noon Sun of the year by moving the date, what a different tilt does with the latitude and date held, and how much of the difference between January and July is distance alone once the tilt is taken away. A paragraph could only assert them.",
+        "Q2": "Each step names its row: “Sun’s altitude at noon”, “Length of the day”, “Daily mean sunlight” and the distance row; the held predictions (noon height, smaller tilt) return beside the student's readings.",
+        "Q3": "Instrument, readout and prose use the same words and units: degrees of altitude and tilt, hours of day, W/m².",
+        "Q4": "The student chooses the two dates (a date a fortnight from a solstice, or an equinox, is refused), the tilt to set and what to hold fixed (a reading with the latitude, date or tilt changed is told); deeper, which January and July dates to read with the tilt taken away, and which latitude to back before reading. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative reads the sunlight at two dates with and without the tilt, so the distance's share is a measurement, not squared-ratio arithmetic; advanced predicts the latitude-65 comparison before reading it. The daily-sunlight step keeps its formula (PARTLY arithmetic)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the instrument opens at latitude 40 on the March equinox or the June solstice with the real tilt; no step opens at an accepted value (npm run author:standard).",
+        "L3": "HOLDS: the distance step shows the instrument's distance row first and no longer says the Earth is farther in June or gives the 3 percent; the advanced latitude-65 comparison is chosen before the instrument is read.",
+        "L4": "HOLDS: no body gives the altitudes, the day lengths or the percent before the step that measures them.",
+        "L5": "HOLDS: readout rows gain ids (noonAlt, dayLen, dec, sunDist, insol); no row text names an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-11); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: noon altitudes, day lengths and sunlight are taken from the instrument with Take reading (K1); the tilt is typed.",
+        "T2: the noon-height prediction returns at highest-and-lowest-noon and a new tilt prediction at set-the-tilt (K3).",
+        "T3: set-the-tilt changes one thing and holds the others; the check tells a reading taken with another latitude, date or tilt.",
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: redesigned so the student scans the year for the highest and lowest noon Sun, predicts and sets the tilt, and reads the distance's share at tilt 0 (register D-R4-376-01 and 03). Three steps carry new ids with the 3.0 text in `retired` (release 3.1).",
+      "step_revisions": [
+        {
+          "sid": "highest-and-lowest-noon",
+          "change": "REVISED (was three-noons): the student scans the date slider for the highest and the lowest noon Sun and takes two altitudes; a date inside the window where the altitude differs by less than half a degree is accepted, an equinox date is refused."
+        },
+        {
+          "sid": "predict-the-tilt",
+          "change": "New: a held prediction of the noon Sun with a 10° tilt."
+        },
+        {
+          "sid": "set-the-tilt",
+          "change": "REVISED (was what-if-the-tilt): the student chooses a tilt and reads the noon altitude and the day length with the latitude and date held."
+        },
+        {
+          "sid": "distance-alone",
+          "change": "REVISED (was distance-in-percent, quantitative): at tilt 0 the sunlight in a January and a July date differ by distance alone, instead of the squared-ratio arithmetic."
+        },
+        {
+          "sid": "distance-is-not-it",
+          "change": "REWORDED: the instrument's distance row first; no 'farther in June' sentence and no 3 percent in the options."
+        },
+        {
+          "sid": "polar-summer",
+          "change": "REWORDED: title is 'High latitude beats the equator at midsummer'; the choice is made before the instrument is read."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "6b102c940368aa34ae6bd866cf0e411ae354e5d8a738cd6b4d9dccf2e55c373e"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -6628,22 +7143,63 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds that every star rises about the same few minutes earlier each night, at any latitude, by reading two rising times 30 nights apart on a star and latitude of their own choosing and again on a second choice; then measures the shift against the year's length and sorts the instrument's eight stars by whether they set. A paragraph could only assert the rule the readings show.",
+        "Q2": "Each measure step names its row: the “Rises” row is the one a reading is taken from, and the “Does it rise and set here?” row is where a circumpolar star says why it has no rising time. The held prediction at the second step returns beside the student's own readings at the measure step.",
+        "Q3": "Instrument, readout and prose use the same words: rising time in minutes after noon (a night starts at noon), the same eight stars by name, degrees of latitude and declination.",
+        "Q4": "The student chooses the star and the latitude for each pair of readings and a second star or latitude to test whether the shift depends on them; a circumpolar choice gives no rising time to take and has to be changed, a pair taken at two stars or two latitudes is told, and a star that rises just after noon on night 0 gives a reading that jumps a day and has to be recognised. Deeper: whether the gap to the year's value is inside the readout's rounding, and which star to read next to find where the dividing line falls. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative sets the student's own measured shift against 1440 / 366.2422 with the readout's rounding as the uncertainty (arithmetic on the lesson's own number, with a comparison the student judges); advanced sorts the eight stars at latitude 60 and infers the rule from the counts and the latitude slider. The sidereal-time step and the meridian-altitude formula stay arithmetic on given numbers (PARTLY arithmetic)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the instrument opens on night 0 at the default star and latitude 40, neutral; no step opens at an accepted value (npm run author:standard).",
+        "L3": "HOLDS: 'four minutes' is out of the card paragraph, the subtitle, the option text of predict-tomorrow and its because, and the title of why-four-minutes; the first rung of the never-sets hint no longer gives the criterion. The number is stated only after a reading, in a check message or the because of a step after the measurement.",
+        "L4": "HOLDS: the body of when-it-rises-earlier no longer contains a number its answer lies near (21:00 and 19:00, answer 30.5 nights); validate messages speak only after a reading.",
+        "L5": "HOLDS: readout rows gain ids (rise, status, lst) and the rise row a text value for a reading taken from it; no row text names an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the rising times are taken from the instrument with Take reading (K1, provenance kept); the shifts are computed.",
+        "T2: the held prediction (now: the same few minutes for every star and latitude, or a different amount for each) returns at shift-on-two-stars beside the student's readings (K3).",
+        "T3: shift-against-the-year and sort-the-stars carry a `decides` line each; the first is a comparison to rounding, the second a classification followed by an inference.",
+        "T4: the transfer is the second choice of star or latitude in shift-on-two-stars and the inverse question when-it-rises-earlier (a date, not a shift).",
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: redesigned so the student picks the star and the latitude and finds the shift (register D-R4-376-01 and 02). Three steps carry new ids with the 3.0 text in `retired` (release 3.1).",
+      "step_revisions": [
+        {
+          "sid": "shift-on-two-stars",
+          "change": "REVISED (was rise-shift): the student chooses a star and a latitude, reads two rising times 30 nights apart, then repeats on a second choice; the check accepts any star and latitude whose times agree with the shift and handles the wrap at noon."
+        },
+        {
+          "sid": "when-it-rises-earlier",
+          "change": "REVISED (was a-month-on): the arithmetic on the shift just read is dropped; the question asks after how many nights a star rising at 21:00 rises at 19:00."
+        },
+        {
+          "sid": "shift-against-the-year",
+          "change": "REVISED (was sidereal-day, quantitative): the student's own shift is set against 1440 / 366.2422 with the readout's rounding as its uncertainty."
+        },
+        {
+          "sid": "sort-the-stars",
+          "change": "REVISED (was time-above-the-horizon, advanced): classify the eight stars at latitude 60 as always up, rising and setting, or never up, then infer the rule."
+        },
+        {
+          "sid": "predict-tomorrow",
+          "change": "REWORDED: 'four minutes' out of the options and the because; the prediction is now also about a second star or latitude."
+        },
+        {
+          "sid": "why-four-minutes",
+          "change": "REWORDED: title is now 'Why the stars run ahead of the clock'."
+        },
+        {
+          "sid": "never-sets",
+          "change": "REWORDED: the first hint rung points at the status row; the criterion is the second rung."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "3044ed4a83352d9776f130d1e32f8c00056d5a1fd698d1214b5c72ad5e924a0d"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -6720,22 +7276,116 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds, from stretches they take from the panel at four distances of their own (at least a factor of four apart, the slider position kept), that each halving of the distance multiplies the stretch by the same factor; estimates the stretch at a distance they did not use and then reads it; finds from three masses of their own that the stretch goes with the mass once; and finds by moving the slider where stretch equals grip for comet ice and for iron, with the panel's equal-at row and ruler tick withheld. The stretch, balance and Roche panels are closed-form calculations of the lesson's formula, not readings of the scene (D-R4-348-02); only the first panel and the black hole readout are computed from the bodies on the canvas.",
+        "Q2": "Each measuring step names the panel and the control (Take reading beside the stretch, the distance slider, the mass slider, the Comet ice and Iron buttons, the highlight slider); the hunt says the panel does not print where the bars meet and that the ratio of stretch to grip is one at the crossing; the canvas is the Earth and Moon through take-the-center-away, quiet from what-the-far-side-arrow, and the black hole scene from the-extreme-case-running-live (tests/tidesLesson.test.js). Not walked as a student.",
+        "Q3": "Names and units agree across panel, plot and prose: the Moon is Luna, distances and masses are multiples of the Moon's, stretch is a multiple of the lunar tide, crossings are in Earth radii and the Roche panel is in Saturn radii; the cube law, the Moon over Sun ratio of 2.2, the 180 times pull, the three crossings and the 1.27 Earth radii for a Moon-sized body are checked against Newton's law in tests/tidesLesson.test.js (D-R4-348-02). Recorded, not yet corrected: seven-real-tides-on-one gives the Earth's 81 times the Moon's mass as the reason for 22 times (the Earth-to-Moon pairing uses the Moon's radius, so the radius ratio is part of it); the-factor-per-halving and what-the-mass-graph-says mention a transformed re-plot the lesson no longer offers; locking-and-what-this-simulation says every tidal number is computed from the picture.",
+        "Q4": "The student chooses four distances (refused if two are equal, the span is under a factor of four, near and far are swapped, a mass was moved, or a stretch was read at another distance than the one typed), which pair of their own distances is a halving, a new distance (refused outside 0.2 to 2, off the slider's 0.05 step, or within 0.05 of one already used) and the stretch to expect there, three masses (refused if bunched under a factor of two, if the distance moved, or if a row belongs to another mass), which of two bodies is caught closer in and where each crossing lies (refused if swapped or off by more than 0.12 Earth radii); each can be made badly and gets a message that names the slip.",
+        "Q5": "Not applicable: core only, no deeper version added (js/data/investigations has no depth file for this lesson; the Spanish has no deeper steps)."
       },
-      "task_rule_items": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the file has no `hint` or `placeholder` key, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS: choose-four-distances and choose-three-masses open the panel at the Moon's distance and mass (reading 1.00) with the other variable hidden; the hunt and stretch-against-grip open at 5 Earth radii and lunar density, away from every crossing (tests/tidesLesson.test.js); read-the-new-distance opens at 1.35 times the Moon's distance, which a student could also choose, so it is not an answer unless they picked it.",
+        "L3": "HOLDS for the steps the revision changed: the cube law is not offered before the halving (no transform on the four-distance graph), the Sun-and-Moon verdict left the body before its prediction, the relationship-written-down moved after the mass readings, no body names the crossing before the hunt, and the prediction steps are held to their reveal (js/lesson/held.js). FOUND, not yet fixed: the because of what-the-mass-graph-says, the because of now-change-the-companion and a sentence of the-relationship-written-down say distance matters more than mass before the-sun-against-the-moon; the tip and plot note of choose-three-masses, and the body and tip of change-what-the-moon-is, give the answer of the check that follows.",
+        "L4": "HOLDS: no title, body, checklist, tip or note of a measuring step names a distance, mass, stretch or crossing before the student's own entries (the prescribed distances are tested absent, the hunt withholds the equal-at row and tick, and stretch-against-grip no longer says where the bars meet); the 1.22 and 1.27 Earth radii appear in how-density-moved-it after the student's two crossings. Not audited as a table rule: a-star-and-a-black and the-roche-limit-and-why are read steps that state their values and conclusions in the body (about eleven, 160 million solar masses, rings inside the limit) before the student moves the slider.",
+        "L5": "NOT RE-AUDITED: authored slips are misconceptions on the held options and the numeric answers, and the lesson's instructor expectations (js/data/instructorExpectations.js) carry the expected readings; whether any of these shows to a student before the verdict was not read in the engine here."
+      },
+      "task_rule_items": [
+        "T1: the stretch beside each distance and each mass, and the stretch at the new distance, is taken from the panel with Take reading, which keeps the slider position; the page compares the typed distance with it. The two crossings of hunt-the-crossing are typed from the slider and checked against the closed form within 0.12 Earth radii, without a taken reading.",
+        "T2: eight predictions are held to a later step: the distance and mass predictions return at the-factor-per-halving and the-relationship-written-down beside the student's readings, the estimate returns beside the new reading (the-estimate-and-the-reading), and the density prediction returns beside the two crossings (how-density-moved-it). The conceptual predictions (is-the-pull-the-same, so-why-two-bulges, the-sun-against-the-moon, what-holds-a-moon-together) are held and revealed with their because, without the student's reading beside them.",
+        "T3: the distance experiment hides the mass and the mass experiment hides the distance, and the checks refuse a mass moved, a distance moved and a reading taken elsewhere; the hunt changes density by button and distance by slider.",
+        "T4: the transfer is pick-a-new-distance, estimate-the-new-stretch, read-the-new-distance and the-estimate-and-the-reading: a distance not used, an estimate from the student's own four readings, then the panel's reading set beside it.",
+        "T5: authored feedback for the far-side bulge (3 slips), the far-side arrow (3) and the Roche limit (3), for the inverse-square and wrong-way answers of the factor per halving, and a static refusal sentence for each wrong reading on the four measuring steps; the three short answers carry a rubric.",
+        "T6: the stage does not carry the tide experiment: the stretch, balance and Roche instruments are closed-form panels with no scene to run, the canvas is quiet from what-the-far-side-arrow to what-a-roche-limit-does, and a controlled run is not used (D-R4-348-01, K6)."
+      ],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-08); editorial pass still OPEN.",
-      "step_revisions": [],
+      "redesign": "REVISED",
+      "reason": "Redesign REVISED: four steps were retired with successors and six steps are new (PR 698; register D-R4-348-01 to 05), so the task is REVISED. Editorial stays OPEN: the pass over the steps the revision left alone is unfinished. Open wording defects, each recorded in the leak fields: three steps say distance beats mass before the held Sun-against-Moon prediction (what-the-mass-graph-says, now-change-the-companion, the-relationship-written-down); the tip and plot note of choose-three-masses and the body of change-what-the-moon-is state the answer to the check that follows; the-factor-per-halving and what-the-mass-graph-says still describe a re-plot the lesson no longer offers; seven-real-tides-on-one gives the Earth’s mass ratio as the whole reason for a factor of 22, when the radius ratio is half of it; locking-and-what-this-simulation says every tidal number is computed from the picture, which the closed-form panels are not. They are wording-only fixes to the English and Spanish lesson, left for a pass of their own. The walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "choose-four-distances",
+          "from": "four-distances",
+          "change": "REVISED: the panel opens at the Moon's distance; the student chooses four distances at least a factor of four apart and takes each stretch with the slider position kept; swapped near and far, a mass moved, a reading taken elsewhere and a narrow span are refused in words."
+        },
+        {
+          "sid": "the-factor-per-halving",
+          "from": "how-steeply-does-it-fall",
+          "change": "REVISED: the factor is read from the student's own points or a pair set on the panel; the inverse-square and wrong-way answers are named; it reveals the halving prediction with the readings beside it. The 1 / distance cubed button on the graph was later removed (D-R4-348-05)."
+        },
+        {
+          "sid": "choose-three-masses",
+          "from": "three-masses",
+          "change": "REVISED: the distance is held at the Moon's; the student chooses three masses at least a factor of two apart and takes each stretch."
+        },
+        {
+          "sid": "hunt-the-crossing",
+          "from": "where-the-balance-tips",
+          "change": "REVISED: comet ice and iron, the panel's equal-at row and ruler tick withheld; the student finds each crossing by moving the slider. Later: the refusal for swapped crossings now says what to do instead of naming the density (PR 798)."
+        },
+        {
+          "sid": "pick-a-new-distance",
+          "change": "NEW: the student chooses a distance not used, in a gap, on the slider's 0.05 step."
+        },
+        {
+          "sid": "estimate-the-new-stretch",
+          "change": "NEW: a held estimate of the stretch at that distance."
+        },
+        {
+          "sid": "read-the-new-distance",
+          "change": "NEW: the stretch read at the chosen distance."
+        },
+        {
+          "sid": "the-estimate-and-the-reading",
+          "change": "NEW: the estimate beside the reading."
+        },
+        {
+          "sid": "a-denser-body-closer-in",
+          "change": "NEW: a held choice of where an iron body is caught compared with comet ice."
+        },
+        {
+          "sid": "how-density-moved-it",
+          "change": "NEW: one sentence, with the two crossings and the prediction beside it; says the balance does not depend on size and that a Moon-sized iron body would touch the Earth at 1.27 Earth radii."
+        },
+        {
+          "sid": "what-a-tide-actually-is",
+          "change": "REWORDED: the Sun-and-Moon verdict left the body that precedes its prediction."
+        },
+        {
+          "sid": "stretch-against-grip",
+          "change": "REWORDED: no crossing distance, no comet ice or iron; the density is held and the hunt flag withholds the equal-at row."
+        },
+        {
+          "sid": "the-relationship-written-down",
+          "change": "MOVED and REWORDED: after the mass readings, as the reveal of the mass prediction with the three readings; corrected to say that only the first panel uses the exact difference (D-R4-348-02)."
+        },
+        {
+          "sid": "so-why-two-bulges",
+          "change": "ADDED: authored feedback for three slips on the far-side bulge."
+        },
+        {
+          "sid": "what-the-far-side-arrow",
+          "change": "ADDED: authored feedback for three slips; the canvas is quiet from this step."
+        },
+        {
+          "sid": "not-one-distance",
+          "change": "ADDED: authored feedback for three slips on the Roche limit."
+        },
+        {
+          "sid": "the-extreme-case-running-live",
+          "change": "REVISED: the canvas is the black hole scene, set explicitly. Later: the readout row 'Measured across the model radius' replaces 'Measured across the body as drawn' (same row on three-points-three-pulls and take-the-center-away)."
+        },
+        {
+          "sid": "three-points-three-pulls",
+          "change": "REWORDED: the probe row now reads 'Measured across the model radius' (a later v4 change; the pull on the Earth and Moon is unchanged)."
+        },
+        {
+          "sid": "take-the-center-away",
+          "change": "REWORDED: the same probe row label as three-points-three-pulls."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 698,
+      "hash": "e513250fa0e88f540af01c4744762d56e48fd806a3be1376adecf92d420ad89a"
     },
     {
       "id": "investigation:tides-that-move-the-moon",
@@ -7070,22 +7720,60 @@
       "scene_class": "setup scenario",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student predicts, then reads on their own run of the compute page's notebook, that a Lomb-Scargle periodogram of the HD 209458 light curve peaks at about half the planet's period (1.7689 d) while the box least squares period is 3.524 d (ratio 0.502); sets the longest box duration the search may try (2, 3, 4, 6 or 8 hours) and reads what it does to the best box (duration, depth, signal-to-noise, and whether the best box is stuck at the limit); and works out how many of the fit's uncertainties their box period lies from the fitted period (sixteen to twenty-four across the menu, nineteen at the default) and how many once the panel's correlated-noise factor is applied, which shows a periodogram's period has no error bar of its own: measured on their own runs, typed back and checked against the generated runs, which a paragraph could not show. The lesson stages no scene.",
+        "Q2": "Each run step names the notebook, the setting to change (longest box duration tried; the longest period stays at 15) and the quantities to read from its table of numbers; the prediction about the tallest peak is held and reveals at the-two-periods, the run; the menu field says what to choose and that what is right depends on it, a number from another limit is answered by name (limits 4 and 6 give the same numbers), and the yes/no fields say what 1 and 0 mean; the fit panel's period and uncertainty are given in the step text for the comparison. The lesson calls the setting 'Longest box duration tried', the page's own label.",
+        "Q3": "Notebook, table and prose use days for periods, hours for durations, parts per million for depth and the fit's uncertainty as the unit of separation; the fit's period 3.52454 d and its uncertainty 0.00003 d, the red-noise factor (1.66, quoted as about 1.7) and the harmonic powers are held by tests to the notebook, the Observatory's fit and its box search (tests/computeInvestigations.test.js, tests/computeCurriculum.test.js); the Spanish says the same with decimal commas. what-you-worked-out quotes the default run's box ('about 2.5 hours long and 14,600 parts per million deep when its limit left it room') and 'within 0.0007 day' of the fit's period, where the menu gives 2.5 to 2.7 hours, 13,982 to 14,582 ppm and a period up to 0.00073 day from the fit's.",
+        "Q4": "The student predicts where the tallest Lomb-Scargle peak will fall (held until the run), chooses the longest box duration the search may try from a menu (a free choice, so it is not counted as a decision that can be made badly), decides whether the best box sits at that limit (1 or 0, refused both ways with the case named), decides whether the box period still differs from the fit's by more than three of the widened uncertainties (the answer is 1 at every limit on the menu, a check of arithmetic against a stated convention, not a call that can come out the other way, as docs/lesson-acceptance.json says), and chooses what is wrong with quoting a grid step as an uncertainty; the harmonic and grid-step wrong options are refused in words.",
+        "Q5": "Not applicable: core only, no deeper version."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js reads this lesson in both languages); no field of this lesson declares a hint or placeholder, and the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS (362): the limit menu and both yes/no selects open on 'Choose…' (D-R4-362-08), so no limit and no answer is chosen for the student; the notebook's own settings (15 days, 6 hours) are named as the reference run and are not an answer. The yes/no fields have two options, so a wrong entry can be mended by trying the other; the check for it names the case.",
+        "L3": "PARTIAL (362): the prediction is held and the search range (half a day to fifteen) left the body (tested, English and Spanish); the held prediction returns at the-two-periods. Recorded for the editorial pass: (1) the because of the-tallest-peak, shown at the reveal, gives the mechanism (power at P and at every harmonic, the fundamental weakest) that why-half then asks as a graded choice; (2) the check of separation-from-your-period ends 'its period is the best point of a grid of boxes, and it was never a number with an error bar of 0.00003', which is the answer to what-a-grid-step-is. Not walked in order as a student against every earlier tip.",
+        "L4": "PARTIAL (362): no period, box, depth or separation is printed in a body before the student's own table, except the fit panel's own period and uncertainty, given as the reference to compare with. Recorded: why-half's body prints the four Lomb-Scargle powers the student is told to look up (0.056, 0.073, 0.071, 0.071; held by test) instead of asking for them, and separation-from-your-period's error message names where the box period lies ('a little under 3.5241 days at every setting the menu allows').",
+        "L5": "UNCHANGED in kind (362): misconception texts and the because of a choice show only with the verdict; the instructor expectations carry the key for instructors (js/data/instructorExpectations.js, not re-read line by line here); the lesson has no panel readout."
+      },
+      "task_rule_items": [
+        "T1: the readings are the student's own runs of the notebook, typed back from its table and checked against the generated runs; no reading capture is used, because the numbers sit on another page in a sandboxed frame (D-R4-362-14, -05); the run's capsule records the notebook's hash and the light curve's.",
+        "T2: the-tallest-peak is held and returns at the-two-periods as the plain verdict; the reveal does not set it beside the student's own readings, which sit in the same step's fields.",
+        "T3: the box run changes the longest box duration only (the longest period stays at 15).",
+        "T4: the separation is worked out from the student's own box period (and the grid-step question applies it), checked against their entries; the fit panel's period is the one given reference.",
+        "T5: authored feedback on why-half (2 wrong options) and what-a-grid-step-is (2) and validate messages that name the slip (another limit's numbers named, the edge case both ways, divide not multiply for the correlated-noise factor); the-tallest-peak carries a because only.",
+        "T6: no stage by design: the lesson stays on a quiet canvas to the last step (D-R4-362-12) and the experiment is the notebook on /compute/, online only (about 17 MB of Python the first time); how long a run takes on a slow machine was not measured here."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the search range leaves the body before the prediction, the longest box duration is the student's own choice from a menu with the numbers of each choice held to the generated runs, the separation from the fit's period is worked out from the student's own box period and again with the panel's correlated-noise factor, the grid-step question no longer quotes a separation that holds for one setting only, and the lesson stays on a quiet canvas to its last step (register D-R4-362-10 to -14, -17, -18, -21; PR 717, with 738 for the Spanish check messages). Two steps were retired with successors, so the task is REVISED. L3 and L4 carry recorded residuals. No student walk is claimed; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "two-ways-to-look-for-a-period",
+          "change": "REWORDED: opens with the question the lesson answers; declares a quiet canvas and names no scenario or clock (the Transit Lab scene is gone)."
+        },
+        {
+          "sid": "the-tallest-peak",
+          "change": "REWORDED: the body no longer says the search runs from half a day to fifteen before the run that makes it."
+        },
+        {
+          "sid": "the-box",
+          "change": "REVISED: retired to the-box-with-your-limit, where the student chooses the longest box duration (2, 3, 4, 6 or 8 hours) from a menu, runs it and enters the limit, the best box's duration, depth and signal-to-noise ratio, and whether the best box is as long as the limit."
+        },
+        {
+          "sid": "against-the-fit",
+          "change": "REVISED: retired to separation-from-your-period, where the student enters their own box period and its separation from the fit's period in the fit's uncertainties, again with the uncertainty made 1.7 times larger (the panel's red-noise factor), and decides whether it is still beyond three."
+        },
+        {
+          "sid": "what-a-grid-step-is",
+          "change": "REWORDED: the right option says the period is more than ten of the fit's uncertainties from the fit's, which holds at every limit on the menu, not 19, which holds for the default."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: quotes the box as it came out when its limit left it room, says the period is within 0.0007 day of the fit's, and adds what the box search does not cover."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 717,
+      "hash": "edc962c48e9fffa324b1b7b3e6816f623982ab334fcd56d79d7374486bf4c0d8"
     },
     {
       "id": "investigation:two-stars-eclipsing",

@@ -58,7 +58,7 @@ describe('the allowlist only shrinks', () => {
     // the-prediction-mond-makes now lives in tests/missingMassFits.test.js).
     // 62 with Tides, whose crossing question became a hunt with no numeric answer.
     // 63 with the slope-rate step of What If Gravity Were Not Inverse Square?, model-checked.
-    expect(literals).toHaveLength(63);
+    expect(literals).toHaveLength(62);
     for (const l of literals) {
       const homes = [MODELS, SOURCED, UNCHECKED].filter(t => t[l.key]);
       expect({ key: l.key, homes: homes.length }).toEqual({
@@ -74,7 +74,7 @@ describe('the allowlist only shrinks', () => {
     expect(UNCHECKED_CEILING).toBe(34);
     expect(
       Object.keys(MODELS).length + Object.keys(SOURCED).length + UNCHECKED_COUNT
-    ).toBe(63);
+    ).toBe(62);
   });
 
   test('every entry names a real literal and gives a reason', () => {
@@ -245,7 +245,8 @@ describe('the instructor expectations record', () => {
     // 561: the two-runs-one-orbit step of the Goldilocks Question (Prompt 356), over v4's 560.
     // 562: the four-factor readings step of Black Holes by the Numbers (its scaling step replaces three-measurements one for one), over v4's 561.
     // 565: the late-burn run of Getting There From Here adds three, the undo, the run and the reading, over v4's 562.
-    expect(total).toBe(565);
+    // 568: three more for the stellar-interior lessons (the four settings, the wrong law both ways, the hunt against a measured star), over v4's 565.
+    expect(total).toBe(568);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

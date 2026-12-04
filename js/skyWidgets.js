@@ -335,7 +335,15 @@ const TURNING = {
       { label: t('skyW.row.date'), value: dateOnly(f.jdNoon) },
     ];
     if (!f.ready)
-      return [...rows, { label: t('skyW.row.star'), value: t('skyW.loading') }];
+      return [
+        ...rows,
+        {
+          id: 'rise',
+          label: t('skyW.row.star'),
+          value: t('skyW.loading'),
+          text: '',
+        },
+      ];
     const when = (m, jd) =>
       jd === null
         ? t('skyW.none')
@@ -359,8 +367,10 @@ const TURNING = {
         emphasis: true,
       },
       {
+        id: 'rise',
         label: t('skyW.row.rise'),
         value: when(f.riseMinAfterNoon, f.riseJd),
+        text: f.riseMinAfterNoon === null ? '' : fixed(f.riseMinAfterNoon, 1),
         emphasis: true,
       },
       {
@@ -576,13 +586,19 @@ const SEASONS = {
       },
       { label: t('skyW.row.date'), value: dateOnly(f.jd) },
       { label: t('skyW.row.sunLon'), value: deg(f.longitudeDeg, 1) },
-      { label: t('skyW.row.dec'), value: sgnDeg(f.decDeg, 1), emphasis: true },
       {
+        label: t('skyW.row.dec'),
+        value: sgnDeg(f.decDeg, 1),
+        emphasis: true,
+      },
+      {
+        id: 'noonAlt',
         label: t('skyW.row.noonAlt'),
         value: deg(f.noonAltDeg, 1),
         emphasis: true,
       },
       {
+        id: 'dayLen',
         label: t('skyW.row.dayLen'),
         value:
           f.polar === 'day'
@@ -602,6 +618,7 @@ const SEASONS = {
         value: withUnit(f.distanceAu, 'au', { sig: 5 }),
       },
       {
+        id: 'insol',
         label: t('skyW.row.insol'),
         value: withUnit(f.insolationWm2, 'W/m²', { sig: 3 }),
       },

@@ -35,6 +35,7 @@ export const ES_INTERIORS = {
   'intW.p.row.rhoC': 'Densidad central',
   'intW.p.row.pC': 'Presión central',
   'intW.p.row.tC': 'Temperatura central',
+  'intW.p.row.tcMK': 'Temperatura central, en millones de kelvin',
   'intW.p.row.half':
     'Radio que contiene la mitad de la masa, como fracción del de la estrella',
   'intW.p.row.approx': 'Qué aproxima',

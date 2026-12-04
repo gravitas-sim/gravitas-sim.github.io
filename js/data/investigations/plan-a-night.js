@@ -7,11 +7,6 @@
 // given and plan the epochs; this one chooses the targets for a night.
 // =============================================================================
 
-const STAGE = {
-  spacing: 95,
-  fit: true,
-  stars: [{ role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
 const PLAN = (values = {}) => ({ id: 'sky-plan', values });
 
 const PLAN_A_NIGHT = {
@@ -30,6 +25,7 @@ const PLAN_A_NIGHT = {
   prerequisites: ['the-turning-sky', 'the-sun-through-the-year'],
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Measure the hours of astronomical dark for a date and a site',
     'Compute an airmass from an altitude, and say why observers limit it',
@@ -39,7 +35,6 @@ const PLAN_A_NIGHT = {
   steps: [
     {
       sid: 'the-brief',
-      stage: STAGE,
       type: 'read',
       title: 'The brief',
       body: `You have one night at a telescope at latitude 30° north, and
@@ -58,7 +53,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'predict-the-dark',
-      stage: STAGE,
       type: 'predict',
       reveal: 'dark-hours',
       title: 'Predict the dark',
@@ -67,7 +61,7 @@ const PLAN_A_NIGHT = {
         'Compared with the January night, the June night has astronomical dark that is&hellip;',
       options: [
         'about the same length',
-        'about four hours shorter',
+        'a few hours shorter',
         'about twice as long',
         'absent altogether',
       ],
@@ -81,7 +75,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'dark-hours',
-      stage: STAGE,
       type: 'measure',
       title: 'How long is the dark',
       body: `Set the evening to 2025-01-29, then to 2025-06-21, at latitude
@@ -129,7 +122,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'airmass-at-thirty',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'How much atmosphere',
@@ -152,7 +144,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'why-limit-airmass',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Why limit the airmass',
@@ -172,7 +163,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'what-the-moon-costs',
-      stage: STAGE,
       type: 'measure',
       title: 'What the Moon costs',
       body: `Look at Regulus, with the airmass limit 2 and the least distance
@@ -220,7 +210,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'count-the-targets',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'How many are worth it',
@@ -245,7 +234,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'tighten-the-limit',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'A stricter airmass',
@@ -267,7 +255,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'write-the-plan',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -281,7 +268,6 @@ const PLAN_A_NIGHT = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A night at the telescope is a set of windows: the astronomical
