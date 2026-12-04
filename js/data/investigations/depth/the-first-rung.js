@@ -118,7 +118,7 @@ export default {
              <em>Standard Candles</em> shows the same arithmetic on the
              supernovae.`,
       prompt: 'The error this rung passes on to H₀, in km/s/Mpc',
-      unit: '',
+      unit: 'km/s/Mpc',
       answer: 1.64,
       tolerance: 0.05,
       hints: ['70 × 0.4605 × 0.051.'],

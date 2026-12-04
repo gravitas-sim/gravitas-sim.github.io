@@ -98,7 +98,7 @@ The browser half takes about seven minutes on the private port.
 | 16 | `extending-an-experiment` | 1: `key:measure.compute` |
 | 17 | `propose-an-observation` | 1: `key:measure.plan` |
 | 18 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 19 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
+| 19 | `the-first-rung` | 1: `depth-step:advanced/predict` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|
