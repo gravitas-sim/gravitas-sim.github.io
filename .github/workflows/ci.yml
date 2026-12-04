@@ -92,9 +92,13 @@ on:
     # here so every merge into it gets the full suite on the merged tip. It
     # does NOT make the branch publishable: the deploy job is gated on
     # `github.ref == 'refs/heads/main'`, so a run on v3 skips it (D-CI-03).
-    # `v4` is the open train and is listed for the same reason and with the
-    # same limit (D-R4-CI-01).
-    branches: [main, v3, v4]
+    # `v4`, the open train, was listed too (D-R4-CI-01) and no longer is
+    # (D-R4-CI-08): a pull request's run on its exact head is what the merge
+    # queue relies on, and the push run after each merge competed with the next
+    # pull request's run for the runner pool without adding a check. A green
+    # record for a train's tip, where a checkpoint or a release wants one, is
+    # made by dispatching this workflow on the branch (workflow_dispatch).
+    branches: [main, v3]
   # Draft pull requests run nothing until they are marked ready for review
   # (D-R4-CI-03): the runner pool fits about one full run at a time, and a
   # draft's every push used to queue one. `ready_for_review` starts the full
