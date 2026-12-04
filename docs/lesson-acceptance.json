@@ -1353,7 +1353,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["ten-times-fainter", "read-two-ages"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two luminosities to read an age at, and which uncertainty to blame for the width of the interval: the student sets the Measurement control to exact and sees what better measurements cannot remove.",
       "leakFree": true
     },
     "from-star-to-remnant": {
@@ -1365,7 +1365,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["how-heavy-the-ember", "read-the-final-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which initial masses to probe with the slider, and how finely, to find the highest mass with a white dwarf certain and the lowest with a neutron star certain; a mass inside the zone, or the two out of order, is refused in words, and the width of the zone is what is reported.",
       "leakFree": true
     },
     "the-clock-that-drifts": {
@@ -1519,9 +1519,9 @@
       "quantity": "the probability that a star of a given initial mass ends as a neutron star, from the cited threshold ranges: 0.8 at 9 solar masses and 1 at 15, against a white dwarf with no supernova at 5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["where-the-energy-goes", "the-share-in-the-blast"],
+      "loop": ["where-the-energy-goes", "your-share-in-the-blast"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
     },
     "populations-i-and-ii": {

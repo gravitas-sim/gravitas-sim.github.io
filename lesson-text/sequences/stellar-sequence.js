@@ -290,7 +290,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     'a-star-near-the-edge': {
       title: 'Una estrella cerca del límite',
-      body: `Pon la masa inicial en <strong>9</strong> masas solares. El panel da una enana blanca con probabilidad 0,2 y una estrella de neutrones con probabilidad 0,8, y llama al veredicto incierto.`,
+      body: `Pon la masa inicial en <strong>9</strong> masas solares y lee las probabilidades del panel y su veredicto. Cómo se hacen las probabilidades, y qué no son, es el asunto de &ldquo;De estrella a remanente&rdquo;.`,
       prompt: '¿Qué significa esa probabilidad?',
       options: [
         'La frontera entre los dos resultados solo se sabe que está entre 7 y 9,5 masas solares, y con 9 las fuentes no deciden: es una afirmación sobre lo que se sabe, no que una quinta parte de la estrella se vuelva enana blanca',
@@ -314,22 +314,24 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     'where-the-energy-goes': {
       title: 'Adónde va la energía',
-      body: `El colapso de un núcleo a una estrella de neutrones libera su energía de ligadura gravitatoria, unos 2,6 &times; 10<sup>46</sup> julios para una estrella de 1,4 masas solares y un radio de 12 kilómetros (el paso profundo lo calcula). Las capas en expansión de una supernova típica llevan unos 10<sup>44</sup> julios de movimiento. Antes de dividir, comprométete.`,
-      prompt: 'El movimiento de la explosión es…',
+      body: `El núcleo de una estrella de 15 masas solares cae hasta ser una estrella de neutrones de 1,4 masas solares (2,79 &times; 10<sup>30</sup> kilogramos) y un radio de 12 kilómetros. La caída libera la energía de ligadura gravitatoria del núcleo, y las capas de la supernova que sigue salen despedidas. Antes de calcular nada, comprométete.`,
+      prompt:
+        'El movimiento de la explosión es, de la energía que libera el colapso…',
       options: [
-        'la mayor parte de la energía que libera el colapso',
+        'la mayor parte de ella',
         'más o menos una décima de ella',
         'mucho menos del uno por ciento: casi todo el resto sale de otra forma, sobre todo neutrinos',
         'nada de ella: el colapso no libera energía',
       ],
       because:
-        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente divide.',
+        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente te hace dividir tu propia energía de ligadura entre el movimiento de la explosión.',
     },
-    'the-share-in-the-blast': {
-      title: 'La parte de la explosión',
-      body: `Toma la energía de ligadura como 2,6 &times; 10<sup>46</sup> J y el movimiento de la explosión como 1 &times; 10<sup>44</sup> J, un valor típico (Janka 2012). Calcula la parte, como porcentaje.`,
+    'your-share-in-the-blast': {
+      title: 'Tu parte de la explosión',
+      body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Movimiento de la explosión sobre la energía de ligadura' },
+        { label: 'Tu energía de ligadura' },
+        { label: 'Movimiento de la explosión sobre tu energía de ligadura' },
       ],
     },
     'what-a-light-curve-would-add': {
