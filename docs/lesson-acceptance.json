@@ -1345,6 +1345,7 @@
       "leakFree": true
     },
     "how-old-is-this-white-dwarf": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-old-is-this-white-dwarf",
       "object": "panel:remnant-cooling",
       "control": "remnant-cooling/logL",
@@ -1357,6 +1358,7 @@
       "leakFree": true
     },
     "from-star-to-remnant": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.from-star-to-remnant",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
@@ -1513,6 +1515,7 @@
       "leakFree": true
     },
     "when-a-star-explodes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
