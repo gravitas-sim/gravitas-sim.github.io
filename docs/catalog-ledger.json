@@ -2288,7 +2288,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "eba88ef602d39391ee4802e8b7ae662386c08d541764f781e60bbb92d57a9445"
+      "hash": "6c76d7549ae27b8668b9c08b5183baaa87eeab54d7cf00cd039f70bb5cce7c78"
     },
     {
       "id": "investigation:from-photons-to-a-number",
@@ -2949,7 +2949,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "418a64b8d3a457f48be42e8c9b959724d924a8eaac7b6d6234fb66f7848becbe"
+      "hash": "fccb466f873033195f434278ffc58caebc02046cc8e11145f24579be691dfc6e"
     },
     {
       "id": "investigation:how-hot-is-the-day-side",

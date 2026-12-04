@@ -99,11 +99,10 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
     ),
   },
   objectives: [
-    'Read the period of a spotted star’s dimming from a periodogram, and say how many dips it makes in a stretch of days',
+    'Read the period of a spotted star’s dimming, and say how many dips it makes in a stretch of days',
     'Say why the light alone can leave a second period open, and which one a pair of opposite spots makes',
-    'Change one setting of the model at a time, and say which of its readings a light curve recovers and which it cannot',
-    'Read the rotation period of a real star from a periodogram with its interval',
-    'Say that the Sun and other stars turn faster at the equator than near the poles, and what that does to a period read from spots',
+    'Change one setting at a time to see what a light curve recovers, and read a real star’s period',
+    'Say that stars turn faster at the equator than near the poles, and what that does to a period read from spots',
   ],
   steps: [
     {

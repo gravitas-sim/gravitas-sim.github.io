@@ -4,11 +4,10 @@ export default {
   subtitle:
     'Lee el periodo de rotación de una estrella a partir de la atenuación de sus manchas, cambia un ajuste del modelo cada vez para ver qué puede y qué no puede decir la luz, y mide dos estrellas reales',
   objectives: [
-    'Leer el periodo de la atenuación de una estrella con manchas en un periodograma, y decir cuántos mínimos produce en un tramo de días',
+    'Leer el periodo de la atenuación de una estrella con manchas, y decir cuántos mínimos produce en un tramo de días',
     'Decir por qué la luz sola puede dejar abierto un segundo periodo, y cuál produce un par de manchas opuestas',
-    'Cambiar un ajuste del modelo cada vez, y decir cuáles de sus lecturas recupera una curva de luz y cuáles no',
-    'Leer el periodo de rotación de una estrella real en un periodograma, con su intervalo',
-    'Decir que el Sol y otras estrellas giran más deprisa en el ecuador que cerca de los polos, y qué hace eso a un periodo leído de las manchas',
+    'Cambiar un ajuste cada vez para ver qué recupera una curva de luz, y leer el periodo de una estrella real',
+    'Decir que las estrellas giran más deprisa en el ecuador que cerca de los polos, y qué hace eso a un periodo leído de las manchas',
   ],
   steps: [
     {

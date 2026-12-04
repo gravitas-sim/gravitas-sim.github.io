@@ -1202,7 +1202,7 @@ export const MANIFEST = [
     depths: 3,
     stepCount: 11,
     gradedCount: 8,
-    objectiveCount: 5,
+    objectiveCount: 4,
   },
   {
     id: 'flares',
