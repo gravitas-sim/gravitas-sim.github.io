@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1547 steps: 1373 steps
+Across 124 investigations and 1557 steps: 1345 steps
 declare a scene, 169 let a reader change one, 181 read the
-running integration, 1006 show a prescribed model result, 159 draw
-on a stored dataset, 873 put a self-contained panel beside the text,
-403 keep something, and 83 are prose.
-Of 210 prediction loops, 210 are returned to,
-208 produce a measurement before they are answered, and
+running integration, 1016 show a prescribed model result, 164 draw
+on a stored dataset, 883 put a self-contained panel beside the text,
+406 keep something, and 83 are prose.
+Of 213 prediction loops, 213 are returned to,
+211 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-207 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 133; 1392 state none.
+210 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 171; 1364 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -519,45 +519,48 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 133; 
 
 ## Inside a Star (`inside-a-star`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** model, compare.
+- **Objects the steps declare:** none.
 - **Instruments:** polytrope.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass, twice-the-mass, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → the-suns-center.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass → the-suns-center; predict-the-center-temperature → choose-the-settings, state-the-law, what-you-predicted-and-found, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → what-you-predicted-and-found.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:polytrope`, control polytrope/logM, measures the mean density of a star, as its mass changes at a fixed radius, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:polytrope`, control polytrope/logM, measures the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Scaling the Main Sequence (`scaling-the-main-sequence`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 10 stored dataset, 10 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** low, high.
+- **Steps:** 15. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 15 prescribed model, 15 stored dataset, 15 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, read-a-prediction-prompt-that-collects-nothing.
+- **Objects the steps declare:** none.
 - **Instruments:** ms-scaling.
+- **Canvas:** quiet.
 - **Stored data:** MIST v1.2 evolutionary tracks (computed-grid).
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-slope → the-prediction, low-mass-stars, the-wrong-law, why-no-single-exponent, radius-scaling, lifetimes, the-suns-clock, what-you-worked-out → the-prediction.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-slope → the-prediction, low-mass-stars → the-prediction; predict-the-wrong-pairing → the-wrong-law-both-ways, the-wrong-pairing-and-the-scatter, why-no-single-exponent → the-wrong-pairing-and-the-scatter; predict-the-lightest-star → read-the-lightest-star, the-lightest-star-compared, radius-scaling, lifetimes, the-suns-clock, what-you-worked-out → the-lightest-star-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:ms-scaling`, control ms-scaling/opacity, measures the luminosity exponent a scaling argument predicts, as the opacity law changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:ms-scaling`, control ms-scaling/opacity, measures the scatter of the 2 to 40 solar-mass models about a scaling law, as the opacity law changes: the low-mass law on massive stars against the massive-star law on low-mass stars, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Limit (`the-limit`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** dwarf, sun.
+- **Objects the steps declare:** none.
 - **Instruments:** wd-mass-radius.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-squeeze → a-dense-dwarf, the-ceiling, why-a-limit, hydrogen-would-be-different, an-iron-core, what-you-worked-out → a-dense-dwarf.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-mass-gain → a-dense-dwarf, the-mass-gain-compared, the-ceiling, against-a-measured-star, why-a-limit, hydrogen-would-be-different, an-iron-core, what-you-worked-out → the-mass-gain-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:wd-mass-radius`, control wd-mass-radius/logRho, measures the radius of a white dwarf in kilometers, as its central density changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:wd-mass-radius`, control wd-mass-radius/logRho, measures the mass and radius of a white dwarf, as its central density changes, ending against a measured white dwarf's round figures (approximate, uncited), evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Expanding Universe (`the-expanding-universe`)
 

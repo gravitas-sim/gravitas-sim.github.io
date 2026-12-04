@@ -25,6 +25,7 @@ export const TEACH_LEDGER = {
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'inside-a-star': { decision: true },
   'integrators-in-practice': { decision: true },
   'ios-fire': {
     decision: true,
@@ -97,6 +98,8 @@ export const TEACH_LEDGER = {
   'refitting-a-transit': { decision: true },
   'retrograde-motion': { decision: true },
   'sampling-a-posterior': { decision: true },
+  'scaling-the-main-sequence': { decision: true },
+  'the-limit': { decision: true },
   'the-sun-through-the-year': { decision: true },
   'the-turning-sky': { decision: true },
   tides: { decision: true },

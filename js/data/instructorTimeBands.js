@@ -207,7 +207,7 @@ export const LESSON_BANDS = Object.freeze({
     advanced: 'medium',
   },
   'scaling-the-main-sequence': {
-    core: 'short',
+    core: 'medium',
     quantitative: 'medium',
     advanced: 'medium',
   },

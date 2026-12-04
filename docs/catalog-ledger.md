@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 137, REVISED 36. Redesign: OPEN 136, REVIEWED CLEAR 10, REVISED 27. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 134, REVISED 39. Redesign: OPEN 133, REVIEWED CLEAR 10, REVISED 30. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -71,7 +71,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:how-hot-is-the-day-side`              | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
 | `investigation:how-many-earths`                      | lesson      |   397 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | stored synthetic survey (+1)          |          0 |
 | `investigation:how-old-is-this-white-dwarf`          | lesson      |   380 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:inside-a-star`                        | lesson      |   379 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:inside-a-star`                        | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:integrators-in-practice`              | lesson      |   362 | REDESIGN | setup scenario          | REVISED   | REVISED        | NOT RUN      | leg A8 left failing                   |          0 |
 | `investigation:ios-fire`                             | lesson      |   331 | REDESIGN | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:keplers-laws`                         | lesson      |   328 | STRONG   | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
@@ -116,7 +116,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:refitting-a-transit`                  | lesson      |   362 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:retrograde-motion`                    | lesson      |   346 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:sampling-a-posterior`                 | lesson      |   362 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:scaling-the-main-sequence`            | lesson      |   379 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:scaling-the-main-sequence`            | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:signal-noise-and-exposure`            | lesson      |   406 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic frame (+1)                  |          0 |
 | `investigation:spectra-tell-temperature-and-gravity` | lesson      |   382 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:standard-candles`                     | lesson      |   401 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -126,7 +126,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:the-expanding-universe`               | lesson      |   401 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-first-rung`                       | lesson      |   385 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-gaps-in-the-belt`                 | lesson      |   391 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:the-limit`                            | lesson      |   379 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-limit`                            | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-metallicity-term`                 | lesson      |   386 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-rotating-disk`                    | lesson      |   398 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:the-saturated-star`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
