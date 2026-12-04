@@ -1,32 +1,28 @@
 // =============================================================================
 // How Fast Does the Star Spin? and Flares (Prompt 220)
 // -----------------------------------------------------------------------------
-// Two investigations, each at three depths, in one module that also carries their Spanish
-// words, their deeper steps and their instructor content: this is the one closure file the
-// prompt adds (D-R10-220-06), because the shared sequence files sit at their line ceilings.
-// The per-lesson path every loader builds from an id is a one-line re-export of a named export
-// here, and the instructor modules read INSTRUCTOR. No imports: every number a step states is
-// recomputed in tests/stellarActivityLessons.test.js from the instruments
-// (js/activityWidgets.js over js/activityField.js and the kernel js/kernels/activity/). Every
-// step carries a `sid`, an opaque stable id that student progress is keyed by.
+// Two investigations, each at three depths, in one module: the lessons' core steps and
+// their deeper steps. Their Spanish is beside each lesson (es/ and depth/es/), their
+// instructor content in stellar-activity-guides.js, and the per-lesson path every loader
+// builds from an id is a one-line re-export of a named export here. No imports: every
+// number a step states is recomputed in tests/stellarActivityLessons.test.js from the
+// instruments (js/activityWidgets.js over js/activityField.js and the kernel
+// js/kernels/activity/). Every step carries a `sid`, an opaque stable id that student
+// progress is keyed by.
 //
 // The data are the synthetic spotted star (truth in the panel) and two TESS light curves
 // (AU Microscopii, EK Draconis). No age and no flare energy appears: Part B of the prompt was
 // gated and its verdict is C (ACTIVITY_AGES_GATE.md), so one reading step says why.
+//
+// Both lessons keep the canvas quiet: the instrument is the subject and a staged red dwarf
+// it does not drive would only look like part of it.
 // =============================================================================
 
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A young red dwarf', teffK: 3700, lumSun: 0.1 },
-  ],
-};
 /** The spot panel: the synthetic star, one spot, the light curve. */
-const SPOTS = (values = {}) => ({
+const SPOTS = (values = {}, more = {}) => ({
   id: 'activity-spots',
   values: {
     lat: 30,
@@ -38,6 +34,7 @@ const SPOTS = (values = {}) => ({
     view: 0,
     ...values,
   },
+  ...more,
 });
 /** The real-star panel: star 0 AU Microscopii, 1 EK Draconis; view 0 light, 1 periodogram, 2 and 3 folded. */
 const PERIOD = (values = {}) => ({
@@ -50,17 +47,39 @@ const FLARE = (values = {}) => ({
   values: { view: 0, day: 9, flare: 1, ...values },
 });
 /** The frequency panel: source 0 AU Microscopii, 1 the synthetic star; floor 0 completeness, 1 scan, 2 all. */
-const FFD = (values = {}) => ({
+const FFD = (values = {}, more = {}) => ({
   id: 'activity-ffd',
   values: { source: 0, floor: 0, ...values },
+  ...more,
 });
+
+/** The step this lesson replaced, with its successor and what it asked, in both languages. */
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
+/** The opening state of the tilt-and-latitude step: the spot at 30 degrees, the axis tilted 70, differential rotation 0.20. */
+const OPEN = {
+  lat: 30,
+  size: 15,
+  contrast: 0.65,
+  inc: 70,
+  second: 0,
+  shear: 0.2,
+};
+const SAME = ['lat', 'size', 'contrast', 'second', 'shear', 'inc'];
+/** The controls a reading's panel state moved away from the opening state, other than `only`. */
+const moved = (s, only) =>
+  s
+    ? SAME.filter(
+        k => k !== only && Math.abs((s[k] ?? OPEN[k]) - OPEN[k]) > 1e-9
+      )
+    : [];
 
 export const HOW_FAST_DOES_THE_STAR_SPIN = {
   id: 'how-fast-does-the-star-spin',
   thumbnail: 'images/investigations/how-fast-does-the-star-spin.webp',
   title: 'How Fast Does the Star Spin?',
   subtitle:
-    'Read a star’s rotation period from the dimming of its starspots, see why the light alone can leave a second answer open, and measure two real stars',
+    'Read a star’s rotation period from the dimming of its starspots, change one setting of the model at a time to see what the light can and cannot tell, and measure two real stars',
   duration: '14-28 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -70,64 +89,57 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
   prerequisites: [],
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
+  retired: {
+    'the-sun-turns-unevenly': WAS(
+      'choose-the-latitude-and-shear',
+      'Set the spot’s latitude to 60 degrees and the differential rotation to 0.20, then read the period at the equator and the period of the spot’s latitude.',
+      'Poner la latitud de la mancha en 60 grados y la rotación diferencial en 0,20, y leer el periodo en el ecuador y el periodo de la latitud de la mancha.'
+    ),
+  },
   objectives: [
-    'Say why a spotted star’s light repeats once a turn, and read the period of the dimming from a light curve',
+    'Read the period of a spotted star’s dimming, and say how many dips it makes in a stretch of days',
     'Say why the light alone can leave a second period open, and which one a pair of opposite spots makes',
-    'Read the rotation period of a real star from a periodogram with its interval',
-    'Say that the Sun and other stars turn faster at the equator than near the poles, and what that does to a period read from spots',
+    'Change one setting at a time to see what a light curve recovers, and read a real star’s period',
+    'Say that stars turn faster at the equator than near the poles, and what that does to a period read from spots',
   ],
   steps: [
     {
       sid: 'a-spot-turns-with-the-star',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'A spot turns with the star',
       body: `A star is not a uniform disc. <strong>Starspots</strong> are cooler, darker patches, like the Sun&rsquo;s
              sunspots, and they ride on the surface as the star turns. When a spot faces us the star is a little
-             fainter; as it turns over the limb the star brightens again; and the pattern repeats once every turn.
-             \n\nThe panel turns a model star with one dark spot every 4.00 days and draws its light for 16 days,
-             with a little noise. The line is the star without noise; the dots are what a telescope would record.
-             The data are synthetic and the panel says so.`,
-      tool: SPOTS(),
-    },
-    {
-      sid: 'how-many-dips',
-      stage: STAGE,
-      type: 'predict',
-      reveal: 'read-the-period',
-      title: 'How many dips in a turn?',
-      body: `The star turns once in 4.00 days and carries one dark spot, facing us at some moment and
-             hidden behind the star half a turn later.`,
-      prompt: 'In 16 days the light curve will show&hellip;',
-      options: [
-        'four dips, one each time the spot comes round: once a turn',
-        'eight dips, one for the spot facing us and one for it hidden on the far side',
-        'one long dip, since the spot stays on the star',
-        'no dips: a spot is far too small to change a star’s light',
-      ],
-      answer: 0,
-      hints: [
-        'The spot dims the star only while it is on the side we see, and it is on that side once every turn.',
-      ],
-      because:
-        'Four. The spot dims the star when it faces us and does nothing while it is on the far side, so there is one dip for every turn: 16 days is four turns of 4.00 days. Even a spot a few percent of the disc across dims the star by a few percent, which a space telescope measures easily.',
-      tool: SPOTS(),
+             fainter; as it turns over the limb the star brightens again.
+             \n\nThe panel turns a model star with one dark spot and records its light for a stretch of days, with a
+             little noise. It opens on a <strong>periodogram</strong>: a plot of how well each trial period repeats
+             the star&rsquo;s light, whose tallest peak is the period the light repeats at. The data are synthetic and
+             the panel says so.`,
+      tool: SPOTS({ view: 1 }),
     },
     {
       sid: 'read-the-period',
-      stage: STAGE,
       type: 'measure',
+      prepared: true,
       title: 'Read the period',
-      body: `The periodogram looks for the period that fits the light best. Read the <strong>period found</strong>
-             and the <strong>dimming from the spots</strong>, from peak to trough.`,
+      body: `Read the <strong>period found</strong> and the <strong>dimming from the spots</strong>, from peak to
+             trough, in the panel&rsquo;s readout. Each has a button that takes the reading as it stands.`,
       fields: [
-        { id: 'a', label: 'Period found', unit: 'days', want: '4.00' },
+        {
+          id: 'a',
+          label: 'Period found',
+          unit: 'days',
+          want: '4.00',
+          source: { tool: 'period' },
+        },
         {
           id: 'b',
           label: 'Dimming from the spots',
           unit: 'percent',
           want: '2.7',
+          source: { tool: 'amp' },
         },
       ],
       validate: v => {
@@ -142,26 +154,56 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
         return {
           level: 'error',
           message:
-            'Read the readout of the first panel without changing it: a period of 4.00 days and a dimming of about 2.7 percent.',
+            'Read the readout of the first panel without changing it: the Period found row and the Dimming from the spots row.',
         };
       },
-      tool: SPOTS(),
+      tool: SPOTS({ view: 1 }),
+    },
+    {
+      sid: 'how-many-dips',
+      type: 'predict',
+      reveal: 'the-dips-counted',
+      title: 'How many dips in the window?',
+      body: `A dark spot dims the star while it faces us and does nothing while it is on the far side. You have read
+             the period; the panel&rsquo;s note says how many days of light it records. Do not switch to the light
+             curve yet.`,
+      prompt: 'In those days the light curve will show&hellip;',
+      options: [
+        'four dips, one each time the spot comes round: once a turn',
+        'eight dips, one for the spot facing us and one for it hidden on the far side',
+        'one long dip, since the spot stays on the star',
+        'no dips: a spot is far too small to change a star’s light',
+      ],
+      answer: 0,
+      hints: [
+        'The spot dims the star only while it is on the side we see, and it is on that side once every turn.',
+        'How many turns of the period you read fit into the days the note names?',
+      ],
+      because:
+        'Four. The spot dims the star when it faces us and does nothing while it is on the far side, so there is one dip for every turn: 16 days is four turns of 4.00 days. Even a spot a few percent of the disc across dims the star by a few percent, which a space telescope measures easily.',
+      tool: SPOTS({ view: 1 }),
+    },
+    {
+      sid: 'the-dips-counted',
+      type: 'read',
+      title: 'Your choice and the light curve',
+      body: `Switch the panel to <strong>light curve</strong> and count the dips. Your choice is below.`,
+      tool: SPOTS({ view: 0 }),
     },
     {
       sid: 'two-spots',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A second spot, on the far side',
       body: `Turn on <strong>Second spot, opposite side</strong>: a spot of the same size half a turn away from the
-             first. The star still turns once in 4.00 days. The periodogram now peaks at 2.00 days, and the panel lists
-             4.00 days as another period it could be.`,
+             first, on a star that turns as before. Read the periodogram and the list of other periods the panel says
+             the star could have.`,
       prompt:
         'What does this light curve alone say about the star’s rotation period?',
       options: [
-        'The light repeats every 2.00 days, so the star turns in 2.00 days or in 4.00, and the light alone cannot say which',
-        'The star turns in 2.00 days: the periodogram’s peak is the rotation period',
-        'The star turns in 4.00 days, because that is what the panel says it was made with',
+        'The light repeats at the period the panel now finds, so the star turns in that time or in twice that, and the light alone cannot say which',
+        'The star turns in the period the panel now finds: the periodogram’s peak is the rotation period',
+        'The star turns in the period you read for one spot, because that is what the panel was made with',
         'It has no rotation period, since two spots cancel each other',
       ],
       answer: 0,
@@ -182,11 +224,10 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
           say: 'The truth is known here only because the data are synthetic. With a real star, the light curve is all there is, and it does not carry the answer.',
         },
       ],
-      tool: SPOTS({ second: 1 }),
+      tool: SPOTS({ second: 1, view: 1 }),
     },
     {
       sid: 'a-real-star',
-      stage: STAGE,
       type: 'measure',
       title: 'A real star: AU Microscopii',
       body: `AU Microscopii is a young red dwarf, 32 light years away, and the TESS space telescope watched it for
@@ -219,43 +260,198 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
       tool: PERIOD({ star: 0, view: 1 }),
     },
     {
-      sid: 'the-sun-turns-unevenly',
-      stage: STAGE,
+      sid: 'predict-the-amplitude',
+      type: 'predict',
+      reveal: 'what-the-light-recovers',
+      title: 'Tipping the star',
+      body: `Next you will tip the model star&rsquo;s spin axis a long way, to 30 degrees or less on the
+             <strong>Tilt of the spin axis</strong> slider, and read the dimming and the period again. The panel
+             opens with the spot at latitude 30 degrees and the star turning a little unevenly, with differential
+             rotation 0.20; note the two readings it opens with. Do not move anything yet.`,
+      prompt:
+        'Compared with the readings it opens with, tipping the axis alone will make…',
+      options: [
+        'the dimming smaller, and the period the same',
+        'the dimming smaller, and the period longer',
+        'the dimming the same, and the period shorter',
+        'neither change, because a tilt is not in the light',
+      ],
+      answer: 0,
+      hints: [
+        'Seen from nearer the pole, does a spot dim the star for the whole turn or for part of it? And does the turn itself get slower?',
+      ],
+      because:
+        'The dimming is smaller and the period is the same. Tipping the axis changes how much of the turn a spot is in view, so the dimming changes; it does not change how long a turn takes, so the period is where it was.',
+      tool: SPOTS({ ...OPEN, view: 1 }),
+    },
+    {
+      sid: 'which-changes-the-period',
+      type: 'measure',
+      title: 'Tip the axis, then move the spot',
+      body: `The panel opens with the axis tilted, the spot at 30 degrees latitude and the differential rotation on.
+             First move <strong>only</strong> the <strong>Tilt of the spin axis</strong> to 30 degrees or less and take
+             the dimming and the period. Then use <em>Return the instrument to its starting position</em>, move <strong>only</strong> the
+             <strong>Spot latitude</strong> to 60 degrees or more, and take the same two readings.`,
+      fields: [
+        {
+          id: 'a1',
+          label: 'Dimming after tipping the axis, percent',
+          want: '2.2',
+          source: { tool: 'amp' },
+        },
+        {
+          id: 'p1',
+          label: 'Period after tipping the axis, days',
+          want: '4.21',
+          source: { tool: 'period' },
+        },
+        {
+          id: 'a2',
+          label: 'Dimming after moving the spot, percent',
+          want: '1.9',
+          source: { tool: 'amp' },
+        },
+        {
+          id: 'p2',
+          label: 'Period after moving the spot, days',
+          want: '4.71',
+          source: { tool: 'period' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.a1, v.p1, v.a2, v.p2].every(Number.isFinite)) return null;
+        const tilts = [got.a1?.s, got.p1?.s].filter(Boolean);
+        const spots = [got.a2?.s, got.p2?.s].filter(Boolean);
+        const first = tilts.some(x => moved(x, 'inc').length);
+        const second = spots.some(x => moved(x, 'lat').length);
+        if (first || second) {
+          return {
+            level: 'warn',
+            message: `The ${first ? 'first' : 'second'} pair of readings was taken with more than one setting moved, so it cannot say which one changed the light. Return the instrument to its starting position, move only the ${first ? 'tilt of the spin axis' : 'spot latitude'}, and take the two readings again. If a button says it already holds that reading, type the number into its box again.`,
+          };
+        }
+        if (tilts.some(x => x.inc > 30) || spots.some(x => x.lat < 60)) {
+          return {
+            level: 'warn',
+            message:
+              'The first pair needs the tilt at 30 degrees or less and the second the spot at 60 degrees or more, each moved on its own from where the panel opens.',
+          };
+        }
+        if (
+          !near(v.p1, 4.21, 0.05) ||
+          !near(v.a1, 1.93, 0.33) ||
+          !near(v.p2, 4.83, 0.16) ||
+          !near(v.a2, 1.35, 0.62)
+        ) {
+          return {
+            level: 'error',
+            message:
+              'The readings do not match what the panel shows for these two settings. Take each pair with its buttons, one setting moved at a time.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'Tipping the axis changed the dimming and left the period where it was; moving the spot toward the pole changed the period, because with differential rotation a spot at a new latitude turns at that latitude’s rate, and the dimming too.',
+        };
+      },
+      tool: SPOTS({ ...OPEN, view: 1 }, { start: { ...OPEN, view: 1 } }),
+    },
+    {
+      sid: 'what-the-light-recovers',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the light recovers',
+      body: `Your choice and your four readings are below. Before you answer, move the <strong>Spot radius</strong> and
+             the <strong>Spot brightness</strong> sliders and watch the dimming row, then put them back.`,
+      evidence: [
+        { step: 'which-changes-the-period', field: 'a1' },
+        { step: 'which-changes-the-period', field: 'p1' },
+        { step: 'which-changes-the-period', field: 'a2' },
+        { step: 'which-changes-the-period', field: 'p2' },
+      ],
+      compare:
+        'Set your choice beside your readings: the period held when the tilt moved and changed when the spot did; the dimming moved with the tilt, but the radius and brightness sliders move it too.',
+      prompt: 'Which statement do your readings support?',
+      options: [
+        'The period came through the tilt unchanged, so the light recovers it; the dimming moved with the tilt, but a larger or darker spot moves it too, so the dimming alone cannot say whether the tilt, the size or the brightness changed',
+        'The dimming gives the tilt of the star: a smaller dimming always means the axis is tipped further',
+        'The period gives the tilt of the star, because it changed when the spot moved',
+        'The light recovers nothing about the star, because every setting changes both readings',
+      ],
+      answer: 0,
+      hints: [
+        'Change the spot radius alone and watch the dimming. Could a tilt have made the same change?',
+      ],
+      because:
+        'The period survived a change of tilt, so the light curve recovers it. The dimming moved, but a bigger spot or a darker one moves it too, and the model gives the same dimming at tilts of 50 and 70 degrees: from the dimming alone the tilt, the size and the brightness cannot be told apart. The period itself depends on where the spot is when the star turns unevenly, which the next step takes up.',
+      misconceptions: [
+        {
+          id: 'amplitude-is-tilt',
+          option: 1,
+          say: 'Spot radius and brightness move the dimming as well, and the model gives the same dimming at two different tilts; a dimming is not a tilt.',
+        },
+        {
+          id: 'period-is-tilt',
+          option: 2,
+          say: 'The period did not change when the tilt did. It changed when the spot moved, because the star turns unevenly.',
+        },
+      ],
+      tool: SPOTS({ ...OPEN, view: 1 }),
+    },
+    {
+      sid: 'choose-the-latitude-and-shear',
       type: 'measure',
       title: 'The Sun, and stars like it, turn unevenly',
       body: `The Sun is not a solid wheel. Its sunspots near the equator go round in about 25 days and those
-             near 60&deg; latitude take about 30 (see <em>The Turning Sun</em>). The panel can do the same to the
-             model star: put the spot at <strong>60&deg;</strong> and the differential rotation at
-             <strong>0.20</strong>, and read the period of the spot&rsquo;s latitude next to the equator&rsquo;s.`,
+             near 60&deg; latitude take about 30 (see <em>The Turning Sun</em>). Do the same to the model star:
+             choose a <strong>Spot latitude</strong> and a <strong>Differential rotation, k</strong> above zero, and
+             read the period at the equator and the period of the spot&rsquo;s latitude. Enter the latitude and
+             the k you chose as well.`,
       fields: [
-        { id: 'a', label: 'Period at the equator', unit: 'days', want: '4.00' },
+        { id: 'lat', label: 'Spot latitude you chose, degrees', want: '60' },
+        { id: 'k', label: 'Differential rotation k you chose', want: '0.20' },
+        {
+          id: 'a',
+          label: 'Period at the equator',
+          unit: 'days',
+          want: '4.00',
+        },
         {
           id: 'b',
           label: 'Period of the spot’s latitude',
           unit: 'days',
           want: '4.71',
+          source: { tool: 'spot' },
         },
       ],
       validate: v => {
-        if (![v.a, v.b].every(Number.isFinite)) return null;
-        if (near(v.a, 4.0, 0.05) && near(v.b, 4.706, 0.05)) {
+        if (![v.lat, v.k, v.a, v.b].every(Number.isFinite)) return null;
+        if (v.lat < 15 || v.lat > 80 || v.k < 0.05 || v.k > 0.4) {
+          return {
+            level: 'warn',
+            message:
+              'Choose a latitude from 15 to 80 degrees and a differential rotation from 0.05 to 0.40, so the spot’s period differs from the equator’s by enough to read.',
+          };
+        }
+        const rate = 1 - v.k * Math.sin((v.lat * Math.PI) / 180) ** 2;
+        if (near(v.a, 4.0, 0.05) && near(v.b, 4.0 / rate, 0.06)) {
           return {
             level: 'ok',
             message:
-              'The equator turns in 4.00 days and the spot at 60 degrees in 4.71, and that is the period the periodogram finds. A period read from spots is the period of the spots’ latitude, which for a star that turns unevenly is not the equator’s.',
+              'The equator turns in 4.00 days and the spot at your latitude in the period you read, which matches 4.00 divided by (1 − k sin² of the latitude). A period read from spots is the period of the spots’ latitude, which for a star that turns unevenly is not the equator’s.',
           };
         }
         return {
           level: 'error',
           message:
-            'Set “Spot latitude” to 60 degrees and “Differential rotation, k” to 0.20: the equator’s period stays 4.00 days and the spot’s is about 4.71.',
+            'Set the Spot latitude and Differential rotation, k, to the values you entered, then read the equator’s period and the spot’s period from the same readout row.',
         };
       },
-      tool: SPOTS({ lat: 60, shear: 0.2 }),
+      tool: SPOTS({ lat: 60, shear: 0.2, view: 1 }, { start: { view: 1 } }),
     },
     {
       sid: 'why-no-age',
-      stage: STAGE,
       type: 'read',
       title: 'What the period does not give',
       body: `A young star turns fast and slows down as it ages, so a spin period and a color have been used to
@@ -264,7 +460,8 @@ export const HOW_FAST_DOES_THE_STAR_SPIN = {
              calibrated on, they scatter widely, and two of the best known disagree on one star by more than the
              intervals they state. Gravitas checked how often the interval it would state held on a synthetic
              sample, and the check fell short of the bar it had set in advance; so it does not state an age.
-             \n\nThe period, its interval and the period it could be are what the light curve gives.
+             \n\nThe period, its interval and the period it could be are what the light curve gives; the dimming
+             you moved with the tilt, the size and the brightness gives no one of them alone.
              The deeper levels read a second star, ask why the interval is wide and look at what the model leaves out.`,
       tool: PERIOD({ star: 1, view: 0 }),
     },
@@ -279,6 +476,8 @@ export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER = {
       sid: 'a-second-star',
       after: 'a-real-star',
       depth: 'quantitative',
+      decides:
+        'Nothing is chosen here beyond the star and the view: the rotation period and the ends of its interval are the instrument’s readings.',
       type: 'measure',
       title: 'A second star: EK Draconis',
       body: `EK Draconis is a young Sun-like star, watched for 27 days by TESS. Read its
@@ -323,6 +522,8 @@ export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER = {
       sid: 'why-the-interval-is-wider',
       after: 'a-second-star',
       depth: 'quantitative',
+      decides:
+        'Which of four reasons for the widened interval the correlated scatter supports, and which are not reasons at all.',
       type: 'question',
       kind: 'choice',
       title: 'Why the interval is wide',
@@ -359,6 +560,8 @@ export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER = {
       sid: 'fold-it-twice',
       after: 'why-the-interval-is-wider',
       depth: 'quantitative',
+      decides:
+        'Which period to fold on and what the two folds then say: the student tries both and judges whether the halves differ.',
       type: 'question',
       kind: 'choice',
       title: 'Fold it twice',
@@ -388,8 +591,10 @@ export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER = {
     },
     {
       sid: 'a-baseline-too-short',
-      after: 'the-sun-turns-unevenly',
+      after: 'choose-the-latitude-and-shear',
       depth: 'advanced',
+      decides:
+        'Which statement explains why the data cannot test the longer period: the student weighs the length of the record against the cycles needed.',
       type: 'question',
       kind: 'choice',
       title: 'An alias the data cannot test',
@@ -414,10 +619,12 @@ export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER = {
       sid: 'the-equator-from-a-spot',
       after: 'a-baseline-too-short',
       depth: 'advanced',
+      decides:
+        'Whether the equator’s period follows from the light alone, given what the model’s rule needs to know.',
       type: 'question',
       kind: 'choice',
       title: 'The equator from a spot',
-      body: `The model star at 60&deg; with differential rotation 0.20 shows a period of 4.71 days in its light.`,
+      body: `A model star with its spot at 60&deg; and differential rotation 0.20 shows a period of 4.71 days in its light.`,
       prompt: 'Can you tell its equatorial period from the light curve alone?',
       options: [
         'No: the light gives the period of the spot’s latitude, and the equator’s follows only if the latitude and the differential rotation are known',
@@ -458,7 +665,15 @@ export const FLARES = {
   prerequisites: [],
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
+  retired: {
+    'move-the-floor': WAS(
+      'choose-three-floors',
+      'Set the floor of the fit to none, so the slope falls from 1.92 to 1.27, and say why the fit is shallower when it includes the smallest flares.',
+      'Poner el suelo del ajuste en ninguno, de modo que la pendiente baje de 1,92 a 1,27, y decir por qué el ajuste es más plano cuando incluye las erupciones más pequeñas.'
+    ),
+  },
   objectives: [
     'Say what a flare looks like in a light curve and which part is quicker, the rise or the fall',
     'Say what an equivalent duration is, and read one with its uncertainty',
@@ -468,12 +683,12 @@ export const FLARES = {
   steps: [
     {
       sid: 'a-flare-is-a-spike',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'A flare is a spike in the light',
       body: `A <strong>flare</strong> is a sudden release of magnetic energy in a star&rsquo;s atmosphere, the
-             same kind of event as a solar flare. The star brightens within minutes and fades over a longer time.
-             Red dwarfs flare often, and a flare can add more than a tenth of the star&rsquo;s light.
+             same kind of event as a solar flare. Red dwarfs flare often, and a flare can add more than a tenth of
+             the star&rsquo;s light.
              \n\nThe panel shows one day of the light of AU Microscopii, a young red dwarf, from the TESS space
              telescope, with a reading every two minutes. The blue line is the star&rsquo;s quiet level, the
              dots are the light, and each ring marks a flare found by a rule: points at least three standard
@@ -482,11 +697,11 @@ export const FLARES = {
     },
     {
       sid: 'rise-or-fall',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-a-flare',
       title: 'Quicker up or quicker down?',
-      body: `A flare brightens and then fades back to the star&rsquo;s quiet level.`,
+      body: `A flare brightens above the star&rsquo;s quiet level and then returns to it. Look at the rings in the
+             day of light, but do not open the close-up yet: the step after next shows one flare in detail.`,
       prompt: 'Which part of a flare is the quicker?',
       options: [
         'The rise: a few minutes up, and a longer, slowly fading tail',
@@ -500,11 +715,10 @@ export const FLARES = {
       ],
       because:
         'The rise is the quicker: the light goes up within minutes and then falls over a longer time, with a long tail. Flares of different size share a common shape, a fast rise and a two-part decay, which is why a standard shape can be fitted to find a flare’s size.',
-      tool: FLARE({ view: 1, flare: 2 }),
+      tool: FLARE(),
     },
     {
       sid: 'read-a-flare',
-      stage: STAGE,
       type: 'measure',
       title: 'Read a flare',
       body: `The panel shows the second largest flare of AU Microscopii close up. Read its
@@ -537,14 +751,13 @@ export const FLARES = {
         return {
           level: 'error',
           message:
-            'Choose the close-up view and “Flare, largest first” 2: about 118 seconds, a peak of 3.5 percent and about 29 minutes.',
+            'Choose the close-up view and “Flare, largest first” 2, then read the three rows.',
         };
       },
       tool: FLARE({ view: 1, flare: 2 }),
     },
     {
       sid: 'what-is-an-equivalent-duration',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What an equivalent duration is',
@@ -578,7 +791,6 @@ export const FLARES = {
     },
     {
       sid: 'count-the-flares',
-      stage: STAGE,
       type: 'measure',
       title: 'Count the flares',
       body: `The second panel counts the flares of AU Microscopii by size. Read the <strong>number of flares
@@ -599,14 +811,13 @@ export const FLARES = {
         return {
           level: 'error',
           message:
-            'Read the readout of the second panel: 76 flares in 24.6 days, 76 / 24.6 = 3.1 a day.',
+            'Read the readout of the second panel: the flares found, and the days of good data it names; divide one by the other for a day.',
         };
       },
       tool: FFD(),
     },
     {
       sid: 'a-time-not-an-energy',
-      stage: STAGE,
       type: 'read',
       title: 'A time, not an energy',
       body: `Every number here is in the telescope&rsquo;s band, which covers roughly 600 to 1000 nanometers. A
@@ -627,6 +838,8 @@ export const FLARES_DEEPER = {
       sid: 'the-slope',
       after: 'count-the-flares',
       depth: 'quantitative',
+      decides:
+        'Nothing is chosen here: the panel opens on AU Microscopii with the fit above the completeness limit, and the step reads that fit.',
       type: 'measure',
       title: 'The slope',
       body: `Above a floor, the counts of flares of at least each size fall on a straight line on these
@@ -662,33 +875,158 @@ export const FLARES_DEEPER = {
       tool: FFD(),
     },
     {
-      sid: 'move-the-floor',
+      sid: 'predict-the-floor',
       after: 'the-slope',
       depth: 'quantitative',
+      decides:
+        'Which way the slope will move, before any floor is moved: a prediction the next steps read against.',
+      type: 'predict',
+      reveal: 'what-the-smallest-flares-do',
+      title: 'Which way does the slope move?',
+      body: `The panel opens on AU Microscopii with the fit above the completeness limit. Raising the floor drops the
+             smallest of the flares that remain and fits the rest. Do not move the floor yet.`,
+      prompt:
+        'As the floor rises above where the panel opens, the slope will&hellip;',
+      options: [
+        'rise steadily: the flares left are the largest and the rarest, so the line must tip down faster',
+        'fall steadily: with fewer flares left the line has less to pull it steeper',
+        'stay about the same, only less well known as flares are dropped',
+        'jump about with no pattern, because the flares dropped are chosen by chance',
+      ],
+      answer: 2,
+      hints: [
+        'Above the completeness limit the telescope finds every flare. What does dropping some of them do to a straight line through the rest?',
+      ],
+      because:
+        'About the same, and less well known. Above the completeness limit the counts follow the power law, so dropping the smaller flares leaves the slope where it was, give or take the noise of fewer flares; the interval widens as the count falls.',
+      tool: FFD({ floor: 0 }),
+    },
+    {
+      sid: 'choose-three-floors',
+      after: 'predict-the-floor',
+      depth: 'quantitative',
+      decides:
+        'Which three floors to fit above, from the stops on the floor control (a floor below the completeness limit is refused in words, and so is a repeat), and what the three slopes together show.',
+      type: 'measure',
+      title: 'Choose three floors',
+      body: `Keep the source on AU Microscopii. Move <strong>Floor of the fit</strong> to three different settings of
+             your own, and after each take the slope α with its button. Which settings you choose is up to you.`,
+      fields: [
+        {
+          id: 's1',
+          label: 'Slope α at your first floor',
+          want: '2.06',
+          source: { tool: 'alpha' },
+        },
+        {
+          id: 's2',
+          label: 'Slope α at your second floor',
+          want: '2.15',
+          source: { tool: 'alpha' },
+        },
+        {
+          id: 's3',
+          label: 'Slope α at your third floor',
+          want: '2.27',
+          source: { tool: 'alpha' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        const slopes = [v.s1, v.s2, v.s3];
+        if (!slopes.every(Number.isFinite)) return null;
+        const at = [got.s1?.s, got.s2?.s, got.s3?.s];
+        if (at.some(s => s && s.source !== 0)) {
+          return {
+            level: 'warn',
+            message:
+              'One of the readings was taken from the synthetic star. Set Flares from to AU Microscopii and take it again.',
+          };
+        }
+        if (at.every(Boolean) && new Set(at.map(s => s.floor)).size < 3) {
+          return {
+            level: 'warn',
+            message:
+              'Two of the readings were taken at the same floor. Move the floor to a setting you have not read yet.',
+          };
+        }
+        const below = [1.28, 1.98];
+        const valid = [1.92, 2.06, 2.15, 2.27];
+        if (
+          at.some(s => s && (s.floor === 1 || s.floor === 2)) ||
+          slopes.some(a => below.some(k => near(a, k, 0.02)))
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'At least one slope was taken at a floor below the completeness limit, where the telescope misses small flares and the counts bend. Record slopes at floors from the completeness limit up: that is the plateau, where the slope no longer depends on the floor.',
+          };
+        }
+        if (!slopes.every(a => valid.some(k => near(a, k, 0.02)))) {
+          return {
+            level: 'error',
+            message:
+              'A slope you entered is not one the panel gives for AU Microscopii. Take each with its button after moving the floor.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'Three floors from the completeness limit up, and slopes that agree within their intervals: above that limit the slope stays on a plateau and only the interval widens as flares are dropped.',
+        };
+      },
+      tool: FFD({ floor: 0 }, { start: { floor: 0 } }),
+    },
+    {
+      sid: 'what-the-smallest-flares-do',
+      after: 'choose-three-floors',
+      depth: 'quantitative',
+      decides:
+        'Which explanation the fit supports once the smallest flares are included: the student reads the line against the points and decides.',
       type: 'question',
       kind: 'choice',
-      title: 'Move the floor',
-      body: `Set <strong>Floor of the fit</strong> to <em>none</em>. The slope falls from 1.92 to 1.27 and the
-             line no longer follows the points.`,
-      prompt: 'Why is the fit shallower when it includes the smallest flares?',
+      title: 'What the smallest flares do',
+      body: `Your choice and the three slopes you took are below. Now set <strong>Floor of the fit</strong> to
+             <em>none</em>, so the fit includes the smallest flares, and look at the line against the points.`,
+      evidence: [
+        { step: 'choose-three-floors', field: 's1' },
+        { step: 'choose-three-floors', field: 's2' },
+        { step: 'choose-three-floors', field: 's3' },
+      ],
+      compare:
+        'Set your choice beside your three slopes: they agree from the completeness limit up, which is the plateau, and the slope moves only when the floor goes below it.',
+      prompt: 'What does including the smallest flares do to the fit, and why?',
       options: [
-        'The telescope misses part of the small flares, so there are fewer of them than the power law has, and the counts bend away below the floor',
-        'Small flares follow a different law of physics',
-        'The smallest flares are the most reliable, so they should count most',
-        'The fit has more points, so it must be better',
+        'It flattens the slope, because the telescope misses part of the small flares, so there are fewer of them than the power law has and the counts bend away below the floor',
+        'It steepens the slope, because there are more flares to fit and more flares make a line steeper',
+        'It changes nothing: the smallest flares follow the same law as the rest',
+        'It improves the fit, because the smallest flares are the most reliable',
       ],
       answer: 0,
       hints: [
         'A faint, short flare can hide in the noise. What does that do to the count at small sizes?',
       ],
       because:
-        'Faint and short flares are found only in part or not at all, so the counts at small sizes fall below the power law and the fitted line is flattened. The completeness limit is the size above which the rule finds a flare completely in the panel’s injection test, and that is where the fit starts. More points are not better points.',
+        'Faint and short flares are found only in part or not at all, so the counts at small sizes fall below the power law and the fitted line is flattened (1.27 against 1.92). The completeness limit is the size above which the rule finds a flare completely in the panel’s injection test, and that is where the fit starts. More points are not better points.',
+      misconceptions: [
+        {
+          id: 'steeper',
+          option: 1,
+          say: 'The small flares the telescope misses are missing from the count, so there are fewer of them, not more; the line flattens.',
+        },
+        {
+          id: 'same-law',
+          option: 2,
+          say: 'The slope moved when the floor went below the completeness limit; the counts bend there because flares are lost, not because they follow another law.',
+        },
+      ],
       tool: FFD({ floor: 2 }),
     },
     {
       sid: 'a-known-truth',
-      after: 'move-the-floor',
+      after: 'what-the-smallest-flares-do',
       depth: 'quantitative',
+      decides:
+        'Whether the fit works when the truth is known: the student sets the interval against the slope the star was made with.',
       type: 'question',
       kind: 'choice',
       title: 'A fit with a known truth',
@@ -721,6 +1059,8 @@ export const FLARES_DEEPER = {
       sid: 'the-floor-you-pick',
       after: 'a-known-truth',
       depth: 'advanced',
+      decides:
+        'Whether a floor picked after looking is a better measurement: the student judges it against the interval from the completeness limit.',
       type: 'question',
       kind: 'choice',
       title: 'A floor chosen after looking',
@@ -753,6 +1093,8 @@ export const FLARES_DEEPER = {
       sid: 'how-many-flares',
       after: 'the-floor-you-pick',
       depth: 'advanced',
+      decides:
+        'How many flares would halve the interval: a choice among four counts, worked from how an error shrinks.',
       type: 'question',
       kind: 'choice',
       title: 'How many flares for a slope',
@@ -776,619 +1118,10 @@ export const FLARES_DEEPER = {
   ],
 };
 
-export const HOW_FAST_DOES_THE_STAR_SPIN_ES = {
-  title: '¿Con qué rapidez gira la estrella?',
-  subtitle:
-    'Lee el periodo de rotación de una estrella a partir de la atenuación de sus manchas, mira por qué la luz sola puede dejar abierta una segunda respuesta y mide dos estrellas reales',
-  objectives: [
-    'Decir por qué la luz de una estrella con manchas se repite una vez por vuelta, y leer el periodo de la atenuación en una curva de luz',
-    'Decir por qué la luz sola puede dejar abierto un segundo periodo, y cuál produce un par de manchas opuestas',
-    'Leer el periodo de rotación de una estrella real en un periodograma, con su intervalo',
-    'Decir que el Sol y otras estrellas giran más deprisa en el ecuador que cerca de los polos, y qué hace eso a un periodo leído de las manchas',
-  ],
-  steps: [
-    {
-      title: 'Una mancha gira con la estrella',
-      body: 'Una estrella no es un disco uniforme. Las <strong>manchas estelares</strong> son zonas más frías y oscuras, como las manchas solares, y viajan por la superficie mientras la estrella gira. Cuando una mancha nos mira, la estrella es un poco más tenue; al pasar el limbo, la estrella se aviva otra vez; y el patrón se repite una vez por vuelta.\n\nEl panel hace girar una estrella modelo con una mancha oscura cada 4,00 días y dibuja su luz durante 16 días, con un poco de ruido. La línea es la estrella sin ruido; los puntos son lo que registraría un telescopio. Los datos son sintéticos y el panel lo dice.',
-    },
-    {
-      title: '¿Cuántos mínimos en una vuelta?',
-      body: 'La estrella gira una vez en 4,00 días y lleva una mancha oscura, que nos mira en algún momento y queda oculta tras la estrella media vuelta después.',
-      prompt: 'En 16 días la curva de luz mostrará&hellip;',
-      options: [
-        'cuatro mínimos, uno cada vez que la mancha vuelve: una vez por vuelta',
-        'ocho mínimos, uno cuando la mancha nos mira y otro cuando está oculta en la cara lejana',
-        'un solo mínimo largo, porque la mancha sigue en la estrella',
-        'ninguno: una mancha es demasiado pequeña para cambiar la luz de una estrella',
-      ],
-      hints: [
-        'La mancha atenúa la estrella solo mientras está en la cara que vemos, y está en esa cara una vez por vuelta.',
-      ],
-      because:
-        'Cuatro. La mancha atenúa la estrella cuando nos mira y no hace nada mientras está en la cara lejana, así que hay un mínimo por vuelta: 16 días son cuatro vueltas de 4,00 días. Incluso una mancha de pocos por ciento del disco atenúa la estrella unos pocos por ciento, lo que un telescopio espacial mide con facilidad.',
-    },
-    {
-      title: 'Lee el periodo',
-      body: 'El periodograma busca el periodo que mejor ajusta la luz. Lee el <strong>periodo hallado</strong> y la <strong>atenuación por las manchas</strong>, de pico a valle.',
-      fields: [
-        { label: 'Periodo hallado' },
-        { label: 'Atenuación por las manchas' },
-      ],
-    },
-    {
-      title: 'Una segunda mancha, en la cara lejana',
-      body: 'Activa <strong>Segunda mancha, en el lado opuesto</strong>: una mancha del mismo tamaño media vuelta más allá de la primera. La estrella sigue girando una vez en 4,00 días. El periodograma tiene ahora su pico en 2,00 días, y el panel anota 4,00 días como otro periodo posible.',
-      prompt:
-        '¿Qué dice esta curva de luz sola sobre el periodo de rotación de la estrella?',
-      options: [
-        'La luz se repite cada 2,00 días, así que la estrella gira en 2,00 días o en 4,00, y la luz sola no puede decir cuál',
-        'La estrella gira en 2,00 días: el pico del periodograma es el periodo de rotación',
-        'La estrella gira en 4,00 días, porque eso dice el panel que se hizo con',
-        'No tiene periodo de rotación, porque dos manchas se cancelan',
-      ],
-      hints: [
-        'Con dos manchas iguales opuestas, ¿cómo se ve la estrella media vuelta después?',
-      ],
-      because:
-        'Media vuelta después la estrella se ve igual, así que la luz se repite cada 2,00 días. Que la estrella gire en 2,00 días con un patrón o en 4,00 con dos manchas iguales da la misma luz: el periodo de la atenuación es una respuesta y su doble es la otra, y solo algo más allá de la curva de luz (un espectro, una segunda estrella, el tamaño y la velocidad de la estrella) puede elegir. Por eso el panel da 4,00 días como no excluido en vez de descartarlo. El panel dice con qué se hizo porque es sintético; una estrella real no lo dice.',
-      misconceptions: [
-        {
-          say: 'El pico es el periodo de la atenuación, que es el periodo de rotación solo cuando el patrón aparece una vez por vuelta. Dos manchas iguales lo hacen aparecer dos veces.',
-        },
-        {
-          say: 'La verdad se conoce aquí solo porque los datos son sintéticos. Con una estrella real, la curva de luz es todo lo que hay, y no trae la respuesta.',
-        },
-      ],
-    },
-    {
-      title: 'Una estrella real: AU Microscopii',
-      body: 'AU Microscopii es una enana roja joven, a 32 años luz, y el telescopio espacial TESS la observó durante 27 días. Este es su periodograma. Lee el <strong>periodo de rotación</strong> y el <strong>otro periodo que podría ser</strong>, en días.',
-      fields: [
-        { label: 'Periodo de rotación' },
-        { label: 'Otro periodo que podría ser' },
-      ],
-    },
-    {
-      title: 'El Sol, y las estrellas como él, giran de forma desigual',
-      body: 'El Sol no es una rueda sólida. Sus manchas cerca del ecuador dan la vuelta en unos 25 días y las que están cerca de los 60&deg; de latitud tardan unos 30 (mira <em>El Sol que gira</em>). El panel puede hacer lo mismo con la estrella modelo: pon la mancha a <strong>60&deg;</strong> y la rotación diferencial en <strong>0,20</strong>, y lee el periodo de la latitud de la mancha junto al del ecuador.',
-      fields: [
-        { label: 'Periodo en el ecuador' },
-        { label: 'Periodo de la latitud de la mancha' },
-      ],
-    },
-    {
-      title: 'Lo que el periodo no da',
-      body: 'Una estrella joven gira deprisa y se frena al envejecer, así que se han usado un periodo de giro y un color para estimar la edad de una estrella, un método llamado <strong>girocronología</strong>. Esta investigación se detiene en el periodo, a propósito. Las relaciones publicadas valen solo para las estrellas y edades con que se calibraron, tienen una dispersión grande, y dos de las más conocidas discrepan en una estrella más de lo que dicen sus intervalos. Gravitas comprobó con qué frecuencia se cumplía el intervalo que daría en una muestra sintética, y la comprobación quedó por debajo del listón que se había fijado de antemano; por eso no da una edad.\n\nEl periodo, su intervalo y el periodo que podría ser es lo que da la curva de luz. Los niveles más profundos leen una segunda estrella, preguntan por qué es ancho el intervalo y miran lo que el modelo deja fuera.',
-    },
-  ],
-};
-
-export const HOW_FAST_DOES_THE_STAR_SPIN_DEEPER_ES = {
-  steps: [
-    {
-      title: 'Una segunda estrella: EK Draconis',
-      body: 'EK Draconis es una estrella joven parecida al Sol, observada durante 27 días por TESS. Lee su <strong>periodo de rotación</strong> y los dos extremos de su <strong>intervalo del 95 por ciento</strong>.',
-      fields: [
-        { label: 'Periodo de rotación' },
-        { label: 'Extremo inferior del intervalo' },
-        { label: 'Extremo superior del intervalo' },
-      ],
-    },
-    {
-      title: 'Por qué el intervalo es ancho',
-      body: 'El pico de un periodograma tiene una anchura que fija cuántas vueltas contienen los datos, y el intervalo que da el panel es más ancho que eso. EK Draconis se ensancha por un factor de 6,2 y AU Microscopii por 2,9.',
-      prompt: '¿Para qué sirve el ensanchamiento?',
-      options: [
-        'La dispersión alrededor de la curva ajustada está correlacionada de un punto al siguiente, como ocurre cuando las manchas cambian de forma durante el sector; los puntos vecinos no son pruebas independientes, y el periodo es menos seguro de lo que sugiere el número de puntos',
-        'Las estrellas mayores tienen intervalos más anchos, y EK Draconis es mayor',
-        'Para tener en cuenta la distancia de la estrella, de la que depende el periodo',
-        'Para que el intervalo parezca más cauto de lo que justifican los datos',
-      ],
-      hints: [
-        'Un ajuste que trata cada punto como independiente está demasiado seguro cuando los residuos van en tramos largos por encima y por debajo de la curva.',
-      ],
-      because:
-        'El ajuste trata los puntos como independientes. Cuando los residuos están correlacionados (una mancha que crece, se apaga o se mueve deja tramos de datos por encima o por debajo de la curva ajustada), la información real es menor que el número de puntos, y el intervalo se ensancha por el factor que da la correlación de los residuos vecinos. El periodo no depende de la distancia, y el ensanchamiento no es discrecional: se calcula a partir de los residuos.',
-      misconceptions: [
-        {
-          say: 'Un periodo es un tiempo, medido igual desde cualquier distancia.',
-        },
-        {
-          say: 'El factor se calcula con los datos, no se elige, y la validación de la cobertura del intervalo lo probó con estrellas sintéticas de periodo conocido.',
-        },
-      ],
-    },
-    {
-      title: 'Pliégalo dos veces',
-      body: 'Plegar una curva de luz a un periodo es poner cada ciclo encima del anterior, por fase. El panel puede plegar AU Microscopii a su periodo de 4,86 días y al doble, 9,71 días. Prueba las dos.',
-      prompt: '¿Qué muestra el pliegue de 9,71 días?',
-      options: [
-        'Las dos mitades quedan una sobre otra dentro del ruido, así que los datos no pueden descartar 9,71 días como periodo de rotación',
-        'Las dos mitades difieren, así que 9,71 días es el periodo verdadero',
-        'El pliegue está vacío, porque 9,71 días es más largo que los datos',
-        'El pliegue tiene dos manchas, así que la estrella tiene dos manchas',
-      ],
-      hints: [
-        'Si la estrella girara en 9,71 días con dos manchas parecidas en lados opuestos, las dos mitades del ciclo se verían iguales.',
-      ],
-      because:
-        'Las dos mitades coinciden (la prueba del panel sobre si difieren da una probabilidad de 0,63 de ver una diferencia así de grande solo por el ruido), así que la luz muestra un patrón cada 4,86 días y no distingue una rotación de 4,86 días de una de 9,71 con dos manchas parecidas. Solo si las mitades difirieran, como con manchas distintas, quedaría demostrado el periodo más largo. El ciclo de 9,71 días cabe 2,8 veces en el sector de 27 días.',
-      misconceptions: [
-        {
-          say: 'Si las mitades difirieran, el periodo más largo sería el que prefieren los datos. Aquí no difieren.',
-        },
-      ],
-    },
-    {
-      title: 'Un alias que los datos no pueden probar',
-      body: 'Vuelve a la estrella modelo con una mancha. Sus 16 días contienen cuatro vueltas de 4,00 días. El panel anota 8,00 días como otro periodo posible, y dice que no se puede probar.',
-      prompt: '¿Por qué no pueden probar los datos 8,00 días?',
-      options: [
-        'Una prueba necesita que los datos contengan al menos dos ciclos del periodo probado, y 16 días contienen algo menos de dos ciclos de 8,00',
-        'Porque 8,00 días no es múltiplo de 4,00',
-        'Porque la estrella no gira tan despacio',
-        'Porque el ruido es demasiado grande',
-      ],
-      hints: [
-        'Para ver si las dos mitades de un ciclo de 8,00 días difieren, hacen falta dos de esos ciclos.',
-      ],
-      because:
-        'Para decir si los mínimos pares e impares difieren hay que ver más de un ciclo del periodo más largo, y 16 días son algo menos de dos ciclos de 8,00. El panel marca entonces el periodo más largo como no comprobable en vez de decir que está excluido o permitido. Un sector más largo, o la misma estrella observada otra vez, lo probaría.',
-    },
-    {
-      title: 'El ecuador a partir de una mancha',
-      body: 'La estrella modelo a 60&deg; con rotación diferencial 0,20 muestra un periodo de 4,71 días en su luz.',
-      prompt: '¿Puedes saber su periodo ecuatorial solo con la curva de luz?',
-      options: [
-        'No: la luz da el periodo de la latitud de la mancha, y el del ecuador se sigue solo si se conocen la latitud y la rotación diferencial',
-        'Sí: es el mismo que el periodo de la luz',
-        'Sí: es la mitad del periodo de la luz',
-        'No, porque una estrella con rotación diferencial no tiene periodo',
-      ],
-      hints: [
-        'La regla del modelo es P(lat) = P(ecuador) / (1 − k sen² lat). ¿Cuáles de ellos se conocen por la luz?',
-      ],
-      because:
-        'El periodo de la luz es el de las manchas, P(lat) = P(ecuador) / (1 − k sen² lat), y la luz sola no da ni la latitud ni k. Una estrella con varias manchas a varias latitudes muestra varios periodos y el pico del periodograma es el más fuerte. Es un límite declarado del modelo, y el periodo que da el panel es el de las manchas, no un periodo de rotación de toda la estrella.',
-      misconceptions: [
-        {
-          say: 'Coinciden solo para k = 0, una estrella que gira como una rueda sólida.',
-        },
-      ],
-    },
-  ],
-};
-
-export const FLARES_ES = {
-  title: 'Erupciones',
-  subtitle:
-    'Halla las erupciones en la luz de una enana roja, mide cuánta luz da cada una como duración equivalente y cuenta las erupciones por tamaño',
-  objectives: [
-    'Decir qué aspecto tiene una erupción en una curva de luz y qué parte es más rápida, la subida o la bajada',
-    'Decir qué es una duración equivalente y leer una con su incertidumbre',
-    'Contar las erupciones de una estrella real y decir con qué frecuencia ocurren',
-    'Decir qué significa la pendiente de la distribución de erupciones por tamaño, y por qué depende de dónde empieza el ajuste',
-  ],
-  steps: [
-    {
-      title: 'Una erupción es un pico en la luz',
-      body: 'Una <strong>erupción</strong> es una liberación repentina de energía magnética en la atmósfera de una estrella, el mismo tipo de suceso que una erupción solar. La estrella se aviva en minutos y se apaga en más tiempo. Las enanas rojas tienen erupciones a menudo, y una erupción puede sumar más de una décima de la luz de la estrella.\n\nEl panel muestra un día de la luz de AU Microscopii, una enana roja joven, del telescopio espacial TESS, con una lectura cada dos minutos. La línea azul es el nivel en calma de la estrella, los puntos son la luz, y cada anillo marca una erupción hallada por una regla: puntos al menos tres desviaciones típicas por encima del nivel en calma, tres o más seguidos.',
-    },
-    {
-      title: '¿Más rápida la subida o la bajada?',
-      body: 'Una erupción se aviva y luego se apaga hasta el nivel en calma de la estrella.',
-      prompt: '¿Qué parte de una erupción es la más rápida?',
-      options: [
-        'La subida: unos minutos hacia arriba y una cola larga que se apaga despacio',
-        'La bajada: la erupción se enciende despacio y acaba de golpe',
-        'Las dos tardan lo mismo, así que una erupción es simétrica',
-        'Depende de la estrella, y ninguna forma es típica',
-      ],
-      hints: [
-        'Piensa en una hoguera: ¿cómo de deprisa se aviva comparado con lo que tarda en apagarse?',
-      ],
-      because:
-        'La más rápida es la subida: la luz sube en minutos y luego baja en más tiempo, con una cola larga. Las erupciones de distinto tamaño comparten una forma común, una subida rápida y una bajada en dos partes, y por eso se puede ajustar una forma estándar para hallar el tamaño de una erupción.',
-    },
-    {
-      title: 'Lee una erupción',
-      body: 'El panel muestra de cerca la segunda mayor erupción de AU Microscopii. Lee su <strong>duración equivalente</strong> en segundos, su <strong>pico sobre el nivel en calma</strong> en por ciento y su <strong>anchura a la mitad del pico</strong> en minutos.',
-      fields: [
-        { label: 'Duración equivalente' },
-        { label: 'Pico sobre el nivel en calma' },
-        { label: 'Anchura a la mitad del pico' },
-      ],
-    },
-    {
-      title: 'Qué es una duración equivalente',
-      body: 'La erupción que leíste tiene una duración equivalente de unos 118 segundos.',
-      prompt: '¿Qué significa ese número?',
-      options: [
-        'El tiempo que tardaría la estrella, en su nivel en calma, en emitir la misma luz que sumó la erupción',
-        'Cuánto duró la erupción',
-        'El tiempo desde el comienzo de la erupción hasta su pico',
-        'La energía de la erupción, en julios',
-      ],
-      hints: [
-        'Es el área bajo la luz extra de la erupción, dividida por la luz en calma de la estrella, así que tiene unidades de tiempo.',
-      ],
-      because:
-        'La duración equivalente es la integral de la luz extra de la erupción dividida por la luz en calma, así que es el tiempo que necesitaría la estrella en calma para emitir la misma luz. No es cuánto dura la erupción (unos 29 minutos a la mitad del pico aquí, más en la cola), y es un tiempo en la banda del telescopio, no una energía: convertirlo en una exige la luminosidad de la estrella y la temperatura de la erupción, y Gravitas no da ninguna de las dos.',
-      misconceptions: [
-        {
-          say: 'La duración de la erupción es cuánto dura; la duración equivalente mide cuánta luz suma, escrita como un tiempo.',
-        },
-        {
-          say: 'Sería una energía solo tras multiplicar por la luminosidad de la estrella en la banda y corregir a todas las longitudes de onda, lo que exige más de lo que da esta curva de luz.',
-        },
-      ],
-    },
-    {
-      title: 'Cuenta las erupciones',
-      body: 'El segundo panel cuenta las erupciones de AU Microscopii por tamaño. Lee el <strong>número de erupciones halladas</strong> y calcula cuántas hay <strong>al día</strong> de media.',
-      fields: [
-        { label: 'Erupciones halladas' },
-        { label: 'Erupciones al día' },
-      ],
-    },
-    {
-      title: 'Un tiempo, no una energía',
-      body: 'Todos los números de aquí son en la banda del telescopio, que cubre más o menos de 600 a 1000 nanómetros. La energía de una erupción exigiría la luminosidad de la estrella en esa banda y una corrección por el resto del espectro, que depende de cuán caliente sea la erupción. Gravitas comprobó una corrección de ese tipo y vio que depende demasiado de la temperatura que se suponga, así que no da energía de erupción: la medida es la duración equivalente.\n\nLos niveles más profundos ajustan cómo se distribuyen las erupciones por tamaño y preguntan qué puede y qué no puede decir el ajuste.',
-    },
-  ],
-};
-
-export const FLARES_DEEPER_ES = {
-  steps: [
-    {
-      title: 'La pendiente',
-      body: 'Por encima de un suelo, los recuentos de erupciones de al menos cada tamaño caen en una recta en estos ejes logarítmicos: una <strong>ley de potencias</strong> de pendiente α. El panel la ajusta por encima del tamaño que el telescopio halla por completo. Lee α, su intervalo del 95 por ciento y el número de erupciones por encima del suelo.',
-      fields: [
-        { label: 'Pendiente α' },
-        { label: 'Extremo inferior del intervalo' },
-        { label: 'Extremo superior del intervalo' },
-        { label: 'Erupciones sobre el suelo' },
-      ],
-    },
-    {
-      title: 'Mueve el suelo',
-      body: 'Pon <strong>Suelo del ajuste</strong> en <em>ninguno</em>. La pendiente baja de 1,92 a 1,27 y la recta ya no sigue los puntos.',
-      prompt:
-        '¿Por qué es más plano el ajuste cuando incluye las erupciones más pequeñas?',
-      options: [
-        'El telescopio pierde parte de las erupciones pequeñas, así que hay menos de ellas de las que tiene la ley de potencias, y los recuentos se curvan por debajo del suelo',
-        'Las erupciones pequeñas siguen otra ley de la física',
-        'Las erupciones más pequeñas son las más fiables, así que deben contar más',
-        'El ajuste tiene más puntos, así que debe ser mejor',
-      ],
-      hints: [
-        'Una erupción débil y breve puede esconderse en el ruido. ¿Qué hace eso al recuento de tamaños pequeños?',
-      ],
-      because:
-        'Las erupciones débiles y breves se hallan solo en parte o no se hallan, así que los recuentos en tamaños pequeños caen por debajo de la ley de potencias y la recta ajustada se aplana. El límite de completitud es el tamaño por encima del cual la regla halla una erupción por completo en la prueba de inyección del panel, y ahí empieza el ajuste. Más puntos no son mejores puntos.',
-    },
-    {
-      title: 'Un ajuste con una verdad conocida',
-      body: 'Cambia la fuente a la estrella sintética. Sus erupciones se sortearon de una ley de potencias de pendiente 1,80, y se aplicaron la misma regla y el mismo ajuste a su curva de luz: el ajuste devuelve 1,74, con un intervalo del 95 por ciento de 1,55 a 1,96.',
-      prompt: '¿Qué dice eso del ajuste?',
-      options: [
-        'El intervalo contiene la pendiente verdadera, 1,80, como debe hacer un intervalo del 95 por ciento unas diecinueve veces de cada veinte: el método funciona cuando se conoce la verdad',
-        'El ajuste está mal, porque 1,74 no es 1,80',
-        'El ajuste es exacto, porque los datos son sintéticos',
-        'El intervalo es demasiado ancho para decir nada',
-      ],
-      hints: [
-        'Un ajuste con un número finito de erupciones se desvía un poco. ¿Contiene el intervalo la verdad?',
-      ],
-      because:
-        'El ajuste es una pendiente de máxima verosimilitud a partir de un número finito de erupciones, así que no es exactamente la pendiente verdadera; su intervalo del 95 por ciento debe contener la verdad unas diecinueve veces de cada veinte, y aquí lo hace. La validación del método lo ejecutó con muchas estrellas sintéticas. Una estrella muestra que puede funcionar, no con qué frecuencia.',
-      misconceptions: [
-        {
-          say: 'Una pendiente de 48 erupciones no puede ser igual a la pendiente de la que se sorteó la población; el intervalo dice cuánto puede desviarse.',
-        },
-      ],
-    },
-    {
-      title: 'Un suelo elegido tras mirar',
-      body: 'Pon <strong>Suelo del ajuste</strong> en <em>mejor ajuste</em> para AU Microscopii: el suelo que hace que la recta siga mejor los puntos es 6,1 segundos, y el ajuste da 1,98 (1,71 a 2,29) con 44 erupciones.',
-      prompt: '¿Es una medida mejor que 1,92 con el límite de completitud?',
-      options: [
-        'No: el suelo se eligió tras mirar los datos, lo que hace el intervalo demasiado estrecho, y los dos coinciden dentro de sus intervalos',
-        'Sí: usa más erupciones, así que es más precisa',
-        'Sí: el mejor ajuste es siempre la mejor medida',
-        'No: 1,98 queda fuera del primer intervalo',
-      ],
-      hints: [
-        'Un suelo elegido por lo bien que ajusta se elige con los mismos datos en que luego se usa.',
-      ],
-      because:
-        'El límite de completitud sale de una prueba de inyección con otros datos y no depende de esta curva de luz; el suelo que mejor ajusta se elige a partir de ella. Una elección hecha mirando el resultado no se cuenta en el intervalo, que por eso subestima la incertidumbre. 1,98 queda dentro del primer intervalo (1,62 a 2,28), así que los dos no discrepan.',
-      misconceptions: [{ say: '1,98 queda dentro de 1,62 a 2,28.' }],
-    },
-    {
-      title: 'Cuántas erupciones para una pendiente',
-      body: 'El intervalo del 95 por ciento de la pendiente con 29 erupciones va de 1,62 a 2,28, unos 0,67 de ancho.',
-      prompt:
-        '¿Cuántas erupciones por encima del suelo harían falta, más o menos, para reducir a la mitad el ancho del intervalo?',
-      options: [
-        'Unas cuatro veces más, 120 o así: el ancho cae como uno sobre la raíz cuadrada del número',
-        'El doble, 58',
-        'Unas 30 más',
-        'Ningún número: el ancho no se puede reducir',
-      ],
-      hints: [
-        'El error de una media cae como uno sobre la raíz cuadrada del número de valores.',
-      ],
-      because:
-        'El error de una pendiente ajustada por máxima verosimilitud va como (α − 1) dividido por la raíz cuadrada del número de erupciones, así que reducirlo a la mitad exige cuatro veces las erupciones. Para AU Microscopii son unas cuatro veces 27 días de buenos datos, o unos cuantos sectores más.',
-    },
-  ],
-};
-
-const CONTENT = {
-  'how-fast-does-the-star-spin': {
-    topic:
-      'How a spotted star’s light gives its rotation period: a spot dims the star once a turn, a periodogram finds the period of the dimming (4.00 days for the model star, 4.86 for AU Microscopii, 2.56 for EK Draconis) with an interval, two opposite spots make the light repeat at half the rotation period so the period found is one answer and twice it the other, a baseline of fewer than two cycles cannot test the longer one, and a star that turns unevenly shows the period of its spots’ latitude.',
-    difficulty:
-      'Introductory (the dimming repeats once a turn, the period read from a periodogram, a second period left open by two spots); majors (a second real star and the width of the interval, the fold at twice the period); advanced (an alias the baseline cannot test, the equatorial period behind a spot’s period)',
-    placement:
-      'In a survey course after the unit on the Sun (the investigation The Turning Sun gives the Sun’s own rotation from its spots) or the unit on stellar properties, and beside the periodogram investigations Why the Period Is Wrong and Variable Stars from Frames; in a majors course with time-series analysis. It supports OpenStax Astronomy 2e chapter 16 (the Sun). It needs no mathematics beyond a ratio at the survey depth.',
-    overview:
-      'Students predict how many dips a one-spot star shows in a turn, read the period (4.00 days) and the dimming (2.7 percent) from the periodogram, see that two opposite spots move the peak to 2.00 days and leave 4.00 days as a second period the light cannot exclude, read the period of AU Microscopii (4.86 days, with 9.71 days not excluded), and set a spot at 60 degrees with differential rotation 0.20 to see the period of the spot’s latitude (4.71 days) differ from the equator’s (4.00). At depth they read EK Draconis (2.555 days, 2.532 to 2.579), say what widens the interval, fold AU Microscopii at twice its period, see why an alias cannot be tested with fewer than two cycles, and say why a period from spots does not give the equator’s. A reading step says why no age is stated.',
-    priorKnowledge: [
-      'A light curve as brightness against time, and a period as the time for a pattern to repeat',
-      'That sunspots are cooler and darker than the Sun’s surface, and that the Sun turns',
-      'The idea of a rotation period and of a ratio, such as half or double a period',
-    ],
-    keyConcepts: [
-      {
-        heading: 'A spot dims the star once a turn',
-        body: 'A dark spot reduces the light while it faces us and not while it is on the far side, so the light repeats with the star’s rotation. The period of the repeat is what a periodogram finds.',
-      },
-      {
-        heading: 'The light can leave a second period open',
-        body: 'Two like spots on opposite sides make the light repeat at half the rotation period. The period found is the period of the dimming; twice it can be the rotation period, and the light alone does not always exclude it. The panel reports it as not excluded or untestable.',
-      },
-      {
-        heading: 'A period from spots is the spots’ period',
-        body: 'A star that turns unevenly has a different period at each latitude, and the light shows the period of its spots, not the equator’s: P(lat) = P(equator) / (1 − k sin² lat).',
-      },
-    ],
-    features: [
-      {
-        name: 'The activity panels (activity-spots and activity-period)',
-        text: 'The synthetic spotted star with its spot latitude, size, brightness, the tilt of its axis, an optional second spot and a differential rotation, with the light curve, the periodogram and two folds; and two real TESS light curves (AU Microscopii, EK Draconis) with the period, its interval, the other periods it could be, the false-alarm probability and the published value.',
-      },
-      {
-        name: 'Depth',
-        text: 'Quantitative: a second real star, the width of the interval, the fold at twice the period. Advanced: an alias the data cannot test and the equator behind a spot’s period.',
-      },
-      {
-        name: 'Synthetic and real data, stated',
-        text: 'The spotted star is a model with a seeded noise draw and its truth stated in the panel; the two real curves are TESS two-minute and 30-minute light curves of the pipeline’s PDCSAP flux, loaded as files when the panel opens.',
-      },
-    ],
-    misconceptions: [
-      {
-        claim: 'The period of the peak is always the rotation period.',
-        response:
-          'It is the period of the dimming. Two like spots on opposite sides make the dimming repeat twice a turn, so the rotation period may be twice it; only something beyond the light curve can choose.',
-      },
-      {
-        claim:
-          'A star’s light curve gives one rotation period for the whole star.',
-        response:
-          'It gives the period of its spots. A star that turns faster at the equator than near the poles shows the period of the latitude its spots are at.',
-      },
-      {
-        claim: 'A spin period gives a star’s age.',
-        response:
-          'A period and a color have been used to estimate the age of young stars, but the relations hold only for the stars and ages they were calibrated on and scatter widely. Gravitas states no age.',
-      },
-      {
-        claim: 'If the periodogram has a strong peak, the period is certain.',
-        response:
-          'A strong peak says there is a repeating signal, not which of its multiples is the rotation period, and the interval states only how well the peak’s position is known.',
-      },
-    ],
-    teachingNotes: [
-      'The model star is made with P = 4.00 days, a spot of 15 degrees radius at 30 degrees latitude, an axis tilt of 70 degrees and noise of 0.04 percent; the periodogram returns 4.0005 days with an interval of 3.999 to 4.002.',
-      'AU Microscopii (TESS sector 1, 27 days, the SPOC two-minute light curve, binned to 30 minutes for the fit) gives 4.856 days with an interval of 4.849 to 4.863 and the factor-two alias not excluded; the published value from all sectors is 4.85 ± 0.03. EK Draconis (sector 16, 30-minute bins) gives 2.555 days with an interval of 2.532 to 2.579.',
-      'The method is checked against an independent routine and an ensemble for the coverage of the interval (STELLAR_ACTIVITY.md). Two legs of the committed contract fail and are recorded there: the periodogram’s sinusoid peak is biased relative to the harmonic fit (the panel uses the harmonic fit), and a double-dip curve of unequal spots returns the period of the larger rather than half of it.',
-      'Gyrochronology ages were gated and the verdict is C (ACTIVITY_AGES_GATE.md): the coverage of the interval on a synthetic sample, scored with refused draws counted as misses, was 0.909 against a bar of 0.93; scored on answered draws only it would have been 0.959, which is a question for the maintainer and is not used. The reading step says no age is stated.',
-    ],
-    discussion: [
-      'A star shows two equal dips per cycle in its light. What would you need to measure to decide whether it turns in the time between dips or twice that?',
-      'The Sun at 60 degrees turns more slowly than at the equator. If you saw the Sun as a distant star with spots only at high latitudes, what period would you find, and how would you misjudge its rotation?',
-      'Why might a period from one sector of 27 days be less sure for a star whose spots change quickly than for one whose spots last for months?',
-    ],
-    extensions: [
-      'Turn on the second spot and change the first spot’s latitude; say whether the period found changes and why.',
-      'Set the axis tilt to 20 degrees and say what happens to the dimming and to the period.',
-    ],
-    modelNotes:
-      'js/kernels/activity/spots.js (the spot model), js/kernels/activity/rotation.js (the period, its interval and the alias test over js/kernels/variables/period.js), js/activityField.js, js/activityWidgets.js, STELLAR_ACTIVITY.md.',
-  },
-  flares: {
-    topic:
-      'How the flares of a red dwarf are found and counted: a flare is a fast rise and a slower fall, a rule finds the points above the star’s quiet level, the equivalent duration is the time the quiet star would need to give out the light the flare added (118 s for the second largest flare of AU Microscopii), 76 flares in 24.6 days of data are found (3.1 a day), and the counts by size fall on a power law of slope 1.92 (1.62 to 2.28) above the completeness limit, a slope that depends on where the fit starts.',
-    difficulty:
-      'Introductory (what a flare looks like, an equivalent duration, a count and a rate); majors (the power-law slope with its interval, the floor, a synthetic star with a known slope); advanced (a floor chosen after looking, how many flares a slope needs)',
-    placement:
-      'In a survey course after the unit on the Sun (solar flares) or on stellar activity and habitability around red dwarfs; in a majors course with statistics of power laws. It supports OpenStax Astronomy 2e chapter 16 (the Sun). It needs no mathematics beyond a ratio at the survey depth.',
-    overview:
-      'Students predict whether a flare rises or falls faster, read the second largest flare of AU Microscopii (equivalent duration 118 s, peak 3.5 percent, width at half peak 29 minutes), say what an equivalent duration is, and count the flares (76 in 24.6 days, 3.1 a day). At depth they read the power-law slope (1.92, 1.62 to 2.28, 29 flares), see why including the smallest flares flattens it, check a fit on a synthetic star whose slope is known (1.80, returned as 1.74 with 1.55 to 1.96), say why a floor chosen after looking is not a better measurement, and work out how many flares halve the interval. A reading step says why no flare energy is stated.',
-    priorKnowledge: [
-      'A light curve as brightness against time',
-      'That solar flares are sudden releases of magnetic energy',
-      'Reading a value off a logarithmic axis, where equal steps are equal factors',
-    ],
-    keyConcepts: [
-      {
-        heading: 'A flare is a fast rise and a slow fall',
-        body: 'Flares share a shape, a rise in minutes and a two-part decay, which is why a standard shape can be fitted to find a flare’s size.',
-      },
-      {
-        heading: 'The equivalent duration is a time',
-        body: 'It is the integral of the flare’s extra light over the quiet light: the time the quiet star would take to give out the same light, in the telescope’s band. It is not an energy.',
-      },
-      {
-        heading: 'Counts by size follow a power law above a floor',
-        body: 'The number of flares at least a given size falls as a power law whose slope the panel fits by maximum likelihood with an exact interval; below the completeness limit flares are missed and the counts bend, so the slope depends on where the fit starts.',
-      },
-    ],
-    features: [
-      {
-        name: 'The flare panels (activity-flares and activity-ffd)',
-        text: 'A day of AU Microscopii (TESS sector 1, two-minute cadence) with each flare marked, one flare close up with its equivalent duration, uncertainty, peak, width and the fit to the standard shape; and the counts of flares by size on logarithmic axes with the power-law fit above the completeness limit, the best-fitting floor or every flare, for AU Microscopii or a synthetic star made with a known slope.',
-      },
-      {
-        name: 'Depth',
-        text: 'Quantitative: the slope with its interval, the floor, a fit with a known truth. Advanced: a floor chosen after looking and the number of flares a slope needs.',
-      },
-      {
-        name: 'Real and synthetic data, stated',
-        text: 'The AU Microscopii flares are found by the kernel’s rule on the real light curve; the synthetic star’s light curve is a spotted star with flares of the standard shape injected from a named random stream, the same rule and fit run on it.',
-      },
-    ],
-    misconceptions: [
-      {
-        claim: 'The equivalent duration is how long a flare lasts.',
-        response:
-          'It is a measure of how much light the flare adds, written as a time: the time the quiet star would need to give out that light.',
-      },
-      {
-        claim: 'The equivalent duration is the flare’s energy.',
-        response:
-          'It is in the telescope’s band. An energy needs the star’s luminosity in the band and a correction for the rest of the spectrum, which depends on the flare’s temperature; Gravitas states none.',
-      },
-      {
-        claim: 'A best-fitting floor gives the best slope.',
-        response:
-          'A floor chosen by how well it fits uses the data it is then applied to, so the interval understates the uncertainty; the completeness limit comes from an injection test and does not depend on this light curve.',
-      },
-      {
-        claim:
-          'The more flares a star has, the more active it is, whatever the telescope.',
-        response:
-          'The count depends on the telescope’s noise, its cadence and the rule: faint and short flares are found only in part, so counts from different instruments are compared above a size they both find completely.',
-      },
-    ],
-    teachingNotes: [
-      'The rule is the form of Chang and colleagues’ three criteria (three standard deviations, two, three points in a row) after a detrend by a harmonic series at the rotation period and a 0.25-day running median; the equivalent duration is a fit of the standard flare shape of Davenport and colleagues with a free local baseline, and its uncertainty is from a parametric bootstrap, widened by the factor 1.35 the validation found.',
-      'On AU Microscopii the kernel finds 76 flares against 69 for an independent routine, 86 percent and 93 percent of the two lists matching within two minutes, with a median difference in equivalent duration of 0.08; the slope above the completeness limit is 1.92 (1.62 to 2.28) from 29 flares. The published rate quoted in the contract is lower (1.86 a day), and the contract allows a factor of two either way because rules differ.',
-      'The coverage of the equivalent duration’s uncertainty on injected flares is 0.937 and the completeness limit is from an injection-recovery table (STELLAR_ACTIVITY.md). The panel states no flare energy: the bolometric correction was gated and the verdict is C.',
-      'Inherited limits: flares that overlap count as one, the threshold rule misses faint flares, and complex flares with several peaks are fitted by the standard shape anyway (the largest flare of AU Microscopii has a chi-square of 984 for 234 degrees of freedom, and the second largest, the one the investigation reads, has 27,026 for 418: a long tail the standard shape does not follow, with the panel showing the quiet level it was measured against below the tail; its equivalent duration is the fit’s, 118 seconds, against 132 seconds for the plain sum of the excess over its 4.2-hour window, a difference the quoted uncertainty of 4 seconds does not cover, which is the model’s limit and not the star’s).',
-    ],
-    discussion: [
-      'A planet around a red dwarf receives flares of a given size a few times a day. What would you want to know about the flares before saying what they do to its atmosphere?',
-      'Why does the number of flares found depend on the telescope and the rule, and how would you compare two stars observed by different telescopes?',
-      'A student fits the slope above the floor that gives the smallest misfit. What is wrong with quoting the interval?',
-    ],
-    extensions: [
-      'Open the five largest flares one by one and say which look like the standard shape and which do not.',
-      'Compare the slope with the floor at the completeness limit, at the best-fitting floor and at every flare, and say which you would publish.',
-    ],
-    modelNotes:
-      'js/kernels/activity/flares.js (the template, the rule, the equivalent duration and the slope), js/activityField.js, js/activityWidgets.js, STELLAR_ACTIVITY.md.',
-  },
-};
-
-const FLOW = {
-  'how-fast-does-the-star-spin': [
-    {
-      from: 'a-spot-turns-with-the-star',
-      to: 'how-many-dips',
-      text: 'A dark spot turning with a star, and the prediction of how many dips a turn shows before the panel is read.',
-    },
-    {
-      from: 'read-the-period',
-      to: 'two-spots',
-      text: 'The period and dimming read from the periodogram, then a second spot and the second period the light leaves open.',
-    },
-    {
-      from: 'a-real-star',
-      to: 'a-real-star',
-      text: 'A real star, AU Microscopii: its rotation period and the period it could also be.',
-    },
-    {
-      from: 'the-sun-turns-unevenly',
-      to: 'why-no-age',
-      text: 'A star that turns unevenly shows its spots’ period; and what a period does not give, which is an age.',
-    },
-  ],
-  flares: [
-    {
-      from: 'a-flare-is-a-spike',
-      to: 'rise-or-fall',
-      text: 'Flares marked in a day of a red dwarf’s light, and the prediction of which part of a flare is quicker.',
-    },
-    {
-      from: 'read-a-flare',
-      to: 'what-is-an-equivalent-duration',
-      text: 'One flare read close up, and what its equivalent duration means.',
-    },
-    {
-      from: 'count-the-flares',
-      to: 'count-the-flares',
-      text: 'The flares of the whole sector counted: how many, and how often.',
-    },
-    {
-      from: 'a-time-not-an-energy',
-      to: 'a-time-not-an-energy',
-      text: 'Why the measure stays a time in the telescope’s band and no energy is stated.',
-    },
-  ],
-};
-
-const EXPECTATIONS = {
-  'how-fast-does-the-star-spin': {
-    'read-the-period':
-      'The period found 4.00 days (within 0.05) and the dimming about 2.7 percent (within 0.3), with the panel’s default one-spot star.',
-    'a-real-star':
-      'The rotation period of AU Microscopii about 4.86 days (within 0.05) and the other period it could be about 9.71 days (within 0.1).',
-    'the-sun-turns-unevenly':
-      'At latitude 60 degrees with differential rotation 0.20: the equatorial period 4.00 days (within 0.05) and the period of the spot’s latitude about 4.71 days (within 0.05).',
-  },
-  flares: {
-    'read-a-flare':
-      'The second largest flare of AU Microscopii: an equivalent duration about 118 s (within 6), a peak about 3.5 percent (within 0.2) and a width at half peak about 29 minutes (within 3).',
-    'count-the-flares':
-      '76 flares (within 1) and about 3.1 a day (within 0.15) from the frequency panel on AU Microscopii.',
-  },
-};
-
-const BANDS = {
-  'how-fast-does-the-star-spin': {
-    core: 'medium',
-    quantitative: 'long',
-    advanced: 'long',
-  },
-  flares: { core: 'medium', quantitative: 'long', advanced: 'long' },
-};
-
-/** The guides, flows, expectations and time bands of the lessons above. */
-export const INSTRUCTOR = {
-  content: CONTENT,
-  flow: FLOW,
-  expectations: EXPECTATIONS,
-  bands: BANDS,
-};
-
-/** The Spanish shadows by lesson id (what instructorLocale.js spreads). */
-export const SHADOWS = {
-  'how-fast-does-the-star-spin': HOW_FAST_DOES_THE_STAR_SPIN_ES,
-  flares: FLARES_ES,
-};
-
 /** The deeper steps by lesson id (what js/investigations/depth*.js read). */
 export const DEPTH = {
   'how-fast-does-the-star-spin': HOW_FAST_DOES_THE_STAR_SPIN_DEEPER,
   flares: FLARES_DEEPER,
-};
-export const DEPTH_ES = {
-  'how-fast-does-the-star-spin': HOW_FAST_DOES_THE_STAR_SPIN_DEEPER_ES,
-  flares: FLARES_DEEPER_ES,
 };
 
 /** The lessons, in catalog order (what js/data/investigations.js spreads). */

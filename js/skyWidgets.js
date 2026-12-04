@@ -785,12 +785,14 @@ const PHASES = {
       },
       { label: t('skyW.row.date'), value: stamp(f.jd) },
       {
+        id: 'elong',
         label: t('skyW.row.elong'),
         value: deg(f.eclipticElongationDeg, 1),
         emphasis: true,
       },
       { label: t('skyW.row.phaseAngle'), value: deg(f.phaseAngleDeg, 1) },
       {
+        id: 'lit',
         label: t('skyW.row.lit'),
         value: fixed(f.illuminated, 3),
         emphasis: true,
@@ -1119,6 +1121,7 @@ const WANDERER = {
       { label: t('skyW.row.eclLon'), value: deg(f.lonDeg, 2) },
       { label: t('skyW.row.eclLat'), value: sgnDeg(f.latDeg, 2) },
       {
+        id: 'rate',
         label: t('skyW.row.rate'),
         value: t('skyW.wander.rate', { v: signed(f.rateDegPerDay, 3) }),
         emphasis: true,
@@ -1129,6 +1132,7 @@ const WANDERER = {
         emphasis: true,
       },
       {
+        id: 'elong',
         label: t('skyW.row.elong'),
         value: deg(f.elongationDeg, 1),
         emphasis: true,

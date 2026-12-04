@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 128, REVISED 45. Redesign: OPEN 127, REVIEWED CLEAR 12, REVISED 33, CONSOLIDATED 1. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 121, REVISED 52. Redesign: OPEN 120, REVIEWED CLEAR 14, REVISED 38, CONSOLIDATED 1. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -43,7 +43,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:black-holes`                          | lesson      |   352 | FOCUSED  | engine-integrated stage | REVISED   | REVISED        | NOT VERIFIED | -                                     |          0 |
 | `investigation:butterfly-effect`                     | lesson      |   350 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:cluster-membership`                   | lesson      |   381 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | leg E1 NOT RUN (+1)                   |          1 |
-| `investigation:color-and-temperature`                | lesson      |   378 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:color-and-temperature`                | lesson      |   378 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:comets-and-the-sun`                   | lesson      |   361 | REDESIGN | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:coordinates-and-time`                 | lesson      |   408 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:counts-to-magnitudes`                 | lesson      |   409 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic nights (+1)                 |          1 |
@@ -58,7 +58,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:exo-planet`                           | observatory |   414 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:exo-star`                             | observatory |   413 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:extending-an-experiment`              | lesson      |   362 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:flares`                               | lesson      |   384 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | kernel legs failing and labelled (+1) |          1 |
+| `investigation:flares`                               | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          1 |
 | `investigation:from-photons-to-a-number`             | lesson      |   408 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:from-star-to-remnant`                 | lesson      |   380 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          2 |
 | `investigation:goldilocks-question`                  | lesson      |   356 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
@@ -67,7 +67,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:how-far-is-that-star`                 | lesson      |   404 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic star                        |          0 |
 | `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:how-fast-does-the-star-spin`          | lesson      |   384 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | kernel legs failing and labelled (+1) |          0 |
+| `investigation:how-fast-does-the-star-spin`          | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          0 |
 | `investigation:how-hot-is-the-day-side`              | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
 | `investigation:how-many-earths`                      | lesson      |   397 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | stored synthetic survey (+1)          |          0 |
 | `investigation:how-old-is-this-white-dwarf`          | lesson      |   380 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          1 |
@@ -86,7 +86,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:l3-tilts`                             | lab3d       |   419 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
 | `investigation:lagrange-points`                      | lesson      |   350 | FOCUSED  | setup scenario          | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:leavitts-law`                         | lesson      |   385 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:lines-and-motion`                     | lesson      |   378 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:lines-and-motion`                     | lesson      |   378 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:listening-to-spacetime`               | lesson      |   353 | STRONG   | model-owned stage       | REVISED   | REVIEWED CLEAR | NOT VERIFIED | -                                     |          0 |
 | `investigation:lives-of-stars`                       | lesson      |   360 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:measuring-the-moon`                   | lesson      |   330 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          5 |
@@ -98,7 +98,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:one-planet-every-method`              | lesson      |   396 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic survey                      |          0 |
 | `investigation:orbital-energy`                       | lesson      |   347 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:phases-and-albedo`                    | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
-| `investigation:phases-and-eclipses`                  | lesson      |   377 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:phases-and-eclipses`                  | lesson      |   377 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:plan-a-night`                         | lesson      |   376 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:plan-an-exposure`                     | lesson      |   407 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic frame (+1)                  |          0 |
 | `investigation:planet-or-not`                        | lesson      |   394 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic light curve                 |          0 |
@@ -148,13 +148,13 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:two-periodograms`                     | lesson      |   362 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:two-stars-eclipsing`                  | lesson      |   383 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:two-telescopes-one-question`          | lesson      |   410 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:wanderers-on-the-sky`                 | lesson      |   377 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:wanderers-on-the-sky`                 | lesson      |   377 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:weighing-jupiter`                     | lesson      |   390 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic frame sequence              |          0 |
 | `investigation:weighing-stars`                       | lesson      |   332 | FOCUSED  | engine-integrated stage | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:weighing-the-stars-for-real`          | lesson      |   383 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic data (+1)                   |          0 |
 | `investigation:what-a-ccd-records`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:what-a-crater-diameter-is-worth`      | lesson      |   392 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
-| `investigation:what-a-spectrum-is-made-of`           | lesson      |   378 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:what-a-spectrum-is-made-of`           | lesson      |   378 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:what-a-telescope-resolves`            | lesson      |   409 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic double star or field (+1)   |          0 |
 | `investigation:what-does-plus-minus-claim`           | lesson      |   403 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic data with known truth       |          1 |
 | `investigation:what-gaia-does-not-see`               | lesson      |   399 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |

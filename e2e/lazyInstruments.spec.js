@@ -223,7 +223,7 @@ test.describe('the star model and the catalogue of lessons', () => {
     page,
   }) => {
     const scriptsSoFar = recordScripts(page);
-    await openLesson(page, 'color-and-temperature');
+    await openLesson(page, 'weighing-stars');
     await expect(
       page.locator('#investigationObjects [data-object-id]').first()
     ).toBeVisible({ timeout: 30_000 });

@@ -123,7 +123,7 @@ import { SHADOWS as STRATEGY_SHADOWS } from './data/investigations/strategy-sequ
 import { SHADOWS as BINARIES_SHADOWS } from './data/investigations/binaries-sequence.js';
 import { SHADOWS as CLUSTERS_SHADOWS } from './data/investigations/cluster-sequence.js';
 import { SHADOWS as MASSES_SHADOWS } from './data/investigations/binary-masses-sequence.js';
-import { SHADOWS as ACTIVITY_SHADOWS } from './data/investigations/stellar-activity-sequence.js';
+import { SHADOWS as ACTIVITY_SHADOWS } from './data/investigations/stellar-activity-guides.js';
 import { SHADOWS as REMNANTS_SHADOWS } from './data/investigations/remnants-sequence.js';
 import { SHADOWS as VETTING_SHADOWS } from './data/investigations/vetting-sequence.js';
 import { SHADOWS as IMAGING_SHADOWS } from './data/investigations/imaging-sequence.js';

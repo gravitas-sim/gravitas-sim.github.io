@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 123 investigations and 1555 steps: 1301 steps
+Across 123 investigations and 1563 steps: 1242 steps
 declare a scene, 168 let a reader change one, 180 read the
-running integration, 1014 show a prescribed model result, 163 draw
-on a stored dataset, 882 put a self-contained panel beside the text,
-406 keep something, and 83 are prose.
-Of 214 prediction loops, 214 are returned to,
-212 produce a measurement before they are answered, and
+running integration, 1022 show a prescribed model result, 163 draw
+on a stored dataset, 890 put a self-contained panel beside the text,
+410 keep something, and 85 are prose.
+Of 216 prediction loops, 216 are returned to,
+214 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-211 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 213; 1320 state none.
+213 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 280; 1254 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -362,17 +362,18 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 213; 
 
 ## Color and Temperature (`color-and-temperature`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** cool, sun, hot.
+- **Objects the steps declare:** first, second, third.
 - **Instruments:** blackbody.
+- **Canvas:** portrait, quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-peak → three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, real-stars-differ, one-sentence → three-peaks.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-peak → choose-three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, which-thermometer, which-to-trust, real-stars-differ, one-sentence → choose-three-peaks.
+- **Recovery:** ambiguous result: the check says in words how close is close enough; wrong body: the object list names what the step staged.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures, and its product with the temperature, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Turning Sky (`the-turning-sky`)
 
@@ -406,31 +407,33 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 213; 
 
 ## Phases and Eclipses (`phases-and-eclipses`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-phases, sky-eclipses.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-quarter → four-phases, phase-from-elongation → four-phases; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-quarter → find-the-half-day, phase-from-elongation → find-the-half-day; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the lit fraction of the Moon at four ages, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the day on which half the disc is lit and the Moon’s elongation there, against the 7.4-day preset, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Wanderers on the Sky (`wanderers-on-the-sky`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-wanderers.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-loop → retrograde-window, fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop, when-retrograde, one-sentence → retrograde-window.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-loop → retrograde-window, find-fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop → retrograde-window; predict-saturn-loop → saturn-loop, when-retrograde, one-sentence → saturn-loop.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, and the day it moves westward fastest, found by scanning the rate row, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Plan a Night at the Telescope (`plan-a-night`)
 
@@ -449,29 +452,31 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 213; 
 
 ## Lines and Motion (`lines-and-motion`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 11 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, choose-an-option, commit-a-prediction, record-values, answer-in-words.
-- **Objects the steps declare:** one, two, three.
+- **Objects the steps declare:** none.
 - **Instruments:** spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-shift → measure-one-shift, which-way, doppler-arithmetic, star-three, sideways-motion, one-sentence, what-you-worked-out → measure-one-shift.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spectrum-viewer`, control spectrum-viewer/src, measures the Doppler velocity of two synthetic stars from their H-alpha lines, one receding and one approaching, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a Spectrum Is Made Of (`what-a-spectrum-is-made-of`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 1 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** source, cloud.
+- **Objects the steps declare:** none.
 - **Instruments:** kirchhoff, spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-cloud → measure-two-clouds, what-flipped-it, cloud-alone, same-temperature, why-cool-absorbs, the-sun-is-the-cloud, flash-spectrum, what-you-worked-out → measure-two-clouds.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:kirchhoff`, control kirchhoff/Tc, measures the brightness at the H-alpha center against the source's, with the same cloud cooler than the source (a dark line) and hotter (a bright line), evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1359,31 +1364,33 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 213; 
 
 ## How Fast Does the Star Spin? (`how-fast-does-the-star-spin`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-spots, activity-period.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** how-many-dips → read-the-period, two-spots, a-real-star, the-sun-turns-unevenly, why-no-age → read-the-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** how-many-dips → the-dips-counted, two-spots, a-real-star → the-dips-counted; predict-the-amplitude → which-changes-the-period, what-the-light-recovers, choose-the-latitude-and-shear, why-no-age → what-the-light-recovers.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/second, measures the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/inc, measures the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Flares (`flares`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-flares, activity-ffd.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** rise-or-fall → read-a-flare, what-is-an-equivalent-duration, count-the-flares, a-time-not-an-energy → read-a-flare.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Old Is This White Dwarf? (`how-old-is-this-white-dwarf`)
 

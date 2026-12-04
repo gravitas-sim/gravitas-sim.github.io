@@ -7,11 +7,6 @@
 // stated in the steps: the 3-D lab's system is not used.
 // =============================================================================
 
-const STAGE = {
-  spacing: 95,
-  fit: true,
-  stars: [{ role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
 const PH = (values = {}) => ({ id: 'sky-phases', values });
 const EC = (values = {}) => ({ id: 'sky-eclipses', values });
 
@@ -31,6 +26,17 @@ const PHASES_AND_ECLIPSES = {
   prerequisites: ['the-sun-through-the-year'],
   tags: ['observing', 'solar-system'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'four-phases': {
+      to: 'find-the-half-day',
+      release: '3.1',
+      was: {
+        en: 'Set the days since new Moon to each value and read the fraction of the disc that is lit.',
+        es: 'Pon los días desde la luna nueva en cada valor y lee la fracción del disco que está iluminada.',
+      },
+    },
+  },
   objectives: [
     'Measure the lit fraction of the Moon against its elongation from the Sun',
     'Predict the lit fraction at a given elongation',
@@ -40,7 +46,6 @@ const PHASES_AND_ECLIPSES = {
   steps: [
     {
       sid: 'a-moon-that-changes',
-      stage: STAGE,
       type: 'read',
       title: 'A Moon that changes',
       body: `The Moon always has half of itself lit by the Sun. What changes is
@@ -52,14 +57,20 @@ const PHASES_AND_ECLIPSES = {
              from published series, not a picture of tonight's sky). Left: the
              three bodies seen from above, with sunlight from the left. Right:
              the Moon as seen from Earth. The slider counts days from the new
-             Moon of 29 January 2025.`,
+             Moon of 29 January 2025.
+             \n\nWhat the drawing leaves out: the dots are not to scale (the
+             Earth and the Moon are drawn far too big for the distance between
+             them), and the Moon's orbit is drawn as a circle. The disc on the
+             right is the northern-hemisphere sky, with the lit side on the
+             right while the Moon waxes. An observer in the southern hemisphere
+             sees the same phase turned half a turn, with the lit side on the
+             left.`,
       tool: PH({ day: 0 }),
     },
     {
       sid: 'predict-the-quarter',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'four-phases',
+      reveal: 'find-the-half-day',
       title: 'Predict the quarter',
       body: `At first quarter the Moon is 90° from the Sun on the sky.`,
       prompt: 'At that moment, how much of the Moon’s disc is lit?',
@@ -69,72 +80,118 @@ const PHASES_AND_ECLIPSES = {
         'Draw the Sun, Earth and Moon from above, with the Moon at a right angle to the Sun as seen from Earth.',
       ],
       because:
-        'A half. “Quarter” counts how far round its orbit the Moon is, not how much is lit. Seen from Earth at a right angle to the Sun, exactly half the lit hemisphere shows. 7.4 days is the mean quarter; the real Moon is about 8° ahead. The next step measures it.',
-      tool: PH({ day: 7.4 }),
+        'A half. “Quarter” counts how far round its orbit the Moon is, not how much is lit. Seen from Earth at a right angle to the Sun, exactly half the lit hemisphere shows. 7.4 days is the mean quarter; the real Moon is about 8° ahead. The next step finds the day.',
+      tool: PH({ day: 0 }),
     },
     {
-      sid: 'four-phases',
-      stage: STAGE,
+      sid: 'find-the-half-day',
       type: 'measure',
-      title: 'Four readings',
-      body: `Set the days since new Moon to each value and read the fraction of
-             the disc that is lit.`,
+      title: 'Find the half-lit day',
+      body: `Move the day slider and find a day on which the row for the fraction
+             of the disc lit reads 0.50. Take the day, the fraction and the
+             elongation there. Then set the 7.4-day preset and take the
+             fraction and the elongation there too.`,
+      hints: [
+        'The slider moves by a tenth of a day. Watch the “Fraction of the disc lit” row as you step.',
+        'The row crosses 0.50 between one and two weeks into the month, and again on the way down.',
+      ],
       fields: [
         {
-          id: 'l1',
-          label: 'Lit at 3.7 days',
-          unit: '',
-          decimals: 2,
-          want: '0.17',
+          id: 'halfDay',
+          label: 'Day when half the disc is lit (days since new Moon)',
+          decimals: 1,
         },
         {
-          id: 'l2',
-          label: 'Lit at 7.4 days',
-          unit: '',
-          decimals: 2,
-          want: '0.57',
+          id: 'halfLit',
+          label: 'Fraction of the disc lit on that day',
+          source: { tool: 'lit' },
         },
         {
-          id: 'l3',
-          label: 'Lit at 11.1 days',
-          unit: '',
-          decimals: 2,
-          want: '0.91',
+          id: 'halfElong',
+          label: 'Elongation on that day (degrees)',
+          source: { tool: 'elong' },
         },
         {
-          id: 'l4',
-          label: 'Lit at 14.8 days',
-          unit: '',
-          decimals: 2,
-          want: '0.99',
+          id: 'presetLit',
+          label: 'Fraction lit at the 7.4-day preset',
+          source: { tool: 'lit' },
+        },
+        {
+          id: 'presetElong',
+          label: 'Elongation at the 7.4-day preset (degrees)',
+          source: { tool: 'elong' },
         },
       ],
-      validate: v => {
-        if (![v.l1, v.l2, v.l3, v.l4].every(Number.isFinite)) return null;
-        const ok = (x, want) => Math.abs(x - want) <= 0.02;
+      validate: (v, _ctx, got = {}) => {
+        const all = [
+          v.halfDay,
+          v.halfLit,
+          v.halfElong,
+          v.presetLit,
+          v.presetElong,
+        ];
+        if (!all.every(Number.isFinite)) return null;
+        const at = id => got[id]?.s?.day;
+        const day = Number.isFinite(at('halfLit')) ? at('halfLit') : v.halfDay;
         if (
-          ok(v.l1, 0.17) &&
-          ok(v.l2, 0.57) &&
-          ok(v.l3, 0.91) &&
-          ok(v.l4, 0.99)
+          (Number.isFinite(at('halfLit')) &&
+            Math.abs(at('halfLit') - v.halfDay) > 0.15) ||
+          (Number.isFinite(at('halfElong')) &&
+            Math.abs(at('halfElong') - day) > 0.05)
         ) {
           return {
-            level: 'ok',
+            level: 'warn',
             message:
-              'The lit fraction rises from 0 at new Moon to 1 at full, steeply at first and slowly at the end. At 7.4 days the elongation is about 98°, a little past a right angle, so slightly more than half is lit.',
+              'The day you typed, the fraction and the elongation were not all read on one day. Set the slider to your day, take the fraction and the elongation there, and type that day.',
+          };
+        }
+        if ([7.4, 22.1].some(d => Math.abs(day - d) < 0.05)) {
+          return {
+            level: 'error',
+            message: `${day === 7.4 ? '7.4' : '22.1'} days is one of the instrument’s presets, not the half-lit day: there ${day === 7.4 ? '0.57 of the disc is lit and the Moon is 98°' : '0.51 of the disc is lit and the Moon is 269°'} from the Sun. Step the slider until the fraction reads 0.50.`,
+          };
+        }
+        if (Math.abs(v.halfLit - 0.5) > 0.0115) {
+          return {
+            level: 'error',
+            message:
+              v.halfLit > 0.5
+                ? 'More than half the disc is lit on that day. Step the slider back until the fraction reads 0.50.'
+                : 'Less than half the disc is lit on that day. Step the slider forward until the fraction reads 0.50.',
+          };
+        }
+        const near = (x, c) => Math.abs(x - c) <= 1.5;
+        if (!near(v.halfElong, 90) && !near(v.halfElong, 270)) {
+          return {
+            level: 'error',
+            message:
+              'Take the elongation from its own row, on the day you found.',
+          };
+        }
+        if (
+          (Number.isFinite(at('presetLit')) &&
+            Math.abs(at('presetLit') - 7.4) > 0.05) ||
+          (Number.isFinite(at('presetElong')) &&
+            Math.abs(at('presetElong') - 7.4) > 0.05) ||
+          Math.abs(v.presetLit - 0.568) > 0.02 ||
+          Math.abs(v.presetElong - 97.7) > 1
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'Set the 7.4-day preset and take the fraction and the elongation there.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Set the day slider exactly and read the “Fraction of the disc lit” row each time.',
+            'Half the disc is lit when the Moon is 90° from the Sun, at a right angle, as you predicted. In this model that is about day 6.8 of the month (and again near day 22.2 on the way down), not at the 7.4-day preset, where the Moon is 98° out and 0.57 of the disc is lit. The model’s Moon does not move evenly: it gains about 13° a day on the Sun over these first days, where an even pace would be 12.2° a day (360° in 29.5 days).',
         };
       },
-      tool: PH({ day: 3.7 }),
+      tool: PH({ day: 0 }),
     },
     {
       sid: 'phase-from-elongation',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'From the angle to the fraction',
@@ -157,7 +214,6 @@ const PHASES_AND_ECLIPSES = {
     },
     {
       sid: 'predict-the-eclipses',
-      stage: STAGE,
       type: 'predict',
       reveal: 'eclipse-table',
       title: 'Predict the eclipses',
@@ -179,13 +235,15 @@ const PHASES_AND_ECLIPSES = {
     },
     {
       sid: 'eclipse-table',
-      stage: STAGE,
       type: 'measure',
       title: 'Count the eclipse chances',
       body: `The instrument lists every new and full Moon in half a year with
-             the Moon's ecliptic latitude, and marks those within 1.5° of
-             the ecliptic as possible eclipses. Use the two 2025 presets and
-             count the rows that say an eclipse is possible.`,
+             the Moon's ecliptic latitude, north or south of the ecliptic. The
+             limit row gives an angle: a new or full Moon can give an eclipse
+             only if the Moon is closer to the ecliptic than that. Use the two
+             2025 presets, read the latitudes and count the rows that could
+             give an eclipse. Read each row's verdict last, to check your
+             count.`,
       fields: [
         {
           id: 'n1',
@@ -208,20 +266,19 @@ const PHASES_AND_ECLIPSES = {
           return {
             level: 'ok',
             message:
-              'Two in each half year: a total lunar eclipse and a partial solar eclipse about two weeks apart in March, and the same pair in September. Out of 24 new and full Moons.',
+              'Two in each half year: a total lunar eclipse and a partial solar eclipse about two weeks apart in March, and the same pair in September. Out of 24 new and full Moons. The limit is built from the sizes of the Sun’s and the Moon’s discs, each about half a degree across, and the Moon’s parallax, which is why it is larger than either disc. It is a rough limit, not a forecast.',
           };
         }
         return {
           level: 'error',
           message:
-            'Count the rows that say “an eclipse is possible”, once for each half year.',
+            'Count the rows whose latitude is smaller than the limit, once for each half year.',
         };
       },
       tool: EC({ month: 0 }),
     },
     {
       sid: 'months-between',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'Half a year apart',
@@ -245,12 +302,11 @@ const PHASES_AND_ECLIPSES = {
     },
     {
       sid: 'why-not-every-month',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Why not every month',
-      body: `Look at the latitude column. Most new Moons are several degrees
-             north or south of the ecliptic.`,
+      body: `Look down the latitude column of the first half year and compare it
+             with the limit row.`,
       prompt: 'Why are eclipses not monthly?',
       options: [
         'The Moon’s orbit is tilted about 5° from the ecliptic, so it usually passes above or below the Sun and the Earth’s shadow',
@@ -268,7 +324,6 @@ const PHASES_AND_ECLIPSES = {
     },
     {
       sid: 'one-sentence',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -281,7 +336,6 @@ const PHASES_AND_ECLIPSES = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `The lit fraction of the Moon is set by its elongation from the Sun,
