@@ -1305,8 +1305,8 @@
         "js/data/investigations/es/cluster-membership.js"
       ],
       "instrument_files": ["js/galacticWidgets.js"],
-      "depths": { "core": 11, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 11, "deeper": 4 },
+      "depths": { "core": 11, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 11 }],
       "courses": [
@@ -1324,23 +1324,50 @@
         "failed_legs": [],
         "register": ["D-R10-233-10"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-381-01",
+          "owner": 381,
+          "note": "Open (Q5): internal-velocity stays one arithmetic step (4.74 × proper motion × distance) and is recorded as such; the advanced layer is inference over the fit's own counts. The prediction before move-the-threshold that the audit named was considered and not added (D-R4-381-01)."
+        }
+      ],
+      "questions": {
+        "Q1": "Yes where it matters: the student predicts where the cluster shows up in proper motion before the fit's labels are read, then reads the cluster's motion and member count. The prediction the audit named before move-the-threshold was considered and not added: the count moves from 497 to 509 across almost the whole range, so a third commitment would lengthen the core by a step for a two-number reading (recorded as considered, not done).",
+        "Q2": "The clump rule is no longer stated before the prediction asks for it (a-cluster-in-a-field says the picture cannot separate the stars and that their motion might, not that a cluster moves together); the distance steps say the reading is uncorrected, name the zero point and its statistical interval with no systematic floor, and say it is not validated against a published catalog distance.",
+        "Q3": "Proper motion is in mas/yr, parallax in mas and the uncorrected reading in kpc throughout, the cluster is the same 993 Gaia DR3 stars of NGC 2420 at every step, and the measured 2.324 kpc is stated with its labels in both languages.",
+        "Q4": "The student chooses the membership probability a star must pass to be counted (0.5, then 0.99 and 0.1) and reads the count each time, and says what a star at exactly 0.5 is; no step asks them to compute a number that is already on screen: the reciprocal of the parallax is read from the panel in read-the-distance.",
+        "Q5": "internal-velocity (quantitative) is one arithmetic step, recorded as arithmetic (open); the advanced layer is inference: expected-field subtracts the expected members from the table, and what-parallax-adds compares two fits' uncertain-star counts. Each deeper step names `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (381): each reading step opens at the preset it reads (the panel shows the fit it runs); no step opens at a state its validator accepts beyond that reading itself, and the quiet canvas stages nothing behind it.",
+        "L3": "FIXED (381): a-cluster-in-a-field no longer says that the stars of a cluster were born together and still move together, which predict-the-clump asks one step later.",
+        "L4": "FIXED (381): distance-by-hand is retired; its hint gave the answer (divide 1 by 0.385) to a reciprocal that read-the-distance has the student read from the panel.",
+        "L5": "UNCHANGED (381): readout text was not edited; each `because` shows only after the step is answered."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-19); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: predict-the-clump is held until measure-the-cluster, where the cluster's motion and count are read (unchanged).",
+        "T4 (open, Q5): internal-velocity is arithmetic on stated figures (4.74 × μ × d), recorded as arithmetic."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "Leak fixes and polish under the task-change contract (register D-R4-381-01): a-cluster-in-a-field is reworded so it does not state the clump rule; distance-by-hand is retired with no successor (its answer is read in read-the-distance); every deeper step names `decides`; canvas quiet (K7). The prediction before move-the-threshold was considered and not added.",
+      "step_revisions": [
+        {
+          "sid": "a-cluster-in-a-field",
+          "change": "REWORDED: the clump rule (stars born together move together) leaves the body; it says the picture cannot separate the stars and that how each moves across the sky might (same fingerprint)."
+        },
+        {
+          "sid": "distance-by-hand",
+          "change": "RETIRED (no successor): it repeated read-the-distance and its hint was the answer; saved answers stay readable as an earlier version."
+        },
+        { "sid": "internal-velocity", "change": "`decides` added (K9)." },
+        { "sid": "expected-field", "change": "`decides` added (K9)." },
+        { "sid": "what-parallax-adds", "change": "`decides` added (K9)." }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "db312000ade5251e642d87847cdad3495af91cf00ed0697f8e105dc2a0c9ceb9"
     },
     {
       "id": "investigation:color-and-temperature",
@@ -2205,7 +2232,7 @@
       "spanish_steps": { "core": 6, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 20 },
+        { "id": "light-and-stars", "position": 19 },
         { "id": "observing-and-measuring", "position": 25 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -2866,7 +2893,7 @@
       "spanish_steps": { "core": 7, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 19 },
+        { "id": "light-and-stars", "position": 18 },
         { "id": "observing-and-measuring", "position": 24 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -3936,7 +3963,7 @@
       "spanish_steps": { "core": 8, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 22 },
+        { "id": "light-and-stars", "position": 21 },
         { "id": "galaxies-and-the-universe", "position": 10 }
       ],
       "courses": [
@@ -5357,45 +5384,85 @@
       "format": "lesson",
       "title": "Populations I and II",
       "source": [
-        "js/data/investigations/depth/populations-i-and-ii.js",
-        "js/data/investigations/populations-i-and-ii.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/populations-i-and-ii.js",
-        "js/data/investigations/es/populations-i-and-ii.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": [
-        "js/clusterFitWidgets.js",
-        "js/stellarEvolutionWidgets.js"
-      ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 3 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 18 }],
+      "sequences": [],
       "courses": [{ "id": "stellar-astrophysics", "position": 3 }],
       "owner": 381,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-381-03",
+          "owner": 381,
+          "note": "Open: the course item stellar-astrophysics:491 is withdrawn by the course prompt (item 480 of the same course is the survivor); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-04), where the question is answered for its successor steps. The prediction it never had (why-older-when-poor stated its answer in its body) is now predict-the-metallicity there.",
+        "Q2": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-04), where the question is answered for its successor steps. The motion evidence its title implied was never on a panel; the closing sentence that said so is in what-an-age-is.",
+        "Q3": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-04), where the question is answered for its successor steps.",
+        "Q4": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-04), where the question is answered for its successor steps. The student chooses the metallicity to assume and takes the readings themselves there.",
+        "Q5": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-04), where the question is answered for its successor steps. The turnoff arithmetic is the-turnoff-mass there, graded against the student's own two lifetimes."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the successors (381): why-older-when-poor stated its answer in its body; the prediction that replaces it does not.",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-18); editorial pass still OPEN.",
-      "step_revisions": [],
+      "editorial": "REVISED",
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into two-clusters-two-ages (register D-R4-375-04, outcome A, class R; applied under D-R4-381-03): its nine steps are written into that lesson's `retired` map with successors, `/#investigation=populations-i-and-ii` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record (js/data/retiredInvestigations.js).",
+      "step_revisions": [
+        {
+          "sid": "two-kinds-of-star",
+          "change": "RETIRED to what-fe-h-means in two-clusters-two-ages."
+        },
+        {
+          "sid": "what-minus-half-means",
+          "change": "RETIRED to what-fe-h-means in two-clusters-two-ages."
+        },
+        {
+          "sid": "the-same-stars-three-ways",
+          "change": "RETIRED to ages-at-two-assumptions in two-clusters-two-ages."
+        },
+        {
+          "sid": "why-older-when-poor",
+          "change": "RETIRED to predict-the-metallicity in two-clusters-two-ages (its answer was in its body; it is now a prediction)."
+        },
+        {
+          "sid": "who-is-left",
+          "change": "RETIRED to predict-who-is-left in two-clusters-two-ages."
+        },
+        {
+          "sid": "what-this-does-not-show",
+          "change": "RETIRED to what-an-age-is in two-clusters-two-ages (its closing sentence went there)."
+        },
+        {
+          "sid": "the-age-ratio",
+          "change": "RETIRED to ages-at-two-assumptions in two-clusters-two-ages."
+        },
+        {
+          "sid": "the-turnoff-of-an-old-population",
+          "change": "RETIRED to the-turnoff-mass in two-clusters-two-ages."
+        },
+        {
+          "sid": "the-distance-moves-too",
+          "change": "RETIRED to ages-at-two-assumptions in two-clusters-two-ages (the distance is read, not computed)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "fbcd46d0cb0d64d689248a2e3d8703f8196fdc83bd5ecec8d95b61fc8934fbbc"
     },
     {
       "id": "investigation:power-law-gravity",
@@ -6602,7 +6669,7 @@
       "spanish_steps": { "core": 7, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 23 },
+        { "id": "light-and-stars", "position": 22 },
         { "id": "galaxies-and-the-universe", "position": 12 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 2 }],
@@ -7614,9 +7681,12 @@
         "js/data/investigations/depth/es/two-clusters-two-ages.js",
         "js/data/investigations/es/two-clusters-two-ages.js"
       ],
-      "instrument_files": ["js/clusterFitWidgets.js"],
-      "depths": { "core": 7, "quantitative": 4, "advanced": 4 },
-      "spanish_steps": { "core": 7, "deeper": 8 },
+      "instrument_files": [
+        "js/clusterFitWidgets.js",
+        "js/stellarEvolutionWidgets.js"
+      ],
+      "depths": { "core": 10, "quantitative": 3, "advanced": 7 },
+      "spanish_steps": { "core": 10, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 12 }],
       "courses": [{ "id": "stellar-astrophysics", "position": 3 }],
@@ -7636,23 +7706,96 @@
         ],
         "register": ["D-R10-219-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-381-02",
+          "owner": 381,
+          "note": "Open: the course item stellar-astrophysics:491 (populations-i-and-ii) is named for the course prompt; the instructor key section of the retired lesson is flagged for the instructor-material owner. Open (Q5): the-difference-at-zero is arithmetic on the student's own readings, recorded as such."
+        }
+      ],
+      "questions": {
+        "Q1": "Yes: before the ages at two assumed metallicities are read, the student commits whether the same stars come out older or younger and whether the two clusters swap order (predict-the-metallicity); at the advanced depth they commit whether the interval will warn them once binaries are added (predict-the-binaries) and which stars of a 12 Gyr population are left (predict-who-is-left), each held until the measure step that settles it.",
+        "Q2": "The prediction bodies state only what changes (the assumed metallicity; the 30 percent of binaries; the age of the population), and never the direction or the ordering: the ordering of the two clusters leaves the first step's body and appears in the reveal after the prediction, and neither shift sentence is in a body. The interval is stated as a claim within a model (what-the-interval-says, shift-or-interval, no-warning).",
+        "Q3": "Ages are in gigayears, distances in parsecs as the panel's row prints them (the unit is in the label), the same two synthetic clusters throughout, truth one switch away; [Fe/H] = -0.5 is said to be a factor of 3.2, not half; the old-population lifetimes are read from the same evolution panel's tracks, which are for the Sun's composition and so give a bound.",
+        "Q4": "The student chooses which metallicity to assume and takes the age and the distance at each from the panel, so the direction of the distance is theirs; chooses how many binaries to add and whether to compare with the truth; and chooses which two stars to take the lifetimes from to carry to the turnoff mass, graded against their own two readings.",
+        "Q5": "shift-or-interval and which-is-steadier are inference; the-difference-at-zero is arithmetic on the student's own readings and is recorded as such (open); the advanced layer adds inference (the binaries and the real cluster) and the turnoff mass, which is read from two lifetimes and carried by a power law. Every deeper step that asks something names `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (381): ages-at-two-assumptions opens at -0.25 on cluster A, which is none of the six readings it asks for (the readings are taken from the panel's rows at the stated cluster and metallicity), add-binaries opens with no binaries and no truth, and the evolution panel opens at the start of a star's life, so its main-sequence row is not shown until the student moves into it.",
+        "L3": "FIXED (381): the ordering of the two clusters is out of two-clusters and appears in the reveal of which-is-older; the two shift sentences are out of shift-or-interval and the step that read the difference; the prediction bodies do not state the direction they ask for.",
+        "L4": "HOLDS (381): the options of each new prediction are not stated in an earlier body; the explanation of why a metal-poor assumption gives an older age is in the reveal, not the body.",
+        "L5": "UNCHANGED (381): readout text was not edited (the age and distance rows gain an id and a number for a reading taken from them); each `because` shows only after the step is answered; the instructor flow and expectations name the new steps."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-20); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the three predictions return beside the result (held until ages-at-two-assumptions, add-binaries and the-turnoff-mass).",
+        "T4 (open, Q5): the-difference-at-zero is arithmetic on the student's own readings, recorded as arithmetic."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under the task-change contract (register D-R4-381-02): the ordering and the two shifts leave the bodies; a prediction before the metallicity readings; change-the-metallicity and the-difference-holds are retired to steps that read age and distance at both assumptions and subtract the student's own ages; a prediction before the binaries; and the steps of Populations I and II (what [Fe/H] means, who is left, the turnoff mass) now live here. The lesson is quiet (K7), the evolution panel opens neutral (K2), every deeper step names `decides` (K9).",
+      "step_revisions": [
+        {
+          "sid": "two-clusters",
+          "change": "REWORDED: the ordering of the two clusters (the older one has the fainter, redder turnoff) leaves the body (same fingerprint)."
+        },
+        {
+          "sid": "what-fe-h-means",
+          "change": "NEW (core): what [Fe/H] = -0.5 means (from Populations I and II)."
+        },
+        {
+          "sid": "predict-the-metallicity",
+          "change": "NEW (core): predict whether a more metal-poor assumption raises or lowers the age and whether A and B swap order; held until ages-at-two-assumptions."
+        },
+        {
+          "sid": "ages-at-two-assumptions",
+          "change": "REVISED (new id, core): change-the-metallicity is retired to it; the student takes the age and the fitted distance of A at -0.50 and at 0, and the age of B at each, from the panel's rows."
+        },
+        {
+          "sid": "change-the-metallicity",
+          "change": "RETIRED to ages-at-two-assumptions (it read the two ages of A only)."
+        },
+        {
+          "sid": "shift-or-interval",
+          "change": "REWORDED: the 1.3 and 0.55 Gyr shifts and the 0.05 Gyr interval leave the body; the hint no longer gives the numbers; `decides` added."
+        },
+        {
+          "sid": "the-difference-at-zero",
+          "change": "REVISED (new id): the-difference-holds is retired to it; it subtracts the ages the student already took and no longer reads B again."
+        },
+        {
+          "sid": "the-difference-holds",
+          "change": "RETIRED to the-difference-at-zero."
+        },
+        {
+          "sid": "which-is-steadier",
+          "change": "REWORDED: the ranges of the two clusters and 'B was older every time' leave the body; `decides` added."
+        },
+        {
+          "sid": "predict-the-binaries",
+          "change": "NEW (advanced): predict whether the interval warns once binaries are added; held until add-binaries."
+        },
+        {
+          "sid": "add-binaries",
+          "change": "REWORDED: the premise (a model with no binaries) moves to the prediction; the panel opens with no binaries and no truth (K2); `decides` added."
+        },
+        { "sid": "no-warning", "change": "`decides` added (K9)." },
+        {
+          "sid": "predict-who-is-left",
+          "change": "NEW (advanced): predict which stars of a 12 Gyr population are left on the main sequence; the lifetimes are not in the body; held until the-turnoff-mass."
+        },
+        {
+          "sid": "the-turnoff-mass",
+          "change": "NEW (advanced): read the main-sequence lifetimes of the 1 and the 0.5 solar-mass star from the evolution panel and find the turnoff mass of a 12 Gyr population, graded against the student's own readings."
+        },
+        {
+          "sid": "what-an-age-is",
+          "change": "REWORDED: gains the closing sentence of Populations I and II (motion is not drawn here; the tracks are for the Sun's composition, so a turnoff mass is a bound)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "fe12d56ea3f10c5a7e35c6cb1f0c844c18d07842008517bdf452cc4010702ece"
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -8689,7 +8832,7 @@
       "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 21 }],
+      "sequences": [{ "id": "light-and-stars", "position": 20 }],
       "courses": [
         { "id": "stellar-astrophysics", "position": 4 },
         { "id": "upper-level-modules", "position": 1 }
@@ -8746,7 +8889,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "97cb9156e4407f4cc54ea3f96998b86e5a73627664665c7030deffd6b27585b0"
+      "hash": "3b4c12eaf5dbc0d2a73b5b3e2ca3f0425f4df6ff23bc782ff19b6fe450e2e054"
     },
     {
       "id": "investigation:when-orbits-lock",
@@ -9023,7 +9166,7 @@
       "spanish_steps": { "core": 9, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 24 },
+        { "id": "light-and-stars", "position": 23 },
         { "id": "galaxies-and-the-universe", "position": 9 }
       ],
       "courses": [

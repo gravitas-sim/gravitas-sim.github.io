@@ -249,7 +249,7 @@ export function retiredEntries(record, said, byId) {
       subjects: target.subjects,
       prerequisites: [],
       textbook: target.textbook,
-      thumbnail: target.thumbnail,
+      thumbnail: w.thumbnail ?? target.thumbnail,
       route: `/#investigation=${old}`,
       movedTo: target.id,
     });
