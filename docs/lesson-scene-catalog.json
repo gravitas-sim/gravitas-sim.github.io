@@ -56149,6 +56149,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-moon-that-changes",
@@ -56156,23 +56159,15 @@
      "type": "read",
      "title": "A Moon that changes",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -56219,9 +56214,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-quarter",
@@ -56229,30 +56222,22 @@
      "type": "predict",
      "title": "Predict the quarter",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
      "requires": [],
-     "reveal": "four-phases",
+     "reveal": "find-the-half-day",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -56294,34 +56279,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "four-phases",
+     "sid": "find-the-half-day",
      "index": 3,
      "type": "measure",
-     "title": "Four readings",
+     "title": "Find the half-lit day",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -56372,7 +56347,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -56382,23 +56356,15 @@
      "type": "question",
      "title": "From the angle to the fraction",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -56445,9 +56411,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-eclipses",
@@ -56455,23 +56419,15 @@
      "type": "predict",
      "title": "Predict the eclipses",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
@@ -56520,9 +56476,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "eclipse-table",
@@ -56530,24 +56484,16 @@
      "type": "measure",
      "title": "Count the eclipse chances",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -56598,7 +56544,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -56608,23 +56553,15 @@
      "type": "question",
      "title": "Half a year apart",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -56671,9 +56608,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "why-not-every-month",
@@ -56681,23 +56616,15 @@
      "type": "question",
      "title": "Why not every month",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -56745,9 +56672,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "one-sentence",
@@ -56755,23 +56680,15 @@
      "type": "question",
      "title": "In your own words",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words",
       "move-an-instrument-control",
@@ -56819,9 +56736,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-you-worked-out",
@@ -56829,21 +56744,12 @@
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -56883,28 +56789,26 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "predict-the-quarter",
      "predictCollects": true,
-     "heldUntil": "four-phases",
+     "heldUntil": "find-the-half-day",
      "experiment": [
-      "four-phases",
+      "find-the-half-day",
       "phase-from-elongation"
      ],
      "measure": [
-      "four-phases",
+      "find-the-half-day",
       "phase-from-elongation"
      ],
      "evidence": [
-      "four-phases"
+      "find-the-half-day"
      ],
-     "interpret": "four-phases",
+     "interpret": "find-the-half-day",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -56940,7 +56844,7 @@
    ],
    "totals": {
     "steps": 10,
-    "declared": 10,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 9,
@@ -56948,8 +56852,8 @@
     "diagram": 9,
     "evidence": 2,
     "computation": 0,
-    "declaredButInert": 10,
-    "prose": 0,
+    "declaredButInert": 0,
+    "prose": 1,
     "mismatched": 0,
     "rebuilds": 0
    }
@@ -56961,6 +56865,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "five-wanderers",
@@ -56968,23 +56875,15 @@
      "type": "read",
      "title": "Five wanderers",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -57031,9 +56930,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-loop",
@@ -57041,23 +56938,15 @@
      "type": "predict",
      "title": "Predict the loop",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
@@ -57106,9 +56995,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "retrograde-window",
@@ -57116,24 +57003,16 @@
      "type": "measure",
      "title": "Find the loop",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -57184,34 +57063,27 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "fastest-westward",
+     "sid": "find-fastest-westward",
      "index": 4,
-     "type": "question",
-     "title": "Where is the Sun",
+     "type": "measure",
+     "title": "Find the fastest westward day",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
-      "panel-diagram"
+      "panel-diagram",
+      "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
+      "record-values",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
@@ -57219,10 +57091,10 @@
      "reveal": null,
      "asks": {
       "choice": false,
-      "numeric": true,
+      "numeric": false,
       "short": false,
       "rubric": false,
-      "validated": false
+      "validated": true
      },
      "worldRunning": "inherited",
      "affordances": {
@@ -57231,7 +57103,7 @@
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "interpret",
+      "declared": "measure",
       "actual": [
        "experiment",
        "measure",
@@ -57252,13 +57124,15 @@
       "id": "sky-wanderers",
       "capture": false
      },
-     "evidence": [],
+     "evidence": [
+      "notebook-fields"
+     ],
      "reset": [
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged"
+      "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
@@ -57267,23 +57141,15 @@
      "type": "question",
      "title": "The same event from above",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -57331,9 +57197,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "venus-elongation",
@@ -57341,24 +57205,16 @@
      "type": "measure",
      "title": "Venus’s farthest from the Sun",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -57409,7 +57265,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -57419,23 +57274,15 @@
      "type": "question",
      "title": "Why 47 degrees",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -57482,9 +57329,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "jupiter-loop",
@@ -57492,24 +57337,16 @@
      "type": "measure",
      "title": "Jupiter’s loop",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -57560,33 +57397,158 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "predict-saturn-loop",
+     "index": 9,
+     "type": "predict",
+     "title": "Predict Saturn’s loop",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "commit-a-prediction",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": "saturn-loop",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "sky-wanderers",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "saturn-loop",
+     "index": 10,
+     "type": "measure",
+     "title": "Saturn’s loop",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "sky-wanderers",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "when-retrograde",
-     "index": 9,
+     "index": 11,
      "type": "question",
      "title": "When is an outer planet retrograde",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -57634,33 +57596,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "one-sentence",
-     "index": 10,
+     "index": 12,
      "type": "question",
      "title": "In your own words",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words",
       "move-an-instrument-control",
@@ -57708,31 +57660,20 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-you-worked-out",
-     "index": 11,
+     "index": 13,
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -57772,9 +57713,7 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -57784,26 +57723,23 @@
      "heldUntil": "retrograde-window",
      "experiment": [
       "retrograde-window",
-      "fastest-westward",
+      "find-fastest-westward",
       "two-views-one-event",
       "venus-elongation",
       "the-inner-limit",
-      "jupiter-loop",
-      "when-retrograde",
-      "one-sentence"
+      "jupiter-loop"
      ],
      "measure": [
       "retrograde-window",
-      "fastest-westward",
+      "find-fastest-westward",
       "two-views-one-event",
       "venus-elongation",
       "the-inner-limit",
-      "jupiter-loop",
-      "when-retrograde",
-      "one-sentence"
+      "jupiter-loop"
      ],
      "evidence": [
       "retrograde-window",
+      "find-fastest-westward",
       "venus-elongation",
       "jupiter-loop"
      ],
@@ -57813,20 +57749,44 @@
      "answeredByTheExperiment": true,
      "closed": true,
      "complete": true
+    },
+    {
+     "predict": "predict-saturn-loop",
+     "predictCollects": true,
+     "heldUntil": "saturn-loop",
+     "experiment": [
+      "saturn-loop",
+      "when-retrograde",
+      "one-sentence"
+     ],
+     "measure": [
+      "saturn-loop",
+      "when-retrograde",
+      "one-sentence"
+     ],
+     "evidence": [
+      "saturn-loop"
+     ],
+     "interpret": "saturn-loop",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
     }
    ],
    "totals": {
-    "steps": 11,
-    "declared": 11,
+    "steps": 13,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 10,
+    "model": 12,
     "data": 0,
-    "diagram": 10,
-    "evidence": 3,
+    "diagram": 12,
+    "evidence": 5,
     "computation": 0,
-    "declaredButInert": 11,
-    "prose": 0,
+    "declaredButInert": 0,
+    "prose": 1,
     "mismatched": 0,
     "rebuilds": 0
    }
@@ -121443,30 +121403,30 @@
   }
  ],
  "totals": {
-  "steps": 1547,
-  "declared": 1373,
+  "steps": 1549,
+  "declared": 1352,
   "student": 169,
   "engine": 181,
-  "model": 1006,
+  "model": 1008,
   "data": 159,
-  "diagram": 873,
-  "evidence": 403,
+  "diagram": 875,
+  "evidence": 405,
   "computation": 14,
-  "declaredButInert": 1204,
-  "prose": 83,
+  "declaredButInert": 1183,
+  "prose": 85,
   "mismatched": 9,
   "rebuilds": 77,
   "canvas": {
    "scene": 15,
    "portrait": 7,
-   "quiet": 133,
-   "unstated": 1392
+   "quiet": 156,
+   "unstated": 1371
   },
   "lessons": 124,
-  "loops": 210,
-  "closedLoops": 210,
+  "loops": 211,
+  "closedLoops": 211,
   "explainedLoops": 2,
-  "heldLoops": 207,
-  "completeLoops": 208
+  "heldLoops": 208,
+  "completeLoops": 209
  }
 }

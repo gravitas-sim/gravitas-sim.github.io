@@ -651,7 +651,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Third in the sky sequence, after The Sun Through the Year, or on its own in a unit on the Moon.',
     overview:
-      'Students measure the lit fraction of the Moon at four days after new Moon and turn the angle between Moon and Sun into a fraction with (1 - cos E)/2. They predict how often eclipses happen, tabulate the new and full Moons of two half years of 2025 against the Moon’s ecliptic latitude, and find the four that can make an eclipse. The model is the kernel’s positions of the Sun and Moon; the 3-D lab’s system is not used. Quantitative depth derives the eclipse year; advanced the saros.',
+      'Students scan the day slider for the day half the Moon’s disc is lit, compare it with the 7.4-day preset, and turn the angle between Moon and Sun into a fraction with (1 - cos E)/2. They predict how often eclipses happen, tabulate the new and full Moons of two half years of 2025 against the Moon’s ecliptic latitude, and find the four that can make an eclipse. The model is the kernel’s positions of the Sun and Moon; the 3-D lab’s system is not used. Quantitative depth reads the gap between two eclipse seasons against half the eclipse year; advanced the saros, which is arithmetic on supplied numbers. The drawing is stated to have dots out of scale and to show the northern sky.',
     priorKnowledge: [
       'Phases of the Moon as a matter of viewing angle',
       'The idea of a plane of the orbit',
@@ -686,7 +686,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative derives the eclipse year from the regression of the nodes; advanced shows the saros as a coincidence of two kinds of month.',
+        text: 'Quantitative reads the gap between two eclipse seasons from the table and compares it with half the eclipse year; advanced shows the saros as a coincidence of two kinds of month.',
       },
     ],
     misconceptions: [
@@ -736,7 +736,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Fourth in the sky sequence, and a natural partner for Why Mars Goes Backwards, which shows the same event in the orbit view. It does not require it.',
     overview:
-      'Students find the start and end of Mars’s retrograde loop from December 2024 to February 2025, read its elongation at its fastest westward motion, and see the same date from above the orbits. They measure the greatest elongation of Venus, compute the circular-orbit limit, and time Jupiter’s loop. The central idea is relative motion: no planet reverses its orbit.',
+      'Students find the start and end of Mars’s retrograde loop from December 2024 to February 2025, scan the rate row for its fastest westward day and read the elongation there, and see the same date from above the orbits. They measure the greatest elongation of Venus, compute the circular-orbit limit, time Jupiter’s loop, predict and then measure Saturn’s, and test the rule on it. The central idea is relative motion: no planet reverses its orbit.',
     priorKnowledge: [
       'That the planets orbit the Sun in the same direction',
       'Elongation as the angle from the Sun on the sky',
@@ -771,14 +771,14 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative computes the synodic period; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
+        text: 'Quantitative finds the days between two Jupiter loop centres and computes Mars’s synodic period from the periods; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
       },
     ],
     misconceptions: [
       {
         claim: 'Mars goes backward in its orbit.',
         response:
-          'Steps 5 and 11. The orbit panel shows Mars always moving the same way; only the line of sight swings back.',
+          'Steps 5 and 12. The orbit panel shows Mars always moving the same way; only the line of sight swings back.',
       },
       {
         claim: 'Retrograde happens at a fixed date each year.',

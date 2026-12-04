@@ -41,17 +41,6 @@ const DEG = Math.PI / 180;
 const turning = (nights, star = 1, lat = 40) =>
   W.turningFacts({ lat, nights, star });
 const sun = day => apparentSun(ttFromUt(W.REF_JD + day + 0.5));
-const wander = (planet, day) => W.wandererFacts({ planet, day });
-
-/** Day number (from 2024-10-01) with the most negative longitude rate for Mars. */
-const fastestWestDay = () => {
-  let best = [0, 0];
-  for (let d = 90; d <= 125; d++) {
-    const r = wander(2, d).rateDegPerDay;
-    if (r < best[1]) best = [d, r];
-  }
-  return best[0];
-};
 
 const countAtLeast3 = f => f.targets.filter(t => t.usableHours >= 3).length;
 
@@ -82,10 +71,7 @@ export const SKY_MODELS = {
       return sep.jd - mar.jd;
     },
   },
-  'wanderers-on-the-sky/fastest-westward': {
-    via: 'js/kernels/sky planets.js planetPhase: Mars’s elongation on the day of its most negative longitude rate',
-    value: () => wander(2, fastestWestDay()).elongationDeg,
-  },
+
   'wanderers-on-the-sky/the-inner-limit': {
     via: 'js/kernels/sky planets.js: arcsin of Venus’s orbit radius, 0.723 au (circular orbits)',
     value: () => Math.asin(0.723) / DEG,
@@ -112,18 +98,11 @@ export const SKY_MODELS = {
 
 /** The deeper steps' values (not literals of the core lesson, so not in MODELS). */
 export const SKY_DEPTH_VALUES = {
-  'phases-and-eclipses/eclipse-year': {
-    via: 'the regression of the nodes: 1/E = 1/365.2422 + 1/6798.4 per day, halved',
-    value: () => 1 / (1 / 365.2422 + 1 / 6798.4) / 2,
-  },
   'phases-and-eclipses/saros': {
     via: '242 draconic months of 27.212221 d less 223 synodic months of 29.530589 d',
     value: () => 242 * 27.212221 - 223 * 29.530589,
   },
-  'wanderers-on-the-sky/synodic-period': {
-    via: 'js/tidalPhysics.js periods: 1/S = 1/P Earth - 1/P Mars with 365.256 and 686.98 d',
-    value: () => 1 / (1 / 365.256 - 1 / 686.98),
-  },
+
   'wanderers-on-the-sky/westward-rate': {
     via: 'circular orbits: (29.78 - 24.07) km/s over 0.524 au, in degrees per day',
     value: () =>

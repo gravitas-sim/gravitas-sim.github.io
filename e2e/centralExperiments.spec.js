@@ -3825,20 +3825,26 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'phases-and-eclipses',
       title:
-        'phases-and-eclipses: the lit fraction rises with the elongation @accepts:ce.phases-and-eclipses',
+        'phases-and-eclipses: half the disc is lit at a right angle, not at the mean quarter @accepts:ce.phases-and-eclipses',
       async run(page, measureSid, control) {
-        const lit = [];
-        for (const d of [3.7, 7.4, 11.1, 14.8]) {
-          const { after } = await setControl(page, control, d);
-          lit.push(reading(after, /fraction of the disc lit/i));
-        }
-        expect(lit[0]).toBeCloseTo(0.17, 1);
-        expect(lit[3]).toBeGreaterThan(0.98);
+        // Half the disc is lit when the Moon is at a right angle, found by scanning the day slider.
+        const half = await setControl(page, control, 6.8);
+        const halfLit = reading(half.after, /fraction of the disc lit/i);
+        const halfElong = reading(half.after, /^elongation/i);
+        expect(halfLit).toBeCloseTo(0.5, 2);
+        expect(halfElong).toBeCloseTo(90, 0);
+        // The 7.4-day preset is past a right angle.
+        const preset = await setControl(page, control, 7.4);
+        const presetLit = reading(preset.after, /fraction of the disc lit/i);
+        const presetElong = reading(preset.after, /^elongation/i);
+        expect(presetLit).toBeGreaterThan(0.55);
+        expect(presetElong).toBeGreaterThan(95);
         return {
-          l1: lit[0].toFixed(2),
-          l2: lit[1].toFixed(2),
-          l3: lit[2].toFixed(2),
-          l4: lit[3].toFixed(2),
+          halfDay: '6.8',
+          halfLit: halfLit.toFixed(2),
+          halfElong: halfElong.toFixed(1),
+          presetLit: presetLit.toFixed(2),
+          presetElong: presetElong.toFixed(1),
         };
       },
     },
@@ -3943,6 +3949,61 @@ test.describe('the central experiment of each investigation', () => {
     // A week from the June solstice is inside the half degree, and the December solstice is the lowest.
     await setControl(page, 'day', 178);
     await take('hi').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('phases-and-eclipses: a day with half the disc lit is accepted and a preset day is refused', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'phases-and-eclipses';
+    const sid = 'find-the-half-day';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const typeInto = (f, v) =>
+      page
+        .locator(`#investigationBody [data-field="${id}:${sid}:${f}"]`)
+        .fill(String(v));
+    const result = page.locator('#investigationBody .inv-check');
+    // The 7.4-day preset is not the half-lit day.
+    await setControl(page, 'day', 7.4);
+    await typeInto('halfDay', 7.4);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await take('presetLit').click();
+    await take('presetElong').click();
+    await expect(result).toContainText(/one of the instrument’s presets/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // A day a little earlier reads 0.50.
+    await setControl(page, 'day', 6.8);
+    await typeInto('halfDay', 6.8);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('wanderers-on-the-sky: any day inside the rate tolerance passes and a day off the bottom is told to keep stepping', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'wanderers-on-the-sky';
+    const sid = 'find-fastest-westward';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    await setControl(page, 'day', 100);
+    await take('fwRate').click();
+    await take('fwElong').click();
+    await expect(result).toContainText(/keep stepping/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Day 104 is not the lowest, but is within 0.005 degrees a day of it.
+    await setControl(page, 'day', 104);
+    await take('fwRate').click();
+    await take('fwElong').click();
     await expect(result).toHaveClass(/is-ok/);
   });
   // ---- The cosmology investigations (Roadmap II, Prompt 91) ------------------------

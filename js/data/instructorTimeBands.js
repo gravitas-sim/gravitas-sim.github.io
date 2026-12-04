@@ -176,7 +176,7 @@ export const LESSON_BANDS = Object.freeze({
   },
   'wanderers-on-the-sky': {
     core: 'short',
-    quantitative: 'medium',
+    quantitative: 'short',
     advanced: 'medium',
   },
   'plan-a-night': { core: 'short', quantitative: 'short', advanced: 'medium' },

@@ -126,7 +126,7 @@ export const BROWSE_META = {
   },
   'wanderers-on-the-sky': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'plan-a-night': {
     tags: ['observing', 'stars'],
