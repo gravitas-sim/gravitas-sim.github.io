@@ -315,8 +315,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     'where-the-energy-goes': {
       title: 'Adónde va la energía',
       body: `El núcleo de una estrella de 15 masas solares cae hasta ser una estrella de neutrones de 1,4 masas solares (2,79 &times; 10<sup>30</sup> kilogramos) y un radio de 12 kilómetros. La caída libera la energía de ligadura gravitatoria del núcleo, y las capas de la supernova que sigue salen despedidas. Antes de calcular nada, comprométete.`,
-      prompt:
-        'El movimiento de la explosión es, de la energía que libera el colapso…',
+      prompt: 'El movimiento de la explosión es, de lo que libera el colapso…',
       options: [
         'la mayor parte de ella',
         'más o menos una décima de ella',
@@ -330,8 +329,8 @@ export const WHEN_A_STAR_EXPLODES_ES = {
       title: 'Tu parte de la explosión',
       body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Tu energía de ligadura' },
-        { label: 'Movimiento de la explosión sobre tu energía de ligadura' },
+        { label: 'Energía de ligadura' },
+        { label: 'Parte de la explosión' },
       ],
     },
     'what-a-light-curve-would-add': {
