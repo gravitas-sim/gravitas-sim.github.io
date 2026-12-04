@@ -23,7 +23,10 @@
 // self-contained model that runs whether or not a simulation is loaded.
 // =============================================================================
 
-import { ensureDeferredMessages } from './i18n/deferredMessages.js';
+import {
+  ensureDeferredMessages,
+  ensureOpeningMessages,
+} from './i18n/deferredMessages.js';
 import { t } from './i18n/index.js';
 import { currentTier, prefersReducedMotion } from './quality.js';
 // For the bundle's sake, not for anything they export: what reaches this
@@ -53,19 +56,40 @@ import { FAMILIES } from './platform/catalog.generated.js';
 // imported only by the lazy js/investigations.js. That is what keeps eleven
 // kilobytes of instrument labels out of everybody's first download.
 //
-// Registered here rather than left to whoever opened the widget, for the same
+// Registered by the module, not left to whoever opened the widget, for the same
 // reason js/rvWorkspacePanel.js registers its own: the lesson loader does call
-// ensureDeferredMessages() first on the normal path, and a share link, an
+// ensureOpeningMessages() first on the normal path, and a share link, an
 // authoring preview or a test that imports a widget module directly does not.
 // A readout that prints `resW.row.frame` because of who called it is a bug in
 // the widget, not in the caller - which is exactly what happened when these
-// families were moved, and what e2e/resonance.spec.js caught.
+// families were moved, and what e2e/resonance.spec.js caught. So each family
+// module asks for the whole catalog itself when it is imported
+// (ensureDeferredMessages(), at its top level); this registry asks only for the
+// opening part, which is the one string it reads (`inv.tool.start`), and a
+// lesson that names no instrument never downloads the rest before its first
+// step is up.
 //
 // Fire-and-forget: the registry is data, it has no async entry point, and a
 // draw that lands in the same tick as the import still repaints on the next
 // frame with the strings in place. Failure is swallowed because a missing
 // translation must degrade to an English label rather than break the panel.
-ensureDeferredMessages().catch(() => {});
+ensureOpeningMessages().catch(() => {});
+
+/**
+ * Fetch the rest of the deferred words once the first step is on screen: after
+ * the Next button (or the chooser) shows, and eight seconds more, so that
+ * neither the reader's first touches nor a route's measurement window
+ * (tools/route-budget.mjs) counts it. Its arrival does not repaint the panels.
+ */
+export function topUpWords(ticks = 150) {
+  if (
+    --ticks > 0 &&
+    !document.querySelector('#investigationNext')?.getClientRects().length &&
+    !document.querySelector('#investigationBrowser:not(.hidden)')
+  )
+    setTimeout(topUpWords, 200, ticks);
+  else setTimeout(() => ensureDeferredMessages(true).catch(() => {}), 8000);
+}
 
 // -----------------------------------------------------------------------------
 // Every family is loaded on demand
@@ -578,8 +602,17 @@ function loadFamily(family) {
     const spec = LAZY_FAMILIES[family];
     const n = attempts.get(family) || 0;
     attempts.set(family, n + 1);
-    const pending = (n === 0 ? spec.load() : retryImport(spec.path, n))
-      .then(m => {
+    // The family and the whole catalog together: a lesson link loads only the
+    // opening words (js/i18n/deferredMessages.js), and a family's labels are
+    // read as soon as it draws, so the first instrument of a lesson waits for
+    // the rest of them. Most of the time the page's own top-up has them already.
+    // Not announced: the step is drawn when this settles, and an announcement
+    // after a failed family would redraw it into a second attempt.
+    const pending = Promise.all([
+      n === 0 ? spec.load() : retryImport(spec.path, n),
+      ensureDeferredMessages(true).catch(() => {}),
+    ])
+      .then(([m]) => {
         // A family that needs engine state is handed it here rather than
         // importing it: a lazily loaded family that reaches a module start-up
         // shares makes the bundler split that module out, adding a request

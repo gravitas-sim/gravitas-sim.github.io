@@ -128,6 +128,7 @@ test.describe('the student-route harness', () => {
         'ios-fire',
         'observatory-guide',
         '3d-lab',
+        'my-work',
         'author-lesson',
       ])
     );
