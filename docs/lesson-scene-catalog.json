@@ -63429,7 +63429,7 @@
      "sid": "predict-the-center-temperature",
      "index": 5,
      "type": "predict",
-     "title": "Which centre is hotter?",
+     "title": "Which center is hotter?",
      "declares": {
       "stage": null,
       "bound": [],
