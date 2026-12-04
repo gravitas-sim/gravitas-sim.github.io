@@ -48,7 +48,7 @@ export default {
         { label: 'Densidad central ÷ densidad media' },
       ],
     },
-    'predict-the-centre-temperature': {
+    'predict-the-center-temperature': {
       title: '¿Qué centro es más caliente?',
       body: `Has leído el centro del Sol. Otras dos estrellas se modelan igual (<em>n</em> = 3) y cada una difiere del Sol en una sola cosa: una tiene <strong>el doble de masa en el mismo radio</strong>, la otra tiene <strong>la misma masa comprimida a la mitad del radio</strong>. Todavía no muevas el instrumento.`,
       prompt: 'Comparados con el centro del Sol, los dos centros serán&hellip;',
@@ -82,7 +82,6 @@ export default {
         { label: 'Radio 4' },
         { label: 'Temperatura central 4, millones de K' },
       ],
-      tip: 'Sirven cuatro ajustes cualesquiera, con tal de que cada uno difiera del anterior en un solo deslizador y el intervalo sea amplio.',
     },
     'state-the-law': {
       title: 'Cómo sigue la temperatura del centro a la masa y al radio',

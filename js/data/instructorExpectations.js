@@ -775,7 +775,7 @@ export default {
       'half-the-mass':
         'n = 3: half the mass inside 0.283 of the radius (within 0.012) and a central-to-mean density ratio of 54.2 (within 0.4).',
       'choose-the-settings':
-        'Any four settings at n = 3, each differing from the one before in only one of mass and radius, each temperature within 4 percent of 11.76 M ÷ R million kelvin, masses and radii each spread over a factor of two.',
+        'Any four settings at n = 3, one of mass and radius changed between each, each temperature within 4 percent of 11.76 M ÷ R, each range spread twofold.',
       'state-the-law':
         'Exponent of the mass 1 and of the radius −1 (each within 0.12).',
       'a-red-dwarf':
@@ -789,9 +789,9 @@ export default {
       'low-mass-stars':
         'Kramers and proton-proton: predicted 5.46 (within 0.03), fitted 4.43 over 0.5 to 2 solar masses (within 0.03).',
       'the-wrong-law-both-ways':
-        'Kramers with proton-proton on 2 to 40 solar masses: scatter 1.05 dex (within 0.04); electron scattering with CNO on 0.5 to 2: 0.352 dex (within 0.02).',
+        'Kramers with proton-proton, 2 to 40 solar masses: 1.05 dex (within 0.04); electron scattering with CNO, 0.5 to 2: 0.352 (within 0.02).',
       'read-the-lightest-star':
-        'Luminosity 0.0394 at 0.5 solar masses and 0.00474 at 0.2 (within 4 percent); the residual follows from the student’s own fit, about 0.84 dex.',
+        'Luminosity 0.0394 at 0.5 and 0.00474 at 0.2 solar masses (within 4 percent); residual from the student’s own fit, about 0.84 dex.',
       'radius-scaling':
         'Radius, electron scattering and CNO: predicted 0.789 (within 0.01), fitted 0.546 over 2 to 40 solar masses (within 0.02).',
       lifetimes:
@@ -810,7 +810,7 @@ export default {
         'μₑ = 1: limiting mass 5.82 (within 0.03).',
       'an-iron-core': 'μₑ = 2.15: limiting mass 1.26 (within 0.006).',
       'against-a-measured-star':
-        'Any central density from 10^7.4 to 10^7.6 (radius 0.008 within 0.0005 solar radii): mass about 1.02 (within 0.06).',
+        'Any density from 10^7.4 to 10^7.6 (radius 0.008 within 0.0005): mass about 1.02 (within 0.06).',
     },
     'the-beat-of-a-star': {
       'the-first-period':

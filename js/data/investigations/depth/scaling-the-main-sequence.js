@@ -8,6 +8,8 @@
 // =============================================================================
 
 const MS = (values = {}) => ({ id: 'ms-scaling', values });
+/** A number to two places, for a sentence. */
+const two = x => String(Math.round(x * 100) / 100);
 const MASSES = [0.2, 0.5, 1, 2, 5, 10, 20, 40];
 
 export default {
@@ -163,12 +165,12 @@ export default {
         if (e2 - e1 < 1.8) {
           return {
             level: 'warn',
-            message: `Your three masses give a change of ${(e2 - e1).toFixed(2)}, between exponents of ${e1.toFixed(2)} and ${e2.toFixed(2)}. The exponent changes by much more somewhere among the eight models: choose another three and read them.`,
+            message: `Your three masses give a change of ${two(e2 - e1)}, between exponents of ${two(e1)} and ${two(e2)}. The exponent changes by much more somewhere among the eight models: choose another three and read them.`,
           };
         }
         return {
           level: 'ok',
-          message: `A change of ${(e2 - e1).toFixed(2)}, from ${e1.toFixed(2)} to ${e2.toFixed(2)}: the exponent bends most near half a solar mass, where a star stops being convective throughout, and then it falls steadily to about 2.4 at the top as radiation pressure and the Eddington limit take over.`,
+          message: `A change of ${two(e2 - e1)}, from ${two(e1)} to ${two(e2)}: the exponent bends most near half a solar mass, where a star stops being convective throughout, and then it falls steadily to about 2.4 at the top as radiation pressure and the Eddington limit take over.`,
         };
       },
       tool: MS({ quantity: 0, opacity: 1, energy: 1, idx: 7 }),

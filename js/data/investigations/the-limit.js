@@ -131,7 +131,7 @@ const THE_LIMIT = {
       title: 'Does more squeeze buy more mass?',
       body: `Now imagine a white dwarf whose central density is about three
              hundred times higher than the typical dwarf’s, one billion
-             g/cm³. Three hundred times the density packs in more matter, but
+             g/cm³. Three hundred times the density holds more matter, but
              the weight on the electrons grows too. Do not change the
              instrument yet.`,
       prompt: 'Compared with the typical dwarf, it will have&hellip;',
@@ -251,7 +251,7 @@ const THE_LIMIT = {
       body: `Sirius B, the white-dwarf companion of the brightest star in the
              night sky, has been measured at about <strong>1.0 solar
              masses</strong> and about <strong>0.008 solar radii</strong>.
-             These are round figures, approximate: this lesson does not cite a
+             These are round figures, approximate: this step cites no
              published measurement for them. Test the model against them.
              \n\nThe instrument starts at a central density that is not the
              answer. Move the central density until the model’s radius matches
@@ -313,7 +313,6 @@ const THE_LIMIT = {
         };
       },
       tool: WD({ logRho: 7.5, muE: 2 }, { start: { logRho: 6, muE: 2 } }),
-      tip: 'Any central density inside the radius tolerance will do: the sliders move in steps of a tenth of a power of ten.',
     },
     {
       sid: 'why-a-limit',

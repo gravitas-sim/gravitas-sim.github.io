@@ -89,8 +89,8 @@ compare a number the student committed with the one they read.
 | detect-this-planet | 3 | 0 |
 | binary-star-planets | 4 | 0 |
 | power-law-gravity | 4 | 0 |
-| inside-a-star | 1 | 0 |
-| scaling-the-main-sequence | 1 | 0 |
+| inside-a-star | 2 | 0 |
+| scaling-the-main-sequence | 3 | 1 |
 | the-limit | 1 | 0 |
 | the-expanding-universe | 2 | 0 |
 | standard-candles | 1 | 0 |

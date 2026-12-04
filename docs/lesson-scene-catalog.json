@@ -63426,7 +63426,7 @@
      ]
     },
     {
-     "sid": "predict-the-centre-temperature",
+     "sid": "predict-the-center-temperature",
      "index": 5,
      "type": "predict",
      "title": "Which centre is hotter?",
@@ -63980,7 +63980,7 @@
      "complete": true
     },
     {
-     "predict": "predict-the-centre-temperature",
+     "predict": "predict-the-center-temperature",
      "predictCollects": true,
      "heldUntil": "what-you-predicted-and-found",
      "experiment": [

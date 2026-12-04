@@ -4296,7 +4296,7 @@
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
         "L2": "HOLDS: `the-suns-center` and `half-the-mass` open through `tool.start` at other settings than the accepted readings; `choose-the-settings` opens on the Sun and accepts any four settings; the red-dwarf and uniform-ball steps open at their declared states and are marked prepared in the step and in its words.",
-        "L3": "HOLDS: `predict-the-centre-temperature` precedes every reading that settles it, its verdict is held until `what-you-predicted-and-found`, and the M ÷ R law is stated in no body, hint or option before the student's own `state-the-law`; `why-the-center-is-hot` asks what the student found rather than restating it.",
+        "L3": "HOLDS: `predict-the-center-temperature` precedes every reading that settles it, its verdict is held until `what-you-predicted-and-found`, and the M ÷ R law is stated in no body, hint or option before the student's own `state-the-law`; `why-the-center-is-hot` asks what the student found rather than restating it.",
         "L4": "HOLDS: no step before `choose-the-settings` gives a temperature at another setting, the hints of the by-hand and central-pressure steps name no value, and the central-pressure hint ladder starts from what the pressure scales with.",
         "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
@@ -4312,7 +4312,7 @@
           "change": "Retired with successor choose-the-settings (release 3.1): the student now chooses four settings, one slider moved between each pair."
         },
         {
-          "step": "predict-the-centre-temperature",
+          "step": "predict-the-center-temperature",
           "change": "New step: a held prediction of which centre is hotter, revealed at what-you-predicted-and-found."
         },
         {

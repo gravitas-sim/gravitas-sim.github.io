@@ -608,7 +608,7 @@
       "quantity": "the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-centre-temperature", "choose-the-settings"],
+      "loop": ["predict-the-center-temperature", "choose-the-settings"],
       "evidenceFrom": "model",
       "decision": "Which four settings of mass and radius to read, one slider moved between each pair and each range at least a factor of two (a pair that moves both, a repeated setting or a temperature that is not the instrument's is refused in words); the exponents of mass and radius from the student's own pairs; and, deeper, whether the by-hand estimate has the same dependence as the law they wrote down (the central-pressure coefficient stays arithmetic, and the step says so).",
       "leakFree": true

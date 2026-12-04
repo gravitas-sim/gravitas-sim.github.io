@@ -1533,7 +1533,7 @@ export default {
         text: 'The Sun as a polytrope: 76 g/cm³ and 11.8 million kelvin at the center, half the mass inside 0.28 of the radius.',
       },
       {
-        from: 'predict-the-centre-temperature',
+        from: 'predict-the-center-temperature',
         to: 'why-the-center-is-hot',
         text: 'Students predict, then choose four one-slider settings: the center’s temperature follows M ÷ R, from weight alone.',
       },
@@ -1561,13 +1561,8 @@ export default {
       },
       {
         from: 'predict-the-wrong-pairing',
-        to: 'why-no-single-exponent',
-        text: 'Each law on the wrong stars: the low-mass law is far worse; why no single exponent holds.',
-      },
-      {
-        from: 'predict-the-lightest-star',
         to: 'the-lightest-star-compared',
-        text: 'Carry the low-mass line to 0.2 solar masses: the residual shows where the law stops.',
+        text: 'Each law on the wrong stars (the low-mass law is far worse); the low-mass line carried to 0.2 solar masses shows where the law stops.',
       },
       {
         from: 'radius-scaling',

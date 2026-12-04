@@ -54,14 +54,13 @@ export default {
     },
     'against-a-measured-star': {
       title: 'Frente a una enana blanca medida',
-      body: `Sirio B, la compañera enana blanca de la estrella más brillante del cielo nocturno, se ha medido en unas <strong>1,0 masas solares</strong> y unos <strong>0,008 radios solares</strong>. Son cifras redondas, aproximadas: esta investigación no cita una medición publicada para ellas. Pon a prueba el modelo con ellas.
+      body: `Sirio B, la compañera enana blanca de la estrella más brillante del cielo nocturno, se ha medido en unas <strong>1,0 masas solares</strong> y unos <strong>0,008 radios solares</strong>. Son cifras redondas, aproximadas: este paso no cita ninguna medición publicada para ellas. Pon a prueba el modelo con ellas.
              \n\nEl instrumento empieza en una densidad central que no es la respuesta. Mueve la densidad central hasta que el radio del modelo coincida con 0,008 radios solares (la fila <em>Radio</em>, en radios solares), luego lee la masa del modelo a esa densidad y ponla junto a la medida. Mantén dos nucleones por electrón. Escribe la potencia de diez de la densidad central en la que te quedaste (un ajuste de 7 son 10<sup>7</sup> g/cm³), el radio y la masa.`,
       fields: [
         { label: 'Densidad central, log₁₀ de g/cm³' },
         { label: 'Radio' },
         { label: 'Masa a esa densidad' },
       ],
-      tip: 'Sirve cualquier densidad central dentro de la tolerancia del radio: los deslizadores avanzan en pasos de una décima de potencia de diez.',
     },
     'why-a-limit': {
       title: 'Por qué un límite',

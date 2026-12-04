@@ -207,16 +207,16 @@ const INSIDE_A_STAR = {
       tool: PT(SUN, { start: { n: 1.5, logM: 0, logR: 0 } }),
     },
     {
-      sid: 'predict-the-centre-temperature',
+      sid: 'predict-the-center-temperature',
       type: 'predict',
       reveal: 'what-you-predicted-and-found',
-      title: 'Which centre is hotter?',
-      body: `You have read the Sun’s centre. Two other stars are modeled the
+      title: 'Which center is hotter?',
+      body: `You have read the Sun’s center. Two other stars are modeled the
              same way (<em>n</em> = 3), and each differs from the Sun in one
              thing: one has <strong>twice the mass in the same radius</strong>,
              the other has <strong>the same mass squeezed to half the
              radius</strong>. Do not move the instrument yet.`,
-      prompt: 'Compared with the Sun’s centre, the two centres will be&hellip;',
+      prompt: 'Compared with the Sun’s center, the two centers will be&hellip;',
       options: [
         'the star with twice the mass is the hotter, and halving the radius changes the temperature far less',
         'the star squeezed to half the radius is the hotter, and doubling the mass changes the temperature far less',
@@ -228,7 +228,7 @@ const INSIDE_A_STAR = {
         'Ask what each change does to the weight pressing on the center, and what it does to how far that weight is from it.',
       ],
       because:
-        'Equally hot, about twice the Sun’s: both centres read 23.5 million kelvin. More mass means more weight to hold up, and a smaller radius puts that weight closer in, and the temperature responds to the two in the same proportion. The next step lets you move one at a time and see it for yourself.',
+        'Equally hot, about twice the Sun’s: both centers read 23.5 million kelvin. More mass means more weight to hold up, and a smaller radius puts that weight closer in, and the temperature responds to the two in the same proportion. The next step lets you move one at a time and see it for yourself.',
       tool: PT(SUN),
     },
     {
@@ -340,7 +340,6 @@ const INSIDE_A_STAR = {
         };
       },
       tool: PT(SUN),
-      tip: 'Any four settings will do, so long as each differs from the one before in one slider only and the range is wide.',
     },
     {
       sid: 'state-the-law',

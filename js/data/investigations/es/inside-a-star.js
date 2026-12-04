@@ -82,7 +82,6 @@ export default {
         { label: 'Radio 4' },
         { label: 'Temperatura central 4, millones de K' },
       ],
-      tip: 'Sirven cuatro ajustes cualesquiera, con tal de que cada uno difiera del anterior en un solo deslizador y el intervalo sea amplio.',
     },
     {
       title: 'Cómo sigue la temperatura del centro a la masa y al radio',

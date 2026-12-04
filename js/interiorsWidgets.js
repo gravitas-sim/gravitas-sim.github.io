@@ -53,7 +53,10 @@ const num = (v, sig = 3) => formatNumber(v, { sig });
 const plain = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const isOn = x => x >= 0.5;
 /** A reading's number as plain digits (no thousands separator, no power of ten), for the reading buttons. */
-const plainDigits = v => String(Number(v.toPrecision(3)));
+const plainDigits = v => {
+  const k = 10 ** (2 - Math.floor(Math.log10(Math.abs(v))));
+  return String(Math.round(v * k) / k);
+};
 
 // -----------------------------------------------------------------------------
 // The Worker's answers, kept

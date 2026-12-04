@@ -524,7 +524,7 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 141; 
 - **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass → the-suns-center; predict-the-centre-temperature → choose-the-settings, state-the-law, what-you-predicted-and-found, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → what-you-predicted-and-found.
+- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass → the-suns-center; predict-the-center-temperature → choose-the-settings, state-the-law, what-you-predicted-and-found, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → what-you-predicted-and-found.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:polytrope`, control polytrope/logM, measures the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
