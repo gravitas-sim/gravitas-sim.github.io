@@ -1,6 +1,6 @@
 {
   "version": "December 2026",
-  "generated": "2026-12-03",
+  "generated": "2026-12-04",
   "documents": 1222,
   "inventory": {
     "documents": 1222,
@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "8b2f1de1fbaa8a6cc19b587ade6d2edfffc161c8f55c83270ea4967acdf1f455",
+  "sourceDigest": "1329b0e66cd4b32b193c2d9afb82cc23f9d17d28099bb3ba36c23c6a9b12dd6c",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -244,7 +244,7 @@
     "js/data/investigations/power-law-gravity.js": "0241b8aad06dcc34b466b80c8764ee54495897a10ed40d4f622fd0fbb989e2e1",
     "js/data/investigations/radial-velocity.js": "329e892fa5404952a087d34775a97a0eb839d351062ec66f2bc0a7f7b9f34cda",
     "js/data/investigations/refitting-a-transit.js": "232cef3db5c38d2eb2abc9dd1a49b53b9ed8a3c33aa23522e4b30cc3d23ed6d9",
-    "js/data/investigations/remnants-sequence.js": "93577ad783d05ee1cf8822d595e6b7ad07d265fb9745a487dfb7bc04884a3421",
+    "js/data/investigations/remnants-sequence.js": "07125f5f3c7f5d46709605dccccc301f7d79c6cec3fdc56b60d26e811654a120",
     "js/data/investigations/retrograde-motion.js": "a0f2185755a3d0029db0c075de8f6b25a4f33c65c04e65058ace2cedb7286423",
     "js/data/investigations/sampling-a-posterior.js": "fa37a40dc05be76054f46835bc0c11d3a1688fe09c650b93bd50d3826a68b13a",
     "js/data/investigations/satellite-sequence.js": "ba864a36aabdbf5e1b8758e9d567cafa95de3cfdca7842cd0289660946b15aba",
@@ -254,7 +254,7 @@
     "js/data/investigations/spectrograph-sequence.js": "17b5d9ffeb88bedac5d7dd8c917a1ef786ee0c13124468d3f746b375db623287",
     "js/data/investigations/standard-candles.js": "a7039768ef77a0b5c1abb677f6ad438a15448ec6c76d03a7079e3075dcd58de9",
     "js/data/investigations/stellar-activity-sequence.js": "621a3c125410ebffb32b4d9bf714d14087c72e7b366721a5b58874fd91467eeb",
-    "js/data/investigations/stellar-sequence.js": "674457c8cea234308d7742cca004bf88131f38c38ec17cecbca95da28a9bb521",
+    "js/data/investigations/stellar-sequence.js": "b7626446012668a2db98f5f1cf7192afffcc5ab4401479d70e40a5c5f25223b3",
     "js/data/investigations/strategy-sequence.js": "4efc3907f5c9c6675214aed55fcbce4a8e2fc5138b8dcee61ebfedd31e1fa8e0",
     "js/data/investigations/summaries.js": "e80cdf5f19f897ea4b4450276bdc3773ae7fec4020113a8abd8c4f09cfd4f75f",
     "js/data/investigations/survey-sequence.js": "c9480f0286e00985c0bd2457370782af4f12ada1e46535812fc4d73b60da1447",
@@ -289,7 +289,7 @@
     "js/data/lab3dAnswerKey.js": "7cf563859b4d2a60d041990f2669017e7db8ae537d83dd62d9aaa9931c57735c",
     "js/data/missionLabKey.js": "c7da9b26f5c9b6810dcbbe54f7f8efde97923a71111b69f93709a40dbf2e0091",
     "js/data/populationsAnswerKey.js": "65ed1c176cefa69dc10a59021d5309f691f235d6589f9d0f9c1ac717ec3023fe",
-    "js/data/teachLedger.js": "80e7851c8a51f19b9a0f7b3948064aeb5eea73c2ec94bbd53e5aa82d3a3953db",
+    "js/data/teachLedger.js": "74560af61111cd8c686f2b972194683914401784babd689fc3865594a7f50dd9",
     "js/exoplanetGuideDocs.js": "1962b6ca3c76c9b22c58890c4c56828ba35fe6bde92075232b07e1501cdbc173",
     "js/format.js": "b55c810323cfbc569c5aca642b1ef6fdf8365ce557e4bd70c1f3ddf71f3778f3",
     "js/guideDocs.js": "42e7d3a67604184660e98fd6f72072371a58d911abcff70c806f63a3ee7c7f5e",
@@ -339,5 +339,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "831535f2be4c2d57040894d5f04c4915ab1918977138fc6f69367012b5be2944"
+  "contentDigest": "41ce95719cf8a5ab33f1d11822fa83a2d2f203401051c25b8445acebbb1d595e"
 }
