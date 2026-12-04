@@ -10,6 +10,7 @@
 import { describe, test, expect } from '@jest/globals';
 // The shared modules first: Jest's VM loses a module several imports link at once.
 import '../js/kernels/remnants/index.js';
+import { stepFingerprint } from '../js/investigations/progressBackup.js';
 import { coolingView, outcomeView } from '../js/remnantsField.js';
 import { REMNANTS_WIDGETS } from '../js/remnantsWidgets.js';
 import {
@@ -79,14 +80,25 @@ describe('From Star to Remnant: the numbers the steps state', () => {
     bad('read-the-final-mass', { a: 3, b: 25 });
     expect(r.scatter).toBe(0.06);
   });
-  test('25 solar masses: 75 percent a neutron star and 25 a black hole, not decisive', () => {
-    const o = outcomeView({ mi: 25, view: 1 }).outcome;
-    ok('read-the-odds', {
-      a: 100 * o.probabilities.neutronStar,
-      b: 100 * o.probabilities.blackHole,
-    });
-    bad('read-the-odds', { a: 100, b: 0 });
-    expect(o.decisive).toBe(false);
+  test('the zone: a white dwarf is certain up to 7 solar masses and a neutron star from 9.5, found on the quarter-mass grid', () => {
+    const p = mi => outcomeView({ mi, view: 1 }).outcome.probabilities;
+    // the highest grid mass with a white dwarf certain, and the lowest with a neutron star certain
+    const grid = Array.from({ length: 236 }, (_, i) => 1 + 0.25 * i);
+    const certainWd = grid.filter(m => p(m).whiteDwarf === 1);
+    const certainNs = grid.filter(m => p(m).neutronStar === 1);
+    const lo = Math.max(...certainWd.filter(m => m < 10));
+    const hi = Math.min(...certainNs);
+    expect([lo, hi]).toEqual([7, 9.5]);
+    ok('find-the-threshold-zone', { a: lo, b: hi });
+    // the middle of the zone is not an edge, and the two edges in the wrong order are refused
+    bad('find-the-threshold-zone', { a: 8.25, b: 9.5 });
+    bad('find-the-threshold-zone', { a: hi, b: lo });
+    bad('find-the-threshold-zone', { a: 7, b: 8 });
+    const msg = v => step('find-the-threshold-zone').validate(v).message;
+    expect(msg({ a: 8.25, b: 9.5 })).toMatch(/inside the zone/);
+    expect(msg({ a: 1, b: 60 })).toMatch(/quarter-solar-mass/);
+    // the odds in the middle are the even odds the next steps name a range, not a chance
+    expect(p(8.25).whiteDwarf).toBeCloseTo(0.5, 12);
   });
   test('1 and 6 solar masses: 0.569 and 1.113', () => {
     const a = outcomeView({ mi: 1 }).remnant.finalMass;
@@ -95,6 +107,59 @@ describe('From Star to Remnant: the numbers the steps state', () => {
     bad('the-relation-at-two-masses', { a: 1, b: 6 });
     expect(b / a).toBeGreaterThan(1.9);
     expect(b / a).toBeLessThan(2.1);
+  });
+});
+
+describe('From Star to Remnant: the task-change contract', () => {
+  test('the retired ids name a live successor and keep their old words in both languages', () => {
+    const live = new Set(REM.steps.map(x => x.sid));
+    for (const id of ['read-the-odds', 'ranges-not-edges']) {
+      const r = REM.retired[id];
+      expect(live.has(id)).toBe(false);
+      expect(live.has(r.to) || REM_DEEP.steps.some(x => x.sid === r.to)).toBe(
+        true
+      );
+      expect(r.release).toBe('3.1');
+      expect(r.was.en.length).toBeGreaterThan(20);
+      expect(r.was.es.length).toBeGreaterThan(20);
+    }
+    expect(REM.retired['read-the-odds'].to).toBe('find-the-threshold-zone');
+    expect(REM.retired['ranges-not-edges'].to).toBe('what-the-odds-are');
+  });
+  test('reworded steps keep the fingerprint they had, and the revised ones are new ids', () => {
+    // The fingerprints of the 3.0 steps (progressBackup.js stepFingerprint): type, kind, tool, setup, fields, options, answer.
+    expect(stepFingerprint(step('how-heavy-the-ember'))).toBe(
+      'predict|-|remnant-outcome|-|-|4|a=2;c=2'
+    );
+    expect(stepFingerprint(step('read-the-final-mass'))).toBe(
+      'measure|-|remnant-outcome|-|a+b|-|-'
+    );
+    expect(stepFingerprint(step('a-star-near-a-threshold'))).toBe(
+      'question|choice|remnant-outcome|-|-|4|a=0;c=0'
+    );
+    expect(stepFingerprint(step('ten-times-fainter'))).toBe(
+      'predict|-|remnant-cooling|-|-|4|a=2;c=2'
+    );
+  });
+  test('the odds are never called a measured probability, and the panel opens off the answers', () => {
+    const text = JSON.stringify(
+      [...REM.steps, ...REM_DEEP.steps].map(x => [
+        x.title,
+        x.body,
+        x.prompt,
+        x.options,
+      ])
+    );
+    expect(text).not.toMatch(/measured probabilit/i);
+    // the final mass is not on screen before it is predicted or read
+    for (const sid of [
+      'three-ends',
+      'how-heavy-the-ember',
+      'read-the-final-mass',
+    ])
+      expect(step(sid).tool.values.mi).toBe(1);
+    expect(step('how-heavy-the-ember').because).not.toMatch(/0\.745/);
+    expect(step('ten-times-fainter').body).not.toMatch(/billion/);
   });
 });
 

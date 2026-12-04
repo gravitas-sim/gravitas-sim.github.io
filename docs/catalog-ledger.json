@@ -1356,8 +1356,8 @@
         "js/data/investigations/es/color-and-temperature.js"
       ],
       "instrument_files": ["js/lightWidgets.js"],
-      "depths": { "core": 11, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 11, "deeper": 4 },
+      "depths": { "core": 13, "quantitative": 2, "advanced": 2 },
+      "spanish_steps": { "core": 13, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 0 }],
       "courses": [
@@ -1377,22 +1377,96 @@
           "note": "Answer printed to more places than its tolerance resolves; reword the displayed precision only"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what heating does to a blackbody's peak, chooses three temperatures and takes the peak at each from the live blackbody instrument, finds that peak times temperature does not change, then turns a synthetic star's peak wavelength and B − V into two temperatures and decides whether it is a blackbody: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The instrument opens at a temperature that is none of the answers (8,000 K, then 12,000 K where the answer is 7,626 K); each peak has a Take button that reads the instrument's own row; the prediction is held until the student's own three readings; the synthetic star's body says it is synthetic and not observed, and its two numbers are the instrument's output at two different temperatures.",
+        "Q3": "Steps, instrument rows and the portrait speak of the same peak wavelength (nm), temperature (K) and B − V; the star is called synthetic wherever it appears; Spanish uses the decimal comma (414,0 nm, 0,676). The portrait's description names no temperature.",
+        "Q4": "The student chooses the three temperatures (any three whose hottest is at least three times the coolest are accepted) and when to take each peak, how to turn a peak and a color index into two temperatures, whether the star behaves as a blackbody when they disagree, and which reading a faint star can use; each can be done badly (three close temperatures, a peak at another setting, averaging the two, trusting the peak for a star with no spectrum).",
+        "Q5": "Met by the deeper steps: the Stefan-Boltzmann chain (power-and-size, size-from-light) stays arithmetic on given values and says so in its `decides`; the two-band step (color-in-two-bands, two-systems) is the real inference, a number that belongs to a named system. Each deeper step carries a decision."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (378): the instrument opens at 8,000 K on the steps that read a peak and a color (choose-three-peaks, peak-of-4000, why-not-green, which-thermometer, which-to-trust) and at 12,000 K on temperature-from-peak, so no opening state shows the answer (before, peak-of-4000 opened at 4,000 K and temperature-from-peak at 7,626 K, each the answer's own temperature).",
+        "L3": "HOLDS (378): nothing is staged before three-colors; the three stars are drawn in their colors from three-colors on, with neutral names (Star A, B, C) and a description that names no temperature, so no colored, labeled star states the direction before the student has measured a peak or a color.",
+        "L4": "HOLDS (378): why-not-green asks first, from the peak the student reads at the Sun's temperature; the 502 nm and the green moved to its because (verified: 2,897,772 nm·K ÷ 5,772 K = 502.04 nm, the instrument's row, tests/lightInvestigations.test.js). choose-three-peaks and which-thermometer name no result; the verdict on the two thermometers is in the because of which-to-trust.",
+        "L5": "HOLDS (378): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-26); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: three temperatures of the student's own choosing and their peaks taken from the instrument with provenance (Take, source tool `peak`); the synthetic star's two readings are values the instrument gives at two temperatures, not invented.",
+        "T2: the first prediction (predict-the-peak) returns at choose-three-peaks, beside the student's own three readings (K3, fallback form: the existing verdict box).",
+        "T5: authored feedback for three close temperatures (refused with a message that says to spread them; the hottest at least three times the coolest) and for a peak that does not go with its temperature; the verdict step has two named misconceptions (the readings agree; average them).",
+        "T6: canvas quiet to three-colors, a portrait after it (K7).",
+        "T7: the synthetic star is labeled synthetic and not observed in the body of which-thermometer, and nothing about it is presented as a measurement.",
+        "RECORDED: validate messages are English in both languages, as every message of this lesson already was (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student chooses the temperatures and decides which of two readings to trust; the Sun's peak is read before it is explained; the stars are a portrait after the colors are measured (register D-R4-378-01 to 04). Corrections I's rewording of the same steps (D-R4-300-26) is kept.",
+      "step_revisions": [
+        {
+          "sid": "everything-glows",
+          "change": "REWORDED: quiet canvas; the three hypothetical stars and their temperatures are no longer announced; the instrument opens at 8,000 K."
+        },
+        {
+          "sid": "predict-the-peak",
+          "change": "REWORDED: quiet canvas; the held prediction is revealed at choose-three-peaks."
+        },
+        {
+          "sid": "three-peaks",
+          "change": "REVISED: retired, successor choose-three-peaks (3.1); the student no longer reads three prescribed temperatures."
+        },
+        {
+          "sid": "choose-three-peaks",
+          "change": "NEW ID: any three temperatures whose hottest is at least three times the coolest, each with its peak taken from the instrument; authored feedback for a narrow set."
+        },
+        {
+          "sid": "peak-of-4000",
+          "change": "REWORDED: the instrument opens at 8,000 K, not at the temperature whose peak is the answer."
+        },
+        {
+          "sid": "temperature-from-peak",
+          "change": "REWORDED: the instrument opens at 12,000 K, not at the answer's own temperature."
+        },
+        {
+          "sid": "why-not-green",
+          "change": "REWORDED: the student sets the Sun's temperature and reads the peak first; the 502 nm and the word green move to the because. Same question, options and answer."
+        },
+        {
+          "sid": "three-colors",
+          "change": "REWORDED: opens the portrait of three stars in their colors (canvas portrait)."
+        },
+        {
+          "sid": "which-thermometer",
+          "change": "INSERTED: a synthetic star given by a peak wavelength and a B − V, each the instrument's output at a different temperature; the student turns each into a temperature."
+        },
+        {
+          "sid": "which-to-trust",
+          "change": "INSERTED: whether the star behaves as a blackbody and which reading a faint star can use."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: says what a disagreement between the two thermometers means."
+        },
+        {
+          "sid": "power-and-size",
+          "change": "REWORDED: `decides` added (K9 form C); recorded as arithmetic."
+        },
+        {
+          "sid": "size-from-light",
+          "change": "REWORDED: `decides` added (K9 form C); recorded as arithmetic."
+        },
+        {
+          "sid": "color-in-two-bands",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "two-systems",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "47e3aec18462521259dc6bbc5b8ccc5f703a6c39dd959013e725648a86b1f522"
     },
     {
       "id": "investigation:comets-and-the-sun",
@@ -2197,12 +2271,11 @@
       ],
       "shadows": [
         "js/data/investigations/depth/es/flares.js",
-        "js/data/investigations/es/flares.js",
-        "js/data/investigations/stellar-activity-sequence.js"
+        "js/data/investigations/es/flares.js"
       ],
       "instrument_files": ["js/activityWidgets.js"],
-      "depths": { "core": 6, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 5 },
+      "depths": { "core": 6, "quantitative": 5, "advanced": 2 },
+      "spanish_steps": { "core": 6, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 20 },
@@ -2229,22 +2302,67 @@
           "note": "Maintainer to rule on the alternative G3 reading of the stellar-activity gate"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which half of a flare is quicker from a day of the star's light before any close-up is opened, and, deeper, which way the fitted slope moves as the floor rises, then takes the slope at three floors of their own; a paragraph could not show the plateau of slopes above the completeness limit.",
+        "Q2": "The canvas is quiet; the panels name the view and the flare as the controls of the close-up and the floor of the fit (now with four stops above the completeness limit) as the control of the fit, and the rows that carry the answers (Equivalent duration, Floor, Slope alpha); each step says which control to move and which rows to read.",
+        "Q3": "The equivalent durations, the counts and the slopes come from one rule over one light curve (the kernel's detection and maximum-likelihood fit); the windows in the checks are recomputed in tests/stellarActivityLessons.test.js, including the slope at every floor.",
+        "Q4": "The student decides which half of a flare is quicker (before the close-up), which way the slope moves as the floor rises (before any floor is moved), which three floors from the completeness limit up to fit above (a floor below the limit, a repeat or the synthetic star is refused in words, and any three from the limit up pass), and what the smallest flares do to the fit. Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides` in the source): the slope at the completeness limit is a reading; the prediction, the three floors and the explanation of the bend below the limit are the student's; the interval from the best-fitting floor and the number of flares that halve the interval are judged, not copied."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: the close-up's reading step opens at the answer on purpose, after the prediction (a pure reading of the panel); the floors step opens at the completeness limit, which its check accepts as one of the three floors, and the other two are the student's; tools/neutral-start-map.json needs no entry.",
+        "L3": "HOLDS: `rise-or-fall` is made on the day view and its verdict is held until `read-a-flare`; `predict-the-floor` is made before any floor is moved and its verdict is held until `what-the-smallest-flares-do`; the first step no longer states that a flare brightens fast and fades slowly, nor the card paragraph the 118 s and the 76.",
+        "L4": "HOLDS: no step states the answer of the step after it: the plateau of slopes and the 1.27 below the limit appear only in the explanation after the question, and the move-the-floor body that named the direction is gone.",
+        "L5": "HOLDS: the panels' notes and readout rows print only the model's rows and name no result of a step (the flare panel's note no longer says a flare rises in minutes and fades over longer); the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T3: the floor is moved to three settings of the student's own, one at a time, and a slope taken below the completeness limit is refused with a pointer to the plateau (K6 as its stand-in, three captured fields); T6: the medium is the flare panels over a quiet canvas (K7); K1 slopes by button, K3 two held predictions with their verdicts."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "a-flare-is-a-spike",
+          "change": "REWORDED: no longer states that a flare brightens fast and fades slowly."
+        },
+        {
+          "step": "rise-or-fall",
+          "change": "REWORDED: the prediction is made on the day of light, before the close-up, and its verdict is held until read-a-flare."
+        },
+        {
+          "step": "read-a-flare",
+          "change": "REWORDED: the error message names no value."
+        },
+        {
+          "step": "count-the-flares",
+          "change": "REWORDED: the error message names no value."
+        },
+        {
+          "step": "move-the-floor",
+          "change": "Retired with successor choose-three-floors (release 3.1): a question about a floor the student did not choose and a direction the prompt named."
+        },
+        {
+          "step": "predict-the-floor",
+          "change": "New prediction: which way the slope moves as the floor rises, held until what-the-smallest-flares-do."
+        },
+        {
+          "step": "choose-three-floors",
+          "change": "Replaces move-the-floor: the slope taken at three floors the student chooses; the plateau above the completeness limit is the finding."
+        },
+        {
+          "step": "what-the-smallest-flares-do",
+          "change": "New question: what including the smallest flares does to the fit, with the prediction beside the three slopes; the prompt names no direction."
+        },
+        {
+          "step": "the-slope",
+          "change": "`decides` recorded (and for the four other deeper steps)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "6c76d7549ae27b8668b9c08b5183baaa87eeab54d7cf00cd039f70bb5cce7c78"
     },
     {
       "id": "investigation:from-photons-to-a-number",
@@ -2305,8 +2423,8 @@
         "js/data/investigations/remnants-sequence.js"
       ],
       "instrument_files": ["js/remnantsWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 2, "advanced": 1 },
+      "spanish_steps": { "core": 8, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 10 }],
       "courses": [
@@ -2317,23 +2435,69 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-380-01",
+          "owner": 380,
+          "note": "For Carl: the zone step covers the white-dwarf to neutron-star edge only; the 20 to 40 solar-mass edge is named in the closing read step and not found by the student"
+        },
+        {
+          "ref": "D-R4-380-05",
+          "owner": 380,
+          "note": "For Carl: the outcome panel prints the cited threshold ranges, so find-the-threshold-zone can be answered by reading the 'Cited threshold ranges' row; withholding that row for the step needs a panel option"
+        }
+      ],
+      "questions": {
+        "Q1": "Yes: the student slides the initial mass of the live panel and finds the zone in which the remnant is not certain (a white dwarf certain to 7 solar masses, a neutron star certain from 9.5), and that its odds are the range laid out evenly; a paragraph could not let them find the edges.",
+        "Q2": "The prediction (a white dwarf's mass for a 3 solar-mass star) is held until the panel is read; the panel opens at 1 solar mass; find-the-threshold-zone names the control, the view and the grid, and what to record, without a mass.",
+        "Q3": "Panel, prose and both languages call the odds a range laid out evenly and never a measured probability or a count of stars; masses are in solar masses on one slider; the models are named MIST and PARSEC throughout.",
+        "Q4": "The student chooses which initial masses to probe, and how finely, to find where the odds leave certainty on each side; a mass inside the zone, or the two out of order, is refused in words, and the width of the zone is what they report. Then, which of a measured chance, a coin flip or a statement of how well the edge is known the 50 percent is.",
+        "Q5": "Met by the deeper steps: the relation at two masses and models-or-scatter (quantitative) and a-wide-interval (advanced), each with a `decides`; the earlier advanced step on the 50 percent moved to the core as what-the-odds-are."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "OPEN (380, seen in the browser walk): the outcome panel opens at 1 solar mass for the first four steps, so 0.745 and the zone are not on screen at the prediction, but its readout always prints the cited threshold ranges (white dwarf to neutron star 7.0 to 9.5), so the zone can be read as well as found by sliding; the readout row was not hidden (the remnant model and its panel are not to be changed in this pass; a panel option that withholds that row for this step is the fix).",
+        "L3": "HOLDS (380): the how-heavy-the-ember reveal no longer prints 0.745 (it says the next step reads the panel's figure); a-star-near-a-threshold says the zone the student found, and the zone (7 to 9.5) is not stated before find-the-threshold-zone.",
+        "L4": "HOLDS (380): find-the-threshold-zone names what to record and not the masses; what-the-odds-are puts the correct reading among a measured chance, a coin flip and a share of the star, each with authored words.",
+        "L5": "UNCHANGED (380): readout text was not edited; the because texts show only after the question is answered; the instructor guide, flow and expectations were updated for the new steps."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-24); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the prediction of the final mass returns beside the reading (the held prediction is revealed at read-the-final-mass).",
+        "T7: the odds are named a range, laid out evenly, before they are read as a chance: find-the-threshold-zone comes before a-star-near-a-threshold, and what-the-odds-are asks what a 50 percent is and is not.",
+        "T1 (open): read-the-final-mass asks for two numbers the panel prints in the same view; not re-tasked."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under the task-change contract (register D-R4-380-01): read-the-odds is retired to find-the-threshold-zone and ranges-not-edges to what-the-odds-are (new core step); how-heavy-the-ember, read-the-final-mass, a-star-near-a-threshold, what-the-odds-say reworded; panel opens at 1 solar mass; canvas quiet (K7); deeper steps carry `decides` (K9).",
+      "step_revisions": [
+        {
+          "sid": "find-the-threshold-zone",
+          "change": "REVISED (new id): read-the-odds is retired to it; the student slides the initial mass to find the highest mass with a white dwarf certain and the lowest with a neutron star certain, and the zone's width is the finding."
+        },
+        {
+          "sid": "what-the-odds-are",
+          "change": "REVISED (new id, core): ranges-not-edges is retired to it; asks what a 50 percent is and is not (a choice with a measured chance, a coin flip and a share of the star as authored misconceptions)."
+        },
+        {
+          "sid": "how-heavy-the-ember",
+          "change": "REWORDED: the reveal no longer prints 0.745; the panel opens at 1 solar mass (same fingerprint)."
+        },
+        {
+          "sid": "read-the-final-mass",
+          "change": "REWORDED: the student sets 3 solar masses (the panel opens at 1); same fields and validator."
+        },
+        {
+          "sid": "a-star-near-a-threshold",
+          "change": "REWORDED: the body refers to the zone the student found; same answer and options."
+        },
+        {
+          "sid": "what-the-odds-say",
+          "change": "REWORDED: the odds are named a range, not a count of stars."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "c98bf191b34cd8481a209fe5e2170b6ec7971906ad4e7e1348133f1a7fb8c41e"
     },
     {
       "id": "investigation:goldilocks-question",
@@ -2812,12 +2976,11 @@
       ],
       "shadows": [
         "js/data/investigations/depth/es/how-fast-does-the-star-spin.js",
-        "js/data/investigations/es/how-fast-does-the-star-spin.js",
-        "js/data/investigations/stellar-activity-sequence.js"
+        "js/data/investigations/es/how-fast-does-the-star-spin.js"
       ],
       "instrument_files": ["js/activityWidgets.js"],
-      "depths": { "core": 7, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 5 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 19 },
@@ -2838,22 +3001,75 @@
         "register": ["D-R10-220-02", "D-R10-220-07"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student reads the period from the periodogram, predicts how many dips the record will show before the light curve is opened, then tips the spin axis alone and moves the spot alone, taking the dimming and the period each time; a paragraph could not show the period holding under a tilt while the dimming moves, nor the same dimming at two tilts.",
+        "Q2": "The canvas is quiet; the panel names the tilt of the spin axis and the spot latitude as the settings to change, the rows that carry the answers (Period found, Dimming from the spots, Period of the spot's latitude) and a button that returns the instrument to its starting position; each step says which control to move and which rows to read, and the panel's note states the window of days and no period.",
+        "Q3": "The rows, the captured readings and the checks use one model (a sphere with round dark spots, quadratic limb darkening and one rotation axis); the windows in the checks are recomputed from the kernel in tests/stellarActivityLessons.test.js over fifteen tilt and latitude settings, and the period of the chosen latitude is the model's own rule.",
+        "Q4": "The student decides how many dips the record will show (from the period they read), what tipping the axis alone will do, which tilt (30 degrees or less) and which latitude (60 degrees or more) to take the two readings at, one setting moved at a time (a pair taken with a second setting moved, or with a setting that did not move far enough, is refused in words), and which latitude and differential rotation to read an unevenly turning star at (any setting whose readings agree with the model); and they say which reading a light curve recovers (the period) and which it cannot separate (a tilt, a size and a brightness from the dimming alone). Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides` in the source): the readings of the second star are the instrument's and the step says so; the reason for the widened interval, the fold on twice the period, the alias the baseline cannot test and the equator behind a spot's period are each judged from readings the student takes or from what the model's rule needs, and none is a copied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-21); editorial pass still OPEN.",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `read-the-period` reads the panel as it opens and says `prepared: true`; the tilt-and-latitude step opens at a state (axis 70 degrees, spot 30 degrees, differential rotation 0.20) whose readings its check refuses, so no field is filled at the answer; the chosen latitude and shear step opens with no differential rotation; tools/neutral-start-map.json needs no entry.",
+        "L3": "HOLDS: `how-many-dips` precedes the light curve and its verdict is held until `the-dips-counted`; `predict-the-amplitude` precedes the tilt readings and its verdict is held until `what-the-light-recovers`; neither the period nor the window is in any body (the panel's note names the window), and the 2.00 day peak is out of the body of `two-spots`.",
+        "L4": "HOLDS: no step states the answer of the step after it: `a-spot-turns-with-the-star` states no period or window, the tilt, latitude and floor readings appear nowhere before the student's own reading, and the dimming at two tilts is stated only in the explanation after the question.",
+        "L5": "HOLDS: the panel's note, accessible description and readout rows print only the model's rows and name no result of a step; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T3: the student changes one setting at a time and a pair of readings taken with two settings moved is refused in words (K6 as its stand-in, four captured fields, because controlled runs exist for scene stages only); T6: the medium is the spot model and the periodograms over a quiet canvas (K7); K1 readings by button, K2 the tilt step opens away from its answer, K3 two held predictions with their verdicts."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "",
+      "step_revisions": [
+        {
+          "step": "a-spot-turns-with-the-star",
+          "change": "REWORDED: states no period and no window; opens on the periodogram."
+        },
+        {
+          "step": "read-the-period",
+          "change": "REWORDED: moved before the prediction; the two readings are taken by button from the panel as it opens (`prepared`); the error message gives no value."
+        },
+        {
+          "step": "how-many-dips",
+          "change": "REWORDED: states neither the period nor the window; the prediction is made on the periodogram, before the light curve, and its verdict is held until the-dips-counted."
+        },
+        {
+          "step": "the-dips-counted",
+          "change": "New read step: the light curve is opened and the dips counted against the prediction."
+        },
+        {
+          "step": "two-spots",
+          "change": "REWORDED: the body no longer states the 2.00 day peak; the options name no period."
+        },
+        {
+          "step": "predict-the-amplitude",
+          "change": "New prediction: what tipping the axis alone does to the dimming and the period, held until what-the-light-recovers."
+        },
+        {
+          "step": "which-changes-the-period",
+          "change": "New step: the tilt moved alone, then the latitude moved alone with differential rotation on, the dimming and the period taken after each; two settings moved at once are refused."
+        },
+        {
+          "step": "what-the-light-recovers",
+          "change": "New question: the period survives a tilt, the dimming does not say tilt, size or brightness apart; the prediction and the four readings are set beside each other."
+        },
+        {
+          "step": "the-sun-turns-unevenly",
+          "change": "Retired with successor choose-the-latitude-and-shear (release 3.1): the student chose no setting."
+        },
+        {
+          "step": "choose-the-latitude-and-shear",
+          "change": "Replaces the-sun-turns-unevenly: the student chooses the latitude and the differential rotation and reads the spot's period against the equator's; any setting the model agrees with passes."
+        },
+        {
+          "step": "a-baseline-too-short",
+          "change": "After the new step; `decides` recorded (and for the four other deeper steps)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "fccb466f873033195f434278ffc58caebc02046cc8e11145f24579be691dfc6e"
     },
     {
       "id": "investigation:how-hot-is-the-day-side",
@@ -2987,23 +3203,47 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-380-03",
+          "owner": 380,
+          "note": "Open: an extra prediction at the Measurement control, and numeric feedback sets for the measure steps (T5); neither exists and neither was added to this STRONG lesson"
+        }
+      ],
+      "questions": {
+        "Q1": "Yes: the student reads the age of one white dwarf at two luminosities and finds that the second factor of ten took four times as long as the first, then sets the Measurement control to exact and finds the interval does not close; a paragraph could not show the interval stay open.",
+        "Q2": "Each reading step names the panel's controls (luminosity, Measurement, mass), the prediction asks the ratio of the two ages before either is read, and its body no longer states the age at a thousandth.",
+        "Q3": "Panel, prose and units use one 0.6 solar-mass dwarf on one luminosity axis, ages in billions of years; the law is a model checked against published sequences and no table of observed white dwarfs is shown, in both languages.",
+        "Q4": "The student chooses which two luminosities to read an age at, which of the two uncertainties (the measurements or the law) to blame for the width of the interval, and, deeper, which uncertainty to quote, whether a heavier dwarf is older at the same luminosity and whether to ask the law for an age outside its checked masses.",
+        "Q5": "Met by the five deeper steps (from-a-temperature, heavier-is-older, what-better-measurements-buy, why-two-terms, why-not-a-heavy-one), each of which names what the student decides (`decides`); the measure steps read the panel's own figures."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (380): the cooling panel opens on the 0.6 solar-mass, thousandth-of-the-Sun state the first steps read; at ten-times-fainter it shows the age at a thousandth, the reference of the ratio asked, not the ratio.",
+        "L3": "HOLDS (380): the ten-times-fainter prediction body no longer says that a dwarf at a thousandth has cooled a little under a billion years; the ages come in the because, after the answer.",
+        "L4": "HOLDS: no title, body or checklist of read-two-ages or the refusal steps states what the panel reads; a-bound-not-an-age gives 4.1 billion years and the interval 3.4 to 4.9 as the premise of a bound, left as written (the refusal at -4.4 and the coverage steps are untouched in this pass).",
+        "L5": "UNCHANGED (380): readout and instructor text were not edited; the because texts show only after the question is answered."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T5 (open): the audit's extra prediction at the Measurement control, and numeric feedback sets for the measure steps (none exist), are recorded as open items, not built here (a STRONG lesson, no step added).",
+        "T6: the canvas is quiet from the first step (K7); the shelf of model stars it carried was not driven by the panel."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. The ten-times-fainter body no longer states the age the next step reads; the canvas is quiet (K7); the five deeper steps name what the student decides (K9, form C); no step was added, revised or retired (register D-R4-380-03).",
+      "step_revisions": [
+        {
+          "sid": "ten-times-fainter",
+          "change": "REWORDED: the body no longer says the dwarf has cooled a little under a billion years at a thousandth; the ages are in the because."
+        },
+        {
+          "sid": "from-a-temperature",
+          "change": "POLISH: `decides` added (K9); no text, field or validator changed. The same for heavier-is-older, what-better-measurements-buy, why-two-terms and why-not-a-heavy-one."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "9ecd2f74d36ebf208eb4f2e3021dff9651d6142c83d90cc8b7379d91152fa9e5"
     },
     {
       "id": "investigation:inside-a-star",
@@ -3019,8 +3259,8 @@
         "js/data/investigations/es/inside-a-star.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 12, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 6 }],
       "courses": [
@@ -3033,22 +3273,75 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which of two stars (twice the mass, or half the radius) has the hotter centre, reads the Sun's centre, chooses four settings of their own and records the centre temperature at each, and then states how it follows mass and radius; a paragraph could not show that both changes double it.",
+        "Q2": "The canvas is quiet, so nothing but the polytrope instrument is on screen; the instrument names the three things that can be changed (n, mass, radius) and the row that carries the answer, central temperature in millions of kelvin; each step says which row to read and the reading buttons say where a number comes from; the red-dwarf and uniform-ball steps say the instrument has been prepared.",
+        "Q3": "The central temperature row, the four captured readings, the `compare` sentence at the reveal and the check on the law use one quantity (the model's central temperature, which is exactly proportional to mass over radius at n = 3); the 11.76 million kelvin constant in the check is recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides which four settings of mass and radius to read, changing only one of the two between each pair and spreading each over a factor of two or more; a pair that changes both, a repeated setting, a temperature that is not the instrument's, a changed polytropic index or a narrow range is refused in words; and, deeper, whether the by-hand temperature has the same dependence as the student's own law. Decision flag: YES.",
+        "Q5": "The deeper steps compare the by-hand temperature scale (and its 15 percent gap to the polytrope, the shape factor the model carries) with the law the student wrote down, and ask for the central-pressure coefficient, which is arithmetic on the instrument's own row and says so; the quantitative step carries a `decides`, the advanced step is declared arithmetic."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `the-suns-center` and `half-the-mass` open through `tool.start` at other settings than the accepted readings; `choose-the-settings` opens on the Sun and accepts any four settings; the red-dwarf and uniform-ball steps open at their declared states and are marked prepared in the step and in its words.",
+        "L3": "HOLDS: `predict-the-center-temperature` precedes every reading that settles it, its verdict is held until `what-you-predicted-and-found`, and the M ÷ R law is stated in no body, hint or option before the student's own `state-the-law`; `why-the-center-is-hot` asks what the student found rather than restating it.",
+        "L4": "HOLDS: no step before `choose-the-settings` gives a temperature at another setting, the hints of the by-hand and central-pressure steps name no value, and the central-pressure hint ladder starts from what the pressure scales with.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the polytrope instrument over a quiet canvas (K7); the staged model stars that the tool did not drive are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "twice-the-mass",
+          "change": "Retired with successor choose-the-settings (release 3.1): the student now chooses four settings, one slider moved between each pair."
+        },
+        {
+          "step": "predict-the-center-temperature",
+          "change": "New step: a held prediction of which centre is hotter, revealed at what-you-predicted-and-found."
+        },
+        {
+          "step": "choose-the-settings",
+          "change": "Replaces twice-the-mass; four settings of the student's choosing, temperature taken from the row by button, one variable changed between pairs."
+        },
+        {
+          "step": "state-the-law",
+          "change": "New step: the exponents of mass and radius from the student's own pairs."
+        },
+        {
+          "step": "what-you-predicted-and-found",
+          "change": "New read step: the prediction beside the four readings."
+        },
+        {
+          "step": "why-the-center-is-hot",
+          "change": "REWORDED: asks what the student found instead of restating it."
+        },
+        {
+          "step": "a-red-dwarf",
+          "change": "REWORDED: opens as a declared, prepared state."
+        },
+        {
+          "step": "no-concentration",
+          "change": "REWORDED: opens as a declared, prepared state."
+        },
+        {
+          "step": "the-suns-center",
+          "change": "REWORDED: the temperature is read in millions of kelvin from its own row; readings taken by button."
+        },
+        {
+          "step": "the-estimate-by-hand",
+          "change": "REWORDED: compares its dependence with the student's law; the 15 percent gap named as the shape factor; hint ladder without values."
+        },
+        {
+          "step": "the-central-pressure",
+          "change": "REWORDED: said to be arithmetic; hint ladder from what the pressure scales with."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "bf8ee16d404141ffa33f7634273228556848f1c72944e7b04ac8be6881d5932c"
     },
     {
       "id": "investigation:integrators-in-practice",
@@ -3874,22 +4167,49 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student reads real A- and G-star spectra for the lines they name, predicts which way a recession moves a line, measures two synthetic stars' H-alpha shifts, reads a third star's shift against its own uncertainty and says what would settle it: measured on the live spectrum viewer, which a paragraph could not show.",
+        "Q2": "Each step names the star, the line and the row to read; the prediction is held until the two measurements; the viewer opens on the star the step names.",
+        "Q3": "Viewer, steps and lines speak of the same star numbers, wavelengths in Å and velocities in km/s with the sign for direction; the equivalent width is defined once, here, and what-a-spectrum-is-made-of points back.",
+        "Q4": "The student chooses which star and line to open, reads the sign of each shift from where the line sits against its rest wavelength, decides whether a shift exceeds its uncertainty, and writes what to do about star 3; each can be done badly (the sign dropped, a small shift read as zero).",
+        "Q5": "Met by the deeper steps (the relativistic form, a weighted mean of two lines, the equivalent width, a real star against the catalog, and the frame of the correction); each carries a decision in `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (378): the viewer opens on the source each step names, as before.",
+        "L3": "UNCHANGED (378): predict-the-shift comes before any shift is shown.",
+        "L4": "HOLDS (378): which-way no longer states star 2's velocity or its observed wavelength; the student reads the offset from the line against the rest wavelength, which the step still gives (a laboratory fact), and the because carries the conclusion.",
+        "L5": "UNCHANGED (378): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the shift prediction returns at measure-one-shift, as before; no step was re-tasked.",
+        "T5: star-three's misconception feedback (small is not zero) is unchanged.",
+        "T6: quiet canvas to the end (K7): the three placeholder stars and the sentence that called them placeholders are removed."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. which-way stops stating the answer's evidence; the placeholder stars are gone (quiet canvas); the equivalent width is defined here and pointed to from the next lesson; the deeper steps carry decisions (register D-R4-378-02, -04). star-three, the weighted mean and the catalog comparison are as they were.",
+      "step_revisions": [
+        {
+          "sid": "light-by-wavelength",
+          "change": "REWORDED: the sentence that called the three stars on the canvas placeholders is removed; quiet canvas."
+        },
+        {
+          "sid": "which-way",
+          "change": "REWORDED: the student reads star 2's sign from where its H-alpha line sits against the rest wavelength; the negative velocity and the observed wavelength are no longer stated. Same task, evidence and answer."
+        },
+        {
+          "sid": "how-wide-is-wide",
+          "change": "REWORDED: unchanged text; now the one place where the equivalent width is defined."
+        },
+        {
+          "sid": "fast-galaxy",
+          "change": "REWORDED: `decides` added (K9 form C); likewise two-lines-one-star, how-wide-is-wide, a-real-star-two-lines, against-the-catalog and whose-frame."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2886222a2f13c0db7841a1b87b4e67c4ab4dc999c52fdfdd4beffab4033b02cd"
     },
     {
       "id": "investigation:listening-to-spacetime",
@@ -5894,8 +6214,8 @@
         "js/data/investigations/es/scaling-the-main-sequence.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 10, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 10, "deeper": 2 },
+      "depths": { "core": 15, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 15, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 7 }],
       "courses": [
@@ -5907,22 +6227,83 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which wrong pairing of law and stars fits worse and by how much, reads both scatters, and carries the low-mass line down to a mass the fits left out and sees how far the model sits from it; a paragraph could show neither the factor of eleven nor the factor of seven.",
+        "Q2": "The canvas is quiet; the instrument names the quantity, the opacity law and the energy source as the three things to change, and the rows that carry the answers (predicted exponent, fitted exponent, scatter); homology, electron scattering, Kramers opacity and the Eddington limit are each defined in the step where they first matter.",
+        "Q3": "The exponent and scatter rows, the captured readings, the `compare` sentences at the two reveals and the check on the residual use one quantity (the MIST zero-age models of eight masses against the homology exponents); the constants in the checks are recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides which law to carry onto which stars (before the toggle), what exponent to carry down to the lightest star, and, deeper, which three of the eight masses to read so that the exponent shows its biggest change; a readings-from-the-wrong-settings, a residual that does not follow from the student's own numbers, a repeated model or a gentle triple are refused in words. Decision flag: YES.",
+        "Q5": "The deeper steps ask which two readings decide whether the scaling or the models describe the top octave of mass (the Eddington limit is defined there) and which three masses to read to find the biggest bend of the effective exponent, tested against every triple of the eight masses; neither is arithmetic on a supplied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: `the-prediction`, `low-mass-stars`, `radius-scaling`, `lifetimes` and `the-suns-clock` open through `tool.start` away from their accepted readings; `the-wrong-law-both-ways` opens on the radius with the massive-star law and `read-the-lightest-star` on the Sun's model.",
+        "L3": "HOLDS: `predict-the-slope` no longer says that luminosity grows as M cubed (the exponent is read at `the-prediction`); the two predictions precede the readings that settle them and their verdicts are held until `the-wrong-pairing-and-the-scatter` and `the-lightest-star-compared`.",
+        "L4": "HOLDS: the hints of `the-ratio-by-hand` and the advanced step give no reading and no other step's answer; no step before the reading states 1.05, 0.35, 5.29 or 2.40.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the main-sequence scaling instrument over a quiet canvas (K7); the staged low-mass and massive stars that the tool did not drive are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "the-wrong-law",
+          "change": "Retired with successor the-wrong-law-both-ways (release 3.1): each law is now used on the wrong stars, in both directions."
+        },
+        {
+          "step": "the-effective-exponent",
+          "change": "Retired with successor where-the-exponent-bends (release 3.1): the student chooses three masses and finds the biggest change of the effective exponent."
+        },
+        {
+          "step": "predict-the-wrong-pairing",
+          "change": "New step: a held prediction of which wrong pairing fits worse and by more than a factor of ten."
+        },
+        {
+          "step": "the-wrong-law-both-ways",
+          "change": "Replaces the-wrong-law; two scatters read by button with the settings checked from the capture."
+        },
+        {
+          "step": "the-wrong-pairing-and-the-scatter",
+          "change": "New read step: the prediction beside the two scatters."
+        },
+        {
+          "step": "predict-the-lightest-star",
+          "change": "New step: an estimate of the luminosity at 0.2 solar masses from the student's own fitted line."
+        },
+        {
+          "step": "read-the-lightest-star",
+          "change": "New step: the model read at 0.5 and 0.2 solar masses and the residual from the student's own numbers; where the law stops."
+        },
+        {
+          "step": "the-lightest-star-compared",
+          "change": "New read step: the estimate beside the model."
+        },
+        {
+          "step": "where-the-exponent-bends",
+          "change": "Replaces the-effective-exponent."
+        },
+        {
+          "step": "predict-the-slope",
+          "change": "REWORDED: the exponent 3 is out of the body and options; electron scattering defined."
+        },
+        {
+          "step": "stars-as-scaled-copies",
+          "change": "REWORDED: homology defined."
+        },
+        {
+          "step": "low-mass-stars",
+          "change": "REWORDED: Kramers opacity defined where it first matters."
+        },
+        {
+          "step": "the-ratio-by-hand",
+          "change": "REWORDED: Eddington limit defined; hints give no readings."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "cc7e525f1c50593ce8531b03a40d16da5c5169fd4cdbb7187fd15a9fa36bd104"
     },
     {
       "id": "investigation:signal-noise-and-exposure",
@@ -6367,8 +6748,8 @@
         "js/data/investigations/es/the-limit.js"
       ],
       "instrument_files": ["js/interiorsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 11, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 11, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 8 }],
       "courses": [
@@ -6381,22 +6762,63 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts whether three hundred times the central density buys three hundred times the mass, reads it, and ends by finding the density at which the model's radius matches a measured white dwarf's and reading the model's mass against the measured one; a paragraph could show neither the factor of two nor the agreement.",
+        "Q2": "The canvas is quiet; the instrument names the central density and the nucleons per electron as the two things to change and the rows that carry the answers (mass, radius, limiting mass, mass divided by the limit); each step says which row to read, and the measured star's figures are stated as approximate, with no published source cited.",
+        "Q3": "The mass, radius and fraction rows, the captured readings, the `compare` sentence at the reveal and the checks on the hunts use one quantity (a cold ideal degenerate electron gas integrated from a central density); the windows in the checks are recomputed from the kernel in tests/interiorsInvestigations.test.js.",
+        "Q4": "The student decides what a threefold-hundredfold density buys (before reading), at which central density the model's radius matches the measured star's (any density inside the radius tolerance passes; a density that does not belong to the radius or another composition is refused in words), and, deeper, the smallest slider setting at which the mass reaches 99 percent of the limit. Decision flag: YES.",
+        "Q5": "The deeper steps ask for the mean density by hand (arithmetic on two readings, said so) and for the smallest density that reaches 99 percent of the ceiling, found by moving the slider; the second is a search, not a copied number."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads, and the readings are taken by buttons from the instrument.",
+        "L2": "HOLDS: every measuring step opens through `tool.start` away from its accepted reading, and `against-a-measured-star` opens at 10^6 g/cm³, far from the matching density of 10^7.5; tools/neutral-start-map.json maps the new fields.",
+        "L3": "HOLDS: `predict-the-mass-gain` precedes the reading of the dense dwarf and its verdict is held until `the-mass-gain-compared`; the 37 is out of the body of `why-a-limit`, which asks the student to read the Fermi momentum row.",
+        "L4": "HOLDS: the hunt's matching density and the model's mass at it appear nowhere before the student's own reading; the Sirius B figures are in the step as round, approximate figures.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T6: the medium is the white-dwarf instrument over a quiet canvas (K7); T7: the lesson sets the model against a measured star (round figures, approximate; the question of a cited source is recorded in the pull request)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "predict-the-squeeze",
+          "change": "Retired with successor predict-the-mass-gain (release 3.1): the prediction now asks how much mass the squeeze buys."
+        },
+        {
+          "step": "the-diminishing-return",
+          "change": "Retired with successor the-ninety-nine-percent-density (release 3.1): the student finds the smallest density that reaches 99 percent of the ceiling."
+        },
+        {
+          "step": "predict-the-mass-gain",
+          "change": "Replaces predict-the-squeeze."
+        },
+        {
+          "step": "the-mass-gain-compared",
+          "change": "New read step: the prediction beside the mass read."
+        },
+        {
+          "step": "against-a-measured-star",
+          "change": "New step: the model's radius matched to a measured white dwarf's and its mass read against the measured one, from a neutral start."
+        },
+        {
+          "step": "the-ninety-nine-percent-density",
+          "change": "Replaces the-diminishing-return (deeper)."
+        },
+        {
+          "step": "why-a-limit",
+          "change": "REWORDED: the Fermi momentum value is out of the body; the student reads the row."
+        },
+        {
+          "step": "a-typical-dwarf",
+          "change": "REWORDED: readings taken by button."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "07c37fec8c90e69d69e5d5bfa318af89a1c327820770025241530d5f40b71f62"
     },
     {
       "id": "investigation:the-metallicity-term",
@@ -8057,22 +8479,45 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what a cool cloud does to a hot source, measures the center of H-alpha through a cool and a hot cloud on the live demonstrator, sees the same gas make a dark and a bright line, and sets the model against two real stars: measured on the demonstrator, which a paragraph could not show.",
+        "Q2": "Each step names the source, the cloud, the gas and the line, and the row to read; the prediction is held until the two measurements.",
+        "Q3": "Demonstrator, steps and viewer speak of the same temperatures (K), gas amount, percent of the source's brightness and Å; the equivalent width is the one defined in Lines and Motion.",
+        "Q4": "The student chooses the cloud temperature against the source's, which line to zoom on and which row to read, what the center is compared with, and what a cloud at the source's own temperature leaves; each can be done badly (the wrong mode, the wrong line, a thickness mistaken for a temperature).",
+        "Q5": "Met by the deeper steps: the Planck floor, the equivalent width, where it changes sign, the Boltzmann count, the part of the width that does not change sign, and the model against two real stars with the two effects it leaves out; each carries a decision in `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (378): the demonstrator opens on the preset each step names, as before.",
+        "L3": "UNCHANGED (378): predict-the-cloud comes before any cloud is measured.",
+        "L4": "UNCHANGED (378): no step was re-tasked. Two deeper steps, planck-floor and real-balmer-ratio, still contain the number their rules accept; they were left as they are by this prompt (ratchet unchanged).",
+        "L5": "UNCHANGED (378): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the cloud prediction returns at measure-two-clouds, as before.",
+        "T6: quiet canvas to the end (K7): the two placeholder stars and the sentences that called them placeholders are removed.",
+        "CONSIDERED, NOT DONE: a prediction of where the equivalent width crosses zero before ew-zero (the audit's suggestion); a later consolidation that folds a spectrum lesson into another carries it. real-balmer-ratio and model-misses are left as they are."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only. The placeholder stars and the sentences calling them placeholders are gone (quiet canvas); the equivalent-width step points back to its definition in Lines and Motion; the deeper steps carry decisions (register D-R4-378-03, -04). The same-temperature step and the Boltzmann model set against two real stars are as they were.",
+      "step_revisions": [
+        {
+          "sid": "a-hot-solid",
+          "change": "REWORDED: the sentence that called the planet and star pictures placeholders is removed; quiet canvas."
+        },
+        {
+          "sid": "equivalent-width",
+          "change": "REWORDED: the definition is a pointer to Lines and Motion, where it is given once."
+        },
+        {
+          "sid": "planck-floor",
+          "change": "REWORDED: `decides` added (K9 form C); likewise ew-zero, boltzmann-ratio, same-patch, real-balmer-ratio and model-misses (nothing else changed in the last two)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "7d8cc904a72e3b2177aa3b2a14fd282c3f6da1c6db02f1beb9483bab40e6ac30"
     },
     {
       "id": "investigation:what-a-telescope-resolves",
@@ -8550,23 +8995,55 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-380-02",
+          "owner": 380,
+          "note": "Open (Q5): compared-with-a-sun stays arithmetic on stated figures and is recorded as such; the blast's motion stays a labelled datum because the panel shows no energy"
+        }
+      ],
+      "questions": {
+        "Q1": "Yes: the student commits to the share of the collapse's energy that reaches the blast from the masses and the radius alone, works out their own binding energy, and divides the stated blast into it; the arithmetic is theirs and the answer is well under one percent against a prediction made first.",
+        "Q2": "The prediction states only the mass, radius and the binding energy's meaning, before any energy figure; the check names the formula, the constants and that the blast's motion is a stated datum (Janka 2012) the panel does not show.",
+        "Q3": "Energies are in joules (10^46 for the binding energy), the core is the same 1.4 solar-mass, 12 km neutron star throughout, and the blast's motion is labelled as a datum in both languages; the odds of the star near the edge are read in From Star to Remnant and not restated.",
+        "Q4": "The student chooses what share to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast into it; a binding energy a power of ten out is sent back to the arithmetic, and the share is graded against their own number.",
+        "Q5": "compute-the-bound (quantitative) and compared-with-a-sun (advanced) carry a `decides`; compared-with-a-sun is arithmetic on stated figures and is recorded as such (open)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (380): the outcome panel shows no energy; the blast's motion is a labelled datum in the check, not on the panel, and the step opens on the same 15 solar-mass panel as before.",
+        "L3": "HOLDS (380): the prediction body no longer states the binding energy or the blast's motion; compute-the-bound now follows the prediction (it hung after a-star-near-the-edge), so the division is not set up before the commitment.",
+        "L4": "HOLDS (380): a-star-near-the-edge no longer states the 0.2 and 0.8 odds (the panel shows them, and From Star to Remnant reads them).",
+        "L5": "UNCHANGED (380): readout text was not edited; the because of the prediction shows only after it is answered; the instructor flow and expectations name the new step."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the prediction returns beside the result (the held prediction is revealed at your-share-in-the-blast).",
+        "T4 (open, Q5): compared-with-a-sun is arithmetic on stated figures (the Sun's energy 1.25 x 10^44 J over the binding energy); recorded as arithmetic, not a decision about evidence."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under the task-change contract (register D-R4-380-02): the-share-in-the-blast is retired to your-share-in-the-blast (the student's own binding energy divided into a labelled datum); where-the-energy-goes states only the masses and radius; compute-the-bound moves after it; the 0.2 and 0.8 odds leave a-star-near-the-edge; canvas quiet (K7).",
+      "step_revisions": [
+        {
+          "sid": "your-share-in-the-blast",
+          "change": "REVISED (new id): the-share-in-the-blast is retired to it; the student works out their own binding energy and divides the stated blast's motion into it, and the share is graded against their own number."
+        },
+        {
+          "sid": "where-the-energy-goes",
+          "change": "REWORDED: the body states only the mass and radius; the two energies are not in it (same fingerprint)."
+        },
+        {
+          "sid": "a-star-near-the-edge",
+          "change": "REWORDED: the 0.2 and 0.8 odds leave the body; it points to From Star to Remnant for how the odds are made."
+        },
+        {
+          "sid": "compute-the-bound",
+          "change": "MOVED: now after where-the-energy-goes (it hung after a-star-near-the-edge, ahead of the prediction); `decides` added (K9)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "97cb9156e4407f4cc54ea3f96998b86e5a73627664665c7030deffd6b27585b0"
     },
     {
       "id": "investigation:when-orbits-lock",

@@ -41,7 +41,7 @@
       },
       "instructors": {
         "kb": 2827.4,
-        "requests": 44
+        "requests": 46
       },
       "figure": {
         "kb": 2321.1,
@@ -76,11 +76,11 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1225.3,
+        "kb": 1225.4,
         "requests": 48
       },
       "course-home": {
-        "kb": 325.9,
+        "kb": 326.0,
         "requests": 20
       },
       "lab3d": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 766.4,
+        "kb": 766.5,
         "requests": 46
       },
       "sky": {
@@ -202,7 +202,7 @@
         "requests": 16
       },
       "course-builder": {
-        "kb": 749.1,
+        "kb": 749.2,
         "requests": 13
       },
       "course-home": {

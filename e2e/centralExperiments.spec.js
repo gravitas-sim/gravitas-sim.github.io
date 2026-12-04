@@ -168,12 +168,14 @@ test.describe('the central experiment of each investigation', () => {
     expect(at[6000] / at[12000]).toBeCloseTo(2, 2);
     expect(at[6000] * 6000).toBeCloseTo(2897772, -3);
 
-    // 4. the evidence, written down and kept
-    const evidence = {
-      p3: at[3000].toFixed(1),
-      p6: at[6000].toFixed(1),
-      p12: at[12000].toFixed(1),
-    };
+    // 4. the evidence, written down and kept: three temperatures of the
+    // student's own choosing, each with the peak the instrument gave
+    const temperatures = [3000, 6000, 12000];
+    const evidence = {};
+    temperatures.forEach((T, i) => {
+      evidence[`t${i + 1}`] = String(T);
+      evidence[`p${i + 1}`] = at[T].toFixed(1);
+    });
     await recordFields(page, id, measureSid, evidence);
     await expectEvidenceRetained(page, id, measureSid, evidence);
 
@@ -2880,27 +2882,32 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'inside-a-star',
       title:
-        'inside-a-star: twice the mass in the same size doubles the mean density @accepts:ce.inside-a-star',
-      row: /Mean density/,
+        'inside-a-star: twice the mass at the same radius doubles the central temperature @accepts:ce.inside-a-star',
+      row: /Central temperature, in millions of kelvin/,
       values: [
-        [0, 1.41, 0.03],
-        [0.3, 2.81, 0.05],
+        [0, 11.76, 0.15],
+        [0.3, 23.5, 0.3],
       ],
     },
     {
       id: 'scaling-the-main-sequence',
       title:
-        'scaling-the-main-sequence: Kramers opacity predicts a steeper luminosity law than electron scattering @accepts:ce.scaling-the-main-sequence',
-      row: /Exponent the scaling predicts/,
+        'scaling-the-main-sequence: the low-mass law scatters the massive stars eleven-fold, the electron-scattering law does not @accepts:ce.scaling-the-main-sequence',
+      row: /Scatter about the predicted exponent, 2 to 40 solar masses/,
+      // The step opens on the radius, with electron scattering and the CNO cycle: choose luminosity and the proton-proton chain first.
+      first: [
+        ['quantity', 0],
+        ['energy', 0],
+      ],
       values: [
-        [1, 3, 0.02],
-        [0, 5.16, 0.03],
+        [0, 1.052, 0.04],
+        [1, 0.143, 0.02],
       ],
     },
     {
       id: 'the-limit',
       title:
-        'the-limit: a denser white dwarf is a smaller one @accepts:ce.the-limit',
+        'the-limit: a denser white dwarf is a smaller one, with about twice the mass @accepts:ce.the-limit',
       row: /Radius, in kilometers/,
       values: [
         [6.5, 8864, 120],
@@ -2922,6 +2929,8 @@ test.describe('the central experiment of each investigation', () => {
       await commitPredictionHeld(page, predict);
 
       await walkToSid(page, plan, measureSid);
+      for (const [other, value] of c.first ?? [])
+        await setControl(page, other, value);
       const seen = [];
       for (const [value, want, tol] of c.values) {
         await setControl(page, control, value);
@@ -3384,27 +3393,6 @@ test.describe('the central experiment of each investigation', () => {
         [52, 1.19, 0.03],
       ],
     },
-    // ---- Stellar rotation and flares (Roadmap III, Prompt 220) ----------------------
-    {
-      id: 'how-fast-does-the-star-spin',
-      title:
-        'how-fast-does-the-star-spin: a star that turns once in 4.00 days shows a period of 4.00 days with one spot and 2.00 with a second on the other side @accepts:ce.how-fast-does-the-star-spin',
-      row: /^Period found$/i,
-      values: [
-        [0, 4.0, 0.05],
-        [1, 2.0, 0.05],
-      ],
-    },
-    {
-      id: 'flares',
-      title:
-        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100 @accepts:ce.flares',
-      row: /^Equivalent duration$/i,
-      values: [
-        [2, 118.3, 3],
-        [3, 100.4, 3],
-      ],
-    },
     // ---- Remnants (Roadmap III, Prompt 222) -----------------------------------------
     {
       id: 'how-old-is-this-white-dwarf',
@@ -3692,6 +3680,59 @@ test.describe('the central experiment of each investigation', () => {
         seen.push(await take());
       }
       expect(new Set(seen).size).toBe(seen.length);
+    });
+  }
+  // Stellar rotation and flares: the student predicts, then moves the control and reads the panel.
+  const ACTIVITY = [
+    {
+      id: 'how-fast-does-the-star-spin',
+      title:
+        'how-fast-does-the-star-spin: tipping the axis alone dims the star less and leaves its period at 4.21 days @accepts:ce.how-fast-does-the-star-spin',
+      rows: [
+        [/^Dimming from the spots$/i, [2.75, 2.21], 0.1],
+        [/^Period found$/i, [4.21, 4.21], 0.05],
+      ],
+      values: [70, 30],
+    },
+    {
+      id: 'flares',
+      title:
+        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100, read after the quicker half is predicted @accepts:ce.flares',
+      rows: [[/^Equivalent duration$/i, [118.3, 100.4], 3]],
+      values: [2, 3],
+    },
+  ];
+  for (const c of ACTIVITY) {
+    test(c.title, async ({ page, app }) => {
+      test.slow();
+      const entry = declared(c.id);
+      const { control } = controlOf(entry);
+      const [predictSid, measureSid] = entry.loop;
+
+      await openInvestigation(page, app, c.id);
+      const plan = await lessonPlan(page, c.id);
+
+      const predict = await walkToSid(page, plan, predictSid);
+      await commitPredictionHeld(page, predict);
+
+      await walkToSid(page, plan, measureSid);
+      const seen = [];
+      for (const [i, value] of c.values.entries()) {
+        await setControl(page, control, value);
+        for (const [match, wants, tol] of c.rows) {
+          await expect
+            .poll(async () => reading(await readout(page), match), {
+              timeout: 5000,
+            })
+            .not.toBeNaN();
+          const got = reading(await readout(page), match);
+          expect(Math.abs(got - wants[i])).toBeLessThan(tol);
+          if (match === c.rows[0][0]) seen.push(got);
+        }
+      }
+      expect(seen[0]).not.toEqual(seen[1]);
+
+      await expectVerdictRevealed(page, plan, predict);
     });
   }
   // The evolution playback parks each step on the start of a phase and a change of track

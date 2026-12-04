@@ -9,6 +9,7 @@ export const TEACH_LEDGER = {
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
+  'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
   'design-the-schedule': {
     decision: true,
@@ -22,9 +23,14 @@ export const TEACH_LEDGER = {
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
+  flares: { decision: true },
+  'from-star-to-remnant': { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'how-fast-does-the-star-spin': { decision: true },
+  'how-old-is-this-white-dwarf': { decision: true },
+  'inside-a-star': { decision: true },
   'integrators-in-practice': { decision: true },
   'ios-fire': {
     decision: true,
@@ -53,6 +59,7 @@ export const TEACH_LEDGER = {
     },
   },
   'lagrange-points': { decision: true },
+  'lines-and-motion': { decision: true },
   'listening-to-spacetime': { decision: true },
   'lives-of-stars': { decision: true },
   'measuring-the-moon': {
@@ -98,6 +105,8 @@ export const TEACH_LEDGER = {
   'refitting-a-transit': { decision: true },
   'retrograde-motion': { decision: true },
   'sampling-a-posterior': { decision: true },
+  'scaling-the-main-sequence': { decision: true },
+  'the-limit': { decision: true },
   'the-sun-through-the-year': { decision: true },
   'the-turning-sky': { decision: true },
   tides: { decision: true },
@@ -117,6 +126,8 @@ export const TEACH_LEDGER = {
   'twelve-nights': { decision: true },
   'two-periodograms': { decision: true },
   'wanderers-on-the-sky': { decision: true },
+  'what-a-spectrum-is-made-of': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
+  'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
 };

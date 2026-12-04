@@ -156,10 +156,7 @@
       "centralExperimentId": "ce.tides",
       "object": "moon",
       "control": "tide-strength/dist",
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "quantity": "tidal stretch at four distances the student chooses, at least a factor of four apart, with the companion's mass held, and at three masses with the distance held; the stretch is taken from the panel, which gives one over the distance cubed and the mass once",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -380,7 +377,10 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": ["quiet", "scene"],
+      "canvas": [
+        "quiet",
+        "scene"
+      ],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -397,15 +397,16 @@
       "leakFree": true
     },
     "color-and-temperature": {
+      "canvas": ["portrait", "quiet"],
       "centralExperimentId": "ce.color-and-temperature",
       "object": "panel:blackbody",
       "control": "blackbody/T",
-      "quantity": "the peak wavelength at three temperatures, and its product with the temperature",
+      "quantity": "the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-peak", "three-peaks"],
+      "loop": ["predict-the-peak", "choose-three-peaks"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which three temperatures to set (any three whose hottest is at least three times the coolest are accepted) and when to take each peak; then how to turn a synthetic star's peak wavelength and B − V into two temperatures, whether the star behaves as a blackbody when they disagree, and which reading a faint star can use.",
       "leakFree": true
     },
     "the-turning-sky": {
@@ -474,6 +475,7 @@
       "leakFree": true
     },
     "lines-and-motion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.lines-and-motion",
       "object": "panel:spectrum-viewer",
       "control": "spectrum-viewer/src",
@@ -482,10 +484,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-shift", "measure-one-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which synthetic star to open and which line to zoom on, how to read each star's shift from its H-alpha line, whether a shift is larger than its own uncertainty, and what to do to settle a star whose shift is not.",
       "leakFree": true
     },
     "what-a-spectrum-is-made-of": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-spectrum-is-made-of",
       "object": "panel:kirchhoff",
       "control": "kirchhoff/Tc",
@@ -494,7 +497,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-cloud", "measure-two-clouds"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which cloud temperature to set against a 6,000 K source and which line to read, what to compare the center of the line with, and what a cloud at the source's own temperature leaves.",
       "leakFree": false
     },
     "the-suns-motion": {
@@ -609,36 +612,39 @@
       "centralExperimentId": "ce.inside-a-star",
       "object": "panel:polytrope",
       "control": "polytrope/logM",
-      "quantity": "the mean density of a star, as its mass changes at a fixed radius",
+      "canvas": ["quiet"],
+      "quantity": "the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-center", "the-suns-center"],
+      "loop": ["predict-the-center-temperature", "choose-the-settings"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which four settings of mass and radius to read, one slider moved between each pair and each range at least a factor of two (a pair that moves both, a repeated setting or a temperature that is not the instrument's is refused in words); the exponents of mass and radius from the student's own pairs; and, deeper, whether the by-hand estimate has the same dependence as the law they wrote down (the central-pressure coefficient stays arithmetic, and the step says so).",
       "leakFree": true
     },
     "scaling-the-main-sequence": {
       "centralExperimentId": "ce.scaling-the-main-sequence",
       "object": "panel:ms-scaling",
       "control": "ms-scaling/opacity",
-      "quantity": "the luminosity exponent a scaling argument predicts, as the opacity law changes",
+      "canvas": ["quiet"],
+      "quantity": "the scatter of the 2 to 40 solar-mass models about a scaling law, as the opacity law changes: the low-mass law on massive stars against the massive-star law on low-mass stars",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-slope", "the-prediction"],
+      "loop": ["predict-the-wrong-pairing", "the-wrong-law-both-ways"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which pairing of law and stars fits worse and whether by more than a factor of ten, before toggling; how far a luminosity carried down the fitted line to a mass the fits left out misses the model; and, deeper, which three of the eight model masses to read so that the effective exponent shows its biggest change (any triple whose change is under 1.8 is named as not the largest).",
       "leakFree": true
     },
     "the-limit": {
       "centralExperimentId": "ce.the-limit",
       "object": "panel:wd-mass-radius",
       "control": "wd-mass-radius/logRho",
-      "quantity": "the radius of a white dwarf in kilometers, as its central density changes",
+      "canvas": ["quiet"],
+      "quantity": "the mass and radius of a white dwarf, as its central density changes, ending against a measured white dwarf's round figures (approximate, uncited)",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-squeeze", "a-dense-dwarf"],
+      "loop": ["predict-the-mass-gain", "a-dense-dwarf"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Whether three hundred times the central density buys three hundred times the mass, before reading it; the density at which the model's radius matches the measured star (any density inside the radius tolerance), read against the measured mass; and, deeper, the smallest density at which the mass reaches 99 percent of the limit, found by moving the slider.",
       "leakFree": true
     },
     "the-beat-of-a-star": {
@@ -1328,28 +1334,31 @@
     "how-fast-does-the-star-spin": {
       "centralExperimentId": "ce.how-fast-does-the-star-spin",
       "object": "panel:activity-spots",
-      "control": "activity-spots/second",
-      "quantity": "the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be",
+      "control": "activity-spots/inc",
+      "canvas": ["quiet"],
+      "quantity": "the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["how-many-dips", "read-the-period"],
+      "loop": ["predict-the-amplitude", "which-changes-the-period"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which dimming and period to take after tipping the axis alone and after moving the spot alone (any tilt of 30 degrees or less and any latitude of 60 degrees or more; a pair taken with a second setting moved, or a tilt or latitude that did not move far enough, is refused in words); the latitude and the differential rotation to read an unevenly turning star at (any setting the readings agree with); and, deeper, nothing is chosen at the readings of a second star, and the student decides which explanation, which fold and which alias statement the readings support.",
+      "leakFree": true
     },
     "flares": {
       "centralExperimentId": "ce.flares",
       "object": "panel:activity-flares",
       "control": "activity-flares/flare",
-      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added",
+      "canvas": ["quiet"],
+      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["rise-or-fall", "read-a-flare"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which half of a flare is quicker, before the close-up is opened; which flare to open and read (any flare from the list, whose equivalent duration the panel gives); and, deeper, which way the fitted slope moves as the floor rises (predicted before any floor is moved), which three floors from the completeness limit up to fit above (a floor below the limit or a repeat is refused in words, any three from the limit up pass), and what the smallest flares do to the fit.",
       "leakFree": true
     },
     "how-old-is-this-white-dwarf": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-old-is-this-white-dwarf",
       "object": "panel:remnant-cooling",
       "control": "remnant-cooling/logL",
@@ -1358,10 +1367,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["ten-times-fainter", "read-two-ages"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two luminosities to read an age at, and which uncertainty to blame for the width of the interval: the student sets the Measurement control to exact and sees what better measurements cannot remove.",
       "leakFree": true
     },
     "from-star-to-remnant": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.from-star-to-remnant",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
@@ -1370,7 +1380,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["how-heavy-the-ember", "read-the-final-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which initial masses to probe with the slider, and how finely, to find the highest mass with a white dwarf certain and the lowest with a neutron star certain; a mass inside the zone, or the two out of order, is refused in words, and the width of the zone is what is reported.",
       "leakFree": true
     },
     "the-clock-that-drifts": {
@@ -1518,15 +1528,16 @@
       "leakFree": true
     },
     "when-a-star-explodes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
       "quantity": "the probability that a star of a given initial mass ends as a neutron star, from the cited threshold ranges: 0.8 at 9 solar masses and 1 at 15, against a white dwarf with no supernova at 5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["where-the-energy-goes", "the-share-in-the-blast"],
+      "loop": ["where-the-energy-goes", "your-share-in-the-blast"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
     },
     "populations-i-and-ii": {

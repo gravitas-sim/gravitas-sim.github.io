@@ -3,25 +3,26 @@
  "static": {
   "en": {
    "units": [
-    ["steps.three-peaks.fields.0.unit","nm"],
-    ["steps.three-peaks.fields.1.unit","nm"],
-    ["steps.three-peaks.fields.2.unit","nm"],
-    ["steps.three-peaks.fields.3.unit",""],
+    ["steps.choose-three-peaks.fields.0.unit","K"],
+    ["steps.choose-three-peaks.fields.1.unit","nm"],
+    ["steps.choose-three-peaks.fields.2.unit","K"],
+    ["steps.choose-three-peaks.fields.3.unit","nm"],
+    ["steps.choose-three-peaks.fields.4.unit","K"],
+    ["steps.choose-three-peaks.fields.5.unit","nm"],
+    ["steps.choose-three-peaks.fields.6.unit",""],
     ["steps.peak-of-4000.unit","nm"],
     ["steps.temperature-from-peak.unit","K"],
     ["steps.three-colors.fields.0.unit",""],
     ["steps.three-colors.fields.1.unit",""],
     ["steps.three-colors.fields.2.unit",""],
     ["steps.temperature-from-color.unit","K"],
+    ["steps.which-thermometer.fields.0.unit","K"],
+    ["steps.which-thermometer.fields.1.unit","K"],
     ["steps.power-and-size.unit","L☉"],
     ["steps.size-from-light.unit","R☉"],
     ["steps.color-in-two-bands.unit","mag"]
    ],
    "numbered": [
-    ["steps.three-peaks.fields.0.label","Peak at 3,000 K"],
-    ["steps.three-peaks.fields.1.label","Peak at 6,000 K"],
-    ["steps.three-peaks.fields.2.label","Peak at 12,000 K"],
-    ["steps.three-peaks.fields.3.label","Peak × temperature at 6,000 K (nm·K)"],
     ["steps.three-colors.fields.0.label","B − V at 3,000 K"],
     ["steps.three-colors.fields.1.label","B − V at 6,000 K"],
     ["steps.three-colors.fields.2.label","B − V at 10,000 K"]
@@ -30,10 +31,6 @@
   "es": {
    "units": [],
    "numbered": [
-    ["steps.three-peaks.fields.0.label","Máximo a 3.000 K"],
-    ["steps.three-peaks.fields.1.label","Máximo a 6.000 K"],
-    ["steps.three-peaks.fields.2.label","Máximo a 12.000 K"],
-    ["steps.three-peaks.fields.3.label","Máximo × temperatura a 6.000 K"],
     ["steps.three-colors.fields.0.label","B − V a 3.000 K"],
     ["steps.three-colors.fields.1.label","B − V a 6.000 K"],
     ["steps.three-colors.fields.2.label","B − V a 10.000 K"]
@@ -81,7 +78,7 @@
   ],
   "decimals": [
    [
-    "three-peaks.prod",
+    "choose-three-peaks.prod",
     0
    ]
   ]
@@ -95,11 +92,14 @@
  ],
  "steps": {
   "en": {
-   "three-peaks": {
-    "validate": {"calls":242,"distinct":2,"digest":"567432e6a5cf4c56","samples":[null,{"level":"error","message":"Read the “Peak wavelength” row at each temperature, in nm. Doubling the temperature should halve it."}]}
+   "choose-three-peaks": {
+    "validate": {"calls":242,"distinct":2,"digest":"eed2785068519dbf","samples":[null,{"level":"error","message":"A peak and its temperature do not go together. Set the temperature you enter, then take the “Peak wavelength” row at that setting, in nm. Doubling the temperature should halve it."}]}
    },
    "three-colors": {
     "validate": {"calls":242,"distinct":2,"digest":"beecb7cedf212224","samples":[null,{"level":"error","message":"Set the bands to B − V and read the color index row. Cooler should be redder, which is larger."}]}
+   },
+   "which-thermometer": {
+    "validate": {"calls":232,"distinct":2,"digest":"ac0027e98b759b39","samples":[null,{"level":"error","message":"Temperature = 2,897,772 nm·K ÷ the peak wavelength in nm, for the first. For the second, set the bands to B − V and move the temperature until that row reads 0.676."}]}
    }
   },
   "es": "same"

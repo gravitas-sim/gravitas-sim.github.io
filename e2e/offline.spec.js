@@ -131,7 +131,7 @@ test.describe('the application survives the network going away', () => {
   // drop; a lesson of a family outside the precache (D-R10-67 and the families
   // the first-visit ceiling kept out) opens after one online use and not before.
   for (const lesson of [
-    { id: 'color-and-temperature', what: 'a staged star' },
+    { id: 'weighing-stars', what: 'a staged star' },
     { id: 'keplers-laws', what: 'a live setup scenario' },
   ]) {
     test(`${lesson.what} (${lesson.id}) opens offline with its scene, opened before or not`, async ({
