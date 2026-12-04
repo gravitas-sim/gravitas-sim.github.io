@@ -83,6 +83,7 @@ export const TEACH_LEDGER = {
   },
   'moons-of-the-giants': { decision: true },
   'orbital-energy': { decision: true },
+  'plan-a-night': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
     decision: true,
@@ -96,6 +97,8 @@ export const TEACH_LEDGER = {
   'refitting-a-transit': { decision: true },
   'retrograde-motion': { decision: true },
   'sampling-a-posterior': { decision: true },
+  'the-sun-through-the-year': { decision: true },
+  'the-turning-sky': { decision: true },
   tides: { decision: true },
   'tides-that-move-the-moon': {
     decision: true,

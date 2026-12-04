@@ -56,18 +56,14 @@ const fastestWestDay = () => {
 const countAtLeast3 = f => f.targets.filter(t => t.usableHours >= 3).length;
 
 export const SKY_MODELS = {
-  'the-turning-sky/a-month-on': {
-    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, the rising time on night 0 less night 30, scaled to 31 nights',
+  'the-turning-sky/when-it-rises-earlier': {
+    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, 120 minutes over the nightly shift between night 0 and night 30',
     value: () =>
-      ((turning(0).riseMinAfterNoon - turning(30).riseMinAfterNoon) / 30) * 31,
+      120 / ((turning(0).riseMinAfterNoon - turning(30).riseMinAfterNoon) / 30),
   },
   'the-turning-sky/height-at-the-meridian': {
     via: 'js/kernels/sky events.js riseTransitSet transitAltDeg: Arcturus at 40 N',
     value: () => turning(0).transitAltDeg,
-  },
-  'the-sun-through-the-year/what-if-the-tilt': {
-    via: 'js/kernels/sky solar.js apparentSun at the June solstice with the tilt as the ecliptic obliquity: 90 - 40 + declination',
-    value: () => W.seasonFacts({ lat: 40, day: 171, tilt: 10 }).noonAltDeg,
   },
   'the-sun-through-the-year/equinox-longitude': {
     via: 'js/kernels/sky solar.js apparentSun ecliptic longitude at noon UT on 2025-09-22',
@@ -116,18 +112,6 @@ export const SKY_MODELS = {
 
 /** The deeper steps' values (not literals of the core lesson, so not in MODELS). */
 export const SKY_DEPTH_VALUES = {
-  'the-turning-sky/sidereal-day': {
-    via: '1440 min over 366.2422 turns of the Earth in the tropical year of 365.2422 days',
-    value: () => 1440 / 366.2422,
-  },
-  'the-turning-sky/time-above-the-horizon': {
-    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, setting less rising time, in hours',
-    value: () => turning(0).aboveHours,
-  },
-  'the-sun-through-the-year/distance-in-percent': {
-    via: 'js/kernels/sky solar.js apparentSun distance on the two solstices, inverse square, as a percent',
-    value: () => ((sun(171).distanceAu / sun(354).distanceAu) ** 2 - 1) * 100,
-  },
   'phases-and-eclipses/eclipse-year': {
     via: 'the regression of the nodes: 1/E = 1/365.2422 + 1/6798.4 per day, halved',
     value: () => 1 / (1 / 365.2422 + 1 / 6798.4) / 2,

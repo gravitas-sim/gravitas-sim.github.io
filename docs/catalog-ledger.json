@@ -4862,22 +4862,35 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds how long the dark lasts at two dates, what a full Moon costs a star, and which of eight stars are worth a night under limits they set: a paragraph could only assert the numbers.",
+        "Q2": "Each step names the row it reads: “Astronomical dark”, the star rows with usable hours, the airmass limit and Moon-distance sliders.",
+        "Q3": "Instrument, readout and prose use the same words: hours of dark, airmass, usable hours, degrees from the Moon.",
+        "Q4": "The student chooses which two dates to compare, the limits to set before counting, and which three targets to put in the plan and in what order, justified by a constraint. DECISION FLAG: recorded in docs/lesson-acceptance.json. The audit's idea of a Moon-forced choice in write-the-plan is considered, not done (polish only).",
+        "Q5": "PARTLY arithmetic: the deeper steps stay (the flat-layer airmass against the Kasten and Young fit, the Sun's lowest altitude at 60 degrees); the flat-versus-fit gap is the one model-limit point."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (376): no instrument state was edited.",
+        "L3": "PARTLY HOLDS (376): the option 'about four hours shorter' of predict-the-dark is now 'a few hours shorter'; the because still gives the figure, after the answer.",
+        "L4": "HOLDS (376): no body gives a number the step accepts as its answer before the reading.",
+        "L5": "UNCHANGED (376): readout and instructor text were not edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone; no step was re-tasked."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: polish and leak fixes only (register D-R4-376-04). The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "predict-the-dark",
+          "change": "REWORDED: the option 'about four hours shorter' is 'a few hours shorter'."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "869854cf80e458928f1a393bae75db21333a7de609e4161f2d909b05f748ea1f"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -6674,8 +6687,8 @@
         "js/data/investigations/es/the-sun-through-the-year.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 3 },
+      "depths": { "core": 10, "quantitative": 2, "advanced": 1 },
+      "spanish_steps": { "core": 10, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "the-sky", "position": 1 }],
       "courses": [
@@ -6687,22 +6700,58 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds the highest and lowest noon Sun of the year by moving the date, what a different tilt does with the latitude and date held, and how much of the difference between January and July is distance alone once the tilt is taken away. A paragraph could only assert them.",
+        "Q2": "Each step names its row: “Sun’s altitude at noon”, “Length of the day”, “Daily mean sunlight” and the distance row; the held predictions (noon height, smaller tilt) return beside the student's readings.",
+        "Q3": "Instrument, readout and prose use the same words and units: degrees of altitude and tilt, hours of day, W/m².",
+        "Q4": "The student chooses the two dates (a date a fortnight from a solstice, or an equinox, is refused), the tilt to set and what to hold fixed (a reading with the latitude, date or tilt changed is told); deeper, which January and July dates to read with the tilt taken away, and which latitude to back before reading. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative reads the sunlight at two dates with and without the tilt, so the distance's share is a measurement, not squared-ratio arithmetic; advanced predicts the latitude-65 comparison before reading it. The daily-sunlight step keeps its formula (PARTLY arithmetic)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the instrument opens at latitude 40 on the March equinox or the June solstice with the real tilt; no step opens at an accepted value (npm run author:standard).",
+        "L3": "HOLDS: the distance step shows the instrument's distance row first and no longer says the Earth is farther in June or gives the 3 percent; the advanced latitude-65 comparison is chosen before the instrument is read.",
+        "L4": "HOLDS: no body gives the altitudes, the day lengths or the percent before the step that measures them.",
+        "L5": "HOLDS: readout rows gain ids (noonAlt, dayLen, dec, sunDist, insol); no row text names an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-11); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: noon altitudes, day lengths and sunlight are taken from the instrument with Take reading (K1); the tilt is typed.",
+        "T2: the noon-height prediction returns at highest-and-lowest-noon and a new tilt prediction at set-the-tilt (K3).",
+        "T3: set-the-tilt changes one thing and holds the others; the check tells a reading taken with another latitude, date or tilt.",
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: redesigned so the student scans the year for the highest and lowest noon Sun, predicts and sets the tilt, and reads the distance's share at tilt 0 (register D-R4-376-01 and 03). Three steps carry new ids with the 3.0 text in `retired` (release 3.1).",
+      "step_revisions": [
+        {
+          "sid": "highest-and-lowest-noon",
+          "change": "REVISED (was three-noons): the student scans the date slider for the highest and the lowest noon Sun and takes two altitudes; a date inside the window where the altitude differs by less than half a degree is accepted, an equinox date is refused."
+        },
+        {
+          "sid": "predict-the-tilt",
+          "change": "New: a held prediction of the noon Sun with a 10° tilt."
+        },
+        {
+          "sid": "set-the-tilt",
+          "change": "REVISED (was what-if-the-tilt): the student chooses a tilt and reads the noon altitude and the day length with the latitude and date held."
+        },
+        {
+          "sid": "distance-alone",
+          "change": "REVISED (was distance-in-percent, quantitative): at tilt 0 the sunlight in a January and a July date differ by distance alone, instead of the squared-ratio arithmetic."
+        },
+        {
+          "sid": "distance-is-not-it",
+          "change": "REWORDED: the instrument's distance row first; no 'farther in June' sentence and no 3 percent in the options."
+        },
+        {
+          "sid": "polar-summer",
+          "change": "REWORDED: title is 'High latitude beats the equator at midsummer'; the choice is made before the instrument is read."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "6b102c940368aa34ae6bd866cf0e411ae354e5d8a738cd6b4d9dccf2e55c373e"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -6869,22 +6918,63 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds that every star rises about the same few minutes earlier each night, at any latitude, by reading two rising times 30 nights apart on a star and latitude of their own choosing and again on a second choice; then measures the shift against the year's length and sorts the instrument's eight stars by whether they set. A paragraph could only assert the rule the readings show.",
+        "Q2": "Each measure step names its row: the “Rises” row is the one a reading is taken from, and the “Does it rise and set here?” row is where a circumpolar star says why it has no rising time. The held prediction at the second step returns beside the student's own readings at the measure step.",
+        "Q3": "Instrument, readout and prose use the same words: rising time in minutes after noon (a night starts at noon), the same eight stars by name, degrees of latitude and declination.",
+        "Q4": "The student chooses the star and the latitude for each pair of readings and a second star or latitude to test whether the shift depends on them; a circumpolar choice gives no rising time to take and has to be changed, a pair taken at two stars or two latitudes is told, and a star that rises just after noon on night 0 gives a reading that jumps a day and has to be recognised. Deeper: whether the gap to the year's value is inside the readout's rounding, and which star to read next to find where the dividing line falls. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "Quantitative sets the student's own measured shift against 1440 / 366.2422 with the readout's rounding as the uncertainty (arithmetic on the lesson's own number, with a comparison the student judges); advanced sorts the eight stars at latitude 60 and infers the rule from the counts and the latitude slider. The sidereal-time step and the meridian-altitude formula stay arithmetic on given numbers (PARTLY arithmetic)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the instrument opens on night 0 at the default star and latitude 40, neutral; no step opens at an accepted value (npm run author:standard).",
+        "L3": "HOLDS: 'four minutes' is out of the card paragraph, the subtitle, the option text of predict-tomorrow and its because, and the title of why-four-minutes; the first rung of the never-sets hint no longer gives the criterion. The number is stated only after a reading, in a check message or the because of a step after the measurement.",
+        "L4": "HOLDS: the body of when-it-rises-earlier no longer contains a number its answer lies near (21:00 and 19:00, answer 30.5 nights); validate messages speak only after a reading.",
+        "L5": "HOLDS: readout rows gain ids (rise, status, lst) and the rise row a text value for a reading taken from it; no row text names an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the rising times are taken from the instrument with Take reading (K1, provenance kept); the shifts are computed.",
+        "T2: the held prediction (now: the same few minutes for every star and latitude, or a different amount for each) returns at shift-on-two-stars beside the student's readings (K3).",
+        "T3: shift-against-the-year and sort-the-stars carry a `decides` line each; the first is a comparison to rounding, the second a classification followed by an inference.",
+        "T4: the transfer is the second choice of star or latitude in shift-on-two-stars and the inverse question when-it-rises-earlier (a date, not a shift).",
+        "T6: the canvas is quiet (K7): the lone staged Sun is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: redesigned so the student picks the star and the latitude and finds the shift (register D-R4-376-01 and 02). Three steps carry new ids with the 3.0 text in `retired` (release 3.1).",
+      "step_revisions": [
+        {
+          "sid": "shift-on-two-stars",
+          "change": "REVISED (was rise-shift): the student chooses a star and a latitude, reads two rising times 30 nights apart, then repeats on a second choice; the check accepts any star and latitude whose times agree with the shift and handles the wrap at noon."
+        },
+        {
+          "sid": "when-it-rises-earlier",
+          "change": "REVISED (was a-month-on): the arithmetic on the shift just read is dropped; the question asks after how many nights a star rising at 21:00 rises at 19:00."
+        },
+        {
+          "sid": "shift-against-the-year",
+          "change": "REVISED (was sidereal-day, quantitative): the student's own shift is set against 1440 / 366.2422 with the readout's rounding as its uncertainty."
+        },
+        {
+          "sid": "sort-the-stars",
+          "change": "REVISED (was time-above-the-horizon, advanced): classify the eight stars at latitude 60 as always up, rising and setting, or never up, then infer the rule."
+        },
+        {
+          "sid": "predict-tomorrow",
+          "change": "REWORDED: 'four minutes' out of the options and the because; the prediction is now also about a second star or latitude."
+        },
+        {
+          "sid": "why-four-minutes",
+          "change": "REWORDED: title is now 'Why the stars run ahead of the clock'."
+        },
+        {
+          "sid": "never-sets",
+          "change": "REWORDED: the first hint rung points at the status row; the criterion is the second rung."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "3044ed4a83352d9776f130d1e32f8c00056d5a1fd698d1214b5c72ad5e924a0d"
     },
     {
       "id": "investigation:the-turning-sun",
