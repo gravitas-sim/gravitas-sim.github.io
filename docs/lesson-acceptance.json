@@ -409,6 +409,7 @@
       "leakFree": true
     },
     "the-turning-sky": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-turning-sky",
       "object": "panel:sky-turning",
       "control": "sky-turning/nights",
@@ -421,6 +422,7 @@
       "leakFree": true
     },
     "the-sun-through-the-year": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-sun-through-the-year",
       "object": "panel:sky-seasons",
       "control": "sky-seasons/day",
@@ -457,6 +459,7 @@
       "leakFree": true
     },
     "plan-a-night": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.plan-a-night",
       "object": "panel:sky-plan",
       "control": "sky-plan/airmassMax",
