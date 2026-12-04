@@ -176,7 +176,7 @@ their ceilings:
 | `js/i18n/en.rest.js` | 3,137 | 3,137 |
 | `js/data/investigations/measurement-sequence.js` | 3,041 | 3,041 |
 | `js/investigations.js` | 2,921 | 2,921 |
-| `js/data/investigations/stellar-sequence.js` | 2,730 | 2,730 |
+| `js/data/investigations/stellar-sequence.js` | 2,735 | 2,730 |
 | `js/data/investigations/depth/measurement-sequence.js` | 2,714 | 2,714 |
 <!--/fact-block-->
 
