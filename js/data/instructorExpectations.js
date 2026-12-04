@@ -774,8 +774,10 @@ export default {
         'n = 3, mass 1, radius 1: central density 76.4 g/cm³ (within 0.8) and 11.8 million kelvin (within 0.3).',
       'half-the-mass':
         'n = 3: half the mass inside 0.283 of the radius (within 0.012) and a central-to-mean density ratio of 54.2 (within 0.4).',
-      'twice-the-mass':
-        'Mass 2, radius 1: central density 153 g/cm³ (within 1.6) and 23.5 million kelvin (within 0.5).',
+      'choose-the-settings':
+        'Any four settings at n = 3, each differing from the one before in only one of mass and radius, each temperature within 4 percent of 11.76 M ÷ R million kelvin, masses and radii each spread over a factor of two.',
+      'state-the-law':
+        'Exponent of the mass 1 and of the radius −1 (each within 0.12).',
       'a-red-dwarf':
         'n = 3/2, 0.2 solar masses, 0.22 solar radii: 6.74 million kelvin (within 0.15) and a ratio of 5.99 (within 0.06).',
       'no-concentration':
@@ -786,8 +788,10 @@ export default {
         'Luminosity, electron scattering and CNO: predicted exponent 3.00 (within 0.01), fitted 3.16 over 2 to 40 solar masses (within 0.03), scatter 0.143 dex (within 0.01).',
       'low-mass-stars':
         'Kramers and proton-proton: predicted 5.46 (within 0.03), fitted 4.43 over 0.5 to 2 solar masses (within 0.03).',
-      'the-wrong-law':
-        'Kramers with CNO on massive stars: predicted 5.16 (within 0.03), scatter 0.917 dex (within 0.03).',
+      'the-wrong-law-both-ways':
+        'Kramers with proton-proton on 2 to 40 solar masses: scatter 1.05 dex (within 0.04); electron scattering with CNO on 0.5 to 2: 0.352 dex (within 0.02).',
+      'read-the-lightest-star':
+        'Luminosity 0.0394 at 0.5 solar masses and 0.00474 at 0.2 (within 4 percent); the residual follows from the student’s own fit, about 0.84 dex.',
       'radius-scaling':
         'Radius, electron scattering and CNO: predicted 0.789 (within 0.01), fitted 0.546 over 2 to 40 solar masses (within 0.02).',
       lifetimes:
@@ -805,6 +809,8 @@ export default {
       'hydrogen-would-be-different':
         'μₑ = 1: limiting mass 5.82 (within 0.03).',
       'an-iron-core': 'μₑ = 2.15: limiting mass 1.26 (within 0.006).',
+      'against-a-measured-star':
+        'Any central density from 10^7.4 to 10^7.6 (radius 0.008 within 0.0005 solar radii): mass about 1.02 (within 0.06).',
     },
     'the-beat-of-a-star': {
       'the-first-period':

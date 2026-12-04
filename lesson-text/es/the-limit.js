@@ -19,35 +19,53 @@ export default {
       body: `Con una densidad central de 3 millones de g/cm³ (carbono y oxígeno, dos nucleones por electrón) lee la <strong>masa</strong> y el <strong>radio en kilómetros</strong>. Para comparar, la Tierra tiene 6.371 km de radio.`,
       fields: [{ label: 'Masa' }, { label: 'Radio' }],
     },
-    'predict-the-squeeze': {
-      title: 'Aprieta el centro',
-      body: `Imagina ahora una enana blanca cuya densidad central es unas trescientas veces mayor, mil millones de g/cm³. Todavía no cambies el instrumento.`,
+    'predict-the-mass-gain': {
+      title: '¿Más compresión da más masa?',
+      body: `Imagina ahora una enana blanca cuya densidad central es unas trescientas veces mayor que la de la enana típica, mil millones de g/cm³. Trescientas veces la densidad empaqueta más materia, pero también crece el peso sobre los electrones. Todavía no cambies el instrumento.`,
       prompt: 'Comparada con la enana típica, tendrá&hellip;',
       options: [
-        'más masa y más radio',
-        'más masa y menos radio',
-        'menos masa y menos radio',
-        'la misma masa y el mismo radio',
+        'unas trescientas veces la masa, en una estrella más grande',
+        'unas dos veces la masa, en una estrella más pequeña',
+        'más o menos la misma masa, en una estrella más pequeña',
+        'menos masa, en una estrella más pequeña',
       ],
       hints: [
+        '¿Tiene una estrella trescientas veces más densa en el centro también trescientas veces la masa? Piensa de qué es suma la masa.',
         'Más densidad central significa que hay más estrella apretada, pero también crece el peso sobre los electrones.',
       ],
       because:
-        'Más masa y menos radio. Una enana blanca más masiva comprime más a sus electrones, que resisten acercándose, y la estrella se encoge: las enanas blancas más pesadas son más pequeñas. El paso siguiente lo mide.',
+        'Unas dos veces la masa, en una estrella más pequeña: trescientas veces la densidad central no compra trescientas veces la masa. Una enana blanca más masiva comprime más a sus electrones, que resisten acercándose, y la estrella se encoge, así que casi toda la densidad extra va a una estrella más pequeña y poca a más masa. Los pasos siguientes lo miden.',
     },
     'a-dense-dwarf': {
       title: 'Una enana blanca densa',
       body: `Pon la densidad central en <strong>10⁹</strong> g/cm³ y lee la masa y el radio en kilómetros.`,
       fields: [{ label: 'Masa' }, { label: 'Radio' }],
     },
+    'the-mass-gain-compared': {
+      title: 'Tu predicción y la enana densa',
+      body: `Debajo están tu predicción y la masa que leíste a mil millones de g/cm³.`,
+      compare:
+        'Pon tu predicción junto a la masa que leíste: trescientas veces la densidad central compró algo más del doble de masa.',
+    },
     'the-ceiling': {
       title: 'El techo',
       body: `Sube la densidad central otras cien veces, hasta <strong>10¹¹</strong> g/cm³ (el final del deslizador). Lee la masa y la <strong>masa límite</strong> que da el instrumento para esta composición, que es hacia donde va la curva.`,
       fields: [{ label: 'Masa' }, { label: 'Masa límite' }],
     },
+    'against-a-measured-star': {
+      title: 'Frente a una enana blanca medida',
+      body: `Sirio B, la compañera enana blanca de la estrella más brillante del cielo nocturno, se ha medido en unas <strong>1,0 masas solares</strong> y unos <strong>0,008 radios solares</strong>. Son cifras redondas, aproximadas: esta investigación no cita una medición publicada para ellas. Pon a prueba el modelo con ellas.
+             \n\nEl instrumento empieza en una densidad central que no es la respuesta. Mueve la densidad central hasta que el radio del modelo coincida con 0,008 radios solares (la fila <em>Radio</em>, en radios solares), luego lee la masa del modelo a esa densidad y ponla junto a la medida. Mantén dos nucleones por electrón. Escribe la potencia de diez de la densidad central en la que te quedaste (un ajuste de 7 son 10<sup>7</sup> g/cm³), el radio y la masa.`,
+      fields: [
+        { label: 'Densidad central, log₁₀ de g/cm³' },
+        { label: 'Radio' },
+        { label: 'Masa a esa densidad' },
+      ],
+      tip: 'Sirve cualquier densidad central dentro de la tolerancia del radio: los deslizadores avanzan en pasos de una décima de potencia de diez.',
+    },
     'why-a-limit': {
       title: 'Por qué un límite',
-      body: `El momento de Fermi central, en unidades de mₑc, es 37 a esta densidad: los electrones de lo alto del gas se mueven casi a la velocidad de la luz. A baja densidad la presión degenerada crece como ρ<sup>5/3</sup>; cuando los electrones son relativistas crece solo como ρ<sup>4/3</sup>.`,
+      body: `Lee la fila <em>Momento de Fermi central, en unidades de mₑc</em> a esta densidad: cuando está muy por encima de 1, los electrones de lo alto del gas se mueven casi a la velocidad de la luz. A baja densidad la presión degenerada crece como ρ<sup>5/3</sup>; cuando los electrones son relativistas crece solo como ρ<sup>4/3</sup>.`,
       prompt: '¿Qué afirmación explica la masa límite?',
       options: [
         'Por encima de esa masa la estrella se queda sin combustible nuclear y se desploma',
@@ -64,6 +82,7 @@ export default {
         },
       ],
       hints: [
+        '¿Arde algo en una enana blanca? ¿Cuál de las cuatro afirmaciones necesita un combustible?',
         'Compara el exponente de la presión frente a la densidad con el que necesita la gravedad. ¿Cuál gana en el límite?',
       ],
       because:
@@ -81,7 +100,7 @@ export default {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: `Los electrones degenerados sostienen a una enana blanca, y como se acercan más cuando la estrella es más pesada, una enana blanca más pesada es más pequeña: 0,6 masas solares en una bola del tamaño de un planeta, 1,4 en menos de 3.000 kilómetros. La masa no crece sin fin: cuando los electrones son relativistas, su presión deja de seguir el ritmo de la gravedad, y la masa se acerca a 5,8 ÷ μₑ² masas solares, 1,46 para carbono y oxígeno. El modelo es frío e ideal, así que deja fuera las interacciones de los iones, las capas de composición, la temperatura y la relatividad de la propia estrella; una enana blanca real es unos pocos por ciento más pequeña que el modelo, y su límite queda algo más bajo por las inestabilidades que el modelo no tiene.`,
+      body: `Los electrones degenerados sostienen a una enana blanca, y como se acercan más cuando la estrella es más pesada, una enana blanca más pesada es más pequeña: 0,6 masas solares en una bola del tamaño de un planeta, 1,4 en menos de 3.000 kilómetros. La masa no crece sin fin: cuando los electrones son relativistas, su presión deja de seguir el ritmo de la gravedad, y la masa se acerca a 5,8 ÷ μₑ² masas solares, 1,46 para carbono y oxígeno. Frente a las cifras redondas de Sirio B, una enana blanca medida, el modelo reprodujo su radio con una masa a pocos por ciento de la citada. El modelo es frío e ideal, así que deja fuera las interacciones de los iones, las capas de composición, la temperatura y la relatividad de la propia estrella; una enana blanca real es unos pocos por ciento más pequeña que el modelo, y su límite queda algo más bajo por las inestabilidades que el modelo no tiene.`,
     },
   },
 };

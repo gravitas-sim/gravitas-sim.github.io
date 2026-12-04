@@ -84,6 +84,16 @@
       "iron": {
         "control": "dist"
       }
+    },
+    "the-limit/against-a-measured-star": {
+      "logrho": {
+        "control": "logRho"
+      }
+    },
+    "the-limit/the-ninety-nine-percent-density": {
+      "logrho": {
+        "control": "logRho"
+      }
     }
   }
 }

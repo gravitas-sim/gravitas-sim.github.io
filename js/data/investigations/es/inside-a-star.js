@@ -33,7 +33,8 @@ export default {
     },
     {
       title: 'El centro del Sol, como politropo',
-      body: `Con <em>n</em> = 3, una masa solar y un radio solar, lee la <strong>densidad central</strong> y la <strong>temperatura central</strong>. El instrumento da la temperatura en kelvin; escríbela en millones de kelvin.`,
+      body: `Con <em>n</em> = 3, una masa solar y un radio solar, lee la <strong>densidad central</strong> y la <strong>temperatura central</strong>. El instrumento da la temperatura en kelvin y otra vez en millones de kelvin, la unidad que se pide aquí.
+             \n\nPulsa <strong>Tomar la lectura</strong> junto a un campo para copiar la fila en él, o escribe tú el número.`,
       fields: [
         { label: 'Densidad central' },
         { label: 'Temperatura central, millones de K' },
@@ -48,16 +49,58 @@ export default {
       ],
     },
     {
-      title: 'El doble de masa en el mismo tamaño',
-      body: `Deja el radio en 1 radio solar y pon la masa en <strong>2</strong> masas solares. Lee la densidad central y la temperatura central (en millones de kelvin). Compara cada una con los valores de una masa solar.`,
+      title: '¿Qué centro es más caliente?',
+      body: `Has leído el centro del Sol. Otras dos estrellas se modelan igual (<em>n</em> = 3) y cada una difiere del Sol en una sola cosa: una tiene <strong>el doble de masa en el mismo radio</strong>, la otra tiene <strong>la misma masa comprimida a la mitad del radio</strong>. Todavía no muevas el instrumento.`,
+      prompt: 'Comparados con el centro del Sol, los dos centros serán&hellip;',
+      options: [
+        'la estrella con el doble de masa es la más caliente, y reducir el radio a la mitad cambia la temperatura mucho menos',
+        'la estrella comprimida a la mitad del radio es la más caliente, y duplicar la masa cambia la temperatura mucho menos',
+        'igual de calientes, ambos unas dos veces el del Sol',
+        'igual de calientes, ambos unas cuatro veces el del Sol',
+      ],
+      hints: [
+        'Pregúntate qué hace cada cambio al peso que presiona el centro, y qué hace a lo lejos que está ese peso del centro.',
+      ],
+      because:
+        'Igual de calientes, unas dos veces el del Sol: los dos centros marcan 23,5 millones de kelvin. Más masa significa más peso que sostener, y un radio menor acerca ese peso al centro, y la temperatura responde a los dos en la misma proporción. El paso siguiente te deja mover uno cada vez y verlo por ti mismo.',
+    },
+    {
+      title: 'Cuatro ajustes a tu elección',
+      body: `Mantén <em>n</em> = 3 y elige <strong>cuatro ajustes</strong> de la masa y el radio. Cada ajuste debe diferir del anterior en <strong>uno solo</strong> de los dos: mueve la masa y deja el radio, o mueve el radio y deja la masa. Mueve los dos en algún punto de tus cuatro, y reparte cada uno en un factor de dos o más.
+             \n\nPara cada ajuste, escribe la masa y el radio que pusiste y pulsa <strong>Tomar la lectura</strong> junto a la temperatura para copiar la fila <em>Temperatura central, en millones de kelvin</em>.`,
       fields: [
-        { label: 'Densidad central' },
-        { label: 'Temperatura central, millones de K' },
+        { label: 'Masa 1' },
+        { label: 'Radio 1' },
+        { label: 'Temperatura central 1, millones de K' },
+        { label: 'Masa 2' },
+        { label: 'Radio 2' },
+        { label: 'Temperatura central 2, millones de K' },
+        { label: 'Masa 3' },
+        { label: 'Radio 3' },
+        { label: 'Temperatura central 3, millones de K' },
+        { label: 'Masa 4' },
+        { label: 'Radio 4' },
+        { label: 'Temperatura central 4, millones de K' },
+      ],
+      tip: 'Sirven cuatro ajustes cualesquiera, con tal de que cada uno difiera del anterior en un solo deslizador y el intervalo sea amplio.',
+    },
+    {
+      title: 'Cómo sigue la temperatura del centro a la masa y al radio',
+      body: `Mira las filas donde solo se movió la masa, y luego las filas donde solo se movió el radio. Si la temperatura central sigue <em>T</em> ∝ <em>M</em><sup><em>a</em></sup><em>R</em><sup><em>b</em></sup>, ¿cuáles son los dos exponentes <em>a</em> y <em>b</em>? Toma cada uno de tus propios pares de lecturas: el exponente es el logaritmo de la razón de las temperaturas dividido por el logaritmo de la razón de las masas (o de los radios).`,
+      fields: [
+        { label: 'Exponente de la masa, a' },
+        { label: 'Exponente del radio, b' },
       ],
     },
     {
+      title: 'Tu predicción y tus cuatro lecturas',
+      body: `Debajo están tu predicción y las cuatro temperaturas que leíste.`,
+      compare:
+        'Pon tu predicción junto a las lecturas: la estrella con el doble de masa y la estrella con la mitad del radio siguen la misma ley, T ∝ M ÷ R, así que cada una duplica la temperatura.',
+    },
+    {
       title: 'Por qué el centro es caliente',
-      body: `Nada en el modelo produce energía: la temperatura sale del equilibrio entre peso y presión, para un gas de iones y electrones cuya presión es ρkT ÷ (μm). Duplicar la masa con el mismo radio duplicó la temperatura central.`,
+      body: `Nada en el modelo produce energía, y aun así tus cuatro lecturas siguen una ley de la masa y el radio. La temperatura sale del equilibrio entre peso y presión, para un gas de iones y electrones cuya presión es ρkT ÷ (μm). Di qué te dice esa ley sobre de dónde viene el calor del centro.`,
       prompt: '¿Qué afirmación explica el centro caliente?',
       options: [
         'El centro es caliente porque la fusión nuclear lo calienta',
@@ -71,6 +114,7 @@ export default {
         },
       ],
       hints: [
+        '¿Qué cambiaste en cada uno de tus cuatro ajustes, y cambiaste alguna vez algo que produzca energía?',
         'El modelo no tiene fuente de energía. ¿Qué queda que pueda fijar la temperatura?',
       ],
       because:
@@ -78,7 +122,7 @@ export default {
     },
     {
       title: 'Una enana roja tiene otra forma',
-      body: `Carga “Una enana roja como n = 3/2”: 0,2 masas solares en 0,22 radios solares. Una estrella convectiva de arriba abajo está menos condensada en el centro. Lee la temperatura central (en millones de kelvin) y cuántas veces es más denso el centro que la media.`,
+      body: `El instrumento se ha puesto por ti en una enana roja como <em>n</em> = 3/2: 0,2 masas solares en 0,22 radios solares. Una estrella convectiva de arriba abajo está menos condensada en el centro. Lee la temperatura central (en millones de kelvin) y cuántas veces es más denso el centro que la media.`,
       fields: [
         { label: 'Temperatura central, millones de K' },
         { label: 'Densidad central ÷ densidad media' },
@@ -86,7 +130,7 @@ export default {
     },
     {
       title: 'El límite sin concentración',
-      body: `Carga “Densidad uniforme, n = 0”: una bola de la misma densidad en todo su interior. Lee la densidad central dividida por la densidad media y el radio que contiene la mitad de la masa. Una bola uniforme tiene la mitad de su masa dentro del radio cuyo volumen es la mitad del de la estrella.`,
+      body: `El instrumento se ha puesto por ti en una bola uniforme, <em>n</em> = 0: la misma densidad en todo su interior. Lee la densidad central dividida por la densidad media y el radio que contiene la mitad de la masa. Una bola uniforme tiene la mitad de su masa dentro del radio cuyo volumen es la mitad del de la estrella.`,
       fields: [
         { label: 'Densidad central ÷ densidad media' },
         { label: 'Radio que contiene la mitad de la masa' },
@@ -94,7 +138,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: `Una estrella se sostiene por la presión contra su propio peso, y un politropo es la forma que toma ese equilibrio cuando la presión sigue a la densidad como una potencia. Para el Sol esa forma tiene un centro unas cincuenta veces más denso que la media y de unos doce millones de kelvin, que sale solo del peso y crece como la masa entre el radio. El modelo deja fuera de dónde viene la energía, cómo sale (opacidad y convección) y la presión de radiación que importa por encima de unas diez masas solares, así que describe formas, no estrellas. La investigación siguiente pregunta hasta dónde llega una escala simple de esas ideas en toda la secuencia principal.`,
+      body: `Una estrella se sostiene por la presión contra su propio peso, y un politropo es la forma que toma ese equilibrio cuando la presión sigue a la densidad como una potencia. Para el Sol esa forma tiene un centro unas cincuenta veces más denso que la media y de unos doce millones de kelvin, que sale solo del peso y, en las lecturas que tomaste, crece como la masa entre el radio. El modelo deja fuera de dónde viene la energía, cómo sale (opacidad y convección) y la presión de radiación que importa por encima de unas diez masas solares, así que describe formas, no estrellas. La investigación siguiente pregunta hasta dónde llega una escala simple de esas ideas en toda la secuencia principal.`,
     },
   ],
 };

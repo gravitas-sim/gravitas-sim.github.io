@@ -16,17 +16,17 @@
 // is cold and ideal.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'dwarf', name: 'A white dwarf', teffK: 12000, lumSun: 0.003 },
-    { role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 },
-  ],
-};
-const WD = (values = {}) => ({ id: 'wd-mass-radius', values });
+// The canvas is quiet for the whole lesson: the instrument is the subject, and
+// a white dwarf and a Sun that it does not drive would only look like part of it.
+const WD = (values = {}, more = {}) => ({
+  id: 'wd-mass-radius',
+  values,
+  ...more,
+});
 const TYPICAL = { logRho: 6.5, muE: 2 };
+
+/** The step this lesson replaced, with its successor and what it asked, in both languages. */
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 const THE_LIMIT = {
   id: 'the-limit',
@@ -43,6 +43,19 @@ const THE_LIMIT = {
   prerequisites: ['inside-a-star'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'the-diminishing-return': WAS(
+      'the-ninety-nine-percent-density',
+      'Find how much mass a hundredfold increase of central density, from 10⁹ to 10¹¹ g/cm³, added, as a percentage of 1.367 solar masses.',
+      'Hallar cuánta masa añadió un aumento de cien veces de la densidad central, de 10⁹ a 10¹¹ g/cm³, como porcentaje de 1,367 masas solares.'
+    ),
+    'predict-the-squeeze': WAS(
+      'predict-the-mass-gain',
+      'Predict whether a white dwarf with a central density about three hundred times higher has a larger mass and a smaller radius, a smaller mass and a smaller radius, or the same.',
+      'Predecir si una enana blanca con una densidad central unas trescientas veces mayor tiene mayor masa y menor radio, menor masa y menor radio, o lo mismo.'
+    ),
+  },
   objectives: [
     'Say what holds a white dwarf up and why its radius falls as its mass rises',
     'Measure the mass and radius of a model white dwarf from its central density',
@@ -52,7 +65,7 @@ const THE_LIMIT = {
   steps: [
     {
       sid: 'a-star-held-up-by-electrons',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
       title: 'A star held up by electrons',
       body: `A star that has stopped burning fuel has nothing to keep it hot. A
@@ -72,7 +85,6 @@ const THE_LIMIT = {
     },
     {
       sid: 'a-typical-dwarf',
-      stage: STARS,
       type: 'measure',
       title: 'A typical white dwarf',
       body: `With a central density of 3 million g/cm³ (carbon and oxygen,
@@ -80,8 +92,20 @@ const THE_LIMIT = {
              <strong>radius in kilometers</strong>. For comparison, the Earth is
              6,371 km in radius.`,
       fields: [
-        { id: 'm', label: 'Mass', unit: 'M☉', want: '0.60' },
-        { id: 'r', label: 'Radius', unit: 'km', want: '8860' },
+        {
+          id: 'm',
+          label: 'Mass',
+          unit: 'M☉',
+          want: '0.60',
+          source: { tool: 'mass' },
+        },
+        {
+          id: 'r',
+          label: 'Radius',
+          unit: 'km',
+          want: '8860',
+          source: { tool: 'radiusKm' },
+        },
       ],
       validate: v => {
         if (![v.m, v.r].every(Number.isFinite)) return null;
@@ -98,42 +122,55 @@ const THE_LIMIT = {
             'Use the preset “A typical dwarf, 0.6 solar masses” (central density 3.2 million g/cm³, two nucleons per electron), then read “Mass” and “Radius, in kilometers”.',
         };
       },
-      tool: WD(TYPICAL),
+      tool: WD(TYPICAL, { start: { logRho: 8, muE: 2 } }),
     },
     {
-      sid: 'predict-the-squeeze',
-      stage: STARS,
+      sid: 'predict-the-mass-gain',
       type: 'predict',
-      reveal: 'a-dense-dwarf',
-      title: 'Squeeze the center',
+      reveal: 'the-mass-gain-compared',
+      title: 'Does more squeeze buy more mass?',
       body: `Now imagine a white dwarf whose central density is about three
-             hundred times higher, one billion g/cm³. Do not change the
+             hundred times higher than the typical dwarf’s, one billion
+             g/cm³. Three hundred times the density packs in more matter, but
+             the weight on the electrons grows too. Do not change the
              instrument yet.`,
       prompt: 'Compared with the typical dwarf, it will have&hellip;',
       options: [
-        'a larger mass and a larger radius',
-        'a larger mass and a smaller radius',
-        'a smaller mass and a smaller radius',
-        'the same mass and radius',
+        'about three hundred times the mass, in a larger star',
+        'about twice the mass, in a smaller star',
+        'about the same mass, in a smaller star',
+        'a smaller mass, in a smaller star',
       ],
       answer: 1,
       hints: [
+        'Does a star that is three hundred times as dense at its center also have three hundred times the mass? Think about what the mass is the sum of.',
         'More central density means more of the star is packed in, but the weight on the electrons also grows.',
       ],
       because:
-        'A larger mass and a smaller radius. A more massive white dwarf presses its electrons harder, they resist by getting closer together, and the star shrinks: heavier white dwarfs are smaller. The next step measures it.',
+        'About twice the mass, in a smaller star: three hundred times the central density does not buy three hundred times the mass. A more massive white dwarf presses its electrons harder, they resist by getting closer together, and the star shrinks, so most of the extra density goes into a smaller star and little into more mass. The next steps measure it.',
       tool: WD(TYPICAL),
     },
     {
       sid: 'a-dense-dwarf',
-      stage: STARS,
       type: 'measure',
       title: 'A dense white dwarf',
       body: `Set the central density to <strong>10⁹</strong> g/cm³ and read the
              mass and the radius in kilometers.`,
       fields: [
-        { id: 'm', label: 'Mass', unit: 'M☉', want: '1.37' },
-        { id: 'r', label: 'Radius', unit: 'km', want: '2470' },
+        {
+          id: 'm',
+          label: 'Mass',
+          unit: 'M☉',
+          want: '1.37',
+          source: { tool: 'mass' },
+        },
+        {
+          id: 'r',
+          label: 'Radius',
+          unit: 'km',
+          want: '2470',
+          source: { tool: 'radiusKm' },
+        },
       ],
       validate: v => {
         if (![v.m, v.r].every(Number.isFinite)) return null;
@@ -150,11 +187,21 @@ const THE_LIMIT = {
             'Set “Central density” to 10⁹ g/cm³ (slider at 9) with two nucleons per electron, then read “Mass” and “Radius, in kilometers”.',
         };
       },
+      tool: WD({ logRho: 9, muE: 2 }, { start: { logRho: 7, muE: 2 } }),
+    },
+    {
+      sid: 'the-mass-gain-compared',
+      type: 'read',
+      title: 'Your prediction and the dense dwarf',
+      body: `Your prediction, and the mass you read at one billion g/cm³, are
+             below.`,
+      evidence: [{ step: 'a-dense-dwarf', field: 'm' }],
+      compare:
+        'Set your prediction beside the mass you read: three hundred times the central density bought a little over twice the mass.',
       tool: WD({ logRho: 9, muE: 2 }),
     },
     {
       sid: 'the-ceiling',
-      stage: STARS,
       type: 'measure',
       title: 'The ceiling',
       body: `Raise the central density another hundred times, to
@@ -162,8 +209,20 @@ const THE_LIMIT = {
              and the <strong>limiting mass</strong> the instrument lists for this
              composition, which is where the curve is heading.`,
       fields: [
-        { id: 'm', label: 'Mass', unit: 'M☉', want: '1.45' },
-        { id: 'limit', label: 'Limiting mass', unit: 'M☉', want: '1.456' },
+        {
+          id: 'm',
+          label: 'Mass',
+          unit: 'M☉',
+          want: '1.45',
+          source: { tool: 'mass' },
+        },
+        {
+          id: 'limit',
+          label: 'Limiting mass',
+          unit: 'M☉',
+          want: '1.456',
+          source: { tool: 'limit' },
+        },
       ],
       validate: v => {
         if (![v.m, v.limit].every(Number.isFinite)) return null;
@@ -183,17 +242,87 @@ const THE_LIMIT = {
             'Set “Central density” to 10¹¹ g/cm³ (the end of the slider) with two nucleons per electron, then read “Mass” and “Limiting mass for this μₑ”.',
         };
       },
-      tool: WD({ logRho: 11, muE: 2 }),
+      tool: WD({ logRho: 11, muE: 2 }, { start: { logRho: 9, muE: 2 } }),
+    },
+    {
+      sid: 'against-a-measured-star',
+      type: 'measure',
+      title: 'Against a measured white dwarf',
+      body: `Sirius B, the white-dwarf companion of the brightest star in the
+             night sky, has been measured at about <strong>1.0 solar
+             masses</strong> and about <strong>0.008 solar radii</strong>.
+             These are round figures, approximate: this lesson does not cite a
+             published measurement for them. Test the model against them.
+             \n\nThe instrument starts at a central density that is not the
+             answer. Move the central density until the model’s radius matches
+             0.008 solar radii (the <em>Radius</em> row, in solar radii), then
+             read the model’s mass at that density and set it beside the
+             measured one. Keep two nucleons per electron. Enter the power of
+             ten of the central density you settled on (a setting of 7 is
+             10<sup>7</sup> g/cm³), the radius and the mass.`,
+      fields: [
+        {
+          id: 'logrho',
+          label: 'Central density, log₁₀ of g/cm³',
+          unit: '',
+          want: '7.5',
+        },
+        {
+          id: 'r',
+          label: 'Radius',
+          unit: 'R☉',
+          want: '0.0080',
+          source: { tool: 'radius' },
+        },
+        {
+          id: 'm',
+          label: 'Mass at that density',
+          unit: 'M☉',
+          want: '1.02',
+          source: { tool: 'mass' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.logrho, v.r, v.m].every(Number.isFinite)) return null;
+        const at = got.m?.s ?? got.r?.s;
+        if (at && at.muE !== 2) {
+          return {
+            level: 'warn',
+            message:
+              'Set the nucleons per electron back to 2, the value for carbon and oxygen, and read the radius and the mass again.',
+          };
+        }
+        if (Math.abs(v.r - 0.008) > 0.0005) {
+          return {
+            level: 'warn',
+            message:
+              'The model’s radius at that density is not the measured one yet. Move the central density up to shrink the star and down to enlarge it, until the Radius row is 0.008 solar radii.',
+          };
+        }
+        if (v.logrho < 7.35 || v.logrho > 7.65 || Math.abs(v.m - 1.02) > 0.06) {
+          return {
+            level: 'warn',
+            message:
+              'The density and the mass you entered do not belong to the radius you matched. Set the density you entered, and read the radius and the mass there.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'The model matches the radius at a central density near 3 × 10⁷ g/cm³, and there its mass is about 1.02 solar masses: within a few percent of the round figure for the measured star. The model uses nothing about Sirius B; it agrees because electron degeneracy fixes mass and radius together. The measured values are approximate here, so the agreement is only as good as they are.',
+        };
+      },
+      tool: WD({ logRho: 7.5, muE: 2 }, { start: { logRho: 6, muE: 2 } }),
+      tip: 'Any central density inside the radius tolerance will do: the sliders move in steps of a tenth of a power of ten.',
     },
     {
       sid: 'why-a-limit',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why a limit',
-      body: `The central Fermi momentum, in units of mₑc, is 37 at this density:
-             the electrons at the top of the gas move at nearly the speed of
-             light. At low density the degenerate pressure rises as ρ<sup>5/3</sup>;
+      body: `Read the row <em>Central Fermi momentum, in units of mₑc</em> at
+             this density: when it is well above 1, the electrons at the top of
+             the gas move at nearly the speed of light. At low density the degenerate pressure rises as ρ<sup>5/3</sup>;
              when the electrons are relativistic it rises only as ρ<sup>4/3</sup>.`,
       prompt: 'Which statement explains the limiting mass?',
       options: [
@@ -216,6 +345,7 @@ const THE_LIMIT = {
         },
       ],
       hints: [
+        'Is anything burning in a white dwarf? Which of the four statements needs a fuel?',
         'Compare the exponent of pressure against density with the exponent gravity needs. Which one wins at the limit?',
       ],
       because:
@@ -224,14 +354,19 @@ const THE_LIMIT = {
     },
     {
       sid: 'hydrogen-would-be-different',
-      stage: STARS,
       type: 'measure',
       title: 'If the star were hydrogen',
       body: `The limit depends on how many nucleons ride along with each electron,
              μₑ: 2 for carbon, oxygen and helium, 1 for hydrogen. Load “A
              hypothetical hydrogen star, μₑ = 1” and read the limiting mass.`,
       fields: [
-        { id: 'limit', label: 'Limiting mass', unit: 'M☉', want: '5.82' },
+        {
+          id: 'limit',
+          label: 'Limiting mass',
+          unit: 'M☉',
+          want: '5.82',
+          source: { tool: 'limit' },
+        },
       ],
       validate: v => {
         if (!Number.isFinite(v.limit)) return null;
@@ -248,11 +383,10 @@ const THE_LIMIT = {
             'Use the preset “A hypothetical hydrogen star, μₑ = 1”, then read “Limiting mass for this μₑ”.',
         };
       },
-      tool: WD({ logRho: 8, muE: 1 }),
+      tool: WD({ logRho: 8, muE: 1 }, { start: { logRho: 8, muE: 2 } }),
     },
     {
       sid: 'an-iron-core',
-      stage: STARS,
       type: 'measure',
       title: 'An iron core',
       body: `The core of a very massive star ends as iron, with 56 nucleons for
@@ -260,7 +394,13 @@ const THE_LIMIT = {
              <strong>2.15</strong> and read the limiting mass, which is why such
              a core collapses a little below the white-dwarf limit.`,
       fields: [
-        { id: 'limit', label: 'Limiting mass', unit: 'M☉', want: '1.26' },
+        {
+          id: 'limit',
+          label: 'Limiting mass',
+          unit: 'M☉',
+          want: '1.26',
+          source: { tool: 'limit' },
+        },
       ],
       validate: v => {
         if (!Number.isFinite(v.limit)) return null;
@@ -277,11 +417,10 @@ const THE_LIMIT = {
             'Set “Nucleons per electron, μₑ” to 2.15 and read “Limiting mass for this μₑ”.',
         };
       },
-      tool: WD({ logRho: 11, muE: 2.15 }),
+      tool: WD({ logRho: 11, muE: 2.15 }, { start: { logRho: 11, muE: 2 } }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `Degenerate electrons hold a white dwarf up, and because they get
@@ -290,7 +429,9 @@ const THE_LIMIT = {
              3,000 kilometers. The mass does not grow without end: when
              the electrons are relativistic, their pressure stops keeping pace
              with gravity, and the mass approaches 5.8 ÷ μₑ² solar masses, 1.46
-             for carbon and oxygen. The model is cold and ideal, so it leaves
+             for carbon and oxygen. Set against the round figures for Sirius B,
+             a measured white dwarf, the model reproduced its radius at a mass
+             within a few percent of the quoted one. The model is cold and ideal, so it leaves
              out ion interactions, composition layers, temperature and
              relativity of the star itself; a real white dwarf is a few percent
              smaller than the model, and its limit is set a little lower by

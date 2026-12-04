@@ -456,8 +456,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/inside-a-star.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 12,
+    gradedCount: 9,
     objectiveCount: 4,
   },
   {
@@ -465,12 +465,12 @@ export const MANIFEST = [
     title: 'Escalar la secuencia principal',
     subtitle:
       'Lo que predice un argumento de escala y lo que dicen los modelos MIST',
-    duration: '20-25 min',
+    duration: '30-35 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/scaling-the-main-sequence.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 15,
+    gradedCount: 11,
     objectiveCount: 4,
   },
   {
@@ -481,8 +481,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-limit.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 11,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {

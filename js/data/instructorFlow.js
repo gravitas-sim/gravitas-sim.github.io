@@ -1533,9 +1533,9 @@ export default {
         text: 'The Sun as a polytrope: 76 g/cm³ and 11.8 million kelvin at the center, half the mass inside 0.28 of the radius.',
       },
       {
-        from: 'twice-the-mass',
+        from: 'predict-the-centre-temperature',
         to: 'why-the-center-is-hot',
-        text: 'Twice the mass in the same size doubles the temperature; why the center is hot from weight alone.',
+        text: 'Students predict, then choose four one-slider settings: the center’s temperature follows M ÷ R, from weight alone.',
       },
       {
         from: 'a-red-dwarf',
@@ -1560,9 +1560,14 @@ export default {
         text: 'Massive stars follow L ∝ M³ to 5 percent; low-mass stars are a unit shallower than predicted.',
       },
       {
-        from: 'the-wrong-law',
+        from: 'predict-the-wrong-pairing',
         to: 'why-no-single-exponent',
-        text: 'The wrong opacity gives six times the scatter; why no single exponent holds.',
+        text: 'Each law on the wrong stars: the low-mass law is far worse; why no single exponent holds.',
+      },
+      {
+        from: 'predict-the-lightest-star',
+        to: 'the-lightest-star-compared',
+        text: 'Carry the low-mass line to 0.2 solar masses: the residual shows where the law stops.',
       },
       {
         from: 'radius-scaling',
@@ -1587,14 +1592,14 @@ export default {
         text: 'A star held up by degenerate electrons; a typical dwarf is 0.6 solar masses in 8,900 km.',
       },
       {
-        from: 'predict-the-squeeze',
-        to: 'a-dense-dwarf',
-        text: 'Students predict that squeezing gives more mass and less radius; 1.37 solar masses in 2,470 km.',
+        from: 'predict-the-mass-gain',
+        to: 'the-mass-gain-compared',
+        text: 'Students predict what 300 times the density buys; 1.37 solar masses in 2,470 km.',
       },
       {
         from: 'the-ceiling',
         to: 'why-a-limit',
-        text: 'The mass climbs toward 1.456 and never passes; relativistic electrons explain why.',
+        text: 'The mass climbs toward 1.456 and never passes; the model checked against Sirius B (round figures); relativistic electrons explain why.',
       },
       {
         from: 'hydrogen-would-be-different',

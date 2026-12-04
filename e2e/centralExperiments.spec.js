@@ -2880,27 +2880,32 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'inside-a-star',
       title:
-        'inside-a-star: twice the mass in the same size doubles the mean density @accepts:ce.inside-a-star',
-      row: /Mean density/,
+        'inside-a-star: twice the mass at the same radius doubles the central temperature @accepts:ce.inside-a-star',
+      row: /Central temperature, in millions of kelvin/,
       values: [
-        [0, 1.41, 0.03],
-        [0.3, 2.81, 0.05],
+        [0, 11.76, 0.15],
+        [0.3, 23.5, 0.3],
       ],
     },
     {
       id: 'scaling-the-main-sequence',
       title:
-        'scaling-the-main-sequence: Kramers opacity predicts a steeper luminosity law than electron scattering @accepts:ce.scaling-the-main-sequence',
-      row: /Exponent the scaling predicts/,
+        'scaling-the-main-sequence: the low-mass law scatters the massive stars eleven-fold, the electron-scattering law does not @accepts:ce.scaling-the-main-sequence',
+      row: /Scatter about the predicted exponent, 2 to 40 solar masses/,
+      // The step opens on the radius, with electron scattering and the CNO cycle: choose luminosity and the proton-proton chain first.
+      first: [
+        ['quantity', 0],
+        ['energy', 0],
+      ],
       values: [
-        [1, 3, 0.02],
-        [0, 5.16, 0.03],
+        [0, 1.052, 0.04],
+        [1, 0.143, 0.02],
       ],
     },
     {
       id: 'the-limit',
       title:
-        'the-limit: a denser white dwarf is a smaller one @accepts:ce.the-limit',
+        'the-limit: a denser white dwarf is a smaller one, with about twice the mass @accepts:ce.the-limit',
       row: /Radius, in kilometers/,
       values: [
         [6.5, 8864, 120],
@@ -2922,6 +2927,8 @@ test.describe('the central experiment of each investigation', () => {
       await commitPredictionHeld(page, predict);
 
       await walkToSid(page, plan, measureSid);
+      for (const [other, value] of c.first ?? [])
+        await setControl(page, other, value);
       const seen = [];
       for (const [value, want, tol] of c.values) {
         await setControl(page, control, value);
