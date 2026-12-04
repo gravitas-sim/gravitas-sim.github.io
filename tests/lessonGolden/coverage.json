@@ -17,7 +17,8 @@
     "extending-an-experiment",
     "propose-an-observation",
     "retrograde-motion",
-    "the-saturated-star"
+    "the-saturated-star",
+    "why-venus-is-hot"
   ],
   "lessonGain": {
     "keplers-laws": [
@@ -239,6 +240,9 @@
     ],
     "the-saturated-star": [
       "depth-step:advanced/predict"
+    ],
+    "why-venus-is-hot": [
+      "key:read.decides"
     ]
   },
   "activities": [
@@ -310,16 +314,16 @@
   ],
   "totals": {
     "investigations": 124,
-    "steps": 2026,
+    "steps": 2034,
     "activityCuts": 6,
-    "lessonTokens": 184,
+    "lessonTokens": 185,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 383,
-      "predict": 217,
+      "read": 386,
+      "predict": 220,
       "measure": 538,
       "ellipse": 1,
-      "question": 744,
+      "question": 746,
       "explore": 142,
       "wedges": 1
     }

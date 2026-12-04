@@ -98,6 +98,7 @@ The browser half takes about seven minutes on the private port.
 | 16 | `propose-an-observation` | 1: `key:measure.plan` |
 | 17 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
 | 18 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
+| 19 | `why-venus-is-hot` | 1: `key:read.decides` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|

@@ -117,7 +117,9 @@ export const TEACH_LEDGER = {
     },
   },
   'twelve-nights': { decision: true },
+  'two-greenhouse-models': { decision: true },
   'two-periodograms': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-orbits-lock': { decision: true },
+  'why-venus-is-hot': { decision: true },
 };
