@@ -3,67 +3,85 @@
  "static": {
   "en": {
    "units": [
-    ["steps.rise-shift.fields.0.unit","min"],
-    ["steps.rise-shift.fields.1.unit","min"],
-    ["steps.rise-shift.fields.2.unit","min"],
-    ["steps.a-month-on.unit","min"],
-    ["steps.sidereal-day.unit","min"],
+    ["steps.shift-on-two-stars.fields.0.unit","min"],
+    ["steps.shift-on-two-stars.fields.1.unit","min"],
+    ["steps.shift-on-two-stars.fields.2.unit","min"],
+    ["steps.shift-on-two-stars.fields.3.unit","min"],
+    ["steps.shift-on-two-stars.fields.4.unit","min"],
+    ["steps.shift-on-two-stars.fields.5.unit","min"],
+    ["steps.when-it-rises-earlier.unit","nights"],
+    ["steps.shift-against-the-year.fields.0.unit","min per night"],
+    ["steps.shift-against-the-year.fields.1.unit","min per night"],
+    ["steps.shift-against-the-year.fields.2.unit","min per night"],
     ["steps.sidereal-clock.fields.0.unit","h"],
     ["steps.sidereal-clock.fields.1.unit","h"],
     ["steps.sidereal-clock.fields.2.unit","h"],
     ["steps.height-at-the-meridian.unit","deg"],
-    ["steps.time-above-the-horizon.unit","h"]
+    ["steps.sort-the-stars.fields.0.unit","stars"],
+    ["steps.sort-the-stars.fields.1.unit","stars"],
+    ["steps.sort-the-stars.fields.2.unit","stars"],
+    ["steps.sort-the-stars.fields.3.unit","deg"]
    ],
    "numbered": [
-    ["steps.rise-shift.fields.0.label","Rises on night 0 (minutes after noon)"],
-    ["steps.rise-shift.fields.1.label","Rises on night 30 (minutes after noon)"],
+    ["steps.shift-on-two-stars.fields.0.label","First choice: rises on night 0 (minutes after noon)"],
+    ["steps.shift-on-two-stars.fields.1.label","First choice: rises on night 30 (minutes after noon)"],
+    ["steps.shift-on-two-stars.fields.2.label","Second choice: rises on night 0 (minutes after noon)"],
+    ["steps.shift-on-two-stars.fields.3.label","Second choice: rises on night 30 (minutes after noon)"],
     ["steps.sidereal-clock.fields.0.label","Sidereal time at midnight, night 0"],
     ["steps.sidereal-clock.fields.1.label","Sidereal time at midnight, night 30"],
-    ["steps.sidereal-clock.fields.2.label","Advance over 30 nights"]
+    ["steps.sidereal-clock.fields.2.label","Advance over 30 nights"],
+    ["steps.sort-the-stars.fields.3.label","Declination above which a star never sets from latitude 60°"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.rise-shift.fields.0.label","Sale la noche 0 (minutos después del mediodía)"],
-    ["steps.rise-shift.fields.1.label","Sale la noche 30 (minutos después del mediodía)"],
+    ["steps.shift-on-two-stars.fields.0.label","Primera elección: sale la noche 0 (minutos después del mediodía)"],
+    ["steps.shift-on-two-stars.fields.1.label","Primera elección: sale la noche 30 (minutos después del mediodía)"],
+    ["steps.shift-on-two-stars.fields.2.label","Segunda elección: sale la noche 0 (minutos después del mediodía)"],
+    ["steps.shift-on-two-stars.fields.3.label","Segunda elección: sale la noche 30 (minutos después del mediodía)"],
     ["steps.sidereal-clock.fields.0.label","Tiempo sidéreo a medianoche, noche 0"],
     ["steps.sidereal-clock.fields.1.label","Tiempo sidéreo a medianoche, noche 30"],
-    ["steps.sidereal-clock.fields.2.label","Avance en 30 noches"]
+    ["steps.sidereal-clock.fields.2.label","Avance en 30 noches"],
+    ["steps.sort-the-stars.fields.3.label","Declinación por encima de la cual una estrella no se pone desde la latitud 60°"]
    ]
   }
  },
  "numeric": {
   "answers": [
    {
-    "sid": "a-month-on",
-    "answer": "122",
-    "tolerance": "4",
-    "unit": "min"
-   },
-   {
-    "sid": "sidereal-day",
-    "answer": "3.93",
-    "tolerance": "0.05",
-    "unit": "min"
+    "sid": "when-it-rises-earlier",
+    "answer": "30.5",
+    "tolerance": "1.5",
+    "unit": "nights"
    },
    {
     "sid": "height-at-the-meridian",
     "answer": "69.1",
     "tolerance": "0.5",
     "unit": "deg"
-   },
-   {
-    "sid": "time-above-the-horizon",
-    "answer": "14.3",
-    "tolerance": "0.2",
-    "unit": "h"
    }
   ],
   "decimals": [
    [
-    "rise-shift.shift",
+    "shift-on-two-stars.shiftA",
     2
+   ],
+   [
+    "shift-on-two-stars.shiftB",
+    2
+   ],
+   [
+    "shift-against-the-year.mine",
+    4
+   ],
+   [
+    "shift-against-the-year.year",
+    4
+   ],
+   [
+    "shift-against-the-year.gap",
+    4
    ],
    [
     "sidereal-clock.adv",
@@ -74,11 +92,17 @@
  "precision": [],
  "steps": {
   "en": {
-   "rise-shift": {
-    "validate": {"calls":242,"distinct":3,"digest":"24972f783c71307b","samples":[null,{"level":"error","message":"Read the “Rises” row, the minutes after noon, with Arcturus selected, at night 0 and again at night 30."},{"level":"error","message":"The star should rise earlier on night 30, so the second number is the smaller one."}]}
+   "shift-on-two-stars": {
+    "validate": {"calls":242,"distinct":2,"digest":"2a20f765a5c37cd9","samples":[null,{"level":"error","message":"The two rising times of the first choice do not fit one star rising earlier from night to night. Read the \"Rises\" row, the minutes after noon, for the same star and latitude on night 0 and again on night 30, and check which number belongs to which night."}]}
+   },
+   "shift-against-the-year": {
+    "validate": {"calls":242,"distinct":2,"digest":"b847fefd6950254f","samples":[null,{"level":"error","message":"Divide a solar day in minutes by the number of turns the Earth makes in a year, and keep the answer to four decimals."}]}
    },
    "sidereal-clock": {
     "validate": {"calls":242,"distinct":2,"digest":"6497eba4acfcaeb5","samples":[null,{"level":"error","message":"Read the “Sidereal time at midnight” row, in hours, on night 0 and on night 30."}]}
+   },
+   "sort-the-stars": {
+    "validate": {"calls":242,"distinct":2,"digest":"2f15c6aba2d9e0d0","samples":[null,{"level":"error","message":"Read the “Does it rise and set here?” row for each of the eight stars at latitude 60°, and count each kind. The three counts add up to eight."}]}
    }
   },
   "es": "same"

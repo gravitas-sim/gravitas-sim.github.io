@@ -1307,9 +1307,9 @@ export default {
         text: 'The two coordinate systems and the instrument, then a held prediction of tomorrow’s rising time.',
       },
       {
-        from: 'rise-shift',
-        to: 'a-month-on',
-        text: 'Students measure Arcturus’s rising time on night 0 and night 30 and use the shift for a month.',
+        from: 'shift-on-two-stars',
+        to: 'when-it-rises-earlier',
+        text: 'Students choose two stars or latitudes, read rising times on night 0 and 30, and use the shift.',
       },
       {
         from: 'why-four-minutes',
@@ -1334,9 +1334,9 @@ export default {
         text: 'The ecliptic and obliquity, the instrument, and a held prediction of the June–December noon difference.',
       },
       {
-        from: 'three-noons',
-        to: 'what-if-the-tilt',
-        text: 'Three noon altitudes at 40 degrees north, and the effect of a smaller tilt.',
+        from: 'highest-and-lowest-noon',
+        to: 'set-the-tilt',
+        text: 'The highest and lowest noon Sun at 40 degrees north, then a predicted and tested smaller tilt.',
       },
       {
         from: 'three-day-lengths',

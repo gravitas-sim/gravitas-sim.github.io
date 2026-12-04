@@ -1,7 +1,8 @@
 // El cielo que gira - español, paso a paso con ../the-turning-sky.js.
 export default {
   title: 'El cielo que gira',
-  subtitle: 'Mide por qué una estrella sale cuatro minutos antes cada noche',
+  subtitle:
+    'Mide cómo cambia de una noche a otra la hora a la que sale una estrella, y por qué',
   objectives: [
     'Decir qué describen las coordenadas horizontales y las ecuatoriales, y cuáles conserva una estrella',
     'Medir cuánto antes sale una estrella cada noche, y explicarlo',
@@ -16,49 +17,64 @@ export default {
     },
     'predict-tomorrow': {
       title: 'Predice la noche de mañana',
-      body: 'Una estrella sale a cierta hora esta noche. Todavía no muevas los controles.',
-      prompt: 'Mañana por la noche la misma estrella saldrá&hellip;',
+      body: 'Una estrella sale a cierta hora esta noche. Todavía no muevas los controles. Piensa también en una segunda estrella, a otra latitud.',
+      prompt: 'Mañana por la noche cada una saldrá&hellip;',
       options: [
         'exactamente a la misma hora',
-        'unos cuatro minutos antes',
-        'unos cuatro minutos después',
+        'unos minutos antes, en la misma cantidad para toda estrella y toda latitud',
+        'unos minutos antes, en una cantidad que depende de la estrella y de la latitud',
         'una hora antes',
       ],
       hints: [
         'Piensa en el Sol: sale casi a la misma hora del reloj todos los días, y las estrellas no.',
       ],
       because:
-        'Unos cuatro minutos antes. Las estrellas van un poco por delante del reloj cada noche. El paso siguiente mide cuánto.',
+        'Unos minutos antes, y los mismos para cualquier estrella a cualquier latitud. Las estrellas van un poco por delante del reloj cada noche. El paso siguiente mide cuánto.',
     },
-    'rise-shift': {
-      title: 'Mide el adelanto',
-      body: 'Está seleccionada Arcturus, a latitud 40°. Lee la hora a la que sale, en minutos después del mediodía, en la noche&nbsp;0, y luego pasa a la noche&nbsp;30 y léela otra vez. (Una noche empieza al mediodía, así que la hora de salida nunca da la vuelta por la medianoche.)',
+    'shift-on-two-stars': {
+      title: 'Mide el adelanto en dos estrellas',
+      body: 'Elige una estrella y una latitud. Lee la hora a la que sale, en minutos después del mediodía, en la noche&nbsp;0 y luego en la noche&nbsp;30. Después cambia la estrella, la latitud o las dos, y lee otra vez las mismas dos noches. (Una noche empieza al mediodía.) Toma cada lectura de la fila &ldquo;Sale&rdquo;.',
       fields: [
-        { label: 'Sale la noche 0 (minutos después del mediodía)' },
-        { label: 'Sale la noche 30 (minutos después del mediodía)' },
-        { label: 'Antes cada noche' },
+        {
+          label:
+            'Primera elección: sale la noche 0 (minutos después del mediodía)',
+        },
+        {
+          label:
+            'Primera elección: sale la noche 30 (minutos después del mediodía)',
+        },
+        {
+          label:
+            'Segunda elección: sale la noche 0 (minutos después del mediodía)',
+        },
+        {
+          label:
+            'Segunda elección: sale la noche 30 (minutos después del mediodía)',
+        },
+        { label: 'Primera elección: antes cada noche' },
+        { label: 'Segunda elección: antes cada noche' },
       ],
     },
-    'a-month-on': {
-      title: 'Un mes después',
-      body: 'Una estrella sale a las 21:30 el 1&nbsp;de marzo. Usa el adelanto que mediste.',
-      prompt: '¿Cuántos minutos antes sale el 1 de abril, 31 noches después?',
+    'when-it-rises-earlier': {
+      title: 'Cuándo sale antes',
+      body: 'Una estrella sale a las 21:00 el 1&nbsp;de marzo. Usa el adelanto que mediste.',
+      prompt: '¿Después de cuántas noches sale a las 19:00?',
       hints: [
-        'Multiplica el adelanto de cada noche por el número de noches.',
-        'El adelanto es algo menos de cuatro minutos.',
+        '¿Cuántos minutos hay de las 21:00 a las 19:00?',
+        'Divide entre el adelanto de cada noche.',
       ],
       worked:
-        '31 noches × 3,93 min por noche = 121,9 min, unas dos horas antes.',
+        'Las 19:00 son 120 minutos antes de las 21:00. A 3,93 minutos por noche eso tarda 120 ÷ 3,93 = 30,5 noches: hacia finales de marzo.',
       feedback: {
         close:
-          'Casi. Multiplica el adelanto de cada noche por 31 y deja las unidades en minutos.',
+          'Casi. Pasa las dos horas a minutos y divide entre el adelanto de cada noche.',
         'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez. Unos minutos cada noche, en un mes, son un par de horas.',
-        off: 'Adelanto total = adelanto por noche × número de noches.',
+          'Se pasa una potencia de diez. Unos minutos cada noche tardan cerca de un mes en sumar dos horas.',
+        off: 'Noches = minutos que hay que adelantar ÷ adelanto de cada noche.',
       },
     },
     'why-four-minutes': {
-      title: 'Por qué cuatro minutos',
+      title: 'Por qué las estrellas se adelantan al reloj',
       body: 'El adelanto es igual para todas las estrellas, así que no tiene que ver con las estrellas. Tiene que ver con el reloj.',
       prompt: '¿Por qué las estrellas salen antes según el reloj cada noche?',
       options: [
@@ -115,6 +131,7 @@ export default {
         'sale por el oeste',
       ],
       hints: [
+        'Mira la fila «¿Sale y se pone aquí?» de Vega a esta latitud.',
         'Una estrella es circumpolar cuando su declinación es mayor que 90° menos la latitud.',
       ],
       because:

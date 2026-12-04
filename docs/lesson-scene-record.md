@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1546 steps: 1402 steps
+Across 124 investigations and 1547 steps: 1373 steps
 declare a scene, 169 let a reader change one, 181 read the
-running integration, 1005 show a prescribed model result, 159 draw
-on a stored dataset, 872 put a self-contained panel beside the text,
-402 keep something, and 80 are prose.
-Of 209 prediction loops, 209 are returned to,
-207 produce a measurement before they are answered, and
+running integration, 1006 show a prescribed model result, 159 draw
+on a stored dataset, 873 put a self-contained panel beside the text,
+403 keep something, and 83 are prose.
+Of 210 prediction loops, 210 are returned to,
+208 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-206 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1421 state none.
+207 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 133; 1392 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -376,29 +376,31 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## The Turning Sky (`the-turning-sky`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-turning.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-tomorrow → rise-shift, a-month-on, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → rise-shift.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-tomorrow → shift-on-two-stars, when-it-rises-earlier, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → shift-on-two-stars.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time a star rises on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sun Through the Year (`the-sun-through-the-year`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-seasons.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-noon-height → three-noons, what-if-the-tilt, three-day-lengths, distance-is-not-it, equinox-longitude, one-sentence → three-noons.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-noon-height → highest-and-lowest-noon → highest-and-lowest-noon; predict-the-tilt → set-the-tilt, three-day-lengths, distance-is-not-it, equinox-longitude, one-sentence → set-the-tilt.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-seasons`, control sky-seasons/day, measures the Sun’s altitude at noon at the equinox and the two solstices, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -432,15 +434,16 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Plan a Night at the Telescope (`plan-a-night`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-plan.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-dark → dark-hours, airmass-at-thirty, why-limit-airmass, what-the-moon-costs, count-the-targets, tighten-the-limit, write-the-plan → dark-hours.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-plan`, control sky-plan/airmassMax, measures the hours of astronomical dark on two nights, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

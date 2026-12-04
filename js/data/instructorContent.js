@@ -566,7 +566,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Second in the sky sequence, after The Turning Sky. It stands alone for a course that starts with seasons.',
     overview:
-      'Students measure the Sun’s noon altitude at the equinoxes and solstices at 40 degrees north, the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
+      'Students find the highest and lowest noon Sun at 40 degrees north, measure the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
     priorKnowledge: [
       'Latitude and the celestial equator',
       'The idea of an orbit and a year',
@@ -608,22 +608,22 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'It is warmer in summer because the Earth is closer to the Sun.',
         response:
-          'Step 6. The readout shows the Sun farther away in June, and the southern hemisphere has winter then.',
+          'Step 7. The readout shows the Sun farther away in June, and the southern hemisphere has winter then.',
       },
       {
         claim: 'The seasons are the same everywhere.',
         response:
-          'Step 5. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
+          'Step 6. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
       },
       {
         claim: 'The Sun is overhead at noon everywhere in summer.',
         response:
-          'Steps 3 and 4. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
+          'Steps 3 and 5. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
       },
       {
         claim: 'A larger tilt would make no difference to the year.',
         response:
-          'Step 4. With a smaller tilt the noon altitude range shrinks; with none the Sun never leaves the equator and there are no seasons.',
+          'Steps 4 and 5. With a smaller tilt the noon altitude range shrinks; with none the Sun never leaves the equator and there are no seasons.',
       },
     ],
     teachingNotes: [

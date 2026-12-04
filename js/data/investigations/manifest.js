@@ -319,7 +319,8 @@ export const MANIFEST = [
   {
     id: 'the-turning-sky',
     title: 'The Turning Sky',
-    subtitle: 'Measure why a star rises four minutes earlier every night',
+    subtitle:
+      'Measure how a star’s rising time changes from night to night, and why',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-turning-sky.webp',
@@ -337,8 +338,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-sun-through-the-year.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 5,
   },
   {

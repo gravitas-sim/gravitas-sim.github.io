@@ -1,41 +1,27 @@
 // El cielo que gira, más a fondo: las palabras en español, paso a paso con ../the-turning-sky.js.
 export default {
   steps: {
-    'sidereal-day': {
-      title: 'Los cuatro minutos a partir del año',
-      body: 'En un año de 365,2422 días la Tierra da 366,2422 vueltas respecto de las estrellas: una vuelta más que el número de amaneceres. Un día solar tiene 1.440 minutos.',
-      prompt: '¿Cuántos minutos más corto que un día solar es un día sidéreo?',
-      hints: [
-        'La vuelta extra se reparte entre todos los días del año.',
-        'Divide 1.440 minutos entre el número de vueltas.',
+    'shift-against-the-year': {
+      title: 'Tu adelanto frente al año',
+      body: 'En un año de 365,2422 días la Tierra da 366,2422 vueltas respecto de las estrellas: una vuelta más que el número de amaneceres. Un día solar tiene 1.440 minutos, y la vuelta extra se reparte entre todos los días del año. Calcula cuánto más corto es el día sidéreo y compáralo con el adelanto que mediste. Cada hora de salida que da el instrumento está redondeada a una décima de minuto.',
+      fields: [
+        { label: 'El adelanto que mediste' },
+        { label: 'Lo que da la duración del año' },
+        { label: 'Los dos difieren en' },
       ],
-      worked:
-        '1.440 min ÷ 366,2422 = 3,93 min, así que un día sidéreo dura 23 h 56 min 4 s.',
-      feedback: {
-        close:
-          'Casi. Divide el día solar entre el número de vueltas en un año, 366,2422.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez. Los dos tipos de día difieren en minutos, no en horas ni en segundos.',
-        off: 'Más corto en 1.440 ÷ 366,2422 minutos.',
-      },
     },
-    'time-above-the-horizon': {
-      title: 'Cuánto tiempo se queda arriba',
-      body: 'Con Arcturus seleccionada a latitud 40°, halla con las horas de salida y de puesta cuánto tiempo está sobre el horizonte. El ángulo horario al que se pone una estrella cumple cos H = −tan&nbsp;latitud × tan&nbsp;declinación, así que el tiempo arriba es 2H en horas de tiempo sidéreo. El instrumento también tiene en cuenta la refracción y el lugar aparente de la estrella.',
-      prompt: 'Tiempo que Arcturus está sobre el horizonte a latitud 40°',
-      hints: [
-        'Resta la hora de salida a la de puesta y pasa los minutos a horas.',
-        'O usa la fórmula: H = arccos(−tan 40° × tan 19,2°), y 2H ÷ 15 da las horas.',
+    'sort-the-stars': {
+      title: 'Qué estrellas no se ponen',
+      body: 'Pon la latitud en 60° y recorre con el control Estrella las ocho estrellas, leyendo la fila «¿Sale y se pone aquí?» de cada una. Ordénalas y halla después qué decide el orden.',
+      fields: [
+        { label: 'Siempre sobre el horizonte' },
+        { label: 'Salen y se ponen' },
+        { label: 'Nunca salen' },
+        {
+          label:
+            'Declinación por encima de la cual una estrella no se pone desde la latitud 60°',
+        },
       ],
-      worked:
-        'Sale a los 738,5 min y se pone a los 1.597,6 min después del mediodía: 859,1 min = 14,3 h.',
-      feedback: {
-        close:
-          'Casi. Toma la puesta menos la salida y divide entre 60 para tener horas.',
-        'wrong-order-of-magnitude':
-          'Una estrella está arriba entre 0 y 24 horas.',
-        off: 'Tiempo arriba = (hora de puesta − hora de salida) ÷ 60, en horas.',
-      },
     },
   },
 };

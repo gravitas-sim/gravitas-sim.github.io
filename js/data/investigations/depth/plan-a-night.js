@@ -10,6 +10,8 @@ export default {
   steps: [
     {
       sid: 'secant-versus-fit',
+      decides:
+        'whether an error of this size matters for an airmass limit of 2, and so how far down the flat layer can be trusted',
       after: 'why-limit-airmass',
       depth: 'quantitative',
       type: 'question',
@@ -39,6 +41,8 @@ export default {
     },
     {
       sid: 'midnight-sun-altitude',
+      decides:
+        'which latitude and date to test the Sun’s lowest altitude at, and whether it falls below the −18° that astronomical dark needs',
       after: 'dark-hours',
       depth: 'advanced',
       type: 'question',

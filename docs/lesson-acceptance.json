@@ -412,24 +412,24 @@
       "centralExperimentId": "ce.the-turning-sky",
       "object": "panel:sky-turning",
       "control": "sky-turning/nights",
-      "quantity": "the time a star rises on night 0 and night 30, and the sidereal time at midnight",
+      "quantity": "the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-tomorrow", "rise-shift"],
+      "loop": ["predict-tomorrow", "shift-on-two-stars"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which star and which latitude to read the rising times for, and which second star or latitude to read them for again; a star that never rises at the chosen latitude gives no rising time to take and has to be changed, and a star that rises just after noon on night 0 shows its next rising on night 30, which the student has to recognise.",
       "leakFree": true
     },
     "the-sun-through-the-year": {
       "centralExperimentId": "ce.the-sun-through-the-year",
       "object": "panel:sky-seasons",
       "control": "sky-seasons/day",
-      "quantity": "the Sun’s altitude at noon at the equinox and the two solstices",
+      "quantity": "the Sun’s highest and lowest altitude at noon at latitude 40°, found by moving the date",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-noon-height", "three-noons"],
+      "loop": ["predict-noon-height", "highest-and-lowest-noon"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two dates to take the noon Sun at, so that one is the highest the slider reaches and one the lowest (a date a fortnight from a solstice is refused, an equinox date is refused), and, on the tilt step, which tilt to set and which readings to hold fixed; a reading taken with the latitude, date or tilt changed is told.",
       "leakFree": true
     },
     "phases-and-eclipses": {
@@ -465,7 +465,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-dark", "dark-hours"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two dates to compare for the dark, which star to follow through the new and the full Moon, which limits (airmass, distance from the Moon) to set before counting the worthwhile targets, and which three targets to put in the plan and in what order.",
       "leakFree": true
     },
     "lines-and-motion": {
