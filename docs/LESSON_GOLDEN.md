@@ -95,9 +95,10 @@ The browser half takes about seven minutes on the private port.
 | 13 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
 | 14 | `butterfly-effect` | 1: `key:explore.rubric` |
 | 15 | `extending-an-experiment` | 1: `key:measure.compute` |
-| 16 | `propose-an-observation` | 1: `key:measure.plan` |
-| 17 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 18 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
+| 16 | `phases-and-eclipses` | 1: `key:measure.hints` |
+| 17 | `propose-an-observation` | 1: `key:measure.plan` |
+| 18 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
+| 19 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|
