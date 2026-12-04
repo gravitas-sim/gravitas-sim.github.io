@@ -842,8 +842,8 @@
         "T5: authored feedback added for hotter-is-bigger and ten-in-radius (step 10) and a hot star read as main sequence (step 22); step 26 takes none (a remix cannot carry option feedback on a prediction) and the bright-means-close slip at step 28 is a short answer that stays in its rubric."
       ],
       "editorial": "REVISED",
-      "redesign": "OPEN",
-      "reason": "STRONG: polish and leak fixes only. Sentences that answered a prediction or a measure before it were moved into the reveal; three misconceptions authored on two steps where a because already names the wrong turn (register D-R4-359-01). Three further bodies were stripped of their argument after review (register D-R4-359-03); the student walk is not run, so the redesign question is not closed.",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: polish and leak fixes only; no step id, task or answer changed, so the task and scene are REVIEWED CLEAR. Sentences that answered a prediction or a measure before it were moved into the reveal; three misconceptions authored on two steps where a because already names the wrong turn (register D-R4-359-01). Three further bodies were stripped of their argument after review (register D-R4-359-03). Carried to the base by PR 717. The student walk is not run (walk column stays NOT RUN).",
       "step_revisions": [
         {
           "sid": "same-temperature-different-light",
@@ -883,7 +883,7 @@
         }
       ],
       "walk": "NOT RUN",
-      "pr": null,
+      "pr": 717,
       "hash": "0351e4d57c6ff99a5f1dc03b6475477d88d2b469fc91d0429f4db0410b04e63d"
     },
     {
@@ -1161,8 +1161,8 @@
         "T6: the live hole stage carries the scaling experiment and the readings; on the temperature and lifetime steps the text says the canvas shows neither (K7)."
       ],
       "editorial": "REVISED",
-      "redesign": "OPEN",
-      "reason": "FOCUSED: the scaling experiment's masses are the student's own and checked, the radius values leave the bodies, the zero count is set before it is answered, and a held four-factor prediction returns beside the student's readings (register D-R4-352-01..03). The student walk ran in a locally served browser; the phone column stays NOT VERIFIED (continuation checkpoint I, I-8), so the redesign question is not closed. Walk: the scaling experiment, the factor prediction, the readings and the reveal were walked in a locally served Chromium at 1366x800 (English and Spanish), 375x812 (Spanish) and 412x915 (English) by scripted clicks; no keyboard-only walk and no real device, so the walk stays NOT VERIFIED.",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the scaling experiment’s masses are the student’s own and checked, the radius values leave the bodies, the zero count is set before it is answered, and a held four-factor prediction returns beside the student’s readings (register D-R4-352-01..03; PR 743). Two steps were retired with successors, so the task is REVISED. The student walk ran in a locally served browser at 1366x800 (English and Spanish), 375x812 (Spanish) and 412x915 (English) by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED.",
       "step_revisions": [
         {
           "sid": "three-measurements",
@@ -1238,7 +1238,7 @@
         }
       ],
       "walk": "NOT VERIFIED",
-      "pr": null,
+      "pr": 743,
       "hash": "8c79012e541fcc5233e7a83e4740edb97da6f3f886711cf8282e485e37423a36"
     },
     {
@@ -2494,8 +2494,8 @@
         "T1: the ceiling is worked from the student's own relative-speed column (the-ceiling now requires write-down-both-columns)."
       ],
       "editorial": "REVISED",
-      "redesign": "OPEN",
-      "reason": "STRONG: leak fixes only. The ceiling is computed from the student's own columns, and two steps stop reprinting readings the student took. The lesson's sequence and ids are unchanged. Pattern recorded: one event in two frames; two passes whose asymmetry is not error because four agreements are stated; a ledger of who paid; an optional sweep that infers a turnover the lab cannot reach; a prediction resolved by a flown pass.",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes only; the sequence and step ids are unchanged, so the task and scene are REVIEWED CLEAR. The ceiling is computed from the student’s own columns, and two steps stop reprinting readings the student took (PR 765). Later text fixes: the spacecraft’s stated mass in two steps (a millionth of the planet’s mass), and the mirror-image question now requires the step that records its numbers. Pattern recorded: one event in two frames; two passes whose asymmetry is not error because four agreements are stated; a ledger of who paid; an optional sweep that infers a turnover the lab cannot reach; a prediction resolved by a flown pass. No walk is recorded (walk column stays NOT VERIFIED).",
       "step_revisions": [
         {
           "sid": "the-ceiling",
@@ -2508,10 +2508,22 @@
         {
           "sid": "why-not-mirror-image",
           "change": "Reworded: points to the student's gain and loss instead of printing them."
+        },
+        {
+          "sid": "the-simplest-possible-flyby",
+          "change": "Reworded: the spacecraft is stated as a millionth of the planet’s mass, not an Earth mass."
+        },
+        {
+          "sid": "why-not-mirror-image",
+          "change": "Requires read-the-comparison, the step that records the gain and loss it compares, in place of write-down-both-columns."
+        },
+        {
+          "sid": "what-this-leaves-out",
+          "change": "Reworded: the closing screen states the spacecraft’s mass as a millionth of the planet’s, about 10^22 kilograms."
         }
       ],
       "walk": "NOT VERIFIED",
-      "pr": null,
+      "pr": 765,
       "hash": "d28b06967dc4bb92634b8bf910555207fcaac5b931a3039e8cb07c1db3366fb6"
     },
     {
