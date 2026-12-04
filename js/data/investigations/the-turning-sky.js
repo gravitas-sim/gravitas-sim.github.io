@@ -18,8 +18,7 @@ const THE_TURNING_SKY = {
   id: 'the-turning-sky',
   thumbnail: 'images/investigations/the-turning-sky.webp',
   title: 'The Turning Sky',
-  subtitle:
-    'Measure how a star’s rising time changes from night to night, and why',
+  subtitle: 'Measure how a star’s rise time shifts from night to night',
   duration: '10-20 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -209,7 +208,7 @@ const THE_TURNING_SKY = {
       title: 'When it rises earlier',
       body: `A star rises at 21:00 on 1&nbsp;March. Use the shift you measured.`,
       prompt: 'After how many nights does it rise at 19:00?',
-      unit: 'nights',
+      unit: '',
       answer: 30.5,
       tolerance: 1.5,
       hints: [

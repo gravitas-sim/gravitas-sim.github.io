@@ -58,7 +58,7 @@ describe('the allowlist only shrinks', () => {
     // the-prediction-mond-makes now lives in tests/missingMassFits.test.js).
     // 62 with Tides, whose crossing question became a hunt with no numeric answer.
     // 63 with the slope-rate step of What If Gravity Were Not Inverse Square?, model-checked.
-    expect(literals).toHaveLength(63);
+    expect(literals).toHaveLength(62);
     for (const l of literals) {
       const homes = [MODELS, SOURCED, UNCHECKED].filter(t => t[l.key]);
       expect({ key: l.key, homes: homes.length }).toEqual({
@@ -74,7 +74,7 @@ describe('the allowlist only shrinks', () => {
     expect(UNCHECKED_CEILING).toBe(34);
     expect(
       Object.keys(MODELS).length + Object.keys(SOURCED).length + UNCHECKED_COUNT
-    ).toBe(63);
+    ).toBe(62);
   });
 
   test('every entry names a real literal and gives a reason', () => {

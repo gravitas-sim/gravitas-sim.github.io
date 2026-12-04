@@ -335,7 +335,16 @@ const TURNING = {
       { label: t('skyW.row.date'), value: dateOnly(f.jdNoon) },
     ];
     if (!f.ready)
-      return [...rows, { label: t('skyW.row.star'), value: t('skyW.loading') }];
+      return [
+        ...rows,
+        { label: t('skyW.row.star'), value: t('skyW.loading') },
+        {
+          id: 'rise',
+          label: t('skyW.row.rise'),
+          value: t('skyW.loading'),
+          text: '',
+        },
+      ];
     const when = (m, jd) =>
       jd === null
         ? t('skyW.none')

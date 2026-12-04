@@ -14,8 +14,8 @@ export default {
       title: 'Lo que hace la distancia por sí sola',
       body: 'Pon la inclinación en 0, para que el Sol se quede en el ecuador celeste y la altura del Sol y la duración del día ya no cambien a lo largo del año. Elige una fecha de enero y una de julio, y toma la luz solar media diaria en cada una. Lo que quede de diferencia es la distancia.',
       fields: [
-        { label: 'Luz solar media diaria, una fecha de enero' },
-        { label: 'Luz solar media diaria, una fecha de julio' },
+        { label: 'Luz solar media diaria, una fecha de enero (W/m²)' },
+        { label: 'Luz solar media diaria, una fecha de julio (W/m²)' },
         { label: 'Enero más fuerte que julio en' },
       ],
     },

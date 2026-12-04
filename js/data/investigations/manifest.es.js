@@ -325,8 +325,7 @@ export const MANIFEST = [
   {
     id: 'the-turning-sky',
     title: 'El cielo que gira',
-    subtitle:
-      'Mide cómo cambia de una noche a otra la hora a la que sale una estrella, y por qué',
+    subtitle: 'Mide cómo varía la salida de una estrella de noche en noche',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-turning-sky.webp',

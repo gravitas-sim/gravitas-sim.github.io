@@ -45,20 +45,20 @@ export default {
       fields: [
         {
           id: 'mine',
-          label: 'The shift you measured',
-          unit: 'min per night',
+          label: 'The shift you measured (minutes per night)',
+          unit: '',
           decimals: 4,
         },
         {
           id: 'year',
-          label: 'What the length of the year gives',
-          unit: 'min per night',
+          label: 'What the length of the year gives (minutes per night)',
+          unit: '',
           decimals: 4,
         },
         {
           id: 'gap',
-          label: 'The two differ by',
-          unit: 'min per night',
+          label: 'The two differ by (minutes per night)',
+          unit: '',
           decimals: 4,
           compute: v => Math.abs(v.mine - v.year),
         },
@@ -108,9 +108,9 @@ export default {
              stars, reading the “Does it rise and set here?” row of each. Sort them, and then find what
              decides the sort.`,
       fields: [
-        { id: 'always', label: 'Always above the horizon', unit: 'stars' },
-        { id: 'both', label: 'Rise and set', unit: 'stars' },
-        { id: 'never', label: 'Never rise', unit: 'stars' },
+        { id: 'always', label: 'Stars always above the horizon', unit: '' },
+        { id: 'both', label: 'Stars that rise and set', unit: '' },
+        { id: 'never', label: 'Stars that never rise', unit: '' },
         {
           id: 'edge',
           label: 'Declination above which a star never sets from latitude 60°',

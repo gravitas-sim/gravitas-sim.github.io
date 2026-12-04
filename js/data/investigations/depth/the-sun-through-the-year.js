@@ -78,14 +78,14 @@ export default {
       fields: [
         {
           id: 'jan',
-          label: 'Daily mean sunlight, a January date',
-          unit: 'W/m²',
+          label: 'Daily mean sunlight, a January date (W/m²)',
+          unit: '',
           source: { tool: 'insol' },
         },
         {
           id: 'jul',
-          label: 'Daily mean sunlight, a July date',
-          unit: 'W/m²',
+          label: 'Daily mean sunlight, a July date (W/m²)',
+          unit: '',
           source: { tool: 'insol' },
         },
         {

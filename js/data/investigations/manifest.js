@@ -319,8 +319,7 @@ export const MANIFEST = [
   {
     id: 'the-turning-sky',
     title: 'The Turning Sky',
-    subtitle:
-      'Measure how a star’s rising time changes from night to night, and why',
+    subtitle: 'Measure how a star’s rise time shifts from night to night',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-turning-sky.webp',

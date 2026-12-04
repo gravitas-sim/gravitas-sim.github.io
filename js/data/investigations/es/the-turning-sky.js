@@ -1,8 +1,7 @@
 // El cielo que gira - español, paso a paso con ../the-turning-sky.js.
 export default {
   title: 'El cielo que gira',
-  subtitle:
-    'Mide cómo cambia de una noche a otra la hora a la que sale una estrella, y por qué',
+  subtitle: 'Mide cómo varía la salida de una estrella de noche en noche',
   objectives: [
     'Decir qué describen las coordenadas horizontales y las ecuatoriales, y cuáles conserva una estrella',
     'Medir cuánto antes sale una estrella cada noche, y explicarlo',
