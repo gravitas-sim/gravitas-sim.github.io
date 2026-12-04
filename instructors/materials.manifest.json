@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 312,
-  "sourceDigest": "6a052b1fed9a1a75f2b3af2edc56a97669606804d87c4be85e4e7bd6dfda0ab0",
+  "sourceDigest": "34d764bf6cae748f1a2cd6745749efc5afe0040c99272986f23b2f6ecbbcbd99",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -254,7 +254,7 @@
     "js/data/investigations/spectrograph-sequence.js": "17b5d9ffeb88bedac5d7dd8c917a1ef786ee0c13124468d3f746b375db623287",
     "js/data/investigations/standard-candles.js": "a7039768ef77a0b5c1abb677f6ad438a15448ec6c76d03a7079e3075dcd58de9",
     "js/data/investigations/stellar-activity-sequence.js": "621a3c125410ebffb32b4d9bf714d14087c72e7b366721a5b58874fd91467eeb",
-    "js/data/investigations/stellar-sequence.js": "2124c3658b76562365c015bbcbbc6aa9add4d68ec7acc9905e3053bfb7e338da",
+    "js/data/investigations/stellar-sequence.js": "98a4c4da54d19ebb39f83ba45cf7ff515557ff9318053ed3e076c5f96aae56be",
     "js/data/investigations/strategy-sequence.js": "4efc3907f5c9c6675214aed55fcbce4a8e2fc5138b8dcee61ebfedd31e1fa8e0",
     "js/data/investigations/summaries.js": "e80cdf5f19f897ea4b4450276bdc3773ae7fec4020113a8abd8c4f09cfd4f75f",
     "js/data/investigations/survey-sequence.js": "c9480f0286e00985c0bd2457370782af4f12ada1e46535812fc4d73b60da1447",
