@@ -19,11 +19,6 @@
       "ag": "Geometric albedo of a Lambert sphere that fits",
       "ab": "Bond albedo of that Lambert sphere"
     },
-    "why-venus-is-hot/gray-depth-for-venus": {
-      "tau": {
-        "control": "tau"
-      }
-    },
     "orbital-energy/bracket-the-dividing-speed": {
       "back": null,
       "gone": null
@@ -93,6 +88,21 @@
     "the-limit/the-ninety-nine-percent-density": {
       "logrho": {
         "control": "logRho"
+      }
+    },
+    "why-venus-is-hot/find-the-depth-for-venus": {
+      "tau": {
+        "control": "tau"
+      }
+    },
+    "two-greenhouse-models/find-earths-emissivity": {
+      "eps": {
+        "control": "emissivity"
+      }
+    },
+    "two-greenhouse-models/find-earths-depth": {
+      "tau": {
+        "control": "tau"
       }
     }
   }

@@ -970,8 +970,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-venus-is-hot.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 11,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {
@@ -983,8 +983,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/two-greenhouse-models.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 5,
+    stepCount: 9,
+    gradedCount: 6,
     objectiveCount: 4,
   },
   {

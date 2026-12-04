@@ -4,6 +4,12 @@
 // Por qué Venus es caliente, pasos más profundos: paso a paso con el inglés.
 export const WHY_VENUS_IS_HOT_DEEPER = {
   steps: {
+    'earth-without-clouds-predict': {
+      title: 'La Tierra sin albedo: tu estimación',
+      body: 'La Tierra refleja el 30,6 por ciento de la luz solar que le llega, y con ese albedo su temperatura de equilibrio es 254 K. Supón que no reflejara nada: un planeta que lo absorbe todo. La temperatura va como la raíz cuarta de la luz solar absorbida.\n\nComprométete con un número. Queda sin marcar hasta que hayas leído el instrumento.',
+      prompt:
+        'La temperatura de equilibrio de la Tierra con albedo 0 será de unos',
+    },
     'earth-without-clouds': {
       title: 'La Tierra sin albedo',
       body: 'El albedo de Bond fija cuánta luz solar absorbe un planeta. Pon el planeta en <strong>Tierra</strong>, cambia el albedo a <strong>la mía</strong> y ponlo en <strong>0</strong>: un planeta que lo absorbe todo. Lee la nueva temperatura de equilibrio y cuánto más cálida es que con el propio albedo de la Tierra, 254 K.',
@@ -12,13 +18,39 @@ export const WHY_VENUS_IS_HOT_DEEPER = {
         { label: 'Cuánto más cálida que con su propio albedo' },
       ],
     },
-    'how-thick-is-venus': {
-      title: '¿Con qué rapidez se enrarece el aire?',
-      body: 'En una atmósfera isoterma la presión baja en el mismo factor, 1/e o un 37 por ciento, en cada <strong>altura de escala</strong> <em>H</em> = <em>kT</em>/(<em>μm</em><sub>u</sub><em>g</em>). No es el grosor de la atmósfera: no hay un tope. Lee la altura de escala de <strong>Venus</strong> a su temperatura superficial, y la de la <strong>Tierra</strong>.',
-      fields: [
-        { label: 'Altura de escala de Venus' },
-        { label: 'Altura de escala de la Tierra' },
+    'earth-without-clouds-compared': {
+      title: 'Tu estimación y el instrumento',
+      body: 'Debajo están tu estimación y la temperatura de equilibrio que leíste con albedo 0.',
+      compare:
+        'Pon tu estimación junto a la lectura: perder todo el albedo calienta la Tierra en menos de una décima, porque la temperatura sigue la raíz cuarta de la luz solar absorbida.',
+    },
+    'what-the-depth-depends-on': {
+      title: 'De qué depende la profundidad ajustada',
+      body: 'Hallaste la profundidad óptica con la que el modelo gris da a Venus su temperatura superficial medida. Un número ajustado depende de los supuestos del modelo en el que se ajustó.',
+      prompt:
+        '¿De qué supuesto del modelo gris depende más directamente la profundidad que hallaste?',
+      options: [
+        'De que la opacidad es la misma en todas las longitudes de onda: con la opacidad real, que depende de la longitud de onda, haría falta otra profundidad',
+        'De que las nubes de Venus son de ácido sulfúrico',
+        'De que la atmósfera termina en el nivel de 1 bar',
+        'De nada: una profundidad óptica es una propiedad medida de la atmósfera, no un número ajustado',
       ],
+      misconceptions: [
+        {
+          say: 'El modelo no sabe de qué están hechas las nubes ni el gas. Tiene un número libre, la profundidad óptica, y la temperatura de equilibrio de la que parte.',
+        },
+        {
+          say: 'Nada en el modelo se fija a 1 bar. La columna gris tiene un tope, con profundidad óptica cero, donde se encuentra con el espacio, y ningún otro nivel fijo.',
+        },
+        {
+          say: 'Aquí la profundidad se ajusta a una temperatura, no se mide. El mismo planeta dio dos números en dos modelos, y un modelo con otros supuestos daría un tercero.',
+        },
+      ],
+      hints: [
+        '¿Qué palabra del nombre del modelo es un supuesto sobre la longitud de onda?',
+      ],
+      because:
+        'La profundidad se ajusta bajo el supuesto de que la opacidad es gris, la misma en todas las longitudes de onda, sin convección, sin nubes y sin luz solar absorbida dentro de la atmósfera. La opacidad real depende de la longitud de onda, y la luz solar y el infrarrojo del planeta se absorben de maneras muy distintas, así que la profundidad que reproduce una temperatura superficial depende del supuesto.',
     },
   },
 };
@@ -26,9 +58,25 @@ export const WHY_VENUS_IS_HOT_DEEPER = {
 // Dos modelos de efecto invernadero, pasos más profundos: paso a paso con el inglés.
 export const TWO_GREENHOUSE_MODELS_DEEPER = {
   steps: {
+    'mars-predict': {
+      title: 'Marte: ¿qué número es mayor?',
+      body: 'Marte tiene una atmósfera fina, y su temperatura superficial medida, 210 K, está a una fracción de kelvin de su temperatura de equilibrio. Los dos modelos se ajustarán a esa temperatura.',
+      prompt: 'El número que da a Marte 210 K será mayor para&hellip;',
+      options: [
+        'el modelo de una capa: su emisividad',
+        'el modelo gris: su profundidad óptica',
+        'ninguno: los dos números serán iguales',
+        'ninguno: Marte necesita un número grande en los dos modelos',
+      ],
+      hints: [
+        'Para un número muy pequeño, ¿qué modelo calienta más el suelo por cada unidad? El modelo que calienta más deprisa necesita menos de su número para cerrar la misma diferencia pequeña.',
+      ],
+      because:
+        'La emisividad es la mayor de las dos. Con valores pequeños, la columna gris calienta el suelo más deprisa por unidad de su número que una capa, así que necesita menos para cerrar la misma diferencia pequeña. Los dos números son diminutos, porque la temperatura medida de Marte está a una fracción de kelvin de su temperatura de equilibrio.',
+    },
     'mars-barely-a-greenhouse': {
       title: 'Marte en los dos modelos',
-      body: 'Marte tiene una atmósfera fina. Pon el planeta en <strong>Marte</strong> y lee la emisividad de una capa y la profundidad óptica que dan su temperatura superficial medida, 210 K.',
+      body: 'Pon el planeta en <strong>Marte</strong> y lee la emisividad de una capa y la profundidad óptica que dan su temperatura superficial medida, 210 K.',
       fields: [
         { label: 'Emisividad que da 210 K' },
         { label: 'Profundidad óptica que da 210 K' },
@@ -36,7 +84,7 @@ export const TWO_GREENHOUSE_MODELS_DEEPER = {
     },
     'one-unit-two-models': {
       title: 'Una unidad en cada modelo',
-      body: 'Pon el planeta en <strong>Tierra</strong>. Da al modelo de una capa una emisividad de <strong>1</strong> (una capa que absorbe todo el infrarrojo) y al modelo gris una profundidad óptica de <strong>1</strong>. Lee la temperatura del suelo que da cada uno.',
+      body: 'Los dos modelos tienen números libres distintos, así que para compararlos en pie de igualdad da a cada uno el mismo número, 1: es la comparación de números iguales, y la unidad se elige solo para poder poner lado a lado las dos temperaturas del suelo. Pon el planeta en <strong>Tierra</strong>. Da al modelo de una capa una emisividad de <strong>1</strong> (una capa que absorbe todo el infrarrojo) y al modelo gris una profundidad óptica de <strong>1</strong>. Lee la temperatura del suelo que da cada uno.',
       fields: [
         {
           label: 'Temperatura del suelo, modelo gris con profundidad óptica 1',

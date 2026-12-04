@@ -112,22 +112,85 @@ describe('Why Venus Is Hot: every stated number from the kernel', () => {
   test('one layer: the ceiling 2^(1/4) times 229 K, and no emissivity reaches Venus', () => {
     holds(
       V,
-      'one-layer-for-venus',
+      'the-one-layer-ceiling',
       { ground: ceiling('venus') },
       { ground: 737 }
     );
+    // a stop short of the largest emissivity is told so, in words
+    const early = K.oneLayer({
+      emissionTemperature: teq('venus'),
+      emissivity: 0.6,
+    }).surface;
+    const r = step(V, 'the-one-layer-ceiling').validate({ ground: early });
+    expect(r.level).toBe('warn');
+    expect(r.message).toMatch(/not the most one layer can give/);
     expect(ceiling('venus') / teq('venus')).toBeCloseTo(2 ** 0.25, 12);
     expect(
       K.oneLayerEmissivityFor(K.compareWithMeasured('venus').ratio).refused
     ).toBe(true);
   });
-  test('grey: an optical depth near 141.6 reproduces 737 K', () => {
-    holds(V, 'gray-depth-for-venus', { tau: need('venus') }, { tau: 1 });
-    const g = K.greyGround({
-      emissionTemperature: teq('venus'),
-      tauSurface: need('venus'),
-    });
-    expect(g.ground).toBeCloseTo(737, 8);
+  test('grey: an optical depth near 141.6 reproduces 737 K, and any depth inside the tolerance passes', () => {
+    const at = tauSurface =>
+      K.greyGround({ emissionTemperature: teq('venus'), tauSurface }).ground;
+    holds(
+      V,
+      'find-the-depth-for-venus',
+      { tau: need('venus'), ground: at(need('venus')) },
+      { tau: 1, ground: at(1) }
+    );
+    expect(at(need('venus'))).toBeCloseTo(737, 8);
+    const s = step(V, 'find-the-depth-for-venus');
+    // a different depth inside the 5 K band is accepted
+    for (const tau of [need('venus') - 3, need('venus') + 3])
+      expect(s.validate({ tau, ground: at(tau) }).level).toBe('ok');
+    // outside it is refused, and a stop near 400 K gets its own message
+    expect(s.validate({ tau: 120, ground: at(120) }).level).toBe('error');
+    const stop = s.validate({ tau: 11.5, ground: at(11.5) });
+    expect(at(11.5)).toBeGreaterThan(350);
+    expect(stop.level).toBe('warn');
+    expect(stop.message).toMatch(/near 400 K/);
+    // a depth that is not the one the ground temperature was taken at is told so
+    const away = s.validate(
+      { tau: 100, ground: 737 },
+      {},
+      { ground: { s: { tau: need('venus') } } }
+    );
+    expect(away.level).toBe('warn');
+  });
+  test('the instruments withhold the rows that give the answer to a search, and show them elsewhere', async () => {
+    const W = await import('../js/atmosphereWidgets.js');
+    const rows = (id, spec) =>
+      W.ATMOSPHERE_WIDGETS.find(w => w.id === id).readout(
+        { body: 0 },
+        undefined,
+        spec
+      );
+    for (const id of ['atmosphere-balance', 'atmosphere-greenhouse']) {
+      const shown = rows(id);
+      const held = rows(id, { withhold: ['need'] });
+      expect(shown.filter(r => /^need/.test(r.id ?? '')).length).toBe(2);
+      expect(held.filter(r => /^need/.test(r.id ?? '')).length).toBe(0);
+      expect(held.length).toBe(shown.length - 2);
+    }
+    // the searches withhold them; the closing read shows them
+    for (const [id, sid] of [
+      ['why-venus-is-hot', 'the-one-layer-ceiling'],
+      ['why-venus-is-hot', 'find-the-depth-for-venus'],
+      ['why-venus-is-hot', 'venus-sunlight-alone'],
+      ['two-greenhouse-models', 'find-earths-emissivity'],
+      ['two-greenhouse-models', 'find-earths-depth'],
+    ])
+      expect(step(id, sid).tool.withhold).toEqual(['need']);
+    expect(step('why-venus-is-hot', 'what-you-worked-out').tool.withhold).toBe(
+      undefined
+    );
+  });
+  test('Mars’s optical depth reads with the digits it needs', async () => {
+    const W = await import('../js/atmosphereWidgets.js');
+    const row = W.ATMOSPHERE_WIDGETS.find(w => w.id === 'atmosphere-greenhouse')
+      .readout({ body: 2 })
+      .find(r => r.id === 'needGray');
+    expect(row.value).toBe('0.004');
   });
   test('depths: Earth with albedo 0 is 278.3 K (24.3 K warmer); scale heights 15.9 and 8.4 km', () => {
     const t0 = K.compareWithMeasured('earth', { albedo: 0 }).emissionK;
@@ -143,31 +206,120 @@ describe('Why Venus Is Hot: every stated number from the kernel', () => {
         meanMolecularWeight: K.BODIES[id].mu,
         gravity: K.BODIES[id].g,
       }).height / 1000;
-    holds(
-      V,
-      'how-thick-is-venus',
-      { venus: H('venus'), earth: H('earth') },
-      { venus: 8, earth: 8 }
-    );
+    expect(H('venus')).toBeCloseTo(15.9, 1);
+    expect(H('earth')).toBeCloseTo(8.4, 1);
+    // the estimate is marked at a read step that sets it beside the reading
+    const p = step(V, 'earth-without-clouds-predict');
+    expect(p.kind).toBe('estimate');
+    expect(step(V, p.reveal).evidence[0]).toEqual({
+      step: 'earth-without-clouds',
+      field: 'teq',
+    });
+  });
+  test('advanced: the fitted depth depends on the gray assumption; each wrong option has its answer', () => {
+    const s = step(V, 'what-the-depth-depends-on');
+    expect(s.answer).toBe(0);
+    expect(s.misconceptions.map(m => m.option).sort()).toEqual([1, 2, 3]);
+    expect(s.tool.id).toBe('atmosphere-greenhouse');
+  });
+  test('the retired steps name successors the lesson has', () => {
+    for (const id of IDS) {
+      const l = lesson(id);
+      for (const [old, r] of Object.entries(l.retired)) {
+        expect(l.steps.map(x => x.sid)).not.toContain(old);
+        expect(l.steps.map(x => x.sid)).toContain(r.to);
+        expect(r.was.en.length).toBeGreaterThan(20);
+        expect(r.was.es.length).toBeGreaterThan(20);
+      }
+    }
+  });
+  test('the opening instruments do not print a fitted value in a body, option or hint before the step that finds it', () => {
+    const prior = {
+      'why-venus-is-hot': ['141.6', '0.87'],
+      'two-greenhouse-models': ['0.79', '0.87', '141.6'],
+    };
+    for (const id of IDS) {
+      const steps = lesson(id).steps;
+      const first = steps.findIndex(s =>
+        ['find-the-depth-for-venus', 'find-earths-emissivity'].includes(s.sid)
+      );
+      for (const s of steps.slice(0, first)) {
+        const text = [
+          s.body,
+          s.prompt,
+          ...(s.options ?? []),
+          ...(s.hints ?? []),
+        ].join(' ');
+        for (const n of prior[id]) expect(text).not.toContain(n);
+      }
+    }
   });
 });
 
 describe('Two Greenhouse Models: every stated number from the kernel', () => {
   const T = 'two-greenhouse-models';
   test('Earth: emissivity 0.79 against optical depth 0.87, different quantities', () => {
-    holds(T, 'earth-one-layer', { eps: layerEps('earth') }, { eps: 0.87 });
-    holds(T, 'earth-gray', { tau: need('earth') }, { tau: 0.79 });
+    const earth = (m, x) =>
+      m === 'layer'
+        ? K.oneLayer({ emissionTemperature: teq('earth'), emissivity: x })
+            .surface
+        : K.greyGround({ emissionTemperature: teq('earth'), tauSurface: x })
+            .ground;
+    holds(
+      T,
+      'find-earths-emissivity',
+      { eps: layerEps('earth'), ground: earth('layer', layerEps('earth')) },
+      { eps: 0.87, ground: earth('layer', 0.87) }
+    );
+    holds(
+      T,
+      'find-earths-depth',
+      { tau: need('earth'), ground: earth('gray', need('earth')) },
+      { tau: 0.79, ground: earth('gray', 0.79) }
+    );
+    // any value inside a kelvin passes; a stop outside it fails in words
+    for (const eps of [0.78, 0.8])
+      expect(
+        step(T, 'find-earths-emissivity').validate({
+          eps,
+          ground: earth('layer', eps),
+        }).level
+      ).toBe('ok');
+    expect(
+      step(T, 'find-earths-depth').validate({
+        tau: 1,
+        ground: earth('gray', 1),
+      }).message
+    ).toMatch(/until “Ground temperature, gray model” reads 288 K/);
+    // the pair the student found is what the comparison step sets beside the choice
+    expect(step(T, 'earth-numbers-compared').evidence).toEqual([
+      { step: 'find-earths-emissivity', field: 'eps' },
+      { step: 'find-earths-depth', field: 'tau' },
+    ]);
+    expect(step(T, 'earth-numbers-predict').answer).toBe(1);
     expect(layerEps('earth')).toBeCloseTo(0.79, 2);
     expect(need('earth')).toBeCloseTo(0.87, 2);
   });
   test('Venus: the one-layer ceiling and a grey depth near 141.6; the prediction points at the grey model', () => {
     holds(
       T,
-      'venus-both-try',
-      { ceiling: ceiling('venus'), tau: need('venus') },
-      { ceiling: 737, tau: 1 }
+      'venus-the-two-limits',
+      {
+        layer: ceiling('venus'),
+        gray: K.greyGround({
+          emissionTemperature: teq('venus'),
+          tauSurface: 150,
+        }).ground,
+      },
+      { layer: 737, gray: 272 }
     );
+    expect(step(T, 'venus-both').hints.join(' ')).not.toMatch(/272|1\.19/);
     expect(step(T, 'venus-both').answer).toBe(1);
+  });
+  test('Mars: the emissivity is the larger number, which the prediction says', () => {
+    expect(layerEps('mars')).toBeGreaterThan(need('mars'));
+    expect(step(T, 'mars-predict').answer).toBe(0);
+    expect(step(T, 'mars-predict').reveal).toBe('mars-barely-a-greenhouse');
   });
   test('Mars needs almost nothing in either model', () => {
     holds(

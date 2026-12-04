@@ -171,14 +171,15 @@ describe('the detector grades the fields the opening readouts fill', () => {
   });
 
   test('a field and a control that share a name: the slider number is what is typed', () => {
-    const r = judge('why-venus-is-hot', 'gray-depth-for-venus');
+    // The lesson opens at a neutral depth; opened at its answer, the same step is caught.
+    const step = stepOf('why-venus-is-hot', 'find-the-depth-for-venus');
+    expect(judge('why-venus-is-hot', 'find-the-depth-for-venus').verdict).toBe(
+      'neutral'
+    );
+    const atAnswer = { ...step, tool: { ...step.tool, start: undefined } };
+    const r = judge('why-venus-is-hot', 'find-the-depth-for-venus', atAnswer);
     expect(r.verdict).toBe('opens-at-answer');
-    expect(r.fields).toEqual({ tau: 141.6 });
-    const step = stepOf('why-venus-is-hot', 'gray-depth-for-venus');
-    const away = { ...step, tool: { ...step.tool, start: { tau: 3 } } };
-    expect(
-      judge('why-venus-is-hot', 'gray-depth-for-venus', away).verdict
-    ).toBe('neutral');
+    expect(r.fields.tau).toBe(141.6);
   });
 
   test('a step that reads a prepared state says so and is not judged', () => {

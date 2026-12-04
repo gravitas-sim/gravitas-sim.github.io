@@ -57,7 +57,6 @@
       "the-transit-that-was-a-star": 1,
       "the-turning-sun": 1,
       "two-clusters-two-ages": 1,
-      "two-greenhouse-models": 1,
       "two-stars-eclipsing": 1,
       "two-telescopes-one-question": 1,
       "wanderers-on-the-sky": 1,
@@ -83,8 +82,7 @@
       "why-rings": 1,
       "why-the-bright-ones-win": 1,
       "why-the-period-is-wrong": 1,
-      "why-two-lines-become-one": 1,
-      "why-venus-is-hot": 1
+      "why-two-lines-become-one": 1
     },
     "content/completion": {},
     "depth/decision": {
@@ -148,7 +146,6 @@
       "tides-that-move-the-moon": 2,
       "transit-photometry": 5,
       "two-clusters-two-ages": 6,
-      "two-greenhouse-models": 3,
       "two-stars-eclipsing": 8,
       "two-telescopes-one-question": 2,
       "wanderers-on-the-sky": 2,
@@ -175,7 +172,6 @@
       "why-the-bright-ones-win": 4,
       "why-the-period-is-wrong": 9,
       "why-two-lines-become-one": 7,
-      "why-venus-is-hot": 2,
       "why-we-cannot-see-earth": 4
     },
     "leak/instrument-at-answer": {
@@ -183,15 +179,12 @@
       "detect-this-planet": 2,
       "how-hot-is-the-day-side": 1,
       "plan-an-exposure": 1,
-      "two-greenhouse-models": 2,
       "what-a-telescope-resolves": 1,
       "what-gaia-does-not-see": 1,
-      "why-the-period-is-wrong": 1,
-      "why-venus-is-hot": 1
+      "why-the-period-is-wrong": 1
     },
     "leak/opens-at-answer": {
-      "phases-and-albedo": 1,
-      "why-venus-is-hot": 1
+      "phases-and-albedo": 1
     },
     "leak/prediction-stated-earlier": {
       "a-universe-of-stars": 1,

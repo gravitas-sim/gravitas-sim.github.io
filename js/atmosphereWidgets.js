@@ -210,13 +210,17 @@ const BALANCE = {
     hostOf(canvas, t('atmW.b.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = balanceView(v);
     const c = f.cmp;
     const none = t('atmW.refused');
-    return [
+    return withheld(spec, [
       { label: t('atmW.row.model'), value: t('atmW.m.eq'), emphasis: true },
-      { label: t('atmW.b.row.teq'), value: `${fixed(c.emissionK, 1)} K` },
+      {
+        id: 'teq',
+        label: t('atmW.b.row.teq'),
+        value: `${fixed(c.emissionK, 1)} K`,
+      },
       {
         label: t('atmW.b.row.measured', {
           where: t(`atmW.at.${c.measuredAt === 'surface' ? 'surface' : 'bar'}`),
@@ -235,12 +239,17 @@ const BALANCE = {
         ),
       },
       {
+        id: 'needLayer',
         label: t('atmW.b.row.layer'),
         value: f.layer.refused ? none : fixed(f.layer.emissivity, 3),
       },
-      { label: t('atmW.b.row.gray'), value: fixed(f.grey.tauSurface, 2) },
+      {
+        id: 'needGray',
+        label: t('atmW.b.row.gray'),
+        value: tauText(f.grey.tauSurface),
+      },
       { label: t('atmW.row.assumes'), value: t('atmW.a.eq') },
-    ];
+    ]);
   },
 };
 
@@ -253,6 +262,14 @@ export const readingSuffix = differenceK =>
     : differenceK < 0
       ? '.below'
       : '';
+
+/** A step that asks the student to find the emissivity or the optical depth withholds the rows that print them (`withhold: ['need']`). */
+const withheld = (spec, rows) =>
+  spec?.withhold?.includes('need')
+    ? rows.filter(r => r.id !== 'needLayer' && r.id !== 'needGray')
+    : rows;
+/** An optical depth to two decimals, to three where it is under a tenth (a thin atmosphere would read 0.00). */
+const tauText = x => fixed(x, x < 0.1 ? 3 : 2);
 
 // ----------------------------------------------------------------------------
 // atmosphere-greenhouse
@@ -378,32 +395,36 @@ const GREENHOUSE = {
     hostOf(canvas, t('atmW.g.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = greenhouseView(v);
     const none = t('atmW.refused');
-    return [
+    return withheld(spec, [
       { label: t('atmW.g.row.te'), value: `${fixed(f.te, 1)} K` },
       {
         label: t('atmW.g.row.measured'),
         value: `${fixed(f.cmp.measuredK, 0)} K`,
       },
       {
+        id: 'gray',
         label: t('atmW.g.row.gray'),
         value: `${fixed(f.ground.ground, 1)} K`,
         emphasis: true,
       },
       {
+        id: 'layer',
         label: t('atmW.g.row.layer'),
         value: `${fixed(f.layer.surface, 1)} K`,
         emphasis: true,
       },
       {
+        id: 'needLayer',
         label: t('atmW.g.row.needLayer'),
         value: f.needLayer.refused ? none : fixed(f.needLayer.emissivity, 3),
       },
       {
+        id: 'needGray',
         label: t('atmW.g.row.needGray'),
-        value: fixed(f.needGrey.tauSurface, 2),
+        value: tauText(f.needGrey.tauSurface),
       },
       {
         label: t('atmW.g.row.gap'),
@@ -411,7 +432,7 @@ const GREENHOUSE = {
       },
       { label: t('atmW.row.model'), value: t('atmW.m.gr') },
       { label: t('atmW.row.assumes'), value: t('atmW.a.gr') },
-    ];
+    ]);
   },
 };
 
