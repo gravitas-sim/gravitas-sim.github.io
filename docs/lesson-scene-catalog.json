@@ -54827,6 +54827,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-sky-that-turns",
@@ -54834,23 +54837,15 @@
      "type": "read",
      "title": "A sky that turns",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -54897,9 +54892,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-tomorrow",
@@ -54907,30 +54900,22 @@
      "type": "predict",
      "title": "Predict tomorrow night",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
      "requires": [],
-     "reveal": "rise-shift",
+     "reveal": "shift-on-two-stars",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -54972,34 +54957,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "rise-shift",
+     "sid": "shift-on-two-stars",
      "index": 3,
      "type": "measure",
-     "title": "Measure the shift",
+     "title": "Measure the shift on two stars",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -55050,33 +55025,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "a-month-on",
+     "sid": "when-it-rises-earlier",
      "index": 4,
      "type": "question",
-     "title": "A month on",
+     "title": "When it rises earlier",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -55123,33 +55089,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "why-four-minutes",
      "index": 5,
      "type": "question",
-     "title": "Why four minutes",
+     "title": "Why the stars run ahead of the clock",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -55197,9 +55153,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "sidereal-clock",
@@ -55207,24 +55161,16 @@
      "type": "measure",
      "title": "A clock that follows the stars",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -55275,7 +55221,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -55285,23 +55230,15 @@
      "type": "question",
      "title": "How high does it get",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -55348,9 +55285,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "never-sets",
@@ -55358,23 +55293,15 @@
      "type": "question",
      "title": "A star that never sets",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -55422,9 +55349,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "one-sentence",
@@ -55432,23 +55357,15 @@
      "type": "question",
      "title": "In your own words",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words",
       "move-an-instrument-control",
@@ -55496,9 +55413,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-you-worked-out",
@@ -55506,21 +55421,12 @@
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -55560,19 +55466,17 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "predict-tomorrow",
      "predictCollects": true,
-     "heldUntil": "rise-shift",
+     "heldUntil": "shift-on-two-stars",
      "experiment": [
-      "rise-shift",
-      "a-month-on",
+      "shift-on-two-stars",
+      "when-it-rises-earlier",
       "why-four-minutes",
       "sidereal-clock",
       "height-at-the-meridian",
@@ -55580,8 +55484,8 @@
       "one-sentence"
      ],
      "measure": [
-      "rise-shift",
-      "a-month-on",
+      "shift-on-two-stars",
+      "when-it-rises-earlier",
       "why-four-minutes",
       "sidereal-clock",
       "height-at-the-meridian",
@@ -55589,10 +55493,10 @@
       "one-sentence"
      ],
      "evidence": [
-      "rise-shift",
+      "shift-on-two-stars",
       "sidereal-clock"
      ],
-     "interpret": "rise-shift",
+     "interpret": "shift-on-two-stars",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -55602,7 +55506,7 @@
    ],
    "totals": {
     "steps": 10,
-    "declared": 10,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 9,
@@ -55610,8 +55514,8 @@
     "diagram": 9,
     "evidence": 2,
     "computation": 0,
-    "declaredButInert": 10,
-    "prose": 0,
+    "declaredButInert": 0,
+    "prose": 1,
     "mismatched": 0,
     "rebuilds": 0
    }
@@ -55623,6 +55527,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-sun-that-moves",
@@ -55630,23 +55537,15 @@
      "type": "read",
      "title": "A Sun that moves",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -55693,9 +55592,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-noon-height",
@@ -55703,30 +55600,22 @@
      "type": "predict",
      "title": "Predict the noon Sun",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
      "requires": [],
-     "reveal": "three-noons",
+     "reveal": "highest-and-lowest-noon",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -55768,34 +55657,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "three-noons",
+     "sid": "highest-and-lowest-noon",
      "index": 3,
      "type": "measure",
-     "title": "Three noons",
+     "title": "The highest and the lowest noon Sun",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -55846,42 +55725,34 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "what-if-the-tilt",
+     "sid": "predict-the-tilt",
      "index": 4,
-     "type": "question",
-     "title": "What if the tilt were smaller",
+     "type": "predict",
+     "title": "Predict a smaller tilt",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
+      "commit-a-prediction",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
      "requires": [],
-     "reveal": null,
+     "reveal": "set-the-tilt",
      "asks": {
-      "choice": false,
-      "numeric": true,
+      "choice": true,
+      "numeric": false,
       "short": false,
       "rubric": false,
       "validated": false
@@ -55893,8 +55764,9 @@
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "interpret",
+      "declared": "predict",
       "actual": [
+       "predict",
        "experiment",
        "measure",
        "interpret"
@@ -55919,34 +55791,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "three-day-lengths",
+     "sid": "set-the-tilt",
      "index": 5,
      "type": "measure",
-     "title": "Three day lengths",
+     "title": "Set the tilt",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -55997,33 +55859,93 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "three-day-lengths",
+     "index": 6,
+     "type": "measure",
+     "title": "Three day lengths",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "sky-seasons",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "distance-is-not-it",
-     "index": 6,
+     "index": 7,
      "type": "question",
      "title": "The distance trap",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -56071,33 +55993,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "equinox-longitude",
-     "index": 7,
+     "index": 8,
      "type": "question",
      "title": "Where on the ecliptic",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -56144,33 +56056,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "one-sentence",
-     "index": 8,
+     "index": 9,
      "type": "question",
      "title": "In your own words",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words",
       "move-an-instrument-control",
@@ -56218,31 +56120,20 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-you-worked-out",
-     "index": 9,
+     "index": 10,
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -56282,37 +56173,53 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "predict-noon-height",
      "predictCollects": true,
-     "heldUntil": "three-noons",
+     "heldUntil": "highest-and-lowest-noon",
      "experiment": [
-      "three-noons",
-      "what-if-the-tilt",
+      "highest-and-lowest-noon"
+     ],
+     "measure": [
+      "highest-and-lowest-noon"
+     ],
+     "evidence": [
+      "highest-and-lowest-noon"
+     ],
+     "interpret": "highest-and-lowest-noon",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-tilt",
+     "predictCollects": true,
+     "heldUntil": "set-the-tilt",
+     "experiment": [
+      "set-the-tilt",
       "three-day-lengths",
       "distance-is-not-it",
       "equinox-longitude",
       "one-sentence"
      ],
      "measure": [
-      "three-noons",
-      "what-if-the-tilt",
+      "set-the-tilt",
       "three-day-lengths",
       "distance-is-not-it",
       "equinox-longitude",
       "one-sentence"
      ],
      "evidence": [
-      "three-noons",
+      "set-the-tilt",
       "three-day-lengths"
      ],
-     "interpret": "three-noons",
+     "interpret": "set-the-tilt",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -56321,17 +56228,17 @@
     }
    ],
    "totals": {
-    "steps": 9,
-    "declared": 9,
+    "steps": 10,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 8,
+    "model": 9,
     "data": 0,
-    "diagram": 8,
-    "evidence": 2,
+    "diagram": 9,
+    "evidence": 3,
     "computation": 0,
-    "declaredButInert": 9,
-    "prose": 0,
+    "declaredButInert": 0,
+    "prose": 1,
     "mismatched": 0,
     "rebuilds": 0
    }
@@ -58032,6 +57939,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "the-brief",
@@ -58039,23 +57949,15 @@
      "type": "read",
      "title": "The brief",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -58101,9 +58003,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-dark",
@@ -58111,23 +58011,15 @@
      "type": "predict",
      "title": "Predict the dark",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -58175,9 +58067,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "dark-hours",
@@ -58185,24 +58075,16 @@
      "type": "measure",
      "title": "How long is the dark",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -58252,7 +58134,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -58262,23 +58143,15 @@
      "type": "question",
      "title": "How much atmosphere",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -58324,9 +58197,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "why-limit-airmass",
@@ -58334,23 +58205,15 @@
      "type": "question",
      "title": "Why limit the airmass",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -58397,9 +58260,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-the-moon-costs",
@@ -58407,24 +58268,16 @@
      "type": "measure",
      "title": "What the Moon costs",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -58474,7 +58327,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -58484,23 +58336,15 @@
      "type": "question",
      "title": "How many are worth it",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -58546,9 +58390,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "tighten-the-limit",
@@ -58556,23 +58398,15 @@
      "type": "question",
      "title": "A stricter airmass",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -58618,9 +58452,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "write-the-plan",
@@ -58628,23 +58460,15 @@
      "type": "question",
      "title": "Write the plan",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "answer-in-words",
       "move-an-instrument-control"
@@ -58691,9 +58515,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-you-worked-out",
@@ -58701,21 +58523,12 @@
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "sun"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
       "read"
      ],
@@ -58755,9 +58568,7 @@
      "reset": [
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -58797,7 +58608,7 @@
    ],
    "totals": {
     "steps": 10,
-    "declared": 10,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 9,
@@ -58805,8 +58616,8 @@
     "diagram": 9,
     "evidence": 2,
     "computation": 0,
-    "declaredButInert": 10,
-    "prose": 0,
+    "declaredButInert": 0,
+    "prose": 1,
     "mismatched": 0,
     "rebuilds": 0
    }
@@ -63022,6 +62833,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "weight-and-pressure",
@@ -63029,24 +62843,15 @@
      "type": "read",
      "title": "Weight and pressure",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -63093,9 +62898,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-center",
@@ -63103,24 +62906,15 @@
      "type": "predict",
      "title": "How dense is the center?",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
@@ -63169,9 +62963,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "the-suns-center",
@@ -63179,25 +62971,16 @@
      "type": "measure",
      "title": "The center of the Sun, as a polytrope",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -63248,7 +63031,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -63258,25 +63040,16 @@
      "type": "measure",
      "title": "Where the mass is",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -63327,113 +63100,289 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "twice-the-mass",
+     "sid": "predict-the-center-temperature",
      "index": 5,
-     "type": "measure",
-     "title": "Twice the mass in the same size",
+     "type": "predict",
+     "title": "Which center is hotter?",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control",
-      "press-an-instrument-preset"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "polytrope",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "why-the-center-is-hot",
-     "index": 6,
-     "type": "question",
-     "title": "Why the center is hot",
-     "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
+     "actions": [
+      "commit-a-prediction",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": "what-you-predicted-and-found",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "polytrope",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "choose-the-settings",
+     "index": 6,
+     "type": "measure",
+     "title": "Four settings of your own",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "polytrope",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "state-the-law",
+     "index": 7,
+     "type": "measure",
+     "title": "How the center’s temperature follows the mass and the radius",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "polytrope",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "what-you-predicted-and-found",
+     "index": 8,
+     "type": "read",
+     "title": "Your prediction and your four readings",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "polytrope",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "why-the-center-is-hot",
+     "index": 9,
+     "type": "question",
+     "title": "Why the center is hot",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -63481,35 +63430,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-red-dwarf",
-     "index": 7,
+     "index": 10,
      "type": "measure",
      "title": "A red dwarf is a different shape",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -63560,35 +63498,25 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "no-concentration",
-     "index": 8,
+     "index": 11,
      "type": "measure",
      "title": "The limit of no concentration",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -63639,34 +63567,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "what-you-worked-out",
-     "index": 9,
+     "index": 12,
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "model",
-       "compare"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -63712,9 +63630,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -63724,30 +63640,52 @@
      "heldUntil": "the-suns-center",
      "experiment": [
       "the-suns-center",
-      "half-the-mass",
-      "twice-the-mass",
+      "half-the-mass"
+     ],
+     "measure": [
+      "the-suns-center",
+      "half-the-mass"
+     ],
+     "evidence": [
+      "the-suns-center",
+      "half-the-mass"
+     ],
+     "interpret": "the-suns-center",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-center-temperature",
+     "predictCollects": true,
+     "heldUntil": "what-you-predicted-and-found",
+     "experiment": [
+      "choose-the-settings",
+      "state-the-law",
+      "what-you-predicted-and-found",
       "why-the-center-is-hot",
       "a-red-dwarf",
       "no-concentration",
       "what-you-worked-out"
      ],
      "measure": [
-      "the-suns-center",
-      "half-the-mass",
-      "twice-the-mass",
+      "choose-the-settings",
+      "state-the-law",
+      "what-you-predicted-and-found",
       "why-the-center-is-hot",
       "a-red-dwarf",
       "no-concentration",
       "what-you-worked-out"
      ],
      "evidence": [
-      "the-suns-center",
-      "half-the-mass",
-      "twice-the-mass",
+      "choose-the-settings",
+      "state-the-law",
       "a-red-dwarf",
       "no-concentration"
      ],
-     "interpret": "the-suns-center",
+     "interpret": "what-you-predicted-and-found",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -63756,16 +63694,16 @@
     }
    ],
    "totals": {
-    "steps": 9,
-    "declared": 9,
+    "steps": 12,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 9,
+    "model": 12,
     "data": 0,
-    "diagram": 9,
-    "evidence": 5,
+    "diagram": 12,
+    "evidence": 6,
     "computation": 0,
-    "declaredButInert": 9,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -63778,6 +63716,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "stars-as-scaled-copies",
@@ -63785,25 +63726,16 @@
      "type": "read",
      "title": "Stars as scaled copies",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -63850,9 +63782,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "predict-the-slope",
@@ -63860,25 +63790,16 @@
      "type": "predict",
      "title": "Will the models follow the scaling?",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
@@ -63927,9 +63848,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "the-prediction",
@@ -63937,26 +63856,17 @@
      "type": "measure",
      "title": "Massive stars: electron scattering and the CNO cycle",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -64007,7 +63917,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -64017,26 +63926,17 @@
      "type": "measure",
      "title": "Low-mass stars: Kramers opacity and the proton-proton chain",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -64087,115 +63987,224 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "the-wrong-law",
+     "sid": "predict-the-wrong-pairing",
      "index": 5,
-     "type": "measure",
-     "title": "Use the wrong law on massive stars",
+     "type": "predict",
+     "title": "Which wrong law fits worse?",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "imported-data",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control",
-      "press-an-instrument-preset"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "ms-scaling",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "why-no-single-exponent",
-     "index": 6,
-     "type": "question",
-     "title": "Why no single exponent",
-     "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data"
      ],
+     "canvas": "quiet",
+     "actions": [
+      "commit-a-prediction",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": "the-wrong-pairing-and-the-scatter",
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "predict",
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "the-wrong-law-both-ways",
+     "index": 6,
+     "type": "measure",
+     "title": "Each law on the wrong stars",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "the-wrong-pairing-and-the-scatter",
+     "index": 7,
+     "type": "read",
+     "title": "Your prediction and the two scatters",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "why-no-single-exponent",
+     "index": 8,
+     "type": "question",
+     "title": "Why no single exponent",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data"
+     ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -64243,275 +64252,158 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "radius-scaling",
-     "index": 7,
-     "type": "measure",
-     "title": "The radius is harder",
-     "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "imported-data",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control",
-      "press-an-instrument-preset"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "ms-scaling",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "lifetimes",
-     "index": 8,
-     "type": "measure",
-     "title": "Lifetimes follow",
-     "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "imported-data",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control",
-      "press-an-instrument-preset"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "ms-scaling",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "the-suns-clock",
+     "sid": "predict-the-lightest-star",
      "index": 9,
-     "type": "measure",
-     "title": "The Sun’s clock, two ways",
+     "type": "predict",
+     "title": "Carry the low-mass line to a lighter star",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "imported-data",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control",
-      "press-an-instrument-preset"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "ms-scaling",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "what-you-worked-out",
-     "index": 10,
-     "type": "read",
-     "title": "What you worked out",
-     "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "low",
-       "high"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "imported-data"
      ],
+     "canvas": "quiet",
+     "actions": [
+      "read-a-prediction-prompt-that-collects-nothing",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": "the-lightest-star-compared",
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "predict",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": "typed predict but collects no commitment"
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "read-the-lightest-star",
+     "index": 10,
+     "type": "measure",
+     "title": "The star the fits left out",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "the-lightest-star-compared",
+     "index": 11,
+     "type": "read",
+     "title": "Your estimate and the model",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data"
+     ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -64557,9 +64449,280 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
+     "recovery": []
+    },
+    {
+     "sid": "radius-scaling",
+     "index": 12,
+     "type": "measure",
+     "title": "The radius is harder",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
      "recovery": [
-      "wrong body: the object list names what the step staged"
+      "ambiguous result: the check says in words how close is close enough"
      ]
+    },
+    {
+     "sid": "lifetimes",
+     "index": 13,
+     "type": "measure",
+     "title": "Lifetimes follow",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "the-suns-clock",
+     "index": 14,
+     "type": "measure",
+     "title": "The Sun’s clock, two ways",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "what-you-worked-out",
+     "index": 15,
+     "type": "read",
+     "title": "What you worked out",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "imported-data"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "ms-scaling",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
     }
    ],
    "loops": [
@@ -64569,33 +64732,74 @@
      "heldUntil": "the-prediction",
      "experiment": [
       "the-prediction",
-      "low-mass-stars",
-      "the-wrong-law",
-      "why-no-single-exponent",
+      "low-mass-stars"
+     ],
+     "measure": [
+      "the-prediction",
+      "low-mass-stars"
+     ],
+     "evidence": [
+      "the-prediction",
+      "low-mass-stars"
+     ],
+     "interpret": "the-prediction",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-wrong-pairing",
+     "predictCollects": true,
+     "heldUntil": "the-wrong-pairing-and-the-scatter",
+     "experiment": [
+      "the-wrong-law-both-ways",
+      "the-wrong-pairing-and-the-scatter",
+      "why-no-single-exponent"
+     ],
+     "measure": [
+      "the-wrong-law-both-ways",
+      "the-wrong-pairing-and-the-scatter",
+      "why-no-single-exponent"
+     ],
+     "evidence": [
+      "the-wrong-law-both-ways"
+     ],
+     "interpret": "the-wrong-pairing-and-the-scatter",
+     "measuredBeforeAnswering": true,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": true
+    },
+    {
+     "predict": "predict-the-lightest-star",
+     "predictCollects": false,
+     "heldUntil": "the-lightest-star-compared",
+     "experiment": [
+      "read-the-lightest-star",
+      "the-lightest-star-compared",
       "radius-scaling",
       "lifetimes",
       "the-suns-clock",
       "what-you-worked-out"
      ],
      "measure": [
-      "the-prediction",
-      "low-mass-stars",
-      "the-wrong-law",
-      "why-no-single-exponent",
+      "read-the-lightest-star",
+      "the-lightest-star-compared",
       "radius-scaling",
       "lifetimes",
       "the-suns-clock",
       "what-you-worked-out"
      ],
      "evidence": [
-      "the-prediction",
-      "low-mass-stars",
-      "the-wrong-law",
+      "read-the-lightest-star",
       "radius-scaling",
       "lifetimes",
       "the-suns-clock"
      ],
-     "interpret": "the-prediction",
+     "interpret": "the-lightest-star-compared",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -64604,18 +64808,18 @@
     }
    ],
    "totals": {
-    "steps": 10,
-    "declared": 10,
+    "steps": 15,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 10,
-    "data": 10,
-    "diagram": 10,
-    "evidence": 6,
+    "model": 15,
+    "data": 15,
+    "diagram": 15,
+    "evidence": 7,
     "computation": 0,
-    "declaredButInert": 10,
+    "declaredButInert": 0,
     "prose": 0,
-    "mismatched": 0,
+    "mismatched": 1,
     "rebuilds": 0
    }
   },
@@ -64626,6 +64830,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-star-held-up-by-electrons",
@@ -64633,24 +64840,15 @@
      "type": "read",
      "title": "A star held up by electrons",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -64697,9 +64895,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-typical-dwarf",
@@ -64707,25 +64903,16 @@
      "type": "measure",
      "title": "A typical white dwarf",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -64776,41 +64963,31 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "predict-the-squeeze",
+     "sid": "predict-the-mass-gain",
      "index": 3,
      "type": "predict",
-     "title": "Squeeze the center",
+     "title": "Does more squeeze buy more mass?",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control",
       "press-an-instrument-preset"
      ],
      "requires": [],
-     "reveal": "a-dense-dwarf",
+     "reveal": "the-mass-gain-compared",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -64852,9 +65029,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-dense-dwarf",
@@ -64862,25 +65037,16 @@
      "type": "measure",
      "title": "A dense white dwarf",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -64931,35 +65097,87 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "the-ceiling",
+     "sid": "the-mass-gain-compared",
      "index": 5,
+     "type": "read",
+     "title": "Your prediction and the dense dwarf",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "wd-mass-radius",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "the-ceiling",
+     "index": 6,
      "type": "measure",
      "title": "The ceiling",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -65010,34 +65228,93 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "against-a-measured-star",
+     "index": 7,
+     "type": "measure",
+     "title": "Against a measured white dwarf",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control",
+      "press-an-instrument-preset"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "wd-mass-radius",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "why-a-limit",
-     "index": 6,
+     "index": 8,
      "type": "question",
      "title": "Why a limit",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -65085,35 +65362,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "hydrogen-would-be-different",
-     "index": 7,
+     "index": 9,
      "type": "measure",
      "title": "If the star were hydrogen",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -65164,35 +65430,25 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "an-iron-core",
-     "index": 8,
+     "index": 10,
      "type": "measure",
      "title": "An iron core",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -65243,34 +65499,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "what-you-worked-out",
-     "index": 9,
+     "index": 11,
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-preset"
@@ -65316,19 +65562,19 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
-     "predict": "predict-the-squeeze",
+     "predict": "predict-the-mass-gain",
      "predictCollects": true,
-     "heldUntil": "a-dense-dwarf",
+     "heldUntil": "the-mass-gain-compared",
      "experiment": [
       "a-dense-dwarf",
+      "the-mass-gain-compared",
       "the-ceiling",
+      "against-a-measured-star",
       "why-a-limit",
       "hydrogen-would-be-different",
       "an-iron-core",
@@ -65336,7 +65582,9 @@
      ],
      "measure": [
       "a-dense-dwarf",
+      "the-mass-gain-compared",
       "the-ceiling",
+      "against-a-measured-star",
       "why-a-limit",
       "hydrogen-would-be-different",
       "an-iron-core",
@@ -65345,10 +65593,11 @@
      "evidence": [
       "a-dense-dwarf",
       "the-ceiling",
+      "against-a-measured-star",
       "hydrogen-would-be-different",
       "an-iron-core"
      ],
-     "interpret": "a-dense-dwarf",
+     "interpret": "the-mass-gain-compared",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -65357,16 +65606,16 @@
     }
    ],
    "totals": {
-    "steps": 9,
-    "declared": 9,
+    "steps": 11,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 9,
+    "model": 11,
     "data": 0,
-    "diagram": 9,
-    "evidence": 5,
+    "diagram": 11,
+    "evidence": 6,
     "computation": 0,
-    "declaredButInert": 9,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -105640,6 +105889,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "an-ember-cooling",
@@ -105647,24 +105899,15 @@
      "type": "read",
      "title": "An ember cooling",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -105710,9 +105953,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "ten-times-fainter",
@@ -105720,24 +105961,15 @@
      "type": "predict",
      "title": "Ten times fainter",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -105785,9 +106017,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "read-two-ages",
@@ -105795,25 +106025,16 @@
      "type": "measure",
      "title": "Read two ages",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -105863,7 +106084,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -105873,24 +106093,15 @@
      "type": "question",
      "title": "Two uncertainties",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -105937,9 +106148,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "beyond-the-edge",
@@ -105947,24 +106156,15 @@
      "type": "question",
      "title": "Beyond the edge",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -106011,9 +106211,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-bound-not-an-age",
@@ -106021,24 +106219,15 @@
      "type": "question",
      "title": "A bound, not an age",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -106085,9 +106274,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-the-age-says",
@@ -106095,24 +106282,15 @@
      "type": "read",
      "title": "What the age says",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -106157,9 +106335,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -106194,7 +106370,7 @@
    ],
    "totals": {
     "steps": 7,
-    "declared": 7,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 7,
@@ -106202,7 +106378,7 @@
     "diagram": 7,
     "evidence": 1,
     "computation": 0,
-    "declaredButInert": 7,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -106215,6 +106391,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "three-ends",
@@ -106222,24 +106401,15 @@
      "type": "read",
      "title": "Three ends",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -106285,9 +106455,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "how-heavy-the-ember",
@@ -106295,24 +106463,15 @@
      "type": "predict",
      "title": "How heavy the ember",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -106360,9 +106519,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "read-the-final-mass",
@@ -106370,25 +106527,16 @@
      "type": "measure",
      "title": "Read the final mass",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -106438,34 +106586,92 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "find-the-threshold-zone",
+     "index": 4,
+     "type": "measure",
+     "title": "Find the zone",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "remnant-outcome",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "a-star-near-a-threshold",
-     "index": 4,
+     "index": 5,
      "type": "question",
      "title": "A star near a threshold",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -106512,47 +106718,35 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "read-the-odds",
-     "index": 5,
-     "type": "measure",
-     "title": "Read the odds",
+     "sid": "what-the-odds-are",
+     "index": 6,
+     "type": "question",
+     "title": "What the odds are",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
-      "panel-diagram",
-      "captured-evidence"
+      "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
-      "record-values",
+      "choose-an-option",
       "move-an-instrument-control"
      ],
      "requires": [],
      "reveal": null,
      "asks": {
-      "choice": false,
+      "choice": true,
       "numeric": false,
       "short": false,
       "rubric": false,
-      "validated": true
+      "validated": false
      },
      "worldRunning": "inherited",
      "affordances": {
@@ -106561,7 +106755,7 @@
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "measure",
+      "declared": "interpret",
       "actual": [
        "experiment",
        "measure",
@@ -106582,42 +106776,28 @@
       "id": "remnant-outcome",
       "capture": false
      },
-     "evidence": [
-      "notebook-fields"
-     ],
+     "evidence": [],
      "reset": [
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-limit-for-a-white-dwarf",
-     "index": 6,
+     "index": 7,
      "type": "question",
      "title": "A limit for a white dwarf",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -106664,34 +106844,23 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-the-odds-say",
-     "index": 7,
+     "index": 8,
      "type": "read",
      "title": "What the odds say",
      "declares": {
-      "stage": {
-       "objects": 2,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "dwarf",
-       "sun"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -106736,9 +106905,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -106748,21 +106915,23 @@
      "heldUntil": "read-the-final-mass",
      "experiment": [
       "read-the-final-mass",
+      "find-the-threshold-zone",
       "a-star-near-a-threshold",
-      "read-the-odds",
+      "what-the-odds-are",
       "a-limit-for-a-white-dwarf",
       "what-the-odds-say"
      ],
      "measure": [
       "read-the-final-mass",
+      "find-the-threshold-zone",
       "a-star-near-a-threshold",
-      "read-the-odds",
+      "what-the-odds-are",
       "a-limit-for-a-white-dwarf",
       "what-the-odds-say"
      ],
      "evidence": [
       "read-the-final-mass",
-      "read-the-odds"
+      "find-the-threshold-zone"
      ],
      "interpret": "read-the-final-mass",
      "measuredBeforeAnswering": true,
@@ -106773,16 +106942,16 @@
     }
    ],
    "totals": {
-    "steps": 7,
-    "declared": 7,
+    "steps": 8,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 7,
+    "model": 8,
     "data": 0,
-    "diagram": 7,
+    "diagram": 8,
     "evidence": 2,
     "computation": 0,
-    "declaredButInert": 7,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -118120,6 +118289,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "the-end-of-a-heavy-star",
@@ -118127,23 +118299,15 @@
      "type": "read",
      "title": "The end of a heavy star",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -118189,9 +118353,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "which-stars-explode",
@@ -118199,23 +118361,15 @@
      "type": "question",
      "title": "Which stars explode",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -118262,9 +118416,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "a-star-near-the-edge",
@@ -118272,23 +118424,15 @@
      "type": "question",
      "title": "A star near the edge",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -118335,9 +118479,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "where-the-energy-goes",
@@ -118345,29 +118487,21 @@
      "type": "predict",
      "title": "Where the energy goes",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
      ],
      "requires": [],
-     "reveal": "the-share-in-the-blast",
+     "reveal": "your-share-in-the-blast",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -118409,34 +118543,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "the-share-in-the-blast",
+     "sid": "your-share-in-the-blast",
      "index": 5,
      "type": "measure",
-     "title": "The share in the blast",
+     "title": "Your share in the blast",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -118486,7 +118610,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -118496,23 +118619,15 @@
      "type": "read",
      "title": "What a light curve would add",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -118557,28 +118672,26 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "where-the-energy-goes",
      "predictCollects": true,
-     "heldUntil": "the-share-in-the-blast",
+     "heldUntil": "your-share-in-the-blast",
      "experiment": [
-      "the-share-in-the-blast",
+      "your-share-in-the-blast",
       "what-a-light-curve-would-add"
      ],
      "measure": [
-      "the-share-in-the-blast",
+      "your-share-in-the-blast",
       "what-a-light-curve-would-add"
      ],
      "evidence": [
-      "the-share-in-the-blast"
+      "your-share-in-the-blast"
      ],
-     "interpret": "the-share-in-the-blast",
+     "interpret": "your-share-in-the-blast",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -118588,7 +118701,7 @@
    ],
    "totals": {
     "steps": 6,
-    "declared": 6,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 6,
@@ -118596,7 +118709,7 @@
     "diagram": 6,
     "evidence": 1,
     "computation": 0,
-    "declaredButInert": 6,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -121499,30 +121612,30 @@
   }
  ],
  "totals": {
-  "steps": 1548,
-  "declared": 1377,
+  "steps": 1560,
+  "declared": 1300,
   "student": 169,
   "engine": 181,
-  "model": 1007,
-  "data": 159,
-  "diagram": 874,
-  "evidence": 403,
+  "model": 1019,
+  "data": 164,
+  "diagram": 886,
+  "evidence": 407,
   "computation": 14,
-  "declaredButInert": 1208,
-  "prose": 80,
-  "mismatched": 9,
+  "declaredButInert": 1131,
+  "prose": 83,
+  "mismatched": 10,
   "rebuilds": 77,
   "canvas": {
    "scene": 15,
    "portrait": 14,
-   "quiet": 130,
-   "unstated": 1389
+   "quiet": 219,
+   "unstated": 1312
   },
   "lessons": 124,
-  "loops": 209,
-  "closedLoops": 209,
+  "loops": 213,
+  "closedLoops": 213,
   "explainedLoops": 2,
-  "heldLoops": 206,
-  "completeLoops": 207
+  "heldLoops": 210,
+  "completeLoops": 211
  }
 }

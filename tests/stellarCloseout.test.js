@@ -41,6 +41,7 @@ import {
 } from '../js/data/investigations/stellar-sequence.js';
 import { trackBounds, stateAtEep } from '../js/stellar/tracks.js';
 import { outcomeView } from '../js/remnantsField.js';
+import { stepFingerprint } from '../js/investigations/progressBackup.js';
 import '../js/kernels/remnants/index.js';
 import { SPECTRAL_FEATURES, bandDepth } from '../js/stellar/spectrumIndex.js';
 import {
@@ -172,16 +173,51 @@ describe('When a Star Explodes: the numbers the steps state', () => {
       hi: 9.5,
     });
   });
-  test('the binding energy is 2.6e46 J and the blast is 0.39 percent of it; the grader refuses 39', () => {
+  test('the binding energy is 2.6e46 J and the blast is 0.39 percent of it; the share is graded against the student’s own energy', () => {
     const E = (0.6 * 6.674e-11 * (1.4 * 1.989e30) ** 2) / 12e3;
     const n = step('compute-the-bound');
     expect(near(E / 1e46, n.answer, n.tolerance)).toBe(true);
     expect(Number((E / 1e46).toPrecision(2))).toBe(n.answer);
-    const share = (100 * 1e44) / 2.6e46;
-    const s = step('the-share-in-the-blast');
-    expect(s.validate({ share }).level).toBe('ok');
-    expect(s.validate({ share: 39 }).level).toBe('error');
-    expect(near((100 * 1e44) / E, 0.39, 0.005)).toBe(true);
+    const s = step('your-share-in-the-blast');
+    const share = (100 * 1e44) / E;
+    expect(near(share, 0.39, 0.005)).toBe(true);
+    expect(s.validate({ bound: E / 1e46, share }).level).toBe('ok');
+    // the share is the student's own quotient: a binding energy of 2.45 gives 0.408, not the 0.39 of the key
+    expect(s.validate({ bound: 2.45, share: 1 / 2.45 }).level).toBe('ok');
+    expect(s.validate({ bound: 2.6, share: 39 }).level).toBe('error');
+    // a binding energy a power of ten out is sent back to the arithmetic, not graded
+    expect(s.validate({ bound: 26, share: 0.039 }).message).toMatch(
+      /binding energy first/
+    );
+    expect(s.validate({ bound: 2.6 })).toBeNull();
+  });
+  test('the prediction states only the masses and the radius, before any energy', () => {
+    const p = step('where-the-energy-goes');
+    expect(p.body).not.toMatch(/10<sup>4[46]/);
+    expect(p.reveal).toBe('your-share-in-the-blast');
+    const deep = BOOM_DEEP.steps.find(x => x.sid === 'compute-the-bound');
+    expect(deep.after).toBe('where-the-energy-goes');
+    expect(step('a-star-near-the-edge').body).not.toMatch(/0\.[28]/);
+  });
+  test('the share step is a revision with a new id; the reworded steps keep the fingerprint they had', () => {
+    const r = BOOM.retired['the-share-in-the-blast'];
+    expect(r.to).toBe('your-share-in-the-blast');
+    expect(r.release).toBe('3.1');
+    expect(r.was.en).toMatch(/binding energy/);
+    expect(r.was.es).toMatch(/energía de ligadura/);
+    expect(BOOM.steps.some(x => x.sid === 'the-share-in-the-blast')).toBe(
+      false
+    );
+    // The 3.0 fingerprints: type, kind, tool, setup, fields, options, answer.
+    expect(stepFingerprint(step('where-the-energy-goes'))).toBe(
+      'predict|-|remnant-outcome|-|-|4|a=2;c=2'
+    );
+    expect(stepFingerprint(step('a-star-near-the-edge'))).toBe(
+      'question|choice|remnant-outcome|-|-|4|a=0;c=0'
+    );
+    expect(stepFingerprint(step('your-share-in-the-blast'))).not.toBe(
+      'measure|-|remnant-outcome|-|share|-|-'
+    );
   });
   test('the energy of the Sun’s main sequence is 1.25e44 J, 207 times smaller', () => {
     const E = 0.0007 * 1.989e30 * 2.998e8 ** 2;

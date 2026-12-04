@@ -52,6 +52,11 @@ registerMessages('es', ES_INTERIORS);
 const num = (v, sig = 3) => formatNumber(v, { sig });
 const plain = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const isOn = x => x >= 0.5;
+/** A reading's number as plain digits (no thousands separator, no power of ten), for the reading buttons. */
+const plainDigits = v => {
+  const k = 10 ** (2 - Math.floor(Math.log10(Math.abs(v))));
+  return String(Math.round(v * k) / k);
+};
 
 // -----------------------------------------------------------------------------
 // The Worker's answers, kept
@@ -361,38 +366,59 @@ const POLYTROPE = {
     const f = polytropeView(v);
     return [
       ...sourceRow('intW.p.value.source'),
-      { label: t('intW.p.row.n'), value: plain(f.n, 2) },
-      { label: t('intW.p.row.mass'), value: withUnit(plain(f.mSun, 3), 'M☉') },
+      { id: 'n', label: t('intW.p.row.n'), value: plain(f.n, 2) },
       {
+        id: 'mass',
+        label: t('intW.p.row.mass'),
+        value: withUnit(plain(f.mSun, 3), 'M☉'),
+      },
+      {
+        id: 'radius',
         label: t('intW.p.row.radius'),
         value: withUnit(plain(f.rSun, 3), 'R☉'),
       },
-      { label: t('intW.p.row.xi1'), value: plain(f.xi1, 5) },
-      { label: t('intW.p.row.massConst'), value: plain(f.massConst, 5) },
-      { label: t('intW.p.row.ratio'), value: num(f.ratio, 4) },
+      { id: 'xi1', label: t('intW.p.row.xi1'), value: plain(f.xi1, 5) },
       {
+        id: 'massConst',
+        label: t('intW.p.row.massConst'),
+        value: plain(f.massConst, 5),
+      },
+      { id: 'ratio', label: t('intW.p.row.ratio'), value: num(f.ratio, 4) },
+      {
+        id: 'rhoMean',
         label: t('intW.p.row.rhoMean'),
         value: withUnit(num(f.rhoMeanGcc, 3), 'g/cm³'),
       },
       {
+        id: 'rhoC',
         label: t('intW.p.row.rhoC'),
         value: withUnit(num(f.rhoCentralGcc, 3), 'g/cm³'),
+        text: plainDigits(f.rhoCentralGcc),
         emphasis: true,
       },
       {
+        id: 'pC',
         label: t('intW.p.row.pC'),
         value: withUnit(num(f.pCentral, 3), 'Pa'),
       },
       {
+        id: 'tC',
         label: t('intW.p.row.tC'),
         value: withUnit(num(f.tCentral, 3), 'K'),
         emphasis: true,
       },
       {
+        id: 'tcMK',
+        label: t('intW.p.row.tcMK'),
+        value: withUnit(plain(f.tCentral / 1e6, 3), 'MK'),
+      },
+      {
+        id: 'half',
         label: t('intW.p.row.half'),
         value: plain(f.halfMass, 3),
       },
       {
+        id: 'approx',
         label: t('intW.p.row.approx'),
         value: t(
           f.n === 0
@@ -517,39 +543,48 @@ const DWARF = {
     return [
       ...sourceRow('intW.w.value.source'),
       {
+        id: 'rho',
         label: t('intW.w.row.rho'),
         value: withUnit(num(10 ** v.logRho, 3), 'g/cm³'),
       },
-      { label: t('intW.w.row.muE'), value: plain(f.muE, 3) },
-      { label: t('intW.w.row.x'), value: num(f.x, 3) },
+      { id: 'muE', label: t('intW.w.row.muE'), value: plain(f.muE, 3) },
+      { id: 'x', label: t('intW.w.row.x'), value: num(f.x, 3) },
       {
+        id: 'regime',
         label: t('intW.w.row.regime'),
         value: t(f.relativistic ? 'intW.w.value.rel' : 'intW.w.value.nonrel'),
       },
       {
+        id: 'mass',
         label: t('intW.w.row.mass'),
         value: withUnit(num(f.massSun, 3), 'M☉'),
         emphasis: true,
       },
       {
+        id: 'radius',
         label: t('intW.w.row.radius'),
         value: withUnit(num(f.radiusSun, 3), 'R☉'),
         emphasis: true,
       },
       {
+        id: 'radiusKm',
         label: t('intW.w.row.radiusKm'),
         value: withUnit(num(f.radiusKm, 3), 'km'),
+        text: plainDigits(f.radiusKm),
       },
       {
+        id: 'mean',
         label: t('intW.w.row.mean'),
         value: withUnit(num(f.meanGcc, 3), 'g/cm³'),
       },
       {
+        id: 'limit',
         label: t('intW.w.row.limit'),
         value: withUnit(num(f.limit, 4), 'M☉'),
         emphasis: true,
       },
       {
+        id: 'fraction',
         label: t('intW.w.row.fraction'),
         value: plain(f.fractionOfLimit, 3),
       },
@@ -700,39 +735,56 @@ const SCALING = {
     return [
       ...sourceRow('intW.s.value.source'),
       {
+        id: 'predicted',
         label: t('intW.s.row.predicted'),
         value: plain(f.predicted, 3),
         emphasis: true,
       },
       {
+        id: 'fitLow',
         label: t('intW.s.row.fitLow'),
         value: plain(f.low.fit, 3),
         emphasis: true,
       },
-      { label: t('intW.s.row.rmsLow'), value: plain(f.low.rms, 3) },
       {
+        id: 'rmsLow',
+        label: t('intW.s.row.rmsLow'),
+        value: plain(f.low.rms, 3),
+      },
+      {
+        id: 'fitHigh',
         label: t('intW.s.row.fitHigh'),
         value: plain(f.high.fit, 3),
         emphasis: true,
       },
-      { label: t('intW.s.row.rmsHigh'), value: plain(f.high.rms, 3) },
       {
+        id: 'rmsHigh',
+        label: t('intW.s.row.rmsHigh'),
+        value: plain(f.high.rms, 3),
+      },
+      {
+        id: 'model',
         label: t('intW.s.row.model'),
         value: withUnit(plain(s.massSun, 3), 'M☉'),
       },
       {
+        id: 'lum',
         label: t('intW.s.row.lum'),
         value: withUnit(num(s.luminositySun, 3), 'L☉'),
+        text: plainDigits(s.luminositySun),
       },
       {
+        id: 'rad',
         label: t('intW.s.row.rad'),
         value: withUnit(num(s.radiusSun, 3), 'R☉'),
       },
       {
+        id: 'life',
         label: t('intW.s.row.life'),
         value: withUnit(num(s.mainSequenceYr / 1e9, 3), 'Gyr'),
       },
       {
+        id: 'nuclear',
         label: t('intW.s.row.nuclear'),
         value: withUnit(num(f.selNuclearYr / 1e9, 3), 'Gyr'),
       },

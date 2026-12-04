@@ -30,32 +30,40 @@ export default {
       because:
         'Mayor en junio en unos 47 grados: el doble de la oblicuidad. El paso siguiente lo mide.',
     },
-    'three-noons': {
-      title: 'Tres mediodías',
-      body: 'Usa los preajustes del equinoccio de marzo, el solsticio de junio y el solsticio de diciembre, a latitud 40°. Lee cada vez la altura del Sol al mediodía.',
+    'highest-and-lowest-noon': {
+      title: 'El Sol de mediodía más alto y más bajo',
+      body: 'A latitud 40°, mueve el control de fecha a lo largo del año y observa la altura del Sol al mediodía. Halla la fecha en que es más alta y la fecha en que es más baja, y toma la altura en cada una.',
       fields: [
-        { label: 'Altura al mediodía, equinoccio de marzo' },
-        { label: 'Altura al mediodía, solsticio de junio' },
-        { label: 'Altura al mediodía, solsticio de diciembre' },
-        { label: 'Junio menos diciembre' },
+        { label: 'Sol de mediodía más alto' },
+        { label: 'Sol de mediodía más bajo' },
+        { label: 'Más alto menos más bajo' },
       ],
     },
-    'what-if-the-tilt': {
-      title: 'Y si la inclinación fuera menor',
-      body: 'En el solsticio de junio la declinación del Sol es igual a la inclinación. Calcula la altura al mediodía a 40° norte si la inclinación fuera de solo 10°, y luego pon el control de inclinación en 10 para comprobarlo.',
+    'predict-the-tilt': {
+      title: 'Predice una inclinación menor',
+      body: 'A latitud 40° en el solsticio de junio el Sol de mediodía está a la altura que mediste. Todavía no muevas el control de inclinación.',
       prompt:
-        'Altura al mediodía en el solsticio de junio, latitud 40°, inclinación 10°',
-      hints: [
-        'Altura al mediodía = 90° menos la latitud, más la declinación.',
-        'En el solsticio de junio la declinación es la inclinación.',
+        'Con una inclinación de solo 10° en vez de 23,4°, el Sol de mediodía estaría&hellip;',
+      options: [
+        'igual: la altura al mediodía depende solo de la latitud',
+        'más bajo, en unos 13 grados',
+        'más bajo, en unos 40 grados',
+        'más alto, en unos 13 grados',
       ],
-      worked: '90° − 40° + 10° = 60°. Con la inclinación real es de 73,4°.',
-      feedback: {
-        close:
-          'Casi. 90° − latitud + declinación, con la declinación igual a la inclinación.',
-        'wrong-order-of-magnitude': 'Una altura está entre 0 y 90 grados.',
-        off: 'Altura al mediodía = 90° − latitud + declinación.',
-      },
+      hints: [
+        'En el solsticio de junio la declinación del Sol es la mayor que permite la inclinación.',
+      ],
+      because:
+        'Más bajo en unos 13 grados: en el solsticio de junio la declinación del Sol es igual a la inclinación, y la altura al mediodía es el valor del equinoccio más la declinación. El paso siguiente lo comprueba.',
+    },
+    'set-the-tilt': {
+      title: 'Fija la inclinación',
+      body: 'Elige una inclinación distinta de la real y pon el control de inclinación en ella. Deja la latitud y la fecha donde están. Lee la altura del Sol al mediodía y la duración del día.',
+      fields: [
+        { label: 'La inclinación que fijaste' },
+        { label: 'Altura al mediodía' },
+        { label: 'Duración del día' },
+      ],
     },
     'three-day-lengths': {
       title: 'Tres duraciones del día',
@@ -68,10 +76,11 @@ export default {
     },
     'distance-is-not-it': {
       title: 'La trampa de la distancia',
-      body: 'Lee la distancia al Sol en el solsticio de junio (1,016&nbsp;ua) y en el de diciembre (0,984&nbsp;ua). La Tierra está más lejos del Sol en junio.',
-      prompt: 'Entonces, ¿por qué junio es cálido en el hemisferio norte?',
+      body: 'Lee en el instrumento la distancia al Sol en el solsticio de junio y en el de diciembre.',
+      prompt:
+        'La distancia cambia unos pocos por ciento entre las dos fechas. ¿Por qué junio es cálido en el hemisferio norte?',
       options: [
-        'El Sol está más alto y el día es más largo, y eso pesa más que un cambio de distancia del 3 por ciento',
+        'El Sol está más alto y el día es más largo, y eso pesa más que el pequeño cambio de distancia',
         'La lectura de la distancia es errónea',
         'La Tierra está más cerca del Sol en junio',
         'El Sol da más luz en junio',
@@ -79,7 +88,7 @@ export default {
       misconceptions: [
         {
           id: 'closer-is-summer',
-          say: 'Comprueba la fila de distancia en las dos fechas: la Tierra está más lejos del Sol en junio, y el hemisferio sur está entonces en invierno.',
+          say: 'Compara la fila de distancia en las dos fechas: la Tierra está más lejos del Sol en el solsticio de junio, y el hemisferio sur está entonces en invierno.',
         },
       ],
       hints: [

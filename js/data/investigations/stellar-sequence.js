@@ -73,18 +73,6 @@ const CLUSTERS_STAGE = {
     { role: 'star', name: 'An older cluster', teffK: 5600, lumSun: 1 },
   ],
 };
-const BLACKHOLE_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    {
-      role: 'star',
-      name: 'A star of 15 solar masses',
-      teffK: 28000,
-      lumSun: 20000,
-    },
-  ],
-};
 const SPECTRA_STAGE = {
   spacing: 150,
   fit: true,
@@ -651,6 +639,17 @@ export const WHEN_A_STAR_EXPLODES = {
   prerequisites: ['from-star-to-remnant'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'the-share-in-the-blast': {
+      to: 'your-share-in-the-blast',
+      release: '3.1',
+      was: {
+        en: 'Take the binding energy as 2.6 × 10^46 J and the motion of the blast as 1 × 10^44 J, and work out the share, as a percentage.',
+        es: 'Tomar la energía de ligadura como 2,6 × 10^46 J y el movimiento de la explosión como 1 × 10^44 J, y calcular la parte, como porcentaje.',
+      },
+    },
+  },
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say which stars end in a core collapse and which end as white dwarfs without an explosion, and that the boundary is a range',
@@ -661,7 +660,7 @@ export const WHEN_A_STAR_EXPLODES = {
   steps: [
     {
       sid: 'the-end-of-a-heavy-star',
-      stage: BLACKHOLE_STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'The end of a heavy star',
       body: `A star fuses hydrogen, then helium, then heavier elements in shells, each stage shorter than
@@ -677,7 +676,6 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'which-stars-explode',
-      stage: BLACKHOLE_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Which stars explode',
@@ -712,12 +710,12 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'a-star-near-the-edge',
-      stage: BLACKHOLE_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A star near the edge',
-      body: `Set the initial mass to <strong>9</strong> solar masses. The panel gives a white dwarf with
-             probability 0.2 and a neutron star with probability 0.8, and calls the verdict uncertain.`,
+      body: `Set the initial mass to <strong>9</strong> solar masses and read the panel&rsquo;s odds and its
+             verdict. How the odds are made, and what they are not, is the subject of &ldquo;From Star to
+             Remnant&rdquo;.`,
       prompt: 'What does that probability mean?',
       options: [
         'The boundary between the two outcomes is only known to lie between 7 and 9.5 solar masses, and at 9 the sources do not decide: it is a statement about what is known, not that a fifth of the star becomes a white dwarf',
@@ -747,62 +745,58 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'where-the-energy-goes',
-      stage: BLACKHOLE_STAGE,
       type: 'predict',
-      reveal: 'the-share-in-the-blast',
+      reveal: 'your-share-in-the-blast',
       title: 'Where the energy goes',
-      body: `The collapse of a core to a neutron star releases its gravitational binding energy, about
-             2.6 &times; 10<sup>46</sup> joules for a star of 1.4 solar masses and a radius of 12 kilometers
-             (the deeper step works it out). The expanding layers of a typical supernova carry about
-             10<sup>44</sup> joules of motion. Before you divide, commit.`,
-      prompt: 'The motion of the blast is…',
+      body: `The core of a star of 15 solar masses falls in until it is a neutron star of 1.4 solar masses
+             (2.79 &times; 10<sup>30</sup> kilograms) and a radius of 12 kilometers. The fall releases the
+             core&rsquo;s gravitational binding energy, and the layers of the supernova that follows are thrown
+             outward. Before you work anything out, commit.`,
+      prompt: 'The blast’s motion is, of what the collapse releases…',
       options: [
-        'most of the energy the collapse releases',
+        'most of it',
         'about a tenth of it',
         'well under one percent: nearly all the rest leaves in another form, mainly neutrinos',
         'none of it: the collapse releases no energy',
       ],
       answer: 2,
       because:
-        'Well under one percent. A neutron star’s binding energy is about a tenth of its rest energy, and almost all of it leaves as neutrinos in seconds; the motion of the blast and the light are small fractions. The next step divides.',
+        'Well under one percent. A neutron star’s binding energy is about a tenth of its rest energy, and almost all of it leaves as neutrinos in seconds; the motion of the blast and the light are small fractions. The next step has you divide your own binding energy into the blast’s motion.',
       tool: OUT(),
     },
     {
-      sid: 'the-share-in-the-blast',
-      stage: BLACKHOLE_STAGE,
+      sid: 'your-share-in-the-blast',
       type: 'measure',
-      title: 'The share in the blast',
-      body: `Take the binding energy as 2.6 &times; 10<sup>46</sup> J and the motion of the blast as
-             1 &times; 10<sup>44</sup> J, a typical value (Janka 2012). Work out the share, as a
-             percentage.`,
+      title: 'Your share in the blast',
+      body: `Use the binding energy you worked out above, or work it out now: (3/5) <em>G M</em><sup>2</sup> /
+             <em>R</em> for the core&rsquo;s mass and radius, with <em>G</em> = 6.674 &times; 10<sup>&minus;11</sup>
+             in SI units. The motion of the blast is not shown by the panel: it is a stated datum, about
+             1 &times; 10<sup>44</sup> joules for a typical supernova (Janka 2012). Divide the blast by your
+             binding energy, and give the share as a percentage.`,
       fields: [
-        {
-          id: 'share',
-          label: 'Blast motion over the binding energy',
-          unit: '%',
-          want: '0.39',
-        },
+        { id: 'bound', label: 'Binding energy, in 10^46 J', want: '2.6' },
+        { id: 'share', label: 'Share in the blast', unit: '%', want: '0.39' },
       ],
       validate: v => {
-        if (!Number.isFinite(v.share)) return null;
-        if (near(v.share, 0.39, 0.05)) {
+        if (![v.bound, v.share].every(Number.isFinite)) return null;
+        // the blast over the student's own binding energy, in percent: 100 × 1e44 / (bound × 1e46)
+        if (near(v.bound, 2.6, 0.2) && near(v.share, 1 / v.bound, 0.05)) {
           return {
             level: 'ok',
             message:
-              'About 0.39 percent: the blast carries less than half of one percent of what the collapse releases. The energy you see is a small part of the energy there is, and the rest is in a form the sky shows far less easily.',
+              'About 0.4 percent: the blast carries well under one percent of what the collapse releases. The energy you see is a small part of the energy there is, and the rest is in a form the sky shows far less easily.',
           };
         }
         return {
           level: 'error',
           message:
-            'Divide 1 × 10^44 by 2.6 × 10^46 and multiply by 100: about 0.39 percent.',
+            'Check your binding energy first (0.6 × G × M² / R, with M in kilograms and R in meters: about 2.6 × 10^46 joules), then divide 1 × 10^44 joules by it and multiply by 100.',
         };
       },
       tool: OUT(),
     },
     {
       sid: 'what-a-light-curve-would-add',
-      stage: BLACKHOLE_STAGE,
       type: 'read',
       title: 'What a light curve would add',
       body: `The progenitor comes from the mass thresholds above, and the energy is a bound: the most a
@@ -823,11 +817,12 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
   steps: [
     {
       sid: 'compute-the-bound',
-      after: 'a-star-near-the-edge',
+      after: 'where-the-energy-goes',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'The bound by hand',
+      decides: 'Which radius and constants to take.',
       body: `A uniform ball of mass <em>M</em> and radius <em>R</em> has gravitational binding energy
              (3/5) <em>G M</em><sup>2</sup> / <em>R</em>. Use <em>M</em> = 1.4 solar masses
              (2.79 &times; 10<sup>30</sup> kg) and <em>R</em> = 12 km, with <em>G</em> =
@@ -850,11 +845,12 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
     },
     {
       sid: 'compared-with-a-sun',
-      after: 'the-share-in-the-blast',
+      after: 'your-share-in-the-blast',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'Against a star’s whole life',
+      decides: 'Which energy of the Sun to compare with, and what to claim.',
       body: `The Sun fuses the hydrogen of its core, about a tenth of its mass, and 0.7 percent of the
              mass of hydrogen that fuses becomes energy. The energy released is
              0.007 &times; 0.1 &times; <em>M c</em><sup>2</sup> for <em>M</em> = 1.989 &times; 10<sup>30</sup> kg.`,
@@ -1755,7 +1751,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     {
       title: 'Una estrella cerca del límite',
-      body: `Pon la masa inicial en <strong>9</strong> masas solares. El panel da una enana blanca con probabilidad 0,2 y una estrella de neutrones con probabilidad 0,8, y llama al veredicto incierto.`,
+      body: `Pon la masa inicial en <strong>9</strong> masas solares y lee las probabilidades del panel y su veredicto. Cómo se hacen las probabilidades, y qué no son, es el asunto de &ldquo;De estrella a remanente&rdquo;.`,
       prompt: '¿Qué significa esa probabilidad?',
       options: [
         'La frontera entre los dos resultados solo se sabe que está entre 7 y 9,5 masas solares, y con 9 las fuentes no deciden: es una afirmación sobre lo que se sabe, no que una quinta parte de la estrella se vuelva enana blanca',
@@ -1779,22 +1775,23 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     {
       title: 'Adónde va la energía',
-      body: `El colapso de un núcleo a una estrella de neutrones libera su energía de ligadura gravitatoria, unos 2,6 &times; 10<sup>46</sup> julios para una estrella de 1,4 masas solares y un radio de 12 kilómetros (el paso profundo lo calcula). Las capas en expansión de una supernova típica llevan unos 10<sup>44</sup> julios de movimiento. Antes de dividir, comprométete.`,
-      prompt: 'El movimiento de la explosión es…',
+      body: `El núcleo de una estrella de 15 masas solares cae hasta ser una estrella de neutrones de 1,4 masas solares (2,79 &times; 10<sup>30</sup> kilogramos) y un radio de 12 kilómetros. La caída libera la energía de ligadura gravitatoria del núcleo, y las capas de la supernova que sigue salen despedidas. Antes de calcular nada, comprométete.`,
+      prompt: 'El movimiento de la explosión es, de lo que libera el colapso…',
       options: [
-        'la mayor parte de la energía que libera el colapso',
+        'la mayor parte de ella',
         'más o menos una décima de ella',
         'mucho menos del uno por ciento: casi todo el resto sale de otra forma, sobre todo neutrinos',
         'nada de ella: el colapso no libera energía',
       ],
       because:
-        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente divide.',
+        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente te hace dividir tu propia energía de ligadura entre el movimiento de la explosión.',
     },
     {
-      title: 'La parte de la explosión',
-      body: `Toma la energía de ligadura como 2,6 &times; 10<sup>46</sup> J y el movimiento de la explosión como 1 &times; 10<sup>44</sup> J, un valor típico (Janka 2012). Calcula la parte, como porcentaje.`,
+      title: 'Tu parte de la explosión',
+      body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Movimiento de la explosión sobre la energía de ligadura' },
+        { label: 'Energía de ligadura, en 10^46 J' },
+        { label: 'Parte de la explosión' },
       ],
     },
     {
@@ -2344,7 +2341,7 @@ const CONTENT = {
       },
       {
         heading: 'The energy is a bound',
-        body: 'The most a collapse can release is its binding energy, about 2.6 × 10^46 J for 1.4 solar masses and 12 km; the motion of the blast is a few tenths of a percent of it.',
+        body: 'The most a collapse can release is its binding energy, about 2.6 × 10^46 J for 1.4 solar masses and 12 km; the motion of the blast, a stated datum the panel does not show, is a few tenths of a percent of it.',
       },
       {
         heading: 'What the light curve adds',
@@ -2576,8 +2573,8 @@ const FLOW = {
     },
     {
       from: 'where-the-energy-goes',
-      to: 'the-share-in-the-blast',
-      text: 'The prediction of where the energy goes, and the blast’s share of the binding energy.',
+      to: 'your-share-in-the-blast',
+      text: 'The prediction of where the energy goes, and the student’s own binding energy divided into the blast’s motion.',
     },
     {
       from: 'what-a-light-curve-would-add',
@@ -2643,8 +2640,8 @@ const EXPECTATIONS = {
       'A main sequence of 8.65 Myr (within 0.3) for 20 solar masses.',
   },
   'when-a-star-explodes': {
-    'the-share-in-the-blast':
-      'About 0.39 percent (within 0.05): 10^44 J over 2.6 × 10^46 J.',
+    'your-share-in-the-blast':
+      'The student’s own binding energy, about 2.6 × 10^46 J (within 0.2), and the share 10^44 J over it, about 0.39 percent (within 5 percent of the student’s own quotient).',
   },
   'populations-i-and-ii': {
     'the-same-stars-three-ways':

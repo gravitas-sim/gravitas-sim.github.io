@@ -2882,27 +2882,32 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'inside-a-star',
       title:
-        'inside-a-star: twice the mass in the same size doubles the mean density @accepts:ce.inside-a-star',
-      row: /Mean density/,
+        'inside-a-star: twice the mass at the same radius doubles the central temperature @accepts:ce.inside-a-star',
+      row: /Central temperature, in millions of kelvin/,
       values: [
-        [0, 1.41, 0.03],
-        [0.3, 2.81, 0.05],
+        [0, 11.76, 0.15],
+        [0.3, 23.5, 0.3],
       ],
     },
     {
       id: 'scaling-the-main-sequence',
       title:
-        'scaling-the-main-sequence: Kramers opacity predicts a steeper luminosity law than electron scattering @accepts:ce.scaling-the-main-sequence',
-      row: /Exponent the scaling predicts/,
+        'scaling-the-main-sequence: the low-mass law scatters the massive stars eleven-fold, the electron-scattering law does not @accepts:ce.scaling-the-main-sequence',
+      row: /Scatter about the predicted exponent, 2 to 40 solar masses/,
+      // The step opens on the radius, with electron scattering and the CNO cycle: choose luminosity and the proton-proton chain first.
+      first: [
+        ['quantity', 0],
+        ['energy', 0],
+      ],
       values: [
-        [1, 3, 0.02],
-        [0, 5.16, 0.03],
+        [0, 1.052, 0.04],
+        [1, 0.143, 0.02],
       ],
     },
     {
       id: 'the-limit',
       title:
-        'the-limit: a denser white dwarf is a smaller one @accepts:ce.the-limit',
+        'the-limit: a denser white dwarf is a smaller one, with about twice the mass @accepts:ce.the-limit',
       row: /Radius, in kilometers/,
       values: [
         [6.5, 8864, 120],
@@ -2924,6 +2929,8 @@ test.describe('the central experiment of each investigation', () => {
       await commitPredictionHeld(page, predict);
 
       await walkToSid(page, plan, measureSid);
+      for (const [other, value] of c.first ?? [])
+        await setControl(page, other, value);
       const seen = [];
       for (const [value, want, tol] of c.values) {
         await setControl(page, control, value);
@@ -3784,33 +3791,43 @@ test.describe('the central experiment of each investigation', () => {
       title:
         'the-turning-sky: a star rises about four minutes earlier each night @accepts:ce.the-turning-sky',
       async run(page, measureSid, control) {
-        const out = {};
-        for (const n of [0, 30]) {
+        const rise = async n => {
           const { after } = await setControl(page, control, n);
-          out[n] = Number(
+          return Number(
             /([\d.]+) minutes after noon/.exec(row(after, /^rises/i).text)[1]
           );
-        }
-        expect(out[0] - out[30]).toBeGreaterThan(30 * 3.8);
-        expect(out[0] - out[30]).toBeLessThan(30 * 4.1);
-        return { r0: out[0].toFixed(1), r30: out[30].toFixed(1) };
+        };
+        // The first choice is the star the instrument opens on; the second is another star, read the same two nights.
+        const first = { 0: await rise(0), 30: await rise(30) };
+        expect(first[0] - first[30]).toBeGreaterThan(30 * 3.8);
+        expect(first[0] - first[30]).toBeLessThan(30 * 4.1);
+        await setControl(page, 'star', 4);
+        const second = { 30: await rise(30), 0: await rise(0) };
+        expect(second[0] - second[30]).toBeGreaterThan(30 * 3.8);
+        expect(second[0] - second[30]).toBeLessThan(30 * 4.1);
+        return {
+          r0: first[0].toFixed(1),
+          r30: first[30].toFixed(1),
+          r0b: second[0].toFixed(1),
+          r30b: second[30].toFixed(1),
+        };
       },
     },
     {
       id: 'the-sun-through-the-year',
       title:
-        'the-sun-through-the-year: the noon Sun swings through twice the tilt @accepts:ce.the-sun-through-the-year',
+        'the-sun-through-the-year: the highest and lowest noon Sun differ by twice the tilt @accepts:ce.the-sun-through-the-year',
       async run(page, measureSid, control) {
+        // The highest and the lowest noon Sun are found by moving the date: the solstices.
         const alt = {};
-        for (const d of [78, 171, 354]) {
+        for (const d of [171, 354]) {
           const { after } = await setControl(page, control, d);
           alt[d] = reading(after, /altitude at noon/i);
         }
         expect(alt[171] - alt[354]).toBeCloseTo(46.9, 0);
         return {
-          eq: alt[78].toFixed(1),
-          jun: alt[171].toFixed(1),
-          dec: alt[354].toFixed(1),
+          hi: alt[171].toFixed(1),
+          lo: alt[354].toFixed(1),
         };
       },
     },
@@ -3888,6 +3905,55 @@ test.describe('the central experiment of each investigation', () => {
       await expectVerdictRevealed(page, plan, predict);
     });
   }
+  test('the-turning-sky: a rising star gives a reading to take, a circumpolar one is refused in words', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    await openInvestigation(page, app, 'the-turning-sky');
+    const plan = await lessonPlan(page, 'the-turning-sky');
+    await walkToSid(page, plan, 'shift-on-two-stars');
+    const take = page.locator('#investigationBody [data-take="r0"]');
+    const box = page.locator(
+      '#investigationBody [data-field="the-turning-sky:shift-on-two-stars:r0"]'
+    );
+    // Vega never sets from latitude 60 and has no rising time on the row: nothing is taken, and the page says so.
+    await setControl(page, 'lat', 60);
+    await setControl(page, 'star', 2);
+    await take.click();
+    await expect(
+      page.locator('#investigationBody [data-src]').first()
+    ).toContainText(/nothing to read/i);
+    expect(await box.inputValue()).toBe('');
+    // Arcturus rises there: the same button takes the number.
+    await setControl(page, 'star', 1);
+    await take.click();
+    await expect.poll(() => box.inputValue(), { timeout: 5000 }).not.toBe('');
+  });
+  test('the-sun-through-the-year: a date near a solstice is accepted and an equinox date is refused', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'the-sun-through-the-year';
+    const sid = 'highest-and-lowest-noon';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    // The equinox is neither the highest nor the lowest: refused, in words.
+    await setControl(page, 'day', 78);
+    await take('hi').click();
+    await setControl(page, 'day', 354);
+    await take('lo').click();
+    await expect(result).toContainText(/higher than the one you took/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // A week from the June solstice is inside the half degree, and the December solstice is the lowest.
+    await setControl(page, 'day', 178);
+    await take('hi').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
   // ---- The cosmology investigations (Roadmap II, Prompt 91) ------------------------
   const COSMOLOGY = [
     {

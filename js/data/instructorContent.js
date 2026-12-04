@@ -542,10 +542,10 @@ export const INSTRUCTOR_CONTENT = {
       },
     ],
     teachingNotes: [
-      'Have students set night 0 and night 30 and say aloud what the clock did and what the stars did; the two statements are the point.',
+      'Have students say aloud what the clock did and what the stars did; the two statements are the point.',
       'A night starts at noon so that a rising time never wraps through midnight. This is a modeling choice; tell students so.',
+      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the shift is the same at any longitude.',
       'The validator messages are in English only in this release; the step text, prompts, hints and answers are translated.',
-      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the four-minute shift is the same at any longitude.',
     ],
     discussion: [
       'Why is a constellation overhead at 9 pm in December not overhead at 9 pm in June?',
@@ -553,11 +553,11 @@ export const INSTRUCTOR_CONTENT = {
       'Why does the rising time of the Sun not shift by four minutes a day?',
     ],
     extensions: [
+      'Compare Vega at latitudes 60 and 20.',
       'Open the Sky Lab at /sky/ and reproduce a rising time with the rise, transit and set tool.',
-      'Follow Vega at latitude 60 and at latitude 20 and compare how long it is above the horizon.',
     ],
     modelNotes:
-      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude. Time is Universal Time on the Greenwich meridian, and UTC is used as UT1.',
+      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude.',
   },
   'the-sun-through-the-year': {
     topic:
@@ -566,7 +566,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Second in the sky sequence, after The Turning Sky. It stands alone for a course that starts with seasons.',
     overview:
-      'Students measure the Sun’s noon altitude at the equinoxes and solstices at 40 degrees north, the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
+      'Students find the highest and lowest noon Sun at 40 degrees north, measure the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
     priorKnowledge: [
       'Latitude and the celestial equator',
       'The idea of an orbit and a year',
@@ -608,29 +608,29 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'It is warmer in summer because the Earth is closer to the Sun.',
         response:
-          'Step 6. The readout shows the Sun farther away in June, and the southern hemisphere has winter then.',
+          'Step 7. The readout shows the Sun farther away in June, and the south has winter then.',
       },
       {
         claim: 'The seasons are the same everywhere.',
         response:
-          'Step 5. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
+          'Step 6. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
       },
       {
         claim: 'The Sun is overhead at noon everywhere in summer.',
         response:
-          'Steps 3 and 4. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
+          'Steps 3 and 5. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
       },
       {
         claim: 'A larger tilt would make no difference to the year.',
         response:
-          'Step 4. With a smaller tilt the noon altitude range shrinks; with none the Sun never leaves the equator and there are no seasons.',
+          'Steps 4 and 5. With a smaller tilt the noon altitude range shrinks; with none there are no seasons.',
       },
     ],
     teachingNotes: [
+      'At 65° north the June day runs about 22 hours.',
       'The No tilt and Real tilt presets are the experiment; let students step through the year with each and say what changed.',
-      'Noon altitude is geometric, with no refraction, so a student who reads a printed almanac will differ by a fraction of a degree.',
-      'The tilt slider replaces the obliquity in the Sun’s declination only; the Earth’s distance and orbit are unchanged. Say so if asked.',
-      'At latitude 65 the June day is about 22 hours; the validator accepts a fifth of an hour either way.',
+      'Noon altitude is geometric, with no refraction: an almanac differs slightly.',
+      'The tilt slider changes only the Sun’s declination, not the distance or orbit.',
     ],
     discussion: [
       'What would the seasons be on a planet with a tilt of 80 degrees?',

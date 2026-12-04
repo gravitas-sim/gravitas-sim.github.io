@@ -5,22 +5,60 @@
    "units": [
     ["steps.the-suns-center.fields.0.unit","g/cm³"],
     ["steps.the-suns-center.fields.1.unit",""],
-    ["steps.the-estimate-by-hand.unit",""],
     ["steps.half-the-mass.fields.0.unit",""],
     ["steps.half-the-mass.fields.1.unit",""],
-    ["steps.twice-the-mass.fields.0.unit","g/cm³"],
-    ["steps.twice-the-mass.fields.1.unit",""],
+    ["steps.choose-the-settings.fields.0.unit","M☉"],
+    ["steps.choose-the-settings.fields.1.unit","R☉"],
+    ["steps.choose-the-settings.fields.2.unit",""],
+    ["steps.choose-the-settings.fields.3.unit","M☉"],
+    ["steps.choose-the-settings.fields.4.unit","R☉"],
+    ["steps.choose-the-settings.fields.5.unit",""],
+    ["steps.choose-the-settings.fields.6.unit","M☉"],
+    ["steps.choose-the-settings.fields.7.unit","R☉"],
+    ["steps.choose-the-settings.fields.8.unit",""],
+    ["steps.choose-the-settings.fields.9.unit","M☉"],
+    ["steps.choose-the-settings.fields.10.unit","R☉"],
+    ["steps.choose-the-settings.fields.11.unit",""],
+    ["steps.state-the-law.fields.0.unit",""],
+    ["steps.state-the-law.fields.1.unit",""],
+    ["steps.the-estimate-by-hand.unit",""],
     ["steps.the-central-pressure.unit",""],
     ["steps.a-red-dwarf.fields.0.unit",""],
     ["steps.a-red-dwarf.fields.1.unit",""],
     ["steps.no-concentration.fields.0.unit",""],
     ["steps.no-concentration.fields.1.unit",""]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.choose-the-settings.fields.0.label","Mass 1"],
+    ["steps.choose-the-settings.fields.1.label","Radius 1"],
+    ["steps.choose-the-settings.fields.2.label","Central temperature 1, millions of K"],
+    ["steps.choose-the-settings.fields.3.label","Mass 2"],
+    ["steps.choose-the-settings.fields.4.label","Radius 2"],
+    ["steps.choose-the-settings.fields.5.label","Central temperature 2, millions of K"],
+    ["steps.choose-the-settings.fields.6.label","Mass 3"],
+    ["steps.choose-the-settings.fields.7.label","Radius 3"],
+    ["steps.choose-the-settings.fields.8.label","Central temperature 3, millions of K"],
+    ["steps.choose-the-settings.fields.9.label","Mass 4"],
+    ["steps.choose-the-settings.fields.10.label","Radius 4"],
+    ["steps.choose-the-settings.fields.11.label","Central temperature 4, millions of K"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.choose-the-settings.fields.0.label","Masa 1"],
+    ["steps.choose-the-settings.fields.1.label","Radio 1"],
+    ["steps.choose-the-settings.fields.2.label","Temperatura central 1, millones de K"],
+    ["steps.choose-the-settings.fields.3.label","Masa 2"],
+    ["steps.choose-the-settings.fields.4.label","Radio 2"],
+    ["steps.choose-the-settings.fields.5.label","Temperatura central 2, millones de K"],
+    ["steps.choose-the-settings.fields.6.label","Masa 3"],
+    ["steps.choose-the-settings.fields.7.label","Radio 3"],
+    ["steps.choose-the-settings.fields.8.label","Temperatura central 3, millones de K"],
+    ["steps.choose-the-settings.fields.9.label","Masa 4"],
+    ["steps.choose-the-settings.fields.10.label","Radio 4"],
+    ["steps.choose-the-settings.fields.11.label","Temperatura central 4, millones de K"]
+   ]
   }
  },
  "numeric": {
@@ -44,19 +82,22 @@
  "steps": {
   "en": {
    "the-suns-center": {
-    "validate": {"calls":232,"distinct":2,"digest":"8b0846f33f979fc2","samples":[null,{"level":"error","message":"Set “Polytropic index n” to 3, the mass to 1 and the radius to 1, then read “Central density” and “Central temperature” (kelvin; divide by a million)."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"ca2654fa252e766f","samples":[null,{"level":"error","message":"Set “Polytropic index n” to 3, the mass to 1 and the radius to 1, then read “Central density” and “Central temperature, in millions of kelvin”."}]}
    },
    "half-the-mass": {
     "validate": {"calls":232,"distinct":2,"digest":"5e9390ad366e74b6","samples":[null,{"level":"error","message":"Keep n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”."}]}
    },
-   "twice-the-mass": {
-    "validate": {"calls":232,"distinct":2,"digest":"5b7d4498406ba8d0","samples":[null,{"level":"error","message":"Keep n = 3 and the radius at 1, set the mass to 2, then read the two rows (temperature in kelvin, divided by a million)."}]}
+   "choose-the-settings": {
+    "validate": {"calls":242,"distinct":3,"digest":"319874c675a71ca9","samples":[null,{"level":"warn","message":"The temperature in row 1 does not belong to the mass and radius beside it. Set the sliders to that mass and radius, read “Central temperature, in millions of kelvin”, and enter it again."},{"level":"error","message":"Masses, radii and temperatures are positive numbers."}]}
+   },
+   "state-the-law": {
+    "validate": {"calls":232,"distinct":3,"digest":"f4c31c0193b52c8a","samples":[null,{"level":"warn","message":"The mass exponent fits, but the radius exponent has the wrong sign: in your rows, a smaller radius gave a hotter center. Divide the temperatures the other way round."},{"level":"error","message":"Pick two of your rows where only the mass moved and take log(T₂ ÷ T₁) ÷ log(M₂ ÷ M₁); then two where only the radius moved and take log(T₂ ÷ T₁) ÷ log(R₂ ÷ R₁)."}]}
    },
    "a-red-dwarf": {
-    "validate": {"calls":232,"distinct":2,"digest":"8fd61cc8ed6af6fc","samples":[null,{"level":"error","message":"Use the preset “A red dwarf as n = 3/2”, then read “Central temperature” (divide kelvin by a million) and “Central density divided by the mean density”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"6f29ffc66cea062e","samples":[null,{"level":"error","message":"The instrument opens on the red dwarf, n = 3/2, mass 0.2 and radius 0.22 (the preset “A red dwarf as n = 3/2” sets it again). Read “Central temperature, in millions of kelvin” and “Central density divided by the mean density”."}]}
    },
    "no-concentration": {
-    "validate": {"calls":232,"distinct":2,"digest":"7805cc621d659a47","samples":[null,{"level":"error","message":"Set “Polytropic index n” to 0, the mass to 1 and the radius to 1, then read the two rows."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"e3cba2de0f948195","samples":[null,{"level":"error","message":"The instrument opens on n = 0, mass 1 and radius 1 (the preset “Uniform density, n = 0” sets it again). Read “Central density divided by the mean density” and “Radius holding half the mass”."}]}
    }
   },
   "es": "same"

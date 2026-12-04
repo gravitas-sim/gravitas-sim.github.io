@@ -407,27 +407,29 @@
       "leakFree": true
     },
     "the-turning-sky": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-turning-sky",
       "object": "panel:sky-turning",
       "control": "sky-turning/nights",
-      "quantity": "the time a star rises on night 0 and night 30, and the sidereal time at midnight",
+      "quantity": "the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-tomorrow", "rise-shift"],
+      "loop": ["predict-tomorrow", "shift-on-two-stars"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which star and which latitude to read the rising times for, and which second star or latitude to read them for again; a star that never rises at the chosen latitude gives no rising time to take and has to be changed, and a star that rises just after noon on night 0 shows its next rising on night 30, which the student has to recognise.",
       "leakFree": true
     },
     "the-sun-through-the-year": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-sun-through-the-year",
       "object": "panel:sky-seasons",
       "control": "sky-seasons/day",
-      "quantity": "the Sun’s altitude at noon at the equinox and the two solstices",
+      "quantity": "the Sun’s highest and lowest altitude at noon at latitude 40°, found by moving the date",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-noon-height", "three-noons"],
+      "loop": ["predict-noon-height", "highest-and-lowest-noon"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two dates to take the noon Sun at, so that one is the highest the slider reaches and one the lowest (a date a fortnight from a solstice is refused, an equinox date is refused), and, on the tilt step, which tilt to set and which readings to hold fixed; a reading taken with the latitude, date or tilt changed is told.",
       "leakFree": true
     },
     "phases-and-eclipses": {
@@ -455,6 +457,7 @@
       "leakFree": true
     },
     "plan-a-night": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.plan-a-night",
       "object": "panel:sky-plan",
       "control": "sky-plan/airmassMax",
@@ -463,7 +466,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-dark", "dark-hours"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two dates to compare for the dark, which star to follow through the new and the full Moon, which limits (airmass, distance from the Moon) to set before counting the worthwhile targets, and which three targets to put in the plan and in what order.",
       "leakFree": true
     },
     "lines-and-motion": {
@@ -604,36 +607,39 @@
       "centralExperimentId": "ce.inside-a-star",
       "object": "panel:polytrope",
       "control": "polytrope/logM",
-      "quantity": "the mean density of a star, as its mass changes at a fixed radius",
+      "canvas": ["quiet"],
+      "quantity": "the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-center", "the-suns-center"],
+      "loop": ["predict-the-center-temperature", "choose-the-settings"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which four settings of mass and radius to read, one slider moved between each pair and each range at least a factor of two (a pair that moves both, a repeated setting or a temperature that is not the instrument's is refused in words); the exponents of mass and radius from the student's own pairs; and, deeper, whether the by-hand estimate has the same dependence as the law they wrote down (the central-pressure coefficient stays arithmetic, and the step says so).",
       "leakFree": true
     },
     "scaling-the-main-sequence": {
       "centralExperimentId": "ce.scaling-the-main-sequence",
       "object": "panel:ms-scaling",
       "control": "ms-scaling/opacity",
-      "quantity": "the luminosity exponent a scaling argument predicts, as the opacity law changes",
+      "canvas": ["quiet"],
+      "quantity": "the scatter of the 2 to 40 solar-mass models about a scaling law, as the opacity law changes: the low-mass law on massive stars against the massive-star law on low-mass stars",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-slope", "the-prediction"],
+      "loop": ["predict-the-wrong-pairing", "the-wrong-law-both-ways"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which pairing of law and stars fits worse and whether by more than a factor of ten, before toggling; how far a luminosity carried down the fitted line to a mass the fits left out misses the model; and, deeper, which three of the eight model masses to read so that the effective exponent shows its biggest change (any triple whose change is under 1.8 is named as not the largest).",
       "leakFree": true
     },
     "the-limit": {
       "centralExperimentId": "ce.the-limit",
       "object": "panel:wd-mass-radius",
       "control": "wd-mass-radius/logRho",
-      "quantity": "the radius of a white dwarf in kilometers, as its central density changes",
+      "canvas": ["quiet"],
+      "quantity": "the mass and radius of a white dwarf, as its central density changes, ending against a measured white dwarf's round figures (approximate, uncited)",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-squeeze", "a-dense-dwarf"],
+      "loop": ["predict-the-mass-gain", "a-dense-dwarf"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Whether three hundred times the central density buys three hundred times the mass, before reading it; the density at which the model's radius matches the measured star (any density inside the radius tolerance), read against the measured mass; and, deeper, the smallest density at which the mass reaches 99 percent of the limit, found by moving the slider.",
       "leakFree": true
     },
     "the-beat-of-a-star": {
@@ -1345,6 +1351,7 @@
       "leakFree": true
     },
     "how-old-is-this-white-dwarf": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-old-is-this-white-dwarf",
       "object": "panel:remnant-cooling",
       "control": "remnant-cooling/logL",
@@ -1353,10 +1360,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["ten-times-fainter", "read-two-ages"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two luminosities to read an age at, and which uncertainty to blame for the width of the interval: the student sets the Measurement control to exact and sees what better measurements cannot remove.",
       "leakFree": true
     },
     "from-star-to-remnant": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.from-star-to-remnant",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
@@ -1365,7 +1373,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["how-heavy-the-ember", "read-the-final-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which initial masses to probe with the slider, and how finely, to find the highest mass with a white dwarf certain and the lowest with a neutron star certain; a mass inside the zone, or the two out of order, is refused in words, and the width of the zone is what is reported.",
       "leakFree": true
     },
     "the-clock-that-drifts": {
@@ -1513,15 +1521,16 @@
       "leakFree": true
     },
     "when-a-star-explodes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
       "quantity": "the probability that a star of a given initial mass ends as a neutron star, from the cited threshold ranges: 0.8 at 9 solar masses and 1 at 15, against a white dwarf with no supernova at 5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["where-the-energy-goes", "the-share-in-the-blast"],
+      "loop": ["where-the-energy-goes", "your-share-in-the-blast"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
     },
     "populations-i-and-ii": {
