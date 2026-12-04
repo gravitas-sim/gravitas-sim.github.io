@@ -774,12 +774,7 @@ export const WHEN_A_STAR_EXPLODES = {
              1 &times; 10<sup>44</sup> joules for a typical supernova (Janka 2012). Divide the blast by your
              binding energy, and give the share as a percentage.`,
       fields: [
-        {
-          id: 'bound',
-          label: 'Binding energy, in 10^46 J',
-          unit: '',
-          want: '2.6',
-        },
+        { id: 'bound', label: 'Binding energy, in 10^46 J', want: '2.6' },
         { id: 'share', label: 'Share in the blast', unit: '%', want: '0.39' },
       ],
       validate: v => {
