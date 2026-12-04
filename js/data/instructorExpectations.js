@@ -163,10 +163,12 @@ export default {
         'Synthetic star 1 reads about +86 ± 5 km/s and star 2 about −143 ± 5 km/s from H-alpha. The true values, +85 and −142, are accepted within 12 km/s. The velocity is positive for a redshift (a line at a longer wavelength than rest): a student who reports star 2 as +143 has dropped the sign.',
     },
     'color-and-temperature': {
-      'three-peaks':
-        'Peaks near 966, 483 and 241.5 nm: each doubling of temperature halves the peak, and peak × temperature comes out near 2.9 million nm·K. The validator accepts readings within 1.5 percent.',
+      'choose-three-peaks':
+        'Any three temperatures are accepted whose peak × temperature is 2.898 million nm·K within 1.5 percent each, if the hottest is at least three times the coolest; close ones get a message asking for a wider spread. 3,000, 6,000 and 12,000 K give peaks near 966, 483 and 241.5 nm.',
       'three-colors':
         'B − V (Vega system) of about 1.69 at 3,000 K, 0.60 at 6,000 K and 0.15 at 10,000 K. Within 0.05 is accepted; a student who reads the g − r row instead will be a little off at every temperature.',
+      'which-thermometer':
+        'The peak of 414.0 nm is a 7,000 K blackbody’s (2,897,772 ÷ 414.0) and the B − V of 0.676 a 5,600 K one’s, accepted within 150 K and 250 K. No single blackbody gives both: the synthetic star does not behave as one. The next step asks what to conclude.',
     },
     'keplers-laws': {
       'find-the-foci':

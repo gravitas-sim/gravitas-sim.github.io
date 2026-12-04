@@ -17,6 +17,8 @@ export default {
   steps: [
     {
       sid: 'fast-galaxy',
+      decides:
+        'Which form of the shift-to-speed relation to use when the shift is not small.',
       after: 'doppler-arithmetic',
       depth: 'quantitative',
       type: 'question',
@@ -50,6 +52,8 @@ export default {
     },
     {
       sid: 'two-lines-one-star',
+      decides:
+        'How to weight two measurements of one speed, so that the sharper line counts for more.',
       after: 'star-three',
       depth: 'quantitative',
       type: 'question',
@@ -79,6 +83,8 @@ export default {
     },
     {
       sid: 'how-wide-is-wide',
+      decides:
+        'Which star, line and row of the list give the light a line removes.',
       after: 'two-lines-one-star',
       depth: 'quantitative',
       type: 'question',
@@ -105,6 +111,8 @@ export default {
     },
     {
       sid: 'a-real-star-two-lines',
+      decides:
+        'How to combine two lines of a real star, and what sign the result carries.',
       after: 'how-wide-is-wide',
       depth: 'advanced',
       type: 'question',
@@ -132,6 +140,8 @@ export default {
     },
     {
       sid: 'against-the-catalog',
+      decides:
+        'Whether two velocities agree: how many of its own uncertainties apart they are, and which is the sharper.',
       after: 'a-real-star-two-lines',
       depth: 'advanced',
       type: 'question',
@@ -160,6 +170,8 @@ export default {
     },
     {
       sid: 'whose-frame',
+      decides:
+        'Which motion accounts for a yearly rise and fall in a measured velocity: the telescope’s, the star’s or the Sun’s.',
       after: 'against-the-catalog',
       depth: 'advanced',
       type: 'question',
