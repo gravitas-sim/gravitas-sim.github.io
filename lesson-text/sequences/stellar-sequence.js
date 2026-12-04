@@ -329,7 +329,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
       title: 'Tu parte de la explosión',
       body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Energía de ligadura' },
+        { label: 'Energía de ligadura, en 10^46 J' },
         { label: 'Parte de la explosión' },
       ],
     },

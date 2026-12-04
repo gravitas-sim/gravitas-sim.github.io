@@ -1413,7 +1413,7 @@ const BANDS = {
   'from-star-to-remnant': {
     core: 'medium',
     quantitative: 'medium',
-    advanced: 'long',
+    advanced: 'medium',
   },
 };
 
