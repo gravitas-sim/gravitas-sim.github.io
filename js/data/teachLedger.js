@@ -10,6 +10,7 @@ export const TEACH_LEDGER = {
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
   'comets-and-the-sun': { decision: true },
+  'craters-by-size': { decision: true },
   'design-the-schedule': {
     decision: true,
     guidance: {
@@ -118,6 +119,8 @@ export const TEACH_LEDGER = {
   },
   'twelve-nights': { decision: true },
   'two-periodograms': { decision: true },
+  'what-a-crater-diameter-is-worth': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-orbits-lock': { decision: true },
+  'which-surface-is-older': { decision: true },
 };

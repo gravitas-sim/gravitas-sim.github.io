@@ -1616,8 +1616,8 @@
         "js/data/investigations/es/measurement-sequence.js"
       ],
       "instrument_files": ["js/craterWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 9, "deeper": 4 },
+      "depths": { "core": 10, "quantitative": 2, "advanced": 2 },
+      "spanish_steps": { "core": 10, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-the-sun", "position": 13 },
@@ -1629,19 +1629,50 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student takes how many craters each highland's fit holds, predicts whose slope is better known and reads it, sees a slope from seven craters, and raises the share of the count that stops short to see the flag; a paragraph could only assert them.",
+        "Q2": "Each step names its row: Craters in the fit, the index with its interval, and the slope check with its z; the held prediction returns at mars-slope.",
+        "Q3": "Instrument, readout and prose use the same words: craters in the fit, index, interval, z.",
+        "Q4": "The student chooses the region and the smallest diameter to fit from, reads the two counts before predicting, and sets how much of the count stops short; the flag is read, not set. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "The deeper steps stay: fitting only the largest (a wider interval), the unbiased index (now a reading of why the estimators differ, not a formula to quote), why a line is not fitted to the points, and why the limit belongs to the picture. The last two are genuine statistical reasoning."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "CHANGED (392): the fit row Craters in the fit carries the id n, so that the count is taken by button; no value or state was edited.",
+        "L3": "HOLDS (392): narrower-predict no longer prints 40 and 91; the student takes both counts first (count-both-highlands).",
+        "L4": "HOLDS (392): no body gives a number the step accepts as its answer before the reading; z is explained in one sentence in roll-off.",
+        "L5": "UNCHANGED (392): no readout row text was edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the two counts are taken from the Craters in the fit row with Take reading (K1).",
+        "T2: the prediction is made after the counts are read, and returns at mars-slope (K3).",
+        "T6: the canvas is quiet (K7): the decorative star is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student reads the two counts before predicting, z is explained in one sentence (the field and its answer stay), the unbiased index is no longer a formula to quote, and the pixel scale behind 30 km is stated (register D-R4-392-02). One step is new and no id changes. The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "count-both-highlands",
+          "change": "New: the student fits the lunar highland from 30 km and the Martian highland from 20 km and takes the number of craters in each fit."
+        },
+        {
+          "sid": "narrower-predict",
+          "change": "REWORDED: the 40 and the 91 are gone from the body."
+        },
+        {
+          "sid": "roll-off",
+          "change": "REWORDED: z is explained in one sentence (the slope of the fit against the slope above twice its diameter, in units of the uncertainty of their difference); the field and its answer stay."
+        },
+        {
+          "sid": "unbiased-form",
+          "change": "REWORDED: a reading of why the estimators differ instead of a formula to quote; the field label no longer carries the formula."
+        },
+        {
+          "sid": "the-limit-is-the-picture",
+          "change": "REWORDED: one line gives the pixel scale behind 30 km (2.02 km to a pixel, about 15 pixels)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null
@@ -8086,19 +8117,47 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student sets the rim term at three values, records the largest of the four terms at each, and says which setting to defend; a paragraph could only assert that the rim dominates.",
+        "Q2": "Each step names its row: the diameter and its uncertainty, the four terms, The largest term, and the chance a crater counts above a threshold; the held prediction returns at the-budget-by-setting.",
+        "Q3": "Instrument, readout and prose use the same words: the scale, placing the circle, where the rim is, the view.",
+        "Q4": "The student sets Where the rim is: uncertainty at 1, 5 and 10 percent, takes the largest term at each (placing the circle, 1.6 percent, is the largest only below that setting) and chooses the setting to defend. The tool places the circle, so reading the diameter is a readout and the decision is the rim. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "The deeper steps stay: a circle of 5 pixels, a crater near a threshold (the instrument's bell curve is now stated), the best improvement and the catalog as another measurement. The catalog's overlay can select a second crater (verified), but comparing it would change the task of an existing advanced step under its id, so it is considered, not done."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "CHANGED (392): the largest-term row carries the id big and a plain-digit text, so that its size is taken by button; the rim control opens at 5 percent.",
+        "L3": "HOLDS (392): the option that said the rim is the fraction the reader sets is now 'the rim, a weathered ridge with no sharp edge', and the hint that suggested the rim is a neutral comparison of the four terms.",
+        "L4": "HOLDS (392): the-budget-by-setting no longer reads back the 5 percent the student set; the largest-term answer depends on the setting.",
+        "L5": "UNCHANGED (392): no readout row text was edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the largest term is taken from its row with Take reading at each setting (K1).",
+        "T2: the held prediction returns at the-budget-by-setting (K3, its fallback form).",
+        "T3: the-budget-by-setting changes one thing, the rim setting, between readings; the check tells a reading that does not match its setting.",
+        "T6: the canvas is quiet (K7): the decorative star is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the rim term is the student's decision (register D-R4-392-03). One step carries a new id with the 3.0 text in `retired` (release 3.1). The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "the-budget-by-setting",
+          "change": "REVISED (was the-budget): the student sets the rim term at 1, 5 and 10 percent (2 never flips the term: placing the circle is 1.6), takes the largest term at each and chooses the setting to defend."
+        },
+        {
+          "sid": "largest-term-predict",
+          "change": "REWORDED: the option no longer says the rim is a fraction that the reader sets and the hint no longer leans to the rim; the prediction is at the opening 5 percent and is revealed at the-budget-by-setting."
+        },
+        {
+          "sid": "coin-toss",
+          "change": "REWORDED: the message states the distribution the instrument uses (a normal curve with the sigma read)."
+        },
+        {
+          "sid": "a-circle-and-a-scale",
+          "change": "REWORDED (objective): the first objective is to read the diameter of a circle, not to turn one into a diameter."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null
@@ -8987,19 +9046,49 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student chooses the diameter, reads the counts, densities, ratio and interval of two regions of two worlds from the instrument, and (deeper) finds the diameter at which Mars changes its verdict; a paragraph could only assert them.",
+        "Q2": "Each step names its row: the count in each region, the density per million km², the density ratio with its interval, and the verdict; the held prediction returns at ratio-moon beside the student's own two densities.",
+        "Q3": "Instrument, readout and prose use the same words: craters at least a diameter, per million km², density ratio, interval, verdict.",
+        "Q4": "The student chooses the diameter to count above, which world to ask the same question on, and (deeper) the diameter at which the verdict changes; a diameter below the completeness limit is refused and a verdict of no significant difference is read as too few craters. PATTERN: the student finds where the verdict changes. The audit's idea of a quantitative step in which the student chooses the diameter that gives the narrowest interval, meeting the refusal below 30 km, is considered, not done (STRONG: no step is inserted). DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "The deeper steps stay: the 50 km interval (fewer craters give a wider one), the refusal at 25 km, where Mars changes its verdict, and a count of zero as a floor. None is arithmetic on a given formula."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "UNCHANGED (392): no instrument state was edited.",
+        "L3": "HOLDS (392): two-surfaces no longer says that more craters per area means older, and the hint of the prediction no longer gives the lava rationale; the principle is stated in the reveal sentence beside the student's own densities.",
+        "L4": "HOLDS (392): reading-the-interval and fewer-craters ask first; the ratio, the interval and the verdict are in the because.",
+        "L5": "UNCHANGED (392): no readout row was edited; the instructor flow lines name the reveal."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T2: the held prediction returns at ratio-moon beside the student's own two densities (K3).",
+        "T6: the canvas is quiet (K7): the decorative star is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; no step is inserted and no id changes (register D-R4-392-01). The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "two-surfaces",
+          "change": "REWORDED: the principle (more craters per area means older) is deleted; it is stated in the reveal."
+        },
+        {
+          "sid": "which-is-older-predict",
+          "change": "REWORDED: the hint no longer gives the lava rationale; the prediction is revealed at ratio-moon (was count-the-moon), beside the student's two densities."
+        },
+        {
+          "sid": "ratio-moon",
+          "change": "REWORDED: carries the evidence (the two densities) and the one-sentence principle for the held prediction."
+        },
+        {
+          "sid": "reading-the-interval",
+          "change": "REWORDED: asks first; the ratio, the interval and the verdict are in the because."
+        },
+        {
+          "sid": "fewer-craters",
+          "change": "REWORDED: asks first; the counts, the ratio and the verdict are in the because."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null

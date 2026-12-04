@@ -3211,9 +3211,10 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'what-a-crater-diameter-is-worth',
       title:
-        'what-a-crater-diameter-is-worth: where the rim is sets the largest term of a diameter’s uncertainty, 5 percent at 5 and 10 at 10 @accepts:ce.what-a-crater-diameter-is-worth',
+        'what-a-crater-diameter-is-worth: where the rim is, as set, is the term the student records at 1, 5 and 10 percent @accepts:ce.what-a-crater-diameter-is-worth',
       row: /^Uncertainty from where the rim is$/i,
       values: [
+        [1, 1.0, 0.1],
         [5, 5.0, 0.1],
         [10, 10.0, 0.1],
       ],

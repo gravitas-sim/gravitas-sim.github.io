@@ -837,7 +837,7 @@ export const WHICH_SURFACE_IS_OLDER = {
   steps: [
     {
       title: 'Dos superficies, un reloj',
-      body: 'Una superficie empieza sin cráteres y los va acumulando a medida que la golpean. Si el ritmo de impactos es más o menos el mismo en todas partes, una superficie que ha tenido más tiempo para acumularlos tiene más cráteres <strong>por área</strong>. Esa es la idea de contar cráteres: la densidad de cráteres dice cuál de dos superficies es más <strong>antigua</strong>, en relación con la otra.\n\nEl instrumento muestra dos regiones de la Luna (unas tierras altas y un mar liso y oscuro) y dos de Marte. Los círculos de las imágenes son los cráteres que enumera un <strong>catálogo</strong>, hecho por sus autores a partir de otros datos: nadie ha marcado estas imágenes, y nada de esto es un recuento tuyo. Lo que haces es elegir un diámetro, leer los números y decir qué muestran y qué no. Un cociente de densidades <em>no</em> es una edad en años.',
+      body: 'Una superficie empieza sin cráteres y los va acumulando a medida que la golpean.\n\nEl instrumento muestra dos regiones de la Luna (unas tierras altas y un mar liso y oscuro) y dos de Marte. Los círculos de las imágenes son los cráteres que enumera un <strong>catálogo</strong>, hecho por sus autores a partir de otros datos: nadie ha marcado estas imágenes, y nada de esto es un recuento tuyo. Lo que haces es elegir un diámetro, leer los números y decir qué muestran y qué no. Un cociente de densidades <em>no</em> es una edad en años.',
     },
     {
       title: '¿Cuál tiene más?',
@@ -850,10 +850,10 @@ export const WHICH_SURFACE_IS_OLDER = {
         'una densidad mayor solo si es la región más grande: la densidad es solo el recuento',
       ],
       hints: [
-        'Los mares oscuros son lava que inundó el terreno bajo mucho después de que se formaran las tierras altas. ¿Qué hace la lava fresca con los cráteres que hay debajo?',
+        'Decide primero si el tamaño de una región debería importar al comparar lo llenas de cráteres que están dos superficies.',
       ],
       because:
-        'Una densidad mucho mayor. La lava enterró los cráteres que ya había en el mar, así que empezó a contar de nuevo desde la inundación, mientras que las tierras altas llevan contando desde mucho antes. El paso siguiente lee los recuentos.',
+        'Una densidad mucho mayor. La lava enterró los cráteres que ya había en el mar, así que empezó a contar de nuevo desde la inundación. Los pasos siguientes leen los recuentos y las densidades.',
     },
     {
       title: 'Cuenta los cráteres de al menos 30 km',
@@ -873,6 +873,8 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       title: '¿Cuánto más densa, y con cuánta seguridad?',
+      compare:
+        'Pon tu predicción junto a tus dos densidades: una superficie que ha tenido más tiempo para acumular cráteres tiene más por área, así que las tierras altas, más densas, son la superficie más antigua respecto al mar, que la lava renovó y que empezó a contar después.',
       body: 'Lee el <strong>cociente de densidades</strong>, tierras altas entre mar, y el <strong>extremo inferior de su intervalo del 95 por ciento</strong>. El intervalo se calcula exactamente a partir de los dos recuentos (un intervalo de Clopper&ndash;Pearson para la proporción de cráteres que caen en las tierras altas).',
       fields: [
         { label: 'Cociente de densidades, tierras altas entre mar' },
@@ -881,7 +883,7 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       title: '¿Qué dice el intervalo?',
-      body: 'El cociente es 6,4, con un intervalo de 2,8 a 16,9.',
+      body: 'Mira el cociente de densidades y su intervalo para la Luna a 30 km en el instrumento.',
       prompt: '¿Cuál es la mejor lectura?',
       options: [
         'Las tierras altas son más densas que el mar; cuánto más es incierto en un factor de unos seis',
@@ -904,7 +906,7 @@ export const WHICH_SURFACE_IS_OLDER = {
         'El intervalo contiene los cocientes que los recuentos no pueden descartar. ¿Es el 1 uno de ellos?',
       ],
       because:
-        'El intervalo no contiene el 1, así que las tierras altas son más densas. Su anchura, de 2,8 a 16,9, es la incertidumbre honesta de un recuento de 40 y otro de 7.',
+        'El cociente es 6,4, con un intervalo de 2,8 a 16,9. El intervalo no contiene el 1, así que las tierras altas son más densas. Su anchura es la incertidumbre honesta de un recuento de 40 y otro de 7.',
     },
     {
       title: 'La misma pregunta en Marte',
@@ -916,7 +918,7 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       title: 'Cuando el veredicto es «ninguna diferencia significativa»',
-      body: 'Sube el diámetro en Marte a 60 km. Solo 12 cráteres de las tierras altas y 4 de las llanuras son tan grandes, y el instrumento lee ahora un cociente de 3,0 con un intervalo de 0,91 a 12,8, y el veredicto &ldquo;ninguna diferencia significativa&rdquo;.',
+      body: 'Sube el diámetro en Marte a 60 km y lee el veredicto que da el instrumento.',
       prompt: '¿Qué significa ese veredicto?',
       options: [
         'Las dos superficies tienen la misma edad',
@@ -934,7 +936,7 @@ export const WHICH_SURFACE_IS_OLDER = {
       ],
       hints: ['¿De cuántos cráteres sale ahora el cociente?'],
       because:
-        'El intervalo, de 0,91 a 12,8, contiene el 1. Con 12 y 4 cráteres, el azar solo puede dar un cociente de 3 con dos superficies igual de antiguas. Contar hacia cráteres más pequeños, donde hay más, es lo que vuelve a estrechar el intervalo.',
+        'Solo 12 cráteres de las tierras altas y 4 de las llanuras son tan grandes, y el instrumento lee un cociente de 3,0 con un intervalo de 0,91 a 12,8, y el veredicto &ldquo;ninguna diferencia significativa&rdquo;. El intervalo contiene el 1. Con 12 y 4 cráteres, el azar solo puede dar un cociente de 3 con dos superficies igual de antiguas. Contar hacia cráteres más pequeños, donde hay más, es lo que vuelve a estrechar el intervalo.',
     },
     {
       title:
@@ -998,8 +1000,16 @@ export const CRATERS_BY_SIZE = {
       ],
     },
     {
+      title: '¿Cuántos cráteres tiene cada ajuste?',
+      body: 'Ajusta las <strong>tierras altas lunares</strong> desde <strong>30 km</strong>, y luego las <strong>tierras altas de Marte</strong> desde <strong>20 km</strong>, los diámetros por encima de los cuales sus recuentos son completos. Para cada una, toma el número de cráteres del ajuste.',
+      fields: [
+        { label: 'Cráteres en el ajuste de las tierras altas lunares' },
+        { label: 'Cráteres en el ajuste de las tierras altas de Marte' },
+      ],
+    },
+    {
       title: '¿De quién se conoce mejor la pendiente?',
-      body: 'Las tierras altas lunares dieron un índice con un intervalo de 1,06 de ancho, a partir de 40 cráteres. Las tierras altas de Marte tienen 91 cráteres de al menos 20 km de diámetro, el diámetro por encima del cual su recuento es completo.',
+      body: 'Has leído cuántos cráteres tiene cada ajuste. Las tierras altas lunares dieron un índice con un intervalo de 1,06 de ancho.',
       prompt:
         'El intervalo del índice de las tierras altas de Marte será&hellip;',
       options: [
@@ -1056,7 +1066,7 @@ export const CRATERS_BY_SIZE = {
     },
     {
       title: 'Un recuento que se queda corto',
-      body: 'Un recuento de una imagen pasa por alto primero los cráteres pequeños. Elige las <strong>tierras altas lunares</strong>, ajusta los cráteres de al menos <strong>20 km</strong>, por debajo de su límite de completitud de 30 km, y pon <strong>Un recuento que se queda corto</strong> en <strong>100 %</strong>: todos los cráteres de menos de 30 km quedan fuera de la lista, como los pasaría por alto un recuento de la imagen. Lee el índice y la <strong>z</strong> de la comprobación de la pendiente más arriba.',
+      body: 'Un recuento de una imagen pasa por alto primero los cráteres pequeños. Elige las <strong>tierras altas lunares</strong>, ajusta los cráteres de al menos <strong>20 km</strong>, por debajo de su límite de completitud de 30 km, y pon <strong>Un recuento que se queda corto</strong> en <strong>100 %</strong>: todos los cráteres de menos de 30 km quedan fuera de la lista, como los pasaría por alto un recuento de la imagen. Lee el índice y la <strong>z</strong> de la comprobación de la pendiente más arriba: z compara la pendiente del ajuste con la pendiente ajustada solo por encima del doble de su diámetro, en unidades de la incertidumbre de su diferencia, y el instrumento señala una z mayor que 2.',
       fields: [
         { label: 'Índice b' },
         {
@@ -1100,7 +1110,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
   subtitle:
     'Un círculo en un mapa, los cuatro términos de su incertidumbre y por qué no se da una edad en años',
   objectives: [
-    'Convertir un círculo de un mapa en un diámetro en kilómetros, con la escala y la vista indicadas',
+    'Leer el diámetro de un círculo de un mapa, con la escala y la vista indicadas',
     'Nombrar los cuatro términos de la incertidumbre de un diámetro (la escala, colocar el círculo, dónde está el borde, la vista) y decir cuál es el mayor',
     'Decir por qué una corrección mayor que su propia incertidumbre sigue siendo una corrección, y qué cuesta omitirla',
     'Decir por qué esta investigación da un diámetro y un cociente de densidades pero ninguna edad en años',
@@ -1117,26 +1127,29 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       title: '¿Qué término es el mayor?',
-      body: 'La incertidumbre del diámetro se compone de cuatro términos: la escala del mapa, lo bien que se coloca el círculo, dónde está de verdad el borde y la vista.',
-      prompt: 'Para este círculo, el término mayor es&hellip;',
+      body: 'La incertidumbre del diámetro se compone de cuatro términos: la escala del mapa, lo bien que se coloca el círculo, dónde está de verdad el borde y la vista. El término del borde es una fracción del diámetro que elige una persona; el instrumento lo empieza en un 5 por ciento.',
+      prompt:
+        'Con el término del borde en un 5 por ciento, el término mayor es&hellip;',
       options: [
         'la escala del mapa',
         'lo bien que se coloca el círculo',
-        'dónde está de verdad el borde, una fracción del diámetro que fijas tú',
+        'el borde, una cresta erosionada sin un filo nítido',
         'la vista, porque el cráter está cerca del borde del disco',
       ],
       hints: [
-        'Una mano coloca un punto con una fracción de píxel, y el círculo mide 50 píxeles de ancho. ¿Qué fracción del diámetro es eso?',
+        'Compara los cuatro como fracciones del diámetro y piensa lo grande que podría ser cada una.',
       ],
       because:
-        'Dónde está el borde. El borde de un cráter es una cresta, erosionada y solapada, y dos personas cuidadosas discrepan sobre ella en unos pocos por ciento del diámetro. La colocación de una mano y la escala son mucho menores, y la vista se conoce bien. El paso siguiente lee cada término.',
+        'Dónde está el borde, con un 5 por ciento. El borde de un cráter es una cresta, erosionada y solapada, y dos personas cuidadosas discrepan sobre ella en unos pocos por ciento del diámetro. La colocación de una mano y la escala son mucho menores, y la vista se conoce bien. El paso siguiente prueba si el borde sigue siendo el mayor al cambiar su ajuste.',
     },
     {
-      title: 'Los cuatro términos',
-      body: 'Lee la incertidumbre de <strong>colocar el círculo</strong> y de <strong>dónde está el borde</strong>, cada una como porcentaje del diámetro. El término de reconocimiento es tuyo: lo fijaste en un 5 por ciento, y el instrumento no sabe más.',
+      title: 'El término mayor con tres ajustes',
+      body: 'El término del borde es el que fija una persona. Pon <strong>Dónde está el borde: incertidumbre</strong> en <strong>1</strong>, luego en <strong>5</strong> y luego en <strong>10</strong> por ciento, y con cada ajuste toma el tamaño del <strong>término mayor</strong>. Después di qué ajuste defenderías.',
       fields: [
-        { label: 'Incertidumbre de colocar el círculo' },
-        { label: 'Incertidumbre de dónde está el borde' },
+        { label: 'Término mayor, primer ajuste, en porcentaje' },
+        { label: 'Término mayor, segundo ajuste, en porcentaje' },
+        { label: 'Término mayor, tercer ajuste, en porcentaje' },
+        { label: 'El ajuste del borde que defenderías, en porcentaje' },
       ],
     },
     {
