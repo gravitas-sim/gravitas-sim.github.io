@@ -1221,13 +1221,18 @@ const FLOW = {
     },
     {
       from: 'what-the-interval-says',
-      to: 'what-a-fit-gives',
-      text: 'What a one-sigma interval claims, and that it is conditional on what was assumed.',
+      to: 'what-the-interval-says',
+      text: 'What a one-sigma interval claims, read against the age the cluster was drawn with.',
     },
     {
       from: 'what-fe-h-means',
       to: 'ages-at-two-assumptions',
       text: 'What [Fe/H] = −0.5 means, the prediction of what a more metal-poor assumption does, and the readings that settle it.',
+    },
+    {
+      from: 'what-a-fit-gives',
+      to: 'what-a-fit-gives',
+      text: 'That an age is the best value given what was assumed, and that its interval is conditional on those assumptions.',
     },
   ],
 };
