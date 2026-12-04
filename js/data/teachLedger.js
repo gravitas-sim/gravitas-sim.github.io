@@ -23,6 +23,7 @@ export const TEACH_LEDGER = {
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'inside-a-star': { decision: true },
   'ios-fire': {
     decision: true,
     guidance: {
@@ -90,6 +91,8 @@ export const TEACH_LEDGER = {
     },
   },
   'retrograde-motion': { decision: true },
+  'scaling-the-main-sequence': { decision: true },
+  'the-limit': { decision: true },
   'tides-that-move-the-moon': {
     decision: true,
     guidance: {
