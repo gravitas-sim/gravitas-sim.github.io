@@ -112,6 +112,8 @@ export const TEACH_LEDGER = {
   },
   'twelve-nights': { decision: true },
   'two-periodograms': { decision: true },
+  'two-stars-eclipsing': { decision: true },
+  'weighing-the-stars-for-real': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-orbits-lock': { decision: true },
 };

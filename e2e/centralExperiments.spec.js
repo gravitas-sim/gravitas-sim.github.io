@@ -3354,11 +3354,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'two-stars-eclipsing',
       title:
-        'two-stars-eclipsing: the deeper eclipse hides the hotter star, 48 percent at a surface brightness ratio of 0.55 and 41 percent at 1 @accepts:ce.two-stars-eclipsing',
+        'two-stars-eclipsing: the deeper eclipse hides the hotter star, so the primary is 67 percent deep at a surface brightness ratio of 0.5 and 41 percent at 1.5 @accepts:ce.two-stars-eclipsing',
       row: /^Primary eclipse$/i,
       values: [
-        [0.55, 48.3, 0.6],
-        [1, 40.7, 0.6],
+        [0.5, 67.4, 0.6],
+        [1.5, 40.8, 0.6],
       ],
     },
     // ---- Cluster fitting (Roadmap III, Prompt 219) ----------------------------------
