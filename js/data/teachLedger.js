@@ -20,9 +20,11 @@ export const TEACH_LEDGER = {
   },
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
+  'from-star-to-remnant': { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'how-old-is-this-white-dwarf': { decision: true },
   'ios-fire': {
     decision: true,
     guidance: {
@@ -105,5 +107,6 @@ export const TEACH_LEDGER = {
   },
   'twelve-nights': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
+  'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
 };

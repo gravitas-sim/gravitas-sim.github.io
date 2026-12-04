@@ -843,7 +843,7 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
       kind: 'numeric',
       title: 'The bound by hand',
       decides:
-        'How to model the neutron star (a uniform ball) and which radius to take, and what that does to the energy.',
+        'Which model, radius and constants to take for the neutron star.',
       body: `A uniform ball of mass <em>M</em> and radius <em>R</em> has gravitational binding energy
              (3/5) <em>G M</em><sup>2</sup> / <em>R</em>. Use <em>M</em> = 1.4 solar masses
              (2.79 &times; 10<sup>30</sup> kg) and <em>R</em> = 12 km, with <em>G</em> =
@@ -871,8 +871,7 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'Against a star’s whole life',
-      decides:
-        'Which energy of the Sun to set the collapse beside, and what to claim from the ratio.',
+      decides: 'Which energy of the Sun to compare with, and what to claim.',
       body: `The Sun fuses the hydrogen of its core, about a tenth of its mass, and 0.7 percent of the
              mass of hydrogen that fuses becomes energy. The energy released is
              0.007 &times; 0.1 &times; <em>M c</em><sup>2</sup> for <em>M</em> = 1.989 &times; 10<sup>30</sup> kg.`,

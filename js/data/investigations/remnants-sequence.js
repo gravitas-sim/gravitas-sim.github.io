@@ -259,8 +259,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'From a temperature',
-      decides:
-        'Which of the two uncertainties (the measurements or the law) to quote the age with, and how much of each.',
+      decides: 'Which uncertainty to quote an age with, and how much of each.',
       body: `A spectrum gives a white dwarf’s temperature more directly than its luminosity. Set
              <strong>Enter</strong> to temperature, the temperature to 6000 K, the mass to 0.6 and the measurement to
              good. The panel turns the temperature into a luminosity with the white dwarf’s radius. Read the
@@ -301,7 +300,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       kind: 'choice',
       title: 'Heavier, and older',
       decides:
-        'Which mass to compare at the same luminosity, and what to say the difference comes from.',
+        'Which mass to compare at one luminosity, and what the gap comes from.',
       body: `Show <strong>age against mass</strong> at a luminosity of &minus;3.5. A 0.5 solar-mass white dwarf at
              that luminosity is 1.6 billion years old; a 1.0 solar-mass one is 2.6.`,
       prompt: 'Why is the heavier white dwarf older at the same luminosity?',
@@ -333,7 +332,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'measure',
       title: 'What better measurements buy',
       decides:
-        'Whether better measurements would narrow the interval, and how far, before trusting an age.',
+        'Whether better measurements would narrow the interval, and how far.',
       body: `Set the measurement to <strong>exact</strong>, for a 0.6 solar-mass white dwarf at &minus;3.0. The age
              is 0.79 billion years. Read the two ends of the 95 percent interval: they are what is left when the
              measurements are perfect.`,
@@ -365,8 +364,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Why the law’s error is in the interval',
-      decides:
-        'Whether an interval with only the measurement term can be trusted, judged from how often it covered the true age.',
+      decides: 'Whether an interval without the law’s error can be trusted.',
       body: `Gravitas tested the interval on 1,166 simulated white dwarfs of masses 0.7, 0.8 and 0.9 that the law was not
              fitted to, with their true ages taken from the published table and measurements as noisy as
              the panel’s: 0.03 solar masses and 0.04 in log10 of the luminosity. A 95 percent interval from the
@@ -400,8 +398,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Why 1.2 solar masses is refused',
-      decides:
-        'Whether to ask the law for an age outside the masses it was checked on, or to accept the refusal.',
+      decides: 'Whether to ask the law for an age outside its checked masses.',
       body: `Set the mass to 1.2. The panel gives no age, though the same luminosity at 1.0 gets one. Against the
              published table, the law at 1.2 solar masses is off by about 21 percent at the median and 49 percent
              at worst across the same range of luminosity. Inside the range of 0.5 to 1.0 solar masses it is
@@ -705,8 +702,7 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'The relation at two masses',
-      decides:
-        'Which two masses to read the relation at, to see how the fraction shed changes.',
+      decides: 'Which two masses to read the relation at.',
       body: `Show the <strong>final mass</strong> again. Read the final mass of a star born with
              <strong>1.0</strong> solar mass, then of one born with <strong>6.0</strong>.`,
       fields: [
@@ -737,8 +733,7 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Models, or scatter?',
-      decides:
-        'Whether the choice of stellar models or the scatter of the white dwarfs limits the answer at a given mass.',
+      decides: 'Whether the models or the scatter limit the answer at a mass.',
       body: `The initial mass of a cluster white dwarf is not measured: it is worked out from the cluster’s age and
              stellar models, and two sets of models, MIST and PARSEC, give two relations. At 5 solar masses they say
              1.006 and 0.983 solar masses. The scatter of white dwarfs about either is 0.06.`,
@@ -772,7 +767,7 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       kind: 'choice',
       title: 'A wide interval',
       decides:
-        'Which of the data’s scatter and the fit’s uncertainty to blame for a wide interval, and where to trust it least.',
+        'Which of scatter and fit uncertainty to blame for a wide interval.',
       body: `At 1.0 solar mass the 95 percent interval of the final mass is 0.43 to 0.70, about 0.14 either side. At 3.0
              it is 0.20 to 1.29, about 0.54 either side, though the scatter of the data is 0.06 at both.`,
       prompt: 'Why is it so much wider at 3.0?',
