@@ -3048,7 +3048,9 @@ test.describe('the central experiment of each investigation', () => {
     page.locator('#investigationBody [data-check-slot]');
   const takeReading = async (page, field) => {
     await page.locator(`[data-take="${field}"]`).click();
-    await page.waitForTimeout(200);
+    await expect(
+      page.locator(`#investigationBody [data-field$=":${field}"]`)
+    ).not.toHaveValue('');
   };
   test('why-venus-is-hot: the optical depth is found by moving the slider until the gray ground reads 737 K, and one layer tops out at 272 K @accepts:ce.why-venus-is-hot', async ({
     page,
