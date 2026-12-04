@@ -4693,7 +4693,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "144dd43da49f74633ca6b836e18b412df6ca5c160500677a8da04282db1a3650"
+      "hash": "869854cf80e458928f1a393bae75db21333a7de609e4161f2d909b05f748ea1f"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -6428,7 +6428,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c6b88a1b26b9ebab3ad2ca3c9e189d62db34ded90b3a1e79aec0f4316f28136e"
+      "hash": "6b102c940368aa34ae6bd866cf0e411ae354e5d8a738cd6b4d9dccf2e55c373e"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -6651,7 +6651,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a9f1c61c9bf5105101cd62efc14d10ddb62b60ce6b040f74de89fa8c6afb38e3"
+      "hash": "3044ed4a83352d9776f130d1e32f8c00056d5a1fd698d1214b5c72ad5e924a0d"
     },
     {
       "id": "investigation:the-turning-sun",

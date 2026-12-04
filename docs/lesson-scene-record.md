@@ -387,7 +387,7 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 133; 
 - **Prediction loops:** predict-tomorrow → shift-on-two-stars, when-it-rises-earlier, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → shift-on-two-stars.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time a star rises on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sun Through the Year (`the-sun-through-the-year`)
 
@@ -402,7 +402,7 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 133; 
 - **Prediction loops:** predict-noon-height → highest-and-lowest-noon → highest-and-lowest-noon; predict-the-tilt → set-the-tilt, three-day-lengths, distance-is-not-it, equinox-longitude, one-sentence → set-the-tilt.
 - **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-seasons`, control sky-seasons/day, measures the Sun’s altitude at noon at the equinox and the two solstices, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-seasons`, control sky-seasons/day, measures the Sun’s highest and lowest altitude at noon at latitude 40°, found by moving the date, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Phases and Eclipses (`phases-and-eclipses`)
 

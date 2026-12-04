@@ -21,8 +21,7 @@ export default {
   steps: [
     {
       sid: 'daily-sunlight',
-      decides:
-        'which two dates to read, and whether the ratio of the two readings is more than the noon heights alone would give',
+      decides: 'which two dates to read',
       after: 'three-day-lengths',
       depth: 'quantitative',
       type: 'measure',
@@ -65,8 +64,7 @@ export default {
     },
     {
       sid: 'distance-alone',
-      decides:
-        'which January and July dates to read with the tilt taken away, so that the distance is the only thing that changes',
+      decides: 'which January and July dates to read with no tilt',
       after: 'daily-sunlight',
       depth: 'quantitative',
       type: 'measure',
@@ -128,7 +126,7 @@ export default {
         if (ratio >= 1.04 && ratio <= 1.08) {
           return {
             level: 'ok',
-            message: `With no tilt the whole difference is distance: about ${Math.round((ratio - 1) * 1000) / 10} percent, January stronger. The Earth is nearest the Sun in early January. At 40° north the tilt changes the same sunlight about threefold between the solstices, so the distance is a small part of the seasons.`,
+            message: `With no tilt the whole difference is distance: about ${Math.round((ratio - 1) * 1000) / 10} percent, January stronger. At 40° north the tilt changes it about threefold: distance is a small part of the seasons.`,
           };
         }
         return {
@@ -143,8 +141,7 @@ export default {
     },
     {
       sid: 'polar-summer',
-      decides:
-        'which of the two latitudes to back before reading the instrument, and whether the height of the Sun or the length of the day decides',
+      decides: 'which latitude to back before reading',
       after: 'distance-is-not-it',
       depth: 'advanced',
       type: 'question',

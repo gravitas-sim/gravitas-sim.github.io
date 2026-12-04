@@ -542,10 +542,10 @@ export const INSTRUCTOR_CONTENT = {
       },
     ],
     teachingNotes: [
-      'Have students set night 0 and night 30 and say aloud what the clock did and what the stars did; the two statements are the point.',
+      'Have students say aloud what the clock did and what the stars did; the two statements are the point.',
       'A night starts at noon so that a rising time never wraps through midnight. This is a modeling choice; tell students so.',
+      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the shift is the same at any longitude.',
       'The validator messages are in English only in this release; the step text, prompts, hints and answers are translated.',
-      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the four-minute shift is the same at any longitude.',
     ],
     discussion: [
       'Why is a constellation overhead at 9 pm in December not overhead at 9 pm in June?',
@@ -554,10 +554,9 @@ export const INSTRUCTOR_CONTENT = {
     ],
     extensions: [
       'Open the Sky Lab at /sky/ and reproduce a rising time with the rise, transit and set tool.',
-      'Follow Vega at latitude 60 and at latitude 20 and compare how long it is above the horizon.',
     ],
     modelNotes:
-      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude. Time is Universal Time on the Greenwich meridian, and UTC is used as UT1.',
+      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude.',
   },
   'the-sun-through-the-year': {
     topic:
@@ -630,7 +629,6 @@ export const INSTRUCTOR_CONTENT = {
       'The No tilt and Real tilt presets are the experiment; let students step through the year with each and say what changed.',
       'Noon altitude is geometric, with no refraction, so a student who reads a printed almanac will differ by a fraction of a degree.',
       'The tilt slider replaces the obliquity in the Sun’s declination only; the Earth’s distance and orbit are unchanged. Say so if asked.',
-      'At latitude 65 the June day is about 22 hours; the validator accepts a fifth of an hour either way.',
     ],
     discussion: [
       'What would the seasons be on a planet with a tilt of 80 degrees?',

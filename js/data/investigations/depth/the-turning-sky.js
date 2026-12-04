@@ -31,7 +31,7 @@ export default {
     {
       sid: 'shift-against-the-year',
       decides:
-        'whether the gap between the shift measured and the shift the year gives is inside what the readout’s rounding allows, and so whether the two agree',
+        'whether the gap to the year’s shift is inside the readout’s rounding',
       after: 'why-four-minutes',
       depth: 'quantitative',
       type: 'measure',
@@ -85,7 +85,7 @@ export default {
           return {
             level: 'ok',
             message:
-              'Your shift and the year’s agree to within the readout’s rounding: 0.1 minute on each of two times, over 30 nights, is about 0.003 minute a night. The four minutes is the year’s extra turn, shared out.',
+              'Your shift and the year’s agree to within the readout’s rounding: 0.1 minute on each of two times, over 30 nights, is about 0.003 minute a night.',
           };
         }
         return {
@@ -98,8 +98,7 @@ export default {
     },
     {
       sid: 'sort-the-stars',
-      decides:
-        'which star to read next, and when to change the latitude to see where the dividing line falls',
+      decides: 'which star to read next, and when to change the latitude',
       after: 'height-at-the-meridian',
       depth: 'advanced',
       type: 'measure',
@@ -137,14 +136,14 @@ export default {
           return {
             level: 'ok',
             message:
-              'The line is at 30°, which is 90° minus the latitude: a star is always up when it is closer to the pole than the pole is high above the horizon. At the same latitude no star of declination below −30° ever rises.',
+              'The line is at 30°, which is 90° minus the latitude: a star closer to the pole than the pole is high never sets.',
           };
         }
         if (v.edge > 19.2 && v.edge < 38.8) {
           return {
             level: 'warn',
             message:
-              'That line fits the eight stars but is not the only one that does. Change the latitude and see at what declination a star changes kind: the dividing line moves with the latitude, by the same number of degrees.',
+              'That line fits the eight stars but so do others. Change the latitude and see where a star changes kind: the line moves with it.',
           };
         }
         return {

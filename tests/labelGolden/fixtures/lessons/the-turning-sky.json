@@ -9,17 +9,17 @@
     ["steps.shift-on-two-stars.fields.3.unit","min"],
     ["steps.shift-on-two-stars.fields.4.unit","min"],
     ["steps.shift-on-two-stars.fields.5.unit","min"],
-    ["steps.when-it-rises-earlier.unit","nights"],
-    ["steps.shift-against-the-year.fields.0.unit","min per night"],
-    ["steps.shift-against-the-year.fields.1.unit","min per night"],
-    ["steps.shift-against-the-year.fields.2.unit","min per night"],
+    ["steps.when-it-rises-earlier.unit",""],
+    ["steps.shift-against-the-year.fields.0.unit",""],
+    ["steps.shift-against-the-year.fields.1.unit",""],
+    ["steps.shift-against-the-year.fields.2.unit",""],
     ["steps.sidereal-clock.fields.0.unit","h"],
     ["steps.sidereal-clock.fields.1.unit","h"],
     ["steps.sidereal-clock.fields.2.unit","h"],
     ["steps.height-at-the-meridian.unit","deg"],
-    ["steps.sort-the-stars.fields.0.unit","stars"],
-    ["steps.sort-the-stars.fields.1.unit","stars"],
-    ["steps.sort-the-stars.fields.2.unit","stars"],
+    ["steps.sort-the-stars.fields.0.unit",""],
+    ["steps.sort-the-stars.fields.1.unit",""],
+    ["steps.sort-the-stars.fields.2.unit",""],
     ["steps.sort-the-stars.fields.3.unit","deg"]
    ],
    "numbered": [
@@ -53,7 +53,7 @@
     "sid": "when-it-rises-earlier",
     "answer": "30.5",
     "tolerance": "1.5",
-    "unit": "nights"
+    "unit": ""
    },
    {
     "sid": "height-at-the-meridian",

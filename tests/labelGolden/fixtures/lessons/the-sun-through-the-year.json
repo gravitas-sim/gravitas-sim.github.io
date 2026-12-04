@@ -15,8 +15,8 @@
     ["steps.daily-sunlight.fields.0.unit",""],
     ["steps.daily-sunlight.fields.1.unit",""],
     ["steps.daily-sunlight.fields.2.unit",""],
-    ["steps.distance-alone.fields.0.unit","W/m²"],
-    ["steps.distance-alone.fields.1.unit","W/m²"],
+    ["steps.distance-alone.fields.0.unit",""],
+    ["steps.distance-alone.fields.1.unit",""],
     ["steps.distance-alone.fields.2.unit","%"],
     ["steps.equinox-longitude.unit","deg"]
    ],

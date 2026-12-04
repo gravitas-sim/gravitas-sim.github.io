@@ -1309,7 +1309,7 @@ export default {
       {
         from: 'shift-on-two-stars',
         to: 'when-it-rises-earlier',
-        text: 'Students choose two stars or latitudes, read rising times on night 0 and 30, and use the shift.',
+        text: 'Two choices of star or latitude, rising times on night 0 and 30, and the shift.',
       },
       {
         from: 'why-four-minutes',
@@ -1336,7 +1336,7 @@ export default {
       {
         from: 'highest-and-lowest-noon',
         to: 'set-the-tilt',
-        text: 'The highest and lowest noon Sun at 40 degrees north, then a predicted and tested smaller tilt.',
+        text: 'The highest and lowest noon Sun, then a predicted and tested smaller tilt.',
       },
       {
         from: 'three-day-lengths',

@@ -337,10 +337,9 @@ const TURNING = {
     if (!f.ready)
       return [
         ...rows,
-        { label: t('skyW.row.star'), value: t('skyW.loading') },
         {
           id: 'rise',
-          label: t('skyW.row.rise'),
+          label: t('skyW.row.star'),
           value: t('skyW.loading'),
           text: '',
         },
@@ -363,7 +362,6 @@ const TURNING = {
         }),
       },
       {
-        id: 'lst',
         label: t('skyW.row.lst'),
         value: hours(f.lstMidnightH, 3),
         emphasis: true,
@@ -372,7 +370,6 @@ const TURNING = {
         id: 'rise',
         label: t('skyW.row.rise'),
         value: when(f.riseMinAfterNoon, f.riseJd),
-        // The minutes after noon, for a reading taken from the row (none when the star does not rise).
         text: f.riseMinAfterNoon === null ? '' : fixed(f.riseMinAfterNoon, 1),
         emphasis: true,
       },
@@ -391,7 +388,6 @@ const TURNING = {
           f.transitAltDeg === null ? t('skyW.none') : deg(f.transitAltDeg, 1),
       },
       {
-        id: 'status',
         label: t('skyW.row.status'),
         value: t(`skyW.status.${f.status}`),
       },
@@ -591,7 +587,6 @@ const SEASONS = {
       { label: t('skyW.row.date'), value: dateOnly(f.jd) },
       { label: t('skyW.row.sunLon'), value: deg(f.longitudeDeg, 1) },
       {
-        id: 'dec',
         label: t('skyW.row.dec'),
         value: sgnDeg(f.decDeg, 1),
         emphasis: true,
@@ -619,7 +614,6 @@ const SEASONS = {
           f.sunriseAzDeg === null ? t('skyW.none') : deg(f.sunriseAzDeg, 1),
       },
       {
-        id: 'sunDist',
         label: t('skyW.row.sunDist'),
         value: withUnit(f.distanceAu, 'au', { sig: 5 }),
       },

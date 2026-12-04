@@ -718,21 +718,21 @@ export default {
     },
     'the-turning-sky': {
       'shift-on-two-stars':
-        'Any rising star at any latitude: 3.93 minutes earlier a night (Arcturus at 40 degrees north: 738.5 and 620.6 minutes after noon). Both choices are accepted within 0.1 minute a night; a star that rises just after noon on night 0 shows its next rising on night 30, and the check allows for it.',
+        'Any rising star, any latitude: 3.93 minutes a night, within 0.1. A star rising just after noon on night 0 shows its next rising on night 30; the check allows for it.',
       'sidereal-clock':
         'Sidereal time at midnight is about 6.79 h on night 0 and 8.76 h on night 30, an advance of 1.97 h. The validator accepts each within 0.04 h.',
       'when-it-rises-earlier':
-        '30.5 nights (120 minutes ÷ 3.93), within 1.5. A student who gives hours has left out the conversion.',
+        '30.5 nights (120 ÷ 3.93), within 1.5. A student who gives hours skipped the conversion.',
       'height-at-the-meridian':
         '69.1 degrees, within 0.5. Students who give 69.2 used the rounded declination; both pass.',
     },
     'the-sun-through-the-year': {
       'highest-and-lowest-noon':
-        'About 73.4 degrees near the June solstice and 26.6 near the December one at 40 degrees north, each accepted within 0.5; the range is 46.9. An equinox date gives 50.0 and is refused.',
+        '73.4° at the June solstice, 26.6° at the December one, each within 0.5; an equinox date (50.0) is refused.',
       'three-day-lengths':
         '12.1, 15.0 and 22.0 hours on the June solstice at latitudes 0, 40 and 65, accepted within 0.15 h.',
       'set-the-tilt':
-        'Any tilt but the real one: the noon altitude at the June solstice is 90° − |40° − tilt| (60.0 at 10°), within 0.6, with latitude and date held.',
+        'Any tilt but the real one: the June-solstice noon altitude is 90° − |40° − tilt| (60.0 at 10°), within 0.6.',
       'equinox-longitude':
         '180 degrees within 3; the noon Sun on 22 September is at 179.8 degrees.',
     },

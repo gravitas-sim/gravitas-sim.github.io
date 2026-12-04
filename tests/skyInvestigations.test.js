@@ -142,8 +142,9 @@ describe('the measurement steps accept what the instrument shows', () => {
     // The row a reading is taken from has no number for Vega at 60°, so the take is refused with the engine's own message.
     expect(numberText(row(vega, 'rise'))).toBeNull();
     expect(numberText(row(arcturus, 'rise'))).toMatch(/^\d+\.\d$/);
-    expect(row(vega, 'status').value).toBe(EN_SKY['skyW.status.circumpolar']);
-    expect(row(arcturus, 'status').value).toBe(EN_SKY['skyW.status.normal']);
+    const status = r => r.find(x => x.label === EN_SKY['skyW.row.status']);
+    expect(status(vega).value).toBe(EN_SKY['skyW.status.circumpolar']);
+    expect(status(arcturus).value).toBe(EN_SKY['skyW.status.normal']);
   });
   test('shift on two stars: the same choice twice, or a pair taken at two stars or latitudes, is told', () => {
     const [r0, r30] = [738.5, 620.6];
