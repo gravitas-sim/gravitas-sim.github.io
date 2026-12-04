@@ -639,7 +639,6 @@ export const WHEN_A_STAR_EXPLODES = {
   prerequisites: ['from-star-to-remnant'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
-  // The panel is the subject: nothing is staged behind it.
   canvas: 'quiet',
   retired: {
     'the-share-in-the-blast': {
@@ -753,8 +752,7 @@ export const WHEN_A_STAR_EXPLODES = {
              (2.79 &times; 10<sup>30</sup> kilograms) and a radius of 12 kilometers. The fall releases the
              core&rsquo;s gravitational binding energy, and the layers of the supernova that follows are thrown
              outward. Before you work anything out, commit.`,
-      prompt:
-        'The motion of the blast is, of the energy the collapse releases…',
+      prompt: 'The blast’s motion is, of what the collapse releases…',
       options: [
         'most of it',
         'about a tenth of it',
@@ -776,31 +774,13 @@ export const WHEN_A_STAR_EXPLODES = {
              1 &times; 10<sup>44</sup> joules for a typical supernova (Janka 2012). Divide the blast by your
              binding energy, and give the share as a percentage.`,
       fields: [
-        {
-          id: 'bound',
-          label: 'Your binding energy',
-          unit: '10^46 J',
-          want: '2.6',
-        },
-        {
-          id: 'share',
-          label: 'Blast motion over your binding energy',
-          unit: '%',
-          want: '0.39',
-        },
+        { id: 'bound', label: 'Binding energy', unit: '10^46 J', want: '2.6' },
+        { id: 'share', label: 'Share in the blast', unit: '%', want: '0.39' },
       ],
       validate: v => {
         if (![v.bound, v.share].every(Number.isFinite)) return null;
-        if (!near(v.bound, 2.6, 0.2)) {
-          return {
-            level: 'error',
-            message:
-              'Check your binding energy first: 0.6 × G × M² / R with M in kilograms and R in meters (12,000), which comes to about 2.6 × 10^46 joules.',
-          };
-        }
-        // 100 × (1e44 / (bound × 1e46)): the blast over the student's own binding energy, in percent.
-        const mine = 1 / v.bound;
-        if (near(v.share, mine, 0.05)) {
+        // the blast over the student's own binding energy, in percent: 100 × 1e44 / (bound × 1e46)
+        if (near(v.bound, 2.6, 0.2) && near(v.share, 1 / v.bound, 0.05)) {
           return {
             level: 'ok',
             message:
@@ -810,7 +790,7 @@ export const WHEN_A_STAR_EXPLODES = {
         return {
           level: 'error',
           message:
-            'Divide 1 × 10^44 joules by your binding energy and multiply by 100: the share comes out well under one percent.',
+            'Check your binding energy first (0.6 × G × M² / R, with M in kilograms and R in meters: about 2.6 × 10^46 joules), then divide 1 × 10^44 joules by it and multiply by 100.',
         };
       },
       tool: OUT(),
@@ -842,8 +822,7 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'The bound by hand',
-      decides:
-        'Which model, radius and constants to take for the neutron star.',
+      decides: 'Which radius and constants to take.',
       body: `A uniform ball of mass <em>M</em> and radius <em>R</em> has gravitational binding energy
              (3/5) <em>G M</em><sup>2</sup> / <em>R</em>. Use <em>M</em> = 1.4 solar masses
              (2.79 &times; 10<sup>30</sup> kg) and <em>R</em> = 12 km, with <em>G</em> =
