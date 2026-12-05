@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24606<!--/fact--> tests across <!--fact:jestSuites-->767<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24579<!--/fact--> tests across <!--fact:jestSuites-->768<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -367,7 +367,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->218<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->561<!--/fact--> KB           | <!--fact:buildStartupFiles-->59<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9413<!--/fact--> KB         | <!--fact:buildDeferredChunks-->894<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9412<!--/fact--> KB         | <!--fact:buildDeferredChunks-->892<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->779<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
@@ -489,8 +489,8 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4595<!--/fact--> tests
-in <!--fact:e2eFiles-->285<!--/fact--> files and takes several minutes in
+The suite is <!--fact:e2eTests-->4593<!--/fact--> tests
+in <!--fact:e2eFiles-->286<!--/fact--> files and takes several minutes in
 Chromium.
 
 Some notes on how it is put together, because two of the choices are not

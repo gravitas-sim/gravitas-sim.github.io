@@ -323,7 +323,8 @@ describe('the service worker manifest is current', () => {
     // 57 with Why We Cannot See Earth From Here and Architectures (Prompt 230, D-R10-230-05): lessons are never precached.
     // 62 with the four exoplanet closeout investigations (Prompt 231, D-R10-231-01): lessons are never precached.
     // 64 with the two Gaia investigations (Prompt 233, D-R10-233-08): lessons are never precached.
-    const NEVER_PRECACHED_LESSONS = 64;
+    // 63 with populations-i-and-ii retired into two-clusters-two-ages: its English body was never precached.
+    const NEVER_PRECACHED_LESSONS = 63;
     expect(bodies.length + NEVER_PRECACHED_LESSONS).toBe(MANIFEST.length);
   });
 
