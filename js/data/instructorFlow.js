@@ -17,7 +17,7 @@ import { INSTRUCTOR as PHOTCAL } from './investigations/photometric-calibration-
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -1361,14 +1361,14 @@ export default {
         text: 'Elongation and the instrument, and a held prediction for the quarter phase.',
       },
       {
-        from: 'four-phases',
+        from: 'find-the-half-day',
         to: 'phase-from-elongation',
-        text: 'Four lit fractions, then the formula (1 − cos E)/2.',
+        text: 'Scanning for the day half the disc is lit, against the 7.4-day preset, then the formula (1 − cos E)/2.',
       },
       {
         from: 'predict-the-eclipses',
         to: 'eclipse-table',
-        text: 'A held prediction of eclipse frequency, then counting the possible eclipses of two half years.',
+        text: 'A held prediction of eclipse frequency, then counting the rows of two half years whose latitude is inside the limit.',
       },
       {
         from: 'months-between',
@@ -1390,7 +1390,7 @@ export default {
       {
         from: 'retrograde-window',
         to: 'two-views-one-event',
-        text: 'Finding the loop’s dates, the elongation at the fastest westward motion and the same event from above.',
+        text: 'Finding the loop’s dates, scanning the rate row for the fastest westward day and its elongation, and the same event from above.',
       },
       {
         from: 'venus-elongation',
@@ -1400,7 +1400,7 @@ export default {
       {
         from: 'jupiter-loop',
         to: 'when-retrograde',
-        text: 'Jupiter’s loop and the rule for outer planets.',
+        text: 'Jupiter’s loop, a prediction and the measured loop of Saturn, and the rule for outer planets.',
       },
       {
         from: 'one-sentence',

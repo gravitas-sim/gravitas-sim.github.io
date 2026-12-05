@@ -80,10 +80,6 @@ export const GALACTIC_MODELS = {
       return (a.halo / a.total) ** 2 * 100;
     },
   },
-  'cluster-membership/distance-by-hand': {
-    via: 'js/galactic/model.js memberMeans at threshold 0.5 (proper motion and parallax fit): 1 ÷ mean parallax, kpc',
-    value: () => 1 / members().m.mean[2],
-  },
   'cluster-membership/internal-velocity': {
     via: 'the fit’s cluster spread in proper motion × 4.74047 × the members’ distance, km/s',
     value: () => 4.74047 * members().f.sigmaPm * (1 / members().m.mean[2]),

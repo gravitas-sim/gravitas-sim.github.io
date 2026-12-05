@@ -175,9 +175,9 @@ their ceilings:
 | `js/data/investigations/observing-sequence.js` | 3,341 | 3,341 |
 | `js/i18n/en.rest.js` | 3,137 | 3,137 |
 | `js/data/investigations/measurement-sequence.js` | 3,041 | 3,041 |
-| `js/investigations.js` | 2,921 | 2,921 |
-| `js/data/investigations/stellar-sequence.js` | 2,730 | 2,730 |
-| `js/data/investigations/depth/measurement-sequence.js` | 2,714 | 2,714 |
+| `js/investigations.js` | 2,908 | 2,908 |
+| `js/data/investigations/depth/measurement-sequence.js` | 2,710 | 2,710 |
+| `js/render.js` | 2,615 | 2,615 |
 <!--/fact-block-->
 
 | Layer | What lives there | Examples |
@@ -509,8 +509,8 @@ npm run author:check -- --json            # for an editor
 **`author:walk`** is the part that cannot be done as data. The checker can see
 that a step names a widget and that the widget has a control called `mass`; it
 cannot see that the widget painted, that the scenario built, that a probe
-produced rows against a live world, or that Next moved. The walker opens all <!--fact:investigations-->124<!--/fact--> investigations in
-a browser and takes all <!--fact:investigationSteps-->1560<!--/fact--> steps,
+produced rows against a live world, or that Next moved. The walker opens all <!--fact:investigations-->123<!--/fact--> investigations in
+a browser and takes all <!--fact:investigationSteps-->1568<!--/fact--> steps,
 sharded one lesson per test so contexts are reused and a failure names its lesson. It takes about two
 minutes and runs as part of `npm run e2e`.
 

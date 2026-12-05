@@ -39,7 +39,7 @@ export const ES_ACTIVITY = {
 
   'actW.s.title': 'Una estrella con manchas girando',
   'actW.s.note':
-    'Una estrella con una o dos manchas oscuras, que gira una vez cada 4,00 días en su ecuador, vista con la inclinación que elijas; la curva de luz es la luz de la estrella frente al tiempo, 16 días, con un poco de ruido. Una mancha que nos mira atenúa la estrella; al girar se aleja y la estrella se aviva, y el patrón se repite una vez por vuelta. El periodograma halla el periodo; el panel dice qué otro periodo podría ser. La estrella, las manchas y el ruido son un modelo, y los datos son sintéticos.',
+    'Una estrella con una o dos manchas oscuras, que gira a un ritmo constante en su ecuador, vista con la inclinación que elijas; la curva de luz es la luz de la estrella frente al tiempo, 16 días, con un poco de ruido. Una mancha que nos mira atenúa la estrella, y al girar se aleja y la estrella se aviva. El periodograma halla el periodo; el panel dice qué otro periodo podría ser. La estrella, las manchas y el ruido son un modelo, y los datos son sintéticos.',
   'actW.s.control.lat': 'Latitud de la mancha',
   'actW.s.control.size': 'Radio de la mancha',
   'actW.s.control.contrast': 'Brillo de la mancha, frente a la estrella',
@@ -100,7 +100,7 @@ export const ES_ACTIVITY = {
 
   'actW.f.title': 'Erupciones en una enana roja',
   'actW.f.note':
-    'De nuevo AU Microscopii, con la cadencia de dos minutos del telescopio. Una erupción es un brillo repentino que sube en minutos y se apaga en más tiempo: el panel marca cada brillo que halla la regla, un punto tres desviaciones típicas por encima del nivel en calma de la estrella con al menos dos más a continuación, y da para cada una su duración equivalente, el tiempo que tardaría la estrella en su nivel en calma en emitir la misma luz, en segundos, con su incertidumbre.',
+    'De nuevo AU Microscopii, con la cadencia de dos minutos del telescopio. Una erupción es un brillo repentino de la estrella: el panel marca cada brillo que halla la regla, un punto tres desviaciones típicas por encima del nivel en calma de la estrella con al menos dos más a continuación, y da para cada una su duración equivalente, el tiempo que tardaría la estrella en su nivel en calma en emitir la misma luz, en segundos, con su incertidumbre.',
   'actW.f.control.view': 'Mostrar',
   'actW.f.control.day': 'Día del sector',
   'actW.f.control.flare': 'Erupción, de la mayor a la menor',
@@ -134,6 +134,10 @@ export const ES_ACTIVITY = {
   'actW.d.floor.0': 'completitud',
   'actW.d.floor.1': 'mejor ajuste',
   'actW.d.floor.2': 'ninguno',
+  'actW.d.floor.3': '12 s',
+  'actW.d.floor.4': '15 s',
+  'actW.d.floor.5': '20 s',
+  'actW.d.floor.6': '25 s',
   'actW.d.row.found': 'Erupciones halladas',
   'actW.d.v.found': '{n} en {d} días',
   'actW.d.row.floor': 'Suelo',

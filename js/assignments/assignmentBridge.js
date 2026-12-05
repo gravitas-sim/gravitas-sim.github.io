@@ -8,6 +8,7 @@
 // =============================================================================
 
 import { hasMessage, t } from '../i18n/index.js';
+import { retiredTo } from '../data/retiredInvestigations.js';
 
 /**
  * Open whatever assignment the address bar names.
@@ -105,6 +106,7 @@ export async function openAssignmentFromUrl() {
     document.getElementById('adaptDue') ||
     binding?.missing ||
     binding?.changed ||
+    retiredTo(a.l) ||
     ['major', 'moved'].includes(pin.status)
   )
     import('./adapted.js')

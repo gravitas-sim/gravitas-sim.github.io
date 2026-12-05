@@ -12,7 +12,7 @@ export default {
   steps: {
     'a-moon-that-changes': {
       title: 'Una Luna que cambia',
-      body: 'La Luna siempre tiene la mitad iluminada por el Sol. Lo que cambia es cuánto de esa mitad podemos ver, y eso depende de un solo ángulo: la <strong>elongación</strong>, el ángulo en el cielo entre la Luna y el Sol. En luna nueva es cercano a 0°, en luna llena cercano a 180°.\n\nEl instrumento es la Luna y el Sol del núcleo (un modelo calculado con series publicadas, no una imagen del cielo de esta noche). A la izquierda: los tres cuerpos vistos desde arriba, con la luz del Sol desde la izquierda. A la derecha: la Luna vista desde la Tierra. El control cuenta días desde la luna nueva del 29 de enero de 2025.',
+      body: 'La Luna siempre tiene la mitad iluminada por el Sol. Lo que cambia es cuánto de esa mitad podemos ver, y eso depende de un solo ángulo: la <strong>elongación</strong>, el ángulo en el cielo entre la Luna y el Sol. En luna nueva es cercano a 0°, en luna llena cercano a 180°.\n\nEl instrumento es la Luna y el Sol del núcleo (un modelo calculado con series publicadas, no una imagen del cielo de esta noche). A la izquierda: los tres cuerpos vistos desde arriba, con la luz del Sol desde la izquierda. A la derecha: la Luna vista desde la Tierra. El control cuenta días desde la luna nueva del 29 de enero de 2025.\n\nLo que el dibujo omite: los puntos no están a escala (la Tierra y la Luna se dibujan mucho más grandes de lo que corresponde a la distancia que las separa), y la órbita de la Luna se dibuja como un círculo. El disco de la derecha es el cielo del hemisferio norte, con el lado iluminado a la derecha mientras la Luna crece. Un observador del hemisferio sur ve la misma fase girada media vuelta, con el lado iluminado a la izquierda.',
     },
     'predict-the-quarter': {
       title: 'Predice el cuarto',
@@ -23,16 +23,24 @@ export default {
         'Dibuja el Sol, la Tierra y la Luna desde arriba, con la Luna en ángulo recto con el Sol visto desde la Tierra.',
       ],
       because:
-        'La mitad. «Cuarto» cuenta cuánto de su órbita ha recorrido la Luna, no cuánto está iluminado. Vista desde la Tierra en ángulo recto con el Sol, se ve exactamente la mitad del hemisferio iluminado. 7,4 días es el cuarto medio; la Luna real va unos 8° por delante. El paso siguiente lo mide.',
+        'La mitad. «Cuarto» cuenta cuánto de su órbita ha recorrido la Luna, no cuánto está iluminado. Vista desde la Tierra en ángulo recto con el Sol, se ve exactamente la mitad del hemisferio iluminado. 7,4 días es el cuarto medio; la Luna real va unos 8° por delante. El paso siguiente halla el día.',
     },
-    'four-phases': {
-      title: 'Cuatro lecturas',
-      body: 'Pon los días desde la luna nueva en cada valor y lee la fracción del disco que está iluminada.',
+    'find-the-half-day': {
+      title: 'Halla el día de media Luna',
+      body: 'Mueve el control del día y halla un día en que la fila de la fracción del disco iluminada marque 0,50. Toma allí el día, la fracción y la elongación. Luego pon el preajuste de 7,4 días y toma también allí la fracción y la elongación.',
+      hints: [
+        'El control avanza de décima en décima de día. Mira la fila «Fracción del disco iluminada» mientras avanzas.',
+        'La fila cruza 0,50 entre la primera y la segunda semana del mes, y otra vez al bajar.',
+      ],
       fields: [
-        { label: 'Iluminada a 3,7 días' },
-        { label: 'Iluminada a 7,4 días' },
-        { label: 'Iluminada a 11,1 días' },
-        { label: 'Iluminada a 14,8 días' },
+        {
+          label:
+            'Día en que está iluminada la mitad del disco (días desde la luna nueva)',
+        },
+        { label: 'Fracción del disco iluminada ese día' },
+        { label: 'Elongación ese día (grados)' },
+        { label: 'Fracción iluminada en el preajuste de 7,4 días' },
+        { label: 'Elongación en el preajuste de 7,4 días (grados)' },
       ],
     },
     'phase-from-elongation': {
@@ -65,7 +73,7 @@ export default {
     },
     'eclipse-table': {
       title: 'Cuenta las oportunidades de eclipse',
-      body: 'El instrumento lista todas las lunas nuevas y llenas de medio año con la latitud eclíptica de la Luna, y marca como eclipses posibles las que están a menos de 1,5° de la eclíptica. Usa los dos preajustes de 2025 y cuenta las filas que dicen que es posible un eclipse.',
+      body: 'El instrumento lista todas las lunas nuevas y llenas de medio año con la latitud eclíptica de la Luna, al norte o al sur de la eclíptica. La fila del límite da un ángulo: una luna nueva o llena solo puede dar un eclipse si la Luna está más cerca de la eclíptica que ese ángulo. Usa los dos preajustes de 2025, lee las latitudes y cuenta las filas que podrían dar un eclipse. Lee al final el veredicto de cada fila, para comprobar tu cuenta.',
       fields: [
         { label: 'Eclipses posibles, enero a junio de 2025' },
         { label: 'Eclipses posibles, julio a diciembre de 2025' },
@@ -90,7 +98,7 @@ export default {
     },
     'why-not-every-month': {
       title: 'Por qué no cada mes',
-      body: 'Mira la columna de la latitud. La mayoría de las lunas nuevas están varios grados al norte o al sur de la eclíptica.',
+      body: 'Recorre la columna de la latitud del primer medio año y compárala con la fila del límite.',
       prompt: '¿Por qué los eclipses no son mensuales?',
       options: [
         'La órbita de la Luna está inclinada unos 5° respecto de la eclíptica, así que suele pasar por encima o por debajo del Sol y de la sombra de la Tierra',

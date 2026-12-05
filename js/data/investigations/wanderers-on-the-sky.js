@@ -7,11 +7,6 @@
 // instrument draws the same event from the sky and from above the orbits.
 // =============================================================================
 
-const STAGE = {
-  spacing: 95,
-  fit: true,
-  stars: [{ role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
 const WAN = (values = {}) => ({ id: 'sky-wanderers', values });
 
 const WANDERERS_ON_THE_SKY = {
@@ -30,6 +25,17 @@ const WANDERERS_ON_THE_SKY = {
   prerequisites: ['the-turning-sky'],
   tags: ['observing', 'solar-system'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'fastest-westward': {
+      to: 'find-fastest-westward',
+      release: '3.1',
+      was: {
+        en: 'Step through days 100 to 112 and find the day on which the change of longitude is the most negative: Mars moving westward fastest. Read its elongation, the angle from the Sun, on that day.',
+        es: 'Recorre los días 100 a 112 y halla el día en que el cambio de longitud es más negativo: Marte moviéndose hacia el oeste más deprisa. Lee su elongación, el ángulo respecto del Sol, ese día.',
+      },
+    },
+  },
   objectives: [
     'Measure the start, end and length of a retrograde loop on the sky',
     'Say where Earth is relative to an outer planet when it moves westward fastest',
@@ -40,7 +46,6 @@ const WANDERERS_ON_THE_SKY = {
   steps: [
     {
       sid: 'five-wanderers',
-      stage: STAGE,
       type: 'read',
       title: 'Five wanderers',
       body: `The ancient word for a planet is <em>wanderer</em>. Against the
@@ -58,7 +63,6 @@ const WANDERERS_ON_THE_SKY = {
     },
     {
       sid: 'predict-the-loop',
-      stage: STAGE,
       type: 'predict',
       reveal: 'retrograde-window',
       title: 'Predict the loop',
@@ -76,11 +80,10 @@ const WANDERERS_ON_THE_SKY = {
       hints: ['It is called retrograde motion, and it does not last.'],
       because:
         'It slows, stops, moves west for about two and a half months and then resumes. The next step finds the dates.',
-      tool: WAN({ planet: 2, day: 60 }),
+      tool: WAN({ planet: 2, day: 0 }),
     },
     {
       sid: 'retrograde-window',
-      stage: STAGE,
       type: 'measure',
       title: 'Find the loop',
       body: `With Mars selected, step the date slider near day&nbsp;60 and find
@@ -129,36 +132,84 @@ const WANDERERS_ON_THE_SKY = {
       tool: WAN({ planet: 2, day: 60 }),
     },
     {
-      sid: 'fastest-westward',
-      stage: STAGE,
-      type: 'question',
-      kind: 'numeric',
-      title: 'Where is the Sun',
-      body: `Step through days 100 to 112 and find the day on which the change
-             of longitude is the most negative: Mars moving westward fastest.
-             Read its elongation, the angle from the Sun, on that day.`,
-      prompt: 'Mars’s elongation when it moves westward fastest',
-      unit: 'deg',
-      answer: 175,
-      tolerance: 5,
+      sid: 'find-fastest-westward',
+      type: 'measure',
+      title: 'Find the fastest westward day',
+      body: `With Mars selected, move the date slider through its loop and find the
+             day on which Mars moves westward fastest. Take the change of
+             longitude on that day and the elongation, the angle from the Sun.`,
       hints: [
-        'Watch the change of longitude row, and take the most negative value.',
-        'The largest possible elongation means the planet is exactly opposite the Sun.',
+        'Watch the “Change of longitude” row: westward is negative. Find where it is most negative.',
+        'The row is nearly flat at its lowest, so several neighbouring days read almost the same.',
       ],
-      worked:
-        'Fastest westward on day 106 (about 12 January 2025), at an elongation of 175°: very nearly opposite the Sun, at opposition.',
-      feedback: {
-        close:
-          'Close. Read the elongation row on the day with the most negative change of longitude.',
-        'wrong-order-of-magnitude':
-          'An elongation is an angle on the sky, never more than half a circle.',
-        off: 'At the fastest westward motion, find the elongation row.',
+      fields: [
+        {
+          id: 'fwRate',
+          label: 'Change of longitude on that day (degrees per day)',
+          source: { tool: 'rate' },
+        },
+        {
+          id: 'fwElong',
+          label: 'Elongation on that day (degrees)',
+          source: { tool: 'elong' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.fwRate, v.fwElong].every(Number.isFinite)) return null;
+        const sp = id => got[id]?.s?.planet;
+        const sd = id => got[id]?.s?.day;
+        if (
+          (Number.isFinite(sp('fwRate')) && sp('fwRate') !== 2) ||
+          (Number.isFinite(sp('fwElong')) && sp('fwElong') !== 2)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'A reading was taken with another planet selected. Select Mars and take the readings again.',
+          };
+        }
+        if (
+          Number.isFinite(sd('fwRate')) &&
+          Number.isFinite(sd('fwElong')) &&
+          sd('fwRate') !== sd('fwElong')
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'The change of longitude and the elongation were taken on different days. Take both on the one day you chose.',
+          };
+        }
+        if (v.fwRate < -0.405) {
+          return {
+            level: 'error',
+            message:
+              'Mars never moves west that fast. Take the change of longitude from its row, with Mars selected.',
+          };
+        }
+        if (v.fwRate > -0.396) {
+          return {
+            level: 'error',
+            message:
+              'Mars moves westward faster on another day. Keep stepping the date slider: the row gets more negative, reaches a lowest value and then climbs again.',
+          };
+        }
+        if (v.fwElong < 172 || v.fwElong > 176.5) {
+          return {
+            level: 'error',
+            message:
+              'Take the elongation on the same day as the change of longitude you chose.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'Mars moves westward fastest, near 0.40° a day, around day 106 (12 January 2025), and any day from about 103 to 109 reads within 0.005° a day of that. Its elongation there is close to 175°: very nearly opposite the Sun, but a few degrees short of it.',
+        };
       },
-      tool: WAN({ planet: 2, day: 100 }),
+      tool: WAN({ planet: 2, day: 0 }),
     },
     {
       sid: 'two-views-one-event',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'The same event from above',
@@ -188,7 +239,6 @@ const WANDERERS_ON_THE_SKY = {
     },
     {
       sid: 'venus-elongation',
-      stage: STAGE,
       type: 'measure',
       title: 'Venus’s farthest from the Sun',
       body: `Select Venus. Step the date slider between days 60 and 140 and find
@@ -229,7 +279,6 @@ const WANDERERS_ON_THE_SKY = {
     },
     {
       sid: 'the-inner-limit',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'Why 47 degrees',
@@ -256,7 +305,6 @@ const WANDERERS_ON_THE_SKY = {
     },
     {
       sid: 'jupiter-loop',
-      stage: STAGE,
       type: 'measure',
       title: 'Jupiter’s loop',
       body: `Select Jupiter and find, near the start of the slider range, the
@@ -304,13 +352,106 @@ const WANDERERS_ON_THE_SKY = {
       tool: WAN({ planet: 3, day: 0 }),
     },
     {
+      sid: 'predict-saturn-loop',
+      type: 'predict',
+      reveal: 'saturn-loop',
+      title: 'Predict Saturn’s loop',
+      body: `Saturn is farther from the Sun than Jupiter and moves more slowly.
+             Do not select it yet.`,
+      prompt: 'Compared with Jupiter’s loop, Saturn’s loop will be&hellip;',
+      options: [
+        'shorter, and come round less often',
+        'shorter, and come round more often',
+        'longer, and come round less often',
+        'longer, and come round more often',
+      ],
+      answer: 3,
+      hints: [
+        'Earth overtakes a slower planet more gently. And the slower the planet, the less far it has moved on when Earth comes round again.',
+      ],
+      because:
+        'Longer, and more often. A slower planet is overtaken more gently, so the loop lasts longer, and it has moved on less by the time Earth has gone once round, so Earth catches it again sooner. The next step measures both.',
+      tool: WAN({ planet: 2, day: 0 }),
+    },
+    {
+      sid: 'saturn-loop',
+      type: 'measure',
+      title: 'Saturn’s loop',
+      body: `Select Saturn. It is already moving retrograde on day&nbsp;0, in the
+             middle of a loop that ends before day&nbsp;50: leave that one. Take
+             the first day of retrograde motion and the first day of direct
+             motion again for the next complete loop, and the first day of
+             retrograde motion of the loop after it. Jupiter’s loops began on
+             day&nbsp;9 and day&nbsp;407.`,
+      fields: [
+        {
+          id: 'sstart',
+          label: 'First day of retrograde motion',
+          unit: 'day',
+          decimals: 0,
+          want: '286',
+        },
+        {
+          id: 'send',
+          label: 'First day of direct motion again',
+          unit: 'day',
+          decimals: 0,
+          want: '424',
+        },
+        {
+          id: 'snext',
+          label: 'First day of retrograde motion of the next loop',
+          unit: 'day',
+          decimals: 0,
+          want: '664',
+        },
+        {
+          id: 'slen',
+          label: 'Length of Saturn’s loop',
+          unit: 'days',
+          decimals: 0,
+          compute: v => v.send - v.sstart,
+        },
+        {
+          id: 'sgap',
+          label: 'Days from one loop’s start to the next',
+          unit: 'days',
+          decimals: 0,
+          compute: v => v.snext - v.sstart,
+        },
+      ],
+      validate: v => {
+        if (![v.sstart, v.send, v.snext].every(Number.isFinite)) return null;
+        if (v.sstart < 60 || v.send < 60) {
+          return {
+            level: 'warn',
+            message:
+              'That is the loop Saturn is already in on day 0, which began before the slider starts. Take the next complete loop.',
+          };
+        }
+        const ok = (x, want) => Math.abs(x - want) <= 2;
+        if (ok(v.sstart, 286) && ok(v.send, 424) && ok(v.snext, 664)) {
+          return {
+            level: 'ok',
+            message:
+              'Saturn’s loop lasts about 138 days, longer than Jupiter’s 118, and its loops begin about 378 days apart, against Jupiter’s 398 (day 9 to day 407): Earth catches the slower planet again sooner.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Select Saturn and read the motion row: the first change to retrograde of the next complete loop is after day 250, and the change back to direct is after day 400.',
+        };
+      },
+      tool: WAN({ planet: 4, day: 0 }),
+    },
+    {
       sid: 'when-retrograde',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'When is an outer planet retrograde',
-      body: `Compare Mars and Jupiter. For each, the loop is centered on the day
-             the planet is opposite the Sun.`,
+      body: `Compare the loops of Mars and Jupiter, on the sky and in the orbit
+             panel.`,
       prompt: 'An outer planet is retrograde&hellip;',
       options: [
         'for a while on either side of opposition, when Earth overtakes it',
@@ -324,11 +465,10 @@ const WANDERERS_ON_THE_SKY = {
       ],
       because:
         'Near opposition Earth is passing the planet on the inside track, and that is when the line of sight swings backward. Near conjunction, with the planet behind the Sun, it moves eastward fastest. The loop repeats every synodic period, not every year.',
-      tool: WAN({ planet: 3, day: 68 }),
+      tool: WAN({ planet: 3, day: 0 }),
     },
     {
       sid: 'one-sentence',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -341,11 +481,11 @@ const WANDERERS_ON_THE_SKY = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `Mars was retrograde for about 79 days around its opposition in
-             January 2025, Jupiter for about 118 days, and the loop appears
+             January 2025, Jupiter for about 118 days, Saturn for about 138,
+             and the loop appears
              whenever Earth overtakes a slower planet. Venus never gets
              farther than about 47° from the Sun because its orbit is inside
              ours. These are models of the sky (planet positions good to about

@@ -1,0 +1,599 @@
+{
+ "id": "why-venus-is-hot",
+ "locale": "es",
+ "title": "Por qué Venus es caliente",
+ "steps": 16,
+ "depths": [
+  [
+   "core",
+   11
+  ],
+  [
+   "quantitative",
+   14
+  ],
+  [
+   "advanced",
+   16
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "venus-predict",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-gap-says",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "earth-without-clouds-predict",
+   "type": "predict",
+   "kind": "estimate",
+   "grades": []
+  },
+  {
+   "sid": "would-more-layers-help",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-depth-depends-on",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "why-venus-is-hot",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "why-venus-is-hot:venus-predict": 2,
+    "why-venus-is-hot:what-the-gap-says": 0,
+    "why-venus-is-hot:would-more-layers-help": 0,
+    "why-venus-is-hot:what-the-depth-depends-on": 0
+   },
+   "attempts": {
+    "why-venus-is-hot:venus-predict": 1,
+    "why-venus-is-hot:what-the-gap-says": 1,
+    "why-venus-is-hot:would-more-layers-help": 1,
+    "why-venus-is-hot:what-the-depth-depends-on": 1
+   },
+   "visited": [
+    "two-temperatures",
+    "earth-sunlight-alone",
+    "venus-predict",
+    "venus-sunlight-alone",
+    "venus-prediction-compared",
+    "what-the-gap-says",
+    "earth-without-clouds-predict",
+    "earth-without-clouds",
+    "earth-without-clouds-compared",
+    "six-bodies",
+    "the-one-layer-ceiling",
+    "would-more-layers-help",
+    "find-the-depth-for-venus",
+    "what-the-depth-depends-on",
+    "how-thick-is-venus",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "why-venus-is-hot:venus-predict": 2,
+    "why-venus-is-hot:what-the-gap-says": 0,
+    "why-venus-is-hot:would-more-layers-help": 0,
+    "why-venus-is-hot:what-the-depth-depends-on": 0
+   },
+   "attempts": {
+    "why-venus-is-hot:venus-predict": 1,
+    "why-venus-is-hot:what-the-gap-says": 1,
+    "why-venus-is-hot:would-more-layers-help": 1,
+    "why-venus-is-hot:what-the-depth-depends-on": 1
+   },
+   "visited": [
+    "earth-sunlight-alone",
+    "earth-without-clouds",
+    "earth-without-clouds-compared",
+    "earth-without-clouds-predict",
+    "find-the-depth-for-venus",
+    "how-thick-is-venus",
+    "six-bodies",
+    "the-one-layer-ceiling",
+    "two-temperatures",
+    "venus-predict",
+    "venus-prediction-compared",
+    "venus-sunlight-alone",
+    "what-the-depth-depends-on",
+    "what-the-gap-says",
+    "what-you-worked-out",
+    "would-more-layers-help"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "why-venus-is-hot",
+    "title": "Por qué Venus es caliente",
+    "stepCount": 16
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "two-temperatures",
+     "earth-sunlight-alone",
+     "venus-predict",
+     "venus-sunlight-alone",
+     "venus-prediction-compared",
+     "what-the-gap-says",
+     "earth-without-clouds-predict",
+     "earth-without-clouds",
+     "earth-without-clouds-compared",
+     "six-bodies",
+     "the-one-layer-ceiling",
+     "would-more-layers-help",
+     "find-the-depth-for-venus",
+     "what-the-depth-depends-on",
+     "how-thick-is-venus",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "why-venus-is-hot:venus-predict": 2,
+     "why-venus-is-hot:what-the-gap-says": 0,
+     "why-venus-is-hot:would-more-layers-help": 0,
+     "why-venus-is-hot:what-the-depth-depends-on": 0
+    },
+    "attempts": {
+     "why-venus-is-hot:venus-predict": 1,
+     "why-venus-is-hot:what-the-gap-says": 1,
+     "why-venus-is-hot:would-more-layers-help": 1,
+     "why-venus-is-hot:what-the-depth-depends-on": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "two-temperatures",
+     "fingerprint": "read|-|atmosphere-balance|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "earth-sunlight-alone",
+     "fingerprint": "measure|-|atmosphere-balance|-|teq+gap|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 2,
+     "sid": "venus-predict",
+     "fingerprint": "predict|-|atmosphere-balance|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 3,
+     "sid": "venus-sunlight-alone",
+     "fingerprint": "measure|-|atmosphere-balance|-|teq+gap|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "venus-prediction-compared",
+     "fingerprint": "read|-|atmosphere-balance|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "what-the-gap-says",
+     "fingerprint": "question|choice|atmosphere-balance|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 6,
+     "sid": "earth-without-clouds-predict",
+     "fingerprint": "predict|estimate|atmosphere-balance|-|-|-|u=K",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "earth-without-clouds",
+     "fingerprint": "measure|-|atmosphere-balance|-|teq+rise|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "earth-without-clouds-compared",
+     "fingerprint": "read|-|atmosphere-balance|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "six-bodies",
+     "fingerprint": "measure|-|atmosphere-balance|-|mars+jupiter|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 10,
+     "sid": "the-one-layer-ceiling",
+     "fingerprint": "measure|-|atmosphere-greenhouse|-|ground|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 11,
+     "sid": "would-more-layers-help",
+     "fingerprint": "question|choice|atmosphere-greenhouse|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 12,
+     "sid": "find-the-depth-for-venus",
+     "fingerprint": "measure|-|atmosphere-greenhouse|-|tau+ground|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 13,
+     "sid": "what-the-depth-depends-on",
+     "fingerprint": "question|choice|atmosphere-greenhouse|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 14,
+     "sid": "how-thick-is-venus",
+     "fingerprint": "measure|-|atmosphere-scale|-|venus+earth|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 15,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|atmosphere-greenhouse|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "why-venus-is-hot:venus-predict": 2,
+    "why-venus-is-hot:what-the-gap-says": 0,
+    "why-venus-is-hot:would-more-layers-help": 0,
+    "why-venus-is-hot:what-the-depth-depends-on": 0
+   },
+   "attempts": {
+    "why-venus-is-hot:venus-predict": 1,
+    "why-venus-is-hot:what-the-gap-says": 1,
+    "why-venus-is-hot:would-more-layers-help": 1,
+    "why-venus-is-hot:what-the-depth-depends-on": 1
+   },
+   "visited": [
+    "earth-sunlight-alone",
+    "earth-without-clouds",
+    "earth-without-clouds-compared",
+    "earth-without-clouds-predict",
+    "find-the-depth-for-venus",
+    "how-thick-is-venus",
+    "six-bodies",
+    "the-one-layer-ceiling",
+    "two-temperatures",
+    "venus-predict",
+    "venus-prediction-compared",
+    "venus-sunlight-alone",
+    "what-the-depth-depends-on",
+    "what-the-gap-says",
+    "what-you-worked-out",
+    "would-more-layers-help"
+   ],
+   "stepIndex": 15,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-why-venus-is-hot",
+  "record": {
+   "ids": [
+    "golden-why-venus-is-hot"
+   ],
+   "rows": [
+    [
+     "golden-why-venus-is-hot",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "40e57a5046cad8d049b40f1579291639b0352fcb3734e34a59a21d56b8a994c1"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "venus-predict",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-gap-says",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "would-more-layers-help",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-depth-depends-on",
+     "value": 0,
+     "locale": "es"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "venus-predict",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-gap-says",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "would-more-layers-help",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-depth-depends-on",
+     "value": 0,
+     "locale": "es"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "40e57a5046cad8d049b40f1579291639b0352fcb3734e34a59a21d56b8a994c1",
+     "i": [
+      "golden-why-venus-is-hot"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-why-venus-is-hot",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "venus-predict",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-gap-says",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "would-more-layers-help",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-depth-depends-on",
+     "value": 0,
+     "locale": "es"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "venus-predict",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-gap-says",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "would-more-layers-help",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-depth-depends-on",
+     "value": 0,
+     "locale": "es"
+    }
+   ]
+  }
+ }
+}

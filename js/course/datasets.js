@@ -179,7 +179,6 @@ export const GUIDED = Object.freeze([
   'plan-an-exposure',
   'planet-or-not',
   'planning-a-transit-campaign',
-  'populations-i-and-ii',
   'power-law-gravity',
   'propose-an-observation',
   'radial-velocity',

@@ -1,0 +1,815 @@
+{
+ "id": "phases-and-eclipses",
+ "locale": "en",
+ "title": "Phases and Eclipses",
+ "steps": 12,
+ "depths": [
+  [
+   "core",
+   10
+  ],
+  [
+   "quantitative",
+   11
+  ],
+  [
+   "advanced",
+   12
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "predict-the-quarter",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "phase-from-elongation",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.02,
+   "grades": [
+    [
+     "0.25",
+     true,
+     "correct",
+     0.25,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.26",
+     true,
+     "correct",
+     0.26,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.31",
+     false,
+     "incorrect",
+     0.31,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.25",
+     true,
+     "correct",
+     0.25,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-the-eclipses",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "months-between",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 2,
+   "grades": [
+    [
+     "177",
+     true,
+     "correct",
+     177,
+     null,
+     false,
+     null
+    ],
+    [
+     "178",
+     true,
+     "correct",
+     178,
+     null,
+     false,
+     null
+    ],
+    [
+     "183",
+     false,
+     "incorrect",
+     183,
+     null,
+     false,
+     null
+    ],
+    [
+     "177 d",
+     true,
+     "correct",
+     177,
+     "d",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "why-not-every-month",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "saros",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.02,
+   "grades": [
+    [
+     "0.04",
+     true,
+     "correct",
+     0.04,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.05",
+     true,
+     "correct",
+     0.05,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.1",
+     false,
+     "incorrect",
+     0.1,
+     null,
+     false,
+     null
+    ],
+    [
+     "0.04 d",
+     true,
+     "correct",
+     0.04,
+     "d",
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "one-sentence",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "phases-and-eclipses",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "phases-and-eclipses:predict-the-quarter": 2,
+    "phases-and-eclipses:phase-from-elongation": "0.25",
+    "phases-and-eclipses:phase-from-elongation:locale": "en",
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": "177",
+    "phases-and-eclipses:months-between:locale": "en",
+    "phases-and-eclipses:why-not-every-month": 0,
+    "phases-and-eclipses:saros": "0.04",
+    "phases-and-eclipses:saros:locale": "en",
+    "phases-and-eclipses:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "phases-and-eclipses:predict-the-quarter": 1,
+    "phases-and-eclipses:phase-from-elongation": 1,
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": 1,
+    "phases-and-eclipses:why-not-every-month": 1,
+    "phases-and-eclipses:saros": 1
+   },
+   "visited": [
+    "a-moon-that-changes",
+    "predict-the-quarter",
+    "find-the-half-day",
+    "phase-from-elongation",
+    "predict-the-eclipses",
+    "eclipse-table",
+    "months-between",
+    "why-not-every-month",
+    "two-eclipse-seasons",
+    "saros",
+    "one-sentence",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "phases-and-eclipses:predict-the-quarter": 2,
+    "phases-and-eclipses:phase-from-elongation": "0.25",
+    "phases-and-eclipses:phase-from-elongation:locale": "en",
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": "177",
+    "phases-and-eclipses:months-between:locale": "en",
+    "phases-and-eclipses:why-not-every-month": 0,
+    "phases-and-eclipses:saros": "0.04",
+    "phases-and-eclipses:saros:locale": "en",
+    "phases-and-eclipses:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "phases-and-eclipses:predict-the-quarter": 1,
+    "phases-and-eclipses:phase-from-elongation": 1,
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": 1,
+    "phases-and-eclipses:why-not-every-month": 1,
+    "phases-and-eclipses:saros": 1
+   },
+   "visited": [
+    "a-moon-that-changes",
+    "eclipse-table",
+    "find-the-half-day",
+    "months-between",
+    "one-sentence",
+    "phase-from-elongation",
+    "predict-the-eclipses",
+    "predict-the-quarter",
+    "saros",
+    "two-eclipse-seasons",
+    "what-you-worked-out",
+    "why-not-every-month"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "phases-and-eclipses",
+    "title": "Phases and Eclipses",
+    "stepCount": 12
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "a-moon-that-changes",
+     "predict-the-quarter",
+     "find-the-half-day",
+     "phase-from-elongation",
+     "predict-the-eclipses",
+     "eclipse-table",
+     "months-between",
+     "why-not-every-month",
+     "two-eclipse-seasons",
+     "saros",
+     "one-sentence",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "phases-and-eclipses:predict-the-quarter": 2,
+     "phases-and-eclipses:phase-from-elongation": "0.25",
+     "phases-and-eclipses:phase-from-elongation:locale": "en",
+     "phases-and-eclipses:predict-the-eclipses": 1,
+     "phases-and-eclipses:months-between": "177",
+     "phases-and-eclipses:months-between:locale": "en",
+     "phases-and-eclipses:why-not-every-month": 0,
+     "phases-and-eclipses:saros": "0.04",
+     "phases-and-eclipses:saros:locale": "en",
+     "phases-and-eclipses:one-sentence": "A fixed sentence for the golden."
+    },
+    "attempts": {
+     "phases-and-eclipses:predict-the-quarter": 1,
+     "phases-and-eclipses:phase-from-elongation": 1,
+     "phases-and-eclipses:predict-the-eclipses": 1,
+     "phases-and-eclipses:months-between": 1,
+     "phases-and-eclipses:why-not-every-month": 1,
+     "phases-and-eclipses:saros": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "a-moon-that-changes",
+     "fingerprint": "read|-|sky-phases|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "predict-the-quarter",
+     "fingerprint": "predict|-|sky-phases|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 2,
+     "sid": "find-the-half-day",
+     "fingerprint": "measure|-|sky-phases|-|halfDay+halfLit+halfElong+presetLit+presetElong|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "phase-from-elongation",
+     "fingerprint": "question|numeric|sky-phases|-|-|-|a=0.25;t=0.02",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "predict-the-eclipses",
+     "fingerprint": "predict|-|sky-eclipses|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 5,
+     "sid": "eclipse-table",
+     "fingerprint": "measure|-|sky-eclipses|-|n1+n2|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 6,
+     "sid": "months-between",
+     "fingerprint": "question|numeric|sky-eclipses|-|-|-|a=177;t=2;u=d",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "why-not-every-month",
+     "fingerprint": "question|choice|sky-eclipses|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 8,
+     "sid": "two-eclipse-seasons",
+     "fingerprint": "measure|-|sky-eclipses|-|a+b+w+gap+off|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "saros",
+     "fingerprint": "question|numeric|sky-eclipses|-|-|-|a=0.04;t=0.02;u=d",
+     "optionCount": null
+    },
+    {
+     "index": 10,
+     "sid": "one-sentence",
+     "fingerprint": "question|short|sky-eclipses|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 11,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|-|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "phases-and-eclipses:predict-the-quarter": 2,
+    "phases-and-eclipses:phase-from-elongation": "0.25",
+    "phases-and-eclipses:phase-from-elongation:locale": "en",
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": "177",
+    "phases-and-eclipses:months-between:locale": "en",
+    "phases-and-eclipses:why-not-every-month": 0,
+    "phases-and-eclipses:saros": "0.04",
+    "phases-and-eclipses:saros:locale": "en",
+    "phases-and-eclipses:one-sentence": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "phases-and-eclipses:predict-the-quarter": 1,
+    "phases-and-eclipses:phase-from-elongation": 1,
+    "phases-and-eclipses:predict-the-eclipses": 1,
+    "phases-and-eclipses:months-between": 1,
+    "phases-and-eclipses:why-not-every-month": 1,
+    "phases-and-eclipses:saros": 1
+   },
+   "visited": [
+    "a-moon-that-changes",
+    "eclipse-table",
+    "find-the-half-day",
+    "months-between",
+    "one-sentence",
+    "phase-from-elongation",
+    "predict-the-eclipses",
+    "predict-the-quarter",
+    "saros",
+    "two-eclipse-seasons",
+    "what-you-worked-out",
+    "why-not-every-month"
+   ],
+   "stepIndex": 11,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-phases-and-eclipses",
+  "record": {
+   "ids": [
+    "golden-phases-and-eclipses"
+   ],
+   "rows": [
+    [
+     "golden-phases-and-eclipses",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "43ddc5bafaf8a070662f0f026399e30d8c2d9fe69dfb18d1f949b78cebc687fe"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-quarter",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "phase-from-elongation",
+     "value": "0.25",
+     "locale": "en"
+    },
+    {
+     "sid": "predict-the-eclipses",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "months-between",
+     "value": "177",
+     "locale": "en"
+    },
+    {
+     "sid": "why-not-every-month",
+     "value": 0,
+     "locale": "en"
+    },
+    {
+     "sid": "saros",
+     "value": "0.04",
+     "locale": "en"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-quarter",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "phase-from-elongation",
+     "value": "0.25",
+     "locale": "en"
+    },
+    {
+     "sid": "predict-the-eclipses",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "months-between",
+     "value": "177",
+     "locale": "en"
+    },
+    {
+     "sid": "why-not-every-month",
+     "value": 0,
+     "locale": "en"
+    },
+    {
+     "sid": "saros",
+     "value": "0.04",
+     "locale": "en"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "43ddc5bafaf8a070662f0f026399e30d8c2d9fe69dfb18d1f949b78cebc687fe",
+     "i": [
+      "golden-phases-and-eclipses"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-phases-and-eclipses",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-quarter",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "phase-from-elongation",
+     "value": "0.25",
+     "locale": "en"
+    },
+    {
+     "sid": "predict-the-eclipses",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "months-between",
+     "value": "177",
+     "locale": "en"
+    },
+    {
+     "sid": "why-not-every-month",
+     "value": 0,
+     "locale": "en"
+    },
+    {
+     "sid": "saros",
+     "value": "0.04",
+     "locale": "en"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-quarter",
+     "value": 2,
+     "locale": "en"
+    },
+    {
+     "sid": "phase-from-elongation",
+     "value": "0.25",
+     "locale": "en"
+    },
+    {
+     "sid": "predict-the-eclipses",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "months-between",
+     "value": "177",
+     "locale": "en"
+    },
+    {
+     "sid": "why-not-every-month",
+     "value": 0,
+     "locale": "en"
+    },
+    {
+     "sid": "saros",
+     "value": "0.04",
+     "locale": "en"
+    },
+    {
+     "sid": "one-sentence",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  }
+ }
+}

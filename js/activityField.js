@@ -36,6 +36,8 @@ export const SPOT_PERIOD = 4;
 const SPOT_DAYS = 16;
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
+/** The floors of the fit, in seconds, above the completeness limit (floor settings 3 to 6). */
+export const FIXED_FLOORS = Object.freeze([12, 15, 20, 25]);
 const flag = x => Math.round(x ?? 0) === 1;
 
 // ---- the authentic curves --------------------------------------------------------------
@@ -218,11 +220,12 @@ export function flareView(v) {
 /**
  * The cumulative frequency of equivalent durations and the slope above a floor.
  * @param {{source?: number, floor?: number}} v - source 0 AU Mic, 1 the synthetic star;
- *   floor 0 the completeness limit, 1 the Clauset scan, 2 every flare
+ *   floor 0 the completeness limit, 1 the Clauset scan, 2 every flare, 3 to 6 a fixed floor
+ *   above the completeness limit (FIXED_FLOORS), in seconds
  */
 export function ffdView(v) {
   const source = Math.round(v.source ?? 0) === 1 ? 1 : 0;
-  const floorMode = clamp(Math.round(v.floor ?? 0), 0, 2);
+  const floorMode = clamp(Math.round(v.floor ?? 0), 0, 2 + FIXED_FLOORS.length);
   let run;
   if (source === 0) {
     const f = flaresOfAuMic();
@@ -263,7 +266,8 @@ export function ffdView(v) {
   if (floorMode === 0) edMin = completenessEd(run.sigma);
   else if (floorMode === 1)
     edMin = scanEdMin(eds)?.edMin ?? completenessEd(run.sigma);
-  else edMin = Math.min(...eds);
+  else if (floorMode === 2) edMin = Math.min(...eds);
+  else edMin = FIXED_FLOORS[floorMode - 3];
   const fit = powerLawSlope(eds, edMin);
   return {
     source,

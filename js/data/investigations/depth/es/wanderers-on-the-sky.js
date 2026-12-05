@@ -3,17 +3,16 @@ export default {
   steps: [
     {
       title: 'Cada cuánto vuelve el lazo',
-      body: 'La Tierra gana a Marte una vez por <em>periodo sinódico</em> S, con 1/S = 1/P<sub>Tierra</sub> − 1/P<sub>Marte</sub>. Los periodos orbitales son 365,256 y 686,98 días.',
-      prompt: 'El periodo sinódico de Marte',
-      hints: ['Toma la diferencia de las dos tasas (por día) e invierte.'],
-      worked:
-        '1/S = 1/365,256 − 1/686,98, así que S = 779,9 días: un lazo retrógrado cada unos 26 meses.',
-      feedback: {
-        close: 'Casi. Resta los inversos y luego invierte.',
-        'wrong-order-of-magnitude':
-          'Más largo que un año y más corto que una década.',
-        off: 'S = 1 ÷ (1/365,256 − 1/686,98).',
-      },
+      body: 'La Tierra gana una vuelta a un planeta más lento una vez por <em>periodo sinódico</em> S, y un lazo vuelve una vez por S, con 1/S = 1/P<sub>Tierra</sub> − 1/P<sub>planeta</sub>. Con Júpiter seleccionado, halla el día en el centro de su primer lazo y el día en el centro del siguiente (el control de fecha llega hasta el día 800), y toma los días que hay entre ellos. El segundo lazo de Marte cae más allá del control, así que para Marte usa la regla: su periodo orbital es 686,98 días y el de la Tierra 365,256.',
+      fields: [
+        { label: 'Día en el centro del primer lazo de Júpiter' },
+        { label: 'Día en el centro del siguiente lazo de Júpiter' },
+        { label: 'Días entre los dos centros de lazo' },
+        {
+          label:
+            'El periodo sinódico de Marte a partir de los dos periodos (días)',
+        },
+      ],
     },
     {
       title: 'La velocidad del lazo',

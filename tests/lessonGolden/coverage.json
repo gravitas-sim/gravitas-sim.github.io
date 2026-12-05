@@ -16,9 +16,11 @@
     "butterfly-effect",
     "color-and-temperature",
     "extending-an-experiment",
+    "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
-    "the-first-rung"
+    "the-first-rung",
+    "why-venus-is-hot"
   ],
   "lessonGain": {
     "keplers-laws": [
@@ -235,6 +237,9 @@
     "extending-an-experiment": [
       "key:measure.compute"
     ],
+    "phases-and-eclipses": [
+      "key:measure.hints"
+    ],
     "propose-an-observation": [
       "key:measure.plan"
     ],
@@ -243,6 +248,9 @@
     ],
     "the-first-rung": [
       "depth-step:advanced/predict"
+    ],
+    "why-venus-is-hot": [
+      "key:read.decides"
     ]
   },
   "activities": [
@@ -313,17 +321,17 @@
     "pin:unpinned"
   ],
   "totals": {
-    "investigations": 124,
-    "steps": 2030,
+    "investigations": 123,
+    "steps": 2042,
     "activityCuts": 6,
-    "lessonTokens": 185,
+    "lessonTokens": 187,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 383,
-      "predict": 220,
-      "measure": 541,
+      "read": 385,
+      "predict": 229,
+      "measure": 547,
       "ellipse": 1,
-      "question": 742,
+      "question": 737,
       "explore": 142,
       "wedges": 1
     }

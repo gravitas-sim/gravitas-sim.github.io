@@ -517,6 +517,10 @@
           "type": "string",
           "pattern": "^/"
         },
+        "movedTo": {
+          "type": "string",
+          "description": "The id of the entry this lesson was retired into (js/data/retiredInvestigations.js). Its route still opens, on that lesson, with a line saying so; the entry stays for the support period."
+        },
         "units": {
           "type": "array",
           "items": {

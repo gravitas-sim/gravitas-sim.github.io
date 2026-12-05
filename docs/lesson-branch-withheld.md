@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-237 steps in 89 lessons (of 1221 scene steps in those lessons).
+224 steps in 78 lessons (of 1126 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -35,11 +35,8 @@ of each lesson, for a reader who walks it in order.
 | lives-of-stars | 33 | 28 | three-futures, the-cloud, predict-protostar-power, contraction-luminosity, the-pms-track, compare-two-moments, compare-young-and-old, predict-what-runs-out, the-interior, core-in-envelope-out, predict-direction, measure-the-giant, true-size-then-and-now, helium-and-the-loop, the-agb-and-the-wind, not-a-supernova, planetary-nebula, white-dwarf-cooling, how-long-was-each-part, predict-the-red-dwarf, the-same-age, predict-massive-lifetime, massive-versus-sun, supergiant-and-burning, why-iron-stops-it, predict-core-and-envelope, the-neutron-star, neutron-star-scale |
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
-| phases-and-eclipses | 10 | 2 | predict-the-quarter, predict-the-eclipses |
-| wanderers-on-the-sky | 11 | 1 | predict-the-loop |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| cluster-membership | 11 | 1 | predict-the-clump |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
@@ -59,16 +56,11 @@ of each lesson, for a reader who walks it in order.
 | when-the-method-must-refuse | 13 | 2 | predict-the-mass, predict-the-line |
 | how-far-is-that-star | 10 | 2 | predict-the-shift, predict-a-straight-line |
 | a-binary-stars-orbit | 9 | 1 | predict-the-shape |
-| which-surface-is-older | 10 | 1 | which-is-older-predict |
-| craters-by-size | 9 | 1 | narrower-predict |
-| what-a-crater-diameter-is-worth | 8 | 1 | largest-term-predict |
 | what-is-in-this-field | 10 | 1 | predict-the-list |
 | weighing-jupiter | 7 | 1 | once-a-night |
 | why-rings | 8 | 1 | phobos-predict |
 | the-gaps-in-the-belt | 8 | 2 | depletion-predict, count-the-gap |
 | how-fast-does-it-spin | 6 | 1 | two-maxima-predict |
-| why-venus-is-hot | 9 | 1 | venus-predict |
-| two-greenhouse-models | 7 | 1 | venus-both |
 | the-turning-sun | 9 | 1 | longer-or-shorter |
 | the-suns-power | 6 | 1 | power-predict |
 | how-hot-is-the-day-side | 10 | 1 | planet-y-predict |
@@ -82,10 +74,7 @@ of each lesson, for a reader who walks it in order.
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
 | two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| two-clusters-two-ages | 7 | 2 | which-is-older, fit-a |
 | weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
-| how-fast-does-the-star-spin | 7 | 1 | how-many-dips |
-| flares | 6 | 1 | rise-or-fall |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |
 | architectures | 6 | 1 | where-do-they-sit |

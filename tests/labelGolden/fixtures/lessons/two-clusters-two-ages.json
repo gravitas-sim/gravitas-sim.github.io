@@ -8,32 +8,46 @@
     ["steps.fit-b.fields.0.unit","Gyr"],
     ["steps.fit-b.fields.1.unit","mag"],
     ["steps.how-much-older.fields.0.unit","Gyr"],
-    ["steps.change-the-metallicity.fields.0.unit","Gyr"],
-    ["steps.change-the-metallicity.fields.1.unit","Gyr"],
-    ["steps.the-difference-holds.fields.0.unit","Gyr"],
-    ["steps.the-difference-holds.fields.1.unit","Gyr"],
+    ["steps.the-difference-at-zero.unit",""],
     ["steps.add-binaries.fields.0.unit","mag"],
     ["steps.add-binaries.fields.1.unit","mag"]
    ],
    "numbered": [
-    ["steps.change-the-metallicity.fields.0.label","Age at [Fe/H] −0.50"],
-    ["steps.change-the-metallicity.fields.1.label","Age at [Fe/H] 0"],
-    ["steps.the-difference-holds.fields.0.label","Age of B at [Fe/H] 0"],
-    ["steps.the-difference-holds.fields.1.label","Age of B minus age of A at 0"]
+    ["steps.ages-at-two-assumptions.fields.0.label","Cluster A at [Fe/H] −0.50: age (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.1.label","Cluster A at [Fe/H] −0.50: distance (pc)"],
+    ["steps.ages-at-two-assumptions.fields.2.label","Cluster A at [Fe/H] 0: age (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.3.label","Cluster A at [Fe/H] 0: distance (pc)"],
+    ["steps.ages-at-two-assumptions.fields.4.label","Cluster B at [Fe/H] −0.50: age (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.5.label","Cluster B at [Fe/H] 0: age (Gyr)"],
+    ["steps.the-turnoff-mass.fields.0.label","Main sequence of the 1 solar-mass star (Gyr)"],
+    ["steps.the-turnoff-mass.fields.1.label","Main sequence of the 0.5 solar-mass star (Gyr)"],
+    ["steps.the-turnoff-mass.fields.2.label","Turnoff mass of a 12 Gyr population (solar masses)"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.change-the-metallicity.fields.0.label","Edad con [Fe/H] −0,50"],
-    ["steps.change-the-metallicity.fields.1.label","Edad con [Fe/H] 0"],
-    ["steps.the-difference-holds.fields.0.label","Edad de B con [Fe/H] 0"],
-    ["steps.the-difference-holds.fields.1.label","Edad de B menos edad de A con 0"]
+    ["steps.ages-at-two-assumptions.fields.0.label","Cúmulo A con [Fe/H] −0,50: edad (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.1.label","Cúmulo A con [Fe/H] −0,50: distancia (pc)"],
+    ["steps.ages-at-two-assumptions.fields.2.label","Cúmulo A con [Fe/H] 0: edad (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.3.label","Cúmulo A con [Fe/H] 0: distancia (pc)"],
+    ["steps.ages-at-two-assumptions.fields.4.label","Cúmulo B con [Fe/H] −0,50: edad (Gyr)"],
+    ["steps.ages-at-two-assumptions.fields.5.label","Cúmulo B con [Fe/H] 0: edad (Gyr)"],
+    ["steps.the-turnoff-mass.fields.0.label","Secuencia principal de la estrella de 1 masa solar (Gyr)"],
+    ["steps.the-turnoff-mass.fields.1.label","Secuencia principal de la estrella de 0,5 masas solares (Gyr)"],
+    ["steps.the-turnoff-mass.fields.2.label","Masa del punto de giro de una población de 12 Gyr (masas solares)"]
    ]
   }
  },
  "numeric": {
-  "answers": [],
+  "answers": [
+   {
+    "sid": "the-difference-at-zero",
+    "answer": "0.78",
+    "tolerance": "0.1",
+    "unit": ""
+   }
+  ],
   "decimals": []
  },
  "precision": [],
@@ -48,14 +62,14 @@
    "how-much-older": {
     "validate": {"calls":97,"distinct":3,"digest":"bd3b3918a3cb87bf","samples":[null,{"level":"error","message":"Subtract the two ages you read: 3.16 − 2.02 is about 1.14 Gyr."},{"level":"ok","message":"About 1.1 Gyr, 3.16 minus 2.02. Each age has an interval of a few hundredths of a gigayear, so on these assumptions B is older than A by a great many of them."}]}
    },
-   "change-the-metallicity": {
-    "validate": {"calls":232,"distinct":2,"digest":"5a388a15956f4d30","samples":[null,{"level":"error","message":"Choose cluster A and set the assumed metallicity to −0.50, then 0: about 3.35 and 1.47 Gyr."}]}
-   },
-   "the-difference-holds": {
-    "validate": {"calls":232,"distinct":2,"digest":"58cd450924e220ab","samples":[null,{"level":"error","message":"Choose cluster B and set [Fe/H] to 0: about 2.24 Gyr, and 2.24 − 1.47 is about 0.78."}]}
+   "ages-at-two-assumptions": {
+    "validate": {"calls":242,"distinct":2,"digest":"08f16a50fc7e2b8c","samples":[null,{"level":"error","message":"Choose each cluster and metallicity, then take the age or the distance from the panel: cluster A at −0.50 and at 0, then cluster B at −0.50 and at 0. The age falls as the assumed metallicity rises."}]}
    },
    "add-binaries": {
     "validate": {"calls":232,"distinct":2,"digest":"7dae2aee7ae22131","samples":[null,{"level":"error","message":"Choose cluster A, [Fe/H] −0.25, binaries 30 percent: the distance modulus reads about 12.04, against 12.10 drawn."}]}
+   },
+   "the-turnoff-mass": {
+    "validate": {"calls":242,"distinct":2,"digest":"6e694ebc24910268","samples":[null,{"level":"error","message":"Read “This phase” while the position is inside the main sequence, for the 1 solar-mass star and then the 0.5 solar-mass star: about 9.9 and 96 billion years."}]}
    }
   },
   "es": "same"

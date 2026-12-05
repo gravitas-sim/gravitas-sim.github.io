@@ -18,7 +18,7 @@ import { INSTRUCTOR as PHOTCAL } from './investigations/photometric-calibration-
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -739,10 +739,10 @@ export default {
         '180 degrees within 3; the noon Sun on 22 September is at 179.8 degrees.',
     },
     'phases-and-eclipses': {
-      'four-phases':
-        'Lit fractions of about 0.17, 0.57, 0.91 and 0.99 at 3.7, 7.4, 11.1 and 14.8 days, accepted within 0.02.',
+      'find-the-half-day':
+        'Any day on which the lit fraction reads 0.50 within 0.0115: day 6.8 on the way up (elongation 89.9°) and days 22.2 and 22.3 on the way down. The 7.4-day and 22.1-day presets are refused with their own message (0.57 and 0.51 lit). The 7.4-day preset reads 0.568 at 97.7°, taken as the comparison.',
       'eclipse-table':
-        'Two possible eclipses in each half year of 2025: the full and new Moons of 14 and 29 March, and of 7 and 21 September. Students who count February’s 28th (latitude −1.6) have misread the 1.5-degree limit.',
+        'Two possible eclipses in each half year of 2025: the full and new Moons of 14 and 29 March, and of 7 and 21 September. Students who count February’s 28th (latitude −1.6) have misread the 1.5-degree limit; the count is of latitudes inside the limit, and the verdict column is read last.',
       'months-between':
         '177 days from the 14 March full Moon (06:55 UT) to the 7 September one (18:11 UT), within 2.',
       'phase-from-elongation': '0.25 from (1 − cos 60°)/2, within 0.02.',
@@ -750,12 +750,14 @@ export default {
     'wanderers-on-the-sky': {
       'retrograde-window':
         'Mars is retrograde from day 68 (6 December 2024) to day 146, with direct motion first on day 147 (24 February 2025): 79 days, each end accepted within 2.',
-      'fastest-westward':
-        'About 175 degrees on day 106 (12 January 2025), within 5. The instrument gives −0.40 degrees per day then.',
+      'find-fastest-westward':
+        'Any day from about 103 to 109 passes: the change of longitude is within 0.005 degrees a day of its lowest, −0.401 on days 105 and 106, and the elongation is 172.8 to 175.7 degrees. Mars must be the selected planet.',
       'venus-elongation':
         '47.2 degrees on day 101 (10 January 2025), within 1.2 degrees and 4 days.',
       'jupiter-loop':
         'Retrograde from day 9 to day 127: 118 days, each end within 2.',
+      'saturn-loop':
+        'The next complete loop begins on day 286 and ends on day 424 (138 days), and the one after begins on day 664 (378 days later), each within 2. Jupiter’s loops began on days 9 and 407 (398 days apart). The loop Saturn is in on day 0 is refused.',
       'the-inner-limit':
         '46.3 degrees from arcsin(0.723); the instrument gives 47.2 and the difference is eccentricity.',
     },

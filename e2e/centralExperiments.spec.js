@@ -3049,6 +3049,146 @@ test.describe('the central experiment of each investigation', () => {
   });
 
   // ---- The selection-effects sequence (Roadmap II, Prompt 93) -------------------
+  // ---- The atmosphere investigations: two sweeps ------------------------------
+  // The two greenhouse lessons open each search at a neutral setting and do not
+  // print the answer row. The student moves the slider, takes the ground
+  // temperature from the instrument and types the number they stopped at. Any
+  // value inside the tolerance passes; a stop outside it fails in words.
+  const sweepCheck = page =>
+    page.locator('#investigationBody [data-check-slot]');
+  const takeReading = async (page, field) => {
+    await page.locator(`[data-take="${field}"]`).click();
+    await expect(
+      page.locator(`#investigationBody [data-field$=":${field}"]`)
+    ).not.toHaveValue('');
+  };
+  test('why-venus-is-hot: the optical depth is found by moving the slider until the gray ground reads 737 K, and one layer tops out at 272 K @accepts:ce.why-venus-is-hot', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'why-venus-is-hot';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+
+    // the one layer: a stop short of its largest emissivity is refused in words
+    await walkToSid(page, plan, 'the-one-layer-ceiling');
+    const rows = JSON.stringify(await readout(page));
+    expect(rows, 'the row that prints the answer is withheld').not.toMatch(
+      /that gives the measured temperature/i
+    );
+    await setControl(page, 'emissivity', 0.6);
+    await takeReading(page, 'ground');
+    await expect(sweepCheck(page)).toContainText(/not the most one layer/i);
+    await setControl(page, 'emissivity', 1);
+    await takeReading(page, 'ground');
+    await expect(sweepCheck(page)).toContainText(/At most 272\sK/);
+
+    // the depth: neutral start, then a sweep
+    await walkToSid(page, plan, measureSid);
+    expect(JSON.stringify(await readout(page))).not.toMatch(
+      /that gives the measured temperature/i
+    );
+    const ground = async () =>
+      reading(await readout(page), /^Ground temperature, gray model$/i);
+    expect(await ground(), 'the instrument opens away from 737 K').toBeLessThan(
+      300
+    );
+    const stopAt = async tau => {
+      await setControl(page, 'tau', tau);
+      await takeReading(page, 'ground');
+      await recordFields(page, id, measureSid, { tau });
+    };
+    // a stop near 400 K, where the climb looks flat, gets the authored message
+    await stopAt(11.5);
+    expect(await ground()).toBeGreaterThan(350);
+    await expect(sweepCheck(page)).toContainText(/near 400\sK/);
+    // too early on the slider
+    await stopAt(120);
+    await expect(sweepCheck(page)).toContainText(/until “Ground temperature/);
+    // any depth inside the tolerance passes, not only the fitted one
+    for (const tau of [138.5, 141.6, 144.5]) {
+      await stopAt(tau);
+      await expect(sweepCheck(page)).toContainText(/matches Venus’s 737\sK/);
+    }
+    // a depth that is not where the temperature was taken is refused
+    await recordFields(page, id, measureSid, { tau: 100 });
+    await expect(sweepCheck(page)).toContainText(
+      /not the one the slider was at/
+    );
+    await recordFields(page, id, measureSid, { tau: 144.5 });
+    await expectVerdictRevealed(page, plan, predict);
+  });
+
+  test('two-greenhouse-models: each of Earth’s two numbers is found by moving its slider until the ground reads 288 K, and the pair is kept @accepts:ce.two-greenhouse-models', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'two-greenhouse-models';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+
+    // the one-layer emissivity
+    await walkToSid(page, plan, measureSid);
+    expect(JSON.stringify(await readout(page))).not.toMatch(
+      /that gives the measured temperature/i
+    );
+    const layer = async () =>
+      reading(await readout(page), /^Ground temperature, one layer$/i);
+    expect(
+      Math.abs((await layer()) - 288),
+      'opens away from 288 K'
+    ).toBeGreaterThan(5);
+    const settle = async (control, field, value, sid) => {
+      await setControl(page, control, value);
+      await takeReading(page, 'ground');
+      await recordFields(page, id, sid, { [field]: value });
+    };
+    await settle('emissivity', 'eps', 0.5, measureSid);
+    await expect(sweepCheck(page)).toContainText(
+      /until “Ground temperature, one layer”/
+    );
+    for (const eps of [0.78, 0.79, 0.8]) {
+      await settle('emissivity', 'eps', eps, measureSid);
+      await expect(sweepCheck(page)).toContainText(/matches Earth’s 288\sK/);
+    }
+
+    // the gray depth
+    await walkToSid(page, plan, 'find-earths-depth');
+    await settle('tau', 'tau', 3, 'find-earths-depth');
+    await expect(sweepCheck(page)).toContainText(
+      /until “Ground temperature, gray model”/
+    );
+    for (const tau of [0.84, 0.87, 0.9]) {
+      await settle('tau', 'tau', tau, 'find-earths-depth');
+      await expect(sweepCheck(page)).toContainText(/matches Earth’s 288\sK/);
+    }
+    // the pair is kept, and set beside the prediction
+    await expectEvidenceRetained(page, id, 'find-earths-depth', { tau: 0.9 });
+    await expectVerdictRevealed(page, plan, predict);
+    await expect(page.locator('#investigationBody')).toContainText(/0\.8/);
+
+    // Venus: each model at the end of its slider; one layer is refused
+    await walkToSid(page, plan, 'venus-the-two-limits');
+    await setControl(page, 'emissivity', 1);
+    await setControl(page, 'tau', 150);
+    expect(await layer()).toBeCloseTo(272.4, 0);
+    expect(
+      reading(await readout(page), /^Ground temperature, gray model$/i)
+    ).toBeGreaterThan(737);
+  });
+
   const SURVEY = [
     {
       id: 'who-gets-counted',
@@ -3155,27 +3295,6 @@ test.describe('the central experiment of each investigation', () => {
         [3, 7.1415, 0.03],
       ],
     },
-    // ---- The atmosphere investigations (Roadmap III, Prompt 200) ---------------
-    {
-      id: 'why-venus-is-hot',
-      title:
-        'why-venus-is-hot: Venus gets a cooler equilibrium temperature than Earth, 229 K against 254 K, and a hotter surface @accepts:ce.why-venus-is-hot',
-      row: /^Equilibrium temperature$/i,
-      values: [
-        [0, 229.0, 0.7],
-        [1, 254.0, 0.6],
-      ],
-    },
-    {
-      id: 'two-greenhouse-models',
-      title:
-        'two-greenhouse-models: one layer warms Venus by at most 2^(1/4), to 272 K, however high its emissivity @accepts:ce.two-greenhouse-models',
-      row: /^Ground temperature, one layer$/i,
-      values: [
-        [1, 272.4, 1],
-        [0.5, 246.1, 1],
-      ],
-    },
     // ---- The eclipse and phase investigations (Roadmap III, Prompt 202) --------
     {
       id: 'how-hot-is-the-day-side',
@@ -3221,9 +3340,10 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'what-a-crater-diameter-is-worth',
       title:
-        'what-a-crater-diameter-is-worth: where the rim is sets the largest term of a diameter’s uncertainty, 5 percent at 5 and 10 at 10 @accepts:ce.what-a-crater-diameter-is-worth',
+        'what-a-crater-diameter-is-worth: where the rim is, as set, is the term the student records at 1, 5 and 10 percent @accepts:ce.what-a-crater-diameter-is-worth',
       row: /^Uncertainty from where the rim is$/i,
       values: [
+        [1, 1.0, 0.1],
         [5, 5.0, 0.1],
         [10, 10.0, 0.1],
       ],
@@ -3382,11 +3502,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'two-clusters-two-ages',
       title:
-        'two-clusters-two-ages: the fitted age of cluster B is 3.16 Gyr at an assumed [Fe/H] of -0.25 and 2.24 at 0 @accepts:ce.two-clusters-two-ages',
+        'two-clusters-two-ages: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.two-clusters-two-ages',
       row: /^Age$/i,
       values: [
-        [-0.25, 3.16, 0.08],
-        [0, 2.24, 0.07],
+        [-0.5, 3.35, 0.1],
+        [0, 1.47, 0.06],
       ],
     },
     // ---- Binary masses (Roadmap III, Prompt 218) ------------------------------------
@@ -3399,27 +3519,6 @@ test.describe('the central experiment of each investigation', () => {
       values: [
         [90, 0.58, 0.02],
         [52, 1.19, 0.03],
-      ],
-    },
-    // ---- Stellar rotation and flares (Roadmap III, Prompt 220) ----------------------
-    {
-      id: 'how-fast-does-the-star-spin',
-      title:
-        'how-fast-does-the-star-spin: a star that turns once in 4.00 days shows a period of 4.00 days with one spot and 2.00 with a second on the other side @accepts:ce.how-fast-does-the-star-spin',
-      row: /^Period found$/i,
-      values: [
-        [0, 4.0, 0.05],
-        [1, 2.0, 0.05],
-      ],
-    },
-    {
-      id: 'flares',
-      title:
-        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100 @accepts:ce.flares',
-      row: /^Equivalent duration$/i,
-      values: [
-        [2, 118.3, 3],
-        [3, 100.4, 3],
       ],
     },
     // ---- Remnants (Roadmap III, Prompt 222) -----------------------------------------
@@ -3625,16 +3724,6 @@ test.describe('the central experiment of each investigation', () => {
         [0, 12.43, 0.04],
       ],
     },
-    {
-      id: 'populations-i-and-ii',
-      title:
-        'populations-i-and-ii: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.populations-i-and-ii',
-      row: /^Age$/i,
-      values: [
-        [-0.5, 3.35, 0.09],
-        [0, 1.47, 0.06],
-      ],
-    },
     // ---- Exoplanet closeout (Roadmap III, Prompt 231) ---------------------------------
     {
       id: 'one-planet-every-method',
@@ -3709,6 +3798,59 @@ test.describe('the central experiment of each investigation', () => {
         seen.push(await take());
       }
       expect(new Set(seen).size).toBe(seen.length);
+    });
+  }
+  // Stellar rotation and flares: the student predicts, then moves the control and reads the panel.
+  const ACTIVITY = [
+    {
+      id: 'how-fast-does-the-star-spin',
+      title:
+        'how-fast-does-the-star-spin: tipping the axis alone dims the star less and leaves its period at 4.21 days @accepts:ce.how-fast-does-the-star-spin',
+      rows: [
+        [/^Dimming from the spots$/i, [2.75, 2.21], 0.1],
+        [/^Period found$/i, [4.21, 4.21], 0.05],
+      ],
+      values: [70, 30],
+    },
+    {
+      id: 'flares',
+      title:
+        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100, read after the quicker half is predicted @accepts:ce.flares',
+      rows: [[/^Equivalent duration$/i, [118.3, 100.4], 3]],
+      values: [2, 3],
+    },
+  ];
+  for (const c of ACTIVITY) {
+    test(c.title, async ({ page, app }) => {
+      test.slow();
+      const entry = declared(c.id);
+      const { control } = controlOf(entry);
+      const [predictSid, measureSid] = entry.loop;
+
+      await openInvestigation(page, app, c.id);
+      const plan = await lessonPlan(page, c.id);
+
+      const predict = await walkToSid(page, plan, predictSid);
+      await commitPredictionHeld(page, predict);
+
+      await walkToSid(page, plan, measureSid);
+      const seen = [];
+      for (const [i, value] of c.values.entries()) {
+        await setControl(page, control, value);
+        for (const [match, wants, tol] of c.rows) {
+          await expect
+            .poll(async () => reading(await readout(page), match), {
+              timeout: 5000,
+            })
+            .not.toBeNaN();
+          const got = reading(await readout(page), match);
+          expect(Math.abs(got - wants[i])).toBeLessThan(tol);
+          if (match === c.rows[0][0]) seen.push(got);
+        }
+      }
+      expect(seen[0]).not.toEqual(seen[1]);
+
+      await expectVerdictRevealed(page, plan, predict);
     });
   }
   // The evolution playback parks each step on the start of a phase and a change of track
@@ -3842,20 +3984,26 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'phases-and-eclipses',
       title:
-        'phases-and-eclipses: the lit fraction rises with the elongation @accepts:ce.phases-and-eclipses',
+        'phases-and-eclipses: half the disc is lit at a right angle, not at the mean quarter @accepts:ce.phases-and-eclipses',
       async run(page, measureSid, control) {
-        const lit = [];
-        for (const d of [3.7, 7.4, 11.1, 14.8]) {
-          const { after } = await setControl(page, control, d);
-          lit.push(reading(after, /fraction of the disc lit/i));
-        }
-        expect(lit[0]).toBeCloseTo(0.17, 1);
-        expect(lit[3]).toBeGreaterThan(0.98);
+        // Half the disc is lit when the Moon is at a right angle, found by scanning the day slider.
+        const half = await setControl(page, control, 6.8);
+        const halfLit = reading(half.after, /fraction of the disc lit/i);
+        const halfElong = reading(half.after, /^elongation/i);
+        expect(halfLit).toBeCloseTo(0.5, 2);
+        expect(halfElong).toBeCloseTo(90, 0);
+        // The 7.4-day preset is past a right angle.
+        const preset = await setControl(page, control, 7.4);
+        const presetLit = reading(preset.after, /fraction of the disc lit/i);
+        const presetElong = reading(preset.after, /^elongation/i);
+        expect(presetLit).toBeGreaterThan(0.55);
+        expect(presetElong).toBeGreaterThan(95);
         return {
-          l1: lit[0].toFixed(2),
-          l2: lit[1].toFixed(2),
-          l3: lit[2].toFixed(2),
-          l4: lit[3].toFixed(2),
+          halfDay: '6.8',
+          halfLit: halfLit.toFixed(2),
+          halfElong: halfElong.toFixed(1),
+          presetLit: presetLit.toFixed(2),
+          presetElong: presetElong.toFixed(1),
         };
       },
     },
@@ -3960,6 +4108,61 @@ test.describe('the central experiment of each investigation', () => {
     // A week from the June solstice is inside the half degree, and the December solstice is the lowest.
     await setControl(page, 'day', 178);
     await take('hi').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('phases-and-eclipses: a day with half the disc lit is accepted and a preset day is refused', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'phases-and-eclipses';
+    const sid = 'find-the-half-day';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const typeInto = (f, v) =>
+      page
+        .locator(`#investigationBody [data-field="${id}:${sid}:${f}"]`)
+        .fill(String(v));
+    const result = page.locator('#investigationBody .inv-check');
+    // The 7.4-day preset is not the half-lit day.
+    await setControl(page, 'day', 7.4);
+    await typeInto('halfDay', 7.4);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await take('presetLit').click();
+    await take('presetElong').click();
+    await expect(result).toContainText(/one of the instrument’s presets/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // A day a little earlier reads 0.50.
+    await setControl(page, 'day', 6.8);
+    await typeInto('halfDay', 6.8);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('wanderers-on-the-sky: any day inside the rate tolerance passes and a day off the bottom is told to keep stepping', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'wanderers-on-the-sky';
+    const sid = 'find-fastest-westward';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    await setControl(page, 'day', 100);
+    await take('fwRate').click();
+    await take('fwElong').click();
+    await expect(result).toContainText(/keep stepping/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Day 104 is not the lowest, but is within 0.005 degrees a day of it.
+    await setControl(page, 'day', 104);
+    await take('fwRate').click();
+    await take('fwElong').click();
     await expect(result).toHaveClass(/is-ok/);
   });
   // ---- The cosmology investigations (Roadmap II, Prompt 91) ------------------------
