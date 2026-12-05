@@ -31,6 +31,11 @@ beforeAll(async () => {
   const pack = f => JSON.parse(readFileSync(`sky/${f}.json`, 'utf8'));
   const { provideModel } = await import('../js/jovianWidgets.js');
   provideModel(openGalilean(pack('galilean-moons'), pack('ephemeris')));
+  // The crater instruments read the region lists the page fetches.
+  const { provideRegions, craterReady } =
+    await import('../js/craterWidgets.js');
+  await craterReady;
+  provideRegions(pack('../frames/craters-regions'));
   // The activity panels read two TESS light curves the page fetches; the flare lesson's reading buttons need their rows.
   const { activityCurveOf } = await import('../js/activityData.js');
   const { provideCurves } = await import('../js/activityField.js');
