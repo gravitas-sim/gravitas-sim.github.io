@@ -41,7 +41,7 @@
       },
       "instructors": {
         "kb": 2827.4,
-        "requests": 46
+        "requests": 48
       },
       "figure": {
         "kb": 2321.1,
@@ -76,7 +76,7 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1227.6,
+        "kb": 1227.8,
         "requests": 49
       },
       "course-home": {
@@ -116,7 +116,7 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 768.4,
+        "kb": 768.5,
         "requests": 47
       },
       "sky": {

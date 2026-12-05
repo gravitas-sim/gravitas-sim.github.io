@@ -10,7 +10,7 @@ export const WHY_VENUS_IS_HOT = {
     'Decir qué es la temperatura de equilibrio de un planeta y qué no es',
     'Hallar la diferencia entre la temperatura de equilibrio de un planeta y la temperatura medida en su superficie, y leerla como un efecto invernadero solo donde lo es',
     'Ver que Venus, con la temperatura de equilibrio más baja, tiene la superficie más caliente',
-    'Hallar el único número que necesita una atmósfera gris para dar a Venus su temperatura superficial, y ver por qué una sola capa no puede',
+    'Hallar por tanteo el único número que necesita una atmósfera gris para dar a Venus su temperatura superficial, y por qué una capa no puede',
   ],
   steps: {
     'two-temperatures': {
@@ -27,20 +27,20 @@ export const WHY_VENUS_IS_HOT = {
     },
     'venus-predict': {
       title: 'Venus: ¿más cerca, así que más caliente?',
-      body: 'Venus está más cerca del Sol que la Tierra, así que recibe casi el doble de luz solar en lo alto de su atmósfera. Sus nubes además reflejan la mayor parte: su albedo de Bond es 0,76, frente al 0,306 de la Tierra.',
+      body: 'Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.',
       prompt:
         'La temperatura de equilibrio de Venus, solo con la luz solar, sería&hellip;',
       options: [
-        'más alta que la de la Tierra, cerca de 330 K, porque Venus está más cerca del Sol',
+        'más alta que la de la Tierra, porque Venus está más cerca del Sol',
         'más o menos igual que la de la Tierra',
-        'más baja que la de la Tierra, cerca de 230 K, porque sus nubes reflejan mucha luz solar',
-        'cerca de 737 K, la temperatura medida en su superficie',
+        'más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar',
+        'tan caliente como la superficie de Venus',
       ],
       hints: [
-        'Multiplica la luz solar en Venus por la fracción que absorbe, 1 − 0,76, y compara con el 1 − 0,306 de la Tierra.',
+        'Lo que fija la temperatura es la luz solar que absorbe un planeta, no la que le llega. ¿Qué planeta se queda con la parte mayor?',
       ],
       because:
-        'Venus absorbe solo una cuarta parte de la luz solar que le llega, y eso fija su temperatura de equilibrio cerca de 229 K, más fría que los 254 K de la Tierra. El paso siguiente la lee en el instrumento.',
+        'Venus absorbe solo una cuarta parte aproximada de la luz solar que le llega, y eso fija su temperatura de equilibrio por debajo de la de la Tierra, aunque esté más cerca del Sol. Los dos pasos siguientes la leen en el instrumento y la ponen junto a tu elección.',
     },
     'venus-sunlight-alone': {
       title: 'Venus: solo la luz solar',
@@ -49,6 +49,12 @@ export const WHY_VENUS_IS_HOT = {
         { label: 'Temperatura de equilibrio de Venus' },
         { label: 'Temperatura medida en la superficie menos de equilibrio' },
       ],
+    },
+    'venus-prediction-compared': {
+      title: 'Tu elección y el número que leíste',
+      body: 'Debajo están tu elección y la temperatura de equilibrio que leíste para Venus.',
+      compare:
+        'Pon tu elección junto a la temperatura que leíste, y junto a la de la Tierra de dos pasos atrás: la luz solar sola da a Venus menos que a la Tierra.',
     },
     'what-the-gap-says': {
       title: '¿Qué dice la diferencia?',
@@ -72,7 +78,7 @@ export const WHY_VENUS_IS_HOT = {
         'Compara la temperatura que el planeta irradia al espacio con la temperatura de su suelo.',
       ],
       because:
-        'El planeta en conjunto irradia lo que absorbe, a 229 K, desde lo alto de la atmósfera. El suelo está mucho más caliente porque una atmósfera espesa que absorbe radiación infrarroja retiene lo que irradia el suelo, así que este debe estar más caliente para que el planeta emita lo que absorbe: un efecto invernadero.',
+        'El planeta en conjunto irradia lo que absorbe, a 229 K, desde lo alto de la atmósfera. El suelo está mucho más caliente porque una atmósfera espesa que absorbe radiación infrarroja deja escapar menos al espacio de lo que irradia el suelo, así que este debe estar más caliente para que el planeta emita lo que absorbe: un efecto invernadero.',
     },
     'six-bodies': {
       title: '¿La diferencia es siempre un efecto invernadero?',
@@ -82,9 +88,9 @@ export const WHY_VENUS_IS_HOT = {
         { label: 'Júpiter: medida (1 bar) menos de equilibrio' },
       ],
     },
-    'one-layer-for-venus': {
-      title: '¿Una capa para Venus?',
-      body: 'El efecto invernadero más sencillo es <strong>una capa</strong> que deja pasar la luz solar y absorbe una fracción del infrarrojo, la <em>emisividad</em>. El suelo que puede calentar es como mucho 2<sup>1/4</sup> = 1,19 veces la temperatura de equilibrio, por espesa que sea la capa. Pon el planeta en <strong>Venus</strong> y la emisividad en 1, lo máximo que puede hacer la capa, y lee la temperatura del suelo que da el modelo de una capa.',
+    'the-one-layer-ceiling': {
+      title: 'Lo máximo que puede hacer una capa por Venus',
+      body: 'El efecto invernadero más sencillo es <strong>una capa</strong> que deja pasar la luz solar y absorbe una fracción del infrarrojo, la <em>emisividad</em>. Con el planeta en <strong>Venus</strong>, sube la emisividad y observa la temperatura del suelo que da el modelo de una capa. Luego lee la <strong>temperatura del suelo más alta que una capa puede dar a Venus</strong> y compárala con los 737 K medidos en la superficie.',
       fields: [
         {
           label:
@@ -92,19 +98,41 @@ export const WHY_VENUS_IS_HOT = {
         },
       ],
     },
-    'gray-depth-for-venus': {
-      title: 'Una profundidad óptica para Venus',
-      body: 'Una <strong>atmósfera gris</strong> es otro modelo: la opacidad es la misma en todas las longitudes de onda y la atmósfera tiene una <strong>profundidad óptica</strong>, una medida de lo opaca que es toda la columna. Una columna lo bastante gruesa puede calentar el suelo sin límite. Con el planeta en <strong>Venus</strong>, lee la profundidad óptica que da la temperatura superficial medida.',
-      fields: [
+    'would-more-layers-help': {
+      title: '¿Ayudarían más capas?',
+      body: 'Una capa no puede llevar el suelo de Venus ni cerca de su temperatura medida. Supón que Venus tuviera una segunda capa del mismo tipo sobre la primera, y una tercera sobre esa.',
+      prompt: '¿Calentaría más el suelo una pila de capas del mismo tipo?',
+      options: [
+        'Sí: cada capa añadida devuelve más infrarrojo hacia abajo, así que el suelo sigue calentándose al añadir capas',
+        'No: el techo que hallaste es lo máximo que puede hacer cualquier atmósfera por Venus',
+        'No: las capas de arriba son más frías, así que no pueden calentar lo que hay debajo',
+        'Depende del planeta: una pila ayudaría a la Tierra pero nunca a Venus',
+      ],
+      misconceptions: [
         {
-          label:
-            'Profundidad óptica que da la temperatura superficial de Venus',
+          say: 'El techo es de una capa, no de las atmósferas. Una segunda capa absorbe lo que la primera deja pasar y devuelve una parte hacia abajo, así que también se calientan las capas de debajo.',
         },
+        {
+          say: 'Una capa más fría también irradia, y lo hace hacia abajo además de hacia arriba. Lo que una capa devuelve hacia abajo calienta lo que tiene debajo, sea cual sea su propia temperatura.',
+        },
+      ],
+      hints: [
+        '¿Qué pasa con el infrarrojo que atraviesa la primera capa? ¿Hacia dónde envía la segunda lo que absorbe?',
+      ],
+      because:
+        'Sí. El techo es una propiedad de una capa: una sola lámina no puede calentar el suelo más allá de 2^(1/4) veces la temperatura de equilibrio. Cada capa añadida devuelve más infrarrojo a lo que tiene debajo, así que el suelo sigue calentándose. Una atmósfera gris es el límite de muchas capas finas, y el paso siguiente halla qué espesor necesita para Venus.',
+    },
+    'find-the-depth-for-venus': {
+      title: 'Halla la profundidad óptica de Venus',
+      body: 'Una <strong>atmósfera gris</strong> es otro modelo: la opacidad es la misma en todas las longitudes de onda y la atmósfera tiene una <strong>profundidad óptica</strong>, una medida de lo opaca que es toda la columna. Una columna lo bastante gruesa puede calentar el suelo sin límite. Con el planeta en <strong>Venus</strong>, mueve la profundidad óptica hasta que la temperatura del suelo del modelo gris coincida con la temperatura medida en la superficie, 737 K. Observa con qué pendiente sube la temperatura del suelo. Cuando coincida, toma la temperatura del suelo e introduce la profundidad óptica en la que te detuviste.',
+      fields: [
+        { label: 'La profundidad óptica en la que me detuve' },
+        { label: 'Temperatura del suelo, modelo gris, a esa profundidad' },
       ],
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'La luz solar sola da a la Tierra 254 K y a Venus 229 K, y las superficies están a 288 K y 737 K: diferencias de 34 K y 508 K. Venus refleja la mayor parte de su luz solar, así que tiene la temperatura de equilibrio más fría y la superficie más caliente. La diferencia de Marte es una fracción de kelvin, y la de Júpiter no es en absoluto una diferencia de efecto invernadero. Una sola capa absorbente no puede dar a Venus más de 272 K; una atmósfera gris con una profundidad óptica de unos 142 sí puede. Son modelos de enseñanza: dejan fuera la convección, las nubes y la dependencia con la longitud de onda de la opacidad real, y el único número ajustado para Venus no es una medida de su atmósfera.',
+      body: 'La luz solar sola da a la Tierra 254 K y a Venus 229 K, y las superficies están a 288 K y 737 K: diferencias de 34 K y 508 K. Venus refleja la mayor parte de su luz solar, así que tiene la temperatura de equilibrio más fría y la superficie más caliente. La diferencia de Marte es una fracción de kelvin, y la de Júpiter no es en absoluto una diferencia de efecto invernadero. Una sola capa absorbente no puede dar a Venus más de 272 K; una atmósfera gris con una profundidad óptica de unos 142 sí puede. Son modelos de enseñanza: dejan fuera la convección, las nubes y la dependencia con la longitud de onda de la opacidad real, y el único número ajustado para Venus no es una medida de su atmósfera. El instrumento muestra ahora, en dos filas, la emisividad y la profundidad óptica que dan la temperatura medida, para que las pongas junto a las que hallaste.',
     },
   },
 };
@@ -125,19 +153,47 @@ export const TWO_GREENHOUSE_MODELS = {
       title: 'Dos maneras de modelar un efecto invernadero',
       body: 'Los dos modelos parten del mismo planeta: la luz solar llega, el planeta está en equilibrio de energía y la temperatura de equilibrio es aquella a la que irradia. Difieren en cómo la atmósfera absorbe el calor del suelo.\n\nEl modelo de <strong>una capa</strong> es una sola lámina con una <em>emisividad</em> entre 0 y 1. El modelo <strong>gris</strong> es una columna con una <em>profundidad óptica</em> de arriba abajo y la misma opacidad en todas las longitudes de onda, resuelto aquí con la aproximación de Eddington. Cada uno tiene un número libre y ninguno es el otro con otro nombre. Ajustarás los dos a la Tierra, Marte y Venus.',
     },
-    'earth-one-layer': {
-      title: 'La Tierra en el modelo de una capa',
-      body: 'Con el planeta en <strong>Tierra</strong>, lee la <strong>emisividad de una capa</strong> que da la temperatura superficial medida de la Tierra, 288 K.',
-      fields: [{ label: 'Emisividad que da 288 K' }],
+    'earth-numbers-predict': {
+      title: '¿Coincidirán los dos números?',
+      body: 'Ajustarás cada modelo a la temperatura superficial medida de la Tierra, 288 K: la emisividad de una capa en el primero, la profundidad óptica de una columna gris en el segundo. No toques aún el instrumento.',
+      prompt: 'Los dos números que dan a la Tierra 288 K serán&hellip;',
+      options: [
+        'el mismo número, pues es un planeta a una temperatura',
+        'números distintos, pues una emisividad y una profundidad óptica son magnitudes distintas',
+        'iguales, pero solo si la atmósfera es fina',
+        'imposibles de hallar: ningún modelo puede dar a la Tierra 288 K',
+      ],
+      hints: [
+        'Piensa en el intervalo que puede tomar cada número. ¿Hay algo que obligue a que una emisividad y una profundidad óptica sean iguales?',
+      ],
+      because:
+        'Números distintos. Una emisividad es la parte del infrarrojo que absorbe una lámina y no puede pasar de 1; una profundidad óptica fija lo opaca que es toda una columna y no tiene límite superior. Los dos pueden reproducir 288 K y no tienen por qué coincidir. Los pasos siguientes los hallan, y el que sigue los pone junto a tu elección.',
     },
-    'earth-gray': {
+    'find-earths-emissivity': {
+      title: 'La Tierra en el modelo de una capa',
+      body: 'Pon el planeta en <strong>Tierra</strong>. Mueve la <strong>emisividad</strong> hasta que la temperatura del suelo de una capa coincida con la temperatura superficial medida de la Tierra, 288 K. Toma la temperatura del suelo e introduce la emisividad en la que te detuviste.',
+      fields: [
+        { label: 'La emisividad en la que me detuve' },
+        { label: 'Temperatura del suelo, una capa, a esa emisividad' },
+      ],
+    },
+    'find-earths-depth': {
       title: 'La Tierra en el modelo gris',
-      body: 'Ahora el modelo gris. Lee la <strong>profundidad óptica</strong> que da la temperatura superficial de la Tierra.',
-      fields: [{ label: 'Profundidad óptica que da 288 K' }],
+      body: 'Ahora el modelo gris. Con el planeta aún en <strong>Tierra</strong>, mueve la <strong>profundidad óptica</strong> hasta que la temperatura del suelo gris coincida con 288 K. Toma la temperatura del suelo e introduce la profundidad óptica en la que te detuviste.',
+      fields: [
+        { label: 'La profundidad óptica en la que me detuve' },
+        { label: 'Temperatura del suelo, modelo gris, a esa profundidad' },
+      ],
+    },
+    'earth-numbers-compared': {
+      title: 'Tu elección y tus dos números',
+      body: 'Debajo están tu elección y la emisividad y la profundidad óptica en las que te detuviste.',
+      compare:
+        'Pon tu elección junto a tu pareja de números: dos modelos ajustados a una temperatura dan dos números distintos para un planeta.',
     },
     'same-planet-different-numbers': {
       title: 'El mismo planeta, números distintos',
-      body: 'La Tierra necesita una emisividad de 0,79 en un modelo y una profundidad óptica de 0,87 en el otro.',
+      body: 'Tus dos números, la emisividad en un modelo y la profundidad óptica en el otro, dan los dos a la Tierra su 288 K medido.',
       prompt: '¿Por qué son distintos los dos números?',
       options: [
         'Son magnitudes distintas: una emisividad es la parte que absorbe una lámina, y una profundidad óptica fija lo opaca que es toda una columna, capa a capa',
@@ -147,7 +203,7 @@ export const TWO_GREENHOUSE_MODELS = {
       ],
       misconceptions: [
         {
-          say: 'Una emisividad no puede pasar de 1, y una profundidad óptica puede ser 142. No son la misma magnitud, y los modelos coinciden en una temperatura del suelo, no en lo que dicen de la atmósfera.',
+          say: 'Una emisividad no puede pasar de 1, y una profundidad óptica puede ser mucho mayor que 1. No son la misma magnitud, y los modelos coinciden en una temperatura del suelo, no en lo que dicen de la atmósfera.',
         },
       ],
       hints: ['¿Cuál es el valor más grande que puede tomar cada número?'],
@@ -165,28 +221,27 @@ export const TWO_GREENHOUSE_MODELS = {
         'ninguno: la luz solar sola no puede',
       ],
       hints: [
-        '¿Cuál es el suelo más caliente que puede dar una capa, como múltiplo de la temperatura de equilibrio?',
+        '¿Cuál de los dos números tiene un valor máximo posible y cuál puede seguir creciendo? ¿Qué le hace eso a la temperatura del suelo?',
       ],
       because:
         'Solo el modelo gris. Una capa no puede pasar de 2^(1/4) = 1,19 veces la temperatura de equilibrio, 272 K para Venus, mientras que la temperatura del suelo de una atmósfera gris sigue subiendo con su profundidad óptica.',
     },
-    'venus-both-try': {
-      title: 'Venus: el techo y la profundidad',
-      body: 'Pon el planeta en <strong>Venus</strong>. Lee la temperatura del suelo más alta que le puede dar una capa (emisividad 1) y la profundidad óptica que necesita el modelo gris.',
+    'venus-the-two-limits': {
+      title: 'Venus: cada modelo en su límite',
+      body: 'Pon el planeta en <strong>Venus</strong>. Empuja cada deslizador hasta donde llegue, la emisividad en el modelo de una capa y la profundidad óptica en el gris, y lee la temperatura del suelo que da cada uno al final de su deslizador. Luego pon las dos junto a los 737 K medidos de Venus. Por qué Venus es caliente busca la profundidad gris de Venus y halla la que coincide; aquí la pregunta es qué modelo puede alcanzarla.',
       fields: [
         {
-          label:
-            'La temperatura del suelo más alta que una capa puede dar a Venus',
+          label: 'Temperatura del suelo, una capa, con la emisividad al máximo',
         },
         {
           label:
-            'Profundidad óptica que da la temperatura superficial de Venus',
+            'Temperatura del suelo, modelo gris, con la profundidad al máximo',
         },
       ],
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'La Tierra necesita una emisividad de 0,79 en el modelo de una capa y una profundidad óptica de 0,87 en el modelo gris: dos números para un planeta, porque son dos magnitudes distintas. Venus necesita una profundidad óptica cercana a 142 en el modelo gris y no tiene solución en el de una capa, cuyo suelo no puede pasar de 1,19 veces la temperatura de equilibrio. Cada número se ajusta a una sola temperatura superficial; ninguno es una medida de la atmósfera. Los pasos más profundos miran Marte, el perfil dentro de una atmósfera gris y dónde la opacidad gris deja de ser una buena descripción.',
+      body: 'La Tierra necesita una emisividad en el modelo de una capa y una profundidad óptica en el modelo gris: dos números para un planeta, porque son dos magnitudes distintas. Venus no tiene solución en el modelo de una capa, cuyo suelo no puede pasar de 1,19 veces la temperatura de equilibrio, y necesita una atmósfera gris muy profunda. Cada número se ajusta a una sola temperatura superficial; ninguno es una medida de la atmósfera. Los pasos más profundos miran Marte, el perfil dentro de una atmósfera gris y dónde la opacidad gris deja de ser una buena descripción.',
     },
   },
 };

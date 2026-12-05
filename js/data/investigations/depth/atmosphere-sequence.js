@@ -1,239 +1,19 @@
 // =============================================================================
 // The atmosphere investigations, deeper (Prompt 200)
 // -----------------------------------------------------------------------------
-// The deeper steps of "Why Venus Is Hot" and "Two Greenhouse Models" and their
-// instructor content, in a module of its own (D-R10-81; see
-// ../atmosphere-sequence.js). The same instruments. Every expected value is
+// The shared deeper file of the atmosphere family: the instructor content of
+// "Why Venus Is Hot" and "Two Greenhouse Models", whose deeper steps live in
+// ../depth/why-venus-is-hot.js and ../depth/two-greenhouse-models.js and are
+// imported here, and the deeper steps of the Sun and day-side lessons (D-R10-81;
+// see ../atmosphere-sequence.js). The same instruments. Every expected value is
 // recomputed (tests/atmosphereLessons.test.js).
 // =============================================================================
 
+import WHY_VENUS_IS_HOT_DEEPER from './why-venus-is-hot.js';
+import TWO_GREENHOUSE_MODELS_DEEPER from './two-greenhouse-models.js';
+
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
-
-const BAL = (values = {}, hide = []) => ({
-  id: 'atmosphere-balance',
-  values,
-  hide,
-});
-const GRN = (values = {}, hide = []) => ({
-  id: 'atmosphere-greenhouse',
-  values,
-  hide,
-});
-const SCL = (values = {}, hide = []) => ({
-  id: 'atmosphere-scale',
-  values,
-  hide,
-});
-
-// -----------------------------------------------------------------------------
-// Why Venus Is Hot: the deeper steps.
-// -----------------------------------------------------------------------------
-export const WHY_VENUS_IS_HOT_DEEPER = {
-  id: 'why-venus-is-hot',
-  steps: [
-    {
-      sid: 'earth-without-clouds',
-      after: 'what-the-gap-says',
-      depth: 'quantitative',
-      type: 'measure',
-      title: 'Earth with no albedo',
-      body: `The Bond albedo sets how much sunlight a planet absorbs. Set the planet to
-             <strong>Earth</strong>, switch the albedo to <strong>my own</strong> and set it to
-             <strong>0</strong>: a planet that absorbs everything. Read the new equilibrium
-             temperature and how much warmer it is than with Earth&rsquo;s own albedo, 254 K.`,
-      fields: [
-        {
-          id: 'teq',
-          label: 'Earth’s equilibrium temperature with albedo 0',
-          unit: 'K',
-          want: '278.3',
-        },
-        {
-          id: 'rise',
-          label: 'How much warmer than with its own albedo',
-          unit: 'K',
-          want: '24.3',
-        },
-      ],
-      validate: v => {
-        if (![v.teq, v.rise].every(Number.isFinite)) return null;
-        if (near(v.teq, 278.3, 0.7) && near(v.rise, 24.3, 1)) {
-          return {
-            level: 'ok',
-            message:
-              '278.3 K, 24.3 K warmer. The temperature goes as the fourth root of the absorbed sunlight, so removing the 30.6 percent that Earth reflects warms it by less than 10 percent. Even a perfectly absorbing Earth would sit 10 K below its measured 288 K: the albedo cannot replace the greenhouse.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Earth (1), set “Albedo” to “my own”, set “My Bond albedo” to 0 and read “Equilibrium temperature”.',
-        };
-      },
-      tool: BAL({ body: 1, own: 0, albedo: 0 }),
-    },
-    {
-      sid: 'how-thick-is-venus',
-      after: 'gray-depth-for-venus',
-      depth: 'advanced',
-      type: 'measure',
-      title: 'How quickly does the air thin out?',
-      body: `In an isothermal atmosphere the pressure falls by the same factor, 1/e or about
-             37 percent, over every <strong>scale height</strong>
-             <em>H</em> = <em>kT</em>/(<em>μm</em><sub>u</sub><em>g</em>). It is not the thickness
-             of the atmosphere: there is no top. Read the scale height of
-             <strong>Venus</strong> at its surface temperature, and of <strong>Earth</strong>.`,
-      fields: [
-        {
-          id: 'venus',
-          label: 'Venus’s scale height',
-          unit: 'km',
-          want: '15.9',
-        },
-        {
-          id: 'earth',
-          label: 'Earth’s scale height',
-          unit: 'km',
-          want: '8.4',
-        },
-      ],
-      validate: v => {
-        if (![v.venus, v.earth].every(Number.isFinite)) return null;
-        if (near(v.venus, 15.9, 0.2) && near(v.earth, 8.43, 0.15)) {
-          return {
-            level: 'ok',
-            message:
-              '15.9 km for Venus and 8.4 km for Earth. Venus’s air is hotter, which raises H, and heavier (carbon dioxide against nitrogen and oxygen), which lowers it; the net is a scale height almost twice Earth’s. The model assumes one temperature all the way up, which neither atmosphere has.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Venus (0) with the planet’s own temperature, read “Scale height”, then Earth (1).',
-        };
-      },
-      tool: SCL({ body: 0, own: 1 }),
-    },
-  ],
-};
-
-// -----------------------------------------------------------------------------
-// Two Greenhouse Models: the deeper steps.
-// -----------------------------------------------------------------------------
-export const TWO_GREENHOUSE_MODELS_DEEPER = {
-  id: 'two-greenhouse-models',
-  steps: [
-    {
-      sid: 'mars-barely-a-greenhouse',
-      after: 'earth-gray',
-      depth: 'quantitative',
-      type: 'measure',
-      title: 'Mars in both models',
-      body: `Mars has a thin atmosphere. Set the planet to <strong>Mars</strong> and read the
-             emissivity of one layer and the optical depth that give its measured surface
-             temperature, 210 K.`,
-      fields: [
-        { id: 'eps', label: 'Emissivity that gives 210 K', want: '0.006' },
-        { id: 'tau', label: 'Optical depth that gives 210 K', want: '0.004' },
-      ],
-      validate: v => {
-        if (![v.eps, v.tau].every(Number.isFinite)) return null;
-        if (near(v.eps, 0.006, 0.003) && near(v.tau, 0.004, 0.003)) {
-          return {
-            level: 'ok',
-            message:
-              'About 0.006 and 0.004: both models need almost no atmosphere, because Mars’s measured surface temperature is within a fraction of a kelvin of its equilibrium temperature. The two numbers are tiny and close, but they are still different quantities. Real Mars has a day and night swing the model leaves out.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Mars (2) and read “Emissivity of one layer that gives the measured temperature” and “Optical depth that gives the measured temperature”.',
-        };
-      },
-      tool: GRN({ body: 2, tau: 0, emissivity: 0 }),
-    },
-    {
-      sid: 'one-unit-two-models',
-      after: 'mars-barely-a-greenhouse',
-      depth: 'quantitative',
-      type: 'measure',
-      title: 'One unit in each model',
-      body: `Set the planet to <strong>Earth</strong>. Give the one-layer model an emissivity of
-             <strong>1</strong> (a layer that absorbs all the infrared) and the gray model an
-             optical depth of <strong>1</strong>. Read the ground temperature each gives.`,
-      fields: [
-        {
-          id: 'gray',
-          label: 'Ground temperature, gray model with optical depth 1',
-          unit: 'K',
-          want: '292.2',
-        },
-        {
-          id: 'layer',
-          label: 'Ground temperature, one layer with emissivity 1',
-          unit: 'K',
-          want: '302.1',
-        },
-      ],
-      validate: v => {
-        if (![v.gray, v.layer].every(Number.isFinite)) return null;
-        if (near(v.gray, 292.2, 0.7) && near(v.layer, 302.1, 0.7)) {
-          return {
-            level: 'ok',
-            message:
-              '292.2 K and 302.1 K. A layer that absorbs everything and a column one optical depth thick are not the same: the gray column lets some of the infrared from the ground escape through its upper layers, and the layer does not. “1” means a different thing in each model.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Earth (1), set the optical depth to 1 and the emissivity to 1, then read “Ground temperature, gray model” and “Ground temperature, one layer”.',
-        };
-      },
-      tool: GRN({ body: 1, tau: 1, emissivity: 1 }),
-    },
-    {
-      sid: 'limits-of-gray',
-      after: 'venus-both-try',
-      depth: 'advanced',
-      type: 'measure',
-      title: 'Where the gray model stops',
-      body: `The gray profile is the Eddington solution. A numerically exact gray solution
-             exists and the instrument draws it dashed. Look at the top of the atmosphere, at
-             optical depth 0, and read how much warmer the Eddington curve is than the exact
-             gray one, as a percentage.
-             \n\nThat gap is the error of the approximation. A bigger limit is the word
-             <em>gray</em>: real opacity depends on wavelength, and sunlight and the planet&rsquo;s
-             infrared are absorbed very differently, which this model cannot represent.`,
-      fields: [
-        {
-          id: 'gap',
-          label: 'Eddington against exact gray, at the top',
-          unit: '%',
-          want: '3.7',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.gap)) return null;
-        if (near(v.gap, 3.7, 0.2)) {
-          return {
-            level: 'ok',
-            message:
-              'About 3.7 percent warm at the top, and the curves close together with depth. That is the stated error of the Eddington closure and not a quantity to minimise. The larger omission is the one the model is named for: gray opacity, the same at every wavelength.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Read “Eddington against the exact gray solution, at the top” in the instrument.',
-        };
-      },
-      tool: GRN({ body: 1, tau: 5, emissivity: 0.79 }),
-    },
-  ],
-};
 
 // -----------------------------------------------------------------------------
 // The instructor's side of both lessons.
@@ -1363,7 +1143,7 @@ export const INSTRUCTOR = {
       placement:
         'In a survey course after the unit on the terrestrial planets; it needs no earlier investigation. It supports OpenStax Astronomy 2e chapter 10 (section 10.3 on the atmosphere of Venus), and the chapter citation is the author’s and has not been checked against the book.',
       overview:
-        'Students read the equilibrium temperature of Earth (254 K) and see the 34 K gap to its surface, predict and read Venus (229 K, cooler than Earth because it reflects 76 percent of its sunlight, against a surface at 737 K), read why that gap is a greenhouse effect for Venus and Earth but not for Jupiter, find that one absorbing layer cannot give Venus more than 272 K, and fit one optical depth, about 142, for the gray model. The deeper steps vary the albedo and compare the scale heights of Venus and Earth.',
+        'Students read the equilibrium temperature of Earth (254 K) and see the 34 K gap to its surface, predict and read Venus (229 K, cooler than Earth because it reflects 76 percent of its sunlight, against a surface at 737 K), read why that gap is a greenhouse effect for Venus and Earth but not for Jupiter, raise the emissivity of one absorbing layer to its limit and find that it cannot give Venus more than 272 K, say whether a stack of layers would help, and move the optical depth of the gray model until the ground matches 737 K (about 142, but any depth inside a few kelvin counts). The instrument opens each search at a neutral setting and does not print the answer row. The deeper steps predict and read the albedo-free Earth, ask which assumption of the gray model the fitted depth depends on, and compare the scale heights of Venus and Earth.',
       priorKnowledge: [
         'Planets reflect part of the sunlight and absorb the rest',
         'Temperature and radiated power are linked (hotter radiates more)',
@@ -1390,11 +1170,11 @@ export const INSTRUCTOR = {
         },
         {
           name: 'Depth',
-          text: 'Quantitative: Earth with no albedo. Advanced: the scale heights of Venus and Earth.',
+          text: 'Quantitative: predict, then read, Earth with no albedo. Advanced: which assumption of the gray model the fitted depth depends on, and the scale heights of Venus and Earth.',
         },
         {
           name: 'Predictions before answers',
-          text: 'The Venus prediction is recorded before the instrument reveals the equilibrium temperature, and is never marked wrong in the report.',
+          text: 'The Venus prediction is recorded before the instrument reveals the equilibrium temperature, then set beside the number the student read, and is never marked wrong in the report.',
         },
       ],
       misconceptions: [
@@ -1447,7 +1227,7 @@ export const INSTRUCTOR = {
       placement:
         'After Why Venus Is Hot, whose equilibrium temperature and gap it reuses. It supports OpenStax Astronomy 2e chapter 8 (section 8.3 on Earth’s atmosphere); the citation is the author’s and has not been checked against the book.',
       overview:
-        'Students fit Earth’s surface temperature with a one-layer emissivity (0.79) and a gray optical depth (0.87), say why the numbers differ, predict and then read that Venus is out of reach for one layer (272 K at most) and needs an optical depth near 142 in the gray model. Deeper: Mars needs almost nothing in either model, one unit in each model gives 292.2 K and 302.1 K, and the Eddington profile is 3.7 percent warm at the top against the exact gray solution.',
+        'Students predict whether the two numbers will agree, then find Earth’s surface temperature by moving each slider, the emissivity of one layer (about 0.79) and the optical depth of a gray column (about 0.87), keep their own pair, and say why the numbers differ. They predict which model can reach Venus and push each slider to its end: one layer tops out at 272 K, the gray model passes 737 K. The depth that matches Venus is found in Why Venus Is Hot. Deeper: Mars needs almost nothing in either model (the student predicts which number is larger), one unit in each model gives 292.2 K and 302.1 K, and the Eddington profile is 3.7 percent warm at the top against the exact gray solution.',
       priorKnowledge: [
         'The equilibrium temperature and the measured-minus-equilibrium gap',
         'Energy balance: what comes in as sunlight leaves as infrared',
@@ -1539,8 +1319,8 @@ export const INSTRUCTOR = {
       },
       {
         from: 'six-bodies',
-        to: 'gray-depth-for-venus',
-        text: 'Which gaps are a greenhouse, one layer cannot reach Venus, a gray atmosphere can.',
+        to: 'find-the-depth-for-venus',
+        text: 'Which gaps are a greenhouse, the most one layer can do for Venus, and the depth a gray atmosphere needs.',
       },
       {
         from: 'what-you-worked-out',
@@ -1551,17 +1331,17 @@ export const INSTRUCTOR = {
     'two-greenhouse-models': [
       {
         from: 'two-models',
-        to: 'earth-one-layer',
-        text: 'The two models, and Earth fitted with an emissivity.',
+        to: 'find-earths-emissivity',
+        text: 'The two models, a prediction, and Earth fitted with an emissivity.',
       },
       {
-        from: 'earth-gray',
+        from: 'find-earths-depth',
         to: 'same-planet-different-numbers',
-        text: 'The same planet fitted with an optical depth, and why the two numbers differ.',
+        text: 'The same planet fitted with an optical depth, and why the student’s two numbers differ.',
       },
       {
         from: 'venus-both',
-        to: 'venus-both-try',
+        to: 'venus-the-two-limits',
         text: 'Which model can reach Venus.',
       },
       {
@@ -1581,15 +1361,18 @@ export const INSTRUCTOR = {
         'Venus’s equilibrium temperature 229 K (within 0.7) and a gap of 508 K (within 2).',
       'six-bodies':
         'Mars within 0.5 K of 0.2 and Jupiter’s 1 bar level 55 K above its equilibrium temperature (within 2).',
-      'one-layer-for-venus':
-        'The highest ground temperature one layer can give Venus, 272 K (within 1.5).',
-      'gray-depth-for-venus': 'An optical depth near 141.6 (within 1.5).',
+      'the-one-layer-ceiling':
+        'The highest ground temperature one layer can give Venus, 272 K (within 1.5), taken from the instrument after raising the emissivity as far as it goes.',
+      'find-the-depth-for-venus':
+        'An optical depth at which the gray ground temperature is within 5 K of 737 K (near 141.6 and any depth inside that band), with the ground temperature taken at the depth the student entered; a stop near 400 K is answered in words.',
     },
     'two-greenhouse-models': {
-      'earth-one-layer': 'An emissivity of 0.79 (within 0.01).',
-      'earth-gray': 'An optical depth of 0.87 (within 0.02).',
-      'venus-both-try':
-        'The one-layer ceiling for Venus, 272 K (within 1.5), and an optical depth near 141.6 (within 1.5).',
+      'find-earths-emissivity':
+        'An emissivity at which the one-layer ground temperature is within 1 K of 288 K (near 0.79), with the ground temperature taken at the emissivity the student entered.',
+      'find-earths-depth':
+        'An optical depth at which the gray ground temperature is within 1 K of 288 K (near 0.87), with the ground temperature taken at the depth the student entered.',
+      'venus-the-two-limits':
+        'The one-layer ground temperature at its largest emissivity, 272 K (within 1.5), and the gray ground temperature at its largest depth, 748 K (within 3).',
     },
   },
   bands: {

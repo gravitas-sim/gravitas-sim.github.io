@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-228 steps in 82 lessons (of 1165 scene steps in those lessons).
+220 steps in 75 lessons (of 1107 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -44,9 +44,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| the-beat-of-a-star | 13 | 2 | predict-twice-the-period, predict-once-a-night |
-| leavitts-law | 8 | 1 | predict-the-trend |
-| the-first-rung | 8 | 1 | predict-the-maser-check |
 | which-kind-of-variable | 9 | 1 | predict-the-amplitude |
 | bending-light | 8 | 1 | predict-the-far-ray |
 | einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
@@ -64,8 +61,6 @@ of each lesson, for a reader who walks it in order.
 | why-rings | 8 | 1 | phobos-predict |
 | the-gaps-in-the-belt | 8 | 2 | depletion-predict, count-the-gap |
 | how-fast-does-it-spin | 6 | 1 | two-maxima-predict |
-| why-venus-is-hot | 9 | 1 | venus-predict |
-| two-greenhouse-models | 7 | 1 | venus-both |
 | the-turning-sun | 9 | 1 | longer-or-shorter |
 | the-suns-power | 6 | 1 | power-predict |
 | how-hot-is-the-day-side | 10 | 1 | planet-y-predict |
@@ -78,8 +73,6 @@ of each lesson, for a reader who walks it in order.
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
-| two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |
 | architectures | 6 | 1 | where-do-they-sit |

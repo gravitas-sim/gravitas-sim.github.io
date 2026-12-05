@@ -7,11 +7,13 @@
     ["steps.earth-sunlight-alone.fields.1.unit","K"],
     ["steps.venus-sunlight-alone.fields.0.unit","K"],
     ["steps.venus-sunlight-alone.fields.1.unit","K"],
+    ["steps.earth-without-clouds-predict.unit","K"],
     ["steps.earth-without-clouds.fields.0.unit","K"],
     ["steps.earth-without-clouds.fields.1.unit","K"],
     ["steps.six-bodies.fields.0.unit","K"],
     ["steps.six-bodies.fields.1.unit","K"],
-    ["steps.one-layer-for-venus.fields.0.unit","K"],
+    ["steps.the-one-layer-ceiling.fields.0.unit","K"],
+    ["steps.find-the-depth-for-venus.fields.1.unit","K"],
     ["steps.how-thick-is-venus.fields.0.unit","km"],
     ["steps.how-thick-is-venus.fields.1.unit","km"]
    ],
@@ -47,11 +49,11 @@
    "six-bodies": {
     "validate": {"calls":232,"distinct":2,"digest":"68b969524bc1a41f","samples":[null,{"level":"error","message":"Choose Mars (2) and then Jupiter (3), each with its own albedo, and read “Measured minus equilibrium”."}]}
    },
-   "one-layer-for-venus": {
-    "validate": {"calls":97,"distinct":2,"digest":"049952d5315b3e03","samples":[null,{"level":"error","message":"Choose Venus (0), set the emissivity of the layer to 1, then read “Ground temperature, one layer”."}]}
+   "the-one-layer-ceiling": {
+    "validate": {"calls":97,"distinct":2,"digest":"1221416e6a560f08","samples":[null,{"level":"error","message":"Choose Venus (0), raise the emissivity of the layer as far as it goes, then read “Ground temperature, one layer”."}]}
    },
-   "gray-depth-for-venus": {
-    "validate": {"calls":97,"distinct":2,"digest":"38de7a9c8d4affa0","samples":[null,{"level":"error","message":"Choose Venus (0) and read “Optical depth that gives the measured temperature”."}]}
+   "find-the-depth-for-venus": {
+    "validate": {"calls":232,"distinct":2,"digest":"1bee4fddcb78a93b","samples":[null,{"level":"error","message":"Choose Venus (0) and move “Optical depth (gray model)” until “Ground temperature, gray model” reads the measured 737 K, then take that reading."}]}
    },
    "how-thick-is-venus": {
     "validate": {"calls":232,"distinct":2,"digest":"49a3ee03143f5af4","samples":[null,{"level":"error","message":"Choose Venus (0) with the planet’s own temperature, read “Scale height”, then Earth (1)."}]}

@@ -34,7 +34,7 @@ export default {
     },
     {
       title: 'Un alias a mano',
-      body: 'Toma la frecuencia verdadera, 1 ÷ 0,66041 días, y réstale un ciclo por día, la frecuencia de muestreo de quien observa una vez por noche. El periodo de lo que queda es el alias más largo. Compáralo con los 1,945 días del instrumento.',
+      body: 'Toma la frecuencia verdadera, 1 ÷ 0,66041 días, y réstale un ciclo por día, la frecuencia de muestreo de quien observa una vez por noche. El periodo de lo que queda es el alias más largo. Compáralo con el primer alias que lista el instrumento.',
       prompt: 'El periodo del alias más largo, en días',
       hints: ['1 ÷ 0,66041 = 1,5142 por día. Resta 1 y luego invierte.'],
       worked:
@@ -44,6 +44,47 @@ export default {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: resta en frecuencia (por día), no en días.',
         off: '1 ÷ (1 ÷ 0,66041 − 1).',
+      },
+    },
+    {
+      title: 'Un observador que mira cada 1,5 días',
+      body: 'Otro observador solo puede mirar SU Draconis una vez cada 1,5 días, no una vez al día. La regla que dio el alias más largo para una visita diaria sigue valiendo: una frecuencia verdadera se confunde con esa frecuencia menos la frecuencia de muestreo. El instrumento no puede cambiar la cadencia, así que esto se hace en papel.',
+      prompt:
+        'Comparado con el alias más largo del observador nocturno, el alias más largo de este observador será&hellip;',
+      options: [
+        'más largo: mirar con menos frecuencia empuja el periodo falso hacia fuera',
+        'más corto: mirar con menos frecuencia lo acerca',
+        'el mismo, porque el periodo verdadero de la estrella es el mismo',
+        'inexistente: una visita cada 1,5 días distingue la estrella de cualquier alias',
+      ],
+      misconceptions: [
+        {
+          say: 'Un muestreo más lento es una frecuencia menor que restar, así que queda más de la frecuencia de la propia estrella, y una frecuencia mayor es un periodo más corto. Mirar con menos frecuencia acerca el alias.',
+        },
+        {
+          say: 'El periodo de la estrella es el mismo, pero el alias depende también del muestreo: es la frecuencia verdadera menos la frecuencia de muestreo, así que otra cadencia da otro alias.',
+        },
+      ],
+      hints: [
+        'La frecuencia del alias es la frecuencia verdadera menos la frecuencia de muestreo. ¿Es la frecuencia de muestreo mayor o menor para una visita cada 1,5 días que para una cada día?',
+      ],
+      because:
+        'Más corto. Una visita cada 1,5 días es una frecuencia de muestreo de dos tercios de ciclo por día, menor que uno por día, así que se resta menos de la frecuencia de la estrella, la frecuencia del alias es mayor y su periodo más corto. El paso siguiente lo calcula.',
+    },
+    {
+      title: 'La misma regla con otra cadencia',
+      body: 'Una visita cada 1,5 días es una frecuencia de muestreo de 1 ÷ 1,5 por día. Toma la frecuencia verdadera, 1 ÷ 0,66041 días, réstale la frecuencia de muestreo y da el periodo de lo que queda: el alias más largo de este observador. Compáralo con el que el instrumento lista para una visita cada día.',
+      prompt:
+        'El periodo del alias más largo con una visita cada 1,5 días, en días',
+      hints: ['1 ÷ 0,66041 = 1,5142 por día, y 1 ÷ 1,5 = 0,6667 por día.'],
+      worked:
+        '1,5142 − 0,6667 = 0,8475 por día, y 1 ÷ 0,8475 = 1,180 días: más corto que los 1,945 días de una visita cada día, como se predijo. La misma estrella pone sus picos falsos en periodos distintos para observadores distintos, y la regla es la misma: el alias es la frecuencia verdadera menos la frecuencia de muestreo.',
+      feedback: {
+        close:
+          'Casi. Resta en frecuencia, la frecuencia de muestreo 1 ÷ 1,5, y luego invierte.',
+        'wrong-order-of-magnitude':
+          'Se pasa una potencia de diez: las dos frecuencias son por día, y el periodo que queda es del orden de un día.',
+        off: '1 ÷ (1 ÷ 0,66041 − 1 ÷ 1,5).',
       },
     },
     {

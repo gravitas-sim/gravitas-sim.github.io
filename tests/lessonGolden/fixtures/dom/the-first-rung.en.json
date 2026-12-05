@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "sliding-the-relation",
+  "position": [
+   1,
+   9
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 1 of 9 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Sliding the relation</h3><div class=\"inv-step-body\"><p>A Cepheid’s period gives its luminosity, and its luminosity with its measured brightness gives its distance. In practice you do not do it star by star: you fit the relation on stars at a known distance, then slide the whole line up or down until it passes through another galaxy’s Cepheids. The slide, in magnitudes, is the <strong>distance modulus</strong>, μ, the difference between how bright the stars look and how bright they are. The distance is 10<sup>(μ+5)/5</sup>&nbsp;parsecs.</p><p>The instrument has the relation of the Large Magellanic Cloud as the pale line. Choose a galaxy: its Cepheids appear as colored dots and the warm line is the slid relation. These are <strong>authentic</strong> Hubble measurements, thinned to every fourth star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-maser-check",
+  "position": [
+   3,
+   9
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 9 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">How far apart</h3><div class=\"inv-step-body\"><p>NGC 4258&nbsp;has a second, independent distance. Water masers in its nucleus orbit the central black hole, and their motion gives the distance geometrically, with no Cepheid in it; the instrument lists it as a distance modulus with its own error. Do not change the instrument yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The Cepheid distance modulus you read will lie from the maser one by…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>less than one of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>between one and three of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>more than three of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>nothing that can be said: one is a modulus and the other a distance</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-maser-check",
+  "position": [
+   3,
+   9
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 9 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">How far apart</h3><div class=\"inv-step-body\"><p>NGC 4258&nbsp;has a second, independent distance. Water masers in its nucleus orbit the central black hole, and their motion gives the distance geometrically, with no Cepheid in it; the instrument lists it as a distance modulus with its own error. Do not change the instrument yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The Cepheid distance modulus you read will lie from the maser one by…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"0\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>less than one of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>between one and three of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>more than three of the maser value’s own errors</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>nothing that can be said: one is a modulus and the other a distance</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “The maser check”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   9,
+   9
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 9 of 9 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sliding the Magellanic Cloud’s Cepheid relation onto NGC 4258’s Cepheids gives a distance modulus of 29.40&nbsp;± 0.05, 7.59&nbsp;± 0.18&nbsp;megaparsecs, and the geometric distance from masers agrees to a tenth of the combined error. M101&nbsp;comes out at 6.95&nbsp;± 0.17&nbsp;megaparsecs. The error is the galaxy’s own scatter and the cloud’s distance; the rest does not matter.</p><p>This is the first rung of the distance ladder: Cepheids reach galaxies tens of millions of light-years away, and supernovae, calibrated on them, reach much farther. Not corrected here: the effect of metal content on the Cepheids, crowding in the images, and the covariance in the table’s errors, which the scatter about the relation stands in for. The link from this ladder to the Hubble constant is made in <em>Standard Candles</em>: the error of a rung is the error it passes on, and the advanced step here counts it. The supernova hosts that would carry the ladder to the Hubble constant are not in this investigation.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "sliding-the-relation",
+  "position": [
+   1,
+   11
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 1 of 11 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Sliding the relation</h3><div class=\"inv-step-body\"><p>A Cepheid’s period gives its luminosity, and its luminosity with its measured brightness gives its distance. In practice you do not do it star by star: you fit the relation on stars at a known distance, then slide the whole line up or down until it passes through another galaxy’s Cepheids. The slide, in magnitudes, is the <strong>distance modulus</strong>, μ, the difference between how bright the stars look and how bright they are. The distance is 10<sup>(μ+5)/5</sup>&nbsp;parsecs.</p><p>The instrument has the relation of the Large Magellanic Cloud as the pale line. Choose a galaxy: its Cepheids appear as colored dots and the warm line is the slid relation. These are <strong>authentic</strong> Hubble measurements, thinned to every fourth star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "the-clouds-distance",
+  "position": [
+   3,
+   11
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 11 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The distance of the Cloud</h3><div class=\"inv-step-body\"><p>The distance modulus is μ&nbsp;= 5&nbsp;log₁₀(d&nbsp;÷ 10&nbsp;pc), so d&nbsp;= 10<sup>(μ+5)/5</sup>&nbsp;parsecs, which is 10<sup>(μ−25)/5</sup>&nbsp;megaparsecs. The Large Magellanic Cloud’s own modulus, the anchor of the slide, is a published value, 18.477 (Pietrzyński and others, 2019). Work out its distance, in kiloparsecs.</p></div><p class=\"inv-prompt\">The distance of the Large Magellanic Cloud, in kiloparsecs</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"the-first-rung:the-clouds-distance\" value=\"\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"the-first-rung:the-clouds-distance\">Check</button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "the-clouds-distance",
+  "position": [
+   3,
+   11
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 11 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The distance of the Cloud</h3><div class=\"inv-step-body\"><p>The distance modulus is μ&nbsp;= 5&nbsp;log₁₀(d&nbsp;÷ 10&nbsp;pc), so d&nbsp;= 10<sup>(μ+5)/5</sup>&nbsp;parsecs, which is 10<sup>(μ−25)/5</sup>&nbsp;megaparsecs. The Large Magellanic Cloud’s own modulus, the anchor of the slide, is a published value, 18.477 (Pietrzyński and others, 2019). Work out its distance, in kiloparsecs.</p></div><p class=\"inv-prompt\">The distance of the Large Magellanic Cloud, in kiloparsecs</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"the-first-rung:the-clouds-distance\" value=\"49.6\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"the-first-rung:the-clouds-distance\">Check</button></div><p class=\"inv-feedback is-right\">That matches. </p><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   11,
+   11
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 11 of 11 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sliding the Magellanic Cloud’s Cepheid relation onto NGC 4258’s Cepheids gives a distance modulus of 29.40&nbsp;± 0.05, 7.59&nbsp;± 0.18&nbsp;megaparsecs, and the geometric distance from masers agrees to a tenth of the combined error. M101&nbsp;comes out at 6.95&nbsp;± 0.17&nbsp;megaparsecs. The error is the galaxy’s own scatter and the cloud’s distance; the rest does not matter.</p><p>This is the first rung of the distance ladder: Cepheids reach galaxies tens of millions of light-years away, and supernovae, calibrated on them, reach much farther. Not corrected here: the effect of metal content on the Cepheids, crowding in the images, and the covariance in the table’s errors, which the scatter about the relation stands in for. The link from this ladder to the Hubble constant is made in <em>Standard Candles</em>: the error of a rung is the error it passes on, and the advanced step here counts it. The supernova hosts that would carry the ladder to the Hubble constant are not in this investigation.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "sliding-the-relation",
+  "position": [
+   1,
+   14
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 1 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Sliding the relation</h3><div class=\"inv-step-body\"><p>A Cepheid’s period gives its luminosity, and its luminosity with its measured brightness gives its distance. In practice you do not do it star by star: you fit the relation on stars at a known distance, then slide the whole line up or down until it passes through another galaxy’s Cepheids. The slide, in magnitudes, is the <strong>distance modulus</strong>, μ, the difference between how bright the stars look and how bright they are. The distance is 10<sup>(μ+5)/5</sup>&nbsp;parsecs.</p><p>The instrument has the relation of the Large Magellanic Cloud as the pale line. Choose a galaxy: its Cepheids appear as colored dots and the warm line is the slid relation. These are <strong>authentic</strong> Hubble measurements, thinned to every fourth star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "the-clouds-distance",
+  "position": [
+   3,
+   14
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The distance of the Cloud</h3><div class=\"inv-step-body\"><p>The distance modulus is μ&nbsp;= 5&nbsp;log₁₀(d&nbsp;÷ 10&nbsp;pc), so d&nbsp;= 10<sup>(μ+5)/5</sup>&nbsp;parsecs, which is 10<sup>(μ−25)/5</sup>&nbsp;megaparsecs. The Large Magellanic Cloud’s own modulus, the anchor of the slide, is a published value, 18.477 (Pietrzyński and others, 2019). Work out its distance, in kiloparsecs.</p></div><p class=\"inv-prompt\">The distance of the Large Magellanic Cloud, in kiloparsecs</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"the-first-rung:the-clouds-distance\" value=\"\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"the-first-rung:the-clouds-distance\">Check</button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "the-clouds-distance",
+  "position": [
+   3,
+   14
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">question</span></p><h3 class=\"inv-step-title\">The distance of the Cloud</h3><div class=\"inv-step-body\"><p>The distance modulus is μ&nbsp;= 5&nbsp;log₁₀(d&nbsp;÷ 10&nbsp;pc), so d&nbsp;= 10<sup>(μ+5)/5</sup>&nbsp;parsecs, which is 10<sup>(μ−25)/5</sup>&nbsp;megaparsecs. The Large Magellanic Cloud’s own modulus, the anchor of the slide, is a published value, 18.477 (Pietrzyński and others, 2019). Work out its distance, in kiloparsecs.</p></div><p class=\"inv-prompt\">The distance of the Large Magellanic Cloud, in kiloparsecs</p><div class=\"inv-numeric\"><input type=\"text\" inputmode=\"decimal\" class=\"inv-answer-num\" data-numeric=\"the-first-rung:the-clouds-distance\" value=\"49.6\" placeholder=\"Your value\"><button type=\"button\" class=\"ui-button\" data-check-numeric=\"the-first-rung:the-clouds-distance\">Check</button></div><p class=\"inv-feedback is-right\">That matches. </p><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   14,
+   14
+  ],
+  "title": "The First Rung",
+  "subtitle": "The distance to two galaxies from their Cepheids, with every error accounted for",
+  "body": "<p class=\"inv-step-count\">Step 14 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sliding the Magellanic Cloud’s Cepheid relation onto NGC 4258’s Cepheids gives a distance modulus of 29.40&nbsp;± 0.05, 7.59&nbsp;± 0.18&nbsp;megaparsecs, and the geometric distance from masers agrees to a tenth of the combined error. M101&nbsp;comes out at 6.95&nbsp;± 0.17&nbsp;megaparsecs. The error is the galaxy’s own scatter and the cloud’s distance; the rest does not matter.</p><p>This is the first rung of the distance ladder: Cepheids reach galaxies tens of millions of light-years away, and supernovae, calibrated on them, reach much farther. Not corrected here: the effect of metal content on the Cepheids, crowding in the images, and the covariance in the table’s errors, which the scatter about the relation stands in for. The link from this ladder to the Hubble constant is made in <em>Standard Candles</em>: the error of a rung is the error it passes on, and the advanced step here counts it. The supernova hosts that would carry the ladder to the Hubble constant are not in this investigation.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]

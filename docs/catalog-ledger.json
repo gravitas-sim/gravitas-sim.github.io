@@ -3174,7 +3174,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/how-hot-is-the-day-side.js",
-        "js/data/investigations/how-hot-is-the-day-side.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/how-hot-is-the-day-side.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -4196,8 +4200,8 @@
         "js/data/investigations/es/leavitts-law.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 8, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 8, "deeper": 4 },
+      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 18 },
@@ -4212,22 +4216,79 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts the trend before any plot is shown, reads the fit's slope and zero point and its scatter on the live Leavitt instrument, then chooses a period of their own, works the line's magnitude there and compares it with the Cepheids drawn near that period: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The prediction opens with no instrument (the plot would show the trend); the calibration steps read a prepared fit that no control changes (`prepared`); the reading steps have Take buttons on the instrument's own rows; the chosen period is the student's, so no printed value is the answer.",
+        "Q3": "Steps, rows and the instrument speak of the same slope (mag per dex), zero point (mag at 10 days) and scatter (mag); the factor of 21 for a tenfold step is stated once, in the tenfold step, and not in the calibration's result.",
+        "Q4": "The student chooses the period the line is read at (any from 3 to 150 days), what to expect of the trend before the plot is shown, and how far the Cepheids near their period lie from the line; the miss they find sets what one star costs in distance (deeper). Each can be done badly (a period outside the plotted range, a positive slope, a line value with the sign of the slope wrong, a miss far smaller or larger than the plotted stars show).",
+        "Q5": "Met by the deeper steps: the miss in distance is asked from the student's own miss, and what 339 stars buy (the scatter over the root of N) keeps its `decides`; the error floor stays."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): the opening plot does not show the trend because the prediction step carries no instrument; the calibration steps say they read a prepared fit that no control changes.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder Cepheids are gone.",
+        "L4": "HOLDS (385): the first step no longer states Leavitt's finding (which period goes with which brightness) and the prediction's hint no longer does either; why-one-galaxy's reason (one distance) is no longer in the read step; the calibration's result no longer prints the factor of 21 that the tenfold step asks.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-23); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: slope, zero point, scatter and dust are taken from the instrument rows with Take (source tool); the period, the line's magnitude and the miss are the student's own.",
+        "T2: predict-the-trend is held, opens with no instrument, and is revealed at the-calibration (K3, the existing verdict box).",
+        "T4: a period outside the plotted range, a line value with the wrong sign of slope and an implausible miss each get an authored message.",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: K4 is not used (the Leavitt plot cannot be pointed at); the student reads the line at a period of their own choosing and looks at the plotted Cepheids near it. RECORDED: validate messages are English in both languages (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the finding is no longer stated before the prediction; the student chooses a period, predicts the Wesenheit magnitude from the fitted line and sees the plotted Cepheids miss it by about the scatter, which the deeper step turns into a distance error (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "brighter-and-slower",
+          "change": "REWORDED: quiet canvas and no instrument; the title and body no longer state Leavitt's finding or the one-distance reason; the instrument's description moved to the-calibration."
+        },
+        {
+          "sid": "predict-the-trend",
+          "change": "REWORDED: no instrument is shown, so the plot does not answer it; the hints no longer state Leavitt's result."
+        },
+        {
+          "sid": "the-calibration",
+          "change": "REWORDED: describes the plot it now opens; the readings are taken from the instrument rows; the factor of 21 left for the tenfold step."
+        },
+        {
+          "sid": "how-tight",
+          "change": "REWORDED: the readings are taken from the instrument rows."
+        },
+        {
+          "sid": "a-period-of-your-own",
+          "change": "NEW ID: the student chooses a period, works the fitted line's magnitude there and says how far the plotted Cepheids near it lie from that value."
+        },
+        {
+          "sid": "the-tenfold-step",
+          "change": "KEPT: now the one place the factor of 21 is stated."
+        },
+        {
+          "sid": "a-cepheid-at-thirty-days",
+          "change": "REVISED: retired, successor a-period-of-your-own (3.1); the same arithmetic is now done at the student's own period."
+        },
+        {
+          "sid": "one-star-in-distance",
+          "change": "REVISED: retired, successor your-miss-in-distance (3.1); asked from the student's own miss instead of a printed 0.089."
+        },
+        {
+          "sid": "your-miss-in-distance",
+          "change": "NEW ID: the distance error the student's own miss costs, in percent."
+        },
+        {
+          "sid": "the-brightness-ratio",
+          "change": "REVISED: retired, successor the-tenfold-step (3.1); it repeated 10^(0.4 × 3.29)."
+        },
+        {
+          "sid": "many-stars",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "f726bac38da39af766dc4d2a1489a03b99b87af07d7cfb4415a00a670ac6008b"
     },
     {
       "id": "investigation:lines-and-motion",
@@ -5181,7 +5242,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/phases-and-albedo.js",
-        "js/data/investigations/phases-and-albedo.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/phases-and-albedo.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -6711,8 +6776,8 @@
         "js/data/investigations/es/the-beat-of-a-star.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 13, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 13, "deeper": 5 },
+      "depths": { "core": 13, "quantitative": 5, "advanced": 2 },
+      "spanish_steps": { "core": 13, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 8 }],
       "courses": [
@@ -6725,22 +6790,119 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what a once-a-night observer sees of a 0.66-day cycle, then reads the whole run's period and the once-a-night search side by side and counts which marked periods vanish from the whole run: measured on the live fold instrument, which a paragraph could not show.",
+        "Q2": "The fold instrument opens at another star or view than the answer on every reading step (Eta Aquilae for the first period and the refined period, the unshifted fold for the two fold steps, SU Draconis for Eta Aquilae); the once-a-night prediction opens on the continuous light curve, not on the aliased search; each reading has a Take button on the instrument's own row; the prediction is held until the student's own readings.",
+        "Q3": "Steps, rows and the instrument speak of the same period (d), peak width (d), cycles and aliases; no step restates a number the previous one printed (why-the-error-is-bigger and why-aliases open without the figures their predecessors gave); Spanish uses the decimal comma.",
+        "Q4": "The student chooses which star and view each peak is read from, what the once-a-night observer sees before any search is run (a hint ladder that starts at the cycle, not at aliasing), which of the three marked periods are not peaks of the whole run, and, deeper, which frequency to subtract for a cadence the instrument cannot set (predicted, then computed by the formula the instrument's own alias reproduced); each can be done badly (a reading taken at the wrong star is named, the count of vanishing peaks is refused if it is not two, the slower cadence predicted to push the alias out).",
+        "Q5": "Met by the deeper steps: the width from the run, the drift by hand, the alias by hand and its transfer to a visit every 1.5 days, the peak against the refined period, and the sigma count each name the choice the student makes in `decides`; the error as a floor is kept."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): every reading step opens away from its answer (Eta Aquilae for SU Draconis's period, the unshifted fold for twice the period and the two-percent offset, SU Draconis for Eta Aquilae); predict-once-a-night opens on the continuous light curve, where it used to open on the once-a-night search; lesson-standard reports no opens-at-answer finding.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder stars are gone, so no model star states a period or a class.",
+        "L4": "HOLDS (385): the alias-by-hand body no longer prints the 1.945 days it accepts; why-aliases and why-the-error-is-bigger no longer state the numbers the steps before them read; the once-a-night prediction's hints start at what an observer who looks every night sees of a 0.66-day cycle and reach aliasing last.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: readings are taken from the instrument rows with Take (source tool, row ids peak, width, period, error, cycles, alias1, alias2, amplitude, fold) and carry the star they were taken at; the nightly step names a reading taken at another star.",
+        "T2: predict-once-a-night is held and revealed at the-nightly-peak, beside the student's own whole-run and nightly peaks (K3, the existing verdict box); the prediction of the alias at a visit every 1.5 days is held and revealed at its computing step.",
+        "T4: the two prediction steps carry authored feedback (named misconceptions for a slower cadence pushing the alias out and for an alias that does not depend on the cadence).",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: validate messages are English in both languages, as every message of this lesson already was (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student predicts what a nightly observer sees before the search is run, reads the whole run and the once-a-night search side by side, counts the peaks that exist only in the sampling and puts the alias rule to a cadence the instrument cannot set; the readings are taken from the instrument; the canvas is quiet (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "a-star-that-repeats",
+          "change": "REWORDED: quiet canvas; the two placeholder stars are gone."
+        },
+        {
+          "sid": "the-first-period",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at Eta Aquilae, not at the answer's star."
+        },
+        {
+          "sid": "fold-it",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at Eta Aquilae."
+        },
+        {
+          "sid": "predict-twice-the-period",
+          "change": "REWORDED: the reveal no longer says which period is the one to report; that moved to the result of the next step."
+        },
+        {
+          "sid": "fold-on-twice-the-period",
+          "change": "REWORDED: the student counts how many times the shape appears instead of being told; the instrument opens at the unshifted fold."
+        },
+        {
+          "sid": "a-slightly-wrong-period",
+          "change": "REWORDED: the instrument opens at no offset; the two-percent step and the drift arithmetic after it are kept."
+        },
+        {
+          "sid": "a-second-star",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at SU Draconis."
+        },
+        {
+          "sid": "why-the-error-is-bigger",
+          "change": "REWORDED: the body no longer repeats the two percentage errors the previous step printed."
+        },
+        {
+          "sid": "predict-once-a-night",
+          "change": "REWORDED: the instrument opens on the continuous light curve, and the hint ladder starts at what an observer who looks once a night sees of a 0.66-day cycle, then reaches aliasing; the reveal is the new nightly step."
+        },
+        {
+          "sid": "once-a-night",
+          "change": "REVISED: retired, successor the-nightly-peak (3.1); the student starts from the whole run's period and reads the nightly search beside it."
+        },
+        {
+          "sid": "the-nightly-peak",
+          "change": "NEW ID: the whole run's highest peak and the once-a-night highest peak and width, each taken from the instrument at its own star; the result says the nightly peak sits within its own width of the alias."
+        },
+        {
+          "sid": "the-false-periods",
+          "change": "REVISED: retired, successor which-peaks-vanish (3.1); the student reads the two aliases and counts the marked periods that are not peaks of the whole run."
+        },
+        {
+          "sid": "which-peaks-vanish",
+          "change": "NEW ID: the two aliases from the instrument and the count of marked periods that vanish from the whole run's search."
+        },
+        {
+          "sid": "why-aliases",
+          "change": "REWORDED: the body no longer repeats the aliases and the true period the previous step printed."
+        },
+        {
+          "sid": "the-width-from-the-run",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-drift-by-hand",
+          "change": "REWORDED: `decides` added (K9 form C); the drift arithmetic is kept."
+        },
+        {
+          "sid": "the-alias-by-hand",
+          "change": "REWORDED: `decides` added; the body no longer prints the 1.945 days it accepts; anchored after which-peaks-vanish."
+        },
+        {
+          "sid": "predict-the-alias-at-1-5-days",
+          "change": "INSERTED: predict whether a visit every 1.5 days brings the alias in or pushes it out."
+        },
+        {
+          "sid": "the-alias-at-1-5-days",
+          "change": "INSERTED: the same rule computed at a visit every 1.5 days, the formula the instrument's own alias reproduced."
+        },
+        {
+          "sid": "the-honest-error",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-sigma-count",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "53f8463b42b5cab0dd04eb18977847704c5111659eefc5cc12b68934d54d1c4f"
     },
     {
       "id": "investigation:the-clock-that-drifts",
@@ -6893,8 +7055,8 @@
         "js/data/investigations/es/the-first-rung.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 8, "quantitative": 2, "advanced": 3 },
-      "spanish_steps": { "core": 8, "deeper": 5 },
+      "depths": { "core": 9, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 11 }],
       "courses": [
@@ -6906,22 +7068,99 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts how far the Cepheid modulus will lie from the maser value and which budget term is largest, chooses the galaxy and reads its modulus, distance and budget on the live Leavitt instrument, then (deeper) predicts whether averaging ten galaxies shrinks every term: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The predictions open on the Large Magellanic Cloud, where no host row is showing; the reading steps open at another galaxy than the answer's (M101 for NGC 4258's modulus, NGC 4258 for M101's, the Cloud for the maser and budget rows); the modulus and distance have Take buttons on the instrument's own rows; the predictions are held until the student's own readings.",
+        "Q3": "Steps, rows and the instrument speak of the same modulus (mag), distance (Mpc) and error terms (mag); the question about what limits the distance names the four terms without repeating the figures the budget step printed; Spanish uses the decimal comma.",
+        "Q4": "The student chooses which galaxy to slide the relation onto and read, how far from the maser value to expect the Cepheid modulus (within one of its errors, one to three, beyond), which term of the budget will be largest and, deeper, whether the mean of ten galaxies shrinks every term; each can be done badly (the Cloud's distance picked as the largest term, every term divided by the root of ten, which the step refuses with an authored message).",
+        "Q5": "Met by the deeper steps: the Cloud's distance from its modulus, the budget in quadrature, the error this rung passes on to the Hubble constant, and the ten-galaxy mean (predicted first) each name the choice in `decides`; the error question is asked before the arithmetic."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): the predictions open on the Large Magellanic Cloud; NGC 4258's reading step opens at M101 and M101's at NGC 4258; the maser and budget steps open on the Cloud, where no host row shows; lesson-standard reports no opens-at-answer finding.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder Cepheids are gone.",
+        "L4": "HOLDS (385): what-limits-it no longer prints the four terms the budget step read; the ten-galaxy step no longer says which terms are shared (the student decides, after predicting); the maser prediction no longer states that the values agree.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the modulus and distance are taken from the instrument rows with Take; the maser value and the budget terms are read from the rows and typed.",
+        "T2: predict-the-maser-check and which-term-dominates are held and revealed at the steps that read the evidence (the existing verdict box); predict-ten-hosts is held and revealed at the ten-galaxy mean.",
+        "T4: the Cloud's distance picked as the largest term, a modulus compared as if it were a distance, and every term divided by the root of ten each get an authored message.",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: validate messages are English in both languages (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the maser check is predicted as a distance in units of the maser's error, the largest budget term is predicted before the rows are read, the sums no longer repeat numbers just printed, and the shared-error question is asked before the arithmetic of the ten-galaxy mean (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "sliding-the-relation",
+          "change": "REWORDED: quiet canvas; the two placeholder Cepheids are gone."
+        },
+        {
+          "sid": "a-maser-galaxy",
+          "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at M101."
+        },
+        {
+          "sid": "predict-the-maser-check",
+          "change": "REWORDED: asks how far from the maser value, in units of the maser's own error, the Cepheid modulus will lie; the instrument opens on the Cloud, where no maser row shows."
+        },
+        {
+          "sid": "the-maser-check",
+          "change": "REWORDED: the student chooses NGC 4258 again; the result says the difference in units of the maser's error."
+        },
+        {
+          "sid": "which-term-dominates",
+          "change": "NEW ID: predict which of the four budget terms is largest, before the rows are read."
+        },
+        {
+          "sid": "the-budget",
+          "change": "REWORDED: the student chooses NGC 4258 and reads the two terms they predicted about; the total is no longer printed in the body."
+        },
+        {
+          "sid": "what-limits-it",
+          "change": "REWORDED: the body names the four terms without the figures the budget step printed."
+        },
+        {
+          "sid": "another-galaxy",
+          "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at NGC 4258."
+        },
+        {
+          "sid": "from-modulus-to-distance",
+          "change": "REVISED: retired, successor the-clouds-distance (3.1); it asked for the 7.59 megaparsecs the student had just read."
+        },
+        {
+          "sid": "the-clouds-distance",
+          "change": "NEW ID: the Magellanic Cloud's distance from its published modulus, in kiloparsecs."
+        },
+        {
+          "sid": "the-budget-in-quadrature",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-error-in-percent",
+          "change": "REVISED: retired, successor from-the-rung-to-the-hubble-constant (3.1); the percent is now part of that step."
+        },
+        {
+          "sid": "from-the-rung-to-the-hubble-constant",
+          "change": "REWORDED: self-contained (it no longer leans on the previous step); `decides` added; same answer."
+        },
+        {
+          "sid": "ten-hosts",
+          "change": "REVISED: retired, successor the-ten-host-mean (3.1); the body no longer says which terms are shared, and the all-terms answer is refused."
+        },
+        {
+          "sid": "predict-ten-hosts",
+          "change": "INSERTED: predict whether averaging ten galaxies shrinks every term of the budget."
+        },
+        {
+          "sid": "the-ten-host-mean",
+          "change": "NEW ID: the error of the ten-galaxy mean, with an authored message for the all-terms answer."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "5903237314929c47867ea19ab3c7f9cd3ec95c1c33fe6d0cd08fb55eeda93056"
     },
     {
       "id": "investigation:the-gaps-in-the-belt",
@@ -7507,7 +7746,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/the-suns-power.js",
-        "js/data/investigations/the-suns-power.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/the-suns-power.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -7686,7 +7929,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/the-turning-sun.js",
-        "js/data/investigations/the-turning-sun.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/the-turning-sun.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -8216,8 +8463,6 @@
       "format": "lesson",
       "title": "Two Greenhouse Models",
       "source": [
-        "js/data/investigations/atmosphere-sequence.js",
-        "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/two-greenhouse-models.js",
         "js/data/investigations/two-greenhouse-models.js"
       ],
@@ -8228,8 +8473,8 @@
         "js/data/investigations/es/two-greenhouse-models.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 7, "deeper": 3 },
+      "depths": { "core": 9, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 6 },
@@ -8241,22 +8486,71 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts whether Earth's two numbers will agree, finds each by moving its slider until the ground reads 288 K and keeps their own pair, and sees the pair set beside the prediction; a paragraph could not show that two models tuned to one temperature give two numbers.",
+        "Q2": "The canvas is quiet, so only the greenhouse instrument is on screen; each step names the slider to move and the row to read, the reading button says where a number comes from, and the rows that print the fitted emissivity and optical depth are withheld on the Earth searches and shown on the Mars step.",
+        "Q3": "The ground temperature of each model, the student's emissivity and optical depth, and the 288 K target are one quantity read from one instrument; the values are recomputed from the kernel in tests/atmosphereLessons.test.js.",
+        "Q4": "The student decides whether the two numbers will agree before finding them; where to stop each slider (any value whose ground temperature is within 1 K of 288 K passes, a stop outside it is refused with the authored message, and a value that is not the one the temperature was taken at is refused); which model can reach Venus at the ends of its sliders; and, deeper, which model needs the larger number for Mars. Decision flag: YES.",
+        "Q5": "The deeper steps predict which of Mars's two numbers is larger before reading them, read them with the digits they need (an optical depth of 0.004 no longer prints as 0.00), state why unit values are used, and keep the Eddington-against-exact comparison; each carries a `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: `find-earths-emissivity`, `find-earths-depth` and `venus-the-two-limits` open through `tool.start` away from every accepted reading, and the rows `needLayer` and `needGray` are withheld there by `tool.withhold: ['need']`.",
+        "L3": "HOLDS: `earth-numbers-predict` holds its verdict until `earth-numbers-compared`; the hint of `venus-both` names no ceiling and no multiple of the equilibrium temperature; no fitted value is printed before the step that finds it.",
+        "L4": "HOLDS: no body, option or hint before `find-earths-emissivity` gives the emissivity or the optical depth that fits Earth, and the misconception answer no longer prints Venus's fitted depth.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "task_rule_items": [
+        "T6: the medium is the greenhouse instrument over a quiet canvas (K7); the shelf of model stars that the tool did not drive is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "earth-one-layer",
+          "change": "Retired with successor find-earths-emissivity (release 3.1): the student moves the emissivity from a neutral start until the ground reads 288 K, takes the temperature and keeps their own emissivity."
+        },
+        {
+          "step": "earth-gray",
+          "change": "Retired with successor find-earths-depth (release 3.1): the student moves the optical depth from a neutral start until the ground reads 288 K, takes the temperature and keeps their own depth."
+        },
+        {
+          "step": "venus-both-try",
+          "change": "Retired with successor venus-the-two-limits (release 3.1): each model at the end of its slider, one layer against the gray model, pointing to Why Venus Is Hot for the depth that matches; the consolidation decision for the duplicated Venus steps is KEEP, one Venus pair kept in Why Venus Is Hot and this step a pointer."
+        },
+        {
+          "step": "earth-numbers-predict",
+          "change": "New held prediction: whether Earth's two numbers will agree, revealed at earth-numbers-compared."
+        },
+        {
+          "step": "earth-numbers-compared",
+          "change": "New read step: the student's choice beside their own emissivity and optical depth."
+        },
+        {
+          "step": "same-planet-different-numbers",
+          "change": "REWORDED: asks about the student's own two numbers; the misconception answer no longer prints Venus's fitted depth."
+        },
+        {
+          "step": "venus-both",
+          "change": "REWORDED: the hint no longer gives the one-layer ceiling or its multiple."
+        },
+        {
+          "step": "mars-predict",
+          "change": "New quantitative prediction: which model needs the larger number for Mars, revealed at mars-barely-a-greenhouse."
+        },
+        {
+          "step": "mars-barely-a-greenhouse",
+          "change": "REWORDED: opens at another planet; the two numbers are taken from the instrument's rows by button."
+        },
+        {
+          "step": "one-unit-two-models",
+          "change": "REWORDED: states why unit values are used, the comparison of equal numbers; opens away from them."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2943c5573dd3ed7087b4da7e482ec9847662d6d4132523d08b3c8bbd859c6f63"
     },
     {
       "id": "investigation:two-periodograms",
@@ -8347,8 +8641,8 @@
         "js/data/investigations/es/two-stars-eclipsing.js"
       ],
       "instrument_files": ["js/eclipseWidgets.js"],
-      "depths": { "core": 6, "quantitative": 4, "advanced": 4 },
-      "spanish_steps": { "core": 6, "deeper": 8 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 4 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 13 },
@@ -8360,22 +8654,70 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student sets the surface brightness ratio below and above 1 and the radius ratio below and above 1 on a panel that opens neutral, takes both eclipse depths each time, and says which eclipse is deeper and which has the flat bottom, then works out the tilt at which the eclipses vanish and hunts it with the slider; a paragraph could show none of the four changes of side.",
+        "Q2": "The canvas is quiet; the panel opens with two equal stars at inclination 90 degrees and the same surface brightness, so both dips read nearly the same (the two stars’ limb darkening differs slightly); each step names the one slider to move, and the readout rows carry the depths and say flat or curved.",
+        "Q3": "The depths, the flat bottoms and the vanishing tilt are the panel’s own (js/eclipseField.js over the eclipse kernel); the checks use the readings captured with the slider values at the moment they were taken, and tests/binariesLessons.test.js recomputes every dip, flat bottom and limit from the model.",
+        "Q4": "The student decides which two values of J to set (one below 1 and one above, nothing else moved), which eclipse is the deeper in each, which two values of k to set with J held, which eclipse has the flat bottom in each, and, deeper, the inclination at which the eclipses vanish before moving the slider and the lowest setting at which the primary still has a depth; a wrong eclipse, a J or k that is not the slider’s, a second slider moved or both values on one side of 1 is refused in words. Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides`): the tilt step is a prediction by arithmetic and a hunt, the only new arithmetic; the fit, residual-test, e cos w and grazing steps keep their readings and say what is judged from them."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the panel opens at two equal stars, J 1, k 1 and inclination 90, away from every accepted reading of the measuring steps (J on either side of 1, k on either side of 1, an inclination near 79); the flat-bottom steps open at J 0.55, a held value and not an answer.",
+        "L3": "HOLDS: `which-eclipse-is-deeper` and `predict-the-flat-dip` are predictions held until the runs that answer them (`set-the-brightness-ratio`, `which-dip-is-flat`); the figures 48 and 23 percent are out of the summary, the steps and the checks' messages.",
+        "L4": "HOLDS: no body or hint states a depth, a limiting inclination or which eclipse is flat for a setting before the student's own reading; the hints of the tilt step name the geometry and give no number.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: every depth is taken by button from the readout with the slider values at that moment on record; the settings and the named eclipse are typed.",
+        "T2: two held predictions return at the measuring step beside the readings.",
+        "T3: one slider at a time: J in one step, k in the next, with every other slider checked against its opening value.",
+        "T4: the tilt limit is predicted by arithmetic and then hunted, and the two are compared.",
+        "T5: authored feedback for the wrong deeper eclipse, the wrong flat eclipse, a typed depth, a slider moved besides the one asked, both settings on one side of 1 and a prediction that disagrees with the hunt.",
+        "T6: the medium is the eclipse panel over a quiet canvas (K7)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps with successors): the student sets the surface brightness, the radius ratio and the tilt and sees what the two eclipses do.",
+      "step_revisions": [
+        {
+          "sid": "set-the-brightness-ratio",
+          "from": "the-two-depths",
+          "change": "REVISED: two runs of J, one below 1 and one above, the depths taken by button and the deeper eclipse named; the panel opens neutral (retired id, release 3.1)."
+        },
+        {
+          "sid": "which-dip-is-flat",
+          "from": "the-flat-bottom",
+          "change": "REVISED: two runs of k with J held, the depths taken and the flat eclipse named (retired id, release 3.1)."
+        },
+        {
+          "sid": "what-the-deeper-dip-says",
+          "change": "NEW: what decides which eclipse is deeper, with the six readings beside the question."
+        },
+        {
+          "sid": "predict-the-flat-dip",
+          "change": "NEW: a held prediction of whether the flat eclipse is the deeper or the shallower when the smaller star is the cooler."
+        },
+        {
+          "sid": "why-a-dip-is-flat",
+          "change": "NEW: the old flat-bottom question, after the runs and worded from them."
+        },
+        {
+          "sid": "find-the-tilt-limit",
+          "change": "NEW (deeper): the inclination at which the eclipses vanish, predicted by arithmetic and hunted with the slider."
+        },
+        {
+          "sid": "which-eclipse-is-deeper",
+          "change": "REWORDED: opens on two equal stars and no longer says which star is in front at which eclipse; the reveal moves to the measuring step."
+        },
+        {
+          "sid": "two-stars-one-orbit",
+          "change": "REWORDED: says the panel opens with two equal stars seen edge on."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "84e69e6843e88eba1afc07713f052585210335207f81dbf9efe47052e698c1f7"
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -8654,22 +8996,39 @@
         "register": ["D-R10-218-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Unchanged in task: the student predicts which star swings faster, reads the two amplitudes and sets an assumed inclination to see the masses move, none of which a paragraph could show; the eclipse then fixes the tilt.",
+        "Q2": "The canvas is quiet (the two placeholder stars did not follow the instruments); each panel opens at the system and tilt the step names and each step says which row to read; the block of steps about visual pairs now opens by saying it is a different kind of pair.",
+        "Q3": "The rows, the prose and the checks use one set of amplitudes, minimum masses and masses (js/massesWidgets.js over js/massesField.js); tests/binaryMassesLessons.test.js recomputes every number a step states.",
+        "Q4": "The student decides which tilt to assume and what the masses become at it, and later reads the masses at a tilt the pair was not measured at; the mass-ratio question now asks for the amplitudes from the readout. The deeper steps are readings with the one decision each names; the one failed leg of the real star is kept and reported. Decision flag: YES.",
+        "Q5": "Each deeper step names what it decides or says it is arithmetic on readings (`decides`); the block about visual pairs is labelled in the card summary as a different kind of pair."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
+        "L3": "HOLDS: `who-moves-faster` is predicted before the amplitudes are read and `the-mass-ratio` no longer restates them.",
+        "L4": "HOLDS: no body states the amplitudes that the student reads one step earlier; the card summary no longer gives them.",
+        "L5": "HOLDS: the readout rows print only the model's rows; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-22); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T6: the medium is the panel over a quiet canvas (K7); no step revised, no id changed."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; no step id, task or answer changed. Pattern kept: a mass or a limit, the tilt you did not measure, and the real star with its one failed leg.",
+      "step_revisions": [
+        {
+          "sid": "the-mass-ratio",
+          "change": "REWORDED: asks the student to take the amplitudes from the readout instead of restating them."
+        },
+        {
+          "sid": "how-small-is-the-photocentre",
+          "change": "REWORDED: opens by saying this is a different kind of pair, a visual pair that does not eclipse."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "74ecda72edc3748b2efc7b2a427bb812bc0c1dd153ff78fe22366fe59984af23"
     },
     {
       "id": "investigation:what-a-ccd-records",
@@ -10026,8 +10385,6 @@
       "format": "lesson",
       "title": "Why Venus Is Hot",
       "source": [
-        "js/data/investigations/atmosphere-sequence.js",
-        "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/why-venus-is-hot.js",
         "js/data/investigations/why-venus-is-hot.js"
       ],
@@ -10038,8 +10395,8 @@
         "js/data/investigations/es/why-venus-is-hot.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 5 },
@@ -10054,22 +10411,67 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts Venus's equilibrium temperature as a direction, reads it and sets their choice beside the number; raises the emissivity of one layer to its limit and takes the highest ground temperature; says whether a stack of layers would help; and moves the optical depth until the gray ground matches 737 K, keeping their own depth and the temperature at it. A paragraph could not show how steeply the ground rises and how slowly it slows.",
+        "Q2": "The canvas is quiet, so only the greenhouse instrument is on screen; the step names the slider to move and the row to read (the ground temperature of the model), and the reading button says where a number comes from; the instrument's own description names its controls and no value; the rows that print the emissivity and the optical depth that fit are withheld on every step that asks for them and shown in the closing step.",
+        "Q3": "The ground temperature of the gray model, the ground temperature of one layer and the student's own depth are one quantity read three ways from one instrument; the 737 K, 272 K and 141.6 are recomputed from the kernel in tests/atmosphereLessons.test.js.",
+        "Q4": "The student decides how far to raise the emissivity (a stop short of the largest is refused in words), where to stop the optical depth (any depth whose ground temperature is within 5 K of 737 K passes; a stop near 400 K, where the climb looks flat, gets its own message; a depth that is not the one the temperature was taken at is refused) and which assumption of the gray model the found depth depends on, in the advanced step. Decision flag: YES.",
+        "Q5": "The quantitative step now asks for an estimate of the albedo-free Earth before the reading, and is arithmetic on the instrument's row, said so in its `decides`; the advanced steps add a choice, with an authored answer to each wrong option, on what the fitted depth depends on; the scale-height readout is kept (open: it is unrelated to the search, and atmosphere-scale would be used by no lesson without it)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: `the-one-layer-ceiling` and `find-the-depth-for-venus` open through `tool.start` at a mid emissivity and an optical depth of 1, away from every accepted reading; the rows `needLayer` and `needGray` (balance and greenhouse instruments) are withheld by `tool.withhold: ['need']` on every step before the closing one, so no row prints the inverse during a search.",
+        "L3": "HOLDS: `venus-predict` states neither the albedo nor a temperature and its options are directions; its verdict is held until `venus-prediction-compared`; the ceiling is stated in no body, option or hint before the student has read it.",
+        "L4": "HOLDS: the 2^(1/4) = 1.19 sentence is out of the body of `the-one-layer-ceiling` and appears only in the explanation after the reading; `venus-predict` options carry no kelvin value; no step before `find-the-depth-for-venus` gives the fitted depth.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "task_rule_items": [
+        "T6: the medium is the greenhouse instrument over a quiet canvas (K7); the shelf of model stars that the tool did not drive is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "one-layer-for-venus",
+          "change": "Retired with successor the-one-layer-ceiling (release 3.1): the student raises the emissivity from a neutral start and takes the highest ground temperature; the 1.19 sentence is gone from the body."
+        },
+        {
+          "step": "gray-depth-for-venus",
+          "change": "Retired with successor find-the-depth-for-venus (release 3.1): the student moves the optical depth until the ground matches 737 K, takes the temperature and keeps their own depth; any depth inside 5 K passes."
+        },
+        {
+          "step": "venus-predict",
+          "change": "REWORDED: the body gives neither the albedo nor the sunlight ratio, the options are directions without a kelvin value, and the verdict is held until the new comparison step."
+        },
+        {
+          "step": "venus-prediction-compared",
+          "change": "New read step: the student's choice beside the equilibrium temperature they read."
+        },
+        {
+          "step": "what-the-gap-says",
+          "change": "REWORDED: the explanation says the atmosphere lets less of the ground's infrared escape to space, the radiative-equilibrium wording of the instrument."
+        },
+        {
+          "step": "would-more-layers-help",
+          "change": "New question: whether a stack of layers of the same kind would warm the ground further, with an authored answer to each wrong option."
+        },
+        {
+          "step": "earth-without-clouds-predict",
+          "change": "New quantitative step: an estimate of Earth's equilibrium temperature with an albedo of 0, revealed at earth-without-clouds-compared."
+        },
+        {
+          "step": "earth-without-clouds",
+          "change": "REWORDED: opens at Earth's own albedo; the reading is set beside the estimate in the new comparison step."
+        },
+        {
+          "step": "what-the-depth-depends-on",
+          "change": "New advanced question: which assumption of the gray model the found depth depends on, with an authored answer to each wrong option; how-thick-is-venus is kept."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "eacb06e4d2c748ca6884edc6ce164185c49886fae81fd75b5694dc48bfc5e357"
     },
     {
       "id": "investigation:why-we-cannot-see-earth",

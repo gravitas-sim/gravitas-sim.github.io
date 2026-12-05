@@ -3026,6 +3026,14 @@ test.describe('the central experiment of each investigation', () => {
     const predict = await walkToSid(page, plan, predictSid);
     await commitPredictionHeld(page, predict);
     await walkToSid(page, plan, measureSid);
+    // The prediction before it shows no instrument, so this step is the first
+    // to need it: wait for the instrument to load before reading its rows.
+    await expect
+      .poll(
+        async () => Object.keys(await readout(page)).some(k => /Slope/.test(k)),
+        { timeout: 20000 }
+      )
+      .toBe(true);
     await expect
       .poll(async () => reading(await readout(page), /Slope/), {
         timeout: 5000,
@@ -3041,6 +3049,146 @@ test.describe('the central experiment of each investigation', () => {
   });
 
   // ---- The selection-effects sequence (Roadmap II, Prompt 93) -------------------
+  // ---- The atmosphere investigations: two sweeps ------------------------------
+  // The two greenhouse lessons open each search at a neutral setting and do not
+  // print the answer row. The student moves the slider, takes the ground
+  // temperature from the instrument and types the number they stopped at. Any
+  // value inside the tolerance passes; a stop outside it fails in words.
+  const sweepCheck = page =>
+    page.locator('#investigationBody [data-check-slot]');
+  const takeReading = async (page, field) => {
+    await page.locator(`[data-take="${field}"]`).click();
+    await expect(
+      page.locator(`#investigationBody [data-field$=":${field}"]`)
+    ).not.toHaveValue('');
+  };
+  test('why-venus-is-hot: the optical depth is found by moving the slider until the gray ground reads 737 K, and one layer tops out at 272 K @accepts:ce.why-venus-is-hot', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'why-venus-is-hot';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+
+    // the one layer: a stop short of its largest emissivity is refused in words
+    await walkToSid(page, plan, 'the-one-layer-ceiling');
+    const rows = JSON.stringify(await readout(page));
+    expect(rows, 'the row that prints the answer is withheld').not.toMatch(
+      /that gives the measured temperature/i
+    );
+    await setControl(page, 'emissivity', 0.6);
+    await takeReading(page, 'ground');
+    await expect(sweepCheck(page)).toContainText(/not the most one layer/i);
+    await setControl(page, 'emissivity', 1);
+    await takeReading(page, 'ground');
+    await expect(sweepCheck(page)).toContainText(/At most 272\sK/);
+
+    // the depth: neutral start, then a sweep
+    await walkToSid(page, plan, measureSid);
+    expect(JSON.stringify(await readout(page))).not.toMatch(
+      /that gives the measured temperature/i
+    );
+    const ground = async () =>
+      reading(await readout(page), /^Ground temperature, gray model$/i);
+    expect(await ground(), 'the instrument opens away from 737 K').toBeLessThan(
+      300
+    );
+    const stopAt = async tau => {
+      await setControl(page, 'tau', tau);
+      await takeReading(page, 'ground');
+      await recordFields(page, id, measureSid, { tau });
+    };
+    // a stop near 400 K, where the climb looks flat, gets the authored message
+    await stopAt(11.5);
+    expect(await ground()).toBeGreaterThan(350);
+    await expect(sweepCheck(page)).toContainText(/near 400\sK/);
+    // too early on the slider
+    await stopAt(120);
+    await expect(sweepCheck(page)).toContainText(/until “Ground temperature/);
+    // any depth inside the tolerance passes, not only the fitted one
+    for (const tau of [138.5, 141.6, 144.5]) {
+      await stopAt(tau);
+      await expect(sweepCheck(page)).toContainText(/matches Venus’s 737\sK/);
+    }
+    // a depth that is not where the temperature was taken is refused
+    await recordFields(page, id, measureSid, { tau: 100 });
+    await expect(sweepCheck(page)).toContainText(
+      /not the one the slider was at/
+    );
+    await recordFields(page, id, measureSid, { tau: 144.5 });
+    await expectVerdictRevealed(page, plan, predict);
+  });
+
+  test('two-greenhouse-models: each of Earth’s two numbers is found by moving its slider until the ground reads 288 K, and the pair is kept @accepts:ce.two-greenhouse-models', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'two-greenhouse-models';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+
+    // the one-layer emissivity
+    await walkToSid(page, plan, measureSid);
+    expect(JSON.stringify(await readout(page))).not.toMatch(
+      /that gives the measured temperature/i
+    );
+    const layer = async () =>
+      reading(await readout(page), /^Ground temperature, one layer$/i);
+    expect(
+      Math.abs((await layer()) - 288),
+      'opens away from 288 K'
+    ).toBeGreaterThan(5);
+    const settle = async (control, field, value, sid) => {
+      await setControl(page, control, value);
+      await takeReading(page, 'ground');
+      await recordFields(page, id, sid, { [field]: value });
+    };
+    await settle('emissivity', 'eps', 0.5, measureSid);
+    await expect(sweepCheck(page)).toContainText(
+      /until “Ground temperature, one layer”/
+    );
+    for (const eps of [0.78, 0.79, 0.8]) {
+      await settle('emissivity', 'eps', eps, measureSid);
+      await expect(sweepCheck(page)).toContainText(/matches Earth’s 288\sK/);
+    }
+
+    // the gray depth
+    await walkToSid(page, plan, 'find-earths-depth');
+    await settle('tau', 'tau', 3, 'find-earths-depth');
+    await expect(sweepCheck(page)).toContainText(
+      /until “Ground temperature, gray model”/
+    );
+    for (const tau of [0.84, 0.87, 0.9]) {
+      await settle('tau', 'tau', tau, 'find-earths-depth');
+      await expect(sweepCheck(page)).toContainText(/matches Earth’s 288\sK/);
+    }
+    // the pair is kept, and set beside the prediction
+    await expectEvidenceRetained(page, id, 'find-earths-depth', { tau: 0.9 });
+    await expectVerdictRevealed(page, plan, predict);
+    await expect(page.locator('#investigationBody')).toContainText(/0\.8/);
+
+    // Venus: each model at the end of its slider; one layer is refused
+    await walkToSid(page, plan, 'venus-the-two-limits');
+    await setControl(page, 'emissivity', 1);
+    await setControl(page, 'tau', 150);
+    expect(await layer()).toBeCloseTo(272.4, 0);
+    expect(
+      reading(await readout(page), /^Ground temperature, gray model$/i)
+    ).toBeGreaterThan(737);
+  });
+
   const SURVEY = [
     {
       id: 'who-gets-counted',
@@ -3145,27 +3293,6 @@ test.describe('the central experiment of each investigation', () => {
       values: [
         [1, 2.3017, 0.02],
         [3, 7.1415, 0.03],
-      ],
-    },
-    // ---- The atmosphere investigations (Roadmap III, Prompt 200) ---------------
-    {
-      id: 'why-venus-is-hot',
-      title:
-        'why-venus-is-hot: Venus gets a cooler equilibrium temperature than Earth, 229 K against 254 K, and a hotter surface @accepts:ce.why-venus-is-hot',
-      row: /^Equilibrium temperature$/i,
-      values: [
-        [0, 229.0, 0.7],
-        [1, 254.0, 0.6],
-      ],
-    },
-    {
-      id: 'two-greenhouse-models',
-      title:
-        'two-greenhouse-models: one layer warms Venus by at most 2^(1/4), to 272 K, however high its emissivity @accepts:ce.two-greenhouse-models',
-      row: /^Ground temperature, one layer$/i,
-      values: [
-        [1, 272.4, 1],
-        [0.5, 246.1, 1],
       ],
     },
     // ---- The eclipse and phase investigations (Roadmap III, Prompt 202) --------
@@ -3364,11 +3491,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'two-stars-eclipsing',
       title:
-        'two-stars-eclipsing: the deeper eclipse hides the hotter star, 48 percent at a surface brightness ratio of 0.55 and 41 percent at 1 @accepts:ce.two-stars-eclipsing',
+        'two-stars-eclipsing: the deeper eclipse hides the hotter star, so the primary is 67 percent deep at a surface brightness ratio of 0.5 and 41 percent at 1.5 @accepts:ce.two-stars-eclipsing',
       row: /^Primary eclipse$/i,
       values: [
-        [0.55, 48.3, 0.6],
-        [1, 40.7, 0.6],
+        [0.5, 67.4, 0.6],
+        [1.5, 40.8, 0.6],
       ],
     },
     // ---- Cluster fitting (Roadmap III, Prompt 219) ----------------------------------

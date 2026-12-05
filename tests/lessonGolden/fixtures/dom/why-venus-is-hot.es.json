@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   11
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 11 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Dos temperaturas para un planeta</h3><div class=\"inv-step-body\"><p>La superficie de Venus está a 737&nbsp;K, unos 464&nbsp;°C, más caliente que la de Mercurio, que está mucho más cerca del Sol. Esta investigación pregunta qué daría la luz del Sol por sí sola a cada planeta y qué queda de más.</p><p>La <strong>temperatura de equilibrio</strong> es la de un cuerpo negro que irradia exactamente la luz solar que el planeta absorbe. Depende de la distancia al Sol y del <strong>albedo de Bond</strong>, la fracción de la luz solar que un planeta refleja. No es la temperatura del suelo: es lo que el planeta irradiaría al espacio si la luz del Sol fuera todo lo que hay. Usa el instrumento para compararla con la temperatura medida en la superficie. Los modelos de aquí dejan fuera la convección, las nubes y cualquier calor interior del planeta, y el instrumento lo dice.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   11
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 11 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   11
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 11 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Tu elección y el número que leíste», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   11,
+   11
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 11 de 11 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La luz solar sola da a la Tierra 254&nbsp;K y a Venus 229&nbsp;K, y las superficies están a 288&nbsp;K y 737&nbsp;K: diferencias de 34&nbsp;K y 508&nbsp;K. Venus refleja la mayor parte de su luz solar, así que tiene la temperatura de equilibrio más fría y la superficie más caliente. La diferencia de Marte es una fracción de kelvin, y la de Júpiter no es en absoluto una diferencia de efecto invernadero. Una sola capa absorbente no puede dar a Venus más de 272&nbsp;K; una atmósfera gris con una profundidad óptica de unos 142&nbsp;sí puede. Son modelos de enseñanza: dejan fuera la convección, las nubes y la dependencia con la longitud de onda de la opacidad real, y el único número ajustado para Venus no es una medida de su atmósfera. El instrumento muestra ahora, en dos filas, la emisividad y la profundidad óptica que dan la temperatura medida, para que las pongas junto a las que hallaste.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   14
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 14 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Dos temperaturas para un planeta</h3><div class=\"inv-step-body\"><p>La superficie de Venus está a 737&nbsp;K, unos 464&nbsp;°C, más caliente que la de Mercurio, que está mucho más cerca del Sol. Esta investigación pregunta qué daría la luz del Sol por sí sola a cada planeta y qué queda de más.</p><p>La <strong>temperatura de equilibrio</strong> es la de un cuerpo negro que irradia exactamente la luz solar que el planeta absorbe. Depende de la distancia al Sol y del <strong>albedo de Bond</strong>, la fracción de la luz solar que un planeta refleja. No es la temperatura del suelo: es lo que el planeta irradiaría al espacio si la luz del Sol fuera todo lo que hay. Usa el instrumento para compararla con la temperatura medida en la superficie. Los modelos de aquí dejan fuera la convección, las nubes y cualquier calor interior del planeta, y el instrumento lo dice.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 14 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 14 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Tu elección y el número que leíste», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   14,
+   14
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 14 de 14 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La luz solar sola da a la Tierra 254&nbsp;K y a Venus 229&nbsp;K, y las superficies están a 288&nbsp;K y 737&nbsp;K: diferencias de 34&nbsp;K y 508&nbsp;K. Venus refleja la mayor parte de su luz solar, así que tiene la temperatura de equilibrio más fría y la superficie más caliente. La diferencia de Marte es una fracción de kelvin, y la de Júpiter no es en absoluto una diferencia de efecto invernadero. Una sola capa absorbente no puede dar a Venus más de 272&nbsp;K; una atmósfera gris con una profundidad óptica de unos 142&nbsp;sí puede. Son modelos de enseñanza: dejan fuera la convección, las nubes y la dependencia con la longitud de onda de la opacidad real, y el único número ajustado para Venus no es una medida de su atmósfera. El instrumento muestra ahora, en dos filas, la emisividad y la profundidad óptica que dan la temperatura medida, para que las pongas junto a las que hallaste.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   16
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 16 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Dos temperaturas para un planeta</h3><div class=\"inv-step-body\"><p>La superficie de Venus está a 737&nbsp;K, unos 464&nbsp;°C, más caliente que la de Mercurio, que está mucho más cerca del Sol. Esta investigación pregunta qué daría la luz del Sol por sí sola a cada planeta y qué queda de más.</p><p>La <strong>temperatura de equilibrio</strong> es la de un cuerpo negro que irradia exactamente la luz solar que el planeta absorbe. Depende de la distancia al Sol y del <strong>albedo de Bond</strong>, la fracción de la luz solar que un planeta refleja. No es la temperatura del suelo: es lo que el planeta irradiaría al espacio si la luz del Sol fuera todo lo que hay. Usa el instrumento para compararla con la temperatura medida en la superficie. Los modelos de aquí dejan fuera la convección, las nubes y cualquier calor interior del planeta, y el instrumento lo dice.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   16
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 16 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   16
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 16 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Venus: ¿más cerca, así que más caliente?</h3><div class=\"inv-step-body\"><p>Venus está más cerca del Sol que la Tierra, así que llega más luz solar a lo alto de su atmósfera. Sus nubes son brillantes y reflejan al espacio buena parte de esa luz.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">La temperatura de equilibrio de Venus, solo con la luz solar, sería…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>más alta que la de la Tierra, porque Venus está más cerca del Sol</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>más o menos igual que la de la Tierra</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>más baja que la de la Tierra, porque sus nubes reflejan mucha luz solar</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tan caliente como la superficie de Venus</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Tu elección y el número que leíste», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   16,
+   16
+  ],
+  "title": "Por qué Venus es caliente",
+  "subtitle": "Qué da la luz del Sol por sí sola a un planeta, la diferencia que deja y qué la cierra",
+  "body": "<p class=\"inv-step-count\">Paso 16 de 16 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La luz solar sola da a la Tierra 254&nbsp;K y a Venus 229&nbsp;K, y las superficies están a 288&nbsp;K y 737&nbsp;K: diferencias de 34&nbsp;K y 508&nbsp;K. Venus refleja la mayor parte de su luz solar, así que tiene la temperatura de equilibrio más fría y la superficie más caliente. La diferencia de Marte es una fracción de kelvin, y la de Júpiter no es en absoluto una diferencia de efecto invernadero. Una sola capa absorbente no puede dar a Venus más de 272&nbsp;K; una atmósfera gris con una profundidad óptica de unos 142&nbsp;sí puede. Son modelos de enseñanza: dejan fuera la convección, las nubes y la dependencia con la longitud de onda de la opacidad real, y el único número ajustado para Venus no es una medida de su atmósfera. El instrumento muestra ahora, en dos filas, la emisividad y la profundidad óptica que dan la temperatura medida, para que las pongas junto a las que hallaste.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ }
+]
