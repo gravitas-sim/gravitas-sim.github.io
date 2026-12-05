@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4595<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4592<!--/fact--> tests
 in <!--fact:e2eFiles-->286<!--/fact--> files and takes several minutes in
 Chromium.
 
