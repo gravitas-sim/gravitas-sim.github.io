@@ -121,7 +121,46 @@ describe('How Hot Is the Day Side?: every stated number from the kernel', () => 
     expect(best[0]).toBeCloseTo(6.5, 1);
     holds(ID, 'one-band', { t: 2094 }, { t: 2300 });
     holds(ID, 'four-bands', { hi: 2171, lo: 2067 }, { hi: 2100, lo: 2000 });
-    holds(ID, 'match-by-hand', { t: 2090, chi: 6.5 }, { t: 1500, chi: 3000 });
+    // the hand fit: any minimum inside the tolerance passes, a stop above it fails in words
+    for (const T of [2070, 2090, 2110])
+      holds(
+        ID,
+        'match-by-hand',
+        { t: T, chi: chi2(eclipse, T) },
+        { t: 1500, chi: 3000 }
+      );
+    const stop = step(ID, 'match-by-hand').validate({
+      t: 2050,
+      chi: chi2(eclipse, 2050),
+    });
+    expect(stop.level).toBe('error');
+    expect(stop.message).toMatch(/still falling, or you have gone past/);
+    const moved = step(ID, 'match-by-hand').validate(
+      { t: 2090, chi: 6.5 },
+      {},
+      { chi: { s: { tPlanet: 1500 } } }
+    );
+    expect(moved.level).toBe('warn');
+  });
+
+  test('the blackbody line opens far from every fit, and the hand fit starts more than the tolerance away', () => {
+    const l = lesson(ID);
+    for (const s of l.steps.filter(x => x.tool?.id === 'atmosphere-eclipse')) {
+      const opens = s.tool.start ?? s.tool.values;
+      expect(Math.abs(opens.tPlanet - 2090)).toBeGreaterThan(500);
+      expect(Math.abs(opens.tPlanet - 1990)).toBeGreaterThan(500);
+    }
+    const hand = step(ID, 'match-by-hand');
+    expect(Math.abs(hand.tool.start.tPlanet - 2090)).toBeGreaterThan(30);
+    // each measure step takes the student's own reading from the instrument
+    for (const [sid, ids] of Object.entries({
+      'one-band': ['t'],
+      'match-by-hand': ['chi'],
+      'planet-y-first-look': ['a', 'b', 'c', 'd'],
+      'planet-y-misfit': ['chi'],
+    }))
+      for (const f of step(ID, sid).fields.filter(x => ids.includes(x.id)))
+        expect(f.source?.tool).toBeTruthy();
   });
 
   test('reflected light of albedo 0.3 at 8 planet radii exceeds the largest depth, so every band refuses', () => {
@@ -137,12 +176,20 @@ describe('How Hot Is the Day Side?: every stated number from the kernel', () => 
     expect(Math.round(x) - Math.round(y)).toBe(314);
     for (const i of [0, 1, 3])
       expect(bt(planetY, i).temperature).toBe(bt(eclipse, i).temperature);
-    holds(ID, 'planet-y', { drop: 314 }, { drop: 50 });
+    holds(
+      ID,
+      'planet-y-first-look',
+      { a: 2171, b: 2067, c: 1780, d: 2088 },
+      { a: 2171, b: 2067, c: 2094, d: 2088 }
+    );
     let best = Infinity;
     for (let T = 800; T <= 3000; T += 10)
       best = Math.min(best, chi2(planetY, T));
     expect(best).toBeCloseTo(230.6, 0);
-    holds(ID, 'planet-y-misfit', { chi: 231 }, { chi: 6 });
+    holds(ID, 'planet-y-misfit', { chi: 231 }, { chi: 400 });
+    const misfit = step(ID, 'planet-y-misfit');
+    expect(misfit.validate({ chi: 305 }).message).toMatch(/not yet the lowest/);
+    expect(misfit.tool.start.tPlanet).toBe(1200);
   });
 
   test('three of the four 95 percent intervals contain the manifest’s 2,100 K', () => {
@@ -156,15 +203,44 @@ describe('How Hot Is the Day Side?: every stated number from the kernel', () => 
     holds(ID, 'the-manifest', { n: 3 }, { n: 4 });
   });
 
-  test('the prediction points at its answer: Planet Y’s band C reads lower', () => {
-    const p = step(ID, 'planet-y-predict');
-    expect(p.reveal).toBe('planet-y');
-    expect(p.options[p.answer]).toMatch(/^lower/);
-    expect(bt(planetY, 2).temperature).toBeLessThan(bt(eclipse, 2).temperature);
+  test('the predictions point at their answers and are held until their reveal', () => {
+    const one = step(ID, 'one-blackbody-predict');
+    expect(one.reveal).toBe('one-blackbody-compared');
+    expect(one.options[one.answer]).toMatch(/^Well/);
+    expect(chi2(eclipse, 2090)).toBeLessThan(10);
+    const compared = step(ID, 'one-blackbody-compared');
+    expect(compared.evidence.map(e => e.field)).toEqual(['t', 'chi']);
+    const p = step(ID, 'planet-y-misfit-predict');
+    expect(p.reveal).toBe('planet-y-misfit');
+    expect(p.options[p.answer]).toMatch(/^No/);
+    expect(chi2(planetY, 1990)).toBeGreaterThan(100);
+  });
+
+  test('Planet Y is named only as Planet X with one change until the reveal', () => {
+    const l = lesson(ID);
+    const at = l.steps.findIndex(s => s.sid === 'planet-y-cause');
+    const earlier = l.steps
+      .slice(0, at)
+      .map(s => JSON.stringify([s.title, s.body, s.hints, s.prompt]))
+      .join(' ');
+    expect(earlier).not.toMatch(/opaque|skin/i);
+    expect(step(ID, 'planet-y-cause').because).toMatch(/opaque/);
+    const cause = step(ID, 'planet-y-cause');
+    expect(cause.misconceptions.every(m => m.option !== cause.answer)).toBe(
+      true
+    );
+    expect(step(ID, 'planet-y-first-look').body).toMatch(/one change/);
+    const retired = INVESTIGATIONS.find(x => x.id === ID).retired;
+    expect(retired['planet-y-predict'].to).toBe('planet-y-first-look');
+    expect(retired['planet-y'].to).toBe('planet-y-first-look');
   });
 
   test('the two questions point at their answers and each wrong option has a reply', () => {
-    for (const sid of ['why-the-scatter', 'what-a-dip-says']) {
+    for (const sid of [
+      'why-the-scatter',
+      'planet-y-cause',
+      'what-a-dip-says',
+    ]) {
       const s = step(ID, sid);
       expect(s.options[s.answer]).toBeTruthy();
       expect(s.misconceptions.every(m => m.option !== s.answer)).toBe(true);
@@ -192,8 +268,40 @@ describe('Phases and Albedo: every stated number from the kernel', () => {
       { ag: 0.35, ab: 0.52 },
       { ag: 0.2, ab: 0.52 }
     );
-    holds(ID, 'match-by-hand', { ag: 0.35, chi: 31.2 }, { ag: 0.1, chi: 900 });
+    // the hand fit: any minimum inside the tolerance passes, a stop above it fails in words
+    for (const A of [0.34, 0.35, 0.36])
+      holds(
+        ID,
+        'match-by-hand',
+        { ag: A, chi: chiAlbedo(phaseP, A) },
+        { ag: 0.1, chi: 900 }
+      );
+    const stop = step(ID, 'match-by-hand').validate({
+      ag: 0.3,
+      chi: chiAlbedo(phaseP, 0.3),
+    });
+    expect(stop.level).toBe('error');
+    expect(stop.message).toMatch(/still falling, or you have gone past/);
     holds(ID, 'the-interval', { lo: 0.34, hi: 0.36 }, { lo: 0.2, hi: 0.4 });
+  });
+
+  test('the albedo opens off the fit, and the rows that print the fit are withheld until the student has found it', () => {
+    const l = lesson(ID);
+    const hand = step(ID, 'match-by-hand');
+    expect(Math.abs(hand.tool.start.albedo - 0.35)).toBeGreaterThan(0.1);
+    expect(hand.tool.withhold).toEqual(['fit', 'bond', 'chi']);
+    const at = sid => l.steps.findIndex(s => s.sid === sid);
+    expect(at('match-by-hand')).toBeLessThan(at('full-phase-albedo'));
+    for (const s of l.steps.slice(0, at('full-phase-albedo')))
+      if (s.tool) expect(s.tool.withhold).toEqual(['fit', 'bond', 'chi']);
+    expect(
+      step(ID, 'full-phase-albedo').fields.every(f => f.source?.tool)
+    ).toBe(true);
+    // no number of the next question's answer is printed before the student reasons
+    const why = step(ID, 'why-three-halves');
+    expect(why.body).not.toMatch(/0[.,][35]\d/);
+    // the threshold is not in the prediction's hint
+    expect(step(ID, 'planet-q-predict').hints.join(' ')).not.toMatch(/41[.,]7/);
   });
 
   test('Planet Q is flagged: 82 for 23 degrees of freedom against a limit near 41.7, and no albedo is returned', () => {
@@ -203,7 +311,24 @@ describe('Phases and Albedo: every stated number from the kernel', () => {
     expect(f.chi2).toBeCloseTo(82, 0);
     expect(f.dof).toBe(23);
     expect(K.chi2Critical(23)).toBeCloseTo(41.7, 1);
-    holds(ID, 'planet-q', { chi: 82, dof: 23 }, { chi: 30, dof: 23 });
+    // the hand fit of Q cannot go below about 82 on the slider's grid
+    let least = Infinity;
+    for (let A = 0.05; A <= 0.8001; A += 0.01)
+      least = Math.min(least, chiAlbedo(phaseQ, A));
+    expect(least).toBeCloseTo(82.3, 0);
+    for (const A of [0.35, 0.36])
+      holds(
+        ID,
+        'planet-q-best-fit',
+        { ag: A, chi: chiAlbedo(phaseQ, A) },
+        { ag: 0.1, chi: 900 }
+      );
+    const q = step(ID, 'planet-q-best-fit');
+    const above = q.validate({ ag: 0.3, chi: chiAlbedo(phaseQ, 0.3) });
+    expect(above.level).toBe('error');
+    expect(above.message).toMatch(/not yet the lowest chi-square/);
+    const ev = step(ID, 'planet-q-compared');
+    expect(ev.evidence.map(e => e.field)).toEqual(['ag', 'chi']);
   });
 
   test('the Lommel-Seeliger phase integral is 1.64, 9 percent above the Lambert 3/2', () => {
@@ -224,7 +349,15 @@ describe('Phases and Albedo: every stated number from the kernel', () => {
     expect(q.options[q.answer]).toBeTruthy();
     expect(q.misconceptions.length).toBe(q.options.length - 1);
     const p = step(ID, 'planet-q-predict');
-    expect(p.reveal).toBe('planet-q');
+    expect(p.reveal).toBe('planet-q-compared');
     expect(p.options[p.answer]).toBeTruthy();
+    const f = step(ID, 'why-another-factor');
+    expect(f.type).toBe('question');
+    expect(f.options[f.answer]).toMatch(/phase integral/);
+    expect(f.misconceptions.length).toBe(f.options.length - 1);
+    expect(f.body).toMatch(/Lommel-Seeliger/);
+    const retired = INVESTIGATIONS.find(x => x.id === ID).retired;
+    expect(retired['planet-q'].to).toBe('planet-q-best-fit');
+    expect(retired['another-sphere'].to).toBe('why-another-factor');
   });
 });

@@ -281,8 +281,25 @@ export const THE_SUNS_POWER_DEEPER = {
 export const HOW_HOT_IS_THE_DAY_SIDE_DEEPER = {
   steps: [
     {
+      title: '¿Pueden ajustarse estas cuatro con un cuerpo negro?',
+      body: 'Un cuerpo negro ajustó las cuatro profundidades del planeta X. Las cuatro del planeta Y son las mismas, salvo en la banda C.',
+      prompt:
+        '¿Puede una sola temperatura de cuerpo negro ajustar las cuatro profundidades del planeta Y?',
+      options: [
+        'Sí, tan bien como ajustó al planeta X, con una temperatura entre las bandas',
+        'Sí, pero solo a una temperatura menor que la del planeta X',
+        'No: su chi cuadrado más bajo estará muy por encima del del planeta X, sea cual sea la temperatura',
+        'No se puede decir: un chi cuadrado nunca dice que un modelo esté mal',
+      ],
+      hints: [
+        'Una sola temperatura tiene que servir para tres bandas que coinciden con el planeta X y una que no. ¿Puede acertar con ambas?',
+      ],
+      because:
+        'No. Las tres bandas transparentes llevan la temperatura hacia la del planeta X y la banda C la baja, así que cualquier valor único falla al menos una de ellas por muchas veces el ruido. El paso siguiente halla cuánto.',
+    },
+    {
       title: '¿Puede un cuerpo negro ajustar al planeta Y?',
-      body: 'Quédate con el <strong>Planeta Y</strong> y mueve <strong>Mi temperatura de cuerpo negro</strong> para hallar el chi cuadrado más bajo que da una sola temperatura a las cuatro profundidades. Anota ese chi cuadrado. El mejor del planeta X fue 6,5.',
+      body: 'Quédate con el <strong>Planeta Y</strong> y mueve <strong>Mi temperatura de cuerpo negro</strong> para hallar el chi cuadrado más bajo que da una sola temperatura a las cuatro profundidades. Sigue hasta que moverla en cualquier sentido haga mayor el chi cuadrado. Toma ese chi cuadrado. El mejor del planeta X fue 6,5.',
       fields: [{ label: 'El chi cuadrado más bajo del planeta Y' }],
     },
     {
@@ -305,7 +322,31 @@ export const PHASES_AND_ALBEDO_DEEPER = {
     },
     {
       title: 'Otra esfera, otro factor',
-      body: 'La curva del planeta Q se hizo con una esfera de <strong>Lommel-Seeliger</strong>, una superficie distinta que se oscurece hacia el borde del disco de otra manera. Su integral de fase, la integral de su curva sobre todos los ángulos, es 1,64 y no el 3/2 de una esfera de Lambert. Para el mismo brillo a fase llena su albedo de Bond sería cerca de un 9 por ciento mayor, 1,64 frente a 1,5 veces el albedo geométrico. Así que el factor entre los dos albedos es una propiedad de la superficie, y el instrumento no da albedo para el planeta Q en lugar del albedo de la esfera equivocada.',
+      body: 'La curva del planeta Q se hizo con una esfera de <strong>Lommel-Seeliger</strong>, una ley de superficie distinta que se oscurece hacia el borde del disco de otra manera que una esfera de Lambert.',
+      prompt:
+        'Para el mismo brillo a fase llena, ¿por qué una esfera de Lommel-Seeliger tendría otro factor entre su albedo geométrico y su albedo de Bond?',
+      options: [
+        'El factor es la integral de fase, la integral de la curva sobre todos los ángulos, y otra ley de superficie da otra curva y por tanto otra integral',
+        'El factor es 3/2 para toda esfera, así que las dos esferas deben tener el mismo albedo de Bond',
+        'El factor cambia con el ruido de los puntos, que es mayor para el planeta Q',
+        'El factor depende de lo lejos que esté el planeta de su estrella, y el planeta Q está más cerca',
+      ],
+      misconceptions: [
+        {
+          say: 'El 3/2 es propio de una esfera de Lambert. Viene de la función de fase de esa esfera, y otra ley de superficie tiene otra función de fase.',
+        },
+        {
+          say: 'El ruido dispersa los puntos; no cambia la ley de superficie. El factor es una propiedad de la esfera, no de la medida.',
+        },
+        {
+          say: 'El planeta Q está a la misma distancia que el planeta P. La distancia fija cuánta luz llega al planeta, no el factor entre los dos albedos.',
+        },
+      ],
+      hints: [
+        'La integral de fase es la integral de la curva de fase sobre todos los ángulos. ¿Qué le pasa si la curva tiene otra forma?',
+      ],
+      because:
+        'Una esfera de Lommel-Seeliger tiene una integral de fase de 1,64 y no el 3/2 de una esfera de Lambert. Para el mismo brillo a fase llena su albedo de Bond sería cerca de un 9 por ciento mayor, 1,64 frente a 1,5 veces el albedo geométrico. Así que el factor entre los dos albedos es una propiedad de la superficie, y el instrumento no da albedo para el planeta Q en lugar del albedo de la esfera equivocada.',
     },
   ],
 };
