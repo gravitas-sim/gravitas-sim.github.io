@@ -413,15 +413,15 @@
         "coordinates-and-time",
         "a-night-at-the-telescope",
         "from-photons-to-a-number",
-        "reading-the-hr-diagram",
-        "a-stars-life-in-numbers",
         "when-a-star-explodes",
-        "spectra-tell-temperature-and-gravity",
         "one-planet-every-method",
         "what-kinds-of-planets-exist",
         "the-transit-that-was-a-star",
         "planning-a-transit-campaign",
-        "populations-i-and-ii"
+        "populations-i-and-ii",
+        "reading-the-hr-diagram",
+        "a-stars-life-in-numbers",
+        "spectra-tell-temperature-and-gravity"
       ]
     },
     "pkg": {
