@@ -121,7 +121,7 @@ export const THE_TURNING_SUN_DEEPER = {
     },
     'the-law-at-two-latitudes': {
       title: 'Lo que dice la ley de referencia en cada uno',
-      body: 'La ley de referencia, Howard, Harvey y Forgach (1990), da la velocidad a cualquier latitud con una forma fija, <em>A</em> + <em>B</em> sen<sup>2</sup>(latitud) + <em>C</em> sen<sup>4</sup>(latitud). Se midió sobre rasgos magnéticos, no sobre manchas, y se copió del artículo sin volver a leerlo aquí. Lee lo que predice a la latitud de G1 y a la de G3: cambia entre los dos grupos.',
+      body: 'La ley de referencia, Howard, Harvey y Forgach (1990), da la velocidad a cualquier latitud con una forma fija, <em>A</em> + <em>B</em> sen<sup>2</sup>(latitud) + <em>C</em> sen<sup>4</sup>(latitud). Los coeficientes son tres números fijos: <em>A</em> es la velocidad en el ecuador, y <em>B</em> y <em>C</em> dicen cuánto más despacio gira el Sol hacia los polos. Se midió sobre rasgos magnéticos, no sobre manchas, y se copió del artículo sin volver a leerlo aquí. Lee lo que predice a la latitud de G1 y a la de G3: cambia entre los dos grupos.',
       fields: [
         {
           label:
@@ -225,29 +225,33 @@ export const THE_SUNS_POWER_DEEPER = {
         { label: 'La incertidumbre de la luminosidad (× 10²² W)' },
       ],
     },
-    'zeros-are-not-data': {
-      title: 'Siete filas de cero',
-      body: 'El archivo tiene siete filas más, del 10 al 16 de mayo, con una irradiancia de 0,0 y una incertidumbre de 0,0.',
-      prompt: '¿Qué significan, y qué debe hacerse con ellas?',
+    'seven-more-rows': {
+      title: 'Siete filas más',
+      body: 'Después de los seis días el archivo tiene siete filas más, del 10 al 16 de mayo, cada una con 0,0 y una incertidumbre de 0,0. La media de la pantalla es la media de los seis días.',
+      prompt:
+        'Si esas siete filas se contaran como días en la media, la media&hellip;',
       options: [
-        'Son valores de relleno, no medidas: no había ningún valor. Déjalas fuera de la media',
-        'El Sol no emitió luz esos días: inclúyelas',
-        'Son medidas muy pequeñas: inclúyelas con su incertidumbre de 0,0',
-        'Son errores de los seis días reales: descarta también esos',
+        'bajaría algo más de la mitad: seis días reales y siete ceros dan un promedio muy inferior a cualquier día real, y el resultado sería un error, no una media mejor',
+        'quedaría igual: la media de la pantalla ya las deja fuera, así que nada de ella depende de ellas',
+        'bajaría un pelo, dentro de la incertidumbre que tiene ahora: siete días más solo hacen la media más estable',
+        'subiría hacia el valor verdadero: más días acercan siempre una media a la verdad',
       ],
       misconceptions: [
         {
-          say: 'El Sol no se apaga. Una irradiancia de exactamente 0,0 con una incertidumbre de exactamente 0,0 es como un archivo marca un valor que no tiene, y una media que las incluyera quedaría baja en cientos de W/m².',
+          say: 'La media de la pantalla las deja fuera porque el instrumento lo hace; la pregunta es qué sería si estuvieran dentro. Un cero no suma nada, pero cuenta como un día en el divisor, así que siete de ellos bajarían mucho la media.',
         },
         {
-          say: 'Una incertidumbre de 0,0 daría a esas filas un peso infinito en una media ponderada. Un número que no puede ser una medida no debe serlo en ningún punto de un cálculo.',
+          say: 'Más días hacen una media más estable solo cuando cada uno es una medida de lo mismo. Siete ceros están muy lejos de los seis valores reales, así que bajarían la media mucho más que su incertidumbre, no la reducirían.',
+        },
+        {
+          say: 'Una media se acerca a la verdad solo con medidas reales. Un valor que no es una medida la aleja: aquí, hacia cero.',
         },
       ],
       hints: [
-        '¿Podría un instrumento real medir el Sol exactamente cero y sin ninguna incertidumbre?',
+        'De trece días en una media, ¿cuántos llevarían una medida real y cuántos un cero?',
       ],
       because:
-        'Los valores de relleno marcan datos que faltan. El paquete lo dice y no lleva irradiancia del 10 al 17 de mayo; la media y la luminosidad de arriba usan solo los seis días medidos. Los ceros silenciosos en una serie son una de las formas más comunes de que una media salga mal sin parecerlo.',
+        'La media bajaría algo más de la mitad, a unos 630 W/m² desde 1361: seis días reales de unos 1361 y siete de 0,0 dan 6/13 del valor real, y la luminosidad bajaría con ella. Las siete filas son valores de relleno: 0,0 con una incertidumbre de 0,0 es como el archivo marca un día sin valor, no una medida de ausencia de luz solar (el Sol no se apaga, y una incertidumbre de 0,0 les daría un peso infinito en una media ponderada). La media y la luminosidad de arriba usan solo los seis días medidos. Los ceros silenciosos en una serie son una de las formas más comunes de que una media salga mal sin parecerlo.',
     },
     'the-quoted-uncertainty': {
       title: '¿Qué incertidumbre es mayor?',
@@ -269,14 +273,6 @@ export const THE_SUNS_POWER_DEEPER = {
       ],
       because:
         'El doble. La dispersión de seis días dice cuán bien concuerdan entre sí; la incertidumbre citada del instrumento cubre además lo que comparten. Una afirmación justa de la potencia del Sol con estos días lleva la mayor, cerca de un 0,02 por ciento, y ninguna incluye el cambio real del Sol a lo largo de los días.',
-    },
-    'compare-with-the-nominal': {
-      title: 'Frente al Sol nominal',
-      body: 'La luminosidad solar nominal de la Unión Astronómica Internacional es 3,828 &times; 10<sup>26</sup> W y su temperatura efectiva nominal 5772 K. Lee cuánto se aparta tu luminosidad de la nominal, en porcentaje, y tu temperatura, en kelvin.',
-      fields: [
-        { label: 'La luminosidad frente a la nominal' },
-        { label: 'La temperatura frente a 5772 K' },
-      ],
     },
   },
 };

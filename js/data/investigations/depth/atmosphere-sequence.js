@@ -77,7 +77,9 @@ export const THE_TURNING_SUN_DEEPER = {
       type: 'measure',
       title: 'What the reference law says at each',
       body: `The reference law, Howard, Harvey and Forgach (1990), gives the rate at any latitude with a
-             fixed form, <em>A</em> + <em>B</em> sin<sup>2</sup>(latitude) + <em>C</em> sin<sup>4</sup>(latitude). It was measured on magnetic
+             fixed form, <em>A</em> + <em>B</em> sin<sup>2</sup>(latitude) + <em>C</em> sin<sup>4</sup>(latitude).
+             The coefficients are three fixed numbers: <em>A</em> is the rate at the equator, and <em>B</em> and <em>C</em>
+             say how much slower the Sun turns toward the poles. It was measured on magnetic
              features, not sunspots, and it was typed from the paper and not re-read here. Read what it
              predicts at G1&rsquo;s latitude and at G3&rsquo;s: switch between the two groups.`,
       fields: [
@@ -374,43 +376,52 @@ export const THE_SUNS_POWER_DEEPER = {
       tool: SP({ days: 6, correct: 1 }),
     },
     {
-      sid: 'zeros-are-not-data',
+      sid: 'seven-more-rows',
       after: 'how-sure-is-the-mean',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
-      title: 'Seven rows of zero',
-      body: `The file has seven more rows, 10 to 16 May, with an irradiance of 0.0 and an uncertainty of 0.0.`,
-      prompt: 'What do they mean, and what should be done with them?',
+      title: 'Seven more rows',
+      decides:
+        'Whether seven rows that read 0.0 belong in a mean, by reasoning out what they would do to it before the instrument shows anything.',
+      body: `After the six days the file has seven more rows, 10 to 16 May, each reading 0.0 with an uncertainty
+             of 0.0. The mean on screen is the mean of the six days.`,
+      prompt:
+        'If those seven rows were counted as days in the mean, the mean would&hellip;',
       options: [
-        'They are fill values, not measurements: no value was available. Leave them out of the mean',
-        'The Sun gave out no light on those days: include them',
-        'They are very small measurements: include them with their uncertainty of 0.0',
-        'They are errors in the six real days: throw those out too',
+        'fall by a little more than half: six real days and seven zeros average to well under any real day, and the result would be a mistake, not a better mean',
+        'stay as it is: the mean on screen already leaves them out, so nothing about it depends on them',
+        'fall by a hair, inside the uncertainty it has now: seven more days only make the mean steadier',
+        'rise toward the true value: more days always bring a mean closer to the truth',
       ],
       answer: 0,
       misconceptions: [
         {
-          id: 'zero',
+          id: 'screen',
           option: 1,
-          say: 'The Sun does not switch off. An irradiance of exactly 0.0 with an uncertainty of exactly 0.0 is how a file marks a value it does not have, and a mean that included them would be low by hundreds of W/m².',
+          say: 'The mean on screen leaves them out because the instrument does; the question is what it would be if they were in. A zero adds nothing to a sum but still counts as a day in the divisor, so seven of them would pull the mean down hard.',
         },
         {
-          id: 'weight',
+          id: 'steadier',
           option: 2,
-          say: 'An uncertainty of 0.0 would give those rows infinite weight in a weighted mean. A number that cannot be a measurement must not be one anywhere in a calculation.',
+          say: 'More days make a mean steadier only when each is a measurement of the same thing. Seven zeros are far from the six real values, so they would drag the mean down by far more than its uncertainty, not shrink it.',
+        },
+        {
+          id: 'closer',
+          option: 3,
+          say: 'A mean moves toward the truth only with real measurements. A value that is not a measurement moves it away: here, toward zero.',
         },
       ],
       hints: [
-        'Could any real instrument measure the Sun to be exactly zero with no uncertainty at all?',
+        'Of thirteen days in a mean, how many would carry a real measurement and how many a zero?',
       ],
       because:
-        'Fill values mark missing data. The file says so and carries no irradiance for 10 to 17 May; the mean and the luminosity above use the six measured days only. Silent zeros in a series are one of the commonest ways for a mean to come out wrong without looking wrong.',
+        'The mean would fall by a little more than half, to about 630 W/m² from 1361: six real days of about 1361 and seven of 0.0 give 6/13 of the real value, and the luminosity would follow it down. The seven rows are fill values: 0.0 with an uncertainty of 0.0 is how the file marks a day with no value, not a measurement of no sunlight (the Sun does not switch off, and an uncertainty of 0.0 would give them infinite weight in a weighted mean). The mean and the luminosity above use the six measured days only. Silent zeros in a series are one of the commonest ways for a mean to come out wrong without looking wrong.',
       tool: SP({ days: 6, correct: 1 }),
     },
     {
       sid: 'the-quoted-uncertainty',
-      after: 'zeros-are-not-data',
+      after: 'seven-more-rows',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
@@ -438,46 +449,6 @@ export const THE_SUNS_POWER_DEEPER = {
       ],
       because:
         'Twice as large. The scatter of six days says how well they agree with one another; the instrument’s quoted uncertainty also covers what they share. A fair statement of the Sun’s power from these days has the larger one in it, about 0.02 percent, and neither includes the Sun’s real change over the days.',
-      tool: SP({ days: 6, correct: 1 }),
-    },
-    {
-      sid: 'compare-with-the-nominal',
-      after: 'the-quoted-uncertainty',
-      depth: 'advanced',
-      type: 'measure',
-      title: 'Against the nominal Sun',
-      body: `The International Astronomical Union&rsquo;s nominal solar luminosity is 3.828 &times; 10<sup>26</sup> W and its
-             nominal effective temperature 5772 K. Read how far your luminosity is from the nominal one, in
-             percent, and your temperature, in kelvin.`,
-      fields: [
-        {
-          id: 'diff',
-          label: 'The luminosity against the nominal',
-          unit: '%',
-          want: '0.00',
-        },
-        {
-          id: 'dt',
-          label: 'The temperature against 5772 K',
-          unit: 'K',
-          want: '0.0',
-        },
-      ],
-      validate: v => {
-        if (![v.diff, v.dt].every(Number.isFinite)) return null;
-        if (near(v.diff, 0, 0.02) && near(v.dt, 0, 0.3)) {
-          return {
-            level: 'ok',
-            message:
-              'Within a thousandth of a percent and a hundredth of a kelvin: the six days land on the nominal value. Do not read that as a result that is good to a thousandth of a percent. The quoted uncertainty is about 0.02 percent, and the nominal value is itself a defined round number; the agreement to five digits is partly luck, and what the comparison supports is agreement within about 0.02 percent.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Use 6 days with the correction on, and read the percent in the luminosity row and the K in the temperature row.',
-        };
-      },
       tool: SP({ days: 6, correct: 1 }),
     },
   ],
@@ -523,7 +494,7 @@ const SUN_CONTENT = {
       },
       {
         name: 'Predictions before answers',
-        text: 'Whether the Sun’s own period is shorter or longer than the one the Earth sees is predicted before the sidereal rate is read, and is never marked wrong in the report.',
+        text: 'Whether the Sun’s own period is shorter or longer than the one the Earth sees is predicted before the sidereal rate is read, with no mention of the Earth’s motion in the question; the reveal sets the choice beside the student’s own synodic and sidereal periods and is never marked wrong in the report.',
       },
     ],
     misconceptions: [
@@ -579,7 +550,7 @@ const SUN_CONTENT = {
     placement:
       'In a survey course after the unit on the Sun or on stellar luminosities; it needs no earlier investigation. It supports OpenStax Astronomy 2e chapter 15 (the Sun’s luminosity); the citation is the author’s and has not been checked against the book.',
     overview:
-      'Students read a flux measured by TSIS-1 TIM at the Earth on 4 May 2024 (1338.90 W/m²), bring it to 1 AU with the Earth–Sun distance (1361.60), predict the Sun’s power (about 4 × 10²⁶ W), and read it from the six measured days: 3.828 × 10²⁶ W and 5772 K, the Sun of Color and Temperature. Leaving out the correction gives a luminosity 1.8 percent low. The quantitative depth reads the fall over the days (4.04 at the Earth, 0.86 at 1 AU), the uncertainty of the mean (0.15 W/m²) and why seven rows of 0.0 are fill values. The advanced depth sets the quoted uncertainty (about twice the scatter-based one) beside the mean’s, and compares the result with the nominal solar values.',
+      'Students take a flux measured by TSIS-1 TIM at the Earth on 4 May 2024 (1338.90 W/m²) and bring it to 1 AU with the Earth–Sun distance (1361.60), predict the Sun’s power (about 4 × 10²⁶ W) with that flux in hand, and take it from the six measured days: 3.828 × 10²⁶ W and 5772 K, the Sun of Color and Temperature; the reveal sets the prediction beside their own flux and luminosity. Leaving out the correction gives a luminosity 1.8 percent low. The quantitative depth reads the fall over the days (4.04 at the Earth, 0.86 at 1 AU), the uncertainty of the mean (0.15 W/m²) and asks what counting the file’s seven further rows, which read 0.0, as days would do to the mean (a fall of a little over half, because they are fill values). The advanced depth sets the quoted uncertainty (about twice the scatter-based one) beside the mean’s. The comparison with the nominal solar values was retired: the nominal value was chosen from the same irradiance, so it agreed by construction, and the lesson cites no published satellite-era value to compare with instead.',
     priorKnowledge: [
       'The inverse-square law for light',
       'The area of a sphere',
@@ -602,11 +573,11 @@ const SUN_CONTENT = {
     features: [
       {
         name: 'Power instrument (sun family)',
-        text: 'The TSIS-1 TIM daily irradiance at the Earth, the distance from JPL Horizons, the flux at 1 AU, the mean with its uncertainty, the luminosity and temperature through the radiation kernel with the nominal values beside them, and the cost of leaving out the correction. A note says seven fill rows were left out.',
+        text: 'The TSIS-1 TIM daily irradiance at the Earth, the distance from JPL Horizons, the flux at 1 AU, the mean with its uncertainty, the luminosity and temperature through the radiation kernel with the nominal values beside them, and the cost of leaving out the correction. The days control covers the six measured days, so the file’s seven fill rows can never be selected; a readout row after the last day says the file has seven more rows and that none is in the days above, without saying what they are. The instrument cannot show that row only from one step on without a new control, so the question about them is answered by what the student reasons, not by hiding a row.',
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the fall over the days and its cause, the uncertainty of the mean, and fill values. Advanced: the quoted uncertainty against the mean’s, and the comparison with the nominal Sun.',
+        text: 'Quantitative: the fall over the days and its cause, the uncertainty of the mean, and what counting fill rows as days would do to it. Advanced: the quoted uncertainty against the mean’s.',
       },
       {
         name: 'Predictions before answers',
@@ -632,12 +603,12 @@ const SUN_CONTENT = {
       {
         claim: 'A row of 0.0 is a measurement of no sunlight.',
         response:
-          'In this file seven rows of 0.0 with an uncertainty of 0.0 are fill values; they are left out.',
+          'In this file seven rows of 0.0 with an uncertainty of 0.0 are fill values. Counted as days they would pull the mean of thirteen down to 6/13 of its value; they are left out.',
       },
     ],
     teachingNotes: [
       'The irradiance is the file’s own daily TSIS-1 TIM value at the Earth; the distance is JPL Horizons’. The file’s own 1 AU column differs from this correction by 0.16 W/m² at most, which is under its quoted uncertainty (tests/fixtures/sun/failed-legs.json records the committed bound it exceeded).',
-      'Only six days (4 to 9 May) are measured: the file’s other seven rows are fill values and 17 May is not in it; the investigation says so.',
+      'Only six days (4 to 9 May) are measured: the file’s other seven rows are fill values and 17 May is not in it. The first step says six measured days, thirteen rows in all and that NOAA’s region counts were not retrieved; it leaves what the seven rows are to the quantitative question, and the closing step states it for students who stay in the core. The Turning Sun’s first step states all of it for the series (fourteen pictures; six measured and seven filled irradiance days).',
       'The luminosity treats the Sun as a sphere radiating equally in every direction; 1361 W/m² is not used as a measurement, only as the nominal value to compare with.',
       'The prediction before the instrument reveals the power is held and never marked wrong; students who answer in the wrong units (watts per square meter for watts) are worth a minute, because the area of the sphere is the step that turns one into the other.',
     ],
@@ -645,6 +616,7 @@ const SUN_CONTENT = {
       'What else would have to be done to compare irradiance on two days a year apart?',
       'Why is a luminosity that agrees to a thousandth of a percent with the nominal value not a result that good?',
       'Which of the numbers on the screen would change if the Earth were at 2 AU, and which would not?',
+      'What would you check in a file before averaging a column of it?',
     ],
     extensions: [
       'Add the days one at a time and watch the mean and its uncertainty settle.',
@@ -670,7 +642,7 @@ const SUN_FLOW = {
     {
       from: 'track-the-group',
       to: 'the-sidereal-period',
-      text: 'The synodic rate from the whole track, the prediction, and the correction for the Earth.',
+      text: 'The synodic rate and period taken from the whole track, the prediction, and the correction for the Earth, with the student’s own periods beside the choice.',
     },
     {
       from: 'what-is-a-spot',
@@ -682,12 +654,12 @@ const SUN_FLOW = {
     {
       from: 'a-flux-above-the-air',
       to: 'flux-at-one-au',
-      text: 'A flux measured above the air, and brought to one astronomical unit.',
+      text: 'A flux measured above the air, and brought to one astronomical unit; the student takes the flux at the Earth and at 1 AU from the instrument.',
     },
     {
       from: 'power-predict',
       to: 'power-predict',
-      text: 'The prediction of the Sun’s total power, held until the instrument reveals it.',
+      text: 'The prediction of the Sun’s total power, made with the student’s own flux at 1 AU in hand and held until the instrument reveals it beside it.',
     },
     {
       from: 'luminosity',

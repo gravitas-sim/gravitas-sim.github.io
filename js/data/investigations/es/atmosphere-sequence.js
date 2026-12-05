@@ -260,7 +260,7 @@ export const THE_TURNING_SUN = {
   steps: [
     {
       title: 'Catorce imágenes del Sol',
-      body: 'El 4 de mayo de 2024 el Sol mostraba un puñado de <strong>manchas</strong> oscuras. Durante los trece días siguientes cruzaron su cara. Las imágenes de aquí son una por día, a las 12:00 UT, del Observatorio de Dinámica Solar (crédito SDO/NASA y el equipo científico de HMI). Son <strong>imágenes de vista previa</strong>, hechas para mirarlas: su fuente dice que no son para análisis científico, así que lo que leas de ellas es una lectura didáctica con una incertidumbre, no astrometría. Los dos círculos, G1 y G3, son dos grupos marcados por el autor con una regla declarada; nadie más ha marcado estas imágenes.\n\nPon el día en 1 y luego en 5 y observa G1, una mancha pequeña cerca del centro del disco.',
+      body: 'El 4 de mayo de 2024 el Sol mostraba un puñado de <strong>manchas</strong> oscuras. Durante los trece días siguientes cruzaron su cara. Las imágenes de aquí son una por día, a las 12:00 UT, del Observatorio de Dinámica Solar (crédito SDO/NASA y el equipo científico de HMI). Son <strong>imágenes de vista previa</strong>, hechas para mirarlas: su fuente dice que no son para análisis científico, así que lo que leas de ellas es una lectura didáctica con una incertidumbre, no astrometría. Los dos círculos, G1 y G3, son dos grupos marcados por el autor con una regla declarada; nadie más ha marcado estas imágenes.\n\nLas imágenes son catorce, del 4 al 17 de mayo. La serie de irradiancia que usa El poder del Sol tiene trece filas: seis días medidos (del 4 al 9 de mayo) y siete filas rellenadas. Los recuentos de regiones numeradas de NOAA no se obtuvieron, así que nada de aquí es un recuento de regiones.\n\nPon el día en 1 y luego en 5 y observa G1, una mancha pequeña cerca del centro del disco.',
     },
     {
       title: '¿Hacia dónde van las manchas?',
@@ -274,7 +274,7 @@ export const THE_TURNING_SUN = {
       ],
       misconceptions: [
         {
-          say: 'Una mancha está en un lugar fijo del Sol, y se mueve por la imagen porque el Sol gira. G1 está a 452 píxeles de la izquierda el día 1 y a 912 el día 6.',
+          say: 'Una mancha está en un lugar fijo del Sol, y se mueve por la imagen porque el Sol gira: avanza el día y mira dónde está G1 en cada uno.',
         },
       ],
       hints: ['Mira la posición horizontal de G1 el día 1 y el día 5.'],
@@ -291,7 +291,7 @@ export const THE_TURNING_SUN = {
     },
     {
       title: '¿Cuánto gira en tres días?',
-      body: 'Pon el día en <strong>4</strong> y lee la longitud de G1 en la fila de la <strong>marca del autor</strong>. Luego divide lo que se movió, desde el día 1, entre los tres días transcurridos.',
+      body: 'Pon el día en <strong>4</strong> y lee la longitud de G1 en la fila de la <strong>marca del autor</strong>. Luego calcula cuánto gira cada día, del día 1 al día 4.',
       fields: [
         { label: 'Longitud de G1 el día 4' },
         { label: 'Cuánto giró cada día, del día 1 al día 4 (grados por día)' },
@@ -299,7 +299,7 @@ export const THE_TURNING_SUN = {
     },
     {
       title: 'El seguimiento completo',
-      body: 'El segundo instrumento toma todas las marcas de G1 que no están demasiado cerca del borde (seis días) y ajusta una recta a la longitud frente al tiempo. Lee la <strong>velocidad sinódica</strong>, la velocidad vista desde la Tierra, con su incertidumbre, y el <strong>período sinódico</strong>: lo que tarda una vuelta de 360 grados a esa velocidad.',
+      body: 'Elige <strong>G1</strong> con el primer día 1 y el último día 9. El segundo instrumento toma todas las marcas de G1 que no están demasiado cerca del borde (seis días) y ajusta una recta a la longitud frente al tiempo. Lee la <strong>velocidad sinódica</strong>, la velocidad vista desde la Tierra, con su incertidumbre, y el <strong>período sinódico</strong>: lo que tarda una vuelta de 360 grados a esa velocidad.',
       fields: [
         { label: 'Velocidad sinódica de G1 (grados por día)' },
         { label: 'El período sinódico' },
@@ -307,7 +307,7 @@ export const THE_TURNING_SUN = {
     },
     {
       title: 'El período propio del Sol',
-      body: 'Mientras la mancha giraba, la Tierra también se movía, alrededor del Sol y en el mismo sentido. Los 27,3 días se miden desde un lugar en movimiento.',
+      body: 'Tus 27,3 días son el tiempo desde que una mancha nos mira hasta que la misma mancha vuelve a mirarnos.',
       prompt:
         'El período de rotación propio del Sol, respecto de las estrellas, será&hellip;',
       options: [
@@ -316,10 +316,10 @@ export const THE_TURNING_SUN = {
         'el mismo: la Tierra está demasiado lejos para importar',
       ],
       hints: [
-        'En 27 días la Tierra recorre cerca de la decimotercera parte de su órbita, en el mismo sentido en que gira el Sol.',
+        '¿Se queda quieto el lugar desde el que miras mientras la mancha gira?',
       ],
       because:
-        'Menor. La mancha tiene que girar 360 grados más el ángulo que ha recorrido la Tierra mientras tanto antes de volver a mirarnos. El paso siguiente quita el movimiento de la Tierra de la velocidad.',
+        'Menor. Mientras la mancha giraba, la Tierra se movió alrededor del Sol en el mismo sentido, así que la mancha tiene que girar 360 grados más el ángulo que ha recorrido la Tierra mientras tanto antes de volver a mirarnos. Los 27,3 días se midieron desde un lugar en movimiento. El paso siguiente quita el movimiento de la Tierra de la velocidad.',
     },
     {
       title: 'Respecto de las estrellas',
@@ -367,12 +367,12 @@ export const THE_SUNS_POWER = {
     'Llevar un flujo medido en la Tierra a una unidad astronómica con la distancia Tierra–Sol, y decir por qué hay que hacer la corrección',
     'Convertir un flujo a una unidad astronómica en la luminosidad y la temperatura efectiva del Sol, y compararlas con el Sol de la investigación Color y temperatura',
     'Decir qué incluye y qué no incluye el intervalo de una media de valores diarios',
-    'Leer los valores de relleno de un archivo como datos que faltan, no como medidas de cero',
+    'Decir qué haría a una media contar como medidas de cero las filas de relleno de un archivo, y por qué son datos que faltan',
   ],
   steps: [
     {
       title: 'Luz solar medida sobre el aire',
-      body: 'El instrumento <strong>TSIS-1 TIM</strong> mide la irradiancia total del Sol, toda la luz solar por un metro cuadrado de cara al Sol, sobre la atmósfera. Los valores diarios de aquí son de LASP (crédito LASP/equipo TSIS-1 TIM): los seis días del 4 al 9 de mayo de 2024, los mismos días que las imágenes de El Sol que gira. El archivo tiene siete días más después de ellos, pero valen 0,0 con una incertidumbre de 0,0: son valores de relleno, no medidas (un paso posterior). El instrumento da la irradiancia <strong>en la Tierra</strong>, y la Tierra no siempre está a la misma distancia del Sol.',
+      body: 'El instrumento <strong>TSIS-1 TIM</strong> mide la irradiancia total del Sol, toda la luz solar por un metro cuadrado de cara al Sol, sobre la atmósfera. Los valores diarios de aquí son de LASP (crédito LASP/equipo TSIS-1 TIM): los seis días medidos del 4 al 9 de mayo de 2024, los seis primeros de las catorce imágenes de El Sol que gira. El archivo tiene trece filas en total; el instrumento cubre los seis días medidos, y las otras siete filas aparecen más adelante. Los recuentos de regiones de NOAA de estos días no se obtuvieron. El instrumento da la irradiancia <strong>en la Tierra</strong>, y la Tierra no siempre está a la misma distancia del Sol.',
     },
     {
       title: 'Llévalo a una unidad astronómica',
@@ -384,7 +384,7 @@ export const THE_SUNS_POWER = {
     },
     {
       title: '¿Cuánta potencia en total?',
-      body: 'El Sol envía unos 1361 W por cada metro cuadrado a 1 UA, en todas las direcciones. El área de una esfera de radio 1 UA es de unos 2,8 &times; 10<sup>23</sup> metros cuadrados.',
+      body: 'Tomaste el flujo a 1 UA: la potencia por cada metro cuadrado de una esfera alrededor del Sol, tan lejos de él como la Tierra. El Sol envía esa potencia por cada metro cuadrado de la esfera, en todas las direcciones.',
       prompt: 'La potencia total del Sol, su luminosidad, será de unos&hellip;',
       options: [
         '4 × 10²⁶ W',
@@ -392,13 +392,15 @@ export const THE_SUNS_POWER = {
         '4 × 10³² W',
         '1361 W, igual que el flujo',
       ],
-      hints: ['Multiplica el flujo por el área: 1361 × 2,8 × 10²³.'],
+      hints: [
+        'El flujo es la potencia por un metro cuadrado. ¿Cuántos metros cuadrados tiene la esfera entera?',
+      ],
       because:
         'Unos 4 × 10²⁶ W, 400 billones de billones de vatios: 1361 W por metro cuadrado por 2,8 × 10²³ metros cuadrados. El paso siguiente lo lee en el instrumento con todos los días medidos.',
     },
     {
       title: 'La luminosidad y la temperatura del Sol',
-      body: 'Usa los seis días. El instrumento lleva cada uno a 1 UA, toma la media y multiplica por el área de la esfera. La temperatura es la que necesitaría una superficie negra del tamaño del Sol para irradiar esa potencia. Lee la <strong>luminosidad</strong> en unidades de 10<sup>26</sup> W y la <strong>temperatura efectiva</strong>.',
+      body: 'Usa los seis días, con la corrección activada. El instrumento lleva cada uno a 1 UA, toma la media y multiplica por el área de la esfera. La temperatura es la que necesitaría una superficie negra del tamaño del Sol para irradiar esa potencia. Lee la <strong>luminosidad</strong> en unidades de 10<sup>26</sup> W y la <strong>temperatura efectiva</strong>.',
       fields: [
         { label: 'La luminosidad del Sol (× 10²⁶ W)' },
         { label: 'La temperatura efectiva' },
@@ -406,7 +408,9 @@ export const THE_SUNS_POWER = {
     },
     {
       title: '¿Y si se omite la corrección?',
-      body: 'Desactiva la corrección. La luminosidad sale más baja. La Tierra estaba entre 1,0084 y 1,0096 UA del Sol esos días.',
+      compare:
+        'Pon tu predicción de la potencia del Sol junto a la luminosidad que leíste: el flujo por cada metro cuadrado a 1 UA, por los 2,8 × 10²³ metros cuadrados de una esfera de radio 1 UA, es la potencia total del Sol.',
+      body: 'Desactiva la corrección y lee otra vez la luminosidad. La Tierra estaba entre 1,0084 y 1,0096 UA del Sol esos días.',
       prompt: '¿Por qué sale más baja, y cuánto?',
       options: [
         'La Tierra estaba algo más lejos de 1 UA, así que cada flujo es menor que a 1 UA: un 1,8 por ciento demasiado baja',
@@ -430,7 +434,7 @@ export const THE_SUNS_POWER = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'Un flujo medido en la Tierra se lleva a 1 UA con la distancia, y seis días dan 1361,2 W/m<sup>2</sup> a 1 UA. Multiplicado por el área de una esfera es una luminosidad de 3,828 &times; 10<sup>26</sup> W, y una superficie del tamaño del Sol tendría que estar a 5772 K para irradiarla. La corrección importa: omitirla da una luminosidad un 1,8 por ciento demasiado baja. Los pasos más profundos miran qué muestran los seis días, cuán segura es la media y qué deja fuera.',
+      body: 'Un flujo medido en la Tierra se lleva a 1 UA con la distancia, y seis días dan 1361,2 W/m<sup>2</sup> a 1 UA. Multiplicado por el área de una esfera es una luminosidad de 3,828 &times; 10<sup>26</sup> W, y una superficie del tamaño del Sol tendría que estar a 5772 K para irradiarla. La corrección importa: omitirla da una luminosidad un 1,8 por ciento demasiado baja. La serie tiene trece filas: los seis días medidos que se usan aquí y siete filas rellenadas que no son medidas del Sol. Los pasos más profundos miran qué muestran los seis días, cuán segura es la media y qué deja fuera.',
     },
   ],
 };

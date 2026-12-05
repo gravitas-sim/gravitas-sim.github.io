@@ -608,6 +608,7 @@ function trackRows(f) {
       }),
     },
     {
+      id: 'synRate',
       label: t('sunW.r.row.synodic'),
       value: t('sunW.r.value.rate', {
         r: fix(tr.synodic.rate, 2),
@@ -616,6 +617,7 @@ function trackRows(f) {
       emphasis: true,
     },
     {
+      id: 'synPeriod',
       label: t('sunW.r.row.synodicPeriod'),
       value: t('sunW.r.value.period', { p: fix(tr.synodic.period, 1) }),
     },
@@ -827,6 +829,7 @@ const POWER = {
         }),
       },
       {
+        id: 'earth',
         label: t('sunW.p.row.earth'),
         value: t('sunW.p.value.earth', {
           a: fix(first.fluxEarth, 2),
@@ -842,6 +845,7 @@ const POWER = {
         }),
       },
       {
+        id: 'au',
         label: t('sunW.p.row.au'),
         value: t('sunW.p.value.au', {
           a: fix(at1(first), 2),
@@ -868,6 +872,7 @@ const POWER = {
         }),
       },
       {
+        id: 'lum',
         label: t('sunW.p.row.luminosity'),
         value: t('sunW.p.value.luminosity', {
           l: fix(c.luminosityW / 1e26, 3),
@@ -877,6 +882,7 @@ const POWER = {
         emphasis: true,
       },
       {
+        id: 'teff',
         label: t('sunW.p.row.teff'),
         value: t('sunW.p.value.teff', {
           k: fix(c.teffK, 1),
