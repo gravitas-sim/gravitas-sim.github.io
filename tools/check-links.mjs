@@ -129,12 +129,21 @@ const ROUTES = [
   {
     pattern: /^investigation=([\w-]+)$/,
     what: 'investigation',
-    load: async () =>
-      (
-        await import(
-          pathToFileURL(join(REPO, 'js/data/investigations/manifest.js')).href
-        )
-      ).MANIFEST.map(entry => entry.id),
+    // A retired id still opens: the lesson route answers it as the lesson it
+    // moved into, with a line saying so (js/data/retiredInvestigations.js), and
+    // the teaching page that stays for the period links to it by that id.
+    load: async () => {
+      const [{ MANIFEST }, { RETIRED_INVESTIGATIONS }] = await Promise.all(
+        [
+          'js/data/investigations/manifest.js',
+          'js/data/retiredInvestigations.js',
+        ].map(file => import(pathToFileURL(join(REPO, file)).href))
+      );
+      return [
+        ...MANIFEST.map(entry => entry.id),
+        ...Object.keys(RETIRED_INVESTIGATIONS),
+      ];
+    },
   },
   // An activity launch link (`#activity=<activity>/<format>`, which the
   // adoption pages carry): resolved against the activities and their formats.

@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-236 steps in 88 lessons (of 1216 scene steps in those lessons).
+233 steps in 86 lessons (of 1198 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -37,7 +37,6 @@ of each lesson, for a reader who walks it in order.
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| cluster-membership | 11 | 1 | predict-the-clump |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
@@ -83,7 +82,6 @@ of each lesson, for a reader who walks it in order.
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
 | two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| two-clusters-two-ages | 7 | 2 | which-is-older, fit-a |
 | weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |

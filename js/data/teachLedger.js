@@ -9,6 +9,7 @@ export const TEACH_LEDGER = {
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
+  'cluster-membership': { decision: true },
   'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
   'design-the-schedule': {
@@ -124,6 +125,7 @@ export const TEACH_LEDGER = {
     },
   },
   'twelve-nights': { decision: true },
+  'two-clusters-two-ages': { decision: true },
   'two-periodograms': { decision: true },
   'wanderers-on-the-sky': { decision: true },
   'what-a-spectrum-is-made-of': { decision: true },

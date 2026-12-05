@@ -39,6 +39,7 @@ the release rather than in the tag.
 
 ### Changed
 
+- Cluster Membership by Motion no longer states what a cluster's motion looks like before it asks, and drops the step that had the student take the reciprocal of a parallax the panel had just shown. Two Clusters, Two Ages now asks whether a more metal-poor assumption makes the same stars older, and whether the two clusters swap order, before the student takes the ages and distances at two assumed metallicities from the panel, asks whether the interval will warn once binaries are added before showing it, and takes over what Populations I and II taught: what a metallicity of minus a half means and, with the evolution panel, which stars of a twelve-billion-year-old population are left and the mass at their turnoff. The three lessons keep a quiet canvas. Populations I and II is retired into Two Clusters, Two Ages: its link opens that lesson and says so, answers saved under its steps read as an earlier version, an assignment or course pin naming it tells the instructor the lesson moved, and its Library entry and teaching page stay for the support period; the record that carries a retired lesson (`js/data/retiredInvestigations.js`) is new (visible, instructional).
 - The Turning Sky and The Sun Through the Year ask the student to choose the star, the latitude or the date and to find the rule from readings taken off the instrument: any star at any latitude gives the nightly shift, any solstice-week date gives the highest and lowest noon Sun, and the tilt and the distance are tested with everything else held. Six steps have new ids and their earlier answers show as "answered in an earlier version" (Prompt 376; register rows D-R4-376-01 to 05; visible, instructional). Plan a Night loses a leaking option, and all three lessons open on a quiet canvas without the staged Sun; each loads about 65 to 90 kB less on a cold visit (local figures).
 - Inside a Star, Scaling the Main Sequence and The Limit ask the student to predict before a control moves and to choose the settings of the test: four settings of mass and radius with one slider moved between each pair (Inside a Star), each law used on the wrong stars and the low-mass line carried to a mass the fits left out (Scaling the Main Sequence), and a model white dwarf's radius matched to a measured one, with its mass read against the measured mass (The Limit; the measured figures are approximate and uncited). The readings are taken by button from the instruments' rows, one row was added to the polytrope instrument (the central temperature in millions of kelvin), the canvas is quiet in all three, and the steps they replaced show an earlier answer as "answered in an earlier version".
 - From Star to Remnant now has the student slide the initial mass to find the zone in which the remnant is not certain before the odds are read as a chance, and asks what a 50 percent is and is not; When a Star Explodes asks for the share of the collapse's energy in the blast before any energy is shown and grades it against the student's own binding energy; How Old Is This White Dwarf? no longer states the age its next step reads. The three lessons keep a quiet canvas. Answers under the retired steps (`read-the-odds`, `ranges-not-edges`, `the-share-in-the-blast`) show as "answered in an earlier version" (register rows D-R4-380-01 to 05; visible and instructional).
@@ -620,11 +621,11 @@ The Observatory's image measurement train (Prompts 179 to 182, 184, 186 to 189, 
 **Gravitas 2.0.0.** Gravitas grows from a gravity sandbox with 22 guided
 investigations into a browser laboratory: <!--fact:scenarios-->61<!--/fact-->
 sandbox scenarios, <!--fact:libraryInvestigations-->146<!--/fact--> guided
-investigations (<!--fact:investigations-->124<!--/fact--> that run in the
+investigations (<!--fact:investigations-->123<!--/fact--> that run in the
 simulation and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab), a shared shell, a Library, a
 workspace for each student's own work, an instructor path from adoption page to
-gradebook file, <!--fact:instructorDocuments-->1222<!--/fact--> generated
+gradebook file, <!--fact:instructorDocuments-->1211<!--/fact--> generated
 instructor documents, a public validation suite
 of <!--fact:physicsChecks-->517<!--/fact--> checks, and authoring tools
 (Scenario Studio, Investigation Composer, course packs and an extension SDK).
@@ -2277,7 +2278,7 @@ listed here because this is the release that first carries it.
 - **An instructor portal that explains itself.** `/instructors/` states what is
   behind the passphrase before asking for it, says plainly what client-side
   encryption on a static host can and cannot promise, and presents the
-  <!--fact:instructorDocuments-->1222<!--/fact--> documents grouped by investigation
+  <!--fact:instructorDocuments-->1211<!--/fact--> documents grouped by investigation
   with their kind and size. A wrong passphrase and a missing bundle now report
   as the different problems they are.
 - **Dual licensing.** The code is MIT; the original educational material is
@@ -2344,7 +2345,7 @@ listed here because this is the release that first carries it.
   uncertainty, the target and the observing configuration.
 - **Offline support.** A service worker precaches the application shell, the
   <!--fact:scenarios-->61<!--/fact--> scenario thumbnails and all
-  <!--fact:investigations-->124<!--/fact--> English lessons, so a class keeps
+  <!--fact:investigations-->123<!--/fact--> English lessons, so a class keeps
   working when the room's wifi drops. The cache name is a content hash, so a
   build invalidates it. See [OFFLINE_AND_LOW_END.md](OFFLINE_AND_LOW_END.md).
 - **A measured low-end quality tier.** Chosen from the frame rate the machine
@@ -2353,8 +2354,8 @@ listed here because this is the release that first carries it.
   off.
 - **An investigation authoring toolchain.** `npm run author:check` validates
   every lesson and every one of the
-  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1566<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
   scaffolds a lesson with its translation shadow and instructor stub;
   `?author=<lesson>&step=<n>` opens any step with diagnostics without touching
   a student's saved progress; and a browser walker exercises every step of

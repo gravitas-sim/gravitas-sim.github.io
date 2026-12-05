@@ -1200,16 +1200,6 @@ export const DISCOVERY = {
     },
     courseLevel: 'majors',
   },
-  'populations-i-and-ii': {
-    audience: 'intro',
-    mathematics: 'logarithms',
-    prerequisites: ['two-clusters-two-ages'],
-    textbook: {
-      chapter: 22,
-      section: null,
-    },
-    courseLevel: 'majors',
-  },
   'spectra-tell-temperature-and-gravity': {
     audience: 'intro',
     mathematics: 'algebra',

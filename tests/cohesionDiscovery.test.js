@@ -54,10 +54,10 @@ describe('the sequences', () => {
     expect(LIB.sequences.some(s => s.id === 'stars-in-depth')).toBe(false);
     expect(LIB.sequenceAliases['stars-in-depth']).toBe('light-and-stars');
     const light = LIB.sequences.find(s => s.id === 'light-and-stars');
-    expect(light.entries).toHaveLength(25);
+    expect(light.entries).toHaveLength(24);
     expect(light.tiers).toEqual([{ id: 'deeper', at: 13 }]);
     // The path is what the sequence was; nothing of either was dropped.
-    expect(new Set(light.entries).size).toBe(25);
+    expect(new Set(light.entries).size).toBe(24);
   });
 
   test('every alias names a sequence that exists, and no sequence still carries an alias id', () => {

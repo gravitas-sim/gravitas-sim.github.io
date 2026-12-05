@@ -34,7 +34,6 @@ import { handInName } from '../handInName.js';
  * @property {(name: string) => void} setStudentName - Remember the name
  * @property {(token: string) => void} showToken - Put a token in the dialog
  * @property {() => string} getStudentName - The saved name
- * @property {(blob: Blob, name: string) => void} saveFile - Hand the browser a file
  * @property {(restored: Object) => void} restoreInto - Become a restored
  *   progress: set the state, save, go to its step
  * @property {Object} lib - Functions the engine already holds: t, getLocale,
@@ -138,13 +137,25 @@ export async function revealToken(host) {
   els.token.select();
 }
 
+/** A file the browser saves. */
+function saveFile(blob, name) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
 /**
  * Save the token as a text file, named as the report is.
  * @param {FinishHost} host - The engine's side
  */
 export function saveToken(host) {
   const els = host.elements();
-  host.saveFile(
+  saveFile(
     new Blob([`${els.token.value}\n`], { type: 'text/plain' }),
     handInName(els.nameInput.value.trim(), host.state().active.id, 'token')
   );
@@ -316,7 +327,7 @@ export async function downloadBackup(host) {
   const blob = new Blob([JSON.stringify(payload, null, 2)], {
     type: 'application/json',
   });
-  host.saveFile(blob, backup.backupFilename(active));
+  saveFile(blob, backup.backupFilename(active));
   announce(t('inv.backup.downloaded'));
 }
 
@@ -353,7 +364,11 @@ export async function restoreBackup(host, file) {
     return;
   }
 
-  if (data.lesson.id !== active.id) {
+  // A backup made under a retired id restores into the lesson it moved into.
+  if (
+    data.lesson.id !== active.id &&
+    !(await import('./retiredFrom.js')).movedInto(data.lesson.id, active.id)
+  ) {
     toast(
       t('inv.backup.wrongLesson', {
         backup: data.lesson.title || data.lesson.id,

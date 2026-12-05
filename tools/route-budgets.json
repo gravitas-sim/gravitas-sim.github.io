@@ -76,11 +76,11 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1225.4,
-        "requests": 48
+        "kb": 1227.6,
+        "requests": 49
       },
       "course-home": {
-        "kb": 326.0,
+        "kb": 326.4,
         "requests": 20
       },
       "lab3d": {
@@ -116,8 +116,8 @@
         "requests": 6
       },
       "course-packs": {
-        "kb": 766.5,
-        "requests": 46
+        "kb": 768.4,
+        "requests": 47
       },
       "sky": {
         "kb": 116.2,

@@ -11,8 +11,7 @@
     ["steps.internal-velocity.unit","km/s"],
     ["steps.expected-field.unit",""],
     ["steps.read-the-distance.fields.0.unit","mas"],
-    ["steps.read-the-distance.fields.1.unit","kpc"],
-    ["steps.distance-by-hand.unit","kpc"]
+    ["steps.read-the-distance.fields.1.unit","kpc"]
    ],
    "numbered": [
     ["steps.measure-the-cluster.fields.2.label","Stars above 0.5"],
@@ -44,12 +43,6 @@
     "answer": "487",
     "tolerance": "3",
     "unit": ""
-   },
-   {
-    "sid": "distance-by-hand",
-    "answer": "2.6",
-    "tolerance": "0.05",
-    "unit": "kpc"
    }
   ],
   "decimals": []

@@ -24,6 +24,10 @@ const load = rel => import(pathToFileURL(path.join(REPO, rel)).href);
 export async function routeTables() {
   const ids = list => new Set(list.map(x => x.id));
   const { MANIFEST } = await load('js/data/investigations/manifest.js');
+  // A retired id opens the lesson it moved into (js/data/retiredInvestigations.js).
+  const { RETIRED_INVESTIGATIONS } = await load(
+    'js/data/retiredInvestigations.js'
+  );
   const { ACTIVITIES } = await load('js/data/activities.js');
   const { FIXTURES } = await load('js/observatory/fixtures.js');
   const { SUITES } = await load('js/observatory/guides/suites.js');
@@ -36,7 +40,10 @@ export async function routeTables() {
   for (const s of SUITES)
     for (const g of (await s.load()).GUIDES) observatory.add(g.id);
   return {
-    lessons: ids(MANIFEST),
+    lessons: new Set([
+      ...ids(MANIFEST),
+      ...Object.keys(RETIRED_INVESTIGATIONS),
+    ]),
     activities: new Set(
       ACTIVITIES.flatMap(a => a.formats.map(f => `${a.id}/${f.id}`))
     ),

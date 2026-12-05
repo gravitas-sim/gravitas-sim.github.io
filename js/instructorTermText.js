@@ -83,6 +83,7 @@ export const WORDS = {
     'st.moved': 'now comes from another package',
     'st.unpinned': 'had no pin',
     'st.missing': 'no longer in Gravitas',
+    'st.retired': 'the investigation moved into another one',
     'st.unchecked': 'not checked here',
     'r.keys.term':
       "Activities renewed: {n}. Each has a new code and the term in its title, so this term's reports, and the answers students keep for them, stay apart from last term's.",
@@ -168,6 +169,7 @@ export const WORDS = {
     'st.moved': 'ahora viene de otro paquete',
     'st.unpinned': 'no tenía fijación',
     'st.missing': 'ya no está en Gravitas',
+    'st.retired': 'la investigación pasó a otra',
     'st.unchecked': 'no se comprobó aquí',
     'r.keys.term':
       'Actividades renovadas: {n}. Cada una tiene un código nuevo y el periodo en su título, así que las entregas de este periodo, y las respuestas que los estudiantes guardan, quedan aparte de las del periodo pasado.',

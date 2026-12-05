@@ -317,17 +317,17 @@
     "pin:unpinned"
   ],
   "totals": {
-    "investigations": 124,
-    "steps": 2036,
+    "investigations": 123,
+    "steps": 2031,
     "activityCuts": 6,
     "lessonTokens": 186,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 384,
-      "predict": 220,
-      "measure": 545,
+      "read": 382,
+      "predict": 223,
+      "measure": 544,
       "ellipse": 1,
-      "question": 743,
+      "question": 738,
       "explore": 142,
       "wedges": 1
     }

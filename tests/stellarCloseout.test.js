@@ -26,10 +26,6 @@ import {
   WHEN_A_STAR_EXPLODES_ES as BOOM_ES,
   WHEN_A_STAR_EXPLODES_DEEPER as BOOM_DEEP,
   WHEN_A_STAR_EXPLODES_DEEPER_ES as BOOM_DEEP_ES,
-  POPULATIONS_I_AND_II as POP,
-  POPULATIONS_I_AND_II_ES as POP_ES,
-  POPULATIONS_I_AND_II_DEEPER as POP_DEEP,
-  POPULATIONS_I_AND_II_DEEPER_ES as POP_DEEP_ES,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY as SPEC,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_ES as SPEC_ES,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER as SPEC_DEEP,
@@ -58,7 +54,6 @@ const LESSONS = [
   [HR, HR_ES, HR_DEEP, HR_DEEP_ES],
   [LIFE, LIFE_ES, LIFE_DEEP, LIFE_DEEP_ES],
   [BOOM, BOOM_ES, BOOM_DEEP, BOOM_DEEP_ES],
-  [POP, POP_ES, POP_DEEP, POP_DEEP_ES],
   [SPEC, SPEC_ES, SPEC_DEEP, SPEC_DEEP_ES],
 ];
 const all = LESSONS.flatMap(([l, , d]) => [...l.steps, ...d.steps]);
@@ -228,40 +223,6 @@ describe('When a Star Explodes: the numbers the steps state', () => {
     // the same energy from the kernel: efficiency 0.007, a tenth of the mass
     const kernel = nuclearTimescaleYr(1, 1) * 3.156e7 * 3.828e26;
     expect(near(kernel / E, 1, 0.01)).toBe(true);
-  });
-});
-
-describe('Populations I and II: the numbers the steps state', () => {
-  test('[Fe/H] of -0.5 is 32 percent of the Sun’s ratio', () => {
-    expect(Number((100 * 10 ** -0.5).toPrecision(2))).toBe(32);
-  });
-  test('cluster A is 3.35 Gyr at -0.5 and 1.47 at 0, a ratio of 2.29; the grader refuses the order reversed', () => {
-    const s = step('the-same-stars-three-ways');
-    expect(s.validate({ poor: fits.Am.age, rich: fits.A0.age }).level).toBe(
-      'ok'
-    );
-    expect(s.validate({ poor: fits.A0.age, rich: fits.Am.age }).level).toBe(
-      'error'
-    );
-    const n = step('the-age-ratio');
-    expect(near(fits.Am.age / fits.A0.age, n.answer, n.tolerance)).toBe(true);
-    expect(Number((fits.Am.age / fits.A0.age).toPrecision(3))).toBe(n.answer);
-  });
-  test('the distance modulus moves from 11.86 to 12.43: 29.6 percent', () => {
-    expect(near(fits.Am.dm, 11.86, 0.01)).toBe(true);
-    expect(near(fits.A0.dm, 12.43, 0.01)).toBe(true);
-    const pct = 100 * (10 ** ((fits.A0.dm - fits.Am.dm) / 5) - 1);
-    const n = step('the-distance-moves-too');
-    expect(near(pct, n.answer, n.tolerance)).toBe(true);
-    expect(Number(pct.toPrecision(3))).toBe(n.answer);
-  });
-  test('a 12 Gyr population has a turnoff of 0.94 solar masses on these tracks', () => {
-    const k = power('m050', 'm100', 0.5, 1);
-    const M = (ms('m100') / 1e9 / 12) ** (1 / k);
-    const n = step('the-turnoff-of-an-old-population');
-    expect(near(M, n.answer, n.tolerance)).toBe(true);
-    expect(Number(M.toPrecision(2))).toBe(n.answer);
-    expect(near(k, 3.28, 0.01)).toBe(true);
   });
 });
 

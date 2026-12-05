@@ -125,7 +125,8 @@ test.describe('the default view', () => {
     const light = page.locator('#libResults .lib-group').first();
     await expect(light.locator('h2')).toHaveText('Light and stars');
     await expect(light.locator('h3')).toHaveText('In depth');
-    await expect(light.locator('.lib-card')).toHaveCount(25);
+    // 24 once Populations I and II is folded into Two Clusters, Two Ages.
+    await expect(light.locator('.lib-card')).toHaveCount(24);
     await expect(page.locator('#libSequence')).toHaveValue('light-and-stars');
   });
 
