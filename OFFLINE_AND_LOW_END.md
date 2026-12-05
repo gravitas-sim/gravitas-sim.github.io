@@ -52,16 +52,16 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1088 | 17.0 MB |
-| Images | 122 | 830 KB |
+| JavaScript | 1090 | 17.0 MB |
+| Images | 125 | 850 KB |
 | Stylesheets | 10 | 520 KB |
 | Fonts | 6 | 100 KB |
 | Panel markup | 11 | 80 KB |
 | Pages | 12 | 340 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1265** | **19.7 MB** |
+| **Total** | **1270** | **19.7 MB** |
 
-Of those, 911 are core (the install fails without them), 130 optional (installed with them; a missing one is reported and costs nothing) and 224 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1041 files.
+Of those, 913 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 224 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1046 files.
 
 Gzipped, as Pages serves it, the whole is about 6 MB.
 
@@ -141,11 +141,11 @@ visited: offline the reader is sent to the application, Prompt 284); the physics
 the `/validation/` page runs on demand; and `social-card.png` (only ever
 fetched by a link unfurler).
 
-### Which of the <!--fact:investigations-->123<!--/fact--> lessons
+### Which of the <!--fact:investigations-->120<!--/fact--> lessons
 
 Each lesson is one dynamically imported file, so this is a real decision.
 
-**All but three of the <!--fact:investigations-->123<!--/fact--> English bodies are precached** (the
+**All but three of the <!--fact:investigations-->120<!--/fact--> English bodies are precached** (the
 three are the measurement and claim investigations, D-R10-67), about a tenth of the
 payload. The reasoning: the lesson a class is already in when the wifi dies is
 by definition already fetched, so precaching buys nothing there. What it buys is
@@ -154,7 +154,7 @@ runtime cache has nothing. A tenth of the payload to remove that cliff is worth
 it, and picking a favorite subset would be guessing which lesson a class is
 about to want.
 
-**The <!--fact:spanishShadows-->126<!--/fact--> Spanish shadows are not**: they are only ever fetched
+**The <!--fact:spanishShadows-->123<!--/fact--> Spanish shadows are not**: they are only ever fetched
 when the interface is in Spanish. `js/offline.js` asks the worker to warm all
 of them the moment the language is switched and on every open in Spanish; the
 worker fetches only the ones its cache lacks, so a second visit costs no

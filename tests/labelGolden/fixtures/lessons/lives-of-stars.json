@@ -41,6 +41,8 @@
     ["steps.massive-versus-sun.fields.1.unit","L☉"],
     ["steps.massive-versus-sun.fields.2.unit","Gyr"],
     ["steps.massive-versus-sun.fields.3.unit","Myr"],
+    ["steps.the-slope-changes.unit",""],
+    ["steps.the-turnoff-as-a-clock.unit","M☉"],
     ["steps.the-neutron-star.fields.0.unit","M☉"],
     ["steps.the-neutron-star.fields.1.unit","M☉"],
     ["steps.the-black-hole.fields.0.unit","M☉"],
@@ -71,7 +73,20 @@
   }
  },
  "numeric": {
-  "answers": [],
+  "answers": [
+   {
+    "sid": "the-slope-changes",
+    "answer": "3.23",
+    "tolerance": "0.1",
+    "unit": ""
+   },
+   {
+    "sid": "the-turnoff-as-a-clock",
+    "answer": "1.63",
+    "tolerance": "0.06",
+    "unit": "M☉"
+   }
+  ],
   "decimals": [
    [
     "compare-two-moments.lumRatio",

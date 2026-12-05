@@ -24,6 +24,7 @@ export default {
     'Explicar por qué las estrellas más pesadas terminan de otro modo que el Sol, y por qué no todas terminan igual entre sí',
     'Decir por qué un agujero negro no tiene sitio en este diagrama',
     'Nombrar una limitación de los modelos sobre los que se apoya toda la investigación',
+    'Decir que la vida en la secuencia principal no es una sola potencia de la masa, y cómo las estrellas que dejan la secuencia principal en un cúmulo dan su edad',
   ],
   steps: {
     'three-futures': {
@@ -310,7 +311,7 @@ export default {
         { label: 'Estrella de 0,2 M☉, luminosidad a 4,6 Gyr' },
         { label: 'Cuántas veces más brillante es la tipo Sol' },
       ],
-      tip: 'Comparar a la misma edad y comparar a la misma fracción de una vida son experimentos distintos y responden a preguntas distintas. El paso 31 te pide elegir uno a propósito.',
+      tip: 'Comparar a la misma edad y comparar a la misma fracción de una vida son experimentos distintos y responden a preguntas distintas. La comparación que diseñas cerca del final te pide elegir uno a propósito.',
     },
     'predict-massive-lifetime': {
       stage: { stars: [{ name: 'La estrella' }] },
@@ -376,7 +377,7 @@ export default {
         'la envoltura colapsa primero y aplasta el núcleo',
       ],
       because:
-        'Se separan. El núcleo colapsa en cosa de un segundo hasta algo de unas decenas de kilómetros; si la envoltura sale despedida es una pregunta aparte con una respuesta aparte, y no siempre es que sí. Donde la explosión tiene éxito, los restos y el remanente son dos objetos distintos con dos destinos distintos: los restos enriquecen el medio interestelar, el remanente se queda. Donde falla, la envoltura vuelve a caer y no hay ninguna supernova brillante. Los pasos 27 y 29 son esos dos casos.',
+        'Se separan. El núcleo colapsa en cosa de un segundo hasta algo de unas decenas de kilómetros; si la envoltura sale despedida es una pregunta aparte con una respuesta aparte, y no siempre es que sí. Donde la explosión tiene éxito, los restos y el remanente son dos objetos distintos con dos destinos distintos: los restos enriquecen el medio interestelar, el remanente se queda. Donde falla, la envoltura vuelve a caer y no hay ninguna supernova brillante. La estrella de neutrones y el agujero negro, en los pasos siguientes, son esos dos casos.',
       tip: 'Esta es una predicción sobre la receta de final del modelo, no sobre la traza: la traza ya se ha detenido aquí, y la lectura lo dice.',
     },
     'the-neutron-star': {

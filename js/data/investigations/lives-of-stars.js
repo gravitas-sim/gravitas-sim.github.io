@@ -107,6 +107,9 @@ const THREE_FUTURES = [
 /** The comparison stage. */
 const stage = (extra = {}) => ({ id: 'stellar-compare', ...extra });
 
+/** A step this lesson took over from a retired lesson, and what took its place. */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
 const LIVES_OF_STARS = {
   id: 'lives-of-stars',
   // Its own card, drawn from the lesson's own opening stage by
@@ -126,7 +129,47 @@ const LIVES_OF_STARS = {
   prerequisites: [],
   tags: ['stars', 'stellar-evolution'],
   lock: { placement: true, inspector: false, areaSweep: false },
+  depths: ['core', 'quantitative', 'advanced'],
   retired: {
+    // The steps of A Star's Life in Numbers, retired into this lesson
+    // (js/data/retiredInvestigations.js). The one-solar-mass and twenty-solar-mass
+    // lifetimes are read here at steps 22 and 23; its two deeper steps on the
+    // exponent and the turnoff clock are this lesson's deeper steps.
+    'fuel-and-rate': gone(
+      'predict-massive-lifetime',
+      'A main-sequence lifetime is a supply of fuel divided by the rate it is used.',
+      'La vida en la secuencia principal es una reserva de combustible dividida por la tasa a la que se gasta.'
+    ),
+    'which-lives-longer': gone(
+      'predict-massive-lifetime',
+      'A star of 20 solar masses has 20 times the hydrogen of the Sun: how long does its main sequence last?',
+      'Una estrella de 20 masas solares tiene 20 veces el hidrógeno del Sol: ¿cuánto dura su secuencia principal?'
+    ),
+    'a-sun-like-life': gone(
+      'massive-versus-sun',
+      'Read the main-sequence lifetime of a one solar mass star from the This phase row.',
+      'Leer en la fila Esta fase la vida en la secuencia principal de una estrella de una masa solar.'
+    ),
+    'a-heavy-life': gone(
+      'massive-versus-sun',
+      'Read the main-sequence lifetime of a 20 solar mass star from the This phase row.',
+      'Leer en la fila Esta fase la vida en la secuencia principal de una estrella de 20 masas solares.'
+    ),
+    'why-the-heavy-one-is-short': gone(
+      'massive-versus-sun',
+      'What explains that a star with 20 times the fuel has a main sequence a thousand times shorter.',
+      'Qué explica que una estrella con 20 veces el combustible tenga una secuencia principal mil veces más corta.'
+    ),
+    'what-the-lifetimes-say': gone(
+      'massive-versus-sun',
+      'What the two lifetimes say about the heaviest stars of a cluster.',
+      'Qué dicen las dos vidas sobre las estrellas más pesadas de un cúmulo.'
+    ),
+    'the-ratio': gone(
+      'massive-versus-sun',
+      'Divide the main-sequence lifetime of the one solar mass star by that of the 20 solar mass star.',
+      'Dividir la vida en la secuencia principal de la estrella de una masa solar entre la de la estrella de 20 masas solares.'
+    ),
     arriving: {
       to: 'compare-two-moments',
       release: '3.1',
@@ -160,6 +203,7 @@ const LIVES_OF_STARS = {
     'Explain why the heaviest stars end differently from the Sun, and why not all of them end the same way as each other',
     'Say why a black hole has no place on this diagram',
     'Name a limitation of the models the whole investigation is built on',
+    'Say that the main-sequence lifetime is not one power of the mass, and how the stars leaving the main sequence in a cluster give its age',
   ],
   steps: [
     // -----------------------------------------------------------------------
@@ -1011,7 +1055,7 @@ const LIVES_OF_STARS = {
         hide: ['order'],
         capture: true,
       }),
-      tip: 'Comparing at the same age and comparing at the same fraction of a life are different experiments and answer different questions. Step 31 asks you to pick one deliberately.',
+      tip: 'Comparing at the same age and comparing at the same fraction of a life are different experiments and answer different questions. The comparison you design near the end asks you to pick one deliberately.',
     },
     {
       sid: 'predict-massive-lifetime',
@@ -1146,7 +1190,7 @@ const LIVES_OF_STARS = {
       ],
       answer: 2,
       because:
-        'They part company. The core collapses in about a second to something a few tens of kilometers across; whether the envelope is expelled is a separate question with a separate answer, and it is not always yes. Where the explosion succeeds, the ejecta and the remnant are two different objects with two different fates: the ejecta enrich the interstellar medium, the remnant stays. Where it fails, the envelope falls back in and there is no bright supernova at all. Steps 27 and 29 are those two cases.',
+        'They part company. The core collapses in about a second to something a few tens of kilometers across; whether the envelope is expelled is a separate question with a separate answer, and it is not always yes. Where the explosion succeeds, the ejecta and the remnant are two different objects with two different fates: the ejecta enrich the interstellar medium, the remnant stays. Where it fails, the envelope falls back in and there is no bright supernova at all. The neutron star and the black hole, in the next steps, are those two cases.',
       tool: evol({ track: 'm1000', at: 0.02, autoplay: false }),
       tip: 'This is a prediction about the model&rsquo;s endpoint prescription, not about the track — the track has already stopped by here, and the readout says so.',
     },

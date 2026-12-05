@@ -563,8 +563,8 @@ export const NEVER_PRECACHED = [
   /^images\/investigations\/the-metallicity-term\.webp$/,
   /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(the-metallicity-term|variables-ii-sequence)\.js$/,
   // Prompt 224: the five stellar closeout investigations and their one closure file (D-R10-224-01).
-  /^images\/investigations\/(reading-the-hr-diagram|a-stars-life-in-numbers|when-a-star-explodes|spectra-tell-temperature-and-gravity)\.webp$/,
-  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(reading-the-hr-diagram|a-stars-life-in-numbers|when-a-star-explodes|spectra-tell-temperature-and-gravity|stellar-sequence)\.js$/,
+  /^images\/investigations\/(when-a-star-explodes)\.webp$/,
+  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(when-a-star-explodes|stellar-sequence)\.js$/,
   /^(js\/variablesIIWidgets\.js|js\/variablesIIField\.js|js\/i18n\/(en|es)\.variablesII\.js|js\/kernels\/variables\/(features|plz|plzCited)\.js)$/,
   // Prompt 231: the four exoplanet closeout investigations and their one closure file (D-R10-231-01).
   /^images\/investigations\/(one-planet-every-method|what-kinds-of-planets-exist|the-transit-that-was-a-star|planning-a-transit-campaign)\.webp$/,

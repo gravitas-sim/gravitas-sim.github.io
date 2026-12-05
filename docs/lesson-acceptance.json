@@ -1061,7 +1061,8 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["longer-or-shorter", "the-sidereal-period"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which way the spots go, whether the Sun's own period is shorter, the same or longer than the 27.3 days the Earth sees before the correction is made, and, deeper, whether two groups settle that the Sun is not a solid ball (they suggest it) and why three coefficients cannot be fitted from two latitudes; the instrument refuses the three-coefficient fit and the student says why.",
+      "canvas": ["quiet"],
       "leakFree": false
     },
     "the-suns-power": {
@@ -1071,9 +1072,10 @@
       "quantity": "the Sun's luminosity from the first days of the TSIS-1 TIM series corrected to one astronomical unit, in units of 1e26 W: 3.829 from two days and 3.828 from six",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["power-predict", "luminosity"],
+      "loop": ["power-predict", "forget-the-au"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which of four statements about the Sun's total power to commit to after the flux at 1 AU is in hand, and, in the deeper steps, whether seven rows that read 0.0 belong in a mean, reasoned out as a direction and a size before any instrument row shows it; a student who reads the instrument's mean, which already leaves them out, instead of reasoning is told what the question is.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "the-gaps-in-the-belt": {
@@ -1324,24 +1326,26 @@
       "centralExperimentId": "ce.two-stars-eclipsing",
       "object": "panel:eclipse-curve",
       "control": "eclipse-curve/J",
-      "quantity": "the depth of the primary eclipse, in percent of the light of the pair, for two stars that eclipse each other nearly edge on: 48.3 at a surface brightness ratio of 0.55 and 40.7 at 1, the deeper eclipse being the one that hides the hotter star",
+      "canvas": ["quiet"],
+      "quantity": "the depth of the primary eclipse, in percent of the light of the pair, for two stars of the same size that eclipse each other edge on, as the surface brightness ratio is set below and above 1: the primary is the deeper eclipse while star 2 is the cooler and the secondary once it is the hotter, the deeper eclipse being the one that hides the hotter star",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-eclipse-is-deeper", "the-two-depths"],
+      "loop": ["which-eclipse-is-deeper", "set-the-brightness-ratio"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two values of the surface brightness ratio to set (one below 1 and one above, every other slider left where it opened, each depth taken by button with the setting it was read at), which eclipse is the deeper in each (a wrong one is refused in words); then which two radius ratios to set with the brightness held, and which eclipse has the flat bottom in each; and, deeper, the inclination below which the eclipses vanish, worked out first and then hunted with the slider.",
       "leakFree": true
     },
     "weighing-the-stars-for-real": {
       "centralExperimentId": "ce.weighing-the-stars-for-real",
       "object": "panel:masses-minimum",
       "control": "masses-minimum/inc",
+      "canvas": ["quiet"],
       "quantity": "the mass that star 1 would have at the tilt you choose, for a pair whose velocities give a minimum of 0.58 solar masses: 0.58 at 90 degrees (edge on) and 1.19 at 52 degrees, the velocities alone fixing only the minimum",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["who-moves-faster", "read-the-amplitudes"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which tilt to assume for a pair that never eclipses (the student sets the inclination the step names and reads what the masses would be, then reads the masses at the tilt the later step names), and why an eclipse is what fixes it; the deeper steps each name what the student decides (`decides`), and the steps that are arithmetic on readings say so.",
       "leakFree": true
     },
     "how-fast-does-the-star-spin": {
@@ -1516,30 +1520,6 @@
       "decision": "unreviewed",
       "leakFree": true
     },
-    "reading-the-hr-diagram": {
-      "centralExperimentId": "ce.reading-the-hr-diagram",
-      "object": "panel:cluster-fit",
-      "control": "cluster-fit/feh",
-      "quantity": "the distance modulus of cluster A from a fit of isochrones at the assumed metallicity, in magnitudes: 12.10 at [Fe/H] -0.25 (2.6 kiloparsecs) and 12.43 at 0, the metallicity being stated and never fitted",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-region", "distance-puts-it-there"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
-    "a-stars-life-in-numbers": {
-      "centralExperimentId": "ce.a-stars-life-in-numbers",
-      "object": "panel:stellar-evolution",
-      "control": "stellar-evolution/track",
-      "quantity": "how long the main-sequence phase of a model star lasts, from the MIST tracks: 9.88 billion years for a star of 1 solar mass and 8.65 million for 20, a ratio of about 1,140",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-lives-longer", "a-heavy-life"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
     "when-a-star-explodes": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
@@ -1552,18 +1532,6 @@
       "evidenceFrom": "model",
       "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
-    },
-    "spectra-tell-temperature-and-gravity": {
-      "centralExperimentId": "ce.spectra-tell-temperature-and-gravity",
-      "object": "panel:spectra-compare",
-      "control": "spectra-compare/named",
-      "quantity": "the depth of a line in each of four observed SDSS spectra: H-beta deepest in the A star and the sodium doublet deepest in the M star, so one line is not a thermometer",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["the-deepest-balmer", "the-opposite-orderings"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
     },
     "why-we-cannot-see-earth": {
       "centralExperimentId": "ce.why-we-cannot-see-earth",

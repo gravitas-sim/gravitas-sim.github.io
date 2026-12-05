@@ -93,7 +93,7 @@ const CURVE = {
     numeric('inc', 'eclW.c.control.inc', 70, 90, 0.1, 87.6, x =>
       t('eclW.v.deg', { x: fixed(x, 1) })
     ),
-    numeric('J', 'eclW.c.control.J', 0.05, 1, 0.01, 0.55, x => fixed(x, 2)),
+    numeric('J', 'eclW.c.control.J', 0.05, 2, 0.01, 0.55, x => fixed(x, 2)),
     numeric('ecosw', 'eclW.c.control.ecosw', -0.3, 0.3, 0.005, 0, x =>
       fixed(x, 3)
     ),
@@ -160,8 +160,9 @@ const CURVE = {
           })
         : t('eclW.v.none');
     const rows = [
-      { label: t('eclW.row.model'), value: t('eclW.m.binary') },
+      { id: 'model', label: t('eclW.row.model'), value: t('eclW.m.binary') },
       {
+        id: 'primary',
         label: t('eclW.row.primary'),
         value: eclipse(
           m.primaryDepth,
@@ -171,6 +172,7 @@ const CURVE = {
         emphasis: true,
       },
       {
+        id: 'secondary',
         label: t('eclW.row.secondary'),
         value: eclipse(
           m.secondaryDepth,
@@ -180,6 +182,7 @@ const CURVE = {
         emphasis: true,
       },
       {
+        id: 'phase',
         label: t('eclW.row.phase'),
         value: t('eclW.v.phase', {
           p: fixed(m.secondaryPhase, 4),
@@ -188,10 +191,12 @@ const CURVE = {
         }),
       },
       {
+        id: 'light',
         label: t('eclW.row.light'),
         value: t('eclW.v.light', { l: fixed(m.lightRatio, 3) }),
       },
       {
+        id: 'radii',
         label: t('eclW.row.radii'),
         value: t('eclW.v.radii', {
           a: fixed(m.derived.r1, 4),

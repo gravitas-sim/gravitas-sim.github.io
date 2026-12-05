@@ -1,247 +1,42 @@
-export const READING_THE_HR_DIAGRAM_ES = {
-  title: 'Leer el diagrama HR',
-  subtitle:
-    'Qué son las regiones del diagrama, cómo una distancia pone una estrella en él y por qué la secuencia principal es una banda y no una línea',
-  objectives: [
-    'Nombrar las regiones del diagrama (la secuencia principal, las gigantes, las supergigantes y las enanas blancas) y decir qué pone a una estrella en cada una',
-    'Decir por qué una estrella caliente y débil tiene que ser pequeña, por la superficie con la que brilla',
-    'Decir que hace falta una distancia para poner una estrella en el diagrama, y leer el módulo de distancia de un cúmulo en su ajuste',
-    'Decir que la secuencia principal es una banda cuya anchura tiene causas (binarias, la metalicidad que se supone, la edad) y no solo un error de medida',
-  ],
+export const LIVES_OF_STARS_DEEPER_ES = {
   steps: {
-    'two-numbers-one-picture': {
-      title: 'Dos números y una imagen',
-      body: `El <strong>diagrama de Hertzsprung&ndash;Russell</strong> sitúa cada estrella por dos números: lo caliente que está su superficie, abajo con el extremo caliente a la izquierda, y cuánta luz emite, en vertical. Los dos ejes son logarítmicos. La mayoría de las estrellas cae en una banda diagonal, la <strong>secuencia principal</strong>, donde fusionan hidrógeno en el núcleo. Las que han agotado ese hidrógeno la dejan y se vuelven <strong>gigantes</strong> y <strong>supergigantes</strong>, frías y muy brillantes; los núcleos que dejan atrás son <strong>enanas blancas</strong>, calientes y débiles.
-             \n\nEl panel dibuja ocho estrellas modelo de las trayectorias MIST incluidas (modelos con la composición del Sol, no estrellas con nombre) con las regiones marcadas. La posición de una estrella en el diagrama no es un lugar del espacio: son dos propiedades, y una estrella se mueve por el diagrama al envejecer.`,
-    },
-    'which-region': {
-      title: 'Caliente y débil',
-      body: `La estrella <strong>D</strong> del estante tiene una superficie a 25 000 K y emite una centésima de la luz del Sol. Las estrellas A, B y C son una estrella parecida al Sol, una gigante roja y una supergigante. Una superficie caliente emite mucha luz por cada metro cuadrado.`,
-      prompt:
-        '¿Qué tipo de estrella es D, y qué dice su posición sobre su tamaño?',
-      options: [
-        'Una enana blanca: una superficie caliente que emite tan poca luz en total debe tener muy poca superficie, así que la estrella es diminuta',
-        'Una gigante roja: es débil porque es fría',
-        'Una estrella de la secuencia principal: las calientes son siempre las más brillantes',
-        'Una supergigante: es caliente, así que es grande',
-      ],
-      hints: [
-        'La luz que emite una estrella es su superficie por lo que emite cada metro cuadrado, y una superficie caliente emite mucho.',
-      ],
-      because:
-        'D es una enana blanca. Cada metro cuadrado de una superficie de 25 000 K brilla unas 350 veces más fuerte que el del Sol, y sin embargo la estrella emite solo una centésima de la luz del Sol, así que su superficie es unas 350 veces menor que una centésima de la del Sol: tiene más o menos el tamaño de un planeta. Débil no es lo mismo que fría.',
-      misconceptions: [
-        {
-          say: 'Una gigante roja es fría y brillante, arriba a la derecha. D es caliente, abajo a la izquierda.',
-        },
-        {
-          say: 'Las superficies calientes son brillantes por metro cuadrado, pero la luz total de la estrella depende también de su tamaño, y D es muy pequeña.',
-        },
-      ],
-    },
-    'distance-puts-it-there': {
-      title: 'Una distancia pone las estrellas ahí',
-      body: `Un diagrama de brillo <em>aparente</em> todavía no es un diagrama HR: una estrella al doble de distancia parece cuatro veces más débil. El panel muestra las estrellas del cúmulo <strong>A</strong> (sintético, para poder comprobar la respuesta) con sus magnitudes aparentes y ajusta una curva modelo a ellas. El desplazamiento que alinea la curva con las estrellas es el <strong>módulo de distancia</strong>, la magnitud aparente menos la absoluta. Léelo, con la metalicidad con la que se abre el panel.`,
-      fields: [{ label: 'Módulo de distancia del cúmulo A' }],
-    },
-    'a-band-not-a-line': {
-      title: 'Una banda, no una línea',
-      body: `Mira la secuencia principal del cúmulo. Las estrellas están todas a una distancia, así que la distancia no puede dispersarlas, y sin embargo no caen en una sola curva. <strong>Activa</strong> las binarias en el panel y observa la secuencia.`,
-      prompt:
-        '¿Cuál de estas cosas ensancha la secuencia principal de un cúmulo real?',
-      options: [
-        'Las estrellas binarias sin resolver, que parecen más brillantes que cualquiera de las dos solas, y las estrellas de distinto contenido de metales; el error de medida se suma a ambos',
-        'Solo el error de medida: una secuencia principal es una línea',
-        'Solo la distancia de cada estrella, porque un cúmulo tiene profundidad',
-        'Solo la edad, porque las estrellas de una edad tienen edades distintas en la secuencia',
-      ],
-      hints: [
-        'Dos estrellas fundidas en un punto emiten más luz que cualquiera de las dos, así que el punto queda por encima de la secuencia.',
-      ],
-      because:
-        'Varias cosas. Un par de binarias sin resolver es más brillante que una estrella y queda por encima de la secuencia, hasta unas 0,75 magnitudes; las estrellas de distinto [Fe/H] están en secuencias algo distintas; y los brillos medidos tienen errores. En un cúmulo la distancia es común a todas, así que no ensancha la banda. La anchura es información, no solo dispersión.',
-      misconceptions: [
-        {
-          say: 'El error es parte, pero las binarias y la composición sacan estrellas enteras de la línea más que el error.',
-        },
-        {
-          say: 'Las estrellas de un cúmulo están todas casi a una distancia (es mucho menor que su distancia), así que la distancia no las dispersa.',
-        },
-      ],
-    },
-    'what-the-diagram-gives': {
-      title: 'Lo que da el diagrama',
-      body: `El lugar de una estrella en el diagrama dice qué tipo de estrella es: en la secuencia principal fusiona hidrógeno, por encima la ha dejado, y abajo a la izquierda es una enana blanca. El lugar necesita una distancia, y la anchura de la secuencia necesita una explicación, que puede ser un par de estrellas, una composición o una dispersión de edades. El panel del cúmulo ajusta una edad y una distancia con suposiciones que declara, y en los pasos más profundos verás lo que cuestan dos de ellas.
-             \n\nLas estrellas cercanas al Sol tienen un diagrama propio en el Observatorio (el paquete de estrellas cercanas de Gaia, con los límites de su selección declarados allí). No se dibuja en esta investigación.`,
-    },
-  },
-};
-
-export const READING_THE_HR_DIAGRAM_DEEPER_ES = {
-  steps: {
-    'the-size-of-a-white-dwarf': {
-      title: '¿Qué tamaño tiene D?',
-      body: `El radio de una estrella se sigue de su luz y su temperatura: <em>R</em> entre el radio del Sol es la raíz cuadrada de <em>L</em> entre la luz del Sol, dividida entre el cuadrado de <em>T</em> entre la temperatura del Sol (5772 K). Usa L = 0,01 y T = 25 000 K.`,
-      prompt: 'El radio de la estrella D, en radios solares',
-      hints: ['√0,01 = 0,1, y (25000 / 5772)² es unos 18,8.'],
-      worked:
-        '0,1 / 18,76 = 0,00533 R☉, unos 3700 km: algo menor que la Tierra. Una enana blanca guarda la masa de una estrella en el volumen de un planeta.',
-      feedback: {
-        close:
-          'Casi. Toma la raíz cuadrada de 0,01 y divide entre (25000/5772) al cuadrado.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la estrella es mucho menor que el Sol, pero no mil veces menor.',
-        off: '√0,01 / (25000 / 5772)².',
-      },
-    },
-    'the-distance-in-parsecs': {
-      title: 'La distancia del cúmulo',
-      body: `Un módulo de distancia <em>m &minus; M</em> y una distancia <em>d</em> en pársecs se relacionan por <em>m &minus; M</em> = 5 log<sub>10</sub>(<em>d</em>) &minus; 5. Usa el 12,10 que leíste.`,
-      prompt: 'La distancia del cúmulo A, en pársecs',
-      hints: ['d = 10^((12,10 + 5) / 5).'],
-      worked:
-        '10^(17,10/5) = 10^3,42 = 2630 pc, unos 2,6 kilopársecs. Un módulo de doce son unos pocos kilopársecs; diez pársecs serían un módulo de cero.',
-      feedback: {
-        close: 'Casi. Diez elevado a (12,10 + 5) dividido entre 5.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: un módulo de 12 son unos pocos miles de pársecs, no unos cientos ni unos cientos de miles.',
-        off: '10 ^ ((12,10 + 5) / 5).',
-      },
-    },
-    'what-binaries-do-to-the-fit': {
-      title: 'Lo que hacen las binarias a la distancia',
-      body: `Ajusta el cúmulo A con las binarias <strong>desactivadas</strong> y luego <strong>activadas</strong> (el 30 por ciento de las estrellas se dibujan como pares sin resolver), con la misma metalicidad, y lee cada vez el módulo de distancia: 12,10 y 12,04. Un par es más brillante que una estrella, así que las estrellas que quedan altas hacen que el cúmulo parezca más cercano.`,
-      prompt:
-        '¿En qué porcentaje cae la distancia ajustada cuando los pares están en la muestra?',
-      hints: ['La distancia cambia en el factor 10 elevado a (Δmódulo / 5).'],
-      worked:
-        '10^(−0,058/5) = 0,974: un 2,6 por ciento más cerca, y la edad sube de 2,02 a 2,06 Gyr. El ajuste no sabe que los pares son pares, así que la respuesta se mueve, y la anchura de la secuencia era la pista.',
-      feedback: {
-        close:
-          'Casi. Diez elevado a la diferencia de módulos entre cinco, menos uno.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: una centésima de magnitud son unas pocas décimas de por ciento de la distancia.',
-        off: '100 × (1 − 10 ^ (−0,058 / 5)).',
-      },
-    },
-  },
-};
-
-export const A_STARS_LIFE_IN_NUMBERS_ES = {
-  title: 'La vida de una estrella en números',
-  subtitle:
-    'Cuánto vive una estrella en la secuencia principal, leído de las trayectorias MIST, por qué mueren primero las más pesadas y cómo el punto de giro de un cúmulo es un reloj',
-  objectives: [
-    'Leer la vida en la secuencia principal de una estrella modelo en la reproducción de la evolución y comparar una estrella de 20 masas solares con el Sol',
-    'Decir por qué una estrella más pesada vive mucho menos: tiene más combustible pero lo gasta mucho más deprisa',
-    'Decir que la vida no cae como una sola potencia de la masa, y leer cómo cambia la pendiente',
-    'Decir cómo las estrellas que dejan la secuencia principal en un cúmulo dan su edad',
-  ],
-  steps: {
-    'fuel-and-rate': {
-      title: 'Combustible y ritmo',
-      body: `Una estrella de la secuencia principal fusiona hidrógeno en su núcleo. Cuánto dura eso es una reserva de combustible dividida por un ritmo de gasto: el combustible es el hidrógeno del núcleo, que es una parte de la masa de la estrella, y el ritmo es su luminosidad. La reproducción de la evolución junto al texto sigue ocho estrellas modelo de las trayectorias MIST (con la composición del Sol, sin rotación). La fila <strong>Esta fase</strong> de su lectura da cuánto dura la fase en la que está el cursor. La reproducción se abre en la fase de secuencia principal de una estrella de una masa solar.`,
-    },
-    'which-lives-longer': {
-      title: 'Veinte veces el combustible',
-      body: `Una estrella de 20 masas solares tiene 20 veces el hidrógeno del Sol. Antes de leer la reproducción, comprométete.`,
-      prompt: 'Su secuencia principal dura…',
-      options: [
-        'unas 20 veces más que la del Sol, porque tiene 20 veces el combustible',
-        'más o menos lo mismo, porque las estrellas mayores queman al mismo ritmo',
-        'mucho menos: una milésima de la del Sol, porque gasta el combustible mucho más deprisa de lo que tiene más',
-        'unas 20 veces menos, porque las estrellas mayores son 20 veces más calientes',
-      ],
-      because:
-        'Una milésima, más o menos. La estrella tiene 20 veces el combustible, pero brilla unas 57 000 veces más que la estrella parecida al Sol al empezar (43 000 veces el Sol de hoy), así que gasta su combustible miles de veces más deprisa de lo que tiene más. El paso siguiente lee las dos vidas.',
-    },
-    'a-sun-like-life': {
-      title: 'Una vida como la del Sol',
-      body: `El cursor está a mitad de la <strong>secuencia principal</strong> de la estrella de una masa solar. Lee la fila <strong>Esta fase</strong> de la lectura: cuánto dura de verdad esta fase.`,
-      fields: [{ label: 'Secuencia principal de 1 M☉' }],
-    },
-    'a-heavy-life': {
-      title: 'Una vida pesada',
-      body: `El cursor está ahora a mitad de la <strong>secuencia principal</strong> de una estrella de 20 masas solares, con 20 veces el hidrógeno. Lee otra vez la fila <strong>Esta fase</strong>.`,
-      fields: [{ label: 'Secuencia principal de 20 M☉' }],
-    },
-    'why-the-heavy-one-is-short': {
-      title: 'Por qué la pesada dura poco',
-      body: `La estrella de 20 masas solares tiene 20 veces el combustible y una secuencia principal mil veces más corta. Lee la <strong>luminosidad</strong> de la estrella de 20 masas solares al principio de su secuencia principal: unas 43 000 veces el Sol de hoy.`,
-      prompt: '¿Qué explica la vida corta?',
-      options: [
-        'Su luminosidad crece mucho más deprisa que su masa, así que gasta su combustible mucho más deprisa de lo que tiene más',
-        'Las estrellas pesadas tienen menos hidrógeno, que se agota antes',
-        'Las estrellas pesadas son más jóvenes, así que han tenido menos tiempo',
-        'Las estrellas pesadas queman helio, no hidrógeno, y el helio se gasta más deprisa',
-      ],
-      hints: [
-        'La vida es combustible entre ritmo: ¿qué le pasa al ritmo cuando la masa se multiplica por veinte?',
-      ],
-      because:
-        'La vida es el combustible dividido entre la luminosidad. El combustible crece en proporción a la masa; la luminosidad crece mucho más deprisa (como la masa elevada a 3,5 en la parte baja de la secuencia principal), así que el cociente cae. Una estrella pesada además quema una parte mayor de su hidrógeno en la secuencia principal, por eso el cociente de las dos vidas es unas 1140 y no las 3000 que darían solo las luminosidades. Una estrella pesada tiene más hidrógeno, no menos, y empieza con hidrógeno como las demás.',
-      misconceptions: [
-        {
-          say: 'Una estrella pesada tiene más hidrógeno en total; lo que decide es el ritmo al que lo gasta.',
-        },
-        {
-          say: 'Las dos estrellas empiezan en edad cero en la reproducción; lo que difiere es cuánto dura cada fase.',
-        },
-      ],
-    },
-    'what-the-lifetimes-say': {
-      title: 'Lo que dicen las vidas',
-      body: `La vida de una estrella en la secuencia principal es su combustible entre su luminosidad, y la luminosidad sube tan deprisa con la masa que una estrella más pesada vive menos, tenga lo que tenga. Por eso las estrellas más pesadas de un cúmulo son las primeras en dejar la secuencia principal, y por eso las que quedan en ella en un cúmulo viejo son las ligeras. Las vidas de aquí son las de los modelos, de una rejilla, con una composición. Los pasos más profundos leen cómo cae la vida con la masa y la usan como reloj.`,
-    },
-  },
-};
-
-export const A_STARS_LIFE_IN_NUMBERS_DEEPER_ES = {
-  steps: {
-    'the-ratio': {
-      title: 'El cociente',
-      body: `Leíste 9,88 miles de millones de años para 1 masa solar y 8,65 millones para 20. Divide.`,
-      prompt:
-        '¿Cuántas veces más larga es la secuencia principal de la estrella parecida al Sol?',
-      hints: ['9,88 Gyr son 9880 Myr.'],
-      worked:
-        '9878 / 8,652 = 1142: una estrella de 20 veces la masa vive unas 1140 veces menos. Si la vida cayera como una sola potencia de la masa, 20 elevado a esa potencia sería 1140, una potencia de 2,3; el paso siguiente muestra que ninguna potencia única ajusta.',
-      feedback: {
-        close:
-          'Casi. Pon las dos en la misma unidad (9880 Myr) antes de dividir.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: Gyr y Myr difieren en mil.',
-        off: '9880 / 8,65.',
-      },
-    },
     'the-slope-changes': {
+      decides:
+        'Si dar la vida en la secuencia principal como una sola potencia de la masa, o decir entre qué masas vale esa potencia.',
       title: 'La pendiente no es constante',
-      body: `Entre 1 y 2 masas solares la secuencia principal cae de 9,88 Gyr a 1,05 Gyr. Si la vida va como la masa elevada a &minus;<em>k</em>, <em>k</em> es el logaritmo del cociente de las vidas entre el logaritmo de 2.`,
+      body: 'Entre 1 y 2 masas solares la secuencia principal cae de 9,88 Gyr a 1,05 Gyr. Si la vida va como la masa elevada a &minus;<em>k</em>, <em>k</em> es el logaritmo del cociente de las vidas entre el logaritmo de 2.',
       prompt: 'La potencia k entre 1 y 2 masas solares',
-      hints: ['log₂(9,878 / 1,054).'],
+      hints: [
+        'Si la vida va como la masa elevada a −k, duplicar la masa divide la vida entre 2 elevado a k.',
+      ],
       worked:
         'log₂(9,878/1,054) = 3,23. Entre 10 y 20 masas solares el mismo cálculo da 1,44, porque entre las estrellas más pesadas la luminosidad crece más despacio con la masa y los núcleos convectivos mayores llevan más hidrógeno a la combustión. La vida no es una potencia de la masa, así que una regla práctica tiene que decir dónde vale.',
       feedback: {
         close:
-          'Casi. Toma el logaritmo de 9,878/1,054 y divídelo entre el logaritmo de 2.',
+          'Casi. Toma el logaritmo del cociente de las dos vidas y divídelo entre el logaritmo de 2.',
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: k es unos pocos, no unas décimas ni decenas.',
-        off: 'ln(9,878 / 1,054) / ln 2.',
+        off: 'El logaritmo del cociente de las vidas, dividido entre el logaritmo de 2.',
       },
     },
     'the-turnoff-as-a-clock': {
+      decides:
+        'Qué masa llamar punto de giro de un cúmulo de una edad dada, a partir de la vida de las estrellas que dejan la secuencia principal.',
       title: 'El punto de giro como reloj',
-      body: `Las estrellas que dejan la secuencia principal en un cúmulo son aquellas cuya vida iguala su edad. El cúmulo A (el cúmulo sintético del panel de ajuste de cúmulos) tiene una edad ajustada de 2,02 Gyr. Entre 1 y 2 masas solares la vida va como la masa elevada a &minus;3,23 desde 9,88 Gyr a 1 masa solar.`,
+      body: 'Las estrellas que dejan la secuencia principal en un cúmulo son aquellas cuya vida iguala su edad. Un cúmulo con una edad ajustada de 2,02 Gyr (el cúmulo A de Dos cúmulos, dos edades) tiene su punto de giro donde la vida es de 2,02 Gyr. Entre 1 y 2 masas solares la vida va como la masa elevada a &minus;3,23 desde 9,88 Gyr a 1 masa solar.',
       prompt:
-        'La masa de las estrellas en el punto de giro del cúmulo A, en masas solares',
-      hints: ['M = (9,88 / 2,02)^(1 / 3,23).'],
+        'La masa de las estrellas en el punto de giro de ese cúmulo, en masas solares',
+      hints: [
+        'Las estrellas del punto de giro son aquellas cuya vida es la edad del cúmulo: invierte la ley de potencias para hallar la masa.',
+      ],
       worked:
-        '(9,878/2,022)^(1/3,23) = 1,63 M☉. El cúmulo B, con 3,16 Gyr, da 1,42. Es una interpolación entre dos trayectorias y la estrella del punto de giro no está exactamente donde las trayectorias terminan la secuencia principal, así que un ajuste con una rejilla más fina de isócronas diferirá algo; lo importante es que la edad de un cúmulo es la vida de las estrellas de su punto de giro.',
+        '(9,878/2,022)^(1/3,23) = 1,63 M☉. Un cúmulo de 3,16 Gyr da 1,42. Es una interpolación entre dos trayectorias y la estrella del punto de giro no está exactamente donde las trayectorias terminan la secuencia principal, así que un ajuste con una rejilla más fina de isócronas diferirá algo; lo importante es que la edad de un cúmulo es la vida de las estrellas de su punto de giro.',
       feedback: {
-        close: 'Casi. Eleva 9,88 / 2,02 a la potencia 1/3,23.',
+        close:
+          'Casi. La masa es aquella cuya vida es la edad, así que sale de la ley de potencias que acabas de usar.',
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: la masa del punto de giro es un poco más de una masa solar.',
-        off: '(9,88 / 2,02) ^ (1 / 3,23).',
+        off: 'Resuelve 2,02 = 9,88 × M^(−3,23) para M.',
       },
     },
   },
@@ -372,175 +167,6 @@ export const WHEN_A_STAR_EXPLODES_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: el cociente es un par de cientos.',
         off: '2,59e46 / (0,0007 × M × c²).',
-      },
-    },
-  },
-};
-
-export const SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_ES = {
-  title: 'Los espectros dicen temperatura y gravedad',
-  subtitle:
-    'Cuatro espectros reales de SDSS, qué dice la profundidad de una línea sobre la temperatura, qué diría un espectro sobre la gravedad y qué puede resolver el espectrógrafo',
-  objectives: [
-    'Decir que la profundidad de una línea no es un termómetro: las líneas de Balmer son más profundas en la estrella caliente y las de sodio en la fría',
-    'Decir por qué el patrón de líneas, y no una línea, da la temperatura de una estrella',
-    'Decir que la anchura de las líneas depende también de la gravedad, y qué separa eso',
-    'Decir qué podía resolver el espectrógrafo y qué conserva el muestreo del paquete',
-  ],
-  steps: {
-    'a-thermometer-and-a-scale': {
-      title: 'Un termómetro y una escala',
-      body: `El espectro de una estrella es su luz separada por longitud de onda, y las líneas oscuras son átomos de su atmósfera que quitan luz. Qué líneas hay y lo profundas que son depende de la <strong>temperatura</strong>, porque la temperatura fija qué átomos están excitados o ionizados. Lo anchas que son las líneas depende de la <strong>gravedad</strong> de la superficie, porque la gravedad fija la presión y la densidad del gas.
-             \n\nEl panel dibuja cuatro estrellas observadas por el Sloan Digital Sky Survey, una de cada tipo espectral A, G, K y M: observaciones, sin nada suavizado, ajustado ni calculado. Los espectros son de dominio público, y el crédito está en el panel.`,
-    },
-    'the-deepest-balmer': {
-      title: 'La línea de Balmer más profunda',
-      body: `Elige la ventana de <strong>H&beta;</strong> en el panel y activa los nombres. H&beta; es una línea de hidrógeno desde el segundo nivel, y el panel indica lo profunda que es la de cada estrella.`,
-      prompt: '¿Cuál de las cuatro tiene la línea H-beta más profunda?',
-      options: [
-        'La estrella A, la más caliente de las cuatro',
-        'La estrella M, la más fría de las cuatro',
-        'La estrella G, porque es como el Sol',
-        'Ninguna: todas tienen la misma profundidad',
-      ],
-      hints: [
-        'El hidrógeno en el segundo nivel es lo que absorbe H-beta: ¿qué temperatura lo puebla mejor?',
-      ],
-      because:
-        'La estrella A, a unos 7850 K según la temperatura del catálogo del paquete. Una línea de Balmer necesita hidrógeno ya excitado a su segundo nivel, y eso es lo más común a unos 10 000 K; en las estrellas más frías casi no hay hidrógeno en ese nivel, y en las mucho más calientes está ionizado.',
-      misconceptions: [
-        {
-          say: 'En una estrella M, a unos 4000 K, apenas hay hidrógeno en el segundo nivel, así que la línea casi no existe.',
-        },
-        {
-          say: 'El H-beta de la estrella G es real pero menos profundo: a 5600 K hay menos hidrógeno excitado.',
-        },
-      ],
-    },
-    'read-the-depths': {
-      title: 'Lee las profundidades',
-      body: `Con la ventana de <strong>H&beta;</strong> y los nombres activados, el panel enumera lo profunda que es la línea de cada estrella, como porcentaje del continuo contiguo. Lee la de la estrella A y la de la estrella M.`,
-      fields: [
-        { label: 'Profundidad de H-beta, estrella A' },
-        { label: 'Profundidad de H-beta, estrella M' },
-      ],
-    },
-    'the-opposite-orderings': {
-      title: 'El orden opuesto',
-      body: `Elige ahora la ventana de <strong>Na D</strong>, el doblete del sodio cerca de 589 nanómetros. Se hace más profundo de la estrella A a la M, lo contrario que H-beta.`,
-      prompt:
-        '¿Qué significa que una línea se haga menos profunda y otra más a lo largo de la misma secuencia?',
-      options: [
-        'Cada línea tiene su propia dependencia de la temperatura, así que una línea no es un termómetro; el patrón de varias líneas, leídas unas contra otras, da la temperatura',
-        'Una de las dos medidas debe de estar mal',
-        'Los espectros se tomaron en noches distintas',
-        'Las estrellas frías están más cerca, así que el sodio parece más profundo',
-      ],
-      hints: [
-        'El hidrógeno necesita estar excitado; los átomos de sodio se ionizan fácilmente con el calor.',
-      ],
-      because:
-        'El sodio está ionizado en las estrellas calientes y sobrevive en las frías, así que su línea se hace más profunda al bajar la temperatura, mientras que la línea de Balmer del hidrógeno tiene su máximo en medio. Una profundidad es una función de la temperatura que difiere según la línea, así que la clasificación espectral lee un patrón, y una sola línea no puede convertirse en temperatura sin decir de qué línea se trata.',
-      misconceptions: [
-        {
-          say: 'Las dos son correctas: son dos líneas distintas con dos curvas distintas de profundidad frente a temperatura.',
-        },
-        {
-          say: 'La distancia cambia lo brillante que parece una estrella, no lo profundas que son sus líneas respecto a su propio continuo.',
-        },
-      ],
-    },
-    'what-gravity-does': {
-      title: 'La misma temperatura, distinta gravedad',
-      body: `Toma dos estrellas a la misma temperatura: una enana de la secuencia principal y una gigante, cuyo radio es decenas de veces mayor y cuya gravedad superficial es miles de veces menor. El gas de la atmósfera de la enana es mucho más denso.`,
-      prompt: '¿Cuál muestra las líneas más anchas, y por qué?',
-      options: [
-        'La enana: un gas denso significa más colisiones entre átomos, que ensanchan las líneas, así que las de la gigante son más estrechas',
-        'La gigante: es más grande, así que sus líneas son más grandes',
-        'Son iguales: la temperatura lo fija todo',
-        'La gigante, porque menos gravedad significa más movimiento',
-      ],
-      hints: [
-        'Las colisiones ensanchan una línea. ¿Dónde es más denso el gas?',
-      ],
-      because:
-        'La enana. A la misma temperatura la atmósfera de la enana es más densa y sus átomos chocan más, lo que ensancha las líneas; la atmósfera tenue de una gigante da líneas estrechas. Así es como un espectro distingue una gigante de una enana del mismo color.',
-      misconceptions: [
-        {
-          say: 'El tamaño no ensancha una línea; lo hace la densidad del gas.',
-        },
-        {
-          say: 'La temperatura fija qué líneas aparecen, pero la densidad del gas cambia lo anchas que son.',
-        },
-      ],
-    },
-    'the-pack-has-no-giant': {
-      title: 'Lo que las cuatro no pueden mostrar',
-      body: `Las cuatro estrellas de SDSS no se eligieron para diferir en gravedad: sus tipos de catálogo son A1V, G5, K3V y M2Vvar, y el paquete no tiene ninguna gigante para ponerla junto a una enana. Así que esta investigación muestra la mitad de la temperatura con datos reales, y toma la mitad de la gravedad de la reproducción de la evolución, donde la gravedad superficial de una estrella modelo puede calcularse a partir de su masa y su radio. Los pasos profundos ponen números a tres límites: dónde queda el máximo de la estrella A, cuántas muestras conserva el paquete en el doblete del sodio y cuánto cambia la gravedad a lo largo de la vida de una estrella.`,
-    },
-  },
-};
-
-export const SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER_ES = {
-  steps: {
-    'the-peak-of-the-a-star': {
-      title: 'Dónde tiene su máximo la estrella A',
-      body: `La ley de Wien da la longitud de onda donde tiene su máximo un cuerpo negro: 2,898 &times; 10<sup>6</sup> nanómetros-kelvin divididos entre la temperatura. Usa 7852 K, la temperatura de catálogo del paquete para la estrella A. La primera muestra del paquete está en 381,5 nanómetros.`,
-      prompt: 'La longitud de onda del máximo de la estrella A, en nanómetros',
-      hints: ['2,898e6 / 7852.'],
-      worked:
-        '2,898e6 / 7852 = 369 nm, en el ultravioleta y más azul que la primera muestra del paquete en 381,5 nm. El espectrógrafo no ve el máximo de esta estrella, así que su temperatura tiene que salir de la forma del continuo ascendente y de las líneas, no de la posición de un máximo.',
-      feedback: {
-        close: 'Casi. Divide 2,898e6 entre 7852.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: el máximo está en unos pocos cientos de nanómetros.',
-        off: '2,898e6 / 7852.',
-      },
-    },
-    'samples-across-the-doublet': {
-      title: 'Muestras a través del doblete',
-      body: `Las líneas D del sodio están en 5891,58 y 5897,56 ångström en el vacío, separadas 5,975 ångström. Las muestras del paquete están espaciadas 0,0003 en log<sub>10</sub> de la longitud de onda, así que en 5894,6 ångström cada una dista de la siguiente 5894,6 &times; ln(10) &times; 0,0003.`,
-      prompt: '¿Cuántas muestras del paquete caben entre las dos líneas?',
-      hints: ['El espaciado es 4,07 ångström.'],
-      worked:
-        '5,975 / 4,072 = 1,47 muestras. El paquete promedió tres muestras del archivo en una, así que el doblete se reparte en una y media de sus muestras: las dos líneas están cerca de fundirse en el paquete incluso donde el espectrógrafo las separó.',
-      feedback: {
-        close:
-          'Casi. El espaciado es longitud de onda × ln(10) × 0,0003; divide los 5,975 Å entre él.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: el doblete abarca una muestra y media.',
-        off: '5,975 / (5894,6 × ln(10) × 0,0003).',
-      },
-    },
-    'gravity-in-numbers': {
-      title: 'La gravedad de una estrella a lo largo de su vida',
-      body: `La gravedad superficial es <em>G M</em> entre <em>R</em> al cuadrado. En la reproducción el modelo de una masa solar tiene un radio de 0,884 radios solares al principio de su secuencia principal y 173 radios solares, con una masa de 0,954, en el extremo de su rama de gigante (el inicio de la fase de ignición del helio). Toma el logaritmo en base 10 del cociente de las dos gravedades.`,
-      prompt: '¿Cuántas potencias de diez cae la gravedad superficial?',
-      hints: [
-        'g ∝ M / R², así que el cociente es (1 / 0,884²) / (0,954 / 173²).',
-      ],
-      worked:
-        'g al principio es 1,28 (en unidades de radio solar), en el extremo 3,2e−5: un cociente de 40 000, 4,6 dex. La misma estrella tiene atmósferas con gravedades superficiales 40 000 veces distintas a lo largo de su vida, así que sus líneas son muy distintas y un espectro puede distinguir las dos etapas.',
-      feedback: {
-        close: 'Casi. Toma el logaritmo de (M1 / R1²) entre (M2 / R2²).',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: el radio crece en un factor de casi 200, y la gravedad va como su cuadrado.',
-        off: 'log10((1 / 0,884²) / (0,954 / 173²)).',
-      },
-    },
-    'resolved-or-not': {
-      title: '¿Resueltas o no?',
-      body: `Los espectrógrafos de SDSS tienen un poder de resolución de unos 1800 (la descripción del paquete SEGUE de NGC 2420). El elemento de resolución en 5894,6 ångström es la longitud de onda dividida entre 1800. Divide entre él la separación de 5,975 ångström del doblete.`,
-      prompt:
-        '¿A cuántos elementos de resolución están las dos líneas del sodio?',
-      hints: ['El elemento de resolución es 5894,6 / 1800 = 3,27 ångström.'],
-      worked:
-        '5,975 / 3,275 = 1,82: el espectrógrafo separa las líneas, por poco, pero el paquete conserva solo 1,47 muestras entre ellas, así que el muestreo tira lo que el instrumento entregó. El poder de resolución y el muestreo son dos límites y manda el menor.',
-      feedback: {
-        close: 'Casi. Divide la separación entre longitud de onda / 1800.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: las líneas están a unos dos elementos de resolución.',
-        off: '5,975 / (5894,6 / 1800).',
       },
     },
   },

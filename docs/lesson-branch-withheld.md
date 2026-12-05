@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-224 steps in 78 lessons (of 1126 scene steps in those lessons).
+216 steps in 71 lessons (of 1076 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -44,7 +44,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| which-kind-of-variable | 9 | 1 | predict-the-amplitude |
 | bending-light | 8 | 1 | predict-the-far-ray |
 | einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
 | a-lens-passing-by | 10 | 1 | predict-the-peak |
@@ -61,8 +60,6 @@ of each lesson, for a reader who walks it in order.
 | why-rings | 8 | 1 | phobos-predict |
 | the-gaps-in-the-belt | 8 | 2 | depletion-predict, count-the-gap |
 | how-fast-does-it-spin | 6 | 1 | two-maxima-predict |
-| the-turning-sun | 9 | 1 | longer-or-shorter |
-| the-suns-power | 6 | 1 | power-predict |
 | how-hot-is-the-day-side | 10 | 1 | planet-y-predict |
 | phases-and-albedo | 7 | 1 | planet-q-predict |
 | the-scale-of-the-solar-system | 8 | 2 | light-time-predict, earth-as-a-marble |
@@ -73,8 +70,6 @@ of each lesson, for a reader who walks it in order.
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
-| two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |
 | architectures | 6 | 1 | where-do-they-sit |
@@ -82,10 +77,8 @@ of each lesson, for a reader who walks it in order.
 | how-many-earths | 7 | 1 | what-is-easy-prediction |
 | how-far-and-how-sure | 8 | 1 | commit-to-a-distance |
 | what-gaia-does-not-see | 8 | 1 | commit-to-a-cut |
-| the-metallicity-term | 7 | 1 | which-way-does-metal-go |
 | the-clock-that-drifts | 8 | 1 | a-wave |
 | deep-or-wide | 6 | 2 | predict-deep-or-wide, euclid-best |
 | two-telescopes-one-question | 5 | 1 | predict-the-ratio |
 | the-sky-background | 12 | 1 | predict-the-moon |
 | a-night-at-the-telescope | 11 | 1 | predict-the-limit |
-| a-stars-life-in-numbers | 6 | 2 | which-lives-longer, a-sun-like-life |

@@ -19,6 +19,7 @@ import { renderRegions } from '../tools/capability-registries.mjs';
 import {
   carryOver,
   movedLine,
+  rekeyRecord,
   rekeySubmission,
 } from '../js/investigations/retiredFrom.js';
 import {
@@ -522,4 +523,115 @@ describe('the lesson retired for real: Populations I and II', () => {
       '«Poblaciones I y II» pasó a «Dos cúmulos, dos edades» en la versión 3.1. Las respuestas que diste a sus pasos se conservan como de una versión anterior.'
     );
   });
+});
+
+// The three lessons the consolidation gate settled with Reading the HR Diagram,
+// A Star’s Life in Numbers and Spectra Tell Temperature and Gravity: the steps
+// each had, and the step of the survivor that took its place (null: none did).
+const SETTLED = {
+  'reading-the-hr-diagram': {
+    to: 'two-clusters-two-ages',
+    title: { en: 'Reading the HR Diagram', es: 'Leer el diagrama HR' },
+    steps: {
+      'two-numbers-one-picture': null,
+      'which-region': null,
+      'distance-puts-it-there': 'which-way-the-stars-move',
+      'a-band-not-a-line': 'add-binaries',
+      'what-the-diagram-gives': 'what-a-fit-gives',
+      'the-size-of-a-white-dwarf': null,
+      'the-distance-in-parsecs': 'fit-a',
+      'what-binaries-do-to-the-fit': 'add-binaries',
+    },
+  },
+  'a-stars-life-in-numbers': {
+    to: 'lives-of-stars',
+    title: {
+      en: 'A Star’s Life in Numbers',
+      es: 'La vida de una estrella en números',
+    },
+    steps: {
+      'fuel-and-rate': 'predict-massive-lifetime',
+      'which-lives-longer': 'predict-massive-lifetime',
+      'a-sun-like-life': 'massive-versus-sun',
+      'a-heavy-life': 'massive-versus-sun',
+      'why-the-heavy-one-is-short': 'massive-versus-sun',
+      'what-the-lifetimes-say': 'massive-versus-sun',
+      'the-ratio': 'massive-versus-sun',
+    },
+  },
+  'spectra-tell-temperature-and-gravity': {
+    to: 'a-universe-of-stars',
+    title: {
+      en: 'Spectra Tell Temperature and Gravity',
+      es: 'Los espectros dicen temperatura y gravedad',
+    },
+    steps: {
+      'a-thermometer-and-a-scale': 'spectra-the-light-itself',
+      'the-deepest-balmer': 'spectra-two-features',
+      'read-the-depths': 'spectra-two-features',
+      'the-opposite-orderings': 'spectra-name-the-star',
+      'what-gravity-does': null,
+      'the-pack-has-no-giant': 'spectra-four-is-four',
+      'the-peak-of-the-a-star': 'spectra-color-is-enough-here',
+      'samples-across-the-doublet': null,
+      'gravity-in-numbers': null,
+      'resolved-or-not': null,
+    },
+  },
+};
+
+describe('the lessons retired into the lessons that teach the idea', () => {
+  for (const [old, want] of Object.entries(SETTLED)) {
+    test(`${old} opens ${want.to}, and every step it had is named there`, async () => {
+      expect(retiredTo(old)).toEqual({ to: want.to, release: '3.1' });
+      expect(hasInvestigation(old)).toBe(true);
+      expect(MOVED_INTO.has(want.to)).toBe(true);
+      const lesson = await loadInvestigation(old, 'en');
+      expect(lesson.id).toBe(want.to);
+      const live = new Set(lesson.steps.map(x => x.sid));
+      const { default: deeper } = await import(
+        `../js/data/investigations/depth/${want.to}.js`
+      ).catch(() => ({ default: null }));
+      for (const s of deeper?.steps ?? []) live.add(s.sid);
+      for (const [sid, to] of Object.entries(want.steps)) {
+        // The old step is no longer a step of the survivor (a retired id is never reused)...
+        expect(live.has(sid)).toBe(false);
+        // ...it is named in the survivor's `retired` map, with what it asked in both languages.
+        const entry = lesson.retired[sid];
+        expect(entry).toBeTruthy();
+        expect(entry.to).toBe(to);
+        expect(entry.release).toBe('3.1');
+        expect(entry.was.en.length).toBeGreaterThan(10);
+        expect(entry.was.es.length).toBeGreaterThan(10);
+        if (to) expect(live.has(to)).toBe(true);
+      }
+      expect(RETIRED_INVESTIGATION_WORDS[old].title).toEqual(want.title);
+      expect(
+        RETIRED_INVESTIGATION_WORDS[old].summary.es.length
+      ).toBeGreaterThan(40);
+      const es = await loadInvestigation(old, 'es');
+      expect(es.id).toBe(want.to);
+      expect(movedLine(old, 'X', '3.1', 'es')).toContain(want.title.es);
+      expect(movedLine(old, 'X', '3.1', 'en')).toContain(want.title.en);
+    });
+    test(`${old} is read through the record by a saved lesson, an assignment, a course pin and a report`, async () => {
+      const lesson = await loadInvestigation(old, 'en');
+      const step = Object.keys(want.steps)[0];
+      const key = `${old}:${step}`;
+      const moved = rekeyRecord({ responses: { [key]: 1 } }, old, want.to);
+      expect(moved.responses[`${want.to}:${step}`]).toBe(1);
+      expect(moved.responses[key]).toBeUndefined();
+      // A report made under the old id is re-keyed to the survivor, which names the step as retired.
+      const made = {
+        b: { lesson: { id: old }, progress: { responses: { [key]: 1 } } },
+      };
+      const kept = rekeySubmission(made, want.to);
+      expect(kept.b.lesson.id).toBe(want.to);
+      expect(Object.keys(kept.b.progress.responses)).toEqual([
+        `${want.to}:${step}`,
+      ]);
+      expect(lesson.retired[step]).toBeTruthy();
+      expect(retiredTo(old).to).toBe(want.to);
+    });
+  }
 });

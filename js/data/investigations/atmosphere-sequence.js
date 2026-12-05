@@ -19,11 +19,6 @@
 import WHY_VENUS_IS_HOT from './why-venus-is-hot.js';
 import TWO_GREENHOUSE_MODELS from './two-greenhouse-models.js';
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
@@ -43,6 +38,8 @@ const near = (x, target, tolerance) =>
 const SF = (values = {}, hide = []) => ({ id: 'sun-frames', values, hide });
 const SR = (values = {}, hide = []) => ({ id: 'sun-rotation', values, hide });
 const SP = (values = {}, hide = []) => ({ id: 'sun-power', values, hide });
+/** A field read by Take reading from the instrument row `tool` (a reading, not a typed number). */
+const TAKE = (id, label, tool) => ({ id, label, source: { tool } });
 
 export const THE_TURNING_SUN = {
   id: 'the-turning-sun',
@@ -60,6 +57,7 @@ export const THE_TURNING_SUN = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Read the latitude and longitude of a spot from a picture of the Sun, with the uncertainty of placing it, and say why one near the edge is read less well',
     'Follow one spot group over days to a rotation rate and period, and correct it for the Earth’s own motion',
@@ -69,7 +67,6 @@ export const THE_TURNING_SUN = {
   steps: [
     {
       sid: 'fourteen-days',
-      stage: STAGE,
       type: 'read',
       title: 'Fourteen pictures of the Sun',
       body: `On 4 May 2024 the Sun showed a handful of dark <strong>spots</strong>. Over the next
@@ -79,12 +76,14 @@ export const THE_TURNING_SUN = {
              they are not for science analysis, so what you read from them is an instructional
              reading with an uncertainty, not astrometry. The two rings, G1 and G3, are two groups
              marked by the author with a stated rule; nobody else has marked these pictures.
+             \n\nThe pictures are fourteen, 4 to 17 May. The irradiance series that The Sun&rsquo;s Power uses has
+             thirteen rows: six measured days (4 to 9 May) and seven filled rows. NOAA&rsquo;s counts of numbered
+             regions were not retrieved, so nothing here is a count of regions.
              \n\nSet the day to 1 and then to 5 and watch G1, a small spot near the middle of the disc.`,
       tool: SF({ day: 1, x: 452, y: 422, marks: 1 }),
     },
     {
       sid: 'which-way',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Which way do the spots go?',
@@ -102,7 +101,7 @@ export const THE_TURNING_SUN = {
         {
           id: 'stay',
           option: 3,
-          say: 'A spot is at a fixed place on the Sun, and it moves across the picture because the Sun turns. G1 is at 452 pixels across on day 1 and at 912 on day 6.',
+          say: 'A spot is at a fixed place on the Sun, and it moves across the picture because the Sun turns: step the day and watch where G1 is on each.',
         },
       ],
       hints: ['Look at G1’s position across, on day 1 and on day 5.'],
@@ -112,7 +111,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'read-a-position',
-      stage: STAGE,
       type: 'measure',
       title: 'Where on the Sun is G1?',
       body: `A picture shows the Sun flat; what you want is where on the sphere a spot sits. The
@@ -153,11 +151,10 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'how-far-in-three-days',
-      stage: STAGE,
       type: 'measure',
       title: 'How far does it turn in three days?',
       body: `Set the day to <strong>4</strong> and read G1&rsquo;s longitude from the <strong>author&rsquo;s mark</strong>
-             row. Then divide how far it moved, from day 1, by the three days between.`,
+             row. Then work out how far it turns each day, from day 1 to day 4.`,
       fields: [
         {
           id: 'lon4',
@@ -185,33 +182,22 @@ export const THE_TURNING_SUN = {
         return {
           level: 'error',
           message:
-            'Set the day to 4, read the longitude in the “Author’s mark of G1” row, subtract the −7.2 of day 1 and divide by 3.',
+            'Set the day to 4, read the longitude in the “Author’s mark of G1” row, and divide how far it moved since day 1 by the days between.',
         };
       },
       tool: SF({ day: 4, marks: 1 }),
     },
     {
       sid: 'track-the-group',
-      stage: STAGE,
       type: 'measure',
       title: 'The whole track',
-      body: `The second instrument takes all the marks of G1 that are not too close to the edge
-             (six days) and fits a straight line to longitude against time. Read the <strong>synodic
+      body: `Choose <strong>G1</strong> with the first day 1 and the last day 9. The second instrument takes
+             all the marks of G1 that are not too close to the edge (six days) and fits a straight line to longitude against time. Read the <strong>synodic
              rate</strong>, the rate as the Earth sees it, with its uncertainty, and the <strong>synodic
              period</strong>: how long a turn of 360 degrees takes at that rate.`,
       fields: [
-        {
-          id: 'rate',
-          label: 'G1’s synodic rate (degrees a day)',
-          unit: '',
-          want: '13.17',
-        },
-        {
-          id: 'period',
-          label: 'The synodic period',
-          unit: 'd',
-          want: '27.3',
-        },
+        TAKE('rate', 'G1’s synodic rate (degrees a day)', 'synRate'),
+        { ...TAKE('period', 'The synodic period', 'synPeriod'), unit: 'd' },
       ],
       validate: v => {
         if (![v.rate, v.period].every(Number.isFinite)) return null;
@@ -228,16 +214,14 @@ export const THE_TURNING_SUN = {
             'Choose G1 with the first day 1 and the last day 9 and read “Synodic rate” and “Synodic period”.',
         };
       },
-      tool: SR({ group: 0, first: 1, last: 9, limb: 0, mode: 0 }, ['mode']),
+      tool: SR({ group: 1, first: 1, last: 4, limb: 0, mode: 0 }, ['mode']),
     },
     {
       sid: 'longer-or-shorter',
-      stage: STAGE,
       type: 'predict',
       reveal: 'the-sidereal-period',
       title: 'The Sun’s own period',
-      body: `While the spot turned, the Earth moved too, around the Sun in the same direction.
-             The 27.3 days are measured from a moving place.`,
+      body: `Your 27.3 days is the time from a spot facing us to the same spot facing us again.`,
       prompt:
         'The Sun’s own period of rotation, against the stars, will be&hellip;',
       options: [
@@ -247,15 +231,14 @@ export const THE_TURNING_SUN = {
       ],
       answer: 0,
       hints: [
-        'In 27 days the Earth goes about a thirteenth of the way round its orbit, in the same direction as the Sun turns.',
+        'Is the place you look from standing still while the spot turns?',
       ],
       because:
-        'Shorter. The spot has to turn through 360 degrees plus the angle the Earth has gone round in the meantime before it faces us again. The next step takes the Earth’s motion off the rate.',
+        'Shorter. While the spot turned, the Earth moved round the Sun in the same direction, so the spot has to turn through 360 degrees plus the angle the Earth has gone round in the meantime before it faces us again. The 27.3 days were measured from a moving place. The next step takes the Earth’s motion off the rate.',
       tool: SR({ group: 0, first: 1, last: 9 }, ['mode', 'limb']),
     },
     {
       sid: 'the-sidereal-period',
-      stage: STAGE,
       type: 'measure',
       title: 'Against the stars',
       body: `Add the Earth&rsquo;s own motion, about 0.96 degree a day along the Sun&rsquo;s equator, to the
@@ -293,7 +276,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'what-is-a-spot',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What is a sunspot?',
@@ -328,7 +310,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `You read a spot&rsquo;s place on the Sun from a flat picture, with an uncertainty, followed
@@ -359,48 +340,59 @@ export const THE_SUNS_POWER = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'zeros-are-not-data': {
+      to: 'seven-more-rows',
+      release: '3.1',
+      was: {
+        en: 'Be told that the file’s seven further rows are fill values, not measurements, and choose to leave them out of the mean.',
+        es: 'Saber que las siete filas siguientes del archivo son valores de relleno, no medidas, y elegir dejarlas fuera de la media.',
+      },
+    },
+    // Deeper step; the point it made is carried by `the-quoted-uncertainty`, because no published
+    // satellite-era value is cited in the lesson or its sources to compare the result with.
+    'compare-with-the-nominal': {
+      to: null,
+      release: '3.1',
+      was: {
+        en: 'Read how far the luminosity and temperature are from the nominal solar values, 0.00 percent and 0.0 K by construction.',
+        es: 'Leer a cuánto están la luminosidad y la temperatura de los valores solares nominales, 0,00 por ciento y 0,0 K por construcción.',
+      },
+    },
+  },
   objectives: [
     'Bring a flux measured at the Earth to one astronomical unit with the Earth–Sun distance, and say why the correction has to be made',
     'Turn a flux at one astronomical unit into the Sun’s luminosity and effective temperature, and compare it with the Sun of the Color and Temperature investigation',
     'Say what the interval of a mean of daily values does and does not include',
-    'Read a file’s fill values as missing data, not as measurements of zero',
+    'Say what counting a file’s fill rows as measurements of zero would do to a mean, and why they are missing data',
   ],
   steps: [
     {
       sid: 'a-flux-above-the-air',
-      stage: STAGE,
       type: 'read',
       title: 'Sunlight measured above the air',
       body: `The <strong>TSIS-1 TIM</strong> instrument measures the Sun&rsquo;s total irradiance, all the sunlight
              through one square meter facing the Sun, above the atmosphere. The daily values here are from
-             LASP (credit LASP/TSIS-1 TIM team): the six days of 4 to 9 May 2024, the same days as the
-             pictures in The Turning Sun. The file has seven more days after them, but they read 0.0
-             with an uncertainty of 0.0: fill values, not measurements (a later step). The
+             LASP (credit LASP/TSIS-1 TIM team): the six measured days of 4 to 9 May 2024, the first six
+             of the fourteen pictures in The Turning Sun. The file has thirteen rows in all; the
+             instrument covers the six measured days, and the other seven rows come up later. NOAA&rsquo;s
+             region counts for these days were not retrieved. The
              instrument gives the irradiance <strong>at the Earth</strong>, and the Earth is not always the same
              distance from the Sun.`,
       tool: SP({ days: 1, correct: 1 }),
     },
     {
       sid: 'flux-at-one-au',
-      stage: STAGE,
       type: 'measure',
+      prepared: true,
       title: 'Bring it to one astronomical unit',
       body: `Sunlight spreads over a sphere, so the flux falls as the square of the distance. On
              4 May the Earth was 1.00844 AU from the Sun. Read the flux at the Earth and the flux
              brought to <strong>1 AU</strong>: the flux times the distance in AU, squared.`,
       fields: [
-        {
-          id: 'earth',
-          label: 'The flux at the Earth on 4 May (W/m²)',
-          unit: '',
-          want: '1338.90',
-        },
-        {
-          id: 'au',
-          label: 'The flux at 1 AU (W/m²)',
-          unit: '',
-          want: '1361.60',
-        },
+        TAKE('earth', 'The flux at the Earth on 4 May (W/m²)', 'earth'),
+        TAKE('au', 'The flux at 1 AU (W/m²)', 'au'),
       ],
       validate: v => {
         if (![v.earth, v.au].every(Number.isFinite)) return null;
@@ -421,12 +413,12 @@ export const THE_SUNS_POWER = {
     },
     {
       sid: 'power-predict',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'luminosity',
+      reveal: 'forget-the-au',
       title: 'How much power in all?',
-      body: `The Sun sends about 1361 W through every square meter at 1 AU, in every direction. The area of a
-             sphere of radius 1 AU is about 2.8 &times; 10<sup>23</sup> square meters.`,
+      body: `You took the flux at 1 AU: the power through each square meter of a sphere around the Sun, as
+             far from it as the Earth is. The Sun sends that power through every square meter of the
+             sphere, in every direction.`,
       prompt: 'The Sun’s total power, its luminosity, will be about&hellip;',
       options: [
         '4 × 10²⁶ W',
@@ -435,33 +427,24 @@ export const THE_SUNS_POWER = {
         '1361 W, the same as the flux',
       ],
       answer: 0,
-      hints: ['Multiply the flux by the area: 1361 × 2.8 × 10²³.'],
+      hints: [
+        'The flux is the power through one square meter. How many square meters does the whole sphere hold?',
+      ],
       because:
         'About 4 × 10²⁶ W, 400 trillion trillion watts: 1361 W per square meter times 2.8 × 10²³ square meters. The next step reads it from the instrument with every measured day.',
       tool: SP({ days: 6, correct: 1 }),
     },
     {
       sid: 'luminosity',
-      stage: STAGE,
       type: 'measure',
       title: 'The Sun’s luminosity and temperature',
-      body: `Use all six days. The instrument brings each to 1 AU, takes the mean, and multiplies by the
+      body: `Use all six days, with the correction on. The instrument brings each to 1 AU, takes the mean, and multiplies by the
              area of the sphere. The temperature is the one a black surface the size of the Sun
              would need to radiate that power. Read the <strong>luminosity</strong> in units of
              10<sup>26</sup> W and the <strong>effective temperature</strong>.`,
       fields: [
-        {
-          id: 'lum',
-          label: 'The Sun’s luminosity (× 10²⁶ W)',
-          unit: '',
-          want: '3.828',
-        },
-        {
-          id: 'teff',
-          label: 'The effective temperature',
-          unit: 'K',
-          want: '5772',
-        },
+        TAKE('lum', 'The Sun’s luminosity (× 10²⁶ W)', 'lum'),
+        { ...TAKE('teff', 'The effective temperature', 'teff'), unit: 'K' },
       ],
       validate: v => {
         if (![v.lum, v.teff].every(Number.isFinite)) return null;
@@ -478,15 +461,17 @@ export const THE_SUNS_POWER = {
             'Set the days to 6 with the correction on, and read “The Sun’s luminosity” and “Effective temperature”.',
         };
       },
-      tool: SP({ days: 6, correct: 1 }),
+      tool: SP({ days: 6, correct: 0 }),
     },
     {
       sid: 'forget-the-au',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What if the correction is left out?',
-      body: `Switch the correction off. The luminosity comes out lower. The Earth was between 1.0084 and
+      evidence: [{ step: 'luminosity', field: 'lum' }],
+      compare:
+        'Set your prediction of the Sun’s power beside the luminosity you read: the flux through each square meter at 1 AU, times the 2.8 × 10²³ square meters of a sphere of radius 1 AU, is the Sun’s total power.',
+      body: `Switch the correction off and read the luminosity again. The Earth was between 1.0084 and
              1.0096 AU from the Sun on these days.`,
       prompt: 'Why is it lower, and by how much?',
       options: [
@@ -511,17 +496,17 @@ export const THE_SUNS_POWER = {
       hints: ['Is the Earth’s distance on these days more or less than 1 AU?'],
       because:
         'The Earth was 0.8 to 1 percent farther than 1 AU, so each flux is about 1.7 to 1.9 percent lower than it would be at 1 AU. Skipping the correction gives a luminosity 1.8 percent too low and a temperature of 5746 K instead of 5772 K.',
-      tool: SP({ days: 6, correct: 0 }),
+      tool: SP({ days: 6, correct: 1 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A flux measured at the Earth is brought to 1 AU with the distance, and six days give 1361.2 W/m<sup>2</sup>
              at 1 AU. Multiplied by the area of a sphere it is a luminosity of 3.828 &times; 10<sup>26</sup> W, and
              a surface of the Sun&rsquo;s size would have to be at 5772 K to radiate it. The correction matters:
-             leaving it out gives a luminosity 1.8 percent too low. The deeper steps look at what the six days
+             leaving it out gives a luminosity 1.8 percent too low. The series has thirteen rows: the six measured
+             days used here, and seven filled rows that are not measurements of the Sun. The deeper steps look at what the six days
              show, how sure the mean is and what it leaves out.`,
       tool: SP({ days: 6, correct: 1 }),
     },

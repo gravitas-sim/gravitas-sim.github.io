@@ -46,7 +46,7 @@ The preprint says 22 investigations and the Library says <!--fact:libraryInvesti
 
 - 22 was the number of lessons at v1.0.0.
 - The Library lists **<!--fact:libraryInvestigations-->146<!--/fact--> guided
-  investigations**: **<!--fact:investigations-->123<!--/fact-->** that run in the
+  investigations**: **<!--fact:investigations-->120<!--/fact-->** that run in the
   simulation and **<!--fact:guidedInvestigations-->22<!--/fact-->** in the
   Observatory (10), the 3-D lab (4) and the mission lab (3). It also lists
   courses, classroom activities and data sets, which are other counts.
@@ -61,7 +61,7 @@ The preprint says 22 investigations and the Library says <!--fact:libraryInvesti
   and each statement names what it counts.
 
 A sentence for the paper, in the Library's terms: "Gravitas offers <!--fact:libraryInvestigations-->146<!--/fact--> guided investigations
-(<!--fact:investigations-->123<!--/fact--> in the simulation, 17 in the
+(<!--fact:investigations-->120<!--/fact--> in the simulation, 17 in the
 Observatory and the 3-D and mission labs)." `CITATION.cff`, `.zenodo.json` and
 `paper.md` now say it (D-ADOPT-05 left the rewording to Carl; D-R8-01 records
 it).

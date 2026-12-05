@@ -50,6 +50,9 @@ beforeAll(async () => {
     await import('../js/craterWidgets.js');
   await craterReady;
   provideRegions(pack('../frames/craters-regions'));
+  // The Sun instruments read their picture record, which the page fetches.
+  const { provideSidecar } = await import('../js/sunWidgets.js');
+  provideSidecar(pack('../frames/sun-2024-05'));
   // The activity panels read two TESS light curves the page fetches; the flare lesson's reading buttons need their rows.
   const { activityCurveOf } = await import('../js/activityData.js');
   const { provideCurves } = await import('../js/activityField.js');
