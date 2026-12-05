@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 123 investigations and 1564 steps: 1215 steps
+Across 123 investigations and 1568 steps: 1199 steps
 declare a scene, 168 let a reader change one, 180 read the
-running integration, 1023 show a prescribed model result, 163 draw
-on a stored dataset, 891 put a self-contained panel beside the text,
+running integration, 1027 show a prescribed model result, 163 draw
+on a stored dataset, 895 put a self-contained panel beside the text,
 411 keep something, and 88 are prose.
-Of 216 prediction loops, 216 are returned to,
-214 produce a measurement before they are answered, and
+Of 217 prediction loops, 217 are returned to,
+215 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-213 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 308; 1227 state none.
+214 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 328; 1211 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1113,31 +1113,33 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 308;
 
 ## Why Venus Is Hot (`why-venus-is-hot`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-balance, atmosphere-greenhouse.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** venus-predict → venus-sunlight-alone, what-the-gap-says, six-bodies, one-layer-for-venus, gray-depth-for-venus, what-you-worked-out → venus-sunlight-alone.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** venus-predict → venus-sunlight-alone, venus-prediction-compared, what-the-gap-says, six-bodies, the-one-layer-ceiling, would-more-layers-help, find-the-depth-for-venus, what-you-worked-out → venus-prediction-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-balance`, control atmosphere-balance/body, measures the equilibrium temperature a planet's distance and Bond albedo give, beside the temperature measured at its surface: Venus 229 K against 737 K, cooler than Earth's 254 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/tau, measures the optical depth at which the gray model's ground temperature matches Venus's measured 737 K, found by moving the slider from a neutral start: the ground rises steeply at first and ever more slowly, and one layer's emissivity tops out at 272 K however far it is raised, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Two Greenhouse Models (`two-greenhouse-models`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-greenhouse.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** venus-both → venus-both-try, what-you-worked-out → venus-both-try.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** earth-numbers-predict → find-earths-emissivity, find-earths-depth, earth-numbers-compared, same-planet-different-numbers → earth-numbers-compared; venus-both → venus-the-two-limits, what-you-worked-out → venus-the-two-limits.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/emissivity, measures the ground temperature a single absorbing layer gives Venus as its emissivity rises, which tops out at 2^(1/4) times its equilibrium temperature, 272 K, against a measured 737 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/emissivity, measures the emissivity and the optical depth that each give Earth its measured 288 K, found by moving each slider from a neutral start; the student keeps their own pair and sets it beside the prediction that the two numbers will differ, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Turning Sun (`the-turning-sun`)
 

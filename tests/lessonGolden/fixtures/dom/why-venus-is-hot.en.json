@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   11
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 1 of 11 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Two temperatures for one planet</h3><div class=\"inv-step-body\"><p>The surface of Venus is at 737&nbsp;K, about 464&nbsp;°C, hotter than the surface of Mercury, which is much nearer the Sun. This investigation asks what sunlight alone would give each planet, and what is left over.</p><p>The <strong>equilibrium temperature</strong> is the temperature of a black body that radiates exactly the sunlight the planet absorbs. It depends on the distance from the Sun and on the <strong>Bond albedo</strong>, the fraction of the sunlight a planet reflects. It is not the temperature of the ground: it is what the planet would radiate to space if sunlight were all there was. Use the instrument to set it beside the temperature measured at the surface. The models here leave out convection, clouds and any heat inside the planet, and the instrument says so.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   11
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 11 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   11
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 11 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Your choice and the number you read”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   11,
+   11
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 11 of 11 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sunlight alone gives Earth 254&nbsp;K and Venus 229&nbsp;K, and the surfaces are at 288&nbsp;K and 737&nbsp;K: gaps of 34&nbsp;K and 508&nbsp;K. Venus reflects most of its sunlight, so it has the cooler equilibrium temperature and the hotter surface. Mars’s gap is a fraction of a kelvin, and Jupiter’s is not a greenhouse gap at all. A single absorbing layer cannot give Venus more than 272&nbsp;K; a gray atmosphere with an optical depth of about 142&nbsp;can. These are teaching models: they leave out convection, clouds and the wavelength dependence of real opacity, and the one number fitted for Venus is not a measurement of its atmosphere. The instrument now shows, in two rows, the emissivity and the optical depth that give the measured temperature, so you can set them beside the ones you found.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   14
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 1 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Two temperatures for one planet</h3><div class=\"inv-step-body\"><p>The surface of Venus is at 737&nbsp;K, about 464&nbsp;°C, hotter than the surface of Mercury, which is much nearer the Sun. This investigation asks what sunlight alone would give each planet, and what is left over.</p><p>The <strong>equilibrium temperature</strong> is the temperature of a black body that radiates exactly the sunlight the planet absorbs. It depends on the distance from the Sun and on the <strong>Bond albedo</strong>, the fraction of the sunlight a planet reflects. It is not the temperature of the ground: it is what the planet would radiate to space if sunlight were all there was. Use the instrument to set it beside the temperature measured at the surface. The models here leave out convection, clouds and any heat inside the planet, and the instrument says so.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Your choice and the number you read”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   14,
+   14
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 14 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sunlight alone gives Earth 254&nbsp;K and Venus 229&nbsp;K, and the surfaces are at 288&nbsp;K and 737&nbsp;K: gaps of 34&nbsp;K and 508&nbsp;K. Venus reflects most of its sunlight, so it has the cooler equilibrium temperature and the hotter surface. Mars’s gap is a fraction of a kelvin, and Jupiter’s is not a greenhouse gap at all. A single absorbing layer cannot give Venus more than 272&nbsp;K; a gray atmosphere with an optical depth of about 142&nbsp;can. These are teaching models: they leave out convection, clouds and the wavelength dependence of real opacity, and the one number fitted for Venus is not a measurement of its atmosphere. The instrument now shows, in two rows, the emissivity and the optical depth that give the measured temperature, so you can set them beside the ones you found.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "two-temperatures",
+  "position": [
+   1,
+   16
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 1 of 16 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Two temperatures for one planet</h3><div class=\"inv-step-body\"><p>The surface of Venus is at 737&nbsp;K, about 464&nbsp;°C, hotter than the surface of Mercury, which is much nearer the Sun. This investigation asks what sunlight alone would give each planet, and what is left over.</p><p>The <strong>equilibrium temperature</strong> is the temperature of a black body that radiates exactly the sunlight the planet absorbs. It depends on the distance from the Sun and on the <strong>Bond albedo</strong>, the fraction of the sunlight a planet reflects. It is not the temperature of the ground: it is what the planet would radiate to space if sunlight were all there was. Use the instrument to set it beside the temperature measured at the surface. The models here leave out convection, clouds and any heat inside the planet, and the instrument says so.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   16
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 16 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "venus-predict",
+  "position": [
+   3,
+   16
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 3 of 16 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Venus: closer, so hotter?</h3><div class=\"inv-step-body\"><p>Venus is nearer the Sun than Earth, so more sunlight reaches the top of its atmosphere. Its clouds are bright, and reflect much of that sunlight back to space.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Venus’s equilibrium temperature, from sunlight alone, would be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>higher than Earth’s, because Venus is closer to the Sun</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>about the same as Earth’s</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>lower than Earth’s, because its clouds reflect so much sunlight</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>as hot as the surface of Venus</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Your choice and the number you read”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   16,
+   16
+  ],
+  "title": "Why Venus Is Hot",
+  "subtitle": "What sunlight alone gives a planet, the gap it leaves, and what closes it",
+  "body": "<p class=\"inv-step-count\">Step 16 of 16 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Sunlight alone gives Earth 254&nbsp;K and Venus 229&nbsp;K, and the surfaces are at 288&nbsp;K and 737&nbsp;K: gaps of 34&nbsp;K and 508&nbsp;K. Venus reflects most of its sunlight, so it has the cooler equilibrium temperature and the hotter surface. Mars’s gap is a fraction of a kelvin, and Jupiter’s is not a greenhouse gap at all. A single absorbing layer cannot give Venus more than 272&nbsp;K; a gray atmosphere with an optical depth of about 142&nbsp;can. These are teaching models: they leave out convection, clouds and the wavelength dependence of real opacity, and the one number fitted for Venus is not a measurement of its atmosphere. The instrument now shows, in two rows, the emissivity and the optical depth that give the measured temperature, so you can set them beside the ones you found.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]

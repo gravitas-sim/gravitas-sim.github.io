@@ -19,7 +19,8 @@
     "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
-    "the-saturated-star"
+    "the-saturated-star",
+    "why-venus-is-hot"
   ],
   "lessonGain": {
     "keplers-laws": [
@@ -247,6 +248,9 @@
     ],
     "the-saturated-star": [
       "depth-step:advanced/predict"
+    ],
+    "why-venus-is-hot": [
+      "key:read.decides"
     ]
   },
   "activities": [
@@ -318,16 +322,16 @@
   ],
   "totals": {
     "investigations": 123,
-    "steps": 2032,
+    "steps": 2040,
     "activityCuts": 6,
-    "lessonTokens": 186,
+    "lessonTokens": 187,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 382,
-      "predict": 223,
+      "read": 385,
+      "predict": 226,
       "measure": 545,
       "ellipse": 1,
-      "question": 738,
+      "question": 740,
       "explore": 142,
       "wedges": 1
     }

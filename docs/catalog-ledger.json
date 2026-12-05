@@ -3138,7 +3138,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/how-hot-is-the-day-side.js",
-        "js/data/investigations/how-hot-is-the-day-side.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/how-hot-is-the-day-side.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -5129,7 +5133,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/phases-and-albedo.js",
-        "js/data/investigations/phases-and-albedo.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/phases-and-albedo.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -7367,7 +7375,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/the-suns-power.js",
-        "js/data/investigations/the-suns-power.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/the-suns-power.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -7546,7 +7558,11 @@
         "js/data/investigations/atmosphere-sequence.js",
         "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/the-turning-sun.js",
-        "js/data/investigations/the-turning-sun.js"
+        "js/data/investigations/depth/two-greenhouse-models.js",
+        "js/data/investigations/depth/why-venus-is-hot.js",
+        "js/data/investigations/the-turning-sun.js",
+        "js/data/investigations/two-greenhouse-models.js",
+        "js/data/investigations/why-venus-is-hot.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/atmosphere-sequence.js",
@@ -8072,8 +8088,6 @@
       "format": "lesson",
       "title": "Two Greenhouse Models",
       "source": [
-        "js/data/investigations/atmosphere-sequence.js",
-        "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/two-greenhouse-models.js",
         "js/data/investigations/two-greenhouse-models.js"
       ],
@@ -8084,8 +8098,8 @@
         "js/data/investigations/es/two-greenhouse-models.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 7, "deeper": 3 },
+      "depths": { "core": 9, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 6 },
@@ -8097,22 +8111,71 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts whether Earth's two numbers will agree, finds each by moving its slider until the ground reads 288 K and keeps their own pair, and sees the pair set beside the prediction; a paragraph could not show that two models tuned to one temperature give two numbers.",
+        "Q2": "The canvas is quiet, so only the greenhouse instrument is on screen; each step names the slider to move and the row to read, the reading button says where a number comes from, and the rows that print the fitted emissivity and optical depth are withheld on the Earth searches and shown on the Mars step.",
+        "Q3": "The ground temperature of each model, the student's emissivity and optical depth, and the 288 K target are one quantity read from one instrument; the values are recomputed from the kernel in tests/atmosphereLessons.test.js.",
+        "Q4": "The student decides whether the two numbers will agree before finding them; where to stop each slider (any value whose ground temperature is within 1 K of 288 K passes, a stop outside it is refused with the authored message, and a value that is not the one the temperature was taken at is refused); which model can reach Venus at the ends of its sliders; and, deeper, which model needs the larger number for Mars. Decision flag: YES.",
+        "Q5": "The deeper steps predict which of Mars's two numbers is larger before reading them, read them with the digits they need (an optical depth of 0.004 no longer prints as 0.00), state why unit values are used, and keep the Eddington-against-exact comparison; each carries a `decides`."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: `find-earths-emissivity`, `find-earths-depth` and `venus-the-two-limits` open through `tool.start` away from every accepted reading, and the rows `needLayer` and `needGray` are withheld there by `tool.withhold: ['need']`.",
+        "L3": "HOLDS: `earth-numbers-predict` holds its verdict until `earth-numbers-compared`; the hint of `venus-both` names no ceiling and no multiple of the equilibrium temperature; no fitted value is printed before the step that finds it.",
+        "L4": "HOLDS: no body, option or hint before `find-earths-emissivity` gives the emissivity or the optical depth that fits Earth, and the misconception answer no longer prints Venus's fitted depth.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "task_rule_items": [
+        "T6: the medium is the greenhouse instrument over a quiet canvas (K7); the shelf of model stars that the tool did not drive is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "earth-one-layer",
+          "change": "Retired with successor find-earths-emissivity (release 3.1): the student moves the emissivity from a neutral start until the ground reads 288 K, takes the temperature and keeps their own emissivity."
+        },
+        {
+          "step": "earth-gray",
+          "change": "Retired with successor find-earths-depth (release 3.1): the student moves the optical depth from a neutral start until the ground reads 288 K, takes the temperature and keeps their own depth."
+        },
+        {
+          "step": "venus-both-try",
+          "change": "Retired with successor venus-the-two-limits (release 3.1): each model at the end of its slider, one layer against the gray model, pointing to Why Venus Is Hot for the depth that matches; the consolidation decision for the duplicated Venus steps is KEEP, one Venus pair kept in Why Venus Is Hot and this step a pointer."
+        },
+        {
+          "step": "earth-numbers-predict",
+          "change": "New held prediction: whether Earth's two numbers will agree, revealed at earth-numbers-compared."
+        },
+        {
+          "step": "earth-numbers-compared",
+          "change": "New read step: the student's choice beside their own emissivity and optical depth."
+        },
+        {
+          "step": "same-planet-different-numbers",
+          "change": "REWORDED: asks about the student's own two numbers; the misconception answer no longer prints Venus's fitted depth."
+        },
+        {
+          "step": "venus-both",
+          "change": "REWORDED: the hint no longer gives the one-layer ceiling or its multiple."
+        },
+        {
+          "step": "mars-predict",
+          "change": "New quantitative prediction: which model needs the larger number for Mars, revealed at mars-barely-a-greenhouse."
+        },
+        {
+          "step": "mars-barely-a-greenhouse",
+          "change": "REWORDED: opens at another planet; the two numbers are taken from the instrument's rows by button."
+        },
+        {
+          "step": "one-unit-two-models",
+          "change": "REWORDED: states why unit values are used, the comparison of equal numbers; opens away from them."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2943c5573dd3ed7087b4da7e482ec9847662d6d4132523d08b3c8bbd859c6f63"
     },
     {
       "id": "investigation:two-periodograms",
@@ -9882,8 +9945,6 @@
       "format": "lesson",
       "title": "Why Venus Is Hot",
       "source": [
-        "js/data/investigations/atmosphere-sequence.js",
-        "js/data/investigations/depth/atmosphere-sequence.js",
         "js/data/investigations/depth/why-venus-is-hot.js",
         "js/data/investigations/why-venus-is-hot.js"
       ],
@@ -9894,8 +9955,8 @@
         "js/data/investigations/es/why-venus-is-hot.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 5 },
@@ -9910,22 +9971,67 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts Venus's equilibrium temperature as a direction, reads it and sets their choice beside the number; raises the emissivity of one layer to its limit and takes the highest ground temperature; says whether a stack of layers would help; and moves the optical depth until the gray ground matches 737 K, keeping their own depth and the temperature at it. A paragraph could not show how steeply the ground rises and how slowly it slows.",
+        "Q2": "The canvas is quiet, so only the greenhouse instrument is on screen; the step names the slider to move and the row to read (the ground temperature of the model), and the reading button says where a number comes from; the instrument's own description names its controls and no value; the rows that print the emissivity and the optical depth that fit are withheld on every step that asks for them and shown in the closing step.",
+        "Q3": "The ground temperature of the gray model, the ground temperature of one layer and the student's own depth are one quantity read three ways from one instrument; the 737 K, 272 K and 141.6 are recomputed from the kernel in tests/atmosphereLessons.test.js.",
+        "Q4": "The student decides how far to raise the emissivity (a stop short of the largest is refused in words), where to stop the optical depth (any depth whose ground temperature is within 5 K of 737 K passes; a stop near 400 K, where the climb looks flat, gets its own message; a depth that is not the one the temperature was taken at is refused) and which assumption of the gray model the found depth depends on, in the advanced step. Decision flag: YES.",
+        "Q5": "The quantitative step now asks for an estimate of the albedo-free Earth before the reading, and is arithmetic on the instrument's row, said so in its `decides`; the advanced steps add a choice, with an authored answer to each wrong option, on what the fitted depth depends on; the scale-height readout is kept (open: it is unrelated to the search, and atmosphere-scale would be used by no lesson without it)."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: `the-one-layer-ceiling` and `find-the-depth-for-venus` open through `tool.start` at a mid emissivity and an optical depth of 1, away from every accepted reading; the rows `needLayer` and `needGray` (balance and greenhouse instruments) are withheld by `tool.withhold: ['need']` on every step before the closing one, so no row prints the inverse during a search.",
+        "L3": "HOLDS: `venus-predict` states neither the albedo nor a temperature and its options are directions; its verdict is held until `venus-prediction-compared`; the ceiling is stated in no body, option or hint before the student has read it.",
+        "L4": "HOLDS: the 2^(1/4) = 1.19 sentence is out of the body of `the-one-layer-ceiling` and appears only in the explanation after the reading; `venus-predict` options carry no kelvin value; no step before `find-the-depth-for-venus` gives the fitted depth.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "task_rule_items": [
+        "T6: the medium is the greenhouse instrument over a quiet canvas (K7); the shelf of model stars that the tool did not drive is gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
+      "step_revisions": [
+        {
+          "step": "one-layer-for-venus",
+          "change": "Retired with successor the-one-layer-ceiling (release 3.1): the student raises the emissivity from a neutral start and takes the highest ground temperature; the 1.19 sentence is gone from the body."
+        },
+        {
+          "step": "gray-depth-for-venus",
+          "change": "Retired with successor find-the-depth-for-venus (release 3.1): the student moves the optical depth until the ground matches 737 K, takes the temperature and keeps their own depth; any depth inside 5 K passes."
+        },
+        {
+          "step": "venus-predict",
+          "change": "REWORDED: the body gives neither the albedo nor the sunlight ratio, the options are directions without a kelvin value, and the verdict is held until the new comparison step."
+        },
+        {
+          "step": "venus-prediction-compared",
+          "change": "New read step: the student's choice beside the equilibrium temperature they read."
+        },
+        {
+          "step": "what-the-gap-says",
+          "change": "REWORDED: the explanation says the atmosphere lets less of the ground's infrared escape to space, the radiative-equilibrium wording of the instrument."
+        },
+        {
+          "step": "would-more-layers-help",
+          "change": "New question: whether a stack of layers of the same kind would warm the ground further, with an authored answer to each wrong option."
+        },
+        {
+          "step": "earth-without-clouds-predict",
+          "change": "New quantitative step: an estimate of Earth's equilibrium temperature with an albedo of 0, revealed at earth-without-clouds-compared."
+        },
+        {
+          "step": "earth-without-clouds",
+          "change": "REWORDED: opens at Earth's own albedo; the reading is set beside the estimate in the new comparison step."
+        },
+        {
+          "step": "what-the-depth-depends-on",
+          "change": "New advanced question: which assumption of the gray model the found depth depends on, with an authored answer to each wrong option; how-thick-is-venus is kept."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "eacb06e4d2c748ca6884edc6ce164185c49886fae81fd75b5694dc48bfc5e357"
     },
     {
       "id": "investigation:why-we-cannot-see-earth",

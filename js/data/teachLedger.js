@@ -127,6 +127,7 @@ export const TEACH_LEDGER = {
   },
   'twelve-nights': { decision: true },
   'two-clusters-two-ages': { decision: true },
+  'two-greenhouse-models': { decision: true },
   'two-periodograms': { decision: true },
   'wanderers-on-the-sky': { decision: true },
   'what-a-crater-diameter-is-worth': { decision: true },
@@ -135,4 +136,5 @@ export const TEACH_LEDGER = {
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
   'which-surface-is-older': { decision: true },
+  'why-venus-is-hot': { decision: true },
 };
