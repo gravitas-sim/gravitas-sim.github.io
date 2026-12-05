@@ -53,7 +53,11 @@ import {
   stepKey,
   writeProgress,
 } from './progressSchema.js';
-import { KEY_ASSIGNMENT_PREFIX, KEY_INVESTIGATION_PREFIX } from '../names.js';
+import {
+  KEY_ASSIGNMENT_PREFIX,
+  KEY_COURSE_LEVEL,
+  KEY_INVESTIGATION_PREFIX,
+} from '../names.js';
 import {
   bindSceneContext,
   isPeek,
@@ -1210,6 +1214,16 @@ let saidLater = 0;
 
 /** This tab's copy of every lesson's progress, written on every save. */
 export const sessionProgress = new Map();
+
+export function peekDepth(id) {
+  try {
+    const p =
+      sessionProgress.get(storageKey(id)) ?? JSON.parse(get(storageKey(id)));
+    return { ...p, level: get(KEY_COURSE_LEVEL) };
+  } catch {
+    return {};
+  }
+}
 
 /**
  * A number typed and not yet checked, by step key, for the open lesson: kept so

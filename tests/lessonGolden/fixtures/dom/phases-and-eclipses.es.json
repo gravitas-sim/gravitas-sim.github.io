@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "a-moon-that-changes",
+  "position": [
+   1,
+   10
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una Luna que cambia</h3><div class=\"inv-step-body\"><p>La Luna siempre tiene la mitad iluminada por el Sol. Lo que cambia es cuánto de esa mitad podemos ver, y eso depende de un solo ángulo: la <strong>elongación</strong>, el ángulo en el cielo entre la Luna y el Sol. En luna nueva es cercano a 0°, en luna llena cercano a 180°.</p><p>El instrumento es la Luna y el Sol del núcleo (un modelo calculado con series publicadas, no una imagen del cielo de esta noche). A la izquierda: los tres cuerpos vistos desde arriba, con la luz del Sol desde la izquierda. A la derecha: la Luna vista desde la Tierra. El control cuenta días desde la luna nueva del 29&nbsp;de enero de 2025.</p><p>Lo que el dibujo omite: los puntos no están a escala (la Tierra y la Luna se dibujan mucho más grandes de lo que corresponde a la distancia que las separa), y la órbita de la Luna se dibuja como un círculo. El disco de la derecha es el cielo del hemisferio norte, con el lado iluminado a la derecha mientras la Luna crece. Un observador del hemisferio sur ve la misma fase girada media vuelta, con el lado iluminado a la izquierda.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   10
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   10
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Halla el día de media Luna», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   10,
+   10
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 10 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La fracción iluminada de la Luna la fija su elongación respecto del Sol, (1&nbsp;− cos&nbsp;E)/2. Un eclipse necesita una luna nueva o llena sobre la eclíptica, y la órbita inclinada de la Luna la pone ahí solo cerca de sus nodos, que el Sol alcanza más o menos cada medio año. El instrumento es un modelo de la geometría (un límite aproximado de 1,5°), no un pronóstico de qué eclipse se ve desde dónde. La investigación siguiente sigue a los planetas.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "a-moon-that-changes",
+  "position": [
+   1,
+   11
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 11 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una Luna que cambia</h3><div class=\"inv-step-body\"><p>La Luna siempre tiene la mitad iluminada por el Sol. Lo que cambia es cuánto de esa mitad podemos ver, y eso depende de un solo ángulo: la <strong>elongación</strong>, el ángulo en el cielo entre la Luna y el Sol. En luna nueva es cercano a 0°, en luna llena cercano a 180°.</p><p>El instrumento es la Luna y el Sol del núcleo (un modelo calculado con series publicadas, no una imagen del cielo de esta noche). A la izquierda: los tres cuerpos vistos desde arriba, con la luz del Sol desde la izquierda. A la derecha: la Luna vista desde la Tierra. El control cuenta días desde la luna nueva del 29&nbsp;de enero de 2025.</p><p>Lo que el dibujo omite: los puntos no están a escala (la Tierra y la Luna se dibujan mucho más grandes de lo que corresponde a la distancia que las separa), y la órbita de la Luna se dibuja como un círculo. El disco de la derecha es el cielo del hemisferio norte, con el lado iluminado a la derecha mientras la Luna crece. Un observador del hemisferio sur ve la misma fase girada media vuelta, con el lado iluminado a la izquierda.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   11
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 11 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   11
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 11 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Halla el día de media Luna», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   11,
+   11
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 11 de 11 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La fracción iluminada de la Luna la fija su elongación respecto del Sol, (1&nbsp;− cos&nbsp;E)/2. Un eclipse necesita una luna nueva o llena sobre la eclíptica, y la órbita inclinada de la Luna la pone ahí solo cerca de sus nodos, que el Sol alcanza más o menos cada medio año. El instrumento es un modelo de la geometría (un límite aproximado de 1,5°), no un pronóstico de qué eclipse se ve desde dónde. La investigación siguiente sigue a los planetas.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "a-moon-that-changes",
+  "position": [
+   1,
+   12
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 12 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Una Luna que cambia</h3><div class=\"inv-step-body\"><p>La Luna siempre tiene la mitad iluminada por el Sol. Lo que cambia es cuánto de esa mitad podemos ver, y eso depende de un solo ángulo: la <strong>elongación</strong>, el ángulo en el cielo entre la Luna y el Sol. En luna nueva es cercano a 0°, en luna llena cercano a 180°.</p><p>El instrumento es la Luna y el Sol del núcleo (un modelo calculado con series publicadas, no una imagen del cielo de esta noche). A la izquierda: los tres cuerpos vistos desde arriba, con la luz del Sol desde la izquierda. A la derecha: la Luna vista desde la Tierra. El control cuenta días desde la luna nueva del 29&nbsp;de enero de 2025.</p><p>Lo que el dibujo omite: los puntos no están a escala (la Tierra y la Luna se dibujan mucho más grandes de lo que corresponde a la distancia que las separa), y la órbita de la Luna se dibuja como un círculo. El disco de la derecha es el cielo del hemisferio norte, con el lado iluminado a la derecha mientras la Luna crece. Un observador del hemisferio sur ve la misma fase girada media vuelta, con el lado iluminado a la izquierda.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   12
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 12 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "predict-the-quarter",
+  "position": [
+   2,
+   12
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 12 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el cuarto</h3><div class=\"inv-step-body\"><p>En cuarto creciente la Luna está a 90° del Sol en el cielo.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">En ese momento, ¿qué parte del disco de la Luna está iluminada?</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>ninguna</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>un cuarto</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"2\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>tres cuartos</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Halla el día de media Luna», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   12,
+   12
+  ],
+  "title": "Fases y eclipses",
+  "subtitle": "Mide qué parte de la Luna está iluminada y averigua por qué los eclipses son raros",
+  "body": "<p class=\"inv-step-count\">Paso 12 de 12 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>La fracción iluminada de la Luna la fija su elongación respecto del Sol, (1&nbsp;− cos&nbsp;E)/2. Un eclipse necesita una luna nueva o llena sobre la eclíptica, y la órbita inclinada de la Luna la pone ahí solo cerca de sus nodos, que el Sol alcanza más o menos cada medio año. El instrumento es un modelo de la geometría (un límite aproximado de 1,5°), no un pronóstico de qué eclipse se ve desde dónde. La investigación siguiente sigue a los planetas.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ }
+]

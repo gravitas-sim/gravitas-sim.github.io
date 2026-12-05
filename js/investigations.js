@@ -28,7 +28,7 @@ import {
   roleEchoesName,
   roleLabel,
   save,
-  sessionProgress,
+  peekDepth,
   setEntryLink,
   slots,
   stepMarkup,
@@ -50,6 +50,7 @@ import { SCENARIO_IDS, scenarioId } from './scenarios.js';
 // The loaders, not the barrel (every lesson) or the registry (every card):
 // opening one lesson fetches that one.
 import {
+  MOVED_INTO,
   gradedSteps,
   hasInvestigation,
   loadInvestigation,
@@ -1956,16 +1957,6 @@ function next() {
 // top of them when it lands.
 let openGeneration = 0;
 
-function peekDepth(id) {
-  try {
-    const p =
-      sessionProgress.get(storageKey(id)) ?? JSON.parse(get(storageKey(id)));
-    return { ...p, level: get('gravitas_course_level') };
-  } catch {
-    return {};
-  }
-}
-
 /**
  * Start or resume an investigation.
  * @param {string} id - Investigation id
@@ -1977,6 +1968,8 @@ export async function openInvestigation(id, opts = {}) {
   let inv = await loadInvestigation(id);
   if (generation !== openGeneration) return;
   if (!inv) return { ok: false, reason: 'noLesson' };
+  const was = id;
+  id = inv.id;
   // A question whose expected value is a formula over the student's own
   // measurements (js/formula/grade.js) is bound to read them, so every grader
   // below sees the number that student is owed; the module loads only for a
@@ -2054,6 +2047,12 @@ export async function openInvestigation(id, opts = {}) {
     fullSteps = 0;
     active = inv;
   }
+  const carried =
+    MOVED_INTO.has(id) && !authoring
+      ? await import('./investigations/retiredFrom.js')
+      : null;
+  if (generation !== openGeneration) return;
+  carried?.carryOver(inv, assignment && assignmentKey);
   // An authoring preview reads no saved progress: an author is shown a clean
   // lesson, and the position they asked for cannot be silently overridden.
   const saved = authoring ? (forgetKept(id), null) : load(id, active);
@@ -2123,6 +2122,7 @@ export async function openInvestigation(id, opts = {}) {
   if (generation !== openGeneration) return;
   startProbeLoop();
   announce(`${t('inv.announce.started', { title: inv.title })} ${depthSaid}`);
+  if (was !== id) carried?.say(was, inv, getLocale());
 }
 
 /**
@@ -2279,18 +2279,6 @@ function closeFinish() {
   dialogs?.closeDialog(els.finishContent);
 }
 
-/** A file the browser saves. */
-function saveFile(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
 /** Put a token in the finish dialog's field, or clear it. */
 function showToken(token) {
   els.token.value = token || '';
@@ -2321,7 +2309,6 @@ const finishHost = () => ({
   stepId,
   setStudentName,
   getStudentName,
-  saveFile,
   restoreInto: restored => {
     progressNotes = [];
     ({ responses, attempts, visited } = restored);

@@ -28,13 +28,16 @@
  "steps": {
   "en": {
    "read-a-flare": {
-    "validate": {"calls":242,"distinct":2,"digest":"09830c5be5ec8293","samples":[null,{"level":"error","message":"Choose the close-up view and “Flare, largest first” 2: about 118 seconds, a peak of 3.5 percent and about 29 minutes."}]}
+    "validate": {"calls":242,"distinct":2,"digest":"f0be761c832c3769","samples":[null,{"level":"error","message":"Choose the close-up view and “Flare, largest first” 2, then read the three rows."}]}
    },
    "count-the-flares": {
-    "validate": {"calls":232,"distinct":2,"digest":"0c18b5dc87bf1693","samples":[null,{"level":"error","message":"Read the readout of the second panel: 76 flares in 24.6 days, 76 / 24.6 = 3.1 a day."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"cdfb02b634c19e26","samples":[null,{"level":"error","message":"Read the readout of the second panel: the flares found, and the days of good data it names; divide one by the other for a day."}]}
    },
    "the-slope": {
     "validate": {"calls":242,"distinct":2,"digest":"54e52867ecdaceeb","samples":[null,{"level":"error","message":"Use AU Microscopii with the floor at completeness: α about 1.92, interval 1.62 to 2.28, 29 flares."}]}
+   },
+   "choose-three-floors": {
+    "validate": {"calls":242,"distinct":3,"digest":"aa79306902282f9a","samples":[null,{"level":"error","message":"A slope you entered is not one the panel gives for AU Microscopii. Take each with its button after moving the floor."},{"level":"warn","message":"At least one slope was taken at a floor below the completeness limit, where the telescope misses small flares and the counts bend. Record slopes at floors from the completeness limit up: that is the plateau, where the slope no longer depends on the floor."}]}
    }
   },
   "es": "same"

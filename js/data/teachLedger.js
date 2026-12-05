@@ -9,6 +9,8 @@ export const TEACH_LEDGER = {
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
+  'cluster-membership': { decision: true },
+  'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
   'craters-by-size': { decision: true },
   'design-the-schedule': {
@@ -23,9 +25,13 @@ export const TEACH_LEDGER = {
   'detect-this-planet': { decision: true },
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
+  flares: { decision: true },
+  'from-star-to-remnant': { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
   'hohmann-transfer': { decision: true },
+  'how-fast-does-the-star-spin': { decision: true },
+  'how-old-is-this-white-dwarf': { decision: true },
   'inside-a-star': { decision: true },
   'integrators-in-practice': { decision: true },
   'ios-fire': {
@@ -55,6 +61,7 @@ export const TEACH_LEDGER = {
     },
   },
   'lagrange-points': { decision: true },
+  'lines-and-motion': { decision: true },
   'listening-to-spacetime': { decision: true },
   'lives-of-stars': { decision: true },
   'measuring-the-moon': {
@@ -85,6 +92,7 @@ export const TEACH_LEDGER = {
   },
   'moons-of-the-giants': { decision: true },
   'orbital-energy': { decision: true },
+  'phases-and-eclipses': { decision: true },
   'plan-a-night': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
@@ -118,9 +126,13 @@ export const TEACH_LEDGER = {
     },
   },
   'twelve-nights': { decision: true },
+  'two-clusters-two-ages': { decision: true },
   'two-periodograms': { decision: true },
+  'wanderers-on-the-sky': { decision: true },
   'what-a-crater-diameter-is-worth': { decision: true },
+  'what-a-spectrum-is-made-of': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
+  'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
   'which-surface-is-older': { decision: true },
 };

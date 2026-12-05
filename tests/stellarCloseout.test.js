@@ -26,10 +26,6 @@ import {
   WHEN_A_STAR_EXPLODES_ES as BOOM_ES,
   WHEN_A_STAR_EXPLODES_DEEPER as BOOM_DEEP,
   WHEN_A_STAR_EXPLODES_DEEPER_ES as BOOM_DEEP_ES,
-  POPULATIONS_I_AND_II as POP,
-  POPULATIONS_I_AND_II_ES as POP_ES,
-  POPULATIONS_I_AND_II_DEEPER as POP_DEEP,
-  POPULATIONS_I_AND_II_DEEPER_ES as POP_DEEP_ES,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY as SPEC,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_ES as SPEC_ES,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER as SPEC_DEEP,
@@ -41,6 +37,7 @@ import {
 } from '../js/data/investigations/stellar-sequence.js';
 import { trackBounds, stateAtEep } from '../js/stellar/tracks.js';
 import { outcomeView } from '../js/remnantsField.js';
+import { stepFingerprint } from '../js/investigations/progressBackup.js';
 import '../js/kernels/remnants/index.js';
 import { SPECTRAL_FEATURES, bandDepth } from '../js/stellar/spectrumIndex.js';
 import {
@@ -57,7 +54,6 @@ const LESSONS = [
   [HR, HR_ES, HR_DEEP, HR_DEEP_ES],
   [LIFE, LIFE_ES, LIFE_DEEP, LIFE_DEEP_ES],
   [BOOM, BOOM_ES, BOOM_DEEP, BOOM_DEEP_ES],
-  [POP, POP_ES, POP_DEEP, POP_DEEP_ES],
   [SPEC, SPEC_ES, SPEC_DEEP, SPEC_DEEP_ES],
 ];
 const all = LESSONS.flatMap(([l, , d]) => [...l.steps, ...d.steps]);
@@ -172,16 +168,51 @@ describe('When a Star Explodes: the numbers the steps state', () => {
       hi: 9.5,
     });
   });
-  test('the binding energy is 2.6e46 J and the blast is 0.39 percent of it; the grader refuses 39', () => {
+  test('the binding energy is 2.6e46 J and the blast is 0.39 percent of it; the share is graded against the student’s own energy', () => {
     const E = (0.6 * 6.674e-11 * (1.4 * 1.989e30) ** 2) / 12e3;
     const n = step('compute-the-bound');
     expect(near(E / 1e46, n.answer, n.tolerance)).toBe(true);
     expect(Number((E / 1e46).toPrecision(2))).toBe(n.answer);
-    const share = (100 * 1e44) / 2.6e46;
-    const s = step('the-share-in-the-blast');
-    expect(s.validate({ share }).level).toBe('ok');
-    expect(s.validate({ share: 39 }).level).toBe('error');
-    expect(near((100 * 1e44) / E, 0.39, 0.005)).toBe(true);
+    const s = step('your-share-in-the-blast');
+    const share = (100 * 1e44) / E;
+    expect(near(share, 0.39, 0.005)).toBe(true);
+    expect(s.validate({ bound: E / 1e46, share }).level).toBe('ok');
+    // the share is the student's own quotient: a binding energy of 2.45 gives 0.408, not the 0.39 of the key
+    expect(s.validate({ bound: 2.45, share: 1 / 2.45 }).level).toBe('ok');
+    expect(s.validate({ bound: 2.6, share: 39 }).level).toBe('error');
+    // a binding energy a power of ten out is sent back to the arithmetic, not graded
+    expect(s.validate({ bound: 26, share: 0.039 }).message).toMatch(
+      /binding energy first/
+    );
+    expect(s.validate({ bound: 2.6 })).toBeNull();
+  });
+  test('the prediction states only the masses and the radius, before any energy', () => {
+    const p = step('where-the-energy-goes');
+    expect(p.body).not.toMatch(/10<sup>4[46]/);
+    expect(p.reveal).toBe('your-share-in-the-blast');
+    const deep = BOOM_DEEP.steps.find(x => x.sid === 'compute-the-bound');
+    expect(deep.after).toBe('where-the-energy-goes');
+    expect(step('a-star-near-the-edge').body).not.toMatch(/0\.[28]/);
+  });
+  test('the share step is a revision with a new id; the reworded steps keep the fingerprint they had', () => {
+    const r = BOOM.retired['the-share-in-the-blast'];
+    expect(r.to).toBe('your-share-in-the-blast');
+    expect(r.release).toBe('3.1');
+    expect(r.was.en).toMatch(/binding energy/);
+    expect(r.was.es).toMatch(/energía de ligadura/);
+    expect(BOOM.steps.some(x => x.sid === 'the-share-in-the-blast')).toBe(
+      false
+    );
+    // The 3.0 fingerprints: type, kind, tool, setup, fields, options, answer.
+    expect(stepFingerprint(step('where-the-energy-goes'))).toBe(
+      'predict|-|remnant-outcome|-|-|4|a=2;c=2'
+    );
+    expect(stepFingerprint(step('a-star-near-the-edge'))).toBe(
+      'question|choice|remnant-outcome|-|-|4|a=0;c=0'
+    );
+    expect(stepFingerprint(step('your-share-in-the-blast'))).not.toBe(
+      'measure|-|remnant-outcome|-|share|-|-'
+    );
   });
   test('the energy of the Sun’s main sequence is 1.25e44 J, 207 times smaller', () => {
     const E = 0.0007 * 1.989e30 * 2.998e8 ** 2;
@@ -192,40 +223,6 @@ describe('When a Star Explodes: the numbers the steps state', () => {
     // the same energy from the kernel: efficiency 0.007, a tenth of the mass
     const kernel = nuclearTimescaleYr(1, 1) * 3.156e7 * 3.828e26;
     expect(near(kernel / E, 1, 0.01)).toBe(true);
-  });
-});
-
-describe('Populations I and II: the numbers the steps state', () => {
-  test('[Fe/H] of -0.5 is 32 percent of the Sun’s ratio', () => {
-    expect(Number((100 * 10 ** -0.5).toPrecision(2))).toBe(32);
-  });
-  test('cluster A is 3.35 Gyr at -0.5 and 1.47 at 0, a ratio of 2.29; the grader refuses the order reversed', () => {
-    const s = step('the-same-stars-three-ways');
-    expect(s.validate({ poor: fits.Am.age, rich: fits.A0.age }).level).toBe(
-      'ok'
-    );
-    expect(s.validate({ poor: fits.A0.age, rich: fits.Am.age }).level).toBe(
-      'error'
-    );
-    const n = step('the-age-ratio');
-    expect(near(fits.Am.age / fits.A0.age, n.answer, n.tolerance)).toBe(true);
-    expect(Number((fits.Am.age / fits.A0.age).toPrecision(3))).toBe(n.answer);
-  });
-  test('the distance modulus moves from 11.86 to 12.43: 29.6 percent', () => {
-    expect(near(fits.Am.dm, 11.86, 0.01)).toBe(true);
-    expect(near(fits.A0.dm, 12.43, 0.01)).toBe(true);
-    const pct = 100 * (10 ** ((fits.A0.dm - fits.Am.dm) / 5) - 1);
-    const n = step('the-distance-moves-too');
-    expect(near(pct, n.answer, n.tolerance)).toBe(true);
-    expect(Number(pct.toPrecision(3))).toBe(n.answer);
-  });
-  test('a 12 Gyr population has a turnoff of 0.94 solar masses on these tracks', () => {
-    const k = power('m050', 'm100', 0.5, 1);
-    const M = (ms('m100') / 1e9 / 12) ** (1 / k);
-    const n = step('the-turnoff-of-an-old-population');
-    expect(near(M, n.answer, n.tolerance)).toBe(true);
-    expect(Number(M.toPrecision(2))).toBe(n.answer);
-    expect(near(k, 3.28, 0.01)).toBe(true);
   });
 });
 

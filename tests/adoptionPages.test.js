@@ -20,6 +20,7 @@ import {
 import { mountFind } from '../js/teach/find.js';
 import { INSTRUCTOR_CONTENT } from '../js/data/instructorContent.js';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
+import { RETIRED_INVESTIGATIONS } from '../js/data/retiredInvestigations.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(REPO, f), 'utf8');
@@ -105,7 +106,11 @@ describe('every link resolves', () => {
   ];
 
   test('internal links name a page, a lesson, a guide or an activity that exists', () => {
-    const lessonIds = new Set(INVESTIGATIONS.map(l => l.id));
+    // A retired id still opens, on the lesson it moved into (js/data/retiredInvestigations.js).
+    const lessonIds = new Set([
+      ...INVESTIGATIONS.map(l => l.id),
+      ...Object.keys(RETIRED_INVESTIGATIONS),
+    ]);
     const guideIds = new Set(
       investigations
         .filter(e => e.format !== 'lesson')
@@ -188,7 +193,8 @@ describe('both languages', () => {
 
 describe('what each page says', () => {
   test('carries the Library record: level, time, mathematics, textbook chapter, course level', () => {
-    for (const e of investigations) {
+    // A lesson retired into another has a page that says where it went, and no record of its own.
+    for (const e of investigations.filter(x => !x.movedTo)) {
       const html = built.pages.find(p =>
         p.file.endsWith(
           `investigation/${e.id.replace('investigation:', '')}/index.html`

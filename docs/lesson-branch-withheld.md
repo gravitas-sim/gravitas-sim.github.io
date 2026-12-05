@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-244 steps in 95 lessons (of 1275 scene steps in those lessons).
+230 steps in 83 lessons (of 1171 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -35,14 +35,8 @@ of each lesson, for a reader who walks it in order.
 | lives-of-stars | 33 | 28 | three-futures, the-cloud, predict-protostar-power, contraction-luminosity, the-pms-track, compare-two-moments, compare-young-and-old, predict-what-runs-out, the-interior, core-in-envelope-out, predict-direction, measure-the-giant, true-size-then-and-now, helium-and-the-loop, the-agb-and-the-wind, not-a-supernova, planetary-nebula, white-dwarf-cooling, how-long-was-each-part, predict-the-red-dwarf, the-same-age, predict-massive-lifetime, massive-versus-sun, supergiant-and-burning, why-iron-stops-it, predict-core-and-envelope, the-neutron-star, neutron-star-scale |
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
-| color-and-temperature | 11 | 1 | predict-the-peak |
-| phases-and-eclipses | 10 | 2 | predict-the-quarter, predict-the-eclipses |
-| wanderers-on-the-sky | 11 | 1 | predict-the-loop |
-| lines-and-motion | 11 | 1 | predict-the-shift |
-| what-a-spectrum-is-made-of | 10 | 1 | predict-the-cloud |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| cluster-membership | 11 | 1 | predict-the-clump |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
@@ -85,12 +79,7 @@ of each lesson, for a reader who walks it in order.
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
 | two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| two-clusters-two-ages | 7 | 2 | which-is-older, fit-a |
 | weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
-| how-fast-does-the-star-spin | 7 | 1 | how-many-dips |
-| flares | 6 | 1 | rise-or-fall |
-| how-old-is-this-white-dwarf | 7 | 1 | ten-times-fainter |
-| from-star-to-remnant | 7 | 1 | how-heavy-the-ember |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |
 | architectures | 6 | 1 | where-do-they-sit |
@@ -105,4 +94,3 @@ of each lesson, for a reader who walks it in order.
 | the-sky-background | 12 | 1 | predict-the-moon |
 | a-night-at-the-telescope | 11 | 1 | predict-the-limit |
 | a-stars-life-in-numbers | 6 | 2 | which-lives-longer, a-sun-like-life |
-| when-a-star-explodes | 6 | 1 | where-the-energy-goes |

@@ -516,14 +516,35 @@ const renderBuiltins = entries =>
     '};',
   ].join('\n');
 
-const renderLoaders = ({ lessons }) =>
+/**
+ * The lessons retired into others (js/data/retiredInvestigations.js) as loader
+ * entries: an old id loads the lesson it moved into, so the lesson route and
+ * everything that asks `hasInvestigation` answers it with no code of its own.
+ * @returns {Array<{id: string, file: string, locales: string[]}>}
+ */
+export async function retiredEntries(lessons, root = REPO) {
+  const { RETIRED_INVESTIGATIONS } = await import(
+    pathToFileURL(path.join(root, 'js/data/retiredInvestigations.js')).href
+  );
+  return Object.entries(RETIRED_INVESTIGATIONS).map(([id, { to }]) => {
+    const into = lessons.lessons.find(l => l.id === to);
+    if (!into) throw new Error(`${id} moved into "${to}", which is no lesson`);
+    return { id, file: to, locales: into.locales };
+  });
+}
+
+const renderLoaders = ({ lessons }, retired) =>
   [
     'const LOADERS = {',
     ...lessons.map(l => `${key(l.id)}: () => import(${str(`./${l.id}.js`)}),`),
+    ...retired.map(
+      l => `${key(l.id)}: () => import(${str(`./${l.file}.js`)}),`
+    ),
     '};',
+    `export const MOVED_INTO = new Set([${[...new Set(retired.map(l => str(l.file)))].join(', ')}]);`,
   ].join('\n');
 
-const renderTranslations = ({ lessons, locales }) =>
+const renderTranslations = ({ lessons, locales }, retired) =>
   [
     'const TRANSLATIONS = {',
     ...locales.flatMap(loc => [
@@ -531,6 +552,11 @@ const renderTranslations = ({ lessons, locales }) =>
       ...lessons
         .filter(l => l.locales.includes(loc))
         .map(l => `${key(l.id)}: () => import(${str(`./${loc}/${l.id}.js`)}),`),
+      ...retired
+        .filter(l => l.locales.includes(loc))
+        .map(
+          l => `${key(l.id)}: () => import(${str(`./${loc}/${l.file}.js`)}),`
+        ),
       '},',
     ]),
     '};',
@@ -540,6 +566,7 @@ const renderTranslations = ({ lessons, locales }) =>
 export async function renderRegions(root = REPO) {
   const manifests = readManifests(root);
   const lessons = lessonEntries(root);
+  const retired = await retiredEntries(lessons, root);
   return {
     [FILES.families]: {
       'lazy-families': renderFamilies(familyEntries(manifests, root)),
@@ -551,8 +578,8 @@ export async function renderRegions(root = REPO) {
     },
     [FILES.builtins]: { builtins: renderBuiltins(builtinEntries(manifests)) },
     [FILES.lessons]: {
-      loaders: renderLoaders(lessons),
-      translations: renderTranslations(lessons),
+      loaders: renderLoaders(lessons, retired),
+      translations: renderTranslations(lessons, retired),
     },
   };
 }
