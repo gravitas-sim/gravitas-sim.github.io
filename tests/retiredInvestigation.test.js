@@ -1,3 +1,7 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
 import {
   RETIRED_INVESTIGATIONS,
@@ -446,6 +450,32 @@ describe('the Library entry and the teaching page', () => {
     expect(page.html).toContain('Where it went');
     expect(page.html).toContain('Adónde fue');
     expect(page.html).toContain(`/teaching/investigation/${NEW}/`);
+  });
+
+  test('the link checker follows the page link to a retired id and still refuses an unknown one', () => {
+    const root = mkdtempSync(join(tmpdir(), 'retired-links-'));
+    const check = id => {
+      writeFileSync(
+        join(root, 'index.html'),
+        `<!doctype html><html lang="en"><head><title>t</title></head><body><a href="/#investigation=${id}">x</a></body></html>`
+      );
+      try {
+        execFileSync('node', ['tools/check-links.mjs', '--root', root], {
+          stdio: 'pipe',
+        });
+        return '';
+      } catch (error) {
+        return `${error.stdout}${error.stderr}`;
+      }
+    };
+    try {
+      expect(check('populations-i-and-ii')).toBe('');
+      expect(check('no-such-lesson-at-all')).toContain(
+        'no investigation with id'
+      );
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
   });
 });
 
