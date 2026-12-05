@@ -90,6 +90,31 @@ export async function loadAuthoringInputs() {
   } catch {
     /* a copy of the tools without the packs: the rows are not checked */
   }
+  // The crater instruments read their regions from a file the page fetches; from disk, so their rows exist to be checked.
+  try {
+    const craters = await import('../../js/craterWidgets.js');
+    craters.provideRegions(
+      JSON.parse(await readFile('frames/craters-regions.json', 'utf8'))
+    );
+  } catch {
+    /* a copy of the tools without the regions: the rows are not checked */
+  }
+  // The stellar-activity panels read two TESS light curves the page fetches; from disk, so the flare rows exist to be checked.
+  try {
+    const { activityCurveOf } = await import('../../js/activityData.js');
+    const { provideCurves } = await import('../../js/activityField.js');
+    const curve = async f =>
+      activityCurveOf({
+        PACK: JSON.parse(await readFile(`data-packs/${f}.json`, 'utf8')),
+        SERIES: JSON.parse(await readFile(`variables/${f}.json`, 'utf8')),
+      });
+    provideCurves({
+      auMic: await curve('tess-au-mic-s1'),
+      ekDra: await curve('tess-ek-dra-s16'),
+    });
+  } catch {
+    /* a copy of the tools without the packs: the rows are not checked */
+  }
   // A revised step may be succeeded by a deeper one, which the lesson file does not hold.
   const deeper = {};
   for (const inv of INVESTIGATIONS)

@@ -1,9 +1,10 @@
 // =============================================================================
 // Cluster Membership by Motion, deeper (Prompt 92)
 // -----------------------------------------------------------------------------
-// The same instrument. Quantitative: the distance from the mean parallax by
-// hand, and the cluster's internal velocity spread. Advanced: the field stars
-// the fit expects, and what parallax adds to a fit by proper motion alone.
+// The same instrument. Quantitative: the cluster's internal velocity spread,
+// one arithmetic step (the reciprocal of the parallax is read in the core).
+// Advanced: the field stars the fit expects, and what parallax adds to a fit
+// by proper motion alone.
 // Expected values are recomputed from the model (tools/authoring/galacticModels.mjs).
 // =============================================================================
 
@@ -13,38 +14,14 @@ export default {
   id: 'cluster-membership',
   steps: [
     {
-      sid: 'distance-by-hand',
-      after: 'read-the-distance',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The reciprocal by hand',
-      body: `A star whose parallax is p milliarcseconds is 1 ÷ p kiloparsecs
-             away. The members’ mean parallax is 0.385&nbsp;mas, and the
-             instrument’s reading is its reciprocal, uncorrected for the zero
-             point.`,
-      prompt: 'The reciprocal',
-      unit: 'kpc',
-      answer: 2.6,
-      tolerance: 0.05,
-      hints: ['Divide 1 by 0.385.'],
-      worked:
-        '1 ÷ 0.385 = 2.60 kpc. A star at 1 kpc has a parallax of 1 mas; this cluster’s is a little more than a third of that. It is the uncorrected reading, not the cluster’s distance: the astrometry panel’s measurement with a zero point is 2.324 kpc.',
-      feedback: {
-        close: 'Close. The distance is the reciprocal of the parallax.',
-        'wrong-order-of-magnitude':
-          'A power of ten out. A parallax below 1 mas is a distance above 1 kpc.',
-        off: 'Distance = 1 ÷ parallax, with the parallax in mas and the answer in kpc.',
-      },
-      tool: CM({ view: 0, dims: 1, threshold: 0.5 }),
-    },
-    {
       sid: 'internal-velocity',
       after: 'why-so-stable',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'How fast the members move among themselves',
+      decides:
+        'Which distance to turn the proper-motion spread into a speed with: the uncorrected reading or the measured one.',
       body: `The row “Cluster’s spread in proper motion” says how much the
              members differ among themselves: 0.081&nbsp;mas/yr, before errors.
              A proper motion μ in mas/yr at a distance d in kpc is a speed
@@ -69,6 +46,8 @@ export default {
       type: 'question',
       kind: 'numeric',
       title: 'How many field stars the fit expects',
+      decides:
+        'Whether to count the field as the stars below the threshold or as the sum of the probabilities the fit leaves to it.',
       body: `The row “Expected members” adds every star’s probability. The table
              has 993 stars, and the fit expects 505.9 of them in the cluster
              (proper motion and parallax).`,
@@ -94,6 +73,8 @@ export default {
       type: 'question',
       kind: 'choice',
       title: 'What parallax adds',
+      decides:
+        'Which two fits to compare, and by what count to say that parallax settles borderline stars.',
       body: `Switch the fit to <strong>proper motion only</strong> and compare
              with proper motion and parallax: the number of members barely
              moves (505 against 506), but the stars with probability between

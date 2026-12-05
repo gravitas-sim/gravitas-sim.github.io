@@ -14,7 +14,9 @@
     "weighing-stars",
     "a-night-at-the-telescope",
     "butterfly-effect",
+    "color-and-temperature",
     "extending-an-experiment",
+    "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
     "the-saturated-star",
@@ -229,8 +231,14 @@
     "butterfly-effect": [
       "key:explore.rubric"
     ],
+    "color-and-temperature": [
+      "key:measure.picture"
+    ],
     "extending-an-experiment": [
       "key:measure.compute"
+    ],
+    "phases-and-eclipses": [
+      "key:measure.hints"
     ],
     "propose-an-observation": [
       "key:measure.plan"
@@ -313,17 +321,17 @@
     "pin:unpinned"
   ],
   "totals": {
-    "investigations": 124,
-    "steps": 2034,
+    "investigations": 123,
+    "steps": 2040,
     "activityCuts": 6,
-    "lessonTokens": 185,
+    "lessonTokens": 187,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 386,
-      "predict": 220,
-      "measure": 538,
+      "read": 385,
+      "predict": 226,
+      "measure": 545,
       "ellipse": 1,
-      "question": 746,
+      "question": 740,
       "explore": 142,
       "wedges": 1
     }

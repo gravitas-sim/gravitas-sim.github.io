@@ -74,7 +74,7 @@ const CASES = [
   {
     id: 'from-star-to-remnant',
     depth: null,
-    sid: 'read-the-odds',
+    sid: 'find-the-threshold-zone',
     row: /Neutron star/i,
     rowEs: /Estrella de neutrones/i,
     title: /^From star to remnant/i,

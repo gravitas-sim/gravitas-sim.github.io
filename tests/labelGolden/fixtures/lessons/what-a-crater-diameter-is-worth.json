@@ -5,8 +5,6 @@
    "units": [
     ["steps.read-the-diameter.fields.0.unit","km"],
     ["steps.read-the-diameter.fields.1.unit","km"],
-    ["steps.the-budget.fields.0.unit","%"],
-    ["steps.the-budget.fields.1.unit","%"],
     ["steps.the-correction.fields.0.unit","km"],
     ["steps.the-correction.fields.1.unit","%"],
     ["steps.a-small-circle.fields.0.unit","km"],
@@ -35,8 +33,8 @@
    "read-the-diameter": {
     "validate": {"calls":232,"distinct":2,"digest":"ed99650dbce9ce86","samples":[null,{"level":"error","message":"Leave the circle as it is (center 113, 76; rim point 25 pixels away at 95 degrees; recognition 5 percent; view corrected) and read “Diameter”."}]}
    },
-   "the-budget": {
-    "validate": {"calls":232,"distinct":2,"digest":"7b09472b8222451c","samples":[null,{"level":"error","message":"Read “Uncertainty from placing the circle” and “Uncertainty from where the rim is”, as percentages."}]}
+   "the-budget-by-setting": {
+    "validate": {"calls":242,"distinct":3,"digest":"78f82104f4912e03","samples":[null,{"level":"error","message":"A reading does not match the largest term at the setting it was taken at, or the setting you would defend is outside 0 to 20 percent. Set the rim term, then take the largest term again."},{"level":"ok","message":"The largest term moved with your setting: placing the circle (1.6 percent) is the largest only while the rim term is set below it, and above it the largest term is the rim itself, whatever you set. The scale and the view stay near 0.06 percent. The setting is a claim about how closely two careful people would place the same rim, and the page cannot check it for you."}]}
    },
    "the-correction": {
     "validate": {"calls":232,"distinct":2,"digest":"d6b6f51f006d1570","samples":[null,{"level":"error","message":"Set “Correct for the view” to off and read the diameter; the percentage is (112.0 minus that diameter) over 112.0."}]}

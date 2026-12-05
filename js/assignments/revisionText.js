@@ -42,18 +42,33 @@ export function revisedSteps(activity, lesson) {
 
 const WORDS = {
   en: {
+    moved: (title, release) =>
+      `This investigation moved into “${title}” in version ${release}. Students who open the link get that investigation, and see their answers to the old steps as an earlier version. Set the activity again from “${title}” to choose its steps?`,
     revised: (release, title) =>
       `This step was revised in version ${release}. Students who answered before see their answer as an earlier version. Use “${title}” instead?`,
     retired: release =>
       `A step of this activity was retired in version ${release}, with nothing to replace it. Students who answered it see their answer as an earlier version.`,
   },
   es: {
+    moved: (title, release) =>
+      `Esta investigación pasó a «${title}» en la versión ${release}. Quien abre el enlace recibe esa investigación y ve sus respuestas a los pasos antiguos como de una versión anterior. ¿Volver a crear la actividad desde «${title}» para elegir sus pasos?`,
     revised: (release, title) =>
       `Este paso se revisó en la versión ${release}. Quien respondió antes ve su respuesta como de una versión anterior. ¿Usar «${title}» en su lugar?`,
     retired: release =>
       `Un paso de esta actividad se retiró en la versión ${release} sin otro que lo sustituya. Quien lo respondió ve su respuesta como de una versión anterior.`,
   },
 };
+
+/**
+ * The sentence for a link to a lesson that moved into another.
+ *
+ * @param {{release: string}} moved - The record's entry (retiredTo())
+ * @param {string} title - The title of the lesson it moved into
+ * @param {string} [locale] - 'en' or 'es'
+ * @returns {string} One notice
+ */
+export const movedSentence = (moved, title, locale = 'en') =>
+  (locale === 'es' ? WORDS.es : WORDS.en).moved(title, moved.release);
 
 /**
  * The sentence for one revised step.

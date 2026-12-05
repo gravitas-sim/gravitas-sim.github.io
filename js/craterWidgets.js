@@ -613,6 +613,7 @@ const SFD = {
     else {
       rows.push(
         {
+          id: 'n',
           label: t('crW.s.row.n'),
           value: t('crW.s.value.n', { n: fit.n, dmin: fix(f.dMin, 0) }),
         },
@@ -889,8 +890,10 @@ const BUDGET = {
         value: pct(budget.foreshortening),
       },
       {
+        id: 'big',
         label: t('crW.b.row.biggest'),
         value: t(`crW.b.term.${biggest[0]}`),
+        text: String(Math.round(10000 * biggest[1]) / 100),
         emphasis: true,
       },
       {

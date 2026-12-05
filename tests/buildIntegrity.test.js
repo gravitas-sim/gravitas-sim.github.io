@@ -308,9 +308,11 @@ describe('the service worker manifest is current', () => {
     // provenance.js is generated infrastructure, not a lesson body - it is in
     // this directory because the lesson engine imports it. So is discovery.js,
     // the course-planning metadata generated with the manifest.
+    // stellar-activity-guides.js is the instructor guide text of the stellar
+    // activity lessons, split out of their sequence module; it is not a lesson.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides)\.js$/.test(
           p
         )
     );
@@ -321,7 +323,8 @@ describe('the service worker manifest is current', () => {
     // 57 with Why We Cannot See Earth From Here and Architectures (Prompt 230, D-R10-230-05): lessons are never precached.
     // 62 with the four exoplanet closeout investigations (Prompt 231, D-R10-231-01): lessons are never precached.
     // 64 with the two Gaia investigations (Prompt 233, D-R10-233-08): lessons are never precached.
-    const NEVER_PRECACHED_LESSONS = 64;
+    // 63 with populations-i-and-ii retired into two-clusters-two-ages: its English body was never precached.
+    const NEVER_PRECACHED_LESSONS = 63;
     expect(bodies.length + NEVER_PRECACHED_LESSONS).toBe(MANIFEST.length);
   });
 

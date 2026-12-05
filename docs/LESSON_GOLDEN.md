@@ -94,11 +94,13 @@ The browser half takes about seven minutes on the private port.
 | 12 | `weighing-stars` | 3: `key:explore.showBarycenter`, `key:measure.showBarycenter`, `key:read.showBarycenter` |
 | 13 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
 | 14 | `butterfly-effect` | 1: `key:explore.rubric` |
-| 15 | `extending-an-experiment` | 1: `key:measure.compute` |
-| 16 | `propose-an-observation` | 1: `key:measure.plan` |
-| 17 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 18 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
-| 19 | `why-venus-is-hot` | 1: `key:read.decides` |
+| 15 | `color-and-temperature` | 1: `key:measure.picture` |
+| 16 | `extending-an-experiment` | 1: `key:measure.compute` |
+| 17 | `phases-and-eclipses` | 1: `key:measure.hints` |
+| 18 | `propose-an-observation` | 1: `key:measure.plan` |
+| 19 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
+| 20 | `the-saturated-star` | 1: `depth-step:advanced/predict` |
+| 21 | `why-venus-is-hot` | 1: `key:read.decides` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|

@@ -1806,6 +1806,8 @@ const CBD = (values = {}, hide = []) => ({
   values,
   hide,
 });
+/** A field read by Take reading from the instrument row `tool` (a reading, not a typed number). */
+const TAKE = (id, label, tool) => ({ id, label, source: { tool } });
 
 export const WHICH_SURFACE_IS_OLDER = {
   id: 'which-surface-is-older',
@@ -1823,6 +1825,7 @@ export const WHICH_SURFACE_IS_OLDER = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Say why craters per area, and not craters, say which of two surfaces is older',
     'Count the craters above one diameter in two regions, find each density with its interval, and predict which is older before reading the ratio',
@@ -1832,14 +1835,9 @@ export const WHICH_SURFACE_IS_OLDER = {
   steps: [
     {
       sid: 'two-surfaces',
-      stage: STAGE,
       type: 'read',
       title: 'Two surfaces, one clock',
-      body: `A surface starts with no craters and collects them as it is hit. If the
-             rate of impacts is about the same everywhere, a surface that has had longer
-             to collect them has more craters <strong>per area</strong>. That is the
-             idea behind counting craters: the density of craters says which of two
-             surfaces is <strong>older</strong>, relative to the other.
+      body: `A surface starts with no craters and collects them as it is hit.
              \n\nThe instrument shows two regions of the Moon (a highland and a dark,
              smooth mare) and two of Mars. The circles on the pictures are the craters
              that a <strong>catalog</strong> lists, made by its authors from other data.
@@ -1850,9 +1848,8 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'which-is-older-predict',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'count-the-moon',
+      reveal: 'ratio-moon',
       title: 'Which has more?',
       body: `Think about two regions of the Moon: a bright, rough highland in the south, and the dark,
              smooth Mare Tranquillitatis. Count only craters at least 30 km across.`,
@@ -1865,29 +1862,20 @@ export const WHICH_SURFACE_IS_OLDER = {
       ],
       answer: 1,
       hints: [
-        'Dark maria are lava that flooded the low ground long after the highlands formed. What does fresh lava do to the craters under it?',
+        'Decide first whether the size of a region should matter when you compare how crowded two surfaces are.',
       ],
       because:
-        'A much higher density. Lava buried the craters that were already there on the mare, so it started counting again from the flood, while the highland has been counting since much earlier. The next step reads the counts.',
+        'A much higher density. Lava buried the craters that were already there on the mare, so it started counting again from the flood. The next steps read the counts and the densities.',
     },
     {
       sid: 'count-the-moon',
-      stage: STAGE,
       type: 'measure',
       title: 'Count the craters at least 30 km across',
       body: `Choose the <strong>Moon</strong> and set the diameter to <strong>30 km</strong>. Read how many
              craters at least 30 km across the highland has, and how many the mare has.`,
       fields: [
-        {
-          id: 'highland',
-          label: 'Craters in the lunar highland',
-          want: '40',
-        },
-        {
-          id: 'mare',
-          label: 'Craters in the lunar mare',
-          want: '7',
-        },
+        { id: 'highland', label: 'Craters in the lunar highland', want: '40' },
+        { id: 'mare', label: 'Craters in the lunar mare', want: '7' },
       ],
       validate: v => {
         if (![v.highland, v.mare].every(Number.isFinite)) return null;
@@ -1908,7 +1896,6 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'per-area',
-      stage: STAGE,
       type: 'measure',
       title: 'Per million square kilometers',
       body: `The highland covers about 305 thousand km² and the mare about 341 thousand, so the
@@ -1920,11 +1907,7 @@ export const WHICH_SURFACE_IS_OLDER = {
           label: 'Highland density, per million km²',
           want: '131.2',
         },
-        {
-          id: 'mare',
-          label: 'Mare density, per million km²',
-          want: '20.5',
-        },
+        { id: 'mare', label: 'Mare density, per million km²', want: '20.5' },
       ],
       validate: v => {
         if (![v.highland, v.mare].every(Number.isFinite)) return null;
@@ -1945,9 +1928,11 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'ratio-moon',
-      stage: STAGE,
       type: 'measure',
       title: 'How much denser, and how sure?',
+      evidence: ['highland', 'mare'].map(f => ({ step: 'per-area', field: f })),
+      compare:
+        'Set your prediction beside your two densities: a surface that has had longer to collect craters has more per area, so the denser highland is the older surface, relative to the mare, which lava resurfaced and which started counting later.',
       body: `Read the <strong>density ratio</strong>, highland over mare, and the <strong>lower
              end of its 95 percent interval</strong>. The interval is computed exactly from the
              two counts (a Clopper&ndash;Pearson interval on the share of craters that fall in the
@@ -1979,11 +1964,10 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'reading-the-interval',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What does the interval say?',
-      body: `The ratio is 6.4, with an interval from 2.8 to 16.9.`,
+      body: `Look at the density ratio and its interval for the Moon at 30 km in the instrument.`,
       prompt: 'Which statement is the best reading?',
       options: [
         'The highland is denser than the mare; how much denser is uncertain by a factor of about six',
@@ -2013,12 +1997,11 @@ export const WHICH_SURFACE_IS_OLDER = {
         'The interval holds the ratios that the counts cannot rule out. Is 1 one of them?',
       ],
       because:
-        'The interval does not contain 1, so the highland is denser. Its width, from 2.8 to 16.9, is the honest uncertainty of a count of 40 and a count of 7.',
+        'The ratio is 6.4, with an interval from 2.8 to 16.9. The interval does not contain 1, so the highland is denser. Its width is the honest uncertainty of a count of 40 and a count of 7.',
       tool: CRG({ pair: 0, view: 0, dmin: 30, circles: 1 }),
     },
     {
       sid: 'mars-pair',
-      stage: STAGE,
       type: 'measure',
       title: 'The same question on Mars',
       body: `Switch to <strong>Mars</strong>: a highland (Terra Sabaea) and young lava plains
@@ -2052,13 +2035,10 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'fewer-craters',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'When the verdict is “no significant difference”',
-      body: `Raise the diameter on Mars to 60 km. Only 12 highland craters and 4 plains craters are
-             that large, and the instrument now reads a ratio of 3.0 with an interval from 0.91 to 12.8,
-             and the verdict &ldquo;no significant difference&rdquo;.`,
+      body: `Raise the diameter on Mars to 60 km and read the verdict the instrument gives.`,
       prompt: 'What does that verdict mean?',
       options: [
         'The two surfaces have the same age',
@@ -2081,12 +2061,11 @@ export const WHICH_SURFACE_IS_OLDER = {
       ],
       hints: ['How many craters is the ratio drawn from now?'],
       because:
-        'The interval, from 0.91 to 12.8, holds 1. With 12 and 4 craters, chance alone can give a ratio of 3 from two equally old surfaces. Counting down to smaller craters, where there are more of them, is what narrows the interval again.',
+        'Only 12 highland craters and 4 plains craters are that large, and the instrument reads a ratio of 3.0 with an interval from 0.91 to 12.8, and the verdict &ldquo;no significant difference&rdquo;. The interval holds 1. With 12 and 4 craters, chance alone can give a ratio of 3 from two equally old surfaces. Counting down to smaller craters, where there are more of them, is what narrows the interval again.',
       tool: CRG({ pair: 1, view: 0, dmin: 60, circles: 1 }),
     },
     {
       sid: 'what-can-go-wrong',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What could make a surface look older than it is?',
@@ -2128,7 +2107,6 @@ export const WHICH_SURFACE_IS_OLDER = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `Above 30 km the lunar highland has 131 craters per million km² and the mare 20.5, a ratio
@@ -2163,6 +2141,7 @@ export const CRATERS_BY_SIZE = {
   prerequisites: ['which-surface-is-older'],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Read a cumulative size-frequency plot: the number of craters at least as large as D, per area, with a Poisson interval on each point',
     'Find the slope of a power law, with its interval, and say how the number of craters in the fit sets the width of the interval',
@@ -2172,7 +2151,6 @@ export const CRATERS_BY_SIZE = {
   steps: [
     {
       sid: 'a-plot-of-counts',
-      stage: STAGE,
       type: 'read',
       title: 'A plot of how many, at least this big',
       body: `Small craters are many and large craters are few. The <strong>cumulative</strong>
@@ -2189,7 +2167,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'highland-slope',
-      stage: STAGE,
       type: 'measure',
       title: 'The slope of the lunar highland',
       body: `Choose the <strong>lunar highland</strong> and fit craters at least <strong>30 km</strong>
@@ -2222,14 +2199,35 @@ export const CRATERS_BY_SIZE = {
       tool: CSF({ region: 0, dmin: 30, miss: 0 }, ['miss']),
     },
     {
+      sid: 'count-both-highlands',
+      type: 'measure',
+      title: 'How many craters does each fit hold?',
+      body: `Fit the <strong>lunar highland</strong> from <strong>30 km</strong>, then the
+             <strong>Martian highland</strong> from <strong>20 km</strong>, the diameters above which
+             their counts are complete. For each, take the number of craters in the fit.`,
+      fields: [
+        TAKE('moon', 'Craters in the lunar highland fit', 'n'),
+        TAKE('mars', 'Craters in the Martian highland fit', 'n'),
+      ],
+      validate: v => {
+        if (![v.moon, v.mars].every(Number.isFinite)) return null;
+        const ok = v.moon === 40 && v.mars === 91;
+        return {
+          level: ok ? 'ok' : 'error',
+          message: ok
+            ? 'Forty craters in the lunar fit and 91 in the Martian one. Keep both numbers in mind.'
+            : 'Take “Craters in the fit” for the lunar highland fitted from 30 km, then for the Martian highland fitted from 20 km.',
+        };
+      },
+      tool: CSF({ region: 1, dmin: 30, miss: 0 }, ['miss']),
+    },
+    {
       sid: 'narrower-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'mars-slope',
       title: 'Whose slope is better known?',
-      body: `The lunar highland gave an index with an interval 1.06 wide, from 40 craters. The Martian
-             highland has 91 craters at least 20 km across, the diameter above which its count is
-             complete.`,
+      body: `You have read how many craters each fit holds. The lunar highland gave an index
+             with an interval 1.06 wide.`,
       prompt: 'The interval of the Martian highland’s index will be&hellip;',
       options: [
         'wider, because Martian craters are harder to measure',
@@ -2244,7 +2242,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'mars-slope',
-      stage: STAGE,
       type: 'measure',
       title: 'The slope of the Martian highland',
       body: `Choose the <strong>Martian highland</strong> and fit craters at least
@@ -2272,7 +2269,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'thin-mare',
-      stage: STAGE,
       type: 'measure',
       title: 'A slope from seven craters',
       body: `Choose the <strong>lunar mare</strong>, fitted from <strong>30 km</strong>. Only seven craters are
@@ -2300,7 +2296,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'does-mare-differ',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Is the mare’s slope different?',
@@ -2332,14 +2327,15 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'roll-off',
-      stage: STAGE,
       type: 'measure',
       title: 'A count that stops short',
       body: `A count of a picture misses the small craters first. Choose the <strong>lunar highland</strong>,
              fit craters at least <strong>20 km</strong>, below its completeness limit of 30 km, and set
              <strong>A count that stops short</strong> to <strong>100 %</strong>: every crater under 30 km is
              left out of the list, as a count of the picture would miss it. Read the index and the
-             <strong>z</strong> of the check on the slope higher up.`,
+             <strong>z</strong> of the check on the slope higher up: z compares the slope of the fit with
+             the slope fitted only above twice its diameter, in units of the uncertainty of their
+             difference, and the instrument flags a z beyond 2.`,
       fields: [
         { id: 'b', label: 'Index b', want: '1.01' },
         {
@@ -2367,7 +2363,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'what-the-flag-says',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What does the flag say?',
@@ -2400,7 +2395,6 @@ export const CRATERS_BY_SIZE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A cumulative size-frequency plot counts the craters at least as large as each diameter, per area, with a
@@ -2434,8 +2428,19 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
   prerequisites: ['which-surface-is-older'],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'the-budget': {
+      to: 'the-budget-by-setting',
+      release: '3.1',
+      was: {
+        en: 'Read the uncertainty from placing the circle and from where the rim is, each as a percentage of the diameter, with the rim term at the 5 percent it starts at.',
+        es: 'Leer la incertidumbre de colocar el círculo y de dónde está el borde, cada una como porcentaje del diámetro, con el término del borde en el 5 por ciento con que empieza.',
+      },
+    },
+  },
   objectives: [
-    'Turn a circle on a map into a diameter in kilometers, with the scale and the view stated',
+    'Read the diameter of a circle on a map, with the scale and the view stated',
     'Name the four terms of a diameter’s uncertainty (the scale, placing the circle, where the rim is, the view) and say which is largest',
     'Say why a correction larger than its own uncertainty is still a correction, and what leaving it out costs',
     'Say why this investigation reports a diameter and a density ratio but no age in years',
@@ -2443,7 +2448,6 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
   steps: [
     {
       sid: 'a-circle-and-a-scale',
-      stage: STAGE,
       type: 'read',
       title: 'From a circle to a diameter',
       body: `A diameter on a map is a length in pixels times the scale of the map. Here the map is a
@@ -2460,7 +2464,6 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       sid: 'read-the-diameter',
-      stage: STAGE,
       type: 'measure',
       title: 'Read the diameter',
       body: `The circle is set on a large crater, with its rim point 25 pixels from the center, in the direction
@@ -2494,68 +2497,68 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       sid: 'largest-term-predict',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'the-budget',
+      reveal: 'the-budget-by-setting',
       title: 'Which term is largest?',
       body: `The uncertainty of the diameter is built from four terms: the scale of the map, how
-             well the circle is placed, where the rim really is, and the view.`,
-      prompt: 'For this circle, the largest term is&hellip;',
+             well the circle is placed, where the rim really is, and the view. The rim term is
+             a fraction of the diameter that a person chooses; the instrument starts it at 5 percent.`,
+      prompt: 'With the rim term at 5 percent, the largest term is&hellip;',
       options: [
         'the scale of the map',
         'how well the circle is placed',
-        'where the rim really is, a fraction of the diameter that you set',
+        'the rim, a weathered ridge with no sharp edge',
         'the view, because the crater is near the edge of the disc',
       ],
       answer: 2,
       hints: [
-        'A hand places a point to a fraction of a pixel, and the circle is 50 pixels across. What fraction of the diameter is that?',
+        'Compare the four as shares of the diameter, and ask how large each could be.',
       ],
       because:
-        'Where the rim is. A crater’s rim is a ridge, weathered and overlapped, and two careful people disagree about it by a few percent of the diameter. The placement of a hand and the scale are both much smaller, and the view is known well. The next step reads each term.',
+        'Where the rim is, at 5 percent. A crater’s rim is a ridge, weathered and overlapped, and two careful people disagree about it by a few percent of the diameter. The placement of a hand and the scale are both much smaller, and the view is known well. Whether the rim stays the largest as its setting changes is what the next step tests.',
     },
     {
-      sid: 'the-budget',
-      stage: STAGE,
+      sid: 'the-budget-by-setting',
       type: 'measure',
-      title: 'The four terms',
-      body: `Read the uncertainty from <strong>placing the circle</strong> and from <strong>where the rim
-             is</strong>, each as a percentage of the diameter. The recognition term is yours: you set it to 5
-             percent, and the instrument does not know better.`,
+      title: 'The largest term at three settings',
+      body: `The rim term is the one a person sets. Set <strong>Where the rim is:
+             uncertainty</strong> to <strong>1</strong>, then <strong>5</strong>, then
+             <strong>10</strong> percent, and at each setting take the size of the
+             <strong>largest term</strong>. Then say which setting you would defend.`,
       fields: [
-        {
-          id: 'fit',
-          label: 'Uncertainty from placing the circle',
-          unit: '%',
-          want: '1.6',
-        },
-        {
-          id: 'rim',
-          label: 'Uncertainty from where the rim is',
-          unit: '%',
-          want: '5.0',
-        },
+        TAKE('big1', 'Largest term, first setting, in percent', 'big'),
+        TAKE('big2', 'Largest term, second setting, in percent', 'big'),
+        TAKE('big3', 'Largest term, third setting, in percent', 'big'),
+        { id: 'defend', label: 'The rim setting you would defend, in percent' },
       ],
-      validate: v => {
-        if (![v.fit, v.rim].every(Number.isFinite)) return null;
-        if (near(v.fit, 1.6, 0.1) && near(v.rim, 5.0, 0.1)) {
-          return {
-            level: 'ok',
-            message:
-              '1.6 and 5.0 percent. The scale term is 0.06 percent and the view term 0.06 percent: they add in quadrature to 5.3 percent, which is the 5.0 percent of the rim and little else. The largest term is the one the person sets, and it is the one that no measurement shrinks.',
-          };
-        }
+      validate: (v, _ctx, got = {}) => {
+        const ks = ['big1', 'big2', 'big3'];
+        if (![...ks.map(k => v[k]), v.defend].every(Number.isFinite))
+          return null;
+        const at = ks.map(k => got[k]?.s?.recognition);
+        const known = at.filter(Number.isFinite);
+        // Placing the circle is 1.6 percent; the rim is the setting; the scale and the view are 0.06.
+        const bad = ks.some((k, i) =>
+          Number.isFinite(at[i])
+            ? Math.abs(v[k] - Math.max(1.6, at[i])) > 0.15
+            : v[k] < 1.5 || v[k] > 20
+        );
+        const same = new Set(known).size < known.length;
+        const out = v.defend < 0 || v.defend > 20;
+        const ok = !(bad || same || out);
         return {
-          level: 'error',
-          message:
-            'Read “Uncertainty from placing the circle” and “Uncertainty from where the rim is”, as percentages.',
+          level: ok ? 'ok' : 'error',
+          message: ok
+            ? 'The largest term moved with your setting: placing the circle (1.6 percent) is the largest only while the rim term is set below it, and above it the largest term is the rim itself, whatever you set. The scale and the view stay near 0.06 percent. The setting is a claim about how closely two careful people would place the same rim, and the page cannot check it for you.'
+            : same
+              ? 'Two readings were taken at the same setting. Change the rim setting between readings, then take the largest term again.'
+              : 'A reading does not match the largest term at the setting it was taken at, or the setting you would defend is outside 0 to 20 percent. Set the rim term, then take the largest term again.',
         };
       },
       tool: CBD({}, ['dmin', 'catalog']),
     },
     {
       sid: 'the-correction',
-      stage: STAGE,
       type: 'measure',
       title: 'Leave the view out',
       body: `Switch <strong>Correct for the view</strong> off: the view is taken as straight down, and the
@@ -2593,7 +2596,6 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       sid: 'big-correction-small-uncertainty',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A big correction, a small uncertainty',
@@ -2627,7 +2629,6 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       sid: 'why-no-age',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Why no age in years?',
@@ -2665,7 +2666,6 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A circle with a center and a rim point 25 pixels away gave a diameter of 112.0 &plusmn; 5.9 km: the scale

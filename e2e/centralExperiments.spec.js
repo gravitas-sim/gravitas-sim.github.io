@@ -168,12 +168,14 @@ test.describe('the central experiment of each investigation', () => {
     expect(at[6000] / at[12000]).toBeCloseTo(2, 2);
     expect(at[6000] * 6000).toBeCloseTo(2897772, -3);
 
-    // 4. the evidence, written down and kept
-    const evidence = {
-      p3: at[3000].toFixed(1),
-      p6: at[6000].toFixed(1),
-      p12: at[12000].toFixed(1),
-    };
+    // 4. the evidence, written down and kept: three temperatures of the
+    // student's own choosing, each with the peak the instrument gave
+    const temperatures = [3000, 6000, 12000];
+    const evidence = {};
+    temperatures.forEach((T, i) => {
+      evidence[`t${i + 1}`] = String(T);
+      evidence[`p${i + 1}`] = at[T].toFixed(1);
+    });
     await recordFields(page, id, measureSid, evidence);
     await expectEvidenceRetained(page, id, measureSid, evidence);
 
@@ -3330,9 +3332,10 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'what-a-crater-diameter-is-worth',
       title:
-        'what-a-crater-diameter-is-worth: where the rim is sets the largest term of a diameter’s uncertainty, 5 percent at 5 and 10 at 10 @accepts:ce.what-a-crater-diameter-is-worth',
+        'what-a-crater-diameter-is-worth: where the rim is, as set, is the term the student records at 1, 5 and 10 percent @accepts:ce.what-a-crater-diameter-is-worth',
       row: /^Uncertainty from where the rim is$/i,
       values: [
+        [1, 1.0, 0.1],
         [5, 5.0, 0.1],
         [10, 10.0, 0.1],
       ],
@@ -3491,11 +3494,11 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'two-clusters-two-ages',
       title:
-        'two-clusters-two-ages: the fitted age of cluster B is 3.16 Gyr at an assumed [Fe/H] of -0.25 and 2.24 at 0 @accepts:ce.two-clusters-two-ages',
+        'two-clusters-two-ages: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.two-clusters-two-ages',
       row: /^Age$/i,
       values: [
-        [-0.25, 3.16, 0.08],
-        [0, 2.24, 0.07],
+        [-0.5, 3.35, 0.1],
+        [0, 1.47, 0.06],
       ],
     },
     // ---- Binary masses (Roadmap III, Prompt 218) ------------------------------------
@@ -3508,27 +3511,6 @@ test.describe('the central experiment of each investigation', () => {
       values: [
         [90, 0.58, 0.02],
         [52, 1.19, 0.03],
-      ],
-    },
-    // ---- Stellar rotation and flares (Roadmap III, Prompt 220) ----------------------
-    {
-      id: 'how-fast-does-the-star-spin',
-      title:
-        'how-fast-does-the-star-spin: a star that turns once in 4.00 days shows a period of 4.00 days with one spot and 2.00 with a second on the other side @accepts:ce.how-fast-does-the-star-spin',
-      row: /^Period found$/i,
-      values: [
-        [0, 4.0, 0.05],
-        [1, 2.0, 0.05],
-      ],
-    },
-    {
-      id: 'flares',
-      title:
-        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100 @accepts:ce.flares',
-      row: /^Equivalent duration$/i,
-      values: [
-        [2, 118.3, 3],
-        [3, 100.4, 3],
       ],
     },
     // ---- Remnants (Roadmap III, Prompt 222) -----------------------------------------
@@ -3734,16 +3716,6 @@ test.describe('the central experiment of each investigation', () => {
         [0, 12.43, 0.04],
       ],
     },
-    {
-      id: 'populations-i-and-ii',
-      title:
-        'populations-i-and-ii: the fitted age of cluster A is 3.35 Gyr at an assumed [Fe/H] of -0.5 and 1.47 at 0 @accepts:ce.populations-i-and-ii',
-      row: /^Age$/i,
-      values: [
-        [-0.5, 3.35, 0.09],
-        [0, 1.47, 0.06],
-      ],
-    },
     // ---- Exoplanet closeout (Roadmap III, Prompt 231) ---------------------------------
     {
       id: 'one-planet-every-method',
@@ -3818,6 +3790,59 @@ test.describe('the central experiment of each investigation', () => {
         seen.push(await take());
       }
       expect(new Set(seen).size).toBe(seen.length);
+    });
+  }
+  // Stellar rotation and flares: the student predicts, then moves the control and reads the panel.
+  const ACTIVITY = [
+    {
+      id: 'how-fast-does-the-star-spin',
+      title:
+        'how-fast-does-the-star-spin: tipping the axis alone dims the star less and leaves its period at 4.21 days @accepts:ce.how-fast-does-the-star-spin',
+      rows: [
+        [/^Dimming from the spots$/i, [2.75, 2.21], 0.1],
+        [/^Period found$/i, [4.21, 4.21], 0.05],
+      ],
+      values: [70, 30],
+    },
+    {
+      id: 'flares',
+      title:
+        'flares: the second largest flare of AU Microscopii has an equivalent duration of 118 seconds and the third largest 100, read after the quicker half is predicted @accepts:ce.flares',
+      rows: [[/^Equivalent duration$/i, [118.3, 100.4], 3]],
+      values: [2, 3],
+    },
+  ];
+  for (const c of ACTIVITY) {
+    test(c.title, async ({ page, app }) => {
+      test.slow();
+      const entry = declared(c.id);
+      const { control } = controlOf(entry);
+      const [predictSid, measureSid] = entry.loop;
+
+      await openInvestigation(page, app, c.id);
+      const plan = await lessonPlan(page, c.id);
+
+      const predict = await walkToSid(page, plan, predictSid);
+      await commitPredictionHeld(page, predict);
+
+      await walkToSid(page, plan, measureSid);
+      const seen = [];
+      for (const [i, value] of c.values.entries()) {
+        await setControl(page, control, value);
+        for (const [match, wants, tol] of c.rows) {
+          await expect
+            .poll(async () => reading(await readout(page), match), {
+              timeout: 5000,
+            })
+            .not.toBeNaN();
+          const got = reading(await readout(page), match);
+          expect(Math.abs(got - wants[i])).toBeLessThan(tol);
+          if (match === c.rows[0][0]) seen.push(got);
+        }
+      }
+      expect(seen[0]).not.toEqual(seen[1]);
+
+      await expectVerdictRevealed(page, plan, predict);
     });
   }
   // The evolution playback parks each step on the start of a phase and a change of track
@@ -3951,20 +3976,26 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'phases-and-eclipses',
       title:
-        'phases-and-eclipses: the lit fraction rises with the elongation @accepts:ce.phases-and-eclipses',
+        'phases-and-eclipses: half the disc is lit at a right angle, not at the mean quarter @accepts:ce.phases-and-eclipses',
       async run(page, measureSid, control) {
-        const lit = [];
-        for (const d of [3.7, 7.4, 11.1, 14.8]) {
-          const { after } = await setControl(page, control, d);
-          lit.push(reading(after, /fraction of the disc lit/i));
-        }
-        expect(lit[0]).toBeCloseTo(0.17, 1);
-        expect(lit[3]).toBeGreaterThan(0.98);
+        // Half the disc is lit when the Moon is at a right angle, found by scanning the day slider.
+        const half = await setControl(page, control, 6.8);
+        const halfLit = reading(half.after, /fraction of the disc lit/i);
+        const halfElong = reading(half.after, /^elongation/i);
+        expect(halfLit).toBeCloseTo(0.5, 2);
+        expect(halfElong).toBeCloseTo(90, 0);
+        // The 7.4-day preset is past a right angle.
+        const preset = await setControl(page, control, 7.4);
+        const presetLit = reading(preset.after, /fraction of the disc lit/i);
+        const presetElong = reading(preset.after, /^elongation/i);
+        expect(presetLit).toBeGreaterThan(0.55);
+        expect(presetElong).toBeGreaterThan(95);
         return {
-          l1: lit[0].toFixed(2),
-          l2: lit[1].toFixed(2),
-          l3: lit[2].toFixed(2),
-          l4: lit[3].toFixed(2),
+          halfDay: '6.8',
+          halfLit: halfLit.toFixed(2),
+          halfElong: halfElong.toFixed(1),
+          presetLit: presetLit.toFixed(2),
+          presetElong: presetElong.toFixed(1),
         };
       },
     },
@@ -4069,6 +4100,61 @@ test.describe('the central experiment of each investigation', () => {
     // A week from the June solstice is inside the half degree, and the December solstice is the lowest.
     await setControl(page, 'day', 178);
     await take('hi').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('phases-and-eclipses: a day with half the disc lit is accepted and a preset day is refused', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'phases-and-eclipses';
+    const sid = 'find-the-half-day';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const typeInto = (f, v) =>
+      page
+        .locator(`#investigationBody [data-field="${id}:${sid}:${f}"]`)
+        .fill(String(v));
+    const result = page.locator('#investigationBody .inv-check');
+    // The 7.4-day preset is not the half-lit day.
+    await setControl(page, 'day', 7.4);
+    await typeInto('halfDay', 7.4);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await take('presetLit').click();
+    await take('presetElong').click();
+    await expect(result).toContainText(/one of the instrument’s presets/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // A day a little earlier reads 0.50.
+    await setControl(page, 'day', 6.8);
+    await typeInto('halfDay', 6.8);
+    await take('halfLit').click();
+    await take('halfElong').click();
+    await expect(result).toHaveClass(/is-ok/);
+  });
+  test('wanderers-on-the-sky: any day inside the rate tolerance passes and a day off the bottom is told to keep stepping', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'wanderers-on-the-sky';
+    const sid = 'find-fastest-westward';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    await setControl(page, 'day', 100);
+    await take('fwRate').click();
+    await take('fwElong').click();
+    await expect(result).toContainText(/keep stepping/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Day 104 is not the lowest, but is within 0.005 degrees a day of it.
+    await setControl(page, 'day', 104);
+    await take('fwRate').click();
+    await take('fwElong').click();
     await expect(result).toHaveClass(/is-ok/);
   });
   // ---- The cosmology investigations (Roadmap II, Prompt 91) ------------------------

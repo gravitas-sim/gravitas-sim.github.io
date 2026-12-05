@@ -28,8 +28,9 @@
 //   Explodes" is about the progenitor and the energy bound, and says that the
 //   light curve is the missing half.
 // - The metallicity and kinematic split of the stellar populations needs a
-//   sample (R18) that no panel carries; "Populations I and II" teaches the
-//   metallicity half with the cluster fit and says what is left out.
+//   sample (R18) that no panel carries; the metallicity half is taught with the
+//   cluster fit in "Two Clusters, Two Ages" (where "Populations I and II" was
+//   retired into, js/data/retiredInvestigations.js), which says what is left out.
 // =============================================================================
 
 const near = (x, target, tolerance) =>
@@ -71,18 +72,6 @@ const CLUSTERS_STAGE = {
   stars: [
     { role: 'star', name: 'A younger cluster', teffK: 6500, lumSun: 2 },
     { role: 'star', name: 'An older cluster', teffK: 5600, lumSun: 1 },
-  ],
-};
-const BLACKHOLE_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    {
-      role: 'star',
-      name: 'A star of 15 solar masses',
-      teffK: 28000,
-      lumSun: 20000,
-    },
   ],
 };
 const SPECTRA_STAGE = {
@@ -651,6 +640,17 @@ export const WHEN_A_STAR_EXPLODES = {
   prerequisites: ['from-star-to-remnant'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'the-share-in-the-blast': {
+      to: 'your-share-in-the-blast',
+      release: '3.1',
+      was: {
+        en: 'Take the binding energy as 2.6 × 10^46 J and the motion of the blast as 1 × 10^44 J, and work out the share, as a percentage.',
+        es: 'Tomar la energía de ligadura como 2,6 × 10^46 J y el movimiento de la explosión como 1 × 10^44 J, y calcular la parte, como porcentaje.',
+      },
+    },
+  },
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say which stars end in a core collapse and which end as white dwarfs without an explosion, and that the boundary is a range',
@@ -661,7 +661,7 @@ export const WHEN_A_STAR_EXPLODES = {
   steps: [
     {
       sid: 'the-end-of-a-heavy-star',
-      stage: BLACKHOLE_STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'The end of a heavy star',
       body: `A star fuses hydrogen, then helium, then heavier elements in shells, each stage shorter than
@@ -677,7 +677,6 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'which-stars-explode',
-      stage: BLACKHOLE_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Which stars explode',
@@ -712,12 +711,12 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'a-star-near-the-edge',
-      stage: BLACKHOLE_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A star near the edge',
-      body: `Set the initial mass to <strong>9</strong> solar masses. The panel gives a white dwarf with
-             probability 0.2 and a neutron star with probability 0.8, and calls the verdict uncertain.`,
+      body: `Set the initial mass to <strong>9</strong> solar masses and read the panel&rsquo;s odds and its
+             verdict. How the odds are made, and what they are not, is the subject of &ldquo;From Star to
+             Remnant&rdquo;.`,
       prompt: 'What does that probability mean?',
       options: [
         'The boundary between the two outcomes is only known to lie between 7 and 9.5 solar masses, and at 9 the sources do not decide: it is a statement about what is known, not that a fifth of the star becomes a white dwarf',
@@ -747,62 +746,58 @@ export const WHEN_A_STAR_EXPLODES = {
     },
     {
       sid: 'where-the-energy-goes',
-      stage: BLACKHOLE_STAGE,
       type: 'predict',
-      reveal: 'the-share-in-the-blast',
+      reveal: 'your-share-in-the-blast',
       title: 'Where the energy goes',
-      body: `The collapse of a core to a neutron star releases its gravitational binding energy, about
-             2.6 &times; 10<sup>46</sup> joules for a star of 1.4 solar masses and a radius of 12 kilometers
-             (the deeper step works it out). The expanding layers of a typical supernova carry about
-             10<sup>44</sup> joules of motion. Before you divide, commit.`,
-      prompt: 'The motion of the blast is…',
+      body: `The core of a star of 15 solar masses falls in until it is a neutron star of 1.4 solar masses
+             (2.79 &times; 10<sup>30</sup> kilograms) and a radius of 12 kilometers. The fall releases the
+             core&rsquo;s gravitational binding energy, and the layers of the supernova that follows are thrown
+             outward. Before you work anything out, commit.`,
+      prompt: 'The blast’s motion is, of what the collapse releases…',
       options: [
-        'most of the energy the collapse releases',
+        'most of it',
         'about a tenth of it',
         'well under one percent: nearly all the rest leaves in another form, mainly neutrinos',
         'none of it: the collapse releases no energy',
       ],
       answer: 2,
       because:
-        'Well under one percent. A neutron star’s binding energy is about a tenth of its rest energy, and almost all of it leaves as neutrinos in seconds; the motion of the blast and the light are small fractions. The next step divides.',
+        'Well under one percent. A neutron star’s binding energy is about a tenth of its rest energy, and almost all of it leaves as neutrinos in seconds; the motion of the blast and the light are small fractions. The next step has you divide your own binding energy into the blast’s motion.',
       tool: OUT(),
     },
     {
-      sid: 'the-share-in-the-blast',
-      stage: BLACKHOLE_STAGE,
+      sid: 'your-share-in-the-blast',
       type: 'measure',
-      title: 'The share in the blast',
-      body: `Take the binding energy as 2.6 &times; 10<sup>46</sup> J and the motion of the blast as
-             1 &times; 10<sup>44</sup> J, a typical value (Janka 2012). Work out the share, as a
-             percentage.`,
+      title: 'Your share in the blast',
+      body: `Use the binding energy you worked out above, or work it out now: (3/5) <em>G M</em><sup>2</sup> /
+             <em>R</em> for the core&rsquo;s mass and radius, with <em>G</em> = 6.674 &times; 10<sup>&minus;11</sup>
+             in SI units. The motion of the blast is not shown by the panel: it is a stated datum, about
+             1 &times; 10<sup>44</sup> joules for a typical supernova (Janka 2012). Divide the blast by your
+             binding energy, and give the share as a percentage.`,
       fields: [
-        {
-          id: 'share',
-          label: 'Blast motion over the binding energy',
-          unit: '%',
-          want: '0.39',
-        },
+        { id: 'bound', label: 'Binding energy, in 10^46 J', want: '2.6' },
+        { id: 'share', label: 'Share in the blast', unit: '%', want: '0.39' },
       ],
       validate: v => {
-        if (!Number.isFinite(v.share)) return null;
-        if (near(v.share, 0.39, 0.05)) {
+        if (![v.bound, v.share].every(Number.isFinite)) return null;
+        // the blast over the student's own binding energy, in percent: 100 × 1e44 / (bound × 1e46)
+        if (near(v.bound, 2.6, 0.2) && near(v.share, 1 / v.bound, 0.05)) {
           return {
             level: 'ok',
             message:
-              'About 0.39 percent: the blast carries less than half of one percent of what the collapse releases. The energy you see is a small part of the energy there is, and the rest is in a form the sky shows far less easily.',
+              'About 0.4 percent: the blast carries well under one percent of what the collapse releases. The energy you see is a small part of the energy there is, and the rest is in a form the sky shows far less easily.',
           };
         }
         return {
           level: 'error',
           message:
-            'Divide 1 × 10^44 by 2.6 × 10^46 and multiply by 100: about 0.39 percent.',
+            'Check your binding energy first (0.6 × G × M² / R, with M in kilograms and R in meters: about 2.6 × 10^46 joules), then divide 1 × 10^44 joules by it and multiply by 100.',
         };
       },
       tool: OUT(),
     },
     {
       sid: 'what-a-light-curve-would-add',
-      stage: BLACKHOLE_STAGE,
       type: 'read',
       title: 'What a light curve would add',
       body: `The progenitor comes from the mass thresholds above, and the energy is a bound: the most a
@@ -823,11 +818,12 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
   steps: [
     {
       sid: 'compute-the-bound',
-      after: 'a-star-near-the-edge',
+      after: 'where-the-energy-goes',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'The bound by hand',
+      decides: 'Which radius and constants to take.',
       body: `A uniform ball of mass <em>M</em> and radius <em>R</em> has gravitational binding energy
              (3/5) <em>G M</em><sup>2</sup> / <em>R</em>. Use <em>M</em> = 1.4 solar masses
              (2.79 &times; 10<sup>30</sup> kg) and <em>R</em> = 12 km, with <em>G</em> =
@@ -850,11 +846,12 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
     },
     {
       sid: 'compared-with-a-sun',
-      after: 'the-share-in-the-blast',
+      after: 'your-share-in-the-blast',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'Against a star’s whole life',
+      decides: 'Which energy of the Sun to compare with, and what to claim.',
       body: `The Sun fuses the hydrogen of its core, about a tenth of its mass, and 0.7 percent of the
              mass of hydrogen that fuses becomes energy. The energy released is
              0.007 &times; 0.1 &times; <em>M c</em><sup>2</sup> for <em>M</em> = 1.989 &times; 10<sup>30</sup> kg.`,
@@ -873,289 +870,6 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
         off: '2.59e46 / (0.0007 × M × c²).',
       },
       tool: OUT(),
-    },
-  ],
-};
-
-// -----------------------------------------------------------------------------
-// 4. Populations I and II
-// -----------------------------------------------------------------------------
-export const POPULATIONS_I_AND_II = {
-  id: 'populations-i-and-ii',
-  thumbnail: 'images/investigations/populations-i-and-ii.webp',
-  title: 'Populations I and II',
-  subtitle:
-    'Metal-rich and metal-poor stars, what the metallicity you assume does to a cluster’s age and distance, and why the old stars that are left are light',
-  duration: '6-8 min',
-  level: 'Introductory to upper-level astronomy',
-  audience: 'intro',
-  textbook: { chapter: 22, section: null },
-  courseLevel: 'majors',
-  mathematics: 'logarithms',
-  prerequisites: ['two-clusters-two-ages'],
-  tags: ['stars', 'stellar-evolution'],
-  lock: { placement: true, inspector: true },
-  depths: ['core', 'quantitative', 'advanced'],
-  objectives: [
-    'Say what [Fe/H] means and what a value of −0.5 says about a star’s iron',
-    'Say that the age a cluster fit gives depends on the metallicity that is assumed, and read the size of the dependence',
-    'Say why the same stars look older when they are assumed to be metal-poor',
-    'Say which stars are still on the main sequence in a very old population, and what this investigation leaves out',
-  ],
-  steps: [
-    {
-      sid: 'two-kinds-of-star',
-      stage: CLUSTERS_STAGE,
-      type: 'read',
-      title: 'Two kinds of star',
-      body: `Astronomers sort stars into two <strong>populations</strong>. Population I, like the Sun,
-             is rich in elements heavier than helium, which they call <em>metals</em>; Population II is
-             poor in them and old. The measure is <strong>[Fe/H]</strong>: the logarithm of the ratio of iron
-             to hydrogen in the star, minus the same for the Sun. The Sun is 0, a star with a tenth of the
-             Sun&rsquo;s iron is &minus;1.
-             \n\nThe cluster panel fits an age and a distance to a synthetic cluster of stars, but it
-             cannot fit the metallicity: you tell it. It offers three, &minus;0.5, &minus;0.25 and 0. The
-             stars are the same each time.`,
-      tool: CL(),
-    },
-    {
-      sid: 'what-minus-half-means',
-      stage: CLUSTERS_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'What minus a half means',
-      body: `[Fe/H] is a logarithm: &minus;1 is a factor of ten below the Sun&rsquo;s ratio of iron to
-             hydrogen.`,
-      prompt: 'A star with [Fe/H] = −0.5 has…',
-      options: [
-        'about a third of the Sun’s iron relative to its hydrogen',
-        'half of the Sun’s iron relative to its hydrogen',
-        'about a tenth of the Sun’s iron relative to its hydrogen',
-        'half of the Sun’s mass',
-      ],
-      answer: 0,
-      hints: ['10 raised to −0.5 is 1 over the square root of 10.'],
-      because:
-        '10^(−0.5) = 0.316: about a third of the Sun’s iron-to-hydrogen ratio. A negative half is not half; it is a factor of 3.2 below. The scale is logarithmic because stars range over several factors of ten.',
-      misconceptions: [
-        {
-          id: 'half',
-          option: 1,
-          say: 'The scale is logarithmic: −0.5 dex is a factor of 10^0.5, about 3.2, not 2.',
-        },
-        {
-          id: 'mass',
-          option: 3,
-          say: '[Fe/H] is a composition and says nothing about the star’s mass.',
-        },
-      ],
-      tool: CL(),
-    },
-    {
-      sid: 'the-same-stars-three-ways',
-      stage: CLUSTERS_STAGE,
-      type: 'measure',
-      title: 'The same stars, two assumptions',
-      body: `Fit cluster <strong>A</strong> with the metallicity set to <strong>&minus;0.5</strong> and
-             read the age, then set it to <strong>0</strong> and read it again. The stars do not change;
-             only the assumption does.`,
-      fields: [
-        {
-          id: 'poor',
-          label: 'Age assuming [Fe/H] = −0.5',
-          unit: 'Gyr',
-          want: '3.35',
-        },
-        {
-          id: 'rich',
-          label: 'Age assuming [Fe/H] = 0',
-          unit: 'Gyr',
-          want: '1.47',
-        },
-      ],
-      validate: v => {
-        if (![v.poor, v.rich].every(Number.isFinite)) return null;
-        if (near(v.poor, 3.35, 0.08) && near(v.rich, 1.47, 0.05)) {
-          return {
-            level: 'ok',
-            message:
-              'About 3.35 Gyr if the cluster is metal-poor and 1.47 if it is as rich as the Sun: the same stars, an age more than twice as large. At −0.25 the panel gives 2.02, and that is the metallicity the cluster was drawn with.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Cluster A, no binaries: about 3.35 Gyr at [Fe/H] −0.5 and 1.47 at 0. The age falls as the assumed metallicity rises.',
-        };
-      },
-      tool: CL({ feh: -0.5 }),
-    },
-    {
-      sid: 'why-older-when-poor',
-      stage: CLUSTERS_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Why metal-poor means older',
-      body: `Compare the model curves the panel draws at the two metallicities: a metal-poor star of a
-             given mass is hotter and brighter than a metal-rich one of the same mass.`,
-      prompt:
-        'Why does assuming the cluster is metal-poor give it a larger age?',
-      options: [
-        'A metal-poor model of any mass is hotter and brighter, so the stars at the turnoff must be of lower mass to be where they are, and lower-mass stars take longer to leave the main sequence',
-        'Metal-poor stars are always older, so the panel adds age',
-        'The panel cannot fit a metal-poor cluster, so its answer is a guess',
-        'Metals slow the clock of a star',
-      ],
-      answer: 0,
-      hints: [
-        'Think of the turnoff: which stars are leaving the main sequence, heavy ones or light ones, in an older cluster?',
-      ],
-      because:
-        'The fit puts the models’ turnoff where the stars’ turnoff is. A metal-poor star is hotter and brighter at a given mass, so to match the same turnoff the stars must be lower in mass, and a lower-mass star lives longer: the cluster must be older. The composition of the stars is not changed by the assumption; what changes is which model they are matched to.',
-      misconceptions: [
-        {
-          id: 'adds',
-          option: 1,
-          say: 'The panel adds nothing: it matches the stars to the model curve for the metallicity you state, and the curve changes.',
-        },
-        {
-          id: 'guess',
-          option: 2,
-          say: 'The fit works at each metallicity; the answer it gives is conditional on the one you chose.',
-        },
-      ],
-      tool: CL({ feh: -0.5 }),
-    },
-    {
-      sid: 'who-is-left',
-      stage: ALONE('m100'),
-      type: 'question',
-      kind: 'choice',
-      title: 'Who is left',
-      body: `The playback gives a one-solar-mass model star a main sequence of 9.9 billion years, and a
-             two-solar-mass star 1.05 billion. An old population, such as the halo, is about 12 billion
-             years old.`,
-      prompt: 'Which stars of that population are still on the main sequence?',
-      options: [
-        'Only those a little lighter than the Sun; every heavier one has left',
-        'All of those heavier than the Sun, which are bigger and longer-lived',
-        'Every star, because the main sequence lasts forever',
-        'Only the heaviest, which burn the fastest',
-      ],
-      answer: 0,
-      hints: [
-        'A heavier star runs through its hydrogen sooner. Where does 12 billion years fall?',
-      ],
-      because:
-        'A solar-mass model leaves the main sequence after 9.9 billion years, so after 12 billion every star of about that mass or more has left, and what remains on the main sequence is the lighter ones. The lighter the star, the longer the wait, and a red dwarf of a fifth of a solar mass has trillions of years.',
-      misconceptions: [
-        {
-          id: 'heavier-longer',
-          option: 1,
-          say: 'Heavier stars live shorter lives, not longer: the lifetime falls steeply with mass.',
-        },
-        {
-          id: 'forever',
-          option: 2,
-          say: 'Every model star leaves the main sequence at some time; the red dwarfs just take longer than the age of the universe.',
-        },
-      ],
-      tool: EVOL({ track: 'm100', phase: 'main-sequence' }),
-    },
-    {
-      sid: 'what-this-does-not-show',
-      stage: CLUSTERS_STAGE,
-      type: 'read',
-      title: 'What this does not show',
-      body: `Two things sort the populations in the sky that this investigation does not draw. The first is
-             <strong>motion</strong>: Population I stars move in the disc of the galaxy on nearly circular
-             orbits, and Population II stars in a halo on eccentric ones, so a sample of stars with
-             velocities and metallicities falls into two clouds. The sample for that is not on any panel
-             here, and a later part of the program is meant to supply it. The second is the evolutionary
-             tracks: they are for the Sun&rsquo;s composition, and a metal-poor star of the same mass
-             lives somewhat less, so the deeper steps&rsquo; turnoff masses are bounds for old populations, not
-             answers.`,
-      tool: CL(),
-    },
-  ],
-};
-
-export const POPULATIONS_I_AND_II_DEEPER = {
-  id: 'populations-i-and-ii',
-  steps: [
-    {
-      sid: 'the-age-ratio',
-      after: 'the-same-stars-three-ways',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How much older',
-      body: `You read 3.35 Gyr at [Fe/H] &minus;0.5 and 1.47 Gyr at 0. Divide.`,
-      prompt: 'The age assuming −0.5 over the age assuming 0',
-      unit: '',
-      answer: 2.29,
-      tolerance: 0.08,
-      hints: ['3.35 / 1.47.'],
-      worked:
-        '3.350 / 1.466 = 2.29: a half-dex change in the assumed metallicity changes the age by a factor of 2.3. The fit’s own interval at one metallicity is a few percent, so the assumption outweighs it by far.',
-      feedback: {
-        close: 'Close. Divide the larger age by the smaller.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the ages differ by a factor of about two.',
-        off: '3.35 / 1.47.',
-      },
-      tool: CL({ feh: -0.5 }),
-    },
-    {
-      sid: 'the-turnoff-of-an-old-population',
-      after: 'who-is-left',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The turnoff of an old population',
-      body: `Between 0.5 and 1 solar mass the main sequence falls from 95.6 Gyr to 9.88 Gyr, a power of
-             3.28 of the mass. Take a population 12 Gyr old and ask where the lifetime reaches 12 Gyr from
-             1 solar mass at 9.88 Gyr.`,
-      prompt: 'The mass at the turnoff of a 12 Gyr population, in solar masses',
-      unit: 'M☉',
-      answer: 0.94,
-      tolerance: 0.03,
-      hints: ['M = (9.88 / 12)^(1 / 3.28).'],
-      worked:
-        '(9.878/12)^(1/3.275) = 0.94 M☉. These are solar-composition tracks; a metal-poor star of the same mass lives somewhat less, so for a halo population the true turnoff is a little lower. The answer is a bound.',
-      feedback: {
-        close: 'Close. Raise 9.88 / 12 to the power 1/3.28.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the turnoff mass is a little under one solar mass.',
-        off: '(9.88 / 12) ^ (1 / 3.28).',
-      },
-      tool: EVOL({ track: 'm100', phase: 'main-sequence' }),
-    },
-    {
-      sid: 'the-distance-moves-too',
-      after: 'why-older-when-poor',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The distance moves too',
-      body: `The metallicity assumption also moves the distance modulus: 11.86 at &minus;0.5 and 12.43 at
-             0 for cluster A.`,
-      prompt:
-        'By what percentage is the fitted distance larger at [Fe/H] 0 than at −0.5?',
-      unit: '%',
-      answer: 29.6,
-      tolerance: 1,
-      hints: ['10^((12.43 − 11.86) / 5) − 1.'],
-      worked:
-        '10^(0.563/5) = 1.296: 29.6 percent. A different assumed composition moves the age by a factor of 2.3 and the distance by nearly a third of the metal-poor fit’s, in opposite senses: metal-poor means older and nearer.',
-      feedback: {
-        close:
-          'Close. Ten to the power of the difference over five, minus one, times a hundred.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: a half-magnitude is a few tens of percent of the distance.',
-        off: '100 × (10 ^ (0.563 / 5) − 1).',
-      },
-      tool: CL({ feh: 0 }),
     },
   ],
 };
@@ -1755,7 +1469,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     {
       title: 'Una estrella cerca del límite',
-      body: `Pon la masa inicial en <strong>9</strong> masas solares. El panel da una enana blanca con probabilidad 0,2 y una estrella de neutrones con probabilidad 0,8, y llama al veredicto incierto.`,
+      body: `Pon la masa inicial en <strong>9</strong> masas solares y lee las probabilidades del panel y su veredicto. Cómo se hacen las probabilidades, y qué no son, es el asunto de &ldquo;De estrella a remanente&rdquo;.`,
       prompt: '¿Qué significa esa probabilidad?',
       options: [
         'La frontera entre los dos resultados solo se sabe que está entre 7 y 9,5 masas solares, y con 9 las fuentes no deciden: es una afirmación sobre lo que se sabe, no que una quinta parte de la estrella se vuelva enana blanca',
@@ -1779,22 +1493,23 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     {
       title: 'Adónde va la energía',
-      body: `El colapso de un núcleo a una estrella de neutrones libera su energía de ligadura gravitatoria, unos 2,6 &times; 10<sup>46</sup> julios para una estrella de 1,4 masas solares y un radio de 12 kilómetros (el paso profundo lo calcula). Las capas en expansión de una supernova típica llevan unos 10<sup>44</sup> julios de movimiento. Antes de dividir, comprométete.`,
-      prompt: 'El movimiento de la explosión es…',
+      body: `El núcleo de una estrella de 15 masas solares cae hasta ser una estrella de neutrones de 1,4 masas solares (2,79 &times; 10<sup>30</sup> kilogramos) y un radio de 12 kilómetros. La caída libera la energía de ligadura gravitatoria del núcleo, y las capas de la supernova que sigue salen despedidas. Antes de calcular nada, comprométete.`,
+      prompt: 'El movimiento de la explosión es, de lo que libera el colapso…',
       options: [
-        'la mayor parte de la energía que libera el colapso',
+        'la mayor parte de ella',
         'más o menos una décima de ella',
         'mucho menos del uno por ciento: casi todo el resto sale de otra forma, sobre todo neutrinos',
         'nada de ella: el colapso no libera energía',
       ],
       because:
-        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente divide.',
+        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente te hace dividir tu propia energía de ligadura entre el movimiento de la explosión.',
     },
     {
-      title: 'La parte de la explosión',
-      body: `Toma la energía de ligadura como 2,6 &times; 10<sup>46</sup> J y el movimiento de la explosión como 1 &times; 10<sup>44</sup> J, un valor típico (Janka 2012). Calcula la parte, como porcentaje.`,
+      title: 'Tu parte de la explosión',
+      body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Movimiento de la explosión sobre la energía de ligadura' },
+        { label: 'Energía de ligadura, en 10^46 J' },
+        { label: 'Parte de la explosión' },
       ],
     },
     {
@@ -1836,159 +1551,6 @@ export const WHEN_A_STAR_EXPLODES_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: el cociente es un par de cientos.',
         off: '2,59e46 / (0,0007 × M × c²).',
-      },
-    },
-  ],
-};
-
-export const POPULATIONS_I_AND_II_ES = {
-  title: 'Poblaciones I y II',
-  subtitle:
-    'Estrellas ricas y pobres en metales, lo que hace a la edad y la distancia de un cúmulo la metalicidad que se supone, y por qué las estrellas viejas que quedan son ligeras',
-  objectives: [
-    'Decir qué significa [Fe/H] y qué dice un valor de −0,5 sobre el hierro de una estrella',
-    'Decir que la edad que da el ajuste de un cúmulo depende de la metalicidad que se supone, y leer el tamaño de la dependencia',
-    'Decir por qué las mismas estrellas parecen más viejas cuando se supone que son pobres en metales',
-    'Decir qué estrellas siguen en la secuencia principal en una población muy vieja, y qué deja fuera esta investigación',
-  ],
-  steps: [
-    {
-      title: 'Dos tipos de estrella',
-      body: `Los astrónomos clasifican las estrellas en dos <strong>poblaciones</strong>. La población I, como el Sol, es rica en elementos más pesados que el helio, que llaman <em>metales</em>; la población II es pobre en ellos y vieja. La medida es <strong>[Fe/H]</strong>: el logaritmo de la razón del hierro al hidrógeno en la estrella, menos lo mismo para el Sol. El Sol es 0, una estrella con una décima del hierro del Sol es &minus;1.
-             \n\nEl panel de cúmulos ajusta una edad y una distancia a un cúmulo sintético de estrellas, pero no puede ajustar la metalicidad: se la dices tú. Ofrece tres, &minus;0,5, &minus;0,25 y 0. Las estrellas son las mismas cada vez.`,
-    },
-    {
-      title: 'Lo que significa menos un medio',
-      body: `[Fe/H] es un logaritmo: &minus;1 es un factor de diez por debajo de la razón del Sol del hierro al hidrógeno.`,
-      prompt: 'Una estrella con [Fe/H] = −0,5 tiene…',
-      options: [
-        'más o menos un tercio del hierro del Sol respecto a su hidrógeno',
-        'la mitad del hierro del Sol respecto a su hidrógeno',
-        'más o menos una décima del hierro del Sol respecto a su hidrógeno',
-        'la mitad de la masa del Sol',
-      ],
-      hints: ['10 elevado a −0,5 es 1 entre la raíz cuadrada de 10.'],
-      because:
-        '10^(−0,5) = 0,316: más o menos un tercio de la razón hierro-hidrógeno del Sol. Menos un medio no es la mitad; es un factor de 3,2 por debajo. La escala es logarítmica porque las estrellas abarcan varios factores de diez.',
-      misconceptions: [
-        {
-          say: 'La escala es logarítmica: −0,5 dex es un factor de 10^0,5, unos 3,2, no 2.',
-        },
-        {
-          say: '[Fe/H] es una composición y no dice nada de la masa de la estrella.',
-        },
-      ],
-    },
-    {
-      title: 'Las mismas estrellas, dos suposiciones',
-      body: `Ajusta el cúmulo <strong>A</strong> con la metalicidad en <strong>&minus;0,5</strong> y lee la edad, luego ponla en <strong>0</strong> y léela otra vez. Las estrellas no cambian; solo cambia la suposición.`,
-      fields: [
-        { label: 'Edad suponiendo [Fe/H] = −0,5' },
-        { label: 'Edad suponiendo [Fe/H] = 0' },
-      ],
-    },
-    {
-      title: 'Por qué pobre en metales significa más viejo',
-      body: `Compara las curvas modelo que dibuja el panel con las dos metalicidades: una estrella pobre en metales de una masa dada es más caliente y más brillante que una rica en metales de la misma masa.`,
-      prompt:
-        '¿Por qué suponer que el cúmulo es pobre en metales le da una edad mayor?',
-      options: [
-        'Un modelo pobre en metales de cualquier masa es más caliente y más brillante, así que las estrellas del punto de giro deben ser de menor masa para estar donde están, y las de menor masa tardan más en dejar la secuencia principal',
-        'Las estrellas pobres en metales son siempre más viejas, así que el panel añade edad',
-        'El panel no puede ajustar un cúmulo pobre en metales, así que su respuesta es una conjetura',
-        'Los metales frenan el reloj de una estrella',
-      ],
-      hints: [
-        'Piensa en el punto de giro: ¿qué estrellas dejan la secuencia principal en un cúmulo más viejo, las pesadas o las ligeras?',
-      ],
-      because:
-        'El ajuste pone el punto de giro de los modelos donde está el de las estrellas. Una estrella pobre en metales es más caliente y más brillante con una masa dada, así que para igualar el mismo punto de giro las estrellas deben ser de menor masa, y una estrella de menor masa vive más: el cúmulo debe ser más viejo. La composición de las estrellas no cambia con la suposición; lo que cambia es con qué modelo se las compara.',
-      misconceptions: [
-        {
-          say: 'El panel no añade nada: compara las estrellas con la curva modelo de la metalicidad que indicas, y la curva cambia.',
-        },
-        {
-          say: 'El ajuste funciona con cada metalicidad; la respuesta que da es condicional a la que elegiste.',
-        },
-      ],
-    },
-    {
-      title: 'Quién queda',
-      body: `La reproducción da a una estrella modelo de una masa solar una secuencia principal de 9,9 miles de millones de años, y a una de dos masas solares 1,05 miles de millones. Una población vieja, como el halo, tiene unos 12 miles de millones de años.`,
-      prompt:
-        '¿Qué estrellas de esa población siguen en la secuencia principal?',
-      options: [
-        'Solo las algo más ligeras que el Sol; todas las más pesadas la han dejado',
-        'Todas las más pesadas que el Sol, que son mayores y viven más',
-        'Todas, porque la secuencia principal dura para siempre',
-        'Solo las más pesadas, que queman más deprisa',
-      ],
-      hints: [
-        'Una estrella más pesada gasta su hidrógeno antes. ¿Dónde cae 12 miles de millones de años?',
-      ],
-      because:
-        'Un modelo de una masa solar deja la secuencia principal tras 9,9 miles de millones de años, así que a los 12 miles de millones toda estrella de esa masa o más la ha dejado, y lo que queda en la secuencia principal son las más ligeras. Cuanto más ligera la estrella, más larga la espera, y una enana roja de una quinta parte de masa solar tiene billones de años.',
-      misconceptions: [
-        {
-          say: 'Las estrellas más pesadas viven menos, no más: la vida cae muy deprisa con la masa.',
-        },
-        {
-          say: 'Todo modelo de estrella deja la secuencia principal en algún momento; las enanas rojas solo tardan más que la edad del universo.',
-        },
-      ],
-    },
-    {
-      title: 'Lo que esto no muestra',
-      body: `Dos cosas ordenan las poblaciones en el cielo que esta investigación no dibuja. La primera es el <strong>movimiento</strong>: las estrellas de población I se mueven en el disco de la galaxia en órbitas casi circulares, y las de población II en un halo en órbitas excéntricas, de modo que una muestra de estrellas con velocidades y metalicidades se separa en dos nubes. La muestra para eso no está en ningún panel de aquí, y una parte posterior del programa está pensada para aportarla. La segunda son las trayectorias evolutivas: son para la composición del Sol, y una estrella pobre en metales de la misma masa vive algo menos, así que las masas del punto de giro de los pasos profundos son cotas para poblaciones viejas, no respuestas.`,
-    },
-  ],
-};
-
-export const POPULATIONS_I_AND_II_DEEPER_ES = {
-  steps: [
-    {
-      title: 'Cuánto más viejo',
-      body: `Leíste 3,35 Gyr con [Fe/H] &minus;0,5 y 1,47 Gyr con 0. Divide.`,
-      prompt: 'La edad suponiendo −0,5 entre la edad suponiendo 0',
-      hints: ['3,35 / 1,47.'],
-      worked:
-        '3,350 / 1,466 = 2,29: un cambio de medio dex en la metalicidad supuesta cambia la edad en un factor de 2,3. El intervalo propio del ajuste con una metalicidad es de unos pocos por ciento, así que la suposición pesa mucho más.',
-      feedback: {
-        close: 'Casi. Divide la edad mayor entre la menor.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: las edades difieren en un factor de unos dos.',
-        off: '3,35 / 1,47.',
-      },
-    },
-    {
-      title: 'El punto de giro de una población vieja',
-      body: `Entre 0,5 y 1 masa solar la secuencia principal cae de 95,6 Gyr a 9,88 Gyr, una potencia de 3,28 de la masa. Toma una población de 12 Gyr y pregunta dónde la vida llega a 12 Gyr partiendo de 1 masa solar con 9,88 Gyr.`,
-      prompt:
-        'La masa en el punto de giro de una población de 12 Gyr, en masas solares',
-      hints: ['M = (9,88 / 12)^(1 / 3,28).'],
-      worked:
-        '(9,878/12)^(1/3,275) = 0,94 M☉. Son trayectorias de composición solar; una estrella pobre en metales de la misma masa vive algo menos, así que para una población del halo el punto de giro verdadero es algo menor. La respuesta es una cota.',
-      feedback: {
-        close: 'Casi. Eleva 9,88 / 12 a la potencia 1/3,28.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la masa del punto de giro es un poco menos de una masa solar.',
-        off: '(9,88 / 12) ^ (1 / 3,28).',
-      },
-    },
-    {
-      title: 'La distancia también se mueve',
-      body: `La suposición de metalicidad mueve también el módulo de distancia: 11,86 con &minus;0,5 y 12,43 con 0 para el cúmulo A.`,
-      prompt:
-        '¿En qué porcentaje es mayor la distancia ajustada con [Fe/H] 0 que con −0,5?',
-      hints: ['10^((12,43 − 11,86) / 5) − 1.'],
-      worked:
-        '10^(0,563/5) = 1,296: un 29,6 por ciento. Otra composición supuesta mueve la edad en un factor de 2,3 y la distancia casi en un tercio de la del ajuste pobre en metales, en sentidos opuestos: pobre en metales es más viejo y más cercano.',
-      feedback: {
-        close:
-          'Casi. Diez elevado a la diferencia entre cinco, menos uno, por cien.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: media magnitud son unas pocas decenas de por ciento de la distancia.',
-        off: '100 × (10 ^ (0,563 / 5) − 1).',
       },
     },
   ],
@@ -2344,7 +1906,7 @@ const CONTENT = {
       },
       {
         heading: 'The energy is a bound',
-        body: 'The most a collapse can release is its binding energy, about 2.6 × 10^46 J for 1.4 solar masses and 12 km; the motion of the blast is a few tenths of a percent of it.',
+        body: 'The most a collapse can release is its binding energy, about 2.6 × 10^46 J for 1.4 solar masses and 12 km; the motion of the blast, a stated datum the panel does not show, is a few tenths of a percent of it.',
       },
       {
         heading: 'What the light curve adds',
@@ -2392,66 +1954,6 @@ const CONTENT = {
       'Lives of Stars and From Star to Remnant',
       'Gravitational potential energy',
       'Mass–energy equivalence',
-    ]
-  ),
-  'populations-i-and-ii': GUIDE(
-    'Metal-rich and metal-poor populations, [Fe/H] as a logarithm, what the assumed metallicity does to a cluster’s age (3.35 against 1.47 Gyr) and distance (30 percent), and which stars survive in a very old population',
-    'Students read what −0.5 dex means (about a third of the Sun’s iron), fit one synthetic cluster at two metallicities (an age 2.3 times larger when metal-poor), say why, and find that a 12 Gyr population has a turnoff near 0.94 solar masses on solar-composition tracks.',
-    'Majors stellar unit (the quantitative depth adds the age ratio and the old turnoff; the advanced depth the distance shift)',
-    'In a stellar unit after Two Clusters, Two Ages; before the Milky Way and galaxy investigations.',
-    [
-      {
-        heading: 'A logarithmic composition scale',
-        body: '[Fe/H] = −0.5 is a factor of 3.2 below the Sun in iron to hydrogen, not half, because the scale is a base-ten logarithm.',
-      },
-      {
-        heading: 'The age is conditional on the metallicity',
-        body: 'The same stars give 3.35, 2.02 and 1.47 Gyr at −0.5, −0.25 and 0, and the distance moves with them.',
-      },
-      {
-        heading: 'What the investigation leaves out',
-        body: 'The disc–halo kinematic split needs a sample with velocities that no panel carries; the tracks are at solar metallicity, so old-population turnoff masses are bounds.',
-      },
-    ],
-    [
-      {
-        claim: '−0.5 dex is half the Sun’s metals.',
-        response: 'It is a factor of 10^0.5, about 3.2, below.',
-      },
-      {
-        claim: 'The fit measures the metallicity.',
-        response: 'It never does: the panel takes it as stated and says so.',
-      },
-      {
-        claim: 'Heavier stars last longer in an old population.',
-        response:
-          'They leave the main sequence first; only the lighter ones remain.',
-      },
-      {
-        claim: 'A metal-poor cluster is a young one.',
-        response:
-          'Metal-poor stars are hotter at the same mass, so the same turnoff reads older when the assumed metallicity is lower; the metal-poor populations are the old ones.',
-      },
-    ],
-    [
-      'The three metallicities are the grid’s; the stars are the same each time, drawn at −0.25.',
-      'The old-population turnoff uses solar-composition tracks and a power law between 0.5 and 1 solar mass; a metal-poor star of the same mass lives somewhat less, so the figure is a bound.',
-      'The SEGUE spectroscopic sample of NGC 2420 is in the Observatory; no panel here carries a metallicity-and-velocity sample, and the kinematic split is named as a reading step.',
-      'Write 10^[Fe/H] beside every [Fe/H] on the board; students trip on the logarithm far more often than on the astronomy.',
-    ],
-    [
-      'If you only knew a cluster’s color–magnitude diagram, how well could you tell its age?',
-      'Why do stars of lower metallicity look hotter at the same mass?',
-      'Beyond colors and brightnesses, what would you need to measure for a cluster’s stars to fix their metallicity rather than assume it?',
-    ],
-    [
-      'Do the fit for cluster B at all three metallicities and compare the spread of ages with A’s.',
-      'Say what would change if the cluster were 30 percent binaries instead of 0.',
-    ],
-    [
-      'Two Clusters, Two Ages (the cluster fit and its assumptions)',
-      'Logarithms and powers of ten',
-      'What the main sequence and the turnoff are',
     ]
   ),
   'spectra-tell-temperature-and-gravity': GUIDE(
@@ -2576,35 +2078,13 @@ const FLOW = {
     },
     {
       from: 'where-the-energy-goes',
-      to: 'the-share-in-the-blast',
-      text: 'The prediction of where the energy goes, and the blast’s share of the binding energy.',
+      to: 'your-share-in-the-blast',
+      text: 'The prediction of where the energy goes, and the student’s own binding energy divided into the blast’s motion.',
     },
     {
       from: 'what-a-light-curve-would-add',
       to: 'what-a-light-curve-would-add',
       text: 'What a light curve would add.',
-    },
-  ],
-  'populations-i-and-ii': [
-    {
-      from: 'two-kinds-of-star',
-      to: 'what-minus-half-means',
-      text: 'Two populations, and what [Fe/H] means.',
-    },
-    {
-      from: 'the-same-stars-three-ways',
-      to: 'the-same-stars-three-ways',
-      text: 'The same stars at two assumed metallicities.',
-    },
-    {
-      from: 'why-older-when-poor',
-      to: 'who-is-left',
-      text: 'Why metal-poor means older, and who is left in a very old population.',
-    },
-    {
-      from: 'what-this-does-not-show',
-      to: 'what-this-does-not-show',
-      text: 'What the investigation does not show.',
     },
   ],
   'spectra-tell-temperature-and-gravity': [
@@ -2643,12 +2123,8 @@ const EXPECTATIONS = {
       'A main sequence of 8.65 Myr (within 0.3) for 20 solar masses.',
   },
   'when-a-star-explodes': {
-    'the-share-in-the-blast':
-      'About 0.39 percent (within 0.05): 10^44 J over 2.6 × 10^46 J.',
-  },
-  'populations-i-and-ii': {
-    'the-same-stars-three-ways':
-      'Ages of 3.35 Gyr (within 0.08) at [Fe/H] −0.5 and 1.47 Gyr (within 0.05) at 0 for cluster A.',
+    'your-share-in-the-blast':
+      'The student’s own binding energy, about 2.6 × 10^46 J (within 0.2), and the share 10^44 J over it, about 0.39 percent (within 5 percent of the student’s own quotient).',
   },
   'spectra-tell-temperature-and-gravity': {
     'the-deepest-balmer': 'The A star has the deepest H-beta line of the four.',
@@ -2673,11 +2149,6 @@ const BANDS = {
     quantitative: 'short',
     advanced: 'short',
   },
-  'populations-i-and-ii': {
-    core: 'short',
-    quantitative: 'short',
-    advanced: 'short',
-  },
   'spectra-tell-temperature-and-gravity': {
     core: 'short',
     quantitative: 'short',
@@ -2698,7 +2169,6 @@ export const SHADOWS = {
   'reading-the-hr-diagram': READING_THE_HR_DIAGRAM_ES,
   'a-stars-life-in-numbers': A_STARS_LIFE_IN_NUMBERS_ES,
   'when-a-star-explodes': WHEN_A_STAR_EXPLODES_ES,
-  'populations-i-and-ii': POPULATIONS_I_AND_II_ES,
   'spectra-tell-temperature-and-gravity':
     SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_ES,
 };
@@ -2708,7 +2178,6 @@ export const DEPTH = {
   'reading-the-hr-diagram': READING_THE_HR_DIAGRAM_DEEPER,
   'a-stars-life-in-numbers': A_STARS_LIFE_IN_NUMBERS_DEEPER,
   'when-a-star-explodes': WHEN_A_STAR_EXPLODES_DEEPER,
-  'populations-i-and-ii': POPULATIONS_I_AND_II_DEEPER,
   'spectra-tell-temperature-and-gravity':
     SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER,
 };
@@ -2716,7 +2185,6 @@ export const DEPTH_ES = {
   'reading-the-hr-diagram': READING_THE_HR_DIAGRAM_DEEPER_ES,
   'a-stars-life-in-numbers': A_STARS_LIFE_IN_NUMBERS_DEEPER_ES,
   'when-a-star-explodes': WHEN_A_STAR_EXPLODES_DEEPER_ES,
-  'populations-i-and-ii': POPULATIONS_I_AND_II_DEEPER_ES,
   'spectra-tell-temperature-and-gravity':
     SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER_ES,
 };
@@ -2728,6 +2196,5 @@ export default [
   READING_THE_HR_DIAGRAM,
   A_STARS_LIFE_IN_NUMBERS,
   WHEN_A_STAR_EXPLODES,
-  POPULATIONS_I_AND_II,
   SPECTRA_TELL_TEMPERATURE_AND_GRAVITY,
 ];

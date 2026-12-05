@@ -15,7 +15,7 @@
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LIGHT } from './i18n/en.light.js';
 import { ES_LIGHT } from './i18n/es.light.js';
-import { formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
@@ -287,7 +287,13 @@ const BLACKBODY = {
         label: t('lightW.row.T'),
         value: withUnit(Math.round(f.T), 'K', { sig: 5 }),
       },
-      { label: t('lightW.row.peak'), value: nm(f.peakNm), emphasis: true },
+      {
+        id: 'peak',
+        text: fixed(f.peakNm, 1),
+        label: t('lightW.row.peak'),
+        value: nm(f.peakNm),
+        emphasis: true,
+      },
       {
         label: t('lightW.row.peakNu'),
         value: t('lightW.value.peakNu', {

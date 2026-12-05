@@ -17,7 +17,7 @@ import { INSTRUCTOR as PHOTCAL } from './investigations/photometric-calibration-
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -383,8 +383,8 @@ export default {
     'color-and-temperature': [
       {
         from: 'everything-glows',
-        to: 'three-peaks',
-        text: 'A blackbody and its peak. Students predict how heating moves the peak, then measure three peaks and see that peak times temperature is constant.',
+        to: 'choose-three-peaks',
+        text: 'A blackbody and its peak. Students predict how heating moves the peak, then choose three temperatures that span the range, read the peak at each and see that peak times temperature is constant.',
       },
       {
         from: 'peak-of-4000',
@@ -394,12 +394,12 @@ export default {
       {
         from: 'why-not-green',
         to: 'temperature-from-color',
-        text: 'The Sun’s green peak and why it does not look green, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
+        text: 'The Sun’s peak, read by the student, and why the Sun does not look that color, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
       },
       {
-        from: 'real-stars-differ',
+        from: 'which-thermometer',
         to: 'what-you-worked-out',
-        text: 'The limits of a blackbody as a model of a star, a written comparison of the two methods, and the close.',
+        text: 'Two thermometers for one synthetic star that disagree, so it is not a blackbody; which reading a faint star can use; the limits of the model, a written comparison of the two methods, and the close.',
       },
     ],
     'keplers-laws': [
@@ -1361,14 +1361,14 @@ export default {
         text: 'Elongation and the instrument, and a held prediction for the quarter phase.',
       },
       {
-        from: 'four-phases',
+        from: 'find-the-half-day',
         to: 'phase-from-elongation',
-        text: 'Four lit fractions, then the formula (1 − cos E)/2.',
+        text: 'Scanning for the day half the disc is lit, against the 7.4-day preset, then the formula (1 − cos E)/2.',
       },
       {
         from: 'predict-the-eclipses',
         to: 'eclipse-table',
-        text: 'A held prediction of eclipse frequency, then counting the possible eclipses of two half years.',
+        text: 'A held prediction of eclipse frequency, then counting the rows of two half years whose latitude is inside the limit.',
       },
       {
         from: 'months-between',
@@ -1390,7 +1390,7 @@ export default {
       {
         from: 'retrograde-window',
         to: 'two-views-one-event',
-        text: 'Finding the loop’s dates, the elongation at the fastest westward motion and the same event from above.',
+        text: 'Finding the loop’s dates, scanning the rate row for the fastest westward day and its elongation, and the same event from above.',
       },
       {
         from: 'venus-elongation',
@@ -1400,7 +1400,7 @@ export default {
       {
         from: 'jupiter-loop',
         to: 'when-retrograde',
-        text: 'Jupiter’s loop and the rule for outer planets.',
+        text: 'Jupiter’s loop, a prediction and the measured loop of Saturn, and the rule for outer planets.',
       },
       {
         from: 'one-sentence',

@@ -207,7 +207,6 @@ export const SEQUENCES = [
       ['a-stars-life-in-numbers', 'quantitative', ['lives-of-stars']],
       ['two-stars-eclipsing', 'core'],
       ['weighing-the-stars-for-real', 'core'],
-      ['populations-i-and-ii', 'quantitative', ['two-clusters-two-ages']],
       ['how-fast-does-the-star-spin', 'core'],
       ['flares', 'core'],
       ['when-a-star-explodes', 'quantitative', ['from-star-to-remnant']],

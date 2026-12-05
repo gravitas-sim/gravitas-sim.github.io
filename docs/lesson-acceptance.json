@@ -156,10 +156,7 @@
       "centralExperimentId": "ce.tides",
       "object": "moon",
       "control": "tide-strength/dist",
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "quantity": "tidal stretch at four distances the student chooses, at least a factor of four apart, with the companion's mass held, and at three masses with the distance held; the stretch is taken from the panel, which gives one over the distance cubed and the mass once",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
@@ -380,7 +377,10 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": ["quiet", "scene"],
+      "canvas": [
+        "quiet",
+        "scene"
+      ],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -397,15 +397,16 @@
       "leakFree": true
     },
     "color-and-temperature": {
+      "canvas": ["portrait", "quiet"],
       "centralExperimentId": "ce.color-and-temperature",
       "object": "panel:blackbody",
       "control": "blackbody/T",
-      "quantity": "the peak wavelength at three temperatures, and its product with the temperature",
+      "quantity": "the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-peak", "three-peaks"],
+      "loop": ["predict-the-peak", "choose-three-peaks"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which three temperatures to set (any three whose hottest is at least three times the coolest are accepted) and when to take each peak; then how to turn a synthetic star's peak wavelength and B − V into two temperatures, whether the star behaves as a blackbody when they disagree, and which reading a faint star can use.",
       "leakFree": true
     },
     "the-turning-sky": {
@@ -435,27 +436,29 @@
       "leakFree": true
     },
     "phases-and-eclipses": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.phases-and-eclipses",
       "object": "panel:sky-phases",
       "control": "sky-phases/day",
-      "quantity": "the lit fraction of the Moon at four ages",
+      "quantity": "the day on which half the disc is lit and the Moon’s elongation there, against the 7.4-day preset",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-quarter", "four-phases"],
+      "loop": ["predict-the-quarter", "find-the-half-day"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which day to stop on, found by scanning the day slider until the lit fraction reads 0.50 (a preset day is refused with its own message, a day with more or less than half lit is told which way to move), and, in the eclipse table, which rows count as inside the limit; the deeper steps name the seasons and the dates they read.",
       "leakFree": true
     },
     "wanderers-on-the-sky": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.wanderers-on-the-sky",
       "object": "panel:sky-wanderers",
       "control": "sky-wanderers/day",
-      "quantity": "the first days of retrograde and of direct motion for Mars",
+      "quantity": "the first days of retrograde and of direct motion for Mars, and the day it moves westward fastest, found by scanning the rate row",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-loop", "retrograde-window"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which day is the fastest westward motion, found by scanning the change-of-longitude row (any day inside 0.005 degrees a day of the lowest passes, a day off the bottom is told to keep stepping), and, on the transfer, which planet to try next and which two loops to compare; the deeper steps name which point of a loop is its center.",
       "leakFree": true
     },
     "plan-a-night": {
@@ -472,6 +475,7 @@
       "leakFree": true
     },
     "lines-and-motion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.lines-and-motion",
       "object": "panel:spectrum-viewer",
       "control": "spectrum-viewer/src",
@@ -480,10 +484,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-shift", "measure-one-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which synthetic star to open and which line to zoom on, how to read each star's shift from its H-alpha line, whether a shift is larger than its own uncertainty, and what to do to settle a star whose shift is not.",
       "leakFree": true
     },
     "what-a-spectrum-is-made-of": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-spectrum-is-made-of",
       "object": "panel:kirchhoff",
       "control": "kirchhoff/Tc",
@@ -492,7 +497,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-cloud", "measure-two-clouds"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which cloud temperature to set against a 6,000 K source and which line to read, what to compare the center of the line with, and what a cloud at the source's own temperature leaves.",
       "leakFree": false
     },
     "the-suns-motion": {
@@ -520,6 +525,7 @@
       "leakFree": true
     },
     "cluster-membership": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.cluster-membership",
       "object": "panel:cluster-members",
       "control": "cluster-members/threshold",
@@ -528,7 +534,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-clump", "measure-the-cluster"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which membership probability to count the cluster at, and whether a count above a threshold is the same thing as a label: the student predicts where the cluster shows up, reads its motion at 0.5, then moves the threshold and reads the count again.",
       "leakFree": true
     },
     "who-gets-counted": {
@@ -990,17 +996,19 @@
       "leakFree": false
     },
     "which-surface-is-older": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.which-surface-is-older",
       "object": "panel:crater-regions",
       "control": "crater-regions/dmin",
       "quantity": "the craters at least a chosen diameter across in a lunar highland and a lunar mare, per area, and the density ratio with its interval: 40 and 7 above 30 km, a ratio of 6.4 from 2.8 to 16.9",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-is-older-predict", "count-the-moon"],
+      "loop": ["which-is-older-predict", "ratio-moon"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which diameter to count above, which world to ask the same question on, and where the verdict changes as the diameter rises (the deeper step finds the diameter at which Mars stops telling its two regions apart); a diameter below the completeness limit is refused, and a verdict of no significant difference is read as not enough craters, not as the same age.",
       "leakFree": true
     },
+
     "counts-to-magnitudes": {
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
@@ -1014,6 +1022,7 @@
       "leakFree": true
     },
     "craters-by-size": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.craters-by-size",
       "object": "panel:crater-sfd",
       "control": "crater-sfd/dmin",
@@ -1022,21 +1031,24 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["narrower-predict", "mars-slope"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which region and which smallest diameter to fit from, how many craters each fit holds before predicting whose slope is better known, and, in the roll-off, how much of the count to leave out; the instrument's flag on the slope is read, not set.",
       "leakFree": true
     },
+
     "what-a-crater-diameter-is-worth": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-crater-diameter-is-worth",
       "object": "panel:crater-budget",
       "control": "crater-budget/recognition",
-      "quantity": "the uncertainty of a crater diameter from where its rim is, a fraction of the diameter that the reader sets, which dominates the quadrature sum with the scale, the circle's placement and the view: 5.0 percent of 5.3",
+      "quantity": "the uncertainty of a crater diameter from where its rim is, a fraction of the diameter that the reader sets (1, 5 and 10 percent), and which of the four terms is then the largest",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["largest-term-predict", "the-budget"],
+      "loop": ["largest-term-predict", "the-budget-by-setting"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How much uncertainty to put on where a rim is: the student sets it at three values, records which term is largest at each, and says which setting to defend; the largest term is the rim only while the setting is above the 1.6 percent of placing the circle, and the choice is a claim about how closely two people would place the same rim.",
       "leakFree": true
     },
+
     "the-turning-sun": {
       "centralExperimentId": "ce.the-turning-sun",
       "object": "panel:sun-rotation",
@@ -1293,15 +1305,16 @@
       "leakFree": true
     },
     "two-clusters-two-ages": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.two-clusters-two-ages",
       "object": "panel:cluster-fit",
       "control": "cluster-fit/feh",
-      "quantity": "the age of cluster B in gigayears from a fit of isochrones at the assumed metallicity: 3.16 at [Fe/H] -0.25 and 2.24 at 0, the metallicity being stated and never fitted",
+      "quantity": "the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-is-older", "fit-b"],
+      "loop": ["predict-the-metallicity", "ages-at-two-assumptions"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Whether assuming the stars more metal-poor makes the fitted age older or younger and whether the two clusters swap order, committed before any reading, and then which readings to take from the panel to settle it (age and distance at each assumed metallicity).",
       "leakFree": true
     },
     "two-stars-eclipsing": {
@@ -1331,28 +1344,31 @@
     "how-fast-does-the-star-spin": {
       "centralExperimentId": "ce.how-fast-does-the-star-spin",
       "object": "panel:activity-spots",
-      "control": "activity-spots/second",
-      "quantity": "the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be",
+      "control": "activity-spots/inc",
+      "canvas": ["quiet"],
+      "quantity": "the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["how-many-dips", "read-the-period"],
+      "loop": ["predict-the-amplitude", "which-changes-the-period"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which dimming and period to take after tipping the axis alone and after moving the spot alone (any tilt of 30 degrees or less and any latitude of 60 degrees or more; a pair taken with a second setting moved, or a tilt or latitude that did not move far enough, is refused in words); the latitude and the differential rotation to read an unevenly turning star at (any setting the readings agree with); and, deeper, nothing is chosen at the readings of a second star, and the student decides which explanation, which fold and which alias statement the readings support.",
+      "leakFree": true
     },
     "flares": {
       "centralExperimentId": "ce.flares",
       "object": "panel:activity-flares",
       "control": "activity-flares/flare",
-      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added",
+      "canvas": ["quiet"],
+      "quantity": "the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["rise-or-fall", "read-a-flare"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which half of a flare is quicker, before the close-up is opened; which flare to open and read (any flare from the list, whose equivalent duration the panel gives); and, deeper, which way the fitted slope moves as the floor rises (predicted before any floor is moved), which three floors from the completeness limit up to fit above (a floor below the limit or a repeat is refused in words, any three from the limit up pass), and what the smallest flares do to the fit.",
       "leakFree": true
     },
     "how-old-is-this-white-dwarf": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-old-is-this-white-dwarf",
       "object": "panel:remnant-cooling",
       "control": "remnant-cooling/logL",
@@ -1361,10 +1377,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["ten-times-fainter", "read-two-ages"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two luminosities to read an age at, and which uncertainty to blame for the width of the interval: the student sets the Measurement control to exact and sees what better measurements cannot remove.",
       "leakFree": true
     },
     "from-star-to-remnant": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.from-star-to-remnant",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
@@ -1373,7 +1390,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["how-heavy-the-ember", "read-the-final-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which initial masses to probe with the slider, and how finely, to find the highest mass with a white dwarf certain and the lowest with a neutron star certain; a mass inside the zone, or the two out of order, is refused in words, and the width of the zone is what is reported.",
       "leakFree": true
     },
     "the-clock-that-drifts": {
@@ -1521,27 +1538,16 @@
       "leakFree": true
     },
     "when-a-star-explodes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
       "object": "panel:remnant-outcome",
       "control": "remnant-outcome/mi",
       "quantity": "the probability that a star of a given initial mass ends as a neutron star, from the cited threshold ranges: 0.8 at 9 solar masses and 1 at 15, against a white dwarf with no supernova at 5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["where-the-energy-goes", "the-share-in-the-blast"],
+      "loop": ["where-the-energy-goes", "your-share-in-the-blast"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
-    "populations-i-and-ii": {
-      "centralExperimentId": "ce.populations-i-and-ii",
-      "object": "panel:cluster-fit",
-      "control": "cluster-fit/feh",
-      "quantity": "the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["what-minus-half-means", "the-same-stars-three-ways"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
     },
     "spectra-tell-temperature-and-gravity": {

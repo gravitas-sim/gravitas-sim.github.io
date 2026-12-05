@@ -227,8 +227,9 @@ describe('the digest the derived closure produces', () => {
     // 309 after the Moon lesson and its deeper steps moved into their own files (D-R4-330-10, closure 308 over v4 closure 306) and Io's Fire's deeper steps got depth/ios-fire.js (closure +1).
     // 310 after the planet lessons' instructor text moved into planets-guides.js (D-R4-361-05): one new closure file beside planets-sequence.js, which instructorLocale.js still reads for the Spanish shadows; the lesson route stays byte-neutral.
     // 312 after the answer key prints what each step assesses (D-R4-371-01): js/assignments/assessed.js and the generated js/data/teachLedger.js it reads, two files, the cap raised by two under the maintainer's delegation of 2026-11-25.
-    // 316 after the two greenhouse lessons and their deeper steps moved into files of their own (why-venus-is-hot.js, two-greenhouse-models.js and their depth files), so that the shared atmosphere sequence files fall under their line ceilings instead of rising over them; four closure files, the cap raised by four (see DECISION_REGISTER.md).
-    expect(current.length).toBeLessThan(317);
+    // 315 after the stellar-activity lessons' guides moved into stellar-activity-guides.js and their Spanish into es/ beside each lesson (D-R4-384-05): three new closure files, which instructorLocale.js reads for the Spanish; the lesson route gets smaller, since neither the guides nor the Spanish is read there.
+    // 319: the greenhouse lessons' four new closure files (why-venus-is-hot.js, two-greenhouse-models.js and their depth files), over v4's 315.
+    expect(current.length).toBeLessThan(320);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).
