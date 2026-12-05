@@ -7759,8 +7759,8 @@
         "js/data/investigations/es/the-suns-power.js"
       ],
       "instrument_files": ["js/sunWidgets.js"],
-      "depths": { "core": 6, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 5 },
+      "depths": { "core": 6, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 6, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 8 },
@@ -7775,22 +7775,61 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student takes the flux at the Earth and at 1 AU, predicts the Sun's power with that flux in hand, takes the luminosity, and, deeper, reasons out what seven rows of 0.0 would do to a mean; a paragraph could only assert them.",
+        "Q2": "Each step names its row: At the Earth, At 1 AU, the luminosity and the effective temperature; the held prediction returns at forget-the-au beside the student's own luminosity.",
+        "Q3": "Instrument, readout and prose use the same words: the flux at the Earth, at 1 AU, the mean, the luminosity.",
+        "Q4": "The student commits to the Sun's total power before the instrument gives it and, deeper, chooses what counting seven rows that read 0.0 as days would do to the mean on screen, by direction and size and not by reading it. DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "The deeper steps: the fall over the days and its cause, the uncertainty of the mean, what the seven rows would do (revised), and the quoted uncertainty against the mean's. The comparison with the nominal Sun is retired: it read 0.00 percent by construction."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "CHANGED (388): the rows At the Earth, At 1 AU, the luminosity and the effective temperature carry ids so that the student takes the flux and the luminosity by button; the luminosity step opens with the correction off, so its answer is not on screen at the start.",
+        "L3": "HOLDS (388): power-predict no longer prints the flux or the sphere's area; the area appears only in the reveal.",
+        "L4": "HOLDS (388): a-flux-above-the-air no longer says what the seven further rows are, forget-the-au no longer says the luminosity comes out lower, and the readout row after the last day says there are seven more rows and that none is in the days above, not what they are. The row cannot be shown from one step on without a new control (the days control stops at the six measured days), so it stays on every step in these words.",
+        "L5": "CHANGED (388): the readout row After the last day (sunW.p.value.fill, both languages) no longer says the rows are fill values."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the flux at the Earth and at 1 AU and the luminosity and temperature are taken from their rows with Take reading (K1).",
+        "T2: the prediction is made with the student's flux at 1 AU in hand and returns at forget-the-au beside their luminosity (K3, the form the author check allows).",
+        "T6: the canvas is quiet (K7)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the prediction no longer hands over the flux or the area; the fill-value question is asked before any body or row says what the rows are (new id seven-more-rows, the old id retired with its was text); the tautological comparison with the nominal Sun is retired with no successor because the lesson cites no published satellite-era value to compare with (register D-R4-388-02). The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "a-flux-above-the-air",
+          "change": "REWORDED: names the six measured days and the thirteen rows in all and says nothing about what the rest are."
+        },
+        {
+          "sid": "flux-at-one-au",
+          "change": "REWORDED: the flux at the Earth and at 1 AU are taken from the instrument (K1)."
+        },
+        {
+          "sid": "power-predict",
+          "change": "REWORDED: no flux or area printed; the hint asks how many square meters the sphere holds."
+        },
+        {
+          "sid": "luminosity",
+          "change": "REWORDED: the luminosity and temperature are taken from the instrument; it opens with the correction off."
+        },
+        {
+          "sid": "forget-the-au",
+          "change": "REWORDED: the student sees the luminosity change first; it carries the prediction's reveal beside the student's own luminosity."
+        },
+        {
+          "sid": "seven-more-rows",
+          "change": "REVISED (new id; was zeros-are-not-data): what including seven rows that read 0.0 would do to the mean, by direction and size in words."
+        },
+        {
+          "sid": "compare-with-the-nominal",
+          "change": "RETIRED with no successor: it read 0.00 percent by construction and no published satellite-era value is cited in the lesson."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "66238252f0d20e81f8884137793d5b806d098e487d7008599efcee0e31796f5b"
     },
     {
       "id": "investigation:the-transit-that-was-a-star",
@@ -7957,29 +7996,57 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R10-93",
-          "owner": 388,
-          "note": "Six measured days of fourteen are stated only in alternative text"
-        }
-      ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [],
+      "questions": {
+        "Q1": "The student reads a spot's place from a picture, takes the synodic rate and period from the whole track, predicts the Sun's own period and reads the correction, and says what two groups can and cannot show; a paragraph could only assert them.",
+        "Q2": "Each step names its row: the crosshair row, the author's mark, the synodic and sidereal rate and period; the held prediction returns at the-sidereal-period.",
+        "Q3": "Instrument, readout and prose use the same words: synodic, sidereal, the author's mark, the reference law.",
+        "Q4": "The student chooses which way the spots go, whether the Sun's own period is shorter, the same or longer than the Earth's, and, deeper, whether two groups settle that the Sun is not a solid ball and why three coefficients cannot be fitted from two latitudes (the instrument refuses the fit and the student says why). DECISION FLAG: recorded in docs/lesson-acceptance.json.",
+        "Q5": "The deeper steps stay: a second group, the law at two latitudes (now with one sentence on what A, B and C are), solid or not, a mark near the limb, the equatorial term alone, three from two and the scatter of a growing group."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "CHANGED (388): the rows Synodic rate and Synodic period carry ids so that the track step takes them by button; the instrument opens on the other group and a shorter track, so neither answer is on screen at the start.",
+        "L3": "HOLDS (388): longer-or-shorter no longer says the Earth moved; the reasoning is in the because, shown when the prediction is settled. The recorded finding that the explanation's 360 appears in an earlier body remains (report only).",
+        "L4": "HOLDS (388): which-way no longer quotes pixel positions; how-far-in-three-days leaves the divisor to the student and its error message does not give it; the-law-at-two-latitudes explains the coefficients in one sentence and keeps 'typed from the paper'.",
+        "L5": "UNCHANGED (388): no readout row text was edited."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the synodic rate and period are taken from their rows with Take reading (K1); the position of read-a-position stays typed, because the crosshair row prints latitude and longitude in one line.",
+        "T6: the canvas is quiet (K7): the staged star is gone and the real frames carry the picture."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; no step added, removed or renamed and no answer changed. The refusal of the three-coefficient fit and the student's reason are kept. The series' counts (fourteen pictures, six measured and seven filled irradiance days, no NOAA region counts) are stated in the first step (D-R10-93), not only in the alternative text. The 0.96 degree a day of the-sidereal-period was checked against the lesson's own JPL Horizons rate (0.963 along the Sun's equator; the yearly mean 0.986 is for a different time of year) and stays. The student walk is not run.",
+      "step_revisions": [
+        {
+          "sid": "fourteen-days",
+          "change": "REWORDED: states the fourteen pictures, the thirteen irradiance rows (six measured, seven filled) and that NOAA's region counts were not retrieved."
+        },
+        {
+          "sid": "which-way",
+          "change": "REWORDED: the feedback no longer quotes pixel positions."
+        },
+        {
+          "sid": "how-far-in-three-days",
+          "change": "REWORDED: the divisor is the student's; the field and its answer stay."
+        },
+        {
+          "sid": "track-the-group",
+          "change": "REWORDED: names G1 and the days; the rate and period are taken from their rows (K1)."
+        },
+        {
+          "sid": "longer-or-shorter",
+          "change": "REWORDED: the sentence about the Earth's motion moved from the body into the explanation; the hint no longer states it."
+        },
+        {
+          "sid": "the-law-at-two-latitudes",
+          "change": "REWORDED: one plain sentence on what the coefficients are."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "1ae9e75630585659351da7165c35347e85c8f4e8b61a1635577b5b1ddea831c0"
     },
     {
       "id": "investigation:tides",
@@ -8550,7 +8617,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2943c5573dd3ed7087b4da7e482ec9847662d6d4132523d08b3c8bbd859c6f63"
+      "hash": "39cafb21c7aec3b8edc40bdb31635366051f95e826f6552b55bba7e61057a7bd"
     },
     {
       "id": "investigation:two-periodograms",
@@ -10471,7 +10538,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "eacb06e4d2c748ca6884edc6ce164185c49886fae81fd75b5694dc48bfc5e357"
+      "hash": "da022db39883b7584fd8c0ea070586e887871443128ee4e4585f4ca107140cf7"
     },
     {
       "id": "investigation:why-we-cannot-see-earth",

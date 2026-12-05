@@ -100,6 +100,15 @@ export async function loadAuthoringInputs() {
   } catch {
     /* a copy of the tools without the regions: the rows are not checked */
   }
+  // The Sun instruments read their picture record from a file the page fetches; from disk, so their rows exist to be checked.
+  try {
+    const sun = await import('../../js/sunWidgets.js');
+    sun.provideSidecar(
+      JSON.parse(await readFile('frames/sun-2024-05.json', 'utf8'))
+    );
+  } catch {
+    /* a copy of the tools without the record: the rows are not checked */
+  }
   // The stellar-activity panels read two TESS light curves the page fetches; from disk, so the flare rows exist to be checked.
   try {
     const { activityCurveOf } = await import('../../js/activityData.js');

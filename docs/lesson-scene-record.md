@@ -11,7 +11,7 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1557 steps: 1140 steps
+Across 120 investigations and 1557 steps: 1125 steps
 declare a scene, 159 let a reader change one, 171 read the
 running integration, 1014 show a prescribed model result, 149 draw
 on a stored dataset, 891 put a self-contained panel beside the text,
@@ -20,7 +20,7 @@ Of 218 prediction loops, 218 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 214 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 376; 1152 state none.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 391; 1137 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1146,29 +1146,31 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 376;
 
 ## The Turning Sun (`the-turning-sun`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, record-values, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** sun-frames, sun-rotation.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** longer-or-shorter → the-sidereal-period, what-is-a-spot, what-you-worked-out → the-sidereal-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sun-rotation`, control sun-rotation/first, measures the sidereal rotation rate of the spot group G1 from the marks of the first day chosen to the ninth, with its uncertainty: 14.13 from six days (the first day 1) and 14.04 from five (the first day 2), degrees a day, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sun’s Power (`the-suns-power`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** sun-power.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** power-predict → luminosity, forget-the-au, what-you-worked-out → luminosity.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** power-predict → luminosity, forget-the-au, what-you-worked-out → forget-the-au.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sun-power`, control sun-power/days, measures the Sun's luminosity from the first days of the TSIS-1 TIM series corrected to one astronomical unit, in units of 1e26 W: 3.829 from two days and 3.828 from six, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

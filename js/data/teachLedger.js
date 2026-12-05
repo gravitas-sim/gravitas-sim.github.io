@@ -113,7 +113,9 @@ export const TEACH_LEDGER = {
   'the-first-rung': { decision: true },
   'the-limit': { decision: true },
   'the-sun-through-the-year': { decision: true },
+  'the-suns-power': { decision: true },
   'the-turning-sky': { decision: true },
+  'the-turning-sun': { decision: true },
   tides: { decision: true },
   'tides-that-move-the-moon': {
     decision: true,
