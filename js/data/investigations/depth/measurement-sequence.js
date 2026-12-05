@@ -987,16 +987,9 @@ export const CRATERS_BY_SIZE_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'The unbiased form',
-      body: `The maximum-likelihood index is <em>n</em>/<em>S</em>, where <em>S</em> is the sum of ln(<em>D</em>/<em>D</em><sub>min</sub>).
-             With few craters it is biased high; <em>(n &minus; 1)/S</em> is the unbiased form. Choose the <strong>lunar mare</strong>,
-             fitted from <strong>30 km</strong>, and read the unbiased index.`,
-      fields: [
-        {
-          id: 'unbiased',
-          label: 'Index, unbiased form (n − 1) / S',
-          want: '2.97',
-        },
-      ],
+      body: `With few craters the usual fit runs high, and the unbiased form corrects it. Choose the
+             <strong>lunar mare</strong>, fitted from <strong>30 km</strong>, and read the unbiased index.`,
+      fields: [{ id: 'unbiased', label: 'Index, unbiased form', want: '2.97' }],
       validate: v => {
         if (!Number.isFinite(v.unbiased)) return null;
         if (near(v.unbiased, 2.97, 0.04)) {
@@ -1056,7 +1049,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
       kind: 'choice',
       title: 'Why 30 km, when the catalog goes lower?',
       body: `The lunar catalog says it is complete down to about 8 km, and the instrument still marks 30 km as the
-             completeness limit for the lunar highland.`,
+             completeness limit for the lunar highland. The picture has 2.02 km to a pixel, so 30 km is about 15 pixels across.`,
       prompt: 'Why?',
       options: [
         'The catalog is wrong below 30 km',
@@ -1145,7 +1138,7 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
           return {
             level: 'ok',
             message:
-              '63 percent. The diameter is 112.0 ± 5.9 km, so a threshold at 110 km is a third of a sigma away. A crater near the threshold is a coin toss for the count, and the diameter’s uncertainty is reported apart from the Poisson interval of the count, never added to it.',
+              '63 percent. The instrument treats the diameter as a bell curve (a normal distribution) with the sigma you read, 112.0 ± 5.9 km, and the chance is the part of it above 110 km: the threshold is a third of a sigma away. A crater near the threshold is a coin toss for the count, and the diameter’s uncertainty is reported apart from the Poisson interval of the count, never added to it.',
           };
         }
         return {
@@ -1499,7 +1492,7 @@ const CRATER_CONTENT = {
     placement:
       'After Which Surface Is Older, whose counts and intervals it reuses. It supports OpenStax Astronomy 2e chapter 9 (section 9.2); the citation is the author’s and has not been checked against the book.',
     overview:
-      'Students read the cumulative plot of the lunar highland above 30 km (index 1.71, interval 1.22 to 2.28, from 40 craters), predict that the Martian highland’s interval will be narrower and read it (1.39 to 2.09, from 91), see the mare’s 3.47 (1.39 to 6.47) from seven craters, and say what that can and cannot show. Leaving out the smallest craters of the highland (a count that stops short) bends the list: the index falls to 1.01 and the slope check flags it (z 2.77). Deeper: fitting only above 60 km (14 craters, upper end 3.56), the unbiased form, why a line is not fitted to the points, and why the limit belongs to the picture.',
+      'Students read the cumulative plot of the lunar highland above 30 km (index 1.71, interval 1.22 to 2.28, from 40 craters), take the number of craters in each highland’s fit (40 and 91), predict that the Martian highland’s interval will be narrower and read it (1.39 to 2.09), see the mare’s 3.47 (1.39 to 6.47) from seven craters, and say what that can and cannot show. Leaving out the smallest craters of the highland (a count that stops short) bends the list: the index falls to 1.01 and the slope check flags it (z 2.77). Deeper: fitting only above 60 km (14 craters, upper end 3.56), the unbiased form, why a line is not fitted to the points, and why the limit belongs to the picture.',
     priorKnowledge: [
       'Which Surface Is Older: counts, densities and a Poisson interval',
       'Logarithmic axes and a power law as a straight line',
@@ -1580,7 +1573,7 @@ const CRATER_CONTENT = {
     placement:
       'In an upper-level course, after Which Surface Is Older. It supports OpenStax Astronomy 2e chapter 9; the citation is the author’s and has not been checked against the book.',
     overview:
-      'Students read the diameter of a circle set on a large crater of the lunar highlands, 112.0 ± 5.9 km, predict that where the rim is dominates the uncertainty (5.0 of 5.3 percent), and read the four terms. Switching the view’s correction off lowers the diameter by 9.8 percent, to 101.1 km, against an uncertainty of 0.06 percent from the correction: a large, well-known effect. A question names what an age in years would need and has not passed its test. Deeper: a circle five pixels from its center (22.4 km, 8.2 percent from placing it), the chance a crater near a threshold counts (63 percent at 110 km), which improvement would shrink the budget, and the agreement with the catalog (112.2 km).',
+      'Students read the diameter of a circle set on a large crater of the lunar highlands, 112.0 ± 5.9 km, predict which term is largest with the rim term at its opening 5 percent, set the rim term to 1, 5 and 10 percent and record the largest term at each, and say which setting they would defend. Switching the view’s correction off lowers the diameter by 9.8 percent, to 101.1 km, against an uncertainty of 0.06 percent from the correction: a large, well-known effect. A question names what an age in years would need and has not passed its test. Deeper: a circle five pixels from its center (22.4 km, 8.2 percent from placing it), the chance a crater near a threshold counts (63 percent at 110 km), which improvement would shrink the budget, and the agreement with the catalog (112.2 km).',
     priorKnowledge: [
       'Which Surface Is Older: a count above a diameter',
       'Adding uncertainties in quadrature',
@@ -1589,7 +1582,7 @@ const CRATER_CONTENT = {
     keyConcepts: [
       {
         heading: 'Four terms, added in quadrature',
-        body: 'The scale of the map (0.06 percent), placing the circle (1.6), where the rim is (5.0, set by the reader) and the view (0.06). The largest dominates the sum.',
+        body: 'The scale of the map (0.06 percent), placing the circle (1.6), where the rim is (set by the reader: the largest term whenever it is set above the 1.6 percent of placing the circle) and the view (0.06). The largest dominates the sum.',
       },
       {
         heading: 'A correction is not an error bar',
@@ -1640,6 +1633,7 @@ const CRATER_CONTENT = {
     ],
     teachingNotes: [
       'The circle is the reader’s, a rim point and a center; the catalog’s circles are another measurement of other data and are not the truth.',
+      'The rim term is a setting, not a measurement: the largest term is the rim whenever it is set above the 1.6 percent of placing the circle, and below that placing the circle is. The student chooses the setting to defend; no value is the right one.',
       'The sigma of the view’s cos E comes from a one-pixel allowance on the disc, a stated input; the Moon is treated as a sphere of 1,737.4 km and the picture as orthographic about the center of the disc.',
       'A crater under 8 pixels across is below what a person can place: the comparison of counts refuses it.',
       'No absolute age is computed anywhere in Gravitas yet.',
@@ -1669,6 +1663,8 @@ const CRATER_EXPECTATIONS = {
       'A ratio of 6.50 (within 0.1) with a lower end of 3.68 (within 0.1).',
   },
   'craters-by-size': {
+    'count-both-highlands':
+      'Exactly 40 craters in the lunar highland fit and 91 in the Martian one.',
     'highland-slope':
       'An index of 1.71 with an interval from 1.22 to 2.28 (each within 0.03).',
     'mars-slope': 'An interval from 1.39 to 2.09 (each within 0.03).',
@@ -1679,8 +1675,8 @@ const CRATER_EXPECTATIONS = {
   'what-a-crater-diameter-is-worth': {
     'read-the-diameter':
       'A diameter of 112.0 km (within 0.6) and an uncertainty of 5.9 km (within 0.3).',
-    'the-budget':
-      'Placing the circle 1.6 percent and the rim 5.0 percent (each within 0.1).',
+    'the-budget-by-setting':
+      'Three readings at three rim settings, each the largest term at its setting (1.6 below it, the rim above it), and a setting to defend from 0 to 20 percent.',
     'the-correction':
       'A diameter of 101.1 km (within 0.6), 9.8 percent smaller (within 0.5).',
   },
@@ -2525,12 +2521,12 @@ export const INSTRUCTOR = {
       {
         from: 'count-the-moon',
         to: 'ratio-moon',
-        text: 'The catalog’s craters at least 30 km across: 40 in the highland and 7 in the mare, 131.2 and 20.5 per million km², a ratio of 6.39 with an interval of 2.83 to 16.9.',
+        text: 'The catalog’s craters at least 30 km across: 40 in the highland and 7 in the mare, 131.2 and 20.5 per million km², a ratio of 6.39 with an interval of 2.83 to 16.9. The prediction is revealed at the ratio, beside the student’s own densities, and states the principle there.',
       },
       {
         from: 'reading-the-interval',
         to: 'reading-the-interval',
-        text: 'The interval excludes 1, so the highland is denser.',
+        text: 'The student reads the ratio and its interval first; the interval excludes 1, so the highland is denser.',
       },
       {
         from: 'mars-pair',
@@ -2552,7 +2548,7 @@ export const INSTRUCTOR = {
       {
         from: 'a-plot-of-counts',
         to: 'narrower-predict',
-        text: 'The size-frequency plot with Poisson error bars, and the prediction of whose slope is better known; the lunar highland index is 1.71 (1.22 to 2.28) from 40 craters.',
+        text: 'The size-frequency plot with Poisson error bars; the lunar highland index is 1.71 (1.22 to 2.28) from 40 craters. Students take the number of craters in each highland’s fit (40 and 91) before they predict whose slope is better known.',
       },
       {
         from: 'mars-slope',
@@ -2577,9 +2573,9 @@ export const INSTRUCTOR = {
         text: 'A diameter is a length in pixels times the map’s scale, corrected for the view; students read one circle’s diameter and predict which uncertainty term is largest.',
       },
       {
-        from: 'the-budget',
+        from: 'the-budget-by-setting',
         to: 'the-correction',
-        text: 'The default circle reads 112.0 ± 5.9 km, with the scale, the placement, where the rim is and the view as separate terms; leaving the view out reads 101.1 km.',
+        text: 'The default circle reads 112.0 ± 5.9 km. Students set the rim term to 1, 5 and 10 percent and record the largest term at each (placing the circle, 1.6 percent, below that setting and the rim above it), then say which setting they would defend; leaving the view out reads 101.1 km.',
       },
       {
         from: 'big-correction-small-uncertainty',

@@ -12,6 +12,7 @@ export const TEACH_LEDGER = {
   'cluster-membership': { decision: true },
   'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
+  'craters-by-size': { decision: true },
   'design-the-schedule': {
     decision: true,
     guidance: {
@@ -128,8 +129,10 @@ export const TEACH_LEDGER = {
   'two-clusters-two-ages': { decision: true },
   'two-periodograms': { decision: true },
   'wanderers-on-the-sky': { decision: true },
+  'what-a-crater-diameter-is-worth': { decision: true },
   'what-a-spectrum-is-made-of': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
+  'which-surface-is-older': { decision: true },
 };

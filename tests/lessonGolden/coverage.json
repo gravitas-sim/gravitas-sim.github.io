@@ -318,14 +318,14 @@
   ],
   "totals": {
     "investigations": 123,
-    "steps": 2031,
+    "steps": 2032,
     "activityCuts": 6,
     "lessonTokens": 186,
     "activityTokens": 29,
     "stepTypes": {
       "read": 382,
       "predict": 223,
-      "measure": 544,
+      "measure": 545,
       "ellipse": 1,
       "question": 738,
       "explore": 142,

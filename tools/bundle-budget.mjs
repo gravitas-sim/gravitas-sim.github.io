@@ -162,7 +162,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3383.3,
+    limit: 3384.8,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -829,7 +829,8 @@ const BUDGETS = [
       '\n\nThe two thermometers lesson (D-R4-378-CI-01): raised from 3368.5 to 3371.1 KB, the measurement by CI of the branch (head 9062054ab, run 47372099183) with the remnant odds and stellar interiors lessons already in: 3,451,940 bytes gzipped (3371.04 KB), rounded up to 0.1 KB, a grant of 2.6 KB with the cumulative cap raised to 1385.3 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe star spin and flare lessons (D-R4-384-CI-01): raised from 3371.1 to 3378.3 KB, the measurement by CI of the branch (head ad06fe661, run 47408038848) with every earlier lesson change already in v4: 3,459,322 bytes gzipped (3378.24 KB), rounded up to 0.1 KB, a grant of 7.2 KB with the cumulative cap raised to 1392.5 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe Moon and planet scanning lessons (D-R4-377-CI-01): raised from 3378.3 to 3382.6 KB, the measurement by CI of the branch (head 4f663e1e9, run 47424621221) with every earlier lesson change already in v4: 3,463,702 bytes gzipped (3382.52 KB), rounded up to 0.1 KB, a grant of 4.3 KB with the cumulative cap raised to 1396.8 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe cluster lessons (D-R4-381-CI-01): raised from 3382.6 to 3383.3 KB, the measurement by CI of the branch (head 658ce4436, run 47444236970) with every earlier lesson change already in v4: 3,464,414 bytes gzipped (3383.22 KB), rounded up to 0.1 KB, a grant of 0.7 KB with the cumulative cap raised to 1397.5 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe cluster lessons (D-R4-381-CI-01): raised from 3382.6 to 3383.3 KB, the measurement by CI of the branch (head 658ce4436, run 47444236970) with every earlier lesson change already in v4: 3,464,414 bytes gzipped (3383.22 KB), rounded up to 0.1 KB, a grant of 0.7 KB with the cumulative cap raised to 1397.5 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe crater lessons (D-R4-392-CI-01): raised from 3383.3 to 3384.8 KB, the measurement by CI of the branch (head 1468dc115) with every earlier lesson change already in v4: 3,465,979 bytes gzipped (3384.75 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised to 1399.0 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 

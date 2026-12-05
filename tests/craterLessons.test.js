@@ -191,6 +191,34 @@ describe('Which Surface Is Older?: every stated number from the kernel', () => {
     expect(ratio(MARS, 55).lo).toBeGreaterThan(1);
     expect(ratio(MARS, 55).lo).toBeLessThan(1.1);
   });
+  test('the principle is revealed beside the student’s own densities, and the readings come after the question', () => {
+    const text = sid => JSON.stringify(step(L, sid));
+    expect(text('two-surfaces')).not.toMatch(/longer|more craters|per area/);
+    expect(step(L, 'which-is-older-predict').hints.join()).not.toMatch(
+      /lava|flooded/i
+    );
+    const reveal = step(L, 'ratio-moon');
+    expect(step(L, 'which-is-older-predict').reveal).toBe('ratio-moon');
+    expect(reveal.evidence).toEqual([
+      { step: 'per-area', field: 'highland' },
+      { step: 'per-area', field: 'mare' },
+    ]);
+    expect(reveal.compare).toMatch(/longer to collect craters/);
+    // the interval and the verdict are asked first and given in the because
+    const ri = step(L, 'reading-the-interval');
+    expect(ri.body).not.toMatch(/6\.4|2\.8|16\.9/);
+    expect(ri.because).toMatch(/6\.4.*2\.8 to 16\.9/);
+    const fc = step(L, 'fewer-craters');
+    expect(fc.body).not.toMatch(/3\.0|0\.91|12\.8|12 highland/);
+    expect(fc.because).toMatch(/12 highland craters and 4 plains craters/);
+    expect(fc.because).toMatch(/0\.91 to 12\.8/);
+  });
+  test('all three lessons draw no staged star: the canvas is quiet', () => {
+    for (const id of IDS) {
+      expect(INVESTIGATIONS.find(l => l.id === id).canvas).toBe('quiet');
+      for (const s of lesson(id).steps) expect(s.stage).toBeUndefined();
+    }
+  });
   test('secondaries make a surface look older: the answer is the first option', () => {
     expect(step(L, 'what-can-go-wrong').answer).toBe(0);
   });
@@ -232,6 +260,45 @@ describe('Craters by Size: every stated number from the kernel', () => {
     expect(p.n).toBe(40);
     expect(2 ** -p.index).toBeCloseTo(0.306, 2);
     expect(p.hi - p.lo).toBeCloseTo(1.06, 2);
+  });
+  test('the counts are read before the prediction, from the fit row, and the prediction prints neither', () => {
+    const rows = [
+      W.CRATER_WIDGETS[1].readout({ region: 0, dmin: 30, miss: 0 }),
+      W.CRATER_WIDGETS[1].readout({ region: 2, dmin: 20, miss: 0 }),
+    ].map(r => r.find(x => x.id === 'n'));
+    expect(rows.map(r => r.value)).toEqual([
+      expect.stringContaining('40'),
+      expect.stringContaining('91'),
+    ]);
+    holds(
+      L,
+      'count-both-highlands',
+      { moon: 40, mars: 91 },
+      { moon: 91, mars: 40 }
+    );
+    expect(step(L, 'count-both-highlands').fields.map(f => f.source)).toEqual([
+      { tool: 'n' },
+      { tool: 'n' },
+    ]);
+    const ids = lesson(L).steps.map(s => s.sid);
+    expect(ids.indexOf('count-both-highlands')).toBeLessThan(
+      ids.indexOf('narrower-predict')
+    );
+    expect(step(L, 'narrower-predict').body).not.toMatch(/\b(40|91)\b/);
+  });
+  test('z is explained in the step in one sentence, in both languages, and the field stays', () => {
+    const r = step(L, 'roll-off');
+    expect(r.body).toMatch(/z compares the slope of the fit/);
+    expect(r.fields.map(f => f.id)).toEqual(['b', 'z']);
+    const core = INVESTIGATIONS.find(l => l.id === L).steps;
+    const es = ES_LESSONS[L].steps[core.findIndex(x => x.sid === 'roll-off')];
+    expect(es.body).toMatch(/z compara la pendiente del ajuste/);
+  });
+  test('the unbiased step names no formula to quote, and the limit step gives the pixel scale', () => {
+    expect(JSON.stringify(step(L, 'unbiased-form'))).not.toMatch(/\(n [−&]/);
+    expect(step(L, 'the-limit-is-the-picture').body).toMatch(
+      /2\.02 km to a pixel/
+    );
   });
   test('the Martian highland above 20 km: 1.39 to 2.09, an interval 0.70 wide, narrower than the Moon’s', () => {
     const p = fit('mars-highland', 20);
@@ -317,18 +384,65 @@ describe('What a Crater Diameter Is Worth: every stated number from the kernel',
       { D: 101, sigma: 1 }
     );
     expect(d.relative * 100).toBeCloseTo(5.26, 2);
-    holds(
-      L,
-      'the-budget',
-      { fit: d.budget.fit * 100, rim: d.budget.recognition * 100 },
-      { fit: 5, rim: 1.6 }
-    );
     expect(d.budget.scale * 100).toBeCloseTo(0.06, 2);
     expect(d.budget.foreshortening * 100).toBeCloseTo(0.06, 2);
     expect(step(L, 'largest-term-predict').answer).toBe(2);
     // the largest term is the rim's
     const biggest = Object.entries(d.budget).sort((a, b) => b[1] - a[1])[0][0];
     expect(biggest).toBe('recognition');
+  });
+  test('the largest term follows the student’s setting: placing the circle below 1.6 percent, the rim above it', () => {
+    const term = r =>
+      Object.entries(W.budgetView({ recognition: r }).diameter.budget).sort(
+        (a, b) => b[1] - a[1]
+      )[0];
+    expect(term(1)[0]).toBe('fit');
+    expect(term(2)[0]).toBe('recognition');
+    expect(term(5)[0]).toBe('recognition');
+    expect(term(10)[0]).toBe('recognition');
+    // the row the reading is taken from names the term, and carries its size as plain digits
+    const row = r =>
+      W.CRATER_WIDGETS[2].readout({ recognition: r }).find(x => x.id === 'big');
+    expect(row(1).text).toBe('1.63');
+    expect(row(5).text).toBe('5');
+    expect(row(10).text).toBe('10');
+    expect(row(5).value).toBe('where the rim is');
+    const s = step(L, 'the-budget-by-setting');
+    const record = (at, shown = at.map(r => term(r)[1] * 100), defend = 5) =>
+      s.validate(
+        { big1: shown[0], big2: shown[1], big3: shown[2], defend },
+        null,
+        Object.fromEntries(
+          at.map((r, i) => [`big${i + 1}`, { s: { recognition: r } }])
+        )
+      );
+    // any consistent record passes, whatever the three settings
+    expect(record([1, 5, 10]).level).toBe('ok');
+    expect(record([2, 5, 10]).level).toBe('ok');
+    expect(record([10, 1, 5]).level).toBe('ok');
+    expect(record([0, 3, 20], undefined, 12).level).toBe('ok');
+    // an inconsistent one is told, with the authored message
+    const bad = record([1, 5, 10], [5, 5, 10]);
+    expect(bad.level).toBe('error');
+    expect(bad.message).toMatch(/does not match the largest term/);
+    expect(record([5, 5, 10]).message).toMatch(/same setting/);
+    expect(record([1, 5, 10], undefined, 40).level).toBe('error');
+    expect(s.validate({ big1: 1.6 }, null, {})).toBeNull();
+    expect(s.fields.slice(0, 3).map(f => f.source)).toEqual([
+      { tool: 'big' },
+      { tool: 'big' },
+      { tool: 'big' },
+    ]);
+    // the prediction no longer says the rim is the one the reader sets, and its reveal is this step
+    const p = step(L, 'largest-term-predict');
+    expect(p.reveal).toBe('the-budget-by-setting');
+    expect(JSON.stringify(p)).not.toMatch(/that you set|raction of a pixel/);
+    // the old step is retired with its successor and its 3.0 text, in both languages
+    const gone = INVESTIGATIONS.find(l => l.id === L).retired['the-budget'];
+    expect(gone.to).toBe('the-budget-by-setting');
+    expect(gone.was.en.length).toBeGreaterThan(20);
+    expect(gone.was.es.length).toBeGreaterThan(20);
+    expect(lesson(L).steps.some(x => x.sid === 'the-budget')).toBe(false);
   });
   test('the view: 1.108 times the radius, 112.0 against 101.1 km, 9.8 percent, a 0.06 percent uncertainty', () => {
     const on = W.budgetView({});

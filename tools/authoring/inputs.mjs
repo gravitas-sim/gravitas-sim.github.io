@@ -90,6 +90,15 @@ export async function loadAuthoringInputs() {
   } catch {
     /* a copy of the tools without the packs: the rows are not checked */
   }
+  // The crater instruments read their regions from a file the page fetches; from disk, so their rows exist to be checked.
+  try {
+    const craters = await import('../../js/craterWidgets.js');
+    craters.provideRegions(
+      JSON.parse(await readFile('frames/craters-regions.json', 'utf8'))
+    );
+  } catch {
+    /* a copy of the tools without the regions: the rows are not checked */
+  }
   // The stellar-activity panels read two TESS light curves the page fetches; from disk, so the flare rows exist to be checked.
   try {
     const { activityCurveOf } = await import('../../js/activityData.js');
