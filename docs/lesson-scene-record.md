@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 123 investigations and 1571 steps: 1186 steps
+Across 123 investigations and 1573 steps: 1157 steps
 declare a scene, 168 let a reader change one, 180 read the
 running integration, 1030 show a prescribed model result, 163 draw
 on a stored dataset, 898 put a self-contained panel beside the text,
-412 keep something, and 88 are prose.
-Of 218 prediction loops, 218 are returned to,
-216 produce a measurement before they are answered, and
+413 keep something, and 90 are prose.
+Of 219 prediction loops, 219 are returned to,
+217 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 344; 1198 state none.
+216 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 375; 1169 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -668,43 +668,46 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 344;
 
 ## The Beat of a Star (`the-beat-of-a-star`)
 
-- **Steps:** 13. Scene declared on 13; a reader can change something on 0; 13 declare a scene nobody on that step can touch.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 13 prescribed model, 0 stored dataset, 13 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** rrlyrae, cepheid.
+- **Objects the steps declare:** none.
 - **Instruments:** variable-fold.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-twice-the-period → fold-on-twice-the-period, a-slightly-wrong-period, a-second-star, why-the-error-is-bigger → fold-on-twice-the-period; predict-once-a-night → once-a-night, the-false-periods, why-aliases, what-you-worked-out → once-a-night.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-twice-the-period → fold-on-twice-the-period, a-slightly-wrong-period, a-second-star, why-the-error-is-bigger → fold-on-twice-the-period; predict-once-a-night → the-nightly-peak, which-peaks-vanish, why-aliases, what-you-worked-out → the-nightly-peak.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:variable-fold`, control variable-fold/star, measures the highest period-search peak of a variable star, whole run against seen once a night, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Leavitt’s Law (`leavitts-law`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** long, short.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, press-an-instrument-preset, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** leavitt-law.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-trend → the-calibration, how-tight, why-wesenheit, the-tenfold-step, why-one-galaxy, what-you-worked-out → the-calibration.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-trend → the-calibration, how-tight, a-period-of-your-own, why-wesenheit, the-tenfold-step, why-one-galaxy, what-you-worked-out → the-calibration.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:leavitt-law`, control the Galaxy selector, which slides the fitted line onto another galaxy’s Cepheids; the calibration itself has no control, measures the slope and zero point of the Cepheid relation, and the distance a galaxy’s Cepheids give, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The First Rung (`the-first-rung`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** host, anchor.
+- **Objects the steps declare:** none.
 - **Instruments:** leavitt-law.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-maser-check → the-maser-check, the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-maser-check.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-maser-check → the-maser-check → the-maser-check; which-term-dominates → the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-budget.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:leavitt-law`, control leavitt-law/host, measures the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

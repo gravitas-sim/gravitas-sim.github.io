@@ -252,7 +252,7 @@ export const LESSON_BANDS = Object.freeze({
     quantitative: 'long',
     advanced: 'long',
   },
-  'leavitts-law': { core: 'short', quantitative: 'short', advanced: 'medium' },
+  'leavitts-law': { core: 'short', quantitative: 'short', advanced: 'short' },
   'the-first-rung': {
     core: 'short',
     quantitative: 'medium',

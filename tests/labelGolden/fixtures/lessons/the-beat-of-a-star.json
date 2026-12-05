@@ -17,11 +17,14 @@
     ["steps.a-second-star.fields.2.unit",""],
     ["steps.the-honest-error.unit",""],
     ["steps.the-sigma-count.unit",""],
-    ["steps.once-a-night.fields.0.unit","d"],
-    ["steps.once-a-night.fields.1.unit","d"],
-    ["steps.the-false-periods.fields.0.unit","d"],
-    ["steps.the-false-periods.fields.1.unit","d"],
-    ["steps.the-alias-by-hand.unit","d"]
+    ["steps.the-nightly-peak.fields.0.unit","d"],
+    ["steps.the-nightly-peak.fields.1.unit","d"],
+    ["steps.the-nightly-peak.fields.2.unit","d"],
+    ["steps.which-peaks-vanish.fields.0.unit","d"],
+    ["steps.which-peaks-vanish.fields.1.unit","d"],
+    ["steps.which-peaks-vanish.fields.2.unit",""],
+    ["steps.the-alias-by-hand.unit","d"],
+    ["steps.the-alias-at-1-5-days.unit",""]
    ],
    "numbered": []
   },
@@ -61,6 +64,12 @@
     "answer": "1.945",
     "tolerance": "0.01",
     "unit": "d"
+   },
+   {
+    "sid": "the-alias-at-1-5-days",
+    "answer": "1.18",
+    "tolerance": "0.01",
+    "unit": ""
    }
   ],
   "decimals": []
@@ -83,11 +92,11 @@
    "a-second-star": {
     "validate": {"calls":242,"distinct":2,"digest":"c0147f81a910cc64","samples":[null,{"level":"error","message":"Choose “Eta Aquilae (a Cepheid), the whole run” and read “Period (refined with a Fourier series)”, “Period error (bootstrap)” and “Cycles in the run”."}]}
    },
-   "once-a-night": {
-    "validate": {"calls":232,"distinct":2,"digest":"42f6a626cbd01035","samples":[null,{"level":"error","message":"Choose “SU Draconis, seen once a night” and “The period search”, then read “Highest peak of the period search” and “Width of that peak (at half power)”."}]}
+   "the-nightly-peak": {
+    "validate": {"calls":242,"distinct":2,"digest":"39a0da1ce69c78a7","samples":[null,{"level":"error","message":"Choose “SU Draconis, the whole run” with “The period search” and read “Highest peak of the period search”; then choose “SU Draconis, seen once a night” and read “Highest peak of the period search” and “Width of that peak (at half power)”."}]}
    },
-   "the-false-periods": {
-    "validate": {"calls":232,"distinct":2,"digest":"3e57431abd4f35fe","samples":[null,{"level":"error","message":"Choose “SU Draconis (an RR Lyrae star), the whole run”, then read “First alias, 1 per day longer” and “Second alias, 1 per day shorter”."}]}
+   "which-peaks-vanish": {
+    "validate": {"calls":242,"distinct":2,"digest":"3e57431abd4f35fe","samples":[null,{"level":"error","message":"Choose “SU Draconis (an RR Lyrae star), the whole run”, then read “First alias, 1 per day longer” and “Second alias, 1 per day shorter”."}]}
    }
   },
   "es": "same"

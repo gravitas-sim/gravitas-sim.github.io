@@ -650,18 +650,20 @@
     },
     "the-beat-of-a-star": {
       "centralExperimentId": "ce.the-beat-of-a-star",
+      "canvas": ["quiet"],
       "object": "panel:variable-fold",
       "control": "variable-fold/star",
       "quantity": "the highest period-search peak of a variable star, whole run against seen once a night",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-once-a-night", "once-a-night"],
+      "loop": ["predict-once-a-night", "the-nightly-peak"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which star and which view to read each peak from (the whole run, then the once-a-night data), what a once-a-night observer sees of a 0.66-day cycle before any search is run, which marked periods are not peaks of the whole run, and, deeper, which frequency to subtract for a cadence the instrument cannot set.",
+      "leakFree": true
     },
     "leavitts-law": {
       "centralExperimentId": "ce.leavitts-law",
+      "canvas": ["quiet"],
       "object": "panel:leavitt-law",
       "control": "the Galaxy selector, which slides the fitted line onto another galaxy’s Cepheids; the calibration itself has no control",
       "quantity": "the slope and zero point of the Cepheid relation, and the distance a galaxy’s Cepheids give",
@@ -669,11 +671,12 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-trend", "the-calibration"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which period to read the fitted line at (any from 3 to 150 days), what the student expects of the trend before the plot is shown, how far the Cepheids near the chosen period lie from the line (the expected miss, by eye), and, deeper, what that miss costs in distance.",
       "leakFree": true
     },
     "the-first-rung": {
       "centralExperimentId": "ce.the-first-rung",
+      "canvas": ["quiet"],
       "object": "panel:leavitt-law",
       "control": "leavitt-law/host",
       "quantity": "the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids",
@@ -681,7 +684,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-maser-check", "a-maser-galaxy"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which galaxy to slide the relation onto and read, how far from the maser value the student expects the Cepheid modulus to lie, which budget term the student expects to be largest, and, deeper, whether averaging ten galaxies shrinks every term of the budget or only the independent ones.",
       "leakFree": true
     },
     "which-kind-of-variable": {

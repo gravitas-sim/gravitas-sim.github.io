@@ -3026,6 +3026,14 @@ test.describe('the central experiment of each investigation', () => {
     const predict = await walkToSid(page, plan, predictSid);
     await commitPredictionHeld(page, predict);
     await walkToSid(page, plan, measureSid);
+    // The prediction before it shows no instrument, so this step is the first
+    // to need it: wait for the instrument to load before reading its rows.
+    await expect
+      .poll(
+        async () => Object.keys(await readout(page)).some(k => /Slope/.test(k)),
+        { timeout: 20000 }
+      )
+      .toBe(true);
     await expect
       .poll(async () => reading(await readout(page), /Slope/), {
         timeout: 5000,

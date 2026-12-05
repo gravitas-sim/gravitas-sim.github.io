@@ -16,15 +16,8 @@
 // metallicity and crowding.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'long', name: 'A long-period Cepheid', teffK: 5400, lumSun: 8000 },
-    { role: 'short', name: 'A short-period Cepheid', teffK: 6100, lumSun: 800 },
-  ],
-};
+// The canvas is quiet for the whole lesson: the instrument is the subject, and
+// two model stars it does not drive would only look like part of it.
 const LEAVITT = (values = {}) => ({ id: 'leavitt-law', values });
 const LMC = { host: 0 };
 
@@ -44,6 +37,7 @@ const LEAVITTS_LAW = {
   prerequisites: ['the-beat-of-a-star'],
   tags: ['observing', 'stars', 'galaxies'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Say why Cepheids in one galaxy can be used to calibrate brightness against period',
     'Fit the period-luminosity relation to 339 Cepheids and read its slope, its zero point and its scatter',
@@ -53,32 +47,29 @@ const LEAVITTS_LAW = {
   steps: [
     {
       sid: 'brighter-and-slower',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
-      title: 'Brighter and slower',
+      title: 'Period and brightness',
       body: `In 1912 Henrietta Leavitt, sorting photographic plates of the Small
-             Magellanic Cloud, noticed that the Cepheid variables with the
-             longer periods were the brighter ones. Every star in that cloud is
-             at nearly the same distance, so a difference in apparent
-             brightness is a difference in true luminosity: the period of a
-             Cepheid tells you what it is worth.
-             \n\nThe instrument holds the same relation for the Large Magellanic
-             Cloud, measured with the Hubble Space Telescope: 339 Cepheids, each
-             a dot of Wesenheit magnitude (brightness with the effect of dust
-             nearly removed) against period on a logarithmic axis. Brighter is
-             up. The line is a least-squares fit. These are
-             <strong>authentic</strong> measurements; the table’s source is in
-             the instrument’s first row.`,
-      tool: LEAVITT(LMC),
+             Magellanic Cloud, set the periods of its Cepheid variables beside
+             how bright they looked, and looked for a pattern. A Cepheid is a
+             star that swells and shrinks on a schedule of days to months; its
+             period is the time it takes.
+             \n\nThe next steps use a modern version of her question, with
+             Hubble Space Telescope measurements of 339 Cepheids in the Large
+             Magellanic Cloud, a neighbor of the Small one. These are
+             <strong>authentic</strong> measurements.`,
     },
     {
       sid: 'predict-the-trend',
-      stage: STARS,
       type: 'predict',
       reveal: 'the-calibration',
       title: 'Which way does it slope',
-      body: `The plot has period along the bottom and magnitude up the side,
-             with brighter stars higher. Do not change the instrument yet.`,
+      body: `The next plot will have period along the bottom, on a logarithmic
+             scale, and magnitude up the side, with brighter stars higher. Each
+             dot is one Cepheid of the Large Magellanic Cloud, all at nearly
+             the same distance from us. Say what you expect before it
+             appears.`,
       prompt:
         'Compared with a short-period Cepheid, a long-period one will appear&hellip;',
       options: [
@@ -89,33 +80,38 @@ const LEAVITTS_LAW = {
       ],
       answer: 0,
       hints: [
-        'Think of Leavitt’s result: the longer the period, the more luminous the star.',
+        'Magnitudes run backward: a brighter star has a smaller magnitude, and on this plot it sits higher.',
+        'A Cepheid swells and shrinks on a schedule. Would a bigger star take longer or less time to do it, and would it give out more light or less?',
       ],
       because:
         'Higher, brighter: the line rises to the right on this plot. Magnitudes run backward, so a brighter star has a smaller magnitude, and the fitted slope is negative. The next step reads it.',
-      tool: LEAVITT(LMC),
     },
     {
       sid: 'the-calibration',
-      stage: STARS,
       type: 'measure',
+      prepared: true,
       title: 'The calibration',
-      body: `Read the <strong>slope</strong> of the fit in magnitudes per dex
-             (a dex is a factor of ten in period) and the
-             <strong>magnitude it gives at a period of 10 days</strong>, the
-             relation’s zero point.`,
+      body: `The instrument draws each Cepheid as a dot of Wesenheit magnitude
+             (brightness with the effect of dust nearly removed) against
+             period; brighter is up. The line is a least-squares fit, and the
+             table’s source is in the instrument’s first row. Read the
+             <strong>slope</strong> of the fit in magnitudes per dex (a dex is
+             a factor of ten in period) and the <strong>magnitude it gives at
+             a period of 10 days</strong>, the relation’s zero point.`,
       fields: [
         {
           id: 'slope',
           label: 'Slope, magnitudes per dex',
           unit: '',
           want: '-3.29',
+          source: { tool: 'slope' },
         },
         {
           id: 'zero',
           label: 'Magnitude at 10 days',
           unit: 'mag',
           want: '12.60',
+          source: { tool: 'zero' },
         },
       ],
       validate: v => {
@@ -134,7 +130,7 @@ const LEAVITTS_LAW = {
           return {
             level: 'ok',
             message:
-              'A slope of −3.29 ± 0.02 magnitudes per factor of ten in period, and 12.60 at 10 days. Each tenfold step in period is 3.3 magnitudes, a factor of 21 in brightness. The slope comes from 339 stars and is known to better than one percent.',
+              'A slope of −3.29 ± 0.02 magnitudes per factor of ten in period, and 12.60 at 10 days. Each tenfold step in period is 3.3 magnitudes. The slope comes from 339 stars and is known to better than one percent.',
           };
         }
         return {
@@ -147,8 +143,8 @@ const LEAVITTS_LAW = {
     },
     {
       sid: 'how-tight',
-      stage: STARS,
       type: 'measure',
+      prepared: true,
       title: 'How tight the relation is',
       body: `Read the <strong>scatter about the relation</strong>, the spread of
              the stars above and below the line, and the <strong>dust left in
@@ -160,12 +156,14 @@ const LEAVITTS_LAW = {
           label: 'Scatter about the relation',
           unit: 'mag',
           want: '0.089',
+          source: { tool: 'scatter' },
         },
         {
           id: 'dust',
           label: 'Dust left per magnitude of A_V',
           unit: '',
           want: '0.040',
+          source: { tool: 'dust' },
         },
       ],
       validate: v => {
@@ -189,8 +187,60 @@ const LEAVITTS_LAW = {
       tool: LEAVITT(LMC),
     },
     {
+      sid: 'a-period-of-your-own',
+      type: 'measure',
+      title: 'A period of your own',
+      body: `The line is <em>m</em> = <em>a</em> + <em>b</em> (log₁₀ <em>P</em> −
+             1), with <em>a</em> the magnitude at 10 days, <em>b</em> the slope
+             and <em>P</em> the period in days. Choose a period between 3 and
+             150 days and work out the magnitude the line gives it. Then look at
+             the plotted Cepheids near that period and say how far above or
+             below your value they lie, by eye, in magnitudes.`,
+      fields: [
+        { id: 'p', label: 'The period you chose', unit: 'd' },
+        { id: 'line', label: 'The line’s magnitude at that period', unit: '' },
+        {
+          id: 'miss',
+          label: 'How far the plotted Cepheids near it lie from your value',
+          unit: '',
+        },
+      ],
+      validate: v => {
+        if (![v.p, v.line, v.miss].every(Number.isFinite)) return null;
+        if (v.p < 3 || v.p > 150) {
+          return {
+            level: 'error',
+            message:
+              'The plotted Cepheids run from about 3 days to about 150 days. Choose a period inside that range, so there are stars near it to compare with.',
+          };
+        }
+        // The fitted line at the period the student chose: 12.60 at 10 days
+        // and a slope of -3.29 per dex, the instrument’s rounded rows.
+        const want = 12.6 - 3.29 * (Math.log10(v.p) - 1);
+        if (Math.abs(v.line - want) > 0.05) {
+          return {
+            level: 'error',
+            message:
+              'The line’s magnitude is the zero point plus the slope times (log₁₀ of your period minus 1): the slope is negative, so a period longer than 10 days gives a magnitude smaller than the zero point.',
+          };
+        }
+        if (Math.abs(v.miss) < 0.03 || Math.abs(v.miss) > 0.25) {
+          return {
+            level: 'warn',
+            message:
+              'Look again at the dots nearest your period on the plot: they scatter above and below the line by a few hundredths to a few tenths of a magnitude. Give about how far a typical one lies from your value.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'Your line value is the magnitude a Cepheid of that period is expected to have, and the stars near it miss it by about the scatter you read in the previous step, on either side. That miss is the best one Cepheid’s period can do: it is what the relation cannot tell you about a single star.',
+        };
+      },
+      tool: LEAVITT(LMC),
+    },
+    {
       sid: 'why-wesenheit',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why a Wesenheit magnitude',
@@ -227,7 +277,6 @@ const LEAVITTS_LAW = {
     },
     {
       sid: 'the-tenfold-step',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A tenfold step in period',
@@ -255,7 +304,6 @@ const LEAVITTS_LAW = {
     },
     {
       sid: 'why-one-galaxy',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why fit in one galaxy',
@@ -285,7 +333,6 @@ const LEAVITTS_LAW = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `Cepheids of the Large Magellanic Cloud lie on a line: Wesenheit

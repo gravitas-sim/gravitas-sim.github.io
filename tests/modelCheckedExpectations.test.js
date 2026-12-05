@@ -248,8 +248,9 @@ describe('the instructor expectations record', () => {
     // 565: the late-burn run of Getting There From Here adds three, the undo, the run and the reading, over v4's 562.
     // 571: the Saturn prediction and loop add two and the three retired steps change none, net of one question made a measure step: one over v4's 570.
     // 572: one more for the crater lessons, over v4's 571.
-    // 573: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 572.
-    expect(total).toBe(573);
+    // 573: the period of the student's own choosing in Leavitt's Law (a-period-of-your-own), over v4's 572; the other variable-star entries are renamed one for one.
+    // 574: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 573 (574 in all).
+    expect(total).toBe(574);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

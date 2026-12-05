@@ -19,6 +19,7 @@ import {
   VARIABLES_WIDGETS,
 } from '../js/variableWidgets.js';
 import { wesenheitResidual } from '../js/kernels/variables/index.js';
+import { matchMisconception } from '../js/answerFeedback.js';
 import { LAW } from '../js/data/radiation/extinction.js';
 import BEAT_DEEP from '../js/data/investigations/depth/the-beat-of-a-star.js';
 import LAW_DEEP from '../js/data/investigations/depth/leavitts-law.js';
@@ -53,20 +54,30 @@ const grade = (id, sid, v) =>
 const deep = (d, sid) => d.steps.find(s => s.sid === sid);
 
 describe('the lessons exist and are wired', () => {
-  test.each(IDS)('%s has unique step ids and a tool on every step', id => {
-    const l = lesson(id);
-    expect(l).toBeTruthy();
-    const sids = l.steps.map(s => s.sid);
-    expect(new Set(sids).size).toBe(sids.length);
-    for (const s of l.steps) expect(s.tool?.id).toBeTruthy();
-  });
+  // A prediction whose answer the instrument draws opens with no instrument:
+  // Leavitt's plot shows the trend, so predict-the-trend carries no tool.
+  const NO_TOOL = new Set([
+    'leavitts-law/brighter-and-slower',
+    'leavitts-law/predict-the-trend',
+  ]);
+  test.each(IDS)(
+    '%s has unique step ids and a tool on every step but the first reads',
+    id => {
+      const l = lesson(id);
+      expect(l).toBeTruthy();
+      const sids = l.steps.map(s => s.sid);
+      expect(new Set(sids).size).toBe(sids.length);
+      for (const s of l.steps)
+        if (!NO_TOOL.has(`${id}/${s.sid}`)) expect(s.tool?.id).toBeTruthy();
+    }
+  );
   test('every tool value names a control of its instrument', () => {
     const controls = Object.fromEntries(
       VARIABLES_WIDGETS.map(w => [w.id, w.controls.map(c => c.id)])
     );
     for (const id of IDS)
       for (const s of lesson(id).steps)
-        for (const k of Object.keys(s.tool.values))
+        for (const k of Object.keys(s.tool?.values ?? {}))
           expect(controls[s.tool.id]).toContain(k);
   });
 });
@@ -104,14 +115,29 @@ describe('The Beat of a Star', () => {
     ).toBe('ok');
     const n = analysisOf(2, data);
     expect(
-      grade(id, 'once-a-night', { peak: n.found.period, width: n.found.width })
-    ).toBe('ok');
-    expect(
-      grade(id, 'the-false-periods', {
-        a1: a.aliases[0].period,
-        a2: a.aliases[1].period,
+      grade(id, 'the-nightly-peak', {
+        whole: a.found.period,
+        peak: n.found.period,
+        width: n.found.width,
       })
     ).toBe('ok');
+    // A reading taken at the wrong star is named, not graded.
+    const nightly = lesson(id).steps.find(s => s.sid === 'the-nightly-peak');
+    expect(
+      nightly.validate(
+        { whole: a.found.period, peak: n.found.period, width: n.found.width },
+        {},
+        { peak: { s: { star: 0 } } }
+      ).level
+    ).toBe('warn');
+    const aliases = {
+      a1: a.aliases[0].period,
+      a2: a.aliases[1].period,
+    };
+    expect(grade(id, 'which-peaks-vanish', { ...aliases, gone: 2 })).toBe('ok');
+    expect(grade(id, 'which-peaks-vanish', { ...aliases, gone: 3 })).toBe(
+      'error'
+    );
     expect(grade(id, 'the-first-period', { peak: 1.97, width: 0.2 })).toBe(
       'error'
     );
@@ -139,6 +165,24 @@ describe('The Beat of a Star', () => {
       });
       return best;
     };
+    // On the whole run the two aliases are not peaks (the step counts two
+    // marked periods that vanish); on the once-a-night data they stand.
+    const power = (an, P) => {
+      let best = 0;
+      an.found.grid.forEach((g, i) => {
+        if (Math.abs(g / P - 1) < 0.02)
+          best = Math.max(best, an.found.spectrum[i]);
+      });
+      return best;
+    };
+    expect(power(a, a.aliases[0].period) / a.found.power).toBeLessThan(0.3);
+    expect(power(a, a.aliases[1].period) / a.found.power).toBeLessThan(0.3);
+    expect(power(n, n.found.period) / n.found.power).toBeGreaterThan(0.97);
+    // The longer alias of the once-a-night data is within the peak's width of
+    // the nightly highest peak, which is what the step says.
+    expect(Math.abs(n.found.period - a.aliases[0].period)).toBeLessThan(
+      n.found.width
+    );
     const top = n.found.power;
     expect(at(0.6604) / top).toBeGreaterThan(0.97);
     expect(at(0.398) / top).toBeGreaterThan(0.97);
@@ -174,9 +218,29 @@ describe('The Beat of a Star', () => {
       'quantitative',
       'quantitative',
       'quantitative',
+      'quantitative',
+      'quantitative',
       'advanced',
       'advanced',
     ]);
+  });
+  test('the transfer: the alias for a visit every 1.5 days is the formula', () => {
+    const P = analysisOf(0, data).refined.period;
+    const step = deep(BEAT_DEEP, 'the-alias-at-1-5-days');
+    // The same rule as the nightly alias, with the sampling frequency 1 / 1.5.
+    near(step.answer, 1 / (1 / P - 1 / 1.5), step.tolerance);
+    // The rule reproduces the instrument's own alias at a visit every day, so
+    // the transfer rests on a formula the instrument has already checked.
+    near(
+      deep(BEAT_DEEP, 'the-alias-by-hand').answer,
+      data && analysisOf(0, data).aliases[0].period,
+      0.01
+    );
+    // Looking less often brings the alias in, which the prediction states.
+    expect(step.answer).toBeLessThan(analysisOf(0, data).aliases[0].period);
+    const predict = deep(BEAT_DEEP, 'predict-the-alias-at-1-5-days');
+    expect(predict.options[predict.answer]).toMatch(/^shorter/);
+    expect(predict.reveal).toBe('the-alias-at-1-5-days');
   });
 });
 
@@ -207,25 +271,78 @@ describe('Leavitt’s Law and The First Rung', () => {
     near(10 ** (0.4 * -c.b), 20.7, 0.7);
     near(100 * 0.4605 * c.rms, 4.1, 0.2);
   });
+  test('a period of the student’s own: the line, and a miss the size of the scatter', () => {
+    const f = leavittView({ host: 0 }, data);
+    const c = f.calibration;
+    const line = P => c.a + c.b * (Math.log10(P) - 1);
+    // Any period in range is graded against the line at that period.
+    for (const P of [4, 10, 30, 100]) {
+      expect(
+        grade('leavitts-law', 'a-period-of-your-own', {
+          p: P,
+          line: line(P),
+          miss: c.rms,
+        })
+      ).toBe('ok');
+    }
+    expect(
+      grade('leavitts-law', 'a-period-of-your-own', {
+        p: 30,
+        line: 12.6,
+        miss: 0.09,
+      })
+    ).toBe('error');
+    expect(
+      grade('leavitts-law', 'a-period-of-your-own', {
+        p: 500,
+        line: 5,
+        miss: 0.09,
+      })
+    ).toBe('error');
+    expect(
+      grade('leavitts-law', 'a-period-of-your-own', {
+        p: 30,
+        line: line(30),
+        miss: 0.9,
+      })
+    ).toBe('warn');
+    // The Cepheids within 15 percent of a period miss the line by about the
+    // scatter, the size of the miss the step says to expect.
+    const lmc = f.c.lmc;
+    for (const P of [8, 20, 40]) {
+      const near_ = [];
+      for (let i = 0; i < lmc.periods.length; i++)
+        if (Math.abs(lmc.periods[i] / P - 1) < 0.15)
+          near_.push(lmc.mags[i] - line(lmc.periods[i]));
+      expect(near_.length).toBeGreaterThan(5);
+      const rms = Math.sqrt(
+        near_.reduce((a, b) => a + b * b, 0) / near_.length
+      );
+      near(rms, c.rms, 0.06);
+    }
+    expect(c.rms).toBeGreaterThan(0.03);
+    expect(c.rms).toBeLessThan(0.25);
+  });
   test('the depth answers match the fit', () => {
     const c = leavittView({ host: 0 }, data).calibration;
-    near(
-      deep(LAW_DEEP, 'a-cepheid-at-thirty-days').answer,
-      c.a + c.b * (Math.log10(30) - 1),
-      0.03
-    );
-    near(
-      deep(LAW_DEEP, 'one-star-in-distance').answer,
-      100 * 0.4605 * c.rms,
-      0.2
-    );
-    near(
-      deep(LAW_DEEP, 'the-brightness-ratio').answer,
-      10 ** (-0.4 * c.b),
-      0.7
-    );
+    // The miss in distance is asked from the student's own miss.
+    for (const miss of [0.05, 0.089, 0.2]) {
+      const step = deep(LAW_DEEP, 'your-miss-in-distance');
+      expect(step.validate({ miss, pct: 100 * 0.4605 * miss }).level).toBe(
+        'ok'
+      );
+      expect(step.validate({ miss, pct: 10 * miss }).level).toBe('error');
+    }
     near(deep(LAW_DEEP, 'many-stars').answer, c.rms / Math.sqrt(c.n), 0.0004);
     near(c.sigmaA, c.rms / Math.sqrt(c.n), 0.0003);
+    // The brightness ratio of a tenfold step lives in the core step now.
+    expect(
+      lesson('leavitts-law').steps.find(s => s.sid === 'the-tenfold-step')
+        .because
+    ).toMatch(/21/);
+    expect(LAW_DEEP.retired['the-brightness-ratio'].to).toBe(
+      'the-tenfold-step'
+    );
   });
   test('the host steps accept the distances and the budget', () => {
     const n = leavittView({ host: 1 }, data);
@@ -250,6 +367,10 @@ describe('Leavitt’s Law and The First Rung', () => {
     expect(
       grade('the-first-rung', 'another-galaxy', { mu: m.mu, d: m.distanceMpc })
     ).toBe('ok');
+    // The instrument opens at another galaxy than the one the step asks for.
+    expect(
+      grade('the-first-rung', 'a-maser-galaxy', { mu: m.mu, d: m.distanceMpc })
+    ).toBe('error');
     // The sentences.
     near(
       Math.abs(r.mu - ANCHORS.n4258.mu) /
@@ -266,26 +387,84 @@ describe('Leavitt’s Law and The First Rung', () => {
     expect(deepBudget(m)).toBeGreaterThan(0.002);
   });
   const deepBudget = m => m.budget.find(b => b.id === 'slope').sigma;
+  test('which-term-dominates accepts the term the budget rows show', () => {
+    const step = lesson('the-first-rung').steps.find(
+      s => s.sid === 'which-term-dominates'
+    );
+    const r = leavittView({ host: 1 }, data).result;
+    // The four terms the rows list, in the order the options name them.
+    const order = ['host', 'anchorDistance', 'anchor', 'slope'];
+    const sigma = id => r.budget.find(b => b.id === id).sigma;
+    const largest = order.reduce((a, b) => (sigma(b) > sigma(a) ? b : a));
+    expect(order.indexOf(largest)).toBe(step.answer);
+    expect(step.reveal).toBe('the-budget');
+    // The step that reveals it reads the rows with a Take button.
+    const rows = leavittView({ host: 2 }, data);
+    expect(rows.result.budget.find(b => b.id === 'host').sigma).toBeGreaterThan(
+      sigma('anchorDistance')
+    );
+  });
+  test('each retired step names a successor the lesson has', () => {
+    const has = (id, sid) =>
+      [
+        lesson(id),
+        ...(id === 'the-first-rung'
+          ? [RUNG_DEEP]
+          : id === 'leavitts-law'
+            ? [LAW_DEEP]
+            : [BEAT_DEEP]),
+      ]
+        .flatMap(l => l.steps)
+        .some(s => s.sid === sid);
+    for (const [id, retired] of [
+      ['the-beat-of-a-star', lesson('the-beat-of-a-star').retired],
+      ['leavitts-law', LAW_DEEP.retired],
+      ['the-first-rung', RUNG_DEEP.retired],
+    ]) {
+      for (const [old, r] of Object.entries(retired)) {
+        expect(has(id, old)).toBe(false);
+        expect(has(id, r.to)).toBe(true);
+        expect(r.was.en.length).toBeGreaterThan(20);
+        expect(r.was.es.length).toBeGreaterThan(20);
+      }
+    }
+  });
   test('depth', () => {
     const r = leavittView({ host: 1 }, data).result;
     const t = id => r.budget.find(b => b.id === id).sigma;
+    // The Cloud's own distance, from its published modulus, in kiloparsecs.
     near(
-      deep(RUNG_DEEP, 'from-modulus-to-distance').answer,
-      r.distanceMpc,
-      0.05
+      deep(RUNG_DEEP, 'the-clouds-distance').answer,
+      1000 * 10 ** ((ANCHORS.lmc.mu - 25) / 5),
+      0.4
     );
     near(deep(RUNG_DEEP, 'the-budget-in-quadrature').answer, r.sigma, 0.0015);
     near(
-      deep(RUNG_DEEP, 'the-error-in-percent').answer,
-      100 * 0.4605 * r.sigma,
-      0.1
+      deep(RUNG_DEEP, 'from-the-rung-to-the-hubble-constant').answer,
+      70 * 0.4605 * r.sigma,
+      0.05
     );
     const ten = Math.hypot(
       t('host') / Math.sqrt(10),
       t('anchor'),
       t('anchorDistance')
     );
-    near(deep(RUNG_DEEP, 'ten-hosts').answer, ten, 0.002);
+    const tenStep = deep(RUNG_DEEP, 'the-ten-host-mean');
+    near(tenStep.answer, ten, tenStep.tolerance);
+    // The all-terms answer (the whole error over the root of ten) is refused
+    // with the authored message, and the right answer is not.
+    const allTerms = r.sigma / Math.sqrt(10);
+    const hit = matchMisconception(tenStep, allTerms, tenStep.tolerance);
+    expect(hit?.id).toBe('all-terms');
+    expect(hit.message).toMatch(/same for all ten/i);
+    expect(matchMisconception(tenStep, ten, tenStep.tolerance)).toBeNull();
+    expect(Math.abs(allTerms - ten)).toBeGreaterThan(2 * tenStep.tolerance);
+    // The prediction before it: some terms are shared, so not every term shrinks.
+    const predictTen = deep(RUNG_DEEP, 'predict-ten-hosts');
+    expect(predictTen.reveal).toBe('the-ten-host-mean');
+    expect(predictTen.misconceptions.find(m => m.option === 0).id).toBe(
+      'every-term-shrinks'
+    );
     near(t('anchorDistance') ** 2 / r.sigma ** 2, 0.26, 0.01);
     near(
       t('host') + t('anchor') + t('slope') + t('anchorDistance'),
@@ -379,7 +558,23 @@ describe('the two languages agree', () => {
       });
       const dd = ES.depth[id];
       expect(dd.steps.length).toBeGreaterThan(0);
-      dd.steps.forEach(s => expect(s.worked?.length).toBeGreaterThan(0));
+      const deepEn = {
+        'the-beat-of-a-star': BEAT_DEEP,
+        'leavitts-law': LAW_DEEP,
+        'the-first-rung': RUNG_DEEP,
+        'which-kind-of-variable': KIND_DEEP,
+      }[id];
+      expect(dd.steps).toHaveLength(deepEn.steps.length);
+      deepEn.steps.forEach((s, i) => {
+        if (s.worked) expect(dd.steps[i].worked?.length).toBeGreaterThan(0);
+        if (s.options)
+          expect(dd.steps[i].options).toHaveLength(s.options.length);
+        if (s.fields) expect(dd.steps[i].fields).toHaveLength(s.fields.length);
+        if (s.misconceptions)
+          expect(dd.steps[i].misconceptions).toHaveLength(
+            s.misconceptions.length
+          );
+      });
     }
   );
 });
