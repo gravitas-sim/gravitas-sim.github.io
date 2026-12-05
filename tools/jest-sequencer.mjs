@@ -21,6 +21,7 @@
 
 import Sequencer from '@jest/test-sequencer';
 import path from 'node:path';
+import { planShards, readTimings, relativeSuite } from './jest-shards.mjs';
 
 /**
  * Longest first, from a full local run on Node 22 at 614 suites (Prompt 292,
@@ -79,6 +80,30 @@ export const SLOWEST_FIRST = [
 ];
 
 export default class SlowestFirstSequencer extends Sequencer {
+  /**
+   * `jest --shard=i/n`: the suites of shard i in a split by measured duration.
+   *
+   * Jest's own split is by file size, in alphabetical order, and the slow
+   * suites are not the large files. Every shard makes the same plan from the
+   * listing and tools/jest-timings.json (tools/jest-shards.mjs), so the shards
+   * partition the listing; the `jest-report` job checks that they did.
+   * Sharding is applied before sort(), so each shard still starts its slowest
+   * suites first.
+   *
+   * @param {Array<{path: string}>} tests - Every suite Jest found
+   * @param {{shardIndex: number, shardCount: number}} options - Which shard
+   * @returns {Array<{path: string}>} This shard's suites
+   */
+  shard(tests, { shardIndex, shardCount }) {
+    const plan = planShards(
+      tests.map(t => relativeSuite(t.path)),
+      readTimings(),
+      shardCount
+    );
+    const mine = new Set(plan[shardIndex - 1].files);
+    return tests.filter(t => mine.has(relativeSuite(t.path)));
+  }
+
   sort(tests) {
     const rest = super.sort(tests);
     const named = SLOWEST_FIRST.map(name =>

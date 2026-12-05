@@ -642,10 +642,10 @@ while a register row cites it.
   goes in `e2e/`.
 - If you changed what a student sees, say which lesson steps it affects.
 
-CI runs formatting, lint, jest, the physics table, the link checker, the
-documentation check, a production build, and the browser suite against both the
-sources and the built artifact. Branch protection requires the aggregate `CI`
-job.
+CI runs formatting, lint, jest (in three shards, merged by a report job), the
+physics table, the link checker, the documentation check, a production build,
+and the browser suite against both the sources and the built artifact. Branch
+protection requires the aggregate `CI` job.
 
 ---
 

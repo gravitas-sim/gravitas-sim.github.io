@@ -887,6 +887,8 @@ describe('the checks a release is asked for and a branch is not', () => {
       'e2e',
       'e2e-build',
       'e2e-coverage',
+      'jest',
+      'jest-report',
       'pr-class',
     ]);
     const step = find('npm run instructors:check');
