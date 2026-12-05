@@ -120,7 +120,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // prettier-ignore
   'earth-moon-system': { steps: [
     { body: { type: 'Planet', name: 'Earth', mass: { earths: 1 }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, set: { diameter: 12742, orbital_period: 365, baseColor: '#4B7BE5', radius: 12, density: 'rocky', isEarth: true, temperature: 288, gravity: 9.81, rotation_period: 1, atmosphere: 'N2/O2', density_kg_m3: 5514, escape_velocity: 11.19, surface_pressure: 101325, magnetic_field: 25, albedo: 0.306 } } },
-    { body: { type: 'Planet', name: 'Luna', mass: { earths: 0.0123 }, orbit: { around: 'Earth', distance: { units: 35 }, barycentric: true, angle: { random: true } }, set: { diameter: 3474, orbital_period: 27.3, baseColor: '#8B8B8B', radius: 3, density: 'rocky', isMoon: true, temperature: 250, gravity: 1.62, rotation_period: 27.3, atmosphere: 'none', density_kg_m3: 3344, escape_velocity: 2.38, surface_pressure: 0, magnetic_field: 0, albedo: 0.136 } } },
+    { body: { type: 'Planet', name: 'Luna', mass: { earths: 0.0123 }, orbit: { around: 'Earth', distance: { units: 35 }, barycentric: true, angle: { random: true } }, set: { diameter: 3474, orbital_period: 27.3, baseColor: '#8B8B8B', radius: 3, density: 'rocky', isMoon: true, faceLocked: true, temperature: 250, gravity: 1.62, rotation_period: 27.3, atmosphere: 'none', density_kg_m3: 3344, escape_velocity: 2.38, surface_pressure: 0, magnetic_field: 0, albedo: 0.136 } } },
   ] },
   // 1I/'Oumuamua on its measured hyperbolic orbit, with Earth for scale. The
   // visitor's state is that orbit evaluated at four AU on the way in; its mass
@@ -2231,6 +2231,8 @@ export const buildWorld = ctx => {
               ...common,
               massInEarths: d.mass,
               density: d.density,
+              // One Earth drawing in every scenario, as in the Earth-Moon one.
+              isEarth: d.name === 'Earth',
               ...physical,
               mass: Math.max(d.mass * EARTH_MASS_UNIT, 1e-7),
             },

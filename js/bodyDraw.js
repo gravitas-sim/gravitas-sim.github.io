@@ -43,6 +43,7 @@ import {
   lodOf,
   dominantStarFor,
   lightingFor,
+  primaryFor,
   rgba,
   bloomLayer,
   visualClockSeconds,
@@ -81,7 +82,8 @@ const ensureBlackHoleRenderer = () => {
 
 /**
  * Which look a close world takes: 'markings' (shipped), or for a comparison
- * capture 'terminator' (no markings) or 'limb' (markings and limb darkening).
+ * capture 'terminator' (no markings), 'land' (the Earth's land but no clouds,
+ * the Moon's maria but no craters) or 'limb' (markings and limb darkening).
  */
 let closeLook = 'markings';
 export const setCloseLook = look => void (closeLook = look);
@@ -96,6 +98,8 @@ export const setCloseLook = look => void (closeLook = look);
  */
 export function lightingNotes(o) {
   const { source, observer } = lightingFor(o);
+  const giant = o.kind === 'GasGiant';
+  const primary = o.faceLocked && !giant ? primaryFor(o) : null;
   return [
     source
       ? t('inspector.light.litBy', {
@@ -109,11 +113,26 @@ export function lightingNotes(o) {
             : t('inspector.light.above'),
         ]
       : []),
+    ...(primary
+      ? [
+          t('inspector.light.locked', {
+            primary: primary.name || t('summary.unnamedBody'),
+          }),
+        ]
+      : []),
     t(
-      o.kind === 'GasGiant'
+      giant
         ? 'inspector.light.bands'
-        : 'inspector.light.markings'
+        : o.isEarth
+          ? 'inspector.light.earth'
+          : o.isMoon
+            ? 'inspector.light.moon'
+            : 'inspector.light.markings'
     ),
+    ...(giant || o.isEarth || o.isMoon || o.baseColor
+      ? []
+      : [t('inspector.light.defaultColor')]),
+    ...(giant || primary ? [] : [t('inspector.light.noSpin')]),
   ];
 }
 
@@ -126,6 +145,42 @@ const close = r => r * ((state && state.zoom) || 1) >= LOD_SHADED_MAX_PX;
 
 /** A giant's flattening as drawn: Jupiter's, as illustration. */
 const GIANT_FLATTENING = 0.065;
+
+// What a planet with no colour of its own is drawn: a rock tone, an ice tone,
+// and for a gas planet the sky blue every planet once was. The Earth and the
+// Moon are the same in every scenario, so their tones are not the scenario's.
+const ROCK_TONE = '#9a9088';
+const ICE_TONE = '#d4e4ee';
+const GAS_TONE = '#87CEEB';
+const EARTH_OCEAN = '#4B7BE5';
+const MOON_ROCK = '#8B8B8B';
+
+/** The colour a planet is drawn: its own, else its kind's default. */
+const planetColor = o =>
+  o.isEarth
+    ? EARTH_OCEAN
+    : o.isMoon
+      ? MOON_ROCK
+      : o.baseColor ||
+        (o.density === 'gaseous'
+          ? GAS_TONE
+          : o.density === 'icy'
+            ? ICE_TONE
+            : ROCK_TONE);
+
+// The Earth's illustration, the same on every Earth: land and cloud streaks as
+// ellipses [x, y, rx, ry, tilt] in fractions of the drawn radius (y down).
+// prettier-ignore
+const EARTH_LAND = [
+  [-0.4, -0.3, 0.26, 0.17, -0.5], [-0.3, 0.33, 0.11, 0.24, 0.45],
+  [0.14, -0.36, 0.32, 0.13, 0.1], [0.14, 0.08, 0.15, 0.27, 0.15],
+  [0.52, 0.4, 0.14, 0.09, 0],
+];
+// prettier-ignore
+const EARTH_CLOUDS = [
+  [-0.1, -0.05, 0.55, 0.05, 0.25], [0.2, 0.5, 0.4, 0.045, -0.2],
+  [-0.2, -0.6, 0.35, 0.04, 0.1], [0.3, -0.15, 0.3, 0.04, -0.35],
+];
 
 /**
  * The night side over a disc, from the star that lights it. Nothing without a
@@ -156,6 +211,23 @@ function shadeNight(o, ctx, at, r, ry = r) {
   nightPath(ctx, at, r, light, cosA);
   ctx.fill();
   ctx.restore();
+}
+
+/** Ellipses [x, y, rx, ry, tilt] in fractions of r, filled in the current style. */
+function fixedMarks(ctx, at, r, list) {
+  for (const [x, y, rx, ry, tilt] of list) {
+    ctx.beginPath();
+    ctx.ellipse(
+      at.x + x * r,
+      at.y + y * r,
+      rx * r,
+      ry * r,
+      tilt,
+      0,
+      2 * Math.PI
+    );
+    ctx.fill();
+  }
 }
 
 /**
@@ -190,50 +262,23 @@ function seededMarks(ctx, at, r, seed, n, salt, min, span) {
   }
 }
 
-/** Earth's or the Moon's markings, clipped to the disc. */
-function closeFace(o, ctx, at, r, paint) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(at.x, at.y, r, 0, 2 * Math.PI);
-  ctx.clip();
-  paint(visualSeed(o));
-  ctx.restore();
-}
-
 function drawPlanet(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
 
-  // Custom rendering for Earth and Moon
-  if (o.isEarth) {
-    drawEarth(o, ctx, world_pos);
-    return;
-  }
-
-  if (o.isMoon) {
-    drawMoon(o, ctx, world_pos);
+  // The Earth and the Moon below 10 px keep their small schematic; from 10 px
+  // they take the one lit-disc path below, with markings of their own.
+  const identity = o.isEarth || o.isMoon;
+  if (identity && !close(drawRadius(o, 'Planet'))) {
+    if (o.isEarth) drawEarth(o, ctx, world_pos);
+    else drawMoon(o, ctx, world_pos);
     return;
   }
 
   // A scenario that names a color means it: the Solar System sets Mercury
   // gray, Venus cream, Mars red, and the Kepler lesson distinguishes its two
-  // orbiters by color in the text. Falling straight through to the density
-  // switch ignored all of that and drew every planet the same sky blue,
-  // including two side by side that the lesson calls "blue" and "orange".
-  let baseColor = o.baseColor;
-  if (!baseColor) {
-    switch (o.density) {
-      case 'gaseous':
-        baseColor = '#87CEEB';
-        break;
-      case 'icy':
-        baseColor = '#E6E6FA';
-        break;
-      case 'rocky':
-      default:
-        baseColor = '#87CEEB';
-        break;
-    }
-  }
+  // orbiters by color in the text. A planet with none is drawn in the tone of
+  // its kind (planetColor), not one sky blue for all of them.
+  const baseColor = planetColor(o);
 
   const r = drawRadius(o, 'Planet');
   const z = (state && state.zoom) || 1;
@@ -257,6 +302,13 @@ function drawPlanet(o, ctx) {
     ctx.restore();
   }
   shadeNight(o, ctx, world_pos, r);
+  if (o.isEarth) {
+    ctx.strokeStyle = 'rgba(135, 206, 235, 0.3)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(world_pos.x, world_pos.y, r + 1, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
 
   // Soft bloom, into the offscreen layer js/render.js composites additively.
   // One pass, in the planet's own color. Two blocks used to paint the same
@@ -264,7 +316,7 @@ function drawPlanet(o, ctx) {
   // so every planet wore the same bluish halo and paid for two gradients. The
   // alphas below are the two sets summed: the brightness is what it was.
   try {
-    if (currentTier() !== 'low') {
+    if (currentTier() !== 'low' && !identity) {
       // The halo follows the drawn body, not the model radius.
       const screenR = r * state.zoom;
       const bloom = screenR > 1 && bloomLayer();
@@ -345,8 +397,44 @@ function drawPlanetSurface(o, ctx, at, r, z, level, baseColor) {
 
   if (!marked(level)) return;
 
-  // --- body-specific detail ---------------------------------------------
-  if (o.density === 'gaseous') {
+  // A world that keeps one face toward its primary has its markings turn with
+  // the line to that primary, so the same face looks at it all orbit long. The
+  // Earth's spin is not drawn: a day is shorter than a frame at every speed.
+  const primary = o.faceLocked ? primaryFor(o) : null;
+  if (primary) {
+    ctx.save();
+    ctx.translate(at.x, at.y);
+    ctx.rotate(Math.atan2(primary.pos.y - at.y, primary.pos.x - at.x));
+    ctx.translate(-at.x, -at.y);
+  }
+  paintMarkings(o, ctx, at, r, z, baseColor);
+  if (primary) ctx.restore();
+}
+
+/** The markings of this body's kind, in the disc's own frame. */
+function paintMarkings(o, ctx, at, r, z, baseColor) {
+  if (o.isEarth) {
+    ctx.fillStyle = '#3c6b3a';
+    fixedMarks(ctx, at, r, EARTH_LAND);
+    ctx.fillStyle = 'rgba(245,248,255,0.85)';
+    for (const sign of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(at.x, at.y + sign * r, r * 0.6, r * 0.16, 0, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    if (closeLook !== 'land') {
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      fixedMarks(ctx, at, r, EARTH_CLOUDS);
+    }
+  } else if (o.isMoon) {
+    const seed = visualSeed(o);
+    ctx.fillStyle = 'rgba(70,70,74,0.55)';
+    seededMarks(ctx, at, r, seed, 3, 400, 0.18, 0.16);
+    if (closeLook !== 'land') {
+      ctx.fillStyle = '#5c5c5c';
+      seededMarks(ctx, at, r, seed, 9, 500, 0.035, 0.07);
+    }
+  } else if (o.density === 'gaseous') {
     ctx.fillStyle = 'rgba(135, 206, 235, 0.45)';
     const band = Math.max(1 / z, r * 0.18);
     ctx.fillRect(at.x - r, at.y - r * 0.5 - band / 2, r * 2, band);
@@ -425,33 +513,8 @@ function drawEarth(o, ctx, world_pos) {
   ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Planet'), 0, 2 * Math.PI);
   ctx.fill();
 
-  // Close up (10 px and more): continents and ice from this Earth's seed, at
-  // the detailed level only, then the night side. Below, the old schematic.
-  if (close(r)) {
-    if (marked(lodOf(o, 'Planet'))) {
-      closeFace(o, ctx, world_pos, r, seed => {
-        ctx.fillStyle = '#3c6b3a';
-        seededMarks(ctx, world_pos, r, seed, 6, 200, 0.12, 0.2);
-        ctx.fillStyle = '#8a7a52';
-        seededMarks(ctx, world_pos, r, seed, 2, 300, 0.08, 0.1);
-        ctx.fillStyle = 'rgba(245,248,255,0.85)';
-        for (const sign of [-1, 1]) {
-          ctx.beginPath();
-          ctx.ellipse(
-            world_pos.x,
-            world_pos.y + sign * r,
-            r * 0.6,
-            r * 0.16,
-            0,
-            0,
-            2 * Math.PI
-          );
-          ctx.fill();
-        }
-      });
-    }
-    shadeNight(o, ctx, world_pos, r);
-  } else if (r * state.zoom > 8) {
+  // From 10 px the Earth is drawn by drawPlanet; this is the small schematic.
+  if (r * state.zoom > 8) {
     // Draw some green "continents" as simple shapes
     ctx.fillStyle = '#2D5A2D'; // Dark green for continents
 
@@ -536,20 +599,7 @@ function drawMoon(o, ctx, world_pos) {
   ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Planet'), 0, 2 * Math.PI);
   ctx.fill();
 
-  // Close up: maria and craters from this moon's seed, at the detailed level
-  // only, then the night side or the phase. Below 10 px, the old schematic.
-  if (close(r)) {
-    if (marked(lodOf(o, 'Planet'))) {
-      closeFace(o, ctx, world_pos, r, seed => {
-        ctx.fillStyle = 'rgba(70,70,74,0.55)';
-        seededMarks(ctx, world_pos, r, seed, 3, 400, 0.18, 0.16);
-        ctx.fillStyle = '#5c5c5c';
-        seededMarks(ctx, world_pos, r, seed, 9, 500, 0.035, 0.07);
-      });
-    }
-    shadeNight(o, ctx, world_pos, r);
-    return;
-  }
+  // From 10 px the Moon is drawn by drawPlanet; this is the small schematic.
   if (r * state.zoom > 6) {
     ctx.fillStyle = '#5A5A5A'; // Darker gray for craters
 

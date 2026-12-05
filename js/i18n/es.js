@@ -687,6 +687,13 @@ export const ES = {
     'Marcas de la superficie, cuando se ve grande en pantalla: ilustración.',
   'inspector.light.bands':
     'Bandas y achatamiento, cuando se ve grande en pantalla: ilustración.',
+  'inspector.light.locked':
+    'Una misma cara mira siempre hacia {primary}, y las marcas la siguen (modelado).',
+  'inspector.light.earth': 'Océano, tierra y nubes: ilustración.',
+  'inspector.light.moon': 'Mares y patrón de cráteres: ilustración.',
+  'inspector.light.defaultColor':
+    'Su color es uno por defecto para este tipo de mundo: ilustración.',
+  'inspector.light.noSpin': 'No se dibuja ninguna rotación.',
   // El bloque «Aspecto y entorno» del agujero negro. Todo lo que contiene es
   // una decisión de dibujo; las filas de arriba se calculan a partir de la masa.
   'inspector.bh.appearance': 'Aspecto y entorno',
