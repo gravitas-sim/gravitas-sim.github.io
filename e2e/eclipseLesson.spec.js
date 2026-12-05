@@ -47,7 +47,7 @@ const CASES = [
   {
     id: 'two-stars-eclipsing',
     depth: null,
-    sid: 'the-two-depths',
+    sid: 'set-the-brightness-ratio',
     row: /Primary eclipse/i,
     rowEs: /Eclipse primario/i,
     title: /^Two stars eclipsing/i,
