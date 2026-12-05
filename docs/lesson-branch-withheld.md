@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-233 steps in 86 lessons (of 1198 scene steps in those lessons).
+231 steps in 85 lessons (of 1192 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -96,4 +96,3 @@ of each lesson, for a reader who walks it in order.
 | two-telescopes-one-question | 5 | 1 | predict-the-ratio |
 | the-sky-background | 12 | 1 | predict-the-moon |
 | a-night-at-the-telescope | 11 | 1 | predict-the-limit |
-| a-stars-life-in-numbers | 6 | 2 | which-lives-longer, a-sun-like-life |

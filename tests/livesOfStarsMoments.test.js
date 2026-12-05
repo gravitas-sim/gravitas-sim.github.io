@@ -48,15 +48,16 @@ const values = (a, b) => ({
 describe('the read-a-number steps are one comparison the student designs', () => {
   test('the three are retired with the successor, which the lesson has', () => {
     const live = new Set(steps.map(s => s.sid));
-    expect(Object.keys(LIVES.retired).sort()).toEqual([
-      'across-the-main-sequence',
-      'arriving',
-      'the-sun-today',
-    ]);
+    const three = ['across-the-main-sequence', 'arriving', 'the-sun-today'];
+    expect(
+      Object.keys(LIVES.retired)
+        .filter(id => three.includes(id))
+        .sort()
+    ).toEqual(three);
     for (const [id, r] of Object.entries(LIVES.retired)) {
       expect(live.has(id)).toBe(false);
-      expect(r.to).toBe('compare-two-moments');
       expect(live.has(r.to)).toBe(true);
+      if (three.includes(id)) expect(r.to).toBe('compare-two-moments');
       expect(r.was.en && r.was.es).toBeTruthy();
     }
     expect(steps).toHaveLength(33);
@@ -269,7 +270,6 @@ describe('the step numbers the prose quotes name the steps they mean', () => {
     ['predict-what-runs-out', /step (\d+) does/, 'predict-the-red-dwarf'],
     ['measure-the-giant', /step (\d+) compares/, 'true-size-then-and-now'],
     ['measure-the-giant', /measured at step (\d+)/, 'compare-young-and-old'],
-    ['the-same-age', /Step (\d+) asks/, 'design-a-comparison'],
     ['neutron-star-scale', /at step (\d+)/, 'white-dwarf-cooling'],
     ['design-a-comparison', /step (\d+) was/, 'the-same-age'],
   ])('%s quotes the step that is %s', (sid, pattern, target) => {
@@ -279,13 +279,12 @@ describe('the step numbers the prose quotes name the steps they mean', () => {
     expect(Number(m[1])).toBe(number(target));
   });
 
-  test('the two cases the neutron-star prediction points at are the endpoint steps', () => {
-    const m = /Steps (\d+) and (\d+) are those two cases/.exec(
-      plain(step('predict-core-and-envelope').because)
-    );
-    expect([Number(m[1]), Number(m[2])]).toEqual([
-      number('the-neutron-star'),
-      number('the-black-hole'),
-    ]);
+  test('the two cases the neutron-star prediction points at are named, not numbered, because the deeper steps move the numbers after step 23', () => {
+    const because = plain(step('predict-core-and-envelope').because);
+    expect(because).toContain('The neutron star and the black hole');
+    expect(because).not.toMatch(/Steps? \d+/);
+    expect(steps.some(s => s.sid === 'the-neutron-star')).toBe(true);
+    expect(steps.some(s => s.sid === 'the-black-hole')).toBe(true);
+    expect(plain(step('the-same-age').tip)).not.toMatch(/Steps? \d+/);
   });
 });
