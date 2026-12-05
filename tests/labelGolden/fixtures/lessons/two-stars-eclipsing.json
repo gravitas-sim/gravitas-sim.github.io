@@ -3,10 +3,43 @@
  "static": {
   "en": {
    "units": [
-    ["steps.the-two-depths.fields.0.unit","%"],
-    ["steps.the-two-depths.fields.1.unit","%"]
+    ["steps.set-the-brightness-ratio.fields.0.unit",""],
+    ["steps.set-the-brightness-ratio.fields.1.unit",""],
+    ["steps.set-the-brightness-ratio.fields.2.unit",""],
+    ["steps.set-the-brightness-ratio.fields.3.unit",""],
+    ["steps.set-the-brightness-ratio.fields.4.unit",""],
+    ["steps.set-the-brightness-ratio.fields.5.unit",""],
+    ["steps.set-the-brightness-ratio.fields.6.unit",""],
+    ["steps.set-the-brightness-ratio.fields.7.unit",""],
+    ["steps.which-dip-is-flat.fields.0.unit",""],
+    ["steps.which-dip-is-flat.fields.1.unit",""],
+    ["steps.which-dip-is-flat.fields.2.unit",""],
+    ["steps.which-dip-is-flat.fields.3.unit",""],
+    ["steps.which-dip-is-flat.fields.4.unit",""],
+    ["steps.which-dip-is-flat.fields.5.unit",""],
+    ["steps.which-dip-is-flat.fields.6.unit",""],
+    ["steps.which-dip-is-flat.fields.7.unit",""],
+    ["steps.find-the-tilt-limit.fields.0.unit",""],
+    ["steps.find-the-tilt-limit.fields.1.unit",""],
+    ["steps.find-the-tilt-limit.fields.2.unit",""]
    ],
    "numbered": [
+    ["steps.set-the-brightness-ratio.fields.0.label","Run 1: the J you set"],
+    ["steps.set-the-brightness-ratio.fields.1.label","Run 1: depth of the primary eclipse, percent"],
+    ["steps.set-the-brightness-ratio.fields.2.label","Run 1: depth of the secondary eclipse, percent"],
+    ["steps.set-the-brightness-ratio.fields.3.label","Run 1: the deeper eclipse, 1 for the primary and 2 for the secondary"],
+    ["steps.set-the-brightness-ratio.fields.4.label","Run 2: the J you set"],
+    ["steps.set-the-brightness-ratio.fields.5.label","Run 2: depth of the primary eclipse, percent"],
+    ["steps.set-the-brightness-ratio.fields.6.label","Run 2: depth of the secondary eclipse, percent"],
+    ["steps.set-the-brightness-ratio.fields.7.label","Run 2: the deeper eclipse, 1 for the primary and 2 for the secondary"],
+    ["steps.which-dip-is-flat.fields.0.label","Run 1: the k you set"],
+    ["steps.which-dip-is-flat.fields.1.label","Run 1: depth of the primary eclipse, percent"],
+    ["steps.which-dip-is-flat.fields.2.label","Run 1: depth of the secondary eclipse, percent"],
+    ["steps.which-dip-is-flat.fields.3.label","Run 1: the eclipse with the flat bottom, 1 for the primary and 2 for the secondary"],
+    ["steps.which-dip-is-flat.fields.4.label","Run 2: the k you set"],
+    ["steps.which-dip-is-flat.fields.5.label","Run 2: depth of the primary eclipse, percent"],
+    ["steps.which-dip-is-flat.fields.6.label","Run 2: depth of the secondary eclipse, percent"],
+    ["steps.which-dip-is-flat.fields.7.label","Run 2: the eclipse with the flat bottom, 1 for the primary and 2 for the secondary"],
     ["steps.fit-the-pair.fields.0.label","R1/a"],
     ["steps.fit-the-pair.fields.1.label","R2/a"],
     ["steps.fit-the-pair.fields.2.label","Uncertainty of R2/a (in units of 1e-4)"]
@@ -15,6 +48,22 @@
   "es": {
    "units": [],
    "numbered": [
+    ["steps.set-the-brightness-ratio.fields.0.label","Ejecución 1: la J que fijaste"],
+    ["steps.set-the-brightness-ratio.fields.1.label","Ejecución 1: profundidad del eclipse primario, por ciento"],
+    ["steps.set-the-brightness-ratio.fields.2.label","Ejecución 1: profundidad del eclipse secundario, por ciento"],
+    ["steps.set-the-brightness-ratio.fields.3.label","Ejecución 1: el eclipse más profundo, 1 el primario y 2 el secundario"],
+    ["steps.set-the-brightness-ratio.fields.4.label","Ejecución 2: la J que fijaste"],
+    ["steps.set-the-brightness-ratio.fields.5.label","Ejecución 2: profundidad del eclipse primario, por ciento"],
+    ["steps.set-the-brightness-ratio.fields.6.label","Ejecución 2: profundidad del eclipse secundario, por ciento"],
+    ["steps.set-the-brightness-ratio.fields.7.label","Ejecución 2: el eclipse más profundo, 1 el primario y 2 el secundario"],
+    ["steps.which-dip-is-flat.fields.0.label","Ejecución 1: la k que fijaste"],
+    ["steps.which-dip-is-flat.fields.1.label","Ejecución 1: profundidad del eclipse primario, por ciento"],
+    ["steps.which-dip-is-flat.fields.2.label","Ejecución 1: profundidad del eclipse secundario, por ciento"],
+    ["steps.which-dip-is-flat.fields.3.label","Ejecución 1: el eclipse con el fondo plano, 1 el primario y 2 el secundario"],
+    ["steps.which-dip-is-flat.fields.4.label","Ejecución 2: la k que fijaste"],
+    ["steps.which-dip-is-flat.fields.5.label","Ejecución 2: profundidad del eclipse primario, por ciento"],
+    ["steps.which-dip-is-flat.fields.6.label","Ejecución 2: profundidad del eclipse secundario, por ciento"],
+    ["steps.which-dip-is-flat.fields.7.label","Ejecución 2: el eclipse con el fondo plano, 1 el primario y 2 el secundario"],
     ["steps.fit-the-pair.fields.2.label","Incertidumbre de R2/a (en unidades de 1e-4)"]
    ]
   }
@@ -26,8 +75,14 @@
  "precision": [],
  "steps": {
   "en": {
-   "the-two-depths": {
-    "validate": {"calls":232,"distinct":2,"digest":"0c4e3b2ab885680b","samples":[null,{"level":"error","message":"Read the two eclipses with no data switched on and the settings the panel opens with: the primary is about 48 percent deep and the secondary about 23."}]}
+   "set-the-brightness-ratio": {
+    "validate": {"calls":242,"distinct":3,"digest":"f7495f6ebdfae499","samples":[null,{"level":"warn","message":"Run 1's depths were typed, not taken from the panel. Set J, press Take reading beside each depth, and keep what it gives, so that the J they were read at is on record."},{"level":"error","message":"J is a number from 0.05 to 2 on this slider."}]}
+   },
+   "which-dip-is-flat": {
+    "validate": {"calls":242,"distinct":3,"digest":"26bc7b180eac8a51","samples":[null,{"level":"warn","message":"Run 1's depths were typed, not taken from the panel. Set k, press Take reading beside each depth, and keep what it gives, so that the k they were read at is on record."},{"level":"error","message":"k is a number from 0.3 to 3 on this slider."}]}
+   },
+   "find-the-tilt-limit": {
+    "validate": {"calls":242,"distinct":3,"digest":"5b3d7a858a109fe4","samples":[null,{"level":"warn","message":"The primary eclipse was already gone before that setting. Raise the inclination a tenth of a degree at a time and stop at the lowest setting that still shows a depth."},{"level":"error","message":"An inclination is an angle in degrees, up to 90."}]}
    },
    "fit-the-pair": {
     "validate": {"calls":242,"distinct":2,"digest":"a47a7408dd7ea7a4","samples":[null,{"level":"error","message":"Choose the data set “the unequal pair” and read R1/a (0.1085), R2/a (0.0814) and the uncertainty of R2/a in units of 0.0001 (about 1.6)."}]}

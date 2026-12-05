@@ -8497,8 +8497,8 @@
         "js/data/investigations/es/two-stars-eclipsing.js"
       ],
       "instrument_files": ["js/eclipseWidgets.js"],
-      "depths": { "core": 6, "quantitative": 4, "advanced": 4 },
-      "spanish_steps": { "core": 6, "deeper": 8 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 4 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "light-and-stars", "position": 16 },
@@ -8510,22 +8510,70 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student sets the surface brightness ratio below and above 1 and the radius ratio below and above 1 on a panel that opens neutral, takes both eclipse depths each time, and says which eclipse is deeper and which has the flat bottom, then works out the tilt at which the eclipses vanish and hunts it with the slider; a paragraph could show none of the four changes of side.",
+        "Q2": "The canvas is quiet; the panel opens with two equal stars at inclination 90 degrees and the same surface brightness, so both dips read nearly the same (the two stars’ limb darkening differs slightly); each step names the one slider to move, and the readout rows carry the depths and say flat or curved.",
+        "Q3": "The depths, the flat bottoms and the vanishing tilt are the panel’s own (js/eclipseField.js over the eclipse kernel); the checks use the readings captured with the slider values at the moment they were taken, and tests/binariesLessons.test.js recomputes every dip, flat bottom and limit from the model.",
+        "Q4": "The student decides which two values of J to set (one below 1 and one above, nothing else moved), which eclipse is the deeper in each, which two values of k to set with J held, which eclipse has the flat bottom in each, and, deeper, the inclination at which the eclipses vanish before moving the slider and the lowest setting at which the primary still has a depth; a wrong eclipse, a J or k that is not the slider’s, a second slider moved or both values on one side of 1 is refused in words. Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides`): the tilt step is a prediction by arithmetic and a hunt, the only new arithmetic; the fit, residual-test, e cos w and grazing steps keep their readings and say what is judged from them."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the panel opens at two equal stars, J 1, k 1 and inclination 90, away from every accepted reading of the measuring steps (J on either side of 1, k on either side of 1, an inclination near 79); the flat-bottom steps open at J 0.55, a held value and not an answer.",
+        "L3": "HOLDS: `which-eclipse-is-deeper` and `predict-the-flat-dip` are predictions held until the runs that answer them (`set-the-brightness-ratio`, `which-dip-is-flat`); the figures 48 and 23 percent are out of the summary, the steps and the checks' messages.",
+        "L4": "HOLDS: no body or hint states a depth, a limiting inclination or which eclipse is flat for a setting before the student's own reading; the hints of the tilt step name the geometry and give no number.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: every depth is taken by button from the readout with the slider values at that moment on record; the settings and the named eclipse are typed.",
+        "T2: two held predictions return at the measuring step beside the readings.",
+        "T3: one slider at a time: J in one step, k in the next, with every other slider checked against its opening value.",
+        "T4: the tilt limit is predicted by arithmetic and then hunted, and the two are compared.",
+        "T5: authored feedback for the wrong deeper eclipse, the wrong flat eclipse, a typed depth, a slider moved besides the one asked, both settings on one side of 1 and a prediction that disagrees with the hunt.",
+        "T6: the medium is the eclipse panel over a quiet canvas (K7)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps with successors): the student sets the surface brightness, the radius ratio and the tilt and sees what the two eclipses do.",
+      "step_revisions": [
+        {
+          "sid": "set-the-brightness-ratio",
+          "from": "the-two-depths",
+          "change": "REVISED: two runs of J, one below 1 and one above, the depths taken by button and the deeper eclipse named; the panel opens neutral (retired id, release 3.1)."
+        },
+        {
+          "sid": "which-dip-is-flat",
+          "from": "the-flat-bottom",
+          "change": "REVISED: two runs of k with J held, the depths taken and the flat eclipse named (retired id, release 3.1)."
+        },
+        {
+          "sid": "what-the-deeper-dip-says",
+          "change": "NEW: what decides which eclipse is deeper, with the six readings beside the question."
+        },
+        {
+          "sid": "predict-the-flat-dip",
+          "change": "NEW: a held prediction of whether the flat eclipse is the deeper or the shallower when the smaller star is the cooler."
+        },
+        {
+          "sid": "why-a-dip-is-flat",
+          "change": "NEW: the old flat-bottom question, after the runs and worded from them."
+        },
+        {
+          "sid": "find-the-tilt-limit",
+          "change": "NEW (deeper): the inclination at which the eclipses vanish, predicted by arithmetic and hunted with the slider."
+        },
+        {
+          "sid": "which-eclipse-is-deeper",
+          "change": "REWORDED: opens on two equal stars and no longer says which star is in front at which eclipse; the reveal moves to the measuring step."
+        },
+        {
+          "sid": "two-stars-one-orbit",
+          "change": "REWORDED: says the panel opens with two equal stars seen edge on."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "84e69e6843e88eba1afc07713f052585210335207f81dbf9efe47052e698c1f7"
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -8804,22 +8852,39 @@
         "register": ["D-R10-218-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Unchanged in task: the student predicts which star swings faster, reads the two amplitudes and sets an assumed inclination to see the masses move, none of which a paragraph could show; the eclipse then fixes the tilt.",
+        "Q2": "The canvas is quiet (the two placeholder stars did not follow the instruments); each panel opens at the system and tilt the step names and each step says which row to read; the block of steps about visual pairs now opens by saying it is a different kind of pair.",
+        "Q3": "The rows, the prose and the checks use one set of amplitudes, minimum masses and masses (js/massesWidgets.js over js/massesField.js); tests/binaryMassesLessons.test.js recomputes every number a step states.",
+        "Q4": "The student decides which tilt to assume and what the masses become at it, and later reads the masses at a tilt the pair was not measured at; the mass-ratio question now asks for the amplitudes from the readout. The deeper steps are readings with the one decision each names; the one failed leg of the real star is kept and reported. Decision flag: YES.",
+        "Q5": "Each deeper step names what it decides or says it is arithmetic on readings (`decides`); the block about visual pairs is labelled in the card summary as a different kind of pair."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
+        "L3": "HOLDS: `who-moves-faster` is predicted before the amplitudes are read and `the-mass-ratio` no longer restates them.",
+        "L4": "HOLDS: no body states the amplitudes that the student reads one step earlier; the card summary no longer gives them.",
+        "L5": "HOLDS: the readout rows print only the model's rows; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-22); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T6: the medium is the panel over a quiet canvas (K7); no step revised, no id changed."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; no step id, task or answer changed. Pattern kept: a mass or a limit, the tilt you did not measure, and the real star with its one failed leg.",
+      "step_revisions": [
+        {
+          "sid": "the-mass-ratio",
+          "change": "REWORDED: asks the student to take the amplitudes from the readout instead of restating them."
+        },
+        {
+          "sid": "how-small-is-the-photocentre",
+          "change": "REWORDED: opens by saying this is a different kind of pair, a visual pair that does not eclipse."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "74ecda72edc3748b2efc7b2a427bb812bc0c1dd153ff78fe22366fe59984af23"
     },
     {
       "id": "investigation:what-a-ccd-records",

@@ -1,9 +1,10 @@
 export const TWO_STARS_ECLIPSING_ES = {
   title: 'Dos estrellas que se eclipsan',
   subtitle:
-    'Lee dos eclipses para saber qué estrella es más caliente y cuál es mayor, ajusta el tamaño de las estrellas como fracciones de su órbita y mira qué puede y qué no puede fijar un ajuste',
+    'Fija el brillo, los tamaños y la inclinación de dos estrellas que se eclipsan y mira qué eclipse es más profundo, cuál es plano y cuándo desaparecen; luego ajusta el tamaño de las estrellas como fracciones de su órbita y mira qué puede y qué no puede fijar un ajuste',
   objectives: [
-    'Decir qué estrella es más caliente por cuál eclipse es más profundo, y cuál es menor por cuál eclipse tiene el fondo plano',
+    'Fijar el brillo superficial de dos estrellas y decir qué eclipse es más profundo: el que oculta la estrella más caliente',
+    'Fijar la razón de radios y decir qué eclipse tiene el fondo plano: el que oculta la estrella menor',
     'Leer las profundidades de los dos eclipses y decir qué dice la fase del secundario sobre la órbita',
     'Decir por qué los eclipses dan radios como fracciones de la órbita y no masas',
     'Decir que un ajuste devuelve un número aunque los datos no lo fijen, y leer en el panel qué parámetros no fijan',
@@ -11,11 +12,11 @@ export const TWO_STARS_ECLIPSING_ES = {
   steps: {
     'two-stars-one-orbit': {
       title: 'Dos estrellas, una órbita',
-      body: 'Dos estrellas giran una en torno a la otra cada <strong>3,2 días</strong>, vistas tan de canto que cada una pasa delante de la otra una vez por órbita. La curva es la luz de ambas frente a la fase de la órbita. En el <strong>eclipse primario</strong> la estrella 2 está delante y la 1 queda en parte oculta; media órbita después la estrella 1 está delante de la 2, el <strong>eclipse secundario</strong>. El panel lee la profundidad, la duración y la forma del fondo de cada uno.\n\nLas estrellas son un modelo: dos esferas, cada una más oscura en el borde, y nada más. Sus tamaños están en unidades de la órbita, porque una curva de luz mide cuánto tarda una estrella en cruzar a la otra, que es una fracción de la órbita.',
+      body: 'Dos estrellas giran una en torno a la otra cada <strong>3,2 días</strong>, vistas tan de canto que cada una pasa delante de la otra una vez por órbita. La curva es la luz de ambas frente a la fase de la órbita. En el <strong>eclipse primario</strong> la estrella 2 está delante y la 1 queda en parte oculta; media órbita después la estrella 1 está delante de la 2, el <strong>eclipse secundario</strong>. El panel lee la profundidad, la duración y la forma del fondo de cada uno.\n\nLas estrellas son un modelo: dos esferas, cada una más oscura en el borde, y nada más. Sus tamaños están en unidades de la órbita, porque una curva de luz mide cuánto tarda una estrella en cruzar a la otra, que es una fracción de la órbita.\n\nEl panel se abre con dos estrellas del mismo tamaño y el mismo brillo superficial, vistas exactamente de canto. Moverás un deslizador cada vez y leerás lo que hacen los dos eclipses.',
     },
     'which-eclipse-is-deeper': {
       title: '¿Qué eclipse es más profundo?',
-      body: 'Los dos eclipses no son igual de profundos. En el primario la estrella que está delante es la menor; en el secundario está delante la mayor.',
+      body: 'Las dos estrellas son del mismo tamaño, así que en cada eclipse queda detrás del otro la misma área de un disco. El deslizador <strong>J</strong>, el brillo superficial de la estrella 2 entre el de la estrella 1, es lo que hará que las dos estrellas se distingan. Todavía no lo muevas.',
       prompt:
         'El eclipse más profundo es aquel en que la estrella oculta es&hellip;',
       options: [
@@ -28,19 +29,106 @@ export const TWO_STARS_ECLIPSING_ES = {
         'Los dos eclipses ocultan casi la misma área de un disco tras el otro. Lo que cambia es cuánto brilla ese trozo del disco.',
       ],
       because:
-        'El área que se solapa es la misma en los dos eclipses cuando la órbita es circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. El eclipse más profundo oculta la estrella de mayor brillo superficial: la más caliente. El tamaño decide cuánto de una estrella se oculta, no cuán profundo es el eclipse.',
+        'El área que se solapa es la misma en los dos eclipses cuando la órbita es circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. El eclipse más profundo oculta la estrella de mayor brillo superficial: la más caliente. El tamaño decide cuánto de una estrella se oculta, no cuán profundo es el eclipse. El paso siguiente te deja fijar el brillo y verlo.',
     },
-    'the-two-depths': {
-      title: 'Lee las profundidades',
-      body: 'En el panel (<em>sin datos</em>, con los valores con que se abre) lee la profundidad del eclipse primario y del secundario, en porcentaje de la luz del par. El panel también dice si cada fondo es plano o curvo.',
+    'set-the-brightness-ratio': {
+      title: 'Fija dos veces el brillo superficial',
+      body: 'Mueve <strong>J</strong> y deja todos los demás deslizadores donde se abrieron. Hazlo dos veces: una con J <strong>menor que 1</strong>, para que la estrella 2 sea la más fría, y otra con J <strong>mayor que 1</strong>, para que la estrella 2 sea la más caliente.\n\nPara cada ejecución escribe la J que fijaste, pulsa <strong>Tomar la lectura</strong> junto a la profundidad del eclipse primario y del secundario, y di cuál de los dos eclipses es el más profundo.',
       fields: [
-        { label: 'Profundidad del eclipse primario' },
-        { label: 'Profundidad del eclipse secundario' },
+        { label: 'Ejecución 1: la J que fijaste' },
+        { label: 'Ejecución 1: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 1: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 1: el eclipse más profundo, 1 el primario y 2 el secundario',
+        },
+        { label: 'Ejecución 2: la J que fijaste' },
+        { label: 'Ejecución 2: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 2: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 2: el eclipse más profundo, 1 el primario y 2 el secundario',
+        },
       ],
     },
-    'the-flat-bottom': {
+    'what-the-deeper-dip-says': {
+      title: 'Qué dice el eclipse más profundo',
+      compare:
+        'Pon tus dos ejecuciones una junto a otra: qué eclipse fue el más profundo con J menor que 1 y cuál con J mayor que 1, con las dos estrellas del mismo tamaño las dos veces.',
+      body: 'Tus dos ejecuciones están debajo. Las dos estrellas eran del mismo tamaño en ambas, y J fue el único deslizador que moviste.',
+      prompt: '¿Qué decide cuál eclipse es el más profundo?',
+      options: [
+        'Qué estrella se oculta: el eclipse más profundo oculta la estrella de mayor brillo superficial, la más caliente',
+        'Qué estrella está delante: la estrella que está delante hace siempre el eclipse más profundo',
+        'El orden de los eclipses: el primario es siempre el más profundo',
+        'La inclinación de la órbita',
+      ],
+      misconceptions: [
+        {
+          say: 'La estrella que está delante es otra distinta en los dos eclipses, y en tus ejecuciones el eclipse más profundo cambió de lado cuando J cruzó 1 aunque las estrellas mantuvieron su orden. Lo que cambió fue qué estrella brillaba más por área, y por tanto cuál se ocultaba en el más profundo.',
+        },
+        {
+          say: 'El primario es el más profundo solo mientras la estrella 1 sea la más caliente. Tu ejecución con J mayor que 1 tuvo el secundario como el más profundo.',
+        },
+        {
+          say: 'No moviste la inclinación, y los eclipses cambiaron. La inclinación cambia cuánto se oculta de una estrella, en los dos eclipses a la vez, no cuál es el más profundo.',
+        },
+      ],
+      hints: [
+        'Solo cambió J entre tus ejecuciones. ¿Qué dice J de las dos estrellas?',
+      ],
+      because:
+        'El solape de los dos discos es el mismo en los dos eclipses en una órbita circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. Mover J movió cuál estrella brillaba más por área, y el eclipse más profundo se movió con ella: es el que oculta la estrella más caliente. Cuál estrella es más caliente lo puede decir una curva de luz; cuánto más, está en las profundidades, y son lo siguiente que el panel puede fijar.',
+    },
+    'predict-the-flat-dip': {
+      title: '¿Qué eclipse es plano?',
+      body: 'Ahora las estrellas diferirán en tamaño. La estrella 2 será la <strong>menor</strong>, y es también la <strong>más fría</strong>, porque J es menor que 1. Uno de los dos eclipses tendrá el fondo plano: la luz deja de bajar y se queda en un nivel durante un rato. Todavía no muevas los deslizadores.',
+      prompt: 'El eclipse con el fondo plano será&hellip;',
+      options: [
+        'el más profundo, porque un fondo plano es un eclipse total',
+        'el menos profundo, porque la estrella que se oculta por completo es la menor, y aquí la menor es la más fría',
+        'ninguno: un fondo plano necesita que la órbita esté inclinada respecto de verla de canto',
+        'el primario, sea cual sea la estrella menor',
+      ],
+      hints: [
+        'Un fondo plano significa que una estrella entera queda oculta un rato. ¿Cuál de las dos estrellas puede esconderse por completo detrás de la otra?',
+      ],
+      because:
+        'El menos profundo. La estrella menor es la que pasa por completo detrás de la mayor y da el fondo plano, y aquí es también la más fría, así que el eclipse que la oculta oculta la luz más débil por área: es el menos profundo de los dos. Los pasos siguientes intercambian cuál estrella es la menor y miran qué eclipse es plano cada vez.',
+    },
+    'which-dip-is-flat': {
+      title: 'Fija dos veces la razón de radios',
+      body: 'Deja J donde se abre, con la estrella 2 la más fría, y mueve <strong>k</strong>, el radio de la estrella 2 entre el de la estrella 1, y nada más. Hazlo dos veces: una con k <strong>menor que 1</strong>, para que la estrella 2 sea la menor, y otra con k <strong>mayor que 1</strong>, para que la estrella 2 sea la mayor.\n\nPara cada ejecución escribe la k que fijaste, pulsa <strong>Tomar la lectura</strong> junto a la profundidad de cada eclipse, y di qué eclipse tiene el fondo plano: la lectura dice si cada fondo es plano o curvo.',
+      fields: [
+        { label: 'Ejecución 1: la k que fijaste' },
+        { label: 'Ejecución 1: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 1: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 1: el eclipse con el fondo plano, 1 el primario y 2 el secundario',
+        },
+        { label: 'Ejecución 2: la k que fijaste' },
+        { label: 'Ejecución 2: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 2: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 2: el eclipse con el fondo plano, 1 el primario y 2 el secundario',
+        },
+      ],
+    },
+    'why-a-dip-is-flat': {
       title: 'Un fondo plano',
-      body: 'El eclipse secundario tiene el fondo <strong>plano</strong>: la luz deja de bajar y se queda en un nivel durante un rato. El fondo del primario <strong>se curva</strong>.',
+      compare:
+        'Pon tu predicción junto a tus dos ejecuciones: en cuál fue el eclipse plano el menos profundo, y en cuál el más profundo, con la estrella 2 la más fría las dos veces.',
+      body: 'En tu ejecución con la estrella 2 la menor, el eclipse secundario tuvo el fondo <strong>plano</strong>: la luz dejó de bajar y se quedó en un nivel durante un rato. El fondo del primario <strong>se curvaba</strong>.',
       prompt: '¿Qué dice el fondo plano?',
       options: [
         'La estrella menor pasó por completo detrás de la mayor, así que durante un rato se oculta la misma luz',
@@ -63,7 +151,7 @@ export const TWO_STARS_ECLIPSING_ES = {
         'Mientras la estrella menor está entera detrás de la mayor, ¿se oculta más o menos de ella?',
       ],
       because:
-        'Un eclipse total tiene el fondo plano: la estrella menor queda oculta entera durante un tramo, y la luz perdida es toda la suya, una constante. El otro eclipse es un tránsito de la menor sobre la mayor: el fondo se curva porque la estrella que cruza es más brillante en el centro que en el borde. Fondo plano: la estrella oculta es la menor. Aquí es la estrella 2, que además es la más fría.',
+        'Un eclipse total tiene el fondo plano: la estrella menor queda oculta entera durante un tramo, y la luz perdida es toda la suya, una constante. El otro eclipse es un tránsito de la menor sobre la mayor: el fondo se curva porque la estrella que cruza es más brillante en el centro que en el borde. Fondo plano: la estrella oculta es la menor, por eso en tus dos ejecuciones el fondo plano cambió de eclipse cuando k cruzó 1.',
     },
     'half-an-orbit': {
       title: 'A media órbita',
@@ -90,6 +178,21 @@ export const TWO_STARS_ECLIPSING_ES = {
 
 export const TWO_STARS_ECLIPSING_DEEPER_ES = {
   steps: {
+    'find-the-tilt-limit': {
+      title: '¿Hasta cuánto puede inclinarse la órbita?',
+      body: 'Una órbita inclinada saca a las dos estrellas de la línea, y pasada cierta inclinación ya no se solapan en el cielo: no hay eclipse alguno. La suma de los radios está en su deslizador y no va a cambiar.\n\nAntes de mover la inclinación, calcula el ángulo por debajo del cual desaparecen los dos eclipses y escríbelo. Este paso es aritmética con un número del panel. Luego baja la <strong>inclinación</strong> desde 90&deg; hasta que el eclipse primario desaparezca, y escribe el ajuste más bajo en el que aún tiene profundidad. Pulsa <strong>Tomar la lectura</strong> junto a su profundidad allí.',
+      fields: [
+        {
+          label:
+            'Tu predicción: la inclinación a la que desaparecen los eclipses, grados',
+        },
+        {
+          label:
+            'La inclinación más baja a la que el eclipse primario aún tiene profundidad, grados',
+        },
+        { label: 'Profundidad del eclipse primario allí, por ciento' },
+      ],
+    },
     'fit-the-pair': {
       title: 'Ajusta el par',
       body: 'El panel ajusta el modelo a una curva de luz sintética de un par desigual (<em>la pareja desigual</em>, 686 puntos, ruido del 0,04 por ciento). Lee los radios fraccionarios de las dos estrellas, R1/a y R2/a, y la incertidumbre de R2/a, en unidades de 0,0001.',

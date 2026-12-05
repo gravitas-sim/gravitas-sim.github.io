@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 123 investigations and 1570 steps: 1170 steps
+Across 123 investigations and 1573 steps: 1157 steps
 declare a scene, 168 let a reader change one, 180 read the
-running integration, 1027 show a prescribed model result, 163 draw
-on a stored dataset, 895 put a self-contained panel beside the text,
-412 keep something, and 90 are prose.
-Of 218 prediction loops, 218 are returned to,
-216 produce a measurement before they are answered, and
+running integration, 1030 show a prescribed model result, 163 draw
+on a stored dataset, 898 put a self-contained panel beside the text,
+413 keep something, and 90 are prose.
+Of 219 prediction loops, 219 are returned to,
+217 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 359; 1182 state none.
+216 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 375; 1169 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1329,17 +1329,18 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 359;
 
 ## Two Stars Eclipsing (`two-stars-eclipsing`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** eclipse-curve.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** which-eclipse-is-deeper → the-two-depths, the-flat-bottom, half-an-orbit, what-eclipses-leave-out → the-two-depths.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-eclipse-is-deeper → set-the-brightness-ratio, what-the-deeper-dip-says → what-the-deeper-dip-says; predict-the-flat-dip → which-dip-is-flat, why-a-dip-is-flat, half-an-orbit, what-eclipses-leave-out → why-a-dip-is-flat.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:eclipse-curve`, control eclipse-curve/J, measures the depth of the primary eclipse, in percent of the light of the pair, for two stars that eclipse each other nearly edge on: 48.3 at a surface brightness ratio of 0.55 and 40.7 at 1, the deeper eclipse being the one that hides the hotter star, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:eclipse-curve`, control eclipse-curve/J, measures the depth of the primary eclipse, in percent of the light of the pair, for two stars of the same size that eclipse each other edge on, as the surface brightness ratio is set below and above 1: the primary is the deeper eclipse while star 2 is the cooler and the secondary once it is the hotter, the deeper eclipse being the one that hides the hotter star, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Two Clusters, Two Ages (`two-clusters-two-ages`)
 
@@ -1358,15 +1359,16 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 359;
 
 ## Weighing the Stars, for Real (`weighing-the-stars-for-real`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** masses-minimum, masses-solve.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** who-moves-faster → read-the-amplitudes, the-mass-ratio, a-mass-or-a-limit, what-fixes-the-tilt, what-the-pair-gives → read-the-amplitudes.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:masses-minimum`, control masses-minimum/inc, measures the mass that star 1 would have at the tilt you choose, for a pair whose velocities give a minimum of 0.58 solar masses: 0.58 at 90 degrees (edge on) and 1.19 at 52 degrees, the velocities alone fixing only the minimum, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

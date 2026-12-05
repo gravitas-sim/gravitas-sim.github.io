@@ -19,14 +19,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'The heavier star', teffK: 6860, lumSun: 3.3 },
-    { role: 'star', name: 'The lighter star', teffK: 6180, lumSun: 1.4 },
-  ],
-};
 /** The minimum-mass panel: system 0 (a double-lined pair that never eclipses), the inclination assumed. */
 const MIN = (values = {}) => ({
   id: 'masses-minimum',
@@ -64,6 +56,7 @@ export const WEIGHING_THE_STARS = {
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
   objectives: [
     'Say that the star with the smaller velocity amplitude is the heavier, and read the mass ratio from two amplitudes',
     'Say why velocities alone give only a minimum mass, and what the eclipse adds',
@@ -73,7 +66,7 @@ export const WEIGHING_THE_STARS = {
   steps: [
     {
       sid: 'two-stars-one-center',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'Two stars, one center',
       body: `Two stars circle the point between them that stays still, their
@@ -89,7 +82,6 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'who-moves-faster',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-the-amplitudes',
       title: 'Who moves faster?',
@@ -112,7 +104,6 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'read-the-amplitudes',
-      stage: STAGE,
       type: 'measure',
       title: 'Read the amplitudes',
       body: `The panel fits one orbit to both stars&rsquo; velocities. Read the
@@ -141,11 +132,11 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'the-mass-ratio',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'The mass ratio',
-      body: `The amplitudes are K1 = 45.2 and K2 = 61.0 km/s.`,
+      body: `Take the two amplitudes from the readout of the panel, the rows K1
+             and K2, and put them in the ratio that equal momenta give.`,
       prompt: 'What is the mass ratio M2 / M1?',
       options: [
         'K1 / K2 = 0.74: star 2 is about three quarters as heavy as star 1',
@@ -178,7 +169,6 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'a-mass-or-a-limit',
-      stage: STAGE,
       type: 'measure',
       title: 'A mass, or only a limit',
       body: `The two amplitudes and the period give the size of the orbit times
@@ -220,7 +210,6 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'what-fixes-the-tilt',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What fixes the tilt',
@@ -255,7 +244,6 @@ export const WEIGHING_THE_STARS = {
     },
     {
       sid: 'what-the-pair-gives',
-      stage: STAGE,
       type: 'read',
       title: 'What the pair gives, and what it leaves open',
       body: `The two amplitudes gave the <strong>mass ratio</strong> and the velocities
@@ -278,6 +266,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'weigh-the-pair',
       after: 'what-fixes-the-tilt',
       depth: 'quantitative',
+      decides:
+        'Which system the joint fit is run on: the F-star pair with both velocity curves, whose masses and the uncertainty of the first are read from the fit.',
       type: 'measure',
       title: 'Weigh the pair',
       body: `The panel fits the eclipse light curve and both velocity curves at once, one
@@ -318,6 +308,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'where-the-uncertainty-comes-from',
       after: 'weigh-the-pair',
       depth: 'quantitative',
+      decides:
+        'Which measurement the masses’ uncertainty comes from, and so where more data would help.',
       type: 'question',
       kind: 'choice',
       title: 'Where the uncertainty comes from',
@@ -354,6 +346,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'one-line-only',
       after: 'where-the-uncertainty-comes-from',
       depth: 'quantitative',
+      decides:
+        'Whether one velocity curve is enough to weigh a star: the student reads the mass function and the smallest companion it allows.',
       type: 'measure',
       title: 'One line only',
       body: `Set <em>Stars with a velocity curve</em> to <em>one (single-lined)</em>: only
@@ -396,6 +390,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'on-the-diagram',
       after: 'one-line-only',
       depth: 'quantitative',
+      decides:
+        'Which star of the four eclipsing pairs to place on the diagram, and whether it lies inside the band of the tracks.',
       type: 'measure',
       title: 'On the diagram',
       body: `The mass–radius diagram holds the eight stars of four eclipsing pairs you can
@@ -428,6 +424,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'the-mass-luminosity-slope',
       after: 'on-the-diagram',
       depth: 'quantitative',
+      decides:
+        'Nothing is chosen but the axis: the step names the two stars and gives the formula, so the exponent is arithmetic on two readings, and the step says so.',
       type: 'measure',
       title: 'The mass–luminosity slope',
       body: `Switch the vertical axis to <em>luminosity</em>. Read the luminosity of the
@@ -466,6 +464,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'the-tilt-you-did-not-measure',
       after: 'the-mass-luminosity-slope',
       depth: 'advanced',
+      decides:
+        'Nothing is chosen but the setting the step names: the student reads what the masses become at a tilt the pair was not measured at, and by how much the true mass exceeds the minimum.',
       type: 'measure',
       title: 'The tilt you did not measure',
       body: `Back in the minimum-mass panel, the pair that never eclipses is in fact tilted by
@@ -513,6 +513,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'the-real-star',
       after: 'the-tilt-you-did-not-measure',
       depth: 'advanced',
+      decides:
+        'What to conclude from a measured star: the chain’s agreement with it, including the one leg that fails.',
       type: 'question',
       kind: 'choice',
       title: 'A real star: V505 Persei',
@@ -561,6 +563,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'what-the-chain-leaves-out',
       after: 'the-real-star',
       depth: 'advanced',
+      decides:
+        'Whether a passed residual test makes the masses exact: the student decides what the test can and cannot say.',
       type: 'question',
       kind: 'choice',
       title: 'What a passed test does not say',
@@ -602,10 +606,13 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'how-small-is-the-photocentre',
       after: 'what-the-chain-leaves-out',
       depth: 'advanced',
+      decides:
+        'Why the ellipse of the light is smaller than the pair’s own orbit: the student chooses what sets the scale of the photocentre’s orbit.',
       type: 'question',
       kind: 'choice',
       title: 'The ellipse of the light',
-      body: `System A is a visual pair whose two stars the telescope cannot separate, so
+      body: `This is a different kind of pair. System A is a visual pair, not an eclipsing
+             one: its two stars lie on the sky and the telescope cannot separate them, so
              all it sees is one point, the <strong>photocentre</strong>, the centre of the
              light. Set <em>What is seen</em> to <em>one photocentre</em>. The fitted orbit of
              that point has a semi-major axis of 0.090 arcseconds; the pair&rsquo;s own orbit,
@@ -647,6 +654,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'weigh-a-visual-pair',
       after: 'how-small-is-the-photocentre',
       depth: 'advanced',
+      decides:
+        'Which view of a visual pair to weigh it from: both stars resolved, and the mass fraction and mass sum read from it.',
       type: 'measure',
       title: 'Weigh a resolved pair',
       body: `Set <em>What is seen</em> to <em>both stars resolved</em> (system A, a parallax
@@ -678,6 +687,8 @@ export const WEIGHING_THE_STARS_DEEPER = {
       sid: 'two-roots-for-the-companion',
       after: 'weigh-a-visual-pair',
       depth: 'advanced',
+      decides:
+        'Which measurement would choose between two companion masses that fit one photocentre orbit.',
       type: 'question',
       kind: 'choice',
       title: 'Two companions fit one orbit',
@@ -759,7 +770,7 @@ export const WEIGHING_THE_STARS_ES = {
     },
     {
       title: 'El cociente de masas',
-      body: 'Las amplitudes son K1 = 45,2 y K2 = 61,0 km/s.',
+      body: 'Toma las dos amplitudes de la lectura del panel, las filas K1 y K2, y ponlas en la razón que dan los momentos iguales.',
       prompt: '¿Cuánto vale el cociente de masas M2 / M1?',
       options: [
         'K1 / K2 = 0,74: la estrella 2 pesa unos tres cuartos de la estrella 1',
@@ -940,7 +951,7 @@ export const WEIGHING_THE_STARS_DEEPER_ES = {
     },
     {
       title: 'La elipse de la luz',
-      body: 'El sistema A es un par visual cuyas dos estrellas el telescopio no puede separar, así que solo ve un punto, el <strong>fotocentro</strong>, el centro de la luz. Pon <em>Lo que se ve</em> en <em>un fotocentro</em>. La órbita ajustada de ese punto tiene un semieje mayor de 0,090 segundos de arco; la órbita propia del par, dibujada en gris desde la verdad, tiene 0,300. El compañero lleva el 10 por ciento de la luz y el 40 por ciento de la masa.',
+      body: 'Esta es otra clase de par. El sistema A es un par visual, no eclipsante: sus dos estrellas están en el cielo y el telescopio no puede separarlas, así que solo ve un punto, el <strong>fotocentro</strong>, el centro de la luz. Pon <em>Lo que se ve</em> en <em>un fotocentro</em>. La órbita ajustada de ese punto tiene un semieje mayor de 0,090 segundos de arco; la órbita propia del par, dibujada en gris desde la verdad, tiene 0,300. El compañero lleva el 10 por ciento de la luz y el 40 por ciento de la masa.',
       prompt: '¿Por qué la elipse del fotocentro es 0,30 de la del par?',
       options: [
         'El fotocentro está a (l − B) veces la separación del centro de masas, la fracción de luz menos la fracción de masa: 0,10 − 0,40 = −0,30, la misma elipse reducida por 0,30 y girada media vuelta',

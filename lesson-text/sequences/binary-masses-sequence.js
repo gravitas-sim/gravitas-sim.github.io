@@ -36,7 +36,7 @@ export const WEIGHING_THE_STARS_ES = {
     },
     'the-mass-ratio': {
       title: 'El cociente de masas',
-      body: 'Las amplitudes son K1 = 45,2 y K2 = 61,0 km/s.',
+      body: 'Toma las dos amplitudes de la lectura del panel, las filas K1 y K2, y ponlas en la razón que dan los momentos iguales.',
       prompt: '¿Cuánto vale el cociente de masas M2 / M1?',
       options: [
         'K1 / K2 = 0,74: la estrella 2 pesa unos tres cuartos de la estrella 1',
@@ -217,7 +217,7 @@ export const WEIGHING_THE_STARS_DEEPER_ES = {
     },
     'how-small-is-the-photocentre': {
       title: 'La elipse de la luz',
-      body: 'El sistema A es un par visual cuyas dos estrellas el telescopio no puede separar, así que solo ve un punto, el <strong>fotocentro</strong>, el centro de la luz. Pon <em>Lo que se ve</em> en <em>un fotocentro</em>. La órbita ajustada de ese punto tiene un semieje mayor de 0,090 segundos de arco; la órbita propia del par, dibujada en gris desde la verdad, tiene 0,300. El compañero lleva el 10 por ciento de la luz y el 40 por ciento de la masa.',
+      body: 'Esta es otra clase de par. El sistema A es un par visual, no eclipsante: sus dos estrellas están en el cielo y el telescopio no puede separarlas, así que solo ve un punto, el <strong>fotocentro</strong>, el centro de la luz. Pon <em>Lo que se ve</em> en <em>un fotocentro</em>. La órbita ajustada de ese punto tiene un semieje mayor de 0,090 segundos de arco; la órbita propia del par, dibujada en gris desde la verdad, tiene 0,300. El compañero lleva el 10 por ciento de la luz y el 40 por ciento de la masa.',
       prompt: '¿Por qué la elipse del fotocentro es 0,30 de la del par?',
       options: [
         'El fotocentro está a (l − B) veces la separación del centro de masas, la fracción de luz menos la fracción de masa: 0,10 − 0,40 = −0,30, la misma elipse reducida por 0,30 y girada media vuelta',

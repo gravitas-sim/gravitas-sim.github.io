@@ -135,7 +135,7 @@ compare a number the student committed with the one they read.
 | counts-to-magnitudes | 1 | 0 |
 | plan-an-exposure | 2 | 0 |
 | why-the-period-is-wrong | 1 | 0 |
-| two-stars-eclipsing | 1 | 0 |
+| two-stars-eclipsing | 2 | 0 |
 | two-clusters-two-ages | 2 | 0 |
 | weighing-the-stars-for-real | 1 | 0 |
 | how-fast-does-the-star-spin | 2 | 0 |
