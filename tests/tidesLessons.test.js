@@ -280,10 +280,21 @@ describe('Why Rings?: the two scenes are asked before they are shown', () => {
   test('the phobos prediction loses the method hint and the instrument does not open on its answer', () => {
     const p = step(L, 'phobos-predict');
     expect(p.hints.join(' ')).not.toMatch(/instrument|compute|calculate/i);
-    expect(p.tool.start).toEqual({ system: 1, own: 1 });
+    expect(p.tool.start).toEqual({ system: 1, own: 0, radii: 6 });
     // Phobos at its real distance is between the limits; the instrument opens on the pair just read.
     expect(W.rocheView(p.tool.values).regime).toBe('deforming');
     expect(W.rocheView(p.tool.start).regime).not.toBe('deforming');
+  });
+
+  test('no instrument names the regime of the pass or of Phobos before the step that asks for it', () => {
+    for (const sid of [
+      'sl9-limits',
+      'phobos-predict',
+      'a-pass-with-a-prediction',
+    ]) {
+      const t = step(L, sid).tool;
+      expect(W.rocheView({ ...t.values, ...t.start }).regime).toBe('safe');
+    }
   });
 
   test('the retired steps name where they went, in both languages', () => {

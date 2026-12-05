@@ -113,10 +113,11 @@ const WHY_RINGS = {
         return {
           level: 'error',
           message:
-            'Choose the pair “SL9, Jupiter”, leave the distance on “the real one”, then read “Rigid limit” and “Fluid limit” in planet radii (R).',
+            'Choose the pair “SL9, Jupiter”, then read “Rigid limit” and “Fluid limit” in planet radii (R).',
         };
       },
-      tool: RO({ system: 1, own: 1 }),
+      // The limits are what is read; the regime row would name the comet's pass, so the instrument opens away from it.
+      tool: RO({ system: 1, own: 1 }, [], { system: 1, own: 0, radii: 6 }),
     },
     {
       sid: 'phobos-predict',
@@ -139,7 +140,7 @@ const WHY_RINGS = {
       because:
         'The two limits for Mars’s and Phobos’s densities are 5,466 km (rigid) and 10,585 km (fluid) from the center of Mars; Phobos at 9,376 km lies between them, so only a body held together by gravity alone would be pulled apart.',
       // The instrument opens on the pair just read: Phobos's own readout names the regime it is in.
-      tool: RO({ system: 0 }, [], { system: 1, own: 1 }),
+      tool: RO({ system: 0 }, [], { system: 1, own: 0, radii: 6 }),
     },
     {
       sid: 'phobos-where',
@@ -209,7 +210,8 @@ const WHY_RINGS = {
       ],
       because:
         'A stream. In the run recorded for this investigation the clump was drawn out to about sixteen times its starting length, and the middle of it passed no farther than about 2.5 planet radii from the planet, nearer in some runs, depending on the step the engine takes. Its closest point lies inside both limits, so a clump held together only by its own gravity comes apart.',
-      tool: RO({ system: 1, own: 1 }),
+      // The readout names the regime of the distance it is set to; it opens at a distance outside both limits, not at the pass.
+      tool: RO({ system: 1, own: 1 }, [], { system: 1, own: 0, radii: 6 }),
     },
     {
       sid: 'the-clump-after-the-pass',
