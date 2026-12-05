@@ -205,10 +205,8 @@ const POPULATION_BRIGHT = {
 
 /** The lab, in the configuration a step wants it. */
 const lab = (extra = {}) => ({ id: 'stellar-lab', ...extra });
-
 /** The comparison stage. */
 const stage = (extra = {}) => ({ id: 'stellar-compare', ...extra });
-
 /**
  * The synthetic population.
  *
@@ -221,6 +219,9 @@ const stage = (extra = {}) => ({ id: 'stellar-compare', ...extra });
  * had its control quietly undo it.
  */
 const crowd = (extra = {}) => ({ id: 'stellar-population', ...extra });
+
+/** A step this lesson took over from a retired lesson, and what took its place (`to` null: it has none). */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 const A_UNIVERSE_OF_STARS = {
   id: 'a-universe-of-stars',
@@ -242,6 +243,62 @@ const A_UNIVERSE_OF_STARS = {
   prerequisites: [],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: false, areaSweep: false },
+  // The steps of Spectra Tell Temperature and Gravity, retired into this lesson
+  // (js/data/retiredInvestigations.js). The same four SDSS spectra are read here
+  // once; what that lesson asked of gravity needs the spectrum of a giant, which
+  // the bundled spectra do not include, so those steps have no successor.
+  retired: {
+    'a-thermometer-and-a-scale': gone(
+      'spectra-the-light-itself',
+      'What temperature and gravity each do to a spectrum, and what the four SDSS spectra are.',
+      'Qué hacen la temperatura y la gravedad a un espectro, y qué son los cuatro espectros del SDSS.'
+    ),
+    'the-deepest-balmer': gone(
+      'spectra-two-features',
+      'Which of the four stars has the deepest Hβ line.',
+      'Cuál de las cuatro estrellas tiene la línea Hβ más profunda.'
+    ),
+    'read-the-depths': gone(
+      'spectra-two-features',
+      'Read the depth of Hβ in the A star and in the M star.',
+      'Leer la profundidad de Hβ en la estrella A y en la M.'
+    ),
+    'the-opposite-orderings': gone(
+      'spectra-name-the-star',
+      'What it means that the Na D line deepens from the A star to the M star while Hβ becomes shallower.',
+      'Qué significa que la línea Na D se profundice de la estrella A a la M mientras Hβ se hace más débil.'
+    ),
+    'what-gravity-does': gone(
+      null,
+      'Which of a dwarf and a giant at one temperature shows the broader lines.',
+      'Cuál de una enana y una gigante a la misma temperatura muestra las líneas más anchas.'
+    ),
+    'the-pack-has-no-giant': gone(
+      'spectra-four-is-four',
+      'What the four spectra cannot show: they hold no giant to set against a dwarf.',
+      'Lo que los cuatro espectros no pueden mostrar: no incluyen ninguna gigante para ponerla frente a una enana.'
+    ),
+    'the-peak-of-the-a-star': gone(
+      'spectra-color-is-enough-here',
+      'The wavelength at which the A star’s light peaks, from Wien’s law, against the first sample of the dataset.',
+      'La longitud de onda en que alcanza su máximo la luz de la estrella A, según la ley de Wien, frente a la primera muestra del conjunto de datos.'
+    ),
+    'samples-across-the-doublet': gone(
+      null,
+      'How many samples the dataset keeps across the sodium doublet.',
+      'Cuántas muestras guarda el conjunto de datos a través del doblete del sodio.'
+    ),
+    'gravity-in-numbers': gone(
+      null,
+      'How many powers of ten the surface gravity of a one solar mass model falls between the start of its main sequence and the tip of its giant branch.',
+      'Cuántas potencias de diez cae la gravedad superficial de un modelo de una masa solar entre el comienzo de su secuencia principal y la punta de su rama de gigantes.'
+    ),
+    'resolved-or-not': gone(
+      null,
+      'Whether a spectrograph with a resolving power of 1,800 resolves the two sodium lines.',
+      'Si un espectrógrafo con poder de resolución de 1.800 resuelve las dos líneas del sodio.'
+    ),
+  },
   objectives: [
     'Tell mass, radius, temperature, luminosity and apparent brightness apart',
     'Read a position on an H-R diagram, including why temperature runs backwards',
@@ -1618,7 +1675,7 @@ const A_UNIVERSE_OF_STARS = {
       ],
       answer: 1,
       because:
-        'A G star. The other three each name a real feature and get its value wrong, which is why the readout settles it: the hydrogen depth is about 14%, not the 37% an A star gives; the sodium is about 9%, not the 23% of a K star; and the titanium oxide reads about 2%, which is no band at all — the M star in the comparison gives 13%. Four numbers, no color, and the class follows. Notice which ones did the work. Calcium and hydrogen together separate this star from a K star, and nothing about its overall brightness or its tilt was needed, or was even on the screen.',
+        'A G star. The other three each name a real feature and get its value wrong, which is why the readout settles it: the hydrogen depth is about 14%, not the 37% an A star gives; the sodium is about 9%, not the 23% of a K star; and the titanium oxide reads about 2%, which is no band at all — the M star in the comparison gives 13%. Four numbers, no color, and the class follows. Notice which ones did the work. Calcium and hydrogen together separate this star from a K star, and nothing about its overall brightness or its tilt was needed, or was even on the screen. The two lines run in opposite directions across the four, hydrogen falling from the A star to the M star (37, 14, 9 and 5%) while sodium rises (4, 9, 23 and 53%), so the depth of one line is not a thermometer.',
       tool: {
         id: 'spectra-identify',
         values: { star: 4, window: 1, reveal: 0 },

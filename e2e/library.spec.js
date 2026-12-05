@@ -125,8 +125,11 @@ test.describe('the default view', () => {
     const light = page.locator('#libResults .lib-group').first();
     await expect(light.locator('h2')).toHaveText('Light and stars');
     await expect(light.locator('h3')).toHaveText('In depth');
-    // 24 once Populations I and II is folded into Two Clusters, Two Ages.
-    await expect(light.locator('.lib-card')).toHaveCount(24);
+    // 24 once Populations I and II is folded into Two Clusters, Two Ages; 21
+    // once Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell
+    // Temperature and Gravity are folded into the lessons that teach the same
+    // ideas.
+    await expect(light.locator('.lib-card')).toHaveCount(21);
     await expect(page.locator('#libSequence')).toHaveValue('light-and-stars');
   });
 

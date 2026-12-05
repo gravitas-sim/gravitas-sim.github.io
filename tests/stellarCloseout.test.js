@@ -14,22 +14,10 @@ import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  READING_THE_HR_DIAGRAM as HR,
-  READING_THE_HR_DIAGRAM_ES as HR_ES,
-  READING_THE_HR_DIAGRAM_DEEPER as HR_DEEP,
-  READING_THE_HR_DIAGRAM_DEEPER_ES as HR_DEEP_ES,
-  A_STARS_LIFE_IN_NUMBERS as LIFE,
-  A_STARS_LIFE_IN_NUMBERS_ES as LIFE_ES,
-  A_STARS_LIFE_IN_NUMBERS_DEEPER as LIFE_DEEP,
-  A_STARS_LIFE_IN_NUMBERS_DEEPER_ES as LIFE_DEEP_ES,
   WHEN_A_STAR_EXPLODES as BOOM,
   WHEN_A_STAR_EXPLODES_ES as BOOM_ES,
   WHEN_A_STAR_EXPLODES_DEEPER as BOOM_DEEP,
   WHEN_A_STAR_EXPLODES_DEEPER_ES as BOOM_DEEP_ES,
-  SPECTRA_TELL_TEMPERATURE_AND_GRAVITY as SPEC,
-  SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_ES as SPEC_ES,
-  SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER as SPEC_DEEP,
-  SPECTRA_TELL_TEMPERATURE_AND_GRAVITY_DEEPER_ES as SPEC_DEEP_ES,
   INSTRUCTOR,
   SHADOWS,
   DEPTH,
@@ -39,24 +27,16 @@ import { trackBounds, stateAtEep } from '../js/stellar/tracks.js';
 import { outcomeView } from '../js/remnantsField.js';
 import { stepFingerprint } from '../js/investigations/progressBackup.js';
 import '../js/kernels/remnants/index.js';
-import { SPECTRAL_FEATURES, bandDepth } from '../js/stellar/spectrumIndex.js';
-import {
-  GRID,
-  SPECTRA,
-  SPECTRUM_IDS,
-  decodeSpectrum,
-} from '../js/data/spectra/sdssSpectra.js';
-import { radiusFromLuminosityAndTemperature } from '../js/stellar/geometry.js';
 import { nuclearTimescaleYr } from '../js/kernels/stellar/homology.js';
+import LIVES_DEEP from '../js/data/investigations/depth/lives-of-stars.js';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const LESSONS = [
-  [HR, HR_ES, HR_DEEP, HR_DEEP_ES],
-  [LIFE, LIFE_ES, LIFE_DEEP, LIFE_DEEP_ES],
-  [BOOM, BOOM_ES, BOOM_DEEP, BOOM_DEEP_ES],
-  [SPEC, SPEC_ES, SPEC_DEEP, SPEC_DEEP_ES],
+const LESSONS = [[BOOM, BOOM_ES, BOOM_DEEP, BOOM_DEEP_ES]];
+// The two deeper steps of Lives of Stars came from A Star's Life in Numbers.
+const all = [
+  ...LESSONS.flatMap(([l, , d]) => [...l.steps, ...d.steps]),
+  ...LIVES_DEEP.steps,
 ];
-const all = LESSONS.flatMap(([l, , d]) => [...l.steps, ...d.steps]);
 const step = sid => all.find(s => s.sid === sid);
 const near = (x, y, tol) => Math.abs(x - y) <= tol;
 
@@ -85,50 +65,10 @@ const ms = id =>
   trackBounds(id).segments.find(s => s.key === 'main-sequence').durationYr;
 const power = (a, b, ma, mb) => Math.log(ms(a) / ms(b)) / Math.log(mb / ma);
 
-describe('Reading the HR Diagram: the numbers the steps state', () => {
-  test('the white dwarf of 25,000 K and 0.01 solar luminosities is 0.0053 solar radii', () => {
-    const r = radiusFromLuminosityAndTemperature(0.01, 25000);
-    const s = step('the-size-of-a-white-dwarf');
-    expect(near(r, s.answer, s.tolerance)).toBe(true);
-    expect(near(r, 0.00533, 0.00002)).toBe(true);
-    // about 350 times the Sun's surface flux, and the area a hundredth over that
-    expect(near((25000 / 5772) ** 4, 352, 1)).toBe(true);
-  });
-  test('cluster A: a distance modulus of 12.10, 2630 parsecs; the grader refuses 12.5', () => {
-    expect(near(fits.A.dm, 12.1, 0.01)).toBe(true);
-    const s = step('distance-puts-it-there');
-    expect(s.validate({ dm: fits.A.dm }).level).toBe('ok');
-    expect(s.validate({ dm: 12.5 }).level).toBe('error');
-    const d = 10 ** ((fits.A.dm + 5) / 5);
-    const n = step('the-distance-in-parsecs');
-    expect(near(d, n.answer, n.tolerance)).toBe(true);
-    expect(Number(d.toPrecision(3))).toBe(n.answer);
-  });
-  test('binaries pull the fitted distance in by 2.6 percent and push the age to 2.06 Gyr', () => {
-    const pct = 100 * (1 - 10 ** ((fits.Ab.dm - fits.A.dm) / 5));
-    const n = step('what-binaries-do-to-the-fit');
-    expect(near(pct, n.answer, n.tolerance)).toBe(true);
-    expect(Number(pct.toPrecision(2))).toBe(n.answer);
-    expect(near(fits.Ab.age, 2.06, 0.01)).toBe(true);
-    expect(near(fits.A.age, 2.02, 0.01)).toBe(true);
-  });
-});
-
-describe('A Star’s Life in Numbers: the numbers the steps state', () => {
-  test('the main sequence is 9.88 Gyr for 1 solar mass and 8.65 Myr for 20; the graders accept the readout and refuse a Gyr for a Myr', () => {
+describe('Lives of Stars, deeper: the numbers the steps state', () => {
+  test('the main sequence is 9.88 Gyr for 1 solar mass and 8.65 Myr for 20', () => {
     expect(near(ms('m100') / 1e9, 9.878, 0.001)).toBe(true);
     expect(near(ms('m2000') / 1e6, 8.652, 0.001)).toBe(true);
-    expect(step('a-sun-like-life').validate({ sun: 9.9 }).level).toBe('ok');
-    expect(step('a-sun-like-life').validate({ sun: 41.9 }).level).toBe('error');
-    expect(step('a-heavy-life').validate({ heavy: 8.7 }).level).toBe('ok');
-    expect(step('a-heavy-life').validate({ heavy: 8700 }).level).toBe('error');
-  });
-  test('the ratio is 1140, a power of 2.3 of 20', () => {
-    const r = ms('m100') / ms('m2000');
-    const n = step('the-ratio');
-    expect(near(r, n.answer, n.tolerance)).toBe(true);
-    expect(Number(r.toPrecision(3))).toBe(n.answer);
-    expect(near(Math.log(r) / Math.log(20), 2.35, 0.01)).toBe(true);
   });
   test('the power is 3.23 between 1 and 2 solar masses, 2.08 from 5 to 10 and 1.44 from 10 to 20', () => {
     const k = power('m100', 'm200', 1, 2);
@@ -223,61 +163,6 @@ describe('When a Star Explodes: the numbers the steps state', () => {
     // the same energy from the kernel: efficiency 0.007, a tenth of the mass
     const kernel = nuclearTimescaleYr(1, 1) * 3.156e7 * 3.828e26;
     expect(near(kernel / E, 1, 0.01)).toBe(true);
-  });
-});
-
-describe('Spectra Tell Temperature and Gravity: the numbers the steps state', () => {
-  const depth = (id, f) =>
-    100 *
-    bandDepth(
-      decodeSpectrum(id),
-      SPECTRAL_FEATURES.find(x => x.id === f)
-    );
-  test('H-beta is deepest in the A star (36.6 percent) and 4.8 in the M star; the sodium doublet is deepest in the M star', () => {
-    expect(near(depth('a', 'hbeta'), 36.6, 0.05)).toBe(true);
-    expect(near(depth('m', 'hbeta'), 4.8, 0.05)).toBe(true);
-    const order = f =>
-      [...SPECTRUM_IDS].sort((x, y) => depth(y, f) - depth(x, f))[0];
-    expect(order('hbeta')).toBe('a');
-    expect(order('nad')).toBe('m');
-    expect(near(depth('m', 'nad'), 52.6, 0.1)).toBe(true);
-    const s = step('read-the-depths');
-    expect(s.validate({ a: 36.6, m: 4.8 }).level).toBe('ok');
-    expect(s.validate({ a: 4.8, m: 36.6 }).level).toBe('error');
-  });
-  test('the A star peaks at 369 nm, bluer than the first sample of the pack', () => {
-    const peak = 2.897771955e6 / SPECTRA.a.elodieTEff;
-    const n = step('the-peak-of-the-a-star');
-    expect(near(peak, n.answer, n.tolerance)).toBe(true);
-    expect(Number(peak.toPrecision(3))).toBe(n.answer);
-    expect(peak).toBeLessThan(GRID.firstA / 10);
-    expect(SPECTRA.a.elodieTEff).toBe(7852);
-  });
-  test('the doublet spans 1.47 samples of the pack and 1.82 resolution elements at R of 1800', () => {
-    const lambda = 5894.57;
-    const step_ = lambda * Math.LN10 * GRID.logStep;
-    const sep = 5897.558 - 5891.583;
-    const a = step('samples-across-the-doublet');
-    expect(near(sep / step_, a.answer, a.tolerance)).toBe(true);
-    expect(Number((sep / step_).toPrecision(3))).toBe(a.answer);
-    const b = step('resolved-or-not');
-    expect(near(sep / (lambda / 1800), b.answer, b.tolerance)).toBe(true);
-    expect(Number((sep / (lambda / 1800)).toPrecision(3))).toBe(b.answer);
-  });
-  test('surface gravity falls 4.6 dex from the start of the main sequence to the tip of the giant branch', () => {
-    const a = stateAtEep('m100', 'zams');
-    const b = stateAtEep('m100', 'rgb-tip');
-    const dex = Math.log10(
-      a.currentMassSun /
-        a.radiusSun ** 2 /
-        (b.currentMassSun / b.radiusSun ** 2)
-    );
-    const n = step('gravity-in-numbers');
-    expect(near(dex, n.answer, n.tolerance)).toBe(true);
-    expect(Number(dex.toPrecision(2))).toBe(n.answer);
-    expect(near(a.radiusSun, 0.884, 0.001)).toBe(true);
-    expect(near(b.radiusSun, 173, 0.5)).toBe(true);
-    expect(near(b.currentMassSun, 0.954, 0.001)).toBe(true);
   });
 });
 

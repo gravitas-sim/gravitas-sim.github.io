@@ -1518,30 +1518,6 @@
       "decision": "unreviewed",
       "leakFree": false
     },
-    "reading-the-hr-diagram": {
-      "centralExperimentId": "ce.reading-the-hr-diagram",
-      "object": "panel:cluster-fit",
-      "control": "cluster-fit/feh",
-      "quantity": "the distance modulus of cluster A from a fit of isochrones at the assumed metallicity, in magnitudes: 12.10 at [Fe/H] -0.25 (2.6 kiloparsecs) and 12.43 at 0, the metallicity being stated and never fitted",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-region", "distance-puts-it-there"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
-    "a-stars-life-in-numbers": {
-      "centralExperimentId": "ce.a-stars-life-in-numbers",
-      "object": "panel:stellar-evolution",
-      "control": "stellar-evolution/track",
-      "quantity": "how long the main-sequence phase of a model star lasts, from the MIST tracks: 9.88 billion years for a star of 1 solar mass and 8.65 million for 20, a ratio of about 1,140",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-lives-longer", "a-heavy-life"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
     "when-a-star-explodes": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
@@ -1554,18 +1530,6 @@
       "evidenceFrom": "model",
       "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
-    },
-    "spectra-tell-temperature-and-gravity": {
-      "centralExperimentId": "ce.spectra-tell-temperature-and-gravity",
-      "object": "panel:spectra-compare",
-      "control": "spectra-compare/named",
-      "quantity": "the depth of a line in each of four observed SDSS spectra: H-beta deepest in the A star and the sodium doublet deepest in the M star, so one line is not a thermometer",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["the-deepest-balmer", "the-opposite-orderings"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
     },
     "why-we-cannot-see-earth": {
       "centralExperimentId": "ce.why-we-cannot-see-earth",

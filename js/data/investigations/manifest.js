@@ -276,9 +276,10 @@ export const MANIFEST = [
     duration: '80-100 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/lives-of-stars.webp',
+    depths: 3,
     stepCount: 33,
     gradedCount: 27,
-    objectiveCount: 7,
+    objectiveCount: 8,
   },
   {
     id: 'twelve-nights',
@@ -1174,9 +1175,9 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/two-clusters-two-ages.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
-    objectiveCount: 6,
+    stepCount: 11,
+    gradedCount: 9,
+    objectiveCount: 7,
   },
   {
     id: 'weighing-the-stars-for-real',
@@ -1465,32 +1466,6 @@ export const MANIFEST = [
     objectiveCount: 4,
   },
   {
-    id: 'reading-the-hr-diagram',
-    title: 'Reading the HR Diagram',
-    subtitle:
-      'What the regions of the diagram are, how a distance puts a star on it, and why the main sequence is a band and not a line',
-    duration: '6-8 min',
-    level: 'Introductory to upper-level astronomy',
-    thumbnail: 'images/investigations/reading-the-hr-diagram.webp',
-    depths: 3,
-    stepCount: 5,
-    gradedCount: 3,
-    objectiveCount: 4,
-  },
-  {
-    id: 'a-stars-life-in-numbers',
-    title: 'A Star’s Life in Numbers',
-    subtitle:
-      'How long a star lives on the main sequence, read from the MIST tracks, why the heaviest die first, and how a cluster’s turnoff is a clock',
-    duration: '8-12 min',
-    level: 'Introductory to upper-level astronomy',
-    thumbnail: 'images/investigations/a-stars-life-in-numbers.webp',
-    depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
-    objectiveCount: 4,
-  },
-  {
     id: 'when-a-star-explodes',
     title: 'When a Star Explodes',
     subtitle:
@@ -1498,20 +1473,6 @@ export const MANIFEST = [
     duration: '6-10 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/when-a-star-explodes.webp',
-    depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
-    objectiveCount: 4,
-  },
-  {
-    id: 'spectra-tell-temperature-and-gravity',
-    title: 'Spectra Tell Temperature and Gravity',
-    subtitle:
-      'Four real SDSS spectra, what the depth of a line says about temperature, what a spectrum would say about gravity, and what the spectrograph can resolve',
-    duration: '6-8 min',
-    level: 'Introductory to upper-level astronomy',
-    thumbnail:
-      'images/investigations/spectra-tell-temperature-and-gravity.webp',
     depths: 3,
     stepCount: 6,
     gradedCount: 4,

@@ -151,7 +151,7 @@ export const LESSON_BANDS = Object.freeze({
   'what-is-a-gravitational-wave': { core: 'medium' },
   'listening-to-spacetime': { core: 'long' },
   'a-universe-of-stars': { core: 'long' },
-  'lives-of-stars': { core: 'long' },
+  'lives-of-stars': { core: 'long', quantitative: 'long', advanced: 'long' },
   'twelve-nights': { core: 'medium' },
   'power-law-gravity': { core: 'long' },
   'color-and-temperature': {

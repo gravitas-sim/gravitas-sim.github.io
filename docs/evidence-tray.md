@@ -153,5 +153,4 @@ compare a number the student committed with the one they read.
 | the-clock-that-drifts | 1 | 0 |
 | deep-or-wide | 1 | 0 |
 | two-telescopes-one-question | 1 | 0 |
-| a-stars-life-in-numbers | 1 | 0 |
 | when-a-star-explodes | 1 | 0 |

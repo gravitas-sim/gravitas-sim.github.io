@@ -1,30 +1,30 @@
 {
   "version": "December 2026",
   "generated": "2026-12-05",
-  "documents": 1211,
+  "documents": 1184,
   "inventory": {
-    "documents": 1211,
+    "documents": 1184,
     "byLocale": {
-      "en": 553,
-      "es": 658
+      "en": 541,
+      "es": 643
     },
     "byKind": {
       "general": 2,
-      "guide": 253,
-      "key": 828,
-      "notes": 123,
+      "guide": 247,
+      "key": 810,
+      "notes": 120,
       "worksheet": 5
     },
     "byVariant": {
       "activity": 12,
-      "depth": 566,
-      "full": 492,
+      "depth": 554,
+      "full": 480,
       "general": 18,
-      "notes": 123
+      "notes": 120
     }
   },
   "sourceFiles": 319,
-  "sourceDigest": "939ed9e854324b5d44223ca9cf03ae0ab2bb59a0690c090fffaad671f26ce11b",
+  "sourceDigest": "2227391e572a76c97ca89b3150a604f1894125e5a35d0fb7546f5948ce720e57",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -52,7 +52,7 @@
     "js/data/instructorLabels.js": "e43910350dbc39fc464736852d20357a95adf5b633325ebfdfdeabbb6b029fc7",
     "js/data/investigations.js": "7f6a5cc9ff0e558cd409897558206a35bcf117ce83e0ce1f77fb5d8d3ea24b58",
     "js/data/investigations/a-lens-passing-by.js": "acf7fb524e06a6e1c07af26f8b676d366875cb26204a451120ee733651a02056",
-    "js/data/investigations/a-universe-of-stars.js": "7396bab5399078b60a2f03d7f37f9d98263b8877e7931d313453109332a176fe",
+    "js/data/investigations/a-universe-of-stars.js": "ce4d5b224107b1259041e6f94d56aa888e2b2f0dd29b7782b368574a056d83b5",
     "js/data/investigations/a-variable-star-from-frames.js": "329f88c43a63e7bb3b0b122836becf5b5f91fae409dce26b54e5439a4e44f555",
     "js/data/investigations/atmosphere-sequence.js": "918611ed55ba4ee6a4476d7c70a22cbae188744c0d1a5408a8c679a9cd2a231c",
     "js/data/investigations/bending-light.js": "b5c8699d4362d0c9e65ca4232621962f780d95c099605badb2d33cd330de5f4b",
@@ -63,7 +63,7 @@
     "js/data/investigations/butterfly-effect.js": "ea13191046a74c1bfca58170efcea8def1e0d16e8a86ff454ad60ad1828e6ffe",
     "js/data/investigations/catalog.js": "c24c233767ebd28a49066263de0c3db6eca72298a925e62ece364eec38dfc04f",
     "js/data/investigations/cluster-membership.js": "9bb267a116678c9db303c59b5083c86623b23522cadcd830bb0d2aed523a6a8a",
-    "js/data/investigations/cluster-sequence.js": "1bd8fee35a3aa87b976f6787f71fa6ef177967dbb0e39cf4506b12f6e3102db3",
+    "js/data/investigations/cluster-sequence.js": "9b05caed09060c8d32ed49053105da968e4bda89783a190602d49110ba2ac22e",
     "js/data/investigations/color-and-temperature.js": "f67a101878364dbc1309f0fc17de01632699a93a64d0c411d7c3fe6613061aa5",
     "js/data/investigations/depth/a-lens-passing-by.js": "812e2dca2dfdc7a416554c59b64b6cd6e699b82a43aa23c30a4e288e91851439",
     "js/data/investigations/depth/a-variable-star-from-frames.js": "c4f2e754c77bbc614562c9581bfc42a80c92b0ad38099f9896e29cd68da8b3c9",
@@ -149,10 +149,10 @@
     "js/data/investigations/depth/why-venus-is-hot.js": "8c7a9c8180632d298b52cdf1371392c0469d128779c98cd6d84b2f87fbe6ef5e",
     "js/data/investigations/design-the-schedule.js": "4c1cb2ebdcd7746d27d8ef5992bcab1497a1f1b2577f1166136340ee651693ec",
     "js/data/investigations/detect-this-planet.js": "30c06e1d2fcd4f5770d5f86d308cf55cfaa212565a7f11ce8f0a10583c429aa7",
-    "js/data/investigations/discovery.js": "9eb2f861091d910618163472f6b347c81d2e0eb1caa823e5ca9b5a75de496fa4",
+    "js/data/investigations/discovery.js": "01dfaae7cc7ee9f4c02b06aae44bb0968493d9119c437e0de8995661318f5785",
     "js/data/investigations/einstein-rings-and-arcs.js": "f812b34d131be6830a3e4d1be363cbb0010f0f9048f5ce1c6f8a9925c3471897",
     "js/data/investigations/es/a-lens-passing-by.js": "9f341a46e06db9cf8c17467a8bde8eb392425d6eeba94f1f131ff1e7babcec36",
-    "js/data/investigations/es/a-universe-of-stars.js": "be42c497316582f4180ad35e3156bdf5e6ee72a529dde11997b9ca2b9ac88a43",
+    "js/data/investigations/es/a-universe-of-stars.js": "950774944e753008e71ab74abd78d2a0592f35dd442173f31043e258218487ef",
     "js/data/investigations/es/a-variable-star-from-frames.js": "e47ee213044fbf8dc7b88a44558c779e6de56736e11807cb41f63e9170bb0d4c",
     "js/data/investigations/es/atmosphere-sequence.js": "d3d55eea4d308f8508b61e839f6bbeffcf3e3d30e700ebd55888052bb9c2e017",
     "js/data/investigations/es/bending-light.js": "f829d275b78b89ffcbf678ffd4b4f9980cbb531a5bc3ce80b9bbd6b5b31abb65",
@@ -177,7 +177,7 @@
     "js/data/investigations/es/leavitts-law.js": "0d1bd0d90f08aa97e38332b076ec13b6628e2923fc22dbf9991c09244731f5a9",
     "js/data/investigations/es/lines-and-motion.js": "cd8efb2a1d74ec7b83d0c6d5a124fed48ad99bb2b8d36ed1f07c15d118b5aa9f",
     "js/data/investigations/es/listening-to-spacetime.js": "5701ab8dcbaeddb111bedc25fcfa2086683401767d306f862174c9b6fb8967de",
-    "js/data/investigations/es/lives-of-stars.js": "2bdaad01a6b81590f5ceb77c8b862ea09ab01b0e36bd6758246a5daeac12c2e4",
+    "js/data/investigations/es/lives-of-stars.js": "9c7689539f9d7c8e1895fc20e179f71d09327fc2b041dca88f105e7281339c68",
     "js/data/investigations/es/measurement-sequence.js": "2ffaedca952565c8220ab319caa4c0af9324c3ea40706e6909a52ca274b354d9",
     "js/data/investigations/es/missing-mass.js": "5e79c0e3fdecb6ebc0e5d72ad6569718542beb01b9c5d3f4991ed3c408bafb6d",
     "js/data/investigations/es/orbital-energy.js": "b08111838b778465e5b9c6fda65a89b7c72121712d759b989d0c8ae9d6e6f643",
@@ -233,7 +233,7 @@
     "js/data/investigations/leavitts-law.js": "3d76bc9013d1efd087560f9e24de237f64858df9f8fd77cd81c4bbdb323a59a9",
     "js/data/investigations/lines-and-motion.js": "5afb86ec941a116b3d1fa729e296af0dbb4468b0d88656ce2233c1c81220115d",
     "js/data/investigations/listening-to-spacetime.js": "76a1b93aa70040f56c8116b49c13f0474560add98f80cd760a047e2c5c22e65e",
-    "js/data/investigations/lives-of-stars.js": "54d6322dd5073ad5ef526b6ca4e2a039630ba2aabb636fb99cd7c55e3ea55c81",
+    "js/data/investigations/lives-of-stars.js": "f674bc9ec3edbd7b3d947994504b3b9b43c5bda27ed3d1b8f15c914a88e62fcd",
     "js/data/investigations/measurement-sequence.js": "ffa720de3afeb79a8a289f707aa8044ce1ca6def46ceeb47775246f9818024f8",
     "js/data/investigations/measuring-the-moon.js": "d675e7c4e87a868370d2b5b5487d2598512b3350d8f678ded2740efcba6650b2",
     "js/data/investigations/missing-mass.js": "34a5f6c5ec1376886dfb75cb367f70c0a1546cd4f36f9e4606350f91c88b8496",
@@ -259,9 +259,9 @@
     "js/data/investigations/standard-candles.js": "a7039768ef77a0b5c1abb677f6ad438a15448ec6c76d03a7079e3075dcd58de9",
     "js/data/investigations/stellar-activity-guides.js": "242b353833528e6bfb54c6b14b1766513c5db846d671127c3c2c2eedcb9d7f0f",
     "js/data/investigations/stellar-activity-sequence.js": "06ec24b935854ce4b667c11d2021d5d44fa847ff4db7cd7c782a53845d0c0fc1",
-    "js/data/investigations/stellar-sequence.js": "08b1153de7cc9e996012d0272bec6968074da886c2832b201c4c1b4f50cf5bf8",
+    "js/data/investigations/stellar-sequence.js": "46cdec9e4dfa4fd940a3bf0e4ebf17a391946074080b3f8f2935bc61da769a9e",
     "js/data/investigations/strategy-sequence.js": "4efc3907f5c9c6675214aed55fcbce4a8e2fc5138b8dcee61ebfedd31e1fa8e0",
-    "js/data/investigations/summaries.js": "2e4051d72a032fcecd34dd36fb2364c11e888f8486234ff6f89087b63584285f",
+    "js/data/investigations/summaries.js": "5f7705b3f36bac13a54e63242be9f5c837b24f6811e9ffad6bf0046f56e1ed56",
     "js/data/investigations/survey-sequence.js": "c9480f0286e00985c0bd2457370782af4f12ada1e46535812fc4d73b60da1447",
     "js/data/investigations/telescope-sequence.js": "af7bdda30d733e1772948bb1a1792161c5bcbd5e21a3f1503af86150f4cff870",
     "js/data/investigations/the-beat-of-a-star.js": "9687e7dbc7159e3d669fe275b4b50f6708eb46c13fbe251ce6cdb5eabee63d80",
@@ -346,5 +346,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "4cec818d0f6e1e444c7f722494cefd58999e513f59408e278c1c564233527e8c"
+  "contentDigest": "1153baded43726c338e32eaa2b4afa9149e06e7e39b125a278c8cf043ec10811"
 }

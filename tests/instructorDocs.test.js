@@ -280,15 +280,16 @@ describe('the document inventory', () => {
     // 1200 after the four exoplanet closeout investigations (Prompt 231): eleven more for each, as for any lesson with three depths.
     // 1222 after How far, and how sure? and What Gaia does not see (Prompt 233 Part B): eleven more for each, as for any lesson with three depths.
     // 1211 after the cluster lessons (Populations I and II folded into Two Clusters, Two Ages): eleven fewer, as for any lesson with three depths.
-    expect(inv.documents).toBe(1211);
-    expect(inv.byLocale).toEqual({ en: 553, es: 658 });
+    // 1184 after the HR diagram and evolution lessons (Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell Temperature and Gravity retired into others; Lives of Stars gains a deeper layer): twenty-seven fewer: eleven for each of the three lessons retired, and six more for the quantitative and advanced keys of Lives of Stars.
+    expect(inv.documents).toBe(1184);
+    expect(inv.byLocale).toEqual({ en: 541, es: 643 });
     expect(inv.byKind.notes).toBe(INVESTIGATIONS.length);
     expect(inv.byVariant).toEqual({
       activity: 12,
-      depth: 566,
-      full: 492,
+      depth: 554,
+      full: 480,
       general: 18,
-      notes: 123,
+      notes: 120,
     });
   });
 
@@ -316,7 +317,7 @@ describe('the document inventory', () => {
     const withDepth = INVESTIGATIONS.filter(
       i => withAllDepths(i).steps.length !== i.steps.length
     ).map(i => i.id);
-    expect(withDepth.length).toBe(97);
+    expect(withDepth.length).toBe(95);
     // A key for each depth the lesson offers: three for most, two for Design
     // the Schedule, whose upper depth (Prompt 214) has no quantitative layer.
     let keys = 0;

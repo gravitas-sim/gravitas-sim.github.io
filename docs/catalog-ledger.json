@@ -755,23 +755,14 @@
       "format": "lesson",
       "title": "A Star’s Life in Numbers",
       "source": [
-        "js/data/investigations/a-stars-life-in-numbers.js",
-        "js/data/investigations/depth/a-stars-life-in-numbers.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/a-stars-life-in-numbers.js",
-        "js/data/investigations/es/a-stars-life-in-numbers.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": [
-        "js/clusterFitWidgets.js",
-        "js/stellarEvolutionWidgets.js"
-      ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 3 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 15 }],
+      "sequences": [],
       "courses": [
         { "id": "stellar-astrophysics", "position": 3 },
         { "id": "upper-level-modules", "position": 1 }
@@ -780,23 +771,64 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-02",
+          "owner": 382,
+          "note": "Open: the course items stellar-astrophysics:437 and upper-level-modules:482 are withdrawn by the course prompt (lives-of-stars is item 427 and 436 of the same courses); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps. The prediction is predict-massive-lifetime there.",
+        "Q2": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps. The exponent is the quantitative step the-slope-changes of lives-of-stars, which keeps its id and its answer.",
+        "Q4": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps.",
+        "Q5": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the survivor (382): the 1 and 20 solar mass pair is read once, at predict-massive-lifetime (a prediction) and massive-versus-sun (the readings).",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-17); editorial pass still OPEN.",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into lives-of-stars (register D-R4-375-05, outcome A, class R; applied under D-R4-382-02): its seven steps that read or restate the 1 and 20 solar mass pair are written into that lesson's `retired` map with predict-massive-lifetime and massive-versus-sun as successors, its two other deeper steps (the-slope-changes, the-turnoff-as-a-clock) are now deeper steps of lives-of-stars under the same ids, `/#investigation=a-stars-life-in-numbers` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "step_revisions": [
+        {
+          "sid": "fuel-and-rate",
+          "change": "RETIRED to predict-massive-lifetime in lives-of-stars."
+        },
+        {
+          "sid": "which-lives-longer",
+          "change": "RETIRED to predict-massive-lifetime in lives-of-stars (its answer was in its summary; the survivor predicts first)."
+        },
+        {
+          "sid": "a-sun-like-life",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "a-heavy-life",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "why-the-heavy-one-is-short",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "what-the-lifetimes-say",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "the-ratio",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars (the survivor reads both lifetimes in one step)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "cd46dba1fe037de13dfa385bd32a33773a9008493770d1d3167b299843eedd81"
     },
     {
       "id": "investigation:a-universe-of-stars",
@@ -880,11 +912,15 @@
         {
           "sid": "predict-who-lives-longer",
           "change": "REWORDED: the fuel-leaving argument moved to the because; the stale step number corrected from 15 to 13."
+        },
+        {
+          "sid": "spectra-name-the-star",
+          "change": "REWORDED (382): its answer, after the choice, adds one sentence that hydrogen and sodium run in opposite directions across the four; task and answer unchanged."
         }
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "0351e4d57c6ff99a5f1dc03b6475477d88d2b469fc91d0429f4db0410b04e63d"
+      "hash": "ff6fb7ede9bdf06e090a78506e654a6e872d60fcd2fc46dd9ace55d61dcd9a13"
     },
     {
       "id": "investigation:a-variable-star-from-frames",
@@ -2336,7 +2372,7 @@
       "spanish_steps": { "core": 6, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 19 },
+        { "id": "light-and-stars", "position": 16 },
         { "id": "observing-and-measuring", "position": 25 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -3041,7 +3077,7 @@
       "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 18 },
+        { "id": "light-and-stars", "position": 15 },
         { "id": "observing-and-measuring", "position": 24 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -4168,7 +4204,7 @@
       "spanish_steps": { "core": 9, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 21 },
+        { "id": "light-and-stars", "position": 18 },
         { "id": "galaxies-and-the-universe", "position": 10 }
       ],
       "courses": [
@@ -4406,14 +4442,22 @@
       "kind": "investigation",
       "format": "lesson",
       "title": "Lives of Stars",
-      "source": ["js/data/investigations/lives-of-stars.js"],
-      "shadows": ["js/data/investigations/es/lives-of-stars.js"],
+      "source": [
+        "js/data/investigations/depth/lives-of-stars.js",
+        "js/data/investigations/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
+      ],
+      "shadows": [
+        "js/data/investigations/depth/es/lives-of-stars.js",
+        "js/data/investigations/es/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
+      ],
       "instrument_files": [
         "js/stellarEvolutionWidgets.js",
         "js/stellarWidgets.js"
       ],
-      "depths": { "core": 33, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 33, "deeper": 0 },
+      "depths": { "core": 33, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 33, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 5 }],
       "courses": [
@@ -4534,11 +4578,19 @@
         {
           "sid": "the-lifecycle-argument",
           "change": "REWORDED: asks for two readings cited by name; rubric updated."
+        },
+        {
+          "sid": "the-slope-changes",
+          "change": "ADDED as a quantitative step (382), from A Star's Life in Numbers, id and answer unchanged; it gets a decision and a hint."
+        },
+        {
+          "sid": "the-turnoff-as-a-clock",
+          "change": "ADDED as an advanced step (382), from A Star's Life in Numbers, id and answer unchanged; the panel is the evolution playback, the age is given in the step."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a0cba2965388e64bbe29ee5a4a4fcbd0f9e6bcab92585f500d9d2b64489dad70"
+      "hash": "d5e25a4f6775bfcab1df26f44f0abb3377c09693707f30cd893e79cc4ee92437"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -5796,7 +5848,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fbcd46d0cb0d64d689248a2e3d8703f8196fdc83bd5ecec8d95b61fc8934fbbc"
+      "hash": "6cfaa368f0410350d9cb57e1ec605a24d1aa8b0d80c277130b338dba46ba8b44"
     },
     {
       "id": "investigation:power-law-gravity",
@@ -6054,42 +6106,81 @@
       "format": "lesson",
       "title": "Reading the HR Diagram",
       "source": [
-        "js/data/investigations/depth/reading-the-hr-diagram.js",
-        "js/data/investigations/reading-the-hr-diagram.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/reading-the-hr-diagram.js",
-        "js/data/investigations/es/reading-the-hr-diagram.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": ["js/clusterFitWidgets.js", "js/stellarWidgets.js"],
-      "depths": { "core": 5, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 5, "deeper": 3 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 14 }],
+      "sequences": [],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 382,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-01",
+          "owner": 382,
+          "note": "Open: the course item stellar-astrophysics:229 is withdrawn by the course prompt (item 480 of the same course is the survivor); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps. The prediction the lesson lacked is which-way-the-stars-move there (a choice made before the shift is read).",
+        "Q2": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps.",
+        "Q4": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps. The student reads the fit themselves at fit-a.",
+        "Q5": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the successor (382): distance-puts-it-there opened on the answer 12.10 in its message and field; which-way-the-stars-move asks first and fit-a reads it.",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into two-clusters-two-ages (register D-R4-375-03, outcome A, class R; applied under D-R4-382-01): its eight steps are written into that lesson's `retired` map (a successor where one exists, null for the star D steps, which A Universe of Stars teaches at hot-and-faint), `/#investigation=reading-the-hr-diagram` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record (js/data/retiredInvestigations.js).",
+      "step_revisions": [
+        {
+          "sid": "two-numbers-one-picture",
+          "change": "RETIRED with no successor here: A Universe of Stars teaches the regions of the diagram (the-two-axes to classify-from-position)."
+        },
+        {
+          "sid": "which-region",
+          "change": "RETIRED with no successor here: star D is read once, at predict-hot-and-faint, hot-and-faint and classify-from-position of a-universe-of-stars."
+        },
+        {
+          "sid": "distance-puts-it-there",
+          "change": "RETIRED to which-way-the-stars-move in two-clusters-two-ages (the distance modulus is read at fit-a; the step is now a choice on which way the shift moves the stars, asked before it)."
+        },
+        {
+          "sid": "a-band-not-a-line",
+          "change": "RETIRED to add-binaries in two-clusters-two-ages (predicted at predict-the-binaries)."
+        },
+        {
+          "sid": "what-the-diagram-gives",
+          "change": "RETIRED to what-a-fit-gives in two-clusters-two-ages."
+        },
+        {
+          "sid": "the-size-of-a-white-dwarf",
+          "change": "RETIRED with no successor here: the radius of star D is not asked again."
+        },
+        {
+          "sid": "the-distance-in-parsecs",
+          "change": "RETIRED to fit-a in two-clusters-two-ages (which states the distance in kiloparsecs)."
+        },
+        {
+          "sid": "what-binaries-do-to-the-fit",
+          "change": "RETIRED to add-binaries in two-clusters-two-ages."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "701223a398d769ec759497f9587972a0393b91c9b204961b38af16a804173727"
     },
     {
       "id": "investigation:refitting-a-transit",
@@ -6535,23 +6626,14 @@
       "format": "lesson",
       "title": "Spectra Tell Temperature and Gravity",
       "source": [
-        "js/data/investigations/depth/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/es/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": [
-        "js/stellarEvolutionWidgets.js",
-        "js/stellarSpectraWidgets.js"
-      ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 13 }],
+      "sequences": [],
       "courses": [
         { "id": "stellar-astrophysics", "position": 0 },
         { "id": "upper-level-modules", "position": 1 }
@@ -6560,23 +6642,81 @@
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-03",
+          "owner": 382,
+          "note": "Open: the course item stellar-astrophysics:167 is withdrawn and upper-level-modules:529 is re-pointed by the course prompt (a-universe-of-stars is item 219 of the same course); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        },
+        {
+          "ref": "D-R4-382-03",
+          "owner": 382,
+          "note": "No lesson shows pressure broadening (how gravity widens a line) and none is added: it needs the spectrum of a giant to set against a dwarf, which is new data. Spectral resolution and sampling are taught by why-two-lines-become-one (resolving power and sampling); what-a-telescope-resolves teaches angular resolution only."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q2": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps. The gravity half is not carried anywhere: the evolution playback it rested on was unrelated to the spectra.",
+        "Q4": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q5": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the survivor (382): the opposite ordering of hydrogen and sodium was stated in the body of the-opposite-orderings; it is now a sentence in the answer of spectra-name-the-star, after the choice.",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into a-universe-of-stars (register D-R4-375-02, outcome A, class R; applied under D-R4-382-03): the temperature half of its ten steps is written into that lesson's `retired` map with successors among the steps that read the same four SDSS spectra, the gravity half and the two sampling steps retire with no successor, `/#investigation=spectra-tell-temperature-and-gravity` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "step_revisions": [
+        {
+          "sid": "a-thermometer-and-a-scale",
+          "change": "RETIRED to spectra-the-light-itself in a-universe-of-stars."
+        },
+        {
+          "sid": "the-deepest-balmer",
+          "change": "RETIRED to spectra-two-features in a-universe-of-stars."
+        },
+        {
+          "sid": "read-the-depths",
+          "change": "RETIRED to spectra-two-features in a-universe-of-stars."
+        },
+        {
+          "sid": "the-opposite-orderings",
+          "change": "RETIRED to spectra-name-the-star in a-universe-of-stars (whose answer, after the choice, now says that hydrogen and sodium run in opposite directions across the four)."
+        },
+        {
+          "sid": "what-gravity-does",
+          "change": "RETIRED with no successor: the gravity half needs a giant spectrum, which the pack does not hold."
+        },
+        {
+          "sid": "the-pack-has-no-giant",
+          "change": "RETIRED to spectra-four-is-four in a-universe-of-stars."
+        },
+        {
+          "sid": "the-peak-of-the-a-star",
+          "change": "RETIRED to spectra-color-is-enough-here in a-universe-of-stars."
+        },
+        {
+          "sid": "samples-across-the-doublet",
+          "change": "RETIRED with no successor: resolution and sampling are taught by why-two-lines-become-one."
+        },
+        {
+          "sid": "gravity-in-numbers",
+          "change": "RETIRED with no successor: the gravity half needs a giant spectrum."
+        },
+        {
+          "sid": "resolved-or-not",
+          "change": "RETIRED with no successor: resolution and sampling are taught by why-two-lines-become-one."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "90971e3cd9e6176f71c8aacc5f537e86b61845bb07caf1ff3f6f419c2ae41c40"
     },
     {
       "id": "investigation:standard-candles",
@@ -7177,7 +7317,7 @@
       "spanish_steps": { "core": 7, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 22 },
+        { "id": "light-and-stars", "position": 19 },
         { "id": "galaxies-and-the-universe", "position": 12 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 2 }],
@@ -8201,8 +8341,8 @@
         "js/clusterFitWidgets.js",
         "js/stellarEvolutionWidgets.js"
       ],
-      "depths": { "core": 10, "quantitative": 3, "advanced": 7 },
-      "spanish_steps": { "core": 10, "deeper": 10 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 7 },
+      "spanish_steps": { "core": 11, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 12 }],
       "courses": [{ "id": "stellar-astrophysics", "position": 3 }],
@@ -8307,11 +8447,15 @@
         {
           "sid": "what-an-age-is",
           "change": "REWORDED: gains the closing sentence of Populations I and II (motion is not drawn here; the tracks are for the Sun's composition, so a turnoff mass is a bound)."
+        },
+        {
+          "sid": "which-way-the-stars-move",
+          "change": "INSERTED (382): a choice, before fit-a, on which way the distance modulus moves every star; takes the idea of Reading the HR Diagram (a star twice as far looks four times fainter). Its eight retired steps are in the `retired` map."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7c7ce08043616da672d1ab20fa0f1b5ab67c4291b6606fbc9c10ebff69b00ed2"
+      "hash": "f71a72b9e71ed5febb079caaecebf63339ab0aad71f2fe4cf906981679f69c84"
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -8501,7 +8645,7 @@
       "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 16 },
+        { "id": "light-and-stars", "position": 13 },
         { "id": "observing-and-measuring", "position": 22 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -8827,7 +8971,7 @@
       "spanish_steps": { "core": 7, "deeper": 11 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 17 },
+        { "id": "light-and-stars", "position": 14 },
         { "id": "observing-and-measuring", "position": 23 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -9547,7 +9691,7 @@
       "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 20 }],
+      "sequences": [{ "id": "light-and-stars", "position": 17 }],
       "courses": [
         { "id": "stellar-astrophysics", "position": 4 },
         { "id": "upper-level-modules", "position": 1 }
@@ -9604,7 +9748,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3b4c12eaf5dbc0d2a73b5b3e2ca3f0425f4df6ff23bc782ff19b6fe450e2e054"
+      "hash": "26269142d9b287bfc7bf9ec0cd544a5ab52bae71f4295affb537b0ac6935b1b5"
     },
     {
       "id": "investigation:when-orbits-lock",
@@ -9881,7 +10025,7 @@
       "spanish_steps": { "core": 9, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 23 },
+        { "id": "light-and-stars", "position": 20 },
         { "id": "galaxies-and-the-universe", "position": 9 }
       ],
       "courses": [

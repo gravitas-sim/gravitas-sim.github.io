@@ -324,7 +324,8 @@ describe('the service worker manifest is current', () => {
     // 62 with the four exoplanet closeout investigations (Prompt 231, D-R10-231-01): lessons are never precached.
     // 64 with the two Gaia investigations (Prompt 233, D-R10-233-08): lessons are never precached.
     // 63 with populations-i-and-ii retired into two-clusters-two-ages: its English body was never precached.
-    const NEVER_PRECACHED_LESSONS = 63;
+    // 60 with reading-the-hr-diagram, a-stars-life-in-numbers and spectra-tell-temperature-and-gravity retired into others: their English bodies were never precached either.
+    const NEVER_PRECACHED_LESSONS = 60;
     expect(bodies.length + NEVER_PRECACHED_LESSONS).toBe(MANIFEST.length);
   });
 
