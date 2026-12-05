@@ -90,6 +90,7 @@ import TWO_PERIODOGRAMS from './investigations/two-periodograms.js';
 import SAMPLING_A_POSTERIOR from './investigations/sampling-a-posterior.js';
 import MEASUREMENT_LESSONS from './investigations/measurement-sequence.js';
 import SATELLITE_LESSONS from './investigations/satellite-sequence.js';
+import WHY_RINGS from './investigations/why-rings.js';
 import ATMOSPHERE_LESSONS from './investigations/atmosphere-sequence.js';
 import PLANETS_LESSONS from './investigations/planets-sequence.js';
 import EXPOSURE_LESSONS from './investigations/exposure-sequence.js';
@@ -217,7 +218,10 @@ export const INVESTIGATIONS = [
   TWO_PERIODOGRAMS,
   SAMPLING_A_POSTERIOR,
   ...MEASUREMENT_LESSONS,
-  ...SATELLITE_LESSONS,
+  // Why Rings? has a file of its own (the shared satellite file is at its line ceiling) and keeps its place, second.
+  ...SATELLITE_LESSONS.slice(0, 1),
+  WHY_RINGS,
+  ...SATELLITE_LESSONS.slice(1),
   ...ATMOSPHERE_LESSONS,
   ...PLANETS_LESSONS,
   ...TELESCOPE_LESSONS,

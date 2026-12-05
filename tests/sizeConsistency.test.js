@@ -296,7 +296,7 @@ describe('the Roche pass: the clump passes 1.3 of the planet’s model radii', (
     }
     expect(close(best / R, 1.3, TOL.pass)).toBe(true);
     const lesson = readFileSync(
-      'js/data/investigations/satellite-sequence.js',
+      'js/data/investigations/why-rings.js',
       'utf8'
     );
     // The orbit's closest point is 1.3; what the engine's step makes of the

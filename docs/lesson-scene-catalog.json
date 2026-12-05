@@ -89362,6 +89362,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-sequence-of-frames",
@@ -89369,23 +89372,15 @@
      "type": "read",
      "title": "Jupiter and four points of light",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -89431,9 +89426,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "which-moon-is-farthest",
@@ -89441,23 +89434,15 @@
      "type": "question",
      "title": "Who is who?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -89504,34 +89489,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "how-fast-does-ganymede-move",
      "index": 3,
      "type": "measure",
-     "title": "How far does a moon move in an hour?",
+     "title": "How far does a moon move in two hours?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -89581,7 +89556,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -89591,24 +89565,16 @@
      "type": "measure",
      "title": "Io’s period and its distance",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -89658,7 +89624,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -89668,29 +89633,21 @@
      "type": "predict",
      "title": "What if you had one frame a night?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
      ],
      "requires": [],
-     "reveal": "try-once-a-night",
+     "reveal": "what-once-a-night-gave",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -89732,9 +89689,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "try-once-a-night",
@@ -89742,24 +89697,16 @@
      "type": "measure",
      "title": "Io from one frame a night",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -89809,33 +89756,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "what-you-worked-out",
+     "sid": "what-once-a-night-gave",
      "index": 7,
      "type": "read",
-     "title": "What you worked out",
+     "title": "What one frame a night gave",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -89880,28 +89818,89 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
+    },
+    {
+     "sid": "what-you-worked-out",
+     "index": 8,
+     "type": "read",
+     "title": "What you worked out",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "moon-fit",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "once-a-night",
      "predictCollects": true,
-     "heldUntil": "try-once-a-night",
+     "heldUntil": "what-once-a-night-gave",
      "experiment": [
       "try-once-a-night",
+      "what-once-a-night-gave",
       "what-you-worked-out"
      ],
      "measure": [
       "try-once-a-night",
+      "what-once-a-night-gave",
       "what-you-worked-out"
      ],
      "evidence": [
       "try-once-a-night"
      ],
-     "interpret": "try-once-a-night",
+     "interpret": "what-once-a-night-gave",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -89910,16 +89909,16 @@
     }
    ],
    "totals": {
-    "steps": 7,
-    "declared": 7,
+    "steps": 8,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 7,
+    "model": 8,
     "data": 0,
-    "diagram": 7,
+    "diagram": 8,
     "evidence": 3,
     "computation": 0,
-    "declaredButInert": 7,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -89932,6 +89931,10 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet",
+    "scene"
+   ],
    "steps": [
     {
      "sid": "rings-and-limits",
@@ -89939,23 +89942,15 @@
      "type": "read",
      "title": "Why rings, and why so close?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -90001,9 +89996,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "sl9-limits",
@@ -90011,24 +90004,16 @@
      "type": "measure",
      "title": "Shoemaker-Levy 9 at Jupiter",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -90078,7 +90063,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -90088,23 +90072,15 @@
      "type": "predict",
      "title": "Phobos and the limits",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -90152,9 +90128,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "phobos-where",
@@ -90162,24 +90136,16 @@
      "type": "measure",
      "title": "Where Phobos’s orbit lies",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -90229,43 +90195,50 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "a-pass-inside-the-limit",
+     "sid": "a-pass-with-a-prediction",
      "index": 5,
-     "type": "read",
-     "title": "A clump on a pass inside the limit",
+     "type": "predict",
+     "title": "A loose clump on a close pass",
      "declares": {
       "stage": null,
       "bound": [],
       "roles": []
      },
-     "kinds": [],
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "scene",
      "actions": [
-      "read"
+      "commit-a-prediction",
+      "move-an-instrument-control"
      ],
      "requires": [],
-     "reveal": null,
+     "reveal": "the-clump-after-the-pass",
      "asks": {
-      "choice": false,
+      "choice": true,
       "numeric": false,
       "short": false,
       "rubric": false,
       "validated": false
      },
-     "worldRunning": true,
+     "worldRunning": false,
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "read",
+      "declared": "predict",
       "actual": [
-       "read"
+       "predict",
+       "experiment",
+       "measure",
+       "interpret"
       ],
       "handTranscribed": false,
       "mismatch": null
@@ -90278,10 +90251,14 @@
       "mutates": [],
       "eventWatch": null
      },
-     "instrument": null,
+     "instrument": {
+      "id": "tides-roche",
+      "capture": false
+     },
      "evidence": [],
      "reset": [
       "rebuilds: scenario \"Roche Pass\" seed roche-pass",
+      "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
      "recovery": [
@@ -90289,29 +90266,84 @@
      ]
     },
     {
-     "sid": "where-the-gap-falls",
+     "sid": "the-clump-after-the-pass",
      "index": 6,
+     "type": "question",
+     "title": "What the pass showed",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "engine-measurement"
+     ],
+     "canvas": "scene",
+     "actions": [
+      "choose-an-option",
+      "run-the-simulation",
+      "run-to-an-armed-event"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": true,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "experiment",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": {
+       "kind": "periapsis",
+       "body": "Rubble 1"
+      }
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "missed moment: an event watch stops the run at periapsis"
+     ]
+    },
+    {
+     "sid": "where-the-gap-falls",
+     "index": 7,
      "type": "measure",
      "title": "Where Mimas’s 2:1 resonance falls",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -90362,43 +90394,44 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "a-ring-with-a-resonance",
-     "index": 7,
-     "type": "read",
-     "title": "What the ring scenario shows, and does not",
+     "sid": "a-ring-with-a-prediction",
+     "index": 8,
+     "type": "predict",
+     "title": "A moon and a ring",
      "declares": {
       "stage": null,
       "bound": [],
       "roles": []
      },
      "kinds": [],
+     "canvas": "scene",
      "actions": [
-      "read"
+      "commit-a-prediction"
      ],
      "requires": [],
-     "reveal": null,
+     "reveal": "the-ring-after-the-run",
      "asks": {
-      "choice": false,
+      "choice": true,
       "numeric": false,
       "short": false,
       "rubric": false,
       "validated": false
      },
-     "worldRunning": true,
+     "worldRunning": false,
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
       "areaSweep": "locked"
      },
      "loop": {
-      "declared": "read",
+      "declared": "predict",
       "actual": [
-       "read"
+       "predict",
+       "interpret"
       ],
       "handTranscribed": false,
       "mismatch": null
@@ -90422,31 +90455,75 @@
      ]
     },
     {
+     "sid": "the-ring-after-the-run",
+     "index": 9,
+     "type": "question",
+     "title": "What the ring run showed",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [],
+     "canvas": "scene",
+     "actions": [
+      "choose-an-option"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": false,
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": null,
+     "evidence": [],
+     "reset": [
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
      "sid": "what-rings-tell",
-     "index": 8,
+     "index": 10,
      "type": "read",
      "title": "What you worked out",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
-      "move-an-instrument-control",
-      "run-the-simulation"
+      "move-an-instrument-control"
      ],
      "requires": [],
      "reveal": null,
@@ -90457,7 +90534,7 @@
       "rubric": false,
       "validated": false
      },
-     "worldRunning": true,
+     "worldRunning": false,
      "affordances": {
       "inspector": "locked",
       "placement": "locked",
@@ -90489,9 +90566,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -90500,18 +90575,13 @@
      "predictCollects": true,
      "heldUntil": "phobos-where",
      "experiment": [
-      "phobos-where",
-      "where-the-gap-falls",
-      "what-rings-tell"
+      "phobos-where"
      ],
      "measure": [
-      "phobos-where",
-      "where-the-gap-falls",
-      "what-rings-tell"
+      "phobos-where"
      ],
      "evidence": [
-      "phobos-where",
-      "where-the-gap-falls"
+      "phobos-where"
      ],
      "interpret": "phobos-where",
      "measuredBeforeAnswering": true,
@@ -90519,19 +90589,58 @@
      "answeredByTheExperiment": true,
      "closed": true,
      "complete": true
+    },
+    {
+     "predict": "a-pass-with-a-prediction",
+     "predictCollects": true,
+     "heldUntil": "the-clump-after-the-pass",
+     "experiment": [
+      "the-clump-after-the-pass",
+      "where-the-gap-falls"
+     ],
+     "measure": [
+      "where-the-gap-falls"
+     ],
+     "evidence": [
+      "where-the-gap-falls"
+     ],
+     "interpret": "the-clump-after-the-pass",
+     "measuredBeforeAnswering": false,
+     "explained": false,
+     "answeredByTheExperiment": true,
+     "closed": true,
+     "complete": false
+    },
+    {
+     "predict": "a-ring-with-a-prediction",
+     "predictCollects": true,
+     "heldUntil": "the-ring-after-the-run",
+     "experiment": [
+      "what-rings-tell"
+     ],
+     "measure": [
+      "what-rings-tell"
+     ],
+     "evidence": [],
+     "interpret": null,
+     "measuredBeforeAnswering": false,
+     "explained": false,
+     "answeredByTheExperiment": false,
+     "closed": false,
+     "complete": false
     }
    ],
    "totals": {
-    "steps": 8,
-    "declared": 6,
+    "steps": 10,
+    "declared": 0,
     "student": 0,
-    "engine": 0,
-    "model": 6,
+    "engine": 1,
+    "model": 7,
     "data": 0,
-    "diagram": 6,
+    "diagram": 7,
     "evidence": 3,
     "computation": 0,
-    "declaredButInert": 6,
+    "declaredButInert": 0,
     "prose": 2,
     "mismatched": 0,
     "rebuilds": 2
@@ -119503,30 +119612,30 @@
   }
  ],
  "totals": {
-  "steps": 1557,
-  "declared": 1109,
+  "steps": 1560,
+  "declared": 1096,
   "student": 159,
-  "engine": 171,
-  "model": 1014,
+  "engine": 172,
+  "model": 1016,
   "data": 149,
-  "diagram": 891,
+  "diagram": 893,
   "evidence": 409,
   "computation": 14,
-  "declaredButInert": 950,
+  "declaredButInert": 937,
   "prose": 90,
   "mismatched": 10,
   "rebuilds": 77,
   "canvas": {
-   "scene": 15,
+   "scene": 19,
    "portrait": 14,
-   "quiet": 407,
-   "unstated": 1121
+   "quiet": 421,
+   "unstated": 1106
   },
   "lessons": 120,
-  "loops": 218,
-  "closedLoops": 218,
+  "loops": 220,
+  "closedLoops": 219,
   "explainedLoops": 2,
-  "heldLoops": 214,
+  "heldLoops": 215,
   "completeLoops": 216
  }
 }

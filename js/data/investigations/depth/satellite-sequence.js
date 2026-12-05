@@ -15,7 +15,13 @@ const near = (x, target, tolerance) =>
 // -----------------------------------------------------------------------------
 // Weighing Jupiter From Its Moons (Prompt 193): the deeper steps.
 // -----------------------------------------------------------------------------
-const JP = (values = {}, hide = []) => ({ id: 'moon-fit', values, hide });
+// `start` is where the instrument opens when its check is somewhere else.
+const JP = (values = {}, hide = [], start) => ({
+  id: 'moon-fit',
+  values,
+  hide,
+  ...(start && { start }),
+});
 const JW = (values = {}, hide = []) => ({ id: 'jupiter-weigh', values, hide });
 
 export const WEIGHING_JUPITER_DEEPER = {
@@ -122,9 +128,9 @@ export const WEIGHING_JUPITER_DEEPER = {
       kind: 'choice',
       title: 'Against JPL’s value',
       body: `JPL&rsquo;s tables give the planet&rsquo;s GM as 126.69 million km&sup3;/s&sup2;.
-             Ganymede&rsquo;s is 127.17 &plusmn; 0.17: 0.48 above, almost three of its own
-             uncertainties.`,
-      prompt: 'What does that disagreement tell you?',
+             Set the GM you got from Ganymede, with the uncertainty the instrument states,
+             beside it.`,
+      prompt: 'What does the comparison tell you?',
       options: [
         'Ganymede is the wrong moon to use',
         'Kepler’s third law fails for moons',
@@ -140,10 +146,10 @@ export const WEIGHING_JUPITER_DEEPER = {
         },
       ],
       hints: [
-        'Three standard errors is rarely luck. What does the period measurement assume about the observer?',
+        'Set the difference beside the uncertainty. What does the period measurement assume about the observer?',
       ],
       because:
-        'The uncertainty carries the scatter of the points and nothing else. The period the Earth sees is not quite the moon’s orbital period, because the Earth and Jupiter move while the moon goes round; that shifts Ganymede’s GM by about 0.3 percent, more than its stated 0.13. The advanced steps correct for it.',
+        'Ganymede’s GM is 127.17 ± 0.17, which is 0.48 above JPL’s: almost three of its own uncertainties, too far to be luck. The uncertainty carries the scatter of the points and nothing else. The period the Earth sees is not quite the moon’s orbital period, because the Earth and Jupiter move while the moon goes round; that shifts Ganymede’s GM by about 0.3 percent, more than its stated 0.13. The advanced steps correct for it.',
       tool: JW({ moon: 3, correct: 0 }),
     },
     {
@@ -184,9 +190,8 @@ export const WEIGHING_JUPITER_DEEPER = {
       body: `Choose <strong>all four</strong> (0) and set the correction to <strong>1</strong>.
              The instrument converts each apparent period to the orbital one with the
              frame&rsquo;s turning, weighs Jupiter with each moon and combines the four,
-             with a chi-square test of how well they agree. Without the correction the
-             four disagree badly (chi-square 21 for 3 degrees of freedom); read the
-             corrected weighted mean and the chi-square.`,
+             with a chi-square test of how well they agree. Read the corrected weighted
+             mean and the chi-square.`,
       fields: [
         {
           id: 'gm',
@@ -207,7 +212,7 @@ export const WEIGHING_JUPITER_DEEPER = {
           return {
             level: 'ok',
             message:
-              'The four now agree (chi-square 6.1 for 3 degrees of freedom, p = 0.11), and the mean, 126.85 ± 0.13 million, is 0.13 percent above JPL’s planet value: 1.3 of its own uncertainties. Jupiter’s bulge raises each moon’s apparent GM by 0.06 percent for Io and far less for Callisto, and the moons’ own masses add a little: not removed, and within what is left.',
+              'The four now agree (chi-square 6.1 for 3 degrees of freedom, p = 0.11: four moons share one mean, which leaves three degrees of freedom. The test passes when chance alone would give a value this large or larger more than one time in a hundred, and here it would give it about one time in ten. With the correction off, the same test gives 21, which chance gives about one time in eleven thousand), and the mean, 126.85 ± 0.13 million, is 0.13 percent above JPL’s planet value: 1.3 of its own uncertainties. Jupiter’s bulge raises each moon’s apparent GM by 0.06 percent for Io and far less for Callisto, and the moons’ own masses add a little: not removed, and within what is left.',
           };
         }
         return {
@@ -272,7 +277,7 @@ export const WEIGHING_JUPITER_DEEPER = {
           'A power of ten out: the answer is a little over two days.',
         off: '1 / (1 − 1/1.769).',
       },
-      tool: JP({ moon: 1, cadence: 0 }),
+      tool: JP({ moon: 1, cadence: 0 }, [], { moon: 1, cadence: 1 }),
     },
     {
       sid: 'galileos-nights',
@@ -295,92 +300,9 @@ export const WEIGHING_JUPITER_DEEPER = {
 };
 
 // -----------------------------------------------------------------------------
-// The ring and tide investigations (Prompt 204 part 2): the deeper steps.
+// The tide investigations (Prompt 204 part 2): the deeper steps.
 // -----------------------------------------------------------------------------
-const RO = (values = {}, hide = []) => ({ id: 'tides-roche', values, hide });
-const RS = (values = {}, hide = []) => ({
-  id: 'tides-resonance',
-  values,
-  hide,
-});
 const TM = (values = {}, hide = []) => ({ id: 'tides-moon', values, hide });
-
-export const WHY_RINGS_DEEPER = {
-  id: 'why-rings',
-  steps: [
-    {
-      sid: 'saturn-ice-limit',
-      after: 'phobos-where',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'Ice about Saturn',
-      body: `The limit comes from the two densities: d = 2.44 R (ρ<sub>planet</sub> /
-             ρ<sub>satellite</sub>)<sup>1/3</sup> for a body that can deform. Saturn has a
-             radius of 60,268 km and a mean density of 687 kg/m&sup3;, and ice is about 900
-             kg/m&sup3;.`,
-      prompt:
-        'What is the fluid Roche limit of ice about Saturn, in thousand km?',
-      unit: '',
-      answer: 134.4,
-      tolerance: 0.6,
-      hints: [
-        '(687 / 900) to the one third is 0.914; multiply by 2.44 and by 60,268 km.',
-      ],
-      worked:
-        '2.44 × 60,268 × (687/900)^(1/3) = 2.44 × 60,268 × 0.9139 = 134,400 km: 134.4 thousand km. The B ring’s outer edge is at 117,580 km, inside it.',
-      feedback: {
-        close:
-          'Close. The satellite’s density is in the denominator, inside the cube root.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the radii in the step are in kilometers and this answer is in thousand km.',
-        off: '2.44 R (ρ planet / ρ satellite)^(1/3).',
-      },
-      tool: RO({ system: 3, own: 1 }),
-    },
-    {
-      sid: 'mimas-3-to-1',
-      after: 'where-the-gap-falls',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'Mimas’s other resonances',
-      body: `The p:q resonance lies at a<sub>m</sub> (q/p)<sup>2/3</sup>, with a<sub>m</sub> =
-             185,540 km for Mimas. The 3:1 resonance, where a particle goes round three times
-             for every orbit of Mimas, lies much deeper in.`,
-      prompt:
-        'Where is the 3:1 resonance of Mimas, in thousand km from Saturn’s center?',
-      unit: '',
-      answer: 89.2,
-      tolerance: 0.4,
-      hints: ['(1/3) to the two thirds is 0.4807.'],
-      worked:
-        '185,540 × (1/3)^(2/3) = 185,540 × 0.4807 = 89,200 km: 89.2 thousand km.',
-      feedback: {
-        close: 'Close. The exponent is 2/3, and the ratio is q/p = 1/3.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is a little under a hundred thousand km.',
-        off: 'a (q/p)^(2/3) with q = 1 and p = 3.',
-      },
-      tool: RS({ moon: 0, p: 3, q: 1 }),
-    },
-    {
-      sid: 'why-two-limits',
-      after: 'a-ring-with-a-resonance',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'short',
-      rubric:
-        'Full credit for saying that a rigid body has strength against being pulled apart and a fluid one has none, so a fluid body breaks farther out; that the real limit for a real body lies between the two; and that the limit depends on the densities and not on the satellite’s size. Partial credit for one of the three.',
-      title: 'Two limits for one pair',
-      body: `For Phobos and Mars the rigid limit is 5,466 km and the fluid limit 10,585 km:
-             almost a factor of two apart (2.44 against 1.26). Phobos orbits at 9,376 km.`,
-      prompt:
-        'In two or three sentences: why are there two limits, and where does a real moon’s lie?',
-      tool: RO({ system: 0, own: 1 }),
-    },
-  ],
-};
 
 export const TIDES_DEEPER = {
   id: 'tides-that-move-the-moon',
@@ -1353,7 +1275,7 @@ export const INSTRUCTOR = {
       placement:
         'After the Tides investigation and Newton’s gravity. It needs a ratio and a cube root. It supports OpenStax Astronomy 2e chapter 12 (section 12.5, planetary rings).',
       overview:
-        'Students read the Roche limit of four pairs (Phobos and Mars, Shoemaker-Levy 9 and Jupiter, the Moon and the Earth, ice in Saturn’s B ring), predict where Phobos lies against the two limits, watch a clump pass inside the limit in the Roche Pass scenario, and find where the 2:1 resonance of Mimas falls against the Cassini Division. The Ring Gap scenario is shown with what its run records: a thinning, not a gap.',
+        'Students read the Roche limit of four pairs (Phobos and Mars, Shoemaker-Levy 9 and Jupiter, the Moon and the Earth, ice in Saturn’s B ring), predict where Phobos lies against the two limits, predict and then run a clump past a planet inside the limit in the Roche Pass scenario (the run stops at the closest approach), and find where the 2:1 resonance of Mimas falls against the Cassini Division. They then predict, run and read the Ring Gap scenario, whose run records a thinning and not a gap. In the quantitative depth they also choose what the Roche formula assumes about a satellite and what a loose rock pile changes.',
       priorKnowledge: [
         'Newtonian gravity and the idea of a tide',
         'Density and a cube root',
@@ -1380,7 +1302,7 @@ export const INSTRUCTOR = {
         },
         {
           name: 'Ring and pass steps of the investigation',
-          text: 'The first and the last stage of the investigation open the two scenarios in the simulation so the numbers of the instruments can be seen on bodies; every step names the instrument it reads.',
+          text: 'Two steps each open a scenario in the simulation, paused, with a prediction asked first; a question after it, with the scene running, is where the prediction is held to the result. The other steps are quiet, with the instrument and no scene behind it. The two scenarios use different units and different gravitational constants (3,000 for the pass, 10,000 for the ring), so a distance in one cannot be set beside one in the other. The scenes carry no particle counter: what the student reads is the picture, and the counts the explanations give (19 particles in the resonance window against 24 or 25 beside it) are from the recorded run.',
         },
         {
           name: 'Roche Pass and Ring Gap scenarios',
@@ -1662,6 +1584,8 @@ export const INSTRUCTOR = {
         'Marks are the centroids of the moons near where the overlay predicts them; a moon on the disk or blended with another is not measured, so a fit has fewer than 51 points. Each point carries an assumed 0.03 Jupiter radii of seeing.',
         'Planet GM here is the planet alone, 126,686,534 km³/s² (the value js/mission/bodies.js states); Jupiter’s oblateness and a moon’s own mass are not removed and are named.',
         'Inherited limits: nothing here claims astrometry on authentic frames or a moving object; the sinusoid is not the whole of the moon’s motion and the stated uncertainty includes that misfit.',
+        'The once-a-night prediction is held until the step after the reading, which sets the student’s prediction beside their own period. The instrument opens on the designed sampling, so the alias is not in its readout until the student asks for once-a-night frames. The jupiter-weigh readout always shows the GM, the mass and JPL’s value, so in the quantitative depth the hand calculations are checks against it, not blind predictions; the judgment about the disagreement with JPL is asked before the sigma count, which waits in the explanation.',
+        'The chi-square of the four moons is 6.1 for three degrees of freedom (four moons, one common mean), p = 0.11, which counts as agreeing: the instrument calls a set consistent when chance would give a value that large more than one time in a hundred. Uncorrected, 21 has p of about 0.0001.',
       ],
       discussion: [
         'Why does Io need hourly frames and Callisto does not?',
@@ -1682,7 +1606,7 @@ export const INSTRUCTOR = {
       {
         from: 'rings-and-limits',
         to: 'sl9-limits',
-        text: 'The two Roche limits of Shoemaker-Levy 9 and Jupiter, and the pass inside both.',
+        text: 'The two Roche limits of Shoemaker-Levy 9 and Jupiter, and where the comet’s closest point lies against them.',
       },
       {
         from: 'phobos-predict',
@@ -1690,14 +1614,24 @@ export const INSTRUCTOR = {
         text: 'Phobos orbits between the rigid and the fluid limit.',
       },
       {
-        from: 'a-pass-inside-the-limit',
-        to: 'where-the-gap-falls',
-        text: 'From a stream to a resonance: where Mimas’s 2:1 lies against the Cassini Division.',
+        from: 'a-pass-with-a-prediction',
+        to: 'the-clump-after-the-pass',
+        text: 'A prediction about a loose clump on a close pass, then the run, which stops at the closest approach, and what it does and does not show.',
       },
       {
-        from: 'a-ring-with-a-resonance',
+        from: 'where-the-gap-falls',
+        to: 'where-the-gap-falls',
+        text: 'Where Mimas’s 2:1 resonance lies against the Cassini Division.',
+      },
+      {
+        from: 'a-ring-with-a-prediction',
+        to: 'the-ring-after-the-run',
+        text: 'A prediction about a gap, then the ring run, which thins the ring at the resonance and opens no gap.',
+      },
+      {
+        from: 'what-rings-tell',
         to: 'what-rings-tell',
-        text: 'What the ring scenario shows and what it leaves out; the close.',
+        text: 'The close: what the limits and the resonance tell, and what the scenes leave out.',
       },
     ],
     'tides-that-move-the-moon': [
@@ -1757,8 +1691,8 @@ export const INSTRUCTOR = {
       },
       {
         from: 'once-a-night',
-        to: 'try-once-a-night',
-        text: 'One frame a night gives Io a clean, wrong period of 2.30 days.',
+        to: 'what-once-a-night-gave',
+        text: 'One frame a night gives Io a clean, wrong period of 2.30 days, set beside the student’s prediction and own reading.',
       },
       {
         from: 'what-you-worked-out',
@@ -1776,6 +1710,10 @@ export const INSTRUCTOR = {
         'The rigid limit 5,466 km (within 60) and the fluid limit 10,585 km (within 100); Phobos at 9,376 km is between them.',
       'where-the-gap-falls':
         'The 2:1 resonance of Mimas at 116,883 km (within 400), 0.59 percent (within 0.1) inside the outer edge of the B ring.',
+      'the-clump-after-the-pass':
+        'That the run shows what gravity alone does to a loose clump, and nothing about how strong a real comet was; the prediction before it, a stream rather than a clump that holds, is held to this step.',
+      'the-ring-after-the-run':
+        'That the ring is thinner at the resonance and no clear gap has opened, in a model whose particles never collide; the prediction before it is held to this step.',
     },
     'tides-that-move-the-moon': {
       'match-the-recession':
@@ -1819,7 +1757,6 @@ export const INSTRUCTOR = {
 /** The deeper steps by lesson id: what depthAll.js registers. */
 export default {
   [WEIGHING_JUPITER_DEEPER.id]: WEIGHING_JUPITER_DEEPER.steps,
-  [WHY_RINGS_DEEPER.id]: WHY_RINGS_DEEPER.steps,
   [TIDES_DEEPER.id]: TIDES_DEEPER.steps,
   [IOS_DEEPER.id]: IOS_DEEPER.steps,
   [THE_GAPS_IN_THE_BELT_DEEPER.id]: THE_GAPS_IN_THE_BELT_DEEPER.steps,

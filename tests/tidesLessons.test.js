@@ -21,11 +21,18 @@ import { withAllDepths } from '../js/investigations/depthAll.js';
 import * as K from '../js/kernels/tides/index.js';
 import { EN_TIDES } from '../js/i18n/en.tides.js';
 import { ES_TIDES } from '../js/i18n/es.tides.js';
-import ES_LESSONS from '../js/data/investigations/es/satellite-sequence.js';
-import ES_DEEP from '../js/data/investigations/depth/es/satellite-sequence.js';
+import ES_SHARED from '../js/data/investigations/es/satellite-sequence.js';
+import ES_WHY_RINGS from '../js/data/investigations/es/why-rings.js';
+import ES_DEEP_SHARED from '../js/data/investigations/depth/es/satellite-sequence.js';
+import ES_DEEP_WHY_RINGS from '../js/data/investigations/depth/es/why-rings.js';
 import { LAZY_FAMILIES } from '../js/widgets.js';
+import { canvasProblems } from '../js/lesson/canvasKind.js';
+import { rochePassSystem } from '../js/world/tidalSystems.js';
 import THRESHOLDS from './fixtures/tides/display-thresholds.json' with { type: 'json' };
 
+// Why Rings? has files of its own; the other two share the satellite files.
+const ES_LESSONS = { ...ES_SHARED, 'why-rings': ES_WHY_RINGS };
+const ES_DEEP = { ...ES_DEEP_SHARED, 'why-rings': ES_DEEP_WHY_RINGS };
 const IDS = ['why-rings', 'tides-that-move-the-moon', 'ios-fire'];
 const lesson = id => withAllDepths(INVESTIGATIONS.find(l => l.id === id));
 const step = (id, sid) => lesson(id).steps.find(s => s.sid === sid);
@@ -144,6 +151,153 @@ describe('Why Rings?: every stated number from the kernel', () => {
     const m = step(L, 'mimas-3-to-1');
     expect(within(m.answer, r3 / 1e6, 0.01)).toBe(true);
     expect(ice).toBeGreaterThan(117580e3);
+  });
+});
+
+describe('Why Rings?: the two scenes are asked before they are shown', () => {
+  const L = 'why-rings';
+  const sids = () => lesson(L).steps.map(s => s.sid);
+
+  test('each scene step is a prediction, paused on entry, that reveals a question the student can get wrong', () => {
+    for (const [pid, qid, scenario] of [
+      ['a-pass-with-a-prediction', 'the-clump-after-the-pass', 'Roche Pass'],
+      ['a-ring-with-a-prediction', 'the-ring-after-the-run', 'Ring Gap'],
+    ]) {
+      const p = step(L, pid);
+      const q = step(L, qid);
+      expect(p.type).toBe('predict');
+      expect(p.reveal).toBe(qid);
+      expect(sids().indexOf(qid)).toBeGreaterThan(sids().indexOf(pid));
+      expect(p.setup.scenario).toBe(scenario);
+      expect(p.setup.paused).toBe(true);
+      expect(p.time.paused).toBe(true);
+      expect(p.canvas).toBe('scene');
+      expect(q.kind).toBe('choice');
+      expect(q.time.paused).toBe(false);
+      for (const x of [p, q]) {
+        expect(x.options.length).toBeGreaterThanOrEqual(4);
+        // A wrong option carries a named mistake the step answers.
+        expect(x.misconceptions.length).toBeGreaterThanOrEqual(2);
+        for (const m of x.misconceptions) {
+          expect(m.option).not.toBe(x.answer);
+          expect(m.say.length).toBeGreaterThan(40);
+        }
+      }
+    }
+  });
+
+  test('nothing the run shows is on screen before the run: the stream length and the particle counts wait in the explanation', () => {
+    const before = [
+      'rings-and-limits',
+      'sl9-limits',
+      'phobos-predict',
+      'phobos-where',
+      'a-pass-with-a-prediction',
+      'a-ring-with-a-prediction',
+    ];
+    for (const sid of before) {
+      const x = step(L, sid);
+      // The options of a prediction name the possible results by necessity; the body and the hints do not.
+      const shown = [x.title, x.body, ...(x.hints || [])].join(' ');
+      expect(shown).not.toMatch(
+        /sixteen|16 times|19 particles|\b24\b|no clear gap|thinner/i
+      );
+    }
+    expect(step(L, 'a-pass-with-a-prediction').because).toMatch(/sixteen/);
+    expect(step(L, 'a-ring-with-a-prediction').because).toMatch(
+      /19 particles.*24 or 25/
+    );
+  });
+
+  test('the Roche Pass watch names bodies the scenario builds, and the pass is inside both limits', () => {
+    const names = [];
+    for (const item of rochePassSystem(3000, o => o))
+      names.push(item.name ?? item.assign?.name);
+    const w = step(L, 'the-clump-after-the-pass').pauseAt;
+    expect(names).toContain(w.body);
+    expect(names).toContain(w.primary);
+    expect(w).toMatchObject({ kind: 'periapsis', auto: true });
+    // Closest approach 1.3 radii, against the clump's limits of about 1.68 and 3.25.
+    const f = K.rocheLimit({
+      primaryRadius: 1,
+      primaryDensity: 2.3704,
+      satelliteDensity: 1,
+      kind: 'fluid',
+    }).distance;
+    expect(1.3).toBeLessThan(f);
+  });
+
+  test('the ring question states the null: a thinning, no gap, and no collisions', () => {
+    const q = step(L, 'the-ring-after-the-run');
+    expect(q.options[q.answer]).toMatch(/no clear gap/);
+    expect(q.options[q.answer]).toMatch(/never collide/);
+    expect(q.because).toMatch(/does not show that a real gap cannot open/);
+    expect(q.body).toMatch(/counts no particles/);
+  });
+
+  test('the two scenes are named as having different scales', () => {
+    expect(step(L, 'a-pass-with-a-prediction').body).toMatch(
+      /its own.*not the\s+ones the ring scene uses/s
+    );
+    expect(step(L, 'a-ring-with-a-prediction').body).toMatch(
+      /its own, not those of the pass scene/s
+    );
+  });
+
+  test('the formula question has authored misconceptions and names what the student decides', () => {
+    const x = step(L, 'what-the-formula-assumes');
+    expect(x.depth).toBe('quantitative');
+    expect(x.kind).toBe('choice');
+    expect(x.misconceptions.map(m => m.option).sort()).toEqual([0, 2, 3]);
+    expect(x.decides.length).toBeGreaterThan(20);
+    expect(step(L, 'why-two-limits').depth).toBe('advanced');
+    expect(step(L, 'why-two-limits').rubric.length).toBeGreaterThan(100);
+  });
+
+  test('the canvas is quiet except in the two scene steps, and a quiet step stages nothing', () => {
+    expect(canvasProblems(lesson(L))).toEqual([]);
+    const inv = lesson(L);
+    const kind = sid => {
+      let k = inv.canvas;
+      for (const s of inv.steps) {
+        if (s.canvas) k = s.canvas;
+        if (s.sid === sid) return k;
+      }
+    };
+    for (const s of inv.steps)
+      expect(kind(s.sid)).toBe(
+        [
+          'a-pass-with-a-prediction',
+          'the-clump-after-the-pass',
+          'a-ring-with-a-prediction',
+          'the-ring-after-the-run',
+        ].includes(s.sid)
+          ? 'scene'
+          : 'quiet'
+      );
+  });
+
+  test('the phobos prediction loses the method hint and the instrument does not open on its answer', () => {
+    const p = step(L, 'phobos-predict');
+    expect(p.hints.join(' ')).not.toMatch(/instrument|compute|calculate/i);
+    expect(p.tool.start).toEqual({ system: 1, own: 1 });
+    // Phobos at its real distance is between the limits; the instrument opens on the pair just read.
+    expect(W.rocheView(p.tool.values).regime).toBe('deforming');
+    expect(W.rocheView(p.tool.start).regime).not.toBe('deforming');
+  });
+
+  test('the retired steps name where they went, in both languages', () => {
+    const l = INVESTIGATIONS.find(x => x.id === L);
+    expect(Object.keys(l.retired).sort()).toEqual([
+      'a-pass-inside-the-limit',
+      'a-ring-with-a-resonance',
+    ]);
+    for (const [old, r] of Object.entries(l.retired)) {
+      expect(sids()).toContain(r.to);
+      expect(sids()).not.toContain(old);
+      expect(r.was.en.length).toBeGreaterThan(20);
+      expect(r.was.es.length).toBeGreaterThan(20);
+    }
   });
 });
 

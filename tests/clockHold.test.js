@@ -115,7 +115,6 @@ describe('the steps that declare motion', () => {
       'orbital-energy/something-that-came-from-outside',
       'retrograde-motion/what-you-are-looking-at',
       'weighing-stars/what-are-they-going-round',
-      'why-rings/a-pass-inside-the-limit',
     ]);
   });
 
