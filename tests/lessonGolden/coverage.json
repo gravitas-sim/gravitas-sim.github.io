@@ -4,19 +4,20 @@
     "goldilocks-question",
     "transit-photometry",
     "what-is-a-gravitational-wave",
-    "power-law-gravity",
-    "black-holes",
-    "measuring-the-moon",
+    "why-rings",
     "missing-mass",
-    "hohmann-transfer",
     "orbital-energy",
-    "tides",
-    "weighing-stars",
-    "a-night-at-the-telescope",
     "butterfly-effect",
+    "measuring-the-moon",
+    "weighing-stars",
+    "binary-star-planets",
+    "black-holes",
+    "tides",
+    "a-night-at-the-telescope",
     "color-and-temperature",
     "extending-an-experiment",
     "phases-and-eclipses",
+    "power-law-gravity",
     "propose-an-observation",
     "retrograde-motion",
     "the-first-rung",
@@ -180,24 +181,14 @@
       "lock:{\"placement\":true,\"inspector\":false,\"areaSweep\":false}",
       "math:arithmetic"
     ],
-    "power-law-gravity": [
+    "why-rings": [
       "key:measure.canvas",
       "key:predict.canvas",
-      "key:question.explain",
-      "key:read.canvas",
-      "lock:null"
-    ],
-    "black-holes": [
-      "key:predict.misconceptions",
-      "key:question.checklist",
-      "key:read.explainView",
-      "key:read.motion"
-    ],
-    "measuring-the-moon": [
       "key:predict.hints",
-      "key:question.maxUncertainty",
-      "key:question.minUncertainty",
-      "key:question.valueWithin"
+      "key:predict.misconceptions",
+      "key:question.canvas",
+      "key:question.pauseAt",
+      "key:read.canvas"
     ],
     "missing-mass": [
       "depth-step:advanced/explore",
@@ -205,31 +196,41 @@
       "key:explore.decides",
       "key:explore.depth"
     ],
-    "hohmann-transfer": [
-      "key:explore.requires",
-      "key:predict.requires",
-      "lock:{\"placement\":true}"
-    ],
     "orbital-energy": [
       "key:explore.compare",
       "key:explore.evidence",
-      "key:question.rubricCriteria"
+      "key:question.rubricCriteria",
+      "key:read.motion"
     ],
-    "tides": [
-      "key:explore.canvas",
-      "key:question.canvas",
-      "key:read.allowInspector"
+    "butterfly-effect": [
+      "key:explore.rubric",
+      "key:predict.requires",
+      "lock:null"
+    ],
+    "measuring-the-moon": [
+      "key:question.maxUncertainty",
+      "key:question.minUncertainty",
+      "key:question.valueWithin"
     ],
     "weighing-stars": [
       "key:explore.showBarycenter",
       "key:measure.showBarycenter",
       "key:read.showBarycenter"
     ],
+    "binary-star-planets": [
+      "key:explore.requires",
+      "lock:{\"placement\":true}"
+    ],
+    "black-holes": [
+      "key:question.checklist",
+      "key:read.explainView"
+    ],
+    "tides": [
+      "key:explore.canvas",
+      "key:read.allowInspector"
+    ],
     "a-night-at-the-telescope": [
       "key:question.reflect"
-    ],
-    "butterfly-effect": [
-      "key:explore.rubric"
     ],
     "color-and-temperature": [
       "key:measure.picture"
@@ -239,6 +240,9 @@
     ],
     "phases-and-eclipses": [
       "key:measure.hints"
+    ],
+    "power-law-gravity": [
+      "key:question.explain"
     ],
     "propose-an-observation": [
       "key:measure.plan"
@@ -322,16 +326,16 @@
   ],
   "totals": {
     "investigations": 120,
-    "steps": 2021,
+    "steps": 2025,
     "activityCuts": 6,
-    "lessonTokens": 187,
+    "lessonTokens": 188,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 379,
-      "predict": 229,
+      "read": 378,
+      "predict": 231,
       "measure": 544,
       "ellipse": 1,
-      "question": 725,
+      "question": 728,
       "explore": 142,
       "wedges": 1
     }

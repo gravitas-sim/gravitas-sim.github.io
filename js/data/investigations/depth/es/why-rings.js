@@ -21,7 +21,7 @@ export default {
     },
     {
       title: 'Qué supone la fórmula',
-      body: 'El límite fluido, d = 2,44 R (&rho;<sub>planeta</sub> / &rho;<sub>satélite</sub>)<sup>1/3</sup>, tiene dos densidades y nada más: ni resistencia ni tamaño. Un montón suelto de roca, con huecos entre los trozos, lo mantienen unido solo su propia gravedad y el rozamiento entre sus trozos.',
+      body: 'El límite fluido, d = 2,44 R (ρ<sub>planeta</sub> / ρ<sub>satélite</sub>)<sup>1/3</sup>, tiene dos densidades y nada más: ni resistencia ni tamaño. Un montón suelto de roca, con huecos entre los trozos, lo mantienen unido solo su propia gravedad y el rozamiento entre sus trozos.',
       prompt:
         '¿Qué supone la fórmula sobre el satélite, y qué cambia un montón suelto de roca?',
       options: [

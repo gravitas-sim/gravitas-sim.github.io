@@ -116,7 +116,7 @@ compare a number the student committed with the one they read.
 | what-a-crater-diameter-is-worth | 1 | 0 |
 | what-is-in-this-field | 1 | 0 |
 | weighing-jupiter | 1 | 0 |
-| why-rings | 1 | 0 |
+| why-rings | 3 | 0 |
 | tides-that-move-the-moon | 1 | 0 |
 | the-gaps-in-the-belt | 1 | 0 |
 | how-fast-does-it-spin | 1 | 0 |

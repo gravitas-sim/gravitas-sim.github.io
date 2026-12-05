@@ -55,7 +55,7 @@ export default {
       title: 'What the formula assumes',
       decides:
         'Which assumptions of the formula a loose rock pile breaks, and so where it comes apart',
-      body: `The fluid limit, d = 2.44 R (&rho;<sub>planet</sub> / &rho;<sub>satellite</sub>)<sup>1/3</sup>,
+      body: `The fluid limit, d = 2.44 R (ρ<sub>planet</sub> / ρ<sub>satellite</sub>)<sup>1/3</sup>,
              has two densities in it and nothing else: no strength and no size. A loose pile of
              rock, with gaps between the pieces, is held together only by its own gravity and by
              the friction between its pieces.`,

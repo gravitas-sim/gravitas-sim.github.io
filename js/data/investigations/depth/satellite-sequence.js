@@ -1710,10 +1710,6 @@ export const INSTRUCTOR = {
         'The rigid limit 5,466 km (within 60) and the fluid limit 10,585 km (within 100); Phobos at 9,376 km is between them.',
       'where-the-gap-falls':
         'The 2:1 resonance of Mimas at 116,883 km (within 400), 0.59 percent (within 0.1) inside the outer edge of the B ring.',
-      'the-clump-after-the-pass':
-        'That the run shows what gravity alone does to a loose clump, and nothing about how strong a real comet was; the prediction before it, a stream rather than a clump that holds, is held to this step.',
-      'the-ring-after-the-run':
-        'That the ring is thinner at the resonance and no clear gap has opened, in a model whose particles never collide; the prediction before it is held to this step.',
     },
     'tides-that-move-the-moon': {
       'match-the-recession':
