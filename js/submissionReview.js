@@ -95,8 +95,6 @@ const DEEPER = {
     import('./data/investigations/depth/the-rotating-disk.js'),
   'cluster-membership': () =>
     import('./data/investigations/depth/cluster-membership.js'),
-  'lives-of-stars': () =>
-    import('./data/investigations/depth/lives-of-stars.js'),
   'inside-a-star': () => import('./data/investigations/depth/inside-a-star.js'),
   'scaling-the-main-sequence': () =>
     import('./data/investigations/depth/scaling-the-main-sequence.js'),

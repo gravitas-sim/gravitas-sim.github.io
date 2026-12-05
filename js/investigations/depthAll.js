@@ -16,7 +16,6 @@ import MADE_OF_DEEPER from '../data/investigations/depth/what-a-spectrum-is-made
 import THE_SUNS_MOTION_DEEPER from '../data/investigations/depth/the-suns-motion.js';
 import THE_ROTATING_DISK_DEEPER from '../data/investigations/depth/the-rotating-disk.js';
 import CLUSTER_MEMBERSHIP_DEEPER from '../data/investigations/depth/cluster-membership.js';
-import LIVES_OF_STARS_DEEPER from '../data/investigations/depth/lives-of-stars.js';
 import INSIDE_A_STAR_DEEPER from '../data/investigations/depth/inside-a-star.js';
 import SCALING_THE_MAIN_SEQUENCE_DEEPER from '../data/investigations/depth/scaling-the-main-sequence.js';
 import THE_LIMIT_DEEPER from '../data/investigations/depth/the-limit.js';
@@ -150,7 +149,6 @@ export const DEEPER = Object.freeze({
   [THE_SUNS_MOTION_DEEPER.id]: THE_SUNS_MOTION_DEEPER.steps,
   [THE_ROTATING_DISK_DEEPER.id]: THE_ROTATING_DISK_DEEPER.steps,
   [CLUSTER_MEMBERSHIP_DEEPER.id]: CLUSTER_MEMBERSHIP_DEEPER.steps,
-  [LIVES_OF_STARS_DEEPER.id]: LIVES_OF_STARS_DEEPER.steps,
   [INSIDE_A_STAR_DEEPER.id]: INSIDE_A_STAR_DEEPER.steps,
   [SCALING_THE_MAIN_SEQUENCE_DEEPER.id]: SCALING_THE_MAIN_SEQUENCE_DEEPER.steps,
   [THE_LIMIT_DEEPER.id]: THE_LIMIT_DEEPER.steps,

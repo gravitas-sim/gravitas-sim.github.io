@@ -835,10 +835,7 @@
       "kind": "investigation",
       "format": "lesson",
       "title": "A Universe of Stars",
-      "source": [
-        "js/data/investigations/a-universe-of-stars.js",
-        "js/data/investigations/retired/a-universe-of-stars.js"
-      ],
+      "source": ["js/data/investigations/a-universe-of-stars.js"],
       "shadows": ["js/data/investigations/es/a-universe-of-stars.js"],
       "instrument_files": [
         "js/stellarSpectraWidgets.js",
@@ -923,7 +920,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "8ae9038cd9c02ab670b380419acbff1fcad0bbef6d83a70014cad442183e5753"
+      "hash": "ff6fb7ede9bdf06e090a78506e654a6e872d60fcd2fc46dd9ace55d61dcd9a13"
     },
     {
       "id": "investigation:a-variable-star-from-frames",
@@ -4355,11 +4352,13 @@
       "title": "Lives of Stars",
       "source": [
         "js/data/investigations/depth/lives-of-stars.js",
-        "js/data/investigations/lives-of-stars.js"
+        "js/data/investigations/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/lives-of-stars.js",
-        "js/data/investigations/es/lives-of-stars.js"
+        "js/data/investigations/es/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
       ],
       "instrument_files": [
         "js/stellarEvolutionWidgets.js",
@@ -4499,7 +4498,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "f123893c403fa5920deadc3601905fb04698a33e41d469212164556ddbea6280"
+      "hash": "d5e25a4f6775bfcab1df26f44f0abb3377c09693707f30cd893e79cc4ee92437"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -9331,7 +9330,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "8ee26561f81d6218cd4bc2766d5c25d4f7f30d3b6863794f03d1b0978d06adf7"
+      "hash": "26269142d9b287bfc7bf9ec0cd544a5ab52bae71f4295affb537b0ac6935b1b5"
     },
     {
       "id": "investigation:when-orbits-lock",

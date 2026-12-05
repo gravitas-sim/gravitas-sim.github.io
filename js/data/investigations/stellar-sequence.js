@@ -42,6 +42,89 @@ const OUT = (values = {}) => ({
   values: { mi: 15, relation: 0, view: 1, ...values },
 });
 // -----------------------------------------------------------------------------
+// Lives of Stars, deeper: the two steps of A Star's Life in Numbers that were folded
+// into it (js/data/retiredInvestigations.js), with their ids and answers unchanged.
+// Quantitative: how fast the main-sequence lifetime falls with mass between two
+// tracks, which is the exponent, and why it is not one number. Advanced: the mass at
+// the turnoff of a cluster of a given age. The same evolution playback and tracks.
+// -----------------------------------------------------------------------------
+const EVOL = (extra = {}) => ({
+  id: 'stellar-evolution',
+  bind: 'star',
+  autoplay: false,
+  capture: false,
+  ...extra,
+});
+
+export const LIVES_OF_STARS_DEEPER = {
+  id: 'lives-of-stars',
+  steps: [
+    {
+      sid: 'the-slope-changes',
+      after: 'massive-versus-sun',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'numeric',
+      decides:
+        'Whether to give a main-sequence lifetime as one power of the mass, or to say between which masses the power holds.',
+      title: 'The slope is not constant',
+      body: `Between 1 and 2 solar masses the main sequence falls from 9.88 Gyr to 1.05 Gyr. If the
+             lifetime goes as the mass to the power &minus;<em>k</em>, then <em>k</em> is the logarithm of the
+             ratio of the lifetimes over the logarithm of 2.`,
+      prompt: 'The power k between 1 and 2 solar masses',
+      unit: '',
+      answer: 3.23,
+      tolerance: 0.1,
+      hints: [
+        'If the lifetime goes as the mass to the power −k, doubling the mass divides the lifetime by 2 to the power k.',
+      ],
+      worked:
+        'log₂(9.878/1.054) = 3.23. Between 10 and 20 solar masses the same calculation gives 1.44, because among the heaviest stars the luminosity grows more slowly with mass, and larger convective cores bring more hydrogen to the burning. The lifetime is not one power of the mass, so a rule of thumb has to say where it holds.',
+      feedback: {
+        close:
+          'Close. Take the logarithm of the ratio of the two lifetimes and divide it by the logarithm of 2.',
+        'wrong-order-of-magnitude':
+          'A power of ten out: k is a few, not a few tenths or tens.',
+        off: 'The logarithm of the ratio of the lifetimes, divided by the logarithm of 2.',
+      },
+      tool: EVOL({ track: 'm200', phase: 'main-sequence' }),
+    },
+    {
+      sid: 'the-turnoff-as-a-clock',
+      after: 'the-slope-changes',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'numeric',
+      decides:
+        'Which mass to call the turnoff of a cluster of a given age, from the lifetime of the stars that are leaving the main sequence.',
+      title: 'The turnoff as a clock',
+      body: `The stars leaving the main sequence in a cluster are the ones whose lifetime equals its age.
+             A cluster with a fitted age of 2.02 Gyr (cluster A of Two Clusters, Two Ages) has its turnoff where
+             the lifetime is 2.02 Gyr. Between 1 and 2 solar masses the lifetime goes as the mass to the power
+             &minus;3.23 from 9.88 Gyr at 1 solar mass.`,
+      prompt:
+        'The mass of the stars at the turnoff of that cluster, in solar masses',
+      unit: 'M☉',
+      answer: 1.63,
+      tolerance: 0.06,
+      hints: [
+        'The turnoff stars are the ones whose lifetime is the cluster’s age: invert the power law for the mass.',
+      ],
+      worked:
+        '(9.878/2.022)^(1/3.23) = 1.63 M☉. A cluster of 3.16 Gyr gives 1.42. It is an interpolation between two tracks and the turnoff star is not exactly where the tracks end the main sequence, so a fit with a finer grid of isochrones will differ a little; the point is that a cluster’s age is the lifetime of its turnoff stars.',
+      feedback: {
+        close:
+          'Close. The mass is the one whose lifetime is the age, so it comes from the power law you just used.',
+        'wrong-order-of-magnitude':
+          'A power of ten out: the turnoff mass is a little over one solar mass.',
+        off: 'Solve 2.02 = 9.88 × M^(−3.23) for M.',
+      },
+      tool: EVOL({ track: 'm200', phase: 'main-sequence' }),
+    },
+  ],
+};
+
+// -----------------------------------------------------------------------------
 // 3. When a star explodes
 // -----------------------------------------------------------------------------
 export const WHEN_A_STAR_EXPLODES = {
@@ -296,6 +379,50 @@ export const WHEN_A_STAR_EXPLODES_DEEPER = {
 // =============================================================================
 // Spanish (the shadows of the lessons above; not read by a fluent speaker)
 // =============================================================================
+
+export const LIVES_OF_STARS_DEEPER_ES = {
+  steps: [
+    {
+      decides:
+        'Si dar la vida en la secuencia principal como una sola potencia de la masa, o decir entre qué masas vale esa potencia.',
+      title: 'La pendiente no es constante',
+      body: 'Entre 1 y 2 masas solares la secuencia principal cae de 9,88 Gyr a 1,05 Gyr. Si la vida va como la masa elevada a &minus;<em>k</em>, <em>k</em> es el logaritmo del cociente de las vidas entre el logaritmo de 2.',
+      prompt: 'La potencia k entre 1 y 2 masas solares',
+      hints: [
+        'Si la vida va como la masa elevada a −k, duplicar la masa divide la vida entre 2 elevado a k.',
+      ],
+      worked:
+        'log₂(9,878/1,054) = 3,23. Entre 10 y 20 masas solares el mismo cálculo da 1,44, porque entre las estrellas más pesadas la luminosidad crece más despacio con la masa y los núcleos convectivos mayores llevan más hidrógeno a la combustión. La vida no es una potencia de la masa, así que una regla práctica tiene que decir dónde vale.',
+      feedback: {
+        close:
+          'Casi. Toma el logaritmo del cociente de las dos vidas y divídelo entre el logaritmo de 2.',
+        'wrong-order-of-magnitude':
+          'Se pasa una potencia de diez: k es unos pocos, no unas décimas ni decenas.',
+        off: 'El logaritmo del cociente de las vidas, dividido entre el logaritmo de 2.',
+      },
+    },
+    {
+      decides:
+        'Qué masa llamar punto de giro de un cúmulo de una edad dada, a partir de la vida de las estrellas que dejan la secuencia principal.',
+      title: 'El punto de giro como reloj',
+      body: 'Las estrellas que dejan la secuencia principal en un cúmulo son aquellas cuya vida iguala su edad. Un cúmulo con una edad ajustada de 2,02 Gyr (el cúmulo A de Dos cúmulos, dos edades) tiene su punto de giro donde la vida es de 2,02 Gyr. Entre 1 y 2 masas solares la vida va como la masa elevada a &minus;3,23 desde 9,88 Gyr a 1 masa solar.',
+      prompt:
+        'La masa de las estrellas en el punto de giro de ese cúmulo, en masas solares',
+      hints: [
+        'Las estrellas del punto de giro son aquellas cuya vida es la edad del cúmulo: invierte la ley de potencias para hallar la masa.',
+      ],
+      worked:
+        '(9,878/2,022)^(1/3,23) = 1,63 M☉. Un cúmulo de 3,16 Gyr da 1,42. Es una interpolación entre dos trayectorias y la estrella del punto de giro no está exactamente donde las trayectorias terminan la secuencia principal, así que un ajuste con una rejilla más fina de isócronas diferirá algo; lo importante es que la edad de un cúmulo es la vida de las estrellas de su punto de giro.',
+      feedback: {
+        close:
+          'Casi. La masa es aquella cuya vida es la edad, así que sale de la ley de potencias que acabas de usar.',
+        'wrong-order-of-magnitude':
+          'Se pasa una potencia de diez: la masa del punto de giro es un poco más de una masa solar.',
+        off: 'Resuelve 2,02 = 9,88 × M^(−3,23) para M.',
+      },
+    },
+  ],
+};
 
 export const WHEN_A_STAR_EXPLODES_ES = {
   title: 'Cuando una estrella explota',
@@ -591,9 +718,11 @@ export const SHADOWS = {
 
 /** The deeper steps by lesson id (what js/investigations/depth*.js read). */
 export const DEPTH = {
+  'lives-of-stars': LIVES_OF_STARS_DEEPER,
   'when-a-star-explodes': WHEN_A_STAR_EXPLODES_DEEPER,
 };
 export const DEPTH_ES = {
+  'lives-of-stars': LIVES_OF_STARS_DEEPER_ES,
   'when-a-star-explodes': WHEN_A_STAR_EXPLODES_DEEPER_ES,
 };
 
