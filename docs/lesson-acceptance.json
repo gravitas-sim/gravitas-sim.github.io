@@ -978,26 +978,28 @@
     "how-hot-is-the-day-side": {
       "centralExperimentId": "ce.how-hot-is-the-day-side",
       "object": "panel:atmosphere-eclipse",
-      "control": "atmosphere-eclipse/dataset",
-      "quantity": "the brightness temperature one band of a synthetic hot Jupiter gives, 2094 K for a planet with no absorbing band and 1780 K where one band absorbs, from an eclipse depth with the reflected light assumed none",
+      "control": "atmosphere-eclipse/tPlanet",
+      "canvas": ["quiet"],
+      "quantity": "the chi-square a single blackbody gives the four synthetic eclipse depths of Planet X as its temperature is moved from a start at 1200 K, 6.5 at 2090 K, taken from the instrument beside the temperature the student stopped at",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["planet-y-predict", "planet-y"],
+      "loop": ["one-blackbody-predict", "match-by-hand"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Where to stop moving the blackbody temperature (when a step either way raises the chi-square), whether one temperature can serve four depths, and which band of Planet Y reads low and what could cause it.",
+      "leakFree": true
     },
     "phases-and-albedo": {
       "centralExperimentId": "ce.phases-and-albedo",
       "object": "panel:atmosphere-phase",
-      "control": "atmosphere-phase/dataset",
-      "quantity": "how well a Lambert sphere describes a synthetic phase curve: a chi-square near 31 for 23 degrees of freedom for a Lambert planet and near 82 for a Lommel-Seeliger planet, for which no albedo is returned",
+      "control": "atmosphere-phase/albedo",
+      "canvas": ["quiet"],
+      "quantity": "the lowest chi-square a Lambert curve reaches as the albedo is moved from a start at 0.2: near 31 for Planet P at 0.35, and no lower than about 82 for Planet Q, for which the instrument then returns no albedo",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["planet-q-predict", "planet-q"],
+      "loop": ["planet-q-predict", "planet-q-best-fit"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Where to stop moving the albedo (when more movement stops lowering the chi-square), for both planets, and whether a Lambert sphere describes the curve of Planet Q.",
+      "leakFree": true
     },
     "which-surface-is-older": {
       "canvas": ["quiet"],
