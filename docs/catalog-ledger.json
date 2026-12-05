@@ -3187,8 +3187,8 @@
         "js/data/investigations/es/how-hot-is-the-day-side.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 10, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 10, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 2, "advanced": 1 },
+      "spanish_steps": { "core": 12, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "planets-and-exoplanets", "position": 9 },
@@ -5255,8 +5255,8 @@
         "js/data/investigations/es/phases-and-albedo.js"
       ],
       "instrument_files": ["js/atmosphereWidgets.js"],
-      "depths": { "core": 7, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 7, "deeper": 2 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 10 }],
       "courses": [],
@@ -7829,7 +7829,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "66238252f0d20e81f8884137793d5b806d098e487d7008599efcee0e31796f5b"
+      "hash": "02a509bd657e62f44ea37a3404bc22870cfc8af700f9579510754cc161db5972"
     },
     {
       "id": "investigation:the-transit-that-was-a-star",
@@ -8046,7 +8046,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1ae9e75630585659351da7165c35347e85c8f4e8b61a1635577b5b1ddea831c0"
+      "hash": "127bb34e0f7c3a7d1cf4fe04b5615c949cbddc5b63af680b6881c5d530ff6a7b"
     },
     {
       "id": "investigation:tides",
@@ -8617,7 +8617,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "39cafb21c7aec3b8edc40bdb31635366051f95e826f6552b55bba7e61057a7bd"
+      "hash": "0bd882bfb5cc0def0034949ce090d59f33884fbd0249ed1771914cbd6279bc57"
     },
     {
       "id": "investigation:two-periodograms",
@@ -10538,7 +10538,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "da022db39883b7584fd8c0ea070586e887871443128ee4e4585f4ca107140cf7"
+      "hash": "90f057eb4193f737e37956739ed093bdf708775adf8f5ec3f5470fbc1501bc41"
     },
     {
       "id": "investigation:why-we-cannot-see-earth",
