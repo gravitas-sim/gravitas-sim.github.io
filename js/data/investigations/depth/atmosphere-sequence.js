@@ -709,35 +709,69 @@ const SUN_BANDS = {
 // -----------------------------------------------------------------------------
 // How Hot Is the Day Side? and Phases and Albedo: the deeper steps (Prompt 202).
 // -----------------------------------------------------------------------------
-const ECL = (values = {}, hide = []) => ({
+const ECL = (values = {}, more = {}) => ({
   id: 'atmosphere-eclipse',
   values,
-  hide,
+  ...more,
 });
-const PHS = (values = {}, hide = []) => ({
+const PHS = (values = {}, more = {}) => ({
   id: 'atmosphere-phase',
   values,
-  hide,
+  ...more,
 });
+/** Where the albedo opens: far from the albedo of Planet P and of Planet Q. */
+const A0 = 0.2;
+/** Where the blackbody line opens: far from every temperature the lesson finds. */
+const T0 = 1200;
 
 export const HOW_HOT_IS_THE_DAY_SIDE_DEEPER = {
   id: 'how-hot-is-the-day-side',
   steps: [
     {
-      sid: 'planet-y-misfit',
-      after: 'planet-y',
+      sid: 'planet-y-misfit-predict',
+      after: 'planet-y-cause',
       depth: 'quantitative',
+      decides:
+        'Whether one blackbody temperature can serve four depths when one band has dipped, held before the temperature is moved.',
+      type: 'predict',
+      reveal: 'planet-y-misfit',
+      title: 'Can one blackbody fit these four?',
+      body: `Planet X&rsquo;s four depths were fitted by one blackbody. Planet Y&rsquo;s four depths are
+             the same, except in band C.`,
+      prompt: 'Can one blackbody temperature fit the four depths of Planet Y?',
+      options: [
+        'Yes, as well as it fitted Planet X, with a temperature between the bands',
+        'Yes, but only at a temperature below Planet X’s',
+        'No: its lowest chi-square will be far above Planet X’s, whatever the temperature',
+        'It cannot be said: a chi-square never says a model is wrong',
+      ],
+      answer: 2,
+      hints: [
+        'One temperature has to serve three bands that agree with Planet X and one that does not. Can it be right for both?',
+      ],
+      because:
+        'No. The three clear bands pull the temperature toward Planet X’s and band C pulls it down, so any single value misses at least one of them by many times the noise. The next step finds how far.',
+      tool: ECL({ dataset: 1, tPlanet: T0, reflected: 1 }),
+    },
+    {
+      sid: 'planet-y-misfit',
+      after: 'planet-y-cause',
+      depth: 'quantitative',
+      decides:
+        'Where to stop moving the temperature: the lowest chi-square any single blackbody reaches for Planet Y, and whether that says the model fits.',
       type: 'measure',
       title: 'Can one blackbody fit Planet Y?',
       body: `Keep <strong>Planet Y</strong> and move <strong>My blackbody temperature</strong> to find
-             the lowest chi-square any single temperature gives the four depths. Report that
-             chi-square. Planet X&rsquo;s best was 6.5.`,
+             the lowest chi-square any single temperature gives the four depths. Keep going until
+             moving it either way makes the chi-square larger. Take that chi-square. Planet X&rsquo;s
+             best was 6.5.`,
       fields: [
         {
           id: 'chi',
           label: 'The lowest chi-square for Planet Y',
           unit: '',
           want: '231',
+          source: { tool: 'mine' },
         },
       ],
       validate: v => {
@@ -752,10 +786,13 @@ export const HOW_HOT_IS_THE_DAY_SIDE_DEEPER = {
         return {
           level: 'error',
           message:
-            'Choose Planet Y and move “My blackbody temperature” to the smallest chi-square, near 1,990 K; read the “My blackbody against the four depths” row.',
+            'That is not yet the lowest chi-square. Choose Planet Y and move “My blackbody temperature” in smaller steps, near 1,990 K, until a step either way raises the chi-square; take the “My blackbody against the four depths” row there.',
         };
       },
-      tool: ECL({ dataset: 1, tPlanet: 1990, reflected: 1 }),
+      tool: ECL(
+        { dataset: 1, tPlanet: 1990, reflected: 1 },
+        { start: { dataset: 1, tPlanet: T0, reflected: 1 } }
+      ),
     },
     {
       sid: 'the-manifest',
@@ -789,7 +826,7 @@ export const HOW_HOT_IS_THE_DAY_SIDE_DEEPER = {
             'Read the four intervals in the “Brightness temperature” rows of Planet X with “assume none” and count those that include 2,100 K.',
         };
       },
-      tool: ECL({ dataset: 0, tPlanet: 2100, reflected: 1 }),
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
   ],
 };
@@ -834,22 +871,51 @@ export const PHASES_AND_ALBEDO_DEEPER = {
             'Choose Planet P and read the two ends of the 95 percent interval in the “Geometric albedo of a Lambert sphere that fits” row.',
         };
       },
-      tool: PHS({ dataset: 0, albedo: 0.35 }),
+      tool: PHS({ dataset: 0, albedo: A0 }),
     },
     {
-      sid: 'another-sphere',
-      after: 'planet-q',
+      sid: 'why-another-factor',
+      after: 'planet-q-compared',
       depth: 'advanced',
-      type: 'read',
+      decides:
+        'Whether a different surface law changes the factor between the two albedos, and why.',
+      type: 'question',
+      kind: 'choice',
       title: 'Another sphere, another factor',
       body: `Planet Q&rsquo;s curve was made with a <strong>Lommel-Seeliger</strong> sphere, a different
-             surface that darkens toward the edge of the disc differently. Its phase integral, the
-             integral of its curve over every angle, is 1.64, not the 3/2 of a Lambert sphere. For the
-             same full-phase brightness its Bond albedo would be about 9 percent larger, 1.64 against
-             1.5 times the geometric albedo. So the factor between the two albedos is a
-             property of the surface, and the instrument returns no albedo for Planet Q rather than
-             the albedo of the wrong sphere.`,
-      tool: PHS({ dataset: 1, albedo: 0.35 }),
+             surface law that darkens toward the edge of the disc differently from a Lambert sphere.`,
+      prompt:
+        'For the same full-phase brightness, why would a Lommel-Seeliger sphere have a different factor between its geometric and its Bond albedo?',
+      options: [
+        'The factor is the phase integral, the integral of the curve over every angle, and a different surface law gives a different curve and so a different integral',
+        'The factor is 3/2 for every sphere, so the two spheres must have the same Bond albedo',
+        'The factor changes with the noise of the points, which is larger for Planet Q',
+        'The factor depends on how far the planet is from its star, and Planet Q is nearer',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'constant',
+          option: 1,
+          say: 'The 3/2 belongs to a Lambert sphere. It comes from that sphere’s phase function, and another surface law has another phase function.',
+        },
+        {
+          id: 'noise',
+          option: 2,
+          say: 'Noise scatters the points; it does not change the surface law. The factor is a property of the sphere, not of the measurement.',
+        },
+        {
+          id: 'distance',
+          option: 3,
+          say: 'Planet Q is at the same distance as Planet P. The distance sets how much light reaches the planet, not the factor between the two albedos.',
+        },
+      ],
+      hints: [
+        'The phase integral is the integral of the phase curve over every angle. What happens to it if the curve has a different shape?',
+      ],
+      because:
+        'A Lommel-Seeliger sphere has a phase integral of 1.64, not the 3/2 of a Lambert sphere. For the same full-phase brightness its Bond albedo would be about 9 percent larger, 1.64 against 1.5 times the geometric albedo. So the factor between the two albedos is a property of the surface, and the instrument returns no albedo for Planet Q rather than the albedo of the wrong sphere.',
+      tool: PHS({ dataset: 1, albedo: A0 }),
     },
   ],
 };
@@ -863,7 +929,7 @@ const BT_CONTENT = {
     placement:
       'In a majors course after Why Venus Is Hot, whose equilibrium temperature it extends to a planet seen only as a share of its star’s light. It supports OpenStax Astronomy 2e chapter 21 on planets around other stars; the chapter citation is the author’s and has not been checked against the book.',
     overview:
-      'Students read the brightness temperature of Planet X in band C (2,094 K), find the four bands scatter from 2,067 to 2,171 K because each depth carries 40 ppm of noise, match the four depths by hand (chi-square 6.5 at 2,090 K), see that allowing for reflected light up to an albedo of 0.3 at 8 planet radii leaves no band convertible (4,688 ppm of reflected light against a largest depth of 2,817), and read Planet Y, whose band C reads 314 K cooler. The deeper steps show that no single blackbody fits Planet Y (chi-square 231) and count the intervals that contain the true 2,100 K (three of four).',
+      'Students read the brightness temperature of Planet X in band C (2,094 K), find the four bands scatter from 2,067 to 2,171 K because each depth carries 40 ppm of noise, predict whether one blackbody will fit, match the four depths by hand from a line that opens at 1,200 K (chi-square 6.5 at 2,090 K), and set the prediction beside their own chi-square, see that allowing for reflected light up to an albedo of 0.3 at 8 planet radii leaves no band convertible (4,688 ppm of reflected light against a largest depth of 2,817), and take the four temperatures of Planet Y, described only as Planet X with one change, and find the band that reads 314 K cooler before they are told why. The deeper steps ask whether one blackbody can fit Planet Y, find that none does (chi-square 231), and count the intervals that contain the true 2,100 K (three of four).',
     priorKnowledge: [
       'A hotter blackbody radiates more at every wavelength',
       'The star is much brighter than the planet, so the planet is a small dip in the light',
@@ -947,7 +1013,7 @@ const BT_CONTENT = {
     placement:
       'In a majors course after Phases and Eclipses, whose Moon phases it carries to a planet that cannot be resolved. It supports OpenStax Astronomy 2e chapter 2 (the Moon’s phases); the citation is the author’s and has not been checked against the book.',
     overview:
-      'Students read the Lambert albedo that fits Planet P (0.35, interval 0.34 to 0.36) and its Bond albedo (0.52, 3/2 of it), say why the two differ, match the curve by hand (chi-square 31.2 for 24 points at 0.35), predict and then read that Planet Q is not described by a Lambert sphere (chi-square 82 for 23 degrees of freedom against a limit of 41.7), so no albedo is returned. The deeper steps read the interval and the phase integral of a Lommel-Seeliger sphere (1.64).',
+      'Students match the curve of Planet P by hand, starting at an albedo of 0.2 and stopping when moving it either way raises the chi-square (31.2 for 24 points at 0.35), then read the Lambert albedo the instrument fits (0.35, interval 0.34 to 0.36) and its Bond albedo (0.52, 3/2 of it), and say why the two differ. They predict whether a Lambert sphere describes Planet Q, fit it by hand, find that no albedo takes the chi-square below about 82, and then see the instrument return no albedo (82 for 23 degrees of freedom against a limit of 41.7) as the same finding, set beside their own prediction and minimum. The deeper steps read the interval, and ask why a Lommel-Seeliger sphere (phase integral 1.64) has a different factor.',
     priorKnowledge: [
       'The Moon shows phases because we see different amounts of its lit side',
       'Albedo is the fraction of light a surface reflects',
@@ -1033,13 +1099,13 @@ const BT_FLOW = {
     },
     {
       from: 'why-the-scatter',
-      to: 'match-by-hand',
-      text: 'Noise explains the scatter, and one blackbody fits all four.',
+      to: 'one-blackbody-compared',
+      text: 'Noise explains the scatter, a prediction is held, and one blackbody fits all four.',
     },
     {
       from: 'reflected-light',
       to: 'what-a-dip-says',
-      text: 'The conversion refuses until reflected light is stated, and a cooler band says only what a skin would.',
+      text: 'The conversion refuses until reflected light is stated, Planet Y’s one low band is read and its cause chosen, and what a cooler band says and does not say.',
     },
     {
       from: 'what-you-worked-out',
@@ -1050,18 +1116,18 @@ const BT_FLOW = {
   'phases-and-albedo': [
     {
       from: 'reflected-light-has-phases',
+      to: 'match-by-hand',
+      text: 'The phase curve, and the albedo found by hand.',
+    },
+    {
+      from: 'full-phase-albedo',
       to: 'why-three-halves',
-      text: 'The phase curve, the albedo that fits and why Bond is 3/2 of it.',
+      text: 'The albedo the instrument fits, and why Bond is 3/2 of it.',
     },
     {
-      from: 'match-by-hand',
-      to: 'planet-q-predict',
-      text: 'The albedo by hand, and the prediction about a second planet.',
-    },
-    {
-      from: 'planet-q',
-      to: 'planet-q',
-      text: 'A curve a Lambert sphere does not describe, and the refusal.',
+      from: 'planet-q-predict',
+      to: 'planet-q-compared',
+      text: 'A prediction, Planet Q fitted by hand, and the instrument’s refusal as the same finding.',
     },
     {
       from: 'what-you-worked-out',
@@ -1077,17 +1143,19 @@ const BT_EXPECTATIONS = {
     'four-bands':
       'The highest of the four, 2,171 K, and the lowest, 2,067 K (each within 6).',
     'match-by-hand':
-      'A temperature near 2,090 K (within 30) with a chi-square between 5 and 15.',
+      'A temperature near 2,090 K (within 30) with the chi-square taken from the instrument at the temperature entered, between 5 and 15; the line opens at 1,200 K, so the student must move it.',
     'reflected-light':
       'No band converted (0) when reflected light is allowed for.',
-    'planet-y': 'Band C of Planet Y 314 K cooler than Planet X (within 12).',
+    'planet-y-first-look':
+      'The four brightness temperatures of Planet Y taken from the instrument: band C 1,780 K (within 8) and bands A, B and D 2,171, 2,067 and 2,088 K (each within 6).',
   },
   'phases-and-albedo': {
     'full-phase-albedo':
       'A geometric albedo of 0.35 (within 0.01) and a Bond albedo of 0.52 (within 0.015).',
     'match-by-hand':
-      'An albedo near 0.35 (within 0.015) with a chi-square between 28 and 45.',
-    'planet-q': 'A chi-square of 82 (within 1.5) for 23 degrees of freedom.',
+      'An albedo near 0.35 (within 0.015) with the chi-square taken from the instrument at the albedo entered, between 28 and 45; the albedo opens at 0.2, so the student must move it.',
+    'planet-q-best-fit':
+      'The student’s own lowest chi-square for Planet Q, between 81 and 87, at an albedo near 0.35 (within 0.02); a stop above that fails with the message that it is not yet the lowest.',
   },
 };
 

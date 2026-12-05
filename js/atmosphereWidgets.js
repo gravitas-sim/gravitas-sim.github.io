@@ -263,11 +263,16 @@ export const readingSuffix = differenceK =>
       ? '.below'
       : '';
 
-/** A step that asks the student to find the emissivity or the optical depth withholds the rows that print them (`withhold: ['need']`). */
-const withheld = (spec, rows) =>
-  spec?.withhold?.includes('need')
-    ? rows.filter(r => r.id !== 'needLayer' && r.id !== 'needGray')
-    : rows;
+/** A step that asks the student to find a number withholds the rows that print it (`withhold: ['need']`, or the ids of the rows, as the day-side lessons name the fit rows of the phase curve). */
+const withheld = (spec, rows) => {
+  const list = spec?.withhold;
+  if (!Array.isArray(list) || !list.length) return rows;
+  return rows.filter(
+    r =>
+      !list.includes(r.id) &&
+      !(list.includes('need') && (r.id === 'needLayer' || r.id === 'needGray'))
+  );
+};
 /** An optical depth to two decimals, to three where it is under a tenth (a thin atmosphere would read 0.00). */
 const tauText = x => fixed(x, x < 0.1 ? 3 : 2);
 
@@ -672,12 +677,13 @@ const ECLIPSE = {
     hostOf(canvas, t('atmW.e.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = eclipseView(v);
-    return [
+    return withheld(spec, [
       { label: t('atmW.row.model'), value: t('atmW.m.ec'), emphasis: true },
       { label: t('atmW.row.data'), value: t('atmW.e.data') },
       ...f.bands.map(b => ({
+        id: `bt${b.name}`,
         label: t('atmW.e.row.bt', bandKey(b)),
         value: b.bt.refused
           ? t('atmW.e.refused')
@@ -689,6 +695,7 @@ const ECLIPSE = {
         emphasis: true,
       })),
       {
+        id: 'mine',
         label: t('atmW.e.row.chi'),
         value: t('atmW.e.value.chi', {
           chi: fixed(f.chi2, 1),
@@ -696,7 +703,7 @@ const ECLIPSE = {
         }),
       },
       { label: t('atmW.row.assumes'), value: t('atmW.a.ec') },
-    ];
+    ]);
   },
 };
 
@@ -775,13 +782,14 @@ const PHASE = {
     hostOf(canvas, t('atmW.p.title')).chart.draw(spec);
     return spec;
   },
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = phaseView(v);
     const fit = f.fit;
-    return [
+    return withheld(spec, [
       { label: t('atmW.row.model'), value: t('atmW.m.ph'), emphasis: true },
       { label: t('atmW.row.data'), value: t('atmW.p.data') },
       {
+        id: 'fit',
         label: t('atmW.p.row.fit'),
         value: fit.flagged
           ? t('atmW.p.flagged')
@@ -793,6 +801,7 @@ const PHASE = {
         emphasis: true,
       },
       {
+        id: 'bond',
         label: t('atmW.p.row.bond'),
         value: fit.flagged
           ? t('atmW.refused')
@@ -802,6 +811,7 @@ const PHASE = {
             }),
       },
       {
+        id: 'mine',
         label: t('atmW.p.row.mine'),
         value: t('atmW.p.value.mine', {
           chi: fixed(f.mine, 1),
@@ -810,6 +820,7 @@ const PHASE = {
         }),
       },
       {
+        id: 'chi',
         label: t('atmW.p.row.chi'),
         value: t('atmW.p.value.chi', {
           chi: fixed(fit.chi2, 1),
@@ -817,7 +828,7 @@ const PHASE = {
         }),
       },
       { label: t('atmW.row.assumes'), value: t('atmW.a.ph') },
-    ];
+    ]);
   },
 };
 
