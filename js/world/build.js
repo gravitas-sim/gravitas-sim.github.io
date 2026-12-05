@@ -2232,7 +2232,7 @@ export const buildWorld = ctx => {
               massInEarths: d.mass,
               density: d.density,
               // One Earth drawing in every scenario, as in the Earth-Moon one.
-              isEarth: d.name === 'Earth',
+              ...(d.name === 'Earth' && { isEarth: true }),
               ...physical,
               mass: Math.max(d.mass * EARTH_MASS_UNIT, 1e-7),
             },
