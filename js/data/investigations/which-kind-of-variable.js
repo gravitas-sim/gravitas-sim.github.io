@@ -18,15 +18,6 @@
 // tests/variableInvestigations.test.js.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'pulsator', name: 'A pulsating star', teffK: 6800, lumSun: 50 },
-    { role: 'binary', name: 'An eclipsing binary', teffK: 9000, lumSun: 30 },
-  ],
-};
 const CLASS = (values = {}) => ({ id: 'variable-class', values });
 
 const WHICH_KIND_OF_VARIABLE = {
@@ -45,6 +36,8 @@ const WHICH_KIND_OF_VARIABLE = {
   prerequisites: ['the-beat-of-a-star'],
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Measure a variable star by its period, its amplitude and the shape of its light curve',
     'Read a confusion table and say which kinds of star are mistaken for which',
@@ -54,7 +47,6 @@ const WHICH_KIND_OF_VARIABLE = {
   steps: [
     {
       sid: 'five-kinds-of-star',
-      stage: STARS,
       type: 'read',
       title: 'Five kinds of star',
       body: `Surveys find millions of stars whose brightness changes, and no one
@@ -77,7 +69,6 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'period-alone',
-      stage: STARS,
       type: 'measure',
       title: 'The period alone',
       body: `With “the period only” as what the classifier may use, read the
@@ -111,7 +102,6 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'read-the-table',
-      stage: STARS,
       type: 'measure',
       title: 'Reading the confusion table',
       body: `Each “Truly …, called” row counts the stars of one true kind by
@@ -152,14 +142,11 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'why-the-eclipsers-are-lost',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why the binaries are lost',
       body: `Look at the picture: with period alone, the eclipsing binaries
-             spread across the same periods as the pulsators. A period search on
-             an eclipsing binary finds half the orbital period, because the star
-             dims twice in each orbit, nearly equally.`,
+             spread across the same periods as the pulsators.`,
       prompt:
         'Why can the period alone not tell an eclipsing binary from a pulsator?',
       options: [
@@ -185,12 +172,11 @@ const WHICH_KIND_OF_VARIABLE = {
         'Look at where the eclipsing binaries sit along the period axis in the picture.',
       ],
       because:
-        'Period is a single number, and several kinds share the range from a few hours to a few days. The other measurements (how big the swing is and the shape of the curve) differ much more between the kinds.',
+        'A period search on an eclipsing binary finds half the orbital period, because the star dims twice in each orbit, nearly equally, so its period lands among the pulsators’. Period is a single number, and several kinds share the range from a few hours to a few days. The other measurements (how big the swing is and the shape of the curve) differ much more between the kinds.',
       tool: CLASS({ features: 0, view: 0 }),
     },
     {
       sid: 'predict-the-amplitude',
-      stage: STARS,
       type: 'predict',
       reveal: 'add-the-amplitude',
       title: 'Add the amplitude',
@@ -204,14 +190,15 @@ const WHICH_KIND_OF_VARIABLE = {
         'the Cepheids',
       ],
       answer: 2,
-      hints: ['Which kind was found least often with the period alone?'],
+      hints: [
+        'Which kind does the period alone confuse most, and what does the amplitude add?',
+      ],
       because:
         'The eclipsing binaries: they had the most room to improve, and a typical eclipse is deeper or shallower than a pulsation, which separates them from several pulsators. The next step reads the new numbers.',
       tool: CLASS({ features: 0, view: 0 }),
     },
     {
       sid: 'add-the-amplitude',
-      stage: STARS,
       type: 'measure',
       title: 'Period and amplitude',
       body: `Choose “the period and the amplitude”. Read the share classified
@@ -244,7 +231,6 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'the-shape',
-      stage: STARS,
       type: 'measure',
       title: 'Add the shape',
       body: `Choose “the period, the amplitude and the shape”, and set the
@@ -278,7 +264,6 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'what-a-single-number-hides',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What one number hides',
@@ -313,7 +298,6 @@ const WHICH_KIND_OF_VARIABLE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `With the period alone, 83 percent of a balanced synthetic sample of

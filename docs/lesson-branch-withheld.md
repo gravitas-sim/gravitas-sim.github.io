@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-216 steps in 71 lessons (of 1075 scene steps in those lessons).
+214 steps in 69 lessons (of 1059 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -44,7 +44,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| which-kind-of-variable | 9 | 1 | predict-the-amplitude |
 | bending-light | 8 | 1 | predict-the-far-ray |
 | einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
 | a-lens-passing-by | 10 | 1 | predict-the-peak |
@@ -76,7 +75,6 @@ of each lesson, for a reader who walks it in order.
 | how-many-earths | 7 | 1 | what-is-easy-prediction |
 | how-far-and-how-sure | 8 | 1 | commit-to-a-distance |
 | what-gaia-does-not-see | 8 | 1 | commit-to-a-cut |
-| the-metallicity-term | 7 | 1 | which-way-does-metal-go |
 | the-clock-that-drifts | 8 | 1 | a-wave |
 | deep-or-wide | 6 | 2 | predict-deep-or-wide, euclid-best |
 | two-telescopes-one-question | 5 | 1 | predict-the-ratio |

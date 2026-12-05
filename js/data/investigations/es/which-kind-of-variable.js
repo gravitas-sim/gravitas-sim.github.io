@@ -33,7 +33,7 @@ export default {
     },
     {
       title: 'Por qué se pierden las binarias',
-      body: `Mira la imagen: con solo el periodo, las binarias eclipsantes se reparten por los mismos periodos que los pulsadores. Una búsqueda de periodo sobre una binaria eclipsante halla la mitad del periodo orbital, porque la estrella se atenúa dos veces en cada órbita, casi por igual.`,
+      body: `Mira la imagen: con solo el periodo, las binarias eclipsantes se reparten por los mismos periodos que los pulsadores.`,
       prompt:
         '¿Por qué el periodo solo no distingue una binaria eclipsante de un pulsador?',
       options: [
@@ -54,7 +54,7 @@ export default {
         'Mira dónde están las binarias eclipsantes a lo largo del eje del periodo en la imagen.',
       ],
       because:
-        'El periodo es un solo número, y varios tipos comparten el intervalo de unas horas a unos días. Las otras medidas (cuánto oscila y la forma de la curva) difieren mucho más entre los tipos.',
+        'Una búsqueda de periodo sobre una binaria eclipsante halla la mitad del periodo orbital, porque la estrella se atenúa dos veces en cada órbita, casi por igual, así que su periodo cae entre los de los pulsadores. El periodo es un solo número, y varios tipos comparten el intervalo de unas horas a unos días. Las otras medidas (cuánto oscila y la forma de la curva) difieren mucho más entre los tipos.',
     },
     {
       title: 'Añade la amplitud',
@@ -66,7 +66,9 @@ export default {
         'las binarias eclipsantes',
         'las cefeidas',
       ],
-      hints: ['¿Qué tipo se halló menos veces con solo el periodo?'],
+      hints: [
+        '¿Qué tipo confunde más el periodo solo, y qué añade la amplitud?',
+      ],
       because:
         'Las binarias eclipsantes: eran las que más margen tenían, y un eclipse típico es más profundo o más somero que una pulsación, lo que las separa de varios pulsadores. El paso siguiente lee los números nuevos.',
     },

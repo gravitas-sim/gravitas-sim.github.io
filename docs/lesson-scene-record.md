@@ -11,7 +11,7 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1560 steps: 1108 steps
+Across 120 investigations and 1560 steps: 1092 steps
 declare a scene, 159 let a reader change one, 171 read the
 running integration, 1017 show a prescribed model result, 149 draw
 on a stored dataset, 894 put a self-contained panel beside the text,
@@ -20,7 +20,7 @@ Of 218 prediction loops, 218 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 214 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 411; 1120 state none.
+The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 427; 1104 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -713,15 +713,16 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 411;
 
 ## Which Kind of Variable (`which-kind-of-variable`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** pulsator, binary.
+- **Objects the steps declare:** none.
 - **Instruments:** variable-class.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-amplitude → add-the-amplitude, the-shape, what-a-single-number-hides, what-you-worked-out → add-the-amplitude.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:variable-class`, control variable-class/features, measures the share of variable stars classified correctly as the classifier is given more measurements, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1536,15 +1537,16 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 411;
 
 ## The Metallicity Term (`the-metallicity-term`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** rich, poor.
+- **Objects the steps declare:** none.
 - **Instruments:** plz-metallicity.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** which-way-does-metal-go → the-distance-twice, what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration, what-the-term-says → the-distance-twice.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:plz-metallicity`, control plz-metallicity/term, measures the distance modulus of NGC 4258 from the LMC's Cepheids, in magnitudes, with the cited metallicity term left out (29.403) and included (29.444): a shift of 0.041 magnitudes, about two percent in distance, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

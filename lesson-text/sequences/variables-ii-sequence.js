@@ -12,11 +12,11 @@ export const THE_METALLICITY_TERM_ES = {
     'a-term-for-the-gas': {
       title: 'Un término para el gas',
       body: `La ley de Leavitt dice que el período de una cefeida indica su brillo real. Para medir la distancia de una galaxia se calibra la ley donde la distancia se conoce, aquí la Gran Nube de Magallanes, y se lleva el desfase a las cefeidas de la otra galaxia. Eso supone que la ley es la misma en las dos. Podría no serlo: las estrellas se forman del gas, y el gas de galaxias distintas tiene cantidades distintas de elementos pesados, que los astrónomos llaman metales y miden como la abundancia de oxígeno, escrita [O/H] y dada en <strong>dex</strong> (un factor diez) respecto del Sol.
-             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022, &minus;0,217 &plusmn; 0,046 magnitudes por dex, y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias están en la lectura.`,
+             \n\nLa ley recibe entonces un término más, el término de metalicidad, un coeficiente por [O/H]. El panel usa el coeficiente de Riess et al. 2022 y el [O/H] medio que dan para las cefeidas de cada galaxia. Ninguno se midió aquí; ambos son citados, y cada uno tiene un error que el panel lleva. Las cefeidas son auténticas. Se dibujan la relación y las cefeidas de la galaxia; las distancias están en la lectura.`,
     },
     'which-way-does-metal-go': {
       title: 'Hacia dónde van los metales',
-      body: `Toma dos cefeidas con el mismo período, una en una galaxia rica en metales y otra en una pobre. No cambies todavía el panel. El coeficiente es negativo: una magnitud es menor cuanto más brillante es la estrella.`,
+      body: `Toma dos cefeidas con el mismo período, una en una galaxia rica en metales y otra en una pobre. No cambies todavía el panel.`,
       prompt: 'La cefeida rica en metales es…',
       options: [
         'un poco más brillante que la pobre en metales',
@@ -25,10 +25,10 @@ export const THE_METALLICITY_TERM_ES = {
         'más brillante solo con períodos de más de treinta días',
       ],
       hints: [
-        'Un coeficiente negativo por un [O/H] mayor hace menor la magnitud. ¿Una magnitud menor es más brillante o más débil?',
+        '¿En qué sentido cambia el metal el brillo de una cefeida de un período dado?',
       ],
       because:
-        'Un poco más brillante: &minus;0,217 mag por dex por una galaxia 0,2 dex más rica son &minus;0,04 mag. Una galaxia más rica que aquella en que se calibró la ley tiene cefeidas más brillantes de lo que dice esa ley, así que si omites el término las tomas por más cercanas de lo que están. No es polvo: la magnitud Wesenheit ya lo quita. El paso siguiente lo mide.',
+        'Un poco más brillante. El coeficiente es negativo, así que un [O/H] mayor da una magnitud menor, que es una estrella más brillante: &minus;0,217 mag por dex por una galaxia 0,2 dex más rica son &minus;0,04 mag. Una galaxia más rica que aquella en que se calibró la ley tiene cefeidas más brillantes de lo que dice esa ley, así que si omites el término las tomas por más cercanas de lo que están. No es polvo: la magnitud Wesenheit ya lo quita. El paso siguiente lo mide.',
     },
     'the-distance-twice': {
       title: 'La distancia dos veces',
