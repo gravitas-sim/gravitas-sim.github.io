@@ -13,6 +13,7 @@
 // deliberately not imported: what it does is covered by the browser walker.
 // =============================================================================
 
+import './variableData.mjs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 

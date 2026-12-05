@@ -18,25 +18,8 @@
 // tests/variableInvestigations.test.js.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    {
-      role: 'host',
-      name: 'A Cepheid in another galaxy',
-      teffK: 5500,
-      lumSun: 5000,
-    },
-    {
-      role: 'anchor',
-      name: 'A Cepheid in the Magellanic Cloud',
-      teffK: 5500,
-      lumSun: 5000,
-    },
-  ],
-};
+// The canvas is quiet for the whole lesson: the instrument is the subject, and
+// two model stars it does not drive would only look like part of it.
 const LEAVITT = (values = {}) => ({ id: 'leavitt-law', values });
 
 const THE_FIRST_RUNG = {
@@ -55,6 +38,7 @@ const THE_FIRST_RUNG = {
   prerequisites: ['leavitts-law'],
   tags: ['observing', 'stars', 'galaxies'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Measure a galaxy’s distance modulus by sliding the Cepheid relation onto its Cepheids, and turn it into a distance',
     'Check a Cepheid distance against an independent one and say whether they agree within their errors',
@@ -64,7 +48,7 @@ const THE_FIRST_RUNG = {
   steps: [
     {
       sid: 'sliding-the-relation',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
       title: 'Sliding the relation',
       body: `A Cepheid’s period gives its luminosity, and its luminosity with its
@@ -84,15 +68,26 @@ const THE_FIRST_RUNG = {
     },
     {
       sid: 'a-maser-galaxy',
-      stage: STARS,
       type: 'measure',
       title: 'NGC 4258',
       body: `Choose <strong>NGC 4258</strong>, a spiral galaxy in Canes Venatici.
              Read its <strong>distance modulus</strong> and its
              <strong>distance</strong> in megaparsecs.`,
       fields: [
-        { id: 'mu', label: 'Distance modulus', unit: 'mag', want: '29.40' },
-        { id: 'd', label: 'Distance', unit: 'Mpc', want: '7.59' },
+        {
+          id: 'mu',
+          label: 'Distance modulus',
+          unit: 'mag',
+          want: '29.40',
+          source: { tool: 'mu' },
+        },
+        {
+          id: 'd',
+          label: 'Distance',
+          unit: 'Mpc',
+          want: '7.59',
+          source: { tool: 'distance' },
+        },
       ],
       validate: v => {
         if (![v.mu, v.d].every(Number.isFinite)) return null;
@@ -109,40 +104,48 @@ const THE_FIRST_RUNG = {
             'Pick “NGC 4258” and read “Distance modulus” (magnitudes) and “Distance” (megaparsecs).',
         };
       },
-      tool: LEAVITT({ host: 1 }),
+      tool: LEAVITT({ host: 2 }),
     },
     {
       sid: 'predict-the-maser-check',
-      stage: STARS,
       type: 'predict',
       reveal: 'the-maser-check',
-      title: 'Does it agree',
+      title: 'How far apart',
       body: `NGC 4258 has a second, independent distance. Water masers in its
              nucleus orbit the central black hole, and their motion gives the
-             distance geometrically, with no Cepheid in it. Do not change the
+             distance geometrically, with no Cepheid in it; the instrument lists
+             it as a distance modulus with its own error. Do not change the
              instrument yet.`,
-      prompt: 'The Cepheid distance modulus will&hellip;',
+      prompt:
+        'The Cepheid distance modulus you read will lie from the maser one by&hellip;',
       options: [
-        'agree with the maser distance within the errors of both',
-        'differ by about two combined errors',
-        'differ by many times the combined errors',
-        'be impossible to compare, because one is a modulus and the other a distance',
+        'less than one of the maser value’s own errors',
+        'between one and three of the maser value’s own errors',
+        'more than three of the maser value’s own errors',
+        'nothing that can be said: one is a modulus and the other a distance',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'modulus-or-distance',
+          option: 3,
+          say: 'A distance modulus and a distance are the same quantity in two units, so they can be compared; the instrument lists the maser value as a modulus for that reason.',
+        },
+      ],
       hints: [
-        'The comparison is the difference of the two moduli over the quadrature sum of their errors.',
+        'Both numbers measure the same distance. If both are right, how far apart would you expect them to fall, counted in the size of the error?',
       ],
       because:
-        'It will agree. The two methods share no steps except the Large Magellanic Cloud’s distance on the Cepheid side, and the difference comes out at a tenth of the combined error. A distance modulus and a distance are the same quantity in two units, so they can be compared. The next step reads the maser value.',
-      tool: LEAVITT({ host: 1 }),
+        'Less than one. The two methods share no steps except the Large Magellanic Cloud’s distance on the Cepheid side, so if both are right they scatter about the same value by about their errors. The next step reads the maser value.',
+      tool: LEAVITT({ host: 0 }),
     },
     {
       sid: 'the-maser-check',
-      stage: STARS,
       type: 'measure',
       title: 'The maser check',
-      body: `With NGC 4258 chosen, read the <strong>distance modulus from water
-             masers</strong> the instrument lists, and its error.`,
+      body: `Choose <strong>NGC 4258</strong> again and read the <strong>distance
+             modulus from water masers</strong> the instrument lists, and its
+             error.`,
       fields: [
         {
           id: 'maser',
@@ -161,7 +164,7 @@ const THE_FIRST_RUNG = {
           return {
             level: 'ok',
             message:
-              '29.397 ± 0.032 from the masers against 29.403 ± 0.051 from the Cepheids: they differ by 0.006 magnitudes, 0.1 of the combined error 0.060. That is agreement: the Cepheid ladder, anchored on the Magellanic Cloud, reproduces a geometric distance to under one percent of it.',
+              '29.397 ± 0.032 from the masers against 29.403 ± 0.051 from the Cepheids: they differ by 0.006 magnitudes, 0.19 of the maser value’s own error and 0.1 of the combined error 0.060. That is agreement: the Cepheid ladder, anchored on the Magellanic Cloud, reproduces a geometric distance to under one percent of it.',
           };
         }
         return {
@@ -170,15 +173,49 @@ const THE_FIRST_RUNG = {
             'With “NGC 4258” chosen, read “Distance modulus from water masers” and the error that follows it.',
         };
       },
-      tool: LEAVITT({ host: 1 }),
+      tool: LEAVITT({ host: 0 }),
+    },
+    {
+      sid: 'which-term-dominates',
+      type: 'predict',
+      reveal: 'the-budget',
+      title: 'Which error is the largest',
+      body: `The error of a galaxy’s distance modulus has four parts, added in
+             quadrature, so the largest one sets most of the total. They are the
+             galaxy’s own scatter (how far its Cepheids lie from the slid line,
+             averaged over the stars it has), the error in the Magellanic
+             Cloud’s distance, the error in the calibration’s zero point from
+             the Cloud’s 339 Cepheids, and the error from carrying the slope
+             across to the galaxy’s periods. Do not change the instrument yet.`,
+      prompt: 'For NGC 4258 the largest of the four will be&hellip;',
+      options: [
+        'the galaxy’s own scatter',
+        'the error in the Magellanic Cloud’s distance',
+        'the error in the calibration’s zero point',
+        'the error from carrying the slope across',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'anchor-largest',
+          option: 1,
+          say: 'The Cloud’s distance is a large term, and it will be the floor once a galaxy’s scatter is averaged down, but for a galaxy with only its own Cepheids to average it is not the largest.',
+        },
+      ],
+      hints: [
+        'Which of the four depend on how many Cepheids a galaxy has, and which on a number measured once?',
+      ],
+      because:
+        'The galaxy’s own scatter: a galaxy has far fewer Cepheids than the Cloud, so its average is the least well known. The next step reads all four terms.',
+      tool: LEAVITT({ host: 0 }),
     },
     {
       sid: 'the-budget',
-      stage: STARS,
       type: 'measure',
       title: 'The budget',
-      body: `The error of ±0.051 magnitudes is the sum, in quadrature, of four
-             terms. Read the biggest two: the <strong>error from this galaxy’s
+      body: `Choose <strong>NGC 4258</strong> and read the budget the
+             instrument lists for its distance modulus. Take the two terms
+             you predicted about: the <strong>error from this galaxy’s
              scatter</strong> and the <strong>error in the Magellanic Cloud’s
              distance</strong>.`,
       fields: [
@@ -213,17 +250,16 @@ const THE_FIRST_RUNG = {
             'Read “Error from this galaxy’s scatter” and “Error in the Magellanic Cloud’s distance”, both in magnitudes, with NGC 4258 chosen.',
         };
       },
-      tool: LEAVITT({ host: 1 }),
+      tool: LEAVITT({ host: 0 }),
     },
     {
       sid: 'what-limits-it',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What limits the distance',
-      body: `The terms are 0.043 (the galaxy’s scatter over its 111 stars),
-             0.026 (the Cloud’s distance), 0.005 (the calibration’s scatter over
-             339 stars) and 0.0002 (the slope).`,
+      body: `The four terms are the galaxy’s scatter over its Cepheids, the
+             Cloud’s distance, the calibration’s scatter over the Cloud’s 339
+             Cepheids and the slope.`,
       prompt:
         'Which of these would shrink if you found ten times as many Cepheids in both galaxies?',
       options: [
@@ -254,15 +290,26 @@ const THE_FIRST_RUNG = {
     },
     {
       sid: 'another-galaxy',
-      stage: STARS,
       type: 'measure',
       title: 'M101',
       body: `Choose <strong>M101</strong>, the Pinwheel Galaxy, and read its
              <strong>distance modulus</strong> and its
              <strong>distance</strong>.`,
       fields: [
-        { id: 'mu', label: 'Distance modulus', unit: 'mag', want: '29.21' },
-        { id: 'd', label: 'Distance', unit: 'Mpc', want: '6.95' },
+        {
+          id: 'mu',
+          label: 'Distance modulus',
+          unit: 'mag',
+          want: '29.21',
+          source: { tool: 'mu' },
+        },
+        {
+          id: 'd',
+          label: 'Distance',
+          unit: 'Mpc',
+          want: '6.95',
+          source: { tool: 'distance' },
+        },
       ],
       validate: v => {
         if (![v.mu, v.d].every(Number.isFinite)) return null;
@@ -279,11 +326,10 @@ const THE_FIRST_RUNG = {
             'Pick “M101” and read “Distance modulus” (magnitudes) and “Distance” (megaparsecs).',
         };
       },
-      tool: LEAVITT({ host: 2 }),
+      tool: LEAVITT({ host: 1 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `Sliding the Magellanic Cloud’s Cepheid relation onto NGC 4258’s

@@ -101,7 +101,7 @@ compare a number the student committed with the one they read.
 | a-variable-star-from-frames | 1 | 0 |
 | the-beat-of-a-star | 2 | 0 |
 | leavitts-law | 1 | 0 |
-| the-first-rung | 1 | 0 |
+| the-first-rung | 2 | 0 |
 | which-kind-of-variable | 1 | 0 |
 | bending-light | 1 | 0 |
 | einstein-rings-and-arcs | 1 | 0 |

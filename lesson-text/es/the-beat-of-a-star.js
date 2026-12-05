@@ -43,11 +43,11 @@ export default {
         'Ahora caben dos ciclos verdaderos en cada pliegue. ¿Son distintos entre sí?',
       ],
       because:
-        'La misma forma dos veces en cada pliegue. Cada ciclo verdadero es igual, así que dos juntos hacen una curva que se repite una vez dentro del pliegue. Plegar sobre el doble del periodo (o cualquier múltiplo entero) no es un error, solo es redundante: por eso se da el periodo más corto que pliega la curva sobre sí misma. El paso siguiente lo pone en pantalla.',
+        'La misma forma dos veces en cada pliegue. Cada ciclo verdadero es igual, así que dos juntos hacen una curva que se repite una vez dentro del pliegue. El paso siguiente lo pone en pantalla.',
     },
     'fold-on-twice-the-period': {
       title: 'El doble del periodo',
-      body: `Pon “Plegar con” en <strong>el doble del periodo</strong> y lee el periodo que usa el pliegue. Mira la imagen: muestra dos ciclos de fase, así que la forma debería aparecer cuatro veces.`,
+      body: `Pon “Plegar con” en <strong>el doble del periodo</strong> y lee el periodo que usa el pliegue. Mira la imagen y cuenta cuántas veces aparece la forma.`,
       fields: [{ label: 'Periodo que usa el pliegue' }],
     },
     'a-slightly-wrong-period': {
@@ -66,7 +66,7 @@ export default {
     },
     'why-the-error-is-bigger': {
       title: 'Por qué el error es mayor',
-      body: `El periodo de Eta Aquilae se conoce al 0,4 por ciento y el de SU Draconis al 0,02 por ciento, con el mismo telescopio y el mismo método.`,
+      body: `El periodo de Eta Aquilae se conoce mucho peor que el de SU Draconis, con el mismo telescopio y el mismo método.`,
       prompt: '¿Qué afirmación explica mejor la diferencia?',
       options: [
         'Las cefeidas pulsan con menos regularidad que las RR Lyrae',
@@ -90,7 +90,7 @@ export default {
     },
     'predict-once-a-night': {
       title: 'Un telescopio en tierra',
-      body: `Un telescopio en tierra ve SU Draconis una vez por noche, más o menos a la misma hora, porque el Sol estorba el resto del día. El instrumento conserva un solo grupo por día de los mismos datos de TESS, 178 puntos. Todavía no cambies el instrumento.`,
+      body: `Un telescopio en tierra ve SU Draconis una vez por noche, más o menos a la misma hora, porque el Sol estorba el resto del día. El instrumento conserva un solo grupo por día de los mismos datos de TESS, 178 puntos. La curva de luz de la pantalla es toda la serie. Todavía no cambies el instrumento.`,
       prompt: 'El pico más alto de la búsqueda de periodos estará&hellip;',
       options: [
         'otra vez en 0,66 días: los puntos siguen llevando la misma información',
@@ -99,24 +99,34 @@ export default {
         'en la mitad del periodo verdadero',
       ],
       hints: [
-        'Piensa en lo que vería quien observa una vez por noche si la estrella se repitiera exactamente una vez al día.',
+        'Un ciclo de esta estrella dura 0,66 días, y el observador mira una vez al día. ¿Cuántos ciclos recorre la estrella entre una mirada y la siguiente?',
+        'Solo se ve la parte de un ciclo que pasa de un número entero. ¿En qué punto de su ciclo está la estrella en la segunda mirada, en la tercera, en la cuarta?',
+        'Una estrella que ganara exactamente un ciclo entero entre miradas, o ninguno, se vería igual para este observador. ¿Qué le hace eso a una búsqueda del periodo?',
       ],
       because:
         'En otro periodo, con el verdadero casi igual de alto. Muestrear una vez al día no distingue un ritmo del mismo ritmo desplazado un ciclo por día, así que los datos ajustan varios periodos casi igual de bien. El paso siguiente los lee.',
     },
-    'once-a-night': {
+    'the-nightly-peak': {
       title: 'Una vez por noche',
-      body: `Elige “SU Draconis, vista una vez por noche” con la búsqueda de periodos. Lee el <strong>periodo del pico más alto</strong> y la <strong>anchura de ese pico</strong>.`,
-      fields: [{ label: 'Pico más alto' }, { label: 'Anchura del pico' }],
+      body: `Parte de toda la serie de SU Draconis con la búsqueda de periodos, donde el periodo verdadero no está en duda, y lee el <strong>periodo de su pico más alto</strong>. Luego elige “SU Draconis, vista una vez por noche” y lee el <strong>periodo del pico más alto</strong> de esa búsqueda y la <strong>anchura de ese pico</strong>.`,
+      fields: [
+        { label: 'Pico más alto, toda la serie' },
+        { label: 'Pico más alto, una vez por noche' },
+        { label: 'Anchura de ese pico' },
+      ],
     },
-    'the-false-periods': {
+    'which-peaks-vanish': {
       title: 'Dónde caen los picos falsos',
-      body: `Vuelve a toda la serie de SU Draconis, donde el periodo verdadero no está en duda, y lee los dos <strong>alias</strong> que da el instrumento: los periodos que un muestreo de una vez al día confundiría con él, uno más largo en frecuencia por día y otro más corto.`,
-      fields: [{ label: 'Primer alias' }, { label: 'Segundo alias' }],
+      body: `Vuelve a toda la serie de SU Draconis con la búsqueda de periodos. Además del periodo verdadero, el instrumento marca otros dos periodos, los <strong>alias</strong>: los periodos que un muestreo de una vez al día confundiría con él, uno más largo en frecuencia por día y otro más corto. Lee ambos. Luego cambia entre toda la serie y los datos de una vez por noche y cuenta cuántos de los <strong>tres periodos marcados no son un pico</strong> de la búsqueda de toda la serie.`,
+      fields: [
+        { label: 'Primer alias' },
+        { label: 'Segundo alias' },
+        { label: 'Periodos marcados que no son un pico de toda la serie' },
+      ],
     },
     'why-aliases': {
       title: 'Por qué hay alias',
-      body: `Los picos falsos están en 1,945 y 0,398 días, y el periodo verdadero es 0,660 días.`,
+      body: `La búsqueda de una vez por noche tiene picos que la búsqueda de toda la serie no tiene.`,
       prompt: '¿Qué hace que una búsqueda de una vez por noche los produzca?',
       options: [
         'Ruido en los datos que casualmente se repite',

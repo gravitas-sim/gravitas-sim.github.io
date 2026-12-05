@@ -1,11 +1,12 @@
 // =============================================================================
-// The Beat of a Star, deeper (Prompt 96)
+// The Beat of a Star, deeper
 // -----------------------------------------------------------------------------
 // The same instrument. Quantitative: the width of a search peak from the length
 // of the run, the phase a two-percent error piles up, and the alias periods by
 // hand. Advanced: the search peak against the refined period as a share of the
-// peak's width, and the bootstrap error against the published period. Every
-// expected value is recomputed in tests/variableInvestigations.test.js.
+// peak's width, and the bootstrap error against the published period. A
+// quantitative step puts the alias rule to a cadence the instrument cannot set.
+// Every expected value is recomputed in tests/variableInvestigations.test.js.
 // =============================================================================
 
 const FOLD = (values = {}) => ({ id: 'variable-fold', values });
@@ -15,6 +16,8 @@ export default {
   steps: [
     {
       sid: 'the-width-from-the-run',
+      decides:
+        'whether the run’s length, not the star, sets how wide a search peak is',
       after: 'the-first-period',
       depth: 'quantitative',
       type: 'question',
@@ -42,6 +45,8 @@ export default {
     },
     {
       sid: 'the-drift-by-hand',
+      decides:
+        'whether a drift of most of a cycle spoils the fold, and so how small the period’s error must be',
       after: 'a-slightly-wrong-period',
       depth: 'quantitative',
       type: 'question',
@@ -70,7 +75,9 @@ export default {
     },
     {
       sid: 'the-alias-by-hand',
-      after: 'the-false-periods',
+      decides:
+        'that the sampling frequency is subtracted in frequency, not in days, and what to do with the period that is left',
+      after: 'which-peaks-vanish',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -78,7 +85,7 @@ export default {
       body: `Take the true frequency, 1 ÷ 0.66041 days, and subtract one cycle
              per day, the sampling frequency of a once-a-night observer. The
              period of what is left is the longer alias. Compare it with the
-             instrument’s 1.945 days.`,
+             first alias the instrument lists.`,
       prompt: 'The longer alias period, in days',
       unit: 'd',
       answer: 1.945,
@@ -95,7 +102,81 @@ export default {
       tool: FOLD({ star: 0, view: 1, multiple: 1, offset: 0 }),
     },
     {
+      sid: 'predict-the-alias-at-1-5-days',
+      decides:
+        'whether a slower sampling pushes the false period out or brings it in, before computing it',
+      after: 'the-alias-by-hand',
+      depth: 'quantitative',
+      type: 'predict',
+      reveal: 'the-alias-at-1-5-days',
+      title: 'An observer who looks every 1.5 days',
+      body: `Another observer can look at SU Draconis only once every 1.5 days,
+             not once a day. The rule that gave the longer alias for a visit
+             every day still holds: a true frequency is mistaken for that
+             frequency minus the sampling frequency. The instrument cannot
+             change the cadence, so this is worked on paper.`,
+      prompt:
+        'Compared with the longer alias of the nightly observer, this observer’s longer alias will be&hellip;',
+      options: [
+        'longer: looking less often pushes the false period out',
+        'shorter: looking less often brings it in',
+        'the same, because the star’s true period is the same',
+        'absent: a visit every 1.5 days can tell the star from any alias',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'slower-pushes-out',
+          option: 0,
+          say: 'A slower sampling is a smaller frequency to subtract, so more of the star’s own frequency is left, and a larger frequency is a shorter period. Looking less often brings the alias in.',
+        },
+        {
+          id: 'same-for-any-cadence',
+          option: 2,
+          say: 'The star’s period is the same, but the alias depends on the sampling too: it is the true frequency minus the sampling frequency, so a different cadence gives a different alias.',
+        },
+      ],
+      hints: [
+        'The alias frequency is the true frequency minus the sampling frequency. Is the sampling frequency larger or smaller for a visit every 1.5 days than for one every day?',
+      ],
+      because:
+        'Shorter. A visit every 1.5 days is a sampling frequency of two thirds of a cycle per day, smaller than one per day, so less is subtracted from the star’s frequency, the alias frequency is larger and its period shorter. The next step computes it.',
+      tool: FOLD({ star: 0, view: 1, multiple: 1, offset: 0 }),
+    },
+    {
+      sid: 'the-alias-at-1-5-days',
+      decides:
+        'which frequency to subtract, and whether the result is a period the nightly observer could not have found',
+      after: 'predict-the-alias-at-1-5-days',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'numeric',
+      title: 'The same rule at another cadence',
+      body: `A visit every 1.5 days is a sampling frequency of 1 ÷ 1.5 per
+             day. Take the true frequency, 1 ÷ 0.66041 days, subtract the
+             sampling frequency and give the period of what is left: the
+             longer alias of this observer. Compare it with the one the
+             instrument lists for a visit every day.`,
+      prompt: 'The longer alias period at a visit every 1.5 days, in days',
+      unit: '',
+      answer: 1.18,
+      tolerance: 0.01,
+      hints: ['1 ÷ 0.66041 = 1.5142 per day, and 1 ÷ 1.5 = 0.6667 per day.'],
+      worked:
+        '1.5142 − 0.6667 = 0.8475 per day, and 1 ÷ 0.8475 = 1.180 days: shorter than the 1.945 days of a visit every day, as predicted. The same star puts its false peaks at different periods for different observers, and the rule is the same: the alias is the true frequency minus the sampling frequency.',
+      feedback: {
+        close:
+          'Close. Subtract in frequency, the sampling frequency 1 ÷ 1.5, then invert.',
+        'wrong-order-of-magnitude':
+          'A power of ten out: both frequencies are per day, and the period left is of the order of a day.',
+        off: '1 ÷ (1 ÷ 0.66041 − 1 ÷ 1.5).',
+      },
+      tool: FOLD({ star: 0, view: 1, multiple: 1, offset: 0 }),
+    },
+    {
       sid: 'the-honest-error',
+      decides:
+        'whether a shift of an eighth of the peak’s width is a refinement or a different answer',
       after: 'a-second-star',
       depth: 'advanced',
       type: 'question',
@@ -123,6 +204,8 @@ export default {
     },
     {
       sid: 'the-sigma-count',
+      decides:
+        'whether a difference of under two bootstrap errors counts as agreement, given that the bootstrap error is a floor',
       after: 'why-the-error-is-bigger',
       depth: 'advanced',
       type: 'question',

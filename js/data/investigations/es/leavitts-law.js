@@ -11,13 +11,13 @@ export default {
   ],
   steps: [
     {
-      title: 'Más brillante y más lenta',
-      body: `En 1912 Henrietta Leavitt, clasificando placas fotográficas de la Pequeña Nube de Magallanes, notó que las variables cefeidas de periodo más largo eran las más brillantes. Todas las estrellas de esa nube están casi a la misma distancia, así que una diferencia de brillo aparente es una diferencia de luminosidad verdadera: el periodo de una cefeida dice lo que vale.
-             \n\nEl instrumento guarda la misma relación para la Gran Nube de Magallanes, medida con el telescopio espacial Hubble: 339 cefeidas, cada una un punto de magnitud de Wesenheit (brillo con el efecto del polvo casi eliminado) frente al periodo en un eje logarítmico. Lo más brillante está arriba. La recta es un ajuste por mínimos cuadrados. Son mediciones <strong>auténticas</strong>; la fuente de la tabla está en la primera fila del instrumento.`,
+      title: 'Periodo y brillo',
+      body: `En 1912 Henrietta Leavitt, clasificando placas fotográficas de la Pequeña Nube de Magallanes, puso los periodos de sus variables cefeidas junto a lo brillantes que se veían, y buscó un patrón. Una cefeida es una estrella que se hincha y se encoge con un horario de días a meses; su periodo es lo que tarda.
+             \n\nLos pasos siguientes usan una versión moderna de su pregunta, con mediciones del telescopio espacial Hubble de 339 cefeidas de la Gran Nube de Magallanes, vecina de la Pequeña. Son mediciones <strong>auténticas</strong>.`,
     },
     {
       title: 'Hacia dónde se inclina',
-      body: `El gráfico tiene el periodo abajo y la magnitud a un lado, con las estrellas más brillantes más arriba. Todavía no cambies el instrumento.`,
+      body: `El gráfico siguiente tendrá el periodo abajo, en escala logarítmica, y la magnitud a un lado, con las estrellas más brillantes más arriba. Cada punto es una cefeida de la Gran Nube de Magallanes, todas casi a la misma distancia de nosotros. Di lo que esperas antes de que aparezca.`,
       prompt:
         'Comparada con una cefeida de periodo corto, una de periodo largo aparecerá&hellip;',
       options: [
@@ -27,14 +27,15 @@ export default {
         'más arriba, pero solo para periodos de más de treinta días',
       ],
       hints: [
-        'Piensa en el resultado de Leavitt: cuanto más largo el periodo, más luminosa la estrella.',
+        'Las magnitudes van al revés: una estrella más brillante tiene una magnitud menor, y en este gráfico queda más arriba.',
+        'Una cefeida se hincha y se encoge con un horario. ¿Una estrella más grande tardaría más o menos en hacerlo, y daría más luz o menos?',
       ],
       because:
         'Más arriba, más brillante: la recta sube hacia la derecha en este gráfico. Las magnitudes van al revés, así que una estrella más brillante tiene una magnitud menor, y la pendiente ajustada es negativa. El paso siguiente la lee.',
     },
     {
       title: 'La calibración',
-      body: `Lee la <strong>pendiente</strong> del ajuste en magnitudes por dex (un dex es un factor diez en el periodo) y la <strong>magnitud que da con un periodo de 10 días</strong>, el punto cero de la relación.`,
+      body: `El instrumento dibuja cada cefeida como un punto de magnitud de Wesenheit (brillo con el efecto del polvo casi eliminado) frente al periodo; lo más brillante está arriba. La recta es un ajuste por mínimos cuadrados, y la fuente de la tabla está en la primera fila del instrumento. Lee la <strong>pendiente</strong> del ajuste en magnitudes por dex (un dex es un factor diez en el periodo) y la <strong>magnitud que da con un periodo de 10 días</strong>, el punto cero de la relación.`,
       fields: [{ label: 'Pendiente' }, { label: 'Magnitud a los 10 días' }],
     },
     {
@@ -43,6 +44,18 @@ export default {
       fields: [
         { label: 'Dispersión alrededor de la relación' },
         { label: 'Polvo que queda por magnitud de A_V' },
+      ],
+    },
+    {
+      title: 'Un periodo a tu elección',
+      body: `La recta es <em>m</em> = <em>a</em> + <em>b</em> (log₁₀ <em>P</em> − 1), con <em>a</em> la magnitud a los 10 días, <em>b</em> la pendiente y <em>P</em> el periodo en días. Elige un periodo entre 3 y 150 días y calcula la magnitud que le da la recta. Luego mira las cefeidas dibujadas cerca de ese periodo y di, a ojo y en magnitudes, a qué distancia por encima o por debajo de tu valor están.`,
+      fields: [
+        { label: 'El periodo que elegiste' },
+        { label: 'La magnitud de la recta con ese periodo' },
+        {
+          label:
+            'A qué distancia de tu valor están las cefeidas dibujadas cerca',
+        },
       ],
     },
     {

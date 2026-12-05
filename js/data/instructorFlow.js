@@ -1630,13 +1630,13 @@ export default {
       },
       {
         from: 'predict-once-a-night',
-        to: 'once-a-night',
+        to: 'the-nightly-peak',
         text: 'Students predict the once-a-night result; the highest peak is at 1.97 days.',
       },
       {
-        from: 'the-false-periods',
+        from: 'which-peaks-vanish',
         to: 'why-aliases',
-        text: 'The aliases at 1.945 and 0.398 days; sampling once a day cannot tell them from the star.',
+        text: 'The aliases at 1.945 and 0.398 days vanish from the whole run; sampling once a day cannot tell them from the star.',
       },
       {
         from: 'what-you-worked-out',
@@ -1652,8 +1652,8 @@ export default {
       },
       {
         from: 'the-calibration',
-        to: 'how-tight',
-        text: 'Slope −3.29, zero point 12.60, scatter 0.089, dust left 0.040.',
+        to: 'a-period-of-your-own',
+        text: 'Slope −3.29, zero point 12.60, scatter 0.089, dust left 0.040; a period of their own, read off the line, misses by about the scatter.',
       },
       {
         from: 'why-wesenheit',
@@ -1680,12 +1680,12 @@ export default {
       {
         from: 'predict-the-maser-check',
         to: 'the-maser-check',
-        text: 'Students predict agreement with masers; 29.397 ± 0.032 against 29.403 ± 0.051.',
+        text: 'Students predict how far the Cepheid modulus lies from the maser one; 29.397 ± 0.032 against 29.403 ± 0.051, 0.19 of the maser error.',
       },
       {
-        from: 'the-budget',
+        from: 'which-term-dominates',
         to: 'what-limits-it',
-        text: 'The budget: host scatter 0.043 and the Cloud’s distance 0.026 dominate.',
+        text: 'Students predict the largest budget term; host scatter 0.043 and the Cloud’s distance 0.026 dominate.',
       },
       {
         from: 'another-galaxy',

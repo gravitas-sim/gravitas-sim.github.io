@@ -1,10 +1,10 @@
 // =============================================================================
-// Leavitt's Law, deeper (Prompt 96)
+// Leavitt's Law, deeper
 // -----------------------------------------------------------------------------
-// The same instrument. Quantitative: a Cepheid read off the line, and what one
-// star's scatter costs in distance. Advanced: the brightness ratio of a tenfold
-// step, and the error the calibration's zero point has from the number of stars.
-// Every expected value is recomputed in tests/variableInvestigations.test.js.
+// The same instrument. Quantitative: what the student's own miss at a period of
+// their choosing costs in distance. Advanced: the error the calibration's zero
+// point has from the number of stars. Every expected value is recomputed in
+// tests/variableInvestigations.test.js.
 // =============================================================================
 
 const LEAVITT = (values = {}) => ({ id: 'leavitt-law', values });
@@ -12,91 +12,77 @@ const LMC = { host: 0 };
 
 export default {
   id: 'leavitts-law',
+  retired: {
+    'a-cepheid-at-thirty-days': {
+      to: 'a-period-of-your-own',
+      release: '3.1',
+      was: {
+        en: 'With the line m = a + b (log₁₀ P − 1), a = 12.60 and b = −3.29, work out the Wesenheit magnitude the line gives a Cepheid of 30 days.',
+        es: 'Con la recta m = a + b (log₁₀ P − 1), a = 12,60 y b = −3,29, calcular la magnitud Wesenheit que da la recta a una cefeida de 30 días.',
+      },
+    },
+    'one-star-in-distance': {
+      to: 'your-miss-in-distance',
+      release: '3.1',
+      was: {
+        en: 'A Cepheid lies one scatter, 0.089 magnitudes, off the line. Turn that into the fractional error in distance, in percent.',
+        es: 'Una cefeida está a una dispersión, 0,089 magnitudes, de la recta. Convertirlo en el error fraccionario de la distancia, en porcentaje.',
+      },
+    },
+    'the-brightness-ratio': {
+      to: 'the-tenfold-step',
+      release: '3.1',
+      was: {
+        en: 'Use the slope of 3.29 magnitudes per dex to find how many times brighter a 100-day Cepheid is than a 10-day one.',
+        es: 'Usar la pendiente de 3,29 magnitudes por dex para hallar cuántas veces más brillante es una cefeida de 100 días que una de 10 días.',
+      },
+    },
+  },
   steps: [
     {
-      sid: 'a-cepheid-at-thirty-days',
-      after: 'the-calibration',
+      sid: 'your-miss-in-distance',
+      decides:
+        'whether the miss you found is a good measure of one Cepheid’s error, and how it carries into a distance',
+      after: 'a-period-of-your-own',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'A Cepheid of thirty days',
-      body: `The line is m = a + b (log₁₀ P − 1), with a the magnitude at
-             10 days (12.60 here) and b the slope (−3.29). A Cepheid in the
-             cloud has a period of 30 days. Work out the Wesenheit
-             magnitude the line gives it.`,
-      prompt: 'The line’s Wesenheit magnitude at 30 days',
-      unit: 'mag',
-      answer: 11.03,
-      tolerance: 0.03,
-      hints: [
-        'log₁₀ 30 = 1.477, so log₁₀ P − 1 = 0.477. Then 12.60 − 3.29 × 0.477.',
-      ],
-      worked:
-        '12.60 − 3.29 × 0.4771 = 12.60 − 1.57 = 11.03 magnitudes: 1.57 magnitudes brighter than at 10 days, a factor of 4.2. Reading a Cepheid’s brightness off its period is the whole of the method; the distance comes from comparing this value with the one actually measured in another galaxy.',
-      feedback: {
-        close: 'Close. Subtract 3.29 times (log₁₀ 30 − 1) from the zero point.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the correction is about 1.6 magnitudes, so the answer is close to the zero point, not a tenth or ten times it.',
-        off: '12.60 − 3.29 × (log₁₀ 30 − 1).',
-      },
-      tool: LEAVITT(LMC),
-    },
-    {
-      sid: 'one-star-in-distance',
-      after: 'how-tight',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'One star’s error in distance',
+      type: 'measure',
+      title: 'Your miss in distance',
       body: `Suppose you measured one Cepheid in a distant galaxy and used the
-             relation to find the distance modulus. The star lies about 0.089
-             magnitudes off the line, one scatter. A change of
-             Δμ in modulus changes the distance by the fraction
-             (ln 10 ÷ 5) Δμ, or 0.4605 Δμ. Give the error in distance, in
-             percent.`,
-      prompt: 'The fractional error in distance from one scatter, in percent',
-      unit: '%',
-      answer: 4.1,
-      tolerance: 0.2,
-      hints: ['0.4605 × 0.0894 × 100.'],
-      worked:
-        '0.4605 × 0.0894 = 0.0412, which is 4.1 percent. One Cepheid gives a distance good to about 4 percent; a hundred independent ones give 0.4 percent, which is why a galaxy’s whole sample is used, and why the real limit is the errors that do not average down.',
-      feedback: {
-        close: 'Close. Multiply 0.0894 by 0.4605 and by 100.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: 0.09 magnitudes is a few percent in distance, not a few tens.',
-        off: '100 × 0.4605 × 0.0894.',
-      },
-      tool: LEAVITT(LMC),
-    },
-    {
-      sid: 'the-brightness-ratio',
-      after: 'the-tenfold-step',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The brightness ratio',
-      body: `Five magnitudes is a factor of 100 in brightness, so a
-             difference of Δm magnitudes is a factor of 10<sup>0.4 Δm</sup>.
-             Use the slope to find how many times brighter the 100-day Cepheid
-             is than the 10-day one.`,
-      prompt: 'The brightness ratio of the two Cepheids',
-      unit: '',
-      answer: 20.7,
-      tolerance: 0.7,
-      hints: ['10 to the power 0.4 × 3.29 = 10 to the power 1.316.'],
-      worked:
-        '10^(0.4 × 3.29) = 10^1.316 = 20.7. Brightness goes as about the 1.3 power of the period: L ∝ P^1.3. A relation that steep is what makes Cepheids visible far away, because the long-period ones are luminous enough to be seen in other galaxies.',
-      feedback: {
-        close: 'Close. The exponent is 0.4 times the 3.29 magnitudes.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the ratio is a couple of tens, not hundreds or tenths.',
-        off: '10^(0.4 × 3.29).',
+             relation to find its distance modulus, and the star lies off the
+             line by the miss you gave in the previous step. A change of Δμ in
+             modulus changes the distance by the fraction (ln 10 ÷ 5) Δμ, or
+             0.4605 Δμ. Enter your miss again and give the error in distance
+             it would cost, in percent.`,
+      fields: [
+        { id: 'miss', label: 'Your miss, in magnitudes', unit: '' },
+        {
+          id: 'pct',
+          label: 'The fractional error in distance it costs, in percent',
+          unit: '',
+        },
+      ],
+      validate: v => {
+        if (![v.miss, v.pct].every(Number.isFinite)) return null;
+        const want = 100 * 0.4605 * Math.abs(v.miss);
+        if (Math.abs(v.pct - want) <= 0.03 * want + 0.05) {
+          return {
+            level: 'ok',
+            message:
+              'The distance is wrong by a few percent for one star: 0.4605 times the miss, as a share. A hundred independent Cepheids would give a tenth of that, which is why a galaxy’s whole sample is used, and why the real limit is the errors that do not average down.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Multiply your miss, in magnitudes, by 0.4605 and by 100 to get a percent.',
+        };
       },
       tool: LEAVITT(LMC),
     },
     {
       sid: 'many-stars',
+      decides:
+        'that the scatter is divided by the square root of the number of stars, and which error that leaves out',
       after: 'why-one-galaxy',
       depth: 'advanced',
       type: 'question',

@@ -5,17 +5,16 @@
    "units": [
     ["steps.a-maser-galaxy.fields.0.unit","mag"],
     ["steps.a-maser-galaxy.fields.1.unit","Mpc"],
-    ["steps.from-modulus-to-distance.unit","Mpc"],
+    ["steps.the-clouds-distance.unit",""],
     ["steps.the-maser-check.fields.0.unit","mag"],
     ["steps.the-maser-check.fields.1.unit","mag"],
     ["steps.the-budget.fields.0.unit","mag"],
     ["steps.the-budget.fields.1.unit","mag"],
     ["steps.the-budget-in-quadrature.unit","mag"],
-    ["steps.the-error-in-percent.unit","%"],
     ["steps.from-the-rung-to-the-hubble-constant.unit","km/s/Mpc"],
     ["steps.another-galaxy.fields.0.unit","mag"],
     ["steps.another-galaxy.fields.1.unit","Mpc"],
-    ["steps.ten-hosts.unit","mag"]
+    ["steps.the-ten-host-mean.unit",""]
    ],
    "numbered": []
   },
@@ -27,10 +26,10 @@
  "numeric": {
   "answers": [
    {
-    "sid": "from-modulus-to-distance",
-    "answer": "7.59",
-    "tolerance": "0.05",
-    "unit": "Mpc"
+    "sid": "the-clouds-distance",
+    "answer": "49.6",
+    "tolerance": "0.4",
+    "unit": ""
    },
    {
     "sid": "the-budget-in-quadrature",
@@ -39,22 +38,16 @@
     "unit": "mag"
    },
    {
-    "sid": "the-error-in-percent",
-    "answer": "2.35",
-    "tolerance": "0.1",
-    "unit": "%"
-   },
-   {
     "sid": "from-the-rung-to-the-hubble-constant",
     "answer": "1.64",
     "tolerance": "0.05",
     "unit": "km/s/Mpc"
    },
    {
-    "sid": "ten-hosts",
+    "sid": "the-ten-host-mean",
     "answer": "0.0297",
     "tolerance": "0.002",
-    "unit": "mag"
+    "unit": ""
    }
   ],
   "decimals": []
