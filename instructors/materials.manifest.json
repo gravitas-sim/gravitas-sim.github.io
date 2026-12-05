@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 319,
-  "sourceDigest": "756ecda7a86e74fba72d57cc17efea2e327e2c0f646a9115c7f494ee94ed8f2d",
+  "sourceDigest": "0f7388df8687b4358ea9d20fcf08adcf8d937e8b364360b5537c0e9ec89f8ddd",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -213,7 +213,7 @@
     "js/data/investigations/es/what-is-a-gravitational-wave.js": "3ebef0b3b3a13a808ce323d527c61c224a307923c55b41dd07bc4d2bfe3ded42",
     "js/data/investigations/es/when-orbits-lock.js": "3cb0f9914d6e0a9e1eebfa18214821f3c8d8ba67db9d93684a964ad2669ce77e",
     "js/data/investigations/es/where-galaxies-live.js": "ef80b0ce9c1ebdfde07be007e48a5ba7e87470dc36dd433644c6481ccb490f8d",
-    "js/data/investigations/es/which-kind-of-variable.js": "dbde70ce696047343800c127907d06366608224c8d56edbb23b559a1b50a028d",
+    "js/data/investigations/es/which-kind-of-variable.js": "8bbb20c6cfc3d0137a8f999670f087b8f3f0a9d6ebee18613bc12e7134733174",
     "js/data/investigations/es/who-gets-counted.js": "9a8c6eb0edf2c5eeaae0b2cfa448b2784795dd5882f7caf059e3c50cd8b84634",
     "js/data/investigations/es/why-the-bright-ones-win.js": "e44b8549ae8ad24107e75558487552ed4fc01eb59c206c8a9b8907a704192f99",
     "js/data/investigations/exoplanet-sequence.js": "160af2a35dc6bd5099f1307a748d90b630433b50037f687411d0b47077bcef4f",
@@ -261,7 +261,7 @@
     "js/data/investigations/stellar-activity-sequence.js": "06ec24b935854ce4b667c11d2021d5d44fa847ff4db7cd7c782a53845d0c0fc1",
     "js/data/investigations/stellar-sequence.js": "46cdec9e4dfa4fd940a3bf0e4ebf17a391946074080b3f8f2935bc61da769a9e",
     "js/data/investigations/strategy-sequence.js": "4efc3907f5c9c6675214aed55fcbce4a8e2fc5138b8dcee61ebfedd31e1fa8e0",
-    "js/data/investigations/summaries.js": "5f7705b3f36bac13a54e63242be9f5c837b24f6811e9ffad6bf0046f56e1ed56",
+    "js/data/investigations/summaries.js": "49802be5b57f08808f797807925cc82c926bcda504195b1eeb4008a292f4a877",
     "js/data/investigations/survey-sequence.js": "c9480f0286e00985c0bd2457370782af4f12ada1e46535812fc4d73b60da1447",
     "js/data/investigations/telescope-sequence.js": "af7bdda30d733e1772948bb1a1792161c5bcbd5e21a3f1503af86150f4cff870",
     "js/data/investigations/the-beat-of-a-star.js": "9687e7dbc7159e3d669fe275b4b50f6708eb46c13fbe251ce6cdb5eabee63d80",
@@ -280,7 +280,7 @@
     "js/data/investigations/twelve-nights.js": "d040a25037b6f7e2d1e359da04aa0081af78eecf5c9b05a6ff74362d453e3ee4",
     "js/data/investigations/two-greenhouse-models.js": "3b902fcd3a934ce0a6804d6a4de8d16c5f6e2950ea04a9a4f2ff9fac74410bde",
     "js/data/investigations/two-periodograms.js": "3ad42889651cf07b7708c3af3609bf436b448fced2e1c14193461c4745ac4e31",
-    "js/data/investigations/variables-ii-sequence.js": "9ff4d1206a5855ee7d9214c25b7e341c651ecd0d83ed285dc143652254331309",
+    "js/data/investigations/variables-ii-sequence.js": "8d7ecc223b0641b19818f5f4bac12ac1d42fe65516d154d2afa59bcf9b5ab9ed",
     "js/data/investigations/vetting-sequence.js": "0556f738ed291414b79d3216eb38e2f20bd9673e37869ac9363aac18a74d3950",
     "js/data/investigations/wanderers-on-the-sky.js": "5804b1f1b9fc327491ecd9c5660d98cb6524ae2114aec3b82588bf43867304ce",
     "js/data/investigations/weighing-stars.js": "921c1618f9a4760dc7fd74cc980300a1eaa397f27e870710a99a3ed6398fbbba",
@@ -289,7 +289,7 @@
     "js/data/investigations/what-is-a-gravitational-wave.js": "601374bd9ec4363bb1749bcde4cbdd7e46cf3fe3a5f5a4d394b949948351a950",
     "js/data/investigations/when-orbits-lock.js": "dde23c768eddb0ccbd902ee9f70e3358f16fc7efe584dbe4a8cca9bde7a83b88",
     "js/data/investigations/where-galaxies-live.js": "fd37a8585002ad1eec0b2a7f5daed7639171f25859402bbbfeb7e3a627207d2c",
-    "js/data/investigations/which-kind-of-variable.js": "769c86a0540e375186bde4d431aa3c8d2df9f2794c55d49ca0c2fee19d634fce",
+    "js/data/investigations/which-kind-of-variable.js": "7f681e82675a9ea3d310603c7c447740407fbd3a5625f56abc4c9fdafe040b58",
     "js/data/investigations/who-gets-counted.js": "90fa3c5a68e0eb8a9b981185cc4696751961234810ebabb4dc02e0de8443ab7b",
     "js/data/investigations/why-the-bright-ones-win.js": "f1c2923a87ff936040461e0468ebb24d49dd2362cea663abcd77014429372827",
     "js/data/investigations/why-venus-is-hot.js": "354f3865ec71d730de5539916b6e0ccaa6410ae21e6e9f3813f37954969d17b0",
@@ -346,5 +346,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "154bf040f2f69b8c96a743484c175429a44e61ef2c6df6672acd2b31b2b8b16a"
+  "contentDigest": "bd98786a9a1a33af7663a6d20a9e1763a43087baa001dd1b5a034960737e13ae"
 }
