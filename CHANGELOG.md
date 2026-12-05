@@ -20,6 +20,7 @@ the release rather than in the tag.
 
 ### Fixed
 
+- Which Kind of Variable and The Metallicity Term no longer show a value, a sign or the half-period fact ahead of the step that asks for it, and both now open on a quiet canvas without the placeholder stars (register row D-R4-386-01; visible and instructional).
 - Deleting a body from the inspector now marks the world as hand-edited, so a seeded link made afterwards no longer rebuilds the deleted body (register row D-R4-476-01; visible).
 - The assignment builder's step picker keeps keyboard focus on a step after it is ticked; the list was redrawn and focus fell back to the page (register row D-R4-371-04; visible).
 - The instructor portal's page heading now comes before its first section heading, whichever of the login and the resources is shown (register row D-R4-371-05; visible).

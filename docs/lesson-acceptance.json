@@ -1514,7 +1514,7 @@
       "loop": ["which-way-does-metal-go", "the-distance-twice"],
       "evidenceFrom": "model",
       "decision": "unreviewed",
-      "leakFree": false
+      "leakFree": true
     },
     "reading-the-hr-diagram": {
       "centralExperimentId": "ce.reading-the-hr-diagram",
