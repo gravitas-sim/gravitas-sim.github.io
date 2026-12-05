@@ -672,12 +672,6 @@ export const ES_OPENING = {
     'Diseñar un sondeo para un objetivo dado, predecir lo que encuentra y justificar el plan: muchos planes son correctos.',
   'inv.seq.instruments.from-photons-to-a-number':
     'La cadena entera como un cálculo trazado, con la incertidumbre arrastrada en cada paso.',
-  'inv.seq.light.spectra-tell-temperature-and-gravity':
-    'Cuatro espectros reales: por qué una línea no es un termómetro y qué hace la gravedad a una línea.',
-  'inv.seq.light.reading-the-hr-diagram':
-    'Las regiones del diagrama, cómo una distancia pone una estrella en él y por qué la secuencia principal es una banda.',
-  'inv.seq.light.a-stars-life-in-numbers':
-    'Las vidas en la secuencia principal en números, por qué mueren primero las más pesadas y el punto de giro como reloj.',
   'inv.seq.light.two-stars-eclipsing':
     'Un par eclipsante: los radios y los límites de lo que identifica la curva de luz.',
   'inv.seq.light.weighing-the-stars-for-real':

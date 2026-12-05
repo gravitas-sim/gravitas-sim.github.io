@@ -38,6 +38,7 @@
 // is what makes the lesson completable without reading the picture. Color is
 // never graded: step 3 asks what changed, not what shade it is.
 // =============================================================================
+import { RETIRED } from './retired/a-universe-of-stars.js';
 
 // This lesson names no scenario. Every screen stands the stars it is about on
 // the main canvas through `stage`; the stellar model owns them, so no paused
@@ -205,10 +206,8 @@ const POPULATION_BRIGHT = {
 
 /** The lab, in the configuration a step wants it. */
 const lab = (extra = {}) => ({ id: 'stellar-lab', ...extra });
-
 /** The comparison stage. */
 const stage = (extra = {}) => ({ id: 'stellar-compare', ...extra });
-
 /**
  * The synthetic population.
  *
@@ -242,6 +241,7 @@ const A_UNIVERSE_OF_STARS = {
   prerequisites: [],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: false, areaSweep: false },
+  retired: RETIRED, // Spectra Tell Temperature and Gravity's steps
   objectives: [
     'Tell mass, radius, temperature, luminosity and apparent brightness apart',
     'Read a position on an H-R diagram, including why temperature runs backwards',
@@ -1618,7 +1618,7 @@ const A_UNIVERSE_OF_STARS = {
       ],
       answer: 1,
       because:
-        'A G star. The other three each name a real feature and get its value wrong, which is why the readout settles it: the hydrogen depth is about 14%, not the 37% an A star gives; the sodium is about 9%, not the 23% of a K star; and the titanium oxide reads about 2%, which is no band at all — the M star in the comparison gives 13%. Four numbers, no color, and the class follows. Notice which ones did the work. Calcium and hydrogen together separate this star from a K star, and nothing about its overall brightness or its tilt was needed, or was even on the screen.',
+        'A G star. The other three each name a real feature and get its value wrong, which is why the readout settles it: the hydrogen depth is about 14%, not the 37% an A star gives; the sodium is about 9%, not the 23% of a K star; and the titanium oxide reads about 2%, which is no band at all — the M star in the comparison gives 13%. Four numbers, no color, and the class follows. Notice which ones did the work. Calcium and hydrogen together separate this star from a K star, and nothing about its overall brightness or its tilt was needed, or was even on the screen. The two lines run in opposite directions across the four, hydrogen falling from the A star to the M star (37, 14, 9 and 5%) while sodium rises (4, 9, 23 and 53%), so the depth of one line is not a thermometer.',
       tool: {
         id: 'spectra-identify',
         values: { star: 4, window: 1, reveal: 0 },

@@ -93,6 +93,49 @@ const RETIRED = {
     'By what percentage is the fitted distance larger at [Fe/H] 0 than at −0.5?',
     '¿En qué porcentaje es mayor la distancia ajustada con [Fe/H] 0 que con −0,5?'
   ),
+  // The steps of Reading the HR Diagram, retired into this lesson. Its regions of the
+  // diagram and its hot, faint star are taught by A Universe of Stars, where they have no
+  // successor here (`to` null).
+  'two-numbers-one-picture': gone(
+    null,
+    'The diagram plots every star by its temperature and its luminosity, with its regions marked.',
+    'El diagrama coloca cada estrella por su temperatura y su luminosidad, con sus regiones marcadas.'
+  ),
+  'which-region': gone(
+    null,
+    'What kind of star is one at 25,000 K that gives out a hundredth of the Sun’s light, and what its position says about its size.',
+    'Qué clase de estrella es una de 25.000 K que da una centésima de la luz del Sol, y qué dice su posición sobre su tamaño.'
+  ),
+  'distance-puts-it-there': gone(
+    'which-way-the-stars-move',
+    'Read the distance modulus of cluster A, at the metallicity the panel opens on.',
+    'Leer el módulo de distancia del cúmulo A, con la metalicidad con que se abre el panel.'
+  ),
+  'a-band-not-a-line': gone(
+    'add-binaries',
+    'Which of several causes widens the main sequence of a real cluster.',
+    'Cuál de varias causas ensancha la secuencia principal de un cúmulo real.'
+  ),
+  'what-the-diagram-gives': gone(
+    'what-a-fit-gives',
+    'What a star’s place on the diagram says about it, and what the diagram leaves out.',
+    'Qué dice sobre una estrella su lugar en el diagrama, y qué deja fuera el diagrama.'
+  ),
+  'the-size-of-a-white-dwarf': gone(
+    null,
+    'The radius of a star of a hundredth of the Sun’s light at 25,000 K, in solar radii.',
+    'El radio de una estrella de una centésima de la luz del Sol a 25.000 K, en radios solares.'
+  ),
+  'the-distance-in-parsecs': gone(
+    'fit-a',
+    'The distance of cluster A in parsecs, from the distance modulus read in the panel.',
+    'La distancia del cúmulo A en parsecs, a partir del módulo de distancia leído en el panel.'
+  ),
+  'what-binaries-do-to-the-fit': gone(
+    'add-binaries',
+    'By what percentage the fitted distance falls when unresolved pairs are in the sample.',
+    'En qué porcentaje cae la distancia ajustada cuando hay parejas sin resolver en la muestra.'
+  ),
 };
 
 export const TWO_CLUSTERS_TWO_AGES = {
@@ -116,6 +159,7 @@ export const TWO_CLUSTERS_TWO_AGES = {
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say which of two clusters is older from where its stars leave the main sequence',
+    'Say that a star twice as far looks four times fainter, and that the distance modulus is the same shift for every star of a cluster',
     'Read the age and distance a fit of isochrones gives, with the interval it states',
     'Say that the interval is conditional on the metallicity and the reddening that were assumed, and that changing the metallicity moves the age by many interval widths',
     'Say what a metallicity of −0.5 means, and that the same stars give a different age and distance when it is assumed to be different',
@@ -165,6 +209,48 @@ export const TWO_CLUSTERS_TWO_AGES = {
       because:
         'A star leaves the main sequence when its core hydrogen is gone, and a massive star does that sooner. In an old cluster the massive, bright, blue stars have all left; the turnoff sits at a lower mass, so it is fainter and redder. That is why a color–magnitude diagram reads an age.',
       tool: CL({ cluster: 1 }),
+    },
+    {
+      sid: 'which-way-the-stars-move',
+      type: 'question',
+      kind: 'choice',
+      title: 'Which way the distance moves the stars',
+      body: `A star twice as far away looks four times fainter. The stars of a cluster
+             are all at one distance, so they all look fainter than they are by the same
+             number of magnitudes. The model curve the panel fits is drawn in
+             <em>absolute</em> magnitude, how bright a star would look from 10 parsecs.
+             The <strong>distance modulus</strong> is the shift that lines the curve up
+             with the stars.
+             \n\nThis cluster is a long way beyond 10 parsecs. Take the shift off the
+             other way: use it to put the cluster&rsquo;s stars on the model&rsquo;s
+             scale.`,
+      prompt:
+        'When the distance modulus is applied to bring the stars to 10 parsecs, each star moves&hellip;',
+      options: [
+        'down the diagram, fainter, every star by the same number of magnitudes',
+        'up the diagram, brighter, every star by the same number of magnitudes',
+        'up the diagram, the faint stars by more than the bright ones',
+        'sideways, to a different color, because distance reddens a star',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'fainter',
+          option: 0,
+          say: 'Moving a star closer makes it look brighter, not fainter. The cluster is much farther than 10 parsecs, so the shift brings every star up.',
+        },
+        {
+          id: 'by-brightness',
+          option: 2,
+          say: 'A distance dims every star by the same factor, so it is the same number of magnitudes for a faint star as for a bright one.',
+        },
+      ],
+      hints: [
+        'Which would look brighter: the same star at 10 parsecs, or at the cluster’s distance?',
+      ],
+      because:
+        'Up, every star by the same amount. At the cluster’s distance every star is dimmed by the same factor, which is the same shift in magnitudes whatever its brightness, so bringing the cluster to 10 parsecs lifts all its stars together and the curve of the model lines up with them. The next step reads that shift from the fit. Distance does not change a star’s color; dust between us and the cluster does, and the fit states what it assumes for it.',
+      tool: CL(),
     },
     {
       sid: 'fit-a',
@@ -806,6 +892,7 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
     'Ajusta una edad y una distancia a dos cúmulos de estrellas, mira cuánto se mueve cada una al cambiar la metalicidad que supones y aprende por qué la diferencia de dos edades es más estable que cada una',
   objectives: [
     'Decir cuál de dos cúmulos es más viejo por dónde sus estrellas dejan la secuencia principal',
+    'Decir que una estrella al doble de distancia se ve cuatro veces más débil, y que el módulo de distancia es el mismo desplazamiento para todas las estrellas de un cúmulo',
     'Leer la edad y la distancia que da un ajuste de isocronas, con el intervalo que declara',
     'Decir que el intervalo depende de la metalicidad y el enrojecimiento supuestos, y que cambiar la metalicidad mueve la edad muchas veces su ancho',
     'Decir qué significa una metalicidad de −0,5, y que las mismas estrellas dan otra edad y otra distancia cuando se supone otra metalicidad',
@@ -832,6 +919,31 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
       ],
       because:
         'Una estrella deja la secuencia principal cuando se acaba el hidrógeno de su núcleo, y una estrella masiva lo hace antes. En un cúmulo viejo las estrellas masivas, brillantes y azules ya se han ido; el punto de giro está en una masa menor, así que es más débil y más rojo. Por eso un diagrama color–magnitud lee una edad.',
+    },
+    {
+      title: 'En qué sentido mueve la distancia a las estrellas',
+      body: 'Una estrella al doble de distancia se ve cuatro veces más débil. Las estrellas de un cúmulo están todas a una distancia, así que todas se ven más débiles de lo que son en el mismo número de magnitudes. La curva del modelo que ajusta el panel está dibujada en magnitud <em>absoluta</em>, lo brillante que se vería una estrella desde 10 parsecs. El <strong>módulo de distancia</strong> es el desplazamiento que alinea la curva con las estrellas.\n\nEste cúmulo está muy por encima de 10 parsecs. Quita el desplazamiento en sentido contrario: úsalo para poner las estrellas del cúmulo en la escala del modelo.',
+      prompt:
+        'Cuando se aplica el módulo de distancia para llevar las estrellas a 10 parsecs, cada estrella se mueve&hellip;',
+      options: [
+        'hacia abajo en el diagrama, más débil, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, más brillante, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, las estrellas débiles más que las brillantes',
+        'hacia un lado, a otro color, porque la distancia enrojece una estrella',
+      ],
+      misconceptions: [
+        {
+          say: 'Acercar una estrella la hace verse más brillante, no más débil. El cúmulo está mucho más lejos que 10 parsecs, así que el desplazamiento sube todas las estrellas.',
+        },
+        {
+          say: 'Una distancia atenúa todas las estrellas por el mismo factor, así que son las mismas magnitudes para una estrella débil que para una brillante.',
+        },
+      ],
+      hints: [
+        '¿Cuál se vería más brillante: la misma estrella a 10 parsecs, o a la distancia del cúmulo?',
+      ],
+      because:
+        'Hacia arriba, cada estrella en la misma cantidad. A la distancia del cúmulo todas las estrellas están atenuadas por el mismo factor, que es el mismo desplazamiento en magnitudes sea cual sea su brillo, así que llevar el cúmulo a 10 parsecs sube todas sus estrellas a la vez y la curva del modelo se alinea con ellas. El paso siguiente lee ese desplazamiento del ajuste. La distancia no cambia el color de una estrella; el polvo entre nosotros y el cúmulo sí, y el ajuste declara lo que supone sobre él.',
     },
     {
       title: 'Ajusta el cúmulo A',
@@ -1210,9 +1322,9 @@ const FLOW = {
       text: 'Two synthetic clusters and the prediction of which is older from its turnoff, before the fit shows it.',
     },
     {
-      from: 'fit-a',
+      from: 'which-way-the-stars-move',
       to: 'fit-b',
-      text: 'The two fits at one metallicity: 2.02 and 3.16 Gyr at one distance.',
+      text: 'Which way a distance moves every star of a cluster, asked before the fit, and then the two fits at one metallicity: 2.02 and 3.16 Gyr at one distance.',
     },
     {
       from: 'how-much-older',
