@@ -16,14 +16,6 @@
 // tests/fixtures/gaia-workflows/results.json.
 // =============================================================================
 
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'member', name: 'A cluster star', teffK: 6200, lumSun: 2 },
-    { role: 'field', name: 'A field star', teffK: 4800, lumSun: 0.3 },
-  ],
-};
 const CM = (values = {}) => ({ id: 'cluster-members', values });
 
 const CLUSTER_MEMBERSHIP = {
@@ -41,6 +33,18 @@ const CLUSTER_MEMBERSHIP = {
   prerequisites: ['lives-of-stars'],
   tags: ['stars', 'galaxies', 'observing'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: nothing is staged behind it.
+  canvas: 'quiet',
+  retired: {
+    'distance-by-hand': {
+      to: null,
+      release: '3.1',
+      was: {
+        en: 'The members’ mean parallax is 0.385 mas: give its reciprocal in kiloparsecs, the instrument’s uncorrected reading.',
+        es: 'El paralaje medio de los miembros es 0,385 mas: dar su inverso en kiloparsecs, la lectura sin corregir del instrumento.',
+      },
+    },
+  },
   objectives: [
     'Recognize a star cluster as a clump in proper motion that the field’s stars do not make',
     'Measure a cluster’s proper motion and its number of members from a fit that gives each star a probability',
@@ -51,14 +55,14 @@ const CLUSTER_MEMBERSHIP = {
   steps: [
     {
       sid: 'a-cluster-in-a-field',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
       title: 'A cluster and a field',
       body: `NGC 2420 is an old open cluster in Gemini, thousands of light-years
              away. Along the same line of sight lie stars of the Galaxy’s
              disk that have nothing to do with it. A picture of the sky cannot
-             separate them; their <strong>motions</strong> can, because the
-             stars of a cluster were born together and still move together.
+             separate them. How each star <strong>moves</strong> across the
+             sky might.
              \n\nThe instrument holds 993 Gaia DR3 stars brighter than G = 17.5
              within 14 arcminutes of the cluster, and plots each star’s
              <strong>proper motion</strong> in the sky. Gaia’s errors are
@@ -68,7 +72,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'predict-the-clump',
-      stage: STARS,
       type: 'predict',
       reveal: 'measure-the-cluster',
       title: 'Where the cluster shows up',
@@ -91,7 +94,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'measure-the-cluster',
-      stage: STARS,
       type: 'measure',
       title: 'The cluster’s motion and size',
       body: `The fit has put a narrow component on the clump and a broad one on
@@ -137,7 +139,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'a-label-or-a-probability',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A star at 0.5',
@@ -166,7 +167,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'move-the-threshold',
-      stage: STARS,
       type: 'measure',
       title: 'Move the threshold',
       body: `Raise the threshold to <strong>0.99</strong> (the “Strict” preset)
@@ -195,7 +195,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'why-so-stable',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why so stable?',
@@ -219,7 +218,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'does-the-color-agree',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'A check the fit did not use',
@@ -250,7 +248,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'read-the-distance',
-      stage: STARS,
       type: 'measure',
       title: 'A distance from parallax',
       body: `With the threshold at 0.5, read the members’ <strong>mean
@@ -294,7 +291,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'what-is-not-corrected',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What the distance leaves out',
@@ -316,7 +312,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'one-sentence',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -329,7 +324,6 @@ const CLUSTER_MEMBERSHIP = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A cluster is a clump in proper motion that the field does not make.

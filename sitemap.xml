@@ -673,11 +673,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://gravitas-sim.online/teaching/investigation/populations-i-and-ii/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://gravitas-sim.online/teaching/investigation/spectra-tell-temperature-and-gravity/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -699,6 +694,11 @@
   </url>
   <url>
     <loc>https://gravitas-sim.online/teaching/investigation/planning-a-transit-campaign/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://gravitas-sim.online/teaching/investigation/populations-i-and-ii/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>

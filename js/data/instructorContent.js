@@ -17,7 +17,7 @@ import { INSTRUCTOR as STRATEGY } from './investigations/strategy-sequence.js';
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -542,10 +542,10 @@ export const INSTRUCTOR_CONTENT = {
       },
     ],
     teachingNotes: [
-      'Have students set night 0 and night 30 and say aloud what the clock did and what the stars did; the two statements are the point.',
+      'Have students say aloud what the clock did and what the stars did; the two statements are the point.',
       'A night starts at noon so that a rising time never wraps through midnight. This is a modeling choice; tell students so.',
+      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the shift is the same at any longitude.',
       'The validator messages are in English only in this release; the step text, prompts, hints and answers are translated.',
-      'The instrument fixes the site on the Greenwich meridian so that local time is UT; the four-minute shift is the same at any longitude.',
     ],
     discussion: [
       'Why is a constellation overhead at 9 pm in December not overhead at 9 pm in June?',
@@ -553,11 +553,11 @@ export const INSTRUCTOR_CONTENT = {
       'Why does the rising time of the Sun not shift by four minutes a day?',
     ],
     extensions: [
+      'Compare Vega at latitudes 60 and 20.',
       'Open the Sky Lab at /sky/ and reproduce a rising time with the rise, transit and set tool.',
-      'Follow Vega at latitude 60 and at latitude 20 and compare how long it is above the horizon.',
     ],
     modelNotes:
-      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude. Time is Universal Time on the Greenwich meridian, and UTC is used as UT1.',
+      'The rising times use each star’s catalog position and neglect proper motion and annual aberration (under 0.1 degree here; the Sky Lab’s accurate chain includes them). The instruments are computed from the Sky Lab kernel (SKY_LAB.md): accurate to a fraction of an arcminute for the Sun, Moon and stars between 1900 and 2100, to about 0.2 degrees for the planets, with refraction approximated below 5 degrees of altitude.',
   },
   'the-sun-through-the-year': {
     topic:
@@ -566,7 +566,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Second in the sky sequence, after The Turning Sky. It stands alone for a course that starts with seasons.',
     overview:
-      'Students measure the Sun’s noon altitude at the equinoxes and solstices at 40 degrees north, the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
+      'Students find the highest and lowest noon Sun at 40 degrees north, measure the length of the day at three latitudes, and change the tilt of the axis to see the seasons disappear. They meet the distance trap: the Earth is farther from the Sun in June. Quantitative depth computes the daily sunlight on a square meter from the radiation kernel’s solar constant and the effect of the distance in percent; advanced compares a high latitude with the equator.',
     priorKnowledge: [
       'Latitude and the celestial equator',
       'The idea of an orbit and a year',
@@ -608,29 +608,29 @@ export const INSTRUCTOR_CONTENT = {
       {
         claim: 'It is warmer in summer because the Earth is closer to the Sun.',
         response:
-          'Step 6. The readout shows the Sun farther away in June, and the southern hemisphere has winter then.',
+          'Step 7. The readout shows the Sun farther away in June, and the south has winter then.',
       },
       {
         claim: 'The seasons are the same everywhere.',
         response:
-          'Step 5. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
+          'Step 6. The day’s length differs strongly with latitude, from about 12 hours at the equator to more than 22 at 65° north.',
       },
       {
         claim: 'The Sun is overhead at noon everywhere in summer.',
         response:
-          'Steps 3 and 4. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
+          'Steps 3 and 5. The noon altitude is 90° minus the latitude plus the declination; it reaches 90° only in the tropics.',
       },
       {
         claim: 'A larger tilt would make no difference to the year.',
         response:
-          'Step 4. With a smaller tilt the noon altitude range shrinks; with none the Sun never leaves the equator and there are no seasons.',
+          'Steps 4 and 5. With a smaller tilt the noon altitude range shrinks; with none there are no seasons.',
       },
     ],
     teachingNotes: [
+      'At 65° north the June day runs about 22 hours.',
       'The No tilt and Real tilt presets are the experiment; let students step through the year with each and say what changed.',
-      'Noon altitude is geometric, with no refraction, so a student who reads a printed almanac will differ by a fraction of a degree.',
-      'The tilt slider replaces the obliquity in the Sun’s declination only; the Earth’s distance and orbit are unchanged. Say so if asked.',
-      'At latitude 65 the June day is about 22 hours; the validator accepts a fifth of an hour either way.',
+      'Noon altitude is geometric, with no refraction: an almanac differs slightly.',
+      'The tilt slider changes only the Sun’s declination, not the distance or orbit.',
     ],
     discussion: [
       'What would the seasons be on a planet with a tilt of 80 degrees?',
@@ -651,7 +651,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Third in the sky sequence, after The Sun Through the Year, or on its own in a unit on the Moon.',
     overview:
-      'Students measure the lit fraction of the Moon at four days after new Moon and turn the angle between Moon and Sun into a fraction with (1 - cos E)/2. They predict how often eclipses happen, tabulate the new and full Moons of two half years of 2025 against the Moon’s ecliptic latitude, and find the four that can make an eclipse. The model is the kernel’s positions of the Sun and Moon; the 3-D lab’s system is not used. Quantitative depth derives the eclipse year; advanced the saros.',
+      'Students scan the day slider for the day half the Moon’s disc is lit, compare it with the 7.4-day preset, and turn the angle between Moon and Sun into a fraction with (1 - cos E)/2. They predict how often eclipses happen, tabulate the new and full Moons of two half years of 2025 against the Moon’s ecliptic latitude, and find the four that can make an eclipse. The model is the kernel’s positions of the Sun and Moon; the 3-D lab’s system is not used. Quantitative depth reads the gap between two eclipse seasons against half the eclipse year; advanced the saros, which is arithmetic on supplied numbers. The drawing is stated to have dots out of scale and to show the northern sky.',
     priorKnowledge: [
       'Phases of the Moon as a matter of viewing angle',
       'The idea of a plane of the orbit',
@@ -686,7 +686,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative derives the eclipse year from the regression of the nodes; advanced shows the saros as a coincidence of two kinds of month.',
+        text: 'Quantitative reads the gap between two eclipse seasons from the table and compares it with half the eclipse year; advanced shows the saros as a coincidence of two kinds of month.',
       },
     ],
     misconceptions: [
@@ -736,7 +736,7 @@ export const INSTRUCTOR_CONTENT = {
     placement:
       'Fourth in the sky sequence, and a natural partner for Why Mars Goes Backwards, which shows the same event in the orbit view. It does not require it.',
     overview:
-      'Students find the start and end of Mars’s retrograde loop from December 2024 to February 2025, read its elongation at its fastest westward motion, and see the same date from above the orbits. They measure the greatest elongation of Venus, compute the circular-orbit limit, and time Jupiter’s loop. The central idea is relative motion: no planet reverses its orbit.',
+      'Students find the start and end of Mars’s retrograde loop from December 2024 to February 2025, scan the rate row for its fastest westward day and read the elongation there, and see the same date from above the orbits. They measure the greatest elongation of Venus, compute the circular-orbit limit, time Jupiter’s loop, predict and then measure Saturn’s, and test the rule on it. The central idea is relative motion: no planet reverses its orbit.',
     priorKnowledge: [
       'That the planets orbit the Sun in the same direction',
       'Elongation as the angle from the Sun on the sky',
@@ -771,14 +771,14 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative computes the synodic period; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
+        text: 'Quantitative finds the days between two Jupiter loop centers and computes Mars’s synodic period from the periods; advanced estimates the westward rate at opposition from circular orbits and compares the instrument’s.',
       },
     ],
     misconceptions: [
       {
         claim: 'Mars goes backward in its orbit.',
         response:
-          'Steps 5 and 11. The orbit panel shows Mars always moving the same way; only the line of sight swings back.',
+          'Steps 5 and 12. The orbit panel shows Mars always moving the same way; only the line of sight swings back.',
       },
       {
         claim: 'Retrograde happens at a fixed date each year.',
@@ -3949,7 +3949,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         heading: 'The period-radius slope as a discriminator',
-        body: 'For a central acceleration going as r^-n, circular orbits satisfy P proportional to r^((n+1)/2), so the slope of log P against log r reads the exponent directly. What makes this the investigation’s quantitative centrepiece is that changing G shifts the line without tilting it. Almost everything else measurable about an orbit responds to gravity simply being stronger or weaker; the slope responds only to the exponent, which is exactly the property that makes a measurement evidence about the form of a law.',
+        body: 'For a central acceleration going as r^-n, circular orbits satisfy P proportional to r^((n+1)/2), so the slope of log P against log r reads the exponent directly. What makes this the investigation’s quantitative centerpiece is that changing G shifts the line without tilting it. Almost everything else measurable about an orbit responds to gravity simply being stronger or weaker; the slope responds only to the exponent, which is exactly the property that makes a measurement evidence about the form of a law.',
       },
       {
         heading: 'Refinement as the test of a simulated result',
@@ -5098,7 +5098,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the distance by hand and the members’ internal speed spread (about 1 km/s). Advanced: the expected number of field stars (487) and what parallax adds to a proper-motion-only fit (the borderline stars go from 8 to 4).',
+        text: 'Quantitative: the members’ internal speed spread (about 1 km/s; the reciprocal of the parallax is read in the core). Advanced: the expected number of field stars (487) and what parallax adds to a proper-motion-only fit (the borderline stars go from 8 to 4).',
       },
       {
         name: 'The Observatory',

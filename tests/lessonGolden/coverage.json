@@ -14,10 +14,13 @@
     "weighing-stars",
     "a-night-at-the-telescope",
     "butterfly-effect",
+    "color-and-temperature",
     "extending-an-experiment",
+    "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
-    "the-saturated-star"
+    "the-saturated-star",
+    "why-venus-is-hot"
   ],
   "lessonGain": {
     "keplers-laws": [
@@ -228,8 +231,14 @@
     "butterfly-effect": [
       "key:explore.rubric"
     ],
+    "color-and-temperature": [
+      "key:measure.picture"
+    ],
     "extending-an-experiment": [
       "key:measure.compute"
+    ],
+    "phases-and-eclipses": [
+      "key:measure.hints"
     ],
     "propose-an-observation": [
       "key:measure.plan"
@@ -239,6 +248,9 @@
     ],
     "the-saturated-star": [
       "depth-step:advanced/predict"
+    ],
+    "why-venus-is-hot": [
+      "key:read.decides"
     ]
   },
   "activities": [
@@ -309,17 +321,17 @@
     "pin:unpinned"
   ],
   "totals": {
-    "investigations": 124,
-    "steps": 2019,
+    "investigations": 123,
+    "steps": 2044,
     "activityCuts": 6,
-    "lessonTokens": 184,
+    "lessonTokens": 187,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 379,
-      "predict": 214,
-      "measure": 531,
+      "read": 385,
+      "predict": 227,
+      "measure": 547,
       "ellipse": 1,
-      "question": 751,
+      "question": 741,
       "explore": 142,
       "wedges": 1
     }

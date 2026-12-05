@@ -52,7 +52,9 @@ describe('what was not built', () => {
   test('the instructor closure is under its cap and the record names a file with a line ceiling', () => {
     // 310 after the planet lessons' guides moved into planets-guides.js, see tests/instructorDigest.test.js.
     // 312 after the answer key prints what each step assesses (D-R4-371-01): js/assignments/assessed.js and the generated js/data/teachLedger.js, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(313);
+    // 315 after the stellar-activity lessons' guides and Spanish moved out of their sequence file, see tests/instructorDigest.test.js.
+    // 319 with the greenhouse lessons' four closure files, see tests/instructorDigest.test.js.
+    expect(sourcePathsFor(REPO).length).toBeLessThan(320);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;

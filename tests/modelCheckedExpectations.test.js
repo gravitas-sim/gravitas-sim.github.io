@@ -50,7 +50,7 @@ describe('the digits a literal is written to', () => {
 });
 
 describe('the allowlist only shrinks', () => {
-  test('there are 63 numeric literals, and each is in exactly one table', () => {
+  test('there are 61 numeric literals, and each is in exactly one table', () => {
     // 52 after Plan an Exposure (Prompt 210): two literals, both model-checked.
     // 65 after the five observing closeout investigations (Prompt 216): 13 more, all model-checked.
     // 64 after Kepler's Laws was reworked: its period question is retired.
@@ -58,7 +58,8 @@ describe('the allowlist only shrinks', () => {
     // the-prediction-mond-makes now lives in tests/missingMassFits.test.js).
     // 62 with Tides, whose crossing question became a hunt with no numeric answer.
     // 63 with the slope-rate step of What If Gravity Were Not Inverse Square?, model-checked.
-    expect(literals).toHaveLength(63);
+    // 61 with Phases and Eclipses and Wanderers on the Sky, whose eclipse-year, fastest-westward and synodic-period questions became measure steps.
+    expect(literals).toHaveLength(61);
     for (const l of literals) {
       const homes = [MODELS, SOURCED, UNCHECKED].filter(t => t[l.key]);
       expect({ key: l.key, homes: homes.length }).toEqual({
@@ -74,7 +75,7 @@ describe('the allowlist only shrinks', () => {
     expect(UNCHECKED_CEILING).toBe(34);
     expect(
       Object.keys(MODELS).length + Object.keys(SOURCED).length + UNCHECKED_COUNT
-    ).toBe(63);
+    ).toBe(61);
   });
 
   test('every entry names a real literal and gives a reason', () => {
@@ -245,8 +246,10 @@ describe('the instructor expectations record', () => {
     // 561: the two-runs-one-orbit step of the Goldilocks Question (Prompt 356), over v4's 560.
     // 562: the four-factor readings step of Black Holes by the Numbers (its scaling step replaces three-measurements one for one), over v4's 561.
     // 565: the late-burn run of Getting There From Here adds three, the undo, the run and the reading, over v4's 562.
-    // 566: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over 565.
-    expect(total).toBe(566);
+    // 571: the Saturn prediction and loop add two and the three retired steps change none, net of one question made a measure step: one over v4's 570.
+    // 572: one more for the crater lessons, over v4's 571.
+    // 573: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 572.
+    expect(total).toBe(573);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

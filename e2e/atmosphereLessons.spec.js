@@ -55,7 +55,7 @@ const CASES = [
   },
   {
     id: 'why-venus-is-hot',
-    sid: 'one-layer-for-venus',
+    sid: 'the-one-layer-ceiling',
     row: /Ground temperature, one layer/i,
     rowEs: /Temperatura del suelo, una capa/i,
     title: /^Two greenhouse models/i,

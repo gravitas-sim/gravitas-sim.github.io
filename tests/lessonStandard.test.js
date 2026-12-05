@@ -659,7 +659,7 @@ describe('the catalog as it stands', () => {
 
   test('no layout of any lesson ends on a graded step, at core, quantitative or advanced depth', () => {
     expect(result.layouts).toBe(inputs.investigations.length * 3);
-    expect(result.layouts).toBe(372);
+    expect(result.layouts).toBe(369);
     expect(
       result.findings.filter(f => f.rule === 'content/completion')
     ).toEqual([]);

@@ -118,7 +118,7 @@ export const BROWSE_META = {
   },
   'the-sun-through-the-year': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'phases-and-eclipses': {
     tags: ['observing', 'solar-system'],
@@ -126,7 +126,7 @@ export const BROWSE_META = {
   },
   'wanderers-on-the-sky': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'plan-a-night': {
     tags: ['observing', 'stars'],
@@ -482,10 +482,6 @@ export const BROWSE_META = {
   },
   'when-a-star-explodes': {
     tags: ['compact-objects', 'stars'],
-    numericCount: 0,
-  },
-  'populations-i-and-ii': {
-    tags: ['stars', 'stellar-evolution'],
     numericCount: 0,
   },
   'spectra-tell-temperature-and-gravity': {

@@ -10,7 +10,11 @@
     ["steps.a-dense-dwarf.fields.1.unit","km"],
     ["steps.the-ceiling.fields.0.unit","M☉"],
     ["steps.the-ceiling.fields.1.unit","M☉"],
-    ["steps.the-diminishing-return.unit","%"],
+    ["steps.the-ninety-nine-percent-density.fields.0.unit",""],
+    ["steps.the-ninety-nine-percent-density.fields.1.unit",""],
+    ["steps.against-a-measured-star.fields.0.unit",""],
+    ["steps.against-a-measured-star.fields.1.unit","R☉"],
+    ["steps.against-a-measured-star.fields.2.unit","M☉"],
     ["steps.hydrogen-would-be-different.fields.0.unit","M☉"],
     ["steps.an-iron-core.fields.0.unit","M☉"]
    ],
@@ -28,12 +32,6 @@
     "answer": "4.07",
     "tolerance": "0.06",
     "unit": ""
-   },
-   {
-    "sid": "the-diminishing-return",
-    "answer": "6.1",
-    "tolerance": "0.3",
-    "unit": "%"
    }
   ],
   "decimals": []
@@ -49,6 +47,12 @@
    },
    "the-ceiling": {
     "validate": {"calls":232,"distinct":2,"digest":"b05a8bd7bbc06faa","samples":[null,{"level":"error","message":"Set “Central density” to 10¹¹ g/cm³ (the end of the slider) with two nucleons per electron, then read “Mass” and “Limiting mass for this μₑ”."}]}
+   },
+   "the-ninety-nine-percent-density": {
+    "validate": {"calls":232,"distinct":3,"digest":"aad8b5597a75a462","samples":[null,{"level":"warn","message":"That setting falls just short of 99 percent. Check the row: it should read 0.990 or more."},{"level":"warn","message":"That setting reaches 99 percent, but a smaller one does too. Move the slider down one step at a time and stop at the smallest that still does."}]}
+   },
+   "against-a-measured-star": {
+    "validate": {"calls":242,"distinct":2,"digest":"9e2defe8682e56ec","samples":[null,{"level":"warn","message":"The model’s radius at that density is not the measured one yet. Move the central density up to shrink the star and down to enlarge it, until the Radius row is 0.008 solar radii."}]}
    },
    "hydrogen-would-be-different": {
     "validate": {"calls":97,"distinct":2,"digest":"88c28f87aaadf356","samples":[null,{"level":"error","message":"Use the preset “A hypothetical hydrogen star, μₑ = 1”, then read “Limiting mass for this μₑ”."}]}

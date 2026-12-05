@@ -41,33 +41,18 @@ const DEG = Math.PI / 180;
 const turning = (nights, star = 1, lat = 40) =>
   W.turningFacts({ lat, nights, star });
 const sun = day => apparentSun(ttFromUt(W.REF_JD + day + 0.5));
-const wander = (planet, day) => W.wandererFacts({ planet, day });
-
-/** Day number (from 2024-10-01) with the most negative longitude rate for Mars. */
-const fastestWestDay = () => {
-  let best = [0, 0];
-  for (let d = 90; d <= 125; d++) {
-    const r = wander(2, d).rateDegPerDay;
-    if (r < best[1]) best = [d, r];
-  }
-  return best[0];
-};
 
 const countAtLeast3 = f => f.targets.filter(t => t.usableHours >= 3).length;
 
 export const SKY_MODELS = {
-  'the-turning-sky/a-month-on': {
-    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, the rising time on night 0 less night 30, scaled to 31 nights',
+  'the-turning-sky/when-it-rises-earlier': {
+    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, 120 minutes over the nightly shift between night 0 and night 30',
     value: () =>
-      ((turning(0).riseMinAfterNoon - turning(30).riseMinAfterNoon) / 30) * 31,
+      120 / ((turning(0).riseMinAfterNoon - turning(30).riseMinAfterNoon) / 30),
   },
   'the-turning-sky/height-at-the-meridian': {
     via: 'js/kernels/sky events.js riseTransitSet transitAltDeg: Arcturus at 40 N',
     value: () => turning(0).transitAltDeg,
-  },
-  'the-sun-through-the-year/what-if-the-tilt': {
-    via: 'js/kernels/sky solar.js apparentSun at the June solstice with the tilt as the ecliptic obliquity: 90 - 40 + declination',
-    value: () => W.seasonFacts({ lat: 40, day: 171, tilt: 10 }).noonAltDeg,
   },
   'the-sun-through-the-year/equinox-longitude': {
     via: 'js/kernels/sky solar.js apparentSun ecliptic longitude at noon UT on 2025-09-22',
@@ -86,10 +71,7 @@ export const SKY_MODELS = {
       return sep.jd - mar.jd;
     },
   },
-  'wanderers-on-the-sky/fastest-westward': {
-    via: 'js/kernels/sky planets.js planetPhase: Mars’s elongation on the day of its most negative longitude rate',
-    value: () => wander(2, fastestWestDay()).elongationDeg,
-  },
+
   'wanderers-on-the-sky/the-inner-limit': {
     via: 'js/kernels/sky planets.js: arcsin of Venus’s orbit radius, 0.723 au (circular orbits)',
     value: () => Math.asin(0.723) / DEG,
@@ -116,30 +98,11 @@ export const SKY_MODELS = {
 
 /** The deeper steps' values (not literals of the core lesson, so not in MODELS). */
 export const SKY_DEPTH_VALUES = {
-  'the-turning-sky/sidereal-day': {
-    via: '1440 min over 366.2422 turns of the Earth in the tropical year of 365.2422 days',
-    value: () => 1440 / 366.2422,
-  },
-  'the-turning-sky/time-above-the-horizon': {
-    via: 'js/kernels/sky events.js riseTransitSet: Arcturus at 40 N, setting less rising time, in hours',
-    value: () => turning(0).aboveHours,
-  },
-  'the-sun-through-the-year/distance-in-percent': {
-    via: 'js/kernels/sky solar.js apparentSun distance on the two solstices, inverse square, as a percent',
-    value: () => ((sun(171).distanceAu / sun(354).distanceAu) ** 2 - 1) * 100,
-  },
-  'phases-and-eclipses/eclipse-year': {
-    via: 'the regression of the nodes: 1/E = 1/365.2422 + 1/6798.4 per day, halved',
-    value: () => 1 / (1 / 365.2422 + 1 / 6798.4) / 2,
-  },
   'phases-and-eclipses/saros': {
     via: '242 draconic months of 27.212221 d less 223 synodic months of 29.530589 d',
     value: () => 242 * 27.212221 - 223 * 29.530589,
   },
-  'wanderers-on-the-sky/synodic-period': {
-    via: 'js/tidalPhysics.js periods: 1/S = 1/P Earth - 1/P Mars with 365.256 and 686.98 d',
-    value: () => 1 / (1 / 365.256 - 1 / 686.98),
-  },
+
   'wanderers-on-the-sky/westward-rate': {
     via: 'circular orbits: (29.78 - 24.07) km/s over 0.524 au, in degrees per day',
     value: () =>

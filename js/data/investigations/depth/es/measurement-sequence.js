@@ -533,8 +533,8 @@ export const CRATERS_BY_SIZE_DEEPER = {
     },
     {
       title: 'La forma insesgada',
-      body: 'El índice de máxima verosimilitud es <em>n</em>/<em>S</em>, donde <em>S</em> es la suma de ln(<em>D</em>/<em>D</em><sub>mín</sub>). Con pocos cráteres está sesgado al alza; <em>(n &minus; 1)/S</em> es la forma insesgada. Elige el <strong>mar lunar</strong>, ajustado desde <strong>30 km</strong>, y lee el índice insesgado.',
-      fields: [{ label: 'Índice, forma insesgada (n − 1) / S' }],
+      body: 'Con pocos cráteres el ajuste habitual sale alto, y la forma insesgada lo corrige. Elige el <strong>mar lunar</strong>, ajustado desde <strong>30 km</strong>, y lee el índice insesgado.',
+      fields: [{ label: 'Índice, forma insesgada' }],
     },
     {
       title: '¿Por qué no trazar una recta por los puntos?',
@@ -561,7 +561,7 @@ export const CRATERS_BY_SIZE_DEEPER = {
     },
     {
       title: '¿Por qué 30 km, si el catálogo llega más abajo?',
-      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares.',
+      body: 'El catálogo lunar dice que es completo hasta unos 8 km, y el instrumento aún marca 30 km como límite de completitud de las tierras altas lunares. La imagen tiene 2,02 km por píxel, así que 30 km son unos 15 píxeles de ancho.',
       prompt: '¿Por qué?',
       options: [
         'El catálogo está mal por debajo de 30 km',

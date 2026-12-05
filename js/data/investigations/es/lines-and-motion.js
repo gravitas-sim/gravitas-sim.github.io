@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'La luz separada por longitud de onda',
-      body: 'Un cuerpo negro da una curva suave. La luz de una estrella real, extendida por longitud de onda, tiene <strong>líneas oscuras</strong> recortadas: longitudes de onda estrechas en las que los átomos de la atmósfera de la estrella absorben luz. Cada clase de átomo absorbe en sus propias longitudes de onda, así que las líneas dicen de qué está hecha la atmósfera.\n\nEl visor muestra un espectro <strong>observado</strong> de una estrella real, del Sloan Digital Sky Survey. Las marcas cortas de arriba son la lista de líneas: dónde encuentra un laboratorio cada línea cuando la fuente está en reposo. La lista bajo la gráfica nombra las caídas más profundas. Las tres estrellas del lienzo son marcadores; la luz está en el visor.',
+      body: 'Un cuerpo negro da una curva suave. La luz de una estrella real, extendida por longitud de onda, tiene <strong>líneas oscuras</strong> recortadas: longitudes de onda estrechas en las que los átomos de la atmósfera de la estrella absorben luz. Cada clase de átomo absorbe en sus propias longitudes de onda, así que las líneas dicen de qué está hecha la atmósfera.\n\nEl visor muestra un espectro <strong>observado</strong> de una estrella real, del Sloan Digital Sky Survey. Las marcas cortas de arriba son la lista de líneas: dónde encuentra un laboratorio cada línea cuando la fuente está en reposo. La lista bajo la gráfica nombra las caídas más profundas.',
     },
     {
       title: 'Nombra las líneas',
@@ -71,7 +71,7 @@ export default {
     },
     {
       title: '¿Hacia dónde va?',
-      body: 'La estrella sintética 2 tiene una velocidad negativa: su línea H-alfa está en 6.561,5 Å, por debajo de la longitud de onda en reposo de 6.564,6&nbsp;Å.',
+      body: 'Elige la estrella sintética 2 en el visor y acércate a <strong>H-alfa</strong>. La longitud de onda en reposo de la línea es 6.564,6&nbsp;Å. Compárala con el lugar donde está la línea en la lista bajo la gráfica.',
       prompt: '¿Qué está haciendo la estrella 2?',
       options: [
         'se acerca a nosotros',

@@ -42,6 +42,8 @@ export const STATUS = Object.freeze({
   MOVED: 'moved',
   UNPINNED: 'unpinned',
   MISSING: 'missing',
+  // The lesson an item names moved into another (js/data/retiredInvestigations.js).
+  RETIRED: 'retired',
   UNCHECKED: 'unchecked',
 });
 
@@ -129,7 +131,11 @@ export function reviewItem(item, facts, pinning) {
     changedSteps: steps.filter(s => s.state === 'changed').map(s => s.sid),
     pinnedPackage: item.pin?.pkg ?? null,
     currentPackage: lesson.pkg ? [lesson.pkg.id, lesson.pkg.version] : null,
+    // The lesson the item names moved into another (js/data/retiredInvestigations.js).
+    movedTo: lesson.movedTo ?? null,
   };
+  // A lesson that moved is for the instructor to look at, pinned or not.
+  if (lesson.movedTo) return verdict(STATUS.RETIRED, detail);
   const pin = item.pin;
   if (!pin) return verdict(STATUS.UNPINNED, detail);
   const then = pin.pkg ? { id: pin.pkg[0], version: pin.pkg[1] } : null;
@@ -154,6 +160,7 @@ export function needsReview(status, pinning, detail = {}) {
   if (pinning === 'exact') return true;
   return (
     status === STATUS.MISSING ||
+    status === STATUS.RETIRED ||
     status === STATUS.MAJOR ||
     status === STATUS.MOVED
   );
@@ -187,7 +194,7 @@ export function upgradeCoursePack(pack, facts, accepted, opts) {
   const upgraded = [];
   const refused = [];
   let breaking = false;
-  for (const { item } of itemsOf(out)) {
+  for (const { item, unit } of itemsOf(out)) {
     if (!want.has(item.id)) continue;
     if (!['lesson', 'assignment', 'pack'].includes(item.kind)) continue;
     const v = reviewItem(item, facts, out.pinning);
@@ -224,6 +231,21 @@ export function upgradeCoursePack(pack, facts, accepted, opts) {
       v.detail.missingSteps?.length
     )
       breaking = true;
+    // The reviewed upgrade names the lesson it moved into, or leaves the item out
+    // when the course already has that lesson (a duplicate item is not left).
+    if (lesson.movedTo) {
+      breaking = true;
+      if (
+        itemsOf(out).some(
+          x => x.item !== item && x.item.lesson === lesson.movedTo
+        )
+      ) {
+        unit.items.splice(unit.items.indexOf(item), 1);
+        upgraded.push(item.id);
+        continue;
+      }
+      item.lesson = lesson.movedTo;
+    }
     item.pin = pinFor(item, lesson);
     upgraded.push(item.id);
   }

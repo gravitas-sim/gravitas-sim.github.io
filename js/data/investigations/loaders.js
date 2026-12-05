@@ -167,7 +167,6 @@ const LOADERS = {
   'reading-the-hr-diagram': () => import('./reading-the-hr-diagram.js'),
   'a-stars-life-in-numbers': () => import('./a-stars-life-in-numbers.js'),
   'when-a-star-explodes': () => import('./when-a-star-explodes.js'),
-  'populations-i-and-ii': () => import('./populations-i-and-ii.js'),
   'spectra-tell-temperature-and-gravity': () =>
     import('./spectra-tell-temperature-and-gravity.js'),
   'one-planet-every-method': () => import('./one-planet-every-method.js'),
@@ -177,7 +176,9 @@ const LOADERS = {
     import('./the-transit-that-was-a-star.js'),
   'planning-a-transit-campaign': () =>
     import('./planning-a-transit-campaign.js'),
+  'populations-i-and-ii': () => import('./two-clusters-two-ages.js'),
 };
+export const MOVED_INTO = new Set(['two-clusters-two-ages']);
 // </generated:loaders>
 
 /**
@@ -326,7 +327,6 @@ const TRANSLATIONS = {
     'reading-the-hr-diagram': () => import('./es/reading-the-hr-diagram.js'),
     'a-stars-life-in-numbers': () => import('./es/a-stars-life-in-numbers.js'),
     'when-a-star-explodes': () => import('./es/when-a-star-explodes.js'),
-    'populations-i-and-ii': () => import('./es/populations-i-and-ii.js'),
     'spectra-tell-temperature-and-gravity': () =>
       import('./es/spectra-tell-temperature-and-gravity.js'),
     'one-planet-every-method': () => import('./es/one-planet-every-method.js'),
@@ -336,6 +336,7 @@ const TRANSLATIONS = {
       import('./es/the-transit-that-was-a-star.js'),
     'planning-a-transit-campaign': () =>
       import('./es/planning-a-transit-campaign.js'),
+    'populations-i-and-ii': () => import('./es/two-clusters-two-ages.js'),
   },
 };
 // </generated:translations>

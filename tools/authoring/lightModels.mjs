@@ -125,6 +125,19 @@ export const KIRCHHOFF_CORE = {
   hot: () => kirchhoff(6000, 8000).centre * 100,
 };
 
+/**
+ * The synthetic star of Color and Temperature's which-thermometer step: its
+ * peak is the instrument's at one temperature and its B - V the instrument's at
+ * another, so no single blackbody gives both. The lesson prints the two values
+ * to four and three figures, as the instrument does.
+ */
+export const THERMOMETER = {
+  peakK: 7000,
+  colorK: 5600,
+  peakNm: () => wienPeakLambda(THERMOMETER.peakK) * 1e9,
+  bMinusV: () => bMinusV(THERMOMETER.colorK),
+};
+
 export const LIGHT_MODELS = {
   'color-and-temperature/peak-of-4000': {
     via: 'js/kernels/radiation planck.js wienPeakLambda at 4,000 K, in nm',

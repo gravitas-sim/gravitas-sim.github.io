@@ -58,7 +58,10 @@ const read = f => readFileSync(path.join(ROOT, f), 'utf8');
 const library = JSON.parse(read('library/library.json'));
 const schema = JSON.parse(read('sdk/schemas/library-1.schema.json'));
 const SUBJECTS = new Set(Object.values(BROWSE_META).flatMap(m => m.tags));
-const lessons = library.entries.filter(e => e.format === 'lesson');
+// A lesson retired into another has an entry that says so and no card in the browser.
+const lessons = library.entries.filter(
+  e => e.format === 'lesson' && !e.movedTo
+);
 
 describe('library/library.json', () => {
   test('is what the generator writes, with its coverage table and Home cards', () => {
@@ -213,11 +216,10 @@ describe('the lesson browser is a filtered view of the Library', () => {
       const inApp = filterCatalog(MANIFEST, { ...NO_FILTERS, subject }).map(
         r => r.entry.id
       );
-      const inLibrary = filterCatalog(library.entries, {
-        ...NO_FILTERS,
-        subject,
-        format: 'lesson',
-      }).map(r => r.entry.id.replace('investigation:', ''));
+      const inLibrary = filterCatalog(
+        library.entries.filter(e => !e.movedTo),
+        { ...NO_FILTERS, subject, format: 'lesson' }
+      ).map(r => r.entry.id.replace('investigation:', ''));
       expect([subject, inLibrary]).toEqual([subject, inApp]);
     }
   });

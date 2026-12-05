@@ -1,72 +1,158 @@
 // =============================================================================
-// The Turning Sky, deeper (Prompt 89)
+// The Turning Sky, deeper (Prompt 89, revised in Prompt 376)
 // -----------------------------------------------------------------------------
-// The same instrument and the same kernel. Quantitative derives the four
-// minutes from the length of the year; advanced finds how long a star stays up.
+// The same instrument and the same kernel. Quantitative sets the student's own
+// measured shift against the one the length of the year gives; advanced sorts
+// the instrument's stars by whether they set and finds the rule.
 // Expected values are recomputed in tools/authoring/skyModels.mjs.
 // =============================================================================
 
 export default {
   id: 'the-turning-sky',
+  retired: {
+    'sidereal-day': {
+      to: 'shift-against-the-year',
+      release: '3.1',
+      was: {
+        en: 'In a year of 365.2422 days the Earth turns 366.2422 times against the stars; with a solar day of 1,440 minutes, how many minutes shorter than a solar day is a sidereal day?',
+        es: 'En un año de 365,2422 días la Tierra gira 366,2422 veces respecto de las estrellas; con un día solar de 1.440 minutos, ¿cuántos minutos más corto que un día solar es un día sidéreo?',
+      },
+    },
+    'time-above-the-horizon': {
+      to: 'sort-the-stars',
+      release: '3.1',
+      was: {
+        en: 'With Arcturus selected at latitude 40°, find from its rising and setting times how long it is above the horizon.',
+        es: 'Con Arcturus seleccionada a latitud 40°, hallar a partir de sus horas de salida y puesta cuánto tiempo está sobre el horizonte.',
+      },
+    },
+  },
   steps: [
     {
-      sid: 'sidereal-day',
+      sid: 'shift-against-the-year',
+      decides:
+        'whether the gap to the year’s shift is inside the readout’s rounding',
       after: 'why-four-minutes',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The four minutes from the year',
+      type: 'measure',
+      title: 'Your shift against the year',
       body: `In one year of 365.2422 days the Earth turns 366.2422 times
-             against the stars: one turn more than the number of sunrises.
-             A solar day is 1,440 minutes.`,
-      prompt: 'How many minutes shorter than a solar day is a sidereal day?',
-      unit: 'min',
-      answer: 3.93,
-      tolerance: 0.05,
-      hints: [
-        'The extra turn is spread over every day of the year.',
-        'Divide 1,440 minutes by the number of turns.',
+             against the stars: one turn more than the number of sunrises. A solar day is
+             1,440 minutes, and the extra turn is spread over every day of the year.
+             Work out how much shorter the sidereal day is, and set it beside the
+             shift you measured. Each rising time the instrument gives is rounded to a
+             tenth of a minute.`,
+      fields: [
+        {
+          id: 'mine',
+          label: 'The shift you measured (minutes per night)',
+          unit: '',
+          decimals: 4,
+        },
+        {
+          id: 'year',
+          label: 'What the length of the year gives (minutes per night)',
+          unit: '',
+          decimals: 4,
+        },
+        {
+          id: 'gap',
+          label: 'The two differ by (minutes per night)',
+          unit: '',
+          decimals: 4,
+          compute: v => Math.abs(v.mine - v.year),
+        },
       ],
-      worked:
-        '1,440 min ÷ 366.2422 = 3.93 min, so a sidereal day is 23 h 56 min 4 s.',
-      feedback: {
-        close:
-          'Close. Divide the solar day by the number of turns in a year, 366.2422.',
-        'wrong-order-of-magnitude':
-          'A power of ten out. The two kinds of day differ by minutes, not hours or seconds.',
-        off: 'Shorter by 1,440 ÷ 366.2422 minutes.',
+      validate: v => {
+        if (![v.mine, v.year].every(Number.isFinite)) return null;
+        if (Math.abs(v.year - 3.9322) > 0.005) {
+          return {
+            level: 'error',
+            message:
+              'Divide a solar day in minutes by the number of turns the Earth makes in a year, and keep the answer to four decimals.',
+          };
+        }
+        if (v.mine < 3.8 || v.mine > 4.1) {
+          return {
+            level: 'error',
+            message:
+              'Use the shift each night from your own two rising times: the earlier of the two, minus the later, over the nights between them.',
+          };
+        }
+        const gap = Math.abs(v.mine - v.year);
+        // Each time is rounded to 0.1 min, so a 30-night shift is good to about 0.1/30.
+        if (gap <= 0.004) {
+          return {
+            level: 'ok',
+            message:
+              'Your shift and the year’s agree to within the readout’s rounding: 0.1 minute on each of two times, over 30 nights, is about 0.003 minute a night.',
+          };
+        }
+        return {
+          level: 'warn',
+          message:
+            'The two differ by more than the rounding of the readout allows (about 0.003 minute a night). Work from the two rising times to every digit the readout gives, not from a shift you rounded to one or two figures.',
+        };
       },
-      tool: { id: 'sky-turning', values: { lat: 40, nights: 30, star: 1 } },
+      tool: { id: 'sky-turning', values: { lat: 40, nights: 0, star: 0 } },
     },
     {
-      sid: 'time-above-the-horizon',
+      sid: 'sort-the-stars',
+      decides: 'which star to read next, and when to change the latitude',
       after: 'height-at-the-meridian',
       depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How long it stays up',
-      body: `With Arcturus selected at latitude 40°, find from the rising
-             and setting times how long it is above the horizon. The hour
-             angle at which a star sets satisfies cos H = −tan&nbsp;latitude
-             × tan&nbsp;declination, so the time up is 2H as hours of
-             sidereal time. The instrument also allows for refraction and the
-             star's apparent place.`,
-      prompt: 'Time Arcturus is above the horizon at latitude 40°',
-      unit: 'h',
-      answer: 14.3,
-      tolerance: 0.2,
-      hints: [
-        'Subtract the rising time from the setting time and convert minutes to hours.',
-        'Or use the formula: H = arccos(−tan 40° × tan 19.2°), then 2H ÷ 15 gives hours.',
+      type: 'measure',
+      title: 'Which stars never set',
+      body: `Set the latitude to 60° and step the Star slider through all eight
+             stars, reading the “Does it rise and set here?” row of each. Sort them, and then find what
+             decides the sort.`,
+      fields: [
+        { id: 'always', label: 'Stars always above the horizon', unit: '' },
+        { id: 'both', label: 'Stars that rise and set', unit: '' },
+        { id: 'never', label: 'Stars that never rise', unit: '' },
+        {
+          id: 'edge',
+          label: 'Declination above which a star never sets from latitude 60°',
+          unit: 'deg',
+        },
       ],
-      worked:
-        'Rise at 738.5 min and set at 1,597.6 min after noon: 859.1 min = 14.3 h.',
-      feedback: {
-        close: 'Close. Take set minus rise, and divide by 60 for hours.',
-        'wrong-order-of-magnitude': 'A star is up for between 0 and 24 hours.',
-        off: 'Time up = (setting time − rising time) ÷ 60, in hours.',
+      validate: v => {
+        if (![v.always, v.both, v.never].every(Number.isFinite)) return null;
+        if (v.always !== 2 || v.both !== 6 || v.never !== 0) {
+          return {
+            level: 'error',
+            message:
+              'Read the “Does it rise and set here?” row for each of the eight stars at latitude 60°, and count each kind. The three counts add up to eight.',
+          };
+        }
+        if (!Number.isFinite(v.edge)) {
+          return {
+            level: 'warn',
+            message:
+              'The counts are right. Now look at the declination each star has, in the Star row, and find where the dividing line falls. Change the latitude and watch which star changes kind.',
+          };
+        }
+        if (Math.abs(v.edge - 30) <= 1.5) {
+          return {
+            level: 'ok',
+            message:
+              'The line is at 30°, which is 90° minus the latitude: a star closer to the pole than the pole is high never sets.',
+          };
+        }
+        if (v.edge > 19.2 && v.edge < 38.8) {
+          return {
+            level: 'warn',
+            message:
+              'That line fits the eight stars but so do others. Change the latitude and see where a star changes kind: the line moves with it.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'The line has to fall between the highest declination of a star that sets and the lowest of one that does not.',
+        };
       },
-      tool: { id: 'sky-turning', values: { lat: 40, nights: 0, star: 1 } },
+      tool: { id: 'sky-turning', values: { lat: 60, nights: 0, star: 0 } },
     },
   ],
 };

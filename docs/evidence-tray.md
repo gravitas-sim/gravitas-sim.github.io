@@ -45,11 +45,11 @@ after its reveal and never prints an authored answer.
 | lives-of-stars | 25 | why-iron-stops-it |  | yes | 7 | core-in-envelope-out (3), massive-versus-sun (4) | predict-massive-lifetime (revealed at massive-versus-sun) |
 | lives-of-stars | 32 | the-lifecycle-argument |  | yes | 18 | core-in-envelope-out (3), measure-the-giant (4), how-long-was-each-part (3), massive-versus-sun (4), design-a-comparison (4) | three-futures (revealed at the-black-hole) |
 | twelve-nights | 12 | what-would-actually-fix-it |  |  | 6 | measure-the-window (2), measure-the-window-power (2), read-what-you-got (2) | predict-the-comb (revealed at the-three-plans), predict-which-plan-wins (revealed at read-what-you-got) |
-| color-and-temperature | 10 | one-sentence |  |  | 6 | three-peaks (3), three-colors (3) | predict-the-peak (revealed at three-peaks) |
-| the-turning-sky | 9 | one-sentence |  |  | 4 | rise-shift (2), sidereal-clock (2) | predict-tomorrow (revealed at rise-shift) |
-| the-sun-through-the-year | 8 | one-sentence |  |  | 6 | three-noons (3), three-day-lengths (3) | predict-noon-height (revealed at three-noons) |
-| phases-and-eclipses | 9 | one-sentence |  |  | 6 | four-phases (4), eclipse-table (2) | predict-the-quarter (revealed at four-phases), predict-the-eclipses (revealed at eclipse-table) |
-| wanderers-on-the-sky | 10 | one-sentence |  |  | 6 | retrograde-window (2), venus-elongation (2), jupiter-loop (2) | predict-the-loop (revealed at retrograde-window) |
+| color-and-temperature | 12 | one-sentence |  |  | 11 | choose-three-peaks (6), three-colors (3), which-thermometer (2) | predict-the-peak (revealed at choose-three-peaks) |
+| the-turning-sky | 9 | one-sentence |  |  | 6 | shift-on-two-stars (4), sidereal-clock (2) | predict-tomorrow (revealed at shift-on-two-stars) |
+| the-sun-through-the-year | 9 | one-sentence |  |  | 8 | highest-and-lowest-noon (2), set-the-tilt (3), three-day-lengths (3) | predict-noon-height (revealed at highest-and-lowest-noon), predict-the-tilt (revealed at set-the-tilt) |
+| phases-and-eclipses | 9 | one-sentence |  |  | 7 | find-the-half-day (5), eclipse-table (2) | predict-the-quarter (revealed at find-the-half-day), predict-the-eclipses (revealed at eclipse-table) |
+| wanderers-on-the-sky | 12 | one-sentence |  |  | 11 | retrograde-window (2), find-fastest-westward (2), venus-elongation (2), jupiter-loop (2), saturn-loop (3) | predict-the-loop (revealed at retrograde-window), predict-saturn-loop (revealed at saturn-loop) |
 | plan-a-night | 9 | write-the-plan |  |  | 4 | dark-hours (2), what-the-moon-costs (2) | predict-the-dark (revealed at dark-hours) |
 | lines-and-motion | 10 | one-sentence |  |  | 2 | measure-one-shift (2) | predict-the-shift (revealed at measure-one-shift) |
 | what-a-spectrum-is-made-of | 7 | why-cool-absorbs |  |  | 2 | measure-two-clouds (2) | predict-the-cloud (revealed at measure-two-clouds) |
@@ -89,8 +89,8 @@ compare a number the student committed with the one they read.
 | detect-this-planet | 3 | 0 |
 | binary-star-planets | 4 | 0 |
 | power-law-gravity | 4 | 0 |
-| inside-a-star | 1 | 0 |
-| scaling-the-main-sequence | 1 | 0 |
+| inside-a-star | 2 | 0 |
+| scaling-the-main-sequence | 3 | 1 |
 | the-limit | 1 | 0 |
 | the-expanding-universe | 2 | 0 |
 | standard-candles | 1 | 0 |
@@ -121,7 +121,7 @@ compare a number the student committed with the one they read.
 | the-gaps-in-the-belt | 1 | 0 |
 | how-fast-does-it-spin | 1 | 0 |
 | why-venus-is-hot | 1 | 0 |
-| two-greenhouse-models | 1 | 0 |
+| two-greenhouse-models | 2 | 0 |
 | the-turning-sun | 1 | 0 |
 | the-suns-power | 1 | 0 |
 | how-hot-is-the-day-side | 1 | 0 |
@@ -136,9 +136,9 @@ compare a number the student committed with the one they read.
 | plan-an-exposure | 2 | 0 |
 | why-the-period-is-wrong | 1 | 0 |
 | two-stars-eclipsing | 2 | 0 |
-| two-clusters-two-ages | 1 | 0 |
+| two-clusters-two-ages | 2 | 0 |
 | weighing-the-stars-for-real | 1 | 0 |
-| how-fast-does-the-star-spin | 1 | 0 |
+| how-fast-does-the-star-spin | 2 | 0 |
 | flares | 1 | 0 |
 | how-old-is-this-white-dwarf | 1 | 0 |
 | from-star-to-remnant | 1 | 0 |

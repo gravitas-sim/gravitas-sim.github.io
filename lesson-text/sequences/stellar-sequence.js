@@ -290,7 +290,7 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     'a-star-near-the-edge': {
       title: 'Una estrella cerca del límite',
-      body: `Pon la masa inicial en <strong>9</strong> masas solares. El panel da una enana blanca con probabilidad 0,2 y una estrella de neutrones con probabilidad 0,8, y llama al veredicto incierto.`,
+      body: `Pon la masa inicial en <strong>9</strong> masas solares y lee las probabilidades del panel y su veredicto. Cómo se hacen las probabilidades, y qué no son, es el asunto de &ldquo;De estrella a remanente&rdquo;.`,
       prompt: '¿Qué significa esa probabilidad?',
       options: [
         'La frontera entre los dos resultados solo se sabe que está entre 7 y 9,5 masas solares, y con 9 las fuentes no deciden: es una afirmación sobre lo que se sabe, no que una quinta parte de la estrella se vuelva enana blanca',
@@ -314,22 +314,23 @@ export const WHEN_A_STAR_EXPLODES_ES = {
     },
     'where-the-energy-goes': {
       title: 'Adónde va la energía',
-      body: `El colapso de un núcleo a una estrella de neutrones libera su energía de ligadura gravitatoria, unos 2,6 &times; 10<sup>46</sup> julios para una estrella de 1,4 masas solares y un radio de 12 kilómetros (el paso profundo lo calcula). Las capas en expansión de una supernova típica llevan unos 10<sup>44</sup> julios de movimiento. Antes de dividir, comprométete.`,
-      prompt: 'El movimiento de la explosión es…',
+      body: `El núcleo de una estrella de 15 masas solares cae hasta ser una estrella de neutrones de 1,4 masas solares (2,79 &times; 10<sup>30</sup> kilogramos) y un radio de 12 kilómetros. La caída libera la energía de ligadura gravitatoria del núcleo, y las capas de la supernova que sigue salen despedidas. Antes de calcular nada, comprométete.`,
+      prompt: 'El movimiento de la explosión es, de lo que libera el colapso…',
       options: [
-        'la mayor parte de la energía que libera el colapso',
+        'la mayor parte de ella',
         'más o menos una décima de ella',
         'mucho menos del uno por ciento: casi todo el resto sale de otra forma, sobre todo neutrinos',
         'nada de ella: el colapso no libera energía',
       ],
       because:
-        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente divide.',
+        'Mucho menos del uno por ciento. La energía de ligadura de una estrella de neutrones es más o menos una décima de su energía en reposo, y casi toda sale como neutrinos en segundos; el movimiento de la explosión y la luz son fracciones pequeñas. El paso siguiente te hace dividir tu propia energía de ligadura entre el movimiento de la explosión.',
     },
-    'the-share-in-the-blast': {
-      title: 'La parte de la explosión',
-      body: `Toma la energía de ligadura como 2,6 &times; 10<sup>46</sup> J y el movimiento de la explosión como 1 &times; 10<sup>44</sup> J, un valor típico (Janka 2012). Calcula la parte, como porcentaje.`,
+    'your-share-in-the-blast': {
+      title: 'Tu parte de la explosión',
+      body: `Usa la energía de ligadura que calculaste arriba, o calcúlala ahora: (3/5) <em>G M</em><sup>2</sup> / <em>R</em> con la masa y el radio del núcleo, y <em>G</em> = 6,674 &times; 10<sup>&minus;11</sup> en unidades del SI. El panel no muestra el movimiento de la explosión: es un dato dado, unos 1 &times; 10<sup>44</sup> julios para una supernova típica (Janka 2012). Divide el movimiento de la explosión entre tu energía de ligadura y da la parte como porcentaje.`,
       fields: [
-        { label: 'Movimiento de la explosión sobre la energía de ligadura' },
+        { label: 'Energía de ligadura, en 10^46 J' },
+        { label: 'Parte de la explosión' },
       ],
     },
     'what-a-light-curve-would-add': {
@@ -371,159 +372,6 @@ export const WHEN_A_STAR_EXPLODES_DEEPER_ES = {
         'wrong-order-of-magnitude':
           'Se pasa una potencia de diez: el cociente es un par de cientos.',
         off: '2,59e46 / (0,0007 × M × c²).',
-      },
-    },
-  },
-};
-
-export const POPULATIONS_I_AND_II_ES = {
-  title: 'Poblaciones I y II',
-  subtitle:
-    'Estrellas ricas y pobres en metales, lo que hace a la edad y la distancia de un cúmulo la metalicidad que se supone, y por qué las estrellas viejas que quedan son ligeras',
-  objectives: [
-    'Decir qué significa [Fe/H] y qué dice un valor de −0,5 sobre el hierro de una estrella',
-    'Decir que la edad que da el ajuste de un cúmulo depende de la metalicidad que se supone, y leer el tamaño de la dependencia',
-    'Decir por qué las mismas estrellas parecen más viejas cuando se supone que son pobres en metales',
-    'Decir qué estrellas siguen en la secuencia principal en una población muy vieja, y qué deja fuera esta investigación',
-  ],
-  steps: {
-    'two-kinds-of-star': {
-      title: 'Dos tipos de estrella',
-      body: `Los astrónomos clasifican las estrellas en dos <strong>poblaciones</strong>. La población I, como el Sol, es rica en elementos más pesados que el helio, que llaman <em>metales</em>; la población II es pobre en ellos y vieja. La medida es <strong>[Fe/H]</strong>: el logaritmo de la razón del hierro al hidrógeno en la estrella, menos lo mismo para el Sol. El Sol es 0, una estrella con una décima del hierro del Sol es &minus;1.
-             \n\nEl panel de cúmulos ajusta una edad y una distancia a un cúmulo sintético de estrellas, pero no puede ajustar la metalicidad: se la dices tú. Ofrece tres, &minus;0,5, &minus;0,25 y 0. Las estrellas son las mismas cada vez.`,
-    },
-    'what-minus-half-means': {
-      title: 'Lo que significa menos un medio',
-      body: `[Fe/H] es un logaritmo: &minus;1 es un factor de diez por debajo de la razón del Sol del hierro al hidrógeno.`,
-      prompt: 'Una estrella con [Fe/H] = −0,5 tiene…',
-      options: [
-        'más o menos un tercio del hierro del Sol respecto a su hidrógeno',
-        'la mitad del hierro del Sol respecto a su hidrógeno',
-        'más o menos una décima del hierro del Sol respecto a su hidrógeno',
-        'la mitad de la masa del Sol',
-      ],
-      hints: ['10 elevado a −0,5 es 1 entre la raíz cuadrada de 10.'],
-      because:
-        '10^(−0,5) = 0,316: más o menos un tercio de la razón hierro-hidrógeno del Sol. Menos un medio no es la mitad; es un factor de 3,2 por debajo. La escala es logarítmica porque las estrellas abarcan varios factores de diez.',
-      misconceptions: [
-        {
-          say: 'La escala es logarítmica: −0,5 dex es un factor de 10^0,5, unos 3,2, no 2.',
-        },
-        {
-          say: '[Fe/H] es una composición y no dice nada de la masa de la estrella.',
-        },
-      ],
-    },
-    'the-same-stars-three-ways': {
-      title: 'Las mismas estrellas, dos suposiciones',
-      body: `Ajusta el cúmulo <strong>A</strong> con la metalicidad en <strong>&minus;0,5</strong> y lee la edad, luego ponla en <strong>0</strong> y léela otra vez. Las estrellas no cambian; solo cambia la suposición.`,
-      fields: [
-        { label: 'Edad suponiendo [Fe/H] = −0,5' },
-        { label: 'Edad suponiendo [Fe/H] = 0' },
-      ],
-    },
-    'why-older-when-poor': {
-      title: 'Por qué pobre en metales significa más viejo',
-      body: `Compara las curvas modelo que dibuja el panel con las dos metalicidades: una estrella pobre en metales de una masa dada es más caliente y más brillante que una rica en metales de la misma masa.`,
-      prompt:
-        '¿Por qué suponer que el cúmulo es pobre en metales le da una edad mayor?',
-      options: [
-        'Un modelo pobre en metales de cualquier masa es más caliente y más brillante, así que las estrellas del punto de giro deben ser de menor masa para estar donde están, y las de menor masa tardan más en dejar la secuencia principal',
-        'Las estrellas pobres en metales son siempre más viejas, así que el panel añade edad',
-        'El panel no puede ajustar un cúmulo pobre en metales, así que su respuesta es una conjetura',
-        'Los metales frenan el reloj de una estrella',
-      ],
-      hints: [
-        'Piensa en el punto de giro: ¿qué estrellas dejan la secuencia principal en un cúmulo más viejo, las pesadas o las ligeras?',
-      ],
-      because:
-        'El ajuste pone el punto de giro de los modelos donde está el de las estrellas. Una estrella pobre en metales es más caliente y más brillante con una masa dada, así que para igualar el mismo punto de giro las estrellas deben ser de menor masa, y una estrella de menor masa vive más: el cúmulo debe ser más viejo. La composición de las estrellas no cambia con la suposición; lo que cambia es con qué modelo se las compara.',
-      misconceptions: [
-        {
-          say: 'El panel no añade nada: compara las estrellas con la curva modelo de la metalicidad que indicas, y la curva cambia.',
-        },
-        {
-          say: 'El ajuste funciona con cada metalicidad; la respuesta que da es condicional a la que elegiste.',
-        },
-      ],
-    },
-    'who-is-left': {
-      title: 'Quién queda',
-      body: `La reproducción da a una estrella modelo de una masa solar una secuencia principal de 9,9 miles de millones de años, y a una de dos masas solares 1,05 miles de millones. Una población vieja, como el halo, tiene unos 12 miles de millones de años.`,
-      prompt:
-        '¿Qué estrellas de esa población siguen en la secuencia principal?',
-      options: [
-        'Solo las algo más ligeras que el Sol; todas las más pesadas la han dejado',
-        'Todas las más pesadas que el Sol, que son mayores y viven más',
-        'Todas, porque la secuencia principal dura para siempre',
-        'Solo las más pesadas, que queman más deprisa',
-      ],
-      hints: [
-        'Una estrella más pesada gasta su hidrógeno antes. ¿Dónde cae 12 miles de millones de años?',
-      ],
-      because:
-        'Un modelo de una masa solar deja la secuencia principal tras 9,9 miles de millones de años, así que a los 12 miles de millones toda estrella de esa masa o más la ha dejado, y lo que queda en la secuencia principal son las más ligeras. Cuanto más ligera la estrella, más larga la espera, y una enana roja de una quinta parte de masa solar tiene billones de años.',
-      misconceptions: [
-        {
-          say: 'Las estrellas más pesadas viven menos, no más: la vida cae muy deprisa con la masa.',
-        },
-        {
-          say: 'Todo modelo de estrella deja la secuencia principal en algún momento; las enanas rojas solo tardan más que la edad del universo.',
-        },
-      ],
-    },
-    'what-this-does-not-show': {
-      title: 'Lo que esto no muestra',
-      body: `Dos cosas ordenan las poblaciones en el cielo que esta investigación no dibuja. La primera es el <strong>movimiento</strong>: las estrellas de población I se mueven en el disco de la galaxia en órbitas casi circulares, y las de población II en un halo en órbitas excéntricas, de modo que una muestra de estrellas con velocidades y metalicidades se separa en dos nubes. La muestra para eso no está en ningún panel de aquí, y una parte posterior del programa está pensada para aportarla. La segunda son las trayectorias evolutivas: son para la composición del Sol, y una estrella pobre en metales de la misma masa vive algo menos, así que las masas del punto de giro de los pasos profundos son cotas para poblaciones viejas, no respuestas.`,
-    },
-  },
-};
-
-export const POPULATIONS_I_AND_II_DEEPER_ES = {
-  steps: {
-    'the-age-ratio': {
-      title: 'Cuánto más viejo',
-      body: `Leíste 3,35 Gyr con [Fe/H] &minus;0,5 y 1,47 Gyr con 0. Divide.`,
-      prompt: 'La edad suponiendo −0,5 entre la edad suponiendo 0',
-      hints: ['3,35 / 1,47.'],
-      worked:
-        '3,350 / 1,466 = 2,29: un cambio de medio dex en la metalicidad supuesta cambia la edad en un factor de 2,3. El intervalo propio del ajuste con una metalicidad es de unos pocos por ciento, así que la suposición pesa mucho más.',
-      feedback: {
-        close: 'Casi. Divide la edad mayor entre la menor.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: las edades difieren en un factor de unos dos.',
-        off: '3,35 / 1,47.',
-      },
-    },
-    'the-turnoff-of-an-old-population': {
-      title: 'El punto de giro de una población vieja',
-      body: `Entre 0,5 y 1 masa solar la secuencia principal cae de 95,6 Gyr a 9,88 Gyr, una potencia de 3,28 de la masa. Toma una población de 12 Gyr y pregunta dónde la vida llega a 12 Gyr partiendo de 1 masa solar con 9,88 Gyr.`,
-      prompt:
-        'La masa en el punto de giro de una población de 12 Gyr, en masas solares',
-      hints: ['M = (9,88 / 12)^(1 / 3,28).'],
-      worked:
-        '(9,878/12)^(1/3,275) = 0,94 M☉. Son trayectorias de composición solar; una estrella pobre en metales de la misma masa vive algo menos, así que para una población del halo el punto de giro verdadero es algo menor. La respuesta es una cota.',
-      feedback: {
-        close: 'Casi. Eleva 9,88 / 12 a la potencia 1/3,28.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la masa del punto de giro es un poco menos de una masa solar.',
-        off: '(9,88 / 12) ^ (1 / 3,28).',
-      },
-    },
-    'the-distance-moves-too': {
-      title: 'La distancia también se mueve',
-      body: `La suposición de metalicidad mueve también el módulo de distancia: 11,86 con &minus;0,5 y 12,43 con 0 para el cúmulo A.`,
-      prompt:
-        '¿En qué porcentaje es mayor la distancia ajustada con [Fe/H] 0 que con −0,5?',
-      hints: ['10^((12,43 − 11,86) / 5) − 1.'],
-      worked:
-        '10^(0,563/5) = 1,296: un 29,6 por ciento. Otra composición supuesta mueve la edad en un factor de 2,3 y la distancia casi en un tercio de la del ajuste pobre en metales, en sentidos opuestos: pobre en metales es más viejo y más cercano.',
-      feedback: {
-        close:
-          'Casi. Diez elevado a la diferencia entre cinco, menos uno, por cien.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: media magnitud son unas pocas decenas de por ciento de la distancia.',
-        off: '100 × (10 ^ (0,563 / 5) − 1).',
       },
     },
   },

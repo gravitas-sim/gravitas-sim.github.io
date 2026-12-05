@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Todo brilla</h3><div class=\"inv-step-body\"><p>El aro caliente de una cocina se pone rojo opaco, luego naranja y luego blanco amarillento. La luz que da depende de su temperatura y de casi nada más. Un objeto que lo absorbe todo y emite luz solo por su temperatura es un <strong>cuerpo negro</strong>, y una estrella se parece lo bastante a uno como para estudiarla así.</p><p>El instrumento dibuja la luz de un cuerpo negro frente a la longitud de onda. Es una curva calculada (ley de Planck), no la medición de una estrella.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Elige tres temperaturas y lee sus máximos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 13 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has averiguado</h3><div class=\"inv-step-body\"><p>La longitud de onda del máximo de un cuerpo negro es la constante de 2,898&nbsp;millones&nbsp;de nm·K dividida entre su temperatura. Su índice de color también baja de forma constante con la temperatura, y es más fácil de medir en una estrella tenue. Cuando los dos no coinciden en una estrella, esta no es un cuerpo negro y ningún número es su temperatura de superficie. Ni siquiera un color cuenta toda la historia: un espectro real tiene líneas, y la siguiente investigación las lee.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   15
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 15 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Todo brilla</h3><div class=\"inv-step-body\"><p>El aro caliente de una cocina se pone rojo opaco, luego naranja y luego blanco amarillento. La luz que da depende de su temperatura y de casi nada más. Un objeto que lo absorbe todo y emite luz solo por su temperatura es un <strong>cuerpo negro</strong>, y una estrella se parece lo bastante a uno como para estudiarla así.</p><p>El instrumento dibuja la luz de un cuerpo negro frente a la longitud de onda. Es una curva calculada (ley de Planck), no la medición de una estrella.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   15
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 15 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   15
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 15 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Elige tres temperaturas y lee sus máximos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   15,
+   15
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 15 de 15 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has averiguado</h3><div class=\"inv-step-body\"><p>La longitud de onda del máximo de un cuerpo negro es la constante de 2,898&nbsp;millones&nbsp;de nm·K dividida entre su temperatura. Su índice de color también baja de forma constante con la temperatura, y es más fácil de medir en una estrella tenue. Cuando los dos no coinciden en una estrella, esta no es un cuerpo negro y ningún número es su temperatura de superficie. Ni siquiera un color cuenta toda la historia: un espectro real tiene líneas, y la siguiente investigación las lee.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   17
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 17 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Todo brilla</h3><div class=\"inv-step-body\"><p>El aro caliente de una cocina se pone rojo opaco, luego naranja y luego blanco amarillento. La luz que da depende de su temperatura y de casi nada más. Un objeto que lo absorbe todo y emite luz solo por su temperatura es un <strong>cuerpo negro</strong>, y una estrella se parece lo bastante a uno como para estudiarla así.</p><p>El instrumento dibuja la luz de un cuerpo negro frente a la longitud de onda. Es una curva calculada (ley de Planck), no la medición de una estrella.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   17
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 17 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   17
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 17 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Predice el máximo</h3><div class=\"inv-step-body\"><p>Toda curva de cuerpo negro tiene un máximo: la longitud de onda en que da más luz por unidad de longitud de onda. Todavía no muevas el control.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">Si un cuerpo negro se calienta de 3.000&nbsp;K a 6.000&nbsp;K, la longitud de onda de su máximo…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>se duplica</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>se reduce a la mitad</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>se queda donde está y solo crece la curva</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>baja a cerca del 70&nbsp;por ciento de lo que era</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Elige tres temperaturas y lee sus máximos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   17,
+   17
+  ],
+  "title": "Color y temperatura",
+  "subtitle": "Predice y luego mide cómo se ve algo caliente que brilla",
+  "body": "<p class=\"inv-step-count\">Paso 17 de 17 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has averiguado</h3><div class=\"inv-step-body\"><p>La longitud de onda del máximo de un cuerpo negro es la constante de 2,898&nbsp;millones&nbsp;de nm·K dividida entre su temperatura. Su índice de color también baja de forma constante con la temperatura, y es más fácil de medir en una estrella tenue. Cuando los dos no coinciden en una estrella, esta no es un cuerpo negro y ningún número es su temperatura de superficie. Ni siquiera un color cuenta toda la historia: un espectro real tiene líneas, y la siguiente investigación las lee.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ }
+]

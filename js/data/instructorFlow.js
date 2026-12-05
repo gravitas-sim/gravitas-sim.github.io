@@ -17,7 +17,7 @@ import { INSTRUCTOR as PHOTCAL } from './investigations/photometric-calibration-
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -383,8 +383,8 @@ export default {
     'color-and-temperature': [
       {
         from: 'everything-glows',
-        to: 'three-peaks',
-        text: 'A blackbody and its peak. Students predict how heating moves the peak, then measure three peaks and see that peak times temperature is constant.',
+        to: 'choose-three-peaks',
+        text: 'A blackbody and its peak. Students predict how heating moves the peak, then choose three temperatures that span the range, read the peak at each and see that peak times temperature is constant.',
       },
       {
         from: 'peak-of-4000',
@@ -394,12 +394,12 @@ export default {
       {
         from: 'why-not-green',
         to: 'temperature-from-color',
-        text: 'The Sun’s green peak and why it does not look green, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
+        text: 'The Sun’s peak, read by the student, and why the Sun does not look that color, then a color index as a thermometer: three B − V readings and a temperature recovered from a color.',
       },
       {
-        from: 'real-stars-differ',
+        from: 'which-thermometer',
         to: 'what-you-worked-out',
-        text: 'The limits of a blackbody as a model of a star, a written comparison of the two methods, and the close.',
+        text: 'Two thermometers for one synthetic star that disagree, so it is not a blackbody; which reading a faint star can use; the limits of the model, a written comparison of the two methods, and the close.',
       },
     ],
     'keplers-laws': [
@@ -1307,9 +1307,9 @@ export default {
         text: 'The two coordinate systems and the instrument, then a held prediction of tomorrow’s rising time.',
       },
       {
-        from: 'rise-shift',
-        to: 'a-month-on',
-        text: 'Students measure Arcturus’s rising time on night 0 and night 30 and use the shift for a month.',
+        from: 'shift-on-two-stars',
+        to: 'when-it-rises-earlier',
+        text: 'Two choices of star or latitude, rising times on night 0 and 30, and the shift.',
       },
       {
         from: 'why-four-minutes',
@@ -1334,9 +1334,9 @@ export default {
         text: 'The ecliptic and obliquity, the instrument, and a held prediction of the June–December noon difference.',
       },
       {
-        from: 'three-noons',
-        to: 'what-if-the-tilt',
-        text: 'Three noon altitudes at 40 degrees north, and the effect of a smaller tilt.',
+        from: 'highest-and-lowest-noon',
+        to: 'set-the-tilt',
+        text: 'The highest and lowest noon Sun, then a predicted and tested smaller tilt.',
       },
       {
         from: 'three-day-lengths',
@@ -1361,14 +1361,14 @@ export default {
         text: 'Elongation and the instrument, and a held prediction for the quarter phase.',
       },
       {
-        from: 'four-phases',
+        from: 'find-the-half-day',
         to: 'phase-from-elongation',
-        text: 'Four lit fractions, then the formula (1 − cos E)/2.',
+        text: 'Scanning for the day half the disc is lit, against the 7.4-day preset, then the formula (1 − cos E)/2.',
       },
       {
         from: 'predict-the-eclipses',
         to: 'eclipse-table',
-        text: 'A held prediction of eclipse frequency, then counting the possible eclipses of two half years.',
+        text: 'A held prediction of eclipse frequency, then counting the rows of two half years whose latitude is inside the limit.',
       },
       {
         from: 'months-between',
@@ -1390,7 +1390,7 @@ export default {
       {
         from: 'retrograde-window',
         to: 'two-views-one-event',
-        text: 'Finding the loop’s dates, the elongation at the fastest westward motion and the same event from above.',
+        text: 'Finding the loop’s dates, scanning the rate row for the fastest westward day and its elongation, and the same event from above.',
       },
       {
         from: 'venus-elongation',
@@ -1400,7 +1400,7 @@ export default {
       {
         from: 'jupiter-loop',
         to: 'when-retrograde',
-        text: 'Jupiter’s loop and the rule for outer planets.',
+        text: 'Jupiter’s loop, a prediction and the measured loop of Saturn, and the rule for outer planets.',
       },
       {
         from: 'one-sentence',
@@ -1533,9 +1533,9 @@ export default {
         text: 'The Sun as a polytrope: 76 g/cm³ and 11.8 million kelvin at the center, half the mass inside 0.28 of the radius.',
       },
       {
-        from: 'twice-the-mass',
+        from: 'predict-the-center-temperature',
         to: 'why-the-center-is-hot',
-        text: 'Twice the mass in the same size doubles the temperature; why the center is hot from weight alone.',
+        text: 'Students predict, then choose four one-slider settings: the center’s temperature follows M ÷ R, from weight alone.',
       },
       {
         from: 'a-red-dwarf',
@@ -1560,9 +1560,9 @@ export default {
         text: 'Massive stars follow L ∝ M³ to 5 percent; low-mass stars are a unit shallower than predicted.',
       },
       {
-        from: 'the-wrong-law',
-        to: 'why-no-single-exponent',
-        text: 'The wrong opacity gives six times the scatter; why no single exponent holds.',
+        from: 'predict-the-wrong-pairing',
+        to: 'the-lightest-star-compared',
+        text: 'Each law on the wrong stars (the low-mass law is far worse); the low-mass line carried to 0.2 solar masses shows where the law stops.',
       },
       {
         from: 'radius-scaling',
@@ -1587,14 +1587,14 @@ export default {
         text: 'A star held up by degenerate electrons; a typical dwarf is 0.6 solar masses in 8,900 km.',
       },
       {
-        from: 'predict-the-squeeze',
-        to: 'a-dense-dwarf',
-        text: 'Students predict that squeezing gives more mass and less radius; 1.37 solar masses in 2,470 km.',
+        from: 'predict-the-mass-gain',
+        to: 'the-mass-gain-compared',
+        text: 'Students predict what 300 times the density buys; 1.37 solar masses in 2,470 km.',
       },
       {
         from: 'the-ceiling',
         to: 'why-a-limit',
-        text: 'The mass climbs toward 1.456 and never passes; relativistic electrons explain why.',
+        text: 'The mass climbs toward 1.456 and never passes; the model checked against Sirius B (round figures); relativistic electrons explain why.',
       },
       {
         from: 'hydrogen-would-be-different',
