@@ -28,8 +28,8 @@
         "toolRequests": 157
       },
       "largest-lesson": {
-        "kb": 3033.6,
-        "requests": 158
+        "kb": 3047.5,
+        "requests": 160
       },
       "teaching": {
         "kb": 248.0,
@@ -76,7 +76,7 @@
         "requests": 31
       },
       "course-builder": {
-        "kb": 1227.8,
+        "kb": 1230.5,
         "requests": 49
       },
       "course-home": {
@@ -154,8 +154,8 @@
         "toolRequests": 89
       },
       "largest-lesson": {
-        "kb": 1086.1,
-        "requests": 90
+        "kb": 1091.4,
+        "requests": 92
       },
       "teaching": {
         "kb": 110.8,
@@ -202,7 +202,7 @@
         "requests": 16
       },
       "course-builder": {
-        "kb": 749.2,
+        "kb": 751.0,
         "requests": 13
       },
       "course-home": {
