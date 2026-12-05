@@ -56,9 +56,9 @@ of each lesson, for a reader who walks it in order.
 | how-far-is-that-star | 10 | 2 | predict-the-shift, predict-a-straight-line |
 | a-binary-stars-orbit | 9 | 1 | predict-the-shape |
 | what-is-in-this-field | 10 | 1 | predict-the-list |
-| why-rings | 4 | 2 | a-pass-with-a-prediction, a-ring-with-a-prediction |
 | the-gaps-in-the-belt | 8 | 2 | depletion-predict, count-the-gap |
 | how-fast-does-it-spin | 6 | 1 | two-maxima-predict |
+| why-rings | 4 | 2 | a-pass-with-a-prediction, a-ring-with-a-prediction |
 | how-hot-is-the-day-side | 10 | 1 | planet-y-predict |
 | phases-and-albedo | 7 | 1 | planet-q-predict |
 | the-scale-of-the-solar-system | 8 | 2 | light-time-predict, earth-as-a-marble |

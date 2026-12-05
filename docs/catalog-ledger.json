@@ -3611,7 +3611,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "0b0ff8a192b776e2fbfac420719667e118393ff242d345a10e61916d0a57a66e",
+      "hash": "6f5c6e3d5b55244bd6003a9a54ecffce1a0d47d41cb7e527a684bd1311d53f5d",
       "depth_guidance": {
         "quantitative": {
           "en": "Students judge how far an interior sits from the heating maximum and how wide the band of acceptable Q is at fixed k2.",
@@ -8258,7 +8258,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "bbd1c340ae0172f142e1d48ea47865007f264766d5abd86c592acc3048edb3f7",
+      "hash": "946dd9c915de3373a29b07c384df4c901999ddc2cd86fb7b94d28a2f28b85b04",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",

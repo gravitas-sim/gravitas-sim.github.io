@@ -218,10 +218,9 @@ export const INVESTIGATIONS = [
   TWO_PERIODOGRAMS,
   SAMPLING_A_POSTERIOR,
   ...MEASUREMENT_LESSONS,
-  // Why Rings? has a file of its own (the shared satellite file is at its line ceiling) and keeps its place, second.
-  ...SATELLITE_LESSONS.slice(0, 1),
+  ...SATELLITE_LESSONS,
+  // Why Rings? has a file of its own, because the shared satellite file is at its line ceiling.
   WHY_RINGS,
-  ...SATELLITE_LESSONS.slice(1),
   ...ATMOSPHERE_LESSONS,
   ...PLANETS_LESSONS,
   ...TELESCOPE_LESSONS,

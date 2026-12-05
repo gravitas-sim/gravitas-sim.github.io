@@ -907,19 +907,6 @@ export const MANIFEST = [
     objectiveCount: 4,
   },
   {
-    id: 'why-rings',
-    title: '¿Por qué hay anillos?',
-    subtitle:
-      'Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo',
-    duration: '15-25 min',
-    level: 'Introductory astronomy',
-    thumbnail: 'images/investigations/why-rings.webp',
-    depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
-    objectiveCount: 4,
-  },
-  {
     id: 'tides-that-move-the-moon',
     title: 'Mareas que mueven la Luna',
     subtitle:
@@ -969,6 +956,19 @@ export const MANIFEST = [
     depths: 3,
     stepCount: 6,
     gradedCount: 4,
+    objectiveCount: 4,
+  },
+  {
+    id: 'why-rings',
+    title: '¿Por qué hay anillos?',
+    subtitle:
+      'Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo',
+    duration: '15-25 min',
+    level: 'Introductory astronomy',
+    thumbnail: 'images/investigations/why-rings.webp',
+    depths: 3,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {
