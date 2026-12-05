@@ -8,7 +8,7 @@ Each scene below is built in Node at both tiers from the same seed. The builder 
 
 ## Summary
 
-- Lesson scenes: 40 setups over 28 scenarios in 123 lessons; 0 differ between tiers.
+- Lesson scenes: 40 setups over 28 scenarios in 120 lessons; 0 differ between tiers.
 - Built-in scenarios: 61; 24 differ between tiers.
 - Scenes where a kept body changed: none.
 

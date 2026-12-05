@@ -688,12 +688,6 @@ export const EN_OPENING = {
     'Design a survey for a stated goal, predict what it finds and justify the plan: many plans are right.',
   'inv.seq.instruments.from-photons-to-a-number':
     'The whole chain as one traced calculation, with the uncertainty carried at every step.',
-  'inv.seq.light.spectra-tell-temperature-and-gravity':
-    'Four real spectra: why one line is not a thermometer, and what gravity does to a line.',
-  'inv.seq.light.reading-the-hr-diagram':
-    'The regions of the diagram, how a distance puts a star on it and why the main sequence is a band.',
-  'inv.seq.light.a-stars-life-in-numbers':
-    'The main-sequence lifetimes in numbers, why the heaviest die first and the turnoff as a clock.',
   'inv.seq.light.two-stars-eclipsing':
     'An eclipsing pair: radii and the limits of what the light curve identifies.',
   'inv.seq.light.weighing-the-stars-for-real':

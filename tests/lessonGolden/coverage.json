@@ -19,7 +19,7 @@
     "phases-and-eclipses",
     "propose-an-observation",
     "retrograde-motion",
-    "the-saturated-star",
+    "the-first-rung",
     "why-venus-is-hot"
   ],
   "lessonGain": {
@@ -246,7 +246,7 @@
     "retrograde-motion": [
       "lock:{\"placement\":true,\"inspector\":false}"
     ],
-    "the-saturated-star": [
+    "the-first-rung": [
       "depth-step:advanced/predict"
     ],
     "why-venus-is-hot": [
@@ -321,17 +321,17 @@
     "pin:unpinned"
   ],
   "totals": {
-    "investigations": 123,
-    "steps": 2039,
+    "investigations": 120,
+    "steps": 2021,
     "activityCuts": 6,
     "lessonTokens": 187,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 385,
-      "predict": 226,
+      "read": 379,
+      "predict": 229,
       "measure": 544,
       "ellipse": 1,
-      "question": 740,
+      "question": 725,
       "explore": 142,
       "wedges": 1
     }

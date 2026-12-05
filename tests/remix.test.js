@@ -26,8 +26,22 @@ import { ES_REMIX } from '../js/i18n/es.remix.js';
 const clone = v => JSON.parse(JSON.stringify(v));
 
 // The moons' instrument reads two packs the page fetches; a remix of that lesson is
-// only checked against its rows once they are in.
+// only checked against its rows once they are in. The variable-star instruments
+// read their light curves and Cepheids from sidecars the page fetches (their
+// readout rows carry the ids a lesson takes readings from), so those are served
+// from disk and awaited too.
 beforeAll(async () => {
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (url, ...rest) =>
+    typeof url === 'string' && url.startsWith('/variables/')
+      ? Promise.resolve({
+          ok: true,
+          json: async () => JSON.parse(readFileSync(url.slice(1), 'utf8')),
+        })
+      : realFetch?.(url, ...rest);
+  await (
+    await import('../js/variableWidgets.js')
+  ).variablesReady;
   const pack = f => JSON.parse(readFileSync(`sky/${f}.json`, 'utf8'));
   const { provideModel } = await import('../js/jovianWidgets.js');
   provideModel(openGalilean(pack('galilean-moons'), pack('ephemeris')));

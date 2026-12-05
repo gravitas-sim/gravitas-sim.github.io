@@ -101,7 +101,7 @@ compare a number the student committed with the one they read.
 | a-variable-star-from-frames | 1 | 0 |
 | the-beat-of-a-star | 2 | 0 |
 | leavitts-law | 1 | 0 |
-| the-first-rung | 1 | 0 |
+| the-first-rung | 2 | 0 |
 | which-kind-of-variable | 1 | 0 |
 | bending-light | 1 | 0 |
 | einstein-rings-and-arcs | 1 | 0 |
@@ -135,7 +135,7 @@ compare a number the student committed with the one they read.
 | counts-to-magnitudes | 1 | 0 |
 | plan-an-exposure | 2 | 0 |
 | why-the-period-is-wrong | 1 | 0 |
-| two-stars-eclipsing | 1 | 0 |
+| two-stars-eclipsing | 2 | 0 |
 | two-clusters-two-ages | 2 | 0 |
 | weighing-the-stars-for-real | 1 | 0 |
 | how-fast-does-the-star-spin | 2 | 0 |
@@ -153,5 +153,4 @@ compare a number the student committed with the one they read.
 | the-clock-that-drifts | 1 | 0 |
 | deep-or-wide | 1 | 0 |
 | two-telescopes-one-question | 1 | 0 |
-| a-stars-life-in-numbers | 1 | 0 |
 | when-a-star-explodes | 1 | 0 |

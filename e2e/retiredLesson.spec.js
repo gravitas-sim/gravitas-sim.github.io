@@ -85,3 +85,112 @@ for (const [locale, line, title, was] of [
     );
   });
 }
+
+// The three lessons settled by the consolidation gate with Reading the HR Diagram, A
+// Star’s Life in Numbers and Spectra Tell Temperature and Gravity: the old link opens
+// the lesson that teaches the idea, says so, and keeps what was saved under it.
+const SETTLED = [
+  {
+    old: 'reading-the-hr-diagram',
+    to: 'two-clusters-two-ages',
+    step: 'distance-puts-it-there',
+    field: 'dm',
+    value: '12.10',
+    en: [
+      'Reading the HR Diagram',
+      'Two Clusters, Two Ages',
+      /distance modulus of cluster A/,
+    ],
+    es: [
+      'Leer el diagrama HR',
+      'Dos cúmulos, dos edades',
+      /módulo de distancia del cúmulo A/,
+    ],
+  },
+  {
+    old: 'a-stars-life-in-numbers',
+    to: 'lives-of-stars',
+    step: 'a-heavy-life',
+    field: 'heavy',
+    value: '8.7',
+    en: [
+      'A Star’s Life in Numbers',
+      'Lives of Stars',
+      /lifetime of a 20 solar mass star/,
+    ],
+    es: [
+      'La vida de una estrella en números',
+      'Vidas de las estrellas',
+      /vida en la secuencia principal de una estrella de 20 masas solares/,
+    ],
+  },
+  {
+    old: 'spectra-tell-temperature-and-gravity',
+    to: 'a-universe-of-stars',
+    step: 'read-the-depths',
+    field: 'a',
+    value: '36.6',
+    en: [
+      'Spectra Tell Temperature and Gravity',
+      'A Universe of Stars',
+      /depth of Hβ in the A star/,
+    ],
+    es: [
+      'Los espectros dicen temperatura y gravedad',
+      'Un universo de estrellas',
+      /profundidad de Hβ en la estrella A/,
+    ],
+  },
+];
+
+for (const s of SETTLED)
+  for (const locale of ['en', 'es']) {
+    const [was, title, ask] = s[locale];
+    test(`${s.old}: the old link opens ${s.to}, says so and keeps the saved answers (${locale})`, async ({
+      page,
+      app,
+    }) => {
+      const record = {
+        schema: 2,
+        lesson: s.old,
+        responses: { [`${s.old}:${s.step}:${s.field}`]: s.value },
+        attempts: {},
+        visited: [s.step],
+        stepSid: s.step,
+        startedAt: '2026-10-01T00:00:00.000Z',
+      };
+      await page.addInitScript(
+        ([l, key, rec]) => {
+          window.localStorage.setItem('gravitas_locale', l);
+          if (!window.localStorage.getItem('gravitas_moved_seed')) {
+            window.localStorage.setItem('gravitas_moved_seed', '1');
+            window.localStorage.setItem(key, JSON.stringify(rec));
+          }
+        },
+        [locale, `gravitas_investigation_${s.old}`, record]
+      );
+      await app.boot({ url: `/#investigation=${s.old}` });
+      await expect(page.locator('#investigationPanel')).toBeVisible();
+      await expect(page.locator('#investigationTitle')).toHaveText(title);
+      await expect(page.locator('#gravitasToast')).toContainText(was);
+      await expect(page.locator('#gravitasToast')).toContainText('3.1');
+      const kept = await page.evaluate(
+        ([from, to]) => ({
+          old: window.localStorage.getItem(`gravitas_investigation_${from}`),
+          now: JSON.parse(
+            window.localStorage.getItem(`gravitas_investigation_${to}`)
+          ),
+        }),
+        [s.old, s.to]
+      );
+      expect(kept.old).toBeNull();
+      expect(
+        Object.keys(kept.now.responses).some(k =>
+          k.startsWith(`${s.to}:${s.step}`)
+        )
+      ).toBe(true);
+      await expect(page.locator('#investigationProgressNotice')).toContainText(
+        ask
+      );
+    });
+  }

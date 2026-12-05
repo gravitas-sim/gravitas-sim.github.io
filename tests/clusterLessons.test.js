@@ -205,7 +205,7 @@ describe('the lesson as data', () => {
     // The core ones reveal in the core, so a core student reaches the verdict.
     for (const p of LESSON.steps.filter(x => x.type === 'predict'))
       expect(LESSON.steps.some(x => x.sid === p.reveal)).toBe(true);
-    expect(order.length).toBe(20);
+    expect(order.length).toBe(21);
   });
   test('the retired steps name a step the lesson has, or nothing, in both languages', () => {
     const live = new Set(all.map(x => x.sid));

@@ -755,23 +755,14 @@
       "format": "lesson",
       "title": "A Star’s Life in Numbers",
       "source": [
-        "js/data/investigations/a-stars-life-in-numbers.js",
-        "js/data/investigations/depth/a-stars-life-in-numbers.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/a-stars-life-in-numbers.js",
-        "js/data/investigations/es/a-stars-life-in-numbers.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": [
-        "js/clusterFitWidgets.js",
-        "js/stellarEvolutionWidgets.js"
-      ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 3 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 15 }],
+      "sequences": [],
       "courses": [
         { "id": "stellar-astrophysics", "position": 3 },
         { "id": "upper-level-modules", "position": 1 }
@@ -780,23 +771,64 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-02",
+          "owner": 382,
+          "note": "Open: the course items stellar-astrophysics:437 and upper-level-modules:482 are withdrawn by the course prompt (lives-of-stars is item 427 and 436 of the same courses); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps. The prediction is predict-massive-lifetime there.",
+        "Q2": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps. The exponent is the quantitative step the-slope-changes of lives-of-stars, which keeps its id and its answer.",
+        "Q4": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps.",
+        "Q5": "Not applicable: the lesson was consolidated into lives-of-stars (register D-R4-375-05), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the survivor (382): the 1 and 20 solar mass pair is read once, at predict-massive-lifetime (a prediction) and massive-versus-sun (the readings).",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-17); editorial pass still OPEN.",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into lives-of-stars (register D-R4-375-05, outcome A, class R; applied under D-R4-382-02): its seven steps that read or restate the 1 and 20 solar mass pair are written into that lesson's `retired` map with predict-massive-lifetime and massive-versus-sun as successors, its two other deeper steps (the-slope-changes, the-turnoff-as-a-clock) are now deeper steps of lives-of-stars under the same ids, `/#investigation=a-stars-life-in-numbers` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "step_revisions": [
+        {
+          "sid": "fuel-and-rate",
+          "change": "RETIRED to predict-massive-lifetime in lives-of-stars."
+        },
+        {
+          "sid": "which-lives-longer",
+          "change": "RETIRED to predict-massive-lifetime in lives-of-stars (its answer was in its summary; the survivor predicts first)."
+        },
+        {
+          "sid": "a-sun-like-life",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "a-heavy-life",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "why-the-heavy-one-is-short",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "what-the-lifetimes-say",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars."
+        },
+        {
+          "sid": "the-ratio",
+          "change": "RETIRED to massive-versus-sun in lives-of-stars (the survivor reads both lifetimes in one step)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "cd46dba1fe037de13dfa385bd32a33773a9008493770d1d3167b299843eedd81"
     },
     {
       "id": "investigation:a-universe-of-stars",
@@ -880,11 +912,15 @@
         {
           "sid": "predict-who-lives-longer",
           "change": "REWORDED: the fuel-leaving argument moved to the because; the stale step number corrected from 15 to 13."
+        },
+        {
+          "sid": "spectra-name-the-star",
+          "change": "REWORDED (382): its answer, after the choice, adds one sentence that hydrogen and sodium run in opposite directions across the four; task and answer unchanged."
         }
       ],
       "walk": "NOT RUN",
       "pr": 717,
-      "hash": "0351e4d57c6ff99a5f1dc03b6475477d88d2b469fc91d0429f4db0410b04e63d"
+      "hash": "ff6fb7ede9bdf06e090a78506e654a6e872d60fcd2fc46dd9ace55d61dcd9a13"
     },
     {
       "id": "investigation:a-variable-star-from-frames",
@@ -2336,7 +2372,7 @@
       "spanish_steps": { "core": 6, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 19 },
+        { "id": "light-and-stars", "position": 16 },
         { "id": "observing-and-measuring", "position": 25 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -3041,7 +3077,7 @@
       "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 18 },
+        { "id": "light-and-stars", "position": 15 },
         { "id": "observing-and-measuring", "position": 24 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -4164,11 +4200,11 @@
         "js/data/investigations/es/leavitts-law.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 8, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 8, "deeper": 4 },
+      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 21 },
+        { "id": "light-and-stars", "position": 18 },
         { "id": "galaxies-and-the-universe", "position": 10 }
       ],
       "courses": [
@@ -4180,22 +4216,79 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts the trend before any plot is shown, reads the fit's slope and zero point and its scatter on the live Leavitt instrument, then chooses a period of their own, works the line's magnitude there and compares it with the Cepheids drawn near that period: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The prediction opens with no instrument (the plot would show the trend); the calibration steps read a prepared fit that no control changes (`prepared`); the reading steps have Take buttons on the instrument's own rows; the chosen period is the student's, so no printed value is the answer.",
+        "Q3": "Steps, rows and the instrument speak of the same slope (mag per dex), zero point (mag at 10 days) and scatter (mag); the factor of 21 for a tenfold step is stated once, in the tenfold step, and not in the calibration's result.",
+        "Q4": "The student chooses the period the line is read at (any from 3 to 150 days), what to expect of the trend before the plot is shown, and how far the Cepheids near their period lie from the line; the miss they find sets what one star costs in distance (deeper). Each can be done badly (a period outside the plotted range, a positive slope, a line value with the sign of the slope wrong, a miss far smaller or larger than the plotted stars show).",
+        "Q5": "Met by the deeper steps: the miss in distance is asked from the student's own miss, and what 339 stars buy (the scatter over the root of N) keeps its `decides`; the error floor stays."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): the opening plot does not show the trend because the prediction step carries no instrument; the calibration steps say they read a prepared fit that no control changes.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder Cepheids are gone.",
+        "L4": "HOLDS (385): the first step no longer states Leavitt's finding (which period goes with which brightness) and the prediction's hint no longer does either; why-one-galaxy's reason (one distance) is no longer in the read step; the calibration's result no longer prints the factor of 21 that the tenfold step asks.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-23); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: slope, zero point, scatter and dust are taken from the instrument rows with Take (source tool); the period, the line's magnitude and the miss are the student's own.",
+        "T2: predict-the-trend is held, opens with no instrument, and is revealed at the-calibration (K3, the existing verdict box).",
+        "T4: a period outside the plotted range, a line value with the wrong sign of slope and an implausible miss each get an authored message.",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: K4 is not used (the Leavitt plot cannot be pointed at); the student reads the line at a period of their own choosing and looks at the plotted Cepheids near it. RECORDED: validate messages are English in both languages (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the finding is no longer stated before the prediction; the student chooses a period, predicts the Wesenheit magnitude from the fitted line and sees the plotted Cepheids miss it by about the scatter, which the deeper step turns into a distance error (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "brighter-and-slower",
+          "change": "REWORDED: quiet canvas and no instrument; the title and body no longer state Leavitt's finding or the one-distance reason; the instrument's description moved to the-calibration."
+        },
+        {
+          "sid": "predict-the-trend",
+          "change": "REWORDED: no instrument is shown, so the plot does not answer it; the hints no longer state Leavitt's result."
+        },
+        {
+          "sid": "the-calibration",
+          "change": "REWORDED: describes the plot it now opens; the readings are taken from the instrument rows; the factor of 21 left for the tenfold step."
+        },
+        {
+          "sid": "how-tight",
+          "change": "REWORDED: the readings are taken from the instrument rows."
+        },
+        {
+          "sid": "a-period-of-your-own",
+          "change": "NEW ID: the student chooses a period, works the fitted line's magnitude there and says how far the plotted Cepheids near it lie from that value."
+        },
+        {
+          "sid": "the-tenfold-step",
+          "change": "KEPT: now the one place the factor of 21 is stated."
+        },
+        {
+          "sid": "a-cepheid-at-thirty-days",
+          "change": "REVISED: retired, successor a-period-of-your-own (3.1); the same arithmetic is now done at the student's own period."
+        },
+        {
+          "sid": "one-star-in-distance",
+          "change": "REVISED: retired, successor your-miss-in-distance (3.1); asked from the student's own miss instead of a printed 0.089."
+        },
+        {
+          "sid": "your-miss-in-distance",
+          "change": "NEW ID: the distance error the student's own miss costs, in percent."
+        },
+        {
+          "sid": "the-brightness-ratio",
+          "change": "REVISED: retired, successor the-tenfold-step (3.1); it repeated 10^(0.4 × 3.29)."
+        },
+        {
+          "sid": "many-stars",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "f726bac38da39af766dc4d2a1489a03b99b87af07d7cfb4415a00a670ac6008b"
     },
     {
       "id": "investigation:lines-and-motion",
@@ -4349,14 +4442,22 @@
       "kind": "investigation",
       "format": "lesson",
       "title": "Lives of Stars",
-      "source": ["js/data/investigations/lives-of-stars.js"],
-      "shadows": ["js/data/investigations/es/lives-of-stars.js"],
+      "source": [
+        "js/data/investigations/depth/lives-of-stars.js",
+        "js/data/investigations/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
+      ],
+      "shadows": [
+        "js/data/investigations/depth/es/lives-of-stars.js",
+        "js/data/investigations/es/lives-of-stars.js",
+        "js/data/investigations/stellar-sequence.js"
+      ],
       "instrument_files": [
         "js/stellarEvolutionWidgets.js",
         "js/stellarWidgets.js"
       ],
-      "depths": { "core": 33, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 33, "deeper": 0 },
+      "depths": { "core": 33, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 33, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 5 }],
       "courses": [
@@ -4477,11 +4578,19 @@
         {
           "sid": "the-lifecycle-argument",
           "change": "REWORDED: asks for two readings cited by name; rubric updated."
+        },
+        {
+          "sid": "the-slope-changes",
+          "change": "ADDED as a quantitative step (382), from A Star's Life in Numbers, id and answer unchanged; it gets a decision and a hint."
+        },
+        {
+          "sid": "the-turnoff-as-a-clock",
+          "change": "ADDED as an advanced step (382), from A Star's Life in Numbers, id and answer unchanged; the panel is the evolution playback, the age is given in the step."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a0cba2965388e64bbe29ee5a4a4fcbd0f9e6bcab92585f500d9d2b64489dad70"
+      "hash": "d5e25a4f6775bfcab1df26f44f0abb3377c09693707f30cd893e79cc4ee92437"
     },
     {
       "id": "investigation:measuring-the-moon",
@@ -5739,7 +5848,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fbcd46d0cb0d64d689248a2e3d8703f8196fdc83bd5ecec8d95b61fc8934fbbc"
+      "hash": "6cfaa368f0410350d9cb57e1ec605a24d1aa8b0d80c277130b338dba46ba8b44"
     },
     {
       "id": "investigation:power-law-gravity",
@@ -5997,42 +6106,81 @@
       "format": "lesson",
       "title": "Reading the HR Diagram",
       "source": [
-        "js/data/investigations/depth/reading-the-hr-diagram.js",
-        "js/data/investigations/reading-the-hr-diagram.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/reading-the-hr-diagram.js",
-        "js/data/investigations/es/reading-the-hr-diagram.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": ["js/clusterFitWidgets.js", "js/stellarWidgets.js"],
-      "depths": { "core": 5, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 5, "deeper": 3 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 14 }],
+      "sequences": [],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
       "owner": 382,
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-01",
+          "owner": 382,
+          "note": "Open: the course item stellar-astrophysics:229 is withdrawn by the course prompt (item 480 of the same course is the survivor); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps. The prediction the lesson lacked is which-way-the-stars-move there (a choice made before the shift is read).",
+        "Q2": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps.",
+        "Q4": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps. The student reads the fit themselves at fit-a.",
+        "Q5": "Not applicable: the lesson was consolidated into two-clusters-two-ages (register D-R4-375-03), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the successor (382): distance-puts-it-there opened on the answer 12.10 in its message and field; which-way-the-stars-move asks first and fit-a reads it.",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into two-clusters-two-ages (register D-R4-375-03, outcome A, class R; applied under D-R4-382-01): its eight steps are written into that lesson's `retired` map (a successor where one exists, null for the star D steps, which A Universe of Stars teaches at hot-and-faint), `/#investigation=reading-the-hr-diagram` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record (js/data/retiredInvestigations.js).",
+      "step_revisions": [
+        {
+          "sid": "two-numbers-one-picture",
+          "change": "RETIRED with no successor here: A Universe of Stars teaches the regions of the diagram (the-two-axes to classify-from-position)."
+        },
+        {
+          "sid": "which-region",
+          "change": "RETIRED with no successor here: star D is read once, at predict-hot-and-faint, hot-and-faint and classify-from-position of a-universe-of-stars."
+        },
+        {
+          "sid": "distance-puts-it-there",
+          "change": "RETIRED to which-way-the-stars-move in two-clusters-two-ages (the distance modulus is read at fit-a; the step is now a choice on which way the shift moves the stars, asked before it)."
+        },
+        {
+          "sid": "a-band-not-a-line",
+          "change": "RETIRED to add-binaries in two-clusters-two-ages (predicted at predict-the-binaries)."
+        },
+        {
+          "sid": "what-the-diagram-gives",
+          "change": "RETIRED to what-a-fit-gives in two-clusters-two-ages."
+        },
+        {
+          "sid": "the-size-of-a-white-dwarf",
+          "change": "RETIRED with no successor here: the radius of star D is not asked again."
+        },
+        {
+          "sid": "the-distance-in-parsecs",
+          "change": "RETIRED to fit-a in two-clusters-two-ages (which states the distance in kiloparsecs)."
+        },
+        {
+          "sid": "what-binaries-do-to-the-fit",
+          "change": "RETIRED to add-binaries in two-clusters-two-ages."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "701223a398d769ec759497f9587972a0393b91c9b204961b38af16a804173727"
     },
     {
       "id": "investigation:refitting-a-transit",
@@ -6478,23 +6626,14 @@
       "format": "lesson",
       "title": "Spectra Tell Temperature and Gravity",
       "source": [
-        "js/data/investigations/depth/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/stellar-sequence.js"
+        "js/data/retiredInvestigations.js",
+        "js/data/retiredInvestigationWords.js"
       ],
-      "shadows": [
-        "js/data/investigations/depth/es/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/es/spectra-tell-temperature-and-gravity.js",
-        "js/data/investigations/stellar-sequence.js"
-      ],
-      "instrument_files": [
-        "js/stellarEvolutionWidgets.js",
-        "js/stellarSpectraWidgets.js"
-      ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "shadows": [],
+      "instrument_files": [],
+      "depths": null,
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 13 }],
+      "sequences": [],
       "courses": [
         { "id": "stellar-astrophysics", "position": 0 },
         { "id": "upper-level-modules", "position": 1 }
@@ -6503,23 +6642,81 @@
       "audit": "REDESIGN",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-382-03",
+          "owner": 382,
+          "note": "Open: the course item stellar-astrophysics:167 is withdrawn and upper-level-modules:529 is re-pointed by the course prompt (a-universe-of-stars is item 219 of the same course); the instructor key section named for this id is flagged for the instructor-material owner; the retired lesson's Library entry and teaching page stay for the support period (12 months and 2 minor releases deprecated, then 12 months and 1 minor release read-only)."
+        },
+        {
+          "ref": "D-R4-382-03",
+          "owner": 382,
+          "note": "No lesson shows pressure broadening (how gravity widens a line) and none is added: it needs the spectrum of a giant to set against a dwarf, which is new data. Spectral resolution and sampling are taught by why-two-lines-become-one (resolving power and sampling); what-a-telescope-resolves teaches angular resolution only."
+        }
+      ],
+      "questions": {
+        "Q1": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q2": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q3": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps. The gravity half is not carried anywhere: the evolution playback it rested on was unrelated to the spectra.",
+        "Q4": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps.",
+        "Q5": "Not applicable: the lesson was consolidated into a-universe-of-stars (register D-R4-375-02), where the question is answered for its successor steps."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "Not applicable: no steps remain.",
+        "L2": "Not applicable: no steps remain.",
+        "L3": "FIXED in the survivor (382): the opposite ordering of hydrogen and sodium was stated in the body of the-opposite-orderings; it is now a sentence in the answer of spectra-name-the-star, after the choice.",
+        "L4": "Not applicable: no steps remain.",
+        "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
       "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "redesign": "CONSOLIDATED",
+      "reason": "Consolidated into a-universe-of-stars (register D-R4-375-02, outcome A, class R; applied under D-R4-382-03): the temperature half of its ten steps is written into that lesson's `retired` map with successors among the steps that read the same four SDSS spectra, the gravity half and the two sampling steps retire with no successor, `/#investigation=spectra-tell-temperature-and-gravity` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "step_revisions": [
+        {
+          "sid": "a-thermometer-and-a-scale",
+          "change": "RETIRED to spectra-the-light-itself in a-universe-of-stars."
+        },
+        {
+          "sid": "the-deepest-balmer",
+          "change": "RETIRED to spectra-two-features in a-universe-of-stars."
+        },
+        {
+          "sid": "read-the-depths",
+          "change": "RETIRED to spectra-two-features in a-universe-of-stars."
+        },
+        {
+          "sid": "the-opposite-orderings",
+          "change": "RETIRED to spectra-name-the-star in a-universe-of-stars (whose answer, after the choice, now says that hydrogen and sodium run in opposite directions across the four)."
+        },
+        {
+          "sid": "what-gravity-does",
+          "change": "RETIRED with no successor: the gravity half needs a giant spectrum, which the pack does not hold."
+        },
+        {
+          "sid": "the-pack-has-no-giant",
+          "change": "RETIRED to spectra-four-is-four in a-universe-of-stars."
+        },
+        {
+          "sid": "the-peak-of-the-a-star",
+          "change": "RETIRED to spectra-color-is-enough-here in a-universe-of-stars."
+        },
+        {
+          "sid": "samples-across-the-doublet",
+          "change": "RETIRED with no successor: resolution and sampling are taught by why-two-lines-become-one."
+        },
+        {
+          "sid": "gravity-in-numbers",
+          "change": "RETIRED with no successor: the gravity half needs a giant spectrum."
+        },
+        {
+          "sid": "resolved-or-not",
+          "change": "RETIRED with no successor: resolution and sampling are taught by why-two-lines-become-one."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "90971e3cd9e6176f71c8aacc5f537e86b61845bb07caf1ff3f6f419c2ae41c40"
     },
     {
       "id": "investigation:standard-candles",
@@ -6579,8 +6776,8 @@
         "js/data/investigations/es/the-beat-of-a-star.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 13, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 13, "deeper": 5 },
+      "depths": { "core": 13, "quantitative": 5, "advanced": 2 },
+      "spanish_steps": { "core": 13, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 8 }],
       "courses": [
@@ -6593,22 +6790,119 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts what a once-a-night observer sees of a 0.66-day cycle, then reads the whole run's period and the once-a-night search side by side and counts which marked periods vanish from the whole run: measured on the live fold instrument, which a paragraph could not show.",
+        "Q2": "The fold instrument opens at another star or view than the answer on every reading step (Eta Aquilae for the first period and the refined period, the unshifted fold for the two fold steps, SU Draconis for Eta Aquilae); the once-a-night prediction opens on the continuous light curve, not on the aliased search; each reading has a Take button on the instrument's own row; the prediction is held until the student's own readings.",
+        "Q3": "Steps, rows and the instrument speak of the same period (d), peak width (d), cycles and aliases; no step restates a number the previous one printed (why-the-error-is-bigger and why-aliases open without the figures their predecessors gave); Spanish uses the decimal comma.",
+        "Q4": "The student chooses which star and view each peak is read from, what the once-a-night observer sees before any search is run (a hint ladder that starts at the cycle, not at aliasing), which of the three marked periods are not peaks of the whole run, and, deeper, which frequency to subtract for a cadence the instrument cannot set (predicted, then computed by the formula the instrument's own alias reproduced); each can be done badly (a reading taken at the wrong star is named, the count of vanishing peaks is refused if it is not two, the slower cadence predicted to push the alias out).",
+        "Q5": "Met by the deeper steps: the width from the run, the drift by hand, the alias by hand and its transfer to a visit every 1.5 days, the peak against the refined period, and the sigma count each name the choice the student makes in `decides`; the error as a floor is kept."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): every reading step opens away from its answer (Eta Aquilae for SU Draconis's period, the unshifted fold for twice the period and the two-percent offset, SU Draconis for Eta Aquilae); predict-once-a-night opens on the continuous light curve, where it used to open on the once-a-night search; lesson-standard reports no opens-at-answer finding.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder stars are gone, so no model star states a period or a class.",
+        "L4": "HOLDS (385): the alias-by-hand body no longer prints the 1.945 days it accepts; why-aliases and why-the-error-is-bigger no longer state the numbers the steps before them read; the once-a-night prediction's hints start at what an observer who looks every night sees of a 0.66-day cycle and reach aliasing last.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: readings are taken from the instrument rows with Take (source tool, row ids peak, width, period, error, cycles, alias1, alias2, amplitude, fold) and carry the star they were taken at; the nightly step names a reading taken at another star.",
+        "T2: predict-once-a-night is held and revealed at the-nightly-peak, beside the student's own whole-run and nightly peaks (K3, the existing verdict box); the prediction of the alias at a visit every 1.5 days is held and revealed at its computing step.",
+        "T4: the two prediction steps carry authored feedback (named misconceptions for a slower cadence pushing the alias out and for an alias that does not depend on the cadence).",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: validate messages are English in both languages, as every message of this lesson already was (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the student predicts what a nightly observer sees before the search is run, reads the whole run and the once-a-night search side by side, counts the peaks that exist only in the sampling and puts the alias rule to a cadence the instrument cannot set; the readings are taken from the instrument; the canvas is quiet (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "a-star-that-repeats",
+          "change": "REWORDED: quiet canvas; the two placeholder stars are gone."
+        },
+        {
+          "sid": "the-first-period",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at Eta Aquilae, not at the answer's star."
+        },
+        {
+          "sid": "fold-it",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at Eta Aquilae."
+        },
+        {
+          "sid": "predict-twice-the-period",
+          "change": "REWORDED: the reveal no longer says which period is the one to report; that moved to the result of the next step."
+        },
+        {
+          "sid": "fold-on-twice-the-period",
+          "change": "REWORDED: the student counts how many times the shape appears instead of being told; the instrument opens at the unshifted fold."
+        },
+        {
+          "sid": "a-slightly-wrong-period",
+          "change": "REWORDED: the instrument opens at no offset; the two-percent step and the drift arithmetic after it are kept."
+        },
+        {
+          "sid": "a-second-star",
+          "change": "REWORDED: the readings are taken from the instrument rows; the instrument opens at SU Draconis."
+        },
+        {
+          "sid": "why-the-error-is-bigger",
+          "change": "REWORDED: the body no longer repeats the two percentage errors the previous step printed."
+        },
+        {
+          "sid": "predict-once-a-night",
+          "change": "REWORDED: the instrument opens on the continuous light curve, and the hint ladder starts at what an observer who looks once a night sees of a 0.66-day cycle, then reaches aliasing; the reveal is the new nightly step."
+        },
+        {
+          "sid": "once-a-night",
+          "change": "REVISED: retired, successor the-nightly-peak (3.1); the student starts from the whole run's period and reads the nightly search beside it."
+        },
+        {
+          "sid": "the-nightly-peak",
+          "change": "NEW ID: the whole run's highest peak and the once-a-night highest peak and width, each taken from the instrument at its own star; the result says the nightly peak sits within its own width of the alias."
+        },
+        {
+          "sid": "the-false-periods",
+          "change": "REVISED: retired, successor which-peaks-vanish (3.1); the student reads the two aliases and counts the marked periods that are not peaks of the whole run."
+        },
+        {
+          "sid": "which-peaks-vanish",
+          "change": "NEW ID: the two aliases from the instrument and the count of marked periods that vanish from the whole run's search."
+        },
+        {
+          "sid": "why-aliases",
+          "change": "REWORDED: the body no longer repeats the aliases and the true period the previous step printed."
+        },
+        {
+          "sid": "the-width-from-the-run",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-drift-by-hand",
+          "change": "REWORDED: `decides` added (K9 form C); the drift arithmetic is kept."
+        },
+        {
+          "sid": "the-alias-by-hand",
+          "change": "REWORDED: `decides` added; the body no longer prints the 1.945 days it accepts; anchored after which-peaks-vanish."
+        },
+        {
+          "sid": "predict-the-alias-at-1-5-days",
+          "change": "INSERTED: predict whether a visit every 1.5 days brings the alias in or pushes it out."
+        },
+        {
+          "sid": "the-alias-at-1-5-days",
+          "change": "INSERTED: the same rule computed at a visit every 1.5 days, the formula the instrument's own alias reproduced."
+        },
+        {
+          "sid": "the-honest-error",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-sigma-count",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "53f8463b42b5cab0dd04eb18977847704c5111659eefc5cc12b68934d54d1c4f"
     },
     {
       "id": "investigation:the-clock-that-drifts",
@@ -6761,8 +7055,8 @@
         "js/data/investigations/es/the-first-rung.js"
       ],
       "instrument_files": ["js/variableWidgets.js"],
-      "depths": { "core": 8, "quantitative": 2, "advanced": 3 },
-      "spanish_steps": { "core": 8, "deeper": 5 },
+      "depths": { "core": 9, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 11 }],
       "courses": [
@@ -6774,22 +7068,99 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student predicts how far the Cepheid modulus will lie from the maser value and which budget term is largest, chooses the galaxy and reads its modulus, distance and budget on the live Leavitt instrument, then (deeper) predicts whether averaging ten galaxies shrinks every term: measured on the instrument, which a paragraph could not show.",
+        "Q2": "The predictions open on the Large Magellanic Cloud, where no host row is showing; the reading steps open at another galaxy than the answer's (M101 for NGC 4258's modulus, NGC 4258 for M101's, the Cloud for the maser and budget rows); the modulus and distance have Take buttons on the instrument's own rows; the predictions are held until the student's own readings.",
+        "Q3": "Steps, rows and the instrument speak of the same modulus (mag), distance (Mpc) and error terms (mag); the question about what limits the distance names the four terms without repeating the figures the budget step printed; Spanish uses the decimal comma.",
+        "Q4": "The student chooses which galaxy to slide the relation onto and read, how far from the maser value to expect the Cepheid modulus (within one of its errors, one to three, beyond), which term of the budget will be largest and, deeper, whether the mean of ten galaxies shrinks every term; each can be done badly (the Cloud's distance picked as the largest term, every term divided by the root of ten, which the step refuses with an authored message).",
+        "Q5": "Met by the deeper steps: the Cloud's distance from its modulus, the budget in quadrature, the error this rung passes on to the Hubble constant, and the ten-galaxy mean (predicted first) each name the choice in `decides`; the error question is asked before the arithmetic."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS (385): the predictions open on the Large Magellanic Cloud; NGC 4258's reading step opens at M101 and M101's at NGC 4258; the maser and budget steps open on the Cloud, where no host row shows; lesson-standard reports no opens-at-answer finding.",
+        "L3": "HOLDS (385): nothing is staged (canvas quiet); the two placeholder Cepheids are gone.",
+        "L4": "HOLDS (385): what-limits-it no longer prints the four terms the budget step read; the ten-galaxy step no longer says which terms are shared (the student decides, after predicting); the maser prediction no longer states that the values agree.",
+        "L5": "HOLDS (385): the readout and instructor text carry the key; the because texts show only after an answer."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: the modulus and distance are taken from the instrument rows with Take; the maser value and the budget terms are read from the rows and typed.",
+        "T2: predict-the-maser-check and which-term-dominates are held and revealed at the steps that read the evidence (the existing verdict box); predict-ten-hosts is held and revealed at the ten-galaxy mean.",
+        "T4: the Cloud's distance picked as the largest term, a modulus compared as if it were a distance, and every term divided by the root of ten each get an authored message.",
+        "T6: canvas quiet for the whole lesson (K7).",
+        "RECORDED: validate messages are English in both languages (an accepted gap, not widened)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the maser check is predicted as a distance in units of the maser's error, the largest budget term is predicted before the rows are read, the sums no longer repeat numbers just printed, and the shared-error question is asked before the arithmetic of the ten-galaxy mean (register D-R4-385-01 to 05).",
+      "step_revisions": [
+        {
+          "sid": "sliding-the-relation",
+          "change": "REWORDED: quiet canvas; the two placeholder Cepheids are gone."
+        },
+        {
+          "sid": "a-maser-galaxy",
+          "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at M101."
+        },
+        {
+          "sid": "predict-the-maser-check",
+          "change": "REWORDED: asks how far from the maser value, in units of the maser's own error, the Cepheid modulus will lie; the instrument opens on the Cloud, where no maser row shows."
+        },
+        {
+          "sid": "the-maser-check",
+          "change": "REWORDED: the student chooses NGC 4258 again; the result says the difference in units of the maser's error."
+        },
+        {
+          "sid": "which-term-dominates",
+          "change": "NEW ID: predict which of the four budget terms is largest, before the rows are read."
+        },
+        {
+          "sid": "the-budget",
+          "change": "REWORDED: the student chooses NGC 4258 and reads the two terms they predicted about; the total is no longer printed in the body."
+        },
+        {
+          "sid": "what-limits-it",
+          "change": "REWORDED: the body names the four terms without the figures the budget step printed."
+        },
+        {
+          "sid": "another-galaxy",
+          "change": "REWORDED: the modulus and distance are taken from the instrument rows; the instrument opens at NGC 4258."
+        },
+        {
+          "sid": "from-modulus-to-distance",
+          "change": "REVISED: retired, successor the-clouds-distance (3.1); it asked for the 7.59 megaparsecs the student had just read."
+        },
+        {
+          "sid": "the-clouds-distance",
+          "change": "NEW ID: the Magellanic Cloud's distance from its published modulus, in kiloparsecs."
+        },
+        {
+          "sid": "the-budget-in-quadrature",
+          "change": "REWORDED: `decides` added (K9 form C)."
+        },
+        {
+          "sid": "the-error-in-percent",
+          "change": "REVISED: retired, successor from-the-rung-to-the-hubble-constant (3.1); the percent is now part of that step."
+        },
+        {
+          "sid": "from-the-rung-to-the-hubble-constant",
+          "change": "REWORDED: self-contained (it no longer leans on the previous step); `decides` added; same answer."
+        },
+        {
+          "sid": "ten-hosts",
+          "change": "REVISED: retired, successor the-ten-host-mean (3.1); the body no longer says which terms are shared, and the all-terms answer is refused."
+        },
+        {
+          "sid": "predict-ten-hosts",
+          "change": "INSERTED: predict whether averaging ten galaxies shrinks every term of the budget."
+        },
+        {
+          "sid": "the-ten-host-mean",
+          "change": "NEW ID: the error of the ten-galaxy mean, with an authored message for the all-terms answer."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "5903237314929c47867ea19ab3c7f9cd3ec95c1c33fe6d0cd08fb55eeda93056"
     },
     {
       "id": "investigation:the-gaps-in-the-belt",
@@ -6946,7 +7317,7 @@
       "spanish_steps": { "core": 7, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 22 },
+        { "id": "light-and-stars", "position": 19 },
         { "id": "galaxies-and-the-universe", "position": 12 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 2 }],
@@ -7458,7 +7829,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "573fcb8896bb987e38f32ae7a0ef14a1e1a0f121cc2169c13b05387d6f246575"
+      "hash": "66238252f0d20e81f8884137793d5b806d098e487d7008599efcee0e31796f5b"
     },
     {
       "id": "investigation:the-transit-that-was-a-star",
@@ -7675,7 +8046,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b2928d93a4527214a7025b75482eb33493f7bf6bbab000dbfcd48d3c2fcef00a"
+      "hash": "1ae9e75630585659351da7165c35347e85c8f4e8b61a1635577b5b1ddea831c0"
     },
     {
       "id": "investigation:tides",
@@ -8037,8 +8408,8 @@
         "js/clusterFitWidgets.js",
         "js/stellarEvolutionWidgets.js"
       ],
-      "depths": { "core": 10, "quantitative": 3, "advanced": 7 },
-      "spanish_steps": { "core": 10, "deeper": 10 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 7 },
+      "spanish_steps": { "core": 11, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "light-and-stars", "position": 12 }],
       "courses": [{ "id": "stellar-astrophysics", "position": 3 }],
@@ -8143,11 +8514,15 @@
         {
           "sid": "what-an-age-is",
           "change": "REWORDED: gains the closing sentence of Populations I and II (motion is not drawn here; the tracks are for the Sun's composition, so a turnoff mass is a bound)."
+        },
+        {
+          "sid": "which-way-the-stars-move",
+          "change": "INSERTED (382): a choice, before fit-a, on which way the distance modulus moves every star; takes the idea of Reading the HR Diagram (a star twice as far looks four times fainter). Its eight retired steps are in the `retired` map."
         }
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7c7ce08043616da672d1ab20fa0f1b5ab67c4291b6606fbc9c10ebff69b00ed2"
+      "hash": "f71a72b9e71ed5febb079caaecebf63339ab0aad71f2fe4cf906981679f69c84"
     },
     {
       "id": "investigation:two-greenhouse-models",
@@ -8333,11 +8708,11 @@
         "js/data/investigations/es/two-stars-eclipsing.js"
       ],
       "instrument_files": ["js/eclipseWidgets.js"],
-      "depths": { "core": 6, "quantitative": 4, "advanced": 4 },
-      "spanish_steps": { "core": 6, "deeper": 8 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 4 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 16 },
+        { "id": "light-and-stars", "position": 13 },
         { "id": "observing-and-measuring", "position": 22 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -8346,22 +8721,70 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student sets the surface brightness ratio below and above 1 and the radius ratio below and above 1 on a panel that opens neutral, takes both eclipse depths each time, and says which eclipse is deeper and which has the flat bottom, then works out the tilt at which the eclipses vanish and hunts it with the slider; a paragraph could show none of the four changes of side.",
+        "Q2": "The canvas is quiet; the panel opens with two equal stars at inclination 90 degrees and the same surface brightness, so both dips read nearly the same (the two stars’ limb darkening differs slightly); each step names the one slider to move, and the readout rows carry the depths and say flat or curved.",
+        "Q3": "The depths, the flat bottoms and the vanishing tilt are the panel’s own (js/eclipseField.js over the eclipse kernel); the checks use the readings captured with the slider values at the moment they were taken, and tests/binariesLessons.test.js recomputes every dip, flat bottom and limit from the model.",
+        "Q4": "The student decides which two values of J to set (one below 1 and one above, nothing else moved), which eclipse is the deeper in each, which two values of k to set with J held, which eclipse has the flat bottom in each, and, deeper, the inclination at which the eclipses vanish before moving the slider and the lowest setting at which the primary still has a depth; a wrong eclipse, a J or k that is not the slider’s, a second slider moved or both values on one side of 1 is refused in words. Decision flag: YES.",
+        "Q5": "Each deeper step names what the student decides (`decides`): the tilt step is a prediction by arithmetic and a hunt, the only new arithmetic; the fit, residual-test, e cos w and grazing steps keep their readings and say what is judged from them."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the panel opens at two equal stars, J 1, k 1 and inclination 90, away from every accepted reading of the measuring steps (J on either side of 1, k on either side of 1, an inclination near 79); the flat-bottom steps open at J 0.55, a held value and not an answer.",
+        "L3": "HOLDS: `which-eclipse-is-deeper` and `predict-the-flat-dip` are predictions held until the runs that answer them (`set-the-brightness-ratio`, `which-dip-is-flat`); the figures 48 and 23 percent are out of the summary, the steps and the checks' messages.",
+        "L4": "HOLDS: no body or hint states a depth, a limiting inclination or which eclipse is flat for a setting before the student's own reading; the hints of the tilt step name the geometry and give no number.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the model's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: every depth is taken by button from the readout with the slider values at that moment on record; the settings and the named eclipse are typed.",
+        "T2: two held predictions return at the measuring step beside the readings.",
+        "T3: one slider at a time: J in one step, k in the next, with every other slider checked against its opening value.",
+        "T4: the tilt limit is predicted by arithmetic and then hunted, and the two are compared.",
+        "T5: authored feedback for the wrong deeper eclipse, the wrong flat eclipse, a typed depth, a slider moved besides the one asked, both settings on one side of 1 and a prediction that disagrees with the hunt.",
+        "T6: the medium is the eclipse panel over a quiet canvas (K7)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The task changed (retired steps with successors): the student sets the surface brightness, the radius ratio and the tilt and sees what the two eclipses do.",
+      "step_revisions": [
+        {
+          "sid": "set-the-brightness-ratio",
+          "from": "the-two-depths",
+          "change": "REVISED: two runs of J, one below 1 and one above, the depths taken by button and the deeper eclipse named; the panel opens neutral (retired id, release 3.1)."
+        },
+        {
+          "sid": "which-dip-is-flat",
+          "from": "the-flat-bottom",
+          "change": "REVISED: two runs of k with J held, the depths taken and the flat eclipse named (retired id, release 3.1)."
+        },
+        {
+          "sid": "what-the-deeper-dip-says",
+          "change": "NEW: what decides which eclipse is deeper, with the six readings beside the question."
+        },
+        {
+          "sid": "predict-the-flat-dip",
+          "change": "NEW: a held prediction of whether the flat eclipse is the deeper or the shallower when the smaller star is the cooler."
+        },
+        {
+          "sid": "why-a-dip-is-flat",
+          "change": "NEW: the old flat-bottom question, after the runs and worded from them."
+        },
+        {
+          "sid": "find-the-tilt-limit",
+          "change": "NEW (deeper): the inclination at which the eclipses vanish, predicted by arithmetic and hunted with the slider."
+        },
+        {
+          "sid": "which-eclipse-is-deeper",
+          "change": "REWORDED: opens on two equal stars and no longer says which star is in front at which eclipse; the reveal moves to the measuring step."
+        },
+        {
+          "sid": "two-stars-one-orbit",
+          "change": "REWORDED: says the panel opens with two equal stars seen edge on."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "84e69e6843e88eba1afc07713f052585210335207f81dbf9efe47052e698c1f7"
     },
     {
       "id": "investigation:two-telescopes-one-question",
@@ -8615,7 +9038,7 @@
       "spanish_steps": { "core": 7, "deeper": 11 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 17 },
+        { "id": "light-and-stars", "position": 14 },
         { "id": "observing-and-measuring", "position": 23 }
       ],
       "courses": [{ "id": "stellar-astrophysics", "position": 1 }],
@@ -8640,22 +9063,39 @@
         "register": ["D-R10-218-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Unchanged in task: the student predicts which star swings faster, reads the two amplitudes and sets an assumed inclination to see the masses move, none of which a paragraph could show; the eclipse then fixes the tilt.",
+        "Q2": "The canvas is quiet (the two placeholder stars did not follow the instruments); each panel opens at the system and tilt the step names and each step says which row to read; the block of steps about visual pairs now opens by saying it is a different kind of pair.",
+        "Q3": "The rows, the prose and the checks use one set of amplitudes, minimum masses and masses (js/massesWidgets.js over js/massesField.js); tests/binaryMassesLessons.test.js recomputes every number a step states.",
+        "Q4": "The student decides which tilt to assume and what the masses become at it, and later reads the masses at a tilt the pair was not measured at; the mass-ratio question now asks for the amplitudes from the readout. The deeper steps are readings with the one decision each names; the one failed leg of the real star is kept and reported. Decision flag: YES.",
+        "Q5": "Each deeper step names what it decides or says it is arithmetic on readings (`decides`); the block about visual pairs is labelled in the card summary as a different kind of pair."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the minimum-mass panel opens at 90 degrees and the step asks for 60; the other panels open at their systems, not at a reading a step asks for.",
+        "L3": "HOLDS: `who-moves-faster` is predicted before the amplitudes are read and `the-mass-ratio` no longer restates them.",
+        "L4": "HOLDS: no body states the amplitudes that the student reads one step earlier; the card summary no longer gives them.",
+        "L5": "HOLDS: the readout rows print only the model's rows; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-22); editorial pass still OPEN.",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T6: the medium is the panel over a quiet canvas (K7); no step revised, no id changed."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; no step id, task or answer changed. Pattern kept: a mass or a limit, the tilt you did not measure, and the real star with its one failed leg.",
+      "step_revisions": [
+        {
+          "sid": "the-mass-ratio",
+          "change": "REWORDED: asks the student to take the amplitudes from the readout instead of restating them."
+        },
+        {
+          "sid": "how-small-is-the-photocentre",
+          "change": "REWORDED: opens by saying this is a different kind of pair, a visual pair that does not eclipse."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "74ecda72edc3748b2efc7b2a427bb812bc0c1dd153ff78fe22366fe59984af23"
     },
     {
       "id": "investigation:what-a-ccd-records",
@@ -9318,7 +9758,7 @@
       "depths": { "core": 6, "quantitative": 1, "advanced": 1 },
       "spanish_steps": { "core": 6, "deeper": 2 },
       "languages": ["en", "es"],
-      "sequences": [{ "id": "light-and-stars", "position": 20 }],
+      "sequences": [{ "id": "light-and-stars", "position": 17 }],
       "courses": [
         { "id": "stellar-astrophysics", "position": 4 },
         { "id": "upper-level-modules", "position": 1 }
@@ -9375,7 +9815,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3b4c12eaf5dbc0d2a73b5b3e2ca3f0425f4df6ff23bc782ff19b6fe450e2e054"
+      "hash": "26269142d9b287bfc7bf9ec0cd544a5ab52bae71f4295affb537b0ac6935b1b5"
     },
     {
       "id": "investigation:when-orbits-lock",
@@ -9652,7 +10092,7 @@
       "spanish_steps": { "core": 9, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [
-        { "id": "light-and-stars", "position": 23 },
+        { "id": "light-and-stars", "position": 20 },
         { "id": "galaxies-and-the-universe", "position": 9 }
       ],
       "courses": [

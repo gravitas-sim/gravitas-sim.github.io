@@ -21,32 +21,59 @@ export default {
       fields: [{ label: 'Módulo de distancia' }, { label: 'Distancia' }],
     },
     'predict-the-maser-check': {
-      title: '¿Concuerda?',
-      body: `NGC 4258 tiene una segunda distancia, independiente. Los máseres de agua de su núcleo orbitan el agujero negro central, y su movimiento da la distancia geométricamente, sin ninguna cefeida. Todavía no cambies el instrumento.`,
-      prompt: 'El módulo de distancia por cefeidas&hellip;',
+      title: 'A qué distancia',
+      body: `NGC 4258 tiene una segunda distancia, independiente. Los máseres de agua de su núcleo orbitan el agujero negro central, y su movimiento da la distancia geométricamente, sin ninguna cefeida; el instrumento la lista como módulo de distancia con su propio error. Todavía no cambies el instrumento.`,
+      prompt:
+        'El módulo de distancia por cefeidas que leíste quedará del de los máseres a&hellip;',
       options: [
-        'concordará con la distancia por máseres dentro de los errores de ambos',
-        'diferirá en unos dos errores combinados',
-        'diferirá en muchas veces los errores combinados',
-        'será imposible de comparar, porque uno es un módulo y la otra una distancia',
+        'menos de uno de los errores propios del valor de los máseres',
+        'entre uno y tres de los errores propios del valor de los máseres',
+        'más de tres de los errores propios del valor de los máseres',
+        'nada que se pueda decir: uno es un módulo y la otra una distancia',
+      ],
+      misconceptions: [
+        {
+          say: 'Un módulo de distancia y una distancia son la misma cantidad en dos unidades, así que se pueden comparar; el instrumento lista el valor de los máseres como módulo por ese motivo.',
+        },
       ],
       hints: [
-        'La comparación es la diferencia de los dos módulos sobre la suma cuadrática de sus errores.',
+        'Los dos números miden la misma distancia. Si ambos son correctos, ¿a qué distancia esperarías que cayeran uno del otro, contada en el tamaño del error?',
       ],
       because:
-        'Concordará. Los dos métodos no comparten ningún paso salvo la distancia de la Gran Nube de Magallanes por el lado de las cefeidas, y la diferencia sale de una décima del error combinado. Un módulo de distancia y una distancia son la misma cantidad en dos unidades, así que se pueden comparar. El paso siguiente lee el valor de los máseres.',
+        'Menos de uno. Los dos métodos no comparten ningún paso salvo la distancia de la Gran Nube de Magallanes por el lado de las cefeidas, así que si ambos son correctos se dispersan alrededor del mismo valor en torno a sus errores. El paso siguiente lee el valor de los máseres.',
     },
     'the-maser-check': {
       title: 'El contraste con los máseres',
-      body: `Con NGC 4258 elegida, lee el <strong>módulo de distancia por máseres de agua</strong> que indica el instrumento, y su error.`,
+      body: `Elige de nuevo <strong>NGC 4258</strong> y lee el <strong>módulo de distancia por máseres de agua</strong> que indica el instrumento, y su error.`,
       fields: [
         { label: 'Módulo de distancia por máseres' },
         { label: 'Su error' },
       ],
     },
+    'which-term-dominates': {
+      title: 'Qué error es el mayor',
+      body: `El error del módulo de distancia de una galaxia tiene cuatro partes, sumadas en cuadratura, así que la mayor fija casi todo el total. Son la dispersión propia de la galaxia (a qué distancia de la recta deslizada están sus cefeidas, promediada sobre las estrellas que tiene), el error en la distancia de la Nube de Magallanes, el error en el punto cero de la calibración por las 339 cefeidas de la Nube, y el error de llevar la pendiente a los periodos de la galaxia. Todavía no cambies el instrumento.`,
+      prompt: 'Para NGC 4258 el mayor de los cuatro será&hellip;',
+      options: [
+        'la dispersión propia de la galaxia',
+        'el error en la distancia de la Nube de Magallanes',
+        'el error en el punto cero de la calibración',
+        'el error de llevar la pendiente',
+      ],
+      misconceptions: [
+        {
+          say: 'La distancia de la Nube es un término grande, y será el suelo cuando la dispersión de una galaxia se promedie a la baja, pero para una galaxia que solo tiene sus propias cefeidas que promediar no es el mayor.',
+        },
+      ],
+      hints: [
+        '¿Cuáles de los cuatro dependen de cuántas cefeidas tiene una galaxia, y cuáles de un número medido una sola vez?',
+      ],
+      because:
+        'La dispersión propia de la galaxia: una galaxia tiene muchas menos cefeidas que la Nube, así que su promedio es el peor conocido. El paso siguiente lee los cuatro términos.',
+    },
     'the-budget': {
       title: 'El presupuesto',
-      body: `El error de ±0,051 magnitudes es la suma, en cuadratura, de cuatro términos. Lee los dos mayores: el <strong>error por la dispersión de esta galaxia</strong> y el <strong>error en la distancia de la Nube de Magallanes</strong>.`,
+      body: `Elige <strong>NGC 4258</strong> y lee el presupuesto que da el instrumento para su módulo de distancia. Toma los dos términos sobre los que predijiste: el <strong>error por la dispersión de esta galaxia</strong> y el <strong>error en la distancia de la Nube de Magallanes</strong>.`,
       fields: [
         { label: 'Por la dispersión de esta galaxia' },
         { label: 'Por la distancia de la Nube' },
@@ -54,7 +81,7 @@ export default {
     },
     'what-limits-it': {
       title: 'Qué limita la distancia',
-      body: `Los términos son 0,043 (la dispersión de la galaxia sobre sus 111 estrellas), 0,026 (la distancia de la Nube), 0,005 (la dispersión de la calibración sobre 339 estrellas) y 0,0002 (la pendiente).`,
+      body: `Los cuatro términos son la dispersión de la galaxia sobre sus cefeidas, la distancia de la Nube, la dispersión de la calibración sobre las 339 cefeidas de la Nube y la pendiente.`,
       prompt:
         '¿Cuáles de ellos se reducirían si hallaras diez veces más cefeidas en ambas galaxias?',
       options: [

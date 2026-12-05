@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-226 steps in 79 lessons (of 1140 scene steps in those lessons).
+218 steps in 73 lessons (of 1092 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -44,9 +44,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| the-beat-of-a-star | 13 | 2 | predict-twice-the-period, predict-once-a-night |
-| leavitts-law | 8 | 1 | predict-the-trend |
-| the-first-rung | 8 | 1 | predict-the-maser-check |
 | which-kind-of-variable | 9 | 1 | predict-the-amplitude |
 | bending-light | 8 | 1 | predict-the-far-ray |
 | einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
@@ -74,8 +71,6 @@ of each lesson, for a reader who walks it in order.
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
 | plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
-| two-stars-eclipsing | 6 | 1 | which-eclipse-is-deeper |
-| weighing-the-stars-for-real | 7 | 1 | who-moves-faster |
 | planet-or-not | 8 | 1 | which-test-catches |
 | why-we-cannot-see-earth | 6 | 1 | how-far-apart |
 | architectures | 6 | 1 | where-do-they-sit |
@@ -89,4 +84,3 @@ of each lesson, for a reader who walks it in order.
 | two-telescopes-one-question | 5 | 1 | predict-the-ratio |
 | the-sky-background | 12 | 1 | predict-the-moon |
 | a-night-at-the-telescope | 11 | 1 | predict-the-limit |
-| a-stars-life-in-numbers | 6 | 2 | which-lives-longer, a-sun-like-life |

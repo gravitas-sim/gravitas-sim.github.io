@@ -650,18 +650,20 @@
     },
     "the-beat-of-a-star": {
       "centralExperimentId": "ce.the-beat-of-a-star",
+      "canvas": ["quiet"],
       "object": "panel:variable-fold",
       "control": "variable-fold/star",
       "quantity": "the highest period-search peak of a variable star, whole run against seen once a night",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-once-a-night", "once-a-night"],
+      "loop": ["predict-once-a-night", "the-nightly-peak"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which star and which view to read each peak from (the whole run, then the once-a-night data), what a once-a-night observer sees of a 0.66-day cycle before any search is run, which marked periods are not peaks of the whole run, and, deeper, which frequency to subtract for a cadence the instrument cannot set.",
+      "leakFree": true
     },
     "leavitts-law": {
       "centralExperimentId": "ce.leavitts-law",
+      "canvas": ["quiet"],
       "object": "panel:leavitt-law",
       "control": "the Galaxy selector, which slides the fitted line onto another galaxy’s Cepheids; the calibration itself has no control",
       "quantity": "the slope and zero point of the Cepheid relation, and the distance a galaxy’s Cepheids give",
@@ -669,11 +671,12 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-trend", "the-calibration"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which period to read the fitted line at (any from 3 to 150 days), what the student expects of the trend before the plot is shown, how far the Cepheids near the chosen period lie from the line (the expected miss, by eye), and, deeper, what that miss costs in distance.",
       "leakFree": true
     },
     "the-first-rung": {
       "centralExperimentId": "ce.the-first-rung",
+      "canvas": ["quiet"],
       "object": "panel:leavitt-law",
       "control": "leavitt-law/host",
       "quantity": "the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids",
@@ -681,7 +684,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-maser-check", "a-maser-galaxy"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which galaxy to slide the relation onto and read, how far from the maser value the student expects the Cepheid modulus to lie, which budget term the student expects to be largest, and, deeper, whether averaging ten galaxies shrinks every term of the budget or only the independent ones.",
       "leakFree": true
     },
     "which-kind-of-variable": {
@@ -1323,24 +1326,26 @@
       "centralExperimentId": "ce.two-stars-eclipsing",
       "object": "panel:eclipse-curve",
       "control": "eclipse-curve/J",
-      "quantity": "the depth of the primary eclipse, in percent of the light of the pair, for two stars that eclipse each other nearly edge on: 48.3 at a surface brightness ratio of 0.55 and 40.7 at 1, the deeper eclipse being the one that hides the hotter star",
+      "canvas": ["quiet"],
+      "quantity": "the depth of the primary eclipse, in percent of the light of the pair, for two stars of the same size that eclipse each other edge on, as the surface brightness ratio is set below and above 1: the primary is the deeper eclipse while star 2 is the cooler and the secondary once it is the hotter, the deeper eclipse being the one that hides the hotter star",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-eclipse-is-deeper", "the-two-depths"],
+      "loop": ["which-eclipse-is-deeper", "set-the-brightness-ratio"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which two values of the surface brightness ratio to set (one below 1 and one above, every other slider left where it opened, each depth taken by button with the setting it was read at), which eclipse is the deeper in each (a wrong one is refused in words); then which two radius ratios to set with the brightness held, and which eclipse has the flat bottom in each; and, deeper, the inclination below which the eclipses vanish, worked out first and then hunted with the slider.",
       "leakFree": true
     },
     "weighing-the-stars-for-real": {
       "centralExperimentId": "ce.weighing-the-stars-for-real",
       "object": "panel:masses-minimum",
       "control": "masses-minimum/inc",
+      "canvas": ["quiet"],
       "quantity": "the mass that star 1 would have at the tilt you choose, for a pair whose velocities give a minimum of 0.58 solar masses: 0.58 at 90 degrees (edge on) and 1.19 at 52 degrees, the velocities alone fixing only the minimum",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["who-moves-faster", "read-the-amplitudes"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which tilt to assume for a pair that never eclipses (the student sets the inclination the step names and reads what the masses would be, then reads the masses at the tilt the later step names), and why an eclipse is what fixes it; the deeper steps each name what the student decides (`decides`), and the steps that are arithmetic on readings say so.",
       "leakFree": true
     },
     "how-fast-does-the-star-spin": {
@@ -1515,30 +1520,6 @@
       "decision": "unreviewed",
       "leakFree": false
     },
-    "reading-the-hr-diagram": {
-      "centralExperimentId": "ce.reading-the-hr-diagram",
-      "object": "panel:cluster-fit",
-      "control": "cluster-fit/feh",
-      "quantity": "the distance modulus of cluster A from a fit of isochrones at the assumed metallicity, in magnitudes: 12.10 at [Fe/H] -0.25 (2.6 kiloparsecs) and 12.43 at 0, the metallicity being stated and never fitted",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-region", "distance-puts-it-there"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
-    "a-stars-life-in-numbers": {
-      "centralExperimentId": "ce.a-stars-life-in-numbers",
-      "object": "panel:stellar-evolution",
-      "control": "stellar-evolution/track",
-      "quantity": "how long the main-sequence phase of a model star lasts, from the MIST tracks: 9.88 billion years for a star of 1 solar mass and 8.65 million for 20, a ratio of about 1,140",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-lives-longer", "a-heavy-life"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": true
-    },
     "when-a-star-explodes": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.when-a-star-explodes",
@@ -1551,18 +1532,6 @@
       "evidenceFrom": "model",
       "decision": "What share of the collapse's energy to commit to before any energy is shown, and how to work out their own binding energy (which mass and radius, which constants) before dividing the stated blast's motion by it; a binding energy out by a power of ten is sent back to the arithmetic.",
       "leakFree": true
-    },
-    "spectra-tell-temperature-and-gravity": {
-      "centralExperimentId": "ce.spectra-tell-temperature-and-gravity",
-      "object": "panel:spectra-compare",
-      "control": "spectra-compare/named",
-      "quantity": "the depth of a line in each of four observed SDSS spectra: H-beta deepest in the A star and the sodium doublet deepest in the M star, so one line is not a thermometer",
-      "evidence": "notebook-fields",
-      "test": "e2e/centralExperiments.spec.js",
-      "loop": ["the-deepest-balmer", "the-opposite-orderings"],
-      "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
     },
     "why-we-cannot-see-earth": {
       "centralExperimentId": "ce.why-we-cannot-see-earth",

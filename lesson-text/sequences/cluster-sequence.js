@@ -4,6 +4,7 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
     'Ajusta una edad y una distancia a dos cúmulos de estrellas, mira cuánto se mueve cada una al cambiar la metalicidad que supones y aprende por qué la diferencia de dos edades es más estable que cada una',
   objectives: [
     'Decir cuál de dos cúmulos es más viejo por dónde sus estrellas dejan la secuencia principal',
+    'Decir que una estrella al doble de distancia se ve cuatro veces más débil, y que el módulo de distancia es el mismo desplazamiento para todas las estrellas de un cúmulo',
     'Leer la edad y la distancia que da un ajuste de isocronas, con el intervalo que declara',
     'Decir que el intervalo depende de la metalicidad y el enrojecimiento supuestos, y que cambiar la metalicidad mueve la edad muchas veces su ancho',
     'Decir qué significa una metalicidad de −0,5, y que las mismas estrellas dan otra edad y otra distancia cuando se supone otra metalicidad',
@@ -30,6 +31,31 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
       ],
       because:
         'Una estrella deja la secuencia principal cuando se acaba el hidrógeno de su núcleo, y una estrella masiva lo hace antes. En un cúmulo viejo las estrellas masivas, brillantes y azules ya se han ido; el punto de giro está en una masa menor, así que es más débil y más rojo. Por eso un diagrama color–magnitud lee una edad.',
+    },
+    'which-way-the-stars-move': {
+      title: 'En qué sentido mueve la distancia a las estrellas',
+      body: 'Una estrella al doble de distancia se ve cuatro veces más débil. Las estrellas de un cúmulo están todas a una distancia, así que todas se ven más débiles de lo que son en el mismo número de magnitudes. La curva del modelo que ajusta el panel está dibujada en magnitud <em>absoluta</em>, lo brillante que se vería una estrella desde 10 parsecs. El <strong>módulo de distancia</strong> es el desplazamiento que alinea la curva con las estrellas.\n\nEste cúmulo está muy por encima de 10 parsecs. Quita el desplazamiento en sentido contrario: úsalo para poner las estrellas del cúmulo en la escala del modelo.',
+      prompt:
+        'Cuando se aplica el módulo de distancia para llevar las estrellas a 10 parsecs, cada estrella se mueve&hellip;',
+      options: [
+        'hacia abajo en el diagrama, más débil, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, más brillante, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, las estrellas débiles más que las brillantes',
+        'hacia un lado, a otro color, porque la distancia enrojece una estrella',
+      ],
+      misconceptions: [
+        {
+          say: 'Acercar una estrella la hace verse más brillante, no más débil. El cúmulo está mucho más lejos que 10 parsecs, así que el desplazamiento sube todas las estrellas.',
+        },
+        {
+          say: 'Una distancia atenúa todas las estrellas por el mismo factor, así que son las mismas magnitudes para una estrella débil que para una brillante.',
+        },
+      ],
+      hints: [
+        '¿Cuál se vería más brillante: la misma estrella a 10 parsecs, o a la distancia del cúmulo?',
+      ],
+      because:
+        'Hacia arriba, cada estrella en la misma cantidad. A la distancia del cúmulo todas las estrellas están atenuadas por el mismo factor, que es el mismo desplazamiento en magnitudes sea cual sea su brillo, así que llevar el cúmulo a 10 parsecs sube todas sus estrellas a la vez y la curva del modelo se alinea con ellas. El paso siguiente lee ese desplazamiento del ajuste. La distancia no cambia el color de una estrella; el polvo entre nosotros y el cúmulo sí, y el ajuste declara lo que supone sobre él.',
     },
     'fit-a': {
       title: 'Ajusta el cúmulo A',
