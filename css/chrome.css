@@ -2767,6 +2767,12 @@
   color: var(--text-primary);
 }
 
+#soundPanelLesson {
+  display: inline-block;
+  min-height: 24px;
+  line-height: 24px;
+}
+
 .sound-panel-title {
   margin: 0 0 var(--space-1);
   font-size: var(--text-sm);

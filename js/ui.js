@@ -668,6 +668,10 @@ async function openSettings() {
     })
     .catch(() => {});
   openDialog(panel, {
+    // Settings pauses the world and covers most of the scene, so it is a modal
+    // in fact as it is in name: the page behind it is inert, as it is for the
+    // black-hole masses dialog, and the way out is the dialog's own.
+    isolate: true,
     trigger: document.getElementById('settingsBtn'),
     // The close chip comes first in the markup, and landing on "close" is a
     // poor welcome. The first real control is where a reader wants to be.

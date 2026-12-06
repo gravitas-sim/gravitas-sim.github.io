@@ -73,4 +73,8 @@ export const ES_INSPECTOREDIT = {
   'edit.appliedKind':
     '{name} ahora es {to}; antes era {from}. Las lecturas de deriva vuelven a empezar desde este estado. Deshacer lo restaura.',
   'edit.deleted': '{name} eliminado. Deshacer lo trae de vuelta.',
+  'edit.summary.label': 'Resumen del cuerpo seleccionado',
+  'edit.summary.speed': 'Rapidez',
+  'edit.summary.more': 'Todas las propiedades',
+  'edit.section': 'Editar este cuerpo',
 };

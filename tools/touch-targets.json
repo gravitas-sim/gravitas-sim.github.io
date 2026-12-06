@@ -256,12 +256,20 @@
       "under44": 4
     },
     "phone:sandbox.assign": {
-      "targets": 33,
-      "atSize": 33,
+      "targets": 36,
+      "atSize": 36,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 27
+      "under44": 30
+    },
+    "phone:sandbox.builder": {
+      "targets": 24,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 1,
+      "control": 0,
+      "under44": 8
     },
     "phone:sandbox.embed": {
       "targets": 5,
@@ -271,21 +279,37 @@
       "control": 0,
       "under44": 2
     },
-    "phone:sandbox.light-curve": {
-      "targets": 52,
-      "atSize": 52,
+    "phone:sandbox.gallery": {
+      "targets": 78,
+      "atSize": 78,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 17
+      "under44": 15
+    },
+    "phone:sandbox.inspector": {
+      "targets": 81,
+      "atSize": 81,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 9
+    },
+    "phone:sandbox.light-curve": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
     },
     "phone:sandbox.settings": {
-      "targets": 94,
-      "atSize": 94,
+      "targets": 79,
+      "atSize": 79,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 60
+      "under44": 56
     },
     "phone:sandbox.share": {
       "targets": 12,
@@ -295,9 +319,17 @@
       "control": 0,
       "under44": 6
     },
+    "phone:sandbox.sound": {
+      "targets": 18,
+      "atSize": 18,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
     "phone:sandbox.state": {
-      "targets": 24,
-      "atSize": 24,
+      "targets": 26,
+      "atSize": 26,
       "spacing": 0,
       "inline": 0,
       "control": 0,
@@ -309,7 +341,7 @@
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 13
+      "under44": 15
     },
     "phone:scenario-studio": {
       "targets": 19,
@@ -320,12 +352,12 @@
       "under44": 4
     },
     "phone:settings-dialog": {
-      "targets": 94,
-      "atSize": 94,
+      "targets": 79,
+      "atSize": 79,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 60
+      "under44": 56
     },
     "phone:sky-lab": {
       "targets": 34,
@@ -656,20 +688,28 @@
       "under44": 11
     },
     "tablet:sandbox": {
-      "targets": 15,
-      "atSize": 15,
+      "targets": 18,
+      "atSize": 18,
       "spacing": 0,
       "inline": 0,
       "control": 0,
       "under44": 4
     },
     "tablet:sandbox.assign": {
-      "targets": 33,
-      "atSize": 33,
+      "targets": 36,
+      "atSize": 36,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 32
+      "under44": 35
+    },
+    "tablet:sandbox.builder": {
+      "targets": 24,
+      "atSize": 23,
+      "spacing": 0,
+      "inline": 1,
+      "control": 0,
+      "under44": 23
     },
     "tablet:sandbox.embed": {
       "targets": 6,
@@ -679,21 +719,37 @@
       "control": 0,
       "under44": 2
     },
-    "tablet:sandbox.light-curve": {
-      "targets": 52,
-      "atSize": 52,
+    "tablet:sandbox.gallery": {
+      "targets": 78,
+      "atSize": 78,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 18
+      "under44": 17
+    },
+    "tablet:sandbox.inspector": {
+      "targets": 84,
+      "atSize": 84,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 12
+    },
+    "tablet:sandbox.light-curve": {
+      "targets": 24,
+      "atSize": 24,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 8
     },
     "tablet:sandbox.settings": {
-      "targets": 93,
-      "atSize": 93,
+      "targets": 78,
+      "atSize": 78,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 71
+      "under44": 67
     },
     "tablet:sandbox.share": {
       "targets": 12,
@@ -703,21 +759,29 @@
       "control": 0,
       "under44": 10
     },
+    "tablet:sandbox.sound": {
+      "targets": 21,
+      "atSize": 21,
+      "spacing": 0,
+      "inline": 0,
+      "control": 0,
+      "under44": 6
+    },
     "tablet:sandbox.state": {
-      "targets": 24,
-      "atSize": 24,
+      "targets": 29,
+      "atSize": 29,
       "spacing": 0,
       "inline": 0,
       "control": 0,
       "under44": 4
     },
     "tablet:sandbox.tools": {
-      "targets": 46,
-      "atSize": 46,
+      "targets": 49,
+      "atSize": 49,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 14
+      "under44": 16
     },
     "tablet:scenario-studio": {
       "targets": 93,
@@ -728,12 +792,12 @@
       "under44": 28
     },
     "tablet:settings-dialog": {
-      "targets": 27,
-      "atSize": 27,
+      "targets": 78,
+      "atSize": 78,
       "spacing": 0,
       "inline": 0,
       "control": 0,
-      "under44": 4
+      "under44": 67
     },
     "tablet:sky-lab": {
       "targets": 40,
