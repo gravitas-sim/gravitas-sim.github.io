@@ -1246,5 +1246,11 @@ export async function openSystemBuilder({ kit, trigger } = {}) {
   setStatus('');
   renderBodies();
   refresh();
-  openDialog(panel, { trigger, initialFocus: '#systemBuilderTemplate' });
+  // A modal over an inert page, as Settings is (its Tab already stays inside
+  // it, and the controls behind it were still pressable by a pointer).
+  openDialog(panel, {
+    isolate: true,
+    trigger,
+    initialFocus: '#systemBuilderTemplate',
+  });
 }

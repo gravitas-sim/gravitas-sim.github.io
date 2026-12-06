@@ -53,6 +53,10 @@ const MENU = '#mobileMenuToggle';
  * is behind the Menu drawer), `select` selects a body first, `panel` is the
  * element that is the state, `then` is a step inside it.
  */
+/** An instrument panel of the Tools section, whichever one is open. */
+const PANELS =
+  '.obs-panel, .light-curve-container, .experiment-panel, .three-view-container';
+
 export const STATES = [
   { id: 'first-screen', panel: null },
   { id: 'rail', rail: true, panel: '.ui-container' },
@@ -82,34 +86,34 @@ export const STATES = [
   {
     id: 'tools-light-curve',
     via: '#toggleLightCurve',
-    panel: '#lightCurveContainer',
+    panel: PANELS,
   },
   {
     id: 'tools-radial-velocity',
     via: '#toggleRadialVelocity',
-    panel: '#radialVelocityContainer',
+    panel: PANELS,
   },
   {
     id: 'tools-rotation-curve',
     via: '#toggleRotationCurve',
-    panel: '#rotationCurveContainer',
+    panel: PANELS,
   },
   {
     id: 'tools-astrometry',
     via: '#toggleAstrometry',
-    panel: '#astrometryContainer',
+    panel: PANELS,
   },
   {
     id: 'tools-pause-at-event',
     via: '#togglePauseAtEvent',
-    panel: '#pauseAtEventContainer',
+    panel: PANELS,
   },
   {
     id: 'tools-experiments',
     via: '#toggleExperiments',
-    panel: '#experimentsContainer',
+    panel: PANELS,
   },
-  { id: 'tools-notebook', via: '#toggleNotebook', panel: '#notebookContainer' },
+  { id: 'tools-notebook', via: '#toggleNotebook', panel: PANELS },
   { id: 'sound', hud: '#sonificationToggle', panel: '#soundPanel' },
   {
     id: 'lecture-sequence',
@@ -146,7 +150,7 @@ function measure({ panelSel, selected }) {
   }
   const surfaces = [];
   for (const el of document.querySelectorAll(
-    '#objectInspector, #settingsPanel, #lightCurveContainer, #radialVelocityContainer, #rotationCurveContainer, #astrometryContainer, #pauseAtEventContainer, #experimentsContainer, #notebookContainer, #scenarioInfoBox, #soundPanel, .ui-container, #lessonPanel, #investigationPanel'
+    '#objectInspector, #settingsPanel, .obs-panel, .light-curve-container, .experiment-panel, .three-view-container, #scenarioInfoBox, #soundPanel, .ui-container, #lessonPanel, #investigationPanel'
   )) {
     if (vis(el))
       surfaces.push({

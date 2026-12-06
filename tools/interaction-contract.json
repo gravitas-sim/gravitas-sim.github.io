@@ -784,7 +784,7 @@
     }
   },
   "inventory": {
-    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) and what must be on screen before the walk begins (`ready`).",
+    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) what must be on screen before the walk begins (`ready`) and what a state adds a little after it opens, which the walk waits for (`settled`).",
     "exempt": {
       "manual": "The printed manual is a PDF the browser's own viewer opens: it has no page of ours to walk."
     },
@@ -1165,8 +1165,9 @@
         "id": "sandbox.inspector",
         "surface": "sandbox",
         "path": "/",
-        "open": ["#railState", "#railBodies", "#bodiesList [role=\"option\"]"],
+        "open": ["#railState", "#railBodies", "#bodiesNext"],
         "ledger": "dialog:object-inspector",
+        "settled": "#objectInspector button[data-window=\"move\"]",
         "task": "Open all of the selected body's properties.",
         "reach": "#inspectorMore > summary",
         "press": "Enter",
@@ -1200,6 +1201,7 @@
         "path": "/",
         "open": ["#sonificationToggle"],
         "ledger": "dialog:sound",
+        "settled": "#soundPanelLesson",
         "task": "Change the sound volume.",
         "reach": "#soundPanelVolume",
         "press": "ArrowLeft",

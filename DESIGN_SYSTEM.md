@@ -367,6 +367,28 @@ a phone (criterion I-8 holds on the three scenes in
 `e2e/sandboxWorkspace.spec.js`). A new control goes in a tier before it goes in
 a place.
 
+**The other panels (Prompt 483).** The same three tiers hold for every panel
+and state the sandbox opens, at 1366x800 and 375x812; `docs/workspace-states.md`
+has the placement table (control, tier, where, why) and the measurements.
+The rules it adds:
+
+- *A card that opens for a selection names, then lets go.* The inspector shows a
+  summary at hand (name, kind, mass, speed, and the period or a distance from
+  the frame's origin), the rest of the table in one disclosure ("All properties":
+  open on a wide screen, shut on a phone, the last choice kept), and the editor
+  as its own section at the foot, shut until opened. It never lies over the body
+  it describes: on a phone it is a sheet under half the screen, and if the body
+  would be under the card the view is moved by the least that frees it.
+- *A panel the reader opened leaves the scene in view.* On a phone an instrument
+  panel is at most half the screen high and scrolls inside; at most one is meant
+  to be open; a pinned reading sits below the Menu button and the readout.
+- *A dialog that pauses the world and covers the scene is a modal.* Settings
+  makes the page behind it inert.
+- *The optional comes last.* In the builder a body's contact radius is its last
+  field; in the rail the dialogs (Settings, the builder) sit together at the end
+  of the Scenario section.
+- *One way out in reach.* A phone dialog shows one close button.
+
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
 clock, the seed and the pause. This table is the source: the names and hints in
