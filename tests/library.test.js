@@ -375,6 +375,50 @@ describe('what is written beside it', () => {
     expect(() => renderHome({ entries: [] })).toThrow(/not in the Library/);
   });
 
+  test("each start item states the entry's time and steps in both languages, and nothing where the entry has none", () => {
+    const { firstWeek } = JSON.parse(read('tools/navigation-inventory.json'));
+    const block = renderHome(library);
+    const items = block.split('<li ').slice(1);
+    expect(items).toHaveLength(firstWeek.starts.length);
+    firstWeek.starts.forEach((start, i) => {
+      const item = items[i];
+      if (!start.entry) {
+        expect(item).not.toContain('wel-start-facts');
+        return;
+      }
+      const e = library.entries.find(x => x.id === start.entry);
+      const en = [
+        e.duration &&
+          (e.duration.min === e.duration.max
+            ? EN_LIBRARY['lib.card.minutes'].replace('{n}', e.duration.max)
+            : EN_LIBRARY['lib.card.range']
+                .replace('{min}', e.duration.min)
+                .replace('{max}', e.duration.max)),
+        e.steps &&
+          e.kind !== 'course' &&
+          EN_LIBRARY['lib.card.steps'].replace('{n}', e.steps),
+      ].filter(Boolean);
+      const facts = /<span class="wel-start-facts">(.*?)<\/span><\/span>/.exec(
+        item
+      );
+      if (!en.length) {
+        expect(facts).toBeNull();
+        return;
+      }
+      expect(facts[1]).toContain(
+        `<span class="gs-en">${en.join(' · ')}</span>`
+      );
+      expect(facts[1]).toMatch(/<span class="gs-es" lang="es">[^<]+$/);
+      // the facts sit inside the link, after the title
+      expect(item.indexOf('wel-start-facts')).toBeGreaterThan(
+        item.indexOf('<a ')
+      );
+      expect(item.indexOf('wel-start-facts')).toBeLessThan(
+        item.indexOf('</a>')
+      );
+    });
+  });
+
   test('the page speaks both languages, id for id', () => {
     expect(Object.keys(ES_LIBRARY).sort()).toEqual(
       Object.keys(EN_LIBRARY).sort()

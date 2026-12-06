@@ -5733,6 +5733,14 @@
     color: var(--accent);
   }
 
+  /* Time and steps, from the Library entry, after the title. */
+  .wel-start-facts {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--weight-normal);
+    color: var(--text-secondary);
+  }
+
   /* --- Five places --------------------------------------------------------- */
 
   .wel-doors {
@@ -5872,8 +5880,14 @@
        choices, and the five places begin below them. */
     .wel-start-go {
       display: inline-flex;
+      flex-wrap: wrap;
       align-items: center;
       min-height: 44px;
+    }
+
+    /* The facts take their own line under the title. */
+    .wel-start-facts {
+      flex: 0 0 100%;
     }
 
     .wel-hero-actions .ui-button {

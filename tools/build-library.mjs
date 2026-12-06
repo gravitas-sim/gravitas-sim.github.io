@@ -45,6 +45,9 @@ export const SEARCH_OUT = 'library/search-index.json';
 export const DOC = 'LIBRARY.md';
 export { FORMAT, FORMAT_VERSION } from '../js/library/format.js';
 import { FORMAT, FORMAT_VERSION } from '../js/library/format.js';
+import { durationText } from '../js/library/card.js';
+import { EN_LIBRARY } from '../js/i18n/en.library.js';
+import { ES_LIBRARY } from '../js/i18n/es.library.js';
 import { currentRevision, withRevision } from '../js/shareState.js';
 import {
   BAND_LENGTH,
@@ -1134,6 +1137,30 @@ const bilingual = ({ en, es }) =>
   `<span class="gs-en">${html(en)}</span><span class="gs-es" lang="es">${html(es)}</span>`;
 
 /**
+ * What a start item says about itself, in one language: how long it takes and
+ * how many steps, in the words the Library's cards use (lib.card.minutes,
+ * lib.card.range, lib.card.steps). Nothing for a fact the entry does not have.
+ */
+function startFacts(entry, messages) {
+  const t = (key, vars = {}) =>
+    messages[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  return [
+    durationText(entry.duration, t),
+    entry.steps && entry.kind !== 'course'
+      ? t('lib.card.steps', { n: entry.steps })
+      : '',
+  ].filter(Boolean);
+}
+
+/** The facts as one static span after the title, or ''. */
+function startFactsSpan(entry) {
+  const en = startFacts(entry, EN_LIBRARY).join(' · ');
+  const es = startFacts(entry, ES_LIBRARY).join(' · ');
+  if (!en && !es) return '';
+  return ` <span class="wel-start-facts">${bilingual({ en, es })}</span>`;
+}
+
+/**
  * Home's recommended start, one per audience (Prompt 162): the committed list
  * in tools/navigation-inventory.json (`firstWeek`), each entry read from the
  * Library so no title or route is restated, and each action a button. A list
@@ -1157,7 +1184,7 @@ export function renderHome(library) {
       entry.kind === 'investigation'
         ? ` data-lesson="${html(entry.id.split(':')[1])}"`
         : '';
-    return `<li class="wel-start-item">${who}<a class="wel-start-go" href="${html(entry.route)}"${lesson}>${bilingual(entry.title)}</a></li>`;
+    return `<li class="wel-start-item">${who}<a class="wel-start-go" href="${html(entry.route)}"${lesson}>${bilingual(entry.title)}${startFactsSpan(entry)}</a></li>`;
   });
   return `<ul class="wel-start">\n${items.join('\n')}\n</ul>`;
 }
