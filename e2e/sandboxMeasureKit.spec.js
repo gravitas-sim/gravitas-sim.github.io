@@ -64,6 +64,9 @@ for (const size of SIZES) {
       await app.waitForBodies();
       await openTools(page, size);
       await enter(page, '#toggleRuler');
+      // On a phone a press that opens a tool closes the drawer, so the scene
+      // is in view to place it; the drawer is opened again to keep a reading.
+      await openTools(page, size);
       await expect(page.locator('#keepRuler')).toBeVisible();
       // The button is named for what it keeps.
       await expect(page.locator('#keepRuler')).toHaveText(/Keep ruler reading/);

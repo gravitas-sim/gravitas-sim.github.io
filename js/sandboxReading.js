@@ -31,7 +31,7 @@ import {
   quantity,
   say,
 } from './notebook/entry.js';
-import { captureToNotebook } from './notebookBridge.js';
+import { captureToNotebook, ensureNotebook } from './notebookBridge.js';
 import { parseNumber } from './answerParse.js';
 import {
   getLocale,
@@ -250,6 +250,13 @@ export function stopwatchSpec() {
 export function rowSpec(label, printed, what = '') {
   return { tool: 'readout', label, what, printed: [{ printed }] };
 }
+
+/**
+ * Have the evidence notebook loaded, so the first press is kept and said at
+ * once rather than after the notebook has been fetched.
+ * @returns {Promise<object>} The notebook's panel and capture modules
+ */
+export const warmNotebook = () => ensureNotebook();
 
 /**
  * Keep one reading: one ledger entry of the existing kind. Refuses, in words,

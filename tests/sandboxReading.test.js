@@ -31,6 +31,7 @@ jest.unstable_mockModule('../js/notebookBridge.js', () => ({
     return true;
   }),
   liveProvenance: () => ({}),
+  ensureNotebook: jest.fn(async () => ({})),
 }));
 jest.unstable_mockModule('../js/notify.js', () => ({
   toast: jest.fn(),

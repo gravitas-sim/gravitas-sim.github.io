@@ -23,12 +23,17 @@ registerMessages('es', ES_KEEP, true);
 
 let kit = null;
 let loading = null;
+let warming = null;
+let warmed = false;
 
 /**
  * Start fetching the reading code. Safe to call as often as is useful.
+ * @param {boolean} [warm] - Also have the evidence notebook in hand, so that a
+ *   press is kept and said at once (switching a tool on does; inspecting a
+ *   body does not, since most are never kept)
  * @returns {Promise<object>} The module of js/sandboxReading.js
  */
-export function loadKit() {
+export function loadKit(warm = false) {
   loading ??= import('./sandboxReading.js').then(
     m => (kit = m),
     err => {
@@ -36,11 +41,18 @@ export function loadKit() {
       throw err;
     }
   );
-  return loading;
+  if (warm)
+    warming ??= loading
+      .then(m => m.warmNotebook())
+      .catch(() => {})
+      .then(() => {
+        warmed = true;
+      });
+  return warm ? warming.then(() => loading) : loading;
 }
 
-/** @returns {boolean} Whether the code that keeps a reading has arrived */
-export const kitReady = () => kit !== null;
+/** @returns {boolean} Whether a press from a tool's button is kept at once */
+export const kitReady = () => warmed;
 
 /**
  * Keep a reading now, from the spec `make(kit)` reads off the screen in this

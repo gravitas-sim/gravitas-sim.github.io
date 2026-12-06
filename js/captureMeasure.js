@@ -831,7 +831,8 @@ export function initCaptureMeasure(ctx) {
     el.onclick = () => {
       toggleTool(name, canvas);
       // The keep buttons say when the code is in (aria-disabled until then).
-      if (isToolActive(name)) loadKit().then(syncToolButtons, () => {});
+      if (isToolActive(name))
+        loadKit(true).then(syncToolButtons, syncToolButtons);
       syncToolButtons();
     };
   };
