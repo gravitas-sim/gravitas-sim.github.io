@@ -652,7 +652,8 @@ const openSavedRecord = (record, source) => {
     applyExtras(named.world);
   }
   window.dispatchEvent(new CustomEvent(EV_SIMULATION_RESET));
-  state.paused = named ? named.world.p === 1 : false;
+  // A loaded world runs, as it always did, whatever the save was doing.
+  state.paused = false;
   updateSpeedDisplay();
   saySaved('opened', record, source);
   return true;

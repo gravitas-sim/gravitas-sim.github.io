@@ -516,7 +516,8 @@ describe('a saved world names its world', () => {
     expect(app.current_scenario_revision).toBe(1);
     expect(world.captureShareState({ kind: 'seeded' }).seed).toBe(seed);
     expect(getSimulationTime()).toBe(12);
-    expect(app.state.paused).toBe(true);
+    // A loaded world runs, as it always did.
+    expect(app.state.paused).toBe(false);
     expect(world.allBodies().map(b => b.name)).toEqual(bodies);
     expect(app.SETTINGS.gravitational_constant).toBe(4.5);
     // A link from it carries the bodies, and is about this scenario.

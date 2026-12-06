@@ -295,7 +295,7 @@ bodies (`v`, `s` the scenario by id, `seed`, `r` at revision 2 or more, `d`, `k`
 (`captureShareState({identityOnly: true})`). Its version is that payload's own
 (`v` 2 or 3, by `linkVersionOf`), so the saved world adds no format and no version
 number: the envelope is the world share link's, in a place that outlives a page.
-Opening a save gives the world its scenario, seed, revision, clock, pause and frame
+Opening a save gives the world its scenario, seed, revision, clock and frame
 back, so a link made from it is about the scenario it came from. A save with no
 `world` (made before) opens as it did and says its scenario, seed and clock were
 not recorded. A `world` with a version above 3, or a revision above the
