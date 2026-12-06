@@ -8,6 +8,7 @@
 // has to meet ("this passed as o, nothing else changed").
 //
 //   node tools/draw-trace.mjs --out base.json --port 47972 [--reduced-motion]
+//                             [--style auto|schematic|rich]
 //   node tools/draw-trace.mjs --compare base.json head.json
 //
 // Run it in each checkout, then compare. Every scene is built from a fixed seed
@@ -56,6 +57,9 @@ async function record(args) {
   const port = Number(arg('--port') || 47972);
   const out = arg('--out');
   const reduced = args.includes('--reduced-motion');
+  // A drawing style to hold while drawing (auto, schematic or rich); the
+  // scene's own build keeps the person's choice, which here is auto.
+  const style = args.includes('--style') ? arg('--style') : null;
   const server = await serveStatic({ root: ROOT, port });
   const browser = await chromium.launch({
     args: [
@@ -82,7 +86,7 @@ async function record(args) {
     timeout: 20000,
   });
   await page.waitForTimeout(1500);
-  const result = await page.evaluate(async () => {
+  const result = await page.evaluate(async style => {
     const ui = await import('/js/ui.js');
     const physics = await import('/js/physics.js');
     const quality = await import('/js/quality.js');
@@ -479,10 +483,14 @@ async function record(args) {
       const rows = [];
       for (const tier of ['full', 'low']) {
         quality.setTier(tier);
+        if (style) ui.SETTINGS.drawing_style = style;
         for (const zoom of [0.05, 0.3, 1, 4, 14, 60]) {
           ui.state.zoom = zoom;
           ui.state.pan = { x: 0, y: 0 };
           log = [];
+          // Gradient numbers restart with every row, so a row's hash does not
+          // depend on how many gradients the rows before it made.
+          gn = 0;
           ops = 0;
           bloomAsked = 0;
           // twice the first frame's worth: the second pass sees the caches warm
@@ -510,7 +518,7 @@ async function record(args) {
       out[sc] = { counts, rows };
     }
     return out;
-  });
+  }, style);
   writeFileSync(out, `${JSON.stringify(result, null, 1)}\n`);
   let total = 0;
   for (const k of Object.keys(result))

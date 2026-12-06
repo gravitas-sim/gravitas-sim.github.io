@@ -62,6 +62,7 @@ import {
   JUPITER_MASS_UNIT,
   DT,
 } from './physics.js';
+import { resolveDrawing } from './drawingStyle.js';
 
 // --- What every drawer shares -------------------------------------------------
 
@@ -170,7 +171,7 @@ const FAMILIES = [
 function beginCrowdFrame() {
   DETAILED.clear();
   trailsThinned = isCrowd() && !!SETTINGS.show_trails;
-  if (!isCrowd() || currentTier() === 'low' || CROWD_DETAIL_CAP <= 0) return;
+  if (!isCrowd() || drawingTier() === 'low' || CROWD_DETAIL_CAP <= 0) return;
   const z = state.zoom || 1;
   const picked = selectedBody();
   // The view's middle in world units: the pan, turned back by a rotating
@@ -214,6 +215,16 @@ function crowdNotes() {
 }
 
 /**
+ * The tier the drawers detail by: 'low' when the device's quality tier is low or
+ * the drawing style in force is schematic, else 'full'. The device's tier is a
+ * ceiling the style cannot raise. The one place a drawer reads either, so the
+ * two styles cannot drift apart (the glow in js/bodyDraw.js asks it too).
+ * @returns {'low'|'full'} What lodFor and the per-body glow are given
+ */
+const drawingTier = () =>
+  resolveDrawing(currentTier(), SETTINGS.drawing_style).tier;
+
+/**
  * How much detail this body is worth, at its current size on screen.
  *
  * One call, so every family uses the same thresholds and the whole scene
@@ -231,7 +242,7 @@ function crowdNotes() {
 const lodOf = (obj, type) => {
   const z = (state && state.zoom) || 1;
   return lodFor(displayRadius(obj.radius, type) * z, {
-    tier: currentTier(),
+    tier: drawingTier(),
     crowded: isCrowd(liveBodyCount),
     detailed: crowdDetail(obj),
   });
@@ -932,6 +943,7 @@ registerBodyDrawers({
 export {
   drawRadius,
   lodOf,
+  drawingTier,
   CROWD_DETAIL_CAP,
   CROWD_TRAIL_BODIES,
   setCrowdCaps,

@@ -227,7 +227,15 @@ export const SETTING_ITEMS = Object.freeze([
   },
 
   // Visuals: one section. Trails, then the overlays drawn on the bodies, then
-  // the black holes' effects, then the sky and the colors.
+  // the black holes' effects, then the sky and the colors. The drawing style
+  // leads: how much detail every body is drawn with.
+  {
+    section: 'visuals',
+    labelId: 'settings.label.drawingStyle',
+    key: 'drawing_style',
+    type: 'option',
+    options: ['auto', 'schematic', 'rich'],
+  },
   {
     section: 'visuals',
     labelId: 'settings.label.showTrails',

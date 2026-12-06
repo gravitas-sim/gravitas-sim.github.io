@@ -34,6 +34,7 @@ import {
   wireMore,
 } from './settingsSchema.js';
 import { SETTINGS, DEFAULT_SETTINGS } from './appState.js';
+import { personalStyle } from './drawingStyle.js';
 import { formatTime } from './units.js';
 import { trailSpanTime } from './trailSpan.js';
 
@@ -527,6 +528,8 @@ const buildSettingsMenu = ({ keep = false } = {}) => {
   settingsGrid.innerHTML = '';
   if (!keep) {
     localSettings = JSON.parse(JSON.stringify(SETTINGS));
+    // The row shows the person's own choice; a lesson's pin is not theirs to edit.
+    localSettings.drawing_style = personalStyle();
     pendingCourseLevel = getCourseLevel();
   }
 

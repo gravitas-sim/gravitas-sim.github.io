@@ -39,6 +39,7 @@ import {
 } from './appState.js';
 import { bumpWorldGeneration, resetConservationBaseline } from './physics.js';
 import { withSeed } from './rng.js';
+import { keptStyle } from './drawingStyle.js';
 import {
   BUILDER_TYPES,
   SYSTEM_TYPES,
@@ -945,6 +946,7 @@ export function installSystem(system, kit) {
   setSettings({
     ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
     quality_tier: SETTINGS.quality_tier ?? DEFAULT_SETTINGS.quality_tier,
+    ...keptStyle(),
     ...system.settings,
     preset_scenario: 'None',
   });
