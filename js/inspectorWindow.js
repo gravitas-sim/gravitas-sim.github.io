@@ -39,6 +39,7 @@ import {
 } from './physics.js';
 import { debugLog } from './utils.js';
 import { starLookReady, loadStarLook } from './bodyDrawSky.js';
+import { smallLookReady, loadSmallLook } from './smallLook.js';
 import {
   objectInfoFor,
   wireInspectorOverlayToggles,
@@ -74,6 +75,7 @@ let door = {
  * @param {string} type - Type of object (BlackHole, Star, Planet, etc.)
  */
 const STAR_LOOK_TYPES = new Set(['Star', 'NeutronStar', 'WhiteDwarf']);
+const SMALL_LOOK_TYPES = new Set(['Comet', 'Asteroid']);
 let starLookSettled = false;
 
 export const showObjectInspector = (object, type) => {
@@ -108,10 +110,17 @@ export const showObjectInspector = (object, type) => {
   state.selectedObject = { object, type };
 
   // A star, white dwarf or neutron star has rows whose words are fetched on the
-  // first such selection (js/bodyDrawSky.js loadStarLook). The card opens when
-  // they are here, so no row ever shows a raw key; if the fetch fails it opens
-  // without them and they appear when a later try lands.
-  if (STAR_LOOK_TYPES.has(type) && !starLookReady() && !starLookSettled) {
+  // first such selection (js/bodyDrawSky.js loadStarLook), and a comet or an
+  // asteroid likewise (js/smallLook.js loadSmallLook). The card opens
+  // when they are here, so no row ever shows a raw key; if the fetch fails it
+  // opens without them and they appear when a later try lands.
+  const lookLoad =
+    STAR_LOOK_TYPES.has(type) && !starLookReady()
+      ? loadStarLook
+      : SMALL_LOOK_TYPES.has(type) && !smallLookReady()
+        ? loadSmallLook
+        : null;
+  if (lookLoad && !starLookSettled) {
     const open = () => {
       starLookSettled = true;
       try {
@@ -121,7 +130,7 @@ export const showObjectInspector = (object, type) => {
         starLookSettled = false;
       }
     };
-    loadStarLook().then(open, open);
+    lookLoad().then(open, open);
     return;
   }
 

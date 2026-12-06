@@ -24,10 +24,11 @@ import { t, onLocaleChange } from './i18n/index.js';
 import { lightingNotes } from './bodyDraw.js';
 import { drawnLabels } from './bodyLabels.js';
 import { crowdNotes, skyNotes } from './bodyDrawSky.js';
+import { smallNotes, sceneNotes } from './smallLook.js';
 
 // For the inspector's Appearance disclosure, which loads lazily and must not
 // import the drawing modules itself (js/inspectorView.js says why).
-registerCommands({ lightingNotes, skyNotes });
+registerCommands({ lightingNotes, skyNotes, smallNotes });
 let sizes = 0;
 let scene = null;
 export function loadSceneWords() {
@@ -173,6 +174,11 @@ export function summaryText() {
       selected.kind === 'WhiteDwarf')
   ) {
     parts.push(...skyNotes(selected));
+  } else if (
+    selected &&
+    (selected.kind === 'Comet' || selected.kind === 'Asteroid')
+  ) {
+    parts.push(...smallNotes(selected));
   }
 
   const named = drawnLabels();
@@ -181,6 +187,7 @@ export function summaryText() {
       t('summary.labels', { list: named.join(t('summary.listSeparator')) })
     );
   parts.push(...crowdNotes().map(n => `${n}.`));
+  parts.push(...sceneNotes());
 
   // The stage of a star's life, where a lesson is drawing one. The canvas is
   // showing a collapsing cloud, a wind, or the remains of an explosion, and
