@@ -84,7 +84,7 @@ export const ES_SETTINGSHELP = {
   'setHelp.show_ambient_lighting':
     'Pinta el fondo con un degradado suave, de azul muy oscuro arriba a casi negro abajo; desactivada, el fondo es oscuro y uniforme. No ilumina ni sombrea los cuerpos. Surte efecto de inmediato.',
   'setHelp.dynamic_object_properties':
-    'Cambia el color de un cuerpo cuando se acerca a unos cientos de unidades de un agujero negro, para que los acercamientos destaquen. Es solo un efecto de dibujo: no cambia el movimiento. Surte efecto de inmediato.',
+    'Cambia el color de un cuerpo hacia el rojo (blanco para estrellas de neutrones y enanas blancas, naranja para los restos) cuando se acerca a menos de 20 radios del modelo de un agujero negro, para que los acercamientos destaquen. Sirve para destacar, no indica temperatura: no se calcula ningún calentamiento ni corrimiento al rojo, y el movimiento no cambia. El cambio se desvanece de forma continua, de total en el centro del agujero a cero a 20 radios; el radio del modelo es el tamaño dibujado, no 2GM/c^2. Surte efecto de inmediato.',
   'setHelp.planet_base_color':
     'Color de las trazas de los planetas (en el modo «Por tipo») y de los restos cuando un agujero negro se traga un planeta, para los planetas a los que el escenario no ha dado color. Surte efecto de inmediato.',
   'setHelp.interactive_add':

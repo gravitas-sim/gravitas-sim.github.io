@@ -873,7 +873,7 @@ export const EN = {
   'settings.label.showBhJets': 'Show BH Jets',
   'settings.label.starDensity': 'Star Field Density',
   'settings.label.showAmbientLighting': 'Ambient Lighting',
-  'settings.label.dynamicObjectProperties': 'Dynamic Object Colors',
+  'settings.label.dynamicObjectProperties': 'Color shift near black holes',
   'settings.label.planetBaseColor': 'Planet Trail Color',
   'settings.label.interactiveAdd': 'Interactive Add',
   'settings.label.followMode': 'Follow Mode',
