@@ -724,7 +724,7 @@ export const LINKS = [
     prefix: '(none)',
     versions: 'v1 (read), v2 (written), v3 (written, new)',
     written:
-      'v3 only for a scenario at revision 2 or more (none is yet); every other link is v2 (or v1, from the build tools) with the bytes it always had',
+      'v3 only for a scenario at revision 2 or more; every other link is v2 (or v1, from the build tools). A link from the share dialog also carries `k` (the settings as built) and, with "include the time", `x.clock`; an older build ignores both and rebuilds what it rebuilt before (tests/compat/worldLink.test.js)',
     old: 'a 2.0.0 or 3.0 build refuses a v3 link: "This link was made by a newer version of Gravitas"',
   },
 ];

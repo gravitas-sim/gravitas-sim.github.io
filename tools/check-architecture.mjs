@@ -197,6 +197,7 @@ const LAYERS = [
       /^js\/offline\.js$/,
       /^js\/referenceFrame\.js$/,
       /^js\/experiments\/canonicalState\.js$/,
+      /^js\/experiments\/variableKeys\.js$/,
     ],
   },
   {
