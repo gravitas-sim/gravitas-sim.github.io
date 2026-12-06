@@ -39,7 +39,7 @@ export const EN_WORLDSHARE = {
   'worldShare.paused': 'It opens paused.',
   'worldShare.frame': 'The reference frame: {frame}.',
   'worldShare.frame.world': 'the world frame',
-  'worldShare.frame.barycenter': 'the barycentre',
+  'worldShare.frame.barycenter': 'the barycenter',
   'worldShare.frame.object': 'an object',
   'worldShare.observer': 'The observing angle, star and distance you set.',
   'worldShare.tools': 'Which measurement tools are out.',
