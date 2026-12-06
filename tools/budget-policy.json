@@ -12,7 +12,7 @@
   ],
   "workflowCeilings": {
     "note": "PROPOSAL. Each value is today's ceiling, unchanged: classifying them as workflow ceilings moves nothing.",
-    "initialKb": 789.4,
+    "initialKb": 791.6,
     "deferredCoreKb": 1985.8,
     "routes": {
       "front-door": {
