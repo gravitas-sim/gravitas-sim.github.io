@@ -22,6 +22,23 @@ const INPUTS = [
 
 const MORE = { en: 'All properties', es: 'Todas las propiedades' };
 
+/** Wait until an element has stopped moving: its box is the same on three frames. */
+const still = (page, selector) =>
+  page.waitForFunction(
+    sel => {
+      const el = document.querySelector(sel);
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      const key = [r.left, r.top, r.width, r.height].join();
+      const w = window.__still || (window.__still = { key: '', n: 0 });
+      w.n = w.key === key ? w.n + 1 : 0;
+      w.key = key;
+      return w.n >= 3;
+    },
+    selector,
+    { polling: 'raf' }
+  );
+
 /** Press a control the way this input does. */
 async function press(page, input, selector) {
   const el = page.locator(selector).first();
@@ -45,7 +62,7 @@ async function reach(page, input, section) {
     if (!open) {
       await press(page, input, '#mobileMenuToggle');
       // The drawer slides in; a finger lands where the control will be.
-      await page.waitForTimeout(500);
+      await still(page, '#undoBtn');
     }
   }
   if (section) {
@@ -143,7 +160,7 @@ for (const input of INPUTS) {
         );
 
         // The card does not lie over the body (at either width).
-        await page.waitForTimeout(300);
+        await still(page, '#objectInspector');
         const under = await page.evaluate(async wanted => {
           const p = await import('/js/physics.js');
           const body = [...p.planets, ...p.gas_giants].find(
