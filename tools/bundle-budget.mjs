@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 796.0,
+    limit: 795.7,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -168,7 +168,7 @@ const BUDGETS = [
       '\n\nSaving and sharing a world, after the variable-key rule moved to its own module (D-R4-479-CI-02): raised from 791.6 to 791.7 KB, the measurement by CI of the branch (head 697ce51db): 810,670 bytes (791.67 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nSaving and sharing a world, after Load said what opened and offered Undo in one message (D-R4-479-CI-04): raised from 791.7 to 791.8 KB, the measurement by CI of the branch (head c7bc231de): 810,801 bytes (791.80 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox measure kit (D-R4-480-CI-01): raised from 791.8 to 793.5 KB, the measurement by CI of the branch (head fe8bb4e04): 812,470 bytes (793.43 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe small-body drawing (D-R4-472-CI-01): raised from 793.5 to 796.0 KB, the production build of the branch by the merge queue (head 2b11de779), which matched CI to the byte on the previous change: 815,048 bytes (795.95 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe small-body drawing (D-R4-472-CI-01): raised from 793.5 to 795.7 KB, the production build of the branch (head 72b54fb88) after the drawing code was kept in its start-up chunk: 814,721 bytes (795.63 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
@@ -846,7 +846,7 @@ const BUDGETS = [
       '\n\nThe variable star lessons (D-R4-385-CI-01): raised from 3394.6 to 3399.6 KB, the measurement by CI of the branch (head 2d38120cb) with every earlier lesson change already in v4: 3,481,114 bytes gzipped (3399.53 KB), rounded up to 0.1 KB, a grant of 5.0 KB with the cumulative cap raised from 1408.8 to 1413.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox measure kit (D-R4-480-CI-03): raised from 3405.6 to 3417.5 KB, the measurement by CI of the branch (head 3be66974a): 3,499,465 bytes gzipped (3417.45 KB), rounded up to 0.1 KB, a grant of 11.9 KB with the cumulative cap raised from 1419.8 to 1431.7 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe small-body drawing (D-R4-472-CI-02): raised from 3417.5 to 3420.1 KB, the production build of the branch by the merge queue (head 2b11de779), which matched CI to the byte on the previous change: 3,502,166 bytes gzipped (3420.08 KB), rounded up to 0.1 KB, a grant of 2.6 KB with the cumulative cap raised from 1431.7 to 1434.3 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe small-body drawing (D-R4-472-CI-02): raised from 3417.5 to 3420.1 KB, the production build of the branch by the merge queue (head 2b11de779): 3,502,166 bytes gzipped (3420.08 KB), rounded up to 0.1 KB (the build of head 72b54fb88, after the start-up chunk was removed, measures 3420.0 KB and passes), a grant of 2.6 KB with the cumulative cap raised from 1431.7 to 1434.3 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 
