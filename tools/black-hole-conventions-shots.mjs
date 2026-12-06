@@ -55,6 +55,11 @@ const CASES = [
   },
   { id: 'gw150914', scenario: 'gw150914', zoom: 1.7 },
 ];
+/** Extra views for the tint, where a large hole's reach is widest. */
+const TINT_CASES = [
+  { id: 'supermassive-bh', scenario: 'supermassive-bh', zoom: 1.5 },
+  { id: 'galactic-collision', scenario: 'galactic-collision', zoom: 1.5 },
+];
 const VIEWPORTS = [
   { id: '1366x800', width: 1366, height: 800 },
   { id: '375x812', width: 375, height: 812 },
@@ -77,7 +82,7 @@ function jobs() {
   if (SET === 'decision') {
     const v = VIEWPORTS[0];
     const out = [];
-    for (const c of [CASES[0], CASES[1], CASES[2]]) {
+    for (const c of [CASES[0], CASES[1], CASES[2], ...TINT_CASES]) {
       for (const tint of ['on', 'off']) {
         out.push({
           c,

@@ -517,3 +517,72 @@ describe('the energy chart is built once, for the element that is on screen', ()
     }
   });
 });
+
+describe('a black hole’s Appearance block lists what each part is', () => {
+  const hole = conventions =>
+    view({
+      icon: '⚫',
+      name: 'Hole',
+      kind: 'BLACK HOLE',
+      appearance: {
+        title: 'Appearance and environment',
+        note: 'How this black hole is drawn.',
+        environmentLabel: 'Surroundings',
+        environment: 'accreting',
+        environments: [{ value: 'accreting', label: 'Accreting — a disk' }],
+        inclinationLabel: 'Disk tilt',
+        inclinationDeg: 62,
+        explainLabel: 'Explain this view',
+        explain: false,
+        scaleNote: 'The drawn size is compressed.',
+        conventions,
+      },
+    });
+
+  test('one line a part, each with what holds it, and the line for what is not shown', () => {
+    const root = mount(
+      hole({
+        title: 'What is modeled in this picture',
+        intro:
+          'Each part is modeled, drawn to a stated scale, or illustration.',
+        rows: [
+          {
+            label: 'Horizon size',
+            statusLabel: 'drawn to a stated scale',
+            text: 'Compressed.',
+          },
+          { label: 'Not shown', statusLabel: '', text: 'No lensing.' },
+        ],
+      })
+    );
+    const items = root.querySelectorAll('.insp-conventions li');
+    expect(items).toHaveLength(2);
+    expect(items[0].textContent).toBe(
+      'Horizon size (drawn to a stated scale): Compressed.'
+    );
+    // A row with no status of its own has no empty parentheses.
+    expect(items[1].textContent).toBe('Not shown: No lensing.');
+    const list = root.querySelector('.insp-conventions');
+    const title = root.querySelector('#bhConventionsTitle');
+    expect(list.getAttribute('aria-labelledby')).toBe('bhConventionsTitle');
+    expect(title.textContent).toBe('What is modeled in this picture');
+  });
+
+  test('before the words have loaded the block is the one it was', () => {
+    const root = mount(hole(null));
+    expect(root.querySelector('.insp-conventions')).toBeNull();
+    expect(root.querySelector('#bhExplain')).toBeTruthy();
+  });
+
+  test('the words are escaped', () => {
+    const root = mount(
+      hole({
+        title: 'T',
+        intro: 'I',
+        rows: [{ label: '<b>x</b>', statusLabel: '', text: '<i>y</i>' }],
+      })
+    );
+    expect(root.querySelector('.insp-conventions b')).toBeNull();
+    expect(root.querySelector('.insp-conventions i')).toBeNull();
+  });
+});
