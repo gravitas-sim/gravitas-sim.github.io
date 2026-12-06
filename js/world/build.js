@@ -2059,12 +2059,7 @@ export const buildWorld = ctx => {
     // the display masses from the mass it is handed, so all four are set; each body is
     // persistent because investigations match bodies between samples by identity.
     const published = d => ({
-      type:
-        d.kind === 'star'
-          ? 'Star'
-          : d.kind === 'gasGiant'
-            ? 'GasGiant'
-            : 'Planet',
+      type: { star: 'Star', gasGiant: 'GasGiant' }[d.kind] ?? 'Planet',
       ctor: d.kind === 'star' ? d.mass / SOLAR_MASS_UNIT : 1,
       pos: d.pos,
       vel: d.vel,
@@ -2077,6 +2072,7 @@ export const buildWorld = ctx => {
         radius: d.radius,
         baseColor: d.color,
         persistent: true,
+        ...(d.drawAs && { drawAs: d.drawAs, giantType: d.giantType }),
       },
     });
     const geometryRules = {

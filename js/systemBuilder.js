@@ -431,12 +431,6 @@ function bodyFieldset(row, index) {
     )
   );
 
-  const radius = textInput(row.type === 'BlackHole' ? '' : row.radius);
-  radius.disabled = row.type === 'BlackHole';
-  grid.append(
-    fieldRow(row, 'radius', t('builder.field.radius'), radius, radiusHint(row))
-  );
-
   if (index > 0) {
     grid.append(
       fieldRow(
@@ -489,6 +483,14 @@ function bodyFieldset(row, index) {
     remove.textContent = t('builder.remove', { name: displayName(row, index) });
     set.append(remove);
   }
+
+  // Last: it is optional (blank takes the type's own radius at this mass), so
+  // the fields a build needs come first and focus reaches them first.
+  const radius = textInput(row.type === 'BlackHole' ? '' : row.radius);
+  radius.disabled = row.type === 'BlackHole';
+  grid.append(
+    fieldRow(row, 'radius', t('builder.field.radius'), radius, radiusHint(row))
+  );
   return set;
 }
 
@@ -1244,5 +1246,11 @@ export async function openSystemBuilder({ kit, trigger } = {}) {
   setStatus('');
   renderBodies();
   refresh();
-  openDialog(panel, { trigger, initialFocus: '#systemBuilderTemplate' });
+  // A modal over an inert page, as Settings is (its Tab already stays inside
+  // it, and the controls behind it were still pressable by a pointer).
+  openDialog(panel, {
+    isolate: true,
+    trigger,
+    initialFocus: '#systemBuilderTemplate',
+  });
 }

@@ -870,3 +870,125 @@ export function spriteFor(kind, rgb, radiusPx, paint) {
 
 /** How many sprites are currently cached. For tests and the perf probe. */
 export const spriteCacheSize = () => sprites.size;
+
+// --- Giant planets: colour, ring shadow, presentation class -------------------
+//
+// Pure arithmetic for js/bodyDraw.js's giant drawer, kept here so a test can
+// reach it without a canvas.
+
+/** The half-width of the ring shadow when no radii are to hand, in radians. */
+export const RING_SHADOW_FALLBACK = 0.42;
+
+/**
+ * The half-width of the planet's shadow across its rings, in radians.
+ *
+ * The half-angle of the shadow of a sphere of radius `planetR` for a distant
+ * light, seen from the ring's edge at `ringR`: asin(planetR / ringR). Both are
+ * drawn radii, so this is a drawing of a shadow, not a calculation of one: no
+ * ring plane, light distance or ring thickness enters it. Without usable radii
+ * (a ring edge inside the planet, a non-number) it is the fixed wedge.
+ *
+ * @param {number} planetR - The planet's drawn radius
+ * @param {number} ringR - The ring's outer edge, same unit
+ * @returns {number} Radians, in (0, pi/2], or RING_SHADOW_FALLBACK
+ */
+export function ringShadowHalfAngle(planetR, ringR) {
+  if (!(planetR > 0) || !(ringR > planetR) || !Number.isFinite(ringR)) {
+    return RING_SHADOW_FALLBACK;
+  }
+  return Math.asin(planetR / ringR);
+}
+
+/**
+ * The ellipse parameter at which the ring shadow is centred.
+ *
+ * The ring is drawn as ellipse(R cos t, R flatten sin t) in a frame turned by
+ * `ringAngle`. The shadow falls away from the light, so its centre is the point
+ * of that ellipse that lies in the screen direction opposite the light. For a
+ * flattened ring that is t = atan2(ay / flatten, ax), not the screen angle
+ * itself, which would slide the shadow off the line from the light.
+ *
+ * @param {{x: number, y: number}} light - Unit vector toward the light
+ * @param {number} ringAngle - The ring frame's rotation, radians
+ * @param {number} flatten - Minor over major axis, in (0, 1]
+ * @returns {number} Parameter t, radians
+ */
+export function ringShadowCentre(light, ringAngle, flatten) {
+  const c = Math.cos(-ringAngle);
+  const s = Math.sin(-ringAngle);
+  // Away from the light, in the ring's own frame.
+  const ax = -(light.x * c - light.y * s);
+  const ay = -(light.x * s + light.y * c);
+  return Math.atan2(ay / (flatten > 0 ? flatten : 1), ax);
+}
+
+/** The colours a giant is drawn in, by class: base, band and highlight. */
+export const GIANT_CLASS_PALETTE = Object.freeze({
+  brown_dwarf: {
+    base: '#8B4513',
+    band: 'rgba(139, 69, 19, 0.6)',
+    highlight: 'rgba(160, 82, 45, 0.4)',
+  },
+  super_jupiter: {
+    base: '#DAA520',
+    band: 'rgba(218, 165, 32, 0.5)',
+    highlight: 'rgba(255, 215, 0, 0.3)',
+  },
+  jupiter_like: {
+    base: '#D2B48C',
+    band: 'rgba(160, 82, 45, 0.5)',
+    highlight: 'rgba(210, 180, 140, 0.3)',
+  },
+  neptune_like: {
+    base: '#4169E1',
+    band: 'rgba(65, 105, 225, 0.5)',
+    highlight: 'rgba(100, 149, 237, 0.3)',
+  },
+  mini_neptune: {
+    base: '#87CEEB',
+    band: 'rgba(135, 206, 235, 0.5)',
+    highlight: 'rgba(173, 216, 230, 0.3)',
+  },
+});
+
+const GIANT_HEX = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i;
+
+/**
+ * The colours to draw a giant in.
+ *
+ * An authored `baseColor` wins, as it does for a planet, and the band and
+ * highlight tints derive from it (bands darker, highlights lighter). A giant
+ * with none keeps its class colours exactly. An unreadable colour counts as
+ * none.
+ *
+ * @param {?string} baseColor - The scenario's colour, if it set one
+ * @param {?string} giantType - The mass class
+ * @returns {{base: string, band: string, highlight: string, authored: boolean}}
+ */
+export function giantPalette(baseColor, giantType) {
+  const m = typeof baseColor === 'string' ? GIANT_HEX.exec(baseColor) : null;
+  if (!m) {
+    const own =
+      GIANT_CLASS_PALETTE[giantType] || GIANT_CLASS_PALETTE.mini_neptune;
+    return { ...own, authored: false };
+  }
+  const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16));
+  const dark = scaleRgb({ r, g, b }, 0.62);
+  const lift = v => Math.round(v + (255 - v) * 0.35);
+  return {
+    base: baseColor,
+    band: `rgba(${dark.r}, ${dark.g}, ${dark.b}, 0.5)`,
+    highlight: `rgba(${lift(r)}, ${lift(g)}, ${lift(b)}, 0.3)`,
+    authored: true,
+  };
+}
+
+/**
+ * The kind a body is drawn as: its `drawAs` if it carries one, else its kind.
+ * A presentation class only; the model class, and so every count and rule that
+ * reads `kind`, is unchanged.
+ *
+ * @param {{kind?: string, drawAs?: string}} o - A body
+ * @returns {string} A drawer key
+ */
+export const presentedKind = o => (o && (o.drawAs || o.kind)) || '';

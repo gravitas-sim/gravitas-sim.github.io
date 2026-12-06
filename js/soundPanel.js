@@ -349,7 +349,12 @@ function positionSoundPanel() {
   const btn = document.getElementById('sonificationToggle');
   if (!panel || !btn || panel.hidden) return;
   const r = btn.getBoundingClientRect();
-  const w = panel.offsetWidth || 280;
+  // The panel's text is written after it is first placed, so its width can
+  // still grow to its maximum; it is placed as if it had. On a phone a panel
+  // left at its button's position was cut off at the right edge.
+  const maxWidth = Math.min(320, window.innerWidth - 16);
+  panel.style.maxWidth = `${maxWidth}px`;
+  const w = Math.max(panel.offsetWidth || 280, maxWidth);
   const left = Math.max(8, Math.min(window.innerWidth - w - 8, r.left));
   panel.style.left = `${left}px`;
   panel.style.top = `${Math.min(window.innerHeight - 40, r.bottom + 6)}px`;
