@@ -513,7 +513,9 @@ body and its primary (the rule the barycenter marker uses), heavier body first.
 Frames are view state: the integrator stays in the world frame, and no
 trajectory, default or saved format changes. Links carry the first three
 frames as before; the pair and rotating frames are written as the world frame,
-and the share dialog says so.
+and the share dialog says so. They would be carried only by a later version of
+link extras (`x`), because a frame mode an older build does not know cannot be
+ignored (`SCENARIO_REVISIONS.md`, "What a link carries").
 
 ### Who reads the frame (listed before any edit)
 
