@@ -6715,6 +6715,9 @@
     text-transform: uppercase;
     color: var(--text-muted);
     cursor: pointer;
+    /* A target of at least 24 px at any width, the text centred in it. */
+    min-height: 24px;
+    line-height: 24px;
   }
   .insp-appearance-note {
     font-size: var(--text-xs);
