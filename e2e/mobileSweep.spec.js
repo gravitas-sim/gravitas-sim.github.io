@@ -59,10 +59,15 @@ export const SIZES = [
 async function openState(page, controls) {
   for (const sel of controls) {
     const target = page.locator(sel).first();
+    // A control a press has just opened (a list that arrives a moment later)
+    // is waited for before the menu is taken to be shut.
+    await target.waitFor({ state: 'visible', timeout: 1500 }).catch(() => {});
     if (!(await target.isVisible())) {
       const menu = page.locator('#mobileMenuToggle');
       if (await menu.isVisible()) await menu.tap();
     }
+    // A control low in the menu is centred first, clear of the fixed footer.
+    await target.evaluate(el => el.scrollIntoView({ block: 'center' }));
     await target.tap();
   }
 }

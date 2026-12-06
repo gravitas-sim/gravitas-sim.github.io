@@ -1166,11 +1166,7 @@
         "surface": "sandbox",
         "path": "/",
         "open": ["#railState", "#railBodies", "#bodiesNext"],
-        "touchOpen": [
-          "#railState",
-          "#railBodies",
-          "#bodiesList [role=\"option\"]"
-        ],
+        "touchOpen": ["#railState", "#railBodies", "#bodiesNext"],
         "ledger": "dialog:object-inspector",
         "settled": "#objectInspector button[data-window=\"move\"]",
         "task": "Open all of the selected body's properties.",
