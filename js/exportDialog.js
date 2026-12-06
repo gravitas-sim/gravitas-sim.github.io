@@ -258,7 +258,12 @@ function download(row) {
     const scenario =
       current_scenario_name ||
       (SETTINGS.preset_scenario !== 'None' ? SETTINGS.preset_scenario : '');
-    downloadCsv(built.csv, csvFilename(row.key, scenario));
+    // A file written to disk begins with its header block where its builder
+    // has one; the table the dialog shows is built from `csv` alone.
+    downloadCsv(
+      `${built.header ?? ''}${built.csv}`,
+      csvFilename(row.key, scenario)
+    );
     toast(
       built.truncated
         ? t('export.truncated', { n: built.rows })

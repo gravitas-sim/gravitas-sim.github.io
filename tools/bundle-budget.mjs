@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 789.4,
+    limit: 793.5,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -163,12 +163,16 @@ const BUDGETS = [
       '\n\nThe gas giant drawing (D-R4-470-CI-01): raised from 781.6 to 784.3 KB, the measurement by CI of the branch (head 4df98d07f): 803,079 bytes (784.25 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox workspace rollout (D-R4-483-CI-01): raised from 784.3 to 786.1 KB, the measurement by CI of the branch (head d0bea31d2): 804,883 bytes (786.02 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe star, white dwarf and neutron star drawing (D-R4-471-CI-01): raised from 786.1 to 791.9 KB, the measurement by CI of the branch (head 4e30c934b): 810,813 bytes (791.81 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe star and remnant words load on the first selection (D-R4-471-CI-03): lowered from 791.9 to 789.4 KB, the measurement by CI of the branch (head da4f8d399): 808,311 bytes (789.37 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe star and remnant words load on the first selection (D-R4-471-CI-03): lowered from 791.9 to 789.4 KB, the measurement by CI of the branch (head da4f8d399): 808,311 bytes (789.37 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nSaving and sharing a world (D-R4-479-CI-01): raised from 789.4 to 791.6 KB, the measurement by CI of the branch (head 27a727468): 810,576 bytes (791.58 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nSaving and sharing a world, after the variable-key rule moved to its own module (D-R4-479-CI-02): raised from 791.6 to 791.7 KB, the measurement by CI of the branch (head 697ce51db): 810,670 bytes (791.67 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nSaving and sharing a world, after Load said what opened and offered Undo in one message (D-R4-479-CI-04): raised from 791.7 to 791.8 KB, the measurement by CI of the branch (head c7bc231de): 810,801 bytes (791.80 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox measure kit (D-R4-480-CI-01): raised from 791.8 to 793.5 KB, the measurement by CI of the branch (head fe8bb4e04): 812,470 bytes (793.43 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3405.6,
+    limit: 3417.5,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -839,7 +843,8 @@ const BUDGETS = [
       '\n\nThe crater lessons (D-R4-392-CI-01): raised from 3383.3 to 3384.8 KB, the measurement by CI of the branch (head 1468dc115) with every earlier lesson change already in v4: 3,465,979 bytes gzipped (3384.75 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised to 1399.0 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe greenhouse lessons (D-R4-387-CI-01): raised from 3384.8 to 3394.6 KB, the measurement by CI of the branch (head 27e85c831) with every earlier lesson change already in v4: 3,476,063 bytes gzipped (3394.59 KB), rounded up to 0.1 KB, a grant of 9.8 KB with the cumulative cap raised to 1408.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe variable star lessons (D-R4-385-CI-01): raised from 3394.6 to 3399.6 KB, the measurement by CI of the branch (head 2d38120cb) with every earlier lesson change already in v4: 3,481,114 bytes gzipped (3399.53 KB), rounded up to 0.1 KB, a grant of 5.0 KB with the cumulative cap raised from 1408.8 to 1413.8 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox measure kit (D-R4-480-CI-03): raised from 3405.6 to 3417.5 KB, the measurement by CI of the branch (head 3be66974a): 3,499,465 bytes gzipped (3417.45 KB), rounded up to 0.1 KB, a grant of 11.9 KB with the cumulative cap raised from 1419.8 to 1431.7 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 

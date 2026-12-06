@@ -36,6 +36,8 @@ import {
   show_enhanced_scenario_info,
   save_simulation_state,
   load_simulation_state,
+  savedRecord,
+  openSavedFile,
   captureShareState,
   applyShareState,
   markWorldTouched,
@@ -1169,6 +1171,8 @@ registerCommands({
   loadSceneWords,
   captureShareState,
   applyShareState,
+  savedRecord,
+  openSavedFile,
   addBodyFromState,
   initialize_simulation,
   show_enhanced_scenario_info,
@@ -1230,6 +1234,9 @@ document.addEventListener('DOMContentLoaded', () => {
     resetSimulationTime();
     resetAbsorptionAccounting();
     resetConservationBaseline();
+    // An empty world is not what the scenario builds, so a link to it carries
+    // its bodies (none), as a link to a world with a body deleted does.
+    markWorldTouched();
 
     // Reset view to default
     state.zoom = 1.0 * (state.viewScale || 1);

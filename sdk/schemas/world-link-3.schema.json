@@ -27,6 +27,9 @@
     "d": {
       "type": "object"
     },
+    "k": {
+      "type": "object"
+    },
     "a": {
       "type": "object"
     },

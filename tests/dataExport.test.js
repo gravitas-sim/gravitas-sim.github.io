@@ -279,6 +279,34 @@ describe('the trajectory file', () => {
     expect(table).toHaveLength(5);
   });
 
+  test('carries its header block beside the table, not in it: the rows are unchanged', () => {
+    frames.list = [
+      { t: 0, bodies: [star(), body()] },
+      { t: 1, bodies: [star(), body({ y: 10 })] },
+    ];
+    const { csv, header } = trajectoryCsv();
+    expect(parse(csv)[0]).toEqual(TRAJECTORY_COLUMNS);
+    expect(
+      header
+        .split('\n')
+        .filter(Boolean)
+        .every(l => l.startsWith('# '))
+    ).toBe(true);
+    expect(header).toMatch(/# seed: /);
+    expect(header).toMatch(/# scenario: /);
+    expect(header).toMatch(/# sampling: one row per body per recorded frame/);
+    expect(header).toMatch(/the first row is at t = /);
+    // The file is the block and then the same table, and stripping the
+    // comment lines gives the table back.
+    const file = `${header}${csv}`;
+    expect(
+      file
+        .split('\n')
+        .filter(l => !l.startsWith('#'))
+        .join('\n')
+    ).toBe(csv);
+  });
+
   test('leaves out bodies that have been destroyed', () => {
     // A merged body keeps a row in the ring buffer with alive = 0. Writing it
     // would put a frozen point in the middle of a series a student is fitting.

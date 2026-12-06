@@ -171,9 +171,9 @@ their ceilings:
 | Module | Lines | Ceiling |
 | --- | ---: | ---: |
 | `js/data/instructorContent.js` | 6,767 | 6,767 |
-| `js/i18n/es.rest.js` | 3,510 | 3,510 |
+| `js/i18n/es.rest.js` | 3,514 | 3,514 |
 | `js/data/investigations/observing-sequence.js` | 3,341 | 3,341 |
-| `js/i18n/en.rest.js` | 3,137 | 3,137 |
+| `js/i18n/en.rest.js` | 3,140 | 3,140 |
 | `js/data/investigations/measurement-sequence.js` | 3,041 | 3,041 |
 | `js/investigations.js` | 2,908 | 2,908 |
 | `js/data/investigations/depth/measurement-sequence.js` | 2,710 | 2,710 |

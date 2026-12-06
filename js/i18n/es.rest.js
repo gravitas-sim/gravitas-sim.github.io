@@ -2897,6 +2897,10 @@ export const ES_REST = {
   'nb.source.stellar-lab': 'Laboratorio estelar',
   'nb.source.lesson-reading': 'Lectura de una investigación',
   'nb.reading.note': 'Tal como se imprime: {text}',
+  'nb.source.sandbox-reading': 'Lectura del laboratorio libre',
+  'nb.sandboxReading.what': 'Medido: {what}.',
+  'nb.sandboxReading.resolution':
+    'Colocado con una resolución de {resolution} con este zoom.',
   'nb.source.binary-orbit': 'Órbita binaria',
   'nb.source.observatory': 'Medida en el Observatorio',
   'nb.source.inference-fit': 'Ajuste del núcleo de inferencia',
