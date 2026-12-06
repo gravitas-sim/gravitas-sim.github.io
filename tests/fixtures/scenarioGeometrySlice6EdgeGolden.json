@@ -261,7 +261,7 @@
       "gas_giants": "4:28a89e02",
       "asteroids": "16:88b291f5",
       "comets": "10:52686ec9",
-      "neutron_stars": "2:420acdf4",
+      "neutron_stars": "2:e295da00",
       "white_dwarfs": "2:1c692e2b"
     },
     "settings": "d084cf3e",
@@ -328,7 +328,7 @@
       "gas_giants": "4:af6fd1a1",
       "asteroids": "16:6a66d82a",
       "comets": "10:3e4ee330",
-      "neutron_stars": "1:f73ddd4e"
+      "neutron_stars": "1:815451ac"
     },
     "settings": "47720d88",
     "zoom": 0.25,
@@ -616,7 +616,7 @@
       "gas_giants": "4:305e6e41",
       "asteroids": "16:b4c70018",
       "comets": "10:1645c64c",
-      "neutron_stars": "3:69532f92"
+      "neutron_stars": "3:9199af2c"
     },
     "settings": "224e7a01",
     "zoom": 0.25,
