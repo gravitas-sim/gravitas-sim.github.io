@@ -64,7 +64,7 @@ export const MAX_TOPIC_ROWS = 30;
  * Investigations grouped by the first sequence that holds each, in sequence
  * order, when there are more than MAX_TOPIC_ROWS; otherwise one list.
  */
-function divided(rows, c, sequences) {
+function divided(rows, c, sequences, level = '', report = []) {
   if (rows.length <= MAX_TOPIC_ROWS) return list(rows, c);
   const at = e => sequences.findIndex(q => q.entries.includes(e.id));
   const place = e => sequences[at(e)]?.entries.indexOf(e.id) ?? 0;
@@ -75,16 +75,18 @@ function divided(rows, c, sequences) {
   ))
     groups.set(at(e), [...(groups.get(at(e)) ?? []), e]);
   return [...groups]
-    .map(
-      ([i, g]) =>
-        `<h5>${escape(i < 0 ? c.t('lib.topic.other') : c.pick(sequences[i].title))} <span class="lib-row-meta">${g.length}</span></h5>${list(g, c)}`
-    )
+    .map(([i, g]) => {
+      const id = `topic-${level}-${i < 0 ? 'other' : sequences[i].id}`;
+      const title = i < 0 ? c.t('lib.topic.other') : c.pick(sequences[i].title);
+      report.push({ id, title, n: g.length });
+      return `<h5 id="${escape(id)}">${escape(title)} <span class="lib-row-meta">${g.length}</span></h5>${list(g, c)}`;
+    })
     .join('');
 }
 
-const section = (title, body) =>
+const section = (id, title, body) =>
   body
-    ? `<section class="lib-group"><h3>${escape(title)}</h3>${body}</section>`
+    ? `<section class="lib-group"><h3 id="${id}">${escape(title)}</h3>${body}</section>`
     : '';
 
 /**
@@ -106,12 +108,15 @@ export function topicView(lib, id, c) {
       ([s, n]) =>
         `<li class="lib-row"><a href="?sequence=${escape(s.id)}&amp;group=sequence">${escape(c.pick(s.title))}</a> <span class="lib-row-meta">${escape(c.t('lib.pathway.seq', { n: s.entries.length }))} · ${n}/${s.entries.length}</span></li>`
     );
+  const parts = [];
+  const groups = [];
   const byLevel = LEVELS.map(level => {
     const rows = on.filter(
       e => shown(e) === 'investigation' && e.level === level
     );
+    if (rows.length) parts.push(rows.length);
     return rows.length
-      ? `<h4>${escape(c.t(`lib.level.${level}`))}</h4>${divided(rows, c, lib.sequences)}`
+      ? `<h4>${escape(c.t(`lib.level.${level}`))}</h4>${divided(rows, c, lib.sequences, level, groups)}`
       : '';
   }).join('');
   const of = kind =>
@@ -119,15 +124,53 @@ export function topicView(lib, id, c) {
       on.filter(e => shown(e) === kind && e.kind === kind),
       c
     );
+  const count = kind =>
+    on.filter(e => shown(e) === kind && e.kind === kind).length;
+  // The page's own sections, in page order, with how many each lists.
+  const toc = [
+    ['sequences', c.t('lib.topic.sequences'), sequences.length, []],
+    ['courses', c.t('lib.topic.courses'), count('course'), []],
+    [
+      'investigations',
+      c.t('lib.topic.investigations'),
+      parts.reduce((a, b) => a + b, 0),
+      groups,
+    ],
+    ['datasets', c.t('lib.topic.datasets'), count('dataset'), []],
+    ['scenarios', c.t('lib.topic.scenarios'), count('scenario'), []],
+  ].filter(([, , n]) => n > 0);
+  const link = (href, text, n) =>
+    `<a href="${escape(href)}">${escape(text)}</a> <span class="lib-row-meta">${n}</span>`;
+  const tocHtml = toc.length
+    ? `<nav class="lib-toc" aria-labelledby="libTocTitle"><h2 id="libTocTitle">${escape(c.t('lib.topic.on'))}</h2><ul class="lib-toc-list">${toc
+        .map(
+          ([key, title, n, sub]) =>
+            `<li>${link(`#topic-${key}`, title, n)}${
+              sub.length
+                ? `<ul>${sub.map(g => `<li>${link(`#${g.id}`, g.title, g.n)}</li>`).join('')}</ul>`
+                : ''
+            }</li>`
+        )
+        .join('')}</ul></nav>`
+    : '';
+  // The picture is one of the topic's own entries: the first that has one, in
+  // the order of the topic's first sequence, else in catalog order.
+  const first =
+    lib.sequences
+      .flatMap(q => q.entries)
+      .map(x => on.find(e => e.id === x))
+      .find(e => e?.thumbnail) ?? on.find(e => e.thumbnail);
   const html = `<article class="lib-topic" data-topic="${escape(id)}">
-<h2>${escape(c.pick(subject.label))}</h2>
-<p class="lib-topic-blurb">${escape(c.pick(subject.blurb))}</p>
+<div class="lib-item-head lib-topic-head${first ? '' : ' is-plain'}">${first ? `<img class="lib-shot" src="/${escape(first.thumbnail)}" alt="" decoding="async" width="640" height="360" />` : ''}<div class="lib-item-text">
+<h1>${escape(c.pick(subject.label))}</h1>
+<p class="lib-topic-blurb">${escape(c.pick(subject.blurb))}</p></div></div>
 ${on.length ? '' : `<p class="ui-state is-empty">${escape(c.t('lib.topic.empty'))}</p>`}
-${section(c.t('lib.topic.sequences'), sequences.length ? `<ul class="lib-rows">${sequences.join('')}</ul>` : '')}
-${section(c.t('lib.topic.courses'), on.some(e => e.kind === 'course') ? of('course') : '')}
-${section(c.t('lib.topic.investigations'), byLevel)}
-${section(c.t('lib.topic.datasets'), on.some(e => e.kind === 'dataset') ? of('dataset') : '')}
-${section(c.t('lib.topic.scenarios'), on.some(e => e.kind === 'scenario') ? of('scenario') : '')}
+${tocHtml}
+${section('topic-sequences', c.t('lib.topic.sequences'), sequences.length ? `<ul class="lib-rows">${sequences.join('')}</ul>` : '')}
+${section('topic-courses', c.t('lib.topic.courses'), on.some(e => e.kind === 'course') ? of('course') : '')}
+${section('topic-investigations', c.t('lib.topic.investigations'), byLevel)}
+${section('topic-datasets', c.t('lib.topic.datasets'), on.some(e => e.kind === 'dataset') ? of('dataset') : '')}
+${section('topic-scenarios', c.t('lib.topic.scenarios'), on.some(e => e.kind === 'scenario') ? of('scenario') : '')}
 <p><a href="?subject=${escape(id)}">${escape(c.t('lib.topic.all'))}</a></p>
 <p><a href="/teaching/alignment/">${escape(c.t('lib.topic.align'))}</a></p>
 </article>`;
@@ -188,7 +231,7 @@ export function itemView(lib, id, c) {
   const html = `<article class="lib-item${entry.thumbnail ? '' : ' is-plain'}" data-item="${escape(id)}">
 <div class="lib-item-head">${entry.thumbnail ? `<img class="lib-shot" src="/${escape(entry.thumbnail)}" alt="" decoding="async" width="640" height="360" />` : ''}<div class="lib-item-text">
 <p class="lib-badges"><span class="ui-badge">${escape(c.t(`lib.badge.${kind}`))}</span><span class="ui-badge">${escape(c.t(`lib.format.${entry.format}`))}</span></p>
-<h2>${escape(c.pick(entry.title))}</h2>
+<h1>${escape(c.pick(entry.title))}</h1>
 ${facts.length ? `<p class="lib-facts">${facts.map(f => `<span>${escape(f)}</span>`).join('')}</p>` : ''}
 ${entry.summary ? `<p>${escape(c.pick(entry.summary))}</p>` : ''}
 <div class="lib-actions"><a class="ui-button is-primary lib-link" data-entry="${escape(id)}" href="${escape(entry.route)}">${escape(c.t('lib.item.open'))}</a>
