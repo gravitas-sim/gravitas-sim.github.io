@@ -131,7 +131,7 @@ export const EN_LIBRARY = {
   'lib.filter.sequence': 'Sequence',
   'lib.filter.sequence.any': 'Any sequence',
   'lib.start.title': 'Where to start',
-  'lib.start.note': 'Two for each way in.',
+  'lib.start.note': 'Up to two for each way in.',
   'lib.pathways.title': 'Sequences and courses',
   'lib.pathways.note':
     'A sequence is a short run of investigations in a good order. A course is a term of work, in units.',
@@ -163,6 +163,8 @@ export const EN_LIBRARY = {
   'lib.topic.all': 'Everything on this topic, with filters',
   'lib.topic.align': 'How this fits a textbook: the alignment table',
   'lib.topic.empty': 'Nothing is filed under this topic yet.',
+  'lib.topic.on': 'On this page',
+  'lib.groups.jump': 'Jump to a group',
   'lib.topic.unknown': 'There is no topic by that name.',
   'lib.item.open': 'Open it',
   'lib.item.pre': 'Before this',

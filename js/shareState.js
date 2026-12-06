@@ -712,6 +712,15 @@ const BODY_FIELDS = [
   // no massInJupiters and no giant type. Additive, like the fields above.
   'massInJupiters',
   'giantType',
+  // A neutron star's pulsar status and spin. Without them a restored star got
+  // the defaults (a pulsar, 1 s, phase 0, field 0.5) whatever it had been.
+  // `pulsarDeclared` is carried only when a scenario named the pulsar. Additive
+  // and optional: a link made before them restores as it always did.
+  'isPulsar',
+  'pulsarDeclared',
+  'pulsar_period',
+  'pulsar_phase',
+  'magnetic_field_strength',
   // A body the model holds as one kind and draws as another (the Galilean
   // scenario's Jupiter). Additive and optional: only a body that has one
   // carries it, and a link made before it existed draws as its kind.

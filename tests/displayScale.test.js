@@ -60,11 +60,21 @@ describe('the compressed hierarchy hits its targets', () => {
     );
   });
 
-  test('white dwarfs are smaller than ordinary stars', () => {
+  test('the order is star, white dwarf, neutron star, for the smallest star too', () => {
+    // It was "a white dwarf is smaller than a star of the same model radius",
+    // which held for a star of radius 8 and failed for the stars that matter:
+    // a 0.1 solar mass star (radius 1.4) was drawn smaller than a white dwarf
+    // (2.24), the reverse of nature, and TRAPPIST-1 (0.4, the smallest star any
+    // scenario draws) smaller than a neutron star's 0.9 and a white dwarf's
+    // 2.24. The factors are now set against the smallest drawn star. This is an
+    // order, not a scale: real radii are about 0.1, 0.01 and 0.00002 solar.
+    const SMALLEST_STAR = 0.4;
+    const WD = displayRadius(8, 'WhiteDwarf');
+    const NS = displayRadius(3, 'NeutronStar');
+    expect(displayRadius(SMALLEST_STAR, 'Star')).toBeGreaterThan(WD);
+    expect(WD).toBeGreaterThan(NS);
+    expect(displayRadius(10 * 0.1 ** 0.85, 'Star')).toBeGreaterThan(WD);
     expect(DISPLAY_FACTOR.WhiteDwarf).toBeLessThan(DISPLAY_FACTOR.Star);
-    expect(displayRadius(8, 'WhiteDwarf')).toBeLessThan(
-      displayRadius(8, 'Star')
-    );
   });
 
   test('the exaggeration is reduced, not reversed', () => {
@@ -175,9 +185,14 @@ describe('the visibility floor', () => {
     expect(markerFloorPx(CROWD_SOFT_END)).toBe(DISPLAY_MIN_PX_CROWDED);
   });
 
-  test('neutron stars, comets and asteroids live on the floor', () => {
-    // Which is honest: a neutron star is twenty kilometers across.
+  test('white dwarfs, neutron stars, comets and asteroids live on the floor', () => {
+    // Which is honest: a neutron star is twenty kilometers across. A white
+    // dwarf joined them when its factor fell from 0.28 to 0.02 (2.24 to 0.16
+    // world units), so at the three sizes of one picture all three remnants
+    // and the star beside them are the same 2.75 px and differ by mark
+    // (tests/pulsarStatus.test.js), not by size.
     for (const [r, type] of [
+      [8, 'WhiteDwarf'],
       [3, 'NeutronStar'],
       [2, 'Asteroid'],
       [1.6, 'Comet'],

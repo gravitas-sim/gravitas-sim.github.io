@@ -15,8 +15,9 @@
 // comparison of drawers wants it out and a comparison of the sky wants the
 // scenes where it is stable.
 // --port lets two checkouts be captured at once (the default is 8127).
-// Scenes marked `pinPulsars` hold each neutron star's pulse phase, which the
-// drawing advances on every frame it paints. Scenes marked `synthetic` clear
+// A pulsar's beam is a function of the simulated clock and the stored phase and
+// period, and drawing writes nothing to the body, so a capture after a fixed
+// number of steps shows the same beam every time. Scenes marked `synthetic` clear
 // the world and place bodies by hand, which is how every spectral type,
 // remnant, galaxy and particle gets drawn.
 //
@@ -94,14 +95,12 @@ const SCENES = [
     scenario: 'pulsar-system',
     steps: 150,
     zoom: 4,
-    pinPulsars: true,
   },
   {
     id: 'compact-zoo',
     scenario: 'compact-object-zoo',
     steps: 150,
     zoom: 1.2,
-    pinPulsars: true,
   },
   { id: 'wd-binary', scenario: 'white-dwarf-binary', steps: 150, zoom: 4 },
   {
@@ -109,7 +108,6 @@ const SCENES = [
     scenario: 'neutron-star-collision',
     steps: 150,
     zoom: 4,
-    pinPulsars: true,
   },
   { id: 'spiral-galaxy', scenario: 'spiral-galaxy', steps: 100, zoom: 0.6 },
   { id: 'coma-cluster', scenario: 'coma-cluster', steps: 100, zoom: 0.2 },
@@ -141,7 +139,6 @@ const SCENES = [
     steps: 0,
     zoom: 4.5,
     synthetic: 'remnants',
-    pinPulsars: true,
   },
   {
     id: 'synthetic-remnants-far',
@@ -149,7 +146,6 @@ const SCENES = [
     steps: 0,
     zoom: 0.4,
     synthetic: 'remnants',
-    pinPulsars: true,
   },
   {
     id: 'synthetic-galaxies',
@@ -502,20 +498,6 @@ async function main() {
               physics.particles.push(p);
             }
           }
-        }
-
-        // Hold every neutron star's pulse phase. The drawing advances it on
-        // each frame it paints, so after a few frames of unknown count the
-        // beams point wherever the page's frame timing left them.
-        if (scene.pinPulsars) {
-          physics.neutron_stars.forEach((b, i) => {
-            const phase = 0.7 + i * 0.9;
-            Object.defineProperty(b, 'pulsar_phase', {
-              get: () => phase,
-              set: () => {},
-              configurable: true,
-            });
-          });
         }
 
         // For the warm-comet picture only: put one comet where a comet with a

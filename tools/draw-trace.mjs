@@ -16,8 +16,9 @@
 // the second pass sees warm caches. The recording context keeps the name and the
 // full-precision arguments of each call, each property it is given, each
 // gradient and its stops, and a hash of every sprite handed to drawImage, and
-// answers the bloom layer's question with a second recording context. A neutron
-// star's pulse phase, which drawing advances, is reset before each draw.
+// answers the bloom layer's question with a second recording context. Drawing
+// writes nothing to a body (a pulsar's beam is a function of the simulated
+// clock), so nothing is reset between draws.
 // =============================================================================
 
 import { chromium } from 'playwright';
@@ -486,16 +487,8 @@ async function record(args) {
           bloomAsked = 0;
           // twice the first frame's worth: the second pass sees the caches warm
           for (let pass = 0; pass < 2; pass++) {
-            let pi = 0;
             for (const o of lists()) {
               if (o.alive === false) continue;
-              if (
-                Object.getOwnPropertyDescriptor(o, 'pulsar_phase') !==
-                  undefined &&
-                typeof o.pulsar_period === 'number'
-              ) {
-                o.pulsar_phase = 0.7 + pi++ * 0.9;
-              }
               log.push(`#${o.kind || o.constructor.name}`);
               o.draw(ctx);
             }

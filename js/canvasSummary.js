@@ -23,11 +23,11 @@ import {
 import { t, onLocaleChange } from './i18n/index.js';
 import { lightingNotes } from './bodyDraw.js';
 import { drawnLabels } from './bodyLabels.js';
-import { crowdNotes } from './bodyDrawSky.js';
+import { crowdNotes, skyNotes } from './bodyDrawSky.js';
 
 // For the inspector's Appearance disclosure, which loads lazily and must not
 // import the drawing modules itself (js/inspectorView.js says why).
-registerCommands({ lightingNotes });
+registerCommands({ lightingNotes, skyNotes });
 let sizes = 0;
 let scene = null;
 export function loadSceneWords() {
@@ -166,6 +166,13 @@ export function summaryText() {
       selected.drawAs === 'GasGiant')
   ) {
     parts.push(...lightingNotes(selected));
+  } else if (
+    selected &&
+    (selected.kind === 'StarObject' ||
+      selected.kind === 'NeutronStar' ||
+      selected.kind === 'WhiteDwarf')
+  ) {
+    parts.push(...skyNotes(selected));
   }
 
   const named = drawnLabels();

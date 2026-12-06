@@ -26,14 +26,16 @@ import { digest, fnv } from './scenarioDigest.js';
 // world, names included (hashes taken at v4 8cb959481).
 // =============================================================================
 
+// Re-recorded after the pulsar status rule (D-R4-471-03): the neutron stars' flags
+// are the only fields that differ from the v3.0 world these digests came from.
 const V3 = {
   'sagittarius-a': {
-    1: { bodies: '23c7d5cc', settings: 'a2ee2f65', n: 336 },
-    audit: { bodies: '312a17ad', settings: 'a2ee2f65', n: 336 },
+    1: { bodies: '29ef1ff4', settings: 'a2ee2f65', n: 336 },
+    audit: { bodies: '147f6a3b', settings: 'a2ee2f65', n: 336 },
   },
   'galactic-center': {
-    1: { bodies: '77130b71', settings: '790ba39f', n: 162 },
-    audit: { bodies: 'f4d6057b', settings: '790ba39f', n: 162 },
+    1: { bodies: '1daa7925', settings: '790ba39f', n: 162 },
+    audit: { bodies: '7d826ba3', settings: '790ba39f', n: 162 },
   },
 };
 const SEEDS = ['audit', 'audit-2', 1, 2];

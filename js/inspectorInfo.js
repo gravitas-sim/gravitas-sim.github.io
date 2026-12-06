@@ -25,6 +25,7 @@ import { formatSpeed, formatDistance } from './units.js';
 import { blackHoleFacts, yearsLabel } from './blackHolePhysics.js';
 import { stellarStateFor, spectralType } from './stellar/state.js';
 import { SETTINGS } from './appState.js';
+import { pulsarStatusText } from './bodyDrawSky.js';
 
 // Object inspection functions - copied from working original file
 export const PLANET_RADIUS = 5; // From physics.js
@@ -505,7 +506,10 @@ export const getNeutronStarInfo = neutronStar => {
         value: formatDistance(schwarzschildRadius),
       },
       { label: t('inspector.stat.type'), value: starType },
-      { label: t('inspector.stat.pulsar'), value: isPulsar ? 'Yes' : 'No' },
+      {
+        label: t('inspector.stat.pulsar'),
+        value: pulsarStatusText(neutronStar),
+      },
       {
         label: t('inspector.stat.position'),
         value: `(${neutronStar.pos.x.toFixed(1)}, ${neutronStar.pos.y.toFixed(1)})`,
