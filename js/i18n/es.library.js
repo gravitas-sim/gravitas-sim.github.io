@@ -129,7 +129,7 @@ export const ES_LIBRARY = {
   'lib.filter.sequence': 'Secuencia',
   'lib.filter.sequence.any': 'Cualquier secuencia',
   'lib.start.title': 'Por dónde empezar',
-  'lib.start.note': 'Dos para cada manera de entrar.',
+  'lib.start.note': 'Hasta dos para cada manera de entrar.',
   'lib.pathways.title': 'Secuencias y cursos',
   'lib.pathways.note':
     'Una secuencia es una serie corta de investigaciones en buen orden. Un curso es el trabajo de un período, en unidades.',
@@ -162,6 +162,8 @@ export const ES_LIBRARY = {
   'lib.topic.align':
     'Cómo encaja con un libro de texto: la tabla de correspondencias',
   'lib.topic.empty': 'Todavía no hay nada archivado en este tema.',
+  'lib.topic.on': 'En esta página',
+  'lib.groups.jump': 'Ir a un grupo',
   'lib.topic.unknown': 'No hay ningún tema con ese nombre.',
   'lib.item.open': 'Abrirlo',
   'lib.item.pre': 'Antes de esto',

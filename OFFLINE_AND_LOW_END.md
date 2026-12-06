@@ -110,7 +110,7 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 | Sky Lab | 22 | ~170 KB |
 | image measurement | 9 | ~40 KB |
 | lesson canvas | 14 | ~20 KB |
-| Library | 12 | ~120 KB |
+| Library | 12 | ~130 KB |
 | composed report | 2 | ~20 KB |
 | three.js | 2 | ~240 KB |
 <!--/fact-block-->

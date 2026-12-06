@@ -523,7 +523,7 @@ export function mountBodyEdit(services) {
   if (session) close(false);
   toggle.textContent = t('edit.open');
   const label = $('massLabel');
-  if (label) label.textContent = t('edit.field.mass');
+  if (label) label.textContent = t('edit.section');
   // The toggle belongs to the tab's markup, which is rebuilt with it; the
   // form's own listeners are taken back by close().
   const mounted = listeners();

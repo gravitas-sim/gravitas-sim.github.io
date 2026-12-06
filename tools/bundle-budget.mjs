@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 784.3,
+    limit: 786.1,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -160,7 +160,8 @@ const BUDGETS = [
       '\n\nThe black-hole population scenes: the stars, layouts and revision entries the corrected scenes need (D-R4-482-CI-03): raised from 777.5 to 780.3 KB, the measurement by CI of the branch (head ff91c6a59): 798,999 bytes (780.27 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe rocky world drawing (D-R4-469-CI-01): raised from 780.3 to 781.4 KB, the measurement by CI of the branch (head 58b295559): 800,143 bytes (781.39 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe Home start facts (D-R4-487-CI-01): raised from 781.4 to 781.6 KB, the measurement by CI of the branch (head 55ea4bc13): 800,306 bytes (781.54 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe gas giant drawing (D-R4-470-CI-01): raised from 781.6 to 784.3 KB, the measurement by CI of the branch (head 4df98d07f): 803,079 bytes (784.25 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe gas giant drawing (D-R4-470-CI-01): raised from 781.6 to 784.3 KB, the measurement by CI of the branch (head 4df98d07f): 803,079 bytes (784.25 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox workspace rollout (D-R4-483-CI-01): raised from 784.3 to 786.1 KB, the measurement by CI of the branch (head d0bea31d2): 804,883 bytes (786.02 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',

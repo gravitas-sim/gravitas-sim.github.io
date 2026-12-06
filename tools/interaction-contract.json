@@ -784,7 +784,7 @@
     }
   },
   "inventory": {
-    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) and what must be on screen before the walk begins (`ready`).",
+    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) what must be on screen before the walk begins (`ready`) and what a state adds a little after it opens, which the walk waits for (`settled`), and the way in by finger where it is not the keyboard's (`touchOpen`).",
     "exempt": {
       "manual": "The printed manual is a PDF the browser's own viewer opens: it has no page of ours to walk."
     },
@@ -1147,7 +1147,6 @@
         "task": "Cancel Settings without applying anything.",
         "reach": "#settingsCancel",
         "press": "Enter",
-        "notRun": "With Settings open, Tab stays inside the panel (it wraps and is not trapped) while the 31 controls of the bar, the rail and the footer that stay on screen are still pressable by a pointer: the panel is aria-modal=\"false\" and does not make the page behind it inert, so the sweep's every-pressable-control-is-reached check cannot pass on a page left as it is. No page changes under this prompt; the closing prompt of the sandbox workspace decides between making the panel modal or the page behind it reachable.",
         "opened": "#settingsPanel"
       },
       {
@@ -1161,6 +1160,53 @@
         "reach": "#shareCopyBtn",
         "press": "Enter",
         "opened": "#shareContent"
+      },
+      {
+        "id": "sandbox.inspector",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#railState", "#railBodies", "#bodiesNext"],
+        "touchOpen": ["#railState", "#railBodies", "#bodiesNext"],
+        "ledger": "dialog:object-inspector",
+        "settled": "#objectInspector button[data-window=\"move\"]",
+        "task": "Open all of the selected body's properties.",
+        "reach": "#inspectorMore > summary",
+        "press": "Enter",
+        "opened": "#objectInspector"
+      },
+      {
+        "id": "sandbox.gallery",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#loadScenarioBtn"],
+        "ledger": "dialog:scenario-browser",
+        "task": "Search the gallery for a scenario.",
+        "reach": "#scenarioSearch",
+        "press": "type:kepler",
+        "opened": "#scenarioListContent"
+      },
+      {
+        "id": "sandbox.builder",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#systemBuilderBtn"],
+        "ledger": "mode:sandbox-rail",
+        "task": "Add a body to the system being built.",
+        "reach": "#systemBuilderAdd",
+        "press": "Enter",
+        "opened": "#systemBuilderDialog"
+      },
+      {
+        "id": "sandbox.sound",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#sonificationToggle"],
+        "ledger": "dialog:sound",
+        "settled": "#soundPanelLesson",
+        "task": "Change the sound volume.",
+        "reach": "#soundPanelVolume",
+        "press": "ArrowLeft",
+        "opened": "#soundPanel"
       },
       {
         "id": "lesson.finish",
