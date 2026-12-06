@@ -39,6 +39,9 @@ export function loadKit() {
   return loading;
 }
 
+/** @returns {boolean} Whether the code that keeps a reading has arrived */
+export const kitReady = () => kit !== null;
+
 /**
  * Keep a reading now, from the spec `make(kit)` reads off the screen in this
  * same task. Without the code in hand it keeps nothing and says so.

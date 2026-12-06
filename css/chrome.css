@@ -699,6 +699,15 @@
     gap: 2px;
   }
 
+  /* The measuring tools are a glyph and one short word each, so they pair up
+     too, and the kit's plot button joins them: four buttons in two rows, not
+     three rows and a fourth, in a rail that has no row to spare. The buttons
+     that keep a reading (with their tool) pair up the same way. */
+  .ui-container .measure-tools:has(#toggleRuler),
+  .ui-container #keepTools {
+    grid-template-columns: 1fr 1fr;
+  }
+
   /* The stopwatch's own four controls do pair up: they are a glyph and one
      short word each, and they only appear while the stopwatch is out. */
   .ui-container #stopwatchControls {

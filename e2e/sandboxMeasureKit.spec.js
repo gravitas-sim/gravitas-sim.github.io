@@ -67,11 +67,12 @@ for (const size of SIZES) {
       await expect(page.locator('#keepRuler')).toBeVisible();
       // The button is named for what it keeps.
       await expect(page.locator('#keepRuler')).toHaveText(/Keep ruler reading/);
-      // The code arrives with the tool; then a press keeps.
-      await page.waitForFunction(() =>
-        performance
-          .getEntriesByType('resource')
-          .some(r => /sandboxReading/.test(r.name))
+      // The code arrives with the tool; the button says when it has (a press
+      // before then keeps nothing and says to press again).
+      await expect(page.locator('#keepRuler')).toHaveAttribute(
+        'aria-disabled',
+        'false',
+        { timeout: 30_000 }
       );
       await enter(page, '#keepRuler');
       await expect(page.locator('#gravitasToast')).toContainText(
