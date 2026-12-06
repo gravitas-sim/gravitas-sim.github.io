@@ -586,7 +586,8 @@ export const ES = {
   'settings.label.showBhJets': 'Mostrar los chorros relativistas',
   'settings.label.starDensity': 'Densidad del campo de estrellas',
   'settings.label.showAmbientLighting': 'Iluminación ambiental',
-  'settings.label.dynamicObjectProperties': 'Cambio de color cerca de agujeros negros',
+  'settings.label.dynamicObjectProperties':
+    'Cambio de color cerca de agujeros negros',
   'settings.label.planetBaseColor': 'Color de las trazas de los planetas',
   'settings.label.interactiveAdd': 'Añadir objetos con el ratón',
   'settings.label.followMode': 'Modo de seguimiento',
