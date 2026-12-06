@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 791.7,
+    limit: 791.8,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -165,7 +165,8 @@ const BUDGETS = [
       '\n\nThe star, white dwarf and neutron star drawing (D-R4-471-CI-01): raised from 786.1 to 791.9 KB, the measurement by CI of the branch (head 4e30c934b): 810,813 bytes (791.81 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe star and remnant words load on the first selection (D-R4-471-CI-03): lowered from 791.9 to 789.4 KB, the measurement by CI of the branch (head da4f8d399): 808,311 bytes (789.37 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nSaving and sharing a world (D-R4-479-CI-01): raised from 789.4 to 791.6 KB, the measurement by CI of the branch (head 27a727468): 810,576 bytes (791.58 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nSaving and sharing a world, after the variable-key rule moved to its own module (D-R4-479-CI-02): raised from 791.6 to 791.7 KB, the measurement by CI of the branch (head 697ce51db): 810,670 bytes (791.67 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nSaving and sharing a world, after the variable-key rule moved to its own module (D-R4-479-CI-02): raised from 791.6 to 791.7 KB, the measurement by CI of the branch (head 697ce51db): 810,670 bytes (791.67 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nSaving and sharing a world, after Load said what opened and offered Undo in one message (D-R4-479-CI-04): raised from 791.7 to 791.8 KB, the measurement by CI of the branch (head c7bc231de): 810,801 bytes (791.80 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
