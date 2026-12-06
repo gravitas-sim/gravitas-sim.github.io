@@ -42,7 +42,6 @@ let reading;
 let tools;
 let physics;
 let notify;
-let capture;
 let units;
 
 const view = { zoom: 1, pan: { x: 0, y: 0 }, frameOffset: { x: 0, y: 0 } };
@@ -52,7 +51,6 @@ beforeAll(async () => {
   tools = await import('../js/sandboxTools.js');
   physics = await import('../js/physics.js');
   notify = await import('../js/notify.js');
-  capture = await import('../js/notebook/capture.js');
   units = await import('../js/units.js');
   // The notebook words are in the deferred catalogue, which the app registers.
   const i18n = await import('../js/i18n/index.js');
@@ -324,7 +322,7 @@ describe('in Spanish', () => {
   test('the ruler keeps its decimal comma; the protractor keeps the point its canvas writes', async () => {
     const i18n = await import('../js/i18n/index.js');
     const before = i18n.getLocale();
-    document.documentElement.lang = 'es';
+    globalThis.document.documentElement.lang = 'es';
     i18n.setLocale?.('es');
     try {
       const t = tools.sandboxToolState();
@@ -340,7 +338,7 @@ describe('in Spanish', () => {
       await reading.keepReading(reading.protractorSpec());
       expect(kept.at(-1).snapshot.quantities[0].value).toBe(90);
     } finally {
-      document.documentElement.lang = before;
+      globalThis.document.documentElement.lang = before;
       i18n.setLocale?.(before);
     }
   });
