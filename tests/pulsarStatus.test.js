@@ -112,6 +112,36 @@ afterEach(() => {
   physics.setSimulationTime(0);
 });
 
+describe('the words are fetched on demand, and never shown as keys', () => {
+  test('before they land a star, white dwarf or neutron star has no notes and an empty Pulsar row', async () => {
+    slow();
+    const ns = newStar({ pulsar: true });
+    expect(sky.starLookReady()).toBe(false);
+    expect(sky.skyNotes(ns)).toEqual([]);
+    expect(sky.pulsarStatusText(ns)).toBe('');
+    const wd = new physics.WhiteDwarf({ x: 0, y: 0 }, { x: 0, y: 0 }, 0.8);
+    expect(sky.skyNotes(wd)).toEqual([]);
+    const star = new physics.StarObject({ x: 5, y: 0 }, { x: 0, y: 0 }, 1);
+    expect(sky.skyNotes(star)).toEqual([]);
+    // drawing does not need them
+    expect(() => drawAt(physics.state, ns, 8)).not.toThrow();
+    expect(visuals.pulsarStatusKey(ns).key).toMatch(/^inspector\.pulsar\./);
+    expect(i18n.hasMessage('inspector.sky.order')).toBe(false);
+  });
+
+  test('once loaded, both languages are there and the notes come back', async () => {
+    slow();
+    await sky.loadStarLook();
+    expect(sky.starLookReady()).toBe(true);
+    // asking again is free, and the same promise result
+    await sky.loadStarLook();
+    const ns = newStar({ pulsar: true });
+    expect(sky.skyNotes(ns).length).toBeGreaterThan(3);
+    expect(sky.pulsarStatusText(ns)).toMatch(/^Yes: its stored field/);
+    expect(i18n.hasMessage('inspector.sky.order')).toBe(true);
+  });
+});
+
 describe('drawing leaves the body alone', () => {
   test.each([true, false])('100 draws of a neutron star (pulsar: %s)', isP => {
     slow();
@@ -599,14 +629,17 @@ describe('what the label says', () => {
   });
 
   test('both languages say the same things', async () => {
-    const en = await import('../js/i18n/en.giants.js');
-    const es = await import('../js/i18n/es.giants.js');
-    expect(Object.keys(es.ES_GIANTS).sort()).toEqual(
-      Object.keys(en.EN_GIANTS).sort()
+    const en = await import('../js/i18n/en.starlook.js');
+    const es = await import('../js/i18n/es.starlook.js');
+    expect(Object.keys(es.ES_STARLOOK).sort()).toEqual(
+      Object.keys(en.EN_STARLOOK).sort()
     );
-    for (const k of Object.keys(en.EN_GIANTS)) {
+    for (const k of Object.keys(en.EN_STARLOOK)) {
       const vars = s => (s.match(/\{\w+\}/g) || []).sort();
-      expect([k, vars(es.ES_GIANTS[k])]).toEqual([k, vars(en.EN_GIANTS[k])]);
+      expect([k, vars(es.ES_STARLOOK[k])]).toEqual([
+        k,
+        vars(en.EN_STARLOOK[k]),
+      ]);
     }
     slow();
     await i18n.setLocale('es', { persist: false });

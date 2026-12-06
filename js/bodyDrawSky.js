@@ -41,8 +41,6 @@ import {
 import { SETTINGS } from './appState.js';
 import { builtPopulation } from './quality.js';
 import { t, registerMessages } from './i18n/index.js';
-import { EN_GIANTS } from './i18n/en.giants.js';
-import { ES_GIANTS } from './i18n/es.giants.js';
 import {
   state,
   stars,
@@ -64,9 +62,6 @@ import {
   JUPITER_MASS_UNIT,
   DT,
 } from './physics.js';
-
-registerMessages('en', EN_GIANTS);
-registerMessages('es', ES_GIANTS);
 
 // --- What every drawer shares -------------------------------------------------
 
@@ -730,8 +725,45 @@ function drawWhiteDwarf(o, ctx) {
   });
 }
 
-/** The pulsar row's sentence: the answer and the reason for it. */
+// The words for a star's, white dwarf's and neutron star's Appearance rows and
+// the Pulsar row (js/i18n/{en,es}.starlook.js) are fetched the first time one of
+// those bodies is selected, not at start-up: a visitor who never selects one
+// never pays for them. Until they land the rows are empty, never a raw key; the
+// inspector waits for them before it opens (js/inspectorWindow.js), and the
+// canvas description, rebuilt every few hundred milliseconds, takes them in on
+// its next rebuild. After a failed fetch (offline before the idle install) the
+// next try waits five seconds, so a polling caller does not hammer the network.
+let starLook = null;
+let starLookRetryAt = 0;
+export const starLookReady = () => starLook === true;
+export function loadStarLook() {
+  if (starLook) return starLook === true ? Promise.resolve() : starLook;
+  if (Date.now() < starLookRetryAt)
+    return Promise.reject(new Error('star words: waiting to retry'));
+  starLook = Promise.all([
+    import('./i18n/en.starlook.js'),
+    import('./i18n/es.starlook.js'),
+  ]).then(
+    ([en, es]) => {
+      registerMessages('en', en.EN_STARLOOK);
+      registerMessages('es', es.ES_STARLOOK);
+      starLook = true;
+    },
+    err => {
+      starLook = null;
+      starLookRetryAt = Date.now() + 5000;
+      throw err;
+    }
+  );
+  return starLook;
+}
+
+/** The pulsar row's sentence: the answer and the reason for it ('' until the words are here). */
 export const pulsarStatusText = o => {
+  if (!starLookReady()) {
+    loadStarLook().catch(() => {});
+    return '';
+  }
   const { key, field, min } = pulsarStatusKey(o);
   return t(key, {
     field: formatNumber(field),
@@ -748,6 +780,10 @@ export const pulsarStatusText = o => {
  * @returns {string[]} Sentences in the current language
  */
 export function skyNotes(o) {
+  if (!starLookReady()) {
+    loadStarLook().catch(() => {});
+    return [];
+  }
   const order = t('inspector.sky.order');
   const stretch = formatNumber(PULSAR_STRETCH, { sig: 2 });
   if (o.kind === 'WhiteDwarf') {
