@@ -63,12 +63,13 @@ import {
   stopwatchTarget,
   stopwatchStep,
   protractorReading,
+  protractorText,
 } from './sandboxTools.js';
-import { EN_MEASUREKIT } from './i18n/en.measureKit.js';
-import { ES_MEASUREKIT } from './i18n/es.measureKit.js';
+import { EN_KEEP } from './i18n/en.keep.js';
+import { ES_KEEP } from './i18n/es.keep.js';
 
-registerMessages('en', EN_MEASUREKIT, true);
-registerMessages('es', ES_MEASUREKIT, true);
+registerMessages('en', EN_KEEP, true);
+registerMessages('es', ES_KEEP, true);
 
 /** How near, in canvas pixels, a handle counts as sitting on a body. */
 const ON_BODY_PX = 14;
@@ -81,7 +82,8 @@ const ON_BODY_PX = 14;
  * @param {string} [locale] - The decimal convention of the text
  * @returns {?{text: string, value: number, unit: string}} Null if no number leads it
  */
-export function parsePrinted(printed, locale = getLocale()) {
+export function parsePrinted(printed, locale) {
+  locale ||= getLocale();
   const raw = String(printed ?? '')
     .replace(/<[^>]*>/g, '')
     .replace(/&nbsp;|&#160;/g, ' ')
@@ -209,7 +211,8 @@ export function protractorSpec() {
     tool: 'protractor',
     label: t('keep.protractor.label'),
     what: t('keep.protractor.what', { v, a: p, b: q }),
-    printed: [{ printed: Number.isFinite(deg) ? `${deg.toFixed(1)}°` : '' }],
+    // The canvas writes this angle with a point in every language.
+    printed: [{ printed: protractorText(deg), locale: 'en' }],
     resolution: protractorResolution().printed,
   };
 }
@@ -259,7 +262,7 @@ export function rowSpec(label, printed, what = '') {
 export async function keepReading(spec) {
   const readings = [];
   for (const r of spec.printed) {
-    const p = parsePrinted(r.printed);
+    const p = parsePrinted(r.printed, r.locale);
     if (!p) {
       toast(t('keep.notNumber', { what: spec.label }));
       return false;

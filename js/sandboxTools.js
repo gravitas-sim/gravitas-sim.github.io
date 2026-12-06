@@ -448,6 +448,15 @@ function drawRuler(ctx) {
   ctx.restore();
 }
 
+/**
+ * The angle as the protractor writes it on the canvas: a point for the decimal
+ * mark in every language, one decimal. A kept reading is read from this text.
+ * @param {number} deg - The enclosed angle, degrees
+ * @returns {string} e.g. "90.0°", or a dash
+ */
+export const protractorText = deg =>
+  Number.isFinite(deg) ? `${deg.toFixed(1)}°` : '—';
+
 /** The protractor: a vertex, two arms, an arc between them and the angle. */
 function drawProtractor(ctx) {
   const v = world_to_screen(tools.protractor.vertex);
@@ -516,7 +525,7 @@ function drawProtractor(ctx) {
   const labelAt = a1 + sweep / 2;
   halo(
     ctx,
-    Number.isFinite(deg) ? `${deg.toFixed(1)}°` : '—',
+    protractorText(deg),
     v.x + Math.cos(labelAt) * (r + 20),
     v.y + Math.sin(labelAt) * (r + 20)
   );

@@ -28,6 +28,7 @@ import {
   t,
 } from './i18n/index.js';
 import { state } from './appState.js';
+import { prefersReducedMotion } from './quality.js';
 import {
   getSimulationTime,
   getWorldGeneration,
@@ -41,6 +42,7 @@ import {
   white_dwarfs,
   bh_list,
 } from './physics.js';
+import { typedNumber } from './answerParse.js';
 import { bodyById } from './sandboxTools.js';
 import { keepReading, parsePrinted } from './sandboxReading.js';
 import { primaryFor } from './inspectorOrbit.js';
@@ -58,11 +60,11 @@ import {
   seriesData,
   spanStats,
 } from './sandboxSeries.js';
-import { EN_MEASUREKIT } from './i18n/en.measureKit.js';
-import { ES_MEASUREKIT } from './i18n/es.measureKit.js';
+import { EN_PLOTTIME } from './i18n/en.plotTime.js';
+import { ES_PLOTTIME } from './i18n/es.plotTime.js';
 
-registerMessages('en', EN_MEASUREKIT, true);
-registerMessages('es', ES_MEASUREKIT, true);
+registerMessages('en', EN_PLOTTIME, true);
+registerMessages('es', ES_PLOTTIME, true);
 
 /**
  * The one number format of the plot's labels, its table, a kept point and the
@@ -347,7 +349,7 @@ function onStep(step, clock) {
 /** The names of a plot's columns, with their units. */
 const seriesName = (quantity, column) => {
   const c = seriesData(view.buf, quantity).columns.find(x => x.id === column);
-  const unit = c?.unit ? ` (${c.unit})` : '';
+  const unit = c?.symbol ? ` (${c.symbol})` : '';
   return `${t(`plot.c.${column}`)}${unit}`;
 };
 
@@ -560,18 +562,19 @@ function spanResult() {
     spanOut.textContent = t('plot.span.pick');
     return null;
   }
+  // A number field's text is always written with a point.
   const s = spanStats(
     view.shown.days,
     view.shown.y,
-    Number(from.value),
-    Number(to.value)
+    typedNumber(from.value),
+    typedNumber(to.value)
   );
   if (!s.ok) {
     spanOut.textContent = t('plot.span.few');
     return null;
   }
   const places = errorPlaces(s.se);
-  const unit = QUANTITIES[view.quantity].unit;
+  const unit = QUANTITIES[view.quantity].symbol;
   const text = {
     mean: fixed(s.mean, places),
     se: fixed(s.se, places),
@@ -594,7 +597,7 @@ async function keepPoint() {
   if (f < 0 || !view.shown?.n) return;
   const subject = subjectNow();
   const reference = subject ? referenceOf(subject) : null;
-  const unit = QUANTITIES[view.quantity].unit;
+  const unit = QUANTITIES[view.quantity].symbol;
   await keepReading({
     tool: 'plot',
     label: t('plot.keep.label', {
@@ -787,8 +790,17 @@ export function openPlot() {
 function run() {
   view.off?.();
   view.off = onPhysicsStep(onStep);
-  window.clearInterval(view.timer);
-  view.timer = window.setInterval(tick, REFRESH_MS);
+  window.clearTimeout(view.timer);
+  const again = () => {
+    tick();
+    // A data refresh, not an animation: quarter of a second, or once a second
+    // where the reader asked for less motion.
+    view.timer = window.setTimeout(
+      again,
+      prefersReducedMotion() ? 1000 : REFRESH_MS
+    );
+  };
+  view.timer = window.setTimeout(again, REFRESH_MS);
 }
 
 // The panel's words are written when it is built, so a language change builds
@@ -798,7 +810,7 @@ onLocaleChange(() => {
   const old = view;
   const wasOpen = !panel.hidden;
   old.off?.();
-  window.clearInterval(old.timer);
+  window.clearTimeout(old.timer);
   panel.remove();
   panel = null;
   init();
@@ -825,7 +837,7 @@ export function closePlot() {
   panel.hidden = true;
   view.off?.();
   view.off = null;
-  window.clearInterval(view.timer);
+  window.clearTimeout(view.timer);
   return false;
 }
 

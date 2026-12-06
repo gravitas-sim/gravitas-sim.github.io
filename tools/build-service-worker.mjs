@@ -253,6 +253,13 @@ export const NEVER_PRECACHED = [
   // data-budget ceiling and the idle tier has no room). The plot component
   // they draw with is installed already.
   /^js\/investigations\/(plotView|pointing)\.js$/,
+  // The sandbox's plot against time and the header block of an export: fetched
+  // when the plot is first opened or a file first written, and kept by the
+  // service worker after that, not installed (the first-visit tier is at its
+  // data-budget ceiling and the idle tier has no room; D-R4-480-02). The code
+  // that keeps a reading, its words and the buttons are installed.
+  /^js\/(sandboxSeries|sandboxSeriesPanel|exportHeader)\.js$/,
+  /^js\/i18n\/(en|es)\.plotTime\.js$/,
   // The deeper steps of Kepler's Laws and their Spanish: fetched when a student
   // opens a deeper level and kept by the service worker after that, not
   // installed (the first-visit tier is at its data-budget ceiling after the

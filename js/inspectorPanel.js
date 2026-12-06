@@ -199,7 +199,7 @@ function renderMore(inner) {
  * @param {Array} groups - Groups of rows
  * @returns {string} HTML
  */
-function renderProps(groups) {
+function renderProps(groups, withKeep = true) {
   const parts = ['<div class="insp-props">'];
   for (const group of groups) {
     if (group.title) {
@@ -214,7 +214,7 @@ function renderProps(groups) {
         `<div class="insp-prop"${tip}>` +
           `<span class="insp-prop-label">${escapeHtml(row.label)}</span>` +
           `<span class="insp-prop-value" data-prop="${escapeHtml(row.key)}">${row.value}</span>` +
-          keepButton(row.label, row.value, '') +
+          (withKeep ? keepButton(row.label, row.value, '') : '') +
           `</div>`
       );
     }
@@ -468,7 +468,7 @@ export function renderPinnedCard(view) {
        <button type="button" class="inspector-close" data-pin-close
                aria-label="Close the pinned card for ${escapeHtml(view.name)}"
                title="Unpin">&times;</button>
-     </div>` + renderProps(view.groups)
+     </div>` + renderProps(view.groups, false)
   );
 }
 

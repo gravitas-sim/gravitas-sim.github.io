@@ -44,26 +44,26 @@ const SECONDS_PER_DAY = 86400;
  * whatever the unit mode on screen: a column of a table has one unit.
  */
 export const QUANTITIES = Object.freeze({
-  separation: { column: 'sep', unit: 'AU', columns: ['sep'] },
-  speed: { column: 'speed', unit: 'km/s', columns: ['speed'] },
-  a: { column: 'a', unit: 'AU', columns: ['a'] },
-  e: { column: 'e', unit: '', columns: ['e'] },
+  separation: { column: 'sep', symbol: 'AU', columns: ['sep'] },
+  speed: { column: 'speed', symbol: 'km/s', columns: ['speed'] },
+  a: { column: 'a', symbol: 'AU', columns: ['a'] },
+  e: { column: 'e', symbol: '', columns: ['e'] },
   energy: {
     column: 'total',
-    unit: 'J',
+    symbol: 'J',
     columns: ['ke', 'pe', 'total'],
   },
 });
 
 /** Every column a sample holds, in table order, with its unit. */
 export const COLUMNS = Object.freeze([
-  { id: 'sep', unit: 'AU' },
-  { id: 'speed', unit: 'km/s' },
-  { id: 'a', unit: 'AU' },
-  { id: 'e', unit: '' },
-  { id: 'ke', unit: 'J' },
-  { id: 'pe', unit: 'J' },
-  { id: 'total', unit: 'J' },
+  { id: 'sep', symbol: 'AU' },
+  { id: 'speed', symbol: 'km/s' },
+  { id: 'a', symbol: 'AU' },
+  { id: 'e', symbol: '' },
+  { id: 'ke', symbol: 'J' },
+  { id: 'pe', symbol: 'J' },
+  { id: 'total', symbol: 'J' },
 ]);
 
 /**
@@ -203,7 +203,7 @@ export const clockToDays = clock =>
  * quantity needs. The plot draws these very numbers.
  * @param {SeriesBuffer} buf - The buffer
  * @param {string} quantity - A key of QUANTITIES
- * @returns {{days: number[], columns: Array<{id: string, unit: string, values: number[]}>}} The data
+ * @returns {{days: number[], columns: Array<{id: string, symbol: string, values: number[]}>}} The data
  */
 export function seriesData(buf, quantity) {
   const q = QUANTITIES[quantity] ?? QUANTITIES.separation;
@@ -211,7 +211,7 @@ export function seriesData(buf, quantity) {
     days: buf.t.map(clockToDays),
     columns: q.columns.map(id => ({
       id,
-      unit: COLUMNS.find(c => c.id === id).unit,
+      symbol: COLUMNS.find(c => c.id === id).symbol,
       values: buf.v.map(v => v[id]),
     })),
   };

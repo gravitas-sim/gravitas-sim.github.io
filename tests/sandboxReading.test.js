@@ -318,3 +318,29 @@ describe('My work', () => {
     });
   });
 });
+
+describe('in Spanish', () => {
+  test('the ruler keeps its decimal comma; the protractor keeps the point its canvas writes', async () => {
+    const i18n = await import('../js/i18n/index.js');
+    const before = i18n.getLocale();
+    document.documentElement.lang = 'es';
+    i18n.setLocale?.('es');
+    try {
+      const t = tools.sandboxToolState();
+      t.ruler.a = { x: 0, y: 0 };
+      t.ruler.b = { x: 150, y: 0 };
+      const printed = tools.rulerReading(150).split('·')[0].trim();
+      expect(printed).toBe('1,500 AU');
+      expect(reading.parsePrinted(printed, 'es').value).toBe(1.5);
+      t.protractor.vertex = { x: 0, y: 0 };
+      t.protractor.arm1 = { x: 100, y: 0 };
+      t.protractor.arm2 = { x: 0, y: 100 };
+      expect(tools.protractorText(tools.protractorReading())).toBe('90.0°');
+      await reading.keepReading(reading.protractorSpec());
+      expect(kept.at(-1).snapshot.quantities[0].value).toBe(90);
+    } finally {
+      document.documentElement.lang = before;
+      i18n.setLocale?.(before);
+    }
+  });
+});

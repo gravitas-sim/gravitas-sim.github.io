@@ -1,20 +1,6 @@
-// The words of the sandbox's measure kit that are fetched with it: a kept reading and the
-// plot against time (js/sandboxReading.js, js/sandboxSeriesPanel.js), in English.
-export const EN_MEASUREKIT = {
-  'keep.kept': 'Kept: {what}, {value}',
-  'keep.notNumber': 'Nothing was kept: {what} is not a number yet.',
-  'keep.unnamed': 'a body without a name',
-  'keep.space': 'a point in space',
-  'keep.ruler.label': 'Ruler: {a} to {b}',
-  'keep.ruler.what': 'the distance from {a} to {b}',
-  'keep.protractor.label': 'Protractor angle',
-  'keep.protractor.what':
-    'the angle at {v} between the directions to {a} and {b}',
-  'keep.stopwatch.label': 'Stopwatch',
-  'keep.stopwatch.on': 'Stopwatch on {body}',
-  'keep.stopwatch.latched':
-    'simulated time between periapsis passages of {body}',
-  'keep.stopwatch.manual': 'simulated time since Mark',
+// The words of the sandbox's plot against time, fetched with it
+// (js/sandboxSeriesPanel.js), in English.
+export const EN_PLOTTIME = {
   'plot.title': 'Plot against time',
   'plot.close': 'Close the plot against time',
   'plot.quantity': 'Quantity',
