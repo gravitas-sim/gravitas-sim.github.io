@@ -102,7 +102,7 @@ over the selected body; before = v4 at 614298d03, after = this branch)
 
 | State                   | 1366x800 en: scene visible | 375x812 en: scene visible | 375x812 es: scene visible | Before (375, en)           | After (375, en)       |
 | ----------------------- | -------------------------- | ------------------------- | ------------------------- | -------------------------- | --------------------- |
-| `first-screen`          | 88% → 88%                  | 100% → 100%               | 100% → 100%               | panel box not matched      | panel box not matched |
+| `first-screen`          | 88% → 88%                  | 100% → 100%               | 100% → 100%               | clear                      | clear                 |
 | `rail`                  | 87% → 88%                  | 100% → 100%               | 100% → 100%               | clear                      | clear                 |
 | `inspector`             | 66% → 66%                  | 24% → 60%                 | 24% → 60%                 | covers body                | clear                 |
 | `inspector-energy`      | 69% → 69%                  | 39% → 55%                 | 39% → 55%                 | covers body, 3 under 24 px | 3 under 24 px         |
@@ -113,16 +113,23 @@ over the selected body; before = v4 at 614298d03, after = this branch)
 | `builder`               | 88% → 88%                  | 100% → 100%               | 100% → 100%               | 1 under 24 px              | 1 under 24 px         |
 | `share`                 | 91% → 91%                  | 100% → 100%               | 100% → 100%               | clear                      | clear                 |
 | `tools-light-curve`     | 73% → 73%                  | 69% → 69%                 | 69% → 69%                 | clear                      | clear                 |
-| `tools-radial-velocity` | 85% → 85%                  | 100% → 100%               | 100% → 100%               | panel box not matched      | panel box not matched |
+| `tools-radial-velocity` | 61% → 61%                  | 22% → 52%                 | 22% → 52%                 | clear                      | clear                 |
 | `tools-rotation-curve`  | 66% → 66%                  | 35% → 52%                 | 35% → 52%                 | clear                      | clear                 |
 | `tools-astrometry`      | 62% → 62%                  | 22% → 52%                 | 22% → 52%                 | clear                      | clear                 |
-| `tools-pause-at-event`  | 85% → 85%                  | 100% → 100%               | 100% → 100%               | panel box not matched      | panel box not matched |
-| `tools-experiments`     | 85% → 85%                  | 100% → 100%               | 100% → 100%               | panel box not matched      | panel box not matched |
-| `tools-notebook`        | 85% → 85%                  | 100% → 100%               | 100% → 100%               | panel box not matched      | panel box not matched |
+| `tools-pause-at-event`  | 74% → 74%                  | 55% → 55%                 | 54% → 54%                 | clear                      | clear                 |
+| `tools-experiments`     | 64% → 64%                  | 46% → 55%                 | 46% → 55%                 | 6 under 24 px              | 6 under 24 px         |
+| `tools-notebook`        | 73% → 73%                  | 53% → 55%                 | 54% → 55%                 | clear                      | clear                 |
 | `sound`                 | 70% → 70%                  | 45% → 35%                 | 41% → 28%                 | off screen, 1 under 24 px  | 1 under 24 px         |
 | `lecture-sequence`      | 99% → 99%                  | 96% → 96%                 | 94% → 94%                 | panel box not matched      | panel box not matched |
 
-States whose panel box was not matched by the tool (`first-screen`, `tools-radial-velocity`, `tools-pause-at-event`, `tools-experiments`, `tools-notebook`, `lecture-sequence`) show 100% scene because nothing was measured; their screenshots exist, and a re-measure with matching selectors is pending.
+Notes on the table. "Scene visible" is the share of the canvas not under an open
+panel (Settings is a modal that covers most of the scene, 5 percent visible at
+375 px, by design). `lecture-sequence` opens Lecture mode, not a panel the tool
+can box, so only its screenshots are kept. The "after" figures for `sound` were
+taken before its lesson link was made 24 px tall; that link is the one target
+the tool counted under 24 px there. The builder's under-24 px item (its Studio
+link) and six in the A/B bench are not changed here. `inspector` at 1366 is
+unchanged in size; it did not cover the body before and does not now.
 
 ## Alternatives for the maintainer
 
