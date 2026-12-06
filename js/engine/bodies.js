@@ -577,12 +577,10 @@ export class PhysicsObject {
       mass: this.mass,
       radius: this.radius,
       alive: this.alive,
-      // A body's name is part of its identity, not decoration. Restoring a
-      // saved state without it renamed every star, so a full share link
-      // reopened as a different cast of characters and an experiment that
-      // measured "Alpha" could not say which star that had been. BlackHole
-      // already carried it; everything else inherits it here.
+      // Identity, not decoration: a restored link renamed every star without
+      // it. BlackHole carried it; the rest inherit it here.
       name: this.name,
+      ...(this.drawAs && { drawAs: this.drawAs, giantType: this.giantType }),
     };
   }
 
@@ -591,8 +589,9 @@ export class PhysicsObject {
     this.trail = [];
   }
 
+  // `drawAs` is a presentation class; only the drawer table reads it.
   draw(ctx) {
-    paintBody(this, ctx, this.kind);
+    paintBody(this, ctx, this.drawAs || this.kind);
   }
 
   // Whole tidal fragments due; the remainder carries to the next step, so the count is step-free (D-R4-460-03).
@@ -838,6 +837,7 @@ export class GasGiant extends PhysicsObject {
       ...baseState,
       massInJupiters: this.massInJupiters,
       giantType: this.giantType,
+      ...(this.baseColor && { baseColor: this.baseColor }),
     };
   }
 

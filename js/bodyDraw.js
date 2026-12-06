@@ -9,7 +9,9 @@
 import { EARTH_MASSES_PER_JUPITER_MASS, SOLAR_MASS_UNIT } from './constants.js';
 import { simToAu } from './units.js';
 import { formatNumber, withUnit } from './format.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_GIANTS } from './i18n/en.giants.js';
+import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
 import { bodyLabel } from './bodyLabels.js';
 import { currentTier } from './quality.js';
@@ -27,6 +29,10 @@ import {
   tailActivity,
   ionTailDirection,
   dustTailDirection,
+  giantPalette,
+  presentedKind,
+  ringShadowCentre,
+  ringShadowHalfAngle,
 } from './bodyVisuals.js';
 import { relativeInsolation } from './habitability.js';
 import {
@@ -36,6 +42,7 @@ import {
   physicsSettings,
   defaultAppearance,
   registerBodyDrawers,
+  JUPITER_MASS_UNIT,
 } from './physics.js';
 import {
   compute_dynamic_color,
@@ -48,6 +55,9 @@ import {
   bloomLayer,
   visualClockSeconds,
 } from './bodyDrawSky.js';
+
+registerMessages('en', EN_GIANTS);
+registerMessages('es', ES_GIANTS);
 
 // Fetched the first time a black hole is drawn, not at start-up. A scenario
 // with no black holes in it never asks for the renderer at all, and the four
@@ -89,6 +99,29 @@ let closeLook = 'markings';
 export const setCloseLook = look => void (closeLook = look);
 
 /**
+ * What a giant's rings show that is modeled and what is illustration: the
+ * extent where a scenario authored it, the side the shadow falls on, and the
+ * tilt, flattening and bands, which are decoration (no spin axis exists).
+ */
+function ringNotes(o, lit) {
+  const authored =
+    Number.isFinite(o.ringInnerRadius) || Number.isFinite(o.ringOuterRadius);
+  const g = authored ? o.ringGeometry() : null;
+  return [
+    ...(g
+      ? [
+          t('inspector.light.ringExtent', {
+            inner: formatNumber(g.inner),
+            outer: formatNumber(g.outer),
+          }),
+        ]
+      : []),
+    ...(lit ? [t('inspector.light.ringShadow')] : []),
+    t('inspector.light.ringTilt'),
+  ];
+}
+
+/**
  * What the drawing of this body claims, sentence by sentence: what lights it
  * and from where its phase is seen (modeled), and what is illustration. The
  * inspector's Appearance disclosure and the canvas description read it.
@@ -98,7 +131,7 @@ export const setCloseLook = look => void (closeLook = look);
  */
 export function lightingNotes(o) {
   const { source, observer } = lightingFor(o);
-  const giant = o.kind === 'GasGiant';
+  const giant = presentedKind(o) === 'GasGiant';
   const primary = o.faceLocked && !giant ? primaryFor(o) : null;
   return [
     source
@@ -132,6 +165,12 @@ export function lightingNotes(o) {
     ...(giant || o.isEarth || o.isMoon || o.baseColor
       ? []
       : [t('inspector.light.defaultColor')]),
+    ...(giant && source ? [t('inspector.light.nightSide')] : []),
+    ...(giant && !o.baseColor ? [t('inspector.light.classColor')] : []),
+    ...(giant && o.drawAs && o.drawAs !== o.kind
+      ? [t('inspector.light.drawnAsGiant')]
+      : []),
+    ...(giant && o.hasRings ? ringNotes(o, !!source) : []),
     ...(giant || primary ? [] : [t('inspector.light.noSpin')]),
   ];
 }
@@ -710,11 +749,15 @@ function drawRingHalf(o, ctx, at, pr, near, detailed) {
 }
 
 /**
- * The planet's shadow, falling across the rings away from the star.
+ * The planet's shadow, falling across the rings away from the light.
  *
  * A wedge, not radiative transfer: the rings are darker on the side where the
- * planet is between them and the light. Drawn only with a light to be away
- * from, and only where legible.
+ * planet is between them and the light. It is centred on the point of the ring
+ * ellipse opposite the light (ringShadowCentre) and its half-width is the
+ * half-angle of a sphere's shadow at the ring's outer edge, asin(r_planet /
+ * r_ring), from drawn radii (ringShadowHalfAngle): a drawing of a shadow, not a
+ * calculation of one. Drawn only with a light to be away from, and only where
+ * legible.
  *
  * @param {CanvasRenderingContext2D} ctx - Target
  * @param {{x: number, y: number}} at - Planet center, world coordinates
@@ -723,8 +766,8 @@ function drawRingHalf(o, ctx, at, pr, near, detailed) {
  */
 function drawRingShadow(o, ctx, at, pr, light) {
   const g = o.ringGeometry();
-  const away = Math.atan2(-light.y, -light.x) - g.angle;
-  const half = 0.42; // radians either side: a shadow, not a sector chart
+  const away = ringShadowCentre(light, g.angle, g.flatten);
+  const half = ringShadowHalfAngle(pr, g.outer * pr);
 
   ctx.save();
   ctx.translate(at.x, at.y);
@@ -767,26 +810,13 @@ function drawGasGiant(o, ctx) {
   // the disc.
   if (ringsVisible) drawRingHalf(o, ctx, world_pos, gr, false, ringsDetailed);
 
-  // Draw the gas giant sphere (this will occlude the back portion of the ring)
-  let baseColor;
-  switch (o.giantType) {
-    case 'brown_dwarf':
-      baseColor = '#8B4513';
-      break;
-    case 'super_jupiter':
-      baseColor = '#DAA520';
-      break;
-    case 'jupiter_like':
-      baseColor = '#D2B48C';
-      break;
-    case 'neptune_like':
-      baseColor = '#4169E1';
-      break;
-    case 'mini_neptune':
-    default:
-      baseColor = '#87CEEB';
-      break;
-  }
+  // Draw the gas giant sphere (this will occlude the back portion of the ring).
+  // The scenario's own colour wins, as a planet's does; a giant with none keeps
+  // its class colours. Tints for the bands derive from whichever it is.
+  const palette = giantPalette(o.baseColor, o.giantType);
+  const baseColor = palette.base;
+  // A body the model holds as a star but draws as a giant has no giant mass.
+  const massJ = o.massInJupiters ?? o.mass / JUPITER_MASS_UNIT;
 
   // Flattened at the detailed level only, as illustration; round below it.
   const banded = marked(glevel) && gr * gz > 4;
@@ -839,37 +869,15 @@ function drawGasGiant(o, ctx) {
     ctx.ellipse(world_pos.x, world_pos.y, gr, gry, 0, 0, 2 * Math.PI);
     ctx.clip();
 
-    let bandColor, highlightColor;
-    switch (o.giantType) {
-      case 'brown_dwarf':
-        bandColor = 'rgba(139, 69, 19, 0.6)';
-        highlightColor = 'rgba(160, 82, 45, 0.4)';
-        break;
-      case 'super_jupiter':
-        bandColor = 'rgba(218, 165, 32, 0.5)';
-        highlightColor = 'rgba(255, 215, 0, 0.3)';
-        break;
-      case 'jupiter_like':
-        bandColor = 'rgba(160, 82, 45, 0.5)';
-        highlightColor = 'rgba(210, 180, 140, 0.3)';
-        break;
-      case 'neptune_like':
-        bandColor = 'rgba(65, 105, 225, 0.5)';
-        highlightColor = 'rgba(100, 149, 237, 0.3)';
-        break;
-      case 'mini_neptune':
-      default:
-        bandColor = 'rgba(135, 206, 235, 0.5)';
-        highlightColor = 'rgba(173, 216, 230, 0.3)';
-        break;
-    }
+    const bandColor = palette.band;
+    const highlightColor = palette.highlight;
 
     // Belts at latitudes from this giant's seed, each as wide as a band of
     // that latitude looks on a sphere seen side on: its edges at gry sin(lat),
     // so a band near a pole is narrow and one at the equator wide. The
     // ellipses overspan the limb and the clip trims them to it.
     const seed = visualSeed(o);
-    const numBands = o.massInJupiters > 3 ? 6 : 4;
+    const numBands = massJ > 3 ? 6 : 4;
     for (let i = 0; i < numBands; i++) {
       const lat =
         ((i + 0.5) / numBands - 0.5) * 2.4 +
@@ -892,7 +900,7 @@ function drawGasGiant(o, ctx) {
     }
 
     // Polar caps, likewise trimmed to the limb rather than sitting inside it.
-    if (o.massInJupiters > 2) {
+    if (massJ > 2) {
       ctx.fillStyle = bandColor;
       ctx.beginPath();
       ctx.ellipse(
@@ -924,7 +932,7 @@ function drawGasGiant(o, ctx) {
     px: 11,
     gap: 12,
     gate: o.radius * state.zoom > 6,
-    value: String(Math.round(o.massInJupiters * EARTH_MASSES_PER_JUPITER_MASS)),
+    value: String(Math.round(massJ * EARTH_MASSES_PER_JUPITER_MASS)),
     symbol: EARTH_SYMBOL,
     known: o.name,
     ...(o.isSolarSystemPlanet && { name: o.name }),

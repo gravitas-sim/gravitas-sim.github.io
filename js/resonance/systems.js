@@ -186,6 +186,10 @@ export function galileanBodies(G, opts = {}) {
     pos: { x: 0, y: 0 },
     vel: { x: 0, y: 0 },
     color: '#c8a97a',
+    // Drawn as the giant planet it is. The model class stays Star (a
+    // presentation class only; the panel still counts it as a star).
+    drawAs: 'GasGiant',
+    giantType: 'jupiter_like',
   };
 
   const bodies = GALILEAN.moons.map(moon => {

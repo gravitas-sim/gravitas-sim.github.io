@@ -161,7 +161,9 @@ export function summaryText() {
   );
   if (
     selected &&
-    (selected.kind === 'Planet' || selected.kind === 'GasGiant')
+    (selected.kind === 'Planet' ||
+      selected.kind === 'GasGiant' ||
+      selected.drawAs === 'GasGiant')
   ) {
     parts.push(...lightingNotes(selected));
   }
