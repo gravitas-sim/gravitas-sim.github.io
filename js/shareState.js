@@ -34,7 +34,7 @@ import {
   scenarioId,
 } from './scenarios.js';
 import { formatSeed, normalizeSeed, parseSeed } from './rng.js';
-import { isVariableKey } from './experiments/canonicalState.js';
+import { isVariableKey } from './experiments/variableKeys.js';
 
 /** 2 names a scenario by id, 1 by its English name; both are read. */
 const VERSION = 2;
