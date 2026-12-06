@@ -106,7 +106,7 @@ const worldDigest = () => ({
   rows: LISTS.flatMap(l => physics[l].map((b, i) => bodyRecord(l, i, b))),
   settings: fnv(
     Object.keys(app.SETTINGS)
-      .filter(k => k !== 'quality_tier')
+      .filter(k => k !== 'quality_tier' && k !== 'drawing_style')
       .sort()
       .map(k => `${k}=${JSON.stringify(app.SETTINGS[k])}`)
       .join('\n')
@@ -478,7 +478,7 @@ describe('a capture means the revision of the world it was made from', () => {
       // Every setting travels: an old reader's row cannot change one.
       const { d } = record;
       for (const k of Object.keys(app.SETTINGS))
-        if (!['preset_scenario', 'quality_tier'].includes(k))
+        if (!['preset_scenario', 'quality_tier', 'drawing_style'].includes(k))
           expect(d).toHaveProperty(k);
       expect(d.trail_length).toBe(123);
       expect(d.sim_speed).toBe(9);

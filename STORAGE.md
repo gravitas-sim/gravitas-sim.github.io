@@ -161,7 +161,7 @@ Every record a student's browser holds, its owner, how it migrates, whether a ba
 | `gravitas_capability_versions` | The capability package versions loaded | — | `js/platform/resolver.js` | direct | none | platform: the site’s own state, not exported | `capability-package` |
 | `gravitas_locale` | The interface language | preferences | `js/i18n/index.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_theme` | The theme | preferences | `js/theme.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
-| `gravitas_drawing_style` | How bodies are drawn | preferences | `js/drawingStyle.js` | direct | a value that is not one of the three reads as automatic | preference: in a backup file only when ticked | a one-word preference |
+| `gravitas_drawing_style` | How bodies are drawn | preferences | `js/drawingStyle.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_motion` | The motion override | preferences | `js/quality.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_units` | Physical or simulation units | preferences | `js/units.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_lesson_objects_open` | Whether the objects list was left open | preferences | `js/investigations.js` | `js/storage/local.js` | none | preference: in a backup file only when ticked | a flag |
@@ -214,6 +214,7 @@ Still direct, and why, with what each lacks (measured at Prompt 146; `tests/stud
 | `js/main.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/welcomeGate.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/settingsSchema.js` | as world.js | 1 request on front-door, sandbox (build) |
+| `js/drawingStyle.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/theme.js` | a preference on every route, several with no room | 1.4 KB and 1 request on my-work, sky, course-home and the other routes with 0.0 KB free |
 | `js/units.js` | as theme.js | 1.4 KB and 1 request on as theme.js |
 | `js/quality.js` | as theme.js: the motion override is a preference every route reads | 1.4 KB and 1 request on as theme.js |

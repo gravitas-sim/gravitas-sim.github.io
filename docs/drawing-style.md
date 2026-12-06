@@ -32,7 +32,7 @@ renderer.
 
 The quality tier is a ceiling the style cannot raise. The control says which
 style is in force and why: "Drawing: rich, automatic.", "Drawing: schematic, your
-choice.", "Drawing: schematic, set by this lesson." or "Drawing: schematic,
+choice.", "Drawing: schematic, set by this investigation." or "Drawing: schematic,
 limited by this device's quality setting." Held by `tests/drawingStyle.test.js`.
 
 ## Who decides

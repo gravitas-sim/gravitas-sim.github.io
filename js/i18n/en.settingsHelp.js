@@ -112,7 +112,7 @@ export const EN_SETTINGSHELP = {
   'setHelp.quality_tier':
     'Automatic drops to Low when the measured frame rate stays below about 32 fps and returns to Full above about 48; Full and Low fix the tier. Low draws the canvas at 70% resolution, turns off lensing and gravitational-wave rings, draws trails with half the points, thins the starfield and, at the next rebuild, caps generated populations (hand-placed scenarios keep every body). Drawing changes at once, and the choice is kept across scenario loads.',
   'setHelp.drawing_style':
-    "How much detail bodies are drawn with. Schematic draws plain disks and lines for reading orbits and measuring; Rich adds surface detail, rings and glow; Automatic is Rich unless this device's quality setting is Low. The positions, numbers and events are the same either way. A lesson can fix a style while it is open, and your choice comes back when it closes. The choice is kept on this device.",
+    "How much detail bodies are drawn with. Schematic draws plain disks and lines for reading orbits and measuring; Rich adds surface detail, rings and glow; Automatic is Rich unless this device's quality setting is Low. The positions, numbers and events are the same either way. An investigation can fix a style while it is open, and your choice comes back when it closes. The choice is kept on this device.",
   'settings.level.introductory.hint':
     'The defaults: physical units, three significant figures, and the conservation readout off. No level hides anything.',
   'settings.level.majors.hint':

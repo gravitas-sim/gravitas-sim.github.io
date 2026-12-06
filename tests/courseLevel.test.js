@@ -149,7 +149,10 @@ describe('every row of the panel through a share link', () => {
         buildPayload({ scenario: 'None', seed: 1, settings, DEFAULT_SETTINGS })
       );
       const payload = await decodePayload(fragment);
-      expect(payload.d?.[key]).toEqual(value);
+      // The drawing style is the reader's view of a world, never part of one:
+      // no link carries it (js/shareState.js), whatever a row says.
+      if (key === 'drawing_style') expect(payload.d?.[key]).toBeUndefined();
+      else expect(payload.d?.[key]).toEqual(value);
     }
   );
 });
