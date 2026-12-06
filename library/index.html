@@ -231,6 +231,18 @@
         display: inline-block;
         padding: var(--space-1) 0;
       }
+      /* On a touch screen the links of a compact row and of a topic's section list are finger-sized; a pointer keeps the denser rows. */
+      @media (pointer: coarse) {
+        .lib-rows a,
+        .lib-toc a,
+        .lib-card.is-compact .lib-details,
+        .lib-card.is-compact .lib-before a {
+          display: inline-flex;
+          align-items: center;
+          min-height: 44px;
+          box-sizing: border-box;
+        }
+      }
       .lib-row-meta {
         color: var(--text-secondary);
         font-size: var(--text-sm);
