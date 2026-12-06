@@ -16,15 +16,15 @@
         "requests": 151
       },
       "transit": {
-        "kb": 2637.5,
+        "kb": 2637.6,
         "requests": 151,
-        "toolKb": 3079.9,
+        "toolKb": 3080.0,
         "toolRequests": 178
       },
       "power-law": {
-        "kb": 2597.6,
+        "kb": 2597.7,
         "requests": 151,
-        "toolKb": 2867.8,
+        "toolKb": 2867.9,
         "toolRequests": 159
       },
       "largest-lesson": {
@@ -142,9 +142,9 @@
         "requests": 86
       },
       "transit": {
-        "kb": 844.0,
+        "kb": 844.1,
         "requests": 86,
-        "toolKb": 1114.7,
+        "toolKb": 1114.8,
         "toolRequests": 108
       },
       "power-law": {
