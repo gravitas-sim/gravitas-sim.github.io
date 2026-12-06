@@ -172,7 +172,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3405.6,
+    limit: 3417.5,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -843,7 +843,8 @@ const BUDGETS = [
       '\n\nThe crater lessons (D-R4-392-CI-01): raised from 3383.3 to 3384.8 KB, the measurement by CI of the branch (head 1468dc115) with every earlier lesson change already in v4: 3,465,979 bytes gzipped (3384.75 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised to 1399.0 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe greenhouse lessons (D-R4-387-CI-01): raised from 3384.8 to 3394.6 KB, the measurement by CI of the branch (head 27e85c831) with every earlier lesson change already in v4: 3,476,063 bytes gzipped (3394.59 KB), rounded up to 0.1 KB, a grant of 9.8 KB with the cumulative cap raised to 1408.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe variable star lessons (D-R4-385-CI-01): raised from 3394.6 to 3399.6 KB, the measurement by CI of the branch (head 2d38120cb) with every earlier lesson change already in v4: 3,481,114 bytes gzipped (3399.53 KB), rounded up to 0.1 KB, a grant of 5.0 KB with the cumulative cap raised from 1408.8 to 1413.8 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox measure kit (D-R4-480-CI-03): raised from 3405.6 to 3417.5 KB, the measurement by CI of the branch (head 3be66974a): 3,499,465 bytes gzipped (3417.45 KB), rounded up to 0.1 KB, a grant of 11.9 KB with the cumulative cap raised from 1419.8 to 1431.7 KB. Under the standing approval of 2026-10-10.',
   },
 ];
 
