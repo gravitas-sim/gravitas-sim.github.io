@@ -63,13 +63,13 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 
 Of those, 915 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 224 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1048 files.
 
-Gzipped, as Pages serves it, the whole is about 7 MB.
+Gzipped, as Pages serves it, the whole is about 6 MB.
 
 | Link | Precache transfer |
 | --- | --- |
-| 10 Mbps | ~6 s |
-| 3 Mbps | ~20 s |
-| 1.5 Mbps | ~39 s |
+| 10 Mbps | ~5 s |
+| 3 Mbps | ~17 s |
+| 1.5 Mbps | ~34 s |
 <!--/fact-block-->
 The Exoplanet Observatory's guide suite (`js/observatory/guides/exoplanet.js`, its words in `js/i18n/en.exoplanet.js` and `js/i18n/es.exoplanet.js`, and `js/data/exoplanetAnswerKey.js`) is in no tier: the first-visit tier is at its `tools/data-budget.json` ceiling, and the suite is fetched only when a reader opens that guide, then kept by the worker. A first visit made offline therefore shows "Available after one online visit." in the guided investigations panel for that suite, and the populations suite beside it still opens. One online visit that opens the guide makes it work offline from then on (`e2e/exoplanetGuides.spec.js` blocks the suite and checks the message).
 
@@ -123,7 +123,7 @@ capability package cannot declare an idle-tier path `core`; the build refuses.
 
 **Install cost, before and after the 2.0.1 tier change (D-PERF-02, change 1).** The investigation cards (37 images, about 180 KB) and the three authoring pages (Scenario Studio, the Investigation Composer and the course builder) joined the optional tier, so a first offline visit to a card list or to those pages works. Before: 1,012 files, 16.9 MB raw, 834 core and 178 optional. After: 1,052 files, 17.2 MB raw, 834 core and 218 optional. The core install did not change, so an install that cannot fetch the new files still succeeds; the gzipped total stays about 6 MB (WebP does not compress). `e2e/offline.spec.js` fetches a card image and opens the three pages with the network off.
 
-Pages serves gzip, so the real transfer is more than <!--fact:precacheGzipMB-->7<!--/fact--> MB. The images barely
+Pages serves gzip, so the real transfer is more than <!--fact:precacheGzipMB-->6<!--/fact--> MB. The images barely
 compress, being WebP already.
 
 The transfer times are computed from that payload rather than measured: CDP
