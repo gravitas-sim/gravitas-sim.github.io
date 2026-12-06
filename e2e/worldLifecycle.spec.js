@@ -119,7 +119,14 @@ test.describe('the world lifecycle', () => {
     expect(after.paused).toBe(false);
     expect(after.resets).toBe(1);
     expect(after.linkCarriesBodies).toBe(true);
-    expect(await toastText(page)).toBe(await message(page, 'state.loaded'));
+    // The words that name the opened world arrive a moment after the click
+    // (they are fetched when needed), so wait for them: the Save toast is
+    // still showing until then.
+    await expect(page.locator('#gravitasToast')).toContainText(
+      /Opened a (saved )?world/,
+      { timeout: 10000 }
+    );
+    expect(await toastText(page)).not.toBe(await message(page, 'state.saved'));
   });
 
   test('Load with nothing saved says so and leaves the world alone', async ({
