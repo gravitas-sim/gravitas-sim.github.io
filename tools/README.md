@@ -162,6 +162,7 @@ current, and the orchestrator checks it.
 | `ism-validate.mjs` | The ISM kernel against its committed thresholds (Prompt 247, Part A) | `npm run ism:validate` |
 | `jest-count-cache.mjs` | How many Jest tests are there? Counted without running them, and remembered |  |
 | `jest-sequencer.mjs` | Start the slowest suites first |  |
+| `jest-shards.mjs` | Splitting the Jest run into shards of equal duration, and putting it back |  |
 | `joint-inference-validate.mjs` | The joint transit and radial-velocity model against its committed thresholds (Prompt 227) | `npm run joint-inference:validate` |
 | `key-groups-check.mjs` | Key groups: does the rewritten catalog equal its source? |  |
 | `key-groups.mjs` | Key groups: write a shared key prefix once, in the bundle only |  |

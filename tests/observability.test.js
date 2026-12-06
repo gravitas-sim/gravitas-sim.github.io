@@ -360,13 +360,15 @@ describe('the workflow step that writes the record', () => {
     for (const d of downloads) expect(d['continue-on-error']).toBe(true);
   });
 
-  test('the checks job only summarises the report it already wrote, and cannot fail', () => {
-    const steps = workflow.jobs.checks.steps;
+  test('the Jest report job only summarises the merged report it already wrote, and cannot fail', () => {
+    // The counts are the sum over the Jest shards (D-CI-08): the job that
+    // merges their reports writes the summary, after the merge.
+    const steps = workflow.jobs['jest-report'].steps;
     const i = steps.findIndex(s =>
       (s.name || '').startsWith('Keep the Jest counts')
     );
     expect(i).toBeGreaterThan(0);
-    expect(steps[i - 1].name).toBe('Unit and integration tests');
+    expect(steps[i - 1].name).toBe('Every shard ran, and every suite ran once');
     expect(steps[i]['continue-on-error']).toBe(true);
     expect(steps[i].run).toMatch(/jest-summary \.facts\/jest\.json/);
     expect(steps[i + 1].with.name).toBe('jest-counts');

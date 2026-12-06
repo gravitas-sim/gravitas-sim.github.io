@@ -530,11 +530,12 @@ nobody could act on.
 ## Continuous integration
 
 Every pull request runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml):
-formatting, lint, the jest suite, the physics validation table, the link checker
-and the thumbnail manifest; a production build; and the browser suite against
-both the sources and the built artifact. Firefox and WebKit are added on every
-push to `main` and `v2`, on the weekly schedule and on a manual run, but not on
-a pull request.
+formatting, lint, the link checker and the thumbnail manifest; the jest suite,
+which holds the physics validation table, in three duration-balanced shards that
+a report job merges and checks (`tools/jest-shards.mjs`); a production build;
+and the browser suite against both the sources and the built artifact. Firefox
+and WebKit are added on every push to `main` and `v2`, on the weekly schedule
+and on a manual run, but not on a pull request.
 
 Two things worth knowing if you are working on CI itself:
 
