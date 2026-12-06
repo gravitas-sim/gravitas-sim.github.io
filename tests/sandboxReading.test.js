@@ -52,6 +52,10 @@ beforeAll(async () => {
   physics = await import('../js/physics.js');
   notify = await import('../js/notify.js');
   units = await import('../js/units.js');
+  // The rail registers the tools' functions for the kit's files (js/captureMeasure.js).
+  (await import('../js/appState.js')).registerCommands({
+    sandboxTools: () => tools,
+  });
   // The notebook words are in the deferred catalogue, which the app registers.
   const i18n = await import('../js/i18n/index.js');
   i18n.registerMessages('en', (await import('../js/i18n/en.rest.js')).EN_REST);

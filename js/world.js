@@ -141,6 +141,7 @@ import {
   DEFAULT_SETTINGS,
   commitSettings,
   registerSettingsReceiver,
+  registerCommands,
   setSettings,
   current_scenario_name,
   current_scenario_revision,
@@ -179,6 +180,19 @@ const apply_preset = () => {
   const row = id && rowFor(id, buildRevision ?? currentRevision(id));
   applyPreset(SETTINGS, DEFAULT_SETTINGS, state, row || undefined);
 };
+/**
+ * The settings a scenario sets, as the defaults with its preset laid over them,
+ * on a copy: what the header of an exported file compares the live settings
+ * with (js/exportHeader.js).
+ */
+registerCommands({
+  presetSettingsFor: scenario => {
+    const preset = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    preset.preset_scenario = scenario;
+    applyPreset(preset, DEFAULT_SETTINGS, {});
+    return preset;
+  },
+});
 // The revision of the scenario the build in hand makes (SCENARIO_REVISIONS.md).
 let buildRevision = null;
 /**

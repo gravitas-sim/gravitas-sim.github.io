@@ -22,8 +22,8 @@ import {
   SETTINGS,
   DEFAULT_SETTINGS,
   current_scenario_name,
+  optionalCommand,
 } from './appState.js';
-import { applyPreset } from './scenarios.js';
 import { getWorldSeed, formatSeed } from './rng.js';
 import { timeUnitSeconds } from './units.js';
 
@@ -57,9 +57,11 @@ export function settingsThatDiffer(settings, scenario) {
   let against = 'defaults';
   if (scenario) {
     try {
-      const preset = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-      preset.preset_scenario = scenario;
-      applyPreset(preset, DEFAULT_SETTINGS, {});
+      // The scenario's own settings, from the world (js/world.js registers
+      // this), which imports the scenarios: this file does not, so a file
+      // fetched by Export Data does not split them off from the start-up code.
+      const preset = optionalCommand('presetSettingsFor', () => null)(scenario);
+      if (!preset) throw new Error('no scenario table');
       base = preset;
       against = `the ${scenario} scenario`;
     } catch {

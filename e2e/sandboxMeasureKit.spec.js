@@ -50,9 +50,13 @@ for (const size of SIZES) {
       await app.boot();
       await app.loadScenario('solar-system', 'kit', { run: false });
       await app.waitForBodies();
-      expect(asked.filter(p => /sandboxReading|sandboxSeries/.test(p))).toEqual(
-        []
-      );
+      expect(
+        asked.filter(p =>
+          /sandboxReading|sandboxSeries|sandboxKit|\.keep\.js|plotTime|exportHeader/.test(
+            p
+          )
+        )
+      ).toEqual([]);
     });
 
     test('keep a ruler reading by keyboard, and find it in the notebook', async ({

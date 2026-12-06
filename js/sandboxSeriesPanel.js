@@ -27,7 +27,7 @@ import {
   registerMessages,
   t,
 } from './i18n/index.js';
-import { state } from './appState.js';
+import { command, state } from './appState.js';
 import { prefersReducedMotion } from './quality.js';
 import {
   getSimulationTime,
@@ -43,7 +43,6 @@ import {
   bh_list,
 } from './physics.js';
 import { typedNumber } from './answerParse.js';
-import { bodyById } from './sandboxTools.js';
 import { keepReading, parsePrinted } from './sandboxReading.js';
 import { primaryFor } from './inspectorOrbit.js';
 import { isScrubbing, offsetAt, scrubTo, startReplay } from './timeline.js';
@@ -319,7 +318,10 @@ const subjectNow = () => {
 
 /** The reference body: the chosen one, else the shared primary rule's. */
 function referenceOf(subject) {
-  const chosen = view.refId === 'auto' ? null : bodyById(Number(view.refId));
+  const chosen =
+    view.refId === 'auto'
+      ? null
+      : command('sandboxTools')().bodyById(Number(view.refId));
   return chosen || (subject ? primaryFor(subject) : null);
 }
 
@@ -339,7 +341,7 @@ function onStep(step, clock) {
     view.buf.steps++;
     return;
   }
-  const A = bodyById(view.subjectId);
+  const A = command('sandboxTools')().bodyById(view.subjectId);
   if (!A || !(step > 0)) return;
   const B = referenceOf(A);
   if (!B || B === A) return;

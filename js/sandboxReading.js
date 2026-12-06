@@ -56,17 +56,14 @@ import {
   world_to_screen,
   screen_to_world,
 } from './physics.js';
-import {
-  sandboxToolState,
-  rulerReading,
-  stopwatchRows,
-  stopwatchTarget,
-  stopwatchStep,
-  protractorReading,
-  protractorText,
-} from './sandboxTools.js';
+import { command } from './appState.js';
 import { EN_READING } from './i18n/en.reading.js';
 import { ES_READING } from './i18n/es.reading.js';
+
+// The tools' own functions, from the rail (js/captureMeasure.js registers them):
+// this file is fetched by a press, and a file of the start-up code that it
+// imports would be split off from the rest of it in the build, so it asks.
+const tool = () => command('sandboxTools')();
 
 registerMessages('en', EN_READING, true);
 registerMessages('es', ES_READING, true);
@@ -165,7 +162,7 @@ export function rulerResolution() {
  * @returns {{degrees: number, printed: string}} The resolution
  */
 export function protractorResolution() {
-  const { vertex, arm1, arm2 } = sandboxToolState().protractor;
+  const { vertex, arm1, arm2 } = tool().sandboxToolState().protractor;
   const arm = Math.min(
     Math.hypot(arm1.x - vertex.x, arm1.y - vertex.y),
     Math.hypot(arm2.x - vertex.x, arm2.y - vertex.y)
@@ -180,9 +177,9 @@ export function protractorResolution() {
  * @returns {object} The spec
  */
 export function rulerSpec() {
-  const { a, b } = sandboxToolState().ruler;
+  const { a, b } = tool().sandboxToolState().ruler;
   const length = Math.hypot(b.x - a.x, b.y - a.y);
-  const [au, km] = rulerReading(length).split('·');
+  const [au, km] = tool().rulerReading(length).split('·');
   const from = nameOf(bodyUnder(a));
   const to = nameOf(bodyUnder(b));
   return {
@@ -202,17 +199,17 @@ export function rulerSpec() {
  * @returns {object} The spec
  */
 export function protractorSpec() {
-  const { vertex, arm1, arm2 } = sandboxToolState().protractor;
+  const { vertex, arm1, arm2 } = tool().sandboxToolState().protractor;
   const v = nameOf(bodyUnder(vertex));
   const p = nameOf(bodyUnder(arm1));
   const q = nameOf(bodyUnder(arm2));
-  const deg = protractorReading();
+  const deg = tool().protractorReading();
   return {
     tool: 'protractor',
     label: t('keep.protractor.label'),
     what: t('keep.protractor.what', { v, a: p, b: q }),
     // The canvas writes this angle with a point in every language.
-    printed: [{ printed: protractorText(deg), locale: 'en' }],
+    printed: [{ printed: tool().protractorText(deg), locale: 'en' }],
     resolution: protractorResolution().printed,
   };
 }
@@ -222,9 +219,9 @@ export function protractorSpec() {
  * @returns {object} The spec
  */
 export function stopwatchSpec() {
-  const watch = sandboxToolState().stopwatch.watch;
+  const watch = tool().sandboxToolState().stopwatch.watch;
   const elapsed = watch.elapsed();
-  const target = stopwatchTarget();
+  const target = tool().stopwatchTarget();
   return {
     tool: 'stopwatch',
     label: target
@@ -234,8 +231,8 @@ export function stopwatchSpec() {
       ? t('keep.stopwatch.latched', { body: nameOf(target) })
       : t('keep.stopwatch.manual'),
     printed: [{ printed: elapsed === null ? '' : formatTime(elapsed) }],
-    resolution: `${formatTime(stopwatchStep())}`,
-    rows: stopwatchRows().length,
+    resolution: `${formatTime(tool().stopwatchStep())}`,
+    rows: tool().stopwatchRows().length,
   };
 }
 
