@@ -65,11 +65,11 @@ import {
   protractorReading,
   protractorText,
 } from './sandboxTools.js';
-import { EN_KEEP } from './i18n/en.keep.js';
-import { ES_KEEP } from './i18n/es.keep.js';
+import { EN_READING } from './i18n/en.reading.js';
+import { ES_READING } from './i18n/es.reading.js';
 
-registerMessages('en', EN_KEEP, true);
-registerMessages('es', ES_KEEP, true);
+registerMessages('en', EN_READING, true);
+registerMessages('es', ES_READING, true);
 
 /** How near, in canvas pixels, a handle counts as sitting on a body. */
 const ON_BODY_PX = 14;
