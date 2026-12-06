@@ -117,10 +117,15 @@ const ctx = {
 };
 /** The stack and its helpers, for js/history.js. */
 export const historyStack = () => ctx;
-/** Say one of the history's sentences once its words have arrived. */
-const say = (key, vars, action) =>
-  loadHistory().then(
-    () => toast(t(key, vars), action),
+/**
+ * Say one of the history's sentences once its words have arrived. `lead` is a
+ * promise of words to say first in the same toast, so two sentences that belong
+ * to one action do not take turns hiding each other.
+ */
+const say = (key, vars, action, lead) =>
+  Promise.all([loadHistory(), lead]).then(
+    ([, first]) =>
+      toast(first ? `${first} ${t(key, vars)}` : t(key, vars), action),
     () => {}
   );
 const step = undo => {

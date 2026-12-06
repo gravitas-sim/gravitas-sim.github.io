@@ -368,14 +368,25 @@ const recordWorld = optionalCommand(
   (kind, fn) => fn() !== false
 );
 const sayHistory = optionalCommand('sayHistory', () => {});
+// The words that say a saved world opened, while the replacement is running.
+// They arrive a moment later (js/worldShare.js is fetched when needed), and so
+// do the history's words: two toasts racing for one place, where the later hid
+// the earlier. They are said as one.
+let openedWords = null;
 const replaceWorld = (kind, fn) => {
   const touched = worldTouched;
+  openedWords = null;
   const done = recordWorld(kind, fn);
+  const words = openedWords;
+  openedWords = null;
   if (done && touched)
-    sayHistory('history.handmade', null, {
-      label: t('rail.undo'),
-      run: command('undo'),
-    });
+    sayHistory(
+      'history.handmade',
+      null,
+      { label: t('rail.undo'), run: command('undo') },
+      words
+    );
+  else if (words) words.then(text => toast(text));
   return done;
 };
 
@@ -589,12 +600,15 @@ const save_simulation_state = () => {
 };
 
 /** Say a saved world was refused or opened, in words fetched when needed. */
-const saySaved = (what, record, source) =>
-  import('./worldShare.js')
-    .then(m => toast(m.savedWords(what, record, source)))
-    .catch(() =>
-      toast(t(what === 'opened' ? 'state.loaded' : 'state.loadFailed'))
-    );
+const saySaved = (what, record, source) => {
+  const words = import('./worldShare.js')
+    .then(m => m.savedWords(what, record, source))
+    .catch(() => t(what === 'opened' ? 'state.loaded' : 'state.loadFailed'));
+  // An opened world is said by the replacement that is running (replaceWorld),
+  // in one toast with the offer to Undo; a refusal is said at once.
+  if (what === 'opened') openedWords = words;
+  else words.then(text => toast(text));
+};
 
 /**
  * The world a saved record names, or null for one saved before records did.
