@@ -34,6 +34,7 @@ import {
   scenarioId,
 } from './scenarios.js';
 import { formatSeed, normalizeSeed, parseSeed } from './rng.js';
+import { isVariableKey } from './experiments/canonicalState.js';
 
 /** 2 names a scenario by id, 1 by its English name; both are read. */
 const VERSION = 2;
@@ -589,6 +590,64 @@ export function settingsDelta(settings, DEFAULT_SETTINGS, scenario, revision) {
   return delta;
 }
 
+/**
+ * Settings no link pins: where the world is looked at from, and the reader's own
+ * device. A link that pinned them would overwrite what the person opening it
+ * chose for their own screen. A key the scenario's row sets is pinned whatever
+ * it is: the row chose it for this world.
+ */
+const NOT_PINNED = new Set([
+  'preset_scenario',
+  'quality_tier',
+  'target_fps',
+  'adaptive_detail',
+  'chart_update_hz',
+]);
+const READER_PREFERENCES = new Set([
+  'body_labels',
+  'follow_mode',
+  'sticky_dir_only_angle_deg',
+  'snap_min_speed',
+  'preview_gravity_boost',
+]);
+
+/**
+ * The settings a new link records in full (its `k`), so that a later correction
+ * to the scenario's preset row cannot change what the link rebuilds
+ * (D-R4-479-01).
+ *
+ * Every setting that can change a number the world computes (the rule the A/B
+ * bench uses to count a variable, `isVariableKey`) and every key the scenario's
+ * row sets, at the value the world was built with. A key the row leaves at the
+ * default is recorded too: a correction that adds a key to the row would
+ * otherwise reach an old link through the key it never recorded. An older
+ * reader ignores `k`, and reads the link by its row and `d` as it always did.
+ *
+ * @param {Object} settings - Settings as the world was built
+ * @param {string} scenario - The scenario on screen
+ * @param {number} [revision] - The revision the world was built at
+ * @returns {Object} Key to value, each exactly as the world holds it
+ */
+export function pinnedSettings(settings, scenario, revision) {
+  const id = scenarioId(scenario) ?? scenario;
+  const row =
+    rowFor(id, revision ?? currentRevision(id)) ?? SCENARIO_PRESETS[id] ?? {};
+  const out = {};
+  for (const key of Object.keys(settings)) {
+    if (NOT_PINNED.has(key)) continue;
+    // Not rounded: a setting such as 1/30 is applied over the build's own value
+    // of it, and rounding it would change the world in the thirteenth digit.
+    // JSON writes the shortest text that reads back exactly, so a round setting
+    // costs what it always did.
+    if (
+      Object.hasOwn(row, key) ||
+      (isVariableKey(key) && !READER_PREFERENCES.has(key))
+    )
+      out[key] = settings[key];
+  }
+  return out;
+}
+
 // --- Bodies ------------------------------------------------------------------
 
 // Fields worth carrying. Everything else in get_state() is either derivable
@@ -778,6 +837,7 @@ const allSettings = settings => {
  * @param {Object} [opts.experiment] - An A/B setup to reproduce; see below
  * @param {number} [opts.revision] - The world's revision; the current one by default
  * @param {boolean} [opts.record] - For a stored record: from revision 2 `d` holds every setting
+ * @param {boolean} [opts.pinSettings] - For a link: `k` records the physics settings as built (pinnedSettings)
  * @returns {Object} Payload
  */
 export function buildPayload({
@@ -793,17 +853,31 @@ export function buildPayload({
   experiment,
   revision,
   record,
+  pinSettings,
 }) {
   // By id; 'None' stays 'None'.
   const s = scenarioId(scenario) ?? scenario;
   const rev = revision ?? currentRevision(s);
   const payload = withRevision({ v: VERSION, s, seed: formatSeed(seed) }, rev);
   const atBuild = generationSettings || settings;
-  const delta =
-    record && rev >= 2
-      ? allSettings(atBuild)
-      : settingsDelta(atBuild, DEFAULT_SETTINGS, scenario, rev);
+  const whole = record && rev >= 2;
+  const delta = whole
+    ? allSettings(atBuild)
+    : settingsDelta(atBuild, DEFAULT_SETTINGS, scenario, rev);
   if (Object.keys(delta).length) payload.d = delta;
+  // The settings as the world was built, beside what the author changed: a
+  // later correction to the scenario's row cannot reach them (D-R4-479-01).
+  // Apart from `d` so that a reader which opens a corrected scenario under a
+  // notice (a migrated revision) can leave them out and still apply the
+  // author's own changes.
+  if (pinSettings && !whole) {
+    const kept = {};
+    for (const [key, value] of Object.entries(
+      pinnedSettings(atBuild, scenario, rev)
+    ))
+      if (!(key in delta)) kept[key] = value;
+    if (Object.keys(kept).length) payload.k = kept;
+  }
   if (generationSettings) {
     const after = diffSettings(generationSettings, settings);
     if (Object.keys(after).length) payload.a = after;
@@ -1026,6 +1100,11 @@ export async function decodePayload(fragment) {
   }
   if (payload.a) payload.a = migrateSettings(payload.a);
   if (payload.d) payload.d = migrateSettings(payload.d);
+  // Settings as built, which only this build reads (an older one ignores it).
+  if (payload.k)
+    if (typeof payload.k === 'object' && !Array.isArray(payload.k))
+      payload.k = migrateSettings(payload.k);
+    else delete payload.k;
   // Version 3 says its revision; an earlier version's payload cannot.
   if (version >= 3) payload.v = 3;
   else delete payload.r;
