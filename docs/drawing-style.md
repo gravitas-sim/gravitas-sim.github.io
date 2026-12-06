@@ -63,6 +63,10 @@ bodies and the lesson still owns the world (`sandboxIsStillOurs`). A lesson that
 closes without a restore (a world the lesson built, left on screen) leaves its
 pin in force until the next build of a world, as it leaves the lesson's world.
 
+The canvas summary says "Drawing: schematic." or "Drawing: rich." (`js/canvasSummary.js`,
+two lines placed away from the small-body drawing's edits to that file, which was
+still open when this was written; its words are in `js/i18n/en.drawing.js`).
+
 ## The style is not part of a world
 
 It is in `NOT_PINNED` (`js/shareState.js`), skipped by `settingsDelta`,

@@ -89,6 +89,7 @@ import { scenarioTitle } from './i18n/scenario.js';
 const SCENARIO_KEY = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 import { announce } from './notify.js';
 import { kindWord, bodyName } from './bodyNames.js';
+import { drawingNote } from './drawingStyle.js';
 
 /** How often the description may be rewritten, in milliseconds. */
 const REFRESH_MS = 1500;
@@ -148,6 +149,8 @@ export function summaryText() {
       .join(t('summary.listSeparator'));
     parts.push(t('summary.contains', { total, list: listed }));
   }
+  // How the bodies are drawn: schematic or rich (js/drawingStyle.js).
+  parts.push(`${drawingNote()}.`);
 
   const selected = state.selectedObject?.object;
   parts.push(

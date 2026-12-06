@@ -335,6 +335,16 @@ describe("the person's choice and a lesson's pin", () => {
     chooseDrawingStyle('auto');
   });
 
+  test('the canvas summary names the style in force, in words', async () => {
+    const { drawingNote } = await import('../js/drawingStyle.js');
+    SETTINGS.drawing_style = 'schematic';
+    expect(drawingNote()).toBe('Drawing: schematic');
+    SETTINGS.drawing_style = 'rich';
+    expect(drawingNote()).toBe('Drawing: rich');
+    setTier('low');
+    expect(drawingNote()).toBe('Drawing: schematic');
+  });
+
   test('Settings Apply keeps a changed row as the choice', () => {
     chooseDrawingStyle('auto');
     const next = takeStyleFrom({ ...SETTINGS, drawing_style: 'rich' });
