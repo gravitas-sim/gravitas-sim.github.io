@@ -113,6 +113,8 @@ const tools = {
   },
   /** Which handle the pointer is currently holding, or null. */
   drag: null,
+  /** The simulated time of the last integrated frame, for a reading's resolution. */
+  lastDt: 0,
 };
 
 /** @returns {object} The live tool state. Exposed for tests, not for mutation. */
@@ -280,8 +282,12 @@ export function dominantPrimary(body) {
   );
 }
 
-/** Find a live body by id across every list the stopwatch may latch to. */
-function bodyById(id) {
+/**
+ * Find a live body by id across every list the stopwatch may latch to.
+ * @param {?number} id - The body's id
+ * @returns {?object} The body, or null
+ */
+export function bodyById(id) {
   if (id == null) return null;
   const lists = [
     planets,
@@ -313,6 +319,14 @@ export const stopwatchTarget = () =>
     ? tools.stopwatch.latchTarget
     : null;
 
+/**
+ * The simulated time one frame advances the clock by: how finely a stopwatch
+ * reading can be placed. Where the step is not capped it follows the frame
+ * rate (the step statement beside the reading says so).
+ * @returns {number} Simulation time units
+ */
+export const stopwatchStep = () => tools.lastDt;
+
 /** @returns {LatchStopwatch} The stopwatch itself */
 export const stopwatch = () => tools.stopwatch.watch;
 
@@ -327,6 +341,7 @@ export const stopwatch = () => tools.stopwatch.watch;
  * @param {number} dtSim - Simulated time integrated this frame
  */
 export function tickSandboxTools(dtSim) {
+  tools.lastDt = dtSim;
   const watch = tools.stopwatch.watch;
   watch.tick(dtSim);
   const target = stopwatchTarget();

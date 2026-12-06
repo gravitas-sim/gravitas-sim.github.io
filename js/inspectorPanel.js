@@ -22,11 +22,12 @@
 // numbers beside it keep moving.
 // =============================================================================
 
-import { withUnit } from './format.js';
+import { formatNumber, withUnit } from './format.js';
 import { chartColor, chartTick, mountChart } from './observationChart.js';
 import { debugLog } from './utils.js';
 import { t } from './i18n/index.js';
 import { toast } from './notify.js';
+import './sandboxKit.js';
 import { listeners } from './listeners.js';
 import { state, SETTINGS } from './appState.js';
 import { getObjectEnergyHistory, getObjectEnergyStats } from './physics.js';
@@ -124,6 +125,23 @@ function summaryOf(view) {
     : null;
 }
 
+/**
+ * The button that keeps a row's reading (js/sandboxReading.js), where the
+ * row's text is a number. The text it keeps is read from the row when it is
+ * pressed, so it is what the screen shows then.
+ * @param {string} label - The row's label
+ * @param {string} value - The row's value as written into the panel
+ * @returns {string} HTML, or '' for a row that is not a number
+ */
+const keepButton = (label, value, key) =>
+  /^[\s\u2212-]?\d/.test(
+    String(value)
+      .replace(/<[^>]*>/g, '')
+      .trim()
+  )
+    ? `<button type="button" class="insp-icon-btn insp-keep" data-keep="${escapeHtml(key ?? '')}" aria-label="${escapeHtml(t('keep.row.name', { what: label }))}" title="${escapeHtml(t('keep.row.name', { what: label }))}">${escapeHtml(key ? t('keep.row.short', { what: label }) : t('keep.row.text'))}</button>`
+    : '';
+
 function renderSummary(summary) {
   if (!summary?.items?.length) return '';
   const items = summary.items
@@ -137,7 +155,17 @@ function renderSummary(summary) {
       </div>`
     )
     .join('');
-  return `<dl class="insp-summary" aria-label="${escapeHtml(t('edit.summary.label'))}">${items}</dl>`;
+  // Under the list, not inside it: a definition list holds terms and
+  // definitions only. One button for each row that is a number.
+  const keeps = summary.items
+    .map(item => keepButton(item.label, item.value, item.key))
+    .join('');
+  return (
+    `<dl class="insp-summary" aria-label="${escapeHtml(t('edit.summary.label'))}">${items}</dl>` +
+    (keeps
+      ? `<div class="insp-keep-row" role="group" aria-label="${escapeHtml(t('keep.group'))}">${keeps}</div>`
+      : '')
+  );
 }
 
 /**
@@ -186,6 +214,7 @@ function renderProps(groups) {
         `<div class="insp-prop"${tip}>` +
           `<span class="insp-prop-label">${escapeHtml(row.label)}</span>` +
           `<span class="insp-prop-value" data-prop="${escapeHtml(row.key)}">${row.value}</span>` +
+          keepButton(row.label, row.value, '') +
           `</div>`
       );
     }
@@ -521,7 +550,64 @@ export function renderEnergy() {
     </div>
     <div class="insp-energy-chart">
       <div id="energyChart"></div>
-    </div>`;
+    </div>
+    <details class="insp-energy-table" id="energyTableDetails">
+      <summary>${escapeHtml(t('energy.table.summary'))}</summary>
+      <div class="insp-energy-table-wrap">
+        <table id="energyTable" tabindex="0"></table>
+      </div>
+    </details>`;
+}
+
+// The table that is the energy chart's other form: the same points, the same
+// three series, in the chart's own units. Only built while it is open, and not
+// while a reader is in it, so it holds still under a keyboard.
+let tableData = null;
+let tableAt = 0;
+const TABLE_EVERY_MS = 1000;
+
+/**
+ * Write the table of the points the chart is drawing, in joules, to the same
+ * digits as the chart's tooltip. Nothing is written while the table is shut or
+ * has the reader's focus; opening it writes it at once.
+ * @param {boolean} [force] - Write now (the disclosure was just opened)
+ */
+export function paintEnergyTable(force = false) {
+  const table = document.getElementById('energyTable');
+  const details = document.getElementById('energyTableDetails');
+  if (!table || !details?.open || !tableData) return;
+  if (!force) {
+    if (table.contains(document.activeElement)) return;
+    if (performance.now() - tableAt < TABLE_EVERY_MS) return;
+  }
+  tableAt = performance.now();
+  const { x, ke, pe, total } = tableData;
+  const cell = (tag, text) => {
+    const c = document.createElement(tag);
+    c.textContent = text;
+    if (tag === 'th') c.scope = 'col';
+    return c;
+  };
+  const head = document.createElement('tr');
+  head.append(
+    cell('th', `${t('energy.table.time')} (s)`),
+    cell('th', `${t('energyChart.kineticEnergy')} (J)`),
+    cell('th', `${t('energyChart.potentialEnergy')} (J)`),
+    cell('th', `${t('energyChart.totalEnergy')} (J)`)
+  );
+  const caption = document.createElement('caption');
+  caption.textContent = t('energy.table.caption', { n: x.length });
+  const rows = x.map((time, i) => {
+    const r = document.createElement('tr');
+    r.append(
+      cell('td', formatNumber(time)),
+      cell('td', formatNumber(ke[i])),
+      cell('td', formatNumber(pe[i])),
+      cell('td', formatNumber(total[i]))
+    );
+    return r;
+  });
+  table.replaceChildren(caption, head, ...rows);
 }
 
 // =============================================================================
@@ -683,14 +769,13 @@ export function updateChart(data, updateHz) {
     const startTime = firstPoint.timestamp;
     const recent =
       data.length > maxPoints ? data.slice(data.length - maxPoints) : data;
-    chart.draw(
-      energySpec(
-        recent.map(point => (point.timestamp - startTime) / 1000),
-        recent.map(point => point.ke || 0),
-        recent.map(point => point.pe || 0),
-        recent.map(point => point.total || 0)
-      )
-    );
+    const x = recent.map(point => (point.timestamp - startTime) / 1000);
+    const ke = recent.map(point => point.ke || 0);
+    const pe = recent.map(point => point.pe || 0);
+    const total = recent.map(point => point.total || 0);
+    chart.draw(energySpec(x, ke, pe, total));
+    tableData = { x, ke, pe, total };
+    paintEnergyTable();
     debugLog('Chart updated with', data.length, 'data points');
   } catch (error) {
     console.error('Failed to update chart:', error);
@@ -719,6 +804,8 @@ export function clearChart() {
 
   try {
     chart.draw(energySpec([], [], [], []));
+    tableData = null;
+    document.getElementById('energyTable')?.replaceChildren();
     debugLog('Chart data cleared');
   } catch (error) {
     console.error('Failed to clear chart:', error);
@@ -783,6 +870,10 @@ export const setupEnergyTab = () => {
 
   // Build energy tab HTML structure
   energyTabContent.innerHTML = renderEnergy();
+  tableData = null;
+  // Opening the table writes it at once, from the points the chart holds.
+  const energyDetails = document.getElementById('energyTableDetails');
+  if (energyDetails) on(energyDetails, 'toggle', () => paintEnergyTable(true));
 
   // Set up tab switching
   on(energyTab, 'click', () => {

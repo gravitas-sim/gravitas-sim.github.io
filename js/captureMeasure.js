@@ -40,6 +40,7 @@ import { toast } from './notify.js';
 import { SCENARIO_INFO } from './data/scenarioInfo.js';
 import { resetFollowCamera } from './followCamera.js';
 import { EV_LOCALE_CHANGED } from './names.js';
+import { keepNow, loadKit } from './sandboxKit.js';
 
 /** The two canvases, handed in by initCaptureMeasure. */
 let canvas = null;
@@ -607,6 +608,66 @@ let stopwatchControls = null;
 let stopwatchLatchBtn = null;
 
 /** Push the tools' state back onto their buttons. */
+// The buttons that keep a reading, each shown with its tool (js/sandboxKit.js).
+const KEEP_BUTTONS = [
+  ['keepRuler', 'ruler'],
+  ['keepProtractor', 'protractor'],
+  ['keepStopwatch', 'stopwatch'],
+];
+
+/**
+ * Make the kit's buttons under the tools: one that keeps each tool's reading,
+ * and the one that opens the plot against time. Made here, with the words of
+ * js/i18n/en.keep.js, so the page's own markup and catalogue are unchanged.
+ */
+function buildKitButtons() {
+  const anchor = document.getElementById('stopwatchControls');
+  if (!anchor || document.getElementById('keepTools')) return;
+  const group = document.createElement('div');
+  group.id = 'keepTools';
+  group.className = 'measure-tools';
+  group.setAttribute('role', 'group');
+  const button = (id, key, hidden) => {
+    const b = document.createElement('button');
+    b.id = id;
+    b.type = 'button';
+    b.className = 'ui-button secondary measure-btn';
+    b.dataset.keepKey = key;
+    b.hidden = hidden;
+    group.append(b);
+    return b;
+  };
+  const label = () => {
+    group.setAttribute('aria-label', t('keep.group'));
+    for (const b of group.querySelectorAll('button'))
+      b.textContent = t(b.dataset.keepKey);
+  };
+  const specs = {
+    keepRuler: k => k.rulerSpec(),
+    keepProtractor: k => k.protractorSpec(),
+    keepStopwatch: k => k.stopwatchSpec(),
+  };
+  const keys = {
+    keepRuler: 'keep.btn.ruler',
+    keepProtractor: 'keep.btn.protractor',
+    keepStopwatch: 'keep.btn.stopwatch',
+  };
+  for (const [id] of KEEP_BUTTONS) {
+    const b = button(id, keys[id], true);
+    b.onclick = () => keepNow(specs[id]);
+  }
+  const plot = button('togglePlotTime', 'keep.btn.plot', false);
+  plot.setAttribute('aria-pressed', 'false');
+  plot.onclick = async () => {
+    const m = await import('./sandboxSeriesPanel.js');
+    const open = m.isPlotOpen() ? m.closePlot() : m.openPlot();
+    plot.setAttribute('aria-pressed', String(open));
+  };
+  anchor.after(group);
+  label();
+  onLocaleChange(label);
+}
+
 const syncToolButtons = () => {
   const pairs = [
     ['toggleRuler', 'ruler'],
@@ -618,6 +679,10 @@ const syncToolButtons = () => {
     if (el) el.setAttribute('aria-pressed', String(isToolActive(name)));
   }
   if (stopwatchControls) stopwatchControls.hidden = !isToolActive('stopwatch');
+  for (const [id, name] of KEEP_BUTTONS) {
+    const el = document.getElementById(id);
+    if (el) el.hidden = !isToolActive(name);
+  }
   if (stopwatchLatchBtn) {
     stopwatchLatchBtn.setAttribute('aria-pressed', String(!!stopwatchTarget()));
   }
@@ -755,6 +820,7 @@ export function initCaptureMeasure(ctx) {
     if (!el) return;
     el.onclick = () => {
       toggleTool(name, canvas);
+      if (isToolActive(name)) loadKit().catch(() => {});
       syncToolButtons();
     };
   };
@@ -797,6 +863,7 @@ export function initCaptureMeasure(ctx) {
     stopwatch().reset();
     latchStopwatchTo(selected);
   });
+  buildKitButtons();
   syncToolButtons();
 }
 

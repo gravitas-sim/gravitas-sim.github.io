@@ -52,6 +52,7 @@ import { t } from './i18n/index.js';
 // A deletion goes on the sandbox's Undo stack where there is one.
 import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
+import { keepNow, loadKit } from './sandboxKit.js';
 import { EV_MANEUVER_REQUESTED, EV_ORBIT_HELPER_REQUESTED } from './names.js';
 
 /**
@@ -141,6 +142,29 @@ export const showObjectInspector = (object, type) => {
     const inspectorTitle = document.getElementById('inspectorTitle');
     const detailsTabContent = document.getElementById('detailsTab');
 
+    if (detailsTabContent && !detailsTabContent.dataset.keepWired) {
+      // One listener for every row's Keep button (js/sandboxKit.js): the text
+      // kept is what the row shows when the button is pressed.
+      detailsTabContent.dataset.keepWired = '1';
+      detailsTabContent.addEventListener('click', e => {
+        const btn = e.target.closest?.('[data-keep]');
+        if (!btn) return;
+        const key = btn.dataset.keep;
+        const item = key
+          ? detailsTabContent
+              .querySelector(`.insp-sum-value[data-sum="${key}"]`)
+              ?.closest('.insp-sum-item')
+          : btn.closest('.insp-prop');
+        const label = item?.querySelector(
+          '.insp-sum-label, .insp-prop-label'
+        )?.textContent;
+        const value = item?.querySelector(
+          '.insp-sum-value, .insp-prop-value'
+        )?.textContent;
+        const body = state.selectedObject?.object?.name || '';
+        keepNow(k => k.rowSpec(label ?? '', value ?? '', body));
+      });
+    }
     if (!inspectorTitle || !detailsTabContent) {
       // Silently return instead of logging error - elements may not exist during initialization
       return;
@@ -169,6 +193,8 @@ export const showObjectInspector = (object, type) => {
       if (!view) return;
       paintInspectorHeader(view);
       detailsTabContent.innerHTML = renderDetails(view);
+      // Anything on the panel can be kept: have the code ready for the press.
+      loadKit().catch(() => {});
 
       // The edit form's listeners
       setupBodyEditListeners();
