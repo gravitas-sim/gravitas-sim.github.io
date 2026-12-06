@@ -591,6 +591,13 @@ export const EN = {
     'Surface markings, when it is large on screen: illustration.',
   'inspector.light.bands':
     'Bands and flattening, when it is large on screen: illustration.',
+  'inspector.light.locked':
+    'One face always looks toward {primary}, and the markings follow it (modeled).',
+  'inspector.light.earth': 'Ocean, land and clouds: illustration.',
+  'inspector.light.moon': 'Maria and crater patterns: illustration.',
+  'inspector.light.defaultColor':
+    'Its color is a default for this kind of world: illustration.',
+  'inspector.light.noSpin': 'No rotation is drawn.',
   // The black hole's "Appearance and environment" disclosure. Everything in it
   // is a display choice; the rows above it are computed from the mass.
   'inspector.bh.appearance': 'Appearance and environment',

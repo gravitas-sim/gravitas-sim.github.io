@@ -110,5 +110,5 @@ test('a world in a scene with no star says its shading is illustration', async (
     return summaryText();
   });
   expect(said).toContain('No star in this scene: shading is illustration.');
-  expect(said).toContain('Surface markings, when it is large on screen');
+  expect(said).toContain('Ocean, land and clouds: illustration.');
 });

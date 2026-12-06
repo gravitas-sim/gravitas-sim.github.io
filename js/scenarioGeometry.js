@@ -45,7 +45,7 @@ export const GEOMETRY_SET = Object.freeze({
 export const GEOMETRY_ENGINE_SET = Object.freeze({
   radiusInSuns: 'positive', massInEarths: 'positive', radiusInEarths: 'positive', radiusInJupiters: 'positive',
   luminosityInSuns: 'positive', temperature: 'positive', spectralType: 'text', showHabitableZone: 'bool',
-  isEarth: 'bool', isMoon: 'bool', diameter: 'positive', orbital_period: 'positive', rotation_period: 'positive',
+  isEarth: 'bool', isMoon: 'bool', faceLocked: 'bool', diameter: 'positive', orbital_period: 'positive', rotation_period: 'positive',
   density: 'text', density_kg_m3: 'positive', gravity: 'positive', escape_velocity: 'positive', atmosphere: 'text',
   surface_pressure: 'nonneg', magnetic_field: 'nonneg', albedo: 'nonneg',
 });

@@ -604,6 +604,14 @@ const BODY_FIELDS = [
   'massInSuns',
   'massInEarths',
   'baseColor',
+  // A planet's identity for the drawing: the Earth, the Moon, and a world that
+  // keeps one face toward its primary. True or absent, so only those pay.
+  // Additive and optional, like the fields below: a link made before them draws
+  // those worlds as generic planets, as it did; a build that predates them
+  // drops them and keeps the planet.
+  'isEarth',
+  'isMoon',
+  'faceLocked',
   // The modeled stellar properties. Every one is null on a star nobody has
   // modeled - which is every star the sandbox generates - and packBody drops
   // nulls, so this costs a generated star nothing and only a star built from a
@@ -670,6 +678,11 @@ export function packBody(s, { withId = false } = {}) {
   }
   // Only when set: the mark that once kept a body from the distance cull.
   if (s.persistent === true) out.persistent = true;
+  // A planet's kind of surface (rocky, icy, gaseous) decides its default colour
+  // and markings. A rebuilt planet is rocky unless its state says otherwise, so
+  // 'rocky' is not carried and a link pays only for the others.
+  if (s.type === 'Planet' && s.density && s.density !== 'rocky')
+    out.density = s.density;
   if (withId && Number.isFinite(s.id)) out.id = s.id;
   return out;
 }

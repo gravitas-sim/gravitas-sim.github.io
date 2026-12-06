@@ -284,7 +284,7 @@ describe('at 10 px and more', () => {
     setTier('full');
     const full = drawAt(earth, 20);
     expect(nightFills(full)).toBe(1);
-    expect(paints(full, '#3c6b3a')).toBe(6);
+    expect(paints(full, '#3c6b3a')).toBe(5);
   });
 
   test('every family gets a night side from a star, and none without', () => {
@@ -323,8 +323,130 @@ describe('at 10 px and more', () => {
     expect(paints(drawAt(earth, 30), '#3c6b3a')).toBe(0);
     setCloseLook('limb');
     const limb = drawAt(earth, 30);
-    expect(paints(limb, '#3c6b3a')).toBe(6);
+    expect(paints(limb, '#3c6b3a')).toBe(5);
     expect(limb.filter(c => c.startsWith('fillRect|g')).length).toBe(1);
+  });
+});
+
+// --- Earth and the Moon on the one lit-disc path --------------------------------
+
+/** The calls from the path that makes the night side to its fill. */
+const nightSegment = calls => {
+  const at = calls.findIndex(c => c.startsWith(`fill|${NIGHT}|`));
+  return calls.slice(calls.lastIndexOf('beginPath()', at), at + 1);
+};
+
+describe('Earth and the Moon', () => {
+  test('meet the phase tolerances the generic moon meets', () => {
+    for (const phase of TOL.angles) {
+      reset();
+      const { star, world, moon } = fixtureWorld(phase);
+      const generic = nightSegment(drawAt(moon, 40));
+      const planet = nightSegment(drawAt(world, 40));
+      moon.isMoon = true;
+      world.isEarth = true;
+      view.frame_count++;
+      expect(generic.length).toBeGreaterThan(2);
+      expect(nightSegment(drawAt(moon, 40))).toEqual(generic);
+      expect(nightSegment(drawAt(world, 40))).toEqual(planet);
+      const got = lightingFor(moon);
+      expect(got.source.star).toBe(star);
+      expect(got.cosA).toBeCloseTo(Math.cos(angleAt(moon, star, world)), 12);
+    }
+  });
+
+  test('the Earth is one drawing whatever the scenario says of it', () => {
+    sun();
+    const a = new Planet({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
+    const b = new Planet({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
+    a.isEarth = b.isEarth = true;
+    a.baseColor = '#4B7BE5';
+    b.baseColor = '#4b90e2';
+    b.id = a.id + 17;
+    planets.push(a, b);
+    for (const px of [6, 20, 60]) {
+      expect(drawAt(b, px)).toEqual(drawAt(a, px));
+    }
+  });
+
+  test('the Earth shows ocean, then land, then clouds', () => {
+    sun();
+    const earth = new Planet({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
+    earth.isEarth = true;
+    planets.push(earth);
+    const count = look => {
+      setCloseLook(look);
+      const calls = drawAt(earth, 40);
+      return [
+        paints(calls, '#3c6b3a'),
+        paints(calls, 'rgba(255,255,255,0.45)'),
+      ];
+    };
+    expect(count('terminator')).toEqual([0, 0]);
+    expect(count('land')).toEqual([5, 0]);
+    expect(count('markings')).toEqual([5, 4]);
+  });
+
+  test('a second moon has its own craters, the same moon its own again', () => {
+    sun();
+    const mk = id => {
+      const m = new Planet({ x: 0, y: 0 }, { x: 0, y: 0 }, 0.0123);
+      m.isMoon = true;
+      m.id = id;
+      return m;
+    };
+    const [a, a2, b] = [mk(40), mk(40), mk(41)];
+    planets.push(a, b);
+    expect(drawAt(a2, 40)).toEqual(drawAt(a, 40));
+    expect(drawAt(b, 40)).not.toEqual(drawAt(a, 40));
+  });
+
+  test('a locked face follows the line to its primary', () => {
+    const { world, moon } = fixtureWorld(90);
+    moon.isMoon = true;
+    moon.faceLocked = true;
+    const rotation = () =>
+      drawAt(moon, 40)
+        .filter(c => c.startsWith('rotate('))
+        .map(c => Number(c.slice(7, -1)));
+    const toWorld = () =>
+      Math.atan2(world.pos.y - moon.pos.y, world.pos.x - moon.pos.x);
+    expect(rotation()[0]).toBeCloseTo(toWorld(), 5);
+    // The moon goes a quarter of the way round: the marks turn with it.
+    const first = rotation()[0];
+    const d = { x: moon.pos.x - world.pos.x, y: moon.pos.y - world.pos.y };
+    moon.pos = { x: world.pos.x - d.y, y: world.pos.y + d.x };
+    view.frame_count++;
+    const turned = rotation()[0];
+    expect(turned).toBeCloseTo(toWorld(), 5);
+    const quarter = Math.abs(
+      ((turned - first + 3 * Math.PI) % (2 * Math.PI)) - Math.PI
+    );
+    expect(quarter).toBeCloseTo(Math.PI / 2, 5);
+    // Unflagged, nothing turns: no rotation is drawn.
+    moon.faceLocked = false;
+    expect(rotation()).toEqual([]);
+  });
+
+  test('a body with no colour is drawn in the tone of its kind', () => {
+    sun();
+    const make = density => {
+      const p = new Planet({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
+      p.density = density;
+      planets.push(p);
+      return p;
+    };
+    const rock = drawAt(make('rocky'), 6);
+    const ice = drawAt(make('icy'), 6);
+    const gas = drawAt(make('gaseous'), 6);
+    expect(paints(rock, '#9a9088')).toBeGreaterThan(0);
+    expect(paints(ice, '#d4e4ee')).toBeGreaterThan(0);
+    expect(paints(gas, '#87CEEB')).toBeGreaterThan(0);
+    expect(paints(rock, '#87CEEB')).toBe(0);
+    // An authored colour is untouched.
+    const red = make('rocky');
+    red.baseColor = '#C1440E';
+    expect(paints(drawAt(red, 6), '#C1440E')).toBeGreaterThan(0);
   });
 });
 
@@ -337,6 +459,8 @@ describe('the label', () => {
     expect(lightingNotes(lone)).toEqual([
       'No star in this scene: shading is illustration.',
       'Surface markings, when it is large on screen: illustration.',
+      'Its color is a default for this kind of world: illustration.',
+      'No rotation is drawn.',
     ]);
     reset();
     const { star, world, moon } = fixtureWorld(90);
@@ -345,6 +469,19 @@ describe('the label', () => {
       'Lit by Sol, the star that sends it the most light (modeled).',
       'Day and night halves as seen from above the orbit (modeled).',
       'Surface markings, when it is large on screen: illustration.',
+      'Its color is a default for this kind of world: illustration.',
+      'No rotation is drawn.',
+    ]);
+    world.isEarth = true;
+    expect(lightingNotes(world).slice(2)).toEqual([
+      'Ocean, land and clouds: illustration.',
+      'No rotation is drawn.',
+    ]);
+    moon.isMoon = true;
+    moon.faceLocked = true;
+    expect(lightingNotes(moon).slice(2)).toEqual([
+      'One face always looks toward World, and the markings follow it (modeled).',
+      'Maria and crater patterns: illustration.',
     ]);
     expect(lightingNotes(moon)[1]).toBe('Phase as seen from World (modeled).');
     const giant = new GasGiant({ x: 1, y: 1 }, { x: 0, y: 0 }, 1);

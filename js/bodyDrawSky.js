@@ -329,6 +329,43 @@ const lightingFor = body => {
 };
 
 /**
+ * The body a world keeps one face toward: the planet or giant whose Hill sphere
+ * it is inside (the same rule as the observer above and the orbit helper's
+ * primaryOf, js/orbital.js, without needing a star in the scene), else the star
+ * pulling hardest. Null in a world with neither.
+ *
+ * @param {object} body - A planet or moon
+ * @returns {?object} The primary
+ */
+const primaryFor = body => {
+  const pull = (c, p) => c.mass / ((c.pos.x - p.x) ** 2 + (c.pos.y - p.y) ** 2);
+  const strongest = (list, p, skip) => {
+    let best = null;
+    let top = 0;
+    for (const c of list) {
+      if (c === skip || c.alive === false || !(c.mass > 0)) continue;
+      const q = pull(c, p);
+      if (q > top) [best, top] = [c, q];
+    }
+    return best;
+  };
+  let primary = null;
+  let top = 0;
+  for (const c of [...planets, ...gas_giants]) {
+    if (c === body || c.alive === false || !(c.mass > body.mass)) continue;
+    const d2 = (c.pos.x - body.pos.x) ** 2 + (c.pos.y - body.pos.y) ** 2;
+    if (!(d2 > 0)) continue;
+    const host = strongest(stars, c.pos, null);
+    if (host) {
+      const D = Math.hypot(host.pos.x - c.pos.x, host.pos.y - c.pos.y);
+      if (!(Math.sqrt(d2) < D * Math.cbrt(c.mass / (3 * host.mass)))) continue;
+    }
+    if (c.mass / d2 > top) [primary, top] = [c, c.mass / d2];
+  }
+  return primary || strongest(stars, body.pos, body);
+};
+
+/**
  * Does the reader want animation held still?
  *
  * Read through matchMedia because it is an operating-system preference the
@@ -743,6 +780,7 @@ export {
   isCrowd,
   dominantStarFor,
   lightingFor,
+  primaryFor,
   rgba,
   bloomLayer,
   setBloomLayer,
