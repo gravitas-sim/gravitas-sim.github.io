@@ -25,9 +25,9 @@
     "js/experiments/panel.js": 2028,
     "js/gwWidgets.js": 2180,
     "js/habitabilityWidgets.js": 1699,
-    "js/i18n/en.js": 1508,
+    "js/i18n/en.js": 1515,
     "js/i18n/en.rest.js": 3137,
-    "js/i18n/es.js": 1509,
+    "js/i18n/es.js": 1516,
     "js/i18n/es.rest.js": 3510,
     "js/investigations.js": 2908,
     "js/lab3d/guides/curriculum.js": 2237,
@@ -41,6 +41,6 @@
     "js/stellarEvolutionWidgets.js": 1674,
     "js/stellarWidgets.js": 2201,
     "js/tidalWidgets.js": 1655,
-    "js/world/build.js": 2537
+    "js/world/build.js": 2539
   }
 }

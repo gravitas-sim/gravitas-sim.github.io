@@ -639,13 +639,8 @@ export class Planet extends PhysicsObject {
   }
 
   calculateDensity() {
-    if (this.massInEarths > 3.0) {
-      return Math.random() > 0.5 ? 'gaseous' : 'icy';
-    } else if (this.massInEarths > 0.5) {
-      return 'rocky';
-    } else {
-      return 'rocky';
-    }
+    if (this.massInEarths > 3.0) return Math.random() > 0.5 ? 'gaseous' : 'icy';
+    return 'rocky';
   }
 
   tidal_mass_loss(bh_list, dt) {
@@ -699,6 +694,10 @@ export class Planet extends PhysicsObject {
       ...baseState,
       massInEarths: this.massInEarths,
       density: this.density,
+      ...(this.baseColor && { baseColor: this.baseColor }),
+      ...(this.isEarth && { isEarth: true }),
+      ...(this.isMoon && { isMoon: true }),
+      ...(this.faceLocked && { faceLocked: true }),
     };
   }
 
