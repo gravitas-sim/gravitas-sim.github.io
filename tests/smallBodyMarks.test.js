@@ -421,7 +421,7 @@ describe('what the label says, in both languages', () => {
 
   test('a warm comet: modeled from the flux, tail length an illustration, and the state now', () => {
     sunAtOrigin();
-    const rows = smallNotes(cometAt(1, 40)).join(' ');
+    const rows = smallNotes(cometAt(1, 40), cometState).join(' ');
     expect(rows).toMatch(/Coma and tails are modeled from sunlight/);
     expect(rows).toMatch(/one ninth of the flux Earth receives/);
     expect(rows).toMatch(/ion tail points away from the star/);
@@ -433,7 +433,7 @@ describe('what the label says, in both languages', () => {
 
   test('a cold comet says there is no coma or tail, and why', () => {
     sunAtOrigin();
-    expect(smallNotes(cometAt(5)).join(' ')).toMatch(
+    expect(smallNotes(cometAt(5), cometState).join(' ')).toMatch(
       /below the onset: no coma or tail/
     );
   });
@@ -443,7 +443,7 @@ describe('what the label says, in both languages', () => {
     let au = 2.9;
     let c = cometAt(au, 20);
     while (cometState(c).activity <= 0) c = cometAt((au += 0.01), 20);
-    expect(smallNotes(c).join(' ')).toMatch(
+    expect(smallNotes(c, cometState).join(' ')).toMatch(
       /under 6 px on screen, so a short stroke away from the star is drawn/
     );
   });
@@ -481,7 +481,7 @@ describe('what the label says, in both languages', () => {
       ]);
     sunAtOrigin();
     await i18n.setLocale('es', { persist: false });
-    const rows = smallNotes(cometAt(1, 40)).join(' ');
+    const rows = smallNotes(cometAt(1, 40), cometState).join(' ');
     expect(rows).toMatch(/La coma y las colas se modelan/);
     expect(rows).toMatch(/La longitud de la cola es ilustración/);
     expect(rows).not.toMatch(/inspector\.small\./);

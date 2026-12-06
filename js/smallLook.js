@@ -17,7 +17,6 @@ import { state } from './appState.js';
 import { t, registerMessages } from './i18n/index.js';
 import { formatNumber, grouped } from './format.js';
 import { particles, accretion_disk_particles, debris } from './physics.js';
-import { cometState } from './bodyDraw.js';
 import { TAIL_MIN_PX, TAIL_CAP_PX, TAIL_FLOOR_RADII } from './bodyVisuals.js';
 
 let words = null;
@@ -52,7 +51,16 @@ export function loadSmallLook() {
  * @param {object} o - A comet or an asteroid
  * @returns {string[]} Sentences in the current language ([] until the words land)
  */
-export function smallNotes(o) {
+/**
+ * The rows for one selected comet or asteroid.
+ *
+ * @param {object} o - The body
+ * @param {Function} cometState - js/bodyDraw.js's cometState, passed in so that
+ *   this lazy module does not import the drawing code (that import made the
+ *   bundler split bodyDraw.js into a start-up chunk of its own)
+ * @returns {string[]} The rows
+ */
+export function smallNotes(o, cometState) {
   if (!smallLookReady()) {
     loadSmallLook().catch(() => {});
     return [];

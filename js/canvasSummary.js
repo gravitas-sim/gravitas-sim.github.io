@@ -24,7 +24,7 @@ import {
   galaxies,
 } from './physics.js';
 import { t, onLocaleChange } from './i18n/index.js';
-import { lightingNotes } from './bodyDraw.js';
+import { lightingNotes, cometState } from './bodyDraw.js';
 import { drawnLabels } from './bodyLabels.js';
 import { crowdNotes, skyNotes } from './bodyDrawSky.js';
 
@@ -51,7 +51,7 @@ export function loadSmallWords() {
 const smallWordsReady = () => !!smallLook()?.smallLookReady();
 const smallNotes = o => {
   const m = smallLook();
-  if (m) return m.smallNotes(o);
+  if (m) return m.smallNotes(o, cometState);
   loadSmallWords().catch(() => {});
   return [];
 };
