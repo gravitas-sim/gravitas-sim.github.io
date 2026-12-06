@@ -49,8 +49,6 @@
 // the Sun. So there is one factor per family, applied everywhere; the mapping
 // is a documented policy, tested against its own targets.
 
-import { PULSAR_FIELD_MIN } from './constants.js';
-
 /**
  * Displayed radius as a fraction of the model radius, by family.
  *
@@ -96,6 +94,14 @@ export const DISPLAY_FACTOR = Object.freeze({
 
 /** The factor for a family, defaulting to no change for anything unlisted. */
 export const displayFactorFor = type => DISPLAY_FACTOR[type] ?? 1;
+
+/**
+ * The stored field strength at or above which a generated neutron star is a
+ * pulsar. A schematic rule, not an emission model: the field is a unitless draw
+ * between 0.2 and 1, and the restore defaults (0.5, and a period of 1 s)
+ * satisfy it, so a link or save made before the rule restores as it did.
+ */
+export const PULSAR_FIELD_MIN = 0.5;
 
 // --- A pulsar's status and beam -------------------------------------------------
 //

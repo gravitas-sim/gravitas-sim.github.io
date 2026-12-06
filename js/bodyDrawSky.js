@@ -15,7 +15,6 @@ import { bodyLabel } from './bodyLabels.js';
 import { mulberry32 } from './rng.js';
 import { timeUnitSeconds } from './units.js';
 import { frameAdvance, STEP_SECONDS } from './timestep.js';
-import { PULSAR_FIELD_MIN } from './constants.js';
 import { whiteDwarfColor, tracerColor } from './bodyEffects.js';
 import {
   LOD,
@@ -35,6 +34,7 @@ import {
   pulsarAngle,
   pulsarTurnPerFrame,
   pulsarStatusKey,
+  PULSAR_FIELD_MIN,
   CROWD_SOFT_START,
   LOD_SHADED_MAX_PX,
 } from './bodyVisuals.js';

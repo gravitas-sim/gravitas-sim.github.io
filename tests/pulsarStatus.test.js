@@ -26,7 +26,7 @@ import { NOMINAL_RADIUS } from '../js/engine/bodies.js';
 
 const fixture = JSON.parse(
   readFileSync(
-    new URL('./fixtures/pulsarSeededBuilds.json', import.meta.url),
+    new globalThis.URL('./fixtures/pulsarSeededBuilds.json', import.meta.url),
     'utf8'
   )
 );
@@ -39,7 +39,6 @@ let sky;
 let visuals;
 let units;
 let rng;
-let constants;
 let i18n;
 
 beforeAll(async () => {
@@ -71,13 +70,12 @@ beforeAll(async () => {
   visuals = await import('../js/bodyVisuals.js');
   units = await import('../js/units.js');
   rng = await import('../js/rng.js');
-  constants = await import('../js/constants.js');
   i18n = await import('../js/i18n/index.js');
   await import('../js/bodyEffects.js');
   // the drawers read the zoom from a world that has been built
   build('pulsar-system', 'ns-a');
   // jsdom has no matchMedia, which the reduced-motion check asks for first
-  window.matchMedia = () => ({ matches: false });
+  globalThis.window.matchMedia = () => ({ matches: false });
 });
 
 const build = (key, seed) => {
@@ -108,8 +106,8 @@ const slow = () => {
 afterEach(() => {
   if (savedSpeed !== undefined) appState.SETTINGS.sim_speed = savedSpeed;
   savedSpeed = undefined;
-  delete document.documentElement.dataset.motion;
-  window.matchMedia = () => ({ matches: false });
+  delete globalThis.document.documentElement.dataset.motion;
+  globalThis.window.matchMedia = () => ({ matches: false });
   units.setSimGravitationalConstant(1);
   physics.setSimulationTime(0);
 });
@@ -199,8 +197,8 @@ describe('the beam is a function of simulated time', () => {
   test('reduced motion holds the stored phase', () => {
     slow();
     const ns = newStar({ phase: 2.2 });
-    window.matchMedia = () => ({ matches: true });
-    document.documentElement.dataset.motion = 'reduced';
+    globalThis.window.matchMedia = () => ({ matches: true });
+    globalThis.document.documentElement.dataset.motion = 'reduced';
     physics.setSimulationTime(987);
     expect(sky.pulsarSpin(ns).angle).toBe(2.2);
   });
@@ -273,7 +271,7 @@ describe('pulsar status is a stored property with a rule', () => {
   );
 
   test('the rule is the stored field at PULSAR_FIELD_MIN', () => {
-    expect(constants.PULSAR_FIELD_MIN).toBe(0.5);
+    expect(visuals.PULSAR_FIELD_MIN).toBe(0.5);
   });
 
   test('a caller that declares a value keeps the old draw count', () => {
@@ -380,13 +378,19 @@ describe('the seeded builds are unchanged but for pulsar status', () => {
         ph: sig(s.pulsar_phase),
         B: sig(s.magnetic_field_strength),
       }))
-    ).toEqual(want.ns.map(({ pulsarBefore, ...rest }) => rest));
+    ).toEqual(
+      want.ns.map(n => {
+        const rest = { ...n };
+        delete rest.pulsarBefore;
+        return rest;
+      })
+    );
     // and the status is the rule's, or the scenario's declaration
     physics.neutron_stars.forEach(s => {
       expect(s.isPulsar).toBe(
         s.pulsarDeclared
           ? true
-          : s.magnetic_field_strength >= constants.PULSAR_FIELD_MIN
+          : s.magnetic_field_strength >= visuals.PULSAR_FIELD_MIN
       );
     });
   });
@@ -617,8 +621,8 @@ describe('what the label says', () => {
 
   test('reduced motion is said, and the beam stays on', () => {
     slow();
-    window.matchMedia = () => ({ matches: true });
-    document.documentElement.dataset.motion = 'reduced';
+    globalThis.window.matchMedia = () => ({ matches: true });
+    globalThis.document.documentElement.dataset.motion = 'reduced';
     expect(sky.skyNotes(ns()).join(' ')).toMatch(/Reduced motion is on/);
   });
 

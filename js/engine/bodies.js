@@ -12,13 +12,13 @@ import {
   DEBRIS_FRAGMENT_MASS_KG,
   SOLAR_MASS_UNIT,
   EARTH_MASS_UNIT,
-  PULSAR_FIELD_MIN,
 } from '../constants.js';
 import { SPACE_OBJECT_NAMES } from '../data/objectNames.js';
 import {
   visualSeed,
   hasRingsForSeed,
   ringGeometryFor,
+  PULSAR_FIELD_MIN,
 } from '../bodyVisuals.js';
 import { gravitational_acceleration } from './forces.js';
 import { trailReferenceStep } from '../trailSpan.js';
