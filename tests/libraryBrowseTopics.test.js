@@ -108,7 +108,7 @@ describe('the item page of every kind', () => {
       expect([id, Boolean(out)]).toEqual([id, true]);
       expect(out.html).toContain('class="lib-item-head"');
       expect(out.html.match(/<h1>/g)).toHaveLength(1);
-      expect(out.html).not.toContain('<h2>');
+      expect(out.html).not.toMatch(/<h3[ >]/);
     }
   });
   test('an entry with no picture stays plain', () => {

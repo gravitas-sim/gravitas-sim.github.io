@@ -192,7 +192,7 @@ export function itemView(lib, id, c) {
   const of = ids => ids.map(x => c.byId.get(x)).filter(Boolean);
   const group = (title, ids) => {
     const rows = of(ids);
-    return `<section class="lib-group"><h3>${escape(title)}</h3>${
+    return `<section class="lib-group"><h2>${escape(title)}</h2>${
       rows.length
         ? list(rows, c)
         : `<p class="ui-note">${escape(c.t('lib.item.none'))}</p>`
@@ -241,7 +241,7 @@ ${entry.summary ? `<p>${escape(c.pick(entry.summary))}</p>` : ''}
       ? `\n<p><a href="${escape(rel.teach)}">${escape(c.t('lib.item.teach'))}</a></p>`
       : ''
   }
-${membership ? `<section class="lib-group"><h3>${escape(c.t('lib.item.in'))}</h3><ul class="lib-rows">${membership}</ul></section>` : ''}
+${membership ? `<section class="lib-group"><h2>${escape(c.t('lib.item.in'))}</h2><ul class="lib-rows">${membership}</ul></section>` : ''}
 ${group(c.t('lib.item.pre'), rel?.pre ?? [])}
 ${group(c.t('lib.item.next'), rel?.next ?? [])}
 ${rel?.why ? `<p class="ui-note lib-why-none">${escape(c.t(`lib.item.why.${rel.why}`))}</p>` : ''}
