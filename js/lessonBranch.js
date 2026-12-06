@@ -162,7 +162,14 @@ function apply(memo) {
   }
   applySurfaceClasses(memo.density);
   const body = allBodies().find(b => b.id === memo.selected);
-  if (body) selectBody(body);
+  if (body) {
+    // Selecting opens the inspector, which may move the view to clear the
+    // card; a restored scene keeps the camera it was captured with.
+    const pan = { x: state.pan.x, y: state.pan.y };
+    selectBody(body);
+    state.pan.x = pan.x;
+    state.pan.y = pan.y;
+  }
   // The recording holds the bodies of the world that was on screen.
   resetTimeline();
   // The camera in the payload is the one to keep: no fit may take it back.

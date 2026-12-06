@@ -1009,7 +1009,12 @@ export function wireInspectorControls(services) {
     'toggle',
     event => {
       if (event.target?.id !== 'inspectorMore') return;
+      // A card drawn already open fires this event too, with nothing changed:
+      // only a change from what the card was drawn with is the reader's, and
+      // only that moves the view.
+      const was = state.inspectorMoreOpen ?? window.innerWidth > 767;
       state.inspectorMoreOpen = event.target.open;
+      if (event.target.open === was) return;
       const panel = document.getElementById('objectInspector');
       if (panel && state.inspector_open) keepSelectedClear(panel);
     },
