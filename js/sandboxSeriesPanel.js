@@ -21,7 +21,12 @@
 // =============================================================================
 
 import { formatNumber, fixed } from './format.js';
-import { getLocale, registerMessages, t } from './i18n/index.js';
+import {
+  getLocale,
+  onLocaleChange,
+  registerMessages,
+  t,
+} from './i18n/index.js';
 import { state } from './appState.js';
 import {
   getSimulationTime,
@@ -773,12 +778,46 @@ export function openPlot() {
   view.version++;
   view.pickClock = null;
   fillRelative();
-  view.off?.();
-  view.off = onPhysicsStep(onStep);
-  view.timer = window.setInterval(tick, REFRESH_MS);
+  run();
   draw(true);
   return true;
 }
+
+/** Listen to the steps and repaint a few times a second. */
+function run() {
+  view.off?.();
+  view.off = onPhysicsStep(onStep);
+  window.clearInterval(view.timer);
+  view.timer = window.setInterval(tick, REFRESH_MS);
+}
+
+// The panel's words are written when it is built, so a language change builds
+// it again in the new one, keeping the run, the quantity and the choice.
+onLocaleChange(() => {
+  if (!panel) return;
+  const old = view;
+  const wasOpen = !panel.hidden;
+  old.off?.();
+  window.clearInterval(old.timer);
+  panel.remove();
+  panel = null;
+  init();
+  Object.assign(view, {
+    buf: old.buf,
+    quantity: old.quantity,
+    subjectId: old.subjectId,
+    refId: old.refId,
+    generation: old.generation,
+    pickClock: old.pickClock,
+  });
+  view.els.quantity.value = view.quantity;
+  panel.hidden = !wasOpen;
+  if (wasOpen) {
+    fillRelative();
+    run();
+    draw(true);
+  }
+});
 
 /** Close it: the observer is released, so a closed plot costs one null test a step. */
 export function closePlot() {
