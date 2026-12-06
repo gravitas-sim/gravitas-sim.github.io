@@ -72,6 +72,37 @@ choice: Twelve Nights (the Sun moves), Binary Star Planets (the finer step is
 always right), Can You Detect This Planet? (a planet, not "not constant").
 The other guides' wrong turns are the inventory for Prompt 97.
 
+## When the introduction shows
+
+The rule is in `js/welcomeGate.js` (`shouldShowWelcome`, `isOrientationSeen`)
+and `js/main.js` (`#home` opens Home by name). Two keys and one record decide
+it: `gravitas_welcome_seen_v1` (Home has been closed once),
+`gravitas_orientation_seen_v1` (the three screens have ended, however they
+ended) and `gravitas_first_week` (a first-week list is kept). Read against a
+browser at 1366 by 800, every combination, by the address the visitor opens:
+
+| Address                                   | Welcome key | Orientation key | First week | What opens                                                                            |
+| ----------------------------------------- | ----------- | --------------- | ---------- | ------------------------------------------------------------------------------------- |
+| `/`                                       | not set     | not set         | none       | Home, with the introduction                                                           |
+| `/`                                       | not set     | set             | none       | Home, no introduction                                                                 |
+| `/`                                       | set         | either          | none       | the sandbox; Home does not open                                                       |
+| `/`                                       | either      | either          | kept       | Home as the first-week list (the introduction is in the first item, on a first visit) |
+| `/#home`                                  | either      | not set         | none       | Home, with the introduction                                                           |
+| `/#home`                                  | either      | set             | none       | Home, no introduction                                                                 |
+| `/#home`                                  | either      | either          | kept       | Home as the first-week list                                                           |
+| a lesson, world, share or assignment link | any         | any             | any        | what the link names; no Home                                                          |
+| `?open=` on a page other than `/`         | any         | any             | any        | that page's own task; those pages carry no Home                                       |
+
+The introduction is shown at most once, and it is marked seen when it ends
+(Skip, finish, Escape, close or a destination followed). Three profiles that
+look odd and are as designed: a browser with the welcome key set and the
+orientation key not set (a visitor from before the introduction existed) sees
+the introduction on the first press of GRAVITAS, not on a plain visit; one
+that leaves the tab in the middle of the three screens sees them again, because
+nothing ended them; and one whose storage is disabled sees Home and the
+introduction on every load, because nothing can be kept. None of the three
+needs a change to `js/welcomeGate.js`.
+
 ## The introduction, for the five destinations (Prompt 277)
 
 Three screens still, in the same place in the first run (the splash, Home, the
