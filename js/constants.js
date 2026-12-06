@@ -153,3 +153,11 @@ export const auToSim = au => au * SIM_UNITS_PER_AU;
  * @returns {number} Distance in AU
  */
 export const simToAu = units => units / SIM_UNITS_PER_AU;
+
+/**
+ * The stored field strength at or above which a generated neutron star is a
+ * pulsar. A schematic rule, not an emission model: the field is a unitless draw
+ * between 0.2 and 1, and the restore defaults (0.5, and a period of 1 s)
+ * satisfy it, so a link or save made before the rule restores as it did.
+ */
+export const PULSAR_FIELD_MIN = 0.5;

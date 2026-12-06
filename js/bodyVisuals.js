@@ -49,6 +49,8 @@
 // the Sun. So there is one factor per family, applied everywhere; the mapping
 // is a documented policy, tested against its own targets.
 
+import { PULSAR_FIELD_MIN } from './constants.js';
+
 /**
  * Displayed radius as a fraction of the model radius, by family.
  *
@@ -70,10 +72,16 @@ export const DISPLAY_FACTOR = Object.freeze({
   Star: 1.0,
   GasGiant: 0.469,
   Planet: 0.375,
-  // About 0.01 solar radii in reality.
-  WhiteDwarf: 0.28,
-  // Twenty kilometers across: below the visibility floor at ordinary zoom.
-  NeutronStar: 0.3,
+  // The order star > white dwarf > neutron star, not their scale (about 0.1,
+  // 0.01 and 0.00002 solar radii in reality). The smallest star drawn by any
+  // scenario is TRAPPIST-1 at a model radius of 0.4, so 8 x 0.02 = 0.16 and
+  // 3 x 0.025 = 0.075 keep both remnants under it, and under each other, at
+  // every zoom where they are above the marker floor. Below it all three are
+  // the same size and differ by mark (js/bodyDrawSky.js). They were 0.28 and
+  // 0.3 (2.24 and 0.9), which drew a 0.1 solar mass star smaller than a
+  // white dwarf. Model radii, collisions and hit radii are unchanged.
+  WhiteDwarf: 0.02,
+  NeutronStar: 0.025,
   // Small solid bodies share the rocky-planet factor: all are far below the
   // floor at system zoom, so it only orders them against the planets.
   Asteroid: 0.375,
@@ -88,6 +96,63 @@ export const DISPLAY_FACTOR = Object.freeze({
 
 /** The factor for a family, defaulting to no change for anything unlisted. */
 export const displayFactorFor = type => DISPLAY_FACTOR[type] ?? 1;
+
+// --- A pulsar's status and beam -------------------------------------------------
+//
+// Pure arithmetic, so a test can reach it without a canvas. The angle is a
+// function of the simulated clock and of two stored numbers (the phase at time
+// zero and the spin period in seconds); drawing never writes either.
+
+/**
+ * Display stretch: every pulsar's real spin is shown this many times slower.
+ * One constant for all of them, chosen so that on `pulsar-system` at its
+ * opening speed (0.7, G = 1.3: 3.5 simulation units, 6.3e5 s, a wall second)
+ * a beam turns between once a second and once in four seconds for every
+ * stored period from 0.53 to 2.1 s, which is 79 per cent of the periods a
+ * neutron star is built with (0.1 to 2.1 s). Schematic: the simulated clock
+ * runs far faster than a spin of seconds.
+ */
+export const PULSAR_STRETCH = 1.2e6;
+
+/** A frame that would turn a beam by more than this (radians) is not drawn as one. */
+export const PULSAR_MAX_TURN = 0.5;
+
+/**
+ * The beam's angle at a simulated time.
+ *
+ * @param {number} phase0 - Stored phase at time zero, radians
+ * @param {number} periodS - Stored spin period, seconds
+ * @param {number} simTime - Simulated time, in simulation units
+ * @param {number} unitSeconds - Seconds in one simulation time unit (units.js)
+ * @param {number} [stretch] - Display stretch
+ * @returns {number} Radians
+ */
+export const pulsarAngle = (
+  phase0,
+  periodS,
+  simTime,
+  unitSeconds,
+  stretch = PULSAR_STRETCH
+) =>
+  (Number.isFinite(phase0) ? phase0 : 0) +
+  (2 * Math.PI * simTime * unitSeconds) / (stretch * periodS);
+
+/**
+ * How far a frame turns the beam, in radians, given the simulated time the
+ * frame advances (a function of speed, not of any clock).
+ *
+ * @param {number} periodS - Stored spin period, seconds
+ * @param {number} frameUnits - Simulated time per frame, simulation units
+ * @param {number} unitSeconds - Seconds in one simulation time unit
+ * @param {number} [stretch] - Display stretch
+ * @returns {number} Radians per frame
+ */
+export const pulsarTurnPerFrame = (
+  periodS,
+  frameUnits,
+  unitSeconds,
+  stretch = PULSAR_STRETCH
+) => (2 * Math.PI * Math.abs(frameUnits) * unitSeconds) / (stretch * periodS);
 
 /**
  * The display radius, in world units, before any floor.
@@ -992,3 +1057,30 @@ export function giantPalette(baseColor, giantType) {
  * @returns {string} A drawer key
  */
 export const presentedKind = o => (o && (o.drawAs || o.kind)) || '';
+
+/**
+ * Why a neutron star is or is not a pulsar, as a message key and its numbers.
+ *
+ * A named pulsar declares it; any other is one when its stored field strength
+ * is at least PULSAR_FIELD_MIN (a schematic rule: the field is a unitless draw,
+ * not an emission model); a flag that disagrees with that rule was stored by
+ * the world it came from (a save made before the rule), and is reported so.
+ *
+ * @param {object} o - A neutron star
+ * @returns {{key: string, field: number, min: number}} For t(key, {field, min})
+ */
+export const pulsarStatusKey = o => {
+  const yes = Boolean(o.isPulsar);
+  const field = Number(o.magnetic_field_strength);
+  const basis =
+    yes && o.pulsarDeclared
+      ? 'declared'
+      : yes === field >= PULSAR_FIELD_MIN
+        ? 'rule'
+        : 'stored';
+  return {
+    key: `inspector.pulsar.${basis}.${yes ? 'yes' : 'no'}`,
+    field,
+    min: PULSAR_FIELD_MIN,
+  };
+};

@@ -13,6 +13,9 @@ import { formatNumber } from './format.js';
 import { hexToRgb, computeDynamicColor } from './utils.js';
 import { bodyLabel } from './bodyLabels.js';
 import { mulberry32 } from './rng.js';
+import { timeUnitSeconds } from './units.js';
+import { frameAdvance, STEP_SECONDS } from './timestep.js';
+import { PULSAR_FIELD_MIN } from './constants.js';
 import { whiteDwarfColor, tracerColor } from './bodyEffects.js';
 import {
   LOD,
@@ -27,12 +30,19 @@ import {
   drawnRadius,
   displayRadius,
   markerFloorPx,
+  PULSAR_STRETCH,
+  PULSAR_MAX_TURN,
+  pulsarAngle,
+  pulsarTurnPerFrame,
+  pulsarStatusKey,
   CROWD_SOFT_START,
   LOD_SHADED_MAX_PX,
 } from './bodyVisuals.js';
 import { SETTINGS } from './appState.js';
 import { builtPopulation } from './quality.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_GIANTS } from './i18n/en.giants.js';
+import { ES_GIANTS } from './i18n/es.giants.js';
 import {
   state,
   stars,
@@ -52,7 +62,11 @@ import {
   stellarPropertiesFor,
   GAS_GIANT_TO_STAR_THRESHOLD,
   JUPITER_MASS_UNIT,
+  DT,
 } from './physics.js';
+
+registerMessages('en', EN_GIANTS);
+registerMessages('es', ES_GIANTS);
 
 // --- What every drawer shares -------------------------------------------------
 
@@ -72,7 +86,12 @@ const setBloomLayer = provider => {
  * a scenario match; it was Date.now(), so the flow kept turning while paused.
  * Under reduced motion it returns a constant: complete, legible, still.
  *
- * @returns {number} Seconds
+ * Despite the name it returns raw simulation time units, not seconds: a caller
+ * that needs seconds multiplies by timeUnitSeconds() (js/units.js), which
+ * depends on G. It is the simulated clock js/timeline.js stamps frames with
+ * (getSimClock), so one clock serves the sandbox, Replay and this drawing.
+ *
+ * @returns {number} Simulation time units
  */
 const visualClockSeconds = () =>
   prefersReducedMotion() ? 0 : getSimulationTime();
@@ -525,22 +544,51 @@ function drawStar(o, ctx) {
     });
 }
 
+/**
+ * Where a pulsar's beam points, and whether a viewer could follow it.
+ *
+ * The angle is the stored phase plus a turn per stretched period of simulated
+ * time: it reads the simulated clock and two stored numbers and writes nothing,
+ * so a paused world holds one angle, a rewound one goes back with the clock, and
+ * reduced motion (a clock of zero) gives the stored phase. A frame that would
+ * turn the beam by more than PULSAR_MAX_TURN at this speed is not drawn as a
+ * beam at all: an aliased one would turn the wrong way. The speed is the
+ * setting's (the one the frame loop steps by), over a nominal 60 Hz frame, so no wall clock is read.
+ *
+ * @param {object} o - A neutron star
+ * @returns {{angle: number, follow: boolean}} Radians, and false when too fast
+ */
+const pulsarSpin = o => {
+  const period = o.pulsar_period > 0 ? o.pulsar_period : 1;
+  const phase0 = o.pulsar_phase || 0;
+  const unit = timeUnitSeconds();
+  const frame = frameAdvance(STEP_SECONDS, SETTINGS.sim_speed ?? 1, DT);
+  const follow = pulsarTurnPerFrame(period, frame, unit) <= PULSAR_MAX_TURN;
+  return {
+    angle: follow
+      ? pulsarAngle(phase0, period, visualClockSeconds(), unit)
+      : phase0,
+    follow,
+  };
+};
+
 function drawNeutronStar(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
   // The drawn radius, which everything below is proportioned to. A neutron
   // star is twenty kilometers across, so this is the marker floor at any
   // zoom a scenario is actually viewed at.
   const nsR = drawRadius(o, 'NeutronStar');
+  const nsZ = (state && state.zoom) || 1;
 
-  // Pulsar effect
-  o.pulsar_phase += 0.1;
-  // The pulse, held still under reduced motion. A beam sweeping at a few hertz
-  // is the only body animation that runs whether or not the simulation is
-  // playing. Held at mid-brightness rather than removed, since the beam is
-  // what says "this is a pulsar".
-  const pulse_intensity = prefersReducedMotion()
-    ? 0.65
-    : 0.5 + 0.5 * Math.sin(o.pulsar_phase / o.pulsar_period);
+  // Drawing writes nothing to the body: the beam is a function of the
+  // simulated clock (pulsarSpin). The pulse follows the same angle, held still
+  // when the beam is (reduced motion, too fast to follow) and steady for a star
+  // that is not a pulsar.
+  const spin = o.isPulsar ? pulsarSpin(o) : null;
+  const pulse =
+    spin && spin.follow && !prefersReducedMotion()
+      ? 0.5 + 0.5 * Math.cos(2 * spin.angle)
+      : 0.65;
 
   // Core
   ctx.fillStyle = compute_dynamic_color('#E6E6FA', o.pos, bh_list, 300.0, {
@@ -552,45 +600,57 @@ function drawNeutronStar(o, ctx) {
   ctx.arc(world_pos.x, world_pos.y, nsR, 0, 2 * Math.PI);
   ctx.fill();
 
-  // The magnetosphere ring is the cue for "neutron star" rather than "white
-  // dwarf": a stated boundary at a distance rather than an atmosphere-like
-  // glow. Gated on the level of detail, and its reach is capped, because
-  // magnetic_field_strength is unbounded in the constructor and a strongly
-  // magnetised star drew a ring several times its own size.
-  const nsLevel = lodOf(o, 'NeutronStar');
-  if (lodAtLeast(nsLevel, LOD.SHADED) && nsR * state.zoom > 2) {
-    const field_radius =
-      nsR * Math.min(3.0, 2 + (o.magnetic_field_strength || 0));
-    const field_intensity = pulse_intensity * 0.3;
+  // The magnetosphere ring is the cue for "neutron star" rather than star or
+  // white dwarf, so it is drawn at every level of detail, including the marker
+  // floor, where it stands at least 2.5 px clear of the disc. Its reach is
+  // capped because magnetic_field_strength is unbounded in the constructor and
+  // a strongly magnetised star drew a ring several times its own size.
+  const fieldR = Math.max(
+    nsR * Math.min(3.0, 2 + (o.magnetic_field_strength || 0)),
+    nsR + 2.5 / nsZ
+  );
+  ctx.strokeStyle = `rgba(0, 255, 255, ${0.2 + 0.4 * pulse})`;
+  ctx.lineWidth = 1 / nsZ;
+  ctx.beginPath();
+  ctx.arc(world_pos.x, world_pos.y, fieldR, 0, 2 * Math.PI);
+  ctx.stroke();
 
-    ctx.strokeStyle = `rgba(0, 255, 255, ${field_intensity})`;
-    ctx.lineWidth = 1 / state.zoom;
-    ctx.beginPath();
-    ctx.arc(world_pos.x, world_pos.y, field_radius, 0, 2 * Math.PI);
-    ctx.stroke();
-  }
-
-  // Pulsar beams (only if isPulsar)
-  if (o.isPulsar && nsR * state.zoom > 1) {
+  // Pulsar beams: two, opposite. Too fast to follow, a fixed double cone.
+  if (spin && nsR * nsZ > 1) {
     const beam_length = nsR * 8;
-    const beam_width = Math.max(0.5 / state.zoom, nsR * 0.3);
-
-    ctx.strokeStyle = `rgba(255, 255, 255, ${pulse_intensity * 0.8})`;
-    ctx.lineWidth = beam_width;
-    ctx.lineCap = 'round';
-
-    // Two beams at opposing angles
-    for (let i = 0; i < 2; i++) {
-      const angle = o.pulsar_phase + i * Math.PI;
-      const beam_start_x = world_pos.x + Math.cos(angle) * nsR;
-      const beam_start_y = world_pos.y + Math.sin(angle) * nsR;
-      const beam_end_x = world_pos.x + Math.cos(angle) * beam_length;
-      const beam_end_y = world_pos.y + Math.sin(angle) * beam_length;
-
-      ctx.beginPath();
-      ctx.moveTo(beam_start_x, beam_start_y);
-      ctx.lineTo(beam_end_x, beam_end_y);
-      ctx.stroke();
+    if (spin.follow) {
+      ctx.strokeStyle = `rgba(255, 255, 255, ${0.3 + 0.5 * pulse})`;
+      ctx.lineWidth = Math.max(0.5 / nsZ, nsR * 0.3);
+      ctx.lineCap = 'round';
+      for (let i = 0; i < 2; i++) {
+        const angle = spin.angle + i * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(
+          world_pos.x + Math.cos(angle) * nsR,
+          world_pos.y + Math.sin(angle) * nsR
+        );
+        ctx.lineTo(
+          world_pos.x + Math.cos(angle) * beam_length,
+          world_pos.y + Math.sin(angle) * beam_length
+        );
+        ctx.stroke();
+      }
+    } else {
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.4)';
+      for (let i = 0; i < 2; i++) {
+        const angle = spin.angle + i * Math.PI;
+        ctx.beginPath();
+        ctx.moveTo(world_pos.x, world_pos.y);
+        ctx.arc(
+          world_pos.x,
+          world_pos.y,
+          beam_length,
+          angle - 0.2,
+          angle + 0.2
+        );
+        ctx.closePath();
+        ctx.fill();
+      }
     }
   }
 
@@ -607,29 +667,21 @@ function drawNeutronStar(o, ctx) {
 function drawWhiteDwarf(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
 
-  // Core with temperature-based color
-  const temp_color = whiteDwarfColor(o.temperature);
-  ctx.fillStyle = compute_dynamic_color(temp_color, o.pos, bh_list, 200.0, {
-    r: 255,
-    g: 255,
-    b: 255,
-  });
   const wdR = drawRadius(o, 'WhiteDwarf');
   const wdZ = (state && state.zoom) || 1;
   const wdLevel = lodOf(o, 'WhiteDwarf');
 
-  ctx.beginPath();
-  ctx.arc(world_pos.x, world_pos.y, wdR, 0, 2 * Math.PI);
-  ctx.fill();
-
-  // Glow, bounded and gated. The reach was 1.5 + T/20000 stellar radii, which
-  // for a hot young dwarf reads as a small star rather than an Earth-sized
-  // cinder. Capped, and skipped at the point level, where a halo is one
-  // lighter ring of pixels.
+  // The halo, drawn first. It is the mark that says "white dwarf" rather than
+  // "star" or "neutron star" (no ring), and it holds at the marker floor, where
+  // the three bodies are the same size: a translucent disc at least 2 px wider
+  // than the core at the point level, a soft gradient from 3 px up. Its reach is
+  // bounded (it was 1.5 + T/20000 radii, which read as a small star).
   if (lodAtLeast(wdLevel, LOD.SHADED) && wdR * wdZ > 3) {
     const glow_radius = wdR * Math.min(2.0, 1.3 + (o.temperature || 0) / 40000);
-    const glow_intensity = Math.min(0.32, (o.temperature / 20000) * 0.3);
-
+    const glow_intensity = Math.min(
+      0.32,
+      Math.max(0.12, ((o.temperature || 0) / 20000) * 0.3)
+    );
     const grad = ctx.createRadialGradient(
       world_pos.x,
       world_pos.y,
@@ -640,25 +692,33 @@ function drawWhiteDwarf(o, ctx) {
     );
     grad.addColorStop(0, `rgba(255, 255, 255, ${glow_intensity})`);
     grad.addColorStop(1, `rgba(255, 255, 255, 0)`);
-
     ctx.fillStyle = grad;
     ctx.beginPath();
     ctx.arc(world_pos.x, world_pos.y, glow_radius, 0, 2 * Math.PI);
     ctx.fill();
+  } else {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.36)';
+    ctx.beginPath();
+    ctx.arc(
+      world_pos.x,
+      world_pos.y,
+      wdR + Math.max(2 / wdZ, wdR * 0.45),
+      0,
+      2 * Math.PI
+    );
+    ctx.fill();
   }
 
-  // The cue that says "white dwarf" rather than "small hot star": a hard,
-  // bright edge. A degenerate body has no atmosphere to soften its limb, and
-  // this is the one place a picture can say that without making the object
-  // bigger than it is. One screen pixel wide at any zoom, so it does not
-  // grow into a second disc.
-  if (lodAtLeast(wdLevel, LOD.DETAILED)) {
-    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
-    ctx.lineWidth = 1 / wdZ;
-    ctx.beginPath();
-    ctx.arc(world_pos.x, world_pos.y, wdR * 0.94, 0, 2 * Math.PI);
-    ctx.stroke();
-  }
+  // Core with temperature-based color: a bright disc and no ring.
+  const temp_color = whiteDwarfColor(o.temperature);
+  ctx.fillStyle = compute_dynamic_color(temp_color, o.pos, bh_list, 200.0, {
+    r: 255,
+    g: 255,
+    b: 255,
+  });
+  ctx.beginPath();
+  ctx.arc(world_pos.x, world_pos.y, wdR, 0, 2 * Math.PI);
+  ctx.fill();
 
   // Label
   bodyLabel(o, world_to_screen(world_pos), wdR * state.zoom * 2, {
@@ -668,6 +728,72 @@ function drawWhiteDwarf(o, ctx) {
     suffix: ' WD',
     known: o.name,
   });
+}
+
+/** The pulsar row's sentence: the answer and the reason for it. */
+export const pulsarStatusText = o => {
+  const { key, field, min } = pulsarStatusKey(o);
+  return t(key, {
+    field: formatNumber(field),
+    min: formatNumber(min, { sig: 1 }),
+  });
+};
+
+/**
+ * What the drawing of a star, white dwarf or neutron star claims, sentence by
+ * sentence: what is modeled, what is schematic, what is illustration. The
+ * inspector's Appearance disclosure and the canvas description read it.
+ *
+ * @param {object} o - A star, white dwarf or neutron star
+ * @returns {string[]} Sentences in the current language
+ */
+export function skyNotes(o) {
+  const order = t('inspector.sky.order');
+  const stretch = formatNumber(PULSAR_STRETCH, { sig: 2 });
+  if (o.kind === 'WhiteDwarf') {
+    return [
+      t('inspector.sky.wdColor', { teff: Math.round(o.temperature || 0) }),
+      t('inspector.sky.wdShape'),
+      order,
+    ];
+  }
+  if (o.kind === 'NeutronStar') {
+    const spin = o.isPulsar ? pulsarSpin(o) : null;
+    return [
+      t('inspector.sky.status', { status: pulsarStatusText(o) }),
+      t('inspector.sky.nsShape'),
+      ...(!spin
+        ? []
+        : spin.follow
+          ? [
+              t('inspector.sky.beam', {
+                period: formatNumber(o.pulsar_period),
+                stretch,
+              }),
+              ...(prefersReducedMotion() ? [t('inspector.sky.beamStill')] : []),
+            ]
+          : [t('inspector.sky.beamFast')]),
+      t('inspector.sky.rule', {
+        min: formatNumber(PULSAR_FIELD_MIN, { sig: 1 }),
+      }),
+      order,
+    ];
+  }
+  const props = stellarPropertiesFor(o, SOLAR_MASS_UNIT);
+  const teff = Math.round(props.teffK);
+  return [
+    t(
+      o.baseColor
+        ? 'inspector.sky.colorSet'
+        : props.teffEstimated
+          ? 'inspector.sky.colorEst'
+          : 'inspector.sky.colorStored',
+      { teff }
+    ),
+    t('inspector.sky.glow'),
+    t('inspector.sky.noLimb'),
+    order,
+  ];
 }
 
 function drawGalaxy(o, ctx) {
@@ -786,6 +912,7 @@ export {
   setBloomLayer,
   visualClockSeconds,
   compute_dynamic_color,
+  pulsarSpin,
 };
 
 // --- The background starfield (its own header follows) -----------------------
