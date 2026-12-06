@@ -2010,21 +2010,21 @@ export const buildWorld = ctx => {
       planets[i].name = binaryExoplanets[i];
     }
   } else if (starting_preset === 'pulsar-system') {
-    // Set up pulsar system with real pulsar and planet names
+    // The real pulsar and planets of PSR B1257+12, the first confirmed
+    // exoplanets; a named pulsar declares its status (declarePulsar).
     if (neutron_stars.length > 0) {
-      neutron_stars[0].name = 'PSR B1257+12'; // The real pulsar with the first confirmed exoplanets
+      neutron_stars[0].name = 'PSR B1257+12';
+      neutron_stars[0].declarePulsar();
     }
-
-    // Name planets with the real planets discovered around PSR B1257+12
     const pulsarPlanets = [
       'PSR B1257+12 b',
       'PSR B1257+12 c',
       'PSR B1257+12 d',
     ];
-
-    for (let i = 0; i < Math.min(planets.length, pulsarPlanets.length); i++) {
+    for (let i = 0; i < Math.min(planets.length, pulsarPlanets.length); i++)
       planets[i].name = pulsarPlanets[i];
-    }
+  } else if (starting_preset === 'millisecond-pulsar') {
+    neutron_stars[0]?.declarePulsar();
   }
 
   // --- Scenarios whose bodies are declared as data ------------------------------

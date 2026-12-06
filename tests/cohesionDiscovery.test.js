@@ -83,7 +83,7 @@ describe('the topic pages', () => {
     // Each list with the number of rows it holds, and whether a sub-topic
     // heading sits directly above it.
     const out = [];
-    const re = /(<h5>[\s\S]*?<\/h5>)?<ul class="lib-rows">([\s\S]*?)<\/ul>/g;
+    const re = /(<h5[ >][\s\S]*?<\/h5>)?<ul class="lib-rows">([\s\S]*?)<\/ul>/g;
     for (const m of html.matchAll(re))
       out.push({
         rows: (m[2].match(/<li class="lib-row"/g) ?? []).length,
@@ -114,7 +114,7 @@ describe('the topic pages', () => {
           e.subjects?.includes(s.id) &&
           (LIB.kindShown[e.kind] ?? e.kind) === 'investigation'
       );
-      const divided = html.includes('<h5>');
+      const divided = /<h5[ >]/.test(html);
       const longest = Math.max(
         ...['beginner', 'intro'].map(
           level => mine.filter(e => e.level === level).length
@@ -130,7 +130,7 @@ describe('the topic pages', () => {
 
   test('at least four subjects are divided today, which is why the rule exists', () => {
     const n = LIB.subjects.filter(s =>
-      topicView(LIB, s.id, c).html.includes('<h5>')
+      /<h5[ >]/.test(topicView(LIB, s.id, c).html)
     ).length;
     expect(n).toBeGreaterThanOrEqual(4);
   });

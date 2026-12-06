@@ -1,0 +1,23 @@
+/* Design spike for the Library's browse row: three compositions over the same
+   markup. A is the one that landed; B and C are the alternatives. Injected by
+   capture.cjs; nothing here is loaded by the site. */
+
+/* B: text only. The densest: no picture, the title and one line. */
+html[data-variant='B'] .lib-card.is-compact .lib-shot { display: none; }
+html[data-variant='B'] .lib-list.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+  gap: 0 var(--space-4);
+}
+html[data-variant='B'] .lib-card.is-compact .lib-link {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: none;
+}
+html[data-variant='B'] .lib-card.is-compact .lib-body { padding: var(--space-2) 0; }
+
+/* C: a larger picture and the first line of the summary. The most to look at. */
+html[data-variant='C'] .lib-list.is-compact {
+  grid-template-columns: repeat(auto-fill, minmax(min(28rem, 100%), 1fr));
+}
+html[data-variant='C'] .lib-card.is-compact .lib-shot { width: 10rem; }
+html[data-variant='C'] .lib-card.is-compact .lib-body { padding: var(--space-3) var(--space-4); }

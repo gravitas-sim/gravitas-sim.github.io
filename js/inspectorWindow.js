@@ -38,6 +38,7 @@ import {
   world_to_screen,
 } from './physics.js';
 import { debugLog } from './utils.js';
+import { starLookReady, loadStarLook } from './bodyDrawSky.js';
 import {
   objectInfoFor,
   wireInspectorOverlayToggles,
@@ -73,6 +74,9 @@ let door = {
  * @param {Object} object - Physics object to inspect
  * @param {string} type - Type of object (BlackHole, Star, Planet, etc.)
  */
+const STAR_LOOK_TYPES = new Set(['Star', 'NeutronStar', 'WhiteDwarf']);
+let starLookSettled = false;
+
 export const showObjectInspector = (object, type) => {
   // Check if splash screen is still active using both the global flag and our state variable
   if (!window.splashScreenEnded || window.isSplashActive) {
@@ -103,6 +107,24 @@ export const showObjectInspector = (object, type) => {
 
   // Store the current object for auto-updating
   state.selectedObject = { object, type };
+
+  // A star, white dwarf or neutron star has rows whose words are fetched on the
+  // first such selection (js/bodyDrawSky.js loadStarLook). The card opens when
+  // they are here, so no row ever shows a raw key; if the fetch fails it opens
+  // without them and they appear when a later try lands.
+  if (STAR_LOOK_TYPES.has(type) && !starLookReady() && !starLookSettled) {
+    const open = () => {
+      starLookSettled = true;
+      try {
+        if (state.selectedObject?.object === object)
+          showObjectInspector(object, type);
+      } finally {
+        starLookSettled = false;
+      }
+    };
+    loadStarLook().then(open, open);
+    return;
+  }
 
   // The orbit is drawn on request now, from live elements, by the Orbit
   // geometry toggle (js/orbitGeometryOverlay.js); the circle this built once

@@ -64,11 +64,13 @@ export function factsOf(entry, t) {
  * @param {boolean} [o.details] - Add the link to the item's own page
  * @param {string} [o.path] - The pathway it is listed in ('seq:<id>')
  * @param {object} [o.before] - A prerequisite not yet finished: advice, a link
+ * @param {boolean} [o.compact] - One row to scan: a small picture, the title and
+ *   one line of kind, progress and facts; no summary (a long list uses it)
  * @returns {string} One <li>
  */
 export function libraryCardHtml(
   entry,
-  { t, pick, progress, shown, why, details, path, before }
+  { t, pick, progress, shown, why, details, path, before, compact }
 ) {
   const facts = factsOf(entry, t);
   const badge =
@@ -79,6 +81,21 @@ export function libraryCardHtml(
     ? `<img class="lib-shot" src="/${escape(entry.thumbnail)}" alt="" loading="lazy" decoding="async" width="640" height="360" />`
     : '';
   const kind = shown?.[entry.kind] ?? entry.kind;
+  const tail = `${before ? `<span class="lib-before">${escape(t('lib.card.before'))} <a href="${escape(before.route)}">${escape(pick(before.title))}</a></span>` : ''}${details ? `<a class="lib-details" href="?item=${escape(entry.id)}${path ? `&amp;path=${escape(path)}` : ''}">${escape(t('lib.card.details'))}</a>` : ''}`;
+  // One line: the time, the steps and the level; the rest is on the item page.
+  const brief = [
+    durationText(entry.duration, t),
+    entry.steps && entry.kind !== 'course'
+      ? t('lib.card.steps', { n: entry.steps })
+      : '',
+    entry.level ? t(`lib.level.${entry.level}`) : '',
+  ].filter(Boolean);
+  if (compact)
+    return `<li class="lib-card is-compact${shot ? '' : ' is-plain'}" data-entry="${escape(entry.id)}" data-kind="${escape(entry.kind)}">
+<a class="lib-link" href="${escape(entry.route)}">${shot}<span class="lib-body">
+<span class="lib-title">${escape(pick(entry.title))}</span>
+<span class="lib-badges lib-meta"><span class="ui-badge">${escape(t(`lib.badge.${kind}`))}</span>${badge}${brief.length ? `<span class="lib-facts">${brief.map(f => `<span>${escape(f)}</span>`).join('')}</span>` : ''}</span>
+</span></a>${tail}</li>`;
   return `<li class="lib-card${shot ? '' : ' is-plain'}" data-entry="${escape(entry.id)}" data-kind="${escape(entry.kind)}">
 <a class="lib-link" href="${escape(entry.route)}">${shot}<span class="lib-body">
 <span class="lib-badges"><span class="ui-badge">${escape(t(`lib.badge.${kind}`))}</span><span class="ui-badge">${escape(t(`lib.format.${entry.format}`))}</span>${badge}</span>
@@ -86,5 +103,5 @@ export function libraryCardHtml(
 ${entry.summary ? `<span class="lib-summary">${escape(pick(entry.summary))}</span>` : ''}
 ${why ? `<span class="lib-why">${escape(why)}</span>` : ''}
 ${facts.length ? `<span class="lib-facts">${facts.map(f => `<span>${escape(f)}</span>`).join('')}</span>` : ''}
-</span></a>${before ? `<span class="lib-before">${escape(t('lib.card.before'))} <a href="${escape(before.route)}">${escape(pick(before.title))}</a></span>` : ''}${details ? `<a class="lib-details" href="?item=${escape(entry.id)}${path ? `&amp;path=${escape(path)}` : ''}">${escape(t('lib.card.details'))}</a>` : ''}</li>`;
+</span></a>${tail}</li>`;
 }

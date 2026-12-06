@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 786.1,
+    limit: 789.4,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -161,7 +161,9 @@ const BUDGETS = [
       '\n\nThe rocky world drawing (D-R4-469-CI-01): raised from 780.3 to 781.4 KB, the measurement by CI of the branch (head 58b295559): 800,143 bytes (781.39 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe Home start facts (D-R4-487-CI-01): raised from 781.4 to 781.6 KB, the measurement by CI of the branch (head 55ea4bc13): 800,306 bytes (781.54 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe gas giant drawing (D-R4-470-CI-01): raised from 781.6 to 784.3 KB, the measurement by CI of the branch (head 4df98d07f): 803,079 bytes (784.25 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe sandbox workspace rollout (D-R4-483-CI-01): raised from 784.3 to 786.1 KB, the measurement by CI of the branch (head d0bea31d2): 804,883 bytes (786.02 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe sandbox workspace rollout (D-R4-483-CI-01): raised from 784.3 to 786.1 KB, the measurement by CI of the branch (head d0bea31d2): 804,883 bytes (786.02 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe star, white dwarf and neutron star drawing (D-R4-471-CI-01): raised from 786.1 to 791.9 KB, the measurement by CI of the branch (head 4e30c934b): 810,813 bytes (791.81 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe star and remnant words load on the first selection (D-R4-471-CI-03): lowered from 791.9 to 789.4 KB, the measurement by CI of the branch (head da4f8d399): 808,311 bytes (789.37 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
