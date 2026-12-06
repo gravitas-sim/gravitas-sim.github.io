@@ -1,6 +1,6 @@
 {
   "version": "December 2026",
-  "generated": "2026-12-05",
+  "generated": "2026-12-06",
   "documents": 1184,
   "inventory": {
     "documents": 1184,
@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 319,
-  "sourceDigest": "0f7388df8687b4358ea9d20fcf08adcf8d937e8b364360b5537c0e9ec89f8ddd",
+  "sourceDigest": "032eddcb06b943d01910e55f3851cd74565bfc2ea175c2cc5b56988f7ecdcece",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -54,7 +54,7 @@
     "js/data/investigations/a-lens-passing-by.js": "acf7fb524e06a6e1c07af26f8b676d366875cb26204a451120ee733651a02056",
     "js/data/investigations/a-universe-of-stars.js": "ce4d5b224107b1259041e6f94d56aa888e2b2f0dd29b7782b368574a056d83b5",
     "js/data/investigations/a-variable-star-from-frames.js": "329f88c43a63e7bb3b0b122836becf5b5f91fae409dce26b54e5439a4e44f555",
-    "js/data/investigations/atmosphere-sequence.js": "a778f5cdfe5dbda3d17c32da76b455c05679d8d060bb2612c1c91bd84804a538",
+    "js/data/investigations/atmosphere-sequence.js": "0b87653e077dd00f25b20b2f5438cc0a25e1114f89ab1b35ac32a40417105b2b",
     "js/data/investigations/bending-light.js": "b5c8699d4362d0c9e65ca4232621962f780d95c099605badb2d33cd330de5f4b",
     "js/data/investigations/binaries-sequence.js": "32200aa4a774b2c24e1fcbeb1425cbc8d2674122dab23f98b9eb755bfbee416d",
     "js/data/investigations/binary-masses-sequence.js": "53526c0f618944da9a6b1fc7ce9b85cba42bedba55f8fdfb1b8d7b91f0bcc93a",
@@ -67,14 +67,14 @@
     "js/data/investigations/color-and-temperature.js": "f67a101878364dbc1309f0fc17de01632699a93a64d0c411d7c3fe6613061aa5",
     "js/data/investigations/depth/a-lens-passing-by.js": "812e2dca2dfdc7a416554c59b64b6cd6e699b82a43aa23c30a4e288e91851439",
     "js/data/investigations/depth/a-variable-star-from-frames.js": "c4f2e754c77bbc614562c9581bfc42a80c92b0ad38099f9896e29cd68da8b3c9",
-    "js/data/investigations/depth/atmosphere-sequence.js": "d04ea14a54863339b19a0dec40843a00ea59d3d9589557615e27ddc7a99768f4",
+    "js/data/investigations/depth/atmosphere-sequence.js": "0284e03473550b0d94f9e7629044f2ec0afd5d07f22a626b505ad758cbdb0728",
     "js/data/investigations/depth/bending-light.js": "935305df378f9ef2933b5a05124fc7ca032582db220218aeeecfde7b5855c966",
     "js/data/investigations/depth/cluster-membership.js": "e5c7f28c45e6a3808a20e16776055805f3d92ffe7272865800b70101d8585998",
     "js/data/investigations/depth/color-and-temperature.js": "cddd9197288f70cb8c38f5769c3dcfc3dd9f0e3e6a1e674f35e9a1e62f0909ad",
     "js/data/investigations/depth/einstein-rings-and-arcs.js": "1fc7cfdd3a1d8c518f81a1bed61acffdd69dbef9b3ad894e8fded04c0c549a39",
     "js/data/investigations/depth/es/a-lens-passing-by.js": "db610c76a63b2e398506f60865008baae4a5fa93d98ac783d19b7559fca3172d",
     "js/data/investigations/depth/es/a-variable-star-from-frames.js": "901f6641d046de4cade2a9d14fe34489bdbf54b3f89f1b50c9733dc31f7b04b5",
-    "js/data/investigations/depth/es/atmosphere-sequence.js": "d482748fdbd8016fbf9cd71d3869e308f07276fa1cc41a4a66d2527dd8d04484",
+    "js/data/investigations/depth/es/atmosphere-sequence.js": "5517127fb783e49f585732afd5594a2c52083c0a631b9b7a548cb8f06e62d8b4",
     "js/data/investigations/depth/es/bending-light.js": "ec36b74d506d72838dfe0bc9526ff221b351c8abba026f032b5b75290cf7d76b",
     "js/data/investigations/depth/es/cluster-membership.js": "68f39a1b86c97126fafed6896a61f81478211d95dfb02eae51e70d0c7080463d",
     "js/data/investigations/depth/es/color-and-temperature.js": "28ae3e6aa32be6ece9baf98378f001535f5a2921447fa68bfa223b845204a123",
@@ -154,7 +154,7 @@
     "js/data/investigations/es/a-lens-passing-by.js": "9f341a46e06db9cf8c17467a8bde8eb392425d6eeba94f1f131ff1e7babcec36",
     "js/data/investigations/es/a-universe-of-stars.js": "950774944e753008e71ab74abd78d2a0592f35dd442173f31043e258218487ef",
     "js/data/investigations/es/a-variable-star-from-frames.js": "e47ee213044fbf8dc7b88a44558c779e6de56736e11807cb41f63e9170bb0d4c",
-    "js/data/investigations/es/atmosphere-sequence.js": "e137eeb6bd8513a3b9d8067ff1f67fc2e2073fe5fef4ed9e8bf3c1891248afe3",
+    "js/data/investigations/es/atmosphere-sequence.js": "347dce693fc5c882cecf436d47922a52f34740d3aac67c585ba615fc069cf6fb",
     "js/data/investigations/es/bending-light.js": "f829d275b78b89ffcbf678ffd4b4f9980cbb531a5bc3ce80b9bbd6b5b31abb65",
     "js/data/investigations/es/binary-star-planets.js": "6d54d1d2ac98e6e41702b1b658c8c498e2353efe068de558279f50bfe24fb058",
     "js/data/investigations/es/black-holes.js": "420626edc9eb2cc72f8a2d7d84ad8711abca967e3379582d4d9fd09680013e99",
@@ -303,7 +303,7 @@
     "js/i18n/en.activities.js": "f20cf171d13a956aed5e7f15319f7ef93a918ccbc803fd441e5b08394488d5d5",
     "js/i18n/en.exoplanet.js": "a87e5ac1dae771959915b86b2c4caee978f5c47facb593ca5371bda37e0528b3",
     "js/i18n/en.guides.js": "3efd940f28be491ee11813467d62a2931b79a331e91afd9e5aa7475bfd5965f6",
-    "js/i18n/en.js": "580c2d3129f858abc452c6df02668a3e8a6b4b21f91f9c7a8b7ff5ed439ccf6e",
+    "js/i18n/en.js": "224013fe72ca9a3f4946f57194db2bbcbb7860b76ed43f4185181f703fa05ba1",
     "js/i18n/en.lab3dGuides.js": "16c0b1b8e69ec216b5a57a361e90aa854e3fef39b86242612370c7c71aaf7520",
     "js/i18n/en.missionLabGuides.js": "6c859aefad385c14245218a4d53514fb35ce1443c1fcb3b055575137a6a6d086",
     "js/i18n/en.populations.js": "eaa01b4655a6c8bd59ee9a60da0dcbbab605f586944bb0642fab26679b557cf4",
@@ -346,5 +346,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "bd98786a9a1a33af7663a6d20a9e1763a43087baa001dd1b5a034960737e13ae"
+  "contentDigest": "76f055c9e51c967346f5ef9e0df91c7b9d5717cad938652ba9b3fc46d4a00091"
 }

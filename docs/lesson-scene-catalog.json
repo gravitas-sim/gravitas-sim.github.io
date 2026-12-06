@@ -95321,6 +95321,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-planet-behind-its-star",
@@ -95328,23 +95331,15 @@
      "type": "read",
      "title": "A planet behind its star",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -95390,9 +95385,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "one-band",
@@ -95400,24 +95393,16 @@
      "type": "measure",
      "title": "Planet X: one band",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -95467,7 +95452,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -95477,24 +95461,16 @@
      "type": "measure",
      "title": "Four bands, four temperatures",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -95544,7 +95520,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -95554,23 +95529,15 @@
      "type": "question",
      "title": "Why do the four disagree?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -95617,193 +95584,29 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "match-by-hand",
+     "sid": "one-blackbody-predict",
      "index": 5,
-     "type": "measure",
-     "title": "Match the four depths by hand",
-     "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "star"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "atmosphere-eclipse",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "reflected-light",
-     "index": 6,
-     "type": "measure",
-     "title": "What if some of that light is reflected?",
-     "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "star"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "atmosphere-eclipse",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
-    },
-    {
-     "sid": "planet-y-predict",
-     "index": 7,
      "type": "predict",
-     "title": "Planet Y: one band absorbs",
+     "title": "Will one blackbody fit all four?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
      ],
      "requires": [],
-     "reveal": "planet-y",
+     "reveal": "one-blackbody-compared",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -95845,34 +95648,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "planet-y",
-     "index": 8,
+     "sid": "match-by-hand",
+     "index": 6,
      "type": "measure",
-     "title": "Planet Y: one band reads cooler",
+     "title": "Match the four depths by hand",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -95922,106 +95715,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "what-a-dip-says",
-     "index": 9,
-     "type": "question",
-     "title": "What does the dip say?",
-     "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "star"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram"
-     ],
-     "actions": [
-      "choose-an-option",
-      "move-an-instrument-control"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": true,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": false
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "interpret",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "atmosphere-eclipse",
-      "capture": false
-     },
-     "evidence": [],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
-    },
-    {
-     "sid": "what-you-worked-out",
-     "index": 10,
+     "sid": "one-blackbody-compared",
+     "index": 7,
      "type": "read",
-     "title": "What you worked out",
+     "title": "Your choice and your chi-square",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -96066,30 +95777,361 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
+     "recovery": []
+    },
+    {
+     "sid": "reflected-light",
+     "index": 8,
+     "type": "measure",
+     "title": "What if some of that light is reflected?",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-eclipse",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
      "recovery": [
-      "wrong body: the object list names what the step staged"
+      "ambiguous result: the check says in words how close is close enough"
      ]
+    },
+    {
+     "sid": "planet-y-first-look",
+     "index": 9,
+     "type": "measure",
+     "title": "Planet Y: Planet X with one change",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-eclipse",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "planet-y-cause",
+     "index": 10,
+     "type": "question",
+     "title": "What could make one band read low?",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "choose-an-option",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-eclipse",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "what-a-dip-says",
+     "index": 11,
+     "type": "question",
+     "title": "What does the dip say?",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "choose-an-option",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": true,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "interpret",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-eclipse",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
+    },
+    {
+     "sid": "what-you-worked-out",
+     "index": 12,
+     "type": "read",
+     "title": "What you worked out",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-eclipse",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
     }
    ],
    "loops": [
     {
-     "predict": "planet-y-predict",
+     "predict": "one-blackbody-predict",
      "predictCollects": true,
-     "heldUntil": "planet-y",
+     "heldUntil": "one-blackbody-compared",
      "experiment": [
-      "planet-y",
+      "match-by-hand",
+      "one-blackbody-compared",
+      "reflected-light",
+      "planet-y-first-look",
+      "planet-y-cause",
       "what-a-dip-says",
       "what-you-worked-out"
      ],
      "measure": [
-      "planet-y",
+      "match-by-hand",
+      "one-blackbody-compared",
+      "reflected-light",
+      "planet-y-first-look",
+      "planet-y-cause",
       "what-a-dip-says",
       "what-you-worked-out"
      ],
      "evidence": [
-      "planet-y"
+      "match-by-hand",
+      "reflected-light",
+      "planet-y-first-look"
      ],
-     "interpret": "planet-y",
+     "interpret": "one-blackbody-compared",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -96098,16 +96140,16 @@
     }
    ],
    "totals": {
-    "steps": 10,
-    "declared": 10,
+    "steps": 12,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 10,
+    "model": 12,
     "data": 0,
-    "diagram": 10,
+    "diagram": 12,
     "evidence": 5,
     "computation": 0,
-    "declaredButInert": 10,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -96120,6 +96162,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "reflected-light-has-phases",
@@ -96127,23 +96172,15 @@
      "type": "read",
      "title": "Light that follows the phase",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -96189,34 +96226,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "full-phase-albedo",
+     "sid": "match-by-hand",
      "index": 2,
      "type": "measure",
-     "title": "Planet P: the albedo that fits",
+     "title": "Match the curve by hand",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -96266,33 +96293,92 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
+      "ambiguous result: the check says in words how close is close enough"
+     ]
+    },
+    {
+     "sid": "full-phase-albedo",
+     "index": 3,
+     "type": "measure",
+     "title": "Planet P: the albedo that fits",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram",
+      "captured-evidence"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "record-values",
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": true
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "measure",
+      "actual": [
+       "experiment",
+       "measure",
+       "interpret"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-phase",
+      "capture": false
+     },
+     "evidence": [
+      "notebook-fields"
+     ],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": [
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
      "sid": "why-three-halves",
-     "index": 3,
+     "index": 4,
      "type": "question",
      "title": "Why is the Bond albedo larger?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -96339,86 +96425,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
-    },
-    {
-     "sid": "match-by-hand",
-     "index": 4,
-     "type": "measure",
-     "title": "Match the curve by hand",
-     "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
-      "bound": [],
-      "roles": [
-       "star"
-      ]
-     },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram",
-      "captured-evidence"
-     ],
-     "actions": [
-      "record-values",
-      "move-an-instrument-control"
-     ],
-     "requires": [],
-     "reveal": null,
-     "asks": {
-      "choice": false,
-      "numeric": false,
-      "short": false,
-      "rubric": false,
-      "validated": true
-     },
-     "worldRunning": "inherited",
-     "affordances": {
-      "inspector": "locked",
-      "placement": "locked",
-      "areaSweep": "locked"
-     },
-     "loop": {
-      "declared": "measure",
-      "actual": [
-       "experiment",
-       "measure",
-       "interpret"
-      ],
-      "handTranscribed": false,
-      "mismatch": null
-     },
-     "scene": {
-      "nameMatches": [],
-      "readsSelection": false,
-      "importsFromSelection": false,
-      "engineReads": [],
-      "mutates": [],
-      "eventWatch": null
-     },
-     "instrument": {
-      "id": "atmosphere-phase",
-      "capture": false
-     },
-     "evidence": [
-      "notebook-fields"
-     ],
-     "reset": [
-      "stamps instrument values",
-      "lesson locks: placement, inspector"
-     ],
-     "recovery": [
-      "wrong body: the object list names what the step staged",
-      "ambiguous result: the check says in words how close is close enough"
-     ]
+     "recovery": []
     },
     {
      "sid": "planet-q-predict",
@@ -96426,29 +96433,21 @@
      "type": "predict",
      "title": "Planet Q looks the same",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
      ],
      "requires": [],
-     "reveal": "planet-q",
+     "reveal": "planet-q-compared",
      "asks": {
       "choice": true,
       "numeric": false,
@@ -96490,34 +96489,24 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "planet-q",
+     "sid": "planet-q-best-fit",
      "index": 6,
      "type": "measure",
-     "title": "Planet Q: no albedo",
+     "title": "Planet Q: the best you can do",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -96567,33 +96556,24 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
     {
-     "sid": "what-you-worked-out",
+     "sid": "planet-q-compared",
      "index": 7,
      "type": "read",
-     "title": "What you worked out",
+     "title": "Your choice and your lowest chi-square",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -96638,28 +96618,89 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
+    },
+    {
+     "sid": "what-you-worked-out",
+     "index": 8,
+     "type": "read",
+     "title": "What you worked out",
+     "declares": {
+      "stage": null,
+      "bound": [],
+      "roles": []
+     },
+     "kinds": [
+      "model-result",
+      "panel-diagram"
+     ],
+     "canvas": "quiet",
+     "actions": [
+      "move-an-instrument-control"
+     ],
+     "requires": [],
+     "reveal": null,
+     "asks": {
+      "choice": false,
+      "numeric": false,
+      "short": false,
+      "rubric": false,
+      "validated": false
+     },
+     "worldRunning": "inherited",
+     "affordances": {
+      "inspector": "locked",
+      "placement": "locked",
+      "areaSweep": "locked"
+     },
+     "loop": {
+      "declared": "read",
+      "actual": [
+       "experiment",
+       "measure"
+      ],
+      "handTranscribed": false,
+      "mismatch": null
+     },
+     "scene": {
+      "nameMatches": [],
+      "readsSelection": false,
+      "importsFromSelection": false,
+      "engineReads": [],
+      "mutates": [],
+      "eventWatch": null
+     },
+     "instrument": {
+      "id": "atmosphere-phase",
+      "capture": false
+     },
+     "evidence": [],
+     "reset": [
+      "stamps instrument values",
+      "lesson locks: placement, inspector"
+     ],
+     "recovery": []
     }
    ],
    "loops": [
     {
      "predict": "planet-q-predict",
      "predictCollects": true,
-     "heldUntil": "planet-q",
+     "heldUntil": "planet-q-compared",
      "experiment": [
-      "planet-q",
+      "planet-q-best-fit",
+      "planet-q-compared",
       "what-you-worked-out"
      ],
      "measure": [
-      "planet-q",
+      "planet-q-best-fit",
+      "planet-q-compared",
       "what-you-worked-out"
      ],
      "evidence": [
-      "planet-q"
+      "planet-q-best-fit"
      ],
-     "interpret": "planet-q",
+     "interpret": "planet-q-compared",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -96668,16 +96709,16 @@
     }
    ],
    "totals": {
-    "steps": 7,
-    "declared": 7,
+    "steps": 8,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 7,
+    "model": 8,
     "data": 0,
-    "diagram": 7,
+    "diagram": 8,
     "evidence": 3,
     "computation": 0,
-    "declaredButInert": 7,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -119612,24 +119653,24 @@
   }
  ],
  "totals": {
-  "steps": 1560,
-  "declared": 1096,
+  "steps": 1563,
+  "declared": 1079,
   "student": 159,
   "engine": 172,
-  "model": 1016,
+  "model": 1019,
   "data": 149,
-  "diagram": 893,
+  "diagram": 896,
   "evidence": 409,
   "computation": 14,
-  "declaredButInert": 937,
+  "declaredButInert": 920,
   "prose": 90,
   "mismatched": 10,
   "rebuilds": 77,
   "canvas": {
    "scene": 19,
    "portrait": 14,
-   "quiet": 421,
-   "unstated": 1106
+   "quiet": 441,
+   "unstated": 1089
   },
   "lessons": 120,
   "loops": 220,

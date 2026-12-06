@@ -803,9 +803,20 @@ export const IDLE_TIER = [
     // description's first rebuild and the object inspector fetch, and the two-body model
     // and its settings reader (D-R4-447-08), which the inspector's orbit rows import:
     // a lesson's Take reading selects an object and reads these, so a student
-    // offline after the first load needs them (D-R4-OFFLINE-01).
+    // offline after the first load needs them (D-R4-OFFLINE-01). Also the words of a
+    // star's, white dwarf's and neutron star's rows, fetched on the first such selection.
     'lesson canvas',
-    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene)\.js)$/,
+    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene|starlook)\.js)$/,
+  ],
+  [
+    // The sandbox's plot against time, its words and the header block of an
+    // export (D-R4-480-07): fetched when the plot is first opened or a file
+    // first written, so no first visit needs them. Idle wins over the core
+    // walk of js/, so the first-visit install carries only the code that keeps
+    // a reading and the buttons' words. Until the idle install finishes an
+    // offline first visit has the reading and not the plot.
+    'sandbox plot',
+    /^(js\/(sandboxSeries|sandboxSeriesPanel|exportHeader)\.js|js\/i18n\/(en|es)\.plotTime\.js)$/,
   ],
   [
     'data tables',

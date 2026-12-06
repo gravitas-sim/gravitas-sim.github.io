@@ -337,8 +337,8 @@ format, the same facts as a card (`factsOf` in `js/library/card.js`), its
 summary, then Open it and Preview as a student, and Save. Its pathway lines are
 links ("Sequence: name, number n of N"). An entry with no thumbnail (53 of 248)
 stays a plain card and a header without a picture; no picture is made for it
-here. On an item page the page title and introduction of the start view are not
-repeated (the heading stays for screen readers). The default view's choices are
+here. On an item page and a topic page the page title and introduction of the start
+view are not repeated: the one heading is the item's or the topic's own title. The default view's choices are
 19 at 1280 by 800 and 9 at 390 by 844 (ceilings 23 and 11).
 
 ## Prerequisites on a card (Prompt 276)
@@ -351,3 +351,18 @@ nothing is locked or disabled. The start cards of the default view carry
 none. The "ready" facet and the item page's "Before this" are as they were.
 
 <!-- Listed in DOCUMENTS.md. -->
+
+## Browse rows, topic sections and the start note (Prompt 488)
+
+Browse draws a list longer than the 48 cards drawn at once, and not narrowed by
+a filter or a search, as compact rows (`compact` in `libraryCardHtml`): a small
+picture, the title, the kind, the progress and one line of time, steps and
+level, with the link to the item page kept. A narrowed list keeps full cards.
+When Arrange is not one list, a labelled list of links to its groups, with
+counts, sits above it. A topic page opens with its blurb, the thumbnail of the
+first of its own entries that has one, and a list of its sections (and, where a
+list is divided, its sequence groups) linking the headings. The start view's
+note reads "Up to two for each way in." because the four audiences hold 2, 2, 2
+and 1 entries; the course links are plain links like the sequence links.
+Alternatives for the browse row (text only, a larger picture, Arrange by
+subject by default) are captured under `spike/library-browse/`.

@@ -28,6 +28,7 @@ import { timeUnitSeconds } from './units.js';
 import { SOLAR_MASS_UNIT } from './physics.js';
 import { G_SI, SOLAR_MASS_KG, AU_M } from './blackHolePhysics.js';
 import { csvField, num, toCsv } from './csv.js';
+import { headerBlock, liveFacts } from './exportHeader.js';
 
 /** Seconds in a Julian day. */
 const SECONDS_PER_DAY = 86400;
@@ -155,6 +156,8 @@ export function trajectoryCsv({
   let primaries = null;
   let truncated = false;
   const seen = new Set();
+  let firstDay = NaN;
+  let lastDay = NaN;
 
   forEachRecordedFrame((tSim, bodies) => {
     // The newest frame arrives last, so the primary map is built from the
@@ -166,6 +169,8 @@ export function trajectoryCsv({
 
     const byId = new Map(bodies.map(b => [b.id, b]));
     const tDays = (tSim * secondsPerUnit) / SECONDS_PER_DAY;
+    if (Number.isNaN(firstDay)) firstDay = tDays;
+    lastDay = tDays;
 
     for (const b of bodies) {
       if (!b.alive) continue;
@@ -232,6 +237,14 @@ export function trajectoryCsv({
 
   return {
     csv: toCsv(rows),
+    // What a file written to disk begins with (js/exportHeader.js): comment
+    // lines ahead of the table, which `csv` is unchanged by.
+    header: headerBlock(
+      liveFacts({
+        clockOrigin: `t_days is the simulated clock in days (0 when the world was built or restarted); the first row is at t = ${num(firstDay)} d and the last at t = ${num(lastDay)} d`,
+        sampling: `one row per body per recorded frame; a frame is recorded about every 100 ms of wall-clock time while the simulation runs, at most 900 frames kept (fewer in a crowded scene), oldest dropped first; at most ${maxRows} rows${truncated ? ' (this file was cut at that limit)' : ''}`,
+      })
+    ),
     rows: rows.length - 1,
     objects: seen.size,
     truncated,

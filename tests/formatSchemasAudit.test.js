@@ -656,6 +656,13 @@ add(
       'an experiment block and extras',
       d => ((d.xp = xp), (d.x = extras)),
     ],
+    [
+      'fine',
+      'the settings as built beside what the author changed',
+      d => ((d.d = { sim_speed: 2 }), (d.k = { gravitational_constant: 2 })),
+    ],
+    ['fine', 'a full link of no bodies', d => (d.b = [])],
+    ['lenient', 'settings as built that are not an object', d => (d.k = [1])],
     ['both', 'no scenario', d => delete d.s],
     ['both', 'an empty scenario', d => (d.s = '')],
     [
@@ -693,6 +700,11 @@ add(
   readRevised,
   [
     ['fine', 'a seeded link with a delta', d => (d.d = { sim_speed: 2 })],
+    [
+      'fine',
+      'a delta and the settings as built',
+      d => ((d.d = { sim_speed: 2 }), (d.k = { gravitational_constant: 2 })),
+    ],
     ['both', 'no revision', d => delete d.r],
     ['both', 'a revision of 1', d => (d.r = 1)],
     ['both', 'a revision that is not a whole number', d => (d.r = 2.5)],

@@ -102,6 +102,7 @@ const computeAreaSweep = command('computeAreaSweep');
 // From js/bodyDraw.js through the bus: importing it here would split the
 // drawing modules out of the start-up chunk into one of their own.
 const lightingNotes = command('lightingNotes');
+const skyNotes = command('skyNotes');
 
 /**
  * Check whether an object is still part of the running simulation.
@@ -457,21 +458,57 @@ export const buildInspectorView = (object, type, info) => {
     });
   }
 
+  // What is at hand: mass, speed, and the period (or, where the body has no
+  // period to give, how far it is from the frame's origin). The rest of the
+  // table is one step away (js/inspectorPanel.js renderMore).
+  const massModel = massControlModel(object, type);
+  const rowFor = label => rows.find(r => r.label === label);
+  const items = [];
+  const massRow = rowFor(t('inspector.stat.mass'));
+  if (massModel || massRow)
+    items.push({
+      key: 'mass',
+      label: t('inspector.stat.mass'),
+      value: massModel ? massModel.display : massRow.value,
+    });
+  const speedRow = rowFor(t('inspector.stat.velocity'));
+  if (speedRow)
+    items.push({
+      key: 'speed',
+      label: t('edit.summary.speed'),
+      value: speedRow.value,
+    });
+  const periodRow =
+    rowFor(t('inspector.stat.orbitalPeriod')) ??
+    rows.find(r => r.key === 'frameSeparation');
+  if (periodRow)
+    items.push({
+      key: 'period',
+      label: periodRow.label,
+      value: periodRow.value,
+    });
+  const summary = { items };
+
   return {
+    summary,
     icon: identity.icon,
     name: identity.name,
     kind: String(type || '')
       .replace(/([a-z])([A-Z])/g, '$1 $2')
       .toUpperCase(),
-    mass: massControlModel(object, type),
+    mass: massModel,
     groups,
     overlays,
     appearance:
       type === 'BlackHole'
         ? appearanceModel(object)
-        : type === 'Planet' || type === 'GasGiant'
+        : type === 'Planet' ||
+            type === 'GasGiant' ||
+            object.drawAs === 'GasGiant'
           ? { title: t('inspector.light.title'), notes: lightingNotes(object) }
-          : null,
+          : type === 'Star' || type === 'NeutronStar' || type === 'WhiteDwarf'
+            ? { title: t('inspector.light.title'), notes: skyNotes(object) }
+            : null,
     about: info.description || '',
   };
 };

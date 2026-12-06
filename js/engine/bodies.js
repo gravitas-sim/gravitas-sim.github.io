@@ -18,6 +18,7 @@ import {
   visualSeed,
   hasRingsForSeed,
   ringGeometryFor,
+  PULSAR_FIELD_MIN,
 } from '../bodyVisuals.js';
 import { gravitational_acceleration } from './forces.js';
 import { trailReferenceStep } from '../trailSpan.js';
@@ -43,11 +44,8 @@ import {
 /**
  * Pick a random display name for a new object of the given type.
  *
- * The pools used to be written out again here, all 355 of them, byte for byte
- * identical to js/names.js. Two copies of a table is one copy too
- * many: adding a ninth pool meant adding it twice, and the moment one edit
- * missed the other the same object would be named from two different lists
- * depending on which module made it.
+ * The pools live once, in js/data/objectNames.js: two copies of a table is one
+ * too many, and an edit missing one would name the same object from two lists.
  *
  * @param {string} type - Pool name, e.g. 'stars' or 'galaxies'
  * @returns {string} A name from that pool
@@ -68,11 +66,9 @@ export const DT = 0.1;
 // JUPITER_MASS_UNIT is, and it had the same failure: it was a literal 3, which
 // is 1000x too heavy. A body built as "1 Earth mass" weighed a thousandth of
 // the Sun, and formatMass divided by the same 3 to print "1 M_E" back, so the
-// number on screen agreed with itself and disagreed with physics.
-//
-// Two scenarios had already noticed and patched around it locally with a
-// SOLAR_SYSTEM_MASS_SCALE of 0.001, which is exactly the error. Those patches
-// are gone; the constant is right instead.
+// number on screen agreed with itself and disagreed with physics. Two scenarios
+// had patched around it with a SOLAR_SYSTEM_MASS_SCALE of 0.001; the constant
+// is right now and those patches are gone.
 export const ABSORB_BUFFER = 6;
 export const BH_RADIUS_BASE = 8; // Reduced from 15 to make black holes smaller
 export const PLANET_RADIUS = 5;
@@ -577,12 +573,10 @@ export class PhysicsObject {
       mass: this.mass,
       radius: this.radius,
       alive: this.alive,
-      // A body's name is part of its identity, not decoration. Restoring a
-      // saved state without it renamed every star, so a full share link
-      // reopened as a different cast of characters and an experiment that
-      // measured "Alpha" could not say which star that had been. BlackHole
-      // already carried it; everything else inherits it here.
+      // Identity, not decoration: a restored link renamed every star without
+      // it. BlackHole carried it; the rest inherit it here.
       name: this.name,
+      ...(this.drawAs && { drawAs: this.drawAs, giantType: this.giantType }),
     };
   }
 
@@ -591,8 +585,9 @@ export class PhysicsObject {
     this.trail = [];
   }
 
+  // `drawAs` is a presentation class; only the drawer table reads it.
   draw(ctx) {
-    paintBody(this, ctx, this.kind);
+    paintBody(this, ctx, this.drawAs || this.kind);
   }
 
   // Whole tidal fragments due; the remainder carries to the next step, so the count is step-free (D-R4-460-03).
@@ -639,13 +634,8 @@ export class Planet extends PhysicsObject {
   }
 
   calculateDensity() {
-    if (this.massInEarths > 3.0) {
-      return Math.random() > 0.5 ? 'gaseous' : 'icy';
-    } else if (this.massInEarths > 0.5) {
-      return 'rocky';
-    } else {
-      return 'rocky';
-    }
+    if (this.massInEarths > 3.0) return Math.random() > 0.5 ? 'gaseous' : 'icy';
+    return 'rocky';
   }
 
   tidal_mass_loss(bh_list, dt) {
@@ -699,6 +689,10 @@ export class Planet extends PhysicsObject {
       ...baseState,
       massInEarths: this.massInEarths,
       density: this.density,
+      ...(this.baseColor && { baseColor: this.baseColor }),
+      ...(this.isEarth && { isEarth: true }),
+      ...(this.isMoon && { isMoon: true }),
+      ...(this.faceLocked && { faceLocked: true }),
     };
   }
 
@@ -839,6 +833,7 @@ export class GasGiant extends PhysicsObject {
       ...baseState,
       massInJupiters: this.massInJupiters,
       giantType: this.giantType,
+      ...(this.baseColor && { baseColor: this.baseColor }),
     };
   }
 
@@ -1103,23 +1098,16 @@ export class StarObject extends PhysicsObject {
 
     super(pos, vel, finalMassInSuns * SOLAR_MASS_UNIT, radius, 'StarObject');
     this.massInSuns = finalMassInSuns;
-    // Null, deliberately. A color here would be indistinguishable from one a
-    // scenario chose on purpose, and that is exactly the distinction the
-    // drawing has to make: an authored color must survive, and a generated one
-    // must give way to the star's temperature. The constructor used to fill
-    // this in from the mass, which meant the temperature branch below was
-    // unreachable and a star built from a real catalog at 2566 K was drawn
-    // the color of a 0.09 solar-mass main-sequence star.
-    //
-    // Every reader falls back: the draw path colors from the temperature, the
-    // trail renderer does the same, and js/view3d.js derives from the mass.
+    // Null, deliberately: a color here would look like one a scenario chose,
+    // and an authored color must survive while a generated one gives way to the
+    // star's temperature (a 2566 K catalog star was drawn as a 0.09 solar-mass
+    // main-sequence one). Every reader falls back: the draw path and the trail
+    // renderer color from the temperature, js/view3d.js from the mass.
     this.baseColor = null;
     this.intact = true;
     this.name = getRandomName('stars');
-    // The modeled properties. Null means nobody supplied one, which is the
-    // common case: js/stellar/state.js then estimates from the mass and says
-    // that it did. A scenario built from a catalog fills them in, and a
-    // future evolutionary track will too.
+    // The modeled properties. Null means nobody supplied one: js/stellar/state.js
+    // then estimates from the mass and says so. A catalog scenario fills them in.
     this.temperature = null;
     this.spectralType = null;
     this.age = null;
@@ -1238,9 +1226,19 @@ export class NeutronStar extends PhysicsObject {
     this.magnetic_field_strength = Math.random() * 0.8 + 0.2; // 0.2 to 1.0
     this.intact = true;
     this.name = getRandomName('neutronStars');
-    // Randomly assign pulsar status if not specified
-    this.isPulsar = isPulsar !== null ? isPulsar : Math.random() < 0.5;
+    // The stored field decides it (PULSAR_FIELD_MIN), unless declared. The old
+    // coin is still drawn when undeclared, value ignored: later draws hold.
+    this.pulsarDeclared = isPulsar !== null;
+    if (!this.pulsarDeclared) Math.random();
+    this.isPulsar = this.pulsarDeclared
+      ? Boolean(isPulsar)
+      : this.magnetic_field_strength >= PULSAR_FIELD_MIN;
     this.pulsar = this.isPulsar; // For inspector compatibility
+  }
+
+  /** A named pulsar is one by declaration, whatever its stored field. */
+  declarePulsar() {
+    this.pulsarDeclared = this.pulsar = this.isPulsar = true;
   }
 
   get_state() {
@@ -1253,6 +1251,7 @@ export class NeutronStar extends PhysicsObject {
       magnetic_field_strength: this.magnetic_field_strength,
       isPulsar: this.isPulsar,
       pulsar: this.isPulsar,
+      ...(this.pulsarDeclared && { pulsarDeclared: true }),
     };
   }
 
@@ -1263,6 +1262,7 @@ export class NeutronStar extends PhysicsObject {
     this.pulsar_phase = s.pulsar_phase || 0;
     this.magnetic_field_strength = s.magnetic_field_strength || 0.5;
     this.isPulsar = s.isPulsar !== undefined ? s.isPulsar : true;
+    this.pulsarDeclared = s.pulsarDeclared === true;
     this.pulsar = this.isPulsar;
   }
 }

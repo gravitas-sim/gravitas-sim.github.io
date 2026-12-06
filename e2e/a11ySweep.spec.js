@@ -164,6 +164,13 @@ test.describe('the walk inventory: every surface by keyboard', () => {
           await page.keyboard.press('Enter');
           await page.waitForLoadState('networkidle').catch(() => {});
         }
+        // What a state adds after it opens, a little later (a lazily loaded
+        // Move button): waited for, so the walk below counts it from its first
+        // stop and not from the one it arrived at.
+        if (row.settled)
+          await expect(page.locator(row.settled).first()).toBeVisible({
+            timeout: 15_000,
+          });
 
         // The language the page is in. A page recorded as English only stays
         // in English with Spanish stored; when it learns Spanish this fails,

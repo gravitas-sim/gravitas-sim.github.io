@@ -462,7 +462,7 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
     },
     {
       title: 'Cuatro bandas, cuatro temperaturas',
-      body: 'El planeta X es un solo cuerpo negro, pero las cuatro bandas no dan un solo número. Lee la <strong>más alta</strong> y la <strong>más baja</strong> de las cuatro temperaturas de brillo.',
+      body: 'El planeta X es un solo planeta a una sola temperatura. Con la luz reflejada todavía en <strong>suponer que no hay</strong>, lee la temperatura de brillo de cada una de las cuatro bandas y anota la <strong>más alta</strong> y la <strong>más baja</strong>.',
       fields: [
         { label: 'La más alta de las cuatro' },
         { label: 'La más baja de las cuatro' },
@@ -470,7 +470,7 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
     },
     {
       title: '¿Por qué no coinciden las cuatro?',
-      body: 'Las cuatro temperaturas de brillo del planeta X van de 2067 K a 2171 K.',
+      body: 'Las cuatro temperaturas de brillo que leíste para el planeta X no eran iguales.',
       prompt: '¿Cuál es la lectura más razonable de esa dispersión?',
       options: [
         'El lado diurno tiene de verdad cuatro temperaturas distintas, una por banda',
@@ -490,15 +490,38 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
         'Cada profundidad se da con un ruido de 40 ppm. ¿Qué tan grande es frente a las profundidades?',
       ],
       because:
-        'Una profundidad de unos cientos a unos miles de ppm con 40 ppm de ruido da una temperatura incierta en decenas de kelvin, así que cuatro lecturas de un cuerpo negro se dispersan en esa medida. El paso siguiente ajusta una sola temperatura a las cuatro.',
+        'Una profundidad de unos cientos a unos miles de ppm con 40 ppm de ruido da una temperatura incierta en decenas de kelvin, así que cuatro lecturas de un cuerpo negro se dispersan en esa medida. Los pasos siguientes preguntan si una sola temperatura ajusta las cuatro.',
+    },
+    {
+      title: '¿Ajustará un cuerpo negro las cuatro?',
+      body: 'Vas a mover una curva de cuerpo negro hasta que pase lo más cerca posible de las cuatro profundidades del planeta X. El instrumento da un chi cuadrado para la curva: cuánto se alejan las profundidades de ella, en unidades de su ruido.',
+      prompt:
+        '¿Qué tan bien ajustará la mejor temperatura única las cuatro profundidades?',
+      options: [
+        'Mal: cuatro profundidades que no coinciden no pueden estar en una curva, y el chi cuadrado será de cientos',
+        'Bien: una temperatura pasa por las cuatro con un margen de más o menos su ruido, y el chi cuadrado será pequeño',
+        'Bien, pero solo si a cada banda se le da una temperatura propia',
+        'No se puede decir hasta mover la curva',
+      ],
+      hints: [
+        'Las cuatro temperaturas difieren tanto como lo permite su ruido. ¿Qué dice eso de una curva que pase por las cuatro?',
+      ],
+      because:
+        'Bien. Las cuatro profundidades difieren más o menos lo que su ruido, así que una temperatura pasa por las cuatro dentro de él. El paso siguiente halla esa temperatura a mano, y el que sigue pone tu elección junto a tu propio chi cuadrado.',
     },
     {
       title: 'Ajusta a mano las cuatro profundidades',
-      body: 'Mueve <strong>Mi temperatura de cuerpo negro</strong> hasta que la curva pase por los cuatro puntos. El instrumento da un <strong>chi cuadrado</strong>: cuánto se alejan las cuatro profundidades de tu curva, en unidades de su ruido. Es de 4 o menos cuando un modelo ajusta bien cuatro profundidades. Anota tu temperatura y su chi cuadrado.',
+      body: 'Mueve <strong>Mi temperatura de cuerpo negro</strong> hasta que la curva pase por los cuatro puntos, y sigue hasta que moverla en cualquier sentido haga mayor el chi cuadrado. El instrumento da un <strong>chi cuadrado</strong>: cuánto se alejan las cuatro profundidades de tu curva, en unidades de su ruido. Es de 4 o menos cuando un modelo ajusta bien cuatro profundidades. Toma el chi cuadrado y anota la temperatura en la que te detuviste.',
       fields: [
-        { label: 'Mi temperatura de cuerpo negro' },
+        { label: 'La temperatura en la que me detuve' },
         { label: 'Su chi cuadrado' },
       ],
+    },
+    {
+      title: 'Tu elección y tu chi cuadrado',
+      body: 'Abajo están tu elección y la temperatura y el chi cuadrado en los que te detuviste.',
+      compare:
+        'Pon tu elección junto a tu propio chi cuadrado: una sola temperatura ajusta las cuatro bandas del planeta X tan bien como lo permite el ruido, que es la vara con la que se mide al planeta Y.',
     },
     {
       title: '¿Y si parte de esa luz es reflejada?',
@@ -506,32 +529,45 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
       fields: [{ label: 'Bandas convertidas en temperatura' }],
     },
     {
-      title: 'El planeta Y: una banda absorbe',
-      body: 'El planeta Y es el planeta X con un solo cambio: una piel más fría que es opaca en la banda C y transparente en las otras tres.',
-      prompt:
-        'Comparada con los 2094 K del planeta X, la temperatura de brillo del planeta Y en la banda C será&hellip;',
-      options: [
-        'más alta, porque la piel aporta calor',
-        'más o menos la misma, porque el planeta es el mismo',
-        'más baja, porque esa banda ve la piel más fría',
-        'ilegible, porque el modelo siempre se niega ante una caída',
+      title: 'El planeta Y: el planeta X con un cambio',
+      body: 'El planeta Y es el planeta X con un solo cambio. Tiene la misma estrella y la misma razón de radios. Pon el planeta en <strong>Planeta Y</strong> y la luz reflejada de nuevo en <strong>suponer que no hay</strong>. Toma la temperatura de brillo de cada una de las cuatro bandas y mira qué banda marca menos.',
+      fields: [
+        { label: 'Banda A' },
+        { label: 'Banda B' },
+        { label: 'Banda C' },
+        { label: 'Banda D' },
       ],
-      hints: [
-        'Donde la piel es opaca, la banda muestra la temperatura de la piel, que es 2^(&minus;1/4) de la del planeta.',
-      ],
-      because:
-        'La piel es más fría que el planeta, así que la banda que la ve marca menos. El paso siguiente lee cuánto.',
     },
     {
-      title: 'El planeta Y: una banda marca menos',
-      body: 'El planeta Y tiene la misma estrella y la misma razón de radios. Pon el planeta en <strong>Planeta Y</strong> y la luz reflejada de nuevo en <strong>suponer que no hay</strong>. Lee la temperatura de brillo de la banda C y di cuántos kelvin menos que los 2094 K del planeta X.',
-      fields: [
-        { label: 'Banda C del planeta Y, más fría que la del planeta X en' },
+      title: '¿Qué podría hacer que una banda marque menos?',
+      body: 'Una banda del planeta Y marca muy por debajo de las otras tres, y las otras tres no se han movido respecto al planeta X.',
+      prompt: '¿Qué podría hacer que una sola banda marque menos?',
+      options: [
+        'La luz de esa banda viene de un lugar más frío que la luz de las otras tres',
+        'Esa banda tiene otra anchura, así que un cuerpo negro le da otra temperatura',
+        'Es ruido: 40 ppm de ruido pueden mover una banda tanto como esto',
+        'El planeta está más frío en todas partes, y esa banda es la única que lo muestra',
       ],
+      misconceptions: [
+        {
+          say: 'Un cuerpo negro da la misma temperatura en una banda ancha que en una estrecha; el modelo ya integra sobre cada banda, y el planeta X tenía las mismas bandas.',
+        },
+        {
+          say: 'El ruido movió las cuatro bandas del planeta X unos 100 K en total. Una caída de este tamaño en una banda, con las otras tres sin cambio, no es eso.',
+        },
+        {
+          say: 'Un planeta más frío en todas partes bajaría todas las bandas. Aquí tres bandas coinciden con el planeta X y solo una se mueve.',
+        },
+      ],
+      hints: [
+        'Compara las tres bandas que no se movieron con la que sí. ¿Qué cambiaría una y dejaría las otras?',
+      ],
+      because:
+        'El planeta Y es el planeta X con una piel más fría que es opaca en la banda C y transparente en las otras tres. Donde la piel es opaca, la banda muestra la temperatura de la piel, 2^(&minus;1/4) de la del planeta; en las bandas transparentes se ve el planeta. Eso es lo que incluye el modelo y lo que ponen a prueba los pasos siguientes.',
     },
     {
       title: '¿Qué dice la caída?',
-      body: 'Una banda del planeta Y marca 314 K menos que las otras.',
+      body: 'La banda C del planeta Y marca menos que las otras tres.',
       prompt: '¿Cuál es la lectura más razonable?',
       options: [
         'El lado diurno está más frío en todas partes, así que todas las bandas deberían bajar juntas',
@@ -578,8 +614,16 @@ export const PHASES_AND_ALBEDO = {
       body: 'Un planeta brilla por luz estelar reflejada, así que lo que vemos cambia con su fase, como la de la Luna en Fases y eclipses. Con <strong>ángulo de fase 0</strong> el planeta está lleno, detrás de su estrella; a 90 grados está iluminado a medias; a 180 grados es nuevo. Para una <strong>esfera de Lambert</strong>, que dispersa la luz por igual en todas las direcciones, la curva tiene una sola forma, y su altura es el <strong>albedo geométrico</strong>.\n\nLas curvas de aquí son <strong>sintéticas</strong>: generadas con un modelo y con ruido, con la verdad anotada en un manifiesto. No se comparó ninguna tabla publicada.',
     },
     {
+      title: 'Ajusta la curva a mano',
+      body: 'Pon el planeta en <strong>Planeta P</strong> y mueve <strong>Mi albedo geométrico</strong> hasta que la curva pase por los puntos. Sigue hasta que moverlo en cualquier sentido haga mayor el chi cuadrado: tú decides cuándo más movimiento ya no ayuda. El instrumento da un chi cuadrado para tu albedo; para 24 puntos es cercano a 23 cuando un modelo ajusta. Toma el chi cuadrado y anota el albedo en el que te detuviste.',
+      fields: [
+        { label: 'El albedo en el que me detuve' },
+        { label: 'Su chi cuadrado' },
+      ],
+    },
+    {
       title: 'El planeta P: el albedo que ajusta',
-      body: 'El planeta P está a 10 radios planetarios de su estrella. El instrumento ajusta una esfera de Lambert a sus 24 puntos. Lee el <strong>albedo geométrico que ajusta</strong> y el <strong>albedo de Bond</strong> de esa esfera.',
+      body: 'El planeta P está a 10 radios planetarios de su estrella. El instrumento ajusta una esfera de Lambert a sus 24 puntos. Lee el <strong>albedo geométrico que ajusta</strong> y el <strong>albedo de Bond</strong> de esa esfera, y pon el primero junto al albedo que hallaste a mano.',
       fields: [
         { label: 'Albedo geométrico de la esfera de Lambert que ajusta' },
         { label: 'Albedo de Bond de esa esfera' },
@@ -587,7 +631,7 @@ export const PHASES_AND_ALBEDO = {
     },
     {
       title: '¿Por qué es mayor el albedo de Bond?',
-      body: 'Para el planeta P el albedo de Bond es 0,52 y el geométrico 0,35.',
+      body: 'El albedo de Bond que da el instrumento para el planeta P no es el mismo número que el albedo geométrico que hallaste a mano.',
       prompt: '¿Por qué son distintos?',
       options: [
         'El albedo geométrico es el brillo a fase llena frente a un disco blanco plano; el de Bond cuenta la luz enviada en todas las direcciones, y una esfera de Lambert envía 3/2 de lo que sugiere su brillo a fase llena',
@@ -613,37 +657,38 @@ export const PHASES_AND_ALBEDO = {
         'El albedo de Bond es el albedo geométrico por la integral de fase, 3/2 para una esfera de Lambert. Descansa en el supuesto de que la superficie dispersa como una de ellas.',
     },
     {
-      title: 'Ajusta la curva a mano',
-      body: 'Mueve <strong>Mi albedo geométrico</strong> hasta que la curva pase por los puntos. El instrumento da un chi cuadrado para tu albedo: para 24 puntos es cercano a 23 cuando un modelo ajusta. Anota tu albedo y su chi cuadrado.',
-      fields: [{ label: 'Mi albedo geométrico' }, { label: 'Su chi cuadrado' }],
-    },
-    {
       title: 'El planeta Q se ve igual',
       body: 'El planeta Q está a la misma distancia y su curva sube y baja casi igual. Su ruido es el mismo que el del planeta P.',
       prompt: '¿Describirá una esfera de Lambert la curva del planeta Q?',
       options: [
         'Sí: cualquier curva que sube hacia la fase llena es una esfera de Lambert',
         'Sí, con otro albedo',
-        'No: la forma es algo distinta de la de una esfera de Lambert, y 24 puntos con este ruido bastan para mostrarlo',
+        'No: la forma es algo distinta de la de una esfera de Lambert, y los puntos con este ruido bastan para mostrarlo',
         'No se puede decir: un ajuste nunca dice que un modelo esté mal',
       ],
       hints: [
-        'Compara el chi cuadrado del ajuste con el cuantil 0,99 del chi cuadrado para 23 grados de libertad, cerca de 41,7.',
+        'Piensa en el chi cuadrado que alcanzaste para el planeta P y en lo que te decía de un modelo que ajusta. ¿Qué daría un modelo que no ajusta?',
       ],
       because:
-        'La forma de la curva del planeta Q es la de otro tipo de esfera, y los 24 puntos son lo bastante precisos para mostrarlo. El paso siguiente lee el chi cuadrado.',
+        'La forma de la curva del planeta Q es la de otro tipo de esfera, y los puntos son lo bastante precisos para mostrarlo. El paso siguiente la ajusta a mano, y el que sigue pone tu elección junto a tu propio chi cuadrado más bajo.',
     },
     {
-      title: 'El planeta Q: ningún albedo',
-      body: 'Pon el planeta en <strong>Planeta Q</strong>. Lee el chi cuadrado del mejor ajuste de Lambert y los grados de libertad, y mira qué devuelve el instrumento para el albedo.',
+      title: 'El planeta Q: lo mejor que puedes hacer',
+      body: 'Pon el planeta en <strong>Planeta Q</strong> y mueve <strong>Mi albedo geométrico</strong> hasta el chi cuadrado más bajo que alcances. Sigue hasta que moverlo en cualquier sentido haga mayor el chi cuadrado. Toma el chi cuadrado y anota el albedo en el que te detuviste.',
       fields: [
-        { label: 'Chi cuadrado del mejor ajuste de Lambert' },
-        { label: 'Grados de libertad' },
+        { label: 'El albedo en el que me detuve' },
+        { label: 'Su chi cuadrado' },
       ],
+    },
+    {
+      title: 'Tu elección y tu chi cuadrado más bajo',
+      body: 'Abajo están tu elección y el albedo y el chi cuadrado en los que te detuviste. El instrumento ajusta el planeta Q de la misma manera y lee 82 para 23 grados de libertad, muy por encima de los 41,7 que una esfera de Lambert verdadera no pasa 99 veces de cada 100, así que no da albedo: un número sería solo el albedo de una esfera de Lambert, y este planeta no lo es. La curva se generó con una esfera de Lommel-Seeliger, que está en el manifiesto.',
+      compare:
+        'Pon tu elección junto a tu propio chi cuadrado más bajo: una curva de forma casi igual puede fallar en puntos precisos, y la negativa del instrumento es el mismo hallazgo al que llegaste a mano.',
     },
     {
       title: 'Lo que has deducido',
-      body: 'La luz reflejada sigue la fase. Una esfera de Lambert da una curva de una sola forma cuya altura es el albedo geométrico, 0,35 para el planeta P, y el albedo de Bond es 3/2 de él, 0,52. El albedo que se obtiene es el de una esfera de Lambert: donde una curva no es lambertiana, como la del planeta Q, el modelo no da albedo y lo dice. Los dos planetas eran sintéticos, con la verdad anotada, y no se comparó ninguna tabla publicada.',
+      body: 'La luz reflejada sigue la fase. Una esfera de Lambert da una curva de una sola forma cuya altura es el albedo geométrico, 0,35 para el planeta P, y el albedo de Bond es 3/2 de él, 0,52. Hallaste el albedo moviéndolo hasta que el chi cuadrado dejó de bajar. El albedo que se obtiene es el de una esfera de Lambert: donde una curva no es lambertiana, como la del planeta Q, ningún albedo baja el chi cuadrado, y el modelo no da albedo y lo dice. Los dos planetas eran sintéticos, con la verdad anotada, y no se comparó ninguna tabla publicada.',
     },
   ],
 };

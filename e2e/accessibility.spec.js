@@ -175,6 +175,45 @@ const SURFACES = [
     expect: '#objectInspector',
   },
   {
+    // Prompt 483: the card's three tiers all open, so the summary, the whole
+    // property table and the editor are measured, not only the shut card.
+    name: 'object inspector, all properties and the editor open',
+    open: async ({ page, app }) => {
+      await app.boot();
+      await app.loadScenario('solar-system', null, { run: false });
+      // A planet is too small to hit by the pixel here; the inspector's own
+      // entry point is what a click or the Bodies list reaches.
+      await page.evaluate(async () => {
+        const p = await import('/js/physics.js');
+        const ui = await import('/js/ui.js');
+        ui.showObjectInspector(
+          p.planets.find(b => b.alive !== false),
+          'Planet'
+        );
+      });
+      await page.locator('#bodyEditToggle').click();
+      await page.locator('#inspectorMore > summary').click();
+    },
+    expect: '#bodyEditPanel:not([hidden])',
+  },
+  {
+    name: 'system builder',
+    open: async ({ page, app }) => {
+      await app.boot();
+      await app.railControl('systemBuilderBtn');
+      await page.locator('#systemBuilderBtn').click();
+    },
+    expect: '#systemBuilderDialog',
+  },
+  {
+    name: 'sound panel',
+    open: async ({ page, app }) => {
+      await app.boot();
+      await page.locator('#sonificationToggle').click();
+    },
+    expect: '#soundPanel',
+  },
+  {
     name: 'investigations browser',
     covers: 'investigations',
     open: async ({ page, app }) => {

@@ -15,10 +15,6 @@
     "measuring-the-moon/squeezed-at-the-plain": {
       "share": "foreshort"
     },
-    "phases-and-albedo/full-phase-albedo": {
-      "ag": "Geometric albedo of a Lambert sphere that fits",
-      "ab": "Bond albedo of that Lambert sphere"
-    },
     "orbital-energy/bracket-the-dividing-speed": {
       "back": null,
       "gone": null
@@ -103,6 +99,21 @@
     "two-greenhouse-models/find-earths-depth": {
       "tau": {
         "control": "tau"
+      }
+    },
+    "how-hot-is-the-day-side/match-by-hand": {
+      "t": {
+        "control": "tPlanet"
+      }
+    },
+    "phases-and-albedo/match-by-hand": {
+      "ag": {
+        "control": "albedo"
+      }
+    },
+    "phases-and-albedo/planet-q-best-fit": {
+      "ag": {
+        "control": "albedo"
       }
     }
   }

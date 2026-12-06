@@ -218,7 +218,7 @@
  "earth-moon-system@{\"num_stars\":2}": {
   "rows": [
    "4d0f01ed",
-   "9beae969"
+   "96f6576a"
   ],
   "settings": "7d4d4c83",
   "zoom": 1.5,
@@ -231,7 +231,7 @@
  "earth-moon-system@{\"num_planets\":3}": {
   "rows": [
    "4d0f01ed",
-   "9beae969"
+   "96f6576a"
   ],
   "settings": "c886d907",
   "zoom": 1.5,
@@ -273,7 +273,7 @@
  "earth-moon-system@{\"num_stars\":3}": {
   "rows": [
    "e948fc3b",
-   "10f7ceda"
+   "105df13d"
   ],
   "settings": "ea16ea40",
   "zoom": 1.5,
@@ -286,7 +286,7 @@
  "earth-moon-system@{\"num_gas_giants\":3}": {
   "rows": [
    "e948fc3b",
-   "10f7ceda"
+   "105df13d"
   ],
   "settings": "48579278",
   "zoom": 1.5,
@@ -299,7 +299,7 @@
  "earth-moon-system@{\"num_asteroids\":3}": {
   "rows": [
    "810911fd",
-   "c6e61f44"
+   "5d86eb07"
   ],
   "settings": "de83714c",
   "zoom": 1.5,
@@ -312,7 +312,7 @@
  "earth-moon-system@{\"num_comets\":3}": {
   "rows": [
    "ff0b1ba3",
-   "0d582fb6"
+   "fc9c19cb"
   ],
   "settings": "ce8e878a",
   "zoom": 1.5,
@@ -325,7 +325,7 @@
  "earth-moon-system@{\"num_black_holes\":3}": {
   "rows": [
    "810911fd",
-   "c6e61f44"
+   "5d86eb07"
   ],
   "settings": "24f31260",
   "zoom": 1.5,
@@ -338,7 +338,7 @@
  "earth-moon-system@{\"num_neutron_stars\":3}": {
   "rows": [
    "6a97e224",
-   "2accb7fa"
+   "623ba189"
   ],
   "settings": "ab9aeb18",
   "zoom": 1.5,
@@ -351,7 +351,7 @@
  "earth-moon-system@{\"num_white_dwarfs\":3}": {
   "rows": [
    "0593aae5",
-   "5bb27c80"
+   "9f5cdcff"
   ],
   "settings": "3a71cce2",
   "zoom": 1.5,
@@ -923,9 +923,9 @@
    "199f1479",
    "1ab0509b",
    "963d54c2",
-   "721b6bc1",
-   "6cdc9aaa",
-   "5dc73d52"
+   "306297b9",
+   "b66028da",
+   "909e6b6a"
   ],
   "settings": "825dfc76",
   "zoom": 55,

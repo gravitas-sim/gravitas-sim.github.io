@@ -119,6 +119,7 @@ import {
   resolveRevision,
   rowFor,
   geometryFor,
+  LINK_VERSION_READ,
 } from './shareState.js';
 import { generateStarfield } from './render.js';
 import { stopSignalAudio } from './soundPanel.js';
@@ -140,6 +141,7 @@ import {
   DEFAULT_SETTINGS,
   commitSettings,
   registerSettingsReceiver,
+  registerCommands,
   setSettings,
   current_scenario_name,
   current_scenario_revision,
@@ -178,6 +180,19 @@ const apply_preset = () => {
   const row = id && rowFor(id, buildRevision ?? currentRevision(id));
   applyPreset(SETTINGS, DEFAULT_SETTINGS, state, row || undefined);
 };
+/**
+ * The settings a scenario sets, as the defaults with its preset laid over them,
+ * on a copy: what the header of an exported file compares the live settings
+ * with (js/exportHeader.js).
+ */
+registerCommands({
+  presetSettingsFor: scenario => {
+    const preset = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+    preset.preset_scenario = scenario;
+    applyPreset(preset, DEFAULT_SETTINGS, {});
+    return preset;
+  },
+});
 // The revision of the scenario the build in hand makes (SCENARIO_REVISIONS.md).
 let buildRevision = null;
 /**
@@ -367,14 +382,25 @@ const recordWorld = optionalCommand(
   (kind, fn) => fn() !== false
 );
 const sayHistory = optionalCommand('sayHistory', () => {});
+// The words that say a saved world opened, while the replacement is running.
+// They arrive a moment later (js/worldShare.js is fetched when needed), and so
+// do the history's words: two toasts racing for one place, where the later hid
+// the earlier. They are said as one.
+let openedWords = null;
 const replaceWorld = (kind, fn) => {
   const touched = worldTouched;
+  openedWords = null;
   const done = recordWorld(kind, fn);
+  const words = openedWords;
+  openedWords = null;
   if (done && touched)
-    sayHistory('history.handmade', null, {
-      label: t('rail.undo'),
-      run: command('undo'),
-    });
+    sayHistory(
+      'history.handmade',
+      null,
+      { label: t('rail.undo'), run: command('undo') },
+      words
+    );
+  else if (words) words.then(text => toast(text));
   return done;
 };
 
@@ -559,23 +585,111 @@ const applyCssView = (zoom, panX, panY) => {
 };
 
 /**
+ * The record a save writes. `settings`, `view` and `objects` are what every
+ * build has read since saving began, so an older build opens a new save as it
+ * always did. `world` names the world they belong to: the world share link's own
+ * payload without its bodies (the scenario by id, its seed and revision, the
+ * settings, the clock, the frame), under that payload's own version `v`. A
+ * record without it is a save from before saves named their world.
+ */
+const savedRecord = () => ({
+  settings: SETTINGS,
+  view: cssView(),
+  objects: allBodies().map(o => o.get_state()),
+  world: captureShareState({ identityOnly: true, includeCamera: false }),
+});
+
+/**
  * Save the current simulation state to localStorage
  * Includes all settings, object states, and view parameters
  */
 const save_simulation_state = () => {
   try {
-    const savedState = {
-      settings: SETTINGS,
-      view: cssView(),
-      objects: allBodies().map(o => o.get_state()),
-    };
-    localStorage.setItem(SAVE_KEY, JSON.stringify(savedState));
+    localStorage.setItem(SAVE_KEY, JSON.stringify(savedRecord()));
     toast(t('state.saved'));
   } catch (e) {
     console.error('Error saving state:', e);
     toast(t('state.saveFailed'));
   }
 };
+
+/** Say a saved world was refused or opened, in words fetched when needed. */
+const saySaved = (what, record, source) => {
+  const words = import('./worldShare.js')
+    .then(m => m.savedWords(what, record, source))
+    .catch(() => t(what === 'opened' ? 'state.loaded' : 'state.loadFailed'));
+  // An opened world is said by the replacement that is running (replaceWorld),
+  // in one toast with the offer to Undo; a refusal is said at once.
+  if (what === 'opened') openedWords = words;
+  else words.then(text => toast(text));
+};
+
+/**
+ * The world a saved record names, or null for one saved before records did.
+ * Refuses a record from a newer version before anything changes.
+ * @returns {{world: Object, revision: number}|null}
+ */
+const savedWorldOf = record => {
+  const world = record?.world;
+  if (!world || typeof world !== 'object' || !(world.v >= 1)) return null;
+  const id = world.s === 'None' ? 'None' : scenarioId(world.s);
+  if (!id) return null;
+  const revision = world.v >= 3 ? world.r : 1;
+  if (
+    world.v > LINK_VERSION_READ ||
+    !Number.isInteger(revision) ||
+    revision > currentRevision(id)
+  )
+    throw Object.assign(new Error('newer'), { code: 'newer' });
+  return { world: { ...world, s: id }, revision };
+};
+
+/**
+ * Open a saved record: from the browser's one slot, or from a file. Nothing
+ * changes if it is refused. A record that names its world gives the world its
+ * scenario, seed, revision and clock back; one that does not opens as saves
+ * always did, and says so.
+ *
+ * @param {Object} record - The parsed record
+ * @param {'slot'|'file'} source - Where it came from, for the words
+ * @returns {boolean} True when it was opened
+ */
+const openSavedRecord = (record, source) => {
+  let named = null;
+  try {
+    named = savedWorldOf(record);
+  } catch {
+    saySaved('newer', record, source);
+    return false;
+  }
+  setSettings(migrateSettings(record.settings) || { ...DEFAULT_SETTINGS });
+  const view = record.view || { zoom: 1.5, pan: { x: 0, y: 0 } };
+  applyCssView(view.zoom, view.pan?.x ?? 0, view.pan?.y ?? 0);
+  state.cameraTouchedAt = Date.now(); // a loaded view is the reader's
+  commitSettings('saved-world');
+  rebuildWorldFromStates(record.objects);
+  builtSystem = null;
+  resetConservationBaseline();
+  // A restored save is a hand-made world by definition: no seed regenerates
+  // it, so sharing it has to carry the bodies themselves.
+  markWorldTouched();
+  if (named) {
+    setWorldSeed(payloadSeed(named.world));
+    setCurrentScenarioName(named.world.s, named.revision);
+    generationSettings = JSON.parse(JSON.stringify(SETTINGS));
+    applyExtras(named.world);
+  }
+  window.dispatchEvent(new CustomEvent(EV_SIMULATION_RESET));
+  // A loaded world runs, as it always did, whatever the save was doing.
+  state.paused = false;
+  updateSpeedDisplay();
+  saySaved('opened', record, source);
+  return true;
+};
+
+/** Open a record read from a file, as Load State does: one Undo entry brings back the world it replaced. */
+const openSavedFile = record =>
+  replaceWorld('saved', () => openSavedRecord(record, 'file'));
 
 /**
  * Load a previously saved simulation state from localStorage
@@ -591,25 +705,7 @@ const load_simulation_state = () => {
     return false;
   }
   try {
-    const loadedState = JSON.parse(savedJSON);
-    setSettings(
-      migrateSettings(loadedState.settings) || { ...DEFAULT_SETTINGS }
-    );
-    const view = loadedState.view || { zoom: 1.5, pan: { x: 0, y: 0 } };
-    applyCssView(view.zoom, view.pan?.x ?? 0, view.pan?.y ?? 0);
-    state.cameraTouchedAt = Date.now(); // a loaded view is the reader's
-    commitSettings('saved-world');
-    rebuildWorldFromStates(loadedState.objects);
-    builtSystem = null;
-    resetConservationBaseline();
-    // A restored save is a hand-made world by definition: no seed regenerates
-    // it, so sharing it has to carry the bodies themselves.
-    markWorldTouched();
-    window.dispatchEvent(new CustomEvent(EV_SIMULATION_RESET));
-    toast(t('state.loaded'));
-    state.paused = false;
-    updateSpeedDisplay();
-    return true;
+    return openSavedRecord(JSON.parse(savedJSON), 'slot');
   } catch (e) {
     console.error('Error loading state:', e);
     toast(t('state.loadFailed'));
@@ -640,15 +736,31 @@ const captureShareState = ({
   // every character, so they are opt-in rather than always carried.
   forExperiment = false,
   experiment = null,
+  // The share dialog's "Include the time": the clock rides in `x.clock`, the
+  // path the bench uses. Only a link that carries bodies can say what time they
+  // are at, so a seeded one never has it.
+  includeClock = false,
+  // The pinned form: the bodies, every physics setting and the clock, opened
+  // paused at that moment. Nothing in it is regenerated, so no later correction
+  // to the scenario can change what it opens.
+  pinned = false,
+  // A saved world's identity: the scenario, seed, settings and clock, and no
+  // bodies (the record holds those itself).
+  identityOnly = false,
 } = {}) => {
   // A capture of a corrected world that goes into a stored record is full, so
   // that no older build regenerates it (SCENARIO_REVISIONS.md, form (i)).
-  const resolved =
-    forExperiment && current_scenario_revision >= 2
+  const resolved = identityOnly
+    ? 'seeded'
+    : pinned || (forExperiment && current_scenario_revision >= 2)
       ? 'full'
       : kind === 'auto'
         ? chooseKind({ touched: worldTouched, elapsed })
         : kind;
+  const withClock =
+    forExperiment ||
+    identityOnly ||
+    (resolved === 'full' && (includeClock || pinned));
 
   // The observing context, on every link.
   //
@@ -678,9 +790,8 @@ const captureShareState = ({
       // Clock and tools stay opt-in. The clock in particular would change what
       // a seeded link means - "the world as generated" rather than "the world
       // at this moment" - which is the distinction the two kinds exist to draw.
-      ...(forExperiment
-        ? { clock: getSimulationTime(), tools: activeToolIds() }
-        : {}),
+      ...(withClock ? { clock: getSimulationTime() } : {}),
+      ...(forExperiment ? { tools: activeToolIds() } : {}),
       frame,
       observer: {
         positionAngle: getPositionAngle(),
@@ -709,7 +820,7 @@ const captureShareState = ({
     (extras.frame?.o !== undefined && extras.frame?.o !== null) ||
     extras.star !== undefined;
 
-  return buildPayload({
+  const payload = buildPayload({
     // current_scenario_name, not SETTINGS.preset_scenario: applyPreset leaves
     // the latter set to the 'None' sentinel, so reading it would stamp every
     // link with a scenario that loads nothing.
@@ -720,6 +831,9 @@ const captureShareState = ({
     DEFAULT_SETTINGS,
     revision: current_scenario_revision,
     record: forExperiment,
+    // A link records the physics settings in full (D-R4-479-01); a stored
+    // record keeps its own rule (SCENARIO_REVISIONS.md, form (i)).
+    pinSettings: !forExperiment,
     camera: includeCamera ? cssView() : null,
     bodies:
       resolved === 'full'
@@ -739,10 +853,16 @@ const captureShareState = ({
               )
             )
         : null,
-    paused: state.paused,
+    paused: pinned || state.paused,
     extras: trimmedExtras,
     experiment,
   });
+  // A world with no bodies (after Clear All Bodies) is a full world of none: a
+  // link that dropped the list would reopen as the scenario's populated one.
+  // An older build reads the empty list as a seeded link and builds that, as it
+  // always did (the compatibility corpus holds it).
+  if (resolved === 'full' && !forExperiment) payload.b ??= [];
+  return payload;
 };
 
 /**
@@ -764,77 +884,14 @@ const activeToolIds = () =>
   });
 
 /**
- * Rebuild the simulation described by a decoded payload.
+ * Restore what a payload's `x` block names: the clock, the frame, the observer,
+ * the star and distance the observing panels read, and the scenario pack. A
+ * payload without `x` yields the defaults. Shared by a link and a saved world.
  *
- * @param {Object} payload - From decodePayload()
- * @param {string} [origin] - 'link' (the default; text, and so a capture too:
- *   it means the revision it states, else 1) or 'setup' (this build's own, and
- *   so the current revision); see SCENARIO_REVISIONS.md
- * @returns {{scenario:string, kind:string, bodies:number}} What was restored
+ * @param {Object} payload - A link payload, or a saved world's `world` block
+ * @returns {Object} The extras as read
  */
-const applyShareState = (payload, origin) => {
-  // By id: a lesson's or a pack's own setup arrives here without passing
-  // through decodePayload(), and may name its scenario the way it did before
-  // scenarios had ids.
-  const scenario = scenarioId(payload.s) ?? payload.s;
-  // Before anything changes: a link from a newer revision is refused whole.
-  const { revision, notice } = resolveRevision(payload, origin);
-  if (scenario === 'None') {
-    // Blank Simulation, or a built system. Its delta was taken against the
-    // defaults, so it is rebuilt from them; otherwise initialize_simulation()
-    // puts back whatever scenario this tab had open, under the link's delta.
-    setSettings({
-      ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
-      quality_tier: SETTINGS.quality_tier ?? DEFAULT_SETTINGS.quality_tier,
-    });
-    setCurrentScenarioName('None');
-  }
-  SETTINGS.preset_scenario = scenario;
-
-  // Held for build_simulation() to apply. Settings cannot simply be assigned
-  // here: apply_preset() runs first inside the build and resets everything to
-  // the scenario's own defaults, which would discard them.
-  pendingSettingsOverride = payload.d ? payload.d : null;
-
-  const seed = payloadSeed(payload);
-
-  // An empty list is an Undo capture of an empty world (a link never has one).
-  if (Array.isArray(payload.b)) {
-    // A full payload describes a world no seed reproduces. Build the scenario
-    // first so settings, starfield and preset geometry are right, then replace
-    // the bodies with the ones the link actually carries.
-    initialize_simulation({ seed, revision });
-    rebuildWorldFromStates(payload.b);
-    commitSettings('share-link');
-    // The baseline was taken over the world these bodies just replaced.
-    resetConservationBaseline();
-    markWorldTouched();
-    if (scenario === 'None') builtSystem = { link: payload };
-  } else {
-    initialize_simulation({ seed, revision });
-  }
-
-  // Settings the author changed after the world was built are applied now, in
-  // the same order they happened, so live-applied values like gravity land on
-  // an already-generated system rather than shaping the generation itself.
-  if (payload.a) {
-    Object.assign(SETTINGS, payload.a);
-    commitSettings('share-link-delta');
-  }
-
-  if (Array.isArray(payload.c) && payload.c.length === 3) {
-    const [zoom, panX, panY] = payload.c;
-    if (Number.isFinite(zoom) && zoom > 0)
-      state.zoom = zoom * (state.viewScale || 1);
-    if (Number.isFinite(panX) && Number.isFinite(panY)) {
-      const k = state.viewScale || 1;
-      state.pan = { x: panX * k, y: panY * k };
-    }
-  }
-
-  state.paused = payload.p === 1;
-  setCurrentScenarioName(scenario, revision);
-
+const applyExtras = payload => {
   // Everything an experiment needs restored that a link never carried. A
   // payload without an `x` block yields the defaults - clock at zero, world
   // frame, edge-on observer - which is exactly what an ordinary share link
@@ -891,6 +948,91 @@ const applyShareState = (payload, origin) => {
   // through the same path whether or not a panel happens to be open.
   clearRadialVelocity();
   clearAstrometry();
+  return extras;
+};
+
+/**
+ * Rebuild the simulation described by a decoded payload.
+ *
+ * @param {Object} payload - From decodePayload()
+ * @param {string} [origin] - 'link' (the default; text, and so a capture too:
+ *   it means the revision it states, else 1) or 'setup' (this build's own, and
+ *   so the current revision); see SCENARIO_REVISIONS.md
+ * @returns {{scenario:string, kind:string, bodies:number}} What was restored
+ */
+const applyShareState = (payload, origin) => {
+  // By id: a lesson's or a pack's own setup arrives here without passing
+  // through decodePayload(), and may name its scenario the way it did before
+  // scenarios had ids.
+  const scenario = scenarioId(payload.s) ?? payload.s;
+  // Before anything changes: a link from a newer revision is refused whole.
+  const { revision, notice } = resolveRevision(payload, origin);
+  if (scenario === 'None') {
+    // Blank Simulation, or a built system. Its delta was taken against the
+    // defaults, so it is rebuilt from them; otherwise initialize_simulation()
+    // puts back whatever scenario this tab had open, under the link's delta.
+    setSettings({
+      ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+      quality_tier: SETTINGS.quality_tier ?? DEFAULT_SETTINGS.quality_tier,
+    });
+    setCurrentScenarioName('None');
+  }
+  SETTINGS.preset_scenario = scenario;
+
+  // Held for build_simulation() to apply. Settings cannot simply be assigned
+  // here: apply_preset() runs first inside the build and resets everything to
+  // the scenario's own defaults, which would discard them.
+  // The settings the link recorded as built (`k`) go under what the author
+  // changed (`d`). A migrated earlier revision opens the corrected scenario, so
+  // the settings it recorded as built are the old row's and are left out; what
+  // the author changed still applies.
+  pendingSettingsOverride =
+    (notice
+      ? payload.d
+      : payload.k
+        ? { ...payload.k, ...payload.d }
+        : payload.d) || null;
+
+  const seed = payloadSeed(payload);
+
+  // An empty list is an Undo capture of an empty world (a link never has one).
+  if (Array.isArray(payload.b)) {
+    // A full payload describes a world no seed reproduces. Build the scenario
+    // first so settings, starfield and preset geometry are right, then replace
+    // the bodies with the ones the link actually carries.
+    initialize_simulation({ seed, revision });
+    rebuildWorldFromStates(payload.b);
+    commitSettings('share-link');
+    // The baseline was taken over the world these bodies just replaced.
+    resetConservationBaseline();
+    markWorldTouched();
+    if (scenario === 'None') builtSystem = { link: payload };
+  } else {
+    initialize_simulation({ seed, revision });
+  }
+
+  // Settings the author changed after the world was built are applied now, in
+  // the same order they happened, so live-applied values like gravity land on
+  // an already-generated system rather than shaping the generation itself.
+  if (payload.a) {
+    Object.assign(SETTINGS, payload.a);
+    commitSettings('share-link-delta');
+  }
+
+  if (Array.isArray(payload.c) && payload.c.length === 3) {
+    const [zoom, panX, panY] = payload.c;
+    if (Number.isFinite(zoom) && zoom > 0)
+      state.zoom = zoom * (state.viewScale || 1);
+    if (Number.isFinite(panX) && Number.isFinite(panY)) {
+      const k = state.viewScale || 1;
+      state.pan = { x: panX * k, y: panY * k };
+    }
+  }
+
+  state.paused = payload.p === 1;
+  setCurrentScenarioName(scenario, revision);
+
+  const extras = applyExtras(payload);
 
   updateSpeedDisplay();
   updateObjectTypeButton();
@@ -1192,6 +1334,8 @@ export {
   clearWorld,
   save_simulation_state,
   load_simulation_state,
+  savedRecord,
+  openSavedFile,
   captureShareState,
   applyShareState,
   setBuiltSystem,

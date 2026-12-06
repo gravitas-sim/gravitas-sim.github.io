@@ -359,6 +359,12 @@ const beforeOf = entry =>
         .map(id => byId.get(id))
         .find(p => p?.format === 'lesson' && !finished(p.id));
 
+/**
+ * A long list that nobody narrowed is drawn as compact rows (a picture, the
+ * title, one line of facts); a narrowed list keeps full cards. Set by render().
+ */
+let compactList = false;
+
 const cards = (rows, extra = {}) =>
   rows
     .map(row =>
@@ -370,10 +376,15 @@ const cards = (rows, extra = {}) =>
         why: whyText(row),
         details: true,
         before: beforeOf(byId.get(row.entry.id)),
+        compact: compactList,
         ...extra,
       })
     )
     .join('');
+
+/** The groups of the list on screen, for the links above it (set by section). */
+let groupLinks = [];
+let groupSerial = 0;
 
 /**
  * A titled list of cards; `ordered` for a sequence, whose order means something.
@@ -382,9 +393,11 @@ const cards = (rows, extra = {}) =>
  */
 function section(title, blurb, rows, ordered = false, seq = '', tier = null) {
   const tag = ordered ? 'ol' : 'ul';
+  const id = `lib-g-${groupSerial++}`;
+  groupLinks.push({ id, title, n: rows.length });
   const part = list =>
     list.length
-      ? `<${tag} class="lib-list"${seq ? ` data-seq="${escape(seq)}"` : ''}>${cards(
+      ? `<${tag} class="lib-list${compactList ? ' is-compact' : ''}"${seq ? ` data-seq="${escape(seq)}"` : ''}>${cards(
           list,
           seq ? { path: `seq:${seq}` } : {}
         )}</${tag}>`
@@ -398,7 +411,7 @@ function section(title, blurb, rows, ordered = false, seq = '', tier = null) {
     cut < 0
       ? part(rows)
       : `${part(rows.slice(0, cut))}<h3>${escape(t(`lib.tier.${tier.id}`))}</h3>${part(rows.slice(cut))}`;
-  return `<section class="lib-group"><h2>${escape(title)}</h2>${
+  return `<section class="lib-group"><h2 id="${id}">${escape(title)}</h2>${
     blurb ? `<p class="ui-note">${escape(blurb)}</p>` : ''
   }${body}</section>`;
 }
@@ -437,7 +450,18 @@ function grouped(rows) {
       ? out.join('')
       : `<p class="ui-state is-empty">${escape(t('lib.group.noSequence'))}</p>`;
   }
-  return `<ul class="lib-list">${cards(rows)}</ul>`;
+  return `<ul class="lib-list${compactList ? ' is-compact' : ''}">${cards(rows)}</ul>`;
+}
+
+/** The links to the groups of an arranged list: a labelled list, in order. */
+function groupNavHtml() {
+  if (groupLinks.length < 2) return '';
+  return `<nav class="lib-groupnav" aria-labelledby="libGroupNavTitle"><p id="libGroupNavTitle" class="lib-groupnav-title">${escape(t('lib.groups.jump'))}</p><ul class="lib-links">${groupLinks
+    .map(
+      g =>
+        `<li><a href="#${g.id}">${escape(g.title)}</a> <span class="ui-note">${g.n}</span></li>`
+    )
+    .join('')}</ul></nav>`;
 }
 
 // --- The default view ---------------------------------------------------------
@@ -576,7 +600,7 @@ function startHtml() {
     .filter(e => e.kind === 'course' && e.format === 'course')
     .map(
       e =>
-        `<li class="lib-pathway-course" data-entry="${escape(e.id)}"><a class="lib-link" href="${escape(e.route)}">${escape(pick(e.title))}</a> <span class="ui-note">${escape(t('lib.pathway.course'))}</span></li>`
+        `<li class="lib-pathway-course" data-entry="${escape(e.id)}"><a href="${escape(e.route)}">${escape(pick(e.title))}</a> <span class="ui-note">${escape(t('lib.pathway.course'))}</span></li>`
     );
   const topics = lib.subjects.map(
     s =>
@@ -666,7 +690,7 @@ let listToken = 0;
 function drawList(rows) {
   const mine = ++listToken;
   const box = $('libResults');
-  box.innerHTML = `<ul class="lib-list">${cards(rows.slice(0, FIRST_CARDS))}</ul>`;
+  box.innerHTML = `<ul class="lib-list${compactList ? ' is-compact' : ''}">${cards(rows.slice(0, FIRST_CARDS))}</ul>`;
   const list = box.firstElementChild;
   let at = FIRST_CARDS;
   const more = () => {
@@ -692,6 +716,16 @@ function render() {
   $('libStart').hidden = view !== 'start';
   $('libFind').hidden = view === 'topic' || view === 'item';
   $('libDetail').hidden = view !== 'topic' && view !== 'item';
+  // On a topic or an item page the page's one h1 is the topic's or the
+  // item's own title (drawn in the article); the generic title and its
+  // introduction are not repeated over it.
+  const generic = document.querySelector('main > h1');
+  const own = view === 'topic' || view === 'item';
+  if (generic) {
+    generic.hidden = own;
+    if (generic.nextElementSibling?.tagName === 'P')
+      generic.nextElementSibling.hidden = own;
+  }
   $('libContinue').hidden = view !== 'start' || !$('libContinueBody').innerHTML;
   $('libMore').hidden = view !== 'browse';
   $('libBrowse').textContent = t(
@@ -714,8 +748,14 @@ function render() {
     $('libCount').textContent = narrowed()
       ? t('lib.count', { n: rows.length, total })
       : t('lib.count.all', { total });
+    compactList = !narrowed() && rows.length > FIRST_CARDS;
+    groupLinks = [];
+    groupSerial = 0;
     if (state.group === 'all' && rows.length) drawList(rows);
-    else $('libResults').innerHTML = rows.length ? grouped(rows) : '';
+    else {
+      const body = rows.length ? grouped(rows) : '';
+      $('libResults').innerHTML = groupNavHtml() + body;
+    }
     $('libEmpty').hidden = rows.length > 0;
     if (!rows.length) {
       $('libEmptyText').textContent = f.query

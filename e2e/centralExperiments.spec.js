@@ -3189,6 +3189,127 @@ test.describe('the central experiment of each investigation', () => {
     ).toBeGreaterThan(737);
   });
 
+  // ---- The day-side lessons: two hand fits ------------------------------------
+  // How Hot Is the Day Side? and Phases and Albedo open each fit away from the
+  // answer and do not print the fit. The student moves the control, takes the
+  // chi-square the instrument gives at the setting they stopped at, and types
+  // that setting. Any minimum inside the tolerance passes; a stop above it fails
+  // in words, and the instrument's own fit appears only after the hand fit.
+  const chiRow =
+    /^My (blackbody against the four depths|albedo against the curve)$/i;
+  const handFit = async (page, id, sid, control, field, value) => {
+    await setControl(page, control, value);
+    await takeReading(page, 'chi');
+    await recordFields(page, id, sid, { [field]: value });
+  };
+  test('how-hot-is-the-day-side: one blackbody is fitted by hand from a start 900 K away, Planet X fits and Planet Y does not @accepts:ce.how-hot-is-the-day-side', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'how-hot-is-the-day-side';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    // the prediction, held
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+
+    // the line opens far from the fit, so the student has to move it
+    await walkToSid(page, plan, measureSid);
+    const chi = async () => reading(await readout(page), chiRow);
+    expect(await chi(), 'opens far from the fit').toBeGreaterThan(1000);
+    // a stop that is not yet the least is refused in words
+    await handFit(page, id, measureSid, 'tPlanet', 't', 2050);
+    await expect(sweepCheck(page)).toContainText(
+      /still falling, or you have gone past/
+    );
+    // any minimum inside the tolerance passes, not only the lowest
+    for (const T of [2070, 2090, 2110]) {
+      await handFit(page, id, measureSid, 'tPlanet', 't', T);
+      expect(await chi()).toBeLessThan(15);
+      await expect(sweepCheck(page)).toContainText(
+        /A single temperature fits all four/
+      );
+    }
+    // a temperature that is not where the chi-square was taken is refused
+    await recordFields(page, id, measureSid, { t: 2000 });
+    await expect(sweepCheck(page)).toContainText(
+      /not the one the slider was at/
+    );
+    await recordFields(page, id, measureSid, { t: 2110 });
+    await expectEvidenceRetained(page, id, measureSid, { t: 2110 });
+    await expectVerdictRevealed(page, plan, predict);
+    await expect(page.locator('#investigationBody')).toContainText(/2110/);
+
+    // Planet Y: one band reads low, and no single temperature fits all four
+    await walkToSid(page, plan, 'planet-y-first-look');
+    await setControl(page, 'dataset', 1);
+    for (const f of ['a', 'b', 'c', 'd']) await takeReading(page, f);
+    await expect(sweepCheck(page)).toContainText(/One band has moved/);
+  });
+
+  test('phases-and-albedo: the albedo of Planet P is fitted by hand from 0.2, and Planet Q cannot be taken below about 82 @accepts:ce.phases-and-albedo', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'phases-and-albedo';
+    const entry = declared(id);
+    const [predictSid, measureSid] = entry.loop;
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+
+    // Planet P: the fit rows are withheld and the albedo opens off the fit
+    await walkToSid(page, plan, 'match-by-hand');
+    const rows = JSON.stringify(await readout(page));
+    expect(rows, 'the fit is not printed').not.toMatch(
+      /Geometric albedo of a Lambert sphere that fits/i
+    );
+    const chi = async () => reading(await readout(page), chiRow);
+    expect(await chi(), 'opens off the fit').toBeGreaterThan(1000);
+    await handFit(page, id, 'match-by-hand', 'albedo', 'ag', 0.3);
+    await expect(sweepCheck(page)).toContainText(
+      /still falling, or you have gone past/
+    );
+    for (const A of [0.34, 0.35, 0.36]) {
+      await handFit(page, id, 'match-by-hand', 'albedo', 'ag', A);
+      await expect(sweepCheck(page)).toContainText(/least chi-square is 31\.2/);
+    }
+
+    // the instrument's own fit comes after, as a confirmation
+    await walkToSid(page, plan, 'full-phase-albedo');
+    expect(
+      reading(
+        await readout(page),
+        /^Geometric albedo of a Lambert sphere that fits$/i
+      )
+    ).toBeCloseTo(0.35, 2);
+
+    // Planet Q: the prediction is held, the student's minimum cannot go below about 82
+    const predict = await walkToSid(page, plan, predictSid);
+    await commitPredictionHeld(page, predict);
+    await walkToSid(page, plan, measureSid);
+    await setControl(page, 'dataset', 1);
+    await handFit(page, id, measureSid, 'albedo', 'ag', 0.3);
+    await expect(sweepCheck(page)).toContainText(
+      /not yet the lowest chi-square/
+    );
+    for (const A of [0.35, 0.36]) {
+      await handFit(page, id, measureSid, 'albedo', 'ag', A);
+      expect(await chi()).toBeGreaterThan(80);
+      await expect(sweepCheck(page)).toContainText(/no albedo takes it lower/);
+    }
+    await expectEvidenceRetained(page, id, measureSid, { ag: 0.36 });
+    await expectVerdictRevealed(page, plan, predict);
+    // the instrument's refusal is read after the hand fit
+    expect(JSON.stringify(await readout(page))).toMatch(
+      /none: a Lambert sphere does not describe this curve/
+    );
+  });
+
   const SURVEY = [
     {
       id: 'who-gets-counted',
@@ -3295,27 +3416,6 @@ test.describe('the central experiment of each investigation', () => {
       values: [
         [1, 2.3017, 0.02],
         [3, 7.1415, 0.03],
-      ],
-    },
-    // ---- The eclipse and phase investigations (Roadmap III, Prompt 202) --------
-    {
-      id: 'how-hot-is-the-day-side',
-      title:
-        'how-hot-is-the-day-side: one band of Planet Y reads 1780 K where Planet X reads 2094 K @accepts:ce.how-hot-is-the-day-side',
-      row: /^Brightness temperature, band C/i,
-      values: [
-        [0, 2094, 8],
-        [1, 1780, 8],
-      ],
-    },
-    {
-      id: 'phases-and-albedo',
-      title:
-        'phases-and-albedo: a Lambert fit to Planet P has a chi-square near 31 and to Planet Q near 82 @accepts:ce.phases-and-albedo',
-      row: /^Fit against the curve$/i,
-      values: [
-        [0, 31.2, 1],
-        [1, 82, 1.5],
       ],
     },
     // ---- The crater investigations (Roadmap III, Prompt 195) -------------------

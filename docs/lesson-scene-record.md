@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1560 steps: 1096 steps
+Across 120 investigations and 1563 steps: 1079 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1016 show a prescribed model result, 149 draw
-on a stored dataset, 893 put a self-contained panel beside the text,
+running integration, 1019 show a prescribed model result, 149 draw
+on a stored dataset, 896 put a self-contained panel beside the text,
 409 keep something, and 90 are prose.
 Of 220 prediction loops, 219 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 421; 1106 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 441; 1089 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1179,31 +1179,33 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 421;
 
 ## How Hot Is the Day Side? (`how-hot-is-the-day-side`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-eclipse.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** planet-y-predict → planet-y, what-a-dip-says, what-you-worked-out → planet-y.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** one-blackbody-predict → match-by-hand, one-blackbody-compared, reflected-light, planet-y-first-look, planet-y-cause, what-a-dip-says, what-you-worked-out → one-blackbody-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-eclipse`, control atmosphere-eclipse/dataset, measures the brightness temperature one band of a synthetic hot Jupiter gives, 2094 K for a planet with no absorbing band and 1780 K where one band absorbs, from an eclipse depth with the reflected light assumed none, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-eclipse`, control atmosphere-eclipse/tPlanet, measures the chi-square a single blackbody gives the four synthetic eclipse depths of Planet X as its temperature is moved from a start at 1200 K, 6.5 at 2090 K, taken from the instrument beside the temperature the student stopped at, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Phases and Albedo (`phases-and-albedo`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-phase.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** planet-q-predict → planet-q, what-you-worked-out → planet-q.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** planet-q-predict → planet-q-best-fit, planet-q-compared, what-you-worked-out → planet-q-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-phase`, control atmosphere-phase/dataset, measures how well a Lambert sphere describes a synthetic phase curve: a chi-square near 31 for 23 degrees of freedom for a Lambert planet and near 82 for a Lommel-Seeliger planet, for which no albedo is returned, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-phase`, control atmosphere-phase/albedo, measures the lowest chi-square a Lambert curve reaches as the albedo is moved from a start at 0.2: near 31 for Planet P at 0.35, and no lower than about 82 for Planet Q, for which the instrument then returns no albedo, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Moons of the Giants (`moons-of-the-giants`)
 
