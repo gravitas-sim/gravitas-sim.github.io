@@ -15,6 +15,8 @@ the release rather than in the tag.
 
 ### Added
 
+- A shared link records the settings the world was built with, so a later correction to a scenario's preset row no longer changes what an old link rebuilds; a link made before this is read as it always was. The share dialog says what the link carries and what it leaves out (in English and Spanish), names the scenario revision, offers a Pinned form (the objects, the settings and the clock, paused at that moment) and an include-the-time option, and saves the world to a file and opens one (register rows D-R4-479-01 to 03; visible).
+- A saved world records its scenario, seed, revision and clock, and says what it carries when it is opened; a file from a newer version is refused in words (register row D-R4-479-02; visible).
 - The inspector edits a body's mass, position and velocity from typed values with units (a decimal comma in Spanish), held until Apply; a refused value says which limit it hit, a typed mass that would turn the body into another kind says so before Apply, the staged orbit is drawn dashed as "if applied", the two-body elements can fill the state, and every edit and a delete can be undone and redone (register row D-R4-476-01; visible). The mass slider is gone and its ranges now come from the placement dialog's.
 - My work shows a student's lesson readings as rows (value, unit, instrument, object, step, simulation clock, "From a lesson") and the answers to a step a lesson has since replaced as "Answered in an earlier version", counted apart and never compared with the current key; assignment rows open the activity at its own link and show a name and due date where the record has them (register row D-R4-370-01; visible).
 - In the free sandbox a reading can be kept from the ruler, the protractor, the stopwatch and the inspector's numbers, as the value the screen printed with what it was measured on, where, when and at what handle resolution; a chosen quantity (separation, speed, an orbital element or the pair's energy) can be plotted against simulated time with a table of the same numbers, linked to the scene, and its mean over an interval kept; the inspector's energy chart has a table; and the Export Data file begins with a header block naming the scenario, seed, changed settings, units, clock, sampling rule and build (register rows D-R4-480-01 to D-R4-480-05; visible).
@@ -22,6 +24,7 @@ the release rather than in the tag.
 
 ### Fixed
 
+- Clear All Bodies marks the world as hand-edited, and a link to a world with no bodies opens it empty instead of rebuilding the scenario's populated world (register row D-R4-479-01; visible).
 - Which Kind of Variable and The Metallicity Term no longer show a value, a sign or the half-period fact ahead of the step that asks for it, and both now open on a quiet canvas without the placeholder stars (register row D-R4-386-01; visible and instructional).
 - Deleting a body from the inspector now marks the world as hand-edited, so a seeded link made afterwards no longer rebuilds the deleted body (register row D-R4-476-01; visible).
 - The assignment builder's step picker keeps keyboard focus on a step after it is ticked; the list was redrawn and focus fell back to the page (register row D-R4-371-04; visible).

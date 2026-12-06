@@ -101,7 +101,7 @@ and the version rule. The table, not this list, is the authority.
 | The experiment bench (`js/experiments/bench.js`) | capture, stored in an experiment record | the world's revision, and form (i) below |
 | The maneuver planner's undo (`js/maneuverPlanner.js`) | capture, kept in memory | the world's revision |
 | The timeline's held moment (`js/timeline.js`) | capture, kept in memory | the world's revision |
-| The world (`js/world.js`) | `captureShareState`, the one capture | stamps the world's revision |
+| The world (`js/world.js`) | `captureShareState`, the one capture, and the saved world's own call of it (without bodies) | stamps the world's revision |
 | The codec (`js/shareState.js`) | the writer (`encodePayload`) and the reader | the one function above |
 
 ## The reader, by origin and never by `v`
@@ -204,11 +204,105 @@ them on a test-only id):
 - **Both**: a new link round-trips `r`, and the 2.0.0 and 3.0 readers of
   `tests/compat` refuse it in words.
 
-## Saved worlds
+## The settings as built: preset drift
 
-A saved world holds settings and bodies and no scenario id (`js/world.js`), so it
-is unaffected by any of this (STORAGE.md). The later save envelope that adds the
-scenario id and revision takes both from this registry.
+A revision is generation drift: the draws and the placement. The preset row has a
+drift of its own: a link records `d`, the difference from the scenario's row *as
+it was when the link was made*, and applies it over whatever the row is when the
+link is opened, so a correction to a row value the link did not record (or a key
+the correction adds to the row) changes what an old link rebuilds. A link made
+before this section is read as it always was (a delta over the row of the
+revision it names), and so can still drift; that is the fallback, tested in
+`tests/worldShareLink.test.js`.
+
+A link from the share dialog now also carries **`k`**, the physics settings as the
+world was built (`pinnedSettings` in `js/shareState.js`): every setting the A/B
+bench counts as a variable (`isVariableKey`), every key the scenario's row sets,
+and nothing of the reader's own screen or device (`quality_tier`, `target_fps`,
+`adaptive_detail`, `chart_update_hz`, and the view preferences `body_labels`,
+`follow_mode` and the placement snaps unless the row sets them), each exactly as
+the world holds it (not rounded: a rounded 1/30 would change the world in the
+thirteenth digit). `d` stays what the author changed, so `d` is byte-for-byte
+what it was; `k` holds no key `d` holds.
+
+**Why `k` and not more in `d`.** The first plan was to record these in `d`: an
+older reader applies `d` over its row, so it needs no new key. Measured against
+this contract that is wrong for a migrated revision: the corrected world opens
+under the notice, and a `d` that pins the old row's settings would force them onto
+the corrected generator (a hybrid the notice does not describe: the Black Hole
+Billiards correction, for one, adds `bh_behavior` and `max_timestep` to its row).
+Apart from `d`, the reader can leave the settings as built out for a migrated
+revision and still apply the author's own changes. An older build ignores `k`
+(like any key it does not know), so it is not a new version and not a field an
+older build misreads: it rebuilds what it rebuilt before. The reader's rule, in
+`applyShareState`:
+
+| The revision the link means | Applied over the scenario's row |
+|---|---|
+| the current one, or an earlier one that is retained | `k`, then `d` |
+| an earlier one that is migrated (the notice is shown) | `d` only |
+| a link with no `k` (made before this) | `d` only, as before |
+
+The length it costs, measured on the 61 scenarios' seeded links (one sample each,
+Node 24 zlib on the machine that ran it; CI's deflate may differ by a few
+characters), is in the register row D-R4-479-01: 68 to 129 characters before and
+1,121 to 1,352 after, well under `COMFORTABLE_URL_LENGTH` (8,000, unchanged).
+
+## What a link carries, and what a saved world names
+
+The share dialog says what the link in front of it carries, written from the
+payload (`carriedLines` in `js/worldShare.js`, both languages): the scenario and
+its revision (and, for a world at an earlier revision, that the link still opens
+that one and that Pinned sends the objects themselves); the seed, or the objects
+with position, velocity and mass to 12 digits; the settings as built, written in
+full, and how many changed since; the view; the clock and the pause when they are
+there; the frame; the observing choices and the measurement tools when set. It
+says in the same place what is not carried: trails, history, the selected object,
+open panels, measurement tools (unless an experiment link names them) and Undo.
+
+- **Include the time** puts the clock in `x.clock` (link extras version 1, which
+  already carried it for the bench). Only a link that carries the bodies can say
+  what time they are at, so a starting setup never has it and the box says so.
+  The clock rides under a key an older build reads (2.0.0 reads `x.clock` too).
+- **Pinned** is the full kind with `k`, the clock and `p: 1`: the objects where
+  they stand, every physics setting, opening paused at that moment. Nothing is
+  regenerated, so no later correction to the scenario, retained or migrated,
+  can change it.
+- **The frames.** A link carries the world, barycenter and object frames, as it
+  always did. The pair and rotating frames (Frames and following,
+  `SANDBOX_INSTRUMENTS.md`) are written as the world frame, which every build
+  opens. They are carried only when link extras version 2 defines them: a frame
+  mode an older build does not know cannot be ignored (it would reopen in the
+  wrong frame), so it is a new version of `x`, with its own register row and
+  schema, and none is defined here. The dialog says so while a pair or rotating
+  frame is on.
+- **An empty world.** A world with no bodies (after Clear All Bodies, which now
+  marks the world touched, as deleting a body does) is a full world of none:
+  `b: []`. 2.0.0 and 3.0 read an empty list as a seeded link and build the
+  scenario, as they always did for this world; this build opens it empty.
+- **Past 8,000 characters** the dialog already says the link may be broken by mail
+  and course tools; it now also says the file carries the same world with no
+  length limit, and for the worlds too large for any link (the inflated payload
+  past 64,000 bytes) it is the only way out.
+
+### The saved world
+
+`gravitas_simulation_save` keeps `settings`, `view` and `objects`, which every
+build has read since saving began, so an older build opens a new save as it always
+did. It gains one key, `world`: the world share link's own payload without its
+bodies (`v`, `s` the scenario by id, `seed`, `r` at revision 2 or more, `d`, `k`,
+`a`, `p` and `x` with the clock and the frame), made by the one capture
+(`captureShareState({identityOnly: true})`). Its version is that payload's own
+(`v` 2 or 3, by `linkVersionOf`), so the saved world adds no format and no version
+number: the envelope is the world share link's, in a place that outlives a page.
+Opening a save gives the world its scenario, seed, revision, clock and frame
+back, so a link made from it is about the scenario it came from. A save with no
+`world` (made before) opens as it did and says its scenario, seed and clock were
+not recorded. A `world` with a version above 3, or a revision above the
+registry's, is refused whole before anything changes, in words with a way out: the
+file is unchanged, and the newer version can share it or save it. Save to file and
+Open a saved file (in the share dialog) write and read the same record as a
+download; nothing leaves the browser except by that press.
 
 ## FORMATS.md row
 

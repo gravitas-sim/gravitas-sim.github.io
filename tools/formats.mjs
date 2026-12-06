@@ -210,11 +210,13 @@ export const FORMATS = Object.freeze([
   // --- Simulation, systems and experiments ---
   {
     name: 'world share link',
-    fields: 'v (link prefix 2)',
+    fields:
+      'v (link prefix 2); optional k, the settings as built (read by this build, ignored by an older one)',
     version: 2,
     const: ['js/shareState.js', 'LINK_VERSION'],
-    owner: 'js/shareState.js decodePayload',
-    persisted: 'link',
+    owner: 'js/shareState.js decodePayload, pinnedSettings',
+    persisted:
+      "link, inside a saved world (the `world` key of the sandbox's saved record, in the browser and as a file)",
     older: 'reads v1, whose scenario is an English name, by id',
     newer: 'refused, in words',
     schema: 'world-link-2.schema.json',
@@ -226,9 +228,10 @@ export const FORMATS = Object.freeze([
     const: ['js/shareState.js', 'LINK_VERSION_READ'],
     owner:
       'js/shareState.js decodePayload, resolveRevision, linkVersionOf (SCENARIO_REVISIONS.md)',
-    persisted: 'link, inside a stored capture (an experiment record)',
+    persisted:
+      'link, inside a stored capture (an experiment record), inside a saved world',
     older:
-      'reads v1 and v2 as they are; written only for a scenario at revision 2 or more, which none is yet',
+      'reads v1 and v2 as they are; written only for a scenario at revision 2 or more',
     newer: 'refused, in words',
     schema: 'world-link-3.schema.json',
   },
