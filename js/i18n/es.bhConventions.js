@@ -37,7 +37,7 @@ export const ES_BHCONVENTIONS = {
     'De forma kepleriana, más rápido por dentro, y avanza con el tiempo simulado, así que al pausar se detiene. La velocidad no es una velocidad orbital medida.',
   'bhConv.row.tint.label': 'Cambio de color de los cuerpos cercanos',
   'bhConv.row.tint.text':
-    'Los cuerpos cambian de color a menos de {reach} radios del modelo de un agujero, para destacar y no por temperatura: no se calcula ningún calentamiento ni corrimiento al rojo. El cambio es total en el centro y se desvanece de forma continua hasta cero a {reach} radios. No cambia el movimiento, y el ajuste Cambio de color cerca de agujeros negros lo desactiva.',
+    'Los cuerpos cambian de color a menos de {reach} radios del modelo de un agujero, para destacar y no por temperatura: no se calcula ningún calentamiento ni corrimiento al rojo. El cambio es total en el centro y se desvanece de forma continua hasta cero a {reach} radios. No cambia el movimiento, y el ajuste Color cerca de agujeros negros lo desactiva.',
   'bhConv.row.notShown.label': 'No se muestra',
   'bhConv.row.notShown.text':
     'No se dibujan ni se calculan la lente gravitacional, el corrimiento al rojo ni la dilatación del tiempo. No se añade nada relativista a la imagen.',

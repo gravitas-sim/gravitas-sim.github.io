@@ -131,7 +131,9 @@ export const CONVENTIONS = Object.freeze([
 /** The key of the row that says what is not drawn. It has no status of its own. */
 export const NOT_SHOWN = 'notShown';
 
-const fixed = (n, digits) => String(Number(n.toFixed(digits)));
+/** A number to a few decimals, without trailing zeros. */
+const fixed = (n, digits) =>
+  String(Math.round(n * 10 ** digits) / 10 ** digits);
 
 /** The parameters each row's words are filled from. */
 function params(disc) {
