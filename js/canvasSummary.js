@@ -48,7 +48,7 @@ export function loadSmallWords() {
     );
   return small.then?.(m => m.loadSmallLook()) ?? small.loadSmallLook();
 }
-const smallWordsReady = () => !!smallLook()?.smallLookReady();
+export const smallWordsReady = () => !!smallLook()?.smallLookReady();
 const smallNotes = o => {
   const m = smallLook();
   if (m) return m.smallNotes(o, cometState);
@@ -69,8 +69,6 @@ registerCommands({
   lightingNotes,
   skyNotes,
   smallNotes,
-  smallWordsReady,
-  loadSmallWords,
 });
 let sizes = 0;
 let scene = null;
