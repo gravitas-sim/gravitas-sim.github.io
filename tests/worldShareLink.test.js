@@ -30,8 +30,8 @@ import {
 import { parseSeed } from '../js/rng.js';
 import { getSimulationTime, setSimulationTime } from '../js/engine/state.js';
 import { LISTS, bodyRecord, fnv } from './scenarioDigest.js';
-import { EN_WORLD_SHARE } from '../js/i18n/en.worldShare.js';
-import { ES_WORLD_SHARE } from '../js/i18n/es.worldShare.js';
+import { EN_WORLDSHARE } from '../js/i18n/en.worldShare.js';
+import { ES_WORLDSHARE } from '../js/i18n/es.worldShare.js';
 
 // =============================================================================
 // A link or a saved file rebuilds the world the sender saw
@@ -570,12 +570,12 @@ describe('a saved world names its world', () => {
 
 describe('what the dialog says a link carries', () => {
   test('both languages carry the same keys and the same placeholders', () => {
-    expect(Object.keys(ES_WORLD_SHARE).sort()).toEqual(
-      Object.keys(EN_WORLD_SHARE).sort()
+    expect(Object.keys(ES_WORLDSHARE).sort()).toEqual(
+      Object.keys(EN_WORLDSHARE).sort()
     );
     const holes = text => (text.match(/\{\w+\}/g) || []).sort().join();
-    for (const key of Object.keys(EN_WORLD_SHARE))
-      expect(holes(ES_WORLD_SHARE[key])).toBe(holes(EN_WORLD_SHARE[key]));
+    for (const key of Object.keys(EN_WORLDSHARE))
+      expect(holes(ES_WORLDSHARE[key])).toBe(holes(EN_WORLDSHARE[key]));
   });
 
   test('it says only what the link holds, and names what it leaves out', async () => {

@@ -5,7 +5,7 @@
 // mundo guardado, de modo que ninguna primera visita las descarga.
 // =============================================================================
 
-export const ES_WORLD_SHARE = {
+export const ES_WORLDSHARE = {
   'worldShare.kind.pinned': 'Fijado',
   'worldShare.kind.pinned.note':
     'Enlace más largo. Los objetos, los ajustes y el reloj, en pausa en este instante.',

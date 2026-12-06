@@ -236,7 +236,7 @@ async function refresh() {
   const payload = captureShareState({
     kind: kind === 'pinned' ? 'full' : kind,
     pinned: kind === 'pinned',
-    includeClock: Boolean(els.time?.checked),
+    includeClock: Boolean(els.timeMine),
     includeCamera: els.camera.checked,
     elapsed: getSimClock(),
     forExperiment: Boolean(experiment),
@@ -430,12 +430,12 @@ export async function openShareDialog() {
   // dialog, not with the page. A failure leaves the dialog as it was.
   await loadWorldShare();
   if (isShareDialogOpen()) return;
-  worldShare?.mountShareParts(els, {
+  worldShare?.addShareParts(els, {
     pick: setKind,
     refresh,
     close: closeShareDialog,
   });
-  if (els.time) els.time.checked = false;
+  if (els.time) els.time.checked = els.timeMine = false;
   // Modal, with the rest of the page inert so a screen reader cannot browse
   // the rail behind it, Tab kept inside, Escape and the backdrop closing it,
   // and focus back on the Share button however it was opened: js/dialog.js.

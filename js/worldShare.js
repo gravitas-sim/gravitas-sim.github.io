@@ -8,7 +8,7 @@
 //                      the payload itself, so it cannot say more or less than the
 //                      link holds (carriedLines)
 //   the dialog's parts the pinned kind, the time box, the statement and the file
-//                      buttons, which index.html does not hold (mountShareParts)
+//                      buttons, which index.html does not hold (addShareParts)
 //   the world as a file Save to file and Open a saved file: the same record the
 //                      browser's slot keeps (js/world.js savedRecord), written to
 //                      and read from a download. Nothing leaves the browser
@@ -19,8 +19,8 @@
 
 import { command } from './appState.js';
 import { registerMessages, t } from './i18n/index.js';
-import { EN_WORLD_SHARE } from './i18n/en.worldShare.js';
-import { ES_WORLD_SHARE } from './i18n/es.worldShare.js';
+import { EN_WORLDSHARE } from './i18n/en.worldShare.js';
+import { ES_WORLDSHARE } from './i18n/es.worldShare.js';
 import { currentRevision, parseDocument, payloadSeed } from './shareState.js';
 import { readExtras } from './experiments/canonicalState.js';
 import { scenarioTitle } from './i18n/scenario.js';
@@ -33,8 +33,8 @@ export const MAX_FILE_BYTES = 40 * 1024 * 1024;
 
 /** Put the words in the catalog, in both languages. Safe to call again. */
 export const registerWords = () => {
-  registerMessages('en', EN_WORLD_SHARE, true);
-  registerMessages('es', ES_WORLD_SHARE, true);
+  registerMessages('en', EN_WORLDSHARE, true);
+  registerMessages('es', ES_WORLDSHARE, true);
 };
 
 /** A scenario as a reader says it. */
@@ -122,7 +122,7 @@ const el = (tag, props = {}, ...kids) => {
  *   own actions: choose a kind, repaint, close
  * @returns {void}
  */
-export function mountShareParts(els, on) {
+export function addShareParts(els, on) {
   if (els.pinned || !els.full) return;
   registerWords();
   const radio = els.full.parentElement;
@@ -162,7 +162,13 @@ export function mountShareParts(els, on) {
     els.timeText
   );
   els.camera.closest('label').after(timeLabel);
-  els.time.addEventListener('change', on.refresh);
+  // What the reader chose, kept apart from what the box shows: Pinned shows it
+  // ticked and fixed, and leaving Pinned must not leave it ticked.
+  els.timeMine = false;
+  els.time.addEventListener('change', () => {
+    els.timeMine = els.time.checked;
+    on.refresh();
+  });
 
   els.carries = el('div', { id: 'shareCarries', className: 'share-note' });
   els.carries.setAttribute('role', 'group');
@@ -224,7 +230,7 @@ export function paintShareParts(els, payload, ctx) {
   els.pinned.classList.toggle('is-active', ctx.pinned);
   // The clock is the time of the bodies: a starting setup has none to say.
   els.time.disabled = !full || ctx.pinned;
-  els.time.checked = full && (ctx.pinned || els.time.checked);
+  els.time.checked = full && (ctx.pinned || els.timeMine);
   els.timeText.textContent = full
     ? t('worldShare.time')
     : `${t('worldShare.time')}. ${t('worldShare.time.seeded')}`;

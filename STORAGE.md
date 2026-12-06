@@ -21,7 +21,7 @@ These are the student's own work, and what an "export everything" would carry:
 | `gravitas_evidence_notebook` | The evidence notebook: entries, their snapshots and fingerprints | `js/notebook/store.js` | notebook store 1, entry snapshots 1 | none; a newer store is left unopened and not overwritten |
 | `gravitas_experiment_<id>` and `gravitas_experiments_index` | The A/B bench's saved experiments and their index | `js/experiments/store.js` | experiment store 3 | reads 1 and 2; version 3 withdrew drift values recorded before #49, with a notice |
 | `gravitas_experiment_checkpoint_<hash>` | A running experiment's checkpoint, to resume after a reload | `js/experimentsPage.js` | experiment result 1 | none |
-| `gravitas_simulation_save` | The sandbox's saved world | `js/world.js` | unversioned: settings, view, bodies | setting names renamed since are rewritten on load |
+| `gravitas_simulation_save` | The sandbox's saved world, and the file Save to file writes | `js/world.js` | settings, view, objects (unversioned, as always) and `world`, the world share link's payload without its bodies, under that payload's version (SCENARIO_REVISIONS.md) | setting names renamed since are rewritten on load; a record with no `world` opens as before; a `world` of a newer version is refused in words and left in place |
 | `gravitas_guides` | The Observatory guides' answers | `js/observatory/guidePanel.js` | guide record `1.0.0` | a record of another version is dropped |
 | `gravitas_lab3d_guide_<id>` | The 3-D lab guides' answers | `js/lab3d/view/guidePanel.js` | guide answers | none |
 | `gravitas_missionlab_<id>` | The mission lab's answers | `js/mission/lab/guidePanel.js` | guide answers | none |
@@ -40,7 +40,20 @@ It is a sidecar key and not a field of a progress record, on purpose. The compat
 
 ## Saved worlds and scenario revisions
 
-A saved world (`gravitas_simulation_save`, the Save and Load buttons) holds settings and bodies and no scenario id (`js/world.js`), so a correction to a scenario cannot change what it opens: nothing in it names a scenario revision, and nothing in it is read against a preset row. The scenario revision registry (`SCENARIO_REVISIONS.md`) is therefore not consulted when a saved world loads. A record that does carry a capture of a world (an experiment's `initialState`, in the experiment store and in the experiment manifest) carries the world's revision with it, and writes the capture so that an older build rebuilds the same settings and bodies (`SCENARIO_REVISIONS.md`, form (i)); no stored record's version is raised.
+A saved world (`gravitas_simulation_save`, the Save and Load buttons, and the file
+Save to file writes) holds settings, view and bodies, and now `world`: the scenario
+by id, its seed, its revision, the settings, the clock and the frame, as the world
+share link's payload without its bodies (`SCENARIO_REVISIONS.md`, "What a link
+carries, and what a saved world names"). The bodies are in the record, so opening
+it regenerates nothing and a correction to a scenario cannot change it; `world`
+only names what it is, so that a link made from the opened world is about the
+scenario it came from and the clock and frame come back. An older build ignores
+`world` and opens the record as it always did. A record made before `world` opens
+as before. A record that does carry a capture of a world (an experiment's
+`initialState`, in the experiment store and in the experiment manifest) carries the
+world's revision with it, and writes the capture so that an older build rebuilds
+the same settings and bodies (`SCENARIO_REVISIONS.md`, form (i)); no stored
+record's version is raised.
 
 ## What an investigation keeps, and what it says about it
 

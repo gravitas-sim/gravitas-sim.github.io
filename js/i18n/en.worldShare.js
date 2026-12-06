@@ -5,7 +5,7 @@
 // world is opened, so no first visit pays for them.
 // =============================================================================
 
-export const EN_WORLD_SHARE = {
+export const EN_WORLDSHARE = {
   'worldShare.kind.pinned': 'Pinned',
   'worldShare.kind.pinned.note':
     'Longer link. The objects, the settings and the clock, paused at this moment.',
