@@ -642,13 +642,27 @@ function wireKit() {
   });
   const toggle = document.getElementById('railTools');
   if (!toggle) return;
-  const start = () =>
+  // The page's markup says the section is open until the rail has chosen which
+  // section to show, so the opening is watched for, not assumed.
+  const open = () => toggle.getAttribute('aria-expanded') === 'true';
+  let started = false;
+  const watch = new MutationObserver(() => open() && start());
+  const start = () => {
+    if (started) return;
+    started = true;
+    watch.disconnect();
     import('./sandboxKitUi.js').then(
       m => m.makeKit(),
       () => {}
     );
-  if (toggle.getAttribute('aria-expanded') === 'true') start();
-  else toggle.addEventListener('click', start, { once: true });
+  };
+  watch.observe(toggle, {
+    attributes: true,
+    attributeFilter: ['aria-expanded'],
+  });
+  // A section the rail left open (a kept choice) never changes: look once
+  // after it has settled.
+  setTimeout(() => open() && start(), 1500);
 }
 
 /** Push the tools' state back onto their buttons. */
