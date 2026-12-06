@@ -13,4 +13,5 @@ export const EN_GIANTS = {
     'The ring shadow falls away from that star, drawn from the drawn radii: a drawing of a shadow, not a calculation of one (schematic).',
   'inspector.light.ringTilt':
     'Ring tilt, flattening and bands are illustration: no spin axis is modeled, and the rings have no mass.',
+  'readout.count.effects': 'Effect particles (not bodies)',
 };

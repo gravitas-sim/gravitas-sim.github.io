@@ -804,9 +804,10 @@ export const IDLE_TIER = [
     // and its settings reader (D-R4-447-08), which the inspector's orbit rows import:
     // a lesson's Take reading selects an object and reads these, so a student
     // offline after the first load needs them (D-R4-OFFLINE-01). Also the words of a
-    // star's, white dwarf's and neutron star's rows, fetched on the first such selection.
+    // star's, white dwarf's and neutron star's rows, fetched on the first such selection,
+    // and those of a comet's and an asteroid's rows and the debris and effect lines.
     'lesson canvas',
-    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene|starlook)\.js)$/,
+    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene|starlook|smalllook)\.js)$/,
   ],
   [
     'data tables',
