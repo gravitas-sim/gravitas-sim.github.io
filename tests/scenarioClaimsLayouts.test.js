@@ -20,14 +20,16 @@ import { digest, fnv } from './scenarioDigest.js';
 // =============================================================================
 
 const SEEDS = ['audit', 'audit-2', 1, 2];
+// Re-recorded after the pulsar status rule (D-R4-471-03): the neutron stars' flags
+// are the only fields that differ from the v3.0 world these digests came from.
 const V3 = {
   'hungry-hungry-holes': {
     1: { bodies: '9c0ef51e', settings: 'b5632455', n: 81 },
     audit: { bodies: 'f2df5067', settings: 'b5632455', n: 81 },
   },
   'supernova-remnant': {
-    1: { bodies: 'ef5f216b', settings: '3fc4c664', n: 208 },
-    audit: { bodies: '500c38cd', settings: '3fc4c664', n: 208 },
+    1: { bodies: '7e0c5c5b', settings: '3fc4c664', n: 208 },
+    audit: { bodies: '2e45cd7d', settings: '3fc4c664', n: 208 },
   },
 };
 

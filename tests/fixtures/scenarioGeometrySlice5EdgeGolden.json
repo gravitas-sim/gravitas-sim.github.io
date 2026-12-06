@@ -123,7 +123,7 @@
       "planets": "10:28273d1d",
       "gas_giants": "2:6954b5ad",
       "asteroids": "30:2e18a40f",
-      "neutron_stars": "2:f0c1a1fe",
+      "neutron_stars": "2:c20191c4",
       "white_dwarfs": "2:ab9ccc2a"
     },
     "settings": "02398096",
@@ -172,7 +172,7 @@
       "planets": "10:8b4da32d",
       "gas_giants": "2:d9f54353",
       "asteroids": "30:1a0915c8",
-      "neutron_stars": "1:25da534f"
+      "neutron_stars": "1:f1963257"
     },
     "settings": "cd038883",
     "zoom": 1.5,
@@ -414,7 +414,7 @@
       "planets": "10:074174df",
       "gas_giants": "2:344f172b",
       "asteroids": "30:09fc720a",
-      "neutron_stars": "3:205ee903"
+      "neutron_stars": "3:af0156d9"
     },
     "settings": "77dcad08",
     "zoom": 1.5,
@@ -643,7 +643,7 @@
       "planets": "25:27b66b63",
       "gas_giants": "5:e14b1d38",
       "asteroids": "40:29e97498",
-      "neutron_stars": "2:c64e4824"
+      "neutron_stars": "2:532d6504"
     },
     "settings": "ad0e9a56",
     "zoom": 1.5,
@@ -961,7 +961,7 @@
       "planets": "25:35baa865",
       "gas_giants": "5:facb9102",
       "asteroids": "40:10cef4d6",
-      "neutron_stars": "3:f90787fb"
+      "neutron_stars": "3:449fc1db"
     },
     "settings": "5361a7d2",
     "zoom": 1.5,
@@ -1190,7 +1190,7 @@
       "planets": "20:1c2d6919",
       "gas_giants": "2:69b03326",
       "asteroids": "40:d58b001c",
-      "neutron_stars": "2:50b1cf01"
+      "neutron_stars": "2:1155c62d"
     },
     "settings": "044db3ac",
     "zoom": 1.5,
@@ -1491,7 +1491,7 @@
       "planets": "20:cebd6e1f",
       "gas_giants": "2:411a8bf5",
       "asteroids": "40:b06323c0",
-      "neutron_stars": "3:03352ca6"
+      "neutron_stars": "3:cd290264"
     },
     "settings": "5cb0ce44",
     "zoom": 1.5,
@@ -1628,7 +1628,7 @@
       "planets": "5:60aa785f",
       "gas_giants": "1:50b3c2d8",
       "asteroids": "20:e28e752a",
-      "neutron_stars": "2:94e1b8d5"
+      "neutron_stars": "2:36bac089"
     },
     "settings": "24146a80",
     "zoom": 1.5,
@@ -1643,7 +1643,7 @@
       "planets": "5:a0edeadf",
       "gas_giants": "1:52669fb7",
       "asteroids": "20:5c36a6e2",
-      "neutron_stars": "2:94f6c23d"
+      "neutron_stars": "2:b602158d"
     },
     "settings": "3c5585b7",
     "zoom": 1.5,
@@ -1658,7 +1658,7 @@
       "planets": "5:d9c1679e",
       "gas_giants": "1:8a742e9e",
       "asteroids": "20:cfa9527c",
-      "neutron_stars": "2:7d695914"
+      "neutron_stars": "2:324727a6"
     },
     "settings": "e1a87aa4",
     "zoom": 1.5,
@@ -1673,7 +1673,7 @@
       "planets": "5:184e5b9c",
       "gas_giants": "1:ebcc6e03",
       "asteroids": "20:f1e1798b",
-      "neutron_stars": "1:1bd3f1b3"
+      "neutron_stars": "1:e91fed09"
     },
     "settings": "ecc1a098",
     "zoom": 1.5,
@@ -1688,7 +1688,7 @@
       "planets": "5:a3a26f9a",
       "gas_giants": "1:f09148b5",
       "asteroids": "20:74c552b0",
-      "neutron_stars": "3:825b2019"
+      "neutron_stars": "3:e8470e83"
     },
     "settings": "12c2c86e",
     "zoom": 1.5,
@@ -1704,7 +1704,7 @@
       "planets": "5:77b268c8",
       "gas_giants": "1:9d9edcd8",
       "asteroids": "20:21f89074",
-      "neutron_stars": "2:6293af5c"
+      "neutron_stars": "2:62d7d9c2"
     },
     "settings": "f396dac7",
     "zoom": 1.5,
@@ -1720,7 +1720,7 @@
       "planets": "5:84cbe516",
       "gas_giants": "1:4f48ba6e",
       "asteroids": "20:113477b8",
-      "neutron_stars": "2:183f4b67",
+      "neutron_stars": "2:08980909",
       "white_dwarfs": "2:eaa52afe"
     },
     "settings": "ede4ae5a",
@@ -1735,7 +1735,7 @@
     "rows": {
       "planets": "5:9fe60640",
       "gas_giants": "1:b97e4981",
-      "neutron_stars": "2:47a9db45"
+      "neutron_stars": "2:6939460f"
     },
     "settings": "d6be3fea",
     "zoom": 1.5,
@@ -1750,7 +1750,7 @@
       "planets": "5:f3250214",
       "gas_giants": "1:a8de6b6c",
       "asteroids": "20:317860cc",
-      "neutron_stars": "2:dbe4f07f"
+      "neutron_stars": "2:e2608d77"
     },
     "settings": "af4ee255",
     "zoom": 1.5,
@@ -1765,7 +1765,7 @@
       "planets": "5:a9a05a7e",
       "gas_giants": "1:a5839db6",
       "asteroids": "20:a2de15e0",
-      "neutron_stars": "1:055fb596"
+      "neutron_stars": "1:f441a538"
     },
     "settings": "bfc36d42",
     "zoom": 1.5,
@@ -1780,7 +1780,7 @@
       "planets": "5:b950203a",
       "gas_giants": "1:ea8eee5a",
       "asteroids": "20:291669c9",
-      "neutron_stars": "4:3c40e197"
+      "neutron_stars": "4:dba53943"
     },
     "settings": "ab774525",
     "zoom": 1.5,
@@ -1796,7 +1796,7 @@
       "planets": "5:eee83240",
       "gas_giants": "1:93e19ad4",
       "asteroids": "20:ec71f53a",
-      "neutron_stars": "2:68d1a146"
+      "neutron_stars": "2:dc333dc6"
     },
     "settings": "6daa2fb1",
     "zoom": 1.5,
@@ -1812,7 +1812,7 @@
       "planets": "5:62b5155c",
       "gas_giants": "1:8a8f8e3a",
       "asteroids": "20:b6443abc",
-      "neutron_stars": "2:c7697227"
+      "neutron_stars": "2:6848a445"
     },
     "settings": "3525f453",
     "zoom": 1.5,
@@ -1827,7 +1827,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -1843,7 +1843,7 @@
       "planets": "5:76ae7cf2",
       "gas_giants": "1:33ec501c",
       "asteroids": "20:00eb4418",
-      "neutron_stars": "2:94872733"
+      "neutron_stars": "2:5497c495"
     },
     "settings": "fde83e78",
     "zoom": 1.5,
@@ -1857,7 +1857,7 @@
     "rows": {
       "gas_giants": "1:26dd3dcb",
       "asteroids": "20:93360a17",
-      "neutron_stars": "2:69d8120d"
+      "neutron_stars": "2:7006a931"
     },
     "settings": "c2a72282",
     "zoom": 1.5,
@@ -1872,7 +1872,7 @@
       "planets": "3:9a7b9a3c",
       "gas_giants": "1:eba7f812",
       "asteroids": "20:02fdfdf8",
-      "neutron_stars": "2:cc5cf2cf"
+      "neutron_stars": "2:a73ec7a3"
     },
     "settings": "e1d8fb9f",
     "zoom": 1.5,
@@ -1886,7 +1886,7 @@
     "rows": {
       "planets": "5:0871bf50",
       "asteroids": "20:8b85105b",
-      "neutron_stars": "2:0b9dc233"
+      "neutron_stars": "2:cb058a81"
     },
     "settings": "cc08d392",
     "zoom": 1.5,
@@ -1901,7 +1901,7 @@
       "planets": "5:a85ea4cf",
       "gas_giants": "3:aa60a1f8",
       "asteroids": "20:71cee726",
-      "neutron_stars": "2:2189d685"
+      "neutron_stars": "2:95665363"
     },
     "settings": "3581f62b",
     "zoom": 1.5,
@@ -1915,7 +1915,7 @@
     "rows": {
       "planets": "5:9fe60640",
       "gas_giants": "1:b97e4981",
-      "neutron_stars": "2:47a9db45"
+      "neutron_stars": "2:6939460f"
     },
     "settings": "e6cf2fcf",
     "zoom": 1.5,
@@ -1930,7 +1930,7 @@
       "planets": "5:2b35d51e",
       "gas_giants": "1:f835b024",
       "asteroids": "3:9c8260ba",
-      "neutron_stars": "2:56ea0bd3"
+      "neutron_stars": "2:469c11e5"
     },
     "settings": "2233bdf2",
     "zoom": 1.5,
@@ -1945,7 +1945,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -1961,7 +1961,7 @@
       "gas_giants": "1:48a65568",
       "asteroids": "20:fe9fc4d2",
       "comets": "3:771b1518",
-      "neutron_stars": "2:eedde8c1"
+      "neutron_stars": "2:401d9ab5"
     },
     "settings": "84f6b8ea",
     "zoom": 1.5,
@@ -1976,7 +1976,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -1992,7 +1992,7 @@
       "planets": "5:380f0299",
       "gas_giants": "1:b2d4bf61",
       "asteroids": "20:35ace44a",
-      "neutron_stars": "2:4cd23516"
+      "neutron_stars": "2:4147888c"
     },
     "settings": "9bef43a0",
     "zoom": 1.5,
@@ -2021,7 +2021,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -2036,7 +2036,7 @@
       "planets": "5:27190e8b",
       "gas_giants": "1:caccedea",
       "asteroids": "20:eb428320",
-      "neutron_stars": "2:2db2e357",
+      "neutron_stars": "2:3bcea5b3",
       "white_dwarfs": "3:1661976a"
     },
     "settings": "5492ed7e",
@@ -2052,7 +2052,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -2068,7 +2068,7 @@
       "planets": "5:480f762e",
       "gas_giants": "1:3afed44f",
       "asteroids": "20:7612877d",
-      "neutron_stars": "2:551da6c5"
+      "neutron_stars": "2:eb6b5cbf"
     },
     "settings": "fc418cc4",
     "zoom": 1.5,
@@ -2083,7 +2083,7 @@
       "planets": "5:1f930f25",
       "gas_giants": "1:ea508293",
       "asteroids": "20:e7c976fb",
-      "neutron_stars": "2:d22cd235"
+      "neutron_stars": "2:23ea772f"
     },
     "settings": "07ad6475",
     "zoom": 1.5,
@@ -2098,7 +2098,7 @@
       "planets": "5:7d37ffa0",
       "gas_giants": "1:6e3d1e67",
       "asteroids": "20:63adc2c7",
-      "neutron_stars": "2:dbde659a"
+      "neutron_stars": "2:2c5b554c"
     },
     "settings": "70616cb6",
     "zoom": 1.5,
@@ -2113,7 +2113,7 @@
       "planets": "5:78f72f23",
       "gas_giants": "1:0bd087be",
       "asteroids": "20:a7339074",
-      "neutron_stars": "2:69542cc5"
+      "neutron_stars": "2:ffc8110b"
     },
     "settings": "504503b3",
     "zoom": 1.5,
@@ -2128,7 +2128,7 @@
       "planets": "5:d1e33078",
       "gas_giants": "1:ee322785",
       "asteroids": "20:e172e8d3",
-      "neutron_stars": "2:7821adb1"
+      "neutron_stars": "2:769b0535"
     },
     "settings": "799846d8",
     "zoom": 1.5,
@@ -2181,7 +2181,7 @@
     "rows": {
       "bh_list": "2:467da066",
       "asteroids": "80:60d96ec5",
-      "neutron_stars": "2:351cdc34",
+      "neutron_stars": "2:1997258e",
       "white_dwarfs": "2:b67119f9"
     },
     "settings": "aff84d7c",
@@ -2261,7 +2261,7 @@
   "white-dwarf-binary@{\"placement\":\"Grid\",\"num_neutron_stars\":2}": {
     "rows": {
       "asteroids": "80:e1329cbf",
-      "neutron_stars": "2:d574314a",
+      "neutron_stars": "2:e3198d04",
       "white_dwarfs": "2:037011bf"
     },
     "settings": "6a79b525",
@@ -2475,7 +2475,7 @@
   "white-dwarf-binary@{\"num_neutron_stars\":3}": {
     "rows": {
       "asteroids": "80:93e46478",
-      "neutron_stars": "3:5f582bff",
+      "neutron_stars": "3:cdf472b9",
       "white_dwarfs": "2:29126388"
     },
     "settings": "53c36557",
@@ -2915,7 +2915,7 @@
       "planets": "15:f21c06c6",
       "gas_giants": "2:c2b97ff9",
       "asteroids": "10:3aeb426c",
-      "neutron_stars": "3:7d1c960c"
+      "neutron_stars": "3:51311a24"
     },
     "settings": "5f123c81",
     "zoom": 1.5,

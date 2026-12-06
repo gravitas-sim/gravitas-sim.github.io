@@ -20,9 +20,11 @@ import { digest, fnv } from './scenarioDigest.js';
 // =============================================================================
 
 const ID = 'intermediate-mass-bh';
+// Re-recorded after the pulsar status rule (D-R4-471-03): the neutron stars' flags
+// are the only fields that differ from the v3.0 world these digests came from.
 const V3 = {
-  1: { bodies: 'b0e02422', settings: '68fd688f', n: 106 },
-  audit: { bodies: 'bcf9cadb', settings: '68fd688f', n: 106 },
+  1: { bodies: 'd38f48c0', settings: '68fd688f', n: 106 },
+  audit: { bodies: 'a26b689d', settings: '68fd688f', n: 106 },
 };
 
 describe('Intermediate Mass BH, revision 2', () => {
