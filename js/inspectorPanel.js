@@ -84,8 +84,7 @@ function renderMass(mass) {
   if (!mass) return '';
   return `
     <div class="insp-mass">
-      <span class="insp-mass-label"><span id="massLabel">Mass</span></span>
-      <output class="insp-mass-value" id="massValueDisplay" aria-labelledby="massLabel">${mass.display}</output>
+      <span class="insp-mass-label"><span id="massLabel">${escapeHtml(t('edit.section'))}</span></span>
       <button
         type="button"
         id="bodyEditToggle"
@@ -93,9 +92,73 @@ function renderMass(mass) {
         aria-expanded="false"
         aria-controls="bodyEditPanel"
         data-object-id="${escapeHtml(mass.objectId)}"
-      >Edit</button>
+      >${escapeHtml(t('edit.open'))}</button>
     </div>
     <div id="bodyEditPanel" class="insp-edit" hidden></div>`;
+}
+
+/**
+ * The summary: what a reader of the selected body wants first, always shown.
+ *
+ * Name and kind are the header's; here are the three or four numbers a task
+ * asks for (mass, speed, the period or a distance from the primary). The mass
+ * is the same cell the editor and the 10 Hz refresh already address
+ * (#massValueDisplay), so there is one number and not two.
+ *
+ * @param {?object} summary - { items: [{ key, label, value }] } from the view
+ * @returns {string} HTML
+ */
+function summaryOf(view) {
+  if (view.summary) return view.summary;
+  // A view built without one (a lesson's, a test's) still shows its mass.
+  return view.mass
+    ? {
+        items: [
+          {
+            key: 'mass',
+            label: t('inspector.stat.mass'),
+            value: view.mass.display,
+          },
+        ],
+      }
+    : null;
+}
+
+function renderSummary(summary) {
+  if (!summary?.items?.length) return '';
+  const items = summary.items
+    .map(
+      item => `
+      <div class="insp-sum-item">
+        <dt class="insp-sum-label">${escapeHtml(item.label)}</dt>
+        <dd class="insp-sum-value" data-sum="${escapeHtml(item.key)}"${
+          item.key === 'mass' ? ' id="massValueDisplay"' : ''
+        }>${item.value}</dd>
+      </div>`
+    )
+    .join('');
+  return `<dl class="insp-summary" aria-label="${escapeHtml(t('edit.summary.label'))}">${items}</dl>`;
+}
+
+/**
+ * Everything else about the body: one step away, in one disclosure.
+ *
+ * Open on a wide screen, where there is room beside the scene, and shut on a
+ * phone, where the sheet must leave the scene in view. What a reader chose
+ * last is kept for the next body (state.inspectorMoreOpen).
+ *
+ * @param {string} inner - The property table, overlays, appearance and about
+ * @returns {string} HTML
+ */
+function renderMore(inner) {
+  const wide =
+    typeof window !== 'undefined' && window.innerWidth > 767 ? true : false;
+  const open = state.inspectorMoreOpen ?? wide;
+  return `
+    <details class="insp-more" id="inspectorMore"${open ? ' open' : ''}>
+      <summary>${escapeHtml(t('edit.summary.more'))}</summary>
+      ${inner}
+    </details>`;
 }
 
 /**
@@ -193,12 +256,18 @@ function renderAbout(description) {
  * @returns {string} HTML
  */
 export function renderDetails(view) {
+  // The three tiers of the workspace (DESIGN_SYSTEM.md): the summary at hand,
+  // the properties one step away, the editor (and, in the header, the burn and
+  // the orbit helper) behind a press of its own.
   return (
-    renderMass(view.mass) +
-    renderProps(view.groups) +
-    renderOverlays(view.overlays ?? []) +
-    renderAppearance(view.appearance) +
-    renderAbout(view.about)
+    renderSummary(summaryOf(view)) +
+    renderMore(
+      renderProps(view.groups) +
+        renderOverlays(view.overlays ?? []) +
+        renderAppearance(view.appearance) +
+        renderAbout(view.about)
+    ) +
+    renderMass(view.mass)
   );
 }
 
@@ -399,6 +468,11 @@ export function patchDetails(root, view) {
     if (el.innerHTML !== next) el.innerHTML = next;
   });
 
+  for (const item of view.summary?.items ?? []) {
+    const el = root.querySelector(`.insp-sum-value[data-sum="${item.key}"]`);
+    const next = String(item.value);
+    if (el && el.innerHTML !== next) el.innerHTML = next;
+  }
   const massValue = root.querySelector('#massValueDisplay');
   if (massValue && view.mass && massValue.innerHTML !== view.mass.display) {
     massValue.innerHTML = view.mass.display;

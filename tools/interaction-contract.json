@@ -1147,7 +1147,6 @@
         "task": "Cancel Settings without applying anything.",
         "reach": "#settingsCancel",
         "press": "Enter",
-        "notRun": "With Settings open, Tab stays inside the panel (it wraps and is not trapped) while the 31 controls of the bar, the rail and the footer that stay on screen are still pressable by a pointer: the panel is aria-modal=\"false\" and does not make the page behind it inert, so the sweep's every-pressable-control-is-reached check cannot pass on a page left as it is. No page changes under this prompt; the closing prompt of the sandbox workspace decides between making the panel modal or the page behind it reachable.",
         "opened": "#settingsPanel"
       },
       {
@@ -1161,6 +1160,50 @@
         "reach": "#shareCopyBtn",
         "press": "Enter",
         "opened": "#shareContent"
+      },
+      {
+        "id": "sandbox.inspector",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#railState", "#railBodies", "#bodiesList [role=\"option\"]"],
+        "ledger": "dialog:object-inspector",
+        "task": "Open all of the selected body's properties.",
+        "reach": "#inspectorMore > summary",
+        "press": "Enter",
+        "opened": "#objectInspector"
+      },
+      {
+        "id": "sandbox.gallery",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#loadScenarioBtn"],
+        "ledger": "dialog:scenario-browser",
+        "task": "Search the gallery for a scenario.",
+        "reach": "#scenarioSearch",
+        "press": "type:kepler",
+        "opened": "#scenarioListContent"
+      },
+      {
+        "id": "sandbox.builder",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#systemBuilderBtn"],
+        "ledger": "mode:sandbox-rail",
+        "task": "Add a body to the system being built.",
+        "reach": "#systemBuilderAdd",
+        "press": "Enter",
+        "opened": "#systemBuilderDialog"
+      },
+      {
+        "id": "sandbox.sound",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#sonificationToggle"],
+        "ledger": "dialog:sound",
+        "task": "Change the sound volume.",
+        "reach": "#soundPanelVolume",
+        "press": "ArrowLeft",
+        "opened": "#soundPanel"
       },
       {
         "id": "lesson.finish",

@@ -69,4 +69,8 @@ export const EN_INSPECTOREDIT = {
   'edit.appliedKind':
     '{name} is now a {to}; it was a {from}. The drift readouts restart from this state. Undo restores it.',
   'edit.deleted': '{name} deleted. Undo brings it back.',
+  'edit.summary.label': 'Summary of the selected body',
+  'edit.summary.speed': 'Speed',
+  'edit.summary.more': 'All properties',
+  'edit.section': 'Edit this body',
 };
