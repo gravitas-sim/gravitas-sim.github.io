@@ -132,7 +132,7 @@ for (const size of SIZES) {
           );
         }
         await open(page, state.path, 'en', state);
-        await openState(page, state.open || []);
+        await openState(page, state.touchOpen || state.open || []);
         await settle(page);
         const m = await page.evaluate(measureTargets);
         written[`${size.id}:${state.id}`] = m;
