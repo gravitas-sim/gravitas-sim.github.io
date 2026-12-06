@@ -19,6 +19,8 @@ export const ES_WORLDSHARE = {
 
   'worldShare.carries': 'Este enlace lleva',
   'worldShare.scenario': 'El escenario: {scenario}.',
+  'worldShare.scenario.none':
+    'Sin escenario: un mundo construido a mano o con el constructor de sistemas.',
   'worldShare.scenario.revision':
     'El escenario: {scenario}, revisión {revision}.',
   'worldShare.scenario.earlier':
@@ -45,8 +47,8 @@ export const ES_WORLDSHARE = {
     'El ángulo de observación, la estrella y la distancia que fijaste.',
   'worldShare.tools': 'Qué herramientas de medida están sacadas.',
   'worldShare.not':
-    'No lleva: las estelas, el historial, el objeto seleccionado, los paneles abiertos, {tools}ni Deshacer.',
-  'worldShare.not.tools': 'las herramientas de medida, ',
+    'No lleva: las estelas, el historial, el objeto seleccionado, los paneles abiertos{tools} ni Deshacer.',
+  'worldShare.not.tools': ', las herramientas de medida',
   'worldShare.long':
     'Este mundo es demasiado largo para un enlace que el correo y las herramientas de curso mantengan entero. Usa Guardar en archivo: lleva el mismo mundo sin límite de longitud.',
 
@@ -65,6 +67,7 @@ export const ES_WORLDSHARE = {
     'Abierto un mundo guardado: {scenario}, semilla {seed}, {n} objetos, reloj {time}. Lleva los objetos, los ajustes y la vista.',
   'worldShare.saved.old':
     'Abierto un mundo guardado antes de que los guardados nombraran su escenario: {n} objetos, los ajustes y la vista. No se registraron su escenario, su semilla ni su reloj.',
+  'worldShare.saved.noScenario': 'un mundo sin escenario',
   'worldShare.saved.revision': '{scenario} (revisión {revision})',
   'worldShare.saved.not':
     ' No lleva estelas, historial, selección, paneles, herramientas ni Deshacer.',

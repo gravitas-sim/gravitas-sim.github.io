@@ -18,6 +18,8 @@ export const EN_WORLDSHARE = {
 
   'worldShare.carries': 'This link carries',
   'worldShare.scenario': 'The scenario: {scenario}.',
+  'worldShare.scenario.none':
+    'No scenario: a world built by hand or with the system builder.',
   'worldShare.scenario.revision':
     'The scenario: {scenario}, revision {revision}.',
   'worldShare.scenario.earlier':
@@ -61,6 +63,7 @@ export const EN_WORLDSHARE = {
     'Opened a saved world: {scenario}, seed {seed}, {n} objects, clock {time}. It carries the objects, the settings and the view.',
   'worldShare.saved.old':
     'Opened a world saved before saves named their scenario: {n} objects, the settings and the view. Its scenario, seed and clock were not recorded.',
+  'worldShare.saved.noScenario': 'a world with no scenario',
   'worldShare.saved.revision': '{scenario} (revision {revision})',
   'worldShare.saved.not':
     ' It does not carry trails, history, selection, panels, tools or Undo.',

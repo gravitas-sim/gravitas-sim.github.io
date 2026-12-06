@@ -51,6 +51,12 @@ const BEFORE = JSON.parse(
   )
 );
 const clone = o => JSON.parse(JSON.stringify(o));
+const BODIES_ONE = {
+  type: 'Planet',
+  pos: { x: 1, y: 0 },
+  vel: { x: 0, y: 1 },
+  mass: 1,
+};
 
 let world;
 let physics;
@@ -606,6 +612,24 @@ describe('what the dialog says a link carries', () => {
     expect(es.lines.join(' ')).toMatch(/objetos/);
     expect(es.not).toMatch(/estelas/);
     await i18n.setLocale?.('en');
+  });
+
+  test('a world with no scenario says so, in a link and in a saved record', async () => {
+    const { carriedLines, savedWords } = await import('../js/worldShare.js');
+    const none = buildPayload({
+      scenario: 'None',
+      seed: 3,
+      settings: {},
+      DEFAULT_SETTINGS: {},
+      bodies: [BODIES_ONE],
+    });
+    expect(carriedLines(none).lines[0]).toMatch(/No scenario/);
+    expect(
+      savedWords('opened', {
+        objects: [1],
+        world: { v: 2, s: 'None', seed: 'a' },
+      })
+    ).toMatch(/a world with no scenario, seed a, 1 objects/);
   });
 
   test('a world at an earlier revision is named, and the pinned form is offered', async () => {

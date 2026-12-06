@@ -55,7 +55,8 @@ export function carriedLines(payload) {
   const revision = payload.v >= 3 ? payload.r : 1;
   const now = currentRevision(payload.s);
   const earlier = revision < now;
-  if (earlier) {
+  if (payload.s === 'None') lines.push(t('worldShare.scenario.none'));
+  else if (earlier) {
     lines.push(t('worldShare.scenario.earlier', { scenario, revision, now }));
     lines.push(t('worldShare.scenario.pinnedOffer'));
   } else
@@ -336,7 +337,8 @@ export function savedWords(what, record) {
   if (!world?.s)
     return `${t('worldShare.saved.old', { n })}${t('worldShare.saved.not')}`;
   const revision = world.v >= 3 ? world.r : 1;
-  const name = said(world.s);
+  const name =
+    world.s === 'None' ? t('worldShare.saved.noScenario') : said(world.s);
   const scenario =
     revision >= 2
       ? t('worldShare.saved.revision', { scenario: name, revision })
