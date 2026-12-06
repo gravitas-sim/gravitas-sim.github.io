@@ -650,6 +650,125 @@ world the reader had before the lesson: it is not recoverable once kept.
 (c) An Undo entry from before the lesson is gone after it closes (the restore
 rebuilds the world), as it was before this change.
 
+## Measuring in the free sandbox
+
+The ruler, the protractor, the stopwatch and the inspector's numbers work as one
+kit outside a lesson: a reading is kept with where it came from, a quantity is
+plotted against simulated time with the plot tied to the scene, and every plot
+has a table. The aim is to answer a question with the scene, not to retype
+numbers the screen already knows. (Prompt 480; register rows D-R4-480-01 to
+D-R4-480-05; verdict path A of the checkpoint outcome, K1 and K4 as landed.)
+
+**Keep a reading.** A button under the tools for each of the ruler, the
+protractor and the stopwatch (shown with its tool), a button for each number in
+the inspector's summary, and one beside each numeric row of "All properties".
+Each writes one entry of the evidence notebook, of a new source of the existing
+entry, `sandbox-reading`, in the existing shape (a quantity for each printed
+number, the provenance block, the note); no format changed.
+
+- *The value is the printed value.* The text is read off the screen when the
+  button is pressed and split into number and unit by the answer fields' own
+  reader (`parsePrinted`, `js/sandboxReading.js`): `1.500 AU` keeps 1.5 and
+  `AU`, `2.130 × 10⁸ km` keeps 2.13e8 and `km`, a Spanish `1,520 AU` keeps 1.52.
+  Nothing is rounded again and nothing gets a figure the screen did not show; a
+  row that is words ("not a two-body orbit here") keeps nothing and says so.
+- *What was measured.* A ruler names the bodies its two ends sit on (the
+  nearest body within a handle's grab radius, 14 px; a point in space says so);
+  the protractor names the bodies under its vertex and arms; the stopwatch says
+  whether it is latched to a body's periapsis or counts from Mark; an inspector
+  row names the selected body.
+- *Where it came from* (the existing provenance block, read in the press's own
+  task): the simulated time from the one clock, the scenario, the world's seed,
+  the reference frame, the integrator and step settings, and the unit mode.
+- *Handle resolution.* A tool reading states how finely the tool could be
+  placed at the zoom it was taken at: one canvas pixel in AU for the ruler, one
+  pixel across the shorter arm in degrees for the protractor, one frame's
+  simulated step for the stopwatch (which follows the frame rate where the
+  scene does not cap its step, as the stopwatch's own row already says).
+- *Said, politely.* "Kept: Ruler: Earth to Mars, 1.500 AU" is a toast (a polite
+  live region). The button's own name says what it keeps ("Keep ruler reading",
+  "Keep Mass"); the value is never in a button's name.
+- The code behind the buttons (`js/sandboxReading.js`) is fetched when a tool is
+  switched on or a body is inspected, not at start-up. If a press comes before
+  it has arrived, it keeps nothing and says "Press again": it would otherwise
+  read a number the screen had moved past. Nothing is taken on a timer.
+
+**Plot over time.** "Plot over time" under the tools opens a panel for the
+selected body against its primary (or any body chosen under "Relative to"):
+separation, relative speed, the two-body semi-major axis and eccentricity (the
+inspector's own rows), or the pair's energy (kinetic from the reduced mass,
+potential, total). It is the plot component (`js/plot/`: the plot, the table and
+one selection) and adds no chart type and no brush.
+
+*Sampling rule*, stated beside every plot and in the export header: a point is
+taken at the first physics step whose clock has reached the next multiple of the
+interval, counted from the clock when plotting began; the interval starts as the
+first step's own length (every step is a point), and when the buffer is full
+(400 points) every second point is dropped and the interval doubles. The buffer
+therefore holds the whole run since plotting began at the spacing the plot
+states, in at most 400 points. It is on the simulation's clock (the engine's
+step events, `onPhysicsStep`), not on frames: a test offers the same steps one
+at a time and in bursts of 7 and 120 and gets the same points. A value is
+computed only for a step that is kept. Closing the panel releases the step
+listener.
+
+*The table is the plot.* The table (a real table, reached by Tab, moved with
+the arrow keys, units in its headings) has a row for each plotted point, and the
+plot draws the same arrays; both print to six significant figures, as does a
+kept point. While focus is in the plot or the table the view is held (a plot
+that moved under the keyboard would lose the reader's place) and says how many
+newer points there are, with an Update button.
+
+*Linked views.* The plotted body is the selected body, and selecting another
+body restarts the plot for it. Choosing a point or a table row selects that
+time: the world is parked on the nearest recorded frame at or before it
+(`scrubTo`; never Rewind, so nothing after it is dropped), the transport's
+Return to live and Replay work from there, and "Replay from here" is a button.
+While the world is parked or replaying, the plot's focus follows the clock. A
+time older than the 900 recorded frames says so and the table still has the
+value.
+
+*Interval reading.* "Mean over an interval" takes two times typed in days, or
+two rows of the table ("Select a run of rows" is the component's two-tap run),
+and gives the mean, the number of points and the standard error (the sample
+standard deviation over the square root of n; two figures, the mean to the same
+decimals, and the note that it is the scatter of the points, not a measurement
+uncertainty), as the lessons' interval reading does; "Keep reading: mean" keeps
+the mean with its standard error beside it. `spanStats` in
+`js/sandboxSeries.js` is the lessons' arithmetic copied, because the lesson's
+copy is in a lesson route's file; `tests/sandboxSeries.test.js` holds the two to
+the same numbers.
+
+**A table for the inspector's energy chart.** Under the chart, "Table of the
+energy history" lists the points the chart draws (time, kinetic, potential and
+total energy, in joules, at the digits of the chart's tooltip). It is written
+only while open and not while focus is in it.
+
+**Export Data.** The trajectory file begins with a header block of `#` comment
+lines: scenario, seed, the settings that differ from the scenario's own (or from
+the defaults for a world with no scenario), the units, the clock origin and the
+first and last row's time, the sampling rule, the simulation time unit and the
+build. The rows and the column names are exactly what they were. A reader that
+skips comment lines (pandas `comment='#'`, numpy's `loadtxt`, R's
+`comment.char`) is unaffected, and the file's second line says so; a reader that
+takes the first line as column names must skip them first. The builder returns
+`csv` (the table alone, which the Export dialog's own table reads) and `header`
+beside it.
+
+**A first task for it** (for the scenario-tasks prompt to adopt; no lesson was
+added). *Find Mars's period by two routes and say which is closer.* Load the
+Solar System and select Mars. Route 1: switch on the stopwatch, press Periapsis
+to latch it to Mars, run the simulation until a lap is closed, and keep the
+stopwatch reading. Route 2: open Plot over time, choose Semi-major axis, let the
+simulation run for a Mars year or more, take the mean of the axis over the whole
+plot ("Mean over an interval"), keep it, and turn it into a period with
+Kepler's third law (the period in years is a to the power 3/2, a in AU). Compare
+both with 686.98 days (NASA Mars fact sheet) and say which is closer and what
+limits each: the stopwatch is placed to one simulation step, which follows the
+frame rate where the scene does not cap it, and the plot's mean has the scatter
+of the axis, stated as its standard error. The task needs only the kit and
+arithmetic, is done by keyboard alone, and writes two entries to My work.
+
 ## What is not done
 
 - **The inspector's derived quantities for small bodies** — density, surface

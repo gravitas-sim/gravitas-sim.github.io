@@ -91,6 +91,9 @@ export const SOURCE = Object.freeze({
   PHOTOMETRIC_CALIBRATION: 'photometric-calibration',
   // A reading a student took in a lesson (js/notebook/reading.js).
   LESSON_READING: 'lesson-reading',
+  // A reading kept in the free sandbox from a measuring tool, an inspector
+  // quantity or an interval of a plotted series (js/sandboxReading.js).
+  SANDBOX_READING: 'sandbox-reading',
 });
 
 /** The sources this build can capture from. */
@@ -121,6 +124,7 @@ export const SOURCES = [
   SOURCE.IMAGE_SERIES,
   SOURCE.PHOTOMETRIC_CALIBRATION,
   SOURCE.LESSON_READING,
+  SOURCE.SANDBOX_READING,
 ];
 
 /** How long a student's prose may be, per field. */
