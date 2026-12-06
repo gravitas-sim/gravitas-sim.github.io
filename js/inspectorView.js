@@ -469,7 +469,9 @@ export const buildInspectorView = (object, type, info) => {
     appearance:
       type === 'BlackHole'
         ? appearanceModel(object)
-        : type === 'Planet' || type === 'GasGiant'
+        : type === 'Planet' ||
+            type === 'GasGiant' ||
+            object.drawAs === 'GasGiant'
           ? { title: t('inspector.light.title'), notes: lightingNotes(object) }
           : null,
     about: info.description || '',

@@ -653,6 +653,10 @@ const BODY_FIELDS = [
   // no massInJupiters and no giant type. Additive, like the fields above.
   'massInJupiters',
   'giantType',
+  // A body the model holds as one kind and draws as another (the Galilean
+  // scenario's Jupiter). Additive and optional: only a body that has one
+  // carries it, and a link made before it existed draws as its kind.
+  'drawAs',
 ];
 
 /**
