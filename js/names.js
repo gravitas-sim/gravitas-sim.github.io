@@ -16,6 +16,8 @@ export const EV_SELECTION_CLEARED = 'gravitasSelectionCleared';
 export const EV_STOP_SIGNAL_AUDIO = 'gravitasStopSignalAudio';
 export const EV_ESCAPE = 'gravitasEscape';
 export const EV_SPEED_CHANGED = 'gravitasSpeedChanged';
+/** The world went from running to paused (js/controls.js); the Scene table rebuilds on it. */
+export const EV_WORLD_PAUSED = 'gravitasWorldPaused';
 export const EV_PLACEMENT_ARMED = 'gravitasPlacementArmed';
 export const EV_OBJECT_PLACED = 'gravitasObjectPlaced';
 export const EV_WORKER_FAILED = 'gravitasWorkerFailed';

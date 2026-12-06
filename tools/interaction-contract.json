@@ -645,6 +645,38 @@
           "title": "a chosen body is announced once, by name and kind"
         }
       }
+    },
+    {
+      "id": "sandbox.sceneTable",
+      "name": "The sandbox: the Scene table, an orbit in words and the action list",
+      "source": "js/sceneTable.js",
+      "sources": ["js/sandboxActions.js", "js/sandboxAnnounce.js"],
+      "primaryTask": "Read the bodies as a table, choose one, describe its orbit, and do any workspace action by its key or by one press.",
+      "keys": [
+        {
+          "key": "Enter",
+          "action": "confirm"
+        },
+        {
+          "key": "Escape",
+          "action": "cancel"
+        }
+      ],
+      "drags": [],
+      "tests": {
+        "keyboard": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "the Scene table is read, a body chosen and its orbit described from the keyboard"
+        },
+        "singlePointer": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "the Scene table is read and a body chosen with single presses"
+        },
+        "announcement": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "a step is said once, after the pressing stops"
+        }
+      }
     }
   ],
   "drags": [
@@ -1253,6 +1285,131 @@
         "task": "Play or pause the embedded simulation.",
         "reach": "#timelinePlay",
         "press": "Enter"
+      }
+    ]
+  },
+  "sandboxActions": {
+    "about": "The action list of the sandbox (Prompt 484): every workspace action with the key that does it and the control a single press operates. js/sandboxActions.js holds the same rows as ACTIONS; tests/sandboxActions.test.js holds the two together and holds each row to the source: the key is registered in the shortcut list (or is a key of the named surface) and the control exists. -, = and Shift+Arrow stay as K3 and K1 declare them; no key was moved.",
+    "rows": [
+      {
+        "id": "run",
+        "keys": "Space",
+        "match": " ",
+        "control": "timelinePlay"
+      },
+      {
+        "id": "pause",
+        "keys": "Space",
+        "match": " ",
+        "control": "timelinePlay"
+      },
+      {
+        "id": "step",
+        "keys": ".",
+        "match": ".",
+        "control": "timelineStepFwd",
+        "needs": "paused"
+      },
+      {
+        "id": "speed",
+        "keys": "]",
+        "match": "]",
+        "control": "speedUpBtn"
+      },
+      {
+        "id": "select",
+        "keys": "Enter",
+        "match": "enter",
+        "surface": "sandbox.bodies",
+        "control": "railBodies"
+      },
+      {
+        "id": "next",
+        "keys": "O",
+        "match": "o",
+        "control": "bodiesNext"
+      },
+      {
+        "id": "previous",
+        "keys": "Shift + O",
+        "match": "o",
+        "shift": true,
+        "control": "bodiesPrev"
+      },
+      {
+        "id": "follow",
+        "keys": "F",
+        "match": "f",
+        "control": "inspectorFollow",
+        "needs": "body"
+      },
+      {
+        "id": "frame",
+        "keys": "C",
+        "match": "c",
+        "control": "referenceFrameSelect"
+      },
+      {
+        "id": "view",
+        "keys": "Shift + B",
+        "match": "b",
+        "shift": true,
+        "control": "overlayMore"
+      },
+      {
+        "id": "add",
+        "keys": "A",
+        "match": "a",
+        "control": "objectTypeBtn"
+      },
+      {
+        "id": "orbit",
+        "keys": "J",
+        "match": "j",
+        "control": "inspectorOrbitHelper",
+        "needs": "body"
+      },
+      {
+        "id": "edit",
+        "keys": "Shift + E",
+        "match": "e",
+        "shift": true,
+        "control": "bodyEditToggle",
+        "needs": "body"
+      },
+      {
+        "id": "undo",
+        "keys": "Z",
+        "match": "z",
+        "control": "undoBtn"
+      },
+      {
+        "id": "redo",
+        "keys": "Shift + Z",
+        "match": "z",
+        "shift": true,
+        "control": "redoBtn"
+      },
+      {
+        "id": "restart",
+        "keys": "Shift + R",
+        "match": "r",
+        "shift": true,
+        "control": "refreshScenarioBtn"
+      },
+      {
+        "id": "share",
+        "keys": "K",
+        "match": "k",
+        "control": "shareBtn"
+      },
+      {
+        "id": "keep",
+        "keys": "Shift + K",
+        "match": "k",
+        "shift": true,
+        "control": "keepTools",
+        "needs": "tool"
       }
     ]
   }
