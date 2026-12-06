@@ -2,14 +2,15 @@
 // What the drawing of a comet, an asteroid, debris and the effects claims:
 // modeled, or illustration
 // -----------------------------------------------------------------------------
-// The words (js/i18n/{en,es}.smalllook.js) are fetched the first time a comet,
-// asteroid is selected, or the canvas description is rebuilt with debris or
-// burst particles in the scene after the first interaction with the page;
-// nobody who never does pays for them at start-up. Until they land the rows are
+// This module is fetched on first need (js/canvasSummary.js), and the words
+// (js/i18n/{en,es}.smalllook.js) with it: the first time a comet or an asteroid
+// is selected, or the canvas description is rebuilt with debris or burst
+// particles in the scene after the first interaction with the page. Nobody who
+// never does pays for either at start-up. Until the words land the rows are
 // empty, never a raw key; the inspector waits for them before it opens
 // (js/inspectorWindow.js), and the canvas description takes them in on its next
-// rebuild. After a failed fetch the next
-// try waits five seconds, so a polling caller does not hammer the network.
+// rebuild. After a failed fetch the next try waits five seconds, so a polling
+// caller does not hammer the network.
 // =============================================================================
 
 import { state } from './appState.js';

@@ -39,7 +39,6 @@ import {
 } from './physics.js';
 import { debugLog } from './utils.js';
 import { starLookReady, loadStarLook } from './bodyDrawSky.js';
-import { smallLookReady, loadSmallLook } from './smallLook.js';
 import {
   objectInfoFor,
   wireInspectorOverlayToggles,
@@ -74,6 +73,8 @@ let door = {
  * @param {Object} object - Physics object to inspect
  * @param {string} type - Type of object (BlackHole, Star, Planet, etc.)
  */
+const smallWordsReady = command('smallWordsReady');
+const loadSmallWords = command('loadSmallWords');
 const STAR_LOOK_TYPES = new Set(['Star', 'NeutronStar', 'WhiteDwarf']);
 const SMALL_LOOK_TYPES = new Set(['Comet', 'Asteroid']);
 let starLookSettled = false;
@@ -111,14 +112,14 @@ export const showObjectInspector = (object, type) => {
 
   // A star, white dwarf or neutron star has rows whose words are fetched on the
   // first such selection (js/bodyDrawSky.js loadStarLook), and a comet or an
-  // asteroid likewise (js/smallLook.js loadSmallLook). The card opens
+  // asteroid likewise (js/canvasSummary.js loadSmallWords). The card opens
   // when they are here, so no row ever shows a raw key; if the fetch fails it
   // opens without them and they appear when a later try lands.
   const lookLoad =
     STAR_LOOK_TYPES.has(type) && !starLookReady()
       ? loadStarLook
-      : SMALL_LOOK_TYPES.has(type) && !smallLookReady()
-        ? loadSmallLook
+      : SMALL_LOOK_TYPES.has(type) && !smallWordsReady()
+        ? loadSmallWords
         : null;
   if (lookLoad && !starLookSettled) {
     const open = () => {

@@ -14,6 +14,9 @@ import {
   gas_giants,
   asteroids,
   comets,
+  debris,
+  particles,
+  accretion_disk_particles,
   stars,
   neutron_stars,
   white_dwarfs,
@@ -24,11 +27,51 @@ import { t, onLocaleChange } from './i18n/index.js';
 import { lightingNotes } from './bodyDraw.js';
 import { drawnLabels } from './bodyLabels.js';
 import { crowdNotes, skyNotes } from './bodyDrawSky.js';
-import { smallNotes, sceneNotes } from './smallLook.js';
 
 // For the inspector's Appearance disclosure, which loads lazily and must not
 // import the drawing modules itself (js/inspectorView.js says why).
-registerCommands({ lightingNotes, skyNotes, smallNotes });
+// The comet, asteroid, debris and effect lines (js/smallLook.js) are rarely read,
+// so the module is fetched on the first need, not at start-up: for a selected
+// comet or asteroid, or once there is debris or a burst after the first
+// interaction with the page. Until it lands they are empty, never a raw key.
+let small = null;
+const smallLook = () =>
+  typeof small?.smallNotes === 'function' ? small : null;
+export function loadSmallWords() {
+  if (!small)
+    small = import('./smallLook.js').then(
+      m => (small = m),
+      err => {
+        small = null;
+        throw err;
+      }
+    );
+  return small.then?.(m => m.loadSmallLook()) ?? small.loadSmallLook();
+}
+const smallWordsReady = () => !!smallLook()?.smallLookReady();
+const smallNotes = o => {
+  const m = smallLook();
+  if (m) return m.smallNotes(o);
+  loadSmallWords().catch(() => {});
+  return [];
+};
+const sceneNotes = () => {
+  if (!debris.length && !particles.length && !accretion_disk_particles.length)
+    return [];
+  const m = smallLook();
+  if (m) return m.sceneNotes();
+  if ((debris.length || particles.length) && state.user_has_interacted)
+    loadSmallWords().catch(() => {});
+  return [];
+};
+
+registerCommands({
+  lightingNotes,
+  skyNotes,
+  smallNotes,
+  smallWordsReady,
+  loadSmallWords,
+});
 let sizes = 0;
 let scene = null;
 export function loadSceneWords() {
