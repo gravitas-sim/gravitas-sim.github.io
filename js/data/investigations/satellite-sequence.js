@@ -31,7 +31,14 @@ const near = (x, target, tolerance) =>
 // kernel in js/satellites/ and the pack sky/galilean-moons.json.
 // -----------------------------------------------------------------------------
 const JF = (values = {}, hide = []) => ({ id: 'moon-frames', values, hide });
-const JP = (values = {}, hide = []) => ({ id: 'moon-fit', values, hide });
+// `start` is where the instrument opens when its check is somewhere else: a step whose answer is on the
+// instrument's readout at the check opens it at the designed sampling instead.
+const JP = (values = {}, hide = [], start) => ({
+  id: 'moon-fit',
+  values,
+  hide,
+  ...(start && { start }),
+});
 
 // -----------------------------------------------------------------------------
 // 7. Weighing Jupiter From Its Moons
@@ -52,6 +59,9 @@ export const WEIGHING_JUPITER = {
   prerequisites: ['a-binary-stars-orbit'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  // The frames and the fits are the subject. A scenario of the moons would show positions that are not the
+  // night's, so nothing is staged behind them.
+  canvas: 'quiet',
   objectives: [
     'Identify the four Galilean moons night by night, with the ephemeris as the check, and read how far each stands from Jupiter',
     'Find a moon’s period and orbit radius from a sinusoid fitted to its distances over time',
@@ -61,7 +71,7 @@ export const WEIGHING_JUPITER = {
   steps: [
     {
       sid: 'a-sequence-of-frames',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'Jupiter and four points of light',
       body: `Through binoculars Jupiter has four small companions in a line: Io, Europa,
@@ -80,7 +90,6 @@ export const WEIGHING_JUPITER = {
     },
     {
       sid: 'which-moon-is-farthest',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Who is who?',
@@ -105,9 +114,8 @@ export const WEIGHING_JUPITER = {
     },
     {
       sid: 'how-fast-does-ganymede-move',
-      stage: STAGE,
       type: 'measure',
-      title: 'How far does a moon move in an hour?',
+      title: 'How far does a moon move in two hours?',
       body: `Frames 14 to 34 are hourly, over three nights. Set the frame to <strong>14</strong>
              (06:00 UT on 5 December) and read how far Ganymede is from Jupiter, in
              Jupiter radii. Then set the frame to <strong>16</strong>, two hours later, and read
@@ -132,7 +140,7 @@ export const WEIGHING_JUPITER = {
           return {
             level: 'ok',
             message:
-              'About 9.7 Jupiter radii west of Jupiter, and 0.9 radii closer after two hours, about 0.45 an hour. A moon that moves this far in an hour is changing visibly between the nights, which matters in a moment.',
+              'About 9.7 Jupiter radii west of Jupiter, and 0.9 radii closer after two hours, about 0.45 an hour. A moon that moves this fast has changed a great deal by the next night, which matters in a moment.',
           };
         }
         return {
@@ -145,7 +153,6 @@ export const WEIGHING_JUPITER = {
     },
     {
       sid: 'io-period-and-radius',
-      stage: STAGE,
       type: 'measure',
       title: 'Io’s period and its distance',
       body: `Every frame gives one measured distance for each moon. The instrument has
@@ -183,33 +190,30 @@ export const WEIGHING_JUPITER = {
     },
     {
       sid: 'once-a-night',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'try-once-a-night',
+      reveal: 'what-once-a-night-gave',
       title: 'What if you had one frame a night?',
       body: `Most observers watching Jupiter take one frame a night, at the same time.
              Io goes round in 1.77 days. Take only the 30 once-a-night frames and ask for
-             Io&rsquo;s period, searching the periods an observer would, longer than two
-             days.`,
+             Io&rsquo;s period.`,
       prompt:
         'The period found for Io from once-a-night frames would be&hellip;',
       options: [
         'about 1.77 days, the true one',
         'about 0.9 days, half the true one',
-        'about 2.3 days, a period that is not Io’s',
+        'about 2.3 days',
         'no period at all: the points would scatter',
       ],
       answer: 2,
       hints: [
-        'A frame a day cannot follow a moon that goes round in under two days. What would it see instead?',
+        'Work out what fraction of its orbit Io completes between one night’s frame and the next. What motion do the frames alone make it seem to have?',
       ],
       because:
         'About 2.3 days. A frame every day sees the moon at 0.565 turns a day as if it went round at 1 − 0.565 = 0.435 turns a day, a period of 2.30 days, and nothing in the frames says which is right. The next step shows it.',
-      tool: JP({ moon: 1, cadence: 0 }),
+      tool: JP({ moon: 1, cadence: 1 }),
     },
     {
       sid: 'try-once-a-night',
-      stage: STAGE,
       type: 'measure',
       title: 'Io from one frame a night',
       body: `Set the sampling to <strong>0</strong>: once a night, with the periods searched
@@ -228,7 +232,7 @@ export const WEIGHING_JUPITER = {
           return {
             level: 'ok',
             message:
-              'A clean 2.30-day sinusoid, 30 percent longer than Io’s real 1.77 days, with a good fit: the alias of Io’s period. Europa, Ganymede and Callisto have periods longer than two days, so the same sampling gets them right. Only the hourly frames, which see Io move within a night, tell the alias from the moon.',
+              'A clean sinusoid with a good fit. The next step sets the period you read beside what you predicted.',
           };
         }
         return {
@@ -236,11 +240,27 @@ export const WEIGHING_JUPITER = {
           message: 'Choose Io (1), set the sampling to 0, then read “Period”.',
         };
       },
+      tool: JP({ moon: 1, cadence: 0 }, [], { moon: 1, cadence: 1 }),
+    },
+    {
+      sid: 'what-once-a-night-gave',
+      type: 'read',
+      // The prediction of once-a-night, held until here and set beside the reading of the step before.
+      evidence: [{ step: 'try-once-a-night', field: 'period' }],
+      compare:
+        'Set the period you read from once-a-night frames beside the one you predicted, and beside the 1.77 days of the hourly frames.',
+      title: 'What one frame a night gave',
+      body: `Between one night&rsquo;s frame and the next, Io goes round 0.565 of an orbit. Frames a
+             day apart cannot tell that from Io going the other way round by 1 &minus; 0.565 =
+             0.435 of an orbit a day, which is a period of 2.30 days, the one the fit found. The
+             fit is clean, and a clean fit does not check that the period is Io&rsquo;s: nothing
+             in these frames says which is right. Europa, Ganymede and Callisto take longer than
+             two days to go round, so the same sampling gets their periods right. Only the hourly
+             frames, which see Io move within a night, tell the alias from the moon.`,
       tool: JP({ moon: 1, cadence: 0 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `You identified the moons with the ephemeris as the check, watched Ganymede
@@ -256,7 +276,7 @@ export const WEIGHING_JUPITER = {
 };
 
 // -----------------------------------------------------------------------------
-// The ring and tide investigations (Prompt 204 part 2): three more lessons in
+// The tide investigations (Prompt 204 part 2): more lessons in
 // this file, on the tide instruments (js/tidesWidgets.js) and the two scenarios
 // declared in js/world/build.js ('Roche Pass', 'Ring Gap'). Same rules as above:
 // every number a step states is recomputed in tests/tidesLessons.test.js from the
@@ -265,12 +285,6 @@ export const WEIGHING_JUPITER = {
 // lane legs did not pass their committed bounds, and the lesson says what the
 // run does show and no more.
 // -----------------------------------------------------------------------------
-const RO = (values = {}, hide = []) => ({ id: 'tides-roche', values, hide });
-const RS = (values = {}, hide = []) => ({
-  id: 'tides-resonance',
-  values,
-  hide,
-});
 // `start` is where the instrument opens when the check is somewhere else.
 const TM = (values = {}, hide = [], start) => ({
   id: 'tides-moon',
@@ -284,230 +298,6 @@ const TH = (values = {}, hide = [], start) => ({
   hide,
   ...(start && { start }),
 });
-
-// -----------------------------------------------------------------------------
-// 8. Why Rings?
-// -----------------------------------------------------------------------------
-export const WHY_RINGS = {
-  id: 'why-rings',
-  thumbnail: 'images/investigations/why-rings.webp',
-  sizes: true,
-  title: 'Why Rings?',
-  subtitle:
-    'Where a moon falls apart, and where a moon’s pull leaves a mark in a ring',
-  duration: '15-25 min',
-  level: 'Introductory astronomy',
-  audience: 'intro',
-  textbook: { chapter: 12, section: '12.5' },
-  courseLevel: 'survey',
-  depths: ['core', 'quantitative', 'advanced'],
-  mathematics: 'algebra',
-  prerequisites: [],
-  tags: ['solar-system'],
-  lock: { placement: true, inspector: true },
-  objectives: [
-    'Say what the Roche limit is, and why there are two of them for one pair of bodies',
-    'Find the rigid and the fluid Roche limit of a pair from their densities, and say whether a given orbit lies inside, between or outside them',
-    'Find where a moon’s resonance falls in a ring, and compare it with a gap that is observed',
-    'Say what the scenarios show and what they leave out',
-  ],
-  steps: [
-    {
-      sid: 'rings-and-limits',
-      stage: STAGE,
-      type: 'read',
-      title: 'Why rings, and why so close?',
-      body: `Every giant planet has rings, and the rings lie close to the planet, where
-             the planet&rsquo;s pull on a body changes most from one side of the body to the
-             other. That difference is the <strong>tide</strong>. A body held together only by
-             its own gravity comes apart where the tide across it beats that gravity. This
-             investigation finds where that is, and what else a ring shows.`,
-      tool: RO({ system: 1 }),
-    },
-    {
-      sid: 'sl9-limits',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Shoemaker-Levy 9 at Jupiter',
-      body: `In July 1992 comet Shoemaker-Levy 9 passed 1.3 Jupiter radii from the
-             center of Jupiter and broke into pieces. With the pair set to
-             <strong>SL9, Jupiter</strong> (Shoemaker-Levy 9 and Jupiter), read the <strong>rigid limit</strong>
-             and the <strong>fluid limit</strong>, in Jupiter radii (R).`,
-      fields: [
-        {
-          id: 'rigid',
-          label: 'Rigid limit (planet radii)',
-          unit: '',
-          want: '1.64',
-        },
-        {
-          id: 'fluid',
-          label: 'Fluid limit (planet radii)',
-          unit: '',
-          want: '3.18',
-        },
-      ],
-      validate: v => {
-        if (![v.rigid, v.fluid].every(Number.isFinite)) return null;
-        if (near(v.rigid, 1.64, 0.03) && near(v.fluid, 3.18, 0.04)) {
-          return {
-            level: 'ok',
-            message:
-              'The rigid limit is 1.64 Jupiter radii and the fluid limit 3.18. The comet passed at 1.3, inside both: nothing held together by gravity alone survives there.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose the pair “SL9, Jupiter”, leave the distance on “the real one”, then read “Rigid limit” and “Fluid limit” in planet radii (R).',
-        };
-      },
-      tool: RO({ system: 1, own: 1 }),
-    },
-    {
-      sid: 'phobos-predict',
-      stage: STAGE,
-      type: 'predict',
-      reveal: 'phobos-where',
-      title: 'Phobos and the limits',
-      body: `Phobos, the larger moon of Mars, orbits 9,376 km from the center of Mars.
-             Mars is 3,389.5 km in radius and Phobos is a loose rock, about half as dense
-             as Mars.`,
-      prompt: 'Phobos’s orbit lies&hellip;',
-      options: [
-        'inside the rigid limit, where it should have been torn apart',
-        'between the rigid and the fluid limit',
-        'outside both limits, where nothing is stretched at all',
-      ],
-      answer: 1,
-      hints: [
-        'Compute both limits for the two densities; the instrument below will.',
-      ],
-      because:
-        'The two limits for Mars’s and Phobos’s densities are 5,466 km (rigid) and 10,585 km (fluid) from the center of Mars; Phobos at 9,376 km lies between them, so only a body held together by gravity alone would be pulled apart.',
-      tool: RO({ system: 0 }),
-    },
-    {
-      sid: 'phobos-where',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Where Phobos’s orbit lies',
-      body: `Set the pair to <strong>Phobos, Mars</strong> and read the two limits in
-             kilometers from the center of Mars.`,
-      fields: [
-        { id: 'rigid', label: 'Rigid limit', unit: 'km', want: '5466' },
-        { id: 'fluid', label: 'Fluid limit', unit: 'km', want: '10585' },
-      ],
-      validate: v => {
-        if (![v.rigid, v.fluid].every(Number.isFinite)) return null;
-        if (near(v.rigid, 5466, 60) && near(v.fluid, 10585, 100)) {
-          return {
-            level: 'ok',
-            message:
-              '5,466 km and 10,585 km. Phobos at 9,376 km is between them: a fluid body there would be pulled apart, and a body with any strength need not be. Phobos survives, but only just outside the fluid limit’s reach, and its orbit is slowly shrinking.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose the pair “Phobos, Mars” with the distance on “the real one”, then read “Rigid limit” and “Fluid limit” in kilometers.',
-        };
-      },
-      tool: RO({ system: 0, own: 1 }),
-    },
-    {
-      sid: 'a-pass-inside-the-limit',
-      type: 'read',
-      motion: true,
-      title: 'A clump on a pass inside the limit',
-      time: { speed: 0.4, paused: false },
-      setup: { scenario: 'Roche Pass', seed: 'roche-pass', paused: false },
-      body: `This is a scale model with Newtonian gravity and nothing else: a planet and a
-             loose clump of 60 particles on an orbit whose closest point is 1.3 planet radii
-             from the planet&rsquo;s center, inside both limits for the clump&rsquo;s density,
-             as Shoemaker-Levy 9 did. Watch the pass. The clump is drawn out into a stream,
-             roughly ten to twenty times longer than it was. How close the middle of the
-             clump actually goes depends on the step the engine takes: measured, it passes
-             between 1.3 and about 2.5 planet radii out, so the stream is what to look for
-             and its exact figures are not. The clump is a softened swarm, not a rock: it is
-             a picture of the tide, not of the comet&rsquo;s fragments.`,
-      tip: 'Let it run through the closest point. The line the particles leave is the stream.',
-    },
-    {
-      sid: 'where-the-gap-falls',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Where Mimas’s 2:1 resonance falls',
-      body: `The Cassini Division is a gap in Saturn&rsquo;s rings. A ring particle that goes
-             round twice for every orbit of Mimas is pulled by Mimas at the same point of each
-             orbit. With the moon set to <strong>Mimas</strong>, p = 2 and q = 1, read the
-             <strong>radius of the 2:1 resonance</strong> in kilometers and how far it is
-             from the nearest feature of the rings, in percent.`,
-      fields: [
-        {
-          id: 'radius',
-          label: 'Radius of the 2:1 resonance',
-          unit: 'km',
-          want: '116883',
-        },
-        {
-          id: 'offset',
-          label: 'From the nearest feature',
-          unit: '%',
-          want: '0.59',
-        },
-      ],
-      validate: v => {
-        if (![v.radius, v.offset].every(Number.isFinite)) return null;
-        if (
-          near(v.radius, 116883, 400) &&
-          near(Math.abs(v.offset), 0.59, 0.1)
-        ) {
-          return {
-            level: 'ok',
-            message:
-              '116,883 km, 0.59 percent inside the outer edge of the B ring, where the Cassini Division begins. A point-mass orbit does not know Saturn’s oblateness, which shifts the true radius by about as much, so the agreement is as good as the model can give.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Mimas, p = 2 and q = 1, then read “Radius of the 2:1 resonance” and “From that feature”; the offset is a percentage, either sign.',
-        };
-      },
-      tool: RS({ moon: 0, p: 2, q: 1 }),
-    },
-    {
-      sid: 'a-ring-with-a-resonance',
-      type: 'read',
-      title: 'What the ring scenario shows, and does not',
-      time: { speed: 4, paused: true },
-      setup: { scenario: 'Ring Gap', seed: 'ring-gap', paused: false },
-      body: `A Saturn-mass planet, 200 ring particles, a resonant moon whose 2:1 resonance
-             falls in the ring, and a shepherd moon inside it. Both moons are far heavier than
-             Mimas and Pan, so twenty orbits can show something. The honest result of the run
-             recorded for this investigation is modest: the ring thins at the resonance (19 particles
-             where the neighbouring stretches hold 24) and the ring with no moon stays as it
-             was, but it does not open a gap, and the shepherd leaves no clear lane. The
-             particles in this model never collide, and a real gap is made by a resonance
-             acting on a ring that does.`,
-      tip: 'Compare the ring with and without the moons by running it, then reload it.',
-    },
-    {
-      sid: 'what-rings-tell',
-      stage: STAGE,
-      type: 'read',
-      title: 'What you worked out',
-      body: `Inside the Roche limit a body held only by gravity comes apart, and the limit
-             is twice as far for a body that can deform as for one that cannot. A moon&rsquo;s
-             resonance falls at a radius set by its distance alone, and the 2:1 resonance of
-             Mimas lies within 0.6 percent of the edge of the Cassini Division. What opens the
-             gap, and how empty it is, depends on the moon&rsquo;s mass and on how the ring
-             dissipates, which the instruments here leave out.`,
-      tool: RS({ moon: 0, p: 2, q: 1 }),
-    },
-  ],
-};
 
 // -----------------------------------------------------------------------------
 // 9. Tides That Move the Moon
@@ -1490,7 +1280,6 @@ export const HOW_FAST_DOES_IT_SPIN = {
 /** The lessons, in order: what the barrel registers. */
 export default [
   WEIGHING_JUPITER,
-  WHY_RINGS,
   TIDES_THAT_MOVE_THE_MOON,
   IOS_FIRE,
   THE_GAPS_IN_THE_BELT,

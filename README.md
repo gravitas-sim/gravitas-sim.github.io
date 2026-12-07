@@ -28,7 +28,7 @@ the week they are teaching.
 
 **<!--fact:libraryInvestigations-->146<!--/fact--> guided
 investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
-simulation, <!--fact:investigationSteps-->1560<!--/fact--> steps between them
+simulation, <!--fact:investigationSteps-->1563<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab (the Library lists all of them):
 
@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15323<!--/fact--> strings, and
+of <!--fact:uiStrings-->15256<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24779<!--/fact--> tests across <!--fact:jestSuites-->781<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24803<!--/fact--> tests across <!--fact:jestSuites-->779<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -366,9 +366,9 @@ reports what the browser downloads at start-up separately from what is deferred:
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->572<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9503<!--/fact--> KB         | <!--fact:buildDeferredChunks-->896<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->793<!--/fact--> KB** |                                               |
+| JavaScript at start-up | <!--fact:buildStartupJs-->575<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9530<!--/fact--> KB         | <!--fact:buildDeferredChunks-->900<!--/fact--> |
+| **Initial download**   | **<!--fact:buildInitialDownload-->796<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
@@ -489,8 +489,8 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4668<!--/fact--> tests
-in <!--fact:e2eFiles-->290<!--/fact--> files and takes several minutes in
+The suite is <!--fact:e2eTests-->4670<!--/fact--> tests
+in <!--fact:e2eFiles-->292<!--/fact--> files and takes several minutes in
 Chromium.
 
 Some notes on how it is put together, because two of the choices are not

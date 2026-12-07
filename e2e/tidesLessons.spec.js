@@ -189,8 +189,8 @@ for (const c of CASES) {
 }
 
 const SCENARIOS = [
-  { sid: 'a-pass-inside-the-limit', id: 'why-rings', bodies: 61 },
-  { sid: 'a-ring-with-a-resonance', id: 'why-rings', bodies: 203 },
+  { sid: 'a-pass-with-a-prediction', id: 'why-rings', bodies: 61 },
+  { sid: 'a-ring-with-a-prediction', id: 'why-rings', bodies: 203 },
 ];
 
 for (const c of SCENARIOS) {
@@ -219,6 +219,111 @@ for (const c of SCENARIOS) {
       .toBe(c.bodies);
   });
 }
+
+// The two scene steps ask before they show: each opens its scenario paused, holds the
+// prediction, and is settled by the question after it, with the scene running.
+const clockState = page =>
+  page.evaluate(async () => {
+    const { state } = await import('/js/appState.js');
+    return { paused: state.paused };
+  });
+
+test('why-rings: the pass opens paused, the prediction is held, the run stops itself at the closest approach and the reveal sets the prediction beside it', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  await openInvestigation(page, app, 'why-rings');
+  const plan = await lessonPlan(page, 'why-rings');
+  const predict = await walkToSid(page, plan, 'a-pass-with-a-prediction');
+  expect(predict.type).toBe('predict');
+  await expect
+    .poll(() => clockState(page), { timeout: 15000 })
+    .toEqual({
+      paused: true,
+    });
+  // The step does not say what the pass does until the question after it is reached.
+  await expect(page.locator('#investigationBody')).not.toContainText(
+    /sixteen/i
+  );
+  await commitPredictionHeld(page, predict);
+  if (process.env.ATM_SHOTS)
+    await page.screenshot({
+      path: `${process.env.ATM_SHOTS}/why-rings-pass-predict.png`,
+    });
+
+  await walkToSid(page, plan, predict.reveal);
+  // The watch stops the run by itself, at the clump's closest point.
+  await expect
+    .poll(() => clockState(page), { timeout: 30000 })
+    .toEqual({ paused: true });
+  const verdict = page.locator('#investigationBody .inv-verdict');
+  await expect(verdict).toBeVisible();
+  await expect(verdict).toContainText(/sixteen/);
+  if (process.env.ATM_SHOTS)
+    await page.screenshot({
+      path: `${process.env.ATM_SHOTS}/why-rings-pass-stopped.png`,
+    });
+});
+
+test('why-rings: the ring opens paused, the prediction is held, and the question after the run states the null', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  await openInvestigation(page, app, 'why-rings');
+  const plan = await lessonPlan(page, 'why-rings');
+  const predict = await walkToSid(page, plan, 'a-ring-with-a-prediction');
+  await expect
+    .poll(() => clockState(page), { timeout: 15000 })
+    .toEqual({
+      paused: true,
+    });
+  await expect(page.locator('#investigationBody')).not.toContainText(
+    /19\s+particles/
+  );
+  await commitPredictionHeld(page, predict);
+  if (process.env.ATM_SHOTS)
+    await page.screenshot({
+      path: `${process.env.ATM_SHOTS}/why-rings-ring-predict.png`,
+    });
+  await walkToSid(page, plan, predict.reveal);
+  const verdict = page.locator('#investigationBody .inv-verdict');
+  await expect(verdict).toBeVisible();
+  await expect(verdict).toContainText(/19\s+particles/);
+  await expect(page.locator('#investigationBody')).toContainText(
+    /counts no particles/
+  );
+});
+
+test('weighing-jupiter: the once-a-night prediction is held, the instrument opens on the designed sampling, and the reveal sets it beside the reading', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  await openInvestigation(page, app, 'weighing-jupiter');
+  const plan = await lessonPlan(page, 'weighing-jupiter');
+  const predict = await walkToSid(page, plan, 'once-a-night');
+  // The readout does not carry the alias before the question is answered.
+  const opening = await readout(page);
+  expect(opening.Period ?? Object.values(opening).join(' ')).not.toMatch(
+    /2\.30/
+  );
+  expect(JSON.stringify(opening)).not.toMatch(/longer than 2 days/);
+  await commitPredictionHeld(page, predict);
+  await walkToSid(page, plan, 'try-once-a-night');
+  await setControl(page, 'cadence', 0);
+  await expect
+    .poll(async () => reading(await readout(page), /^Period$/i))
+    .toBeCloseTo(2.3017, 1);
+  await recordFields(page, 'weighing-jupiter', 'try-once-a-night', {
+    period: 2.3,
+  });
+  await walkToSid(page, plan, 'what-once-a-night-gave');
+  const verdict = page.locator('#investigationBody .inv-verdict');
+  await expect(verdict).toBeVisible();
+  await expect(verdict).toContainText(/2\.3/);
+});
 
 // The two searches of Prompt 331: a pair of k2 and Q, and a Q, are found on the
 // instrument and written down; the check refuses what lies on the wrong side of

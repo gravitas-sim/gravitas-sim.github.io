@@ -30,6 +30,8 @@ import { LABEL_CAP } from '../js/bodyLabels.js';
 
 const SCENES = ['star-cluster', 'kuiper-belt'];
 const WIDTHS = [1366, 375];
+// The tier test also takes the solar system: comets, asteroids and its own marks.
+const TIER_SCENES = [...SCENES, 'solar-system'];
 const record = (scene, width) =>
   loadRecord(`tests/fixtures/scene-records/${scene}-midnight-${width}.json`);
 
@@ -144,7 +146,7 @@ test.describe('the tiers', () => {
     );
   });
 
-  for (const scene of SCENES)
+  for (const scene of TIER_SCENES)
     test(`${scene}: 60 frames drawn at the low, full and ultra tiers leave the same bodies in the same places`, async ({
       page,
       app,
@@ -199,7 +201,9 @@ test.describe('the tiers', () => {
         }
         return out;
       }, scene);
-      expect(runs.low.bodies.length).toBeGreaterThan(100);
+      expect(runs.low.bodies.length).toBeGreaterThan(
+        scene === 'solar-system' ? 30 : 100
+      );
       expect(runs.full.bodies).toEqual(runs.low.bodies);
       expect(runs.ultra.bodies).toEqual(runs.low.bodies);
       expect(runs.full.time).toBe(runs.low.time);

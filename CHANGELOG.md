@@ -22,6 +22,7 @@ the release rather than in the tag.
 - My work shows a student's lesson readings as rows (value, unit, instrument, object, step, simulation clock, "From a lesson") and the answers to a step a lesson has since replaced as "Answered in an earlier version", counted apart and never compared with the current key; assignment rows open the activity at its own link and show a name and due date where the record has them (register row D-R4-370-01; visible).
 - In the free sandbox a reading can be kept from the ruler, the protractor, the stopwatch and the inspector's numbers, as the value the screen printed with what it was measured on, where, when and at what handle resolution; a chosen quantity (separation, speed, an orbital element or the pair's energy) can be plotted against simulated time with a table of the same numbers, linked to the scene, and its mean over an interval kept; the inspector's energy chart has a table; and the Export Data file begins with a header block naming the scenario, seed, changed settings, units, clock, sampling rule and build (register rows D-R4-480-01 to D-R4-480-05; visible).
 - Stars, white dwarfs and neutron stars are told apart by shape as well as colour (a coloured disc, a bright disc with a thin halo and no ring, a small disc inside a cyan ring), drawn in the order star, white dwarf, neutron star, which the Appearance rows call an order and not a scale. A pulsar's beam turns with simulated time and its stored spin period, stops when the simulation stops, is held still under reduced motion, and is drawn as a fixed double cone where it spins too fast to follow. A neutron star is a pulsar by a stated schematic rule (a stored field of at least 0.5, or a named pulsar) and the inspector says which; a link or save now carries the flag, period, phase and field. Drawing no longer changes a neutron star's saved state. Generated neutron stars may change pulsar status in new builds; a saved world keeps the flag it stored (register rows D-R4-471-01 to D-R4-471-08; visible).
+- Comets, asteroids and debris differ at the scale of a whole system. A comet shows its coma and tails whenever the Sun is warming it and the tail drawn would be at least 6 px long, however small its nucleus (before, none was drawn below a drawn nucleus size, so every comet looked cold at the solar system's opening zoom), and a warm comet whose tail is too short shows a short stroke away from the star. An asteroid is a five-edged mark, in a crowd as well; debris is a cluster of specks, drawn larger with the cube root of its fragment count (a drawing rule only; the collision radius is unchanged), and at full detail one grain for each of up to 24 fragments. The readout counts burst particles apart from the bodies ("effects, not bodies"), and the Appearance rows and the canvas description say that comet activity is modeled from the flux at the dominant star while tail length, asteroid shape and burst colours are illustration; the words load on demand in both languages (register rows D-R4-472-01 to D-R4-472-08; visible).
 
 ### Fixed
 
@@ -2364,10 +2365,10 @@ listed here because this is the release that first carries it.
   off.
 - **An investigation authoring toolchain.** `npm run author:check` validates
   every lesson and every one of the
-  <!--fact:investigationSteps-->1560<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1560<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1560<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1560<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
   scaffolds a lesson with its translation shadow and instructor stub;
   `?author=<lesson>&step=<n>` opens any step with diagnostics without touching
   a student's saved progress; and a browser walker exercises every step of

@@ -216,6 +216,7 @@ const WAITS = {
   'radial-velocity:measure-the-period': { kind: 'orbit', s: 12.8 },
   'goldilocks-question:crossing-the-edges': { kind: 'detector', s: 6.1 },
   'hohmann-transfer:watch-the-coast': { kind: 'transfer', s: 0.5 },
+  'why-rings:the-clump-after-the-pass': { kind: 'detector', s: 4.4 },
 };
 const LIMIT_S = 20;
 

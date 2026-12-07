@@ -1,0 +1,901 @@
+{
+ "id": "why-rings",
+ "locale": "en",
+ "title": "Why Rings?",
+ "steps": 14,
+ "depths": [
+  [
+   "core",
+   10
+  ],
+  [
+   "quantitative",
+   13
+  ],
+  [
+   "advanced",
+   14
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "phobos-predict",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "saturn-ice-limit",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.6,
+   "grades": [
+    [
+     "134.4",
+     true,
+     "correct",
+     134.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "134.7",
+     true,
+     "correct",
+     134.7,
+     null,
+     false,
+     null
+    ],
+    [
+     "136.2",
+     false,
+     "incorrect",
+     136.2,
+     null,
+     false,
+     null
+    ],
+    [
+     "134.4",
+     true,
+     "correct",
+     134.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-formula-assumes",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "a-pass-with-a-prediction",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "the-clump-after-the-pass",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "mimas-3-to-1",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.4,
+   "grades": [
+    [
+     "89.2",
+     true,
+     "correct",
+     89.2,
+     null,
+     false,
+     null
+    ],
+    [
+     "89.4",
+     true,
+     "correct",
+     89.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "90.4",
+     false,
+     "incorrect",
+     90.4,
+     null,
+     false,
+     null
+    ],
+    [
+     "89.2",
+     true,
+     "correct",
+     89.2,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "a-ring-with-a-prediction",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "the-ring-after-the-run",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "why-two-limits",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "why-rings",
+   "stepSid": "what-rings-tell",
+   "responses": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": "134.4",
+    "why-rings:saturn-ice-limit:locale": "en",
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": "89.2",
+    "why-rings:mimas-3-to-1:locale": "en",
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1,
+    "why-rings:why-two-limits": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": 1,
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": 1,
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1
+   },
+   "visited": [
+    "rings-and-limits",
+    "sl9-limits",
+    "phobos-predict",
+    "phobos-where",
+    "saturn-ice-limit",
+    "what-the-formula-assumes",
+    "a-pass-with-a-prediction",
+    "the-clump-after-the-pass",
+    "where-the-gap-falls",
+    "mimas-3-to-1",
+    "a-ring-with-a-prediction",
+    "the-ring-after-the-run",
+    "why-two-limits",
+    "what-rings-tell"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": "134.4",
+    "why-rings:saturn-ice-limit:locale": "en",
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": "89.2",
+    "why-rings:mimas-3-to-1:locale": "en",
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1,
+    "why-rings:why-two-limits": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": 1,
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": 1,
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1
+   },
+   "visited": [
+    "a-pass-with-a-prediction",
+    "a-ring-with-a-prediction",
+    "mimas-3-to-1",
+    "phobos-predict",
+    "phobos-where",
+    "rings-and-limits",
+    "saturn-ice-limit",
+    "sl9-limits",
+    "the-clump-after-the-pass",
+    "the-ring-after-the-run",
+    "what-rings-tell",
+    "what-the-formula-assumes",
+    "where-the-gap-falls",
+    "why-two-limits"
+   ],
+   "stepSid": "what-rings-tell",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "advanced",
+   "deepest": "advanced",
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "why-rings",
+    "title": "Why Rings?",
+    "stepCount": 14
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-rings-tell",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "rings-and-limits",
+     "sl9-limits",
+     "phobos-predict",
+     "phobos-where",
+     "saturn-ice-limit",
+     "what-the-formula-assumes",
+     "a-pass-with-a-prediction",
+     "the-clump-after-the-pass",
+     "where-the-gap-falls",
+     "mimas-3-to-1",
+     "a-ring-with-a-prediction",
+     "the-ring-after-the-run",
+     "why-two-limits",
+     "what-rings-tell"
+    ],
+    "responses": {
+     "why-rings:phobos-predict": 1,
+     "why-rings:saturn-ice-limit": "134.4",
+     "why-rings:saturn-ice-limit:locale": "en",
+     "why-rings:what-the-formula-assumes": 1,
+     "why-rings:a-pass-with-a-prediction": 1,
+     "why-rings:the-clump-after-the-pass": 1,
+     "why-rings:mimas-3-to-1": "89.2",
+     "why-rings:mimas-3-to-1:locale": "en",
+     "why-rings:a-ring-with-a-prediction": 1,
+     "why-rings:the-ring-after-the-run": 1,
+     "why-rings:why-two-limits": "A fixed sentence for the golden."
+    },
+    "attempts": {
+     "why-rings:phobos-predict": 1,
+     "why-rings:saturn-ice-limit": 1,
+     "why-rings:what-the-formula-assumes": 1,
+     "why-rings:a-pass-with-a-prediction": 1,
+     "why-rings:the-clump-after-the-pass": 1,
+     "why-rings:mimas-3-to-1": 1,
+     "why-rings:a-ring-with-a-prediction": 1,
+     "why-rings:the-ring-after-the-run": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "rings-and-limits",
+     "fingerprint": "read|-|tides-roche|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "sl9-limits",
+     "fingerprint": "measure|-|tides-roche|-|rigid+fluid|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 2,
+     "sid": "phobos-predict",
+     "fingerprint": "predict|-|tides-roche|-|-|3|a=1;c=1",
+     "optionCount": 3
+    },
+    {
+     "index": 3,
+     "sid": "phobos-where",
+     "fingerprint": "measure|-|tides-roche|-|rigid+fluid|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "saturn-ice-limit",
+     "fingerprint": "question|numeric|tides-roche|-|-|-|a=134.4;t=0.6",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "what-the-formula-assumes",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 6,
+     "sid": "a-pass-with-a-prediction",
+     "fingerprint": "predict|-|tides-roche|Roche Pass|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 7,
+     "sid": "the-clump-after-the-pass",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 8,
+     "sid": "where-the-gap-falls",
+     "fingerprint": "measure|-|tides-resonance|-|radius+offset|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "mimas-3-to-1",
+     "fingerprint": "question|numeric|tides-resonance|-|-|-|a=89.2;t=0.4",
+     "optionCount": null
+    },
+    {
+     "index": 10,
+     "sid": "a-ring-with-a-prediction",
+     "fingerprint": "predict|-|-|Ring Gap|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 11,
+     "sid": "the-ring-after-the-run",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 12,
+     "sid": "why-two-limits",
+     "fingerprint": "question|short|tides-roche|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 13,
+     "sid": "what-rings-tell",
+     "fingerprint": "read|-|tides-resonance|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": "134.4",
+    "why-rings:saturn-ice-limit:locale": "en",
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": "89.2",
+    "why-rings:mimas-3-to-1:locale": "en",
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1,
+    "why-rings:why-two-limits": "A fixed sentence for the golden."
+   },
+   "attempts": {
+    "why-rings:phobos-predict": 1,
+    "why-rings:saturn-ice-limit": 1,
+    "why-rings:what-the-formula-assumes": 1,
+    "why-rings:a-pass-with-a-prediction": 1,
+    "why-rings:the-clump-after-the-pass": 1,
+    "why-rings:mimas-3-to-1": 1,
+    "why-rings:a-ring-with-a-prediction": 1,
+    "why-rings:the-ring-after-the-run": 1
+   },
+   "visited": [
+    "a-pass-with-a-prediction",
+    "a-ring-with-a-prediction",
+    "mimas-3-to-1",
+    "phobos-predict",
+    "phobos-where",
+    "rings-and-limits",
+    "saturn-ice-limit",
+    "sl9-limits",
+    "the-clump-after-the-pass",
+    "the-ring-after-the-run",
+    "what-rings-tell",
+    "what-the-formula-assumes",
+    "where-the-gap-falls",
+    "why-two-limits"
+   ],
+   "stepIndex": 13,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-why-rings",
+  "record": {
+   "ids": [
+    "golden-why-rings"
+   ],
+   "rows": [
+    [
+     "golden-why-rings",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "9a1fcb3977ddad2b67f7e42d991076e81647b538e3b76f860789d656587ffa56"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "phobos-predict",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "saturn-ice-limit",
+     "value": "134.4",
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-formula-assumes",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "a-pass-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-clump-after-the-pass",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "mimas-3-to-1",
+     "value": "89.2",
+     "locale": "en"
+    },
+    {
+     "sid": "a-ring-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-ring-after-the-run",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-two-limits",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "phobos-predict",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "saturn-ice-limit",
+     "value": "134.4",
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-formula-assumes",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "a-pass-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-clump-after-the-pass",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "mimas-3-to-1",
+     "value": "89.2",
+     "locale": "en"
+    },
+    {
+     "sid": "a-ring-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-ring-after-the-run",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-two-limits",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "9a1fcb3977ddad2b67f7e42d991076e81647b538e3b76f860789d656587ffa56",
+     "i": [
+      "golden-why-rings"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-why-rings",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "phobos-predict",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "saturn-ice-limit",
+     "value": "134.4",
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-formula-assumes",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "a-pass-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-clump-after-the-pass",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "mimas-3-to-1",
+     "value": "89.2",
+     "locale": "en"
+    },
+    {
+     "sid": "a-ring-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-ring-after-the-run",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-two-limits",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "advanced",
+    "a": null,
+    "r": null,
+    "fl": "en"
+   },
+   "answers": [
+    {
+     "sid": "phobos-predict",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "saturn-ice-limit",
+     "value": "134.4",
+     "locale": "en"
+    },
+    {
+     "sid": "what-the-formula-assumes",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "a-pass-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-clump-after-the-pass",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "mimas-3-to-1",
+     "value": "89.2",
+     "locale": "en"
+    },
+    {
+     "sid": "a-ring-with-a-prediction",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "the-ring-after-the-run",
+     "value": 1,
+     "locale": "en"
+    },
+    {
+     "sid": "why-two-limits",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    }
+   ]
+  }
+ }
+}

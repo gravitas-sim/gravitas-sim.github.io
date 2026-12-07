@@ -1814,7 +1814,7 @@ function readoutHtml(drawn) {
     ['readout.count.whiteDwarfs', white_dwarfs.length],
     ['readout.count.blackHoles', bh_list.length],
     ['readout.count.galaxies', galaxies.length],
-    ['readout.count.particles', particles.length],
+    ['readout.count.effects', particles.length, ' readout-effects'],
     ['readout.count.debris', debris.length],
   ].filter(([, n]) => n > 0);
 
@@ -1822,8 +1822,8 @@ function readoutHtml(drawn) {
     sections.push(
       `<ul class="readout-counts">${counts
         .map(
-          ([id, n]) =>
-            `<li class="readout-count"><b>${n}</b> <span>${escapeHtml(t(id))}</span></li>`
+          ([id, n, extra = '']) =>
+            `<li class="readout-count${extra}"><b>${n}</b> <span>${escapeHtml(t(id))}</span></li>`
         )
         .join('')}</ul>`
     );
