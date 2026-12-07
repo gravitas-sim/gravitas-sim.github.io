@@ -417,6 +417,42 @@ a separate polite live region, and only when the reader caused them.
 `e2e/accessibilityManual.spec.js` watches that region for six seconds of
 ordinary running and fails if it is written to more than once.
 
+### The scene as a table, and the actions as a list (Prompt 484)
+
+The sentence above holds no per-body numbers. The rail's **Scene table** (State
+section, beside the Bodies list) does: a native table with a caption, one row
+for each body (capped at 50 and searchable as the Bodies list is) with its name,
+kind, mass, distance to its primary and speed, in the units on screen, and the
+body's orbit in words in a disclosure of the row. A row's name is a button that
+selects the body. The table is a record of a moment, not a display: it is built
+when it is opened, when **Refresh table** is pressed and when the world pauses
+(`gravitasWorldPaused`), never on a timer, and it carries no live region. Its
+mass and speed are the strings the inspector prints for the body; its orbit
+sentences are the inspector's orbit rows (two-body, marked approximate where the
+model says so), the orbit geometry's periapsis, apoapsis and foci, the barycentre
+marker's pair and system and their distance from the body, and the overlay's own
+Roche and Hill sentences while those rings are drawn (`tests/sceneTable.test.js`
+holds each to its authority in physical and in simulation units). **Describe this
+orbit** writes the same sentences for the selected body. Inside a lesson both are
+off, so a held answer is never described.
+
+The same panel lists the sandbox's workspace actions, each with its key and a
+button that presses the same control (`tests/sandboxActions.test.js`). Run, pause,
+step ("stepped to <time>"), selection (name and kind), a merger and a periapsis
+or another armed event are announced once each, after the change settles, through
+the one polite region; a burst of steps is one announcement
+(`tests/sandboxAnnounce.test.js`, `e2e/a11ySweep.spec.js`). The primary task (load
+a scenario, find a planet, follow it, read its period, restart) is walked by keys
+alone and by single presses alone, at 1366 and 375 px in English and Spanish, as
+an internal inspection of the controls, not a session with a user.
+
+This makes the state legible and nothing more. It is not equivalent to watching
+the scene, no user of assistive technology has been consulted, the Spanish text
+has had no fluent reader's review, and the ruler's printed distance is still a
+reading to keep (`js/sandboxReading.js`), not a sentence of this list. The moons
+count in the canvas sentence is still a constant zero (`js/canvasSummary.js`), left
+for the change that is drawing small bodies.
+
 ## The sound
 
 The sandbox makes sound, and it is worth being exact about what kind of thing

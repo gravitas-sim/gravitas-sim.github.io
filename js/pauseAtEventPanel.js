@@ -400,6 +400,8 @@ export function hidePauseAtEventPanel() {
 function handleEvent(payload) {
   if (payload.type === 'fired') {
     say(t('pauseEvent.fired'), 'fired');
+    // Said through the live region, once, with what stopped (js/sandboxAnnounce.js).
+    import('./sandboxAnnounce.js').then(m => m.saidEvent(payload.event));
     // The stop is last, so no timeline change will follow; place the marker here.
     renderEventMarker({
       frameCount: getFrameCount(),
