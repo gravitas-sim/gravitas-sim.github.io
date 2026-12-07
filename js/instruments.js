@@ -162,6 +162,11 @@ export function bearingDegrees(from, to) {
   return (deg + 360) % 360;
 }
 
+/** The swing in distance, as a fraction of it, that makes a periapsis. */
+const PROMINENCE = 0.005;
+/** The range of distance over one revolution, as a fraction of its mean, below which an orbit has no clear periapsis. */
+const CLEAR_RANGE = 0.02;
+
 /**
  * A stopwatch that can be latched to a repeating event.
  *
@@ -198,8 +203,10 @@ export class LatchStopwatch {
     this.latchMode = 'manual';
     /** The body being latched to, by id. */
     this.latchTargetId = null;
-    this._lastRadius = null;
-    this._prevRadius = null;
+    this.latchBasis = null;
+    this._swing = null;
+    this._turn = null;
+    this._events = [];
     this._latchArmed = false;
   }
 
@@ -208,7 +215,11 @@ export class LatchStopwatch {
    * @param {number} dtSim - Simulated time since the last call
    */
   tick(dtSim) {
-    if (!this.running || !(dtSim > 0)) return;
+    // While latched the clock keeps time from the moment of the latch, running
+    // or not: a lap is placed at the sample that began it, which was taken before
+    // the first lap was known to have begun.
+    if ((!this.running && this.latchMode !== 'periapsis') || !(dtSim > 0))
+      return;
     this.now += dtSim;
   }
 
@@ -246,56 +257,193 @@ export class LatchStopwatch {
   }
 
   /**
-   * Latch onto a body's periapsis passages.
+   * Latch onto a body's orbit, timing it from its periapsis passages where it
+   * has a clear one and once around where it does not.
    *
    * @param {number|null} id - The body's id, or null to go back to manual
    */
   latchTo(id) {
     this.latchTargetId = id ?? null;
     this.latchMode = id == null ? 'manual' : 'periapsis';
-    this._lastRadius = null;
-    this._prevRadius = null;
+    /** What the laps are timed by once known: 'periapsis' or 'angle'. */
+    this.latchBasis = null;
+    this._swing = null;
+    this._turn = null;
+    this._events = [];
     this._latchArmed = false;
   }
 
   /**
-   * Feed the latch the body's current distance from its primary.
-   *
-   * A periapsis is a local minimum in that distance, which is detectable from
-   * three consecutive samples and nothing else: no orbital elements, no
-   * assumption that the orbit is closed, and nothing that stops working when
-   * the orbit is being perturbed. The first detection starts the interval and
-   * each one after it closes the previous interval and opens the next, so the
-   * reading is the time from one periapsis to the next.
+   * Feed the latch the body's distance from its primary, for a caller that has
+   * no direction to give. Only periapsis passages can be timed from a distance,
+   * so this commits the latch to them.
    *
    * @param {number} radius - Distance from the primary now
-   * @returns {boolean} True on the frame a passage was detected
+   * @returns {boolean} True on the frame a passage was confirmed
    */
   feedRadius(radius) {
     if (this.latchMode !== 'periapsis' || !Number.isFinite(radius))
       return false;
-    const a = this._prevRadius;
-    const b = this._lastRadius;
-    this._prevRadius = b;
-    this._lastRadius = radius;
-    if (a === null || b === null) return false;
-    // Strict on one side and non-strict on the other, so a body sitting at a
-    // constant radius - a circular orbit sampled at exactly its own period, or
-    // a body that has stopped - cannot fire the latch every frame.
-    if (!(b < a && b <= radius)) return false;
+    this.latchBasis = 'periapsis';
+    const at = this._swingStep(radius, this.now);
+    return at === null ? false : this._periapsisAt(at);
+  }
+
+  /**
+   * Feed the latch where the body is about its primary.
+   *
+   * A periapsis is the lowest point of a swing in the distance that is at least
+   * PROMINENCE of the distance each way: a wobble smaller than that is not a
+   * periapsis, whatever its three nearest samples look like. An orbit that
+   * swings less than CLEAR_RANGE over its first revolution has no periapsis
+   * worth the name (Mars's nearly circular orbit moves 0.16 percent), so it is
+   * timed once around instead: the lap is the time for the body to sweep a full
+   * turn about the primary, from where the latch began, wherever the orbit lies.
+   * A passage or a turn is placed between frames, not on the frame after it.
+   *
+   * @param {number} dx - The body's x relative to its primary
+   * @param {number} dy - The body's y relative to its primary
+   * @returns {boolean} True on the frame a lap boundary was found
+   */
+  feedPosition(dx, dy) {
+    if (this.latchMode !== 'periapsis') return false;
+    const r = Math.hypot(dx, dy);
+    if (!Number.isFinite(r) || !(r > 0)) return false;
+    const th = Math.atan2(dy, dx);
+    const t = this.now;
+    let fired = false;
+    const t0 = this._turn;
+    if (!t0) {
+      this._turn = {
+        startNow: t,
+        angle: 0,
+        theta: th,
+        prevAbs: 0,
+        prevNow: t,
+        turns: 1,
+        lo: r,
+        hi: r,
+      };
+    } else {
+      let d = th - t0.theta;
+      if (d > Math.PI) d -= 2 * Math.PI;
+      else if (d <= -Math.PI) d += 2 * Math.PI;
+      t0.angle += d;
+      t0.theta = th;
+      t0.lo = Math.min(t0.lo, r);
+      t0.hi = Math.max(t0.hi, r);
+    }
+    const at = this._swingStep(r, t);
+    if (at !== null) this._events.push(at);
+
+    const turn = this._turn;
+    const abs = Math.abs(turn.angle);
+    if (this.latchBasis === null && abs >= 2 * Math.PI) {
+      const range = (turn.hi - turn.lo) / ((turn.hi + turn.lo) / 2);
+      this.latchBasis = range >= CLEAR_RANGE ? 'periapsis' : 'angle';
+      if (this.latchBasis === 'periapsis') {
+        for (const e of this._events) fired = this._periapsisAt(e) || fired;
+        this._events = [];
+      }
+    } else if (this.latchBasis === 'periapsis' && at !== null) {
+      fired = this._periapsisAt(at);
+      this._events = [];
+    }
+    if (this.latchBasis === 'angle') {
+      while (abs >= turn.turns * 2 * Math.PI) {
+        const span = abs - turn.prevAbs;
+        const frac =
+          span > 0 ? (turn.turns * 2 * Math.PI - turn.prevAbs) / span : 1;
+        const tc = turn.prevNow + frac * (t - turn.prevNow);
+        if (!this._latchArmed) {
+          this._latchArmed = true;
+          this.markedAt = turn.startNow;
+        }
+        const lap = tc - this.markedAt;
+        if (lap > 0) {
+          this.laps.unshift(lap);
+          this.laps.length = Math.min(this.laps.length, 5);
+        }
+        this.markedAt = tc;
+        this.stoppedAt = null;
+        this.running = true;
+        turn.turns += 1;
+        fired = true;
+      }
+    }
+    turn.prevAbs = abs;
+    turn.prevNow = t;
+    return fired;
+  }
+
+  /**
+   * One step of the swing detector: the time of a periapsis that has just been
+   * confirmed, or null. A confirmed minimum has a fall of at least the
+   * prominence behind it and a rise of at least the prominence after it.
+   *
+   * @param {number} r - Distance now
+   * @param {number} t - Clock now
+   * @returns {?number} The clock at the lowest sample of a confirmed swing
+   */
+  _swingStep(r, t) {
+    const h = PROMINENCE * r;
+    let s = this._swing;
+    if (!s) {
+      this._swing = { dir: 0, lo: { r, t }, hi: { r, t } };
+      return null;
+    }
+    if (s.dir === 0) {
+      if (r < s.lo.r) s.lo = { r, t };
+      if (r > s.hi.r) s.hi = { r, t };
+      if (r - s.lo.r >= h) {
+        s.dir = 1;
+        s.ext = { r, t };
+      } else if (s.hi.r - r >= h) {
+        s.dir = -1;
+        s.ext = { r, t };
+      }
+      return null;
+    }
+    if (s.dir === 1) {
+      if (r > s.ext.r) s.ext = { r, t };
+      else if (s.ext.r - r >= h) {
+        s.dir = -1;
+        s.ext = { r, t };
+      }
+      return null;
+    }
+    if (r < s.ext.r) s.ext = { r, t };
+    else if (r - s.ext.r >= h) {
+      const at = s.ext.t;
+      s.dir = 1;
+      s.ext = { r, t };
+      return at;
+    }
+    return null;
+  }
+
+  /**
+   * A periapsis was confirmed at clock time `at`: the first starts the
+   * interval and each one after it closes the previous interval and opens the
+   * next, so the reading is the time from one periapsis to the next.
+   *
+   * @param {number} at - When the lowest sample was taken
+   * @returns {boolean} True
+   */
+  _periapsisAt(at) {
     if (!this._latchArmed) {
       this._latchArmed = true;
-      this.markedAt = this.now;
+      this.markedAt = at;
       this.stoppedAt = null;
       this.running = true;
       return true;
     }
-    const lap = this.now - this.markedAt;
+    const lap = at - this.markedAt;
     if (lap > 0) {
       this.laps.unshift(lap);
       this.laps.length = Math.min(this.laps.length, 5);
     }
-    this.markedAt = this.now;
+    this.markedAt = at;
     this.stoppedAt = null;
     return true;
   }

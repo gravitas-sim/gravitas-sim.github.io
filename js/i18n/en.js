@@ -183,7 +183,7 @@ export const EN = {
   'rail.stopwatchMark.hint': 'Start timing from now',
   'rail.stopwatchStop.hint': 'Freeze the current reading',
   'rail.stopwatchLatch.hint':
-    "Latch onto the selected body's periapsis passages, so each lap is one orbit measured from closest approach",
+    "Latch onto the selected body's orbit, so each lap is one orbit: measured from closest approach where the orbit has one, and once around where it is nearly circular",
   'rail.stopwatchReset.hint': 'Back to zero',
   'rail.record.hint':
     'Record a clip of the simulation as it runs: an MP4 where the browser can encode one, a WebM where it cannot. The scenario name, the scale bar and the simulated clock are burned into every frame, so the clip documents itself in a slide. Recording stops itself at 3 minutes or 80 MB, whichever comes first.',

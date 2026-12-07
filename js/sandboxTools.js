@@ -351,8 +351,9 @@ export function tickSandboxTools(dtSim) {
   }
   const primary = dominantPrimary(target);
   if (!primary) return;
-  watch.feedRadius(
-    Math.hypot(target.pos.x - primary.pos.x, target.pos.y - primary.pos.y)
+  watch.feedPosition(
+    target.pos.x - primary.pos.x,
+    target.pos.y - primary.pos.y
   );
 }
 
@@ -855,9 +856,12 @@ export function stopwatchRows() {
   const rows = [
     {
       label: target
-        ? t('instrument.stopwatch.latched', {
-            body: target.name || t('instrument.stopwatch.body'),
-          })
+        ? t(
+            watch.latchBasis === 'angle' && stepWordsReady()
+              ? 'instrument.stopwatch.latchedAngle'
+              : 'instrument.stopwatch.latched',
+            { body: target.name || t('instrument.stopwatch.body') }
+          )
         : t('instrument.stopwatch'),
       value:
         elapsed === null

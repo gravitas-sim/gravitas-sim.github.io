@@ -254,3 +254,91 @@ describe('latching the stopwatch to periapsis', () => {
     expect(watch.feedRadius(1)).toBe(false);
   });
 });
+
+describe('the stopwatch on an orbit it can see in two dimensions', () => {
+  /**
+   * Run a body on an ellipse about the origin and feed the latch its position.
+   * @param {LatchStopwatch} watch - The clock
+   * @param {object} o - period, eccentricity, step, span, ripple, retrograde
+   * @returns {void}
+   */
+  const run = (
+    watch,
+    { period, e, dt, span, ripple = 0, retrograde = false, phase = 0 }
+  ) => {
+    for (let t = 0; t < span; t += dt) {
+      const M = (2 * Math.PI * (t + phase)) / period;
+      // The eccentric anomaly, by a few Newton steps: enough for a test.
+      let E = M;
+      for (let i = 0; i < 8; i++)
+        E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+      const a = 100;
+      const x = a * (Math.cos(E) - e);
+      const y = a * Math.sqrt(1 - e * e) * Math.sin(E) * (retrograde ? -1 : 1);
+      const wobble = 1 + ripple * Math.sin(37 * t + 1.3 * Math.sin(11 * t));
+      watch.tick(dt);
+      watch.feedPosition(x * wobble, y * wobble);
+    }
+  };
+
+  test('a nearly circular orbit is timed once around, not by noise in its radius', () => {
+    // Mars's orbit swings 0.16 percent in distance; a wobble of 0.1 percent
+    // makes many local minima per orbit, none of them a periapsis.
+    const watch = new LatchStopwatch();
+    watch.latchTo(4);
+    run(watch, { period: 40, e: 0.0016, dt: 0.1, span: 200, ripple: 0.001 });
+    expect(watch.latchBasis).toBe('angle');
+    expect(watch.laps.length).toBeGreaterThanOrEqual(3);
+    for (const lap of watch.laps) expect(lap).toBeCloseTo(40, 1);
+  });
+
+  test('a clear periapsis is timed from periapsis, and a ripple of a tenth of a percent adds no lap', () => {
+    const watch = new LatchStopwatch();
+    watch.latchTo(5);
+    run(watch, { period: 40, e: 0.3, dt: 0.05, span: 260, ripple: 0.001 });
+    expect(watch.latchBasis).toBe('periapsis');
+    expect(watch.laps.length).toBeGreaterThanOrEqual(3);
+    // The ripple moves the lowest sample a little (a flat minimum), not by a
+    // whole lap: within a half unit of the 40, and never a second lap.
+    for (const lap of watch.laps) expect(lap).toBeCloseTo(40, 0);
+  });
+
+  test('the answer does not depend on where in its orbit the latch begins', () => {
+    for (const phase of [0, 7, 19, 33]) {
+      const watch = new LatchStopwatch();
+      watch.latchTo(6);
+      run(watch, { period: 40, e: 0.0016, dt: 0.1, span: 200, phase });
+      for (const lap of watch.laps) expect(lap).toBeCloseTo(40, 1);
+      const eccentric = new LatchStopwatch();
+      eccentric.latchTo(6);
+      run(eccentric, { period: 40, e: 0.4, dt: 0.05, span: 200, phase });
+      for (const lap of eccentric.laps) expect(lap).toBeCloseTo(40, 1);
+    }
+  });
+
+  test('a body going the other way round is timed the same', () => {
+    const watch = new LatchStopwatch();
+    watch.latchTo(8);
+    run(watch, { period: 40, e: 0.0016, dt: 0.1, span: 200, retrograde: true });
+    expect(watch.laps.length).toBeGreaterThanOrEqual(3);
+    for (const lap of watch.laps) expect(lap).toBeCloseTo(40, 1);
+  });
+
+  test('a coarse step still finds the lap between frames', () => {
+    const watch = new LatchStopwatch();
+    watch.latchTo(9);
+    run(watch, { period: 40, e: 0.0016, dt: 3.7, span: 400 });
+    expect(watch.laps.length).toBeGreaterThanOrEqual(3);
+    for (const lap of watch.laps) expect(lap).toBeCloseTo(40, 0);
+  });
+
+  test('a body that does not move gives no lap', () => {
+    const watch = new LatchStopwatch();
+    watch.latchTo(2);
+    for (let i = 0; i < 300; i++) {
+      watch.tick(0.1);
+      watch.feedPosition(100, 0);
+    }
+    expect(watch.laps.length).toBe(0);
+  });
+});
