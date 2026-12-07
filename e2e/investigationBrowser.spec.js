@@ -267,13 +267,16 @@ test.describe('filtering', () => {
     // Moons of the Giants a fourth (Prompt 206, D-R10-206-09). The Clock That
     // Drifts is a fifth (Prompt 226): its summary says a second planet near a
     // resonance makes a transit time run early and late.
+    // The list keeps catalog order, which is registration order, not a sort by
+    // length: Why Rings? has a file of its own and is registered after the
+    // satellite lessons, so it follows The Gaps in the Belt.
     await search.fill('resonance');
     await expect
       .poll(() => shownIds(page))
       .toEqual([
         'when-orbits-lock',
-        'why-rings',
         'the-gaps-in-the-belt',
+        'why-rings',
         'moons-of-the-giants',
         'the-clock-that-drifts',
       ]);

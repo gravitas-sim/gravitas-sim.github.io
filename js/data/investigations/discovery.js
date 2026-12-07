@@ -730,16 +730,6 @@ export const DISCOVERY = {
     },
     courseLevel: 'majors',
   },
-  'why-rings': {
-    audience: 'intro',
-    mathematics: 'algebra',
-    prerequisites: [],
-    textbook: {
-      chapter: 12,
-      section: '12.5',
-    },
-    courseLevel: 'survey',
-  },
   'tides-that-move-the-moon': {
     audience: 'intro',
     mathematics: 'algebra',
@@ -777,6 +767,16 @@ export const DISCOVERY = {
     textbook: {
       chapter: 13,
       section: null,
+    },
+    courseLevel: 'survey',
+  },
+  'why-rings': {
+    audience: 'intro',
+    mathematics: 'algebra',
+    prerequisites: [],
+    textbook: {
+      chapter: 12,
+      section: '12.5',
     },
     courseLevel: 'survey',
   },
