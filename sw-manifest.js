@@ -15,8 +15,8 @@
 // instructor modules, three.js, the 3-D lab, the mission lab, the Sky Lab, the
 // Library and the data tables. A missing one costs that surface its offline
 // copy, and the next open fetches only what is missing.
-self.__GRAVITAS_CACHE_VERSION = 'gravitas-57485764adae';
-self.__GRAVITAS_PRECACHE_BYTES = 20869356;
+self.__GRAVITAS_CACHE_VERSION = 'gravitas-651a3c6b3bc7';
+self.__GRAVITAS_PRECACHE_BYTES = 20869383;
 self.__GRAVITAS_PRECACHE_CORE = [
   './css/chrome.css',
   './css/components.css',
