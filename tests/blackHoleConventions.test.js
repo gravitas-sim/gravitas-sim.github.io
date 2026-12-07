@@ -21,7 +21,12 @@ import { describe, test, expect, beforeAll, afterAll } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import { setLocale, t } from '../js/i18n/index.js';
 import { ENVIRONMENT, createAppearance } from '../js/blackHole/appearance.js';
-import { drawBlackHole, annotations, DRAWN } from '../js/blackHole/render.js';
+import {
+  DISK_OUTER_GRAVITATIONAL_RADII,
+  ISCO_GRAVITATIONAL_RADII,
+} from '../js/blackHole/geometry.js';
+import * as renderer from '../js/blackHole/render.js';
+const { drawBlackHole, annotations, DRAWN } = renderer;
 import {
   CONVENTIONS,
   DISC_SCALE,
@@ -34,6 +39,7 @@ import {
   conventionSentences,
   discFor,
   drawOverlay,
+  useRenderer,
   getDiscScale,
   lowTierNotes,
   markTag,
@@ -103,6 +109,8 @@ const spec = extra => ({
   time: 0,
   ...extra,
 });
+
+useRenderer(renderer);
 
 describe('the list', () => {
   beforeAll(() => setLocale('en', { persist: false }));
@@ -231,6 +239,11 @@ describe('the disc on screen', () => {
 
   test('to scale puts the inner edge at 3 horizon radii and the outer at 30', () => {
     expect(TO_SCALE_EDGES).toEqual({ inner: 3, outer: 30 });
+    // conventions.js holds 6 and 60 itself (to load apart from the drawing).
+    expect(TO_SCALE_EDGES).toEqual({
+      inner: ISCO_GRAVITATIONAL_RADII / 2,
+      outer: DISK_OUTER_GRAVITATIONAL_RADII / 2,
+    });
     const disc = discFor(MIN_TO_SCALE_HORIZON_PX, DISC_SCALE.TO_SCALE);
     expect(disc.mode).toBe(DISC_SCALE.TO_SCALE);
     expect(disc.edges).toEqual({ inner: 3, outer: 30 });
@@ -358,7 +371,7 @@ describe('the low tier says what it turned off', () => {
 
   test('and the Spanish says it too', async () => {
     await setLocale('es', { persist: false });
-    expect(lowTierNotes('low', 2)[0]).toBe(ES_BHCONVENTIONS['bhConv.lowTier']);
+    expect(lowTierNotes('low', 2)[0]).toBe(t('bhConv.lowTier'));
     expect(t('bhConv.lowTier')).toMatch(/desplazamiento/);
     await setLocale('en', { persist: false });
   });

@@ -1512,4 +1512,10 @@ export const EN = {
     'Reload to finish updating. Your place in the investigation is kept.',
   'update.dismiss.label': 'Not now',
   'update.dismiss.hint': 'Keep the current version for now',
+  // The two sentences of the black hole conventions that a scene with holes needs
+  // before anything is selected (js/bodyDraw.js); the rest are in ./en.bhConventions.js.
+  'bhConv.lowTier':
+    'Low quality tier: the star displacement around compact objects and the wave overlay are off, and the black hole disk is drawn plainly, to keep the frame rate',
+  'bhConv.summary.short':
+    'Black holes here are drawn with conventions: the horizon and disk are compressed in size, the bright side is a bounded model, and colors, jets and the star displacement are illustration. Nothing relativistic is shown. Select a black hole for the full list',
 };

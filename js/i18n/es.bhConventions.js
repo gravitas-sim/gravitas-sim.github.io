@@ -43,9 +43,5 @@ export const ES_BHCONVENTIONS = {
     'No se dibujan ni se calculan la lente gravitacional, el corrimiento al rojo ni la dilatación del tiempo. No se añade nada relativista a la imagen.',
   'bhConv.caption.notShown':
     'No se muestra lente gravitacional, corrimiento al rojo ni dilatación del tiempo',
-  'bhConv.lowTier':
-    'Nivel de calidad bajo: el desplazamiento de estrellas alrededor de los objetos compactos y la superposición de ondas están apagados, y el disco del agujero negro se dibuja de forma sencilla, para mantener la fluidez',
-  'bhConv.summary.short':
-    'Los agujeros negros de aquí se dibujan con convenciones: el horizonte y el disco tienen el tamaño comprimido, el lado brillante es un modelo acotado, y los colores, los chorros y el desplazamiento de estrellas son ilustración. No se muestra nada relativista. Selecciona un agujero negro para ver la lista completa',
   'bhConv.summary.row': '{label} ({status}): {text}',
 };

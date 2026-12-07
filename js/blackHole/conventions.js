@@ -40,11 +40,6 @@ import { EN_BHCONVENTIONS } from '../i18n/en.bhConventions.js';
 import { ES_BHCONVENTIONS } from '../i18n/es.bhConventions.js';
 import { BH_RADIUS_BASE } from '../physics.js';
 import { TINT_REACH_RADII } from '../utils.js';
-import {
-  ISCO_GRAVITATIONAL_RADII,
-  DISK_OUTER_GRAVITATIONAL_RADII,
-} from './geometry.js';
-import { DRAWN, annotations, drawHorizonBoundary } from './render.js';
 
 registerMessages('en', EN_BHCONVENTIONS);
 registerMessages('es', ES_BHCONVENTIONS);
@@ -66,9 +61,14 @@ export const DISC_SCALE = Object.freeze({
 const GM_PER_HORIZON_RADIUS = 2;
 
 /**
- * The to-scale disc's edges in drawn horizon radii: 3 and 30. Derived from the
- * geometry module's 6 and 60 gravitational radii, so the two cannot drift.
+ * The disc's edges in gravitational radii: the innermost stable orbit and the
+ * outer edge. Held here, not imported, so this module shares no code with the
+ * drawing and the two load apart; a test pins them to geometry.js.
  */
+const ISCO_GRAVITATIONAL_RADII = 6;
+const DISK_OUTER_GRAVITATIONAL_RADII = 60;
+
+/** The to-scale disc's edges in drawn horizon radii: 3 and 30. */
 export const TO_SCALE_EDGES = Object.freeze({
   inner: ISCO_GRAVITATIONAL_RADII / GM_PER_HORIZON_RADIUS,
   outer: DISK_OUTER_GRAVITATIONAL_RADII / GM_PER_HORIZON_RADIUS,
@@ -86,6 +86,16 @@ export const DISPLACEMENT_FLOOR_PX = 24;
 
 /** The bounds of the Doppler weight (js/blackHole/geometry.js dopplerWeight). */
 const DOPPLER_BOUNDS = Object.freeze({ low: 0.35, high: 2.2 });
+
+/**
+ * The renderer (js/blackHole/render.js), handed over by the code that loads
+ * both: importing it here would make it a chunk shared with this module and add
+ * a start-up request for the stub in front of it.
+ */
+let render = null;
+export function useRenderer(renderer) {
+  render = renderer;
+}
 
 let requested = DISC_SCALE.COMPRESSED;
 
@@ -139,11 +149,11 @@ const fixed = (n, digits) =>
 function params(disc) {
   return {
     base: BH_RADIUS_BASE,
-    inner: fixed(disc?.edges ? disc.edges.inner : DRAWN.innerEdge, 2),
-    outer: fixed(disc?.edges ? disc.edges.outer : DRAWN.outerEdge, 1),
-    ratio: fixed(DRAWN.drawnRatio, 1),
+    inner: fixed(disc?.edges ? disc.edges.inner : render.DRAWN.innerEdge, 2),
+    outer: fixed(disc?.edges ? disc.edges.outer : render.DRAWN.outerEdge, 1),
+    ratio: fixed(render.DRAWN.drawnRatio, 1),
     isco: ISCO_GRAVITATIONAL_RADII / GM_PER_HORIZON_RADIUS,
-    model: DRAWN.modelRatio,
+    model: render.DRAWN.modelRatio,
     px: MIN_TO_SCALE_HORIZON_PX,
     low: DOPPLER_BOUNDS.low,
     high: DOPPLER_BOUNDS.high,
@@ -295,14 +305,15 @@ export function drawOverlay(ctx, spec) {
   ctx.save();
   // The one boundary the picture is allowed to show, and only here: a dashed
   // line at the silhouette's edge (drawHorizonBoundary says why).
-  drawHorizonBoundary(ctx, at, unit, cv);
+  render.drawHorizonBoundary(ctx, at, unit, cv);
 
   // A part of a to-scale disc can lie off the canvas; its mark is brought in
   // along the same ray, no nearer than the disc's inner edge. Top of the
   // screen first: the world's y runs up the screen.
   const reach = 0.4 * Math.min(width, height);
-  const inner = (disc?.edges?.inner ?? DRAWN.innerEdge) * unit * zoom;
-  const marks = annotations(appearance, unit, disc?.edges ?? undefined)
+  const inner = (disc?.edges?.inner ?? render.DRAWN.innerEdge) * unit * zoom;
+  const marks = render
+    .annotations(appearance, unit, disc?.edges ?? undefined)
     .map(mark => {
       const d = Math.hypot(mark.x, mark.y) * zoom;
       const pull = d > reach && reach > inner ? reach / d : 1;

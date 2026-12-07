@@ -1513,4 +1513,10 @@ export const ES = {
     'Recarga para terminar de actualizar. Se conserva tu punto en la investigación.',
   'update.dismiss.label': 'Ahora no',
   'update.dismiss.hint': 'Mantener la versión actual por ahora',
+  // The two sentences of the black hole conventions that a scene with holes needs
+  // before anything is selected (js/bodyDraw.js); the rest are in ./es.bhConventions.js.
+  'bhConv.lowTier':
+    'Nivel de calidad bajo: el desplazamiento de estrellas alrededor de los objetos compactos y la superposición de ondas están apagados, y el disco del agujero negro se dibuja de forma sencilla, para mantener la fluidez',
+  'bhConv.summary.short':
+    'Los agujeros negros de aquí se dibujan con convenciones: el horizonte y el disco tienen el tamaño comprimido, el lado brillante es un modelo acotado, y los colores, los chorros y el desplazamiento de estrellas son ilustración. No se muestra nada relativista. Selecciona un agujero negro para ver la lista completa',
 };

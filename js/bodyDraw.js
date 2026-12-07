@@ -72,29 +72,41 @@ registerMessages('es', ES_GIANTS);
 // which is a frame or two on a cold load and nothing on a warm one.
 let blackHoleRenderer = null;
 // What each part of the picture is (js/blackHole/conventions.js): the words of
-// the "Explain this view" labels, the description and the low-tier note, and
-// the choice of disc. It loads with the renderer and has no part in drawing
-// the plain mark, so a hole drawn before it arrives is simply unlabeled.
+// the "Explain this view" labels and of the inspector's list, and the choice
+// of disc. It is fetched only when one of those is wanted (a hole selected,
+// the labels switched on), not with the renderer: the compressed disc needs
+// none of it, so a scene that merely has a hole in it does not pay for it.
 let blackHoleConventions = null;
+let conventionsPending = false;
+const ensureConventions = () => {
+  if (blackHoleConventions || conventionsPending) return blackHoleConventions;
+  conventionsPending = true;
+  Promise.all([
+    import('./blackHole/conventions.js'),
+    import('./blackHole/render.js'),
+  ])
+    .then(([m, renderer]) => {
+      m.useRenderer(renderer);
+      blackHoleConventions = m;
+    })
+    .catch(() => (conventionsPending = false));
+  return null;
+};
+// Said beside the notes on a thinned crowd while a hole, neutron star or white
+// dwarf is in the scene (its words are in the start-up catalog).
+addSceneNotes(() =>
+  currentTier() === 'low' &&
+  bh_list.length + neutron_stars.length + white_dwarfs.length > 0
+    ? [t('bhConv.lowTier')]
+    : []
+);
 let blackHoleRendererPending = false;
 const ensureBlackHoleRenderer = () => {
   if (blackHoleRenderer || blackHoleRendererPending) return blackHoleRenderer;
   blackHoleRendererPending = true;
-  Promise.all([
-    import('./blackHole/render.js'),
-    import('./blackHole/conventions.js'),
-  ])
-    .then(([renderer, conventions]) => {
-      blackHoleConventions = conventions;
-      // The tier note is the scene's to say, beside the notes on a thinned
-      // crowd; it is said while a hole, neutron star or white dwarf is in it.
-      addSceneNotes(() =>
-        conventions.lowTierNotes(
-          currentTier(),
-          bh_list.length + neutron_stars.length + white_dwarfs.length
-        )
-      );
-      blackHoleRenderer = renderer;
+  import('./blackHole/render.js')
+    .then(m => {
+      blackHoleRenderer = m;
     })
     .catch(() => {
       // Leave it null: the simple mark is a complete, honest drawing of a
@@ -208,8 +220,7 @@ export function lightingNotes(o) {
  * @returns {?{title: string, intro: string, rows: object[]}}
  */
 export function blackHoleConventionList(hole) {
-  ensureBlackHoleRenderer();
-  const words = blackHoleConventions;
+  const words = ensureConventions();
   if (!words) return null;
   return {
     title: t('bhConv.title'),
@@ -229,17 +240,14 @@ export function blackHoleConventionList(hole) {
  * @returns {string[]} Sentences
  */
 export function blackHoleNotes(hole) {
-  if (!hole && bh_list.length === 0) return [];
-  ensureBlackHoleRenderer();
-  const words = blackHoleConventions;
+  if (!hole) return bh_list.length ? [`${t('bhConv.summary.short')}.`] : [];
+  const words = ensureConventions();
   if (!words) return [];
-  return hole
-    ? words
-        .conventionSentences(
-          words.discFor(hole.radius * ((state && state.zoom) || 1))
-        )
-        .map(sentence => `${sentence}.`.replace(/\.\.$/, '.'))
-    : [words.shortSentence()];
+  return words
+    .conventionSentences(
+      words.discFor(hole.radius * ((state && state.zoom) || 1))
+    )
+    .map(sentence => `${sentence}.`.replace(/\.\.$/, '.'));
 }
 
 /** Markings, when the level allows them and the look has them. */
@@ -1223,6 +1231,7 @@ function drawBlackHole(o, ctx) {
   // "Explain this view": labels on the parts of the picture. Off unless
   // asked for, because a diagram covered in captions is not a sandbox. Each
   // part says what it is: to a stated scale, modeled, or illustration.
+  if (renderer && physicsSettings.bh_explain_view) ensureConventions();
   if (
     renderer &&
     blackHoleConventions &&

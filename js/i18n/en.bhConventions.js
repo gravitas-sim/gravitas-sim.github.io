@@ -41,9 +41,5 @@ export const EN_BHCONVENTIONS = {
   'bhConv.row.notShown.text':
     'Gravitational lensing, redshift and time dilation are not drawn or computed. Nothing relativistic is added to the picture.',
   'bhConv.caption.notShown': 'No lensing, redshift or time dilation is shown',
-  'bhConv.lowTier':
-    'Low quality tier: the star displacement around compact objects and the wave overlay are off, and the black hole disk is drawn plainly, to keep the frame rate',
-  'bhConv.summary.short':
-    'Black holes here are drawn with conventions: the horizon and disk are compressed in size, the bright side is a bounded model, and colors, jets and the star displacement are illustration. Nothing relativistic is shown. Select a black hole for the full list',
   'bhConv.summary.row': '{label} ({status}): {text}',
 };
