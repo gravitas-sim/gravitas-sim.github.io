@@ -3,6 +3,7 @@
   "ceilings": {
     "js/authoring/rules.js": 1640,
     "js/blackHoleWidgets.js": 1680,
+    "js/bodyDraw.js": 1507,
     "js/composerPage.js": 2528,
     "js/coursePage.js": 2192,
     "js/darkMatterWidgets.js": 2328,

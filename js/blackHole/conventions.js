@@ -38,7 +38,7 @@
 import { t, registerMessages } from '../i18n/index.js';
 import { EN_BHCONVENTIONS } from '../i18n/en.bhConventions.js';
 import { ES_BHCONVENTIONS } from '../i18n/es.bhConventions.js';
-import { BH_RADIUS_BASE } from '../engine/bodies.js';
+import { BH_RADIUS_BASE } from '../physics.js';
 import { TINT_REACH_RADII } from '../utils.js';
 import {
   ISCO_GRAVITATIONAL_RADII,
