@@ -1,10 +1,11 @@
-import { describe, test, expect, beforeEach } from '@jest/globals';
+import { describe, test, expect, beforeEach, beforeAll } from '@jest/globals';
 import {
   niceLength,
   niceScaleLength,
   angleAtVertex,
   bearingDegrees,
   LatchStopwatch,
+  loadLapTiming,
 } from '../js/instruments.js';
 import { AU_METERS } from '../js/constants.js';
 
@@ -181,6 +182,8 @@ describe('the stopwatch', () => {
 });
 
 describe('latching the stopwatch to periapsis', () => {
+  beforeAll(() => loadLapTiming());
+
   /**
    * Drive the latch with a body on a circular-plus-radial-oscillation orbit:
    * a distance that dips to a minimum once per period, which is all a periapsis
@@ -256,6 +259,8 @@ describe('latching the stopwatch to periapsis', () => {
 });
 
 describe('the stopwatch on an orbit it can see in two dimensions', () => {
+  beforeAll(() => loadLapTiming());
+
   /**
    * Run a body on an ellipse about the origin and feed the latch its position.
    * @param {LatchStopwatch} watch - The clock

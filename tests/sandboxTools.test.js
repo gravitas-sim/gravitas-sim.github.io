@@ -32,6 +32,7 @@ import {
   world_to_screen,
 } from '../js/physics.js';
 import { SIM_UNITS_PER_AU } from '../js/units.js';
+import { loadLapTiming } from '../js/instruments.js';
 import { AU_METERS } from '../js/constants.js';
 
 // The sandbox measurement tools. Everything here is about the numbers the tools
@@ -233,6 +234,8 @@ describe('dragging a handle', () => {
 });
 
 describe('latching the stopwatch to a body in the simulation', () => {
+  beforeAll(() => loadLapTiming());
+
   /** A star at the origin with one planet on an eccentric orbit. */
   const buildSystem = (a = 150, e = 0.5) => {
     clearWorld();
