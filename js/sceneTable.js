@@ -43,18 +43,21 @@ import { selectBodyInScene } from './widgetRuntime.js';
 import { formatDistance, formatTime } from './units.js';
 import { getSimClock } from './timeline.js';
 import { ACTIONS, inLesson, runAction } from './sandboxActions.js';
+import * as orbit from './inspectorOrbit.js';
+import * as geometry from './orbitGeometry.js';
+import * as settings from './twoBodySettings.js';
 
 /** The heavy modules, fetched with the first table and not before. */
 let deps = null;
 const loadDeps = () =>
   (deps ??= Promise.all([
     import('./inspectorView.js'),
-    import('./inspectorOrbit.js'),
-    import('./orbitGeometry.js'),
+    Promise.resolve(orbit),
+    Promise.resolve(geometry),
     import('./sceneStatement.js'),
     import('./overlayRings.js'),
     import('./physics.js'),
-    import('./twoBodySettings.js'),
+    Promise.resolve(settings),
   ]).then(([view, orbit, geometry, scene, rings, physics, settings]) => ({
     view,
     orbit,
