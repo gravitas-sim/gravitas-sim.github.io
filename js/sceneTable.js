@@ -145,7 +145,7 @@ export async function orbitSentences(body, type, say) {
   const pair = d.scene.markerPoint('pair', body);
   if (pair.center) {
     out.push(
-      say('orbit.barycentre.pair', {
+      say('orbit.barycenter.pair', {
         body: name,
         primary: pair.members[1]?.name || kindWord('Star'),
         d: formatDistance(
@@ -153,11 +153,11 @@ export async function orbitSentences(body, type, say) {
         ),
       })
     );
-  } else out.push(say('orbit.barycentre.noPair'));
+  } else out.push(say('orbit.barycenter.noPair'));
   const system = d.scene.markerPoint('system', body);
   if (system.center)
     out.push(
-      say('orbit.barycentre.system', {
+      say('orbit.barycenter.system', {
         n: system.members.length,
         body: name,
         d: formatDistance(

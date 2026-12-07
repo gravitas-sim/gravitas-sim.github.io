@@ -64,7 +64,7 @@ export const EN_BODIES = {
   'table.reason.search': 'for this search',
   'table.refreshed': 'Table refreshed: {shown} of {total} bodies.',
   'table.lesson':
-    'The Scene table is off inside a lesson, which holds some answers back. Close the lesson to use it.',
+    'The Scene table is off inside an investigation, which holds some answers back. Close the investigation to use it.',
   'describe.button': 'Describe this orbit',
   'describe.none': 'Select a body first, then describe its orbit.',
   'orbit.elements':
@@ -75,12 +75,12 @@ export const EN_BODIES = {
     'The ellipse has two foci {d} apart: one at {primary} and one empty.',
   'orbit.noApsides':
     'No periapsis, apoapsis or foci: there is no bound ellipse about a primary for this body.',
-  'orbit.barycentre.pair':
-    'The barycentre of {body} and {primary} is {d} from {body}.',
-  'orbit.barycentre.noPair':
-    'There is no pair barycentre: nothing pulls on this body.',
-  'orbit.barycentre.system':
-    'The barycentre of the {n} bodies of the system is {d} from {body}.',
+  'orbit.barycenter.pair':
+    'The barycenter of {body} and {primary} is {d} from {body}.',
+  'orbit.barycenter.noPair':
+    'There is no pair barycenter: nothing pulls on this body.',
+  'orbit.barycenter.system':
+    'The barycenter of the {n} bodies of the system is {d} from {body}.',
   'actions.title': 'Actions, their keys and one-press controls',
   'actions.caption':
     'Every action in the sandbox, the key that does it and a button that does the same. The keys - and = for speed and Shift with an arrow key keep their meanings.',

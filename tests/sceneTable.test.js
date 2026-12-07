@@ -177,7 +177,7 @@ describe('each sentence of the orbit equals its authority', () => {
     );
     const pair = scene.markerPoint('pair', earth.body);
     expect(sentences[3]).toBe(
-      say('orbit.barycentre.pair', {
+      say('orbit.barycenter.pair', {
         body: 'Earth',
         primary: pair.members[1].name,
         d: units.formatDistance(
@@ -190,7 +190,7 @@ describe('each sentence of the orbit equals its authority', () => {
     );
     const system = scene.markerPoint('system', earth.body);
     expect(sentences[4]).toBe(
-      say('orbit.barycentre.system', {
+      say('orbit.barycenter.system', {
         n: system.members.length,
         body: 'Earth',
         d: units.formatDistance(

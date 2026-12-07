@@ -385,6 +385,13 @@
       "test": "tests/motionInventory.test.js"
     },
     {
+      "file": "js/sandboxActions.js",
+      "kind": "raf",
+      "treatment": "once",
+      "what": "A frame's wait for a control the first press builds, and one frame before the edit form takes focus",
+      "reason": "Single deferred callbacks, bounded at about a second, not a loop; nothing on the page moves."
+    },
+    {
       "file": "js/skyPage.js",
       "kind": "raf",
       "treatment": "follows",

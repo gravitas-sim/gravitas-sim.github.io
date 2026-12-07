@@ -62,7 +62,7 @@ export const ES_BODIES = {
   'table.reason.search': 'para esta búsqueda',
   'table.refreshed': 'Tabla actualizada: {shown} de {total} cuerpos.',
   'table.lesson':
-    'La tabla de la escena está desactivada dentro de una lección, que retiene algunas respuestas. Cierra la lección para usarla.',
+    'La tabla de la escena está desactivada dentro de una investigación, que retiene algunas respuestas. Cierra la investigación para usarla.',
   'describe.button': 'Describir esta órbita',
   'describe.none': 'Selecciona primero un cuerpo y luego describe su órbita.',
   'orbit.elements':
@@ -73,11 +73,11 @@ export const ES_BODIES = {
     'La elipse tiene dos focos separados {d}: uno en {primary} y otro vacío.',
   'orbit.noApsides':
     'Sin periapsis, apoapsis ni focos: este cuerpo no tiene una elipse ligada respecto a un primario.',
-  'orbit.barycentre.pair':
+  'orbit.barycenter.pair':
     'El baricentro de {body} y {primary} está a {d} de {body}.',
-  'orbit.barycentre.noPair':
+  'orbit.barycenter.noPair':
     'No hay baricentro de pareja: nada tira de este cuerpo.',
-  'orbit.barycentre.system':
+  'orbit.barycenter.system':
     'El baricentro de los {n} cuerpos del sistema está a {d} de {body}.',
   'actions.title': 'Acciones, sus teclas y controles de una sola pulsación',
   'actions.caption':
