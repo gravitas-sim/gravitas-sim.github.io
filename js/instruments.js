@@ -162,6 +162,23 @@ export function bearingDegrees(from, to) {
   return (deg + 360) % 360;
 }
 
+/** The lap detector, fetched the first time a body is latched. */
+let lapTiming = null;
+
+/**
+ * Fetch the lap detector. A latch asks for it itself; a caller that needs it
+ * ready before the first frame can wait on this.
+ *
+ * @returns {Promise<object|null>} The module, or null if it could not load
+ */
+export function loadLapTiming() {
+  if (lapTiming) return Promise.resolve(lapTiming);
+  return import('./instruments/lapTiming.js').then(
+    m => (lapTiming = m),
+    () => null
+  );
+}
+
 /**
  * A stopwatch that can be latched to a repeating event.
  *
@@ -198,8 +215,10 @@ export class LatchStopwatch {
     this.latchMode = 'manual';
     /** The body being latched to, by id. */
     this.latchTargetId = null;
-    this._lastRadius = null;
-    this._prevRadius = null;
+    this.latchBasis = null;
+    this._swing = null;
+    this._turn = null;
+    this._events = [];
     this._latchArmed = false;
   }
 
@@ -208,7 +227,11 @@ export class LatchStopwatch {
    * @param {number} dtSim - Simulated time since the last call
    */
   tick(dtSim) {
-    if (!this.running || !(dtSim > 0)) return;
+    // While latched the clock keeps time from the moment of the latch, running
+    // or not: a lap is placed at the sample that began it, which was taken before
+    // the first lap was known to have begun.
+    if ((!this.running && this.latchMode !== 'periapsis') || !(dtSim > 0))
+      return;
     this.now += dtSim;
   }
 
@@ -246,57 +269,44 @@ export class LatchStopwatch {
   }
 
   /**
-   * Latch onto a body's periapsis passages.
+   * Latch onto a body's orbit, timing it from its periapsis passages where it
+   * has a clear one and once around where it does not.
    *
    * @param {number|null} id - The body's id, or null to go back to manual
    */
   latchTo(id) {
     this.latchTargetId = id ?? null;
     this.latchMode = id == null ? 'manual' : 'periapsis';
-    this._lastRadius = null;
-    this._prevRadius = null;
+    if (id != null && !lapTiming) loadLapTiming();
+    /** What the laps are timed by once known: 'periapsis' or 'angle'. */
+    this.latchBasis = null;
+    this._swing = null;
+    this._turn = null;
+    this._events = [];
     this._latchArmed = false;
   }
 
   /**
-   * Feed the latch the body's current distance from its primary.
-   *
-   * A periapsis is a local minimum in that distance, which is detectable from
-   * three consecutive samples and nothing else: no orbital elements, no
-   * assumption that the orbit is closed, and nothing that stops working when
-   * the orbit is being perturbed. The first detection starts the interval and
-   * each one after it closes the previous interval and opens the next, so the
-   * reading is the time from one periapsis to the next.
+   * Feed the latch the body's distance from its primary, for a caller that has
+   * no direction to give. Only periapsis passages can be timed from a distance,
+   * so this commits the latch to them. The detector is in js/instruments/lapTiming.js,
+   * loaded when a body is latched; until it arrives nothing is detected.
    *
    * @param {number} radius - Distance from the primary now
-   * @returns {boolean} True on the frame a passage was detected
+   * @returns {boolean} True on the frame a passage was confirmed
    */
   feedRadius(radius) {
-    if (this.latchMode !== 'periapsis' || !Number.isFinite(radius))
-      return false;
-    const a = this._prevRadius;
-    const b = this._lastRadius;
-    this._prevRadius = b;
-    this._lastRadius = radius;
-    if (a === null || b === null) return false;
-    // Strict on one side and non-strict on the other, so a body sitting at a
-    // constant radius - a circular orbit sampled at exactly its own period, or
-    // a body that has stopped - cannot fire the latch every frame.
-    if (!(b < a && b <= radius)) return false;
-    if (!this._latchArmed) {
-      this._latchArmed = true;
-      this.markedAt = this.now;
-      this.stoppedAt = null;
-      this.running = true;
-      return true;
-    }
-    const lap = this.now - this.markedAt;
-    if (lap > 0) {
-      this.laps.unshift(lap);
-      this.laps.length = Math.min(this.laps.length, 5);
-    }
-    this.markedAt = this.now;
-    this.stoppedAt = null;
-    return true;
+    return lapTiming ? lapTiming.feedRadius(this, radius) : false;
+  }
+
+  /**
+   * Feed the latch where the body is about its primary (see lapTiming.js).
+   *
+   * @param {number} dx - The body's x relative to its primary
+   * @param {number} dy - The body's y relative to its primary
+   * @returns {boolean} True on the frame a lap boundary was found
+   */
+  feedPosition(dx, dy) {
+    return lapTiming ? lapTiming.feedPosition(this, dx, dy) : false;
   }
 }

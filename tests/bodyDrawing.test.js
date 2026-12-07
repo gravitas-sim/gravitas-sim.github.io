@@ -205,10 +205,12 @@ describe('detail follows size', () => {
     );
   });
 
-  test('an asteroid is a circle when small and a silhouette when large', () => {
+  test('an asteroid is a five-edged mark when small and a silhouette when large', () => {
     const rock = new Asteroid({ x: 100, y: 0 }, { x: 0, y: 0 }, 1);
     const small = drawAtScreenRadius(rock, 4);
-    expect(small.calls.filter(c => c.name === 'lineTo')).toHaveLength(0);
+    // Five vertices: one moveTo and four lineTo, then closePath; never a disc.
+    expect(small.calls.filter(c => c.name === 'lineTo')).toHaveLength(4);
+    expect(small.calls.filter(c => c.name === 'arc')).toHaveLength(0);
     const large = drawAtScreenRadius(rock, 30);
     // Nine vertices: one moveTo and eight lineTo, then closePath.
     expect(large.calls.filter(c => c.name === 'lineTo').length).toBeGreaterThan(

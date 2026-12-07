@@ -272,7 +272,7 @@ describe('the lesson and the instruments', () => {
     expect(l).toBeTruthy();
     const sids = withAllDepths(l).steps.map(s => s.sid);
     expect(new Set(sids).size).toBe(sids.length);
-    expect(sids.length).toBe(16);
+    expect(sids.length).toBe(17);
     for (const s of withAllDepths(l).steps)
       expect(['moon-frames', 'moon-fit', 'jupiter-weigh']).toContain(s.tool.id);
     expect(l.depths).toEqual(['core', 'quantitative', 'advanced']);
@@ -407,6 +407,103 @@ describe('the lesson and the instruments', () => {
     expect(val('weigh-again-corrected', { gm: 127.4, chi2: 21.3 }).level).toBe(
       'error'
     );
+  });
+
+  describe('no alias, value or verdict stands on screen before the step that finds it', () => {
+    const text = sid => {
+      const x = step(ID, sid);
+      return [
+        x.title,
+        x.body,
+        x.prompt,
+        ...(x.options || []),
+        ...(x.hints || []),
+      ]
+        .join(' ')
+        .replace(/<[^>]*>|&\w+;/g, ' ');
+    };
+
+    test('once a night: the question does not say which periods are searched, and the hint does not say the answer', () => {
+      expect(text('once-a-night')).not.toMatch(/two days|longer than/i);
+      expect(text('once-a-night')).not.toMatch(/not Io/i);
+      expect(step(ID, 'once-a-night').answer).toBe(2);
+    });
+
+    test('the instrument opens on the designed sampling, so the alias is not in its readout before it is predicted or read', async () => {
+      const open = sid => {
+        const tool = step(ID, sid).tool;
+        return { ...tool.values, ...tool.start };
+      };
+      for (const sid of [
+        'once-a-night',
+        'try-once-a-night',
+        'the-alias-exercise',
+      ])
+        expect(open(sid).cadence).toBe(1);
+      // The check state still is the once-a-night one, which is what the answer is held to.
+      expect(step(ID, 'try-once-a-night').tool.values.cadence).toBe(0);
+      const rows = W.JOVIAN_WIDGETS[1].readout(open('once-a-night'));
+      expect(JSON.stringify(rows)).not.toMatch(/2\.30|longer than 2 days/);
+    });
+
+    test('the prediction is held to a step of its own, which sets it beside the student’s reading', () => {
+      const p = step(ID, 'once-a-night');
+      const r = step(ID, p.reveal);
+      expect(r.sid).toBe('what-once-a-night-gave');
+      expect(r.evidence).toEqual([
+        { step: 'try-once-a-night', field: 'period' },
+      ]);
+      expect(r.compare.length).toBeGreaterThan(40);
+      // The alias arithmetic is in the reveal, and not in the step that reads the period.
+      expect(r.body).toMatch(/0\.435/);
+      expect(
+        JSON.stringify(step(ID, 'try-once-a-night').validate({ period: 2.3 }))
+      ).not.toMatch(/alias|1\.77/);
+    });
+
+    test('against the ephemeris: the judgment is asked before the numbers, which wait in the explanation', () => {
+      const x = step(ID, 'against-the-ephemeris');
+      expect(text('against-the-ephemeris')).not.toMatch(
+        /127\.17|0\.48|three|sigma/i
+      );
+      expect(x.because).toMatch(/127\.17 ± 0\.17/);
+      expect(x.because).toMatch(/almost three/);
+    });
+
+    test('Ganymede’s title says two hours, as the frames do', () => {
+      expect(step(ID, 'how-fast-does-ganymede-move').title).toMatch(
+        /two hours/
+      );
+      expect(step(ID, 'how-fast-does-ganymede-move').title).not.toMatch(
+        /in an hour/
+      );
+    });
+
+    test('the corrected chi-square: the step does not give the uncorrected one, and the answer says what 6.1 means for three degrees of freedom', async () => {
+      const x = step(ID, 'weigh-again-corrected');
+      expect(text('weigh-again-corrected')).not.toMatch(/\b21\b|disagree/);
+      const fixed = W.weighView({ moon: 0, correct: 1 }, seq).combined;
+      const raw = W.weighView({ moon: 0, correct: 0 }, seq).combined;
+      // Four moons, one fitted mean.
+      expect(fixed.dof).toBe(3);
+      const { chiSquareSf } = await import('../js/analysis/stats.js');
+      near(chiSquareSf(fixed.chi2, 3), 0.11, 0.01);
+      expect(chiSquareSf(raw.chi2, 3)).toBeLessThan(2e-4);
+      expect(1 / chiSquareSf(raw.chi2, 3)).toBeGreaterThan(10000);
+      const ok = JSON.stringify(
+        x.validate({ gm: fixed.gm / 1e6, chi2: fixed.chi2 })
+      );
+      expect(ok).toMatch(/p = 0\.11/);
+      expect(ok).toMatch(/three degrees of freedom/);
+      expect(ok).toMatch(/one time in ten/);
+      expect(ok).toMatch(/eleven thousand/);
+    });
+
+    test('the sky frame turns: the 0.3 percent shift is the period ratio, doubled in GM', () => {
+      // 0.083 degrees a day against Ganymede’s 360/7.155 = 50.3 degrees a day, in the period, twice in GM.
+      const shift = (0.083 / (360 / REFERENCE.ganymede.periodDays)) * 2 * 100;
+      near(shift, 0.33, 0.03);
+    });
   });
 
   test('the numeric answers are what the physics gives', () => {

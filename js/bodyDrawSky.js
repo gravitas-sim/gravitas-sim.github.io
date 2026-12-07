@@ -48,6 +48,7 @@ import {
   gas_giants,
   asteroids,
   comets,
+  debris,
   neutron_stars,
   white_dwarfs,
   bh_list,
@@ -96,9 +97,11 @@ const visualClockSeconds = () =>
  *
  * @param {Object} obj - Body with a model radius
  * @param {string} type - Which family, for the display policy
+ * @param {number} [scale] - A drawing-only factor on the model radius (debris
+ *   grows with its fragment count); 1 leaves the radius as it was
  * @returns {number} Radius to draw, never below a few screen pixels
  */
-const drawRadius = (obj, type) =>
+const drawRadius = (obj, type, scale = 1) =>
   // `stageRadius` is a presentation override: a lesson comparing stellar sizes
   // sets it to say how big to draw this body. It is used *instead of* the
   // model radius so the family display factor cannot compress a size the
@@ -109,7 +112,12 @@ const drawRadius = (obj, type) =>
         obj.stageRadius,
         markerFloorPx(liveBodyCount) / ((state && state.zoom) || 1)
       )
-    : drawnRadius(obj.radius, type, (state && state.zoom) || 1, liveBodyCount);
+    : drawnRadius(
+        obj.radius * scale,
+        type,
+        (state && state.zoom) || 1,
+        liveBodyCount
+      );
 
 // --- A crowd: trails, detail and notes (drawing only; no body is moved, hidden or removed) ---
 
@@ -160,6 +168,7 @@ const FAMILIES = [
   ['GasGiant', () => gas_giants],
   ['Asteroid', () => asteroids],
   ['Comet', () => comets],
+  ['Debris', () => debris],
   ['Star', () => stars],
   ['NeutronStar', () => neutron_stars],
   ['WhiteDwarf', () => white_dwarfs],

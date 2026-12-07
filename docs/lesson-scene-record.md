@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1560 steps: 1092 steps
-declare a scene, 159 let a reader change one, 171 read the
-running integration, 1017 show a prescribed model result, 149 draw
-on a stored dataset, 894 put a self-contained panel beside the text,
+Across 120 investigations and 1563 steps: 1079 steps
+declare a scene, 159 let a reader change one, 172 read the
+running integration, 1019 show a prescribed model result, 149 draw
+on a stored dataset, 896 put a self-contained panel beside the text,
 409 keep something, and 90 are prose.
-Of 218 prediction loops, 218 are returned to,
+Of 220 prediction loops, 219 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-214 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 427; 1104 state none.
+215 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 441; 1089 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1031,31 +1031,18 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 427;
 
 ## Weighing Jupiter From Its Moons (`weighing-jupiter`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, record-values, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** moon-frames, moon-fit.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** once-a-night → try-once-a-night, what-you-worked-out → try-once-a-night.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** once-a-night → try-once-a-night, what-once-a-night-gave, what-you-worked-out → what-once-a-night-gave.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:moon-fit`, control moon-fit/moon, measures the period a sinusoid fitted to one moon's measured distances from Jupiter gives when the frames are taken once a night, which for Io is the alias near 2.30 days and not its own 1.77, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
-## Why Rings? (`why-rings`)
-
-- **Steps:** 8. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, read, run-the-simulation.
-- **Objects the steps declare:** star.
-- **Instruments:** tides-roche, tides-resonance.
-- **Stored data:** none.
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** phobos-predict → phobos-where, where-the-gap-falls, what-rings-tell → phobos-where.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough; reset: rebuilds the scenario, discarding the previous step's scene.
-- **Scene rebuilds:** 2 step(s) on arrival (a-pass-inside-the-limit, a-ring-with-a-resonance).
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:tides-roche`, control tides-roche/system, measures the rigid Roche limit of a pair from its two densities: Phobos about Mars 5,466 km, Shoemaker-Levy 9 about Jupiter 117,327 km, and Phobos's orbit at 9,376 km lying between the rigid and the fluid limit, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Tides That Move the Moon (`tides-that-move-the-moon`)
 
@@ -1114,6 +1101,21 @@ The canvas behind a step is stated as scene on 15, portrait on 14, quiet on 427;
 - **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spin-curve`, control spin-curve/target, measures the rotation period of a synthetic light curve by the two-maxima rule, in hours: 6.199 for target A and 8.002 for target C over five dense nights, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+
+## Why Rings? (`why-rings`)
+
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 1 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option, run-the-simulation, run-to-an-armed-event.
+- **Objects the steps declare:** none.
+- **Instruments:** tides-roche, tides-resonance.
+- **Canvas:** quiet, scene.
+- **Stored data:** none.
+- **Evidence kept:** notebook-fields.
+- **Prediction loops:** phobos-predict → phobos-where → phobos-where; a-pass-with-a-prediction → where-the-gap-falls → the-clump-after-the-pass (answered without a number); a-ring-with-a-prediction → what-rings-tell → never answered (open).
+- **Recovery:** ambiguous result: the check says in words how close is close enough; reset: rebuilds the scenario, discarding the previous step's scene; missed moment: an event watch stops the run at periapsis.
+- **Scene rebuilds:** 2 step(s) on arrival (a-pass-with-a-prediction, a-ring-with-a-prediction).
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:tides-roche`, control tides-roche/system, measures the rigid Roche limit of a pair from its two densities: Phobos about Mars 5,466 km, Shoemaker-Levy 9 about Jupiter 117,327 km, and Phobos's orbit at 9,376 km lying between the rigid and the fluid limit, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Why Venus Is Hot (`why-venus-is-hot`)
 

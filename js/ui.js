@@ -58,7 +58,12 @@ import {
   setupOverlayMinimize,
   setupReferenceFrameControl,
 } from './inspectorGate.js';
-import { loadSceneWords, sceneWords } from './canvasSummary.js';
+import {
+  loadSceneWords,
+  loadSmallWords,
+  sceneWords,
+  smallWordsReady,
+} from './canvasSummary.js';
 import {
   initPlacement,
   initObjectPicker,
@@ -476,6 +481,8 @@ if (typeof window !== 'undefined') {
   window.addEventListener(EV_MERGE, event => {
     const { primaryId, secondaryId, resultId } = event.detail || {};
     if (resultId === null || resultId === undefined) return;
+    // Said once, for the reader who is not watching (js/sandboxAnnounce.js).
+    import('./sandboxAnnounce.js').then(m => m.saidMerge(event.detail));
     const gone = [primaryId, secondaryId];
 
     transferFrame(gone, resultId);
@@ -857,12 +864,14 @@ if (mobileMenuToggle && uiRail) {
   // view by a press at a time, so the menu closing after each press made a
   // reader open it again for every step. The Overlays list is the fourth: it
   // says each switch's state in words, so it stays to be read and pressed again.
+  // The Scene table's disclosure, Refresh table and Describe this orbit are the
+  // fifth: what they write is in the menu, to be read.
   uiRail.addEventListener('click', e => {
     if (!uiRail.classList.contains('is-open')) return;
     if (!e.target.closest('button')) return;
     if (
       e.target.closest(
-        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step'
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step, #railSceneTable, #sceneTableRefresh, #sceneOrbitDescribe'
       )
     )
       return;
@@ -1169,6 +1178,8 @@ registerCommands({
   // The scene's words (frame names), for modules other pages also reach.
   sceneWords,
   loadSceneWords,
+  smallWordsReady,
+  loadSmallWords,
   captureShareState,
   applyShareState,
   savedRecord,
