@@ -88,7 +88,13 @@ import { EN_ORBITGEOMETRYROW } from './i18n/en.orbitGeometryRow.js';
 import { ES_ORBITGEOMETRYROW } from './i18n/es.orbitGeometryRow.js';
 import { formatSpeed, formatDistance } from './units.js';
 import { announce } from './notify.js';
-import { state, SETTINGS, current_scenario_name, command } from './appState.js';
+import {
+  state,
+  SETTINGS,
+  current_scenario_name,
+  command,
+  optionalCommand,
+} from './appState.js';
 // An edit goes on the sandbox's Undo stack where there is one.
 import { editBody, endEdit } from './history.js';
 
@@ -103,6 +109,11 @@ const computeAreaSweep = command('computeAreaSweep');
 // drawing modules out of the start-up chunk into one of their own.
 const lightingNotes = command('lightingNotes');
 const skyNotes = command('skyNotes');
+// What each part of a black hole picture is; null until its words have loaded.
+const blackHoleConventionList = optionalCommand(
+  'blackHoleConventionList',
+  () => null
+);
 const smallNotes = command('smallNotes');
 
 /**
@@ -543,6 +554,7 @@ const appearanceModel = bh => {
     explainLabel: t('inspector.bh.explain'),
     explain: Boolean(SETTINGS.bh_explain_view),
     scaleNote: t('inspector.bh.scaleNote'),
+    conventions: blackHoleConventionList(bh),
   };
 };
 

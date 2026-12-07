@@ -982,6 +982,9 @@ for (const size of WIDTHS)
           'aria-pressed',
           'true'
         );
+        // A phone's menu closed with the choice; open it again, as the other
+        // walk does, so the table is within reach.
+        await reachRail(page, 'key');
         await page.locator('#sceneOrbitDescribe').focus();
         await page.keyboard.press('Enter');
         const period = await inspectorPeriod(page);

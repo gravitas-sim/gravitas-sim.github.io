@@ -24,7 +24,12 @@ import {
   galaxies,
 } from './physics.js';
 import { t, onLocaleChange } from './i18n/index.js';
-import { lightingNotes, cometState } from './bodyDraw.js';
+import {
+  lightingNotes,
+  blackHoleNotes,
+  blackHoleConventionList,
+  cometState,
+} from './bodyDraw.js';
 import { drawnLabels } from './bodyLabels.js';
 import { crowdNotes, skyNotes } from './bodyDrawSky.js';
 
@@ -69,6 +74,7 @@ registerCommands({
   lightingNotes,
   skyNotes,
   smallNotes,
+  blackHoleConventionList,
 });
 let sizes = 0;
 let scene = null;
@@ -221,6 +227,13 @@ export function summaryText() {
   ) {
     parts.push(...smallNotes(selected));
   }
+  // What each part of a black hole picture is: the whole list for a selected
+  // hole, one sentence pointing at it where the scene has holes.
+  parts.push(
+    ...blackHoleNotes(
+      state.selectedObject?.type === 'BlackHole' ? selected : null
+    )
+  );
 
   const named = drawnLabels();
   if (named.length)

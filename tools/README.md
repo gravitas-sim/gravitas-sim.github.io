@@ -22,6 +22,7 @@ current, and the orchestrator checks it.
 | `author-check.mjs` | npm run author:check | `npm run author:check`, `npm run author:strict`, `npm run author:rules` |
 | `binaries-validate.mjs` | The eclipsing-binary model against its committed thresholds (Prompt 217) | `npm run binaries:validate` |
 | `binary-masses-validate.mjs` | Binary masses and radii against their committed thresholds (Prompt 218) | `npm run binary-masses:validate` |
+| `black-hole-conventions-shots.mjs` | Captures of the black-hole scenes, for the conventions work |  |
 | `blackhole-profile.mjs` | What a black hole costs to draw |  |
 | `blackhole-shots.mjs` | Captures of the black holes |  |
 | `body-marks-sheet.mjs` | The marks of a comet, an asteroid and a piece of debris at the marker floor, |  |
@@ -202,6 +203,7 @@ current, and the orchestrator checks it.
 | `multimessenger-authentic.mjs` | Readers for the authentic files of the multi-messenger kernel (Prompt 244) |  |
 | `multimessenger-validate.mjs` | The multi-messenger kernel against its committed thresholds (Prompt 244) | `npm run multimessenger:validate` |
 | `navigation.mjs` | The navigation model, measured: the structural navigation checks' reader | `npm run navigation:check`, `npm run navigation:write`, `npm run navigation:report` |
+| `near-hole-tint-survey.mjs` | Which bodies the near-hole color shift reaches, before and after the rule |  |
 | `neutral-start-report.mjs` | Where do instruments open? Three lists over the catalog |  |
 | `new-investigation.mjs` | npm run author:new -- --id=<lesson-id> --title="..." | `npm run author:new` |
 | `number-ratchet.mjs` | Three migrations that may only go one way: numbers through the formatter, |  |

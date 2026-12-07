@@ -119,6 +119,19 @@ const INNER_EDGE = 1.05;
 // dropped are the ones it makes nearly invisible anyway.
 const DRAWN_RATIO = 4.2;
 const OUTER_EDGE = INNER_EDGE * DRAWN_RATIO;
+/**
+ * The edges the disk is drawn between, as multiples of the displayed radius.
+ * What the caller may hand in as `spec.edges` instead is the to-scale drawing
+ * (js/blackHole/conventions.js): the same picture between other edges.
+ */
+const COMPRESSED_EDGES = Object.freeze({
+  inner: INNER_EDGE,
+  outer: OUTER_EDGE,
+});
+const edgesOf = given =>
+  given && given.inner > 0 && given.outer > given.inner
+    ? given
+    : COMPRESSED_EDGES;
 /** How much the radial extent is compressed, for the docs and a test. */
 const MODEL_RATIO = DISK_OUTER_GRAVITATIONAL_RADII / ISCO_GRAVITATIONAL_RADII;
 
@@ -252,10 +265,12 @@ function wedgeCount(depth, unit, tier) {
  * @param {object} a - An appearance
  * @param {string} tier - 'low' or 'full'
  * @param {number} alpha - Overall opacity
+ * @param {{inner: number, outer: number}} edges - The disk's edges
  * @returns {{dim: string[], swing: string[], depth: number}} Cached
  */
-function diskStops(a, tier, alpha) {
-  const key = `${tier}|${a.inclinationDeg}|${alpha}`;
+function diskStops(a, tier, alpha, edges) {
+  const { inner, outer } = edges;
+  const key = `${tier}|${a.inclinationDeg}|${alpha}|${inner}|${outer}`;
   const hit = stopCache.get(key);
   if (hit) {
     // Least-recently-used, in the one line a Map gives you for free.
@@ -267,15 +282,15 @@ function diskStops(a, tier, alpha) {
   const made = { dim: [], swing: [], depth: 0 };
   for (let i = 0; i <= steps; i++) {
     const f = i / steps;
-    const radius = INNER_EDGE + (OUTER_EDGE - INNER_EDGE) * f;
-    const e = emissivity(radius, INNER_EDGE, OUTER_EDGE);
+    const radius = inner + (outer - inner) * f;
+    const e = emissivity(radius, inner, outer);
     const [r, gg, b] = flowColor(
-      Math.log(radius / INNER_EDGE) / Math.log(OUTER_EDGE / INNER_EDGE)
+      Math.log(radius / inner) / Math.log(outer / inner)
     );
     // The mean brightness across the azimuth, which is what the profile
     // describes; the beaming redistributes it and does not add to it.
     const mean = clamp(e * alpha * 0.5, 0, 0.6);
-    const u = beamingSpread(a, relativeOrbitalSpeed(radius, INNER_EDGE));
+    const u = beamingSpread(a, relativeOrbitalSpeed(radius, inner));
     const lift = clamp(mean * 2 * u, 0, 1);
     if (lift > made.depth) made.depth = lift;
     made.dim.push(`rgba(${r},${gg},${b},${clamp(mean * (1 - u), 0, 1)})`);
@@ -300,12 +315,13 @@ function diskStops(a, tier, alpha) {
  * @param {number} unit - The displayed radius, in world units
  * @param {string} tier - 'low' or 'full'
  * @param {number} alpha - Overall opacity
+ * @param {{inner: number, outer: number}} edges - The disk's edges
  * @returns {{dim: object, swing: object, depth: number}} Fill styles
  */
-function diskGradients(g, a, unit, tier, alpha) {
-  const stops = diskStops(a, tier, alpha);
-  const rIn = INNER_EDGE * unit;
-  const rOut = OUTER_EDGE * unit;
+function diskGradients(g, a, unit, tier, alpha, edges) {
+  const stops = diskStops(a, tier, alpha, edges);
+  const rIn = edges.inner * unit;
+  const rOut = edges.outer * unit;
   const dim = g.createRadialGradient(0, 0, rIn, 0, 0, rOut);
   const swing = g.createRadialGradient(0, 0, rIn, 0, 0, rOut);
   const last = stops.dim.length - 1;
@@ -337,10 +353,11 @@ function diskGradients(g, a, unit, tier, alpha) {
  * @param {number} side - +1 for the near half, -1 for the far half
  * @param {string} tier - 'low' or 'full'
  * @param {object} paint - From diskGradients
+ * @param {{inner: number, outer: number}} edges - The disk's edges
  */
-function drawDiskHalf(g, unit, a, side, tier, paint) {
-  const rIn = INNER_EDGE * unit;
-  const rOut = OUTER_EDGE * unit;
+function drawDiskHalf(g, unit, a, side, tier, paint, edges) {
+  const rIn = edges.inner * unit;
+  const rOut = edges.outer * unit;
   const near = side > 0;
 
   // An annular sector, in the frame set up by withDiskFrame. `from` and `to`
@@ -386,24 +403,21 @@ function drawDiskHalf(g, unit, a, side, tier, paint) {
  * generator, so they are in the same places on every run, and they advance
  * with the same rotation the strips do.
  */
-function drawStreaks(g, at, unit, a, time, side, alpha) {
+function drawStreaks(g, at, unit, a, time, side, alpha, edges) {
+  const { inner, outer } = edges;
   const rand = variation(a, 'streaks');
   const n = STREAKS.full;
   g.save();
   g.lineCap = 'round';
   for (let i = 0; i < n; i++) {
-    const radius = INNER_EDGE * (OUTER_EDGE / INNER_EDGE) ** rand();
+    const radius = inner * (outer / inner) ** rand();
     const phi0 = rand() * Math.PI * 2;
-    const phi = advanceAzimuth(a, phi0, radius, INNER_EDGE, time);
+    const phi = advanceAzimuth(a, phi0, radius, inner, time);
     const p = diskPoint(a, 1, phi);
     if (Math.sign(p.depth || side) !== side) continue;
-    const e = emissivity(radius, INNER_EDGE, OUTER_EDGE);
+    const e = emissivity(radius, inner, outer);
     if (e <= 0.02) continue;
-    const weight = dopplerWeight(
-      a,
-      phi,
-      relativeOrbitalSpeed(radius, INNER_EDGE)
-    );
+    const weight = dopplerWeight(a, phi, relativeOrbitalSpeed(radius, inner));
     const span = 0.16 + 0.1 * rand();
     const head = diskPoint(a, radius * unit, phi);
     const tail = diskPoint(a, radius * unit, phi - a.spin * span);
@@ -504,9 +518,12 @@ function drawJet(g, at, unit, a, time, sign, brightness, tier) {
  * @param {number} spec.time - Seconds; a paused clock freezes the picture
  * @param {string} [spec.tier] - 'low' or 'full'
  * @param {number} [spec.alpha] - Overall opacity for the flow
+ * @param {{inner: number, outer: number}} [spec.edges] - The disk's edges, in
+ *   displayed radii; the compressed drawing when omitted
  */
 export function drawBlackHole(g, spec) {
   const { at, unit, appearance: a, time = 0, tier = 'full', alpha = 1 } = spec;
+  const edges = edgesOf(spec.edges);
   const disk = hasDisk(a);
   const jets = hasJets(a);
   const beam = jetBeaming(a);
@@ -524,7 +541,7 @@ export function drawBlackHole(g, spec) {
     g.rotate((a.positionAngleDeg * Math.PI) / 180);
     g.scale(1, flatten);
     g.globalCompositeOperation = 'lighter';
-    if (!paint) paint = diskGradients(g, a, unit, tier, alpha);
+    if (!paint) paint = diskGradients(g, a, unit, tier, alpha, edges);
     fn();
     g.restore();
   };
@@ -532,8 +549,8 @@ export function drawBlackHole(g, spec) {
   // The far jet goes down first, so the disk and the horizon cover its root.
   if (jets) drawJet(g, at, unit, a, time, -1, beam.far, tier);
   if (disk) {
-    inDiskFrame(() => drawDiskHalf(g, unit, a, -1, tier, paint));
-    if (tier !== 'low') drawStreaks(g, at, unit, a, time, -1, alpha);
+    inDiskFrame(() => drawDiskHalf(g, unit, a, -1, tier, paint, edges));
+    if (tier !== 'low') drawStreaks(g, at, unit, a, time, -1, alpha, edges);
   }
 
   // The horizon. Flat black, over everything behind it: this is the object,
@@ -546,8 +563,8 @@ export function drawBlackHole(g, spec) {
   g.restore();
 
   if (disk) {
-    inDiskFrame(() => drawDiskHalf(g, unit, a, 1, tier, paint));
-    if (tier !== 'low') drawStreaks(g, at, unit, a, time, 1, alpha);
+    inDiskFrame(() => drawDiskHalf(g, unit, a, 1, tier, paint, edges));
+    if (tier !== 'low') drawStreaks(g, at, unit, a, time, 1, alpha, edges);
   }
   if (jets) drawJet(g, at, unit, a, time, 1, beam.near, tier);
 }
@@ -586,16 +603,17 @@ export function drawHorizonBoundary(g, at, unit, scale = 1) {
 }
 
 /** Where the parts of the picture are, for the "Explain this view" overlay. */
-export function annotations(a, unit) {
+export function annotations(a, unit, given) {
+  const { inner, outer } = edgesOf(given);
   const p = projection(a);
   const out = [{ key: 'horizon', x: 0, y: 0, r: unit }];
   if (hasDisk(a)) {
     // The approaching side is where the line-of-sight term is most negative
     // for the flow direction, which is the half the Doppler weighting brightens.
     const phi = a.spin > 0 ? 0 : Math.PI;
-    const near = diskPoint(a, unit * (INNER_EDGE + OUTER_EDGE) * 0.28, phi);
+    const near = diskPoint(a, unit * (inner + outer) * 0.28, phi);
     out.push({ key: 'approaching', x: near.x, y: near.y, r: unit * 0.5 });
-    const far = diskPoint(a, unit * OUTER_EDGE * 0.75, phi + Math.PI);
+    const far = diskPoint(a, unit * outer * 0.75, phi + Math.PI);
     out.push({ key: 'disk', x: far.x, y: far.y, r: unit * 0.5 });
   }
   if (hasJets(a)) {
