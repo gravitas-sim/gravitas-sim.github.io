@@ -174,7 +174,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3437.5,
+    limit: 3437.6,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -850,7 +850,7 @@ const BUDGETS = [
       '\n\nThe small-body drawing (D-R4-472-CI-02): raised from 3417.5 to 3420.1 KB, the production build of the branch by the merge queue (head 2b11de779): 3,502,166 bytes gzipped (3420.08 KB), rounded up to 0.1 KB (the build of head 72b54fb88, after the start-up chunk was removed, measures 3420.0 KB and passes), a grant of 2.6 KB with the cumulative cap raised from 1431.7 to 1434.3 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe giant-planet lessons (D-R4-390-CI-01): raised from 3420.1 to 3427.4 KB, the production build of the branch by the merge queue (head 772d50987), which matched CI on the last three changes: 3,509,602 bytes gzipped (3427.35 KB), rounded up to 0.1 KB, a grant of 7.3 KB with the cumulative cap raised from 1434.3 to 1441.6 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe stopwatch lap timing (D-R4-STOPWATCH-CI-01): the lap detector moved out of the start-up download into js/instruments/lapTiming.js, fetched when a body is first latched, so the initial ceiling is unchanged; raised from 3427.4 to 3428.4 KB, the production build of the branch by the merge queue (head ffec9943a): 3,510,586 bytes gzipped (3428.31 KB), rounded up to 0.1 KB, a grant of 1.0 KB with the cumulative cap raised from 1441.6 to 1442.6 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe sandbox scene table and action keys (D-R4-484-CI-02): raised from 3428.4 to 3437.5 KB, the production build of the branch by the merge queue (head 79db14cbb): 3,519,988 bytes gzipped (3437.49 KB), rounded up to 0.1 KB, a grant of 9.1 KB with the cumulative cap raised from 1442.6 to 1451.7 KB. The table, the actions, the announcements and their Spanish words load on demand. Under the standing approval of 2026-10-10.',
+      '\n\nThe sandbox scene table and action keys (D-R4-484-CI-02): raised from 3428.4 to 3437.6 KB, the production build of the branch by CI (head 1c965f3c3): 3,520,033 bytes gzipped (3437.53 KB; the local build of the merge queue at 79db14cbb was 3,519,988 bytes, 45 bytes less), rounded up to 0.1 KB, a grant of 9.2 KB with the cumulative cap raised from 1442.6 to 1451.8 KB. The table, the actions, the announcements and their Spanish words load on demand. Under the standing approval of 2026-10-10.',
   },
 ];
 
