@@ -28,7 +28,7 @@ the week they are teaching.
 
 **<!--fact:libraryInvestigations-->146<!--/fact--> guided
 investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
-simulation, <!--fact:investigationSteps-->1560<!--/fact--> steps between them
+simulation, <!--fact:investigationSteps-->1563<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab (the Library lists all of them):
 
@@ -367,7 +367,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->575<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9508<!--/fact--> KB         | <!--fact:buildDeferredChunks-->899<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9528<!--/fact--> KB         | <!--fact:buildDeferredChunks-->899<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->796<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
@@ -489,7 +489,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4668<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4670<!--/fact--> tests
 in <!--fact:e2eFiles-->292<!--/fact--> files and takes several minutes in
 Chromium.
 
