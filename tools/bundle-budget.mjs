@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 797.9,
+    limit: 798.5,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -170,7 +170,8 @@ const BUDGETS = [
       '\n\nThe sandbox measure kit (D-R4-480-CI-01): raised from 791.8 to 793.5 KB, the measurement by CI of the branch (head fe8bb4e04): 812,470 bytes (793.43 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe small-body drawing (D-R4-472-CI-01): raised from 793.5 to 795.7 KB, the production build of the branch (head 72b54fb88) after the drawing code was kept in its start-up chunk: 814,721 bytes (795.63 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox scene table and action keys (D-R4-484-CI-01): raised from 795.7 to 797.3 KB, the production build of the branch by the merge queue (head 79db14cbb), which matched CI to the byte on the previous change: 816,333 bytes (797.20 KB), rounded up to 0.1 KB. The action keys and their words are start-up code (the rail label and the shortcut sheet read them at start-up) and so are the disclosure of the Scene table and the action list in js/controls.js; the table itself loads on first use. Under the standing approval of 2026-10-10.' +
-      '\n\nThe black hole conventions (D-R4-BHCONV-CI-01): raised from 797.3 to 797.9 KB, the production build of the branch by the merge queue (head aae711d87): 817,010 bytes (797.86 KB), rounded up to 0.1 KB. The words and the drawing of the conventions load with the black hole renderer, but the choice of disc, the canvas sentences and the inspector list are start-up drawing code. Under the standing approval of 2026-10-10.',
+      '\n\nThe black hole conventions (D-R4-BHCONV-CI-01): raised from 797.3 to 797.9 KB, the production build of the branch by the merge queue (head aae711d87): 817,010 bytes (797.86 KB), rounded up to 0.1 KB. The words and the drawing of the conventions load with the black hole renderer, but the choice of disc, the canvas sentences and the inspector list are start-up drawing code. Under the standing approval of 2026-10-10.' +
+      '\n\nThe black hole conventions, loaded on selection (D-R4-BHCONV-CI-04): raised from 797.9 to 798.5 KB, the production build of the branch by CI (head 621584575): 817,628 bytes (798.46 KB), rounded up to 0.1 KB, which the local build of the merge queue matched. Taking the conventions out of the renderer fetch moved the two sentences the canvas description and the low-tier note need before any selection into the start-up catalogs, and the loader that fetches the conventions on demand is start-up code. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
