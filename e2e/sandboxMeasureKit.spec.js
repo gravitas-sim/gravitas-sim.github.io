@@ -216,10 +216,15 @@ test.describe('Mars by two routes, by keyboard', () => {
     );
     // Route 2: the plot of Mars's semi-major axis, its mean over an interval
     // (typed bounds), kept; the period follows from Kepler's third law.
-    await page.locator('#timePlotQuantity').focus();
+    const quantity = page.locator('#timePlotQuantity');
+    await quantity.focus();
+    // By keyboard where the browser's closed list takes the arrow keys. macOS
+    // opens its menu on them instead and the value does not move, so there the
+    // same choice is made through the control's own change event.
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('ArrowDown');
-    await expect(page.locator('#timePlotQuantity')).toHaveValue('a');
+    if ((await quantity.inputValue()) !== 'a') await quantity.selectOption('a');
+    await expect(quantity).toHaveValue('a');
     await page
       .locator('#timePlotUpdate')
       .press('Enter')

@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15255<!--/fact--> strings, and
+of <!--fact:uiStrings-->15256<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24797<!--/fact--> tests across <!--fact:jestSuites-->779<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24803<!--/fact--> tests across <!--fact:jestSuites-->779<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -367,7 +367,7 @@ reports what the browser downloads at start-up separately from what is deferred:
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
 | JavaScript at start-up | <!--fact:buildStartupJs-->575<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9528<!--/fact--> KB         | <!--fact:buildDeferredChunks-->899<!--/fact--> |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9530<!--/fact--> KB         | <!--fact:buildDeferredChunks-->900<!--/fact--> |
 | **Initial download**   | **<!--fact:buildInitialDownload-->796<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written

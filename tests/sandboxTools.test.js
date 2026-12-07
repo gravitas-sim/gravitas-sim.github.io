@@ -32,6 +32,7 @@ import {
   world_to_screen,
 } from '../js/physics.js';
 import { SIM_UNITS_PER_AU } from '../js/units.js';
+import { loadLapTiming } from '../js/instruments.js';
 import { AU_METERS } from '../js/constants.js';
 
 // The sandbox measurement tools. Everything here is about the numbers the tools
@@ -233,6 +234,8 @@ describe('dragging a handle', () => {
 });
 
 describe('latching the stopwatch to a body in the simulation', () => {
+  beforeAll(() => loadLapTiming());
+
   /** A star at the origin with one planet on an eccentric orbit. */
   const buildSystem = (a = 150, e = 0.5) => {
     clearWorld();
@@ -277,8 +280,17 @@ describe('latching the stopwatch to a body in the simulation', () => {
         E = E - (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
       }
       const r = a * (1 - e * Math.cos(E));
-      p.pos.x = r;
-      p.pos.y = 0;
+      // The stopwatch follows the body's angle as well as its distance, so
+      // the body goes round: the true anomaly from the eccentric anomaly,
+      // measured from the periapsis the orbit starts opposite to.
+      const nu =
+        2 *
+        Math.atan2(
+          Math.sqrt(1 + e) * Math.sin(E / 2),
+          Math.sqrt(1 - e) * Math.cos(E / 2)
+        );
+      p.pos.x = r * Math.cos(nu);
+      p.pos.y = r * Math.sin(nu);
       tickSandboxTools(dt);
     }
     const watch = stopwatch();
