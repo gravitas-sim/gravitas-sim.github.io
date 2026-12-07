@@ -3411,6 +3411,8 @@ test.describe('the central experiment of each investigation', () => {
       title:
         'weighing-jupiter: sampled once a night, Io gives a clean wrong period and the slower moons their own @accepts:ce.weighing-jupiter',
       row: /^Period$/i,
+      // The instrument opens on the designed sampling, so the alias is not in its readout; the step asks the student to set the sampling to 0.
+      preset: [['cadence', 0]],
       values: [
         [1, 2.3017, 0.02],
         [3, 7.1415, 0.03],
@@ -3759,6 +3761,8 @@ test.describe('the central experiment of each investigation', () => {
 
       // 2. the declared control, moved, on the declared screen
       await walkToSid(page, plan, measureSid);
+      for (const [other, value] of c.preset ?? [])
+        await setControl(page, other, value);
       const seen = [];
       for (const [value, want, tol] of c.values) {
         await setControl(page, control, value);

@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   10
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">¿Por qué hay anillos, y tan cerca?</h3><div class=\"inv-step-body\"><p>Todos los planetas gigantes tienen anillos, y los anillos están cerca del planeta, donde el tirón del planeta sobre un cuerpo cambia más de un lado al otro del cuerpo. Esa diferencia es la <strong>marea</strong>. Un cuerpo que solo su propia gravedad mantiene unido se deshace donde la marea que lo atraviesa supera esa gravedad. Esta investigación halla dónde ocurre eso y qué más muestra un anillo.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   10
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   10
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 10 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Dónde queda la órbita de Fobos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   10,
+   10
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 10 de 10 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Dentro del límite de Roche un cuerpo que solo la gravedad mantiene unido se deshace, y el límite está al doble de distancia para un cuerpo que puede deformarse que para uno que no. La resonancia de una luna cae en un radio que fija solo su distancia, y la resonancia 2:1&nbsp;de Mimas queda a menos de 0,6&nbsp;por ciento del borde de la división de Cassini. Qué abre el hueco, y cuán vacío queda, depende de la masa de la luna y de cómo disipa el anillo, cosa que los instrumentos de aquí dejan fuera.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión básica"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   13
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">¿Por qué hay anillos, y tan cerca?</h3><div class=\"inv-step-body\"><p>Todos los planetas gigantes tienen anillos, y los anillos están cerca del planeta, donde el tirón del planeta sobre un cuerpo cambia más de un lado al otro del cuerpo. Esa diferencia es la <strong>marea</strong>. Un cuerpo que solo su propia gravedad mantiene unido se deshace donde la marea que lo atraviesa supera esa gravedad. Esta investigación halla dónde ocurre eso y qué más muestra un anillo.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   13
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   13
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Dónde queda la órbita de Fobos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   13,
+   13
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 13 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Dentro del límite de Roche un cuerpo que solo la gravedad mantiene unido se deshace, y el límite está al doble de distancia para un cuerpo que puede deformarse que para uno que no. La resonancia de una luna cae en un radio que fija solo su distancia, y la resonancia 2:1&nbsp;de Mimas queda a menos de 0,6&nbsp;por ciento del borde de la división de Cassini. Qué abre el hueco, y cuán vacío queda, depende de la masa de la luna y de cómo disipa el anillo, cosa que los instrumentos de aquí dejan fuera.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión cuantitativa"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   14
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 14 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">¿Por qué hay anillos, y tan cerca?</h3><div class=\"inv-step-body\"><p>Todos los planetas gigantes tienen anillos, y los anillos están cerca del planeta, donde el tirón del planeta sobre un cuerpo cambia más de un lado al otro del cuerpo. Esa diferencia es la <strong>marea</strong>. Un cuerpo que solo su propia gravedad mantiene unido se deshace donde la marea que lo atraviesa supera esa gravedad. Esta investigación halla dónde ocurre eso y qué más muestra un anillo.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 14 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 3 de 14 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Fobos y los límites</h3><div class=\"inv-step-body\"><p>Fobos, la mayor de las lunas de Marte, orbita a 9 376&nbsp;km del centro de Marte. Marte mide 3 389,5&nbsp;km de radio y Fobos es una roca suelta, con cerca de la mitad de la densidad de Marte.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">La órbita de Fobos queda…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>dentro del límite rígido, donde debió haberse deshecho</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>entre el límite rígido y el fluido</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>fuera de ambos límites, donde nada se estira</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «Dónde queda la órbita de Fobos», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   14,
+   14
+  ],
+  "title": "¿Por qué hay anillos?",
+  "subtitle": "Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo",
+  "body": "<p class=\"inv-step-count\">Paso 14 de 14 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que has deducido</h3><div class=\"inv-step-body\"><p>Dentro del límite de Roche un cuerpo que solo la gravedad mantiene unido se deshace, y el límite está al doble de distancia para un cuerpo que puede deformarse que para uno que no. La resonancia de una luna cae en un radio que fija solo su distancia, y la resonancia 2:1&nbsp;de Mimas queda a menos de 0,6&nbsp;por ciento del borde de la división de Cassini. Qué abre el hueco, y cuán vacío queda, depende de la masa de la luna y de cómo disipa el anillo, cosa que los instrumentos de aquí dejan fuera.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Tamaños de los cuerpos no a escala: detalles en Tamaños</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Versión avanzada"
+ }
+]
