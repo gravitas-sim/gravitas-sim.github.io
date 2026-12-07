@@ -24,6 +24,7 @@ current, and the orchestrator checks it.
 | `binary-masses-validate.mjs` | Binary masses and radii against their committed thresholds (Prompt 218) | `npm run binary-masses:validate` |
 | `blackhole-profile.mjs` | What a black hole costs to draw |  |
 | `blackhole-shots.mjs` | Captures of the black holes |  |
+| `body-marks-sheet.mjs` | The marks of a comet, an asteroid and a piece of debris at the marker floor, |  |
 | `body-shots.mjs` | Reference captures of the bodies, for a before-and-after on their drawing |  |
 | `branch-inventory.mjs` | Every remote branch, its state, and the commands the owner may run | `npm run branches:inventory` |
 | `browser-support.mjs` | The supported-browser statement, generated (Prompt 111) | `npm run support:sync`, `npm run support:check` |
@@ -92,6 +93,7 @@ current, and the orchestrator checks it.
 | `detector-effects-validate.mjs` | The detector effects against their committed thresholds (Prompt 211) | `npm run detector-effects:validate` |
 | `docs-facts.mjs` | Documentation facts: derive the numbers, then hold the docs to them | `npm run docs:facts`, `npm run docs:sync`, `npm run docs:check`, `npm run docs:check:tests`, `npm run docs:check:build` |
 | `docs-map.mjs` | DOCUMENTS.md, the map of every root document, from a committed table |  |
+| `draw-count.mjs` | Canvas calls per frame for a scene record |  |
 | `draw-trace.mjs` | The canvas calls a body makes, recorded and hashed |  |
 | `dynamics-measure.mjs` | (no header) |  |
 | `dynamics-runs.mjs` | The engine's precomputed cluster runs (Prompt 237, DYNAMICS_REFERENCE_GATE.md) |  |

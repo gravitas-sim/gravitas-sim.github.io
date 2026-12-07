@@ -25,6 +25,9 @@
 // population caps act. --repeat captures twice and measures any pixel that
 // still differs, names the element at each group of them, and never hides it.
 //
+// The sidecar's cometActivity lists each comet's distance from its star, the
+// flux it receives, its activity and the tail it would be drawn with.
+//
 // The images are an output, not a fixture: --out must be outside this checkout.
 // =============================================================================
 
@@ -118,6 +121,7 @@ export async function applyScene(
       const quality = await import('/js/quality.js');
       const theme = await import('/js/theme.js');
       const ts = await import('/js/timestep.js');
+      const draw = await import('/js/bodyDraw.js');
       const { SETTINGS, state } = ui;
 
       theme.setTheme(rec.theme);
@@ -194,6 +198,21 @@ export async function applyScene(
           canvas: { width: canvas.width, height: canvas.height },
           devicePixelRatio: window.devicePixelRatio,
           counts,
+          // Which comets are warmed enough for a coma and a tail at this
+          // state, and whether the tail is long enough on screen to draw.
+          cometActivity: physics.comets
+            .filter(c => c.alive !== false)
+            .map(c => {
+              const s = draw.cometState(c);
+              return {
+                name: c.name,
+                au: s.au,
+                flux: s.flux,
+                activity: s.activity,
+                tailPx: s.px,
+                tailDrawn: s.shown,
+              };
+            }),
           settingsDiffer,
           physicsDiffer,
         };

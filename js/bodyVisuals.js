@@ -720,6 +720,52 @@ export function dustTailDirection(cometPos, starPos, vel, curve = 1) {
   return d > 0 ? { x: x / d, y: y / d } : ion;
 }
 
+/**
+ * A tail is drawn when the length it is drawn at is at least this many screen
+ * pixels, whatever the size of the nucleus. The value was fixed before the
+ * after captures were taken and is not tuned to them.
+ */
+export const TAIL_MIN_PX = 6;
+/** The longest a tail is drawn, in screen pixels. */
+export const TAIL_CAP_PX = 140;
+/** The shortest a tail is drawn at full activity, in nucleus radii. */
+export const TAIL_FLOOR_RADII = 4;
+
+/**
+ * The length a comet's tail is drawn at, in world units: the stored length
+ * capped at TAIL_CAP_PX on screen, or four nucleus radii where that is longer,
+ * times the activity. The stored length is a random draw (20 to 70), so the
+ * length on screen is a convention, not a measurement; only whether there is a
+ * tail follows the flux.
+ *
+ * @param {number} tailLength - The comet's stored length, world units
+ * @param {number} zoom - Pixels per world unit
+ * @param {number} nucleus - The nucleus as drawn, floor included, world units
+ * @param {number} activity - 0 to 1, from tailActivity
+ * @returns {number} World units
+ */
+export const tailLengthWorld = (tailLength, zoom, nucleus, activity) =>
+  Math.max(
+    Math.min(tailLength, TAIL_CAP_PX / zoom) * activity,
+    nucleus * TAIL_FLOOR_RADII * activity
+  );
+
+/** Is a tail of this length (world units) long enough on screen to draw? */
+export const tailShown = (lengthWorld, zoom) =>
+  lengthWorld * zoom >= TAIL_MIN_PX;
+
+/**
+ * How much bigger than one fragment a piece of debris is drawn: the cube root
+ * of the number of fragments, a cluster of equal ones. A drawing rule only; the
+ * model and collision radius stay one fragment's. One fragment (or anything
+ * unreadable) is exactly 1, so the picture is unchanged.
+ *
+ * @param {number} fragments - massInFragments
+ * @returns {number} A factor of at least 1
+ */
+export const debrisScale = fragments =>
+  Number.isFinite(fragments) && fragments > 1 ? Math.cbrt(fragments) : 1;
+
 // --- Ring systems ------------------------------------------------------------
 //
 // A quarter of generated gas giants get rings: a choice about variety, not a

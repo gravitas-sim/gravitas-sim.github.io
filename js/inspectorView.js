@@ -103,6 +103,7 @@ const computeAreaSweep = command('computeAreaSweep');
 // drawing modules out of the start-up chunk into one of their own.
 const lightingNotes = command('lightingNotes');
 const skyNotes = command('skyNotes');
+const smallNotes = command('smallNotes');
 
 /**
  * Check whether an object is still part of the running simulation.
@@ -508,7 +509,9 @@ export const buildInspectorView = (object, type, info) => {
           ? { title: t('inspector.light.title'), notes: lightingNotes(object) }
           : type === 'Star' || type === 'NeutronStar' || type === 'WhiteDwarf'
             ? { title: t('inspector.light.title'), notes: skyNotes(object) }
-            : null,
+            : type === 'Comet' || type === 'Asteroid'
+              ? { title: t('inspector.light.title'), notes: smallNotes(object) }
+              : null,
     about: info.description || '',
   };
 };

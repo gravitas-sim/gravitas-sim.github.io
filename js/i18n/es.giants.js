@@ -13,4 +13,5 @@ export const ES_GIANTS = {
     'La sombra de los anillos cae en sentido opuesto a esa estrella y se dibuja con los radios dibujados: un dibujo de una sombra, no un cálculo de ella (esquemático).',
   'inspector.light.ringTilt':
     'La inclinación, el achatamiento y las bandas de los anillos son ilustración: no se modela ningún eje de giro y los anillos no tienen masa.',
+  'readout.count.effects': 'Partículas de efectos (no son cuerpos)',
 };

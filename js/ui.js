@@ -58,7 +58,12 @@ import {
   setupOverlayMinimize,
   setupReferenceFrameControl,
 } from './inspectorGate.js';
-import { loadSceneWords, sceneWords } from './canvasSummary.js';
+import {
+  loadSceneWords,
+  loadSmallWords,
+  sceneWords,
+  smallWordsReady,
+} from './canvasSummary.js';
 import {
   initPlacement,
   initObjectPicker,
@@ -1169,6 +1174,8 @@ registerCommands({
   // The scene's words (frame names), for modules other pages also reach.
   sceneWords,
   loadSceneWords,
+  smallWordsReady,
+  loadSmallWords,
   captureShareState,
   applyShareState,
   savedRecord,
