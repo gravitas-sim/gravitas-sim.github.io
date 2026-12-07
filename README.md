@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15255<!--/fact--> strings, and
+of <!--fact:uiStrings-->15256<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -366,9 +366,9 @@ reports what the browser downloads at start-up separately from what is deferred:
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->575<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
+| JavaScript at start-up | <!--fact:buildStartupJs-->576<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
 | JavaScript on demand   | <!--fact:buildDeferredJs-->9528<!--/fact--> KB         | <!--fact:buildDeferredChunks-->899<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->796<!--/fact--> KB** |                                               |
+| **Initial download**   | **<!--fact:buildInitialDownload-->797<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
