@@ -335,6 +335,151 @@ this window would choose", 5000 halves it, 0 empties the sky. It is deliberately
 `STARS_PER_MEGAPIXEL` and overriding both would multiply the two reductions
 together.
 
+### The tier table: what each tier draws
+
+Written from the code, and held to it by `tests/tierTable.test.js`: the test
+reads the data block below and fails, naming the key, when `renderOverrides()`,
+`populationCaps()`, the detail cap or one of the other tier constants returns
+something this block does not list. A removal added to the code has to be added
+here in the same change. `full` is the tier everything below is measured
+against; `ultra` exists in `TIERS` and is never selected, and at every place
+below it is treated as `full`.
+
+Two things set the tier the drawers see. The device's tier (`currentTier()` in
+`js/quality.js`) is what the overrides, the population caps, the render scale,
+the sky and the trail thinning read. The drawers (`js/bodyDraw.js`,
+`js/bodyDrawSky.js`, the black hole renderer) read `drawingTier()` instead,
+which is `resolveDrawing(currentTier(), drawing_style).tier`
+(`js/drawingStyle.js`): `low` when the device is at the low tier, and also when
+the drawing style in force is `schematic`, whatever the device. So choosing the
+schematic drawing at the full tier gives the low tier's *drawing* (detail cap,
+no planet halo, the lean black hole, no crowd detail grants) and nothing else of
+it: the world, the render scale, the overrides, the sky, the trails and the
+population stay the full tier's. At the low tier the style is always schematic
+(`why: 'device'`).
+
+<!--tier-table-->
+```json
+{
+  "renderOverrides": {
+    "low": {
+      "show_object_lensing": false,
+      "lensing_quality": "off",
+      "show_gravitational_waves": false,
+      "show_accretion_disk": false
+    },
+    "full": null
+  },
+  "populationCaps": {
+    "low": {
+      "num_asteroids": 40,
+      "num_comets": 8,
+      "num_planets": 12,
+      "num_gas_giants": 4,
+      "num_micro_stars": 60,
+      "num_stars": 40
+    },
+    "full": null
+  },
+  "detailCap": { "low": "shaded", "full": "detailed" },
+  "renderScale": { "low": 0.7, "full": 1 },
+  "starsPerMegapixel": { "low": 1000, "full": 2600 },
+  "glowTrailSprites": { "low": 24, "full": null },
+  "trailSampleThinning": { "low": 2, "full": 1 },
+  "blackHole": {
+    "stops": { "low": 8, "full": 18 },
+    "streaks": { "low": 0, "full": 10 },
+    "wedges": { "low": 24, "full": 64 }
+  }
+}
+```
+<!--/tier-table-->
+
+Reading the block: `null` is "no override or cap at this tier". `detailCap` is
+the highest level of detail `lodFor` (`js/bodyVisuals.js`) returns for a body of
+any size (levels are `point` under 3 px of drawn radius, `shaded` from 3 px,
+`detailed` from 10 px). `glowTrailSprites` is how many sprites a glow trail
+blits at most (`glowStride`); `null` is every point. `trailSampleThinning` is
+the multiple of the simulated time between trail samples
+(`trailSampleInterval`, `js/engine/state.js`). The trail's *span* is not
+shortened (`trail_length` is not an override; `tests/trailSpan.test.js`).
+
+**Effects, by overlay.**
+
+| Overlay or effect | Full | Low | Where it is read |
+| --- | --- | --- | --- |
+| Object lensing (`show_object_lensing`, `lensing_quality`) | the reader's settings | off | `q()` in `js/render.js` |
+| Gravitational-wave overlay (`show_gravitational_waves`) | the reader's setting | off | `q()` in `js/render.js` |
+| Accretion disc (`show_accretion_disk`) | the reader's setting | off | `q()` in `js/render.js` |
+| Lesson wave-front rings (`drawGwWavefronts`) | all crests, a 1.4 px line | the newest 4 crests, 1 px | `js/render.js` |
+| Backing store of the simulation canvas | 1.0, plus the device-pixel ratio up to a pixel budget | 0.7 of the CSS size (49% of the pixels), the ratio and budget not applied | `renderScale`, `js/quality.js` |
+| Background sky | 2600 stars per megapixel | 1000 per megapixel | `STARS_PER_MEGAPIXEL`, `js/bodyDrawSky.js` |
+| Trails: samples | one per reference step | one per two (span unchanged) | `trailSampleInterval`, `js/engine/state.js` |
+| Trails: glow style | every point blits a sprite | at most 24 sprites over the span | `glowStride`, `js/bodyVisuals.js`, `js/render.js` |
+| Planet halo (the additive bloom layer) | drawn when the planet is over 1 px | not drawn | `drawPlanet`, `js/bodyDraw.js` (`drawingTier()`) |
+| Star corona (the same layer) | drawn at the shaded level and above, over 2 px | **drawn** (it does not consult the tier) | `drawStar`, `js/bodyDrawSky.js` |
+| Population | what the scenario asks for | capped, see below | `populationCaps`, `js/world/build.js` |
+
+Not at the tier: the setting `quality_tier` itself is the reader's and
+round-trips through saves and links; nothing here is written into `SETTINGS`.
+
+**Families, by detail level.** The level comes from the body's drawn radius
+(point under 3 px, shaded from 3 px, detailed from 10 px). At the low tier, or
+under the schematic drawing, a body larger than 10 px is *shaded* rather than
+*detailed*. In a crowd (200 live bodies or more, `CROWD_SOFT_START`) every body
+up to 10 px is a point and the larger ones are shaded, except that at the full
+tier the 16 large bodies nearest the selection (or the view's middle) are
+granted *detailed*, and only 12 bodies keep trails (`js/bodyDrawSky.js`,
+`CROWD_DETAIL_CAP`, `CROWD_TRAIL_BODIES`). The low tier grants none of the 16.
+The columns say what each level adds, and which of them the low tier can reach.
+
+| Family | Point (all tiers) | Shaded (both tiers) | Detailed (full tier only) |
+| --- | --- | --- | --- |
+| Star | a plain dot | a limb-darkened disc sprite, and a corona over 2 px | nothing beyond shaded |
+| Neutron star | no level test: the same drawing at every size and tier | | |
+| White dwarf | the core | and a halo, over 3 px | nothing beyond shaded |
+| Black hole | the black silhouette | the black hole renderer at its lean setting (8 colour stops, up to 24 beaming wedges, no jet knots, no streaks) and the explain-view overlay | the renderer at its close setting (18 stops, up to 64 wedges, 3 jet knots a jet, 10 streaks) |
+| Planet | a disc | one shading gradient from the lit side | markings: polar caps, or for a rocky planet its maria (not the `terminator` comparison look) |
+| Gas giant | a disc | spherical shading; rings from 5 px, one annulus each side | flattening and bands from 4 px; ring bands and the division from 9 px |
+| Asteroid | a five-edge mark | the same mark | the cached silhouette |
+| Debris | four small circles | the same | grains, one per fragment up to 24 |
+| Comet, galaxy, accretion tracer | no level test in the drawer: the same drawing at every tier | | |
+
+A body's size on the screen is the same at every tier: the tier changes how it
+is drawn, never its radius, its hit area or its place.
+
+**Generated populations.** `populationCaps()` is read once per build
+(`js/world/build.js`), for the generic generator only; a scenario that places
+every body by hand (`placement: 'Empty'`) is not capped. Measured by
+`tools/tier-table.mjs`, from the same seed at both tiers, 24 of the 61 built-in
+scenarios build fewer bodies at the low tier, none of them loaded by a lesson:
+white-dwarf-binary, stellar-graveyard, galactic-center, supernova-remnant,
+intermediate-mass-bh, galactic-collision, micro-bh-swarm, exoplanet-lab,
+triple-bh-system, supermassive-bh, star-cluster, kuiper-belt, sagittarius-a,
+slingshot, quasar-cannon, the-pinwheel-galaxy-core, star-frisbee,
+kessler-cascade, alien-dyson-swarm-collapse, tidal-arm-tango,
+hungry-hungry-holes, slingshot-gauntlet, black-hole-billiards and
+stellar-nursery. The counts at both tiers are in `docs/tier-invariance.md`.
+The world a lesson builds is the same at both tiers.
+
+**Not appearance, and not in this table.** `COMPUTE_TIERS` in `js/quality.js`
+sizes analysis computations (bootstrap draws, Monte Carlo draws, profile
+points) at the low tier. It changes how many samples a computation draws and
+says so beside the result; it changes no drawing. It is documented under
+*Reduced computation* below and is out of scope here.
+
+**What does not change with the tier.** The integrator, its step, the list of
+bodies a scenario builds (apart from the population caps above), every body's
+place and every number a readout prints. `tests/tierInvariance.test.js` builds
+the world at both tiers and holds the bodies, their places and their readout
+numbers equal; a population cap is the one stated and announced exception (the
+canvas says "n of N bodies").
+
+**Other drawers that read the tier** (not the sandbox canvas): the
+gravitational-wave lab's wavefront rings (26 at the full tier, 13 at the low
+tier) and its ring particles (16, 8) in `js/gwWidgets.js`, and the number of
+notes in the sound map of a plot (48 at the full tier, 24 at the low tier; `js/plot/access.js`).
+
 ### The tier is the reader's, not the scenario's
 
 `quality_tier` lives in `DEFAULT_SETTINGS` so that it round-trips through save
