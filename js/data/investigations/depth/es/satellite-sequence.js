@@ -256,7 +256,7 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
     },
     {
       title: 'Solo los más brillantes',
-      body: 'Vuelve a poner el ancho en 1 y el límite de H en 11: solo los 2 537 objetos más brillantes del catálogo, 1 118 de ellos en el intervalo de la figura. Lee el recuento de la ventana 3:1, su vaciamiento y el extremo bajo del intervalo.',
+      body: 'Pon el límite de H en 11: solo los 2 537 objetos más brillantes del catálogo, 1 118 de ellos en el intervalo de la figura. Lee el recuento de la ventana 3:1, su vaciamiento y el extremo bajo del intervalo.',
       fields: [
         { label: 'Encontrados en la ventana' },
         { label: 'El vaciamiento (por ciento)' },
@@ -340,7 +340,7 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
     },
     {
       title: '¿Qué promete &ldquo;resuelto&rdquo;?',
-      body: 'Pon el límite de H en 9: los 304 objetos más brillantes entre 2,0 y 3,5 UA. La ventana 3:1 contiene 1 donde se esperan 17, un vaciamiento del 94 por ciento con un intervalo del 80 al 100 por ciento, y el instrumento lo da por resuelto.',
+      body: 'Pon el límite de H en 9: los 304 objetos más brillantes entre 2,0 y 3,5 UA. Lee los recuentos de la ventana 3:1, su vaciamiento con el intervalo y el veredicto que le da el instrumento.',
       prompt: '¿Qué promete &ldquo;resuelto&rdquo; aquí?',
       options: [
         'Solo que el intervalo queda por encima de cero: la ventana está vaciada, pero cuánto se conoce con unos veinte puntos de margen',
@@ -361,7 +361,7 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
       ],
       hints: ['¿Cuál es el intervalo, y qué excluye?'],
       because:
-        'La regla es que el extremo bajo del intervalo esté por encima de cero y no se aplique ninguna advertencia. Con 304 objetos el intervalo abarca unos veinte puntos. &ldquo;Resuelto&rdquo; es un piso de lo que puedes decir, no una afirmación de precisión, y un veredicto debe leerse siempre junto al intervalo.',
+        'Con el límite de H en 9, la ventana 3:1 contiene 1 objeto donde se esperan 17, un vaciamiento del 94 por ciento con un intervalo del 80 al 100 por ciento, y el instrumento la da por resuelta. La regla es que el extremo bajo del intervalo esté por encima de cero y no se aplique ninguna advertencia. Con 304 objetos el intervalo abarca unos veinte puntos. &ldquo;Resuelto&rdquo; es un piso de lo que puedes decir, no una afirmación de precisión, y un veredicto debe leerse siempre junto al intervalo.',
     },
   ],
 };
@@ -379,7 +379,7 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
     },
     {
       title: 'El error es un piso',
-      body: 'Elige el objetivo B (de nuevo cinco noches). Lee su periodo de rotación y la incertidumbre que da el instrumento, e introduce ambos. Luego activa &ldquo;Mostrar la verdad&rdquo; y compara.',
+      body: 'Elige el objetivo B (de nuevo cinco noches). Lee su periodo de rotación y la incertidumbre que da el instrumento, e introduce ambos. Luego activa &ldquo;Mostrar la verdad&rdquo; y lee el periodo propio de la simulación junto al tuyo: ¿a cuántas incertidumbres de él está tu periodo, medidas en unidades de la incertidumbre que acabas de introducir?',
       fields: [
         { label: 'El periodo de rotación (horas)' },
         { label: 'Su incertidumbre (horas)' },
@@ -475,7 +475,7 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
     },
     {
       title: '¿Seis horas o tres?',
-      body: 'El pico más fuerte está en 3,10 h y el instrumento da el periodo de rotación como el doble, 6,20 h. La fila de debajo da la otra lectura: 3,10 h, si la curva tiene un máximo por rotación.',
+      body: 'A partir de un solo pico, en 3,10 h, el instrumento enumera dos periodos de rotación: 6,20 h y, en la fila de debajo, 3,10 h. Las medidas son las mismas para ambos; solo difiere lo que se supone del cuerpo.',
       prompt: '¿Qué decide entre 6,20 h y 3,10 h?',
       options: [
         'El supuesto de que el cuerpo es convexo y más o menos un elipsoide, con dos máximos por vuelta; esta curva de luz no puede demostrarlo, y por eso se enumeran ambos',

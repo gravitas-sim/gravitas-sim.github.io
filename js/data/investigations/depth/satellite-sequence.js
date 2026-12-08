@@ -411,7 +411,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
             'Keep the window at 3:1, set its width to 2, and read “Found” and the percent in “Depletion against the baseline”.',
         };
       },
-      tool: BG({ gap: 1, width: 2 }, ['hlimit', 'degree', 'classes', 'survey']),
+      tool: BG(
+        { gap: 1, width: 2 },
+        ['hlimit', 'degree', 'classes', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'a-brighter-cut',
@@ -419,7 +423,7 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'Only the brightest',
-      body: `Set the width back to 1 and the H limit to 11: only the 2,537 brightest objects in the catalog, 1,118 of them in
+      body: `Set the H limit to 11: only the 2,537 brightest objects in the catalog, 1,118 of them in
              the range of the picture. Read the 3:1 window&rsquo;s count, its depletion and the low end of the interval.`,
       fields: [
         { id: 'found', label: 'Found in the window', unit: '', want: '7' },
@@ -455,12 +459,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
             'Set the width to 1 and the H limit to 11, and read “Found” and the percent and low end in “Depletion against the baseline”.',
         };
       },
-      tool: BG({ gap: 1, hlimit: 11 }, [
-        'width',
-        'degree',
-        'classes',
-        'survey',
-      ]),
+      tool: BG(
+        { gap: 1, hlimit: 11 },
+        ['width', 'degree', 'classes', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'which-gaps-are-resolved',
@@ -501,7 +504,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
       ],
       because:
         'The belt’s density changes by a large factor from one side of each window to the other, so the depletion cannot be separated from the slope of the baseline. The instrument reports “not resolved” and says why, rather than a depth that looks as sure as the 3:1’s. The depth is not shown to be zero; it is shown to be unmeasurable by this method.',
-      tool: BG({ gap: 3 }, ['hlimit', 'width', 'degree', 'classes', 'survey']),
+      tool: BG(
+        { gap: 3 },
+        ['hlimit', 'width', 'degree', 'classes', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'hildas-and-trojans',
@@ -531,7 +538,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
             'Switch on the orbit-class counts and read “Hildas” and “Jupiter Trojans” in “Orbit classes”.',
         };
       },
-      tool: BG({ gap: 1, classes: 1 }, ['hlimit', 'width', 'degree', 'survey']),
+      tool: BG(
+        { gap: 1, classes: 1 },
+        ['hlimit', 'width', 'degree', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'what-a-survey-keeps',
@@ -572,7 +583,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
             'Switch on “Show what a survey keeps” and read the two rows “A magnitude-limited survey” and “The mean of what is found”.',
         };
       },
-      tool: BG({ gap: 1, survey: 1 }, ['hlimit', 'width', 'degree', 'classes']),
+      tool: BG(
+        { gap: 1, survey: 1 },
+        ['hlimit', 'width', 'degree', 'classes'],
+        {}
+      ),
     },
     {
       sid: 'the-baseline-is-a-choice',
@@ -611,7 +626,11 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
             'Keep the window at 3:1, set the degree to 3 and then 6, and read the percent in “Depletion against the baseline” each time.',
         };
       },
-      tool: BG({ gap: 1, degree: 3 }, ['hlimit', 'width', 'classes', 'survey']),
+      tool: BG(
+        { gap: 1, degree: 3 },
+        ['hlimit', 'width', 'classes', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'a-depletion-is-not-a-clearing-fraction',
@@ -660,9 +679,8 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'What does “resolved” promise?',
-      body: `Set the H limit to 9: the 304 brightest objects between 2.0 and 3.5 AU. The 3:1 window holds 1 where 17 are
-             expected, a depletion of 94 percent with an interval from 80 to 100 percent, and the instrument calls it
-             resolved.`,
+      body: `Set the H limit to 9: the 304 brightest objects between 2.0 and 3.5 AU. Read the 3:1 window&rsquo;s counts, its
+             depletion with the interval, and the verdict the instrument gives it.`,
       prompt: 'What does &ldquo;resolved&rdquo; promise here?',
       options: [
         'Only that the interval stays above zero: the window is depleted, but how deeply is known to about twenty points',
@@ -690,8 +708,12 @@ export const THE_GAPS_IN_THE_BELT_DEEPER = {
       ],
       hints: ['What is the interval, and what does it exclude?'],
       because:
-        'The rule is that the interval’s low end is above zero and no warning applies. With 304 objects the interval spans about twenty points. “Resolved” is a floor on what you may say, not a statement of precision, and a verdict should always be read beside the interval.',
-      tool: BG({ gap: 1, hlimit: 9 }, ['width', 'degree', 'classes', 'survey']),
+        'At H below 9 the 3:1 window holds 1 object where 17 are expected, a depletion of 94 percent with an interval from 80 to 100 percent, and the instrument calls it resolved. The rule is that the interval’s low end is above zero and no warning applies. With 304 objects the interval spans about twenty points. “Resolved” is a floor on what you may say, not a statement of precision, and a verdict should always be read beside the interval.',
+      tool: BG(
+        { gap: 1, hlimit: 9 },
+        ['width', 'degree', 'classes', 'survey'],
+        {}
+      ),
     },
   ],
 };
@@ -734,12 +756,11 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
             'Use target A with one night and read the two numbers in “Rotation period”.',
         };
       },
-      tool: SC({ target: 0, nights: 1 }, [
-        'hours',
-        'noise',
-        'cadence',
-        'truth',
-      ]),
+      tool: SC(
+        { target: 0, nights: 1 },
+        ['hours', 'noise', 'cadence', 'truth'],
+        {}
+      ),
     },
     {
       sid: 'the-error-is-a-floor',
@@ -748,7 +769,8 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
       type: 'measure',
       title: 'The error is a floor',
       body: `Choose target B (five nights again). Read its rotation period and the uncertainty the instrument gives, and enter both. Then
-             turn on &ldquo;Show the truth&rdquo; and compare.`,
+             turn on &ldquo;Show the truth&rdquo; and read the simulation&rsquo;s own period beside yours: how far from it is
+             your period, measured in units of the uncertainty you just entered?`,
       fields: [
         {
           id: 'p',
@@ -773,7 +795,7 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
             'Choose target B, keep five nights, and read the two numbers in “Rotation period”.',
         };
       },
-      tool: SC({ target: 1 }, ['nights', 'hours', 'noise', 'cadence']),
+      tool: SC({ target: 1 }, ['nights', 'hours', 'noise', 'cadence'], {}),
     },
     {
       sid: 'a-nearly-round-body',
@@ -840,12 +862,11 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
       hints: ['How much of the turn does 7 hours of 11.4 cover?'],
       because:
         'The gap in the folded phase, the largest stretch of the turn never observed, is 0.60 of the rotation, above the limit of 0.35 the instrument allows. The period from one night is no better, 16.6 ± 9.3 h against a truth of 11.4: a rotation that is slower than the night is long cannot be measured from one night.',
-      tool: SC({ target: 1, nights: 1 }, [
-        'hours',
-        'noise',
-        'cadence',
-        'truth',
-      ]),
+      tool: SC(
+        { target: 1, nights: 1 },
+        ['hours', 'noise', 'cadence', 'truth'],
+        {}
+      ),
     },
     {
       sid: 'once-a-night',
@@ -879,12 +900,11 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
             'Use target A and one point a night, and read the two periods in “The competing periods”.',
         };
       },
-      tool: SC({ target: 0, cadence: 1 }, [
-        'nights',
-        'hours',
-        'noise',
-        'truth',
-      ]),
+      tool: SC(
+        { target: 0, cadence: 1 },
+        ['nights', 'hours', 'noise', 'truth'],
+        {}
+      ),
     },
     {
       sid: 'not-periodic-is-the-samplings',
@@ -923,12 +943,11 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
       hints: ['How many turns does the asteroid make in 24 hours?'],
       because:
         'A period that divides a day sampled once a night is seen at the same phase every time, so the light looks constant. Dense sampling reveals it. “Not periodic” is the sampling’s verdict, which no amount of looking at the same data can overturn.',
-      tool: SC({ target: 2, cadence: 1 }, [
-        'nights',
-        'hours',
-        'noise',
-        'truth',
-      ]),
+      tool: SC(
+        { target: 2, cadence: 1 },
+        ['nights', 'hours', 'noise', 'truth'],
+        {}
+      ),
     },
     {
       sid: 'nothing-to-find',
@@ -967,7 +986,7 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
       hints: ['Would the highest of many noisy peaks be zero?'],
       because:
         'The periodogram’s strongest peak is the strongest of hundreds of trial periods, and even pure noise has one. The false-alarm probability asks how often noise would reach that power; at 0.26 it is not unusual, and the instrument declines to give a period.',
-      tool: SC({ target: 3 }, ['hours', 'noise', 'cadence', 'truth']),
+      tool: SC({ target: 3 }, ['hours', 'noise', 'cadence', 'truth'], {}),
     },
     {
       sid: 'one-maximum',
@@ -976,8 +995,8 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Six hours or three?',
-      body: `The strongest peak is at 3.10 h and the instrument gives the rotation period as twice that, 6.20 h. The row
-             below it gives the other reading: 3.10 h, if the curve has one maximum a rotation.`,
+      body: `From the one peak, at 3.10 h, the instrument lists two rotation periods: 6.20 h, and in the row below it 3.10 h.
+             The measurements are the same for both; only what is assumed about the body differs.`,
       prompt: 'What decides between 6.20 h and 3.10 h?',
       options: [
         'The assumption that the body is convex and roughly an ellipsoid, with two maxima a turn; this light curve cannot prove it, which is why both are listed',
