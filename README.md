@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24866<!--/fact--> tests across <!--fact:jestSuites-->784<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24952<!--/fact--> tests across <!--fact:jestSuites-->785<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -366,9 +366,9 @@ reports what the browser downloads at start-up separately from what is deferred:
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
 | CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->577<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9564<!--/fact--> KB         | <!--fact:buildDeferredChunks-->908<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->798<!--/fact--> KB** |                                               |
+| JavaScript at start-up | <!--fact:buildStartupJs-->579<!--/fact--> KB           | <!--fact:buildStartupFiles-->62<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9567<!--/fact--> KB         | <!--fact:buildDeferredChunks-->908<!--/fact--> |
+| **Initial download**   | **<!--fact:buildInitialDownload-->801<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
@@ -489,8 +489,8 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4688<!--/fact--> tests
-in <!--fact:e2eFiles-->292<!--/fact--> files and takes several minutes in
+The suite is <!--fact:e2eTests-->4704<!--/fact--> tests
+in <!--fact:e2eFiles-->293<!--/fact--> files and takes several minutes in
 Chromium.
 
 Some notes on how it is put together, because two of the choices are not
