@@ -26,7 +26,8 @@ export const EN_OVERLAYVIEWS = {
   'drawing.why.pin': 'set by this investigation',
   'drawing.why.device': "limited by this device's quality setting",
   'drawing.now': 'Drawing: {name}, {why}.',
-  'drawing.after': 'Your choice, {name}, comes back when the investigation closes.',
+  'drawing.after':
+    'Your choice, {name}, comes back when the investigation closes.',
   'drawing.said': 'Drawing: {name}, {why}.',
   'overlay.list.label': 'Every overlay, with its state',
   'overlay.whatIs': 'What is this?',
