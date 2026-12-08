@@ -66,6 +66,11 @@ async function run(page, scene, style) {
       // Large enough that a planet's surface and a star's disc are drawn in detail.
       ui.state.zoom = 6;
       ui.state.pan = { x: 0, y: 0 };
+      // The transport says once that the world stopped (EV_WORLD_PAUSED, on the
+      // next painted frame). Let it say so before listening, or only the first
+      // run, which finds the world running after boot, would hear it.
+      for (let i = 0; i < 2; i++)
+        await new Promise(r => window.requestAnimationFrame(() => r()));
 
       const events = [];
       const dispatch = window.dispatchEvent.bind(window);
