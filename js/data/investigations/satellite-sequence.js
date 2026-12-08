@@ -15,12 +15,6 @@
 // keyed by: reword a step, move it, translate it, never change its sid.
 // =============================================================================
 
-/** A placeholder star on the canvas: a display; the instrument is where the picture is. */
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
-};
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
@@ -784,17 +778,21 @@ export const IOS_FIRE = {
 // of what was found; the light curve is synthetic and says so (tier e2, a
 // measured curve, was not run).
 // -----------------------------------------------------------------------------
-const BG = (values = {}, hide = []) => ({
+// `start` is where the instrument opens when that is not where the step's check reads it: the control the
+// step asks the student to set is theirs to set.
+const BG = (values = {}, hide = [], start) => ({
   id: 'belt-gaps',
   values,
   hide,
   ...(hide.length ? { presets: false } : {}),
+  ...(start && { start }),
 });
-const SC = (values = {}, hide = []) => ({
+const SC = (values = {}, hide = [], start) => ({
   id: 'spin-curve',
   values,
   hide,
   ...(hide.length ? { presets: false } : {}),
+  ...(start && { start }),
 });
 const BELT_ONLY_GAP = ['hlimit', 'width', 'degree', 'classes', 'survey'];
 const SPIN_ONLY_TARGET = ['hours', 'noise', 'cadence', 'truth'];
@@ -818,6 +816,8 @@ export const THE_GAPS_IN_THE_BELT = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  // The instrument is the picture: a histogram of a catalog, so nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Say what a histogram of a catalog of numbered asteroids is a count of, and what it is not a count of',
     'Measure how deep a gap is against a smooth baseline fitted outside the resonance windows, with a bootstrap interval',
@@ -827,7 +827,6 @@ export const THE_GAPS_IN_THE_BELT = {
   steps: [
     {
       sid: 'a-catalog-of-whats-found',
-      stage: STAGE,
       type: 'read',
       title: 'A catalog of what was found',
       body: `The <strong>JPL Small-Body Database</strong> lists every minor planet that has been discovered and given a
@@ -835,13 +834,14 @@ export const THE_GAPS_IN_THE_BELT = {
              the large ones (retrieved on 27 October 2026; credit JPL, not endorsed). The picture counts them by
              <strong>semi-major axis</strong> a, the size of the orbit, from 2.0 to 3.5 AU: the main belt. The dashed lines
              mark the <strong>resonances</strong> with Jupiter, where an asteroid goes around the Sun a whole number of
-             times for a whole number of Jupiter&rsquo;s turns: the 4:1, 3:1, 5:2, 7:3 and 2:1. This is a catalog of what was
+             times for a whole number of Jupiter&rsquo;s turns: the 4:1, 3:1, 5:2, 7:3 and 2:1. At each of them Jupiter&rsquo;s pull
+             comes back at the same point of the orbit turn after turn, which is why they are the places to look for a gap;
+             how deep a gap is, if there is one, is what you measure. This is a catalog of what was
              <em>found</em>, not of what is there; the next step asks what that lets you say.`,
       tool: BG({ gap: 1 }, BELT_ONLY_GAP),
     },
     {
       sid: 'what-is-counted',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What does the histogram show?',
@@ -883,7 +883,6 @@ export const THE_GAPS_IN_THE_BELT = {
     },
     {
       sid: 'depletion-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'depletion',
       title: 'How depleted is the 3:1 gap?',
@@ -902,12 +901,11 @@ export const THE_GAPS_IN_THE_BELT = {
         'The gap is plainly visible in the bars; ask how low the bars go, not whether they do.',
       ],
       because:
-        'About one in eight: 26 found where 216 are expected, a depletion of 88 percent. The next two steps count it and put an interval on it.',
+        'About one in eight, a depletion near 88 percent. The next two steps count the window and put an interval on the depletion.',
       tool: BG({ gap: 1 }, BELT_ONLY_GAP),
     },
     {
       sid: 'count-the-gap',
-      stage: STAGE,
       type: 'measure',
       title: 'Count the 3:1 window',
       body: `The shaded band is the 3:1 window, 0.025 AU either side of a = 2.5013 AU. Read how many catalog objects
@@ -945,8 +943,14 @@ export const THE_GAPS_IN_THE_BELT = {
     },
     {
       sid: 'depletion',
-      stage: STAGE,
       type: 'measure',
+      // The prediction of the depletion, held until here and set beside the counts of the step before.
+      evidence: [
+        { step: 'count-the-gap', field: 'found' },
+        { step: 'count-the-gap', field: 'expected' },
+      ],
+      compare:
+        'Set your guess beside your two counts: the fraction of the expected number that the window holds is found over expected, and the depletion you read next is one minus it.',
       title: 'The depletion, and how sure it is',
       body: `The <strong>depletion</strong> is one minus found over expected. The interval comes from resampling the
              catalog&rsquo;s rows 400 times and refitting the baseline each time, so it says how far the depth would move
@@ -995,7 +999,6 @@ export const THE_GAPS_IN_THE_BELT = {
     },
     {
       sid: 'not-empty',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Is the gap empty?',
@@ -1032,7 +1035,6 @@ export const THE_GAPS_IN_THE_BELT = {
     },
     {
       sid: 'the-second-gap',
-      stage: STAGE,
       type: 'measure',
       title: 'A shallower gap: 5:2',
       body: `Choose the 5:2 window, at a = 2.8246 AU. Read how many objects it holds and how depleted it is.`,
@@ -1065,11 +1067,14 @@ export const THE_GAPS_IN_THE_BELT = {
             'Set the window to 5:2 and read “Found” and the percent in “Depletion against the baseline”.',
         };
       },
-      tool: BG({ gap: 2 }, ['hlimit', 'width', 'degree', 'classes', 'survey']),
+      tool: BG(
+        { gap: 2 },
+        ['hlimit', 'width', 'degree', 'classes', 'survey'],
+        {}
+      ),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A histogram of the 8,886 numbered asteroids with H below 13 shows the gaps at Jupiter&rsquo;s resonances. A smooth
@@ -1102,8 +1107,10 @@ export const HOW_FAST_DOES_IT_SPIN = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  // The instrument is the picture: a light curve and its periodogram, so nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
-    'Read the rotation period of an asteroid from the strongest peak of a periodogram, with the two-maxima rule, and say what its error is a floor of',
+    'Read the rotation period of an asteroid from the strongest peak of a periodogram, and say what its error is a floor of',
     'Turn the amplitude of a light curve into a lower bound on the axis ratio, and say why it is only a bound',
     'Say what sampling can hide: an alias, a part of the turn never observed, or a period that is not there',
     'Say that the data here are synthetic, and what it means to check a method against a known truth',
@@ -1111,7 +1118,6 @@ export const HOW_FAST_DOES_IT_SPIN = {
   steps: [
     {
       sid: 'a-flickering-point',
-      stage: STAGE,
       type: 'read',
       title: 'A flickering point of light',
       body: `An asteroid is a point of light that gets brighter and fainter as it turns, because a lumpy body shows us a
@@ -1124,12 +1130,11 @@ export const HOW_FAST_DOES_IT_SPIN = {
     },
     {
       sid: 'two-maxima-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'rotation-period',
-      title: 'The light peaks twice a turn',
-      body: `The periodogram&rsquo;s strongest peak says how often the light repeats: about every three hours. An elongated body shows
-             its long side to us twice in each turn, once at each end.`,
+      title: 'From the light’s period to the rotation’s',
+      body: `The middle panel is the periodogram: its strongest peak says how often the light repeats, about every three
+             hours. The bottom panel folds the measurements on that period.`,
       prompt: 'The asteroid&rsquo;s rotation period will be about&hellip;',
       options: [
         'twice the light’s period, about 6 hours',
@@ -1138,14 +1143,15 @@ export const HOW_FAST_DOES_IT_SPIN = {
         'four times it, about 12 hours',
       ],
       answer: 0,
-      hints: ['How many bright ends does an elongated body have?'],
+      hints: [
+        'Picture the body turning once, and count how many times in that one turn the light reaches a maximum.',
+      ],
       because:
-        'Twice: 6.2 hours. The light repeats every 3.1 hours because two maxima fit into each turn. That is the two-maxima rule, and it holds for a body that is roughly an ellipsoid; the deeper steps return to what it assumes.',
+        'Twice the light’s period. An elongated body shows its long side to us twice in each turn, once at each end, so the light repeats twice a turn and two maxima fit into each. That is the two-maxima rule, and it holds for a body that is roughly an ellipsoid; the next step reads the number, and the deeper steps return to what the rule assumes.',
       tool: SC({ target: 0 }, SPIN_ONLY_TARGET),
     },
     {
       sid: 'rotation-period',
-      stage: STAGE,
       type: 'measure',
       title: 'The period',
       body: `Read the light&rsquo;s period at the strongest peak of the periodogram, and the rotation period the instrument
@@ -1183,7 +1189,6 @@ export const HOW_FAST_DOES_IT_SPIN = {
     },
     {
       sid: 'amplitude-and-bound',
-      stage: STAGE,
       type: 'measure',
       title: 'How much it varies, and what that bounds',
       body: `The folded curve rises and falls by an <strong>amplitude</strong>, in magnitudes. A brightness ratio of
@@ -1221,7 +1226,6 @@ export const HOW_FAST_DOES_IT_SPIN = {
     },
     {
       sid: 'ask-for-the-truth',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Check against the truth',
@@ -1255,16 +1259,14 @@ export const HOW_FAST_DOES_IT_SPIN = {
       hints: ['Is a lower bound supposed to be equal to what it bounds?'],
       because:
         'The simulation’s period is 6.2 h and its axis ratio a/b 1.5, seen at 70 degrees from the spin axis, with an amplitude of 0.335 mag. The measured period is within 0.001 h and the bound 1.36 lies below 1.5: both as they should. A real asteroid’s truth is never shown, which is why a method has to be checked like this first.',
-      tool: SC({ target: 0, truth: 1 }, [
-        'nights',
-        'hours',
-        'noise',
-        'cadence',
-      ]),
+      tool: SC(
+        { target: 0, truth: 1 },
+        ['nights', 'hours', 'noise', 'cadence'],
+        {}
+      ),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `The light of a rotating body repeats twice a turn, so the rotation period is twice the strongest peak: 6.199 h

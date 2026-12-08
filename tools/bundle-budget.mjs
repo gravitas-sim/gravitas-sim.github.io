@@ -177,7 +177,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3443.6,
+    limit: 3444.0,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -855,7 +855,8 @@ const BUDGETS = [
       '\n\nThe stopwatch lap timing (D-R4-STOPWATCH-CI-01): the lap detector moved out of the start-up download into js/instruments/lapTiming.js, fetched when a body is first latched, so the initial ceiling is unchanged; raised from 3427.4 to 3428.4 KB, the production build of the branch by the merge queue (head ffec9943a): 3,510,586 bytes gzipped (3428.31 KB), rounded up to 0.1 KB, a grant of 1.0 KB with the cumulative cap raised from 1441.6 to 1442.6 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe sandbox scene table and action keys (D-R4-484-CI-02): raised from 3428.4 to 3437.6 KB, the production build of the branch by CI (head 1c965f3c3): 3,520,033 bytes gzipped (3437.53 KB; the local build of the merge queue at 79db14cbb was 3,519,988 bytes, 45 bytes less), rounded up to 0.1 KB, a grant of 9.2 KB with the cumulative cap raised from 1442.6 to 1451.8 KB. The table, the actions, the announcements and their Spanish words load on demand. Under the standing approval of 2026-10-10.' +
       '\n\nThe black hole conventions (D-R4-BHCONV-CI-02): raised from 3437.6 to 3443.0 KB, the production build of the branch by the merge queue (head aae711d87): 3,525,554 bytes gzipped (3442.92 KB), rounded up to 0.1 KB, a grant of 5.4 KB with the cumulative cap raised from 1451.8 to 1457.2 KB. The conventions words in both languages, the overlay drawing and the new survey data load on demand. Under the standing approval of 2026-10-10.' +
-      '\n\nThe drawing style (D-R4-474-CI-02): raised from 3443.0 to 3443.6 KB, the production build of the branch by CI (head 8ce951829): 3,526,203 bytes gzipped (3443.57 KB; the local build read 3,526,285), rounded up to 0.1 KB, a grant of 0.6 KB with the cumulative cap raised from 1457.2 to 1457.8 KB. The growth is the drawing style code and words outside the start-up files. Under the standing approval of 2026-10-10.',
+      '\n\nThe drawing style (D-R4-474-CI-02): raised from 3443.0 to 3443.6 KB, the production build of the branch by CI (head 8ce951829): 3,526,203 bytes gzipped (3443.57 KB; the local build read 3,526,285), rounded up to 0.1 KB, a grant of 0.6 KB with the cumulative cap raised from 1457.2 to 1457.8 KB. The growth is the drawing style code and words outside the start-up files. Under the standing approval of 2026-10-10.' +
+      '\n\nThe small-body lessons (D-R4-391-CI-01): raised from 3443.6 to 3444.0 KB, the production build of the branch by CI (head 2aad36928): 3,526,652 bytes gzipped (3444.01 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised from 1457.8 to 1458.2 KB. The growth is the reworked lessons words and steps outside the start-up files. Under the standing approval of 2026-10-10.',
   },
 ];
 

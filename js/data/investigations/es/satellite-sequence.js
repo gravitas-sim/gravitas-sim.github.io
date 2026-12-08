@@ -246,7 +246,7 @@ export const THE_GAPS_IN_THE_BELT = {
   steps: [
     {
       title: 'Un catálogo de lo que se encontró',
-      body: 'El <strong>JPL Small-Body Database</strong> enumera todos los planetas menores que se han descubierto y han recibido un número. Esta investigación usa los 8 886 objetos numerados con magnitud absoluta <strong>H menor que 13</strong>, los grandes (consultado el 27 de octubre de 2026; crédito JPL, sin su aval). La figura los cuenta por <strong>semieje mayor</strong> a, el tamaño de la órbita, de 2,0 a 3,5 UA: el cinturón principal. Las líneas de trazos marcan las <strong>resonancias</strong> con Júpiter, donde un asteroide da un número entero de vueltas al Sol por cada número entero de vueltas de Júpiter: 4:1, 3:1, 5:2, 7:3 y 2:1. Es un catálogo de lo que se <em>encontró</em>, no de lo que hay; el paso siguiente pregunta qué te permite decir eso.',
+      body: 'El <strong>JPL Small-Body Database</strong> enumera todos los planetas menores que se han descubierto y han recibido un número. Esta investigación usa los 8 886 objetos numerados con magnitud absoluta <strong>H menor que 13</strong>, los grandes (consultado el 27 de octubre de 2026; crédito JPL, sin su aval). La figura los cuenta por <strong>semieje mayor</strong> a, el tamaño de la órbita, de 2,0 a 3,5 UA: el cinturón principal. Las líneas de trazos marcan las <strong>resonancias</strong> con Júpiter, donde un asteroide da un número entero de vueltas al Sol por cada número entero de vueltas de Júpiter: 4:1, 3:1, 5:2, 7:3 y 2:1. En cada una, el tirón de Júpiter vuelve al mismo punto de la órbita vuelta tras vuelta, y por eso son los lugares donde buscar un hueco; qué tan hondo es un hueco, si lo hay, es lo que mides. Es un catálogo de lo que se <em>encontró</em>, no de lo que hay; el paso siguiente pregunta qué te permite decir eso.',
     },
     {
       title: '¿Qué muestra el histograma?',
@@ -290,7 +290,7 @@ export const THE_GAPS_IN_THE_BELT = {
         'El hueco se ve claramente en las barras; pregúntate cuánto bajan, no si bajan.',
       ],
       because:
-        'Cerca de uno de cada ocho: 26 encontrados donde se esperan 216, un vaciamiento del 88 por ciento. Los dos pasos siguientes lo cuentan y le ponen un intervalo.',
+        'Cerca de uno de cada ocho, un vaciamiento cercano al 88 por ciento. Los dos pasos siguientes cuentan la ventana y le ponen un intervalo al vaciamiento.',
     },
     {
       title: 'Cuenta la ventana 3:1',
@@ -302,6 +302,8 @@ export const THE_GAPS_IN_THE_BELT = {
     },
     {
       title: 'El vaciamiento, y cuán seguro es',
+      compare:
+        'Pon tu estimación junto a tus dos recuentos: la fracción de lo esperado que contiene la ventana es lo encontrado entre lo esperado, y el vaciamiento que lees a continuación es uno menos esa fracción.',
       body: 'El <strong>vaciamiento</strong> es uno menos lo encontrado entre lo esperado. El intervalo sale de remuestrear 400 veces las filas del catálogo y reajustar la línea base cada vez, así que dice cuánto se movería la profundidad con otra muestra del mismo tipo de cinturón. Lee el vaciamiento y los dos extremos de su intervalo del 95 por ciento, en por ciento.',
       fields: [
         { label: 'El vaciamiento (por ciento)' },
@@ -355,7 +357,7 @@ export const HOW_FAST_DOES_IT_SPIN = {
   subtitle:
     'Una curva de luz sintética, el periodo de rotación a partir de su periodograma, la amplitud, y lo que la amplitud acota de la forma',
   objectives: [
-    'Leer el periodo de rotación de un asteroide en el pico más fuerte de un periodograma, con la regla de los dos máximos, y decir de qué es un piso su error',
+    'Leer el periodo de rotación de un asteroide en el pico más fuerte de un periodograma, y decir de qué es un piso su error',
     'Convertir la amplitud de una curva de luz en una cota inferior de la razón de ejes, y decir por qué solo es una cota',
     'Decir qué puede ocultar el muestreo: un alias, una parte del giro nunca observada o un periodo que no está',
     'Decir que los datos de aquí son sintéticos, y qué significa comprobar un método contra una verdad conocida',
@@ -366,8 +368,8 @@ export const HOW_FAST_DOES_IT_SPIN = {
       body: 'Un asteroide es un punto de luz que se hace más brillante y más débil al girar, porque un cuerpo irregular nos muestra un área distinta al rotar. Los datos de aquí son <strong>sintéticos</strong>: un elipsoide que gira, simulado para esta investigación con ruido, en cinco noches de 40 medidas cada una en una noche de 7 horas. No es la curva de luz de un asteroide real (la medida que el proyecto buscó no estaba disponible), y su periodo y su forma verdaderos quedan ocultos hasta que los pidas. Arriba: las medidas contra el tiempo. En medio: cuán bien explica cada periodo de rotación de prueba las medidas (un <strong>periodograma</strong>). Abajo: las medidas plegadas con el mejor periodo.',
     },
     {
-      title: 'La luz alcanza el máximo dos veces por vuelta',
-      body: 'El pico más fuerte del periodograma dice cada cuánto se repite la luz: cerca de cada tres horas. Un cuerpo alargado nos muestra su lado largo dos veces en cada vuelta, una por cada extremo.',
+      title: 'Del periodo de la luz al de la rotación',
+      body: 'El panel de en medio es el periodograma: su pico más fuerte dice cada cuánto se repite la luz, cerca de cada tres horas. El panel de abajo pliega las medidas con ese periodo.',
       prompt: 'El periodo de rotación del asteroide será de unas&hellip;',
       options: [
         'el doble del periodo de la luz, unas 6 horas',
@@ -375,9 +377,11 @@ export const HOW_FAST_DOES_IT_SPIN = {
         'la mitad, unas 1,5 horas',
         'cuatro veces, unas 12 horas',
       ],
-      hints: ['¿Cuántos extremos brillantes tiene un cuerpo alargado?'],
+      hints: [
+        'Imagina el cuerpo dando una sola vuelta y cuenta cuántas veces en esa vuelta la luz llega a un máximo.',
+      ],
       because:
-        'El doble: 6,2 horas. La luz se repite cada 3,1 horas porque caben dos máximos en cada vuelta. Es la regla de los dos máximos, y vale para un cuerpo que es más o menos un elipsoide; los pasos más profundos vuelven a lo que supone.',
+        'El doble del periodo de la luz. Un cuerpo alargado nos muestra su lado largo dos veces en cada vuelta, una por cada extremo, así que la luz se repite dos veces por vuelta y caben dos máximos en cada una. Es la regla de los dos máximos, y vale para un cuerpo que es más o menos un elipsoide; el paso siguiente lee el número, y los pasos más profundos vuelven a lo que la regla supone.',
     },
     {
       title: 'El periodo',

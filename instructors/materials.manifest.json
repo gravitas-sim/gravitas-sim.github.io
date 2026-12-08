@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 323,
-  "sourceDigest": "85d6ff623d366c05b84a488fef00a0f33e1c6913e07c10070c6af014ccde9093",
+  "sourceDigest": "3cc6421624a4ff615c29eee9088bca3f6e879005d6cb914be411d2981e8b0fd0",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -88,7 +88,7 @@
     "js/data/investigations/depth/es/missing-mass.js": "2e698046c238e9ad9e4a6814c91f0caa2ff0f926dfcc532a1a41ef92a5a56ebd",
     "js/data/investigations/depth/es/phases-and-eclipses.js": "612bee4bef82ea4528650d74254ae79d699b024dbad777ec1f2faa917e536125",
     "js/data/investigations/depth/es/plan-a-night.js": "77c7fa443d9b7afd96b68af8d7e9a68e6c0f32d5f99eabc91162672812fd8728",
-    "js/data/investigations/depth/es/satellite-sequence.js": "85e1a33789cdc6d8ab547bf20ef7c2f1a770e07edb8baaffc35122210d801d42",
+    "js/data/investigations/depth/es/satellite-sequence.js": "94c316f56f8e1b84347569c7b9a5a251cc4a79109c683491cd3b541288d4987f",
     "js/data/investigations/depth/es/scaling-the-main-sequence.js": "192205338a93c3640d0e62514060fac0f59f9e1ccc3d56f8c0e7d96bc8529859",
     "js/data/investigations/depth/es/signal-noise-and-exposure.js": "630caf571a8ff3aea56fa1cf9e02e3dbf357f50fe834b036aa79996700a14b8e",
     "js/data/investigations/depth/es/standard-candles.js": "da91793d121c3072869f7857a7820670dd16c1392bec1b9906f1501175720f33",
@@ -123,7 +123,7 @@
     "js/data/investigations/depth/missing-mass.js": "edaadde5966bff010c4765bed9704aa8caa27324818c6a0da45c56629a773143",
     "js/data/investigations/depth/phases-and-eclipses.js": "6e902a64645bbc1eacdb6d59e709999988bd20a922a4dca2d81b0e09f6779a98",
     "js/data/investigations/depth/plan-a-night.js": "144f6304ee740473afa3fb34104f3b98e57b535ecde37cb6c2bc1ea7cc6608e2",
-    "js/data/investigations/depth/satellite-sequence.js": "f7ea208a20fba4456de7096a36044452c524bde0a458e7751a6118216e68767b",
+    "js/data/investigations/depth/satellite-sequence.js": "18fdf1e6353dc31557e032e8aeb93ab24a17d823acc320c754de58c939e8ba02",
     "js/data/investigations/depth/scaling-the-main-sequence.js": "cf7bcc338748a810d40489d280b7dd209150928e3d72775c1c012e4d7feaa760",
     "js/data/investigations/depth/signal-noise-and-exposure.js": "b94490a7f3c6e1a6137d7e2a442c4a44bab8f6974fa9c3982a0846aa7634a0ee",
     "js/data/investigations/depth/standard-candles.js": "76b21582d5e4ca925a25e021eb641b455ec31d8f41e85d6c5de0ae6719b1fd89",
@@ -190,7 +190,7 @@
     "js/data/investigations/es/refitting-a-transit.js": "e88f01634b33b2db4a80f7b492fd6615df57360a19d6a2f8b1be1fb8b982fb65",
     "js/data/investigations/es/retrograde-motion.js": "d0927550bd05deeca5aaa7af50bd56149912a15be6e672eecf72bd8d72853342",
     "js/data/investigations/es/sampling-a-posterior.js": "808d3185915f9a51a8cb8c4f1ccca93531869b63ddc730f2f77917a3f7f8ebd5",
-    "js/data/investigations/es/satellite-sequence.js": "1b938caf27d459707a447e3167a7aacf1ae70a74ce284d17d5d8a37b0f183227",
+    "js/data/investigations/es/satellite-sequence.js": "b0a0cb023ef7fe42e7db78279df5dd6f5b11a39c9ed7d70fccd9f1862137a018",
     "js/data/investigations/es/scaling-the-main-sequence.js": "ea5433f91cc3a40e2186240eb06f0f667f750ea511a254578c958d198f807bd6",
     "js/data/investigations/es/signal-noise-and-exposure.js": "9ac2e13caec723469c1b516bb058d92a55cd9867baf7bc529f2b85bb3b6747e0",
     "js/data/investigations/es/standard-candles.js": "2ce6d41611eda1b4840274b35f19805dfae4caf542361d89031a95e6737cdfbf",
@@ -254,7 +254,7 @@
     "js/data/investigations/remnants-sequence.js": "c2302e1cdfc83bcd77cca64b74d1914bb1932564d4313066da754822ac05208b",
     "js/data/investigations/retrograde-motion.js": "a0f2185755a3d0029db0c075de8f6b25a4f33c65c04e65058ace2cedb7286423",
     "js/data/investigations/sampling-a-posterior.js": "fa37a40dc05be76054f46835bc0c11d3a1688fe09c650b93bd50d3826a68b13a",
-    "js/data/investigations/satellite-sequence.js": "625e9d122076c1c8fc8b558c3758b5c753051b95ce96fd3ef94cd1b0ac5413fc",
+    "js/data/investigations/satellite-sequence.js": "1939e45a29def6bd0241867f486df0656a65f6cf437aef8cfce564efffb06ad5",
     "js/data/investigations/saturated-star-sequence.js": "7a33723e4a0fc3686f0c6dc827294e51a977a2695a6d7ba5237f2567a716c078",
     "js/data/investigations/scaling-the-main-sequence.js": "30bb56787d78f621aee17c0bbd45d2e675537bf04a77a689bb8d0f185d09fcb0",
     "js/data/investigations/signal-noise-and-exposure.js": "6d42879d5f47a69536b3c80f2a9dadc50bcd57507a2a5da21a6efd88b47796c9",
@@ -300,7 +300,7 @@
     "js/data/lab3dAnswerKey.js": "7cf563859b4d2a60d041990f2669017e7db8ae537d83dd62d9aaa9931c57735c",
     "js/data/missionLabKey.js": "c7da9b26f5c9b6810dcbbe54f7f8efde97923a71111b69f93709a40dbf2e0091",
     "js/data/populationsAnswerKey.js": "65ed1c176cefa69dc10a59021d5309f691f235d6589f9d0f9c1ac717ec3023fe",
-    "js/data/teachLedger.js": "4f8510e10e1b14644244e8d34423229b88632cdc5c2a12efb4dd866c2cf13233",
+    "js/data/teachLedger.js": "f31d70e4a60ca38f6522d39ff69ed436143ee817dff577825d31bd2d1ac668ea",
     "js/exoplanetGuideDocs.js": "1962b6ca3c76c9b22c58890c4c56828ba35fe6bde92075232b07e1501cdbc173",
     "js/format.js": "b55c810323cfbc569c5aca642b1ef6fdf8365ce557e4bd70c1f3ddf71f3778f3",
     "js/guideDocs.js": "42e7d3a67604184660e98fd6f72072371a58d911abcff70c806f63a3ee7c7f5e",
@@ -350,5 +350,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "3dbda1deed12fe55a32cf2f100ab1edf37887341c153e8421d58150603903138"
+  "contentDigest": "54cb78721e0abdd6702879dbbff30d65bf6e0dcdde2c168bead70807b4c8e470"
 }
