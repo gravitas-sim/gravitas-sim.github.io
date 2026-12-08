@@ -1,0 +1,72 @@
+{
+  "tier": "full",
+  "seconds": 5,
+  "cpu": 1,
+  "dpr": 1,
+  "viewport": [
+    1366,
+    800
+  ],
+  "results": [
+    {
+      "key": "solar-system-midnight-1366",
+      "fps": 134.66802533517028,
+      "frame": 7.42566765578642,
+      "star": 0.03278931750686569,
+      "scene": 1.012462908011213,
+      "bloom": 0.07611275964484962,
+      "starPct": 13.94658753709199,
+      "bloomPct": 100,
+      "bodies": 0,
+      "framePercentiles": {
+        "frames": 551,
+        "p50": 6.400000000000546,
+        "p95": 11.900000000000091,
+        "max": 22.199999999999818,
+        "warmupMs": 1000
+      },
+      "trace": {
+        "windowMs": 5114.856,
+        "buckets": {
+          "script": 926.624,
+          "layout": 240.821,
+          "paint": 175.593,
+          "commit": 3337.24,
+          "otherMain": 78.234,
+          "raster": 5.05,
+          "composite": 5517.944,
+          "gpu": 78.58
+        },
+        "threadBusyMs": {
+          "main": 4758.512,
+          "compositor": 451.015,
+          "viz": 5066.929,
+          "pool": 225.971,
+          "other": 9.661,
+          "gpu": 78.58
+        },
+        "slices": 103725
+      },
+      "traceBytes": 36000621,
+      "loaf": {
+        "frames": 0,
+        "scriptMs": 0,
+        "renderMs": 0,
+        "styleLayoutMs": 0,
+        "blockingMs": 0,
+        "worstMs": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "worstMs": 0
+      },
+      "heapBeforeMB": 4.38397216796875,
+      "heapAfterMB": 5.994228363037109
+    }
+  ],
+  "idle": {
+    "fps": 995.633478884022,
+    "drawMs": 0.01335788416468258,
+    "scenePct": 0.9708737864077669
+  }
+}
