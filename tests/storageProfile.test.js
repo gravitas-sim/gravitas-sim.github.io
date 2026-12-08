@@ -64,7 +64,10 @@ describe('the profile holds everything a 2.0.0 student could have', () => {
     // gravitas_collections (Prompt 164, saved items and kept collections),
     // gravitas_first_week (Prompt 277, the list Home shows in its first-week
     // mode).
+    // gravitas_drawing_style (Prompt 474, how bodies are drawn: automatic,
+    // schematic or rich).
     const SINCE_2_0_0 = [
+      'gravitas_drawing_style',
       'gravitas_collections',
       'gravitas_first_week',
       'gravitas_motion',

@@ -583,6 +583,8 @@ export function settingsDelta(settings, DEFAULT_SETTINGS, scenario, revision) {
   for (const key of Object.keys(settings)) {
     // Carried separately in the payload; duplicating it wastes bytes.
     if (key === 'preset_scenario') continue;
+    // The reader's view of the world, not part of it.
+    if (key === 'drawing_style') continue;
     const a = JSON.stringify(trim(settings[key]));
     const b = JSON.stringify(trim(base[key]));
     if (a !== b) delta[key] = trim(settings[key]);
@@ -599,6 +601,8 @@ export function settingsDelta(settings, DEFAULT_SETTINGS, scenario, revision) {
 const NOT_PINNED = new Set([
   'preset_scenario',
   'quality_tier',
+  // How the world is drawn is the reader's view, never part of a world.
+  'drawing_style',
   'target_fps',
   'adaptive_detail',
   'chart_update_hz',
@@ -802,7 +806,7 @@ export function diffSettings(from, to) {
   const out = {};
   if (!from || !to) return out;
   for (const key of Object.keys(to)) {
-    if (key === 'preset_scenario') continue;
+    if (key === 'preset_scenario' || key === 'drawing_style') continue;
     if (JSON.stringify(trim(to[key])) !== JSON.stringify(trim(from[key]))) {
       out[key] = trim(to[key]);
     }
@@ -813,7 +817,11 @@ export function diffSettings(from, to) {
 const allSettings = settings => {
   const out = {};
   for (const k of Object.keys(settings))
-    if (k !== 'preset_scenario' && k !== 'quality_tier')
+    if (
+      k !== 'preset_scenario' &&
+      k !== 'quality_tier' &&
+      k !== 'drawing_style'
+    )
       out[k] = trim(settings[k]);
   return out;
 };

@@ -31,6 +31,7 @@ import { timeUnitSeconds } from './units.js';
 const NOT_THE_SCENARIO = new Set([
   'preset_scenario',
   'quality_tier',
+  'drawing_style',
   'target_fps',
   'adaptive_detail',
   'sim_speed',
