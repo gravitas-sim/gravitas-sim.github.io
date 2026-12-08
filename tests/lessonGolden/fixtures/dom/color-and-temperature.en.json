@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 1 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Everything glows</h3><div class=\"inv-step-body\"><p>A hot stove ring goes dull red, then orange, then yellow-white. The light it gives off depends on its temperature and on almost nothing else. An object that absorbs everything and gives off light by temperature alone is a <strong>blackbody</strong>, and a star is close enough to one to be worth studying as one.</p><p>The instrument draws a blackbody's light against wavelength. It is a computed curve (Planck's law), not a measurement of a star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Choose three temperatures and read their peaks”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 13 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>A blackbody’s peak wavelength is the constant 2.898&nbsp;million&nbsp;nm·K divided by its temperature. Its color index also falls steadily with temperature, and it is easier to measure on a faint star. When the two disagree for one star, it is not a blackbody and neither number is its surface temperature. Even a color is not the whole story: a real spectrum has lines in it, and the next investigation reads them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   15
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 1 of 15 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Everything glows</h3><div class=\"inv-step-body\"><p>A hot stove ring goes dull red, then orange, then yellow-white. The light it gives off depends on its temperature and on almost nothing else. An object that absorbs everything and gives off light by temperature alone is a <strong>blackbody</strong>, and a star is close enough to one to be worth studying as one.</p><p>The instrument draws a blackbody's light against wavelength. It is a computed curve (Planck's law), not a measurement of a star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   15
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 15 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   15
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 15 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Choose three temperatures and read their peaks”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   15,
+   15
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 15 of 15 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>A blackbody’s peak wavelength is the constant 2.898&nbsp;million&nbsp;nm·K divided by its temperature. Its color index also falls steadily with temperature, and it is easier to measure on a faint star. When the two disagree for one star, it is not a blackbody and neither number is its surface temperature. Even a color is not the whole story: a real spectrum has lines in it, and the next investigation reads them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "everything-glows",
+  "position": [
+   1,
+   17
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 1 of 17 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Everything glows</h3><div class=\"inv-step-body\"><p>A hot stove ring goes dull red, then orange, then yellow-white. The light it gives off depends on its temperature and on almost nothing else. An object that absorbs everything and gives off light by temperature alone is a <strong>blackbody</strong>, and a star is close enough to one to be worth studying as one.</p><p>The instrument draws a blackbody's light against wavelength. It is a computed curve (Planck's law), not a measurement of a star.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   17
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 17 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "predict-the-peak",
+  "position": [
+   2,
+   17
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 2 of 17 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Predict the peak</h3><div class=\"inv-step-body\"><p>Every blackbody curve has a peak: the wavelength at which it gives off the most light per unit of wavelength. Do not move the slider yet.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">If a blackbody is heated from 3,000&nbsp;K to 6,000&nbsp;K, its peak wavelength…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>doubles</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>is cut in half</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>stays where it is, and only the curve grows</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>drops to about 70&nbsp;percent of what it was</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Choose three temperatures and read their peaks”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   17,
+   17
+  ],
+  "title": "Color and Temperature",
+  "subtitle": "Predict, then measure, what a hot glowing thing looks like",
+  "body": "<p class=\"inv-step-count\">Step 17 of 17 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>A blackbody’s peak wavelength is the constant 2.898&nbsp;million&nbsp;nm·K divided by its temperature. Its color index also falls steadily with temperature, and it is easier to measure on a faint star. When the two disagree for one star, it is not a blackbody and neither number is its surface temperature. Even a color is not the whole story: a real spectrum has lines in it, and the next investigation reads them.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]

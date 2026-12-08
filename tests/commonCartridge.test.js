@@ -34,6 +34,7 @@ import { BUILTIN_COURSES } from '../js/data/courses/index.js';
 import { itemsOf, validateCoursePack } from '../js/course/pack.js';
 import { estimate } from '../js/course/review.js';
 import { LESSONS, courseApi, courseFacts } from '../js/course/api.js';
+import { retiredTo } from '../js/data/retiredInvestigations.js';
 import {
   COMFORTABLE_URL_LENGTH,
   courseLink,
@@ -228,7 +229,11 @@ describe('every built-in course', () => {
             expect(u.hash.startsWith(`#investigation=${item.lesson}`)).toBe(
               true
             );
-            expect(LESSONS.some(l => l.id === item.lesson)).toBe(true);
+            // A lesson retired into another still opens (the course prompt withdraws its item).
+            expect(
+              LESSONS.some(l => l.id === item.lesson) ||
+                !!retiredTo(item.lesson)
+            ).toBe(true);
             break;
           case 'assignment': {
             const { payload } = await decodeTagged('a', u.hash, 2);

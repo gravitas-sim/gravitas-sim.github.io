@@ -114,11 +114,11 @@ const LOADERS = {
     import('./what-a-crater-diameter-is-worth.js'),
   'what-is-in-this-field': () => import('./what-is-in-this-field.js'),
   'weighing-jupiter': () => import('./weighing-jupiter.js'),
-  'why-rings': () => import('./why-rings.js'),
   'tides-that-move-the-moon': () => import('./tides-that-move-the-moon.js'),
   'ios-fire': () => import('./ios-fire.js'),
   'the-gaps-in-the-belt': () => import('./the-gaps-in-the-belt.js'),
   'how-fast-does-it-spin': () => import('./how-fast-does-it-spin.js'),
+  'why-rings': () => import('./why-rings.js'),
   'why-venus-is-hot': () => import('./why-venus-is-hot.js'),
   'two-greenhouse-models': () => import('./two-greenhouse-models.js'),
   'the-turning-sun': () => import('./the-turning-sun.js'),
@@ -164,12 +164,7 @@ const LOADERS = {
   'coordinates-and-time': () => import('./coordinates-and-time.js'),
   'a-night-at-the-telescope': () => import('./a-night-at-the-telescope.js'),
   'from-photons-to-a-number': () => import('./from-photons-to-a-number.js'),
-  'reading-the-hr-diagram': () => import('./reading-the-hr-diagram.js'),
-  'a-stars-life-in-numbers': () => import('./a-stars-life-in-numbers.js'),
   'when-a-star-explodes': () => import('./when-a-star-explodes.js'),
-  'populations-i-and-ii': () => import('./populations-i-and-ii.js'),
-  'spectra-tell-temperature-and-gravity': () =>
-    import('./spectra-tell-temperature-and-gravity.js'),
   'one-planet-every-method': () => import('./one-planet-every-method.js'),
   'what-kinds-of-planets-exist': () =>
     import('./what-kinds-of-planets-exist.js'),
@@ -177,7 +172,17 @@ const LOADERS = {
     import('./the-transit-that-was-a-star.js'),
   'planning-a-transit-campaign': () =>
     import('./planning-a-transit-campaign.js'),
+  'populations-i-and-ii': () => import('./two-clusters-two-ages.js'),
+  'reading-the-hr-diagram': () => import('./two-clusters-two-ages.js'),
+  'a-stars-life-in-numbers': () => import('./lives-of-stars.js'),
+  'spectra-tell-temperature-and-gravity': () =>
+    import('./a-universe-of-stars.js'),
 };
+export const MOVED_INTO = new Set([
+  'two-clusters-two-ages',
+  'lives-of-stars',
+  'a-universe-of-stars',
+]);
 // </generated:loaders>
 
 /**
@@ -268,12 +273,12 @@ const TRANSLATIONS = {
       import('./es/what-a-crater-diameter-is-worth.js'),
     'what-is-in-this-field': () => import('./es/what-is-in-this-field.js'),
     'weighing-jupiter': () => import('./es/weighing-jupiter.js'),
-    'why-rings': () => import('./es/why-rings.js'),
     'tides-that-move-the-moon': () =>
       import('./es/tides-that-move-the-moon.js'),
     'ios-fire': () => import('./es/ios-fire.js'),
     'the-gaps-in-the-belt': () => import('./es/the-gaps-in-the-belt.js'),
     'how-fast-does-it-spin': () => import('./es/how-fast-does-it-spin.js'),
+    'why-rings': () => import('./es/why-rings.js'),
     'why-venus-is-hot': () => import('./es/why-venus-is-hot.js'),
     'two-greenhouse-models': () => import('./es/two-greenhouse-models.js'),
     'the-turning-sun': () => import('./es/the-turning-sun.js'),
@@ -323,12 +328,7 @@ const TRANSLATIONS = {
       import('./es/a-night-at-the-telescope.js'),
     'from-photons-to-a-number': () =>
       import('./es/from-photons-to-a-number.js'),
-    'reading-the-hr-diagram': () => import('./es/reading-the-hr-diagram.js'),
-    'a-stars-life-in-numbers': () => import('./es/a-stars-life-in-numbers.js'),
     'when-a-star-explodes': () => import('./es/when-a-star-explodes.js'),
-    'populations-i-and-ii': () => import('./es/populations-i-and-ii.js'),
-    'spectra-tell-temperature-and-gravity': () =>
-      import('./es/spectra-tell-temperature-and-gravity.js'),
     'one-planet-every-method': () => import('./es/one-planet-every-method.js'),
     'what-kinds-of-planets-exist': () =>
       import('./es/what-kinds-of-planets-exist.js'),
@@ -336,6 +336,11 @@ const TRANSLATIONS = {
       import('./es/the-transit-that-was-a-star.js'),
     'planning-a-transit-campaign': () =>
       import('./es/planning-a-transit-campaign.js'),
+    'populations-i-and-ii': () => import('./es/two-clusters-two-ages.js'),
+    'reading-the-hr-diagram': () => import('./es/two-clusters-two-ages.js'),
+    'a-stars-life-in-numbers': () => import('./es/lives-of-stars.js'),
+    'spectra-tell-temperature-and-gravity': () =>
+      import('./es/a-universe-of-stars.js'),
   },
 };
 // </generated:translations>

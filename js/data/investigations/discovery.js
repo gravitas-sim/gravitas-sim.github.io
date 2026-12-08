@@ -730,16 +730,6 @@ export const DISCOVERY = {
     },
     courseLevel: 'majors',
   },
-  'why-rings': {
-    audience: 'intro',
-    mathematics: 'algebra',
-    prerequisites: [],
-    textbook: {
-      chapter: 12,
-      section: '12.5',
-    },
-    courseLevel: 'survey',
-  },
   'tides-that-move-the-moon': {
     audience: 'intro',
     mathematics: 'algebra',
@@ -777,6 +767,16 @@ export const DISCOVERY = {
     textbook: {
       chapter: 13,
       section: null,
+    },
+    courseLevel: 'survey',
+  },
+  'why-rings': {
+    audience: 'intro',
+    mathematics: 'algebra',
+    prerequisites: [],
+    textbook: {
+      chapter: 12,
+      section: '12.5',
     },
     courseLevel: 'survey',
   },
@@ -1170,52 +1170,12 @@ export const DISCOVERY = {
     },
     courseLevel: 'upper',
   },
-  'reading-the-hr-diagram': {
-    audience: 'intro',
-    mathematics: 'algebra',
-    prerequisites: ['a-universe-of-stars'],
-    textbook: {
-      chapter: 18,
-      section: null,
-    },
-    courseLevel: 'majors',
-  },
-  'a-stars-life-in-numbers': {
-    audience: 'intro',
-    mathematics: 'algebra',
-    prerequisites: ['lives-of-stars'],
-    textbook: {
-      chapter: 22,
-      section: null,
-    },
-    courseLevel: 'majors',
-  },
   'when-a-star-explodes': {
     audience: 'intro',
     mathematics: 'algebra',
     prerequisites: ['from-star-to-remnant'],
     textbook: {
       chapter: 23,
-      section: null,
-    },
-    courseLevel: 'majors',
-  },
-  'populations-i-and-ii': {
-    audience: 'intro',
-    mathematics: 'logarithms',
-    prerequisites: ['two-clusters-two-ages'],
-    textbook: {
-      chapter: 22,
-      section: null,
-    },
-    courseLevel: 'majors',
-  },
-  'spectra-tell-temperature-and-gravity': {
-    audience: 'intro',
-    mathematics: 'algebra',
-    prerequisites: ['what-a-spectrum-is-made-of'],
-    textbook: {
-      chapter: 17,
       section: null,
     },
     courseLevel: 'majors',

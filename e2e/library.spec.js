@@ -87,7 +87,7 @@ test.describe('the default view', () => {
     await page.locator('#libStart a[href="?topic=exoplanets"]').click();
     await expect(page.locator('html')).toHaveAttribute('data-ready', 'true');
     const topic = page.locator('#libDetail .lib-topic');
-    await expect(topic.locator('h2')).toHaveText('Exoplanets');
+    await expect(topic.locator('h1')).toHaveText('Exoplanets');
     await expect(topic.locator('.lib-topic-blurb')).toHaveText(
       LIBRARY.subjects.find(s => s.id === 'exoplanets').blurb.en
     );
@@ -125,7 +125,11 @@ test.describe('the default view', () => {
     const light = page.locator('#libResults .lib-group').first();
     await expect(light.locator('h2')).toHaveText('Light and stars');
     await expect(light.locator('h3')).toHaveText('In depth');
-    await expect(light.locator('.lib-card')).toHaveCount(25);
+    // 24 once Populations I and II is folded into Two Clusters, Two Ages; 21
+    // once Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell
+    // Temperature and Gravity are folded into the lessons that teach the same
+    // ideas.
+    await expect(light.locator('.lib-card')).toHaveCount(21);
     await expect(page.locator('#libSequence')).toHaveValue('light-and-stars');
   });
 
@@ -188,6 +192,118 @@ test.describe('the default view', () => {
     await openLibrary(page);
     await expect(page.locator('#libContinue')).toBeHidden();
     await expect(page.locator('#libStart .lib-card').first()).toBeVisible();
+  });
+});
+
+test.describe('the Library views you scan', () => {
+  test('a course link looks like a sequence link: the same box, or none', async ({
+    page,
+  }) => {
+    await openLibrary(page);
+    const look = loc =>
+      loc.evaluate(el => {
+        const s = getComputedStyle(el);
+        return [s.display, s.borderTopWidth, s.backgroundColor, s.overflow];
+      });
+    const seq = page.locator('#libStart .lib-pathways a[href^="?sequence="]');
+    const course = page.locator('#libStart .lib-pathway-course a');
+    expect(await course.count()).toBeGreaterThan(0);
+    const want = await look(seq.first());
+    for (let i = 0; i < (await course.count()); i++)
+      expect(await look(course.nth(i))).toEqual(want);
+    await expect(
+      page.locator('#libStart .lib-pathways a.lib-link')
+    ).toHaveCount(0);
+  });
+
+  test('the start note is true: no audience has more than two', async ({
+    page,
+  }) => {
+    await openLibrary(page);
+    const groups = page.locator('#libStart .lib-start-group');
+    for (let i = 0; i < (await groups.count()); i++)
+      expect(
+        await groups.nth(i).locator('.lib-card').count()
+      ).toBeLessThanOrEqual(2);
+    await expect(page.locator('#libStart .lib-start > .ui-note')).toHaveText(
+      /^Up to two/
+    );
+  });
+
+  test('browse opens with the count, then compact rows; a narrowed list keeps full cards', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?browse=1');
+    await expect(page.locator('#libCount')).toContainText(String(TOTAL));
+    await expect(cards(page)).toHaveCount(TOTAL);
+    await expect(page.locator('#libResults .lib-card.is-compact')).toHaveCount(
+      TOTAL
+    );
+    await expect(page.locator('#libResults .lib-summary')).toHaveCount(0);
+    // Every row keeps its second link, to the item page.
+    await expect(page.locator('#libResults .lib-details')).toHaveCount(TOTAL);
+    // Narrowed: full cards, with their summaries.
+    await openLibrary(page, '?kind=dataset');
+    await expect(page.locator('#libResults .lib-card.is-compact')).toHaveCount(
+      0
+    );
+    await expect(
+      page.locator('#libResults .lib-summary').first()
+    ).toBeVisible();
+  });
+
+  test('arranged lists open with a labelled list of links to their groups', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?browse=1&group=subject');
+    const nav = page.locator('#libResults nav.lib-groupnav');
+    await expect(nav).toHaveAttribute('aria-labelledby', 'libGroupNavTitle');
+    const links = nav.locator('ul a');
+    expect(await links.count()).toBeGreaterThan(5);
+    const href = await links.nth(3).getAttribute('href');
+    await links.nth(3).click();
+    await expect(page.locator(href)).toBeInViewport();
+    // One list has none.
+    await openLibrary(page, '?browse=1');
+    await expect(page.locator('nav.lib-groupnav')).toHaveCount(0);
+  });
+
+  test('a topic opens with its sections; its one h1 is its title', async ({
+    page,
+  }) => {
+    await openLibrary(page, '?topic=stars');
+    await expect(page.locator('h1:visible')).toHaveCount(1);
+    await expect(page.locator('h1:visible')).toHaveText('Stars');
+    const toc = page.locator('#libDetail nav.lib-toc');
+    const targets = await toc
+      .locator('a')
+      .evaluateAll(as => as.map(a => a.getAttribute('href')));
+    expect(targets.length).toBeGreaterThan(3);
+    for (const href of targets)
+      await expect(page.locator(`#libDetail ${href}`)).toHaveCount(1);
+    await expect(
+      page.locator('#libDetail .lib-topic-head .lib-shot')
+    ).toBeVisible();
+  });
+
+  test('an item page of every kind shows the header and one h1', async ({
+    page,
+  }) => {
+    for (const id of [
+      'investigation:keplers-laws',
+      'scenario:solar-system',
+      'dataset:tess-light-curve',
+      'course:intro-astronomy',
+      'investigation:exo-star',
+      'scenario:3d-r1',
+    ]) {
+      await openLibrary(page, `?item=${id}`);
+      await expect(page.locator('#libDetail .lib-item-head')).toBeVisible();
+      await expect(page.locator('h1:visible')).toHaveCount(1);
+      await expect(page.locator('h1:visible')).toHaveText(
+        LIBRARY.entries.find(e => e.id === id).title.en
+      );
+    }
   });
 });
 
@@ -424,7 +540,7 @@ test.describe('an item, its relations and its pathway', () => {
   }) => {
     await openLibrary(page, `?item=${kepler.id}&path=seq:gravity-and-orbits`);
     const item = page.locator('#libDetail .lib-item');
-    await expect(item.locator('h2')).toHaveText(kepler.title.en);
+    await expect(item.locator('h1')).toHaveText(kepler.title.en);
     // The open link and, beside it, the preview as a student (Prompt 175).
     await expect(
       item.locator('a.ui-button:not([data-preview])')

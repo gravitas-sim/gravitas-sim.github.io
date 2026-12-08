@@ -28,7 +28,7 @@ export const IRREVERSIBLE = Object.freeze([
     id: 'merge:absorption',
     kind: 'merge',
     file: 'js/engine/bodies.js',
-    line: 364,
+    line: 360,
     detail: Object.freeze({
       what: 'a body absorbed by a black hole or a star is deleted and its mass, momentum and spin folded into one object; two histories become one state',
     }),

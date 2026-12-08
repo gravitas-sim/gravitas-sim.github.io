@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 124 investigations and 1546 steps: 1402 steps
-declare a scene, 169 let a reader change one, 181 read the
-running integration, 1005 show a prescribed model result, 159 draw
-on a stored dataset, 872 put a self-contained panel beside the text,
-402 keep something, and 80 are prose.
-Of 209 prediction loops, 209 are returned to,
-207 produce a measurement before they are answered, and
+Across 120 investigations and 1563 steps: 1079 steps
+declare a scene, 159 let a reader change one, 172 read the
+running integration, 1019 show a prescribed model result, 149 draw
+on a stored dataset, 896 put a self-contained panel beside the text,
+409 keep something, and 90 are prose.
+Of 220 prediction loops, 219 are returned to,
+216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-206 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 1421 state none.
+215 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 441; 1089 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -362,113 +362,121 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Color and Temperature (`color-and-temperature`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** cool, sun, hot.
+- **Objects the steps declare:** first, second, third.
 - **Instruments:** blackbody.
+- **Canvas:** portrait, quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-peak → three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, real-stars-differ, one-sentence → three-peaks.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-peak → choose-three-peaks, peak-of-4000, temperature-from-peak, why-not-green, three-colors, temperature-from-color, which-thermometer, which-to-trust, real-stars-differ, one-sentence → choose-three-peaks.
+- **Recovery:** ambiguous result: the check says in words how close is close enough; wrong body: the object list names what the step staged.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures, and its product with the temperature, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:blackbody`, control blackbody/T, measures the peak wavelength at three temperatures the student chooses, and its product with the temperature; then the temperatures that a synthetic star's peak and its color index give, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Turning Sky (`the-turning-sky`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-turning.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-tomorrow → rise-shift, a-month-on, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → rise-shift.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-tomorrow → shift-on-two-stars, when-it-rises-earlier, why-four-minutes, sidereal-clock, height-at-the-meridian, never-sets, one-sentence → shift-on-two-stars.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time a star rises on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the time two stars of the student's choice rise on night 0 and night 30, and the sidereal time at midnight, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sun Through the Year (`the-sun-through-the-year`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-seasons.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-noon-height → three-noons, what-if-the-tilt, three-day-lengths, distance-is-not-it, equinox-longitude, one-sentence → three-noons.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-noon-height → highest-and-lowest-noon → highest-and-lowest-noon; predict-the-tilt → set-the-tilt, three-day-lengths, distance-is-not-it, equinox-longitude, one-sentence → set-the-tilt.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-seasons`, control sky-seasons/day, measures the Sun’s altitude at noon at the equinox and the two solstices, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-seasons`, control sky-seasons/day, measures the Sun’s highest and lowest altitude at noon at latitude 40°, found by moving the date, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Phases and Eclipses (`phases-and-eclipses`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-phases, sky-eclipses.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-quarter → four-phases, phase-from-elongation → four-phases; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-quarter → find-the-half-day, phase-from-elongation → find-the-half-day; predict-the-eclipses → eclipse-table, months-between, why-not-every-month, one-sentence → eclipse-table.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the lit fraction of the Moon at four ages, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-phases`, control sky-phases/day, measures the day on which half the disc is lit and the Moon’s elongation there, against the 7.4-day preset, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Wanderers on the Sky (`wanderers-on-the-sky`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-wanderers.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-loop → retrograde-window, fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop, when-retrograde, one-sentence → retrograde-window.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-loop → retrograde-window, find-fastest-westward, two-views-one-event, venus-elongation, the-inner-limit, jupiter-loop → retrograde-window; predict-saturn-loop → saturn-loop, when-retrograde, one-sentence → saturn-loop.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-wanderers`, control sky-wanderers/day, measures the first days of retrograde and of direct motion for Mars, and the day it moves westward fastest, found by scanning the rate row, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Plan a Night at the Telescope (`plan-a-night`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option, answer-in-words, read.
-- **Objects the steps declare:** sun.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-plan.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-dark → dark-hours, airmass-at-thirty, why-limit-airmass, what-the-moon-costs, count-the-targets, tighten-the-limit, write-the-plan → dark-hours.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-plan`, control sky-plan/airmassMax, measures the hours of astronomical dark on two nights, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Lines and Motion (`lines-and-motion`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 11 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, choose-an-option, commit-a-prediction, record-values, answer-in-words.
-- **Objects the steps declare:** one, two, three.
+- **Objects the steps declare:** none.
 - **Instruments:** spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-shift → measure-one-shift, which-way, doppler-arithmetic, star-three, sideways-motion, one-sentence, what-you-worked-out → measure-one-shift.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spectrum-viewer`, control spectrum-viewer/src, measures the Doppler velocity of two synthetic stars from their H-alpha lines, one receding and one approaching, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a Spectrum Is Made Of (`what-a-spectrum-is-made-of`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 1 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** source, cloud.
+- **Objects the steps declare:** none.
 - **Instruments:** kirchhoff, spectrum-viewer.
+- **Canvas:** quiet.
 - **Stored data:** Four observed stellar spectra, SDSS DR18 (observation).
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-cloud → measure-two-clouds, what-flipped-it, cloud-alone, same-temperature, why-cool-absorbs, the-sun-is-the-cloud, flash-spectrum, what-you-worked-out → measure-two-clouds.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:kirchhoff`, control kirchhoff/Tc, measures the brightness at the H-alpha center against the source's, with the same cloud cooler than the source (a dark line) and hotter (a bright line), evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -502,59 +510,63 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Cluster Membership by Motion (`cluster-membership`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** member, field.
+- **Objects the steps declare:** none.
 - **Instruments:** cluster-members.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-clump → measure-the-cluster, a-label-or-a-probability, move-the-threshold, why-so-stable, does-the-color-agree, read-the-distance, what-is-not-corrected, one-sentence, what-you-worked-out → measure-the-cluster.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:cluster-members`, control cluster-members/threshold, measures the number of stars above a membership-probability threshold, and the cluster's proper motion, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Inside a Star (`inside-a-star`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** model, compare.
+- **Objects the steps declare:** none.
 - **Instruments:** polytrope.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass, twice-the-mass, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → the-suns-center.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-center → the-suns-center, half-the-mass → the-suns-center; predict-the-center-temperature → choose-the-settings, state-the-law, what-you-predicted-and-found, why-the-center-is-hot, a-red-dwarf, no-concentration, what-you-worked-out → what-you-predicted-and-found.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:polytrope`, control polytrope/logM, measures the mean density of a star, as its mass changes at a fixed radius, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:polytrope`, control polytrope/logM, measures the central temperature of a star, as its mass changes at a fixed radius; the student chooses four settings, changing one of mass and radius between each, and states how the temperature follows both, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Scaling the Main Sequence (`scaling-the-main-sequence`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 10 stored dataset, 10 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** low, high.
+- **Steps:** 15. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 15 prescribed model, 15 stored dataset, 15 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, read-a-prediction-prompt-that-collects-nothing.
+- **Objects the steps declare:** none.
 - **Instruments:** ms-scaling.
+- **Canvas:** quiet.
 - **Stored data:** MIST v1.2 evolutionary tracks (computed-grid).
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-slope → the-prediction, low-mass-stars, the-wrong-law, why-no-single-exponent, radius-scaling, lifetimes, the-suns-clock, what-you-worked-out → the-prediction.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-slope → the-prediction, low-mass-stars → the-prediction; predict-the-wrong-pairing → the-wrong-law-both-ways, the-wrong-pairing-and-the-scatter, why-no-single-exponent → the-wrong-pairing-and-the-scatter; predict-the-lightest-star → read-the-lightest-star, the-lightest-star-compared, radius-scaling, lifetimes, the-suns-clock, what-you-worked-out → the-lightest-star-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:ms-scaling`, control ms-scaling/opacity, measures the luminosity exponent a scaling argument predicts, as the opacity law changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:ms-scaling`, control ms-scaling/opacity, measures the scatter of the 2 to 40 solar-mass models about a scaling law, as the opacity law changes: the low-mass law on massive stars against the massive-star law on low-mass stars, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Limit (`the-limit`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** dwarf, sun.
+- **Objects the steps declare:** none.
 - **Instruments:** wd-mass-radius.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-squeeze → a-dense-dwarf, the-ceiling, why-a-limit, hydrogen-would-be-different, an-iron-core, what-you-worked-out → a-dense-dwarf.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-mass-gain → a-dense-dwarf, the-mass-gain-compared, the-ceiling, against-a-measured-star, why-a-limit, hydrogen-would-be-different, an-iron-core, what-you-worked-out → the-mass-gain-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:wd-mass-radius`, control wd-mass-radius/logRho, measures the radius of a white dwarf in kilometers, as its central density changes, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:wd-mass-radius`, control wd-mass-radius/logRho, measures the mass and radius of a white dwarf, as its central density changes, ending against a measured white dwarf's round figures (approximate, uncited), evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Expanding Universe (`the-expanding-universe`)
 
@@ -656,57 +668,61 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## The Beat of a Star (`the-beat-of-a-star`)
 
-- **Steps:** 13. Scene declared on 13; a reader can change something on 0; 13 declare a scene nobody on that step can touch.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 13 prescribed model, 0 stored dataset, 13 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** rrlyrae, cepheid.
+- **Objects the steps declare:** none.
 - **Instruments:** variable-fold.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-twice-the-period → fold-on-twice-the-period, a-slightly-wrong-period, a-second-star, why-the-error-is-bigger → fold-on-twice-the-period; predict-once-a-night → once-a-night, the-false-periods, why-aliases, what-you-worked-out → once-a-night.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-twice-the-period → fold-on-twice-the-period, a-slightly-wrong-period, a-second-star, why-the-error-is-bigger → fold-on-twice-the-period; predict-once-a-night → the-nightly-peak, which-peaks-vanish, why-aliases, what-you-worked-out → the-nightly-peak.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:variable-fold`, control variable-fold/star, measures the highest period-search peak of a variable star, whole run against seen once a night, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Leavitt’s Law (`leavitts-law`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** long, short.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, press-an-instrument-preset, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** leavitt-law.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-trend → the-calibration, how-tight, why-wesenheit, the-tenfold-step, why-one-galaxy, what-you-worked-out → the-calibration.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-trend → the-calibration, how-tight, a-period-of-your-own, why-wesenheit, the-tenfold-step, why-one-galaxy, what-you-worked-out → the-calibration.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:leavitt-law`, control the Galaxy selector, which slides the fitted line onto another galaxy’s Cepheids; the calibration itself has no control, measures the slope and zero point of the Cepheid relation, and the distance a galaxy’s Cepheids give, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The First Rung (`the-first-rung`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** host, anchor.
+- **Objects the steps declare:** none.
 - **Instruments:** leavitt-law.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-maser-check → the-maser-check, the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-maser-check.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-maser-check → the-maser-check → the-maser-check; which-term-dominates → the-budget, what-limits-it, another-galaxy, what-you-worked-out → the-budget.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:leavitt-law`, control leavitt-law/host, measures the distance modulus of a galaxy from sliding the Cepheid relation onto its Cepheids, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Which Kind of Variable (`which-kind-of-variable`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** pulsator, binary.
+- **Objects the steps declare:** none.
 - **Instruments:** variable-class.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-the-amplitude → add-the-amplitude, the-shape, what-a-single-number-hides, what-you-worked-out → add-the-amplitude.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:variable-class`, control variable-class/features, measures the share of variable stars classified correctly as the classifier is given more measurements, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -956,45 +972,48 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Which Surface Is Older? (`which-surface-is-older`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** crater-regions.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** which-is-older-predict → count-the-moon, per-area, ratio-moon, reading-the-interval, mars-pair, fewer-craters, what-can-go-wrong, what-you-worked-out → count-the-moon.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-is-older-predict → count-the-moon, per-area, ratio-moon, reading-the-interval, mars-pair, fewer-craters, what-can-go-wrong, what-you-worked-out → ratio-moon.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:crater-regions`, control crater-regions/dmin, measures the craters at least a chosen diameter across in a lunar highland and a lunar mare, per area, and the density ratio with its interval: 40 and 7 above 30 km, a ratio of 6.4 from 2.8 to 16.9, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Craters by Size (`craters-by-size`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** crater-sfd.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** narrower-predict → mars-slope, thin-mare, does-mare-differ, roll-off, what-the-flag-says, what-you-worked-out → mars-slope.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough; ambiguous result: the check refuses without saying why.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:crater-sfd`, control crater-sfd/dmin, measures the number of craters in a power-law fit of the cumulative size-frequency plot, and its index with an interval, as the smallest diameter fitted rises: the Martian highland has 91 craters above 20 km and 31 above 40 km, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a Crater Diameter Is Worth (`what-a-crater-diameter-is-worth`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** crater-budget.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** largest-term-predict → the-budget, the-correction, big-correction-small-uncertainty, why-no-age, what-you-worked-out → the-budget.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** largest-term-predict → the-budget-by-setting, the-correction, big-correction-small-uncertainty, why-no-age, what-you-worked-out → the-budget-by-setting.
+- **Recovery:** ambiguous result: the check says in words how close is close enough; ambiguous result: the check refuses without saying why.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:crater-budget`, control crater-budget/recognition, measures the uncertainty of a crater diameter from where its rim is, a fraction of the diameter that the reader sets, which dominates the quadrature sum with the scale, the circle's placement and the view: 5.0 percent of 5.3, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:crater-budget`, control crater-budget/recognition, measures the uncertainty of a crater diameter from where its rim is, a fraction of the diameter that the reader sets (1, 5 and 10 percent), and which of the four terms is then the largest, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What Is in This Field? (`what-is-in-this-field`)
 
@@ -1012,31 +1031,18 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Weighing Jupiter From Its Moons (`weighing-jupiter`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, record-values, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** moon-frames, moon-fit.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** once-a-night → try-once-a-night, what-you-worked-out → try-once-a-night.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** once-a-night → try-once-a-night, what-once-a-night-gave, what-you-worked-out → what-once-a-night-gave.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:moon-fit`, control moon-fit/moon, measures the period a sinusoid fitted to one moon's measured distances from Jupiter gives when the frames are taken once a night, which for Io is the alias near 2.30 days and not its own 1.77, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
-## Why Rings? (`why-rings`)
-
-- **Steps:** 8. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, read, run-the-simulation.
-- **Objects the steps declare:** star.
-- **Instruments:** tides-roche, tides-resonance.
-- **Stored data:** none.
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** phobos-predict → phobos-where, where-the-gap-falls, what-rings-tell → phobos-where.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough; reset: rebuilds the scenario, discarding the previous step's scene.
-- **Scene rebuilds:** 2 step(s) on arrival (a-pass-inside-the-limit, a-ring-with-a-resonance).
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:tides-roche`, control tides-roche/system, measures the rigid Roche limit of a pair from its two densities: Phobos about Mars 5,466 km, Shoemaker-Levy 9 about Jupiter 117,327 km, and Phobos's orbit at 9,376 km lying between the rigid and the fluid limit, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Tides That Move the Moon (`tides-that-move-the-moon`)
 
@@ -1096,89 +1102,110 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spin-curve`, control spin-curve/target, measures the rotation period of a synthetic light curve by the two-maxima rule, in hours: 6.199 for target A and 8.002 for target C over five dense nights, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
-## Why Venus Is Hot (`why-venus-is-hot`)
+## Why Rings? (`why-rings`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
-- **Instruments:** atmosphere-balance, atmosphere-greenhouse.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 1 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option, run-the-simulation, run-to-an-armed-event.
+- **Objects the steps declare:** none.
+- **Instruments:** tides-roche, tides-resonance.
+- **Canvas:** quiet, scene.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** venus-predict → venus-sunlight-alone, what-the-gap-says, six-bodies, one-layer-for-venus, gray-depth-for-venus, what-you-worked-out → venus-sunlight-alone.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** phobos-predict → phobos-where → phobos-where; a-pass-with-a-prediction → where-the-gap-falls → the-clump-after-the-pass (answered without a number); a-ring-with-a-prediction → what-rings-tell → never answered (open).
+- **Recovery:** ambiguous result: the check says in words how close is close enough; reset: rebuilds the scenario, discarding the previous step's scene; missed moment: an event watch stops the run at periapsis.
+- **Scene rebuilds:** 2 step(s) on arrival (a-pass-with-a-prediction, a-ring-with-a-prediction).
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:tides-roche`, control tides-roche/system, measures the rigid Roche limit of a pair from its two densities: Phobos about Mars 5,466 km, Shoemaker-Levy 9 about Jupiter 117,327 km, and Phobos's orbit at 9,376 km lying between the rigid and the fluid limit, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+
+## Why Venus Is Hot (`why-venus-is-hot`)
+
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
+- **Objects the steps declare:** none.
+- **Instruments:** atmosphere-balance, atmosphere-greenhouse.
+- **Canvas:** quiet.
+- **Stored data:** none.
+- **Evidence kept:** notebook-fields.
+- **Prediction loops:** venus-predict → venus-sunlight-alone, venus-prediction-compared, what-the-gap-says, six-bodies, the-one-layer-ceiling, would-more-layers-help, find-the-depth-for-venus, what-you-worked-out → venus-prediction-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-balance`, control atmosphere-balance/body, measures the equilibrium temperature a planet's distance and Bond albedo give, beside the temperature measured at its surface: Venus 229 K against 737 K, cooler than Earth's 254 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/tau, measures the optical depth at which the gray model's ground temperature matches Venus's measured 737 K, found by moving the slider from a neutral start: the ground rises steeply at first and ever more slowly, and one layer's emissivity tops out at 272 K however far it is raised, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Two Greenhouse Models (`two-greenhouse-models`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-greenhouse.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** venus-both → venus-both-try, what-you-worked-out → venus-both-try.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** earth-numbers-predict → find-earths-emissivity, find-earths-depth, earth-numbers-compared, same-planet-different-numbers → earth-numbers-compared; venus-both → venus-the-two-limits, what-you-worked-out → venus-the-two-limits.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/emissivity, measures the ground temperature a single absorbing layer gives Venus as its emissivity rises, which tops out at 2^(1/4) times its equilibrium temperature, 272 K, against a measured 737 K, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-greenhouse`, control atmosphere-greenhouse/emissivity, measures the emissivity and the optical depth that each give Earth its measured 288 K, found by moving each slider from a neutral start; the student keeps their own pair and sets it beside the prediction that the two numbers will differ, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Turning Sun (`the-turning-sun`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, record-values, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** sun-frames, sun-rotation.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** longer-or-shorter → the-sidereal-period, what-is-a-spot, what-you-worked-out → the-sidereal-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sun-rotation`, control sun-rotation/first, measures the sidereal rotation rate of the spot group G1 from the marks of the first day chosen to the ninth, with its uncertainty: 14.13 from six days (the first day 1) and 14.04 from five (the first day 2), degrees a day, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sun’s Power (`the-suns-power`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** sun-power.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** power-predict → luminosity, forget-the-au, what-you-worked-out → luminosity.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** power-predict → luminosity, forget-the-au, what-you-worked-out → forget-the-au.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sun-power`, control sun-power/days, measures the Sun's luminosity from the first days of the TSIS-1 TIM series corrected to one astronomical unit, in units of 1e26 W: 3.829 from two days and 3.828 from six, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Hot Is the Day Side? (`how-hot-is-the-day-side`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-eclipse.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** planet-y-predict → planet-y, what-a-dip-says, what-you-worked-out → planet-y.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** one-blackbody-predict → match-by-hand, one-blackbody-compared, reflected-light, planet-y-first-look, planet-y-cause, what-a-dip-says, what-you-worked-out → one-blackbody-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-eclipse`, control atmosphere-eclipse/dataset, measures the brightness temperature one band of a synthetic hot Jupiter gives, 2094 K for a planet with no absorbing band and 1780 K where one band absorbs, from an eclipse depth with the reflected light assumed none, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-eclipse`, control atmosphere-eclipse/tPlanet, measures the chi-square a single blackbody gives the four synthetic eclipse depths of Planet X as its temperature is moved from a start at 1200 K, 6.5 at 2090 K, taken from the instrument beside the temperature the student stopped at, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Phases and Albedo (`phases-and-albedo`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** atmosphere-phase.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** planet-q-predict → planet-q, what-you-worked-out → planet-q.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** planet-q-predict → planet-q-best-fit, planet-q-compared, what-you-worked-out → planet-q-compared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-phase`, control atmosphere-phase/dataset, measures how well a Lambert sphere describes a synthetic phase curve: a chi-square near 31 for 23 degrees of freedom for a Lambert planet and near 82 for a Lommel-Seeliger planet, for which no albedo is returned, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:atmosphere-phase`, control atmosphere-phase/albedo, measures the lowest chi-square a Lambert curve reaches as the albedo is moved from a start at 0.2: near 31 for Planet P at 0.35, and no lower than about 82 for Planet Q, for which the instrument then returns no albedo, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Moons of the Giants (`moons-of-the-giants`)
 
@@ -1309,99 +1336,106 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## Two Stars Eclipsing (`two-stars-eclipsing`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** eclipse-curve.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** which-eclipse-is-deeper → the-two-depths, the-flat-bottom, half-an-orbit, what-eclipses-leave-out → the-two-depths.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-eclipse-is-deeper → set-the-brightness-ratio, what-the-deeper-dip-says → what-the-deeper-dip-says; predict-the-flat-dip → which-dip-is-flat, why-a-dip-is-flat, half-an-orbit, what-eclipses-leave-out → why-a-dip-is-flat.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:eclipse-curve`, control eclipse-curve/J, measures the depth of the primary eclipse, in percent of the light of the pair, for two stars that eclipse each other nearly edge on: 48.3 at a surface brightness ratio of 0.55 and 40.7 at 1, the deeper eclipse being the one that hides the hotter star, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:eclipse-curve`, control eclipse-curve/J, measures the depth of the primary eclipse, in percent of the light of the pair, for two stars of the same size that eclipse each other edge on, as the surface brightness ratio is set below and above 1: the primary is the deeper eclipse while star 2 is the cooler and the secondary once it is the hotter, the deeper eclipse being the one that hides the hotter star, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Two Clusters, Two Ages (`two-clusters-two-ages`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, commit-a-prediction, choose-an-option, record-values.
+- **Objects the steps declare:** none.
 - **Instruments:** cluster-fit.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** which-is-older → fit-a, fit-b, how-much-older, what-the-interval-says, what-a-fit-gives → fit-b.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-is-older → which-way-the-stars-move, fit-a, fit-b, how-much-older, what-the-interval-says, what-fe-h-means → which-way-the-stars-move; predict-the-metallicity → ages-at-two-assumptions, what-a-fit-gives → ages-at-two-assumptions.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:cluster-fit`, control cluster-fit/feh, measures the age of cluster B in gigayears from a fit of isochrones at the assumed metallicity: 3.16 at [Fe/H] -0.25 and 2.24 at 0, the metallicity being stated and never fitted, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:cluster-fit`, control cluster-fit/feh, measures the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Weighing the Stars, for Real (`weighing-the-stars-for-real`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** masses-minimum, masses-solve.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** who-moves-faster → read-the-amplitudes, the-mass-ratio, a-mass-or-a-limit, what-fixes-the-tilt, what-the-pair-gives → read-the-amplitudes.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:masses-minimum`, control masses-minimum/inc, measures the mass that star 1 would have at the tilt you choose, for a pair whose velocities give a minimum of 0.58 solar masses: 0.58 at 90 degrees (edge on) and 1.19 at 52 degrees, the velocities alone fixing only the minimum, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Fast Does the Star Spin? (`how-fast-does-the-star-spin`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-spots, activity-period.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** how-many-dips → read-the-period, two-spots, a-real-star, the-sun-turns-unevenly, why-no-age → read-the-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** how-many-dips → the-dips-counted, two-spots, a-real-star → the-dips-counted; predict-the-amplitude → which-changes-the-period, what-the-light-recovers, choose-the-latitude-and-shear, why-no-age → what-the-light-recovers.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/second, measures the period the periodogram finds for a star that turns once in 4.00 days: 4.00 days with one dark spot and 2.00 days with a second like spot on the opposite side, the light repeating twice a turn so that 4.00 days is left as a period it could also be, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-spots`, control activity-spots/inc, measures the dimming and the period a model star shows as the tilt of its spin axis changes alone (the dimming falls from 2.75 percent to 2.21 at a tilt of 30 degrees and the period stays at 4.21 days) and then as the spot's latitude changes alone with differential rotation on (the period rises to 4.71 days at 60 degrees); the student predicts, takes both readings after each change, and says which the light curve recovers and which it cannot, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Flares (`flares`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** activity-flares, activity-ffd.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** rise-or-fall → read-a-flare, what-is-an-equivalent-duration, count-the-flares, a-time-not-an-energy → read-a-flare.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:activity-flares`, control activity-flares/flare, measures the equivalent duration, in seconds, of a flare of the red dwarf AU Microscopii: 118 for the second largest and 100 for the third largest, the time the quiet star would take to give out the light the flare added, read in the close-up after the student has predicted which half of a flare is quicker from a day of the light, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Old Is This White Dwarf? (`how-old-is-this-white-dwarf`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** dwarf, sun.
+- **Objects the steps declare:** none.
 - **Instruments:** remnant-cooling.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** ten-times-fainter → read-two-ages, two-uncertainties, beyond-the-edge, a-bound-not-an-age, what-the-age-says → read-two-ages.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:remnant-cooling`, control remnant-cooling/logL, measures the cooling age, in billions of years, of a 0.6 solar mass white dwarf from the cooling law: 4.09 at a luminosity of a ten-thousandth of the Sun's and 0.79 at a thousandth, a ratio of 5.2 for a tenfold step, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## From Star to Remnant (`from-star-to-remnant`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** dwarf, sun.
+- **Objects the steps declare:** none.
 - **Instruments:** remnant-outcome.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** how-heavy-the-ember → read-the-final-mass, a-star-near-a-threshold, read-the-odds, a-limit-for-a-white-dwarf, what-the-odds-say → read-the-final-mass.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** how-heavy-the-ember → read-the-final-mass, find-the-threshold-zone, a-star-near-a-threshold, what-the-odds-are, a-limit-for-a-white-dwarf, what-the-odds-say → read-the-final-mass.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:remnant-outcome`, control remnant-outcome/mi, measures the final mass, in solar masses, of the white dwarf a star leaves by the MIST relation: 0.745 from a star of 3 solar masses and 0.569 from a star of 1, with a scatter of 0.06 solar masses, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1505,15 +1539,16 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 
 ## The Metallicity Term (`the-metallicity-term`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** rich, poor.
+- **Objects the steps declare:** none.
 - **Instruments:** plz-metallicity.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** which-way-does-metal-go → the-distance-twice, what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration, what-the-term-says → the-distance-twice.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:plz-metallicity`, control plz-metallicity/term, measures the distance modulus of NGC 4258 from the LMC's Cepheids, in magnitudes, with the cited metallicity term left out (29.403) and included (29.444): a shift of 0.041 magnitudes, about two percent in distance, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1643,75 +1678,20 @@ The canvas behind a step is stated as scene on 15, portrait on 7, quiet on 103; 
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/target, measures the total exposure on the Las Cumbres 1.0 m telescope for a magnitude-19 star in one exposure at an airmass of 1.1: 59.3 seconds for a signal-to-noise of 50 and 191.4 for 100, 3.2 times longer for twice the quality, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
-## Reading the HR Diagram (`reading-the-hr-diagram`)
-
-- **Steps:** 5. Scene declared on 5; a reader can change something on 2; 3 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 2 live engine, 5 prescribed model, 2 stored dataset, 3 self-contained panel.
-- **What students do:** change-a-scene-object, move-an-instrument-control, press-an-instrument-preset, press-an-instrument-button, choose-an-option, record-values.
-- **Objects the steps declare:** m020, m050, m100, m200, m500, m1000, m2000, m4000, main, giant, supergiant, wd, star.
-- **Instruments:** stellar-lab, cluster-fit.
-- **Stored data:** MIST v1.2 evolutionary tracks (computed-grid).
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
-- **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:cluster-fit`, control cluster-fit/feh, measures the distance modulus of cluster A from a fit of isochrones at the assumed metallicity, in magnitudes: 12.10 at [Fe/H] -0.25 (2.6 kiloparsecs) and 12.43 at 0, the metallicity being stated and never fitted, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
-## A Star’s Life in Numbers (`a-stars-life-in-numbers`)
-
-- **Steps:** 6. Scene declared on 6; a reader can change something on 6; 0 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 6 live engine, 6 prescribed model, 6 stored dataset, 0 self-contained panel.
-- **What students do:** change-a-scene-object, move-an-instrument-control, press-an-instrument-preset, press-an-instrument-button, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
-- **Instruments:** stellar-evolution.
-- **Stored data:** MIST v1.2 evolutionary tracks (computed-grid).
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** which-lives-longer → a-sun-like-life, a-heavy-life, why-the-heavy-one-is-short, what-the-lifetimes-say → a-heavy-life.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
-- **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:stellar-evolution`, control stellar-evolution/track, measures how long the main-sequence phase of a model star lasts, from the MIST tracks: 9.88 billion years for a star of 1 solar mass and 8.65 million for 20, a ratio of about 1,140, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
 ## When a Star Explodes (`when-a-star-explodes`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, commit-a-prediction, record-values.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** remnant-outcome.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** where-the-energy-goes → the-share-in-the-blast, what-a-light-curve-would-add → the-share-in-the-blast.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** where-the-energy-goes → your-share-in-the-blast, what-a-light-curve-would-add → your-share-in-the-blast.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:remnant-outcome`, control remnant-outcome/mi, measures the probability that a star of a given initial mass ends as a neutron star, from the cited threshold ranges: 0.8 at 9 solar masses and 1 at 15, against a white dwarf with no supernova at 5, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
-## Populations I and II (`populations-i-and-ii`)
-
-- **Steps:** 6. Scene declared on 6; a reader can change something on 1; 5 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 1 live engine, 6 prescribed model, 1 stored dataset, 5 self-contained panel.
-- **What students do:** move-an-instrument-control, choose-an-option, record-values, change-a-scene-object, press-an-instrument-preset, press-an-instrument-button.
-- **Objects the steps declare:** star.
-- **Instruments:** cluster-fit, stellar-evolution.
-- **Stored data:** MIST v1.2 evolutionary tracks (computed-grid).
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
-- **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:cluster-fit`, control cluster-fit/feh, measures the age of cluster A in gigayears from a fit of isochrones at the assumed metallicity: 3.35 at [Fe/H] -0.5 and 1.47 at 0, the metallicity being stated and never fitted, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
-
-## Spectra Tell Temperature and Gravity (`spectra-tell-temperature-and-gravity`)
-
-- **Steps:** 6. Scene declared on 6; a reader can change something on 1; 5 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 1 live engine, 6 prescribed model, 6 stored dataset, 5 self-contained panel.
-- **What students do:** move-an-instrument-control, choose-an-option, record-values, change-a-scene-object, press-an-instrument-preset, press-an-instrument-button.
-- **Objects the steps declare:** a, m.
-- **Instruments:** spectra-compare, stellar-evolution.
-- **Stored data:** Four observed stellar spectra, SDSS DR18 (observation); MIST v1.2 evolutionary tracks (computed-grid).
-- **Evidence kept:** notebook-fields.
-- **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
-- **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:spectra-compare`, control spectra-compare/named, measures the depth of a line in each of four observed SDSS spectra: H-beta deepest in the A star and the sodium doublet deepest in the M star, so one line is not a thermometer, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## One Planet, Every Method (`one-planet-every-method`)
 

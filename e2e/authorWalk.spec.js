@@ -169,7 +169,20 @@ for (const inv of lessons) {
 
         // --- Its widget drew ---------------------------------------------
         if (step.tool?.id) {
-          const painted = await canvasPainted(page, '#investigationToolCanvas');
+          let painted = await canvasPainted(page, '#investigationToolCanvas');
+          if (!painted.ok) {
+            // An instrument that loads on demand (a lesson whose first steps
+            // show none) is still arriving: wait for it, then look again.
+            painted = await expect
+              .poll(
+                async () =>
+                  (await canvasPainted(page, '#investigationToolCanvas')).ok,
+                { timeout: 15000 }
+              )
+              .toBe(true)
+              .then(() => canvasPainted(page, '#investigationToolCanvas'))
+              .catch(() => painted);
+          }
           if (!painted.ok) {
             note(i, `widget "${step.tool.id}" did not draw (${painted.why})`);
           }

@@ -113,6 +113,8 @@ const tools = {
   },
   /** Which handle the pointer is currently holding, or null. */
   drag: null,
+  /** The simulated time of the last integrated frame, for a reading's resolution. */
+  lastDt: 0,
 };
 
 /** @returns {object} The live tool state. Exposed for tests, not for mutation. */
@@ -280,8 +282,12 @@ export function dominantPrimary(body) {
   );
 }
 
-/** Find a live body by id across every list the stopwatch may latch to. */
-function bodyById(id) {
+/**
+ * Find a live body by id across every list the stopwatch may latch to.
+ * @param {?number} id - The body's id
+ * @returns {?object} The body, or null
+ */
+export function bodyById(id) {
   if (id == null) return null;
   const lists = [
     planets,
@@ -313,6 +319,14 @@ export const stopwatchTarget = () =>
     ? tools.stopwatch.latchTarget
     : null;
 
+/**
+ * The simulated time one frame advances the clock by: how finely a stopwatch
+ * reading can be placed. Where the step is not capped it follows the frame
+ * rate (the step statement beside the reading says so).
+ * @returns {number} Simulation time units
+ */
+export const stopwatchStep = () => tools.lastDt;
+
 /** @returns {LatchStopwatch} The stopwatch itself */
 export const stopwatch = () => tools.stopwatch.watch;
 
@@ -327,6 +341,7 @@ export const stopwatch = () => tools.stopwatch.watch;
  * @param {number} dtSim - Simulated time integrated this frame
  */
 export function tickSandboxTools(dtSim) {
+  tools.lastDt = dtSim;
   const watch = tools.stopwatch.watch;
   watch.tick(dtSim);
   const target = stopwatchTarget();
@@ -336,8 +351,9 @@ export function tickSandboxTools(dtSim) {
   }
   const primary = dominantPrimary(target);
   if (!primary) return;
-  watch.feedRadius(
-    Math.hypot(target.pos.x - primary.pos.x, target.pos.y - primary.pos.y)
+  watch.feedPosition(
+    target.pos.x - primary.pos.x,
+    target.pos.y - primary.pos.y
   );
 }
 
@@ -433,6 +449,15 @@ function drawRuler(ctx) {
   ctx.restore();
 }
 
+/**
+ * The angle as the protractor writes it on the canvas: a point for the decimal
+ * mark in every language, one decimal. A kept reading is read from this text.
+ * @param {number} deg - The enclosed angle, degrees
+ * @returns {string} e.g. "90.0°", or a dash
+ */
+export const protractorText = deg =>
+  Number.isFinite(deg) ? `${deg.toFixed(1)}°` : '—';
+
 /** The protractor: a vertex, two arms, an arc between them and the angle. */
 function drawProtractor(ctx) {
   const v = world_to_screen(tools.protractor.vertex);
@@ -501,7 +526,7 @@ function drawProtractor(ctx) {
   const labelAt = a1 + sweep / 2;
   halo(
     ctx,
-    Number.isFinite(deg) ? `${deg.toFixed(1)}°` : '—',
+    protractorText(deg),
     v.x + Math.cos(labelAt) * (r + 20),
     v.y + Math.sin(labelAt) * (r + 20)
   );
@@ -831,9 +856,12 @@ export function stopwatchRows() {
   const rows = [
     {
       label: target
-        ? t('instrument.stopwatch.latched', {
-            body: target.name || t('instrument.stopwatch.body'),
-          })
+        ? t(
+            watch.latchBasis === 'angle' && stepWordsReady()
+              ? 'instrument.stopwatch.latchedAngle'
+              : 'instrument.stopwatch.latched',
+            { body: target.name || t('instrument.stopwatch.body') }
+          )
         : t('instrument.stopwatch'),
       value:
         elapsed === null

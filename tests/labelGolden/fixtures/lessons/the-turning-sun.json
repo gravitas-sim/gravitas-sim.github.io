@@ -7,7 +7,6 @@
     ["steps.read-a-position.fields.1.unit","deg"],
     ["steps.how-far-in-three-days.fields.0.unit","deg"],
     ["steps.how-far-in-three-days.fields.1.unit",""],
-    ["steps.track-the-group.fields.0.unit",""],
     ["steps.track-the-group.fields.1.unit","d"],
     ["steps.the-sidereal-period.fields.0.unit",""],
     ["steps.the-sidereal-period.fields.1.unit","d"],
@@ -63,7 +62,7 @@
     "validate": {"calls":232,"distinct":2,"digest":"e53505439df85f80","samples":[null,{"level":"error","message":"Leave the crosshair where it starts (452 across, 422 down) on day 1 and read “latitude” and “longitude” from the crosshair row."}]}
    },
    "how-far-in-three-days": {
-    "validate": {"calls":232,"distinct":2,"digest":"80cd82214a39f7ad","samples":[null,{"level":"error","message":"Set the day to 4, read the longitude in the “Author’s mark of G1” row, subtract the −7.2 of day 1 and divide by 3."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"87d620bb459df0b4","samples":[null,{"level":"error","message":"Set the day to 4, read the longitude in the “Author’s mark of G1” row, and divide how far it moved since day 1 by the days between."}]}
    },
    "track-the-group": {
     "validate": {"calls":232,"distinct":2,"digest":"27cd731439bb2f97","samples":[null,{"level":"error","message":"Choose G1 with the first day 1 and the last day 9 and read “Synodic rate” and “Synodic period”."}]}

@@ -12,7 +12,7 @@ export default {
   steps: [
     {
       title: 'Un cúmulo y un campo',
-      body: 'NGC 2420 es un cúmulo abierto viejo en Géminis, a miles de años luz. En la misma línea de visión hay estrellas del disco de la Galaxia que nada tienen que ver con él. Una imagen del cielo no puede separarlas; sus <strong>movimientos</strong> sí, porque las estrellas de un cúmulo nacieron juntas y todavía se mueven juntas.\n\nEl instrumento guarda 993 estrellas de Gaia DR3 más brillantes que G = 17,5 a menos de 14 minutos de arco del cúmulo, y traza el <strong>movimiento propio</strong> de cada una en el cielo. Los errores de Gaia entran en el ajuste. Aún no hay nada etiquetado: la lista bajo la imagen es lo que halla un ajuste.',
+      body: 'NGC 2420 es un cúmulo abierto viejo en Géminis, a miles de años luz. En la misma línea de visión hay estrellas del disco de la Galaxia que nada tienen que ver con él. Una imagen del cielo no puede separarlas. La manera en que cada estrella se <strong>mueve</strong> por el cielo quizá sí.\n\nEl instrumento guarda 993 estrellas de Gaia DR3 más brillantes que G = 17,5 a menos de 14 minutos de arco del cúmulo, y traza el <strong>movimiento propio</strong> de cada una en el cielo. Los errores de Gaia entran en el ajuste. Aún no hay nada etiquetado: la lista bajo la imagen es lo que halla un ajuste.',
     },
     {
       title: 'Dónde aparece el cúmulo',

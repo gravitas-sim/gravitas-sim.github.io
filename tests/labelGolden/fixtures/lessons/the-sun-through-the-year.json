@@ -3,18 +3,21 @@
  "static": {
   "en": {
    "units": [
-    ["steps.three-noons.fields.0.unit","deg"],
-    ["steps.three-noons.fields.1.unit","deg"],
-    ["steps.three-noons.fields.2.unit","deg"],
-    ["steps.three-noons.fields.3.unit","deg"],
-    ["steps.what-if-the-tilt.unit","deg"],
+    ["steps.highest-and-lowest-noon.fields.0.unit","deg"],
+    ["steps.highest-and-lowest-noon.fields.1.unit","deg"],
+    ["steps.highest-and-lowest-noon.fields.2.unit","deg"],
+    ["steps.set-the-tilt.fields.0.unit","deg"],
+    ["steps.set-the-tilt.fields.1.unit","deg"],
+    ["steps.set-the-tilt.fields.2.unit","h"],
     ["steps.three-day-lengths.fields.0.unit","h"],
     ["steps.three-day-lengths.fields.1.unit","h"],
     ["steps.three-day-lengths.fields.2.unit","h"],
     ["steps.daily-sunlight.fields.0.unit",""],
     ["steps.daily-sunlight.fields.1.unit",""],
     ["steps.daily-sunlight.fields.2.unit",""],
-    ["steps.distance-in-percent.unit","%"],
+    ["steps.distance-alone.fields.0.unit",""],
+    ["steps.distance-alone.fields.1.unit",""],
+    ["steps.distance-alone.fields.2.unit","%"],
     ["steps.equinox-longitude.unit","deg"]
    ],
    "numbered": [
@@ -35,18 +38,6 @@
  "numeric": {
   "answers": [
    {
-    "sid": "what-if-the-tilt",
-    "answer": "60",
-    "tolerance": "0.5",
-    "unit": "deg"
-   },
-   {
-    "sid": "distance-in-percent",
-    "answer": "6.7",
-    "tolerance": "0.4",
-    "unit": "%"
-   },
-   {
     "sid": "equinox-longitude",
     "answer": "180",
     "tolerance": "3",
@@ -55,11 +46,15 @@
   ],
   "decimals": [
    [
-    "three-noons.range",
+    "highest-and-lowest-noon.range",
     1
    ],
    [
     "daily-sunlight.ratio",
+    1
+   ],
+   [
+    "distance-alone.pct",
     1
    ]
   ]
@@ -67,14 +62,20 @@
  "precision": [],
  "steps": {
   "en": {
-   "three-noons": {
-    "validate": {"calls":242,"distinct":2,"digest":"6b038ee243ab6bcd","samples":[null,{"level":"error","message":"Set the latitude to 40° and read the “Sun’s altitude at noon” row at each preset."}]}
+   "highest-and-lowest-noon": {
+    "validate": {"calls":242,"distinct":4,"digest":"2957f3d8ea3ffed9","samples":[null,{"level":"error","message":"The noon Sun at this latitude never gets that far. Take the reading from the row for the Sun’s altitude at noon, not from another row or a slider."},{"level":"error","message":"The highest noon Sun is the larger altitude and the lowest the smaller one: the two readings are the wrong way round."},{"level":"error","message":"The altitude is still rising a little further along: there is a date where the noon Sun stands higher than the one you took. Keep moving the date slider."}]}
+   },
+   "set-the-tilt": {
+    "validate": {"calls":242,"distinct":2,"digest":"eb16a89673966b46","samples":[null,{"level":"error","message":"The noon altitude does not fit this tilt at 40° on the June solstice. Take the altitude again with the slider at the tilt you typed."}]}
    },
    "three-day-lengths": {
     "validate": {"calls":242,"distinct":2,"digest":"9c3c584588db48eb","samples":[null,{"level":"error","message":"Use the June solstice preset, then read the “Length of the day” row at each latitude."}]}
    },
    "daily-sunlight": {
     "validate": {"calls":242,"distinct":2,"digest":"80f15a8e9a4b3910","samples":[null,{"level":"error","message":"Set the latitude to 40° and read the daily mean sunlight row at each solstice."}]}
+   },
+   "distance-alone": {
+    "validate": {"calls":242,"distinct":3,"digest":"7de537e25899a67b","samples":[null,{"level":"error","message":"The two readings are too close for a January and a July with no tilt. Check that one is a January date and the other a July date, with the tilt at 0."},{"level":"error","message":"The two readings differ by more than the distance can account for. Check that the tilt is 0, the latitude is the same and the dates are in January and July."}]}
    }
   },
   "es": "same"

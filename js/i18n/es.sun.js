@@ -142,7 +142,7 @@ export const ES_SUN = {
     'La luminosidad sale un {pct} por ciento demasiado baja, un error mucho mayor que el intervalo de arriba',
   'sunW.p.row.fill': 'Después del último día',
   'sunW.p.value.fill':
-    'El archivo tiene {n} filas más, todas 0,0 con una incertidumbre de 0,0: son valores de relleno, no una medida de ausencia de luz solar. Se dejan fuera.',
+    'El archivo tiene {n} filas más después del último día. Ninguna está en los días de arriba.',
   'sunW.p.assumes':
     'El intervalo es la dispersión de estos días dividida por la raíz de su número: deja fuera la exactitud propia del instrumento y el cambio real del Sol de un día a otro (aquí la irradiancia baja a lo largo de los días usados). La luminosidad supone que el Sol es una esfera que irradia por igual en todas las direcciones.',
 };

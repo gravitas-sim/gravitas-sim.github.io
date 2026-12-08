@@ -26,6 +26,7 @@
 // =============================================================================
 
 import { readFileSync } from 'node:fs';
+/* global MutationObserver */
 import { test, expect } from './fixtures.js';
 import { tabWalk, tabTo } from './walk.js';
 import { open } from './sweepOpen.js';
@@ -164,6 +165,13 @@ test.describe('the walk inventory: every surface by keyboard', () => {
           await page.keyboard.press('Enter');
           await page.waitForLoadState('networkidle').catch(() => {});
         }
+        // What a state adds after it opens, a little later (a lazily loaded
+        // Move button): waited for, so the walk below counts it from its first
+        // stop and not from the one it arrived at.
+        if (row.settled)
+          await expect(page.locator(row.settled).first()).toBeVisible({
+            timeout: 15_000,
+          });
 
         // The language the page is in. A page recorded as English only stays
         // in English with Spanish stored; when it learns Spanish this fails,
@@ -839,5 +847,273 @@ test.describe('observatory.selection: a run without a held key', () => {
     await page.locator(row(2)).focus();
     await page.keyboard.press('Escape');
     expect(await selected(page)).toBe(0);
+  });
+});
+
+// -----------------------------------------------------------------------------
+// 3. The sandbox without sight or a mouse (the Scene table and the action list)
+// -----------------------------------------------------------------------------
+// The primary task, done twice and in both languages: load a scenario, find a
+// planet, follow it, read its period, restart. Once by keys alone (no pointer
+// press) and once by single presses alone (no key, no typing, no drag), at
+// 1366 and at 375 px. An internal inspection of the controls, not a user
+// session, and it claims nothing about users of assistive technology.
+// -----------------------------------------------------------------------------
+
+const WIDTHS = [
+  { width: 1366, height: 768 },
+  { width: 375, height: 667 },
+];
+
+/** The interface is revealed on a short timer after the splash (js/main.js). */
+const ready = page =>
+  page.waitForFunction(
+    () =>
+      document.querySelector('.ui-container')?.classList.contains('showUI') ===
+      true,
+    null,
+    { timeout: 30_000 }
+  );
+
+/** Bring the rail within reach, as a reader does: the menu on a narrow window. */
+async function reachRail(page, how) {
+  const menu = page.locator('#mobileMenuToggle');
+  if (await menu.isVisible().catch(() => false)) {
+    if ((await menu.getAttribute('aria-expanded')) !== 'true') {
+      if (how === 'key') {
+        await menu.focus();
+        await page.keyboard.press('Enter');
+      } else await pressAt(page, '#mobileMenuToggle');
+    }
+  }
+}
+
+/** Open the Scene table's disclosure (the State section first). */
+async function openSceneTable(page, how) {
+  await reachRail(page, how);
+  const act = async selector => {
+    if (how === 'key') {
+      await page.locator(selector).focus();
+      await page.keyboard.press('Enter');
+    } else await pressAt(page, selector);
+  };
+  if (!(await page.locator('#railSceneTable').isVisible()))
+    await act('#railState');
+  await act('#railSceneTable');
+  await expect(page.locator('#sceneTable tbody tr').first()).toBeVisible();
+}
+
+const selectedName = page =>
+  page.evaluate(async () => {
+    const ui = await import('/js/ui.js');
+    return ui.state.selectedObject?.object?.name ?? null;
+  });
+/** Count the world's resets from here on: a restart is one. */
+const watchRestart = page =>
+  page.evaluate(() => {
+    window.__resets = 0;
+    window.addEventListener('gravitasSimulationReset', () => window.__resets++);
+  });
+const restarts = page => page.evaluate(() => window.__resets);
+/** The period the inspector's own row prints for the selected body. */
+const inspectorPeriod = page =>
+  page.evaluate(async () => {
+    const ui = await import('/js/ui.js');
+    const orbit = await import('/js/inspectorOrbit.js');
+    const { t } = await import('/js/i18n/index.js');
+    const body = ui.state.selectedObject.object;
+    const row = orbit
+      .orbitRows(body)
+      .find(r => r.label === t('inspector.stat.orbitalPeriod'));
+    const box = document.createElement('div');
+    box.innerHTML = row.value;
+    return box.textContent.trim();
+  });
+
+for (const size of WIDTHS)
+  for (const locale of LOCALES) {
+    test.describe(`the primary task without a pointer or without a keyboard, ${size.width} px, ${locale.label}`, () => {
+      test.setTimeout(120_000);
+      test.use({ viewport: size });
+
+      test(`the Scene table is read, a body chosen and its orbit described from the keyboard (${size.width} px, ${locale.label})`, async ({
+        page,
+      }) => {
+        await open(page, '/', locale.id);
+        await ready(page);
+        // Load a scenario: the browser opens on Enter, a search narrows it and
+        // Enter chooses the first match.
+        await reachRail(page, 'key');
+        if (!(await page.locator('#loadScenarioBtn').isVisible())) {
+          await page.locator('#railState').focus();
+          await page.keyboard.press('Enter');
+        }
+        await page.locator('#loadScenarioBtn').focus();
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#scenarioSearch')).toBeFocused();
+        await page.keyboard.type('solar');
+        await page.keyboard.press('Enter');
+        await expect(page.locator('#scenarioListModal')).toBeHidden();
+        await page.evaluate(() => document.activeElement?.blur());
+        // Pause, step twice, and hear the step once.
+        await page.keyboard.press(' ');
+        await page.keyboard.press('.');
+        await page.keyboard.press('.');
+        await expect
+          .poll(() => said(page), { timeout: 5000 })
+          .toMatch(locale.id === 'es' ? /Avanzó a/ : /Stepped to/);
+        const first = await said(page);
+        await page.evaluate(() => new Promise(r => setTimeout(r, 1500)));
+        expect(await said(page)).toBe(first);
+
+        // Find a planet in the table, and choose it with Enter.
+        await openSceneTable(page, 'key');
+        await page.locator('#sceneTableSearch').focus();
+        await page.keyboard.type('earth');
+        await expect(page.locator('#sceneTable tbody tr')).toHaveCount(1);
+        await page.locator('#sceneTable .scene-pick').focus();
+        await page.keyboard.press('Enter');
+        await expect.poll(() => selectedName(page)).toBe('Earth');
+
+        // Follow it by key, read its period in words, restart by key.
+        await page.evaluate(() => document.activeElement?.blur());
+        await page.keyboard.press('f');
+        await expect(page.locator('#inspectorFollow')).toHaveAttribute(
+          'aria-pressed',
+          'true'
+        );
+        // A phone's menu closed with the choice; open it again, as the other
+        // walk does, so the table is within reach.
+        await reachRail(page, 'key');
+        await page.locator('#sceneOrbitDescribe').focus();
+        await page.keyboard.press('Enter');
+        const period = await inspectorPeriod(page);
+        await expect(page.locator('#sceneOrbitText')).toContainText(period);
+        await expect(page.locator('#sceneOrbitText')).toContainText(
+          locale.id === 'es' ? /dos cuerpos/ : /two-body/
+        );
+        await page.evaluate(() => document.activeElement?.blur());
+        await watchRestart(page);
+        await page.keyboard.press('Shift+R');
+        await expect.poll(() => restarts(page)).toBe(1);
+      });
+
+      test(`the Scene table is read and a body chosen with single presses (${size.width} px, ${locale.label})`, async ({
+        page,
+      }) => {
+        await open(page, '/', locale.id);
+        await ready(page);
+        await reachRail(page, 'press');
+        if (!(await page.locator('#loadScenarioBtn').isVisible()))
+          await pressAt(page, '#railState');
+        await pressAt(page, '#loadScenarioBtn');
+        // The gallery builds its cards again once the language's words arrive.
+        await page.evaluate(() => new Promise(r => setTimeout(r, 600)));
+        await pressAt(
+          page,
+          '#scenarioListItems [data-scenario="solar-system"]'
+        );
+        await expect(page.locator('#scenarioListModal')).toBeHidden();
+        // Pause and step with the transport's buttons.
+        await reachRail(page, 'press');
+        await pressAt(page, '#timelinePlay');
+        await pressAt(page, '#timelineStepFwd');
+        await expect
+          .poll(() => said(page), { timeout: 5000 })
+          .toMatch(locale.id === 'es' ? /Avanzó a/ : /Stepped to/);
+
+        // Find Earth in the table (no typing), choose it, follow, describe.
+        await openSceneTable(page, 'press');
+        const pick = page.locator('#sceneTable .scene-pick', {
+          hasText: /^Earth$/,
+        });
+        await expect(pick).toHaveCount(1);
+        await pick.scrollIntoViewIfNeeded();
+        const box = await pick.boundingBox();
+        await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+        await expect.poll(() => selectedName(page)).toBe('Earth');
+        await pressAt(page, '#inspectorFollow');
+        await expect(page.locator('#inspectorFollow')).toHaveAttribute(
+          'aria-pressed',
+          'true'
+        );
+        // A phone's menu closed with the choice; the table is where it was.
+        await reachRail(page, 'press');
+        await pressAt(page, '#sceneOrbitDescribe');
+        const period = await inspectorPeriod(page);
+        await expect(page.locator('#sceneOrbitText')).toContainText(period);
+        await watchRestart(page);
+        // The action list's own button does what its key does.
+        await pressAt(page, '#sceneActions button[data-action="restart"]');
+        await expect.poll(() => restarts(page)).toBe(1);
+      });
+    });
+  }
+
+test.describe('the Scene table and the action list are inspected', () => {
+  test.setTimeout(120_000);
+
+  test('a step is said once, after the pressing stops', async ({ page }) => {
+    await open(page, '/', 'en');
+    await page.evaluate(async () => {
+      const ui = await import('/js/ui.js');
+      ui.state.paused = true;
+    });
+    const log = await page.evaluate(() => {
+      window.__said = [];
+      new MutationObserver(() =>
+        window.__said.push(document.getElementById('srStatus').textContent)
+      ).observe(document.getElementById('srStatus'), {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
+      return true;
+    });
+    expect(log).toBe(true);
+    for (let i = 0; i < 6; i++) await page.keyboard.press('.');
+    await page.evaluate(() => new Promise(r => setTimeout(r, 1500)));
+    const steps = await page.evaluate(() =>
+      window.__said.filter(s => /Stepped to/.test(s))
+    );
+    // Six presses, one announcement, and none after.
+    expect(steps).toHaveLength(1);
+  });
+
+  test('every action has its key registered and its control on the page, and the table has no live region', async ({
+    page,
+  }) => {
+    await open(page, '/', 'en');
+    await page.keyboard.press('Shift+?');
+    const sheet = page.locator('#shortcutOverlay');
+    await expect(sheet).toBeVisible();
+    const keys = await sheet.locator('.shortcut-row').allTextContents();
+    const { ACTIONS } = await page.evaluate(async () => {
+      const m = await import('/js/sandboxActions.js');
+      return { ACTIONS: m.ACTIONS };
+    });
+    for (const a of ACTIONS) {
+      if (a.surface) continue;
+      expect(
+        keys.some(k =>
+          k.replace(/\s+/g, '').startsWith(a.keys.replace(/\s+/g, ''))
+        ),
+        `${a.id}: ${a.keys} is in the shortcut list`
+      ).toBe(true);
+    }
+    await page.keyboard.press('Escape');
+    await openSceneTable(page, 'key');
+    await expect(
+      page.locator(
+        '#railSceneTableBody [aria-live], #railSceneTableBody [role="status"]'
+      )
+    ).toHaveCount(0);
+    const { default: AxeBuilder } = await import('@axe-core/playwright');
+    const result = await new AxeBuilder({ page })
+      .include('#railSceneTableBody')
+      .analyze();
+    expect(result.violations.map(v => `${v.id}: ${v.nodes.length}`)).toEqual(
+      []
+    );
   });
 });

@@ -3,15 +3,11 @@
  "static": {
   "en": {
    "units": [],
-   "numbered": [
-    ["steps.unbiased-form.fields.0.label","Index, unbiased form (n − 1) / S"]
-   ]
+   "numbered": []
   },
   "es": {
    "units": [],
-   "numbered": [
-    ["steps.unbiased-form.fields.0.label","Índice, forma insesgada (n − 1) / S"]
-   ]
+   "numbered": []
   }
  },
  "numeric": {
@@ -23,6 +19,9 @@
   "en": {
    "highland-slope": {
     "validate": {"calls":242,"distinct":2,"digest":"0504fd804e0cac24","samples":[null,{"level":"error","message":"Choose the lunar highland, set “Fit craters at least” to 30 km and leave the count as given. Read the index and the two ends of its 95 percent interval."}]}
+   },
+   "count-both-highlands": {
+    "validate": {"calls":232,"distinct":2,"digest":"99623e7200907320","samples":[null,{"level":"error","message":"Take “Craters in the fit” for the lunar highland fitted from 30 km, then for the Martian highland fitted from 20 km."}]}
    },
    "mars-slope": {
     "validate": {"calls":232,"distinct":2,"digest":"f93c190dd7668cee","samples":[null,{"level":"error","message":"Choose the Martian highland (2), set “Fit craters at least” to 20 km and read the two ends of the interval of the index."}]}

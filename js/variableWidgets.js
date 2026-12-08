@@ -385,37 +385,48 @@ const FOLD = {
       ),
       { label: t('varW.f.row.points'), value: String(a.t.length) },
       {
+        id: 'peak',
         label: t('varW.f.row.peak'),
         value: withUnit(num(a.found.period, 4), 'd'),
         emphasis: true,
       },
       {
+        id: 'width',
         label: t('varW.f.row.width'),
         value: withUnit(num(a.found.width, 3), 'd'),
         emphasis: true,
       },
       {
+        id: 'period',
         label: t('varW.f.row.period'),
         value: withUnit(num(a.refined.period, 5), 'd'),
         emphasis: true,
       },
       {
+        id: 'error',
         label: t('varW.f.row.error'),
         value: withUnit(num(a.boot.sigma, 2), 'd'),
         emphasis: true,
       },
-      { label: t('varW.f.row.cycles'), value: num(a.cycles, 3) },
       {
+        id: 'cycles',
+        label: t('varW.f.row.cycles'),
+        value: num(a.cycles, 3),
+      },
+      {
+        id: 'alias1',
         label: t('varW.f.row.alias1'),
         value: al[0] ? withUnit(num(al[0].period, 4), 'd') : '—',
         emphasis: true,
       },
       {
+        id: 'alias2',
         label: t('varW.f.row.alias2'),
         value: al[1] ? withUnit(num(al[1].period, 4), 'd') : '—',
         emphasis: true,
       },
       {
+        id: 'amplitude',
         label: t('varW.f.row.amplitude'),
         value: s ? withUnit(num(s.amplitude, 3), 'mag') : '—',
         emphasis: true,
@@ -424,7 +435,11 @@ const FOLD = {
         label: t('varW.f.row.r21'),
         value: s ? num(s.r21, 3) : '—',
       },
-      { label: t('varW.f.row.fold'), value: withUnit(num(P, 5), 'd') },
+      {
+        id: 'fold',
+        label: t('varW.f.row.fold'),
+        value: withUnit(num(P, 5), 'd'),
+      },
       {
         label: t('varW.f.row.how'),
         value: t('varW.f.value.how'),
@@ -543,16 +558,19 @@ const LEAVITT = {
       sourceRow('varW.l.source'),
       { label: t('varW.l.row.stars'), value: String(c.n) },
       {
+        id: 'slope',
         label: t('varW.l.row.slope'),
         value: withUnit(`${signed(c.b)} ± ${num(c.sigmaB, 2)}`, 'mag/dex'),
         emphasis: true,
       },
       {
+        id: 'zero',
         label: t('varW.l.row.zero'),
         value: withUnit(`${num(c.a, 4)} ± ${num(c.sigmaA, 2)}`, 'mag'),
         emphasis: true,
       },
       {
+        id: 'scatter',
         label: t('varW.l.row.scatter'),
         value: withUnit(num(c.rms, 3), 'mag'),
         emphasis: true,
@@ -560,6 +578,7 @@ const LEAVITT = {
     ];
     if (f.dust)
       rows.push({
+        id: 'dust',
         label: t('varW.l.row.dust'),
         value: num(f.dust.residual, 2),
         emphasis: true,
@@ -570,11 +589,13 @@ const LEAVITT = {
       rows.push(
         { label: t('varW.l.row.hostStars'), value: String(r.hostN) },
         {
+          id: 'mu',
           label: t('varW.l.row.mu'),
           value: withUnit(`${num(r.mu, 4)} ± ${num(r.sigma, 2)}`, 'mag'),
           emphasis: true,
         },
         {
+          id: 'distance',
           label: t('varW.l.row.distance'),
           value: withUnit(
             `${num(r.distanceMpc, 3)} ± ${num(r.distanceErrorMpc, 2)}`,
@@ -583,10 +604,12 @@ const LEAVITT = {
           emphasis: true,
         },
         {
+          id: 'budgetHost',
           label: t('varW.l.row.budgetHost'),
           value: withUnit(num(term('host'), 2), 'mag'),
         },
         {
+          id: 'budgetAnchor',
           label: t('varW.l.row.budgetAnchor'),
           value: withUnit(num(term('anchor'), 2), 'mag'),
         },
@@ -601,6 +624,7 @@ const LEAVITT = {
       );
       if (f.truth)
         rows.push({
+          id: 'maser',
           label: t('varW.l.row.maser'),
           value: withUnit(
             `${num(f.truth.mu, 4)} ± ${num(f.truth.sigma, 2)}`,

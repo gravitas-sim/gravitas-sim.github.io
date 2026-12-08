@@ -18,14 +18,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'dwarf', name: 'A white dwarf', teffK: 9100, lumSun: 0.001 },
-    { role: 'sun', name: 'The Sun', teffK: 5772, lumSun: 1 },
-  ],
-};
 /** The cooling panel: entry 0 luminosity, 1 temperature; precision 0 exact to 3 poor; view 0 age against luminosity, 1 against mass. */
 const COOL = (values = {}) => ({
   id: 'remnant-cooling',
@@ -60,6 +52,8 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
   prerequisites: ['the-limit'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: the shelf of model stars it does not drive is not staged behind it.
+  canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say why a white dwarf cools, and why it cools more slowly the fainter it gets',
@@ -70,7 +64,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
   steps: [
     {
       sid: 'an-ember-cooling',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'An ember cooling',
       body: `A white dwarf is what is left of a star that has stopped burning fuel. It makes no heat of its
@@ -85,12 +79,11 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'ten-times-fainter',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-two-ages',
       title: 'Ten times fainter',
-      body: `A 0.6 solar-mass white dwarf at a thousandth of the Sun’s luminosity has been cooling for a
-             little under a billion years. It cools until it is ten times fainter, at a ten-thousandth.`,
+      body: `A 0.6 solar-mass white dwarf is at a thousandth of the Sun’s luminosity. It goes on cooling
+             until it is ten times fainter, at a ten-thousandth.`,
       prompt:
         'Compared with its age at a thousandth, its age at a ten-thousandth will be&hellip;',
       options: [
@@ -109,7 +102,6 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'read-two-ages',
-      stage: STAGE,
       type: 'measure',
       title: 'Read two ages',
       body: `Set the <strong>luminosity</strong> to a ten-thousandth of the Sun’s (log10 of it is &minus;4.0) and
@@ -148,7 +140,6 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'two-uncertainties',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Two uncertainties',
@@ -186,7 +177,6 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'beyond-the-edge',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Beyond the edge',
@@ -216,7 +206,6 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'a-bound-not-an-age',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A bound, not an age',
@@ -247,7 +236,6 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF = {
     },
     {
       sid: 'what-the-age-says',
-      stage: STAGE,
       type: 'read',
       title: 'What the age says',
       body: `The cooling age of a white dwarf comes from its mass and its light through a law checked for 0.5 to
@@ -271,6 +259,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'From a temperature',
+      decides: 'Which uncertainty to quote an age with, and how much of each.',
       body: `A spectrum gives a white dwarf’s temperature more directly than its luminosity. Set
              <strong>Enter</strong> to temperature, the temperature to 6000 K, the mass to 0.6 and the measurement to
              good. The panel turns the temperature into a luminosity with the white dwarf’s radius. Read the
@@ -310,6 +299,8 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Heavier, and older',
+      decides:
+        'Which mass to compare at one luminosity, and what the gap comes from.',
       body: `Show <strong>age against mass</strong> at a luminosity of &minus;3.5. A 0.5 solar-mass white dwarf at
              that luminosity is 1.6 billion years old; a 1.0 solar-mass one is 2.6.`,
       prompt: 'Why is the heavier white dwarf older at the same luminosity?',
@@ -340,6 +331,8 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       depth: 'advanced',
       type: 'measure',
       title: 'What better measurements buy',
+      decides:
+        'Whether better measurements would narrow the interval, and how far.',
       body: `Set the measurement to <strong>exact</strong>, for a 0.6 solar-mass white dwarf at &minus;3.0. The age
              is 0.79 billion years. Read the two ends of the 95 percent interval: they are what is left when the
              measurements are perfect.`,
@@ -371,6 +364,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Why the law’s error is in the interval',
+      decides: 'Whether an interval without the law’s error can be trusted.',
       body: `Gravitas tested the interval on 1,166 simulated white dwarfs of masses 0.7, 0.8 and 0.9 that the law was not
              fitted to, with their true ages taken from the published table and measurements as noisy as
              the panel’s: 0.03 solar masses and 0.04 in log10 of the luminosity. A 95 percent interval from the
@@ -404,6 +398,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Why 1.2 solar masses is refused',
+      decides: 'Whether to ask the law for an age outside its checked masses.',
       body: `Set the mass to 1.2. The panel gives no age, though the same luminosity at 1.0 gets one. Against the
              published table, the law at 1.2 solar masses is off by about 21 percent at the median and 49 percent
              at worst across the same range of luminosity. Inside the range of 0.5 to 1.0 solar masses it is
@@ -448,17 +443,37 @@ export const FROM_STAR_TO_REMNANT = {
   prerequisites: ['the-limit', 'lives-of-stars'],
   tags: ['compact-objects', 'stars'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: the shelf of model stars it does not drive is not staged behind it.
+  canvas: 'quiet',
+  retired: {
+    'read-the-odds': {
+      to: 'find-the-threshold-zone',
+      release: '3.1',
+      was: {
+        en: 'Set the initial mass to 25 solar masses, still showing probabilities, and read the probability of a neutron star and of a black hole, as percentages.',
+        es: 'Poner la masa inicial en 25 masas solares, mostrando todavía las probabilidades, y leer la probabilidad de una estrella de neutrones y de un agujero negro, como porcentajes.',
+      },
+    },
+    'ranges-not-edges': {
+      to: 'what-the-odds-are',
+      release: '3.1',
+      was: {
+        en: 'At 30 solar masses the panel gives a black hole probability of 50 percent: say what that 50 percent is, and what it is not.',
+        es: 'Con 30 masas solares el panel da una probabilidad de agujero negro del 50 por ciento: decir qué es ese 50 por ciento y qué no es.',
+      },
+    },
+  },
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say that most of a star’s mass is shed before it becomes a white dwarf, and read the final mass from the initial mass',
     'Say that the final mass of white dwarfs scatters about the relation, and that this is real',
-    'Say that the masses at which the remnant changes class are known only as ranges, so the answer near them is a probability',
+    'Find the range of masses over which the remnant changes class, and say what the odds inside that range are and are not',
     'Say why a neutron star can be heavier than the limit of a white dwarf',
   ],
   steps: [
     {
       sid: 'three-ends',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'Three ends',
       body: `A star that has used its fuel leaves one of three things. Lighter stars, the great majority, leave a
@@ -469,11 +484,10 @@ export const FROM_STAR_TO_REMNANT = {
              progenitors began with. For all masses it gives the <strong>probability</strong> of each kind of
              remnant, from ranges in the literature for the masses at which the kind changes. It gives
              probabilities and never a single answer, because the changes are not known to better than a range.`,
-      tool: OUT(),
+      tool: OUT({ mi: 1 }),
     },
     {
       sid: 'how-heavy-the-ember',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-the-final-mass',
       title: 'How heavy the ember',
@@ -490,15 +504,14 @@ export const FROM_STAR_TO_REMNANT = {
         'A star ends by puffing off its outer layers. How much of the star is in them?',
       ],
       because:
-        'About 0.75 solar masses. The star loses most of its mass in winds and in the shell it throws off at the end, and what is left is the core, a quarter of what it began with. The relation read from white dwarfs in clusters gives 0.745.',
-      tool: OUT(),
+        'About 0.75 solar masses. The star loses most of its mass in winds and in the shell it throws off at the end, and what is left is the core, a quarter of what it began with. The next step reads the panel’s own figure, to set beside yours.',
+      tool: OUT({ mi: 1 }),
     },
     {
       sid: 'read-the-final-mass',
-      stage: STAGE,
       type: 'measure',
       title: 'Read the final mass',
-      body: `The panel is set to a star of 3 solar masses and the relation of the MIST stellar models. Read the
+      body: `Set the initial mass to 3 solar masses, with the relation of the MIST stellar models. Read the
              <strong>final mass</strong> and the <strong>mass lost</strong> as a percentage of the initial mass.`,
       fields: [
         { id: 'a', label: 'Final mass', unit: 'M☉', want: '0.745' },
@@ -519,17 +532,62 @@ export const FROM_STAR_TO_REMNANT = {
             'Leave the initial mass at 3.0: the final mass is 0.745 solar masses and 75 percent of the star is lost.',
         };
       },
-      tool: OUT(),
+      tool: OUT({ mi: 1 }),
+    },
+    {
+      sid: 'find-the-threshold-zone',
+      type: 'measure',
+      title: 'Find the zone',
+      body: `Show <strong>probabilities</strong>, and slide the <strong>initial mass</strong> up from 1 solar mass,
+             watching the odds of a white dwarf and of a neutron star. At first a white dwarf is certain. Find the
+             highest mass at which it still is, and the lowest at which a neutron star has taken over entirely, and
+             record both. Step the slider a quarter of a solar mass at a time.`,
+      fields: [
+        {
+          id: 'a',
+          label: 'Highest mass with a white dwarf certain',
+          unit: 'M☉',
+          want: '7',
+        },
+        {
+          id: 'b',
+          label: 'Lowest mass with a neutron star certain',
+          unit: 'M☉',
+          want: '9.5',
+        },
+      ],
+      validate: v => {
+        if (![v.a, v.b].every(Number.isFinite)) return null;
+        if (near(v.a, 7, 0.3) && near(v.b, 9.5, 0.3)) {
+          return {
+            level: 'ok',
+            message:
+              'A white dwarf is certain up to 7 solar masses and a neutron star from 9.5: between them, a zone 2.5 solar masses wide in which the odds slide from one to the other. The panel places the change somewhere in that range, every mass in it equally likely, because the published estimates do not agree on one mass. The zone is what is known; the odds in it are not a count of stars.',
+          };
+        }
+        if (near(v.a, 8, 0.3) || near(v.a, 9, 0.3) || near(v.b, 8, 0.3)) {
+          return {
+            level: 'error',
+            message:
+              'Those are masses inside the zone, where the odds are already mixed. Look for where they stop being all one outcome: lower for the white dwarf, higher for the neutron star.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Slide the mass up from 1 in quarter-solar-mass steps. Record the highest mass where a white dwarf still has probability 1, then the lowest where a neutron star has probability 1.',
+        };
+      },
+      tool: OUT({ mi: 1, view: 1 }),
     },
     {
       sid: 'a-star-near-a-threshold',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A star near a threshold',
-      body: `Show <strong>probabilities</strong> and set the initial mass to 8.25 solar masses. Somewhere between 7
-             and 9.5 solar masses a star stops leaving a white dwarf and starts to explode, and the published
-             estimates differ by that much.`,
+      body: `Show <strong>probabilities</strong> and set the initial mass to 8.25 solar masses, in the middle of the
+             zone you found. Somewhere in that zone a star stops leaving a white dwarf and starts to explode, and
+             the published estimates differ by about that much.`,
       prompt: 'What does the panel say a star of 8.25 solar masses leaves?',
       options: [
         'A white dwarf or a neutron star, even odds: nobody can say which',
@@ -551,36 +609,47 @@ export const FROM_STAR_TO_REMNANT = {
       tool: OUT({ mi: 8.25, view: 1 }),
     },
     {
-      sid: 'read-the-odds',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Read the odds',
-      body: `Set the initial mass to 25 solar masses, still showing probabilities. Read the probability of a
-             <strong>neutron star</strong> and of a <strong>black hole</strong>, as percentages.`,
-      fields: [
-        { id: 'a', label: 'Neutron star', unit: 'percent', want: '75' },
-        { id: 'b', label: 'Black hole', unit: 'percent', want: '25' },
+      sid: 'what-the-odds-are',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the odds are',
+      body: `At 8.25 solar masses the panel gave 50 percent a white dwarf and 50 percent a neutron star. That mass
+             is the middle of the zone you found. The panel makes its odds from the zone alone: the change is
+             placed somewhere in a range of masses, and every mass in the range is taken as equally likely.`,
+      prompt: 'What is that 50 percent, and what is it not?',
+      options: [
+        'It is how much of the range lies on each side of 8.25: the change is not known better than the zone. It is not a count of stars, and the real map of explosions may not be smooth even within it',
+        'A measured chance: of many real stars of 8.25 solar masses, half were seen to end as white dwarfs',
+        'A coin flip: each star of this mass is settled by chance as it dies',
+        'The share of the star’s mass that ends as a white dwarf and the share that ends as a neutron star',
       ],
-      validate: v => {
-        if (![v.a, v.b].every(Number.isFinite)) return null;
-        if (near(v.a, 75, 1) && near(v.b, 25, 1)) {
-          return {
-            level: 'ok',
-            message:
-              '75 percent a neutron star and 25 percent a black hole. The change to black holes is placed between 20 and 40 solar masses, so at 25 the star is still more likely to leave a neutron star; the panel treats the range as uniform, a simplification the papers do not make for it.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Set the initial mass to 25 solar masses: a neutron star with probability 75 percent and a black hole with 25.',
-        };
-      },
-      tool: OUT({ mi: 25, view: 1 }),
+      answer: 0,
+      hints: [
+        'Where did the panel get the zone? Did anyone count stars to get the odds inside it?',
+      ],
+      because:
+        'It is a statement about what is known. The change from white dwarf to neutron star is somewhere in a range of 2.5 solar masses, the panel takes every mass in the range as equally likely, and 8.25 has half the range on each side. A different treatment of the range would give different odds, and the papers also find that for heavier stars neighbouring masses can end differently, so no smooth map is the true one.',
+      misconceptions: [
+        {
+          id: 'measured',
+          option: 1,
+          say: 'No set of stars was counted to make it. It comes from the range the literature gives for where the change happens.',
+        },
+        {
+          id: 'coin',
+          option: 2,
+          say: 'Nothing here is random: the same mass always gets the same odds, because they describe how well the edge is known, not what a star does.',
+        },
+        {
+          id: 'share',
+          option: 3,
+          say: 'The odds are about which remnant the whole star leaves, not about parts of its mass.',
+        },
+      ],
+      tool: OUT({ mi: 8.25, view: 1 }),
     },
     {
       sid: 'a-limit-for-a-white-dwarf',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A limit for a white dwarf',
@@ -609,10 +678,10 @@ export const FROM_STAR_TO_REMNANT = {
     },
     {
       sid: 'what-the-odds-say',
-      stage: STAGE,
       type: 'read',
       title: 'What the odds say',
-      body: `The mass a star is born with fixes what it leaves only as odds. The initial-final mass relation gives
+      body: `The mass a star is born with fixes what it leaves only up to a range: the odds the panel gives come from
+             the range of masses in which the change is placed, and are not a count of real stars. The initial-final mass relation gives
              the white dwarf’s mass with a scatter of 0.06 solar masses that is real and not a measurement error.
              A star of about 8 solar masses may leave a white dwarf or a neutron star, and one of 20 to 40 a
              neutron star or a black hole, because the thresholds are known only as ranges; so the panel names an
@@ -633,6 +702,7 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'The relation at two masses',
+      decides: 'Which two masses to read the relation at.',
       body: `Show the <strong>final mass</strong> again. Read the final mass of a star born with
              <strong>1.0</strong> solar mass, then of one born with <strong>6.0</strong>.`,
       fields: [
@@ -663,6 +733,7 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Models, or scatter?',
+      decides: 'Whether the models or the scatter limit the answer at a mass.',
       body: `The initial mass of a cluster white dwarf is not measured: it is worked out from the cluster’s age and
              stellar models, and two sets of models, MIST and PARSEC, give two relations. At 5 solar masses they say
              1.006 and 0.983 solar masses. The scatter of white dwarfs about either is 0.06.`,
@@ -689,44 +760,14 @@ export const FROM_STAR_TO_REMNANT_DEEPER = {
       tool: OUT({ mi: 5, relation: 1 }),
     },
     {
-      sid: 'ranges-not-edges',
+      sid: 'a-wide-interval',
       after: 'models-or-scatter',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
-      title: 'Ranges, not edges',
-      body: `At 30 solar masses the panel gives a black hole probability of 50 percent. It comes from a range, 20 to
-             40 solar masses, in which published work puts the change to black holes, and the panel treats every
-             mass in the range as equally likely.`,
-      prompt: 'What is that 50 percent, and what is it not?',
-      options: [
-        'A way of saying the mass of the change is not known better than the range; it is not a measured chance, and the papers also find that above 20 solar masses whether a star explodes is not even a steady function of its mass',
-        'The chance that a real star of 30 solar masses ends as a black hole, measured',
-        'The fraction of the star that falls into the hole',
-        'The precision of the mass',
-      ],
-      answer: 0,
-      hints: [
-        'The probability comes from a range of masses, not from counting stars.',
-      ],
-      because:
-        'It is the panel’s way of saying the change is somewhere in a range of 20. Treating the range as uniform is a simplification the panel makes; the papers give the range and state that, above 20 solar masses, stars of neighbouring masses can end differently, in islands of explosion among black-hole formation, so no smooth probability is the true map.',
-      misconceptions: [
-        {
-          id: 'measured',
-          option: 1,
-          say: 'No observed set of stars was counted to make it. It comes from the ranges stated in the literature.',
-        },
-      ],
-      tool: OUT({ mi: 30, view: 1 }),
-    },
-    {
-      sid: 'a-wide-interval',
-      after: 'ranges-not-edges',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'choice',
       title: 'A wide interval',
+      decides:
+        'Which of scatter and fit uncertainty to blame for a wide interval.',
       body: `At 1.0 solar mass the 95 percent interval of the final mass is 0.43 to 0.70, about 0.14 either side. At 3.0
              it is 0.20 to 1.29, about 0.54 either side, though the scatter of the data is 0.06 at both.`,
       prompt: 'Why is it so much wider at 3.0?',
@@ -775,7 +816,7 @@ export const HOW_OLD_IS_THIS_WHITE_DWARF_ES = {
     },
     {
       title: 'Diez veces más débil',
-      body: 'Una enana blanca de 0,6 masas solares con una milésima de la luminosidad del Sol lleva enfriándose algo menos de mil millones de años. Se sigue enfriando hasta ser diez veces más débil, con una diezmilésima.',
+      body: 'Una enana blanca de 0,6 masas solares tiene una milésima de la luminosidad del Sol. Se sigue enfriando hasta ser diez veces más débil, con una diezmilésima.',
       prompt:
         'Comparada con su edad con una milésima, su edad con una diezmilésima será&hellip;',
       options: [
@@ -961,7 +1002,7 @@ export const FROM_STAR_TO_REMNANT_ES = {
   objectives: [
     'Decir que la mayor parte de la masa de una estrella se pierde antes de ser enana blanca, y leer la masa final a partir de la masa inicial',
     'Decir que la masa final de las enanas blancas se dispersa en torno a la relación, y que eso es real',
-    'Decir que las masas en que cambia la clase de remanente solo se conocen como intervalos, así que la respuesta cerca de ellas es una probabilidad',
+    'Hallar el intervalo de masas en que cambia la clase de remanente, y decir qué son y qué no son las probabilidades dentro de él',
     'Decir por qué una estrella de neutrones puede ser más pesada que el límite de una enana blanca',
   ],
   steps: [
@@ -983,16 +1024,24 @@ export const FROM_STAR_TO_REMNANT_ES = {
         'Una estrella acaba soltando sus capas exteriores. ¿Cuánto de la estrella hay en ellas?',
       ],
       because:
-        'Unas 0,75 masas solares. La estrella pierde la mayor parte de su masa en vientos y en la envoltura que expulsa al final, y lo que queda es el núcleo, una cuarta parte de lo que tenía al empezar. La relación leída de enanas blancas de cúmulos da 0,745.',
+        'Unas 0,75 masas solares. La estrella pierde la mayor parte de su masa en vientos y en la envoltura que expulsa al final, y lo que queda es el núcleo, una cuarta parte de lo que tenía al empezar. El paso siguiente lee la cifra del propio panel, para ponerla junto a la tuya.',
     },
     {
       title: 'Lee la masa final',
-      body: 'El panel está puesto en una estrella de 3 masas solares y la relación de los modelos estelares MIST. Lee la <strong>masa final</strong> y la <strong>masa perdida</strong> como porcentaje de la masa inicial.',
+      body: 'Pon la masa inicial en 3 masas solares, con la relación de los modelos estelares MIST. Lee la <strong>masa final</strong> y la <strong>masa perdida</strong> como porcentaje de la masa inicial.',
       fields: [{ label: 'Masa final' }, { label: 'Masa perdida' }],
     },
     {
+      title: 'Encuentra la zona',
+      body: 'Muestra las <strong>probabilidades</strong> y sube la <strong>masa inicial</strong> desde 1 masa solar, mirando las probabilidades de una enana blanca y de una estrella de neutrones. Al principio una enana blanca es segura. Halla la mayor masa con la que todavía lo es y la menor con la que una estrella de neutrones ha pasado a serlo del todo, y anota ambas. Mueve el control de cuarto en cuarto de masa solar.',
+      fields: [
+        { label: 'Mayor masa con enana blanca segura' },
+        { label: 'Menor masa con estrella de neutrones segura' },
+      ],
+    },
+    {
       title: 'Una estrella cerca de un umbral',
-      body: 'Muestra las <strong>probabilidades</strong> y pon la masa inicial en 8,25 masas solares. En algún punto entre 7 y 9,5 masas solares una estrella deja de dejar una enana blanca y empieza a explotar, y las estimaciones publicadas difieren en tanto.',
+      body: 'Muestra las <strong>probabilidades</strong> y pon la masa inicial en 8,25 masas solares, en la mitad de la zona que hallaste. En algún punto de esa zona una estrella deja de dejar una enana blanca y empieza a explotar, y las estimaciones publicadas difieren en más o menos tanto.',
       prompt: '¿Qué dice el panel que deja una estrella de 8,25 masas solares?',
       options: [
         'Una enana blanca o una estrella de neutrones, con las mismas probabilidades: nadie puede decir cuál',
@@ -1010,9 +1059,31 @@ export const FROM_STAR_TO_REMNANT_ES = {
       ],
     },
     {
-      title: 'Lee las probabilidades',
-      body: 'Pon la masa inicial en 25 masas solares, mostrando todavía las probabilidades. Lee la probabilidad de una <strong>estrella de neutrones</strong> y de un <strong>agujero negro</strong>, como porcentajes.',
-      fields: [{ label: 'Estrella de neutrones' }, { label: 'Agujero negro' }],
+      title: 'Lo que son las probabilidades',
+      body: 'Con 8,25 masas solares el panel dio un 50 por ciento de enana blanca y un 50 por ciento de estrella de neutrones. Esa masa está en la mitad de la zona que hallaste. El panel saca sus probabilidades solo de la zona: el cambio se sitúa en algún punto de un intervalo de masas, y cada masa del intervalo se toma como igual de probable.',
+      prompt: '¿Qué es ese 50 por ciento, y qué no es?',
+      options: [
+        'Es cuánto del intervalo queda a cada lado de 8,25: el cambio no se conoce mejor que la zona. No es un recuento de estrellas, y el mapa real de las explosiones puede no ser suave ni siquiera dentro de ella',
+        'Una probabilidad medida: de muchas estrellas reales de 8,25 masas solares, la mitad se vio acabar como enana blanca',
+        'Un cara o cruz: cada estrella de esta masa se decide al azar cuando muere',
+        'La parte de la masa de la estrella que acaba como enana blanca y la que acaba como estrella de neutrones',
+      ],
+      hints: [
+        '¿De dónde sacó el panel la zona? ¿Alguien contó estrellas para obtener las probabilidades dentro de ella?',
+      ],
+      because:
+        'Es una afirmación sobre lo que se sabe. El cambio de enana blanca a estrella de neutrones está en algún punto de un intervalo de 2,5 masas solares, el panel toma cada masa del intervalo como igual de probable, y 8,25 tiene la mitad del intervalo a cada lado. Otro tratamiento del intervalo daría otras probabilidades, y los artículos hallan además que para estrellas más pesadas masas vecinas pueden acabar de otra manera, así que ningún mapa suave es el verdadero.',
+      misconceptions: [
+        {
+          say: 'No se contó ningún conjunto de estrellas para obtenerlo. Sale del intervalo que da la literatura para el lugar donde ocurre el cambio.',
+        },
+        {
+          say: 'Aquí nada es aleatorio: la misma masa recibe siempre las mismas probabilidades, porque describen cuán bien se conoce el borde, no lo que hace una estrella.',
+        },
+        {
+          say: 'Las probabilidades son sobre qué remanente deja la estrella entera, no sobre partes de su masa.',
+        },
+      ],
     },
     {
       title: 'Un límite para una enana blanca',
@@ -1035,7 +1106,7 @@ export const FROM_STAR_TO_REMNANT_ES = {
     },
     {
       title: 'Lo que dicen las probabilidades',
-      body: `La masa con que nace una estrella solo fija lo que deja como probabilidades. La relación entre masa inicial y masa final da la masa de la enana blanca con una dispersión de 0,06 masas solares que es real y no un error de medida. Una estrella de unas 8 masas solares puede dejar una enana blanca o una estrella de neutrones, y una de 20 a 40 una estrella de neutrones o un agujero negro, porque los umbrales solo se conocen como rangos; por eso el panel nombra un desenlace solo cuando sus probabilidades son de nueve de cada diez o más. Una estrella de neutrones puede ser más pesada que el límite de una enana blanca, porque ese límite es de los electrones y no de los neutrones.`,
+      body: `La masa con que nace una estrella solo fija lo que deja hasta un intervalo: las probabilidades que da el panel salen del intervalo de masas en que se sitúa el cambio, y no son un recuento de estrellas reales. La relación entre masa inicial y masa final da la masa de la enana blanca con una dispersión de 0,06 masas solares que es real y no un error de medida. Una estrella de unas 8 masas solares puede dejar una enana blanca o una estrella de neutrones, y una de 20 a 40 una estrella de neutrones o un agujero negro, porque los umbrales solo se conocen como rangos; por eso el panel nombra un desenlace solo cuando sus probabilidades son de nueve de cada diez o más. Una estrella de neutrones puede ser más pesada que el límite de una enana blanca, porque ese límite es de los electrones y no de los neutrones.`,
     },
   ],
 };
@@ -1065,27 +1136,6 @@ export const FROM_STAR_TO_REMNANT_DEEPER_ES = {
       misconceptions: [
         {
           say: 'Ninguna es una medida: cada una es un ajuste a enanas blancas cuyas masas iniciales dependen de los modelos usados para obtenerlas.',
-        },
-      ],
-    },
-    {
-      title: 'Intervalos, no bordes',
-      body: 'Con 30 masas solares el panel da una probabilidad de agujero negro del 50 por ciento. Sale de un intervalo, de 20 a 40 masas solares, en el que el trabajo publicado sitúa el cambio a agujeros negros, y el panel trata cada masa del intervalo como igual de probable.',
-      prompt: '¿Qué es ese 50 por ciento, y qué no es?',
-      options: [
-        'Una manera de decir que la masa del cambio no se conoce mejor que el intervalo; no es una probabilidad medida, y los artículos hallan además que por encima de 20 masas solares que una estrella explote ni siquiera es una función regular de su masa',
-        'La probabilidad, medida, de que una estrella real de 30 masas solares acabe como agujero negro',
-        'La fracción de la estrella que cae en el agujero',
-        'La precisión de la masa',
-      ],
-      hints: [
-        'La probabilidad sale de un intervalo de masas, no de contar estrellas.',
-      ],
-      because:
-        'Es la manera que tiene el panel de decir que el cambio está en algún punto de un intervalo de 20. Tratar el intervalo como uniforme es una simplificación del panel; los artículos dan el intervalo y afirman que, por encima de 20 masas solares, estrellas de masas vecinas pueden acabar de otra manera, en islas de explosión entre la formación de agujeros negros, así que ninguna probabilidad suave es el mapa verdadero.',
-      misconceptions: [
-        {
-          say: 'No se contó ningún conjunto observado de estrellas para obtenerlo. Sale de los intervalos que da la literatura.',
         },
       ],
     },
@@ -1202,11 +1252,11 @@ const CONTENT = {
     topic:
       'What a star leaves behind, as a function of the mass it was born with: the white dwarf’s final mass from the Cummings et al. (2018) relation fitted to cluster white dwarfs (0.745 solar masses from 3, 0.569 from 1.0, 1.113 from 6.0, with a scatter of 0.06), and the class of remnant as probabilities from cited threshold ranges (white dwarf to neutron star between 7 and 9.5 solar masses, neutron star to black hole between 20 and 40), never as a step',
     difficulty:
-      'Introductory (most of a star is shed; the final mass read from the initial mass; the odds near a threshold; why a neutron star can be heavier than the white-dwarf limit); majors (the relation at two masses, the choice of stellar models against the scatter); upper-level (what the 50 percent at 30 solar masses is and is not, and why the interval is so wide on the steep piece)',
+      'Introductory (most of a star is shed; the final mass read from the initial mass; the zone of masses where the remnant is not certain, found by sliding the mass; what the odds inside it are and are not; why a neutron star can be heavier than the white-dwarf limit); majors (the relation at two masses, the choice of stellar models against the scatter); upper-level (why the interval is so wide on the steep piece)',
     placement:
       'In a stellar-evolution unit after Lives of Stars and The Limit, and beside How Old Is This White Dwarf?; in a course on stellar populations it leads into the turnoff as a clock and the supernova rate.',
     overview:
-      'Students predict a white dwarf’s mass from its star’s (0.75 solar masses from 3), read the final mass and the share of the star lost, find that a star of 8.25 solar masses is as likely a white dwarf as a neutron star and read the odds at 25 (75 percent a neutron star, 25 a black hole), see that a neutron star can be heavier than the white-dwarf limit because it is held up differently, and, deeper, read the relation at 1.0 and 6.0, compare two sets of stellar models with the scatter, and say what the probabilities are and are not.',
+      'Students predict a white dwarf’s mass from its star’s (0.75 solar masses from 3), read the final mass and the share of the star lost, slide the initial mass to find where the remnant stops being certainly a white dwarf (7 solar masses) and where it becomes certainly a neutron star (9.5), meet a star in the middle of that zone (8.25, even odds) and say what that 50 percent is and is not, see that a neutron star can be heavier than the white-dwarf limit because it is held up differently, and, deeper, read the relation at 1.0 and 6.0, compare two sets of stellar models with the scatter, and say why the interval is so wide on the steep piece.',
     priorKnowledge: [
       'That a star ends as a white dwarf, a neutron star or a black hole (Lives of Stars)',
       'The white-dwarf limit of about 1.4 solar masses and what holds a white dwarf up (The Limit)',
@@ -1233,7 +1283,7 @@ const CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the relation at two masses, models against scatter. Advanced: what the probabilities are, and why the interval is wide on the steep piece.',
+        text: 'Quantitative: the relation at two masses, models against scatter. Advanced: why the interval is wide on the steep piece.',
       },
       {
         name: 'Cited, and said to be',
@@ -1258,9 +1308,10 @@ const CONTENT = {
           'The limit is for a star held up by electrons. A neutron star is held up by neutrons and the forces between them, and the best measured are about 2 solar masses.',
       },
       {
-        claim: 'The 50 percent at 30 solar masses is a measured frequency.',
+        claim:
+          'The 50 percent at 8.25 solar masses is a measured frequency, or a coin flip.',
         response:
-          'It is the panel’s way of showing a threshold known only within a range of 20 solar masses; no counted sample produced it.',
+          'It is the panel’s way of showing a threshold known only within a range of 2.5 solar masses, every mass in it taken as equally likely; no counted sample produced it, and nothing about a star is random.',
       },
     ],
     teachingNotes: [
@@ -1319,13 +1370,13 @@ const FLOW = {
     },
     {
       from: 'read-the-final-mass',
-      to: 'a-star-near-a-threshold',
-      text: 'The final mass and the share of the star shed, then a star near a threshold, where the answer is the odds.',
+      to: 'find-the-threshold-zone',
+      text: 'The final mass and the share of the star shed, then the zone of masses where the remnant is not certain.',
     },
     {
-      from: 'read-the-odds',
-      to: 'read-the-odds',
-      text: 'The odds of a neutron star and of a black hole at 25 solar masses.',
+      from: 'a-star-near-a-threshold',
+      to: 'what-the-odds-are',
+      text: 'A star in the middle of the zone, and what its 50 percent is and is not: a range, not a measured chance.',
     },
     {
       from: 'a-limit-for-a-white-dwarf',
@@ -1348,8 +1399,8 @@ const EXPECTATIONS = {
   'from-star-to-remnant': {
     'read-the-final-mass':
       'For a star of 3 solar masses on the MIST relation, a final mass of 0.745 solar masses (within 0.02) and 75 percent of the star lost (within 1.5).',
-    'read-the-odds':
-      'At 25 solar masses, a neutron star with probability 75 percent (within 1) and a black hole 25 percent (within 1).',
+    'find-the-threshold-zone':
+      'With probabilities shown, the highest initial mass with a white dwarf certain, about 7 solar masses, and the lowest with a neutron star certain, about 9.5 (each within 0.3): a zone 2.5 solar masses wide.',
   },
 };
 
@@ -1362,7 +1413,7 @@ const BANDS = {
   'from-star-to-remnant': {
     core: 'medium',
     quantitative: 'medium',
-    advanced: 'long',
+    advanced: 'medium',
   },
 };
 

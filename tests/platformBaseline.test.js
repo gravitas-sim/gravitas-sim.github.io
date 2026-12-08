@@ -156,7 +156,7 @@ describe('the toolchain policy', () => {
   const all = { ...pkg.dependencies, ...pkg.devDependencies };
   const EXACT = [
     'three',
-    '@fontsource/inter',
+    '@fontsource-variable/inter',
     '@fontsource/poppins',
     '@fontsource/roboto-mono',
     'esbuild',

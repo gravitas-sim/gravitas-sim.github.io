@@ -1,15 +1,27 @@
 // =============================================================================
-// The Sun Through the Year, deeper (Prompt 89)
+// The Sun Through the Year, deeper (Prompt 89, revised in Prompt 376)
 // -----------------------------------------------------------------------------
 // Quantitative computes the sunlight from the radiation kernel's solar
-// constant; advanced compares a high latitude with the equator.
+// constant, then isolates the distance by taking the tilt away; advanced
+// compares a high latitude with the equator.
 // =============================================================================
 
 export default {
   id: 'the-sun-through-the-year',
+  retired: {
+    'distance-in-percent': {
+      to: 'distance-alone',
+      release: '3.1',
+      was: {
+        en: 'Sunlight falls as 1/R². With the Sun 1.0163 au away on the June solstice and 0.9838 au on the December solstice, by what percent is the sunlight stronger in December than in June, from distance alone?',
+        es: 'La luz solar cae como 1/R². Con el Sol a 1,0163 UA en el solsticio de junio y a 0,9838 UA en el de diciembre, ¿en qué porcentaje es más fuerte la luz solar en diciembre que en junio, solo por la distancia?',
+      },
+    },
+  },
   steps: [
     {
       sid: 'daily-sunlight',
+      decides: 'which two dates to read',
       after: 'three-day-lengths',
       depth: 'quantitative',
       type: 'measure',
@@ -51,41 +63,93 @@ export default {
       tool: { id: 'sky-seasons', values: { lat: 40, day: 171, tilt: 23.44 } },
     },
     {
-      sid: 'distance-in-percent',
+      sid: 'distance-alone',
+      decides: 'which January and July dates to read with no tilt',
       after: 'daily-sunlight',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How much the distance matters',
-      body: `Sunlight falls as 1/R². The Sun is 1.0163&nbsp;au away on the
-             June solstice and 0.9838&nbsp;au on the December solstice.`,
-      prompt:
-        'By what percent is the sunlight stronger in December than in June, from distance alone?',
-      unit: '%',
-      answer: 6.7,
-      tolerance: 0.4,
-      hints: [
-        'The ratio of the sunlight is the square of the inverse ratio of the distances.',
-        'Convert the ratio to a percent increase.',
+      type: 'measure',
+      title: 'What the distance does on its own',
+      body: `Set the tilt to 0, so that the Sun stays on the celestial equator and
+             the height of the Sun and the length of the day no longer change through
+             the year. Choose a date in January and a date in July, and take the
+             daily mean sunlight on each. Whatever difference is left is the distance.`,
+      fields: [
+        {
+          id: 'jan',
+          label: 'Daily mean sunlight, a January date (W/m²)',
+          unit: '',
+          source: { tool: 'insol' },
+        },
+        {
+          id: 'jul',
+          label: 'Daily mean sunlight, a July date (W/m²)',
+          unit: '',
+          source: { tool: 'insol' },
+        },
+        {
+          id: 'pct',
+          label: 'January stronger than July by',
+          unit: '%',
+          decimals: 1,
+          compute: v => (v.jan / v.jul - 1) * 100,
+        },
       ],
-      worked:
-        '(1.0163 / 0.9838)² = 1.067: 6.7 percent stronger in December, against a threefold change at 40° from the tilt.',
-      feedback: {
-        close: 'Close. Square the ratio of the distances, then subtract 1.',
-        'wrong-order-of-magnitude': 'A few percent, not tens of percent.',
-        off: 'Sunlight ∝ 1/R², so the ratio is (R June ÷ R December)².',
+      validate: (v, _ctx, got = {}) => {
+        if (![v.jan, v.jul].every(Number.isFinite)) return null;
+        const a = got.jan?.s;
+        const b = got.jul?.s;
+        if ((a && a.tilt !== 0) || (b && b.tilt !== 0)) {
+          return {
+            level: 'warn',
+            message:
+              'A reading was taken with a tilt, so the height of the Sun and the length of the day are changing as well as the distance. Set the tilt to 0 and take the readings again.',
+          };
+        }
+        if (a && b && a.lat !== b.lat) {
+          return {
+            level: 'warn',
+            message:
+              'The two readings are at different latitudes. Hold the latitude where it is and change only the date.',
+          };
+        }
+        if (
+          (a && (a.day < 0 || a.day > 30)) ||
+          (b && (b.day < 181 || b.day > 211))
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'One of the dates is not in the month asked for: take one in January and one in July.',
+          };
+        }
+        const ratio = v.jan / v.jul;
+        if (ratio >= 1.04 && ratio <= 1.08) {
+          return {
+            level: 'ok',
+            message: `With no tilt the whole difference is distance: about ${Math.round((ratio - 1) * 1000) / 10} percent, January stronger. At 40° north the tilt changes it about threefold: distance is a small part of the seasons.`,
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            ratio < 1.04
+              ? 'The two readings are too close for a January and a July with no tilt. Check that one is a January date and the other a July date, with the tilt at 0.'
+              : 'The two readings differ by more than the distance can account for. Check that the tilt is 0, the latitude is the same and the dates are in January and July.',
+        };
       },
-      tool: { id: 'sky-seasons', values: { lat: 40, day: 354, tilt: 23.44 } },
+      tool: { id: 'sky-seasons', values: { lat: 40, day: 171, tilt: 23.44 } },
     },
     {
       sid: 'polar-summer',
+      decides: 'which latitude to back before reading',
       after: 'distance-is-not-it',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
-      title: 'High latitude beats the equator',
-      body: `At the June solstice, read the daily mean sunlight at latitude
-             0° and at latitude 65°.`,
+      title: 'High latitude beats the equator at midsummer',
+      body: `At the June solstice, which latitude receives more sunlight over the
+             day, 0° or 65°? Choose before you read the daily mean sunlight at each
+             latitude in the instrument.`,
       prompt: 'Which receives more sunlight over the day?',
       options: [
         'latitude 65°, where the Sun is low but up for 22 hours',
@@ -97,7 +161,7 @@ export default {
       hints: ['Compare the two numbers in the readout, and the day lengths.'],
       because:
         'Latitude 65° gets about 478 W/m² against the equator’s 385: the Sun is up for 22 hours, and that beats the lower altitude. Over the whole year the equator still receives more, because the polar winter has none.',
-      tool: { id: 'sky-seasons', values: { lat: 65, day: 171, tilt: 23.44 } },
+      tool: { id: 'sky-seasons', values: { lat: 0, day: 171, tilt: 23.44 } },
     },
   ],
 };

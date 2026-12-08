@@ -35,8 +35,10 @@ import {
   clearObjectEnergyHistory,
   resetConservationBaseline,
   bumpWorldGeneration,
+  world_to_screen,
 } from './physics.js';
 import { debugLog } from './utils.js';
+import { starLookReady, loadStarLook } from './bodyDrawSky.js';
 import {
   objectInfoFor,
   wireInspectorOverlayToggles,
@@ -51,6 +53,7 @@ import { t } from './i18n/index.js';
 // A deletion goes on the sandbox's Undo stack where there is one.
 import { recordDelete } from './history.js';
 import { paintFollow } from './inspectorFollow.js';
+import { keepNow, loadKit } from './sandboxKit.js';
 import { EV_MANEUVER_REQUESTED, EV_ORBIT_HELPER_REQUESTED } from './names.js';
 
 /**
@@ -71,6 +74,12 @@ let door = {
  * @param {Object} object - Physics object to inspect
  * @param {string} type - Type of object (BlackHole, Star, Planet, etc.)
  */
+const smallWordsReady = command('smallWordsReady');
+const loadSmallWords = command('loadSmallWords');
+const STAR_LOOK_TYPES = new Set(['Star', 'NeutronStar', 'WhiteDwarf']);
+const SMALL_LOOK_TYPES = new Set(['Comet', 'Asteroid']);
+let starLookSettled = false;
+
 export const showObjectInspector = (object, type) => {
   // Check if splash screen is still active using both the global flag and our state variable
   if (!window.splashScreenEnded || window.isSplashActive) {
@@ -101,6 +110,31 @@ export const showObjectInspector = (object, type) => {
 
   // Store the current object for auto-updating
   state.selectedObject = { object, type };
+
+  // A star, white dwarf or neutron star has rows whose words are fetched on the
+  // first such selection (js/bodyDrawSky.js loadStarLook), and a comet or an
+  // asteroid likewise (js/canvasSummary.js loadSmallWords). The card opens
+  // when they are here, so no row ever shows a raw key; if the fetch fails it
+  // opens without them and they appear when a later try lands.
+  const lookLoad =
+    STAR_LOOK_TYPES.has(type) && !starLookReady()
+      ? loadStarLook
+      : SMALL_LOOK_TYPES.has(type) && !smallWordsReady()
+        ? loadSmallWords
+        : null;
+  if (lookLoad && !starLookSettled) {
+    const open = () => {
+      starLookSettled = true;
+      try {
+        if (state.selectedObject?.object === object)
+          showObjectInspector(object, type);
+      } finally {
+        starLookSettled = false;
+      }
+    };
+    lookLoad().then(open, open);
+    return;
+  }
 
   // The orbit is drawn on request now, from live elements, by the Orbit
   // geometry toggle (js/orbitGeometryOverlay.js); the circle this built once
@@ -140,6 +174,29 @@ export const showObjectInspector = (object, type) => {
     const inspectorTitle = document.getElementById('inspectorTitle');
     const detailsTabContent = document.getElementById('detailsTab');
 
+    if (detailsTabContent && !detailsTabContent.dataset.keepWired) {
+      // One listener for every row's Keep button (js/sandboxKit.js): the text
+      // kept is what the row shows when the button is pressed.
+      detailsTabContent.dataset.keepWired = '1';
+      detailsTabContent.addEventListener('click', e => {
+        const btn = e.target.closest?.('[data-keep]');
+        if (!btn) return;
+        const key = btn.dataset.keep;
+        const item = key
+          ? detailsTabContent
+              .querySelector(`.insp-sum-value[data-sum="${key}"]`)
+              ?.closest('.insp-sum-item')
+          : btn.closest('.insp-prop');
+        const label = item?.querySelector(
+          '.insp-sum-label, .insp-prop-label'
+        )?.textContent;
+        const value = item?.querySelector(
+          '.insp-sum-value, .insp-prop-value'
+        )?.textContent;
+        const body = state.selectedObject?.object?.name || '';
+        keepNow(k => k.rowSpec(label ?? '', value ?? '', body));
+      });
+    }
     if (!inspectorTitle || !detailsTabContent) {
       // Silently return instead of logging error - elements may not exist during initialization
       return;
@@ -168,6 +225,8 @@ export const showObjectInspector = (object, type) => {
       if (!view) return;
       paintInspectorHeader(view);
       detailsTabContent.innerHTML = renderDetails(view);
+      // Anything on the panel can be kept: have the code ready for the press.
+      loadKit().catch(() => {});
 
       // The edit form's listeners
       setupBodyEditListeners();
@@ -257,6 +316,7 @@ export const showObjectInspector = (object, type) => {
   objectInspector.style.top = '';
   objectInspector.style.transform = '';
   dockInspector(objectInspector);
+  keepSelectedClear(objectInspector);
   layoutPinnedCards();
 
   // Set up mobile-friendly backdrop click to close
@@ -603,6 +663,52 @@ const dockInspector = panel => {
   panel.style.maxHeight = `min(72vh, 640px, ${maxHeight}px)`;
 };
 
+/**
+ * Keep the selected body out from under the card.
+ *
+ * The card never lies over the body it describes, at either width. If the body
+ * sits under the card (or, on a phone, under the sheet that rises from the
+ * bottom edge), the view is moved by the least that frees it: the pan, which is
+ * the reader's own offset, is the only thing written. A body already clear is
+ * left where it is, and the view is not touched again until the card changes
+ * size or the selection changes.
+ *
+ * @param {HTMLElement} panel - The inspector element
+ */
+export const keepSelectedClear = panel => {
+  const body = state.selectedObject?.object;
+  const canvas = document.getElementById('simulationCanvas');
+  if (!panel || !body?.pos || !canvas || !state.pan) return;
+  const p = panel.getBoundingClientRect();
+  if (p.width < 1 || p.height < 1) return;
+  const c = canvas.getBoundingClientRect();
+  if (!c.width || !c.height) return;
+  const s = world_to_screen(body.pos);
+  const x = c.left + (s.x * c.width) / canvas.width;
+  const y = c.top + (s.y * c.height) / canvas.height;
+  const margin = 28;
+  const under =
+    x >= p.left - margin &&
+    x <= p.right + margin &&
+    y >= p.top - margin &&
+    y <= p.bottom + margin;
+  if (!under) return;
+  const phone = window.innerWidth <= 767;
+  let tx = x;
+  let ty = y;
+  if (phone) {
+    // Above the sheet, below the readout's row.
+    const top = c.top + 72;
+    ty = Math.max(top, Math.min(y, p.top - margin - 8));
+    if (p.top - margin - 8 < top) ty = (top + p.top) / 2;
+  } else {
+    // Left of the card, clear of the readout column when there is room.
+    tx = Math.max(c.left + 24, p.left - margin - 40);
+  }
+  state.pan.x += ((tx - x) * canvas.width) / c.width;
+  state.pan.y += ((ty - y) * canvas.height) / c.height;
+};
+
 // --- Pinned comparison cards ------------------------------------------------
 // One inspector answers "what is this?". Two answer "how do these differ?",
 // which is the question a student actually has when they are looking at two
@@ -694,7 +800,13 @@ const layoutPinnedCards = () => {
   // work with: the cards take the top of the screen and the sheet keeps the
   // bottom. Anchoring to the sheet would stack them straight onto it.
   if (window.innerWidth <= 767) {
+    // Below the Menu button and the readout, which a card at the very top of
+    // the screen lay over (the Menu could not be pressed with a card pinned).
     let y = GAP;
+    for (const sel of ['#mobileMenuToggle', '#overlay']) {
+      const r = document.querySelector(sel)?.getBoundingClientRect();
+      if (r && r.height > 0) y = Math.max(y, r.bottom + GAP);
+    }
     for (const pin of cards()) {
       if (pin.placed) continue;
       pin.el.style.left = `${GAP}px`;
@@ -941,7 +1053,29 @@ export function wireInspectorControls(services) {
     const panel = document.getElementById('objectInspector');
     // A window that narrows can push a docked panel over the readout it was
     // measured to clear, so the measurement has to be redone.
-    if (panel && state.inspector_open) dockInspector(panel);
+    if (panel && state.inspector_open) {
+      dockInspector(panel);
+      keepSelectedClear(panel);
+    }
     layoutPinnedCards();
   });
+  // "All properties" opening or shutting changes the card's height: the
+  // choice is kept for the next body, and the view is moved again if the card
+  // now lies over the body. A toggle event does not bubble, so it is caught on
+  // the way down.
+  document.getElementById('detailsTab')?.addEventListener(
+    'toggle',
+    event => {
+      if (event.target?.id !== 'inspectorMore') return;
+      // A card drawn already open fires this event too, with nothing changed:
+      // only a change from what the card was drawn with is the reader's, and
+      // only that moves the view.
+      const was = state.inspectorMoreOpen ?? window.innerWidth > 767;
+      state.inspectorMoreOpen = event.target.open;
+      if (event.target.open === was) return;
+      const panel = document.getElementById('objectInspector');
+      if (panel && state.inspector_open) keepSelectedClear(panel);
+    },
+    true
+  );
 }

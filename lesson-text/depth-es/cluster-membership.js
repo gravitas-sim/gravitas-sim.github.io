@@ -1,20 +1,6 @@
 // Pertenencia a un cúmulo por movimiento, más a fondo: las palabras en español, paso a paso con ../cluster-membership.js.
 export default {
   steps: {
-    'distance-by-hand': {
-      title: 'El inverso a mano',
-      body: 'Una estrella cuyo paralaje es p milisegundos de arco está a 1 ÷ p kiloparsecs. El paralaje medio de los miembros es 0,385&nbsp;mas, y la lectura del instrumento es su inverso, sin corregir por el punto cero.',
-      prompt: 'El inverso',
-      hints: ['Divide 1 entre 0,385.'],
-      worked:
-        '1 ÷ 0,385 = 2,60 kpc. Una estrella a 1 kpc tiene un paralaje de 1 mas; el de este cúmulo es un poco más de un tercio de eso. Es la lectura sin corregir, no la distancia del cúmulo: la medición del panel de astrometría con punto cero es 2,324 kpc.',
-      feedback: {
-        close: 'Casi. La distancia es el inverso del paralaje.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez. Un paralaje menor que 1 mas es una distancia mayor que 1 kpc.',
-        off: 'Distancia = 1 ÷ paralaje, con el paralaje en mas y la respuesta en kpc.',
-      },
-    },
     'internal-velocity': {
       title: 'Qué rápido se mueven los miembros entre sí',
       body: 'La fila «Dispersión del cúmulo en movimiento propio» dice cuánto difieren los miembros entre sí: 0,081&nbsp;mas/año, antes de los errores. Un movimiento propio μ en mas/año a una distancia d en kpc es una rapidez de 4,74 × μ × d en km/s. Usa d = 2,6&nbsp;kpc, la lectura sin corregir.',

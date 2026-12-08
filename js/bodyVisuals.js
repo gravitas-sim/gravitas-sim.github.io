@@ -70,10 +70,16 @@ export const DISPLAY_FACTOR = Object.freeze({
   Star: 1.0,
   GasGiant: 0.469,
   Planet: 0.375,
-  // About 0.01 solar radii in reality.
-  WhiteDwarf: 0.28,
-  // Twenty kilometers across: below the visibility floor at ordinary zoom.
-  NeutronStar: 0.3,
+  // The order star > white dwarf > neutron star, not their scale (about 0.1,
+  // 0.01 and 0.00002 solar radii in reality). The smallest star drawn by any
+  // scenario is TRAPPIST-1 at a model radius of 0.4, so 8 x 0.02 = 0.16 and
+  // 3 x 0.025 = 0.075 keep both remnants under it, and under each other, at
+  // every zoom where they are above the marker floor. Below it all three are
+  // the same size and differ by mark (js/bodyDrawSky.js). They were 0.28 and
+  // 0.3 (2.24 and 0.9), which drew a 0.1 solar mass star smaller than a
+  // white dwarf. Model radii, collisions and hit radii are unchanged.
+  WhiteDwarf: 0.02,
+  NeutronStar: 0.025,
   // Small solid bodies share the rocky-planet factor: all are far below the
   // floor at system zoom, so it only orders them against the planets.
   Asteroid: 0.375,
@@ -88,6 +94,71 @@ export const DISPLAY_FACTOR = Object.freeze({
 
 /** The factor for a family, defaulting to no change for anything unlisted. */
 export const displayFactorFor = type => DISPLAY_FACTOR[type] ?? 1;
+
+/**
+ * The stored field strength at or above which a generated neutron star is a
+ * pulsar. A schematic rule, not an emission model: the field is a unitless draw
+ * between 0.2 and 1, and the restore defaults (0.5, and a period of 1 s)
+ * satisfy it, so a link or save made before the rule restores as it did.
+ */
+export const PULSAR_FIELD_MIN = 0.5;
+
+// --- A pulsar's status and beam -------------------------------------------------
+//
+// Pure arithmetic, so a test can reach it without a canvas. The angle is a
+// function of the simulated clock and of two stored numbers (the phase at time
+// zero and the spin period in seconds); drawing never writes either.
+
+/**
+ * Display stretch: every pulsar's real spin is shown this many times slower.
+ * One constant for all of them, chosen so that on `pulsar-system` at its
+ * opening speed (0.7, G = 1.3: 3.5 simulation units, 6.3e5 s, a wall second)
+ * a beam turns between once a second and once in four seconds for every
+ * stored period from 0.53 to 2.1 s, which is 79 per cent of the periods a
+ * neutron star is built with (0.1 to 2.1 s). Schematic: the simulated clock
+ * runs far faster than a spin of seconds.
+ */
+export const PULSAR_STRETCH = 1.2e6;
+
+/** A frame that would turn a beam by more than this (radians) is not drawn as one. */
+export const PULSAR_MAX_TURN = 0.5;
+
+/**
+ * The beam's angle at a simulated time.
+ *
+ * @param {number} phase0 - Stored phase at time zero, radians
+ * @param {number} periodS - Stored spin period, seconds
+ * @param {number} simTime - Simulated time, in simulation units
+ * @param {number} unitSeconds - Seconds in one simulation time unit (units.js)
+ * @param {number} [stretch] - Display stretch
+ * @returns {number} Radians
+ */
+export const pulsarAngle = (
+  phase0,
+  periodS,
+  simTime,
+  unitSeconds,
+  stretch = PULSAR_STRETCH
+) =>
+  (Number.isFinite(phase0) ? phase0 : 0) +
+  (2 * Math.PI * simTime * unitSeconds) / (stretch * periodS);
+
+/**
+ * How far a frame turns the beam, in radians, given the simulated time the
+ * frame advances (a function of speed, not of any clock).
+ *
+ * @param {number} periodS - Stored spin period, seconds
+ * @param {number} frameUnits - Simulated time per frame, simulation units
+ * @param {number} unitSeconds - Seconds in one simulation time unit
+ * @param {number} [stretch] - Display stretch
+ * @returns {number} Radians per frame
+ */
+export const pulsarTurnPerFrame = (
+  periodS,
+  frameUnits,
+  unitSeconds,
+  stretch = PULSAR_STRETCH
+) => (2 * Math.PI * Math.abs(frameUnits) * unitSeconds) / (stretch * periodS);
 
 /**
  * The display radius, in world units, before any floor.
@@ -649,6 +720,52 @@ export function dustTailDirection(cometPos, starPos, vel, curve = 1) {
   return d > 0 ? { x: x / d, y: y / d } : ion;
 }
 
+/**
+ * A tail is drawn when the length it is drawn at is at least this many screen
+ * pixels, whatever the size of the nucleus. The value was fixed before the
+ * after captures were taken and is not tuned to them.
+ */
+export const TAIL_MIN_PX = 6;
+/** The longest a tail is drawn, in screen pixels. */
+export const TAIL_CAP_PX = 140;
+/** The shortest a tail is drawn at full activity, in nucleus radii. */
+export const TAIL_FLOOR_RADII = 4;
+
+/**
+ * The length a comet's tail is drawn at, in world units: the stored length
+ * capped at TAIL_CAP_PX on screen, or four nucleus radii where that is longer,
+ * times the activity. The stored length is a random draw (20 to 70), so the
+ * length on screen is a convention, not a measurement; only whether there is a
+ * tail follows the flux.
+ *
+ * @param {number} tailLength - The comet's stored length, world units
+ * @param {number} zoom - Pixels per world unit
+ * @param {number} nucleus - The nucleus as drawn, floor included, world units
+ * @param {number} activity - 0 to 1, from tailActivity
+ * @returns {number} World units
+ */
+export const tailLengthWorld = (tailLength, zoom, nucleus, activity) =>
+  Math.max(
+    Math.min(tailLength, TAIL_CAP_PX / zoom) * activity,
+    nucleus * TAIL_FLOOR_RADII * activity
+  );
+
+/** Is a tail of this length (world units) long enough on screen to draw? */
+export const tailShown = (lengthWorld, zoom) =>
+  lengthWorld * zoom >= TAIL_MIN_PX;
+
+/**
+ * How much bigger than one fragment a piece of debris is drawn: the cube root
+ * of the number of fragments, a cluster of equal ones. A drawing rule only; the
+ * model and collision radius stay one fragment's. One fragment (or anything
+ * unreadable) is exactly 1, so the picture is unchanged.
+ *
+ * @param {number} fragments - massInFragments
+ * @returns {number} A factor of at least 1
+ */
+export const debrisScale = fragments =>
+  Number.isFinite(fragments) && fragments > 1 ? Math.cbrt(fragments) : 1;
+
 // --- Ring systems ------------------------------------------------------------
 //
 // A quarter of generated gas giants get rings: a choice about variety, not a
@@ -870,3 +987,152 @@ export function spriteFor(kind, rgb, radiusPx, paint) {
 
 /** How many sprites are currently cached. For tests and the perf probe. */
 export const spriteCacheSize = () => sprites.size;
+
+// --- Giant planets: colour, ring shadow, presentation class -------------------
+//
+// Pure arithmetic for js/bodyDraw.js's giant drawer, kept here so a test can
+// reach it without a canvas.
+
+/** The half-width of the ring shadow when no radii are to hand, in radians. */
+export const RING_SHADOW_FALLBACK = 0.42;
+
+/**
+ * The half-width of the planet's shadow across its rings, in radians.
+ *
+ * The half-angle of the shadow of a sphere of radius `planetR` for a distant
+ * light, seen from the ring's edge at `ringR`: asin(planetR / ringR). Both are
+ * drawn radii, so this is a drawing of a shadow, not a calculation of one: no
+ * ring plane, light distance or ring thickness enters it. Without usable radii
+ * (a ring edge inside the planet, a non-number) it is the fixed wedge.
+ *
+ * @param {number} planetR - The planet's drawn radius
+ * @param {number} ringR - The ring's outer edge, same unit
+ * @returns {number} Radians, in (0, pi/2], or RING_SHADOW_FALLBACK
+ */
+export function ringShadowHalfAngle(planetR, ringR) {
+  if (!(planetR > 0) || !(ringR > planetR) || !Number.isFinite(ringR)) {
+    return RING_SHADOW_FALLBACK;
+  }
+  return Math.asin(planetR / ringR);
+}
+
+/**
+ * The ellipse parameter at which the ring shadow is centred.
+ *
+ * The ring is drawn as ellipse(R cos t, R flatten sin t) in a frame turned by
+ * `ringAngle`. The shadow falls away from the light, so its centre is the point
+ * of that ellipse that lies in the screen direction opposite the light. For a
+ * flattened ring that is t = atan2(ay / flatten, ax), not the screen angle
+ * itself, which would slide the shadow off the line from the light.
+ *
+ * @param {{x: number, y: number}} light - Unit vector toward the light
+ * @param {number} ringAngle - The ring frame's rotation, radians
+ * @param {number} flatten - Minor over major axis, in (0, 1]
+ * @returns {number} Parameter t, radians
+ */
+export function ringShadowCentre(light, ringAngle, flatten) {
+  const c = Math.cos(-ringAngle);
+  const s = Math.sin(-ringAngle);
+  // Away from the light, in the ring's own frame.
+  const ax = -(light.x * c - light.y * s);
+  const ay = -(light.x * s + light.y * c);
+  return Math.atan2(ay / (flatten > 0 ? flatten : 1), ax);
+}
+
+/** The colours a giant is drawn in, by class: base, band and highlight. */
+export const GIANT_CLASS_PALETTE = Object.freeze({
+  brown_dwarf: {
+    base: '#8B4513',
+    band: 'rgba(139, 69, 19, 0.6)',
+    highlight: 'rgba(160, 82, 45, 0.4)',
+  },
+  super_jupiter: {
+    base: '#DAA520',
+    band: 'rgba(218, 165, 32, 0.5)',
+    highlight: 'rgba(255, 215, 0, 0.3)',
+  },
+  jupiter_like: {
+    base: '#D2B48C',
+    band: 'rgba(160, 82, 45, 0.5)',
+    highlight: 'rgba(210, 180, 140, 0.3)',
+  },
+  neptune_like: {
+    base: '#4169E1',
+    band: 'rgba(65, 105, 225, 0.5)',
+    highlight: 'rgba(100, 149, 237, 0.3)',
+  },
+  mini_neptune: {
+    base: '#87CEEB',
+    band: 'rgba(135, 206, 235, 0.5)',
+    highlight: 'rgba(173, 216, 230, 0.3)',
+  },
+});
+
+const GIANT_HEX = /^#([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i;
+
+/**
+ * The colours to draw a giant in.
+ *
+ * An authored `baseColor` wins, as it does for a planet, and the band and
+ * highlight tints derive from it (bands darker, highlights lighter). A giant
+ * with none keeps its class colours exactly. An unreadable colour counts as
+ * none.
+ *
+ * @param {?string} baseColor - The scenario's colour, if it set one
+ * @param {?string} giantType - The mass class
+ * @returns {{base: string, band: string, highlight: string, authored: boolean}}
+ */
+export function giantPalette(baseColor, giantType) {
+  const m = typeof baseColor === 'string' ? GIANT_HEX.exec(baseColor) : null;
+  if (!m) {
+    const own =
+      GIANT_CLASS_PALETTE[giantType] || GIANT_CLASS_PALETTE.mini_neptune;
+    return { ...own, authored: false };
+  }
+  const [r, g, b] = [m[1], m[2], m[3]].map(h => parseInt(h, 16));
+  const dark = scaleRgb({ r, g, b }, 0.62);
+  const lift = v => Math.round(v + (255 - v) * 0.35);
+  return {
+    base: baseColor,
+    band: `rgba(${dark.r}, ${dark.g}, ${dark.b}, 0.5)`,
+    highlight: `rgba(${lift(r)}, ${lift(g)}, ${lift(b)}, 0.3)`,
+    authored: true,
+  };
+}
+
+/**
+ * The kind a body is drawn as: its `drawAs` if it carries one, else its kind.
+ * A presentation class only; the model class, and so every count and rule that
+ * reads `kind`, is unchanged.
+ *
+ * @param {{kind?: string, drawAs?: string}} o - A body
+ * @returns {string} A drawer key
+ */
+export const presentedKind = o => (o && (o.drawAs || o.kind)) || '';
+
+/**
+ * Why a neutron star is or is not a pulsar, as a message key and its numbers.
+ *
+ * A named pulsar declares it; any other is one when its stored field strength
+ * is at least PULSAR_FIELD_MIN (a schematic rule: the field is a unitless draw,
+ * not an emission model); a flag that disagrees with that rule was stored by
+ * the world it came from (a save made before the rule), and is reported so.
+ *
+ * @param {object} o - A neutron star
+ * @returns {{key: string, field: number, min: number}} For t(key, {field, min})
+ */
+export const pulsarStatusKey = o => {
+  const yes = Boolean(o.isPulsar);
+  const field = Number(o.magnetic_field_strength);
+  const basis =
+    yes && o.pulsarDeclared
+      ? 'declared'
+      : yes === field >= PULSAR_FIELD_MIN
+        ? 'rule'
+        : 'stored';
+  return {
+    key: `inspector.pulsar.${basis}.${yes ? 'yes' : 'no'}`,
+    field,
+    min: PULSAR_FIELD_MIN,
+  };
+};

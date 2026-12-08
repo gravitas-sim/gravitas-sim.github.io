@@ -118,7 +118,7 @@ export const BROWSE_META = {
   },
   'the-sun-through-the-year': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'phases-and-eclipses': {
     tags: ['observing', 'solar-system'],
@@ -126,7 +126,7 @@ export const BROWSE_META = {
   },
   'wanderers-on-the-sky': {
     tags: ['observing', 'solar-system'],
-    numericCount: 2,
+    numericCount: 1,
   },
   'plan-a-night': {
     tags: ['observing', 'stars'],
@@ -296,10 +296,6 @@ export const BROWSE_META = {
     tags: ['observing'],
     numericCount: 0,
   },
-  'why-rings': {
-    tags: ['solar-system'],
-    numericCount: 0,
-  },
   'tides-that-move-the-moon': {
     tags: ['solar-system'],
     numericCount: 0,
@@ -314,6 +310,10 @@ export const BROWSE_META = {
   },
   'how-fast-does-it-spin': {
     tags: ['observing', 'solar-system'],
+    numericCount: 0,
+  },
+  'why-rings': {
+    tags: ['solar-system'],
     numericCount: 0,
   },
   'why-venus-is-hot': {
@@ -472,24 +472,8 @@ export const BROWSE_META = {
     tags: ['observing'],
     numericCount: 3,
   },
-  'reading-the-hr-diagram': {
-    tags: ['stars'],
-    numericCount: 0,
-  },
-  'a-stars-life-in-numbers': {
-    tags: ['stars', 'stellar-evolution'],
-    numericCount: 0,
-  },
   'when-a-star-explodes': {
     tags: ['compact-objects', 'stars'],
-    numericCount: 0,
-  },
-  'populations-i-and-ii': {
-    tags: ['stars', 'stellar-evolution'],
-    numericCount: 0,
-  },
-  'spectra-tell-temperature-and-gravity': {
-    tags: ['observing', 'stars'],
     numericCount: 0,
   },
   'one-planet-every-method': {

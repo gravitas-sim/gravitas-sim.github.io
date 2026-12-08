@@ -62,6 +62,7 @@ import {
   setMark,
 } from './gradebook/marks.js';
 import { MANIFEST } from './data/investigations/manifest.js';
+import { retiredTo } from './data/retiredInvestigations.js';
 import { decodeEntities } from './lessonMarkup.js';
 import { layDepth } from './investigations/depthPure.js';
 
@@ -283,6 +284,12 @@ async function accept(label, thing, kind) {
     if (!check.ok) return refuse(label, check.reason);
     submission = { v: 1, a: null, r: null, fl: 'en', b: thing };
   }
+  // A report made under a retired id is read as the lesson it moved into.
+  const moved = retiredTo(submission.b.lesson.id);
+  if (moved)
+    submission = (
+      await import('./investigations/retiredFrom.js')
+    ).rekeySubmission(submission, moved.to);
   let lesson = await lessonById(submission.b.lesson.id);
   if (lesson === undefined) return refuse(label, 'lessonLoad');
   if (!lesson && submission.b.lesson.pack) {

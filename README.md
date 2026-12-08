@@ -27,8 +27,8 @@ concept, so the scenario gallery doubles as an index an instructor can scan for
 the week they are teaching.
 
 **<!--fact:libraryInvestigations-->146<!--/fact--> guided
-investigations**: <!--fact:investigations-->124<!--/fact--> that run in the
-simulation, <!--fact:investigationSteps-->1546<!--/fact--> steps between them
+investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
+simulation, <!--fact:investigationSteps-->1563<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab (the Library lists all of them):
 
@@ -51,7 +51,7 @@ locally, and exports a lab report as a PDF that they submit through whatever LMS
 the course already uses.
 
 **Instructor materials.** An instructor guide and a generated answer key for each of
-the <!--fact:investigations-->124<!--/fact--> investigations that run in the simulation — learning
+the <!--fact:investigations-->120<!--/fact--> investigations that run in the simulation — learning
 objectives, expected observations, the numbers a student should get and the
 common wrong turns — plus an adopter's guide and a curriculum map, all rebuilt
 from the investigations themselves on every release so a key cannot disagree with the
@@ -306,8 +306,8 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15083<!--/fact--> strings, and
-all <!--fact:investigations-->124<!--/fact--> investigations are translated. A
+of <!--fact:uiStrings-->15366<!--/fact--> strings, and
+all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
 change what an investigation measures.
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->24534<!--/fact--> tests across <!--fact:jestSuites-->764<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->24866<!--/fact--> tests across <!--fact:jestSuites-->784<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -365,10 +365,10 @@ reports what the browser downloads at start-up separately from what is deferred:
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
-| CSS                    | <!--fact:buildCss-->219<!--/fact--> KB                 | 1                                             |
-| JavaScript at start-up | <!--fact:buildStartupJs-->561<!--/fact--> KB           | <!--fact:buildStartupFiles-->59<!--/fact-->   |
-| JavaScript on demand   | <!--fact:buildDeferredJs-->9344<!--/fact--> KB         | <!--fact:buildDeferredChunks-->892<!--/fact--> |
-| **Initial download**   | **<!--fact:buildInitialDownload-->780<!--/fact--> KB** |                                               |
+| CSS                    | <!--fact:buildCss-->221<!--/fact--> KB                 | 1                                             |
+| JavaScript at start-up | <!--fact:buildStartupJs-->577<!--/fact--> KB           | <!--fact:buildStartupFiles-->61<!--/fact-->   |
+| JavaScript on demand   | <!--fact:buildDeferredJs-->9564<!--/fact--> KB         | <!--fact:buildDeferredChunks-->908<!--/fact--> |
+| **Initial download**   | **<!--fact:buildInitialDownload-->798<!--/fact--> KB** |                                               |
 
 Those figures are the last build's, to the nearest kilobyte, and are written
 into the page by `npm run docs:sync` from `dist/build-summary.json` rather than
@@ -489,8 +489,8 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4585<!--/fact--> tests
-in <!--fact:e2eFiles-->284<!--/fact--> files and takes several minutes in
+The suite is <!--fact:e2eTests-->4688<!--/fact--> tests
+in <!--fact:e2eFiles-->292<!--/fact--> files and takes several minutes in
 Chromium.
 
 Some notes on how it is put together, because two of the choices are not
@@ -590,12 +590,12 @@ broke Newton's third law, and a scenario that turned out to have no gravity in i
 
 ## Instructor resources
 
-All <!--fact:instructorDocuments-->1222<!--/fact--> documents are generated from
+All <!--fact:instructorDocuments-->1184<!--/fact--> documents are generated from
 the investigations at build time and live at
 [gravitas-sim.online/instructors/](https://gravitas-sim.online/instructors/):
 
-- <!--fact:investigations-->124<!--/fact--> instructor guides
-- <!--fact:investigations-->124<!--/fact--> answer keys
+- <!--fact:investigations-->120<!--/fact--> instructor guides
+- <!--fact:investigations-->120<!--/fact--> answer keys
 - <!--fact:activityDocuments-->8<!--/fact--> classroom-activity instructor guides and
   student worksheets, across <!--fact:activities-->3<!--/fact--> activities
 - an adopter's guide and a curriculum map
@@ -657,7 +657,7 @@ part was built:
 | [`MASS_UNITS.md`](MASS_UNITS.md)                                   | How masses are stored, displayed and converted                                                                                                 |
 | [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md)                             | The shared controls: field, input, select, textarea, file, range, toolbar, buttons; their states, tokens and accessibility                     |
 | [`NUMBER_TYPOGRAPHY.md`](NUMBER_TYPOGRAPHY.md)                     | How numbers are formatted, and why                                                                                                             |
-| [`OFFLINE_AND_LOW_END.md`](OFFLINE_AND_LOW_END.md)                 | Offline support and the low-end quality tier: what is precached and why, which of the <!--fact:investigations-->124<!--/fact--> investigations, and what a 2019 Chromebook actually gets |
+| [`OFFLINE_AND_LOW_END.md`](OFFLINE_AND_LOW_END.md)                 | Offline support and the low-end quality tier: what is precached and why, which of the <!--fact:investigations-->120<!--/fact--> investigations, and what a 2019 Chromebook actually gets |
 | [`PERFORMANCE_PROFILING_GUIDE.md`](PERFORMANCE_PROFILING_GUIDE.md) | How to profile a change                                                                                                                        |
 
 Four documents that were records of finished work, not descriptions of the

@@ -36,6 +36,8 @@ import {
   show_enhanced_scenario_info,
   save_simulation_state,
   load_simulation_state,
+  savedRecord,
+  openSavedFile,
   captureShareState,
   applyShareState,
   markWorldTouched,
@@ -56,7 +58,12 @@ import {
   setupOverlayMinimize,
   setupReferenceFrameControl,
 } from './inspectorGate.js';
-import { loadSceneWords, sceneWords } from './canvasSummary.js';
+import {
+  loadSceneWords,
+  loadSmallWords,
+  sceneWords,
+  smallWordsReady,
+} from './canvasSummary.js';
 import {
   initPlacement,
   initObjectPicker,
@@ -474,6 +481,8 @@ if (typeof window !== 'undefined') {
   window.addEventListener(EV_MERGE, event => {
     const { primaryId, secondaryId, resultId } = event.detail || {};
     if (resultId === null || resultId === undefined) return;
+    // Said once, for the reader who is not watching (js/sandboxAnnounce.js).
+    import('./sandboxAnnounce.js').then(m => m.saidMerge(event.detail));
     const gone = [primaryId, secondaryId];
 
     transferFrame(gone, resultId);
@@ -668,6 +677,10 @@ async function openSettings() {
     })
     .catch(() => {});
   openDialog(panel, {
+    // Settings pauses the world and covers most of the scene, so it is a modal
+    // in fact as it is in name: the page behind it is inert, as it is for the
+    // black-hole masses dialog, and the way out is the dialog's own.
+    isolate: true,
     trigger: document.getElementById('settingsBtn'),
     // The close chip comes first in the markup, and landing on "close" is a
     // poor welcome. The first real control is where a reader wants to be.
@@ -851,12 +864,14 @@ if (mobileMenuToggle && uiRail) {
   // view by a press at a time, so the menu closing after each press made a
   // reader open it again for every step. The Overlays list is the fourth: it
   // says each switch's state in words, so it stays to be read and pressed again.
+  // The Scene table's disclosure, Refresh table and Describe this orbit are the
+  // fifth: what they write is in the menu, to be read.
   uiRail.addEventListener('click', e => {
     if (!uiRail.classList.contains('is-open')) return;
     if (!e.target.closest('button')) return;
     if (
       e.target.closest(
-        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step'
+        '#objectTypeBtn, .rail-section-toggle, #viewPad, #overlayMore, #railBodies, .bodies-step, #railSceneTable, #sceneTableRefresh, #sceneOrbitDescribe'
       )
     )
       return;
@@ -1163,8 +1178,12 @@ registerCommands({
   // The scene's words (frame names), for modules other pages also reach.
   sceneWords,
   loadSceneWords,
+  smallWordsReady,
+  loadSmallWords,
   captureShareState,
   applyShareState,
+  savedRecord,
+  openSavedFile,
   addBodyFromState,
   initialize_simulation,
   show_enhanced_scenario_info,
@@ -1226,6 +1245,9 @@ document.addEventListener('DOMContentLoaded', () => {
     resetSimulationTime();
     resetAbsorptionAccounting();
     resetConservationBaseline();
+    // An empty world is not what the scenario builds, so a link to it carries
+    // its bodies (none), as a link to a world with a body deleted does.
+    markWorldTouched();
 
     // Reset view to default
     state.zoom = 1.0 * (state.viewScale || 1);

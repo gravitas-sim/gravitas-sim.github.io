@@ -645,6 +645,38 @@
           "title": "a chosen body is announced once, by name and kind"
         }
       }
+    },
+    {
+      "id": "sandbox.sceneTable",
+      "name": "The sandbox: the Scene table, an orbit in words and the action list",
+      "source": "js/sceneTable.js",
+      "sources": ["js/sandboxActions.js", "js/sandboxAnnounce.js"],
+      "primaryTask": "Read the bodies as a table, choose one, describe its orbit, and do any workspace action by its key or by one press.",
+      "keys": [
+        {
+          "key": "Enter",
+          "action": "confirm"
+        },
+        {
+          "key": "Escape",
+          "action": "cancel"
+        }
+      ],
+      "drags": [],
+      "tests": {
+        "keyboard": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "the Scene table is read, a body chosen and its orbit described from the keyboard"
+        },
+        "singlePointer": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "the Scene table is read and a body chosen with single presses"
+        },
+        "announcement": {
+          "file": "e2e/a11ySweep.spec.js",
+          "title": "a step is said once, after the pressing stops"
+        }
+      }
     }
   ],
   "drags": [
@@ -784,7 +816,7 @@
     }
   },
   "inventory": {
-    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) and what must be on screen before the walk begins (`ready`).",
+    "about": "The walk inventory (Prompt 278): one row for every surface of tools/navigation-inventory.json. e2e/a11ySweep.spec.js walks each row in English and in Spanish with real key presses: Tab from the top of the page until focus comes round (no trap, every stop named and on screen, every pressable control reached), then Tab to `reach` and `press`, which must have an effect a reader can see. `spanish: false` records a page that stays in English when Spanish is the stored choice. `states` are the same walk after the page has been taken, from the keyboard, to a state it does not open in: each `open` control is focused and pressed with Enter first. A state may also say what the browser holds when the page opens (`firstVisit`, `oriented`, `firstWeek`: Library entries the spec makes a first-week record from; `saved`: Library entries the walk first saves, from the keyboard) what must be on screen before the walk begins (`ready`) and what a state adds a little after it opens, which the walk waits for (`settled`), and the way in by finger where it is not the keyboard's (`touchOpen`).",
     "exempt": {
       "manual": "The printed manual is a PDF the browser's own viewer opens: it has no page of ours to walk."
     },
@@ -1147,7 +1179,6 @@
         "task": "Cancel Settings without applying anything.",
         "reach": "#settingsCancel",
         "press": "Enter",
-        "notRun": "With Settings open, Tab stays inside the panel (it wraps and is not trapped) while the 31 controls of the bar, the rail and the footer that stay on screen are still pressable by a pointer: the panel is aria-modal=\"false\" and does not make the page behind it inert, so the sweep's every-pressable-control-is-reached check cannot pass on a page left as it is. No page changes under this prompt; the closing prompt of the sandbox workspace decides between making the panel modal or the page behind it reachable.",
         "opened": "#settingsPanel"
       },
       {
@@ -1161,6 +1192,53 @@
         "reach": "#shareCopyBtn",
         "press": "Enter",
         "opened": "#shareContent"
+      },
+      {
+        "id": "sandbox.inspector",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#railState", "#railBodies", "#bodiesNext"],
+        "touchOpen": ["#railState", "#railBodies", "#bodiesNext"],
+        "ledger": "dialog:object-inspector",
+        "settled": "#objectInspector button[data-window=\"move\"]",
+        "task": "Open all of the selected body's properties.",
+        "reach": "#inspectorMore > summary",
+        "press": "Enter",
+        "opened": "#objectInspector"
+      },
+      {
+        "id": "sandbox.gallery",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#loadScenarioBtn"],
+        "ledger": "dialog:scenario-browser",
+        "task": "Search the gallery for a scenario.",
+        "reach": "#scenarioSearch",
+        "press": "type:kepler",
+        "opened": "#scenarioListContent"
+      },
+      {
+        "id": "sandbox.builder",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#systemBuilderBtn"],
+        "ledger": "mode:sandbox-rail",
+        "task": "Add a body to the system being built.",
+        "reach": "#systemBuilderAdd",
+        "press": "Enter",
+        "opened": "#systemBuilderDialog"
+      },
+      {
+        "id": "sandbox.sound",
+        "surface": "sandbox",
+        "path": "/",
+        "open": ["#sonificationToggle"],
+        "ledger": "dialog:sound",
+        "settled": "#soundPanelLesson",
+        "task": "Change the sound volume.",
+        "reach": "#soundPanelVolume",
+        "press": "ArrowLeft",
+        "opened": "#soundPanel"
       },
       {
         "id": "lesson.finish",
@@ -1207,6 +1285,131 @@
         "task": "Play or pause the embedded simulation.",
         "reach": "#timelinePlay",
         "press": "Enter"
+      }
+    ]
+  },
+  "sandboxActions": {
+    "about": "The action list of the sandbox (Prompt 484): every workspace action with the key that does it and the control a single press operates. js/sandboxActions.js holds the same rows as ACTIONS; tests/sandboxActions.test.js holds the two together and holds each row to the source: the key is registered in the shortcut list (or is a key of the named surface) and the control exists. -, = and Shift+Arrow stay as K3 and K1 declare them; no key was moved.",
+    "rows": [
+      {
+        "id": "run",
+        "keys": "Space",
+        "match": " ",
+        "control": "timelinePlay"
+      },
+      {
+        "id": "pause",
+        "keys": "Space",
+        "match": " ",
+        "control": "timelinePlay"
+      },
+      {
+        "id": "step",
+        "keys": ".",
+        "match": ".",
+        "control": "timelineStepFwd",
+        "needs": "paused"
+      },
+      {
+        "id": "speed",
+        "keys": "]",
+        "match": "]",
+        "control": "speedUpBtn"
+      },
+      {
+        "id": "select",
+        "keys": "Enter",
+        "match": "enter",
+        "surface": "sandbox.bodies",
+        "control": "railBodies"
+      },
+      {
+        "id": "next",
+        "keys": "O",
+        "match": "o",
+        "control": "bodiesNext"
+      },
+      {
+        "id": "previous",
+        "keys": "Shift + O",
+        "match": "o",
+        "shift": true,
+        "control": "bodiesPrev"
+      },
+      {
+        "id": "follow",
+        "keys": "F",
+        "match": "f",
+        "control": "inspectorFollow",
+        "needs": "body"
+      },
+      {
+        "id": "frame",
+        "keys": "C",
+        "match": "c",
+        "control": "referenceFrameSelect"
+      },
+      {
+        "id": "view",
+        "keys": "Shift + B",
+        "match": "b",
+        "shift": true,
+        "control": "overlayMore"
+      },
+      {
+        "id": "add",
+        "keys": "A",
+        "match": "a",
+        "control": "objectTypeBtn"
+      },
+      {
+        "id": "orbit",
+        "keys": "J",
+        "match": "j",
+        "control": "inspectorOrbitHelper",
+        "needs": "body"
+      },
+      {
+        "id": "edit",
+        "keys": "Shift + E",
+        "match": "e",
+        "shift": true,
+        "control": "bodyEditToggle",
+        "needs": "body"
+      },
+      {
+        "id": "undo",
+        "keys": "Z",
+        "match": "z",
+        "control": "undoBtn"
+      },
+      {
+        "id": "redo",
+        "keys": "Shift + Z",
+        "match": "z",
+        "shift": true,
+        "control": "redoBtn"
+      },
+      {
+        "id": "restart",
+        "keys": "Shift + R",
+        "match": "r",
+        "shift": true,
+        "control": "refreshScenarioBtn"
+      },
+      {
+        "id": "share",
+        "keys": "K",
+        "match": "k",
+        "control": "shareBtn"
+      },
+      {
+        "id": "keep",
+        "keys": "Shift + K",
+        "match": "k",
+        "shift": true,
+        "control": "keepTools",
+        "needs": "tool"
       }
     ]
   }

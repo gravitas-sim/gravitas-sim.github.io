@@ -71,7 +71,7 @@
     />
     <link
       rel="preload"
-      href="vendor/fonts/inter-latin-400-normal.woff2"
+      href="vendor/fonts/inter-latin-wght-normal.woff2"
       as="font"
       type="font/woff2"
       crossorigin=""
@@ -1431,15 +1431,6 @@ try {
             <span data-i18n="rail.investigations">Investigations</span>
           </button>
           <button
-            id="settingsBtn"
-            class="ui-button"
-            title="Open the full settings panel: object counts, gravity, visuals and performance. Structural changes restart the simulation; the rest apply live."
-            data-i18n-title="rail.settings.hint"
-            data-i18n="rail.settings"
-          >
-            Settings
-          </button>
-          <button
             id="refreshScenarioBtn"
             class="ui-button"
             title="Rebuild this scenario on the same seed, so the same world: added or changed bodies are gone and the settings return to those the scenario sets. The camera returns to its view, the clock to zero, and the simulation runs. Undo brings back what you had."
@@ -1483,6 +1474,15 @@ try {
             data-i18n="rail.opened"
           >
             Back to How It Opened
+          </button>
+          <button
+            id="settingsBtn"
+            class="ui-button"
+            title="Open the full settings panel: object counts, gravity, visuals and performance. Structural changes restart the simulation; the rest apply live."
+            data-i18n-title="rail.settings.hint"
+            data-i18n="rail.settings"
+          >
+            Settings
           </button>
           <!-- js/systemBuilder.js mounts its own dialog. -->
           <button

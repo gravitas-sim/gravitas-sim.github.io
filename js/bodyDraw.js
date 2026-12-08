@@ -9,9 +9,11 @@
 import { EARTH_MASSES_PER_JUPITER_MASS, SOLAR_MASS_UNIT } from './constants.js';
 import { simToAu } from './units.js';
 import { formatNumber, withUnit } from './format.js';
-import { t } from './i18n/index.js';
+import { t, registerMessages } from './i18n/index.js';
+import { EN_GIANTS } from './i18n/en.giants.js';
+import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
-import { bodyLabel } from './bodyLabels.js';
+import { bodyLabel, pixelScale } from './bodyLabels.js';
 import { currentTier } from './quality.js';
 import { ENVIRONMENT } from './blackHole/appearance.js';
 import {
@@ -25,17 +27,27 @@ import {
   LOD_SHADED_MAX_PX,
   scaleRgb,
   tailActivity,
+  tailLengthWorld,
+  tailShown,
+  debrisScale,
   ionTailDirection,
   dustTailDirection,
+  giantPalette,
+  presentedKind,
+  ringShadowCentre,
+  ringShadowHalfAngle,
 } from './bodyVisuals.js';
 import { relativeInsolation } from './habitability.js';
 import {
   state,
   bh_list,
+  neutron_stars,
+  white_dwarfs,
   world_to_screen,
   physicsSettings,
   defaultAppearance,
   registerBodyDrawers,
+  JUPITER_MASS_UNIT,
 } from './physics.js';
 import {
   compute_dynamic_color,
@@ -43,10 +55,15 @@ import {
   lodOf,
   dominantStarFor,
   lightingFor,
+  primaryFor,
   rgba,
   bloomLayer,
   visualClockSeconds,
+  addSceneNotes,
 } from './bodyDrawSky.js';
+
+registerMessages('en', EN_GIANTS);
+registerMessages('es', ES_GIANTS);
 
 // Fetched the first time a black hole is drawn, not at start-up. A scenario
 // with no black holes in it never asks for the renderer at all, and the four
@@ -54,6 +71,35 @@ import {
 // arrives the object is drawn as the simple mark the far level of detail uses,
 // which is a frame or two on a cold load and nothing on a warm one.
 let blackHoleRenderer = null;
+// What each part of the picture is (js/blackHole/conventions.js): the words of
+// the "Explain this view" labels and of the inspector's list, and the choice
+// of disc. It is fetched only when one of those is wanted (a hole selected,
+// the labels switched on), not with the renderer: the compressed disc needs
+// none of it, so a scene that merely has a hole in it does not pay for it.
+let blackHoleConventions = null;
+let conventionsPending = false;
+const ensureConventions = () => {
+  if (blackHoleConventions || conventionsPending) return blackHoleConventions;
+  conventionsPending = true;
+  Promise.all([
+    import('./blackHole/conventions.js'),
+    import('./blackHole/render.js'),
+  ])
+    .then(([m, renderer]) => {
+      m.useRenderer(renderer);
+      blackHoleConventions = m;
+    })
+    .catch(() => (conventionsPending = false));
+  return null;
+};
+// Said beside the notes on a thinned crowd while a hole, neutron star or white
+// dwarf is in the scene (its words are in the start-up catalog).
+addSceneNotes(() =>
+  currentTier() === 'low' &&
+  bh_list.length + neutron_stars.length + white_dwarfs.length > 0
+    ? [t('bhConv.lowTier')]
+    : []
+);
 let blackHoleRendererPending = false;
 const ensureBlackHoleRenderer = () => {
   if (blackHoleRenderer || blackHoleRendererPending) return blackHoleRenderer;
@@ -81,10 +127,34 @@ const ensureBlackHoleRenderer = () => {
 
 /**
  * Which look a close world takes: 'markings' (shipped), or for a comparison
- * capture 'terminator' (no markings) or 'limb' (markings and limb darkening).
+ * capture 'terminator' (no markings), 'land' (the Earth's land but no clouds,
+ * the Moon's maria but no craters) or 'limb' (markings and limb darkening).
  */
 let closeLook = 'markings';
 export const setCloseLook = look => void (closeLook = look);
+
+/**
+ * What a giant's rings show that is modeled and what is illustration: the
+ * extent where a scenario authored it, the side the shadow falls on, and the
+ * tilt, flattening and bands, which are decoration (no spin axis exists).
+ */
+function ringNotes(o, lit) {
+  const authored =
+    Number.isFinite(o.ringInnerRadius) || Number.isFinite(o.ringOuterRadius);
+  const g = authored ? o.ringGeometry() : null;
+  return [
+    ...(g
+      ? [
+          t('inspector.light.ringExtent', {
+            inner: formatNumber(g.inner),
+            outer: formatNumber(g.outer),
+          }),
+        ]
+      : []),
+    ...(lit ? [t('inspector.light.ringShadow')] : []),
+    t('inspector.light.ringTilt'),
+  ];
+}
 
 /**
  * What the drawing of this body claims, sentence by sentence: what lights it
@@ -96,6 +166,8 @@ export const setCloseLook = look => void (closeLook = look);
  */
 export function lightingNotes(o) {
   const { source, observer } = lightingFor(o);
+  const giant = presentedKind(o) === 'GasGiant';
+  const primary = o.faceLocked && !giant ? primaryFor(o) : null;
   return [
     source
       ? t('inspector.light.litBy', {
@@ -109,12 +181,73 @@ export function lightingNotes(o) {
             : t('inspector.light.above'),
         ]
       : []),
+    ...(primary
+      ? [
+          t('inspector.light.locked', {
+            primary: primary.name || t('summary.unnamedBody'),
+          }),
+        ]
+      : []),
     t(
-      o.kind === 'GasGiant'
+      giant
         ? 'inspector.light.bands'
-        : 'inspector.light.markings'
+        : o.isEarth
+          ? 'inspector.light.earth'
+          : o.isMoon
+            ? 'inspector.light.moon'
+            : 'inspector.light.markings'
     ),
+    ...(giant || o.isEarth || o.isMoon || o.baseColor
+      ? []
+      : [t('inspector.light.defaultColor')]),
+    ...(giant && source ? [t('inspector.light.nightSide')] : []),
+    ...(giant && !o.baseColor ? [t('inspector.light.classColor')] : []),
+    ...(giant && o.drawAs && o.drawAs !== o.kind
+      ? [t('inspector.light.drawnAsGiant')]
+      : []),
+    ...(giant && o.hasRings ? ringNotes(o, !!source) : []),
+    ...(giant || primary ? [] : [t('inspector.light.noSpin')]),
   ];
+}
+
+/**
+ * What each part of a black hole picture is, for the inspector's "Explain this
+ * view" block: the list of conventions, each modeled, to a stated scale, or
+ * illustration, and what is not shown. Null until the words have loaded, which
+ * they do with the renderer, the first time a hole is drawn.
+ *
+ * @param {object} hole - The selected black hole
+ * @returns {?{title: string, intro: string, rows: object[]}}
+ */
+export function blackHoleConventionList(hole) {
+  const words = ensureConventions();
+  if (!words) return null;
+  return {
+    title: t('bhConv.title'),
+    intro: t('bhConv.intro'),
+    rows: words.conventionRows(
+      words.discFor(hole.radius * ((state && state.zoom) || 1))
+    ),
+  };
+}
+
+/**
+ * The black-hole sentences of the canvas description: the whole list for a
+ * selected hole, one pointing at it for a scene that has holes and none
+ * selected, nothing for a scene without.
+ *
+ * @param {?object} hole - The selected black hole, if one is selected
+ * @returns {string[]} Sentences
+ */
+export function blackHoleNotes(hole) {
+  if (!hole) return bh_list.length ? [`${t('bhConv.summary.short')}.`] : [];
+  const words = ensureConventions();
+  if (!words) return [];
+  return words
+    .conventionSentences(
+      words.discFor(hole.radius * ((state && state.zoom) || 1))
+    )
+    .map(sentence => `${sentence}.`.replace(/\.\.$/, '.'));
 }
 
 /** Markings, when the level allows them and the look has them. */
@@ -126,6 +259,42 @@ const close = r => r * ((state && state.zoom) || 1) >= LOD_SHADED_MAX_PX;
 
 /** A giant's flattening as drawn: Jupiter's, as illustration. */
 const GIANT_FLATTENING = 0.065;
+
+// What a planet with no colour of its own is drawn: a rock tone, an ice tone,
+// and for a gas planet the sky blue every planet once was. The Earth and the
+// Moon are the same in every scenario, so their tones are not the scenario's.
+const ROCK_TONE = '#9a9088';
+const ICE_TONE = '#d4e4ee';
+const GAS_TONE = '#87CEEB';
+const EARTH_OCEAN = '#4B7BE5';
+const MOON_ROCK = '#8B8B8B';
+
+/** The colour a planet is drawn: its own, else its kind's default. */
+const planetColor = o =>
+  o.isEarth
+    ? EARTH_OCEAN
+    : o.isMoon
+      ? MOON_ROCK
+      : o.baseColor ||
+        (o.density === 'gaseous'
+          ? GAS_TONE
+          : o.density === 'icy'
+            ? ICE_TONE
+            : ROCK_TONE);
+
+// The Earth's illustration, the same on every Earth: land and cloud streaks as
+// ellipses [x, y, rx, ry, tilt] in fractions of the drawn radius (y down).
+// prettier-ignore
+const EARTH_LAND = [
+  [-0.4, -0.3, 0.26, 0.17, -0.5], [-0.3, 0.33, 0.11, 0.24, 0.45],
+  [0.14, -0.36, 0.32, 0.13, 0.1], [0.14, 0.08, 0.15, 0.27, 0.15],
+  [0.52, 0.4, 0.14, 0.09, 0],
+];
+// prettier-ignore
+const EARTH_CLOUDS = [
+  [-0.1, -0.05, 0.55, 0.05, 0.25], [0.2, 0.5, 0.4, 0.045, -0.2],
+  [-0.2, -0.6, 0.35, 0.04, 0.1], [0.3, -0.15, 0.3, 0.04, -0.35],
+];
 
 /**
  * The night side over a disc, from the star that lights it. Nothing without a
@@ -156,6 +325,23 @@ function shadeNight(o, ctx, at, r, ry = r) {
   nightPath(ctx, at, r, light, cosA);
   ctx.fill();
   ctx.restore();
+}
+
+/** Ellipses [x, y, rx, ry, tilt] in fractions of r, filled in the current style. */
+function fixedMarks(ctx, at, r, list) {
+  for (const [x, y, rx, ry, tilt] of list) {
+    ctx.beginPath();
+    ctx.ellipse(
+      at.x + x * r,
+      at.y + y * r,
+      rx * r,
+      ry * r,
+      tilt,
+      0,
+      2 * Math.PI
+    );
+    ctx.fill();
+  }
 }
 
 /**
@@ -190,50 +376,23 @@ function seededMarks(ctx, at, r, seed, n, salt, min, span) {
   }
 }
 
-/** Earth's or the Moon's markings, clipped to the disc. */
-function closeFace(o, ctx, at, r, paint) {
-  ctx.save();
-  ctx.beginPath();
-  ctx.arc(at.x, at.y, r, 0, 2 * Math.PI);
-  ctx.clip();
-  paint(visualSeed(o));
-  ctx.restore();
-}
-
 function drawPlanet(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
 
-  // Custom rendering for Earth and Moon
-  if (o.isEarth) {
-    drawEarth(o, ctx, world_pos);
-    return;
-  }
-
-  if (o.isMoon) {
-    drawMoon(o, ctx, world_pos);
+  // The Earth and the Moon below 10 px keep their small schematic; from 10 px
+  // they take the one lit-disc path below, with markings of their own.
+  const identity = o.isEarth || o.isMoon;
+  if (identity && !close(drawRadius(o, 'Planet'))) {
+    if (o.isEarth) drawEarth(o, ctx, world_pos);
+    else drawMoon(o, ctx, world_pos);
     return;
   }
 
   // A scenario that names a color means it: the Solar System sets Mercury
   // gray, Venus cream, Mars red, and the Kepler lesson distinguishes its two
-  // orbiters by color in the text. Falling straight through to the density
-  // switch ignored all of that and drew every planet the same sky blue,
-  // including two side by side that the lesson calls "blue" and "orange".
-  let baseColor = o.baseColor;
-  if (!baseColor) {
-    switch (o.density) {
-      case 'gaseous':
-        baseColor = '#87CEEB';
-        break;
-      case 'icy':
-        baseColor = '#E6E6FA';
-        break;
-      case 'rocky':
-      default:
-        baseColor = '#87CEEB';
-        break;
-    }
-  }
+  // orbiters by color in the text. A planet with none is drawn in the tone of
+  // its kind (planetColor), not one sky blue for all of them.
+  const baseColor = planetColor(o);
 
   const r = drawRadius(o, 'Planet');
   const z = (state && state.zoom) || 1;
@@ -257,6 +416,13 @@ function drawPlanet(o, ctx) {
     ctx.restore();
   }
   shadeNight(o, ctx, world_pos, r);
+  if (o.isEarth) {
+    ctx.strokeStyle = 'rgba(135, 206, 235, 0.3)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(world_pos.x, world_pos.y, r + 1, 0, 2 * Math.PI);
+    ctx.stroke();
+  }
 
   // Soft bloom, into the offscreen layer js/render.js composites additively.
   // One pass, in the planet's own color. Two blocks used to paint the same
@@ -264,7 +430,7 @@ function drawPlanet(o, ctx) {
   // so every planet wore the same bluish halo and paid for two gradients. The
   // alphas below are the two sets summed: the brightness is what it was.
   try {
-    if (currentTier() !== 'low') {
+    if (currentTier() !== 'low' && !identity) {
       // The halo follows the drawn body, not the model radius.
       const screenR = r * state.zoom;
       const bloom = screenR > 1 && bloomLayer();
@@ -345,8 +511,44 @@ function drawPlanetSurface(o, ctx, at, r, z, level, baseColor) {
 
   if (!marked(level)) return;
 
-  // --- body-specific detail ---------------------------------------------
-  if (o.density === 'gaseous') {
+  // A world that keeps one face toward its primary has its markings turn with
+  // the line to that primary, so the same face looks at it all orbit long. The
+  // Earth's spin is not drawn: a day is shorter than a frame at every speed.
+  const primary = o.faceLocked ? primaryFor(o) : null;
+  if (primary) {
+    ctx.save();
+    ctx.translate(at.x, at.y);
+    ctx.rotate(Math.atan2(primary.pos.y - at.y, primary.pos.x - at.x));
+    ctx.translate(-at.x, -at.y);
+  }
+  paintMarkings(o, ctx, at, r, z, baseColor);
+  if (primary) ctx.restore();
+}
+
+/** The markings of this body's kind, in the disc's own frame. */
+function paintMarkings(o, ctx, at, r, z, baseColor) {
+  if (o.isEarth) {
+    ctx.fillStyle = '#3c6b3a';
+    fixedMarks(ctx, at, r, EARTH_LAND);
+    ctx.fillStyle = 'rgba(245,248,255,0.85)';
+    for (const sign of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(at.x, at.y + sign * r, r * 0.6, r * 0.16, 0, 0, 2 * Math.PI);
+      ctx.fill();
+    }
+    if (closeLook !== 'land') {
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      fixedMarks(ctx, at, r, EARTH_CLOUDS);
+    }
+  } else if (o.isMoon) {
+    const seed = visualSeed(o);
+    ctx.fillStyle = 'rgba(70,70,74,0.55)';
+    seededMarks(ctx, at, r, seed, 3, 400, 0.18, 0.16);
+    if (closeLook !== 'land') {
+      ctx.fillStyle = '#5c5c5c';
+      seededMarks(ctx, at, r, seed, 9, 500, 0.035, 0.07);
+    }
+  } else if (o.density === 'gaseous') {
     ctx.fillStyle = 'rgba(135, 206, 235, 0.45)';
     const band = Math.max(1 / z, r * 0.18);
     ctx.fillRect(at.x - r, at.y - r * 0.5 - band / 2, r * 2, band);
@@ -425,33 +627,8 @@ function drawEarth(o, ctx, world_pos) {
   ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Planet'), 0, 2 * Math.PI);
   ctx.fill();
 
-  // Close up (10 px and more): continents and ice from this Earth's seed, at
-  // the detailed level only, then the night side. Below, the old schematic.
-  if (close(r)) {
-    if (marked(lodOf(o, 'Planet'))) {
-      closeFace(o, ctx, world_pos, r, seed => {
-        ctx.fillStyle = '#3c6b3a';
-        seededMarks(ctx, world_pos, r, seed, 6, 200, 0.12, 0.2);
-        ctx.fillStyle = '#8a7a52';
-        seededMarks(ctx, world_pos, r, seed, 2, 300, 0.08, 0.1);
-        ctx.fillStyle = 'rgba(245,248,255,0.85)';
-        for (const sign of [-1, 1]) {
-          ctx.beginPath();
-          ctx.ellipse(
-            world_pos.x,
-            world_pos.y + sign * r,
-            r * 0.6,
-            r * 0.16,
-            0,
-            0,
-            2 * Math.PI
-          );
-          ctx.fill();
-        }
-      });
-    }
-    shadeNight(o, ctx, world_pos, r);
-  } else if (r * state.zoom > 8) {
+  // From 10 px the Earth is drawn by drawPlanet; this is the small schematic.
+  if (r * state.zoom > 8) {
     // Draw some green "continents" as simple shapes
     ctx.fillStyle = '#2D5A2D'; // Dark green for continents
 
@@ -536,20 +713,7 @@ function drawMoon(o, ctx, world_pos) {
   ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Planet'), 0, 2 * Math.PI);
   ctx.fill();
 
-  // Close up: maria and craters from this moon's seed, at the detailed level
-  // only, then the night side or the phase. Below 10 px, the old schematic.
-  if (close(r)) {
-    if (marked(lodOf(o, 'Planet'))) {
-      closeFace(o, ctx, world_pos, r, seed => {
-        ctx.fillStyle = 'rgba(70,70,74,0.55)';
-        seededMarks(ctx, world_pos, r, seed, 3, 400, 0.18, 0.16);
-        ctx.fillStyle = '#5c5c5c';
-        seededMarks(ctx, world_pos, r, seed, 9, 500, 0.035, 0.07);
-      });
-    }
-    shadeNight(o, ctx, world_pos, r);
-    return;
-  }
+  // From 10 px the Moon is drawn by drawPlanet; this is the small schematic.
   if (r * state.zoom > 6) {
     ctx.fillStyle = '#5A5A5A'; // Darker gray for craters
 
@@ -660,11 +824,15 @@ function drawRingHalf(o, ctx, at, pr, near, detailed) {
 }
 
 /**
- * The planet's shadow, falling across the rings away from the star.
+ * The planet's shadow, falling across the rings away from the light.
  *
  * A wedge, not radiative transfer: the rings are darker on the side where the
- * planet is between them and the light. Drawn only with a light to be away
- * from, and only where legible.
+ * planet is between them and the light. It is centred on the point of the ring
+ * ellipse opposite the light (ringShadowCentre) and its half-width is the
+ * half-angle of a sphere's shadow at the ring's outer edge, asin(r_planet /
+ * r_ring), from drawn radii (ringShadowHalfAngle): a drawing of a shadow, not a
+ * calculation of one. Drawn only with a light to be away from, and only where
+ * legible.
  *
  * @param {CanvasRenderingContext2D} ctx - Target
  * @param {{x: number, y: number}} at - Planet center, world coordinates
@@ -673,8 +841,8 @@ function drawRingHalf(o, ctx, at, pr, near, detailed) {
  */
 function drawRingShadow(o, ctx, at, pr, light) {
   const g = o.ringGeometry();
-  const away = Math.atan2(-light.y, -light.x) - g.angle;
-  const half = 0.42; // radians either side: a shadow, not a sector chart
+  const away = ringShadowCentre(light, g.angle, g.flatten);
+  const half = ringShadowHalfAngle(pr, g.outer * pr);
 
   ctx.save();
   ctx.translate(at.x, at.y);
@@ -717,26 +885,13 @@ function drawGasGiant(o, ctx) {
   // the disc.
   if (ringsVisible) drawRingHalf(o, ctx, world_pos, gr, false, ringsDetailed);
 
-  // Draw the gas giant sphere (this will occlude the back portion of the ring)
-  let baseColor;
-  switch (o.giantType) {
-    case 'brown_dwarf':
-      baseColor = '#8B4513';
-      break;
-    case 'super_jupiter':
-      baseColor = '#DAA520';
-      break;
-    case 'jupiter_like':
-      baseColor = '#D2B48C';
-      break;
-    case 'neptune_like':
-      baseColor = '#4169E1';
-      break;
-    case 'mini_neptune':
-    default:
-      baseColor = '#87CEEB';
-      break;
-  }
+  // Draw the gas giant sphere (this will occlude the back portion of the ring).
+  // The scenario's own colour wins, as a planet's does; a giant with none keeps
+  // its class colours. Tints for the bands derive from whichever it is.
+  const palette = giantPalette(o.baseColor, o.giantType);
+  const baseColor = palette.base;
+  // A body the model holds as a star but draws as a giant has no giant mass.
+  const massJ = o.massInJupiters ?? o.mass / JUPITER_MASS_UNIT;
 
   // Flattened at the detailed level only, as illustration; round below it.
   const banded = marked(glevel) && gr * gz > 4;
@@ -789,37 +944,15 @@ function drawGasGiant(o, ctx) {
     ctx.ellipse(world_pos.x, world_pos.y, gr, gry, 0, 0, 2 * Math.PI);
     ctx.clip();
 
-    let bandColor, highlightColor;
-    switch (o.giantType) {
-      case 'brown_dwarf':
-        bandColor = 'rgba(139, 69, 19, 0.6)';
-        highlightColor = 'rgba(160, 82, 45, 0.4)';
-        break;
-      case 'super_jupiter':
-        bandColor = 'rgba(218, 165, 32, 0.5)';
-        highlightColor = 'rgba(255, 215, 0, 0.3)';
-        break;
-      case 'jupiter_like':
-        bandColor = 'rgba(160, 82, 45, 0.5)';
-        highlightColor = 'rgba(210, 180, 140, 0.3)';
-        break;
-      case 'neptune_like':
-        bandColor = 'rgba(65, 105, 225, 0.5)';
-        highlightColor = 'rgba(100, 149, 237, 0.3)';
-        break;
-      case 'mini_neptune':
-      default:
-        bandColor = 'rgba(135, 206, 235, 0.5)';
-        highlightColor = 'rgba(173, 216, 230, 0.3)';
-        break;
-    }
+    const bandColor = palette.band;
+    const highlightColor = palette.highlight;
 
     // Belts at latitudes from this giant's seed, each as wide as a band of
     // that latitude looks on a sphere seen side on: its edges at gry sin(lat),
     // so a band near a pole is narrow and one at the equator wide. The
     // ellipses overspan the limb and the clip trims them to it.
     const seed = visualSeed(o);
-    const numBands = o.massInJupiters > 3 ? 6 : 4;
+    const numBands = massJ > 3 ? 6 : 4;
     for (let i = 0; i < numBands; i++) {
       const lat =
         ((i + 0.5) / numBands - 0.5) * 2.4 +
@@ -842,7 +975,7 @@ function drawGasGiant(o, ctx) {
     }
 
     // Polar caps, likewise trimmed to the limb rather than sitting inside it.
-    if (o.massInJupiters > 2) {
+    if (massJ > 2) {
       ctx.fillStyle = bandColor;
       ctx.beginPath();
       ctx.ellipse(
@@ -874,7 +1007,7 @@ function drawGasGiant(o, ctx) {
     px: 11,
     gap: 12,
     gate: o.radius * state.zoom > 6,
-    value: String(Math.round(o.massInJupiters * EARTH_MASSES_PER_JUPITER_MASS)),
+    value: String(Math.round(massJ * EARTH_MASSES_PER_JUPITER_MASS)),
     symbol: EARTH_SYMBOL,
     known: o.name,
     ...(o.isSolarSystemPlanet && { name: o.name }),
@@ -901,6 +1034,21 @@ function drawGasGiant(o, ctx) {
   }
 }
 
+// The marks small bodies keep at the marker floor and in a crowd (drawing only;
+// the hit radius is not touched). An asteroid is five straight edges, a piece
+// of debris four specks, a comet a round nucleus with a stroke away from the
+// star when it is active and its tail is too short to draw.
+const MARK_STEP = (2 * Math.PI) / 5;
+const ASTEROID_MARK = [1.4, 0.9, 1.25, 0.8, 1.15];
+// x, y and radius of each speck, in drawn radii.
+const DEBRIS_MARK = [
+  -0.55, -0.3, 0.4, 0.2, -0.62, 0.32, 0.62, 0.18, 0.38, -0.12, 0.58, 0.34,
+];
+/** The most grains a piece of debris shows at full detail. */
+const DEBRIS_GRAINS = 24;
+/** How far past the nucleus the short comet stroke reaches, in screen pixels. */
+const COMET_STROKE_PX = 4;
+
 /**
  * A rock.
  *
@@ -924,8 +1072,20 @@ function drawAsteroid(o, ctx) {
   ctx.fillStyle = '#8B4513';
 
   if (!lodAtLeast(level, LOD.DETAILED)) {
+    // The mark, in a crowd and at the marker floor as well: five straight
+    // edges turned by the body's seed, so a belt reads as rock, not as dots.
+    // Drawing only: the hit radius is the one it was.
+    const rot = hash01(visualSeed(o), 11) * Math.PI * 2;
     ctx.beginPath();
-    ctx.arc(world_pos.x, world_pos.y, r, 0, 2 * Math.PI);
+    for (let i = 0; i < 5; i++) {
+      const a = rot + i * MARK_STEP;
+      const rr = r * ASTEROID_MARK[i];
+      const x = world_pos.x + Math.cos(a) * rr;
+      const y = world_pos.y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
     ctx.fill();
     return;
   }
@@ -964,15 +1124,55 @@ function drawAsteroid(o, ctx) {
   ctx.restore();
 }
 
+/**
+ * Debris: a cloud of fragments.
+ *
+ * Drawn radius follows the cube root of the fragment count, a cluster of equal
+ * fragments (debrisScale); the model and collision radius stay one fragment's.
+ * A speck cluster is the mark at any size short of full detail, so it is
+ * never mistaken for an asteroid or a comet; at full detail each fragment is a
+ * grain, no more than DEBRIS_GRAINS of them (the crowd's grant of detail
+ * still decides who gets it, js/bodyDrawSky.js). Near a black hole the tint
+ * is the one it was.
+ *
+ * @param {CanvasRenderingContext2D} ctx - World-transformed context
+ */
 function drawDebris(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
+  const r = drawRadius(o, 'Debris', debrisScale(o.massInFragments));
   ctx.fillStyle = compute_dynamic_color('#c8c8c8', o.pos, bh_list, 200.0, {
     r: 255,
     g: 100,
     b: 0,
   });
+  const seed = visualSeed(o);
   ctx.beginPath();
-  ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Debris'), 0, 2 * Math.PI);
+  if (lodAtLeast(lodOf(o, 'Debris'), LOD.DETAILED)) {
+    const n = Math.min(
+      Math.max(1, Math.round(o.massInFragments)),
+      DEBRIS_GRAINS
+    );
+    for (let i = 0; i < n; i++) {
+      const a = hash01(seed, 2 * i) * Math.PI * 2;
+      const d = Math.sqrt(hash01(seed, 2 * i + 1)) * r * 0.85;
+      const x = world_pos.x + Math.cos(a) * d;
+      const y = world_pos.y + Math.sin(a) * d;
+      ctx.moveTo(x + r * 0.2, y);
+      ctx.arc(x, y, r * 0.2, 0, 2 * Math.PI);
+    }
+  } else {
+    const rot = hash01(seed, 3) * Math.PI * 2;
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    for (let i = 0; i < 4; i++) {
+      const k = 3 * i;
+      const x = world_pos.x + (DEBRIS_MARK[k] * c - DEBRIS_MARK[k + 1] * s) * r;
+      const y = world_pos.y + (DEBRIS_MARK[k] * s + DEBRIS_MARK[k + 1] * c) * r;
+      const sr = r * DEBRIS_MARK[k + 2];
+      ctx.moveTo(x + sr, y);
+      ctx.arc(x, y, sr, 0, 2 * Math.PI);
+    }
+  }
   ctx.fill();
 }
 
@@ -997,6 +1197,11 @@ function drawBlackHole(o, ctx) {
   };
 
   const renderer = ensureBlackHoleRenderer();
+  // Which disc: today's compressed one unless a to-scale disc was asked for and
+  // this hole's horizon is drawn large enough to carry it.
+  const disc = blackHoleConventions
+    ? blackHoleConventions.discFor(world_radius * state.zoom)
+    : null;
   if (renderer && lodAtLeast(bhLevel, LOD.SHADED)) {
     renderer.drawBlackHole(ctx, {
       at: world_pos,
@@ -1007,6 +1212,7 @@ function drawBlackHole(o, ctx) {
       time: visualClockSeconds(),
       tier: lodAtLeast(bhLevel, LOD.DETAILED) ? 'full' : 'low',
       alpha: 1,
+      edges: disc?.edges ?? undefined,
     });
   } else {
     // Far away or on the low tier: the silhouette and nothing else. It used
@@ -1023,42 +1229,26 @@ function drawBlackHole(o, ctx) {
   }
 
   // "Explain this view": labels on the parts of the picture. Off unless
-  // asked for, because a diagram covered in captions is not a sandbox.
+  // asked for, because a diagram covered in captions is not a sandbox. Each
+  // part says what it is: to a stated scale, modeled, or illustration.
+  if (renderer && physicsSettings.bh_explain_view) ensureConventions();
   if (
     renderer &&
+    blackHoleConventions &&
     physicsSettings.bh_explain_view &&
     lodAtLeast(bhLevel, LOD.SHADED)
   ) {
-    ctx.save();
-    ctx.font = `${Math.max(9, world_radius * 0.22)}px ui-monospace, monospace`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    // The one boundary the picture is allowed to show, and only here: a
-    // dashed line on a labeled diagram, at the silhouette's edge. See
-    // drawHorizonBoundary in js/blackHole/render.js for why it is not drawn
-    // the rest of the time.
-    renderer.drawHorizonBoundary(
-      ctx,
-      world_pos,
-      world_radius,
-      1 / (state.zoom || 1)
-    );
-    for (const mark of renderer.annotations(shown, world_radius)) {
-      const x = world_pos.x + mark.x;
-      const y = world_pos.y + mark.y;
-      ctx.strokeStyle = 'rgba(160,200,255,0.75)';
-      ctx.lineWidth = Math.max(0.4, world_radius * 0.02);
-      ctx.beginPath();
-      ctx.arc(x, y, mark.r * 0.35, 0, 2 * Math.PI);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x + mark.r * 0.35, y);
-      ctx.lineTo(x + mark.r * 0.9, y);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(210,230,255,0.95)';
-      ctx.fillText(t(`inspector.bh.label.${mark.key}`), x + mark.r * 1.0, y);
-    }
-    ctx.restore();
+    blackHoleConventions.drawOverlay(ctx, {
+      at: world_pos,
+      unit: world_radius,
+      zoom: state.zoom || 1,
+      scale: pixelScale(),
+      screen: world_to_screen(world_pos),
+      width: ctx.canvas?.width ?? Infinity,
+      height: ctx.canvas?.height ?? Infinity,
+      appearance: shown,
+      disc,
+    });
   }
 
   const sr = world_radius * state.zoom;
@@ -1080,6 +1270,51 @@ function drawBlackHole(o, ctx) {
 }
 
 /**
+ * A comet's activity at a place: from the flux received at the dominant star
+ * (onset at one ninth of Earth's, full at Earth's), none without a star.
+ */
+const cometActivityAt = (pos, sun) =>
+  sun
+    ? tailActivity(
+        relativeInsolation(
+          sun.luminosity,
+          simToAu(Math.hypot(pos.x - sun.pos.x, pos.y - sun.pos.y))
+        )
+      )
+    : 0;
+
+/**
+ * What a comet's tail is doing now, as the drawing sees it: the star, the
+ * distance, the flux, the activity, and the length on screen the tail would be
+ * drawn at and whether that is long enough to draw. For the label and the
+ * capture tools; the drawing itself calls the same functions.
+ *
+ * @param {object} o - A comet
+ * @returns {{star: ?object, au: number, flux: number, activity: number, px: number, shown: boolean}}
+ */
+export function cometState(o) {
+  const z = (state && state.zoom) || 1;
+  const sun = dominantStarFor(o.pos);
+  if (!sun)
+    return { star: null, au: 0, flux: 0, activity: 0, px: 0, shown: false };
+  const au = simToAu(Math.hypot(o.pos.x - sun.pos.x, o.pos.y - sun.pos.y));
+  const flux = relativeInsolation(sun.luminosity, au);
+  const activity = tailActivity(flux);
+  const len =
+    activity > 0
+      ? tailLengthWorld(o.tailLength, z, drawRadius(o, 'Comet'), activity)
+      : 0;
+  return {
+    star: sun,
+    au,
+    flux,
+    activity,
+    px: len * z,
+    shown: tailShown(len, z),
+  };
+}
+
+/**
  * Draw the nucleus, the coma and the tail.
  *
  * In world coordinates like every other body: the render pass has already
@@ -1098,27 +1333,44 @@ function drawComet(o, ctx) {
   const world_pos = o.pos;
   const r = drawRadius(o, 'Comet');
   const z = (state && state.zoom) || 1;
-  const level = lodOf(o, 'Comet');
 
   // Where the light is, which is what a comet's appearance is entirely about.
   // The tails are not exhaust: the ion tail is blown radially outward by the
   // stellar wind and points away from the star whichever way the comet is
   // traveling, and there is no coma at all until something warms the ice.
   const sun = dominantStarFor(world_pos);
-  const activity = sun
-    ? tailActivity(
-        relativeInsolation(
-          sun.luminosity,
-          simToAu(Math.hypot(world_pos.x - sun.pos.x, world_pos.y - sun.pos.y))
-        )
-      )
-    : 0;
+  const activity = cometActivityAt(world_pos, sun);
+
+  // A tail is drawn when the length it is drawn at is at least TAIL_MIN_PX on
+  // screen, whatever the size of the nucleus: it is the length the code really
+  // draws (js/bodyVisuals.js tailLengthWorld), so a nucleus held at the marker
+  // floor still shows a tail whenever the Sun is warming it enough for one.
+  const len = activity > 0 ? tailLengthWorld(o.tailLength, z, r, activity) : 0;
 
   ctx.save();
 
-  if (activity > 0 && lodAtLeast(level, LOD.SHADED)) {
-    drawTails(o, ctx, world_pos, r, z, sun, activity);
+  if (tailShown(len, z)) {
+    drawTails(o, ctx, world_pos, r, z, sun, activity, len);
     drawComa(ctx, world_pos, r, activity);
+  } else if (activity > 0) {
+    // Warm, but the tail is too short to read: a short stroke away from the
+    // star says which way it points. No allocation, and no tail geometry.
+    const dx = world_pos.x - sun.pos.x;
+    const dy = world_pos.y - sun.pos.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 0) {
+      const reach = r + COMET_STROKE_PX / z;
+      ctx.strokeStyle = 'rgba(190,235,255,0.85)';
+      ctx.lineWidth = 1.2 / z;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(world_pos.x, world_pos.y);
+      ctx.lineTo(
+        world_pos.x + (dx / d) * reach,
+        world_pos.y + (dy / d) * reach
+      );
+      ctx.stroke();
+    }
   }
 
   // The nucleus. Always drawn, at the shared screen-space floor, so a comet
@@ -1169,15 +1421,11 @@ function drawComa(ctx, at, r, activity) {
  * behind the nucleus's orbital motion: broader, yellower, an arc between
  * anti-solar and the orbital trail. Geometry is in js/bodyVisuals.js.
  */
-function drawTails(o, ctx, at, r, z, sun, activity) {
-  // `tailLength` was written as screen pixels at zoom 1, so it carries over
-  // to world units one for one. Capped so a zoomed-in comet does not streak
-  // across the whole canvas, floored so a zoomed-out one is not swallowed by
-  // its own nucleus.
-  const len = Math.max(
-    Math.min(o.tailLength, 140 / z) * activity,
-    r * 4 * activity
-  );
+function drawTails(o, ctx, at, r, z, sun, activity, len) {
+  // `len` is tailLengthWorld: `tailLength` was written as screen pixels at
+  // zoom 1, so it carries over to world units one for one. Capped so a
+  // zoomed-in comet does not streak across the whole canvas, floored so a
+  // zoomed-out one is not swallowed by its own nucleus.
   if (!(len > 0)) return;
 
   const ion = ionTailDirection(at, sun.pos, o.vel);

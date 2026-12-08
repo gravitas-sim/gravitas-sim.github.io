@@ -563,8 +563,8 @@ export const NEVER_PRECACHED = [
   /^images\/investigations\/the-metallicity-term\.webp$/,
   /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(the-metallicity-term|variables-ii-sequence)\.js$/,
   // Prompt 224: the five stellar closeout investigations and their one closure file (D-R10-224-01).
-  /^images\/investigations\/(reading-the-hr-diagram|a-stars-life-in-numbers|when-a-star-explodes|populations-i-and-ii|spectra-tell-temperature-and-gravity)\.webp$/,
-  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(reading-the-hr-diagram|a-stars-life-in-numbers|when-a-star-explodes|populations-i-and-ii|spectra-tell-temperature-and-gravity|stellar-sequence)\.js$/,
+  /^images\/investigations\/(when-a-star-explodes)\.webp$/,
+  /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(when-a-star-explodes|stellar-sequence)\.js$/,
   /^(js\/variablesIIWidgets\.js|js\/variablesIIField\.js|js\/i18n\/(en|es)\.variablesII\.js|js\/kernels\/variables\/(features|plz|plzCited)\.js)$/,
   // Prompt 231: the four exoplanet closeout investigations and their one closure file (D-R10-231-01).
   /^images\/investigations\/(one-planet-every-method|what-kinds-of-planets-exist|the-transit-that-was-a-star|planning-a-transit-campaign)\.webp$/,
@@ -803,9 +803,21 @@ export const IDLE_TIER = [
     // description's first rebuild and the object inspector fetch, and the two-body model
     // and its settings reader (D-R4-447-08), which the inspector's orbit rows import:
     // a lesson's Take reading selects an object and reads these, so a student
-    // offline after the first load needs them (D-R4-OFFLINE-01).
+    // offline after the first load needs them (D-R4-OFFLINE-01). Also the words of a
+    // star's, white dwarf's and neutron star's rows, fetched on the first such selection,
+    // and those of a comet's and an asteroid's rows and the debris and effect lines.
     'lesson canvas',
-    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene)\.js)$/,
+    /^(js\/lessonCanvas\.js|js\/lesson\/canvasKind\.js|js\/sizeFacts\.js|js\/sceneStatement\.js|js\/engine\/sources\.js|js\/orbitGeometry\.js|js\/twoBodyModel\.js|js\/twoBodySettings\.js|js\/i18n\/(en|es)\.(canvas|sizes|scene|starlook|smalllook)\.js)$/,
+  ],
+  [
+    // The sandbox's plot against time, its words and the header block of an
+    // export (D-R4-480-07): fetched when the plot is first opened or a file
+    // first written, so no first visit needs them. Idle wins over the core
+    // walk of js/, so the first-visit install carries only the code that keeps
+    // a reading and the buttons' words. Until the idle install finishes an
+    // offline first visit has the reading and not the plot.
+    'sandbox plot',
+    /^(js\/(sandboxSeries|sandboxSeriesPanel|exportHeader)\.js|js\/i18n\/(en|es)\.plotTime\.js)$/,
   ],
   [
     'data tables',

@@ -22,7 +22,9 @@ import {
 
 const all = [...LESSON.steps, ...DEEP.steps];
 const step = sid => all.find(s => s.sid === sid);
-const survey = { rsum: 0.19, k: 0.75, inc: 89.5, J: 0.55 };
+const open = { rsum: 0.19, k: 1, inc: 90, J: 1, ecosw: 0, esinw: 0, data: 0 };
+/** A reading taken by the panel's button: the controls at the moment it was taken. */
+const reading = (moved = {}) => ({ s: { ...open, ...moved } });
 const ecc = {
   rsum: 0.14,
   k: 0.8,
@@ -34,21 +36,157 @@ const ecc = {
 };
 
 describe('Two Stars Eclipsing: the numbers the steps state', () => {
-  test('the survey system: 48.3 and 23.0 percent, a curved primary and a flat secondary', () => {
-    const c = curveView(survey);
-    expect(
-      step('the-two-depths').validate({
-        p: 100 * c.primaryDepth,
-        s: 100 * c.secondaryDepth,
-      }).level
-    ).toBe('ok');
-    expect(c.primaryDepth).toBeGreaterThan(c.secondaryDepth);
+  test('the panel opens neutral: equal stars, edge on, two nearly equal dips and no flat bottom', () => {
+    const c = curveView(open);
+    expect(Math.abs(c.primaryDepth - c.secondaryDepth)).toBeLessThan(0.025);
     expect(c.primaryFlat).toBe(false);
-    expect(c.secondaryFlat).toBe(true);
+    expect(c.secondaryFlat).toBe(false);
     expect(c.secondaryPhase).toBe(0.5);
-    expect(step('the-two-depths').validate({ p: 30, s: 23 }).level).toBe(
-      'error'
+    // No opening of a measuring step is an accepted reading.
+    for (const sid of [
+      'set-the-brightness-ratio',
+      'which-dip-is-flat',
+      'find-the-tilt-limit',
+    ])
+      expect(step(sid).tool.values).toEqual(
+        expect.objectContaining({ inc: 90, k: expect.any(Number) })
+      );
+    expect(step('set-the-brightness-ratio').tool.values.J).toBe(1);
+    expect(step('which-dip-is-flat').tool.values.k).toBe(1);
+  });
+  test('setting J either way gives the deeper eclipse the model gives, and a wrong eclipse is refused', () => {
+    const runs = J => {
+      const c = curveView({ ...open, J });
+      return { c, p: 100 * c.primaryDepth, s: 100 * c.secondaryDepth };
+    };
+    const lo = runs(0.5);
+    const hi = runs(1.5);
+    expect(lo.p).toBeGreaterThan(lo.s);
+    expect(hi.s).toBeGreaterThan(hi.p);
+    const v = {
+      j1: 0.5,
+      p1: lo.p,
+      s1: lo.s,
+      d1: 1,
+      j2: 1.5,
+      p2: hi.p,
+      s2: hi.s,
+      d2: 2,
+    };
+    const got = {
+      p1: reading({ J: 0.5 }),
+      s1: reading({ J: 0.5 }),
+      p2: reading({ J: 1.5 }),
+      s2: reading({ J: 1.5 }),
+    };
+    const check = (values, g = got) =>
+      step('set-the-brightness-ratio').validate(values, null, g);
+    expect(check(v).level).toBe('ok');
+    // The wrong eclipse, in either run, is refused with the authored message.
+    expect(check({ ...v, d1: 2 })).toEqual(
+      expect.objectContaining({
+        level: 'error',
+        message: expect.stringContaining(
+          'run 1 the other eclipse is the deeper'
+        ),
+      })
     );
+    expect(check({ ...v, d2: 1 }).level).toBe('error');
+    // Typed depths, a J that is not where the slider was, another slider moved, one side of 1 twice.
+    expect(check(v, {}).level).toBe('warn');
+    expect(check({ ...v, j1: 0.6 }).level).toBe('warn');
+    expect(check(v, { ...got, p1: reading({ J: 0.5, k: 0.75 }) }).level).toBe(
+      'warn'
+    );
+    expect(
+      check(
+        { ...v, j2: 0.4 },
+        { ...got, p2: reading({ J: 0.4 }), s2: reading({ J: 0.4 }) }
+      ).level
+    ).toBe('warn');
+    expect(step('set-the-brightness-ratio').validate({})).toBeNull();
+  });
+  test('the flat bottom follows the radius ratio, whatever the temperatures', () => {
+    for (const k of [0.5, 0.75, 0.9, 1.1, 1.25, 1.5, 2]) {
+      const c = curveView({ ...open, J: 0.55, k });
+      expect(k < 1 ? c.secondaryFlat : c.primaryFlat).toBe(true);
+      expect(k < 1 ? c.primaryFlat : c.secondaryFlat).toBe(false);
+    }
+    // With star 2 the cooler, the flat eclipse is the shallower one for k below 1 and the deeper one above.
+    const small = curveView({ ...open, J: 0.55, k: 0.75 });
+    const large = curveView({ ...open, J: 0.55, k: 1.5 });
+    expect(small.secondaryDepth).toBeLessThan(small.primaryDepth);
+    expect(large.primaryDepth).toBeGreaterThan(large.secondaryDepth);
+    const at = (k, f) => {
+      const c = curveView({ ...open, J: 0.55, k });
+      return { p: 100 * c.primaryDepth, s: 100 * c.secondaryDepth, f };
+    };
+    const a = at(0.75, 2);
+    const b = at(1.5, 1);
+    const v = {
+      k1: 0.75,
+      p1: a.p,
+      s1: a.s,
+      f1: 2,
+      k2: 1.5,
+      p2: b.p,
+      s2: b.s,
+      f2: 1,
+    };
+    const got = {
+      p1: reading({ J: 0.55, k: 0.75 }),
+      s1: reading({ J: 0.55, k: 0.75 }),
+      p2: reading({ J: 0.55, k: 1.5 }),
+      s2: reading({ J: 0.55, k: 1.5 }),
+    };
+    const check = (values, g = got) =>
+      step('which-dip-is-flat').validate(values, null, g);
+    expect(check(v).level).toBe('ok');
+    // A flat dip named for the wrong k is refused with the authored message.
+    for (const wrong of [{ f1: 1 }, { f2: 2 }])
+      expect(check({ ...v, ...wrong })).toEqual(
+        expect.objectContaining({
+          level: 'error',
+          message: expect.stringContaining('has the flat bottom'),
+        })
+      );
+    expect(check(v, {}).level).toBe('warn');
+    expect(
+      check(
+        { ...v, k1: 0.95 },
+        {
+          ...got,
+          p1: reading({ J: 0.55, k: 0.95 }),
+          s1: reading({ J: 0.55, k: 0.95 }),
+        }
+      ).level
+    ).toBe('warn');
+    expect(check(v, { ...got, s2: reading({ J: 0.9, k: 1.5 }) }).level).toBe(
+      'warn'
+    );
+    expect(step('which-dip-is-flat').validate({})).toBeNull();
+  });
+  test('the tilt limit: the eclipses vanish where the cosine of the inclination is the radii sum', () => {
+    const limit = (Math.acos(0.19) * 180) / Math.PI;
+    expect(limit).toBeCloseTo(79.05, 2);
+    const depth = inc => curveView({ ...open, inc }).primaryDepth;
+    expect(depth(79.1)).toBeGreaterThan(0);
+    expect(depth(79.0)).toBeLessThan(1e-6 * 100);
+    expect(depth(78)).toBeLessThan(depth(79.5));
+    const check = (v, got = {}) =>
+      step('find-the-tilt-limit').validate(v, null, got);
+    // The slider's value within tolerance, with a prediction within the tolerance of the arithmetic.
+    expect(check({ guess: limit, found: 79.1 }).level).toBe('ok');
+    expect(check({ guess: 79.2, found: 79.0 }).level).toBe('ok');
+    expect(check({ guess: limit, found: 85 }).level).toBe('warn');
+    expect(check({ guess: limit, found: 75 }).level).toBe('warn');
+    expect(check({ guess: 60, found: 79.1 }).level).toBe('warn');
+    expect(
+      check({ guess: limit, found: 79.1 }, { depth: reading({ inc: 85 }) })
+        .level
+    ).toBe('warn');
+    expect(check({ guess: limit })).toBeNull();
+    expect(check({ guess: 95, found: 79.1 }).level).toBe('error');
   });
   test('the unequal pair: R1/a, R2/a and the uncertainty of R2/a', () => {
     const m = fitView({ dataset: 0 });

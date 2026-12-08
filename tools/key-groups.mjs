@@ -36,7 +36,10 @@ const MIN_KEYS = 5;
 // once, into the start-up chunk, by the catalog that is always evaluated
 // before any other (the owner, js/i18n/en.js), which publishes it; every
 // other catalog is loaded on demand, after it, and reads it from there.
-const GLOBAL = '__gravitasKeyGroups';
+// Two characters: every catalog chunk reads it once, and the name is the one
+// part of that line a minifier cannot shorten (about 850 bytes gzipped of the
+// deferred total, against `__gravitasKeyGroups`).
+export const GLOBAL = '$k';
 const OWNER = path.join('js', 'i18n', 'en.js');
 const PRELUDE = owner =>
   owner

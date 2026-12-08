@@ -276,7 +276,7 @@ describe('every lesson, depth and language', () => {
 
   test('the catalog was read in full', () => {
     expect(found.lessons).toBe(INVESTIGATIONS.length * 2);
-    expect(INVESTIGATIONS).toHaveLength(124);
+    expect(INVESTIGATIONS).toHaveLength(120);
     expect(found.inputs).toBeGreaterThan(1000);
   });
 

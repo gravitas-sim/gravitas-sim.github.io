@@ -15,17 +15,36 @@
 // the lesson says what it leaves out.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the numbers are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'model', name: 'A model star', teffK: 5772, lumSun: 1 },
-    { role: 'compare', name: 'A red dwarf', teffK: 3300, lumSun: 0.01 },
-  ],
-};
-const PT = (values = {}) => ({ id: 'polytrope', values });
+// The canvas is quiet for the whole lesson: the instrument is the subject, and
+// a shelf of model stars it does not drive would only look like part of it.
+const PT = (values = {}, more = {}) => ({ id: 'polytrope', values, ...more });
 const SUN = { n: 3, logM: 0, logR: 0 };
+
+/** The four settings of the student's own test: mass, radius and the temperature read there. */
+const SETTINGS = [1, 2, 3, 4].flatMap(n => [
+  {
+    id: `m${n}`,
+    label: `Mass ${n}`,
+    unit: 'M☉',
+    want: ['1', '2', '2', '4'][n - 1],
+  },
+  {
+    id: `r${n}`,
+    label: `Radius ${n}`,
+    unit: 'R☉',
+    want: ['1', '1', '2', '2'][n - 1],
+  },
+  {
+    id: `t${n}`,
+    label: `Central temperature ${n}, millions of K`,
+    unit: '',
+    want: ['11.8', '23.5', '11.8', '23.5'][n - 1],
+    source: { tool: 'tcMK' },
+  },
+]);
+
+/** The step this lesson replaced, with its successor and what it asked, in both languages. */
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 const INSIDE_A_STAR = {
   id: 'inside-a-star',
@@ -42,6 +61,14 @@ const INSIDE_A_STAR = {
   prerequisites: ['lives-of-stars'],
   tags: ['stars', 'stellar-evolution'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'twice-the-mass': WAS(
+      'choose-the-settings',
+      'Keep the radius at 1 solar radius, make the mass 2 solar masses and read the central density and the central temperature.',
+      'Dejar el radio en 1 radio solar, poner la masa en 2 masas solares y leer la densidad central y la temperatura central.'
+    ),
+  },
   objectives: [
     'State what holds a star up and write the balance that fixes its structure',
     'Read the central density and temperature of a star modeled as a polytrope, and say how concentrated it is',
@@ -51,7 +78,7 @@ const INSIDE_A_STAR = {
   steps: [
     {
       sid: 'weight-and-pressure',
-      stage: STARS,
+      canvas: 'quiet',
       type: 'read',
       title: 'Weight and pressure',
       body: `A star is a ball of gas that does not collapse and does not
@@ -71,7 +98,6 @@ const INSIDE_A_STAR = {
     },
     {
       sid: 'predict-the-center',
-      stage: STARS,
       type: 'predict',
       reveal: 'the-suns-center',
       title: 'How dense is the center?',
@@ -96,20 +122,28 @@ const INSIDE_A_STAR = {
     },
     {
       sid: 'the-suns-center',
-      stage: STARS,
       type: 'measure',
       title: 'The center of the Sun, as a polytrope',
       body: `With <em>n</em> = 3, one solar mass and one solar radius, read the
              <strong>central density</strong> and the <strong>central
-             temperature</strong>. The instrument gives the temperature in
-             kelvin; enter it in millions of kelvin.`,
+             temperature</strong>. The instrument lists the temperature in
+             kelvin and again in millions of kelvin, the unit asked for here.
+             \n\nPress <strong>Take reading</strong> beside a field to copy the
+             row into it, or type the number yourself.`,
       fields: [
-        { id: 'rho', label: 'Central density', unit: 'g/cm³', want: '76.4' },
+        {
+          id: 'rho',
+          label: 'Central density',
+          unit: 'g/cm³',
+          want: '76.4',
+          source: { tool: 'rhoC' },
+        },
         {
           id: 'tc',
           label: 'Central temperature, millions of K',
           unit: '',
           want: '11.8',
+          source: { tool: 'tcMK' },
         },
       ],
       validate: v => {
@@ -124,14 +158,13 @@ const INSIDE_A_STAR = {
         return {
           level: 'error',
           message:
-            'Set “Polytropic index n” to 3, the mass to 1 and the radius to 1, then read “Central density” and “Central temperature” (kelvin; divide by a million).',
+            'Set “Polytropic index n” to 3, the mass to 1 and the radius to 1, then read “Central density” and “Central temperature, in millions of kelvin”.',
         };
       },
-      tool: PT(SUN),
+      tool: PT(SUN, { start: { n: 2, logM: 0.3, logR: 0.2 } }),
     },
     {
       sid: 'half-the-mass',
-      stage: STARS,
       type: 'measure',
       title: 'Where the mass is',
       body: `The dot on the gray curve marks the radius that holds half of the
@@ -143,12 +176,14 @@ const INSIDE_A_STAR = {
           label: 'Radius holding half the mass',
           unit: '',
           want: '0.28',
+          source: { tool: 'half' },
         },
         {
           id: 'ratio',
           label: 'Central density ÷ mean density',
           unit: '',
           want: '54.2',
+          source: { tool: 'ratio' },
         },
       ],
       validate: v => {
@@ -169,53 +204,207 @@ const INSIDE_A_STAR = {
             'Keep n = 3, mass 1 and radius 1, and read “Radius holding half the mass” and “Central density divided by the mean density”.',
         };
       },
+      tool: PT(SUN, { start: { n: 1.5, logM: 0, logR: 0 } }),
+    },
+    {
+      sid: 'predict-the-center-temperature',
+      type: 'predict',
+      reveal: 'what-you-predicted-and-found',
+      title: 'Which center is hotter?',
+      body: `You have read the Sun’s center. Two other stars are modeled the
+             same way (<em>n</em> = 3), and each differs from the Sun in one
+             thing: one has <strong>twice the mass in the same radius</strong>,
+             the other has <strong>the same mass squeezed to half the
+             radius</strong>. Do not move the instrument yet.`,
+      prompt: 'Compared with the Sun’s center, the two centers will be&hellip;',
+      options: [
+        'the star with twice the mass is the hotter, and halving the radius changes the temperature far less',
+        'the star squeezed to half the radius is the hotter, and doubling the mass changes the temperature far less',
+        'equally hot, both about twice the Sun’s',
+        'equally hot, both about four times the Sun’s',
+      ],
+      answer: 2,
+      hints: [
+        'Ask what each change does to the weight pressing on the center, and what it does to how far that weight is from it.',
+      ],
+      because:
+        'Equally hot, about twice the Sun’s: both centers read 23.5 million kelvin. More mass means more weight to hold up, and a smaller radius puts that weight closer in, and the temperature responds to the two in the same proportion. The next step lets you move one at a time and see it for yourself.',
       tool: PT(SUN),
     },
     {
-      sid: 'twice-the-mass',
-      stage: STARS,
+      sid: 'choose-the-settings',
       type: 'measure',
-      title: 'Twice the mass in the same size',
-      body: `Keep the radius at 1 solar radius and make the mass
-             <strong>2</strong> solar masses. Read the central density and the
-             central temperature (in millions of kelvin). Compare each with the
-             values for one solar mass.`,
+      title: 'Four settings of your own',
+      body: `Keep <em>n</em> = 3 and choose <strong>four settings</strong> of
+             the mass and the radius. Each setting must differ from the one
+             before it in <strong>only one</strong> of the two: move the mass
+             and leave the radius, or move the radius and leave the mass. Move
+             both somewhere among your four, and spread each one over a factor
+             of two or more.
+             \n\nFor each setting, enter the mass and the radius you set, and
+             press <strong>Take reading</strong> beside the temperature to copy
+             the row <em>Central temperature, in millions of kelvin</em>.`,
+      fields: SETTINGS,
+      validate: (v, _ctx, got = {}) => {
+        const rows = [1, 2, 3, 4]
+          .map(i => ({ i, m: v[`m${i}`], r: v[`r${i}`], t: v[`t${i}`] }))
+          .filter(x => [x.m, x.r, x.t].every(Number.isFinite));
+        if (rows.length < 2) return null;
+        if (rows.some(x => x.m <= 0 || x.r <= 0 || x.t <= 0)) {
+          return {
+            level: 'error',
+            message: 'Masses, radii and temperatures are positive numbers.',
+          };
+        }
+        const off = rows.find(x => {
+          const at = got[`t${x.i}`]?.s;
+          return (
+            at &&
+            (Math.abs(at.logM - Math.log10(x.m)) > 0.02 ||
+              Math.abs(at.logR - Math.log10(x.r)) > 0.02)
+          );
+        });
+        if (off) {
+          return {
+            level: 'warn',
+            message: `Row ${off.i} has a mass or a radius that is not where the sliders were when you took its temperature. Type the settings you used, or take the reading again.`,
+          };
+        }
+        if (
+          rows.some(
+            x => got[`t${x.i}`]?.s?.n !== undefined && got[`t${x.i}`].s.n !== 3
+          )
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'Keep the polytropic index at 3 for all four settings, so that only the mass and the radius change.',
+          };
+        }
+        const bad = rows.find(
+          x => Math.abs(x.t / ((11.764 * x.m) / x.r) - 1) > 0.04
+        );
+        if (bad) {
+          return {
+            level: 'warn',
+            message: `The temperature in row ${bad.i} does not belong to the mass and radius beside it. Set the sliders to that mass and radius, read “Central temperature, in millions of kelvin”, and enter it again.`,
+          };
+        }
+        const moved = (a, b) => Math.abs(Math.log10(a / b)) > 0.005;
+        let massOnly = 0;
+        let radiusOnly = 0;
+        for (let k = 1; k < rows.length; k++) {
+          const a = rows[k - 1];
+          const b = rows[k];
+          if (b.i !== a.i + 1) continue;
+          const dm = moved(a.m, b.m);
+          const dr = moved(a.r, b.r);
+          if (dm && dr) {
+            return {
+              level: 'error',
+              message: `Between rows ${a.i} and ${b.i} you changed both the mass and the radius, so nothing says which of them moved the temperature. Change one slider at a time.`,
+            };
+          }
+          if (!dm && !dr) {
+            return {
+              level: 'warn',
+              message: `Rows ${a.i} and ${b.i} are the same setting. Move the mass or the radius between them.`,
+            };
+          }
+          if (dm) massOnly += 1;
+          else radiusOnly += 1;
+        }
+        if (rows.length < 4) return null;
+        if (!massOnly || !radiusOnly) {
+          return {
+            level: 'warn',
+            message:
+              'All your changes moved the same slider. Move the other one too, so that your readings can say how the temperature follows each.',
+          };
+        }
+        const span = k => {
+          const q = rows.map(x => x[k]);
+          return Math.max(...q) / Math.min(...q);
+        };
+        if (span('m') < 2 || span('r') < 2) {
+          return {
+            level: 'warn',
+            message:
+              'Spread the masses over a factor of two or more, and the radii as well: a narrower range hides the law inside the rounding.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'Four settings, one slider moved at a time, each temperature read where you said. The next step asks what law they follow.',
+        };
+      },
+      tool: PT(SUN),
+    },
+    {
+      sid: 'state-the-law',
+      type: 'measure',
+      title: 'How the center’s temperature follows the mass and the radius',
+      body: `Look at the rows where only the mass moved, then at the rows where
+             only the radius moved. If the central temperature follows
+             <em>T</em> ∝ <em>M</em><sup><em>a</em></sup><em>R</em><sup><em>b</em></sup>,
+             what are the two exponents <em>a</em> and <em>b</em>? Take each
+             from your own pairs of readings: the exponent is the log of the
+             ratio of the temperatures divided by the log of the ratio of the
+             masses (or of the radii).`,
       fields: [
-        { id: 'rho', label: 'Central density', unit: 'g/cm³', want: '153' },
-        {
-          id: 'tc',
-          label: 'Central temperature, millions of K',
-          unit: '',
-          want: '23.5',
-        },
+        { id: 'a', label: 'Exponent of the mass, a', unit: '', want: '1' },
+        { id: 'b', label: 'Exponent of the radius, b', unit: '', want: '-1' },
       ],
       validate: v => {
-        if (![v.rho, v.tc].every(Number.isFinite)) return null;
-        if (Math.abs(v.rho - 152.8) <= 1.6 && Math.abs(v.tc - 23.53) <= 0.5) {
+        if (![v.a, v.b].every(Number.isFinite)) return null;
+        if (Math.abs(v.a - 1) <= 0.12 && Math.abs(v.b + 1) <= 0.12) {
           return {
             level: 'ok',
             message:
-              'Both doubled. Twice the mass in the same volume is twice the density, and the temperature that carries the extra weight is twice as high: the central temperature grows in proportion to M ÷ R.',
+              'The temperature goes as M ÷ R: more weight raises it, and a smaller star, with the same weight closer in, raises it by the same factor. It is the law the model satisfies, not one you were told.',
+          };
+        }
+        if (Math.abs(v.a - 1) <= 0.12 && Math.abs(v.b - 1) <= 0.12) {
+          return {
+            level: 'warn',
+            message:
+              'The mass exponent fits, but the radius exponent has the wrong sign: in your rows, a smaller radius gave a hotter center. Divide the temperatures the other way round.',
           };
         }
         return {
           level: 'error',
           message:
-            'Keep n = 3 and the radius at 1, set the mass to 2, then read the two rows (temperature in kelvin, divided by a million).',
+            'Pick two of your rows where only the mass moved and take log(T₂ ÷ T₁) ÷ log(M₂ ÷ M₁); then two where only the radius moved and take log(T₂ ÷ T₁) ÷ log(R₂ ÷ R₁).',
         };
       },
-      tool: PT({ n: 3, logM: 0.3, logR: 0 }),
+      tool: PT(SUN),
+    },
+    {
+      sid: 'what-you-predicted-and-found',
+      type: 'read',
+      title: 'Your prediction and your four readings',
+      body: `Your prediction, and the four temperatures you read, are below.`,
+      evidence: [
+        { step: 'choose-the-settings', field: 't1' },
+        { step: 'choose-the-settings', field: 't2' },
+        { step: 'choose-the-settings', field: 't3' },
+        { step: 'choose-the-settings', field: 't4' },
+      ],
+      compare:
+        'Set your prediction beside the readings: the star with twice the mass and the star with half the radius sit on the same law, T ∝ M ÷ R, so each doubles the temperature.',
+      tool: PT(SUN),
     },
     {
       sid: 'why-the-center-is-hot',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why the center is hot',
-      body: `Nothing in the model makes energy: the temperature comes out of the
-             balance between weight and pressure, for a gas of ions and
-             electrons whose pressure is ρkT ÷ (μm). Doubling the mass at the
-             same radius doubled the central temperature.`,
+      body: `Nothing in the model makes energy, and yet your four readings
+             follow a law of the mass and the radius. The temperature comes
+             out of the balance between weight and pressure, for a gas of ions
+             and electrons whose pressure is ρkT ÷ (μm). Say what that law
+             tells you about where the heat of the center comes from.`,
       prompt: 'Which statement explains the hot center?',
       options: [
         'The center is hot because nuclear fusion heats it',
@@ -232,33 +421,37 @@ const INSIDE_A_STAR = {
         },
       ],
       hints: [
+        'What did you change in each of your four settings, and did you ever change anything that makes energy?',
         'The model has no energy source. What is left that can fix the temperature?',
       ],
       because:
         'The weight sets the pressure (millions of times atmospheric at the Sun’s center), and the gas law sets what temperature a gas of that density needs to supply it. Fusion is then possible because the center is hot, and it replaces the energy the star radiates, but it does not set the structure.',
-      tool: PT({ n: 3, logM: 0.3, logR: 0 }),
+      tool: PT(SUN),
     },
     {
       sid: 'a-red-dwarf',
-      stage: STARS,
       type: 'measure',
+      prepared: true,
       title: 'A red dwarf is a different shape',
-      body: `Load “A red dwarf as n = 3/2”: 0.2 solar masses in 0.22 solar radii.
-             A star that is convective all the way through is less centrally
-             condensed. Read the central temperature (in millions of kelvin) and
-             how many times denser the center is than the average.`,
+      body: `The instrument has been set for you to a red dwarf as
+             <em>n</em> = 3/2: 0.2 solar masses in 0.22 solar radii. A star that
+             is convective all the way through is less centrally condensed.
+             Read the central temperature (in millions of kelvin) and how many
+             times denser the center is than the average.`,
       fields: [
         {
           id: 'tc',
           label: 'Central temperature, millions of K',
           unit: '',
           want: '6.74',
+          source: { tool: 'tcMK' },
         },
         {
           id: 'ratio',
           label: 'Central density ÷ mean density',
           unit: '',
           want: '5.99',
+          source: { tool: 'ratio' },
         },
       ],
       validate: v => {
@@ -273,18 +466,18 @@ const INSIDE_A_STAR = {
         return {
           level: 'error',
           message:
-            'Use the preset “A red dwarf as n = 3/2”, then read “Central temperature” (divide kelvin by a million) and “Central density divided by the mean density”.',
+            'The instrument opens on the red dwarf, n = 3/2, mass 0.2 and radius 0.22 (the preset “A red dwarf as n = 3/2” sets it again). Read “Central temperature, in millions of kelvin” and “Central density divided by the mean density”.',
         };
       },
       tool: PT({ n: 1.5, logM: -0.7, logR: -0.66 }),
     },
     {
       sid: 'no-concentration',
-      stage: STARS,
       type: 'measure',
+      prepared: true,
       title: 'The limit of no concentration',
-      body: `Load “Uniform density, n = 0”: a ball of the same density
-             throughout. Read the central density divided by the mean density,
+      body: `The instrument has been set for you to a uniform ball,
+             <em>n</em> = 0: the same density throughout. Read the central density divided by the mean density,
              and the radius that holds half the mass. A uniform ball has half
              its mass inside the radius whose volume is half the star’s.`,
       fields: [
@@ -316,22 +509,21 @@ const INSIDE_A_STAR = {
         return {
           level: 'error',
           message:
-            'Set “Polytropic index n” to 0, the mass to 1 and the radius to 1, then read the two rows.',
+            'The instrument opens on n = 0, mass 1 and radius 1 (the preset “Uniform density, n = 0” sets it again). Read “Central density divided by the mean density” and “Radius holding half the mass”.',
         };
       },
       tool: PT({ n: 0, logM: 0, logR: 0 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A star is held up by pressure against its own weight, and a
              polytrope is the shape that balance takes when pressure follows
              density as a power. For the Sun that shape has a center some fifty
              times denser than the average and about twelve million kelvin,
-             which comes from the weight alone and grows as the mass over the
-             radius. The model leaves out where the energy comes from, how it
+             which comes from the weight alone and, in the readings you took,
+             grows as the mass over the radius. The model leaves out where the energy comes from, how it
              gets out (opacity and convection) and the radiation pressure that
              matters above about ten solar masses, so it describes shapes, not
              stars. The next investigation asks how far a simple scaling of

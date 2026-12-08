@@ -44,10 +44,18 @@ const said = s => (s && s !== 'None' ? scenarioTitle(s) : s);
  */
 let dialogs = null;
 const loadDialogs = async () => (dialogs ??= await import('./dialog.js'));
-const primeDialogs = () => loadDialogs().catch(() => {});
+const primeDialogs = () => {
+  loadDialogs().catch(() => {});
+  loadWorldShare();
+};
+/** js/worldShare.js, the dialog's statement and file buttons; null if it will not load. */
+const loadWorldShare = async () =>
+  (worldShare ??= await import('./worldShare.js').catch(() => null));
 
 let els = {};
+// 'auto', 'seeded', 'full' or 'pinned' (js/worldShare.js: the dialog's other parts).
 let kind = 'auto';
+let worldShare = null;
 let lastUrl = '';
 // The scenario the current link describes, for the embed snippet's title. Read
 // from the payload rather than from the live simulation so the title always
@@ -226,7 +234,9 @@ async function refresh() {
   const experiment = await benchLinkBlock();
 
   const payload = captureShareState({
-    kind,
+    kind: kind === 'pinned' ? 'full' : kind,
+    pinned: kind === 'pinned',
+    includeClock: Boolean(els.timeMine),
     includeCamera: els.camera.checked,
     elapsed: getSimClock(),
     forExperiment: Boolean(experiment),
@@ -243,6 +253,11 @@ async function refresh() {
     lastUrl = '';
     els.url.value = '';
     toast(t('share.link.tooLarge'));
+    worldShare?.paintShareParts(els, payload, {
+      pinned: kind === 'pinned',
+      tooLong: true,
+      noLink: true,
+    });
     return;
   }
   lastPayload = payload;
@@ -259,10 +274,11 @@ async function refresh() {
   els.url.setSelectionRange(0, 0);
 
   const isFull = Boolean(payload.b);
+  const isPinned = kind === 'pinned';
   els.seeded.setAttribute('aria-checked', String(!isFull));
-  els.full.setAttribute('aria-checked', String(isFull));
+  els.full.setAttribute('aria-checked', String(isFull && !isPinned));
   els.seeded.classList.toggle('is-active', !isFull);
-  els.full.classList.toggle('is-active', isFull);
+  els.full.classList.toggle('is-active', isFull && !isPinned);
 
   // The seed only determines the world for a seeded link; in a full link the
   // bodies are written out and the seed is along for the ride.
@@ -291,6 +307,7 @@ async function refresh() {
   const tooLong = n > COMFORTABLE_URL_LENGTH;
   els.meta.classList.toggle('is-warning', tooLong);
   els.warning.hidden = !tooLong;
+  worldShare?.paintShareParts(els, payload, { pinned: isPinned, tooLong });
 }
 
 function setKind(next) {
@@ -409,6 +426,16 @@ export async function openShareDialog() {
   const { openDialog } = await loadDialogs();
   if (isShareDialogOpen()) return;
   kind = 'auto';
+  // What says what the link carries, and the file buttons: loaded with the
+  // dialog, not with the page. A failure leaves the dialog as it was.
+  await loadWorldShare();
+  if (isShareDialogOpen()) return;
+  worldShare?.addShareParts(els, {
+    pick: setKind,
+    refresh,
+    close: closeShareDialog,
+  });
+  if (els.time) els.time.checked = els.timeMine = false;
   // Modal, with the rest of the page inert so a screen reader cannot browse
   // the rail behind it, Tab kept inside, Escape and the backdrop closing it,
   // and focus back on the Share button however it was opened: js/dialog.js.

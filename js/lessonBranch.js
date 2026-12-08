@@ -21,9 +21,7 @@
 
 import { SETTINGS, command, state } from './appState.js';
 import { toast, announce } from './notify.js';
-import { registerMessages, t, onLocaleChange } from './i18n/index.js';
-import { EN_BRANCH } from './i18n/en.branch.js';
-import { ES_BRANCH } from './i18n/es.branch.js';
+import { t, onLocaleChange } from './i18n/index.js';
 import { EV_SIMULATION_RESET } from './names.js';
 import { resetTimeline } from './timeline.js';
 import {
@@ -38,9 +36,8 @@ import { getWorldGeneration } from './physics.js';
 import { adoptStage, stageMemo } from './lesson/stageGate.js';
 import { branchWithheld, worldNoticeKey } from './lesson/branchContract.js';
 
-// Quietly: nothing on screen is waiting for these to be redrawn.
-registerMessages('en', EN_BRANCH, true);
-registerMessages('es', ES_BRANCH, true);
+// Its words are in the opening part of the deferred catalog (js/i18n/en.opening.js),
+// which the lesson loader has registered before this module is used.
 
 /** What the lesson engine hands over once (js/investigations.js). */
 let host = null;
@@ -165,7 +162,14 @@ function apply(memo) {
   }
   applySurfaceClasses(memo.density);
   const body = allBodies().find(b => b.id === memo.selected);
-  if (body) selectBody(body);
+  if (body) {
+    // Selecting opens the inspector, which may move the view to clear the
+    // card; a restored scene keeps the camera it was captured with.
+    const pan = { x: state.pan.x, y: state.pan.y };
+    selectBody(body);
+    state.pan.x = pan.x;
+    state.pan.y = pan.y;
+  }
   // The recording holds the bodies of the world that was on screen.
   resetTimeline();
   // The camera in the payload is the one to keep: no fit may take it back.

@@ -1,14 +1,14 @@
 // =============================================================================
 // The atmosphere investigations (Prompt 200)
 // -----------------------------------------------------------------------------
-// Two investigations on the atmosphere instruments (js/atmosphereWidgets.js), in
-// a module of their own (and, from Prompt 194 part 2, two on the Sun at the end): "Why Venus Is Hot" (survey) and "Two Greenhouse Models"
-// (majors). Separate files because the shared sequence files sit at their line
-// ceilings (D-R10-81); the per-lesson path every loader builds from an id is a
-// one-line re-export of the named export here, and the instructor bundle's
-// closure grew by this file and its three siblings (D-R10-81).
+// The shared sequence file of the atmosphere family: the barrel that registers
+// its lessons. "Why Venus Is Hot" and "Two Greenhouse Models" live in their own
+// per-lesson files (js/data/investigations/why-venus-is-hot.js and
+// two-greenhouse-models.js) and are imported here; the Sun and day-side lessons
+// follow in this file. The shared sequence files sit at their line ceilings
+// (D-R10-81), so a lesson that grows moves into its own file.
 //
-// Content only, no imports: every number a step states is recomputed in
+// Content only: every number a step states is recomputed in
 // tests/atmosphereLessons.test.js from the kernel in js/kernels/atmospheres/ and
 // its pack. These are teaching models (no convection, no clouds, no internal
 // heat); each step says so where it matters. Every step carries a `sid`, an
@@ -16,540 +16,11 @@
 // translate it, never change its sid.
 // =============================================================================
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'The Sun', teffK: 5772, lumSun: 1 }],
-};
+import WHY_VENUS_IS_HOT from './why-venus-is-hot.js';
+import TWO_GREENHOUSE_MODELS from './two-greenhouse-models.js';
+
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
-
-const BAL = (values = {}, hide = []) => ({
-  id: 'atmosphere-balance',
-  values,
-  hide,
-});
-const GRN = (values = {}, hide = []) => ({
-  id: 'atmosphere-greenhouse',
-  values,
-  hide,
-});
-// -----------------------------------------------------------------------------
-// 1. Why Venus Is Hot
-// -----------------------------------------------------------------------------
-export const WHY_VENUS_IS_HOT = {
-  id: 'why-venus-is-hot',
-  thumbnail: 'images/investigations/why-venus-is-hot.webp',
-  title: 'Why Venus Is Hot',
-  subtitle:
-    'What sunlight alone gives a planet, the gap it leaves, and what closes it',
-  duration: '15-25 min',
-  level: 'Introductory astronomy',
-  audience: 'intro',
-  textbook: { chapter: 10, section: '10.3' },
-  courseLevel: 'survey',
-  depths: ['core', 'quantitative', 'advanced'],
-  mathematics: 'algebra',
-  prerequisites: [],
-  tags: ['habitability', 'solar-system'],
-  lock: { placement: true, inspector: true },
-  objectives: [
-    'Say what the equilibrium temperature of a planet is, and what it is not',
-    'Find the gap between a planet’s equilibrium temperature and the temperature measured at its surface, and read it as a greenhouse effect only where it is one',
-    'See that Venus, with the cooler equilibrium temperature, has the hotter surface',
-    'Find the one number a gray atmosphere needs to give Venus its surface temperature, and see why a single layer cannot',
-  ],
-  steps: [
-    {
-      sid: 'two-temperatures',
-      stage: STAGE,
-      type: 'read',
-      title: 'Two temperatures for one planet',
-      body: `The surface of Venus is at 737 K, about 464 &deg;C, hotter than the surface of
-             Mercury, which is much nearer the Sun. This investigation asks what sunlight
-             alone would give each planet, and what is left over.
-             \n\nThe <strong>equilibrium temperature</strong> is the temperature of a black
-             body that radiates exactly the sunlight the planet absorbs. It depends on the
-             distance from the Sun and on the <strong>Bond albedo</strong>, the fraction of
-             the sunlight a planet reflects. It is not the temperature of the ground: it
-             is what the planet would radiate to space if sunlight were all there was.
-             Use the instrument to set it beside the temperature measured at the surface.
-             The models here leave out convection, clouds and any heat inside the planet,
-             and the instrument says so.`,
-      tool: BAL({ body: 1 }),
-    },
-    {
-      sid: 'earth-sunlight-alone',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Earth: sunlight alone',
-      body: `Start at home. With the planet set to <strong>Earth</strong> and its own albedo,
-             read Earth&rsquo;s <strong>equilibrium temperature</strong> and the
-             <strong>measured minus equilibrium</strong> difference.`,
-      fields: [
-        {
-          id: 'teq',
-          label: 'Earth’s equilibrium temperature',
-          unit: 'K',
-          want: '254',
-        },
-        {
-          id: 'gap',
-          label: 'Measured surface temperature minus equilibrium',
-          unit: 'K',
-          want: '34',
-        },
-      ],
-      validate: v => {
-        if (![v.teq, v.gap].every(Number.isFinite)) return null;
-        if (near(v.teq, 254.0, 0.6) && near(v.gap, 34.0, 1)) {
-          return {
-            level: 'ok',
-            message:
-              'Sunlight alone gives Earth 254 K, about −19 °C. The surface is 288 K: 34 K warmer. That 34 K is the greenhouse warming this simple model leaves for the atmosphere to explain.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Earth, leave the albedo as the planet’s own and the night-side heat at 1, then read “Equilibrium temperature” and “Measured minus equilibrium”.',
-        };
-      },
-      tool: BAL({ body: 1 }),
-    },
-    {
-      sid: 'venus-predict',
-      stage: STAGE,
-      type: 'predict',
-      reveal: 'venus-sunlight-alone',
-      title: 'Venus: closer, so hotter?',
-      body: `Venus is nearer the Sun than Earth, so it receives about twice the sunlight
-             at the top of its atmosphere. Its clouds also reflect most of it back: its
-             Bond albedo is 0.76, against Earth&rsquo;s 0.306.`,
-      prompt:
-        'Venus’s equilibrium temperature, from sunlight alone, would be&hellip;',
-      options: [
-        'higher than Earth’s, near 330 K, because Venus is closer to the Sun',
-        'about the same as Earth’s',
-        'lower than Earth’s, near 230 K, because its clouds reflect so much sunlight',
-        'near 737 K, the temperature measured at its surface',
-      ],
-      answer: 2,
-      hints: [
-        'Multiply the sunlight at Venus by the fraction it absorbs, 1 − 0.76, and compare with Earth’s 1 − 0.306.',
-      ],
-      because:
-        'Venus absorbs only a quarter of the sunlight that reaches it, and that sets its equilibrium temperature near 229 K, cooler than Earth’s 254 K. The next step reads it from the instrument.',
-      tool: BAL({ body: 0 }),
-    },
-    {
-      sid: 'venus-sunlight-alone',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Venus: sunlight alone',
-      body: `Set the planet to <strong>Venus</strong> and read its equilibrium temperature,
-             and the difference between the measured surface temperature and it.`,
-      fields: [
-        {
-          id: 'teq',
-          label: 'Venus’s equilibrium temperature',
-          unit: 'K',
-          want: '229',
-        },
-        {
-          id: 'gap',
-          label: 'Measured surface temperature minus equilibrium',
-          unit: 'K',
-          want: '508',
-        },
-      ],
-      validate: v => {
-        if (![v.teq, v.gap].every(Number.isFinite)) return null;
-        if (near(v.teq, 229.0, 0.7) && near(v.gap, 508, 2)) {
-          return {
-            level: 'ok',
-            message:
-              'Venus’s equilibrium temperature is 229 K, cooler than Earth’s, and its surface is 737 K: 508 K above what sunlight alone gives. The planet that absorbs less sunlight is by far the hotter at the surface.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Venus with its own albedo, then read “Equilibrium temperature” and “Measured minus equilibrium”.',
-        };
-      },
-      tool: BAL({ body: 0 }),
-    },
-    {
-      sid: 'what-the-gap-says',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'What does the gap say?',
-      body: `Venus’s surface is 508 K hotter than sunlight alone can make it.`,
-      prompt: 'What is the most reasonable reading of that gap?',
-      options: [
-        'The atmosphere traps heat: the surface is warmer than the temperature the planet radiates to space',
-        'Venus has an internal heat source far larger than the sunlight it absorbs',
-        'The albedo of Venus must be wrong, since a hotter planet would reflect less',
-        'Sunlight at Venus is much stronger than the model uses',
-      ],
-      answer: 0,
-      misconceptions: [
-        {
-          id: 'internal',
-          option: 1,
-          say: 'Venus has no internal heat source of that size. Heat from a planet’s interior is a small fraction of the sunlight it absorbs, except for the giant planets.',
-        },
-        {
-          id: 'albedo',
-          option: 2,
-          say: 'Even with Earth’s albedo, Venus’s equilibrium temperature would be about 299 K, nowhere near 737 K. The gap is far too large to be an albedo error.',
-        },
-      ],
-      hints: [
-        'Compare the temperature the planet radiates to space with the temperature of its ground.',
-      ],
-      because:
-        'The planet as a whole radiates what it absorbs, at 229 K, from high in the atmosphere. The ground is much hotter because a thick atmosphere that absorbs infrared radiation holds back what the ground radiates, so the ground must be hotter for the planet to shed what it absorbs: a greenhouse effect.',
-      tool: BAL({ body: 0 }),
-    },
-    {
-      sid: 'six-bodies',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Is the gap always a greenhouse?',
-      body: `Go through the other bodies. Read the difference for <strong>Mars</strong> (a thin
-             carbon dioxide atmosphere) and for <strong>Jupiter</strong>. Jupiter has no
-             surface: its row compares the model with the temperature at the 1 bar level,
-             and Jupiter also gives off heat of its own.`,
-      fields: [
-        {
-          id: 'mars',
-          label: 'Mars: measured minus equilibrium',
-          unit: 'K',
-          want: '0.2',
-        },
-        {
-          id: 'jupiter',
-          label: 'Jupiter: measured (1 bar) minus equilibrium',
-          unit: 'K',
-          want: '55',
-        },
-      ],
-      validate: v => {
-        if (![v.mars, v.jupiter].every(Number.isFinite)) return null;
-        if (near(v.mars, 0.2, 0.5) && near(v.jupiter, 55.2, 2)) {
-          return {
-            level: 'ok',
-            message:
-              'Mars is within a fraction of a kelvin of its equilibrium temperature, as a very thin atmosphere would allow. Jupiter’s 1 bar level is 55 K above its equilibrium temperature, but Jupiter has no surface and radiates internal heat the model leaves out, so that gap is not a greenhouse measurement.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Mars (2) and then Jupiter (3), each with its own albedo, and read “Measured minus equilibrium”.',
-        };
-      },
-      tool: BAL({ body: 2 }),
-    },
-    {
-      sid: 'one-layer-for-venus',
-      stage: STAGE,
-      type: 'measure',
-      title: 'One layer for Venus?',
-      body: `The simplest greenhouse is <strong>one layer</strong> that lets sunlight through
-             and absorbs a fraction of the infrared, the <em>emissivity</em>. The ground it
-             can warm is at most 2<sup>1/4</sup> = 1.19 times the equilibrium temperature,
-             however thick the layer. Set the planet to <strong>Venus</strong> and the
-             emissivity to 1, the most the layer can do, and read the ground temperature
-             the one-layer model gives.`,
-      fields: [
-        {
-          id: 'ground',
-          label: 'Highest ground temperature one layer can give Venus',
-          unit: 'K',
-          want: '272',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.ground)) return null;
-        if (near(v.ground, 272.4, 1.5)) {
-          return {
-            level: 'ok',
-            message:
-              'At most 272 K, about 2^(1/4) × 229 K. Venus’s surface is 737 K, so no one-layer atmosphere reaches it, whatever its emissivity: the model has no solution there, and the instrument says so. That refusal is the result.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Venus (0), set the emissivity of the layer to 1, then read “Ground temperature, one layer”.',
-        };
-      },
-      tool: GRN({ body: 0, emissivity: 1, tau: 1 }),
-    },
-    {
-      sid: 'gray-depth-for-venus',
-      stage: STAGE,
-      type: 'measure',
-      title: 'One optical depth for Venus',
-      body: `A <strong>gray atmosphere</strong> is a different model: the opacity is the same at
-             every wavelength and the atmosphere has an <strong>optical depth</strong>, a
-             measure of how opaque the whole column is. A thick enough column can warm the
-             ground without limit. With the planet set to <strong>Venus</strong>, read the
-             optical depth that gives the measured surface temperature.`,
-      fields: [
-        {
-          id: 'tau',
-          label: 'Optical depth that gives Venus’s surface temperature',
-          want: '141.6',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.tau)) return null;
-        if (near(v.tau, 141.6, 1.5)) {
-          return {
-            level: 'ok',
-            message:
-              'An optical depth near 142: the atmosphere is about 140 optical depths thick, opaque to infrared at almost every level. Set the optical depth to 141.6 and the ground temperature the model gives is Venus’s 737 K. It is one number fitted to one measurement, and it says nothing about what the atmosphere is made of.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Venus (0) and read “Optical depth that gives the measured temperature”.',
-        };
-      },
-      tool: GRN({ body: 0, tau: 141.6, emissivity: 1 }),
-    },
-    {
-      sid: 'what-you-worked-out',
-      stage: STAGE,
-      type: 'read',
-      title: 'What you worked out',
-      body: `Sunlight alone gives Earth 254 K and Venus 229 K, and the surfaces are at 288 K
-             and 737 K: gaps of 34 K and 508 K. Venus reflects most of its sunlight, so it
-             has the cooler equilibrium temperature and the hotter surface. Mars&rsquo;s gap
-             is a fraction of a kelvin, and Jupiter&rsquo;s is not a greenhouse gap at all.
-             A single absorbing layer cannot give Venus more than 272 K; a gray atmosphere
-             with an optical depth of about 142 can. These are teaching models: they leave
-             out convection, clouds and the wavelength dependence of real opacity, and
-             the one number fitted for Venus is not a measurement of its atmosphere.`,
-      tool: GRN({ body: 0, tau: 141.6, emissivity: 1 }),
-    },
-  ],
-};
-
-// -----------------------------------------------------------------------------
-// 2. Two Greenhouse Models
-// -----------------------------------------------------------------------------
-export const TWO_GREENHOUSE_MODELS = {
-  id: 'two-greenhouse-models',
-  thumbnail: 'images/investigations/two-greenhouse-models.webp',
-  title: 'Two Greenhouse Models',
-  subtitle:
-    'A single layer and a gray atmosphere, the same planets, and why the numbers differ',
-  duration: '10-20 min',
-  level: 'Majors and upper-level astronomy',
-  audience: 'intro',
-  textbook: { chapter: 8, section: '8.3' },
-  courseLevel: 'majors',
-  depths: ['core', 'quantitative', 'advanced'],
-  mathematics: 'algebra',
-  prerequisites: ['why-venus-is-hot'],
-  tags: ['habitability', 'solar-system'],
-  lock: { placement: true, inspector: true },
-  objectives: [
-    'Fit Earth’s surface temperature with a one-layer emissivity and with a gray optical depth, and say why the two numbers differ',
-    'Say what each model’s free number means and what each leaves out',
-    'See which model can reach Venus’s surface temperature and which cannot',
-    'Read the temperature profile of a gray atmosphere and the error of the Eddington approximation',
-  ],
-  steps: [
-    {
-      sid: 'two-models',
-      stage: STAGE,
-      type: 'read',
-      title: 'Two ways to model a greenhouse',
-      body: `Both models start from the same planet: sunlight lands, the planet is in
-             energy balance, and the equilibrium temperature is the temperature it radiates
-             at. They differ in how the atmosphere absorbs the heat from the ground.
-             \n\nThe <strong>one-layer</strong> model is a single sheet with an
-             <em>emissivity</em> between 0 and 1. The <strong>gray</strong> model is a column
-             with an <em>optical depth</em> from the top down and the same opacity at every
-             wavelength, solved here with the Eddington approximation. Each has one free
-             number and neither is the other with another name. You will fit both to Earth,
-             Mars and Venus.`,
-      tool: GRN({ body: 1, tau: 1, emissivity: 0.5 }),
-    },
-    {
-      sid: 'earth-one-layer',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Earth in the one-layer model',
-      body: `With the planet set to <strong>Earth</strong>, read the <strong>emissivity of one
-             layer</strong> that gives Earth&rsquo;s measured surface temperature, 288 K.`,
-      fields: [
-        {
-          id: 'eps',
-          label: 'Emissivity that gives 288 K',
-          want: '0.790',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.eps)) return null;
-        if (near(v.eps, 0.79, 0.01)) {
-          return {
-            level: 'ok',
-            message:
-              'An emissivity of 0.79: one layer absorbing 79 percent of the infrared from below puts the ground at 288 K.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Earth (1) and read “Emissivity of one layer that gives the measured temperature”.',
-        };
-      },
-      tool: GRN({ body: 1, tau: 1, emissivity: 0.79 }),
-    },
-    {
-      sid: 'earth-gray',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Earth in the gray model',
-      body: `Now the gray model. Read the <strong>optical depth</strong> that gives Earth&rsquo;s
-             surface temperature.`,
-      fields: [
-        {
-          id: 'tau',
-          label: 'Optical depth that gives 288 K',
-          want: '0.87',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.tau)) return null;
-        if (near(v.tau, 0.87, 0.02)) {
-          return {
-            level: 'ok',
-            message:
-              'An optical depth of 0.87: the gray column has to be a little under one optical depth thick to put the ground at 288 K.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Earth (1) and read “Optical depth that gives the measured temperature”.',
-        };
-      },
-      tool: GRN({ body: 1, tau: 0.87, emissivity: 0.79 }),
-    },
-    {
-      sid: 'same-planet-different-numbers',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Same planet, different numbers',
-      body: `Earth needs an emissivity of 0.79 in one model and an optical depth of 0.87 in
-             the other.`,
-      prompt: 'Why are the two numbers different?',
-      options: [
-        'They are different quantities: an emissivity is the share one sheet absorbs, and an optical depth sets how opaque a whole column is, layer by layer',
-        'One of the two models is simply wrong for Earth and its number should be ignored',
-        'The emissivity must always equal the optical depth if the models are right',
-        'The optical depth counts clouds and the emissivity does not',
-      ],
-      answer: 0,
-      misconceptions: [
-        {
-          id: 'equal',
-          option: 2,
-          say: 'An emissivity cannot exceed 1, and an optical depth can be 142. They are not the same quantity, and the models agree only at a ground temperature, not in what they say about the atmosphere.',
-        },
-      ],
-      hints: ['What is the largest value each number can take?'],
-      because:
-        'Both reproduce 288 K, and both are fitted to the one measurement. What they claim about the atmosphere is different, and neither has been measured: a number fitted to a surface temperature is not an observation of the atmosphere.',
-      tool: GRN({ body: 1, tau: 0.87, emissivity: 0.79 }),
-    },
-    {
-      sid: 'venus-both',
-      stage: STAGE,
-      type: 'predict',
-      reveal: 'venus-both-try',
-      title: 'Venus in both models',
-      body: `Venus’s surface is 737 K and its equilibrium temperature is 229 K.`,
-      prompt: 'Which model can give Venus’s surface temperature?',
-      options: [
-        'both, each with a suitable emissivity or optical depth',
-        'only the gray model, with a large optical depth',
-        'only the one-layer model, with an emissivity near 1',
-        'neither: sunlight alone cannot do it',
-      ],
-      answer: 1,
-      hints: [
-        'What is the warmest ground one layer can give, as a multiple of the equilibrium temperature?',
-      ],
-      because:
-        'Only the gray model. One layer cannot go above 2^(1/4) = 1.19 times the equilibrium temperature, 272 K for Venus, while a gray atmosphere’s ground temperature keeps rising with its optical depth.',
-      tool: GRN({ body: 0, tau: 1, emissivity: 1 }),
-    },
-    {
-      sid: 'venus-both-try',
-      stage: STAGE,
-      type: 'measure',
-      title: 'Venus: the ceiling and the depth',
-      body: `Set the planet to <strong>Venus</strong>. Read the highest ground temperature one
-             layer can give it (emissivity 1), and the optical depth the gray model needs.`,
-      fields: [
-        {
-          id: 'ceiling',
-          label: 'Highest ground temperature one layer can give Venus',
-          unit: 'K',
-          want: '272',
-        },
-        {
-          id: 'tau',
-          label: 'Optical depth that gives Venus’s surface temperature',
-          want: '141.6',
-        },
-      ],
-      validate: v => {
-        if (![v.ceiling, v.tau].every(Number.isFinite)) return null;
-        if (near(v.ceiling, 272.4, 1.5) && near(v.tau, 141.6, 1.5)) {
-          return {
-            level: 'ok',
-            message:
-              'One layer tops out at 272 K and the instrument reports no emissivity that reaches 737 K. The gray model reaches it with an optical depth near 142. A model with a ceiling can be refused by a planet; refusing is information.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose Venus (0). Set the emissivity to 1 and read “Ground temperature, one layer”, then read “Optical depth that gives the measured temperature”.',
-        };
-      },
-      tool: GRN({ body: 0, tau: 141.6, emissivity: 1 }),
-    },
-    {
-      sid: 'what-you-worked-out',
-      stage: STAGE,
-      type: 'read',
-      title: 'What you worked out',
-      body: `Earth needs an emissivity of 0.79 in the one-layer model and an optical depth
-             of 0.87 in the gray model: two numbers for one planet, because they are two
-             different quantities. Venus needs an optical depth near 142 in the gray model
-             and has no solution in the one-layer model, whose ground cannot exceed 1.19
-             times the equilibrium temperature. Each number is fitted to a single surface
-             temperature; neither is a measurement of the atmosphere. The deeper steps look
-             at Mars, at the profile inside a gray atmosphere, and at where gray opacity
-             stops being a good description.`,
-      tool: GRN({ body: 1, tau: 0.87, emissivity: 0.79 }),
-    },
-  ],
-};
 
 // -----------------------------------------------------------------------------
 // The Sun (Prompt 194 part 2, SUN_KERNEL.md Part 2, D-R10-92)
@@ -567,6 +38,8 @@ export const TWO_GREENHOUSE_MODELS = {
 const SF = (values = {}, hide = []) => ({ id: 'sun-frames', values, hide });
 const SR = (values = {}, hide = []) => ({ id: 'sun-rotation', values, hide });
 const SP = (values = {}, hide = []) => ({ id: 'sun-power', values, hide });
+/** A field read by Take reading from the instrument row `tool` (a reading, not a typed number). */
+const TAKE = (id, label, tool) => ({ id, label, source: { tool } });
 
 export const THE_TURNING_SUN = {
   id: 'the-turning-sun',
@@ -584,6 +57,7 @@ export const THE_TURNING_SUN = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Read the latitude and longitude of a spot from a picture of the Sun, with the uncertainty of placing it, and say why one near the edge is read less well',
     'Follow one spot group over days to a rotation rate and period, and correct it for the Earth’s own motion',
@@ -593,7 +67,6 @@ export const THE_TURNING_SUN = {
   steps: [
     {
       sid: 'fourteen-days',
-      stage: STAGE,
       type: 'read',
       title: 'Fourteen pictures of the Sun',
       body: `On 4 May 2024 the Sun showed a handful of dark <strong>spots</strong>. Over the next
@@ -603,12 +76,14 @@ export const THE_TURNING_SUN = {
              they are not for science analysis, so what you read from them is an instructional
              reading with an uncertainty, not astrometry. The two rings, G1 and G3, are two groups
              marked by the author with a stated rule; nobody else has marked these pictures.
+             \n\nThe pictures are fourteen, 4 to 17 May. The irradiance series that The Sun&rsquo;s Power uses has
+             thirteen rows: six measured days (4 to 9 May) and seven filled rows. NOAA&rsquo;s counts of numbered
+             regions were not retrieved, so nothing here is a count of regions.
              \n\nSet the day to 1 and then to 5 and watch G1, a small spot near the middle of the disc.`,
       tool: SF({ day: 1, x: 452, y: 422, marks: 1 }),
     },
     {
       sid: 'which-way',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Which way do the spots go?',
@@ -626,7 +101,7 @@ export const THE_TURNING_SUN = {
         {
           id: 'stay',
           option: 3,
-          say: 'A spot is at a fixed place on the Sun, and it moves across the picture because the Sun turns. G1 is at 452 pixels across on day 1 and at 912 on day 6.',
+          say: 'A spot is at a fixed place on the Sun, and it moves across the picture because the Sun turns: step the day and watch where G1 is on each.',
         },
       ],
       hints: ['Look at G1’s position across, on day 1 and on day 5.'],
@@ -636,7 +111,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'read-a-position',
-      stage: STAGE,
       type: 'measure',
       title: 'Where on the Sun is G1?',
       body: `A picture shows the Sun flat; what you want is where on the sphere a spot sits. The
@@ -677,11 +151,10 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'how-far-in-three-days',
-      stage: STAGE,
       type: 'measure',
       title: 'How far does it turn in three days?',
       body: `Set the day to <strong>4</strong> and read G1&rsquo;s longitude from the <strong>author&rsquo;s mark</strong>
-             row. Then divide how far it moved, from day 1, by the three days between.`,
+             row. Then work out how far it turns each day, from day 1 to day 4.`,
       fields: [
         {
           id: 'lon4',
@@ -709,33 +182,22 @@ export const THE_TURNING_SUN = {
         return {
           level: 'error',
           message:
-            'Set the day to 4, read the longitude in the “Author’s mark of G1” row, subtract the −7.2 of day 1 and divide by 3.',
+            'Set the day to 4, read the longitude in the “Author’s mark of G1” row, and divide how far it moved since day 1 by the days between.',
         };
       },
       tool: SF({ day: 4, marks: 1 }),
     },
     {
       sid: 'track-the-group',
-      stage: STAGE,
       type: 'measure',
       title: 'The whole track',
-      body: `The second instrument takes all the marks of G1 that are not too close to the edge
-             (six days) and fits a straight line to longitude against time. Read the <strong>synodic
+      body: `Choose <strong>G1</strong> with the first day 1 and the last day 9. The second instrument takes
+             all the marks of G1 that are not too close to the edge (six days) and fits a straight line to longitude against time. Read the <strong>synodic
              rate</strong>, the rate as the Earth sees it, with its uncertainty, and the <strong>synodic
              period</strong>: how long a turn of 360 degrees takes at that rate.`,
       fields: [
-        {
-          id: 'rate',
-          label: 'G1’s synodic rate (degrees a day)',
-          unit: '',
-          want: '13.17',
-        },
-        {
-          id: 'period',
-          label: 'The synodic period',
-          unit: 'd',
-          want: '27.3',
-        },
+        TAKE('rate', 'G1’s synodic rate (degrees a day)', 'synRate'),
+        { ...TAKE('period', 'The synodic period', 'synPeriod'), unit: 'd' },
       ],
       validate: v => {
         if (![v.rate, v.period].every(Number.isFinite)) return null;
@@ -752,16 +214,14 @@ export const THE_TURNING_SUN = {
             'Choose G1 with the first day 1 and the last day 9 and read “Synodic rate” and “Synodic period”.',
         };
       },
-      tool: SR({ group: 0, first: 1, last: 9, limb: 0, mode: 0 }, ['mode']),
+      tool: SR({ group: 1, first: 1, last: 4, limb: 0, mode: 0 }, ['mode']),
     },
     {
       sid: 'longer-or-shorter',
-      stage: STAGE,
       type: 'predict',
       reveal: 'the-sidereal-period',
       title: 'The Sun’s own period',
-      body: `While the spot turned, the Earth moved too, around the Sun in the same direction.
-             The 27.3 days are measured from a moving place.`,
+      body: `Your 27.3 days is the time from a spot facing us to the same spot facing us again.`,
       prompt:
         'The Sun’s own period of rotation, against the stars, will be&hellip;',
       options: [
@@ -771,15 +231,14 @@ export const THE_TURNING_SUN = {
       ],
       answer: 0,
       hints: [
-        'In 27 days the Earth goes about a thirteenth of the way round its orbit, in the same direction as the Sun turns.',
+        'Is the place you look from standing still while the spot turns?',
       ],
       because:
-        'Shorter. The spot has to turn through 360 degrees plus the angle the Earth has gone round in the meantime before it faces us again. The next step takes the Earth’s motion off the rate.',
+        'Shorter. While the spot turned, the Earth moved round the Sun in the same direction, so the spot has to turn through 360 degrees plus the angle the Earth has gone round in the meantime before it faces us again. The 27.3 days were measured from a moving place. The next step takes the Earth’s motion off the rate.',
       tool: SR({ group: 0, first: 1, last: 9 }, ['mode', 'limb']),
     },
     {
       sid: 'the-sidereal-period',
-      stage: STAGE,
       type: 'measure',
       title: 'Against the stars',
       body: `Add the Earth&rsquo;s own motion, about 0.96 degree a day along the Sun&rsquo;s equator, to the
@@ -817,7 +276,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'what-is-a-spot',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What is a sunspot?',
@@ -852,7 +310,6 @@ export const THE_TURNING_SUN = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `You read a spot&rsquo;s place on the Sun from a flat picture, with an uncertainty, followed
@@ -883,48 +340,59 @@ export const THE_SUNS_POWER = {
   prerequisites: [],
   tags: ['solar-system', 'observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'zeros-are-not-data': {
+      to: 'seven-more-rows',
+      release: '3.1',
+      was: {
+        en: 'Be told that the file’s seven further rows are fill values, not measurements, and choose to leave them out of the mean.',
+        es: 'Saber que las siete filas siguientes del archivo son valores de relleno, no medidas, y elegir dejarlas fuera de la media.',
+      },
+    },
+    // Deeper step; the point it made is carried by `the-quoted-uncertainty`, because no published
+    // satellite-era value is cited in the lesson or its sources to compare the result with.
+    'compare-with-the-nominal': {
+      to: null,
+      release: '3.1',
+      was: {
+        en: 'Read how far the luminosity and temperature are from the nominal solar values, 0.00 percent and 0.0 K by construction.',
+        es: 'Leer a cuánto están la luminosidad y la temperatura de los valores solares nominales, 0,00 por ciento y 0,0 K por construcción.',
+      },
+    },
+  },
   objectives: [
     'Bring a flux measured at the Earth to one astronomical unit with the Earth–Sun distance, and say why the correction has to be made',
     'Turn a flux at one astronomical unit into the Sun’s luminosity and effective temperature, and compare it with the Sun of the Color and Temperature investigation',
     'Say what the interval of a mean of daily values does and does not include',
-    'Read a file’s fill values as missing data, not as measurements of zero',
+    'Say what counting a file’s fill rows as measurements of zero would do to a mean, and why they are missing data',
   ],
   steps: [
     {
       sid: 'a-flux-above-the-air',
-      stage: STAGE,
       type: 'read',
       title: 'Sunlight measured above the air',
       body: `The <strong>TSIS-1 TIM</strong> instrument measures the Sun&rsquo;s total irradiance, all the sunlight
              through one square meter facing the Sun, above the atmosphere. The daily values here are from
-             LASP (credit LASP/TSIS-1 TIM team): the six days of 4 to 9 May 2024, the same days as the
-             pictures in The Turning Sun. The file has seven more days after them, but they read 0.0
-             with an uncertainty of 0.0: fill values, not measurements (a later step). The
+             LASP (credit LASP/TSIS-1 TIM team): the six measured days of 4 to 9 May 2024, the first six
+             of the fourteen pictures in The Turning Sun. The file has thirteen rows in all; the
+             instrument covers the six measured days, and the other seven rows come up later. NOAA&rsquo;s
+             region counts for these days were not retrieved. The
              instrument gives the irradiance <strong>at the Earth</strong>, and the Earth is not always the same
              distance from the Sun.`,
       tool: SP({ days: 1, correct: 1 }),
     },
     {
       sid: 'flux-at-one-au',
-      stage: STAGE,
       type: 'measure',
+      prepared: true,
       title: 'Bring it to one astronomical unit',
       body: `Sunlight spreads over a sphere, so the flux falls as the square of the distance. On
              4 May the Earth was 1.00844 AU from the Sun. Read the flux at the Earth and the flux
              brought to <strong>1 AU</strong>: the flux times the distance in AU, squared.`,
       fields: [
-        {
-          id: 'earth',
-          label: 'The flux at the Earth on 4 May (W/m²)',
-          unit: '',
-          want: '1338.90',
-        },
-        {
-          id: 'au',
-          label: 'The flux at 1 AU (W/m²)',
-          unit: '',
-          want: '1361.60',
-        },
+        TAKE('earth', 'The flux at the Earth on 4 May (W/m²)', 'earth'),
+        TAKE('au', 'The flux at 1 AU (W/m²)', 'au'),
       ],
       validate: v => {
         if (![v.earth, v.au].every(Number.isFinite)) return null;
@@ -945,12 +413,12 @@ export const THE_SUNS_POWER = {
     },
     {
       sid: 'power-predict',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'luminosity',
+      reveal: 'forget-the-au',
       title: 'How much power in all?',
-      body: `The Sun sends about 1361 W through every square meter at 1 AU, in every direction. The area of a
-             sphere of radius 1 AU is about 2.8 &times; 10<sup>23</sup> square meters.`,
+      body: `You took the flux at 1 AU: the power through each square meter of a sphere around the Sun, as
+             far from it as the Earth is. The Sun sends that power through every square meter of the
+             sphere, in every direction.`,
       prompt: 'The Sun’s total power, its luminosity, will be about&hellip;',
       options: [
         '4 × 10²⁶ W',
@@ -959,33 +427,24 @@ export const THE_SUNS_POWER = {
         '1361 W, the same as the flux',
       ],
       answer: 0,
-      hints: ['Multiply the flux by the area: 1361 × 2.8 × 10²³.'],
+      hints: [
+        'The flux is the power through one square meter. How many square meters does the whole sphere hold?',
+      ],
       because:
         'About 4 × 10²⁶ W, 400 trillion trillion watts: 1361 W per square meter times 2.8 × 10²³ square meters. The next step reads it from the instrument with every measured day.',
       tool: SP({ days: 6, correct: 1 }),
     },
     {
       sid: 'luminosity',
-      stage: STAGE,
       type: 'measure',
       title: 'The Sun’s luminosity and temperature',
-      body: `Use all six days. The instrument brings each to 1 AU, takes the mean, and multiplies by the
+      body: `Use all six days, with the correction on. The instrument brings each to 1 AU, takes the mean, and multiplies by the
              area of the sphere. The temperature is the one a black surface the size of the Sun
              would need to radiate that power. Read the <strong>luminosity</strong> in units of
              10<sup>26</sup> W and the <strong>effective temperature</strong>.`,
       fields: [
-        {
-          id: 'lum',
-          label: 'The Sun’s luminosity (× 10²⁶ W)',
-          unit: '',
-          want: '3.828',
-        },
-        {
-          id: 'teff',
-          label: 'The effective temperature',
-          unit: 'K',
-          want: '5772',
-        },
+        TAKE('lum', 'The Sun’s luminosity (× 10²⁶ W)', 'lum'),
+        { ...TAKE('teff', 'The effective temperature', 'teff'), unit: 'K' },
       ],
       validate: v => {
         if (![v.lum, v.teff].every(Number.isFinite)) return null;
@@ -1002,15 +461,17 @@ export const THE_SUNS_POWER = {
             'Set the days to 6 with the correction on, and read “The Sun’s luminosity” and “Effective temperature”.',
         };
       },
-      tool: SP({ days: 6, correct: 1 }),
+      tool: SP({ days: 6, correct: 0 }),
     },
     {
       sid: 'forget-the-au',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What if the correction is left out?',
-      body: `Switch the correction off. The luminosity comes out lower. The Earth was between 1.0084 and
+      evidence: [{ step: 'luminosity', field: 'lum' }],
+      compare:
+        'Set your prediction of the Sun’s power beside the luminosity you read: the flux through each square meter at 1 AU, times the 2.8 × 10²³ square meters of a sphere of radius 1 AU, is the Sun’s total power.',
+      body: `Switch the correction off and read the luminosity again. The Earth was between 1.0084 and
              1.0096 AU from the Sun on these days.`,
       prompt: 'Why is it lower, and by how much?',
       options: [
@@ -1035,17 +496,17 @@ export const THE_SUNS_POWER = {
       hints: ['Is the Earth’s distance on these days more or less than 1 AU?'],
       because:
         'The Earth was 0.8 to 1 percent farther than 1 AU, so each flux is about 1.7 to 1.9 percent lower than it would be at 1 AU. Skipping the correction gives a luminosity 1.8 percent too low and a temperature of 5746 K instead of 5772 K.',
-      tool: SP({ days: 6, correct: 0 }),
+      tool: SP({ days: 6, correct: 1 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A flux measured at the Earth is brought to 1 AU with the distance, and six days give 1361.2 W/m<sup>2</sup>
              at 1 AU. Multiplied by the area of a sphere it is a luminosity of 3.828 &times; 10<sup>26</sup> W, and
              a surface of the Sun&rsquo;s size would have to be at 5772 K to radiate it. The correction matters:
-             leaving it out gives a luminosity 1.8 percent too low. The deeper steps look at what the six days
+             leaving it out gives a luminosity 1.8 percent too low. The series has thirteen rows: the six measured
+             days used here, and seven filled rows that are not measurements of the Sun. The deeper steps look at what the six days
              show, how sure the mean is and what it leaves out.`,
       tool: SP({ days: 6, correct: 1 }),
     },
@@ -1062,21 +523,25 @@ export const THE_SUNS_POWER = {
 // rule of the atmosphere family (ATMOSPHERES.md, Atmospheres II): a band is consistent with something under
 // stated assumptions; nothing here names a gas or says what becomes of a
 // planet's air over time.
-const STAGE_BT = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 6000, lumSun: 1.7 }],
-};
-const ECL = (values = {}, hide = []) => ({
+const ECL = (values = {}, more = {}) => ({
   id: 'atmosphere-eclipse',
   values,
-  hide,
+  ...more,
 });
-const PHS = (values = {}, hide = []) => ({
+const PHS = (values = {}, more = {}) => ({
   id: 'atmosphere-phase',
   values,
-  hide,
+  ...more,
 });
+/** Where the albedo opens on the phase steps: far from the albedo of Planet P and of Planet Q. */
+const A0 = 0.2;
+/** Where the blackbody line opens on the day-side steps: far from every temperature the lesson finds. */
+const T0 = 1200;
+/** A hand fit: the answer's state in `values`, a start far from it, and the fit rows of the phase curve withheld. */
+const FIT = (values, start) =>
+  PHS(values, { start, withhold: ['fit', 'bond', 'chi'] });
+/** The step this lesson replaced, with its successor and what it asked, in both languages. */
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 export const HOW_HOT_IS_THE_DAY_SIDE = {
   id: 'how-hot-is-the-day-side',
@@ -1094,6 +559,19 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
   prerequisites: ['why-venus-is-hot'],
   tags: ['exoplanets', 'solar-system'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'planet-y-predict': WAS(
+      'planet-y-first-look',
+      'Predict, from being told that Planet Y has a cooler skin that is opaque in band C, whether band C would read higher, the same, lower or unreadable.',
+      'Predecir, sabiendo que el planeta Y tiene una piel más fría que es opaca en la banda C, si la banda C marcaría más, lo mismo, menos o nada legible.'
+    ),
+    'planet-y': WAS(
+      'planet-y-first-look',
+      'Read the brightness temperature of band C for Planet Y and say how many kelvin cooler it is than Planet X’s 2,094 K.',
+      'Leer la temperatura de brillo de la banda C del planeta Y y decir cuántos kelvin menos es que los 2094 K del planeta X.'
+    ),
+  },
   objectives: [
     'Say what a secondary eclipse depth measures, and why it is a share of the light and not a temperature',
     'Turn an eclipse depth in one band into a brightness temperature, and say what that temperature assumes',
@@ -1103,7 +581,6 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
   steps: [
     {
       sid: 'a-planet-behind-its-star',
-      stage: STAGE_BT,
       type: 'read',
       title: 'A planet behind its star',
       body: `When a planet passes behind its star, the light drops by the planet&rsquo;s own share.
@@ -1117,12 +594,12 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
              \n\nThe depths in this investigation are <strong>synthetic</strong>: generated from
              the model with noise, with the true temperature recorded in a manifest you can
              read at the end. No published table was compared.`,
-      tool: ECL({ dataset: 0, tPlanet: 2090, reflected: 1 }),
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'one-band',
-      stage: STAGE_BT,
       type: 'measure',
+      prepared: true,
       title: 'Planet X: one band',
       body: `Planet X has a radius ratio of 0.12 and a star at 6000 K. With the reflected light
              set to <strong>assume none</strong>, read the <strong>brightness temperature</strong>
@@ -1133,6 +610,7 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
           label: 'Brightness temperature, band C',
           unit: 'K',
           want: '2094',
+          source: { tool: 'btC' },
         },
       ],
       validate: v => {
@@ -1150,15 +628,15 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
             'Choose Planet X, set “Reflected light” to “assume none” and read “Brightness temperature, band C”.',
         };
       },
-      tool: ECL({ dataset: 0, tPlanet: 2090, reflected: 1 }),
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'four-bands',
-      stage: STAGE_BT,
       type: 'measure',
       title: 'Four bands, four temperatures',
-      body: `Planet X is one blackbody, but the four bands do not give one number. Read the
-             <strong>highest</strong> and the <strong>lowest</strong> of the four brightness temperatures.`,
+      body: `Planet X is one planet at one temperature. With the reflected light still set to
+             <strong>assume none</strong>, read the brightness temperature in each of the four bands,
+             and report the <strong>highest</strong> and the <strong>lowest</strong>.`,
       fields: [
         {
           id: 'hi',
@@ -1188,15 +666,14 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
             'Read the four “Brightness temperature” rows for Planet X with the reflected light set to “assume none”, and report the highest and the lowest.',
         };
       },
-      tool: ECL({ dataset: 0, tPlanet: 2090, reflected: 1 }),
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'why-the-scatter',
-      stage: STAGE_BT,
       type: 'question',
       kind: 'choice',
       title: 'Why do the four disagree?',
-      body: `The four brightness temperatures of Planet X run from 2,067 K to 2,171 K.`,
+      body: `The four brightness temperatures you read for Planet X were not the same.`,
       prompt: 'What is the most reasonable reading of that spread?',
       options: [
         'The day side really has four different temperatures, one for each band',
@@ -1221,29 +698,66 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
         'Each depth is quoted with a noise of 40 ppm. How big is that against the depths?',
       ],
       because:
-        'A depth of a few hundred to a few thousand ppm with 40 ppm of noise gives a temperature uncertain by tens of kelvin, so four readings of one blackbody scatter by about that much. The next step fits one temperature to all four.',
-      tool: ECL({ dataset: 0, tPlanet: 2090, reflected: 1 }),
+        'A depth of a few hundred to a few thousand ppm with 40 ppm of noise gives a temperature uncertain by tens of kelvin, so four readings of one blackbody scatter by about that much. The next steps ask whether one temperature fits all four.',
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
+    },
+    {
+      sid: 'one-blackbody-predict',
+      type: 'predict',
+      reveal: 'one-blackbody-compared',
+      title: 'Will one blackbody fit all four?',
+      body: `You will move a blackbody curve until it runs as close as it can to the four depths
+             of Planet X. The instrument reports a chi-square for the curve: how far the depths
+             are from it, in units of their noise.`,
+      prompt: 'How well will the best single temperature fit the four depths?',
+      options: [
+        'Badly: four depths that disagree cannot lie on one curve, and the chi-square will be in the hundreds',
+        'Well: one temperature goes through all four to within about their noise, and the chi-square will be small',
+        'Well, but only if each band is given a temperature of its own',
+        'It cannot be said until the curve is moved',
+      ],
+      answer: 1,
+      hints: [
+        'The four temperatures differ by about as much as their noise allows. What does that say about one curve through all four?',
+      ],
+      because:
+        'Well. The four depths differ by about the noise, so one temperature goes through all four to within it. The next step finds that temperature by hand, and the step after sets your choice beside your own chi-square.',
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'match-by-hand',
-      stage: STAGE_BT,
       type: 'measure',
       title: 'Match the four depths by hand',
       body: `Move <strong>My blackbody temperature</strong> until the curve runs through the four
-             points. The instrument reports a <strong>chi-square</strong>: how far the four depths are
+             points, and keep going until moving it either way makes the chi-square larger. The
+             instrument reports a <strong>chi-square</strong>: how far the four depths are
              from your curve, in units of their noise. It is about 4 or less when a model fits four
-             depths well. Report your temperature and its chi-square.`,
+             depths well. Take the chi-square, and enter the temperature you stopped at.`,
       fields: [
         {
           id: 't',
-          label: 'My blackbody temperature',
+          label: 'The temperature I stopped at',
           unit: 'K',
           want: '2090',
         },
-        { id: 'chi', label: 'Its chi-square', unit: '', want: '6.5' },
+        {
+          id: 'chi',
+          label: 'Its chi-square',
+          unit: '',
+          want: '6.5',
+          source: { tool: 'mine' },
+        },
       ],
-      validate: v => {
+      validate: (v, _ctx, got = {}) => {
         if (![v.t, v.chi].every(Number.isFinite)) return null;
+        const at = got.chi?.s?.tPlanet;
+        if (Number.isFinite(at) && Math.abs(at - v.t) > 15) {
+          return {
+            level: 'warn',
+            message:
+              'The temperature you entered is not the one the slider was at when you took the chi-square. Enter the temperature you read the chi-square at.',
+          };
+        }
         if (near(v.t, 2090, 30) && v.chi >= 5 && v.chi <= 15) {
           return {
             level: 'ok',
@@ -1254,14 +768,29 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
         return {
           level: 'error',
           message:
-            'Move “My blackbody temperature” until the chi-square is at its smallest, near 2,090 K, and report both numbers from the “My blackbody against the four depths” row.',
+            'The chi-square is still falling, or you have gone past its lowest point. Move “My blackbody temperature” in smaller steps until a step either way raises the chi-square, and take the “My blackbody against the four depths” row there.',
         };
       },
-      tool: ECL({ dataset: 0, tPlanet: 1500, reflected: 1 }),
+      tool: ECL(
+        { dataset: 0, tPlanet: 2090, reflected: 1 },
+        { start: { dataset: 0, tPlanet: T0, reflected: 1 } }
+      ),
+    },
+    {
+      sid: 'one-blackbody-compared',
+      type: 'read',
+      title: 'Your choice and your chi-square',
+      body: `Your choice, and the temperature and the chi-square you stopped at, are below.`,
+      evidence: [
+        { step: 'match-by-hand', field: 't' },
+        { step: 'match-by-hand', field: 'chi' },
+      ],
+      compare:
+        'Set your choice beside your own chi-square: a single temperature fits the four bands of Planet X as well as noise allows, which is the standard Planet Y is measured against.',
+      tool: ECL({ dataset: 0, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'reflected-light',
-      stage: STAGE_BT,
       type: 'measure',
       title: 'What if some of that light is reflected?',
       body: `A planet at 8 radii from its star also reflects starlight, at most about
@@ -1291,72 +820,118 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
             'Set “Reflected light” to “allow for it” and count the rows that give a temperature; each one that does not says it is not converted.',
         };
       },
-      tool: ECL({ dataset: 0, tPlanet: 2090, reflected: 0 }),
+      tool: ECL(
+        { dataset: 0, tPlanet: T0, reflected: 0 },
+        { start: { dataset: 0, tPlanet: T0, reflected: 1 } }
+      ),
     },
     {
-      sid: 'planet-y-predict',
-      stage: STAGE_BT,
-      type: 'predict',
-      reveal: 'planet-y',
-      title: 'Planet Y: one band absorbs',
-      body: `Planet Y is Planet X with one change: a cooler skin that is opaque in
-             band C and clear in the other three bands.`,
-      prompt:
-        'Compared with Planet X&rsquo;s 2,094 K, Planet Y&rsquo;s brightness temperature in band C will be&hellip;',
-      options: [
-        'higher, because the skin adds heat',
-        'about the same, because the planet is the same',
-        'lower, because that band sees the cooler skin',
-        'unreadable, because the model always refuses a dip',
-      ],
-      answer: 2,
-      hints: [
-        'Where the skin is opaque, the band shows the skin&rsquo;s temperature, which is 2^(&minus;1/4) of the planet&rsquo;s.',
-      ],
-      because:
-        'The skin is cooler than the planet, so the band that sees it reads cooler. The next step reads how much.',
-      tool: ECL({ dataset: 1, tPlanet: 2090, reflected: 1 }),
-    },
-    {
-      sid: 'planet-y',
-      stage: STAGE_BT,
+      sid: 'planet-y-first-look',
       type: 'measure',
-      title: 'Planet Y: one band reads cooler',
-      body: `Planet Y has the same star and radius ratio. Set the planet to <strong>Planet Y</strong> and the
-             reflected light back to <strong>assume none</strong>. Read the brightness temperature in
-             band C and say how many kelvin cooler it is than Planet X&rsquo;s 2,094 K.`,
+      title: 'Planet Y: Planet X with one change',
+      body: `Planet Y is Planet X with one change. It has the same star and radius ratio. Set the
+             planet to <strong>Planet Y</strong> and the reflected light back to
+             <strong>assume none</strong>. Take the brightness temperature of each of the four bands,
+             and see which band reads low.`,
       fields: [
         {
-          id: 'drop',
-          label: 'Band C of Planet Y, cooler than Planet X’s by',
+          id: 'a',
+          label: 'Band A',
           unit: 'K',
-          want: '314',
+          want: '2171',
+          source: { tool: 'btA' },
+        },
+        {
+          id: 'b',
+          label: 'Band B',
+          unit: 'K',
+          want: '2067',
+          source: { tool: 'btB' },
+        },
+        {
+          id: 'c',
+          label: 'Band C',
+          unit: 'K',
+          want: '1780',
+          source: { tool: 'btC' },
+        },
+        {
+          id: 'd',
+          label: 'Band D',
+          unit: 'K',
+          want: '2088',
+          source: { tool: 'btD' },
         },
       ],
       validate: v => {
-        if (!Number.isFinite(v.drop)) return null;
-        if (near(v.drop, 314, 12)) {
+        if (![v.a, v.b, v.c, v.d].every(Number.isFinite)) return null;
+        if (
+          near(v.c, 1780, 8) &&
+          near(v.a, 2171, 6) &&
+          near(v.b, 2067, 6) &&
+          near(v.d, 2088, 6)
+        ) {
           return {
             level: 'ok',
             message:
-              'Band C reads about 1,780 K, 314 K below Planet X, while the other three bands are unchanged. In this model a band that sees a cooler layer, an isothermal skin at 2^(−1/4) of the planet’s temperature, reads cooler: its depth dips.',
+              'Band C reads about 1,780 K, 314 K below the 2,094 K of Planet X, while bands A, B and D read 2,171, 2,067 and 2,088 K, as before. One band has moved and the other three have not.',
           };
         }
         return {
           level: 'error',
           message:
-            'Choose Planet Y, set “Reflected light” to “assume none”, read band C and subtract it from 2,094 K.',
+            'Choose Planet Y, set “Reflected light” to “assume none” and take the four “Brightness temperature” rows.',
         };
       },
-      tool: ECL({ dataset: 1, tPlanet: 2090, reflected: 1 }),
+      tool: ECL(
+        { dataset: 1, tPlanet: T0, reflected: 1 },
+        { start: { dataset: 0, tPlanet: T0, reflected: 1 } }
+      ),
+    },
+    {
+      sid: 'planet-y-cause',
+      type: 'question',
+      kind: 'choice',
+      title: 'What could make one band read low?',
+      body: `One band of Planet Y reads far below the other three, and the other three have not moved from Planet X.`,
+      prompt: 'What could make a single band read low?',
+      options: [
+        'The light in that band comes from a cooler place than the light in the other three',
+        'That band is a different width, so a blackbody gives it a different temperature',
+        'It is noise: 40 ppm of noise can move one band by this much',
+        'The planet is cooler everywhere, and that band is the only one that shows it',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'band-width',
+          option: 1,
+          say: 'A blackbody gives the same temperature in a wide band as in a narrow one; the model already integrates over each band, and Planet X had the same bands.',
+        },
+        {
+          id: 'noise',
+          option: 2,
+          say: 'Noise moved the four bands of Planet X by about 100 K in all. A drop this size in one band, with the other three unchanged, is not that.',
+        },
+        {
+          id: 'everywhere',
+          option: 3,
+          say: 'A planet that is cooler everywhere would lower every band. Here three bands agree with Planet X, and only one moves.',
+        },
+      ],
+      hints: [
+        'Compare the three bands that did not move with the one that did. What would change one and leave the others?',
+      ],
+      because:
+        'Planet Y is Planet X with a cooler skin that is opaque in band C and clear in the other three bands. Where the skin is opaque, the band shows the skin’s temperature, 2^(−1/4) of the planet’s; in the clear bands the planet shows through. That is what the model builds in, and what the next steps test.',
+      tool: ECL({ dataset: 1, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'what-a-dip-says',
-      stage: STAGE_BT,
       type: 'question',
       kind: 'choice',
       title: 'What does the dip say?',
-      body: `One band of Planet Y reads 314 K cooler than the others.`,
+      body: `Band C of Planet Y reads cooler than the other three.`,
       prompt: 'What is the most reasonable reading?',
       options: [
         'The day side is cooler everywhere, so every band should dip together',
@@ -1387,11 +962,10 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
       ],
       because:
         'The model puts one isothermal skin over the planet. Where the skin is opaque the band shows the skin’s lower temperature. That reproduces the dip, and so could other things; the data are one depth in one band, and say nothing about what the absorber is.',
-      tool: ECL({ dataset: 1, tPlanet: 2090, reflected: 1 }),
+      tool: ECL({ dataset: 1, tPlanet: T0, reflected: 1 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE_BT,
       type: 'read',
       title: 'What you worked out',
       body: `An eclipse depth is a share of the light, a few thousand ppm for a hot Jupiter. In one
@@ -1402,7 +976,7 @@ export const HOW_HOT_IS_THE_DAY_SIDE = {
              layer in that band under a one-skin model; it does not name the absorber. The depths
              were synthetic, generated from a planet at 2,100 K with a recorded noise, and no
              published table was compared.`,
-      tool: ECL({ dataset: 1, tPlanet: 2090, reflected: 1 }),
+      tool: ECL({ dataset: 1, tPlanet: T0, reflected: 1 }),
     },
   ],
 };
@@ -1422,6 +996,19 @@ export const PHASES_AND_ALBEDO = {
   prerequisites: ['phases-and-eclipses'],
   tags: ['exoplanets', 'solar-system'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'planet-q': WAS(
+      'planet-q-best-fit',
+      'Read the chi-square of the best Lambert fit to Planet Q and the degrees of freedom, and see that the instrument returns no albedo.',
+      'Leer el chi cuadrado del mejor ajuste de Lambert al planeta Q y los grados de libertad, y ver que el instrumento no da albedo.'
+    ),
+    'another-sphere': WAS(
+      'why-another-factor',
+      'Read that a Lommel-Seeliger sphere has a phase integral of 1.64, not 3/2, so the factor between the two albedos belongs to the surface.',
+      'Leer que una esfera de Lommel-Seeliger tiene una integral de fase de 1,64 y no 3/2, así que el factor entre los dos albedos es propio de la superficie.'
+    ),
+  },
   objectives: [
     'Say why the light a planet reflects follows its phase, as the Moon’s does',
     'Read a geometric albedo from a phase curve and turn it into the Bond albedo of a Lambert sphere',
@@ -1431,7 +1018,6 @@ export const PHASES_AND_ALBEDO = {
   steps: [
     {
       sid: 'reflected-light-has-phases',
-      stage: STAGE_BT,
       type: 'read',
       title: 'Light that follows the phase',
       body: `A planet shines by reflected starlight, so what we see changes with its phase, as the
@@ -1441,28 +1027,79 @@ export const PHASES_AND_ALBEDO = {
              the curve has one shape, and its height is the <strong>geometric albedo</strong>.
              \n\nThe curves here are <strong>synthetic</strong>: generated from a model with noise,
              with the truth recorded in a manifest. No published table was compared.`,
-      tool: PHS({ dataset: 0, albedo: 0.2 }),
+      tool: FIT({ dataset: 0, albedo: 0.35 }, { dataset: 0, albedo: A0 }),
+    },
+    {
+      sid: 'match-by-hand',
+      type: 'measure',
+      title: 'Match the curve by hand',
+      body: `Set the planet to <strong>Planet P</strong> and move <strong>My geometric albedo</strong>
+             until the curve runs through the points. Keep going until moving it either way makes the
+             chi-square larger: you decide when more movement has stopped helping. The instrument
+             reports a chi-square for your albedo; for 24 points it is about 23 when a model fits.
+             Take the chi-square, and enter the albedo you stopped at.`,
+      fields: [
+        {
+          id: 'ag',
+          label: 'The albedo I stopped at',
+          unit: '',
+          want: '0.35',
+        },
+        {
+          id: 'chi',
+          label: 'Its chi-square',
+          unit: '',
+          want: '31.2',
+          source: { tool: 'mine' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.ag, v.chi].every(Number.isFinite)) return null;
+        const at = got.chi?.s?.albedo;
+        if (Number.isFinite(at) && Math.abs(at - v.ag) > 0.015) {
+          return {
+            level: 'warn',
+            message:
+              'The albedo you entered is not the one the slider was at when you took the chi-square. Enter the albedo you read the chi-square at.',
+          };
+        }
+        if (near(v.ag, 0.35, 0.015) && v.chi >= 28 && v.chi <= 45) {
+          return {
+            level: 'ok',
+            message:
+              'The least chi-square is 31.2 at an albedo of 0.35, a little above the 23 expected for 24 points: it is what one Lambert curve gives with this noise. Moving 0.05 either way raises it to 186 and 191, so the curve fixes the albedo.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'The chi-square is still falling, or you have gone past its lowest point. Move “My geometric albedo” in steps of 0.01 until a step either way raises the chi-square, and take the “My albedo against the curve” row there.',
+        };
+      },
+      tool: FIT({ dataset: 0, albedo: 0.35 }, { dataset: 0, albedo: A0 }),
     },
     {
       sid: 'full-phase-albedo',
-      stage: STAGE_BT,
       type: 'measure',
+      prepared: true,
       title: 'Planet P: the albedo that fits',
       body: `Planet P sits 10 planet radii from its star. The instrument fits a Lambert sphere
              to its 24 points. Read the <strong>geometric albedo that fits</strong> and the
-             <strong>Bond albedo</strong> of that sphere.`,
+             <strong>Bond albedo</strong> of that sphere, and set the first beside the albedo you found by hand.`,
       fields: [
         {
           id: 'ag',
           label: 'Geometric albedo of the Lambert sphere that fits',
           unit: '',
           want: '0.35',
+          source: { tool: 'fit' },
         },
         {
           id: 'ab',
           label: 'Bond albedo of that sphere',
           unit: '',
           want: '0.52',
+          source: { tool: 'bond' },
         },
       ],
       validate: v => {
@@ -1480,15 +1117,14 @@ export const PHASES_AND_ALBEDO = {
             'Choose Planet P and read “Geometric albedo of a Lambert sphere that fits” and “Bond albedo of that Lambert sphere”.',
         };
       },
-      tool: PHS({ dataset: 0, albedo: 0.35 }),
+      tool: PHS({ dataset: 0, albedo: A0 }),
     },
     {
       sid: 'why-three-halves',
-      stage: STAGE_BT,
       type: 'question',
       kind: 'choice',
       title: 'Why is the Bond albedo larger?',
-      body: `For Planet P the Bond albedo is 0.52 and the geometric albedo 0.35.`,
+      body: `The Bond albedo the instrument gives for Planet P is not the same number as the geometric albedo you found by hand.`,
       prompt: 'Why are they different?',
       options: [
         'The geometric albedo is the brightness at full phase against a flat white disc; the Bond albedo counts the light sent in every direction, and a Lambert sphere sends 3/2 as much in all directions as its full-phase brightness suggests',
@@ -1519,42 +1155,12 @@ export const PHASES_AND_ALBEDO = {
       ],
       because:
         'The Bond albedo is the geometric albedo times the phase integral, 3/2 for a Lambert sphere. It rests on the assumption that the surface scatters like one.',
-      tool: PHS({ dataset: 0, albedo: 0.35 }),
-    },
-    {
-      sid: 'match-by-hand',
-      stage: STAGE_BT,
-      type: 'measure',
-      title: 'Match the curve by hand',
-      body: `Move <strong>My geometric albedo</strong> until the curve runs through the points. The
-             instrument reports a chi-square for your albedo: for 24 points it is about 23 when a
-             model fits. Report your albedo and its chi-square.`,
-      fields: [
-        { id: 'ag', label: 'My geometric albedo', unit: '', want: '0.35' },
-        { id: 'chi', label: 'Its chi-square', unit: '', want: '31.2' },
-      ],
-      validate: v => {
-        if (![v.ag, v.chi].every(Number.isFinite)) return null;
-        if (near(v.ag, 0.35, 0.015) && v.chi >= 28 && v.chi <= 45) {
-          return {
-            level: 'ok',
-            message:
-              'The least chi-square is 31.2 at an albedo of 0.35, a little above the 23 expected for 24 points: it is what one Lambert curve gives with this noise. Moving 0.05 either way raises it to 186 and 191, so the curve fixes the albedo.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Move “My geometric albedo” until the chi-square is at its smallest, near 0.35, and report both numbers from the “My albedo against the curve” row.',
-        };
-      },
-      tool: PHS({ dataset: 0, albedo: 0.2 }),
+      tool: PHS({ dataset: 0, albedo: A0 }),
     },
     {
       sid: 'planet-q-predict',
-      stage: STAGE_BT,
       type: 'predict',
-      reveal: 'planet-q',
+      reveal: 'planet-q-compared',
       title: 'Planet Q looks the same',
       body: `Planet Q is at the same distance and its curve rises and falls in much the same way.
              Its noise is the same as Planet P&rsquo;s.`,
@@ -1562,61 +1168,92 @@ export const PHASES_AND_ALBEDO = {
       options: [
         'Yes: any curve that rises toward full phase is a Lambert sphere',
         'Yes, with a different albedo',
-        'No: the shape is slightly different from a Lambert sphere’s, and 24 points at this noise are enough to show it',
+        'No: the shape is slightly different from a Lambert sphere’s, and the points at this noise are enough to show it',
         'It cannot be said: a fit never says a model is wrong',
       ],
       answer: 2,
       hints: [
-        'Compare the fit’s chi-square with the 0.99 quantile of chi-square for 23 degrees of freedom, about 41.7.',
+        'Think of the chi-square you reached for Planet P and what it told you about a model that fits. What would a model that does not fit give?',
       ],
       because:
-        'The shape of Planet Q’s curve is that of another kind of sphere, and the 24 points are precise enough to show it. The next step reads the chi-square.',
-      tool: PHS({ dataset: 1, albedo: 0.35 }),
+        'The shape of Planet Q’s curve is that of another kind of sphere, and the points are precise enough to show it. The next step fits it by hand, and the step after sets your choice beside your own lowest chi-square.',
+      tool: FIT({ dataset: 1, albedo: 0.35 }, { dataset: 1, albedo: A0 }),
     },
     {
-      sid: 'planet-q',
-      stage: STAGE_BT,
+      sid: 'planet-q-best-fit',
       type: 'measure',
-      title: 'Planet Q: no albedo',
-      body: `Set the planet to <strong>Planet Q</strong>. Read the chi-square of the best
-             Lambert fit and the degrees of freedom, and see what the instrument returns for the albedo.`,
+      title: 'Planet Q: the best you can do',
+      body: `Set the planet to <strong>Planet Q</strong> and move <strong>My geometric albedo</strong>
+             to the lowest chi-square you can reach. Keep going until moving it either way makes the
+             chi-square larger. Take the chi-square, and enter the albedo you stopped at.`,
       fields: [
         {
+          id: 'ag',
+          label: 'The albedo I stopped at',
+          unit: '',
+          want: '0.35',
+        },
+        {
           id: 'chi',
-          label: 'Chi-square of the best Lambert fit',
+          label: 'Its chi-square',
           unit: '',
           want: '82',
+          source: { tool: 'mine' },
         },
-        { id: 'dof', label: 'Degrees of freedom', unit: '', want: '23' },
       ],
-      validate: v => {
-        if (![v.chi, v.dof].every(Number.isFinite)) return null;
-        if (near(v.chi, 82, 1.5) && v.dof === 23) {
+      validate: (v, _ctx, got = {}) => {
+        if (![v.ag, v.chi].every(Number.isFinite)) return null;
+        const at = got.chi?.s?.albedo;
+        if (Number.isFinite(at) && Math.abs(at - v.ag) > 0.015) {
+          return {
+            level: 'warn',
+            message:
+              'The albedo you entered is not the one the slider was at when you took the chi-square. Enter the albedo you read the chi-square at.',
+          };
+        }
+        if (near(v.ag, 0.35, 0.02) && v.chi >= 81 && v.chi <= 87) {
           return {
             level: 'ok',
             message:
-              '82 for 23 degrees of freedom, far above the 41.7 that a true Lambert sphere stays under 99 times in 100. The model returns no albedo: a number would only be the albedo of a Lambert sphere, and this planet is not one. The curve is generated from a Lommel-Seeliger sphere, which is in the manifest.',
+              'About 82, and no albedo takes it lower. A curve that a model describes would come near 23; this one stays far above it however you move the albedo, so the height is not what is wrong: the shape is. The next step sets your choice beside your own lowest chi-square.',
           };
         }
         return {
           level: 'error',
           message:
-            'Choose Planet Q and read the “Fit against the curve” row: the chi-square and the degrees of freedom.',
+            'That is not yet the lowest chi-square. Choose Planet Q, then move “My geometric albedo” in steps of 0.01 until a step either way raises the chi-square, and take the “My albedo against the curve” row there.',
         };
       },
-      tool: PHS({ dataset: 1, albedo: 0.35 }),
+      tool: FIT({ dataset: 1, albedo: 0.35 }, { dataset: 1, albedo: A0 }),
+    },
+    {
+      sid: 'planet-q-compared',
+      type: 'read',
+      title: 'Your choice and your lowest chi-square',
+      body: `Your choice, and the albedo and the chi-square you stopped at, are below. The instrument
+             fits Planet Q in the same way and reads 82 for 23 degrees of freedom, far above the 41.7
+             that a true Lambert sphere stays under 99 times in 100, so it returns no albedo: a number
+             would only be the albedo of a Lambert sphere, and this planet is not one. The curve is
+             generated from a Lommel-Seeliger sphere, which is in the manifest.`,
+      evidence: [
+        { step: 'planet-q-best-fit', field: 'ag' },
+        { step: 'planet-q-best-fit', field: 'chi' },
+      ],
+      compare:
+        'Set your choice beside your own lowest chi-square: a curve of nearly the same shape can fail at the precise points, and the instrument’s refusal is the same finding you reached by hand.',
+      tool: PHS({ dataset: 1, albedo: A0 }),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE_BT,
       type: 'read',
       title: 'What you worked out',
       body: `Reflected light follows the phase. A Lambert sphere gives a curve of one shape whose
              height is the geometric albedo, 0.35 for Planet P, and the Bond albedo is 3/2 of it, 0.52.
-             The albedo found is the albedo of a Lambert sphere: where a curve is not Lambertian, as
-             Planet Q&rsquo;s is not, the model returns no albedo and says so. Both planets were synthetic,
-             with the truth recorded, and no published table was compared.`,
-      tool: PHS({ dataset: 1, albedo: 0.35 }),
+             You found the albedo by moving it until the chi-square stopped falling. The albedo found is
+             the albedo of a Lambert sphere: where a curve is not Lambertian, as Planet Q&rsquo;s is not,
+             no albedo gets the chi-square down, and the model returns no albedo and says so. Both planets
+             were synthetic, with the truth recorded, and no published table was compared.`,
+      tool: PHS({ dataset: 1, albedo: A0 }),
     },
   ],
 };

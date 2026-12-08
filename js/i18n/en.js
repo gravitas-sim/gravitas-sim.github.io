@@ -183,7 +183,7 @@ export const EN = {
   'rail.stopwatchMark.hint': 'Start timing from now',
   'rail.stopwatchStop.hint': 'Freeze the current reading',
   'rail.stopwatchLatch.hint':
-    "Latch onto the selected body's periapsis passages, so each lap is one orbit measured from closest approach",
+    "Latch onto the selected body's orbit, so each lap is one orbit: measured from closest approach where the orbit has one, and once around where it is nearly circular",
   'rail.stopwatchReset.hint': 'Back to zero',
   'rail.record.hint':
     'Record a clip of the simulation as it runs: an MP4 where the browser can encode one, a WebM where it cannot. The scenario name, the scale bar and the simulated clock are burned into every frame, so the clip documents itself in a slide. Recording stops itself at 3 minutes or 80 MB, whichever comes first.',
@@ -591,6 +591,13 @@ export const EN = {
     'Surface markings, when it is large on screen: illustration.',
   'inspector.light.bands':
     'Bands and flattening, when it is large on screen: illustration.',
+  'inspector.light.locked':
+    'One face always looks toward {primary}, and the markings follow it (modeled).',
+  'inspector.light.earth': 'Ocean, land and clouds: illustration.',
+  'inspector.light.moon': 'Maria and crater patterns: illustration.',
+  'inspector.light.defaultColor':
+    'Its color is a default for this kind of world: illustration.',
+  'inspector.light.noSpin': 'No rotation is drawn.',
   // The black hole's "Appearance and environment" disclosure. Everything in it
   // is a display choice; the rows above it are computed from the mass.
   'inspector.bh.appearance': 'Appearance and environment',
@@ -866,7 +873,7 @@ export const EN = {
   'settings.label.showBhJets': 'Show BH Jets',
   'settings.label.starDensity': 'Star Field Density',
   'settings.label.showAmbientLighting': 'Ambient Lighting',
-  'settings.label.dynamicObjectProperties': 'Dynamic Object Colors',
+  'settings.label.dynamicObjectProperties': 'Color shift near black holes',
   'settings.label.planetBaseColor': 'Planet Trail Color',
   'settings.label.interactiveAdd': 'Interactive Add',
   'settings.label.followMode': 'Follow Mode',
@@ -1505,4 +1512,10 @@ export const EN = {
     'Reload to finish updating. Your place in the investigation is kept.',
   'update.dismiss.label': 'Not now',
   'update.dismiss.hint': 'Keep the current version for now',
+  // The two sentences of the black hole conventions that a scene with holes needs
+  // before anything is selected (js/bodyDraw.js); the rest are in ./en.bhConventions.js.
+  'bhConv.lowTier':
+    'Low quality tier: the star displacement around compact objects and the wave overlay are off, and the black hole disk is drawn plainly, to keep the frame rate',
+  'bhConv.summary.short':
+    'Black holes here are drawn with conventions: the horizon and disk are compressed in size, the bright side is a bounded model, and colors, jets and the star displacement are illustration. Nothing relativistic is shown. Select a black hole for the full list',
 };

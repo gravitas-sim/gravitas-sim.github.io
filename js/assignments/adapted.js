@@ -32,7 +32,12 @@ import { noteFor, readAdaptation, repin, whatChanged } from './adapt.js';
 import { ensureAdaptMessages } from './adaptText.js';
 import { packageBinding } from './pinning.js';
 import { lessonProvider } from './provider.js';
-import { revisedSteps, revisionSentence } from './revisionText.js';
+import {
+  movedSentence,
+  revisedSteps,
+  revisionSentence,
+} from './revisionText.js';
+import { retiredTo } from '../data/retiredInvestigations.js';
 
 /** What the page is showing now: set by show(), read by the one observer. */
 const now = { id: null, x: {}, binding: () => null, active: () => null };
@@ -96,7 +101,7 @@ async function report(assignment, lesson) {
   const resolution = stepBindings(assignment, lesson, stepFingerprint);
   const pin = packageBinding(assignment, lessonProvider(assignment.l));
   const changes = whatChanged(assignment, lesson, resolution, pin);
-  if (!changes.any) return null;
+  if (!changes.any && !retiredTo(assignment.l)) return null;
 
   const box = document.createElement('section');
   box.id = 'adaptReport';
@@ -112,6 +117,13 @@ async function report(assignment, lesson) {
   // A step the lesson revised under a new id is said in words, with its
   // successor offered (./revisionText.js); only steps gone for no recorded
   // reason are listed by id as removed.
+  const moved = retiredTo(assignment.l);
+  if (moved) {
+    const notice = para(movedSentence(moved, lesson.title, getLocale()));
+    notice.className = 'adapt-revised';
+    notice.setAttribute('role', 'note');
+    box.append(notice);
+  }
   const revised = revisedSteps(assignment, lesson);
   const said = new Set(revised.map(r => r.sid));
   for (const r of revised) {

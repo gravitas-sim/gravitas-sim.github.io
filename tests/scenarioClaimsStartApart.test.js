@@ -31,18 +31,20 @@ const SEEDS = ['audit', 'audit-2', 1, 2];
 // built at the base of this change (v4 8cb959481, revision 1 not yet a
 // revision), under seed 1 and seed 'audit'. A link or lesson made before the
 // correction means these worlds.
+// Re-recorded after the pulsar status rule (D-R4-471-03): the neutron stars' flags
+// are the only fields that differ from the v3.0 world these digests came from.
 const V3 = {
   'supermassive-bh': {
     1: { bodies: 'ee24cbbb', settings: '62d139d3', n: 156 },
     audit: { bodies: '2a4a86ec', settings: '62d139d3', n: 156 },
   },
   'stellar-graveyard': {
-    1: { bodies: 'ce5d66ee', settings: 'b798f920', n: 229 },
-    audit: { bodies: '7ee46a5b', settings: 'b798f920', n: 229 },
+    1: { bodies: 'b496f032', settings: 'b798f920', n: 229 },
+    audit: { bodies: '4465b0a9', settings: 'b798f920', n: 229 },
   },
   'compact-object-zoo': {
-    1: { bodies: 'd063189a', settings: '33d383da', n: 66 },
-    audit: { bodies: 'e807003f', settings: '33d383da', n: 66 },
+    1: { bodies: '4ff143d6', settings: '33d383da', n: 66 },
+    audit: { bodies: '4e6056b5', settings: '33d383da', n: 66 },
   },
   'micro-bh-swarm': {
     1: { bodies: '34ab87ba', settings: 'eaaf076a', n: 220 },

@@ -5,8 +5,9 @@
 // call sites in the forward models, the noise models and the kernels onto named
 // streams (js/random/streams.js) and must not change one draw. The proof runs in
 // one process: tests/fixtures/seedingLegacy/ holds the ten modules as v3 had them
-// at 9847b6e5 (verbatim, only the import specifiers rewritten to reach the
-// unchanged modules), and every probe below is called through the legacy set and
+// at 9847b6e5 and, as v4 had them before they moved too, js/rvSchedule.js,
+// js/rvSurvey.js and js/inference/rvMonteCarlo.js (verbatim, only the import
+// specifiers rewritten to reach the unchanged modules), and every probe below is called through the legacy set and
 // through the current one with thirteen kinds of seed, the odd ones included (a
 // number that is not an integer, a negative one, NaN, null, undefined, the empty
 // text, a word with an accent). The two answers are compared number by number
@@ -52,6 +53,9 @@ export async function loadSites(which) {
     survey,
     gw,
     light,
+    schedule,
+    rvSurvey,
+    rvMonteCarlo,
   ] = await Promise.all([
     get('inference/synthetic.js'),
     // v3's own file; now the same function is defined in microlensing.js
@@ -68,6 +72,9 @@ export async function loadSites(which) {
     get('survey/model.js'),
     get('gw/noise.js'),
     get('light/model.js'),
+    get('rvSchedule.js'),
+    get('rvSurvey.js'),
+    get('inference/rvMonteCarlo.js'),
   ]);
   return {
     synthetic,
@@ -80,6 +87,9 @@ export async function loadSites(which) {
     survey,
     gw,
     light,
+    schedule,
+    rvSurvey,
+    rvMonteCarlo,
   };
 }
 
@@ -163,6 +173,28 @@ export const PROBES = [
     'light.syntheticFlux',
     [0, 1, 2202, 3308, 4294967295, -5],
     (m, s) => m.light.syntheticFlux(grid, { vKmS: 50, snr: 30, seed: s }),
+  ],
+  [
+    'rvSchedule.planSchedule',
+    SEEDS,
+    (m, s) =>
+      m.schedule.planSchedule({
+        kind: 'irregular',
+        epochs: 24,
+        baselineDays: 10,
+        jitter: 0.3,
+        seed: s,
+      }),
+  ],
+  [
+    'rvSurvey.gaussianAt',
+    SEEDS,
+    (m, s) => Array.from({ length: 12 }, (_, i) => m.rvSurvey.gaussianAt(s, i)),
+  ],
+  [
+    'rvMonteCarlo.gaussianStream',
+    SEEDS,
+    (m, s) => draws(m.rvMonteCarlo.gaussianStream(s)),
   ],
 ];
 

@@ -22,14 +22,27 @@ import {
   white_dwarfs,
 } from './physics.js';
 import { canRecordClips, sceneFrame } from './utils.js';
-import { state, SETTINGS, current_scenario_name, command } from './appState.js';
+import {
+  state,
+  SETTINGS,
+  current_scenario_name,
+  command,
+  registerCommands,
+} from './appState.js';
 import { solveKepler } from './orbital.js';
 import { t, registerMessages, onLocaleChange } from './i18n/index.js';
 import { scenarioTitle } from './i18n/scenario.js';
 import {
   SCENARIO_SOURCES,
+  bodyById,
+  protractorReading,
+  protractorText,
+  rulerReading,
+  sandboxToolState,
   setCaptureMode,
   isToolActive,
+  stopwatchRows,
+  stopwatchStep,
   stopwatchTarget,
   toggleTool,
   latchStopwatchTo,
@@ -606,6 +619,52 @@ const toggleRecording = async () => {
 let stopwatchControls = null;
 let stopwatchLatchBtn = null;
 
+/**
+ * The measure kit's buttons (the ones that keep a reading and the plot against
+ * time) are made the first time the Tools section is opened, by a file fetched
+ * then (js/sandboxKitUi.js), so a page that never opens it carries neither.
+ */
+function wireKit() {
+  // What the kit's own files read of the tools: handed over here, not imported
+  // by them, so the build keeps this file's neighbours in one piece.
+  registerCommands({
+    sandboxTools: () => ({
+      bodyById,
+      isToolActive,
+      protractorReading,
+      protractorText,
+      rulerReading,
+      sandboxToolState,
+      stopwatchRows,
+      stopwatchStep,
+      stopwatchTarget,
+    }),
+  });
+  const toggle = document.getElementById('railTools');
+  if (!toggle) return;
+  // The page's markup says the section is open until the rail has chosen which
+  // section to show, so the opening is watched for, not assumed.
+  const open = () => toggle.getAttribute('aria-expanded') === 'true';
+  let started = false;
+  const watch = new MutationObserver(() => open() && start());
+  const start = () => {
+    if (started) return;
+    started = true;
+    watch.disconnect();
+    import('./sandboxKitUi.js').then(
+      m => m.makeKit(),
+      () => {}
+    );
+  };
+  watch.observe(toggle, {
+    attributes: true,
+    attributeFilter: ['aria-expanded'],
+  });
+  // A section the rail left open (a kept choice) never changes: look once
+  // after it has settled.
+  setTimeout(() => open() && start(), 1500);
+}
+
 /** Push the tools' state back onto their buttons. */
 const syncToolButtons = () => {
   const pairs = [
@@ -797,6 +856,7 @@ export function initCaptureMeasure(ctx) {
     stopwatch().reset();
     latchStopwatchTo(selected);
   });
+  wireKit();
   syncToolButtons();
 }
 

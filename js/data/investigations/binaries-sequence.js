@@ -11,6 +11,11 @@
 // js/inference/binaries.js and the inference core). Every step carries a `sid`, an
 // opaque stable id that student progress is keyed by.
 //
+// The panel opens neutral: two stars of the same size and the same surface
+// brightness, seen exactly edge on. The student moves one slider at a time and
+// reads what the two eclipses do. The canvas is quiet: the stars a stage would
+// draw do not follow the sliders, and an eclipse seen edge on has nothing to show.
+//
 // Every data set is synthetic and says so, with its truth stated in the panel. The
 // model is two spheres on a Kepler orbit and nothing else (BINARIES.md).
 // =============================================================================
@@ -18,27 +23,20 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'The hotter star', teffK: 6500, lumSun: 2 },
-    { role: 'star', name: 'The cooler star', teffK: 5200, lumSun: 0.5 },
-  ],
+/** The curve panel as it opens: equal stars, equal surface brightness, edge on. */
+const OPEN = {
+  rsum: 0.19,
+  k: 1,
+  inc: 90,
+  J: 1,
+  ecosw: 0,
+  esinw: 0,
+  data: 0,
 };
-/** The curve panel, the survey system (nearly edge on) unless a step sets another. */
-const CURVE = (values = {}) => ({
+const CURVE = (values = {}, more = {}) => ({
   id: 'eclipse-curve',
-  values: {
-    rsum: 0.19,
-    k: 0.75,
-    inc: 89.5,
-    J: 0.55,
-    ecosw: 0,
-    esinw: 0,
-    data: 0,
-    ...values,
-  },
+  values: { ...OPEN, ...values },
+  ...more,
 });
 /** The fit panel on a data set (0 the unequal pair, 1 the eccentric pair, 2 the grazing pair, 3 the spotted pair). */
 const FIT = (values = {}) => ({
@@ -55,13 +53,41 @@ const ECC = {
   data: 2,
 };
 
+/** The step this lesson replaced, with its successor and what it asked, in both languages. */
+const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
+/** A slider the student's two runs were taken at: the controls at the moment a reading was taken, by field. */
+const ranAt = (got, fields) => fields.map(f => got[f]?.s);
+/** Whether every control but the named ones sits where the panel opened, in the readings' own record. */
+const heldAt = (states, moved) =>
+  states.every(
+    s =>
+      !s ||
+      Object.entries(OPEN).every(
+        ([c, x]) =>
+          moved.includes(c) || !Number.isFinite(s[c]) || near(s[c], x, 1e-6)
+      )
+  );
+
+/** The six readings of the brightness step, as the evidence a later step sets beside them. */
+const BRIGHTNESS_RUNS = ['j1', 'p1', 's1', 'j2', 'p2', 's2'].map(field => ({
+  step: 'set-the-brightness-ratio',
+  field,
+}));
+
+/** The six readings of the radius-ratio step, as the evidence a later step sets beside a prediction. */
+const RADIUS_RUNS = ['k1', 'p1', 's1', 'k2', 'p2', 's2'].map(field => ({
+  step: 'which-dip-is-flat',
+  field,
+}));
+
 export const TWO_STARS_ECLIPSING = {
   id: 'two-stars-eclipsing',
   thumbnail: 'images/investigations/two-stars-eclipsing.webp',
   title: 'Two Stars Eclipsing',
   subtitle:
-    'Read two eclipses to tell which star is hotter and which is larger, fit the stars’ sizes as fractions of their orbit, and see what a fit can and cannot fix',
-  duration: '12-24 min',
+    'Set the brightness, the sizes and the tilt of two eclipsing stars and see which eclipse is deeper, which is flat and when they vanish, then fit the stars’ sizes as fractions of their orbit and see what a fit can and cannot fix',
+  duration: '18-30 min',
   level: 'Introductory astronomy',
   audience: 'intro',
   textbook: { chapter: 18, section: null },
@@ -71,8 +97,22 @@ export const TWO_STARS_ECLIPSING = {
   tags: ['observing', 'stars'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
+  retired: {
+    'the-two-depths': WAS(
+      'set-the-brightness-ratio',
+      'In the panel with the settings it opens with, read the depth of the primary and of the secondary eclipse, in percent of the light of the pair.',
+      'En el panel con los valores con que se abre, leer la profundidad del eclipse primario y del secundario, en porcentaje de la luz del par.'
+    ),
+    'the-flat-bottom': WAS(
+      'which-dip-is-flat',
+      'Say what the flat bottom of the secondary eclipse tells you, from a choice of four answers.',
+      'Decir qué indica el fondo plano del eclipse secundario, entre cuatro respuestas.'
+    ),
+  },
   objectives: [
-    'Say which star is hotter from which eclipse is deeper, and which is smaller from which eclipse has a flat bottom',
+    'Set the surface brightness of two stars and say which eclipse is deeper: the one that hides the hotter star',
+    'Set the radius ratio and say which eclipse has the flat bottom: the one that hides the smaller star',
     'Read the depths of the two eclipses and say what the secondary’s phase says about the orbit',
     'Say why eclipses give radii as fractions of the orbit and not masses',
     'Say that a fit returns a number whether or not the data fix it, and read the panel’s statement of which parameters they do not',
@@ -80,7 +120,7 @@ export const TWO_STARS_ECLIPSING = {
   steps: [
     {
       sid: 'two-stars-one-orbit',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'Two stars, one orbit',
       body: `Two stars circle each other every <strong>3.2 days</strong>, seen from so
@@ -93,17 +133,21 @@ export const TWO_STARS_ECLIPSING = {
              \n\nThe stars are a model: two spheres, each darker at its edge, and nothing
              else. Their sizes are in units of the orbit, because a light curve measures
              how long a star takes to cross the other, which is a fraction of the
-             orbit.`,
+             orbit.
+             \n\nThe panel opens with two stars of the same size and the same surface
+             brightness, seen exactly edge on. You will move one slider at a time and
+             read what the two eclipses do.`,
       tool: CURVE(),
     },
     {
       sid: 'which-eclipse-is-deeper',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'the-two-depths',
+      reveal: 'what-the-deeper-dip-says',
       title: 'Which eclipse is deeper?',
-      body: `The two eclipses are not equally deep. At the primary eclipse the star
-             in front is the smaller one; at the secondary, the larger one is in front.`,
+      body: `The two stars are the same size, so in each eclipse the same area of one
+             disk lies behind the other. The slider <strong>J</strong>, the surface
+             brightness of star 2 over that of star 1, is what will make the two stars
+             differ. Do not move it yet.`,
       prompt:
         'The deeper eclipse is the one in which the star hidden is&hellip;',
       options: [
@@ -117,47 +161,371 @@ export const TWO_STARS_ECLIPSING = {
         'Both eclipses hide about the same area of one disk behind the other. What differs is how bright that piece of disk is.',
       ],
       because:
-        'The area that overlaps is the same in both eclipses when the orbit is circular, so the light lost is that area times the surface brightness of the star being hidden. The deeper eclipse hides the star with the higher surface brightness: the hotter one. Size decides how much of a star is hidden, not how deep the eclipse is.',
+        'The area that overlaps is the same in both eclipses when the orbit is circular, so the light lost is that area times the surface brightness of the star being hidden. The deeper eclipse hides the star with the higher surface brightness: the hotter one. Size decides how much of a star is hidden, not how deep the eclipse is. The next step lets you set the brightness and see it.',
       tool: CURVE(),
     },
     {
-      sid: 'the-two-depths',
-      stage: STAGE,
+      sid: 'set-the-brightness-ratio',
       type: 'measure',
-      title: 'Read the depths',
-      body: `In the panel (<em>no data</em>, the settings it opens with) read the depth of
-             the primary and of the secondary eclipse, in percent of the light of the
-             pair. The panel also says whether each bottom is flat or curved.`,
+      title: 'Set the surface brightness twice',
+      body: `Move <strong>J</strong> and leave every other slider where it opened. Do
+             it twice: once with J <strong>below 1</strong>, so that star 2 is the
+             cooler, and once with J <strong>above 1</strong>, so that star 2 is the
+             hotter.
+             \n\nFor each run enter the J you set, press <strong>Take reading</strong>
+             beside the depth of the primary eclipse and of the secondary eclipse, and
+             say which of the two eclipses is the deeper.`,
       fields: [
-        { id: 'p', label: 'Primary eclipse depth', unit: '%', want: '48.3' },
-        { id: 's', label: 'Secondary eclipse depth', unit: '%', want: '23.0' },
+        { id: 'j1', label: 'Run 1: the J you set', unit: '', want: '0.5' },
+        {
+          id: 'p1',
+          label: 'Run 1: depth of the primary eclipse, percent',
+          unit: '',
+          want: '67.4',
+          source: { tool: 'primary' },
+        },
+        {
+          id: 's1',
+          label: 'Run 1: depth of the secondary eclipse, percent',
+          unit: '',
+          want: '32.6',
+          source: { tool: 'secondary' },
+        },
+        {
+          id: 'd1',
+          label:
+            'Run 1: the deeper eclipse, 1 for the primary and 2 for the secondary',
+          unit: '',
+          options: [1, 2],
+          want: '1',
+        },
+        { id: 'j2', label: 'Run 2: the J you set', unit: '', want: '1.5' },
+        {
+          id: 'p2',
+          label: 'Run 2: depth of the primary eclipse, percent',
+          unit: '',
+          want: '40.8',
+          source: { tool: 'primary' },
+        },
+        {
+          id: 's2',
+          label: 'Run 2: depth of the secondary eclipse, percent',
+          unit: '',
+          want: '59.2',
+          source: { tool: 'secondary' },
+        },
+        {
+          id: 'd2',
+          label:
+            'Run 2: the deeper eclipse, 1 for the primary and 2 for the secondary',
+          unit: '',
+          options: [1, 2],
+          want: '2',
+        },
       ],
-      validate: v => {
-        if (![v.p, v.s].every(Number.isFinite)) return null;
-        if (near(v.p, 48.3, 0.6) && near(v.s, 23.0, 0.6)) {
+      validate: (v, _ctx, got = {}) => {
+        const runs = [1, 2]
+          .map(i => ({
+            i,
+            j: v[`j${i}`],
+            p: v[`p${i}`],
+            s: v[`s${i}`],
+            d: v[`d${i}`],
+          }))
+          .filter(r => [r.j, r.p, r.s, r.d].every(Number.isFinite));
+        if (runs.length < 2) return null;
+        if (runs.some(r => r.j < 0.05 || r.j > 2)) {
           return {
-            level: 'ok',
+            level: 'error',
+            message: 'J is a number from 0.05 to 2 on this slider.',
+          };
+        }
+        const untaken = runs.find(
+          r => !got[`p${r.i}`]?.s || !got[`s${r.i}`]?.s
+        );
+        if (untaken) {
+          return {
+            level: 'warn',
+            message: `Run ${untaken.i}'s depths were typed, not taken from the panel. Set J, press Take reading beside each depth, and keep what it gives, so that the J they were read at is on record.`,
+          };
+        }
+        const off = runs.find(r =>
+          ranAt(got, [`p${r.i}`, `s${r.i}`]).some(
+            s => Number.isFinite(s.J) && Math.abs(s.J - r.j) > 0.011
+          )
+        );
+        if (off) {
+          return {
+            level: 'warn',
+            message: `Run ${off.i} has a J that is not where the slider was when you took its depths. Type the J you set, or take the depths again.`,
+          };
+        }
+        if (
+          !heldAt(
+            runs.flatMap(r => ranAt(got, [`p${r.i}`, `s${r.i}`])),
+            ['J']
+          )
+        ) {
+          return {
+            level: 'warn',
             message:
-              'About 48 and 23 percent. The primary is deeper, so the star hidden at the primary is the one with the higher surface brightness. The secondary is the shallower and its bottom is flat; the primary’s curves.',
+              'Another slider was moved when a depth was taken. Put every slider but J back where the panel opened, and take the depths again: only J may differ between the runs.',
+          };
+        }
+        const wrong = runs.find(r => r.d !== (r.p >= r.s ? 1 : 2));
+        if (wrong) {
+          return {
+            level: 'error',
+            message: `In run ${wrong.i} the other eclipse is the deeper by your own readings. Compare the two depths you took, and name the one with the larger depth.`,
+          };
+        }
+        if (runs.some(r => Math.abs(r.j - 1) < 0.1)) {
+          return {
+            level: 'warn',
+            message:
+              'A J that close to 1 gives two eclipses that differ only by the small difference in the two stars’ limb darkening. Set it clearly below 1 in one run and clearly above 1 in the other.',
+          };
+        }
+        if (runs[0].j < 1 === runs[1].j < 1) {
+          return {
+            level: 'warn',
+            message:
+              'Both runs have J on the same side of 1. Set one run below 1 and the other above 1, so that each star is the hotter once.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Read the two eclipses with no data switched on and the settings the panel opens with: the primary is about 48 percent deep and the secondary about 23.',
+            'With J below 1 the primary was the deeper eclipse, and with J above 1 the secondary was. The two stars are the same size and nothing but J changed, so the deeper eclipse is the one that hides the hotter star: star 1 behind star 2 in the primary, star 2 behind star 1 in the secondary.',
         };
       },
       tool: CURVE(),
     },
     {
-      sid: 'the-flat-bottom',
-      stage: STAGE,
+      sid: 'what-the-deeper-dip-says',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the deeper eclipse says',
+      evidence: BRIGHTNESS_RUNS,
+      compare:
+        'Set your two runs side by side: which eclipse was the deeper when J was below 1, and which when it was above 1, with the two stars the same size both times.',
+      body: `Your two runs are below. The two stars were the same size in both, and
+             J was the only slider you moved.`,
+      prompt: 'What decides which eclipse is the deeper?',
+      options: [
+        'Which star is hidden: the deeper eclipse hides the star with the higher surface brightness, the hotter one',
+        'Which star is in front: the star in front always makes the deeper eclipse',
+        'The order of the eclipses: the primary is always the deeper one',
+        'The tilt of the orbit',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'front',
+          option: 1,
+          say: 'The star in front is a different star in the two eclipses, and in your runs the deeper eclipse changed sides when J crossed 1 although the stars kept their order. What changed is which star was brighter per area, and so which was hidden at the deeper one.',
+        },
+        {
+          id: 'primary',
+          option: 2,
+          say: 'The primary is the deeper one only while star 1 is the hotter. Your run with J above 1 had the secondary the deeper.',
+        },
+        {
+          id: 'tilt',
+          option: 3,
+          say: 'You did not move the tilt, and the eclipses changed. The tilt changes how much of a star is hidden, in both eclipses together, not which one is the deeper.',
+        },
+      ],
+      hints: [
+        'Only J changed between your runs. What does J say about the two stars?',
+      ],
+      because:
+        'The overlap of the two disks is the same in both eclipses on a circular orbit, so the light lost is that area times the surface brightness of the star hidden. Moving J moved which star was the brighter per area, and the deeper eclipse moved with it: it is the one that hides the hotter star. Which star is hotter is something a light curve can say; how much hotter is in the depths, and they are the next thing the panel can fix.',
+      tool: CURVE(),
+    },
+    {
+      sid: 'predict-the-flat-dip',
+      type: 'predict',
+      reveal: 'why-a-dip-is-flat',
+      title: 'Which eclipse is flat?',
+      body: `Now the stars will differ in size. Star 2 will be the <strong>smaller</strong>
+             one, and it is also the <strong>cooler</strong>, because J is below 1. One
+             of the two eclipses will have a flat bottom: the light stops falling and
+             stays at one level for a while. Do not move the sliders yet.`,
+      prompt: 'The eclipse with the flat bottom will be&hellip;',
+      options: [
+        'the deeper one, because a flat bottom is a full eclipse',
+        'the shallower one, because the star that is wholly hidden is the smaller, and here the smaller star is the cooler',
+        'neither: a flat bottom needs the orbit to be tilted away from edge on',
+        'the primary, whichever star is smaller',
+      ],
+      answer: 1,
+      hints: [
+        'A flat bottom means a whole star is hidden for a while. Which of the two stars can hide behind the other completely?',
+      ],
+      because:
+        'The shallower one. The smaller star is the one that goes wholly behind the larger and gives the flat bottom, and here it is also the cooler, so the eclipse that hides it hides the dimmer light per area: it is the shallower of the two. The next steps swap which star is the smaller and see which eclipse is flat each time.',
+      tool: CURVE({ J: 0.55 }),
+    },
+    {
+      sid: 'which-dip-is-flat',
+      type: 'measure',
+      title: 'Set the radius ratio twice',
+      body: `Keep J where it opens, with star 2 the cooler, and move <strong>k</strong>,
+             the radius of star 2 over that of star 1, and nothing else. Do it twice:
+             once with k <strong>below 1</strong>, so that star 2 is the smaller, and
+             once with k <strong>above 1</strong>, so that star 2 is the larger.
+             \n\nFor each run enter the k you set, press <strong>Take reading</strong>
+             beside the depth of each eclipse, and say which eclipse has the flat bottom:
+             the readout says whether each bottom is flat or curved.`,
+      fields: [
+        { id: 'k1', label: 'Run 1: the k you set', unit: '', want: '0.75' },
+        {
+          id: 'p1',
+          label: 'Run 1: depth of the primary eclipse, percent',
+          unit: '',
+          want: '48.5',
+          source: { tool: 'primary' },
+        },
+        {
+          id: 's1',
+          label: 'Run 1: depth of the secondary eclipse, percent',
+          unit: '',
+          want: '23.0',
+          source: { tool: 'secondary' },
+        },
+        {
+          id: 'f1',
+          label:
+            'Run 1: the eclipse with the flat bottom, 1 for the primary and 2 for the secondary',
+          unit: '',
+          options: [1, 2],
+          want: '2',
+        },
+        { id: 'k2', label: 'Run 2: the k you set', unit: '', want: '1.5' },
+        {
+          id: 'p2',
+          label: 'Run 2: depth of the primary eclipse, percent',
+          unit: '',
+          want: '45.5',
+          source: { tool: 'primary' },
+        },
+        {
+          id: 's2',
+          label: 'Run 2: depth of the secondary eclipse, percent',
+          unit: '',
+          want: '28.2',
+          source: { tool: 'secondary' },
+        },
+        {
+          id: 'f2',
+          label:
+            'Run 2: the eclipse with the flat bottom, 1 for the primary and 2 for the secondary',
+          unit: '',
+          options: [1, 2],
+          want: '1',
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        const runs = [1, 2]
+          .map(i => ({
+            i,
+            k: v[`k${i}`],
+            p: v[`p${i}`],
+            s: v[`s${i}`],
+            f: v[`f${i}`],
+          }))
+          .filter(r => [r.k, r.p, r.s, r.f].every(Number.isFinite));
+        if (runs.length < 2) return null;
+        if (runs.some(r => r.k < 0.3 || r.k > 3)) {
+          return {
+            level: 'error',
+            message: 'k is a number from 0.3 to 3 on this slider.',
+          };
+        }
+        const untaken = runs.find(
+          r => !got[`p${r.i}`]?.s || !got[`s${r.i}`]?.s
+        );
+        if (untaken) {
+          return {
+            level: 'warn',
+            message: `Run ${untaken.i}'s depths were typed, not taken from the panel. Set k, press Take reading beside each depth, and keep what it gives, so that the k they were read at is on record.`,
+          };
+        }
+        const off = runs.find(r =>
+          ranAt(got, [`p${r.i}`, `s${r.i}`]).some(
+            s => Number.isFinite(s.k) && Math.abs(s.k - r.k) > 0.026
+          )
+        );
+        if (off) {
+          return {
+            level: 'warn',
+            message: `Run ${off.i} has a k that is not where the slider was when you took its depths. Type the k you set, or take the depths again.`,
+          };
+        }
+        const states = runs.flatMap(r => ranAt(got, [`p${r.i}`, `s${r.i}`]));
+        if (!heldAt(states, ['k', 'J'])) {
+          return {
+            level: 'warn',
+            message:
+              'Another slider besides k was moved when a depth was taken. Put it back to where the panel opened, and take the depths again.',
+          };
+        }
+        const js = states.map(s => s?.J).filter(Number.isFinite);
+        if (js.some(j => Math.abs(j - js[0]) > 0.011)) {
+          return {
+            level: 'warn',
+            message:
+              'J was not the same in all your readings. Hold J at one value for both runs, so that only the sizes differ.',
+          };
+        }
+        if (js.some(j => j >= 0.95)) {
+          return {
+            level: 'warn',
+            message:
+              'Keep J below 1, so that star 2 is the cooler in both runs: reset it to where this step opened.',
+          };
+        }
+        if (runs.some(r => Math.abs(r.k - 1) < 0.1)) {
+          return {
+            level: 'warn',
+            message:
+              'A k that close to 1 gives two stars nearly the same size and no flat bottom. Set it clearly below 1 in one run and clearly above 1 in the other.',
+          };
+        }
+        if (runs[0].k < 1 === runs[1].k < 1) {
+          return {
+            level: 'warn',
+            message:
+              'Both runs have k on the same side of 1. Set one run below 1 and the other above 1, so that each star is the smaller once.',
+          };
+        }
+        const wrong = runs.find(r => r.f !== (r.k < 1 ? 2 : 1));
+        if (wrong) {
+          return {
+            level: 'error',
+            message: `In run ${wrong.i} the other eclipse has the flat bottom. The flat bottom is the eclipse in which the smaller star is hidden: with k ${wrong.k < 1 ? 'below' : 'above'} 1, say which star is the smaller and in which eclipse it goes behind the other, then look at the row of that eclipse in the readout.`,
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'With k below 1 the secondary was the flat one, and with k above 1 the primary was. The flat bottom is the eclipse that hides the smaller star, whichever star that is. With star 2 the cooler, the flat one was the shallower eclipse when star 2 was the smaller and the deeper one when it was the larger: the depth follows the temperature, the flat bottom follows the size.',
+        };
+      },
+      tool: CURVE({ J: 0.55 }),
+    },
+    {
+      sid: 'why-a-dip-is-flat',
       type: 'question',
       kind: 'choice',
       title: 'A flat bottom',
-      body: `The secondary eclipse has a <strong>flat</strong> bottom: the light stops
-             falling and stays at one level for a while. The primary&rsquo;s bottom
-             <strong>curves</strong>.`,
+      evidence: RADIUS_RUNS,
+      compare:
+        'Set your prediction beside your two runs: in which run was the flat eclipse the shallower, and in which the deeper, with star 2 the cooler both times.',
+      body: `In your run with star 2 the smaller, the secondary eclipse had a flat
+             bottom: the light stopped falling and stayed at one level for a while. The
+             primary&rsquo;s bottom curved.`,
       prompt: 'What does the flat bottom say?',
       options: [
         'The smaller star went wholly behind the larger one, so for a while the same light is hidden',
@@ -187,12 +555,11 @@ export const TWO_STARS_ECLIPSING = {
         'While the smaller star is entirely behind the larger one, is any more or any less of it hidden?',
       ],
       because:
-        'A total eclipse has a flat bottom: the smaller star is entirely hidden for a stretch, and the light lost is all of its light, a constant. The other eclipse is a transit of the smaller star across the larger one: the bottom curves because the star it crosses is brighter in the middle than at its edge. Flat bottom: the star hidden is the smaller. Here that is star 2, which is also the cooler.',
-      tool: CURVE(),
+        'A total eclipse has a flat bottom: the smaller star is entirely hidden for a stretch, and the light lost is all of its light, a constant. The other eclipse is a transit of the smaller star across the larger one: the bottom curves because the star it crosses is brighter in the middle than at its edge. Flat bottom: the star hidden is the smaller, which is why in your two runs the flat bottom changed eclipse when k crossed 1.',
+      tool: CURVE({ k: 0.75, J: 0.55 }),
     },
     {
       sid: 'half-an-orbit',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Half an orbit apart',
@@ -215,7 +582,6 @@ export const TWO_STARS_ECLIPSING = {
     },
     {
       sid: 'what-eclipses-leave-out',
-      stage: STAGE,
       type: 'read',
       title: 'What the eclipses do not say',
       body: `From the eclipses alone you have which star is hotter, which is smaller, how
@@ -234,9 +600,96 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
   id: 'two-stars-eclipsing',
   steps: [
     {
-      sid: 'fit-the-pair',
+      sid: 'find-the-tilt-limit',
       after: 'half-an-orbit',
       depth: 'quantitative',
+      decides:
+        'The inclination below which the eclipses vanish, worked out from the radii sum before the slider moves, and where to stop the hunt: the lowest inclination at which an eclipse is still there.',
+      type: 'measure',
+      title: 'How far can the orbit tilt?',
+      body: `A tilted orbit brings the two stars out of line, and past some
+             inclination they no longer overlap on the sky: there is no eclipse at
+             all. The sum of the radii is on its slider and is not going to change.
+             \n\nBefore you move the inclination, work out the angle below which the
+             two eclipses vanish and enter it. This step is arithmetic on one number
+             from the panel. Then lower the <strong>inclination</strong> from
+             90&deg; until the primary eclipse is gone, and enter the lowest setting
+             at which it still has a depth. Press <strong>Take reading</strong>
+             beside its depth there.`,
+      fields: [
+        {
+          id: 'guess',
+          label:
+            'Your prediction: the inclination at which the eclipses vanish, degrees',
+          unit: '',
+          want: '79.0',
+        },
+        {
+          id: 'found',
+          label:
+            'The lowest inclination at which the primary eclipse still has a depth, degrees',
+          unit: '',
+          want: '79.1',
+        },
+        {
+          id: 'depth',
+          label: 'Depth of the primary eclipse there, percent',
+          unit: '',
+          want: '0.01',
+          source: { tool: 'primary' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.guess, v.found].every(Number.isFinite)) return null;
+        if (v.guess <= 0 || v.guess > 90 || v.found <= 0 || v.found > 90) {
+          return {
+            level: 'error',
+            message: 'An inclination is an angle in degrees, up to 90.',
+          };
+        }
+        const at = got.depth?.s?.inc;
+        if (Number.isFinite(at) && Math.abs(at - v.found) > 0.15) {
+          return {
+            level: 'warn',
+            message:
+              'The depth you took was read at a different inclination from the one you entered. Set the inclination you found and take the depth there.',
+          };
+        }
+        if (v.found > 79.5) {
+          return {
+            level: 'warn',
+            message:
+              'The primary eclipse is still deeper than a hundredth of a percent at that setting. Keep lowering the inclination a tenth of a degree at a time, and stop at the lowest setting that still shows a depth.',
+          };
+        }
+        if (v.found < 78.8) {
+          return {
+            level: 'warn',
+            message:
+              'The primary eclipse was already gone before that setting. Raise the inclination a tenth of a degree at a time and stop at the lowest setting that still shows a depth.',
+          };
+        }
+        if (!near(v.guess, 79.05, 0.6)) {
+          return {
+            level: 'warn',
+            message:
+              'Your hunt and your prediction do not agree. The slider found where the eclipses end; work out again the inclination at which the distance between the stars’ centers on the sky equals the sum of their radii, and compare.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'The prediction and the hunt agree: the eclipses end where the discs just touch, where the cosine of the inclination equals the sum of the radii, 0.19, which is 79.05 degrees. Every eclipse of this system is inside the last eleven degrees of tilt, and an eclipsing pair is therefore always seen nearly edge on.',
+        };
+      },
+      tool: CURVE(),
+    },
+    {
+      sid: 'fit-the-pair',
+      after: 'find-the-tilt-limit',
+      depth: 'quantitative',
+      decides:
+        'Which data set the fit is run on: the unequal pair, with its radii and the uncertainty of the second read from the fit.',
       type: 'measure',
       title: 'Fit the pair',
       body: `The panel fits the model to a synthetic light curve of an unequal pair
@@ -277,6 +730,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'why-fractions',
       after: 'fit-the-pair',
       depth: 'quantitative',
+      decides:
+        'What a light curve measures: the student decides whether a timing can give a size in kilometers.',
       type: 'question',
       kind: 'choice',
       title: 'Why fractions of the orbit',
@@ -312,6 +767,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'the-residual-test',
       after: 'why-fractions',
       depth: 'quantitative',
+      decides:
+        'Whether the fit of the spotted pair can be trusted: the student reads the two statistics the test is made of.',
       type: 'measure',
       title: 'The residual test',
       body: `Choose <em>the spotted pair</em>: the same stars, but their light also
@@ -343,6 +800,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'what-the-spots-did',
       after: 'the-residual-test',
       depth: 'quantitative',
+      decides:
+        'Whether to report the radii of a fit that failed its residual test, and with what precision.',
       type: 'question',
       kind: 'choice',
       title: 'What the failed test means',
@@ -380,6 +839,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'the-secondary-phase',
       after: 'what-the-spots-did',
       depth: 'advanced',
+      decides:
+        'How eccentric the orbit looks: the student turns the secondary’s phase into e cos w by the formula given and compares it with the fit.',
       type: 'measure',
       title: 'e cos w from the secondary',
       body: `Now an eccentric pair (<em>the eccentric pair</em>, switched on, with the
@@ -411,6 +872,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'why-esinw-is-weaker',
       after: 'the-secondary-phase',
       depth: 'advanced',
+      decides:
+        'Which of two quantities the light curve fixes well, and why the other is weaker.',
       type: 'question',
       kind: 'choice',
       title: 'Why e sin w is weaker',
@@ -447,6 +910,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'the-grazing-fit',
       after: 'why-esinw-is-weaker',
       depth: 'advanced',
+      decides:
+        'Whether a number the fit returns is a measurement: the student reads the radius ratio and its profile beside the panel’s verdict.',
       type: 'measure',
       title: 'A grazing eclipse',
       body: `Choose <em>the grazing pair</em> and switch on <em>profile of the radius
@@ -478,6 +943,8 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
       sid: 'what-would-help',
       after: 'the-grazing-fit',
       depth: 'advanced',
+      decides:
+        'Which further measurement would break the degeneracy, and whether to report a number the data do not fix.',
       type: 'question',
       kind: 'choice',
       title: 'What would fix the radius ratio',
@@ -521,9 +988,10 @@ export const TWO_STARS_ECLIPSING_DEEPER = {
 export const TWO_STARS_ECLIPSING_ES = {
   title: 'Dos estrellas que se eclipsan',
   subtitle:
-    'Lee dos eclipses para saber qué estrella es más caliente y cuál es mayor, ajusta el tamaño de las estrellas como fracciones de su órbita y mira qué puede y qué no puede fijar un ajuste',
+    'Fija el brillo, los tamaños y la inclinación de dos estrellas que se eclipsan y mira qué eclipse es más profundo, cuál es plano y cuándo desaparecen; luego ajusta el tamaño de las estrellas como fracciones de su órbita y mira qué puede y qué no puede fijar un ajuste',
   objectives: [
-    'Decir qué estrella es más caliente por cuál eclipse es más profundo, y cuál es menor por cuál eclipse tiene el fondo plano',
+    'Fijar el brillo superficial de dos estrellas y decir qué eclipse es más profundo: el que oculta la estrella más caliente',
+    'Fijar la razón de radios y decir qué eclipse tiene el fondo plano: el que oculta la estrella menor',
     'Leer las profundidades de los dos eclipses y decir qué dice la fase del secundario sobre la órbita',
     'Decir por qué los eclipses dan radios como fracciones de la órbita y no masas',
     'Decir que un ajuste devuelve un número aunque los datos no lo fijen, y leer en el panel qué parámetros no fijan',
@@ -531,11 +999,11 @@ export const TWO_STARS_ECLIPSING_ES = {
   steps: [
     {
       title: 'Dos estrellas, una órbita',
-      body: 'Dos estrellas giran una en torno a la otra cada <strong>3,2 días</strong>, vistas tan de canto que cada una pasa delante de la otra una vez por órbita. La curva es la luz de ambas frente a la fase de la órbita. En el <strong>eclipse primario</strong> la estrella 2 está delante y la 1 queda en parte oculta; media órbita después la estrella 1 está delante de la 2, el <strong>eclipse secundario</strong>. El panel lee la profundidad, la duración y la forma del fondo de cada uno.\n\nLas estrellas son un modelo: dos esferas, cada una más oscura en el borde, y nada más. Sus tamaños están en unidades de la órbita, porque una curva de luz mide cuánto tarda una estrella en cruzar a la otra, que es una fracción de la órbita.',
+      body: 'Dos estrellas giran una en torno a la otra cada <strong>3,2 días</strong>, vistas tan de canto que cada una pasa delante de la otra una vez por órbita. La curva es la luz de ambas frente a la fase de la órbita. En el <strong>eclipse primario</strong> la estrella 2 está delante y la 1 queda en parte oculta; media órbita después la estrella 1 está delante de la 2, el <strong>eclipse secundario</strong>. El panel lee la profundidad, la duración y la forma del fondo de cada uno.\n\nLas estrellas son un modelo: dos esferas, cada una más oscura en el borde, y nada más. Sus tamaños están en unidades de la órbita, porque una curva de luz mide cuánto tarda una estrella en cruzar a la otra, que es una fracción de la órbita.\n\nEl panel se abre con dos estrellas del mismo tamaño y el mismo brillo superficial, vistas exactamente de canto. Moverás un deslizador cada vez y leerás lo que hacen los dos eclipses.',
     },
     {
       title: '¿Qué eclipse es más profundo?',
-      body: 'Los dos eclipses no son igual de profundos. En el primario la estrella que está delante es la menor; en el secundario está delante la mayor.',
+      body: 'Las dos estrellas son del mismo tamaño, así que en cada eclipse queda detrás del otro la misma área de un disco. El deslizador <strong>J</strong>, el brillo superficial de la estrella 2 entre el de la estrella 1, es lo que hará que las dos estrellas se distingan. Todavía no lo muevas.',
       prompt:
         'El eclipse más profundo es aquel en que la estrella oculta es&hellip;',
       options: [
@@ -548,19 +1016,106 @@ export const TWO_STARS_ECLIPSING_ES = {
         'Los dos eclipses ocultan casi la misma área de un disco tras el otro. Lo que cambia es cuánto brilla ese trozo del disco.',
       ],
       because:
-        'El área que se solapa es la misma en los dos eclipses cuando la órbita es circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. El eclipse más profundo oculta la estrella de mayor brillo superficial: la más caliente. El tamaño decide cuánto de una estrella se oculta, no cuán profundo es el eclipse.',
+        'El área que se solapa es la misma en los dos eclipses cuando la órbita es circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. El eclipse más profundo oculta la estrella de mayor brillo superficial: la más caliente. El tamaño decide cuánto de una estrella se oculta, no cuán profundo es el eclipse. El paso siguiente te deja fijar el brillo y verlo.',
     },
     {
-      title: 'Lee las profundidades',
-      body: 'En el panel (<em>sin datos</em>, con los valores con que se abre) lee la profundidad del eclipse primario y del secundario, en porcentaje de la luz del par. El panel también dice si cada fondo es plano o curvo.',
+      title: 'Fija dos veces el brillo superficial',
+      body: 'Mueve <strong>J</strong> y deja todos los demás deslizadores donde se abrieron. Hazlo dos veces: una con J <strong>menor que 1</strong>, para que la estrella 2 sea la más fría, y otra con J <strong>mayor que 1</strong>, para que la estrella 2 sea la más caliente.\n\nPara cada ejecución escribe la J que fijaste, pulsa <strong>Tomar la lectura</strong> junto a la profundidad del eclipse primario y del secundario, y di cuál de los dos eclipses es el más profundo.',
       fields: [
-        { label: 'Profundidad del eclipse primario' },
-        { label: 'Profundidad del eclipse secundario' },
+        { label: 'Ejecución 1: la J que fijaste' },
+        { label: 'Ejecución 1: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 1: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 1: el eclipse más profundo, 1 el primario y 2 el secundario',
+        },
+        { label: 'Ejecución 2: la J que fijaste' },
+        { label: 'Ejecución 2: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 2: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 2: el eclipse más profundo, 1 el primario y 2 el secundario',
+        },
+      ],
+    },
+    {
+      title: 'Qué dice el eclipse más profundo',
+      compare:
+        'Pon tus dos ejecuciones una junto a otra: qué eclipse fue el más profundo con J menor que 1 y cuál con J mayor que 1, con las dos estrellas del mismo tamaño las dos veces.',
+      body: 'Tus dos ejecuciones están debajo. Las dos estrellas eran del mismo tamaño en ambas, y J fue el único deslizador que moviste.',
+      prompt: '¿Qué decide cuál eclipse es el más profundo?',
+      options: [
+        'Qué estrella se oculta: el eclipse más profundo oculta la estrella de mayor brillo superficial, la más caliente',
+        'Qué estrella está delante: la estrella que está delante hace siempre el eclipse más profundo',
+        'El orden de los eclipses: el primario es siempre el más profundo',
+        'La inclinación de la órbita',
+      ],
+      misconceptions: [
+        {
+          say: 'La estrella que está delante es otra distinta en los dos eclipses, y en tus ejecuciones el eclipse más profundo cambió de lado cuando J cruzó 1 aunque las estrellas mantuvieron su orden. Lo que cambió fue qué estrella brillaba más por área, y por tanto cuál se ocultaba en el más profundo.',
+        },
+        {
+          say: 'El primario es el más profundo solo mientras la estrella 1 sea la más caliente. Tu ejecución con J mayor que 1 tuvo el secundario como el más profundo.',
+        },
+        {
+          say: 'No moviste la inclinación, y los eclipses cambiaron. La inclinación cambia cuánto se oculta de una estrella, en los dos eclipses a la vez, no cuál es el más profundo.',
+        },
+      ],
+      hints: [
+        'Solo cambió J entre tus ejecuciones. ¿Qué dice J de las dos estrellas?',
+      ],
+      because:
+        'El solape de los dos discos es el mismo en los dos eclipses en una órbita circular, así que la luz perdida es esa área por el brillo superficial de la estrella oculta. Mover J movió cuál estrella brillaba más por área, y el eclipse más profundo se movió con ella: es el que oculta la estrella más caliente. Cuál estrella es más caliente lo puede decir una curva de luz; cuánto más, está en las profundidades, y son lo siguiente que el panel puede fijar.',
+    },
+    {
+      title: '¿Qué eclipse es plano?',
+      body: 'Ahora las estrellas diferirán en tamaño. La estrella 2 será la <strong>menor</strong>, y es también la <strong>más fría</strong>, porque J es menor que 1. Uno de los dos eclipses tendrá el fondo plano: la luz deja de bajar y se queda en un nivel durante un rato. Todavía no muevas los deslizadores.',
+      prompt: 'El eclipse con el fondo plano será&hellip;',
+      options: [
+        'el más profundo, porque un fondo plano es un eclipse total',
+        'el menos profundo, porque la estrella que se oculta por completo es la menor, y aquí la menor es la más fría',
+        'ninguno: un fondo plano necesita que la órbita esté inclinada respecto de verla de canto',
+        'el primario, sea cual sea la estrella menor',
+      ],
+      hints: [
+        'Un fondo plano significa que una estrella entera queda oculta un rato. ¿Cuál de las dos estrellas puede esconderse por completo detrás de la otra?',
+      ],
+      because:
+        'El menos profundo. La estrella menor es la que pasa por completo detrás de la mayor y da el fondo plano, y aquí es también la más fría, así que el eclipse que la oculta oculta la luz más débil por área: es el menos profundo de los dos. Los pasos siguientes intercambian cuál estrella es la menor y miran qué eclipse es plano cada vez.',
+    },
+    {
+      title: 'Fija dos veces la razón de radios',
+      body: 'Deja J donde se abre, con la estrella 2 la más fría, y mueve <strong>k</strong>, el radio de la estrella 2 entre el de la estrella 1, y nada más. Hazlo dos veces: una con k <strong>menor que 1</strong>, para que la estrella 2 sea la menor, y otra con k <strong>mayor que 1</strong>, para que la estrella 2 sea la mayor.\n\nPara cada ejecución escribe la k que fijaste, pulsa <strong>Tomar la lectura</strong> junto a la profundidad de cada eclipse, y di qué eclipse tiene el fondo plano: la lectura dice si cada fondo es plano o curvo.',
+      fields: [
+        { label: 'Ejecución 1: la k que fijaste' },
+        { label: 'Ejecución 1: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 1: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 1: el eclipse con el fondo plano, 1 el primario y 2 el secundario',
+        },
+        { label: 'Ejecución 2: la k que fijaste' },
+        { label: 'Ejecución 2: profundidad del eclipse primario, por ciento' },
+        {
+          label: 'Ejecución 2: profundidad del eclipse secundario, por ciento',
+        },
+        {
+          label:
+            'Ejecución 2: el eclipse con el fondo plano, 1 el primario y 2 el secundario',
+        },
       ],
     },
     {
       title: 'Un fondo plano',
-      body: 'El eclipse secundario tiene el fondo <strong>plano</strong>: la luz deja de bajar y se queda en un nivel durante un rato. El fondo del primario <strong>se curva</strong>.',
+      compare:
+        'Pon tu predicción junto a tus dos ejecuciones: en cuál fue el eclipse plano el menos profundo, y en cuál el más profundo, con la estrella 2 la más fría las dos veces.',
+      body: 'En tu ejecución con la estrella 2 la menor, el eclipse secundario tuvo el fondo <strong>plano</strong>: la luz dejó de bajar y se quedó en un nivel durante un rato. El fondo del primario <strong>se curvaba</strong>.',
       prompt: '¿Qué dice el fondo plano?',
       options: [
         'La estrella menor pasó por completo detrás de la mayor, así que durante un rato se oculta la misma luz',
@@ -583,7 +1138,7 @@ export const TWO_STARS_ECLIPSING_ES = {
         'Mientras la estrella menor está entera detrás de la mayor, ¿se oculta más o menos de ella?',
       ],
       because:
-        'Un eclipse total tiene el fondo plano: la estrella menor queda oculta entera durante un tramo, y la luz perdida es toda la suya, una constante. El otro eclipse es un tránsito de la menor sobre la mayor: el fondo se curva porque la estrella que cruza es más brillante en el centro que en el borde. Fondo plano: la estrella oculta es la menor. Aquí es la estrella 2, que además es la más fría.',
+        'Un eclipse total tiene el fondo plano: la estrella menor queda oculta entera durante un tramo, y la luz perdida es toda la suya, una constante. El otro eclipse es un tránsito de la menor sobre la mayor: el fondo se curva porque la estrella que cruza es más brillante en el centro que en el borde. Fondo plano: la estrella oculta es la menor, por eso en tus dos ejecuciones el fondo plano cambió de eclipse cuando k cruzó 1.',
     },
     {
       title: 'A media órbita',
@@ -610,6 +1165,21 @@ export const TWO_STARS_ECLIPSING_ES = {
 
 export const TWO_STARS_ECLIPSING_DEEPER_ES = {
   steps: [
+    {
+      title: '¿Hasta cuánto puede inclinarse la órbita?',
+      body: 'Una órbita inclinada saca a las dos estrellas de la línea, y pasada cierta inclinación ya no se solapan en el cielo: no hay eclipse alguno. La suma de los radios está en su deslizador y no va a cambiar.\n\nAntes de mover la inclinación, calcula el ángulo por debajo del cual desaparecen los dos eclipses y escríbelo. Este paso es aritmética con un número del panel. Luego baja la <strong>inclinación</strong> desde 90&deg; hasta que el eclipse primario desaparezca, y escribe el ajuste más bajo en el que aún tiene profundidad. Pulsa <strong>Tomar la lectura</strong> junto a su profundidad allí.',
+      fields: [
+        {
+          label:
+            'Tu predicción: la inclinación a la que desaparecen los eclipses, grados',
+        },
+        {
+          label:
+            'La inclinación más baja a la que el eclipse primario aún tiene profundidad, grados',
+        },
+        { label: 'Profundidad del eclipse primario allí, por ciento' },
+      ],
+    },
     {
       title: 'Ajusta el par',
       body: 'El panel ajusta el modelo a una curva de luz sintética de un par desigual (<em>la pareja desigual</em>, 686 puntos, ruido del 0,04 por ciento). Lee los radios fraccionarios de las dos estrellas, R1/a y R2/a, y la incertidumbre de R2/a, en unidades de 0,0001.',
@@ -748,13 +1318,13 @@ export const TWO_STARS_ECLIPSING_DEEPER_ES = {
 const CONTENT = {
   'two-stars-eclipsing': {
     topic:
-      'What two eclipses say about a pair of stars: the deeper eclipse hides the hotter star (48.3 and 23.0 percent for the survey system), a flat bottom means the smaller star was hidden, the secondary at phase 0.5000 means a circular orbit; and at depth, a fit of two spheres on a Kepler orbit returns the radii as fractions of the orbit with their uncertainties, a residual test says when the model leaves something out, e cos w comes from the secondary’s phase and e sin w only weakly from the durations, and a grazing eclipse leaves the radius ratio open.',
+      'What two eclipses say about a pair of stars: the deeper eclipse hides the hotter star (the student sets the surface brightness ratio below and above 1 and watches the deeper eclipse change sides), a flat bottom means the smaller star was hidden (the student sets the radius ratio below and above 1 and watches the flat bottom change eclipse), the secondary at phase 0.5000 means a circular orbit; and at depth, the eclipses vanish at the tilt where the stars’ centers on the sky are the sum of their radii apart, a fit of two spheres on a Kepler orbit returns the radii as fractions of the orbit with their uncertainties, a residual test says when the model leaves something out, e cos w comes from the secondary’s phase and e sin w only weakly from the durations, and a grazing eclipse leaves the radius ratio open.',
     difficulty:
       'Introductory (read two eclipses); majors (fit, uncertainties, the residual test); advanced (e cos w, e sin w, the grazing degeneracy)',
     placement:
       'In a survey course with the unit on stellar masses and radii, before the investigation on binary orbits; in a majors course after the exoplanet transit investigations, since the fit is the transit fit with a second light source. It supports OpenStax Astronomy 2e chapter 18 (the stars: a celestial census). It needs no mathematics beyond a ratio at the survey depth.',
     overview:
-      'Students predict which eclipse of a pair is deeper and read 48 and 23 percent, say that a flat bottom means the smaller star was hidden and that a secondary at exactly half an orbit means a circular orbit; at depth they read the fitted radii of an unequal pair with their uncertainties, see a spotted pair fail the residual test (reduced chi-square 25.6, correlated-noise factor 1.8), read e cos w from the secondary’s phase of an eccentric pair (0.5893 gives 0.1402), say why e sin w is forty times less certain, and see a grazing eclipse return a radius ratio of 0.16 for stars whose true ratio is 0.9, with the panel saying k is not constrained.',
+      'Students predict which eclipse of a pair is deeper, then set the surface brightness ratio J below 1 and above 1 on two equal stars and take the depths of both eclipses each time, so that the deeper eclipse changes sides with the hotter star; they predict whether the flat-bottomed eclipse is the deeper or the shallower one when the smaller star is the cooler, set the radius ratio k below and above 1 with J held, and take the depths and name the flat eclipse each time; they say that a secondary at exactly half an orbit means a circular orbit. At depth they work out the tilt below which the eclipses vanish from the radii sum and hunt it with the inclination slider (the one new piece of arithmetic), read the fitted radii of an unequal pair with their uncertainties, see a spotted pair fail the residual test (reduced chi-square 25.6, correlated-noise factor 1.8), read e cos w from the secondary’s phase of an eccentric pair (0.5893 gives 0.1402), say why e sin w is forty times less certain, and see a grazing eclipse return a radius ratio of 0.16 for stars whose true ratio is 0.9, with the panel saying k is not constrained.',
     priorKnowledge: [
       'A period as the time for one orbit, and a phase as the fraction of it',
       'That a star is darker at its edge than at its center (limb darkening), at the level of a picture',
@@ -823,8 +1393,8 @@ const CONTENT = {
       'The residual test failed on a real star. List three things the model leaves out that could do it.',
     ],
     extensions: [
-      'Set the sliders to k = 1.5 and J = 0.35 and say which eclipse has the flat bottom and why.',
-      'Move the inclination down from 90 and say at what value the flat bottom disappears.',
+      'Set the radii sum to 0.3, work out at what inclination the eclipses vanish, and check it with the slider.',
+      'Move the inclination down from 90 with k = 0.75 and say at what value the flat bottom disappears.',
     ],
     modelNotes:
       'js/inference/binaries.js (the detached two-sphere light curve, the contacts, the identifiability rule), js/inference/binaryModel.js (the fitted model), js/eclipseField.js, js/eclipseWidgets.js, BINARIES.md.',
@@ -836,17 +1406,17 @@ const FLOW = {
     {
       from: 'two-stars-one-orbit',
       to: 'which-eclipse-is-deeper',
-      text: 'Two stars on a 3.2-day orbit, and the prediction of which eclipse is deeper before the panel shows it.',
+      text: 'Two equal stars on a 3.2-day orbit seen edge on, and the prediction of which eclipse is deeper before the surface brightness is moved.',
     },
     {
-      from: 'the-two-depths',
-      to: 'the-two-depths',
-      text: 'The depths, 48 and 23 percent, read from the panel and the one number that sets their ratio.',
+      from: 'set-the-brightness-ratio',
+      to: 'what-the-deeper-dip-says',
+      text: 'Two runs of the surface brightness ratio, one below 1 and one above, with the two depths taken each time, and what the deeper eclipse says.',
     },
     {
-      from: 'the-flat-bottom',
-      to: 'the-flat-bottom',
-      text: 'What a flat bottom says: the star hidden is the smaller and wholly behind the larger.',
+      from: 'predict-the-flat-dip',
+      to: 'why-a-dip-is-flat',
+      text: 'Two runs of the radius ratio with the brightness held: the flat bottom is the eclipse that hides the smaller star, and the depth follows the temperature.',
     },
     {
       from: 'half-an-orbit',
@@ -858,14 +1428,16 @@ const FLOW = {
 
 const EXPECTATIONS = {
   'two-stars-eclipsing': {
-    'the-two-depths':
-      'The primary eclipse at about 48.3 percent (within 0.6) and the secondary at about 23.0 percent (within 0.6), with the panel’s default values.',
+    'set-the-brightness-ratio':
+      'Two runs of J, one below 1 and one above (not within 0.1 of 1), every other slider as it opened, the depths taken from the readout at that J, and the deeper eclipse named from the two depths: the primary when J is below 1, the secondary when it is above.',
+    'which-dip-is-flat':
+      'Two runs of k with J held below 1, one k below 1 and one above (not within 0.1 of 1), the depths taken at that k, and the flat eclipse named: the secondary for k below 1, the primary for k above 1.',
   },
 };
 
 const BANDS = {
   'two-stars-eclipsing': {
-    core: 'short',
+    core: 'medium',
     quantitative: 'long',
     advanced: 'long',
   },

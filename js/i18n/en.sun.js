@@ -140,7 +140,7 @@ export const EN_SUN = {
     'The luminosity comes out {pct} percent too low, an error far larger than the interval above',
   'sunW.p.row.fill': 'After the last day',
   'sunW.p.value.fill':
-    'The file has {n} more rows, all 0.0 with an uncertainty of 0.0: fill values, not a measurement of no sunlight. They are left out.',
+    'The file has {n} more rows after the last day. None of them is in the days above.',
   'sunW.p.assumes':
     'The interval is the scatter of these days over the square root of their number: it leaves out the instrument’s own accuracy and the Sun’s real change from day to day (here the irradiance falls over the days used). The luminosity assumes the Sun is a sphere radiating equally in every direction.',
 };

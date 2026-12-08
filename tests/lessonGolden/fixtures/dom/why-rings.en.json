@@ -1,0 +1,182 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   10
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 1 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Why rings, and why so close?</h3><div class=\"inv-step-body\"><p>Every giant planet has rings, and the rings lie close to the planet, where the planet’s pull on a body changes most from one side of the body to the other. That difference is the <strong>tide</strong>. A body held together only by its own gravity comes apart where the tide across it beats that gravity. This investigation finds where that is, and what else a ring shows.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   10
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 10 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   10
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 10 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Where Phobos’s orbit lies”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   10,
+   10
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 10 of 10 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Inside the Roche limit a body held only by gravity comes apart, and the limit is twice as far for a body that can deform as for one that cannot. A moon’s resonance falls at a radius set by its distance alone, and the 2:1&nbsp;resonance of Mimas lies within 0.6&nbsp;percent of the edge of the Cassini Division. What opens the gap, and how empty it is, depends on the moon’s mass and on how the ring dissipates, which the instruments here leave out.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Core version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 1 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Why rings, and why so close?</h3><div class=\"inv-step-body\"><p>Every giant planet has rings, and the rings lie close to the planet, where the planet’s pull on a body changes most from one side of the body to the other. That difference is the <strong>tide</strong>. A body held together only by its own gravity comes apart where the tide across it beats that gravity. This investigation finds where that is, and what else a ring shows.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   13
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   13
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Where Phobos’s orbit lies”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "quantitative",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 13 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Inside the Roche limit a body held only by gravity comes apart, and the limit is twice as far for a body that can deform as for one that cannot. A moon’s resonance falls at a radius set by its distance alone, and the 2:1&nbsp;resonance of Mimas lies within 0.6&nbsp;percent of the edge of the Cassini Division. What opens the gap, and how empty it is, depends on the moon’s mass and on how the ring dissipates, which the instruments here leave out.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Quantitative version"
+ },
+ {
+  "depth": "advanced",
+  "role": "first",
+  "sid": "rings-and-limits",
+  "position": [
+   1,
+   14
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 1 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">Why rings, and why so close?</h3><div class=\"inv-step-body\"><p>Every giant planet has rings, and the rings lie close to the planet, where the planet’s pull on a body changes most from one side of the body to the other. That difference is the <strong>tide</strong>. A body held together only by its own gravity comes apart where the tide across it beats that gravity. This investigation finds where that is, and what else a ring shows.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "graded",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "marked",
+  "sid": "phobos-predict",
+  "position": [
+   3,
+   14
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 3 of 14 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">Phobos and the limits</h3><div class=\"inv-step-body\"><p>Phobos, the larger moon of Mars, orbits 9,376&nbsp;km from the center of Mars. Mars is 3,389.5&nbsp;km in radius and Phobos is a loose rock, about half as dense as Mars.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p><p class=\"inv-prompt\" id=\"invChoicePrompt\">Phobos’s orbit lies…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>inside the rigid limit, where it should have been torn apart</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>between the rigid and the fluid limit</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>outside both limits, where nothing is stretched at all</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “Where Phobos’s orbit lies”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ },
+ {
+  "depth": "advanced",
+  "role": "last",
+  "sid": "what-rings-tell",
+  "position": [
+   14,
+   14
+  ],
+  "title": "Why Rings?",
+  "subtitle": "Where a moon falls apart, and where a moon’s pull leaves a mark in a ring",
+  "body": "<p class=\"inv-step-count\">Step 14 of 14 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>Inside the Roche limit a body held only by gravity comes apart, and the limit is twice as far for a body that can deform as for one that cannot. A moon’s resonance falls at a radius set by its distance alone, and the 2:1&nbsp;resonance of Mimas lies within 0.6&nbsp;percent of the edge of the Cassini Division. What opens the gap, and how empty it is, depends on the moon’s mass and on how the ring dissipates, which the instruments here leave out.</p></div><p class=\"inv-sizes\"><button type=\"button\" data-open-sizes=\"\">Body sizes not to scale: details under Sizes</button></p>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": "Advanced version"
+ }
+]

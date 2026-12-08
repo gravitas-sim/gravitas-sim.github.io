@@ -79,7 +79,7 @@ import { INSTRUCTOR as PHOTCAL } from './investigations/photometric-calibration-
 import { INSTRUCTOR as BINARIES } from './investigations/binaries-sequence.js';
 import { INSTRUCTOR as CLUSTERS } from './investigations/cluster-sequence.js';
 import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js';
-import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-sequence.js';
+import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
 import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
@@ -151,7 +151,7 @@ export const LESSON_BANDS = Object.freeze({
   'what-is-a-gravitational-wave': { core: 'medium' },
   'listening-to-spacetime': { core: 'long' },
   'a-universe-of-stars': { core: 'long' },
-  'lives-of-stars': { core: 'long' },
+  'lives-of-stars': { core: 'long', quantitative: 'long', advanced: 'long' },
   'twelve-nights': { core: 'medium' },
   'power-law-gravity': { core: 'long' },
   'color-and-temperature': {
@@ -176,7 +176,7 @@ export const LESSON_BANDS = Object.freeze({
   },
   'wanderers-on-the-sky': {
     core: 'short',
-    quantitative: 'medium',
+    quantitative: 'short',
     advanced: 'medium',
   },
   'plan-a-night': { core: 'short', quantitative: 'short', advanced: 'medium' },
@@ -198,7 +198,7 @@ export const LESSON_BANDS = Object.freeze({
   },
   'cluster-membership': {
     core: 'medium',
-    quantitative: 'long',
+    quantitative: 'medium',
     advanced: 'long',
   },
   'inside-a-star': {
@@ -207,7 +207,7 @@ export const LESSON_BANDS = Object.freeze({
     advanced: 'medium',
   },
   'scaling-the-main-sequence': {
-    core: 'short',
+    core: 'medium',
     quantitative: 'medium',
     advanced: 'medium',
   },
@@ -252,7 +252,7 @@ export const LESSON_BANDS = Object.freeze({
     quantitative: 'long',
     advanced: 'long',
   },
-  'leavitts-law': { core: 'short', quantitative: 'short', advanced: 'medium' },
+  'leavitts-law': { core: 'short', quantitative: 'short', advanced: 'short' },
   'the-first-rung': {
     core: 'short',
     quantitative: 'medium',

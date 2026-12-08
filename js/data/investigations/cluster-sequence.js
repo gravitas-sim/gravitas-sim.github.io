@@ -21,19 +21,122 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A younger cluster', teffK: 6500, lumSun: 2 },
-    { role: 'star', name: 'An older cluster', teffK: 5600, lumSun: 1 },
-  ],
-};
+/** The evolution panel, parked at the start of a star's life, where a step wants a track. */
+const EVOL = (extra = {}) => ({
+  id: 'stellar-evolution',
+  autoplay: false,
+  capture: false,
+  ...extra,
+});
 /** The panel on a cluster, at a metallicity, with or without binaries and the truth. */
 const CL = (values = {}) => ({
   id: 'cluster-fit',
   values: { cluster: 0, feh: -0.25, binaries: 0, truth: 0, ...values },
 });
+
+/** Steps this lesson or a lesson folded into it no longer has, and what took each one's place. */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+const RETIRED = {
+  'change-the-metallicity': gone(
+    'ages-at-two-assumptions',
+    'Choose cluster A and set the assumed metallicity to −0.50 and read the age, then to 0 and read it again.',
+    'Elige el cúmulo A, pon la metalicidad supuesta en −0,50 y lee la edad, y luego en 0 y léela otra vez.'
+  ),
+  'the-difference-holds': gone(
+    'the-difference-at-zero',
+    'Read the age of cluster B at [Fe/H] 0 and subtract cluster A’s age at 0.',
+    'Lee la edad del cúmulo B con [Fe/H] 0 y réstale la edad del cúmulo A con 0.'
+  ),
+  // The steps of Populations I and II, retired into this lesson (js/data/retiredInvestigations.js).
+  'two-kinds-of-star': gone(
+    'what-fe-h-means',
+    'Two kinds of star: the two populations, and what [Fe/H] measures.',
+    'Dos clases de estrella: las dos poblaciones, y qué mide [Fe/H].'
+  ),
+  'what-minus-half-means': gone(
+    'what-fe-h-means',
+    'A star with [Fe/H] = −0.5 has about a third, half or a tenth of the Sun’s iron relative to its hydrogen, or half of its mass.',
+    'Una estrella con [Fe/H] = −0,5 tiene más o menos un tercio, la mitad o una décima del hierro del Sol respecto a su hidrógeno, o la mitad de su masa.'
+  ),
+  'the-same-stars-three-ways': gone(
+    'ages-at-two-assumptions',
+    'Fit cluster A with the metallicity set to −0.5 and read the age, then set it to 0 and read it again.',
+    'Ajusta el cúmulo A con la metalicidad en −0,5 y lee la edad, y luego ponla en 0 y léela otra vez.'
+  ),
+  'why-older-when-poor': gone(
+    'predict-the-metallicity',
+    'Why does assuming the cluster is metal-poor give it a larger age?',
+    '¿Por qué suponer que el cúmulo es pobre en metales le da una edad mayor?'
+  ),
+  'who-is-left': gone(
+    'predict-who-is-left',
+    'Which stars of a population about 12 billion years old are still on the main sequence?',
+    '¿Qué estrellas de una población de unos 12 mil millones de años siguen en la secuencia principal?'
+  ),
+  'what-this-does-not-show': gone(
+    'what-an-age-is',
+    'What the investigation of the two populations did not show: motion, and tracks for the Sun’s composition.',
+    'Lo que la investigación de las dos poblaciones no mostraba: el movimiento, y trayectorias para la composición del Sol.'
+  ),
+  'the-age-ratio': gone(
+    'ages-at-two-assumptions',
+    'The age assuming [Fe/H] −0.5 over the age assuming 0.',
+    'La edad suponiendo [Fe/H] −0,5 dividida entre la edad suponiendo 0.'
+  ),
+  'the-turnoff-of-an-old-population': gone(
+    'the-turnoff-mass',
+    'The mass at the turnoff of a population 12 billion years old, in solar masses.',
+    'La masa en el punto de giro de una población de 12 mil millones de años, en masas solares.'
+  ),
+  'the-distance-moves-too': gone(
+    'ages-at-two-assumptions',
+    'By what percentage is the fitted distance larger at [Fe/H] 0 than at −0.5?',
+    '¿En qué porcentaje es mayor la distancia ajustada con [Fe/H] 0 que con −0,5?'
+  ),
+  // The steps of Reading the HR Diagram, retired into this lesson. Its regions of the
+  // diagram and its hot, faint star are taught by A Universe of Stars, where they have no
+  // successor here (`to` null).
+  'two-numbers-one-picture': gone(
+    null,
+    'The diagram plots every star by its temperature and its luminosity, with its regions marked.',
+    'El diagrama coloca cada estrella por su temperatura y su luminosidad, con sus regiones marcadas.'
+  ),
+  'which-region': gone(
+    null,
+    'What kind of star is one at 25,000 K that gives out a hundredth of the Sun’s light, and what its position says about its size.',
+    'Qué clase de estrella es una de 25.000 K que da una centésima de la luz del Sol, y qué dice su posición sobre su tamaño.'
+  ),
+  'distance-puts-it-there': gone(
+    'which-way-the-stars-move',
+    'Read the distance modulus of cluster A, at the metallicity the panel opens on.',
+    'Leer el módulo de distancia del cúmulo A, con la metalicidad con que se abre el panel.'
+  ),
+  'a-band-not-a-line': gone(
+    'add-binaries',
+    'Which of several causes widens the main sequence of a real cluster.',
+    'Cuál de varias causas ensancha la secuencia principal de un cúmulo real.'
+  ),
+  'what-the-diagram-gives': gone(
+    'what-a-fit-gives',
+    'What a star’s place on the diagram says about it, and what the diagram leaves out.',
+    'Qué dice sobre una estrella su lugar en el diagrama, y qué deja fuera el diagrama.'
+  ),
+  'the-size-of-a-white-dwarf': gone(
+    null,
+    'The radius of a star of a hundredth of the Sun’s light at 25,000 K, in solar radii.',
+    'El radio de una estrella de una centésima de la luz del Sol a 25.000 K, en radios solares.'
+  ),
+  'the-distance-in-parsecs': gone(
+    'fit-a',
+    'The distance of cluster A in parsecs, from the distance modulus read in the panel.',
+    'La distancia del cúmulo A en parsecs, a partir del módulo de distancia leído en el panel.'
+  ),
+  'what-binaries-do-to-the-fit': gone(
+    'add-binaries',
+    'By what percentage the fitted distance falls when unresolved pairs are in the sample.',
+    'En qué porcentaje cae la distancia ajustada cuando hay parejas sin resolver en la muestra.'
+  ),
+};
 
 export const TWO_CLUSTERS_TWO_AGES = {
   id: 'two-clusters-two-ages',
@@ -50,17 +153,23 @@ export const TWO_CLUSTERS_TWO_AGES = {
   prerequisites: ['lives-of-stars'],
   tags: ['stars', 'stellar-evolution'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: nothing is staged behind it.
+  canvas: 'quiet',
+  retired: RETIRED,
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Say which of two clusters is older from where its stars leave the main sequence',
+    'Say that a star twice as far looks four times fainter, and that the distance modulus is the same shift for every star of a cluster',
     'Read the age and distance a fit of isochrones gives, with the interval it states',
     'Say that the interval is conditional on the metallicity and the reddening that were assumed, and that changing the metallicity moves the age by many interval widths',
+    'Say what a metallicity of −0.5 means, and that the same stars give a different age and distance when it is assumed to be different',
     'Say why the difference between two clusters’ ages, fitted the same way, is steadier than either age',
+    'Say which stars are still on the main sequence in a very old population, and what this investigation leaves out',
   ],
   steps: [
     {
       sid: 'two-clusters',
-      stage: STAGE,
+      canvas: 'quiet',
       type: 'read',
       title: 'Two clusters',
       body: `A star cluster is a few hundred to a million stars born together, so they
@@ -70,8 +179,7 @@ export const TWO_CLUSTERS_TWO_AGES = {
              to the right, brighter up. The stars lie on a curve, the
              <strong>main sequence</strong>, that ends where stars of one mass have
              used up the hydrogen in their cores: the
-             <strong>turnoff</strong>. The older the cluster, the fainter and redder the
-             turnoff, because only the lower-mass stars are still on the main sequence.
+             <strong>turnoff</strong>.
              \n\nThe clusters are <strong>synthetic</strong>: a model of stars of a known
              age made them, so the answer can be checked. The panel fits an
              <strong>isochrone</strong> (the curve of stars of one age) to the stars and
@@ -81,7 +189,6 @@ export const TWO_CLUSTERS_TWO_AGES = {
     },
     {
       sid: 'which-is-older',
-      stage: STAGE,
       type: 'predict',
       reveal: 'fit-b',
       title: 'Which cluster is older?',
@@ -104,8 +211,49 @@ export const TWO_CLUSTERS_TWO_AGES = {
       tool: CL({ cluster: 1 }),
     },
     {
+      sid: 'which-way-the-stars-move',
+      type: 'question',
+      kind: 'choice',
+      title: 'Which way the distance moves the stars',
+      body: `A star twice as far away looks four times fainter. The stars of a cluster
+             are all at one distance, so they all look fainter than they are by the same
+             number of magnitudes. The model curve the panel fits is drawn in
+             <em>absolute</em> magnitude, how bright a star would look from 10 parsecs.
+             The <strong>distance modulus</strong> is the shift that lines the curve up
+             with the stars.
+             \n\nThis cluster is a long way beyond 10 parsecs. Take the shift off the
+             other way: use it to put the cluster&rsquo;s stars on the model&rsquo;s
+             scale.`,
+      prompt:
+        'When the distance modulus is applied to bring the stars to 10 parsecs, each star moves&hellip;',
+      options: [
+        'down the diagram, fainter, every star by the same number of magnitudes',
+        'up the diagram, brighter, every star by the same number of magnitudes',
+        'up the diagram, the faint stars by more than the bright ones',
+        'sideways, to a different color, because distance reddens a star',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'fainter',
+          option: 0,
+          say: 'Moving a star closer makes it look brighter, not fainter. The cluster is much farther than 10 parsecs, so the shift brings every star up.',
+        },
+        {
+          id: 'by-brightness',
+          option: 2,
+          say: 'A distance dims every star by the same factor, so it is the same number of magnitudes for a faint star as for a bright one.',
+        },
+      ],
+      hints: [
+        'Which would look brighter: the same star at 10 parsecs, or at the cluster’s distance?',
+      ],
+      because:
+        'Up, every star by the same amount. At the cluster’s distance every star is dimmed by the same factor, which is the same shift in magnitudes whatever its brightness, so bringing the cluster to 10 parsecs lifts all its stars together and the curve of the model lines up with them. The next step reads that shift from the fit. Distance does not change a star’s color; dust between us and the cluster does, and the fit states what it assumes for it.',
+      tool: CL(),
+    },
+    {
       sid: 'fit-a',
-      stage: STAGE,
       type: 'measure',
       title: 'Fit cluster A',
       body: `With cluster A chosen and the assumed metallicity at &minus;0.25 (the
@@ -135,7 +283,6 @@ export const TWO_CLUSTERS_TWO_AGES = {
     },
     {
       sid: 'fit-b',
-      stage: STAGE,
       type: 'measure',
       title: 'Fit cluster B',
       body: `Choose cluster B in the panel, at the same metallicity, and read its age
@@ -163,7 +310,6 @@ export const TWO_CLUSTERS_TWO_AGES = {
     },
     {
       sid: 'how-much-older',
-      stage: STAGE,
       type: 'measure',
       title: 'How much older?',
       body: `The two ages came from the same fit with the same assumptions. Subtract
@@ -195,7 +341,6 @@ export const TWO_CLUSTERS_TWO_AGES = {
     },
     {
       sid: 'what-the-interval-says',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What the interval says',
@@ -230,8 +375,163 @@ export const TWO_CLUSTERS_TWO_AGES = {
       tool: CL({ truth: 1 }),
     },
     {
+      sid: 'what-fe-h-means',
+      type: 'question',
+      kind: 'choice',
+      title: 'What minus a half means',
+      body: `The panel never fits the metallicity: you tell it, and it offers three
+             values, &minus;0.50, &minus;0.25 and 0. The measure is
+             <strong>[Fe/H]</strong>: the logarithm of a star&rsquo;s ratio of iron to
+             hydrogen, minus the same for the Sun. The Sun is 0, and a star with a tenth
+             of the Sun&rsquo;s iron is &minus;1.`,
+      prompt: 'A cluster assumed to have [Fe/H] = −0.5 has…',
+      options: [
+        'about a third of the Sun’s iron relative to its hydrogen',
+        'half of the Sun’s iron relative to its hydrogen',
+        'about a tenth of the Sun’s iron relative to its hydrogen',
+        'half of the Sun’s mass',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'half',
+          option: 1,
+          say: 'The scale is logarithmic: −0.5 dex is a factor of 10^0.5, about 3.2, not 2.',
+        },
+        {
+          id: 'mass',
+          option: 3,
+          say: '[Fe/H] is a composition and says nothing about the mass of a star or a cluster.',
+        },
+      ],
+      hints: ['10 raised to −0.5 is 1 over the square root of 10.'],
+      because:
+        '10^(−0.5) = 0.316: about a third of the Sun’s iron-to-hydrogen ratio. A negative half is not half; it is a factor of 3.2 below. The scale is logarithmic because stars range over several factors of ten.',
+      tool: CL(),
+    },
+    {
+      sid: 'predict-the-metallicity',
+      type: 'predict',
+      reveal: 'ages-at-two-assumptions',
+      title: 'A different assumption',
+      body: `The stars in the panel will not change. Only the metallicity you tell the
+             fit to assume will: from the &minus;0.25 it opens with to &minus;0.50, a
+             cluster poorer in metals, and then to 0, the Sun&rsquo;s. Commit before
+             you try it.`,
+      prompt:
+        'Assuming the stars are more metal-poor, the fit will give cluster A…',
+      options: [
+        'a younger age, and B will still be the older cluster',
+        'an older age, and B will still be the older cluster',
+        'an older age, and A will become the older cluster',
+        'the same age: the stars did not change',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'same',
+          option: 3,
+          say: 'The stars did not change, but the fit matches them to the model for the metallicity you state, and that model does.',
+        },
+        {
+          id: 'swap',
+          option: 2,
+          say: 'An assumption both fits share moves both ages the same way, so which cluster is older does not turn over so easily.',
+        },
+      ],
+      hints: [
+        'A metal-poor star of a given mass is hotter and brighter than a metal-rich one. Which stars must the turnoff be made of, to sit where it does?',
+      ],
+      because:
+        'An older age, and B stays the older. A metal-poor model of any mass is hotter and brighter, so to match the turnoff where the stars have it they must be lower in mass, and a lower-mass star takes longer to leave the main sequence: the cluster must be older. The stars are not changed by the assumption; what changes is the model they are matched to. Both clusters move the same way, so their order holds. The distance moves too, and you read it next.',
+      tool: CL(),
+    },
+    {
+      sid: 'ages-at-two-assumptions',
+      type: 'measure',
+      title: 'The same stars, two assumptions',
+      body: `Choose cluster <strong>A</strong> and set the assumed metallicity to
+             <strong>&minus;0.50</strong>. Take its age and its distance from the
+             panel, then do the same at <strong>0</strong>. Then take the age of
+             cluster <strong>B</strong> at each of the two settings. The stars do not
+             change; only the assumption does.`,
+      fields: [
+        {
+          id: 'pa',
+          label: 'Cluster A at [Fe/H] −0.50: age (Gyr)',
+          source: { tool: 'age' },
+        },
+        {
+          id: 'pd',
+          label: 'Cluster A at [Fe/H] −0.50: distance (pc)',
+          source: { tool: 'distance' },
+        },
+        {
+          id: 'sa',
+          label: 'Cluster A at [Fe/H] 0: age (Gyr)',
+          source: { tool: 'age' },
+        },
+        {
+          id: 'sd',
+          label: 'Cluster A at [Fe/H] 0: distance (pc)',
+          source: { tool: 'distance' },
+        },
+        {
+          id: 'pb',
+          label: 'Cluster B at [Fe/H] −0.50: age (Gyr)',
+          source: { tool: 'age' },
+        },
+        {
+          id: 'sb',
+          label: 'Cluster B at [Fe/H] 0: age (Gyr)',
+          source: { tool: 'age' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        const all = [v.pa, v.pd, v.sa, v.sd, v.pb, v.sb];
+        if (!all.every(Number.isFinite)) return null;
+        // Each reading was taken at the cluster and metallicity its label names, where the panel recorded where.
+        const at = (id, cluster, feh) =>
+          got[id]?.s === undefined ||
+          (got[id].s.cluster === cluster && got[id].s.feh === feh);
+        if (
+          !at('pa', 0, -0.5) ||
+          !at('pd', 0, -0.5) ||
+          !at('sa', 0, 0) ||
+          !at('sd', 0, 0) ||
+          !at('pb', 1, -0.5) ||
+          !at('sb', 1, 0)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'A reading was taken at a different cluster or metallicity from the one its label names. Choose the cluster and the metallicity first, then take the reading.',
+          };
+        }
+        if (
+          near(v.pa, 3.35, 0.1) &&
+          near(v.pd, 2358, 30) &&
+          near(v.sa, 1.47, 0.06) &&
+          near(v.sd, 3055, 35) &&
+          near(v.pb, 3.98, 0.15) &&
+          near(v.sb, 2.24, 0.07)
+        ) {
+          return {
+            level: 'ok',
+            message:
+              'The same stars give cluster A 3.35 Gyr at −0.50, 2.02 at −0.25 and 1.47 at 0: an age more than twice as large when the cluster is assumed metal-poor, and nearer (about 2,360 pc against 3,060). Cluster B stays the older at both settings, 3.98 Gyr or more against 3.35 and 2.24 against 1.47: the assumption moved both clusters the same way.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Choose each cluster and metallicity, then take the age or the distance from the panel: cluster A at −0.50 and at 0, then cluster B at −0.50 and at 0. The age falls as the assumed metallicity rises.',
+        };
+      },
+      tool: CL(),
+    },
+    {
       sid: 'what-a-fit-gives',
-      stage: STAGE,
       type: 'read',
       title: 'What a fit gives',
       body: `A cluster&rsquo;s age and distance, in this panel, are the best values of
@@ -249,45 +549,18 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
   id: 'two-clusters-two-ages',
   steps: [
     {
-      sid: 'change-the-metallicity',
-      after: 'what-the-interval-says',
-      depth: 'quantitative',
-      type: 'measure',
-      title: 'Change the metallicity',
-      body: `Metals change how a star burns and how its color looks, so the isochrones
-             of different metallicities differ. Choose cluster A and set the assumed
-             metallicity to <strong>&minus;0.50</strong>, read the age, then to
-             <strong>0</strong> (the Sun&rsquo;s) and read it again.`,
-      fields: [
-        { id: 'p', label: 'Age at [Fe/H] −0.50', unit: 'Gyr', want: '3.35' },
-        { id: 's', label: 'Age at [Fe/H] 0', unit: 'Gyr', want: '1.47' },
-      ],
-      validate: v => {
-        if (![v.p, v.s].every(Number.isFinite)) return null;
-        if (near(v.p, 3.35, 0.1) && near(v.s, 1.47, 0.06)) {
-          return {
-            level: 'ok',
-            message:
-              'The same stars give 3.35 Gyr at −0.50, 2.02 at −0.25 and 1.47 at 0: a spread of nearly two gigayears for a range of half a dex of metallicity. The distance moves too, from 11.86 to 12.43.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose cluster A and set the assumed metallicity to −0.50, then 0: about 3.35 and 1.47 Gyr.',
-        };
-      },
-      tool: CL({ feh: -0.5 }),
-    },
-    {
       sid: 'shift-or-interval',
-      after: 'change-the-metallicity',
+      after: 'ages-at-two-assumptions',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
       title: 'Shift or interval',
-      body: `Moving the assumed metallicity by 0.25 dex moved the age of A by 1.3 Gyr
-             (older, at &minus;0.50) or 0.55 Gyr (younger, at 0); its interval is about 0.05 Gyr wide.`,
+      decides:
+        'Which of two numbers to quote an age with: the width of the fit’s interval, or what a plausible change of the assumed metallicity does.',
+      body: `You moved the assumed metallicity by 0.25 dex each way from the setting the
+             panel opens with, and the age of A moved with it. Set the size of each shift
+             against the width of the interval the panel gives for A at
+             &minus;0.25.`,
       prompt: 'What should the age of a cluster be quoted with?',
       options: [
         'The interval alone: it is the fit’s uncertainty',
@@ -308,56 +581,50 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
           say: 'A factor is not a measurement. The honest statement is the assumption and what it does, which the panel lets you see.',
         },
       ],
-      hints: ['Compare 1.3 Gyr with 0.05 Gyr.'],
+      hints: [
+        'Subtract the age at −0.25 from each of your two ages, and set the result beside the width of the interval.',
+      ],
       because:
-        'The fit’s interval is conditional on the metallicity, so it cannot include it. The age that comes out is the age at that metallicity, and quoting it with its assumption (and the shift a plausible range of metallicity makes) is what lets a reader weigh it. The panel’s record says what was assumed for this reason.',
-      tool: CL({ feh: -0.5 }),
+        'The fit’s interval is conditional on the metallicity, so it cannot include it. Moving the assumption by 0.25 dex moved the age of A by 1.3 Gyr one way and 0.55 Gyr the other, against an interval about 0.05 Gyr wide. The age that comes out is the age at that metallicity, and quoting it with its assumption (and the shift a plausible range of metallicity makes) is what lets a reader weigh it. The panel’s record says what was assumed for this reason.',
+      tool: CL(),
     },
     {
-      sid: 'the-difference-holds',
+      sid: 'the-difference-at-zero',
       after: 'shift-or-interval',
       depth: 'quantitative',
-      type: 'measure',
-      title: 'The difference holds',
-      body: `Now cluster B. At [Fe/H] 0 read its age and subtract cluster A&rsquo;s age
-             at 0 (1.47 Gyr). At &minus;0.25 the difference was 1.14 Gyr. At
-             &minus;0.50 the panel reports B&rsquo;s age as older than the models reach:
-             the interval is open.`,
-      fields: [
-        { id: 'b', label: 'Age of B at [Fe/H] 0', unit: 'Gyr', want: '2.24' },
-        {
-          id: 'd',
-          label: 'Age of B minus age of A at 0',
-          unit: 'Gyr',
-          want: '0.78',
-        },
-      ],
-      validate: v => {
-        if (![v.b, v.d].every(Number.isFinite)) return null;
-        if (near(v.b, 2.24, 0.07) && near(v.d, 0.78, 0.1)) {
-          return {
-            level: 'ok',
-            message:
-              'B is 2.24 Gyr and the difference is 0.78 Gyr at [Fe/H] 0. The order never changed, B older, but the size of the difference did: 1.14 at −0.25 and 0.78 at 0. The difference is steadier than the ages, not exact.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Choose cluster B and set [Fe/H] to 0: about 2.24 Gyr, and 2.24 − 1.47 is about 0.78.',
-        };
+      type: 'question',
+      kind: 'numeric',
+      title: 'The difference at the Sun’s metallicity',
+      decides:
+        'Whether to set this difference beside the one you found at −0.25, and what a change of it would mean for which cluster is older.',
+      body: `You took the ages of both clusters at [Fe/H] 0. At &minus;0.25 the
+             subtraction in &ldquo;How much older?&rdquo; gave 1.14 Gyr.`,
+      prompt: 'The age of B minus the age of A at 0, in gigayears',
+      unit: '',
+      answer: 0.78,
+      tolerance: 0.1,
+      hints: ['Subtract the two ages you took at 0.'],
+      worked:
+        '2.24 − 1.47 = 0.78 Gyr. The order never changed, B older, but the size of the difference did: 1.14 at −0.25 and 0.78 at 0. The difference is steadier than the ages, not exact.',
+      feedback: {
+        close: 'Close. Subtract the age of A from the age of B, both at 0.',
+        'wrong-order-of-magnitude':
+          'A power of ten out: the two ages differ by less than a gigayear.',
+        off: 'The age of B at 0 minus the age of A at 0.',
       },
       tool: CL({ cluster: 1, feh: 0 }),
     },
     {
       sid: 'which-is-steadier',
-      after: 'the-difference-holds',
+      after: 'the-difference-at-zero',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
       title: 'Which is steadier?',
-      body: `Across the three metallicities cluster A ran from 1.47 to 3.35 Gyr and B
-             from 2.24 to beyond the models. B was older than A every time.`,
+      decides:
+        'Whether to read the two clusters’ ages, or the order and size of their difference, as the thing the assumption barely moves.',
+      body: `Set the ages you took for A and for B at the metallicities you tried side by
+             side, with the difference between them at each.`,
       prompt: 'What does that say?',
       options: [
         'That which cluster is older is steadier against the assumed metallicity than how old either is, when both are fitted the same way',
@@ -378,22 +645,61 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
           say: 'The metallicity is never fitted here; fitting it as well was tested separately and its intervals did not cover the truth, so it is not offered.',
         },
       ],
-      hints: ['Look at which cluster is older at each of the three settings.'],
+      hints: ['Look at which cluster is older at each setting you tried.'],
       because:
         'An error shared by two fits, such as a wrong metallicity for both, shifts both ages the same way, so their order survives it and part of their difference does too. A statement about which is older, or by how much roughly, is steadier than either age. It is steadier, not safe: a metallicity that differs between the clusters would not cancel.',
       tool: CL({ cluster: 1, feh: 0 }),
     },
     {
-      sid: 'add-binaries',
+      sid: 'predict-the-binaries',
       after: 'which-is-steadier',
+      depth: 'advanced',
+      type: 'predict',
+      reveal: 'add-binaries',
+      decides:
+        'Whether a fit that is told nothing about binary stars can show, by its own interval, that the stars are not what it assumes.',
+      title: 'Will the interval warn you?',
+      body: `Real clusters hold binary stars, whose two stars add their light and sit
+             above the main sequence. The fit&rsquo;s model has <em>no</em> binaries. You
+             will give cluster A 30 percent of them and switch on the truth, which shows
+             the distance the cluster was drawn with. Commit first.`,
+      prompt:
+        'With the binaries added, the interval of the fitted distance will…',
+      options: [
+        'widen enough to hold the true distance, because the fit sees that something is wrong',
+        'stay narrow and miss the true distance, because the model cannot see what it leaves out',
+        'not move, because binaries do not change the fit',
+        'shrink, because there are more stars to fit',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'warns',
+          option: 0,
+          say: 'An interval measures how the statistic rises about its best value under the model. A model without binaries has nothing in it that can rise when binaries are present.',
+        },
+        {
+          id: 'no-effect',
+          option: 2,
+          say: 'They do change it: the best isochrone is pulled up by the light of the second stars.',
+        },
+      ],
+      hints: ['What does the interval know about binaries?'],
+      because:
+        'It stays narrow and misses the true distance. An interval is a statement within a model; when the stars come from something the model leaves out, the fit gives a number and a narrow interval and nothing warns. You read it next.',
+      tool: CL(),
+    },
+    {
+      sid: 'add-binaries',
+      after: 'predict-the-binaries',
       depth: 'advanced',
       type: 'measure',
       title: 'Add binary stars',
-      body: `Real clusters hold binary stars, whose two stars add their light and sit
-             above the main sequence. The fit&rsquo;s model has <em>no</em> binaries.
-             Choose cluster A at [Fe/H] &minus;0.25, set <em>Binary stars</em> to 30
-             percent, switch on <em>Show the truth</em>, and read the distance
-             modulus the fit gives and how far it is from the true 12.10.`,
+      decides:
+        'How many binaries to add and whether to compare the fit’s distance with the one the cluster was drawn with.',
+      body: `Choose cluster A at [Fe/H] &minus;0.25, set <em>Binary stars</em> to 30
+             percent, switch on <em>Show the truth</em>, and read the distance modulus
+             the fit gives and how far it is from the true 12.10.`,
       fields: [
         {
           id: 'd',
@@ -418,7 +724,7 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
             'Choose cluster A, [Fe/H] −0.25, binaries 30 percent: the distance modulus reads about 12.04, against 12.10 drawn.',
         };
       },
-      tool: CL({ binaries: 1, truth: 1 }),
+      tool: CL(),
     },
     {
       sid: 'no-warning',
@@ -427,6 +733,8 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'No warning',
+      decides:
+        'Whether the interval, the fit’s own measure of uncertainty, is a reason to trust the distance when an assumption is wrong.',
       body: `With 30 percent binaries the fitted distance was too small by 0.06 mag, about
              seven times the half-width of its interval, and the panel said nothing.`,
       prompt: 'Why did the interval not widen?',
@@ -468,15 +776,111 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER = {
       tool: CL(),
     },
     {
-      sid: 'what-an-age-is',
+      sid: 'predict-who-is-left',
       after: 'a-real-cluster',
+      depth: 'advanced',
+      type: 'predict',
+      reveal: 'the-turnoff-mass',
+      decides:
+        'Which stars of an old population you expect to be left on the main sequence, before the lifetimes are read.',
+      title: 'Who is left',
+      body: `An old population, such as the halo of the Galaxy, is about 12 billion years
+             old. The evolution panel plays a model star&rsquo;s life from its cloud to its
+             end. Before you open it to a star, commit.`,
+      prompt: 'Which stars of that population are still on the main sequence?',
+      options: [
+        'Only those a little lighter than the Sun; every heavier one has left',
+        'All of those heavier than the Sun, which are bigger and longer-lived',
+        'Every star, because the main sequence lasts forever',
+        'Only the heaviest, which burn the fastest',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'heavier-longer',
+          option: 1,
+          say: 'Heavier stars live shorter lives, not longer: the lifetime falls steeply with mass.',
+        },
+        {
+          id: 'forever',
+          option: 2,
+          say: 'Every model star leaves the main sequence at some time; the red dwarfs just take longer than the age of the universe.',
+        },
+      ],
+      hints: [
+        'A heavier star runs through its hydrogen sooner. Where does 12 billion years fall?',
+      ],
+      because:
+        'Only those a little lighter than the Sun. A solar-mass model leaves the main sequence after 9.9 billion years, so after 12 billion every star of about that mass or more has left, and what remains on the main sequence is the lighter ones. The lighter the star, the longer the wait, and a red dwarf of a fifth of a solar mass has trillions of years. You read the turnoff mass next.',
+      tool: EVOL(),
+    },
+    {
+      sid: 'the-turnoff-mass',
+      after: 'predict-who-is-left',
+      depth: 'advanced',
+      type: 'measure',
+      title: 'The turnoff of an old population',
+      decides:
+        'Which two stars to take the lifetimes from, and how to carry them to the mass whose main sequence just ends at 12 billion years.',
+      body: `In the evolution panel choose the <strong>1 solar-mass</strong> star, move the
+             position into its main sequence, and read how long that phase lasts (&ldquo;This
+             phase&rdquo;). Do the same for the <strong>0.5 solar-mass</strong> star. Between
+             the two, the lifetime falls as a power of the mass. Use your two lifetimes to find
+             the power, and work out the mass whose main sequence ends at 12 billion
+             years.`,
+      fields: [
+        { id: 'l1', label: 'Main sequence of the 1 solar-mass star (Gyr)' },
+        { id: 'l05', label: 'Main sequence of the 0.5 solar-mass star (Gyr)' },
+        {
+          id: 'mt',
+          label: 'Turnoff mass of a 12 Gyr population (solar masses)',
+        },
+      ],
+      validate: v => {
+        if (![v.l1, v.l05, v.mt].every(Number.isFinite)) return null;
+        if (!near(v.l1, 9.88, 0.4) || !near(v.l05, 95.6, 4)) {
+          return {
+            level: 'error',
+            message:
+              'Read “This phase” while the position is inside the main sequence, for the 1 solar-mass star and then the 0.5 solar-mass star: about 9.9 and 96 billion years.',
+          };
+        }
+        // M = 1 × (l1 / 12)^(1 / n), with n the power between 0.5 and 1 solar masses: the student's own two lifetimes.
+        const n = Math.log(v.l05 / v.l1) / Math.LN2;
+        const mine = (v.l1 / 12) ** (1 / n);
+        if (near(v.mt, mine, 0.03)) {
+          return {
+            level: 'ok',
+            message:
+              'About 0.94 solar masses: the lifetime falls as the mass to the power 3.3 between the two stars, and a 12 billion-year population has only stars of a little under one solar mass left on the main sequence. These tracks are for the Sun’s composition, and a metal-poor star of the same mass lives somewhat less, so for a halo population the turnoff is a little lower: the answer is a bound.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'The power is the logarithm of the ratio of the two lifetimes over the logarithm of 2. Then the mass is (the 1 solar-mass lifetime over 12) to the power of 1 over that power.',
+        };
+      },
+      tool: EVOL({ track: 'm100' }),
+    },
+    {
+      sid: 'what-an-age-is',
+      after: 'the-turnoff-mass',
       depth: 'advanced',
       type: 'read',
       title: 'What an age is',
       body: `A cluster&rsquo;s age from a fit is a model&rsquo;s reading of a diagram,
              given a metallicity, a reddening and single stars. State the three with it,
              quote the shift a plausible change of them makes, and say that the
-             difference of two ages fitted alike is steadier than either age.`,
+             difference of two ages fitted alike is steadier than either age.
+             \n\nTwo things sort the populations in the sky that this investigation does
+             not draw. One is <strong>motion</strong>: Population I stars move in the
+             disc of the Galaxy on nearly circular orbits and Population II stars in a
+             halo on eccentric ones, and no panel here holds the velocities that would
+             show it. The other is the evolutionary tracks, which are for the Sun&rsquo;s
+             composition: a metal-poor star of the same mass lives somewhat less, so a
+             turnoff mass read from them is a bound for an old population, not an
+             answer.`,
       tool: CL(),
     },
   ],
@@ -488,14 +892,17 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
     'Ajusta una edad y una distancia a dos cúmulos de estrellas, mira cuánto se mueve cada una al cambiar la metalicidad que supones y aprende por qué la diferencia de dos edades es más estable que cada una',
   objectives: [
     'Decir cuál de dos cúmulos es más viejo por dónde sus estrellas dejan la secuencia principal',
+    'Decir que una estrella al doble de distancia se ve cuatro veces más débil, y que el módulo de distancia es el mismo desplazamiento para todas las estrellas de un cúmulo',
     'Leer la edad y la distancia que da un ajuste de isocronas, con el intervalo que declara',
     'Decir que el intervalo depende de la metalicidad y el enrojecimiento supuestos, y que cambiar la metalicidad mueve la edad muchas veces su ancho',
+    'Decir qué significa una metalicidad de −0,5, y que las mismas estrellas dan otra edad y otra distancia cuando se supone otra metalicidad',
     'Decir por qué la diferencia entre las edades de dos cúmulos, ajustados igual, es más estable que cada edad',
+    'Decir qué estrellas siguen en la secuencia principal en una población muy vieja, y qué deja fuera esta investigación',
   ],
   steps: [
     {
       title: 'Dos cúmulos',
-      body: 'Un cúmulo estelar es de unos cientos a un millón de estrellas nacidas juntas, así que tienen una sola edad y están a una sola distancia. El panel muestra dos cúmulos, <strong>A</strong> y <strong>B</strong>, como los <strong>diagramas color–magnitud</strong> de sus estrellas: cada punto es una estrella, más roja a la derecha, más brillante arriba. Las estrellas están sobre una curva, la <strong>secuencia principal</strong>, que termina donde las estrellas de una masa han gastado el hidrógeno de su núcleo: el <strong>punto de giro</strong>. Cuanto más viejo el cúmulo, más débil y más rojo el punto de giro, porque solo quedan en la secuencia principal las estrellas de menor masa.\n\nLos cúmulos son <strong>sintéticos</strong>: los hizo un modelo de estrellas de una edad conocida, así que la respuesta se puede comprobar. El panel ajusta una <strong>isocrona</strong> (la curva de las estrellas de una edad) a las estrellas y da la edad y la distancia. Nunca ajusta la metalicidad: la indicas tú, y el panel lo dice.',
+      body: 'Un cúmulo estelar es de unos cientos a un millón de estrellas nacidas juntas, así que tienen una sola edad y están a una sola distancia. El panel muestra dos cúmulos, <strong>A</strong> y <strong>B</strong>, como los <strong>diagramas color–magnitud</strong> de sus estrellas: cada punto es una estrella, más roja a la derecha, más brillante arriba. Las estrellas están sobre una curva, la <strong>secuencia principal</strong>, que termina donde las estrellas de una masa han gastado el hidrógeno de su núcleo: el <strong>punto de giro</strong>.\n\nLos cúmulos son <strong>sintéticos</strong>: los hizo un modelo de estrellas de una edad conocida, así que la respuesta se puede comprobar. El panel ajusta una <strong>isocrona</strong> (la curva de las estrellas de una edad) a las estrellas y da la edad y la distancia. Nunca ajusta la metalicidad: la indicas tú, y el panel lo dice.',
     },
     {
       title: '¿Cuál cúmulo es más viejo?',
@@ -512,6 +919,31 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
       ],
       because:
         'Una estrella deja la secuencia principal cuando se acaba el hidrógeno de su núcleo, y una estrella masiva lo hace antes. En un cúmulo viejo las estrellas masivas, brillantes y azules ya se han ido; el punto de giro está en una masa menor, así que es más débil y más rojo. Por eso un diagrama color–magnitud lee una edad.',
+    },
+    {
+      title: 'En qué sentido mueve la distancia a las estrellas',
+      body: 'Una estrella al doble de distancia se ve cuatro veces más débil. Las estrellas de un cúmulo están todas a una distancia, así que todas se ven más débiles de lo que son en el mismo número de magnitudes. La curva del modelo que ajusta el panel está dibujada en magnitud <em>absoluta</em>, lo brillante que se vería una estrella desde 10 parsecs. El <strong>módulo de distancia</strong> es el desplazamiento que alinea la curva con las estrellas.\n\nEste cúmulo está muy por encima de 10 parsecs. Quita el desplazamiento en sentido contrario: úsalo para poner las estrellas del cúmulo en la escala del modelo.',
+      prompt:
+        'Cuando se aplica el módulo de distancia para llevar las estrellas a 10 parsecs, cada estrella se mueve&hellip;',
+      options: [
+        'hacia abajo en el diagrama, más débil, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, más brillante, cada estrella en el mismo número de magnitudes',
+        'hacia arriba en el diagrama, las estrellas débiles más que las brillantes',
+        'hacia un lado, a otro color, porque la distancia enrojece una estrella',
+      ],
+      misconceptions: [
+        {
+          say: 'Acercar una estrella la hace verse más brillante, no más débil. El cúmulo está mucho más lejos que 10 parsecs, así que el desplazamiento sube todas las estrellas.',
+        },
+        {
+          say: 'Una distancia atenúa todas las estrellas por el mismo factor, así que son las mismas magnitudes para una estrella débil que para una brillante.',
+        },
+      ],
+      hints: [
+        '¿Cuál se vería más brillante: la misma estrella a 10 parsecs, o a la distancia del cúmulo?',
+      ],
+      because:
+        'Hacia arriba, cada estrella en la misma cantidad. A la distancia del cúmulo todas las estrellas están atenuadas por el mismo factor, que es el mismo desplazamiento en magnitudes sea cual sea su brillo, así que llevar el cúmulo a 10 parsecs sube todas sus estrellas a la vez y la curva del modelo se alinea con ellas. El paso siguiente lee ese desplazamiento del ajuste. La distancia no cambia el color de una estrella; el polvo entre nosotros y el cúmulo sí, y el ajuste declara lo que supone sobre él.',
     },
     {
       title: 'Ajusta el cúmulo A',
@@ -559,6 +991,65 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
         'El intervalo sale de cómo sube el estadístico del ajuste cuando la edad se aleja de su mejor valor, con todo lo demás fijo y verdadero. En cien cúmulos sintéticos con todos los supuestos ciertos contuvo la edad verdadera el 67 por ciento de las veces y la distancia verdadera el 60 por ciento, dentro de la banda fijada antes de la comprobación (56 a 80 por ciento). No dice nada de supuestos que sean falsos.',
     },
     {
+      title: 'Qué significa menos un medio',
+      body: 'El panel nunca ajusta la metalicidad: se la indicas tú, y ofrece tres valores, &minus;0,50, &minus;0,25 y 0. La medida es <strong>[Fe/H]</strong>: el logaritmo de la razón entre el hierro y el hidrógeno de una estrella, menos lo mismo para el Sol. El Sol es 0, y una estrella con una décima del hierro del Sol es &minus;1.',
+      prompt: 'Un cúmulo al que se supone [Fe/H] = −0,5 tiene…',
+      options: [
+        'cerca de un tercio del hierro del Sol respecto a su hidrógeno',
+        'la mitad del hierro del Sol respecto a su hidrógeno',
+        'cerca de una décima del hierro del Sol respecto a su hidrógeno',
+        'la mitad de la masa del Sol',
+      ],
+      misconceptions: [
+        {
+          say: 'La escala es logarítmica: −0,5 dex es un factor de 10^0,5, cerca de 3,2, no 2.',
+        },
+        {
+          say: '[Fe/H] es una composición y no dice nada de la masa de una estrella ni de un cúmulo.',
+        },
+      ],
+      hints: ['10 elevado a −0,5 es 1 entre la raíz cuadrada de 10.'],
+      because:
+        '10^(−0,5) = 0,316: cerca de un tercio de la razón hierro-hidrógeno del Sol. Un menos un medio no es la mitad; es un factor de 3,2 por debajo. La escala es logarítmica porque las estrellas abarcan varios factores de diez.',
+    },
+    {
+      title: 'Un supuesto distinto',
+      body: 'Las estrellas del panel no cambiarán. Solo cambiará la metalicidad que le dices al ajuste que suponga: de los &minus;0,25 con que se abre a &minus;0,50, un cúmulo más pobre en metales, y luego a 0, la del Sol. Comprométete antes de probarlo.',
+      prompt:
+        'Si se supone que las estrellas son más pobres en metales, el ajuste dará al cúmulo A…',
+      options: [
+        'una edad menor, y B seguirá siendo el cúmulo más viejo',
+        'una edad mayor, y B seguirá siendo el cúmulo más viejo',
+        'una edad mayor, y A pasará a ser el cúmulo más viejo',
+        'la misma edad: las estrellas no cambiaron',
+      ],
+      misconceptions: [
+        {
+          say: 'Las estrellas no cambiaron, pero el ajuste las compara con el modelo de la metalicidad que indicas, y ese modelo sí cambia.',
+        },
+        {
+          say: 'Un supuesto que comparten los dos ajustes mueve ambas edades igual, así que cuál cúmulo es más viejo no se invierte tan fácilmente.',
+        },
+      ],
+      hints: [
+        'Una estrella pobre en metales de una masa dada es más caliente y más brillante que una rica en metales. ¿De qué estrellas debe estar hecho el punto de giro para quedar donde está?',
+      ],
+      because:
+        'Una edad mayor, y B sigue siendo el más viejo. Un modelo pobre en metales, de cualquier masa, es más caliente y más brillante, así que para igualar el punto de giro donde lo tienen las estrellas estas deben ser de menor masa, y una estrella de menor masa tarda más en dejar la secuencia principal: el cúmulo debe ser más viejo. El supuesto no cambia las estrellas; lo que cambia es el modelo con que se comparan. Ambos cúmulos se mueven igual, así que su orden se mantiene. La distancia también se mueve, y la lees a continuación.',
+    },
+    {
+      title: 'Las mismas estrellas, dos supuestos',
+      body: 'Elige el cúmulo <strong>A</strong> y pon la metalicidad supuesta en <strong>&minus;0,50</strong>. Toma su edad y su distancia del panel, y haz lo mismo con <strong>0</strong>. Luego toma la edad del cúmulo <strong>B</strong> con cada uno de los dos valores. Las estrellas no cambian; solo cambia el supuesto.',
+      fields: [
+        { label: 'Cúmulo A con [Fe/H] −0,50: edad (Gyr)' },
+        { label: 'Cúmulo A con [Fe/H] −0,50: distancia (pc)' },
+        { label: 'Cúmulo A con [Fe/H] 0: edad (Gyr)' },
+        { label: 'Cúmulo A con [Fe/H] 0: distancia (pc)' },
+        { label: 'Cúmulo B con [Fe/H] −0,50: edad (Gyr)' },
+        { label: 'Cúmulo B con [Fe/H] 0: edad (Gyr)' },
+      ],
+    },
+    {
       title: 'Lo que da un ajuste',
       body: 'La edad y la distancia de un cúmulo, en este panel, son los mejores valores de dos números dado todo lo demás que supusiste: la <strong>metalicidad</strong>, el enrojecimiento por polvo, que las estrellas son simples y que el modelo de los errores de su brillo es correcto. El intervalo dice cuán bien fijan las estrellas los dos números <em>con esos supuestos</em>. Una edad merece citarse con ellos.',
     },
@@ -568,16 +1059,8 @@ export const TWO_CLUSTERS_TWO_AGES_ES = {
 export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
   steps: [
     {
-      title: 'Cambia la metalicidad',
-      body: 'Los metales cambian cómo arde una estrella y cómo se ve su color, así que las isocronas de distintas metalicidades difieren. Elige el cúmulo A y pon la metalicidad supuesta en <strong>−0,50</strong>, lee la edad, y luego en <strong>0</strong> (la del Sol) y léela otra vez.',
-      fields: [
-        { label: 'Edad con [Fe/H] −0,50' },
-        { label: 'Edad con [Fe/H] 0' },
-      ],
-    },
-    {
       title: 'Cambio o intervalo',
-      body: 'Mover la metalicidad supuesta 0,25 dex movió la edad de A 1,3 Gyr (más vieja, con −0,50) o 0,55 Gyr (más joven, con 0); su intervalo mide unos 0,05 Gyr de ancho.',
+      body: 'Moviste la metalicidad supuesta 0,25 dex en cada sentido desde el valor con que se abre el panel, y la edad de A se movió con ella. Compara el tamaño de cada cambio con el ancho del intervalo que da el panel para A con &minus;0,25.',
       prompt: '¿Con qué debe citarse la edad de un cúmulo?',
       options: [
         'Solo con el intervalo: es la incertidumbre del ajuste',
@@ -593,21 +1076,29 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
           say: 'Un factor no es una medición. La afirmación honesta es el supuesto y lo que hace, que el panel te deja ver.',
         },
       ],
-      hints: ['Compara 1,3 Gyr con 0,05 Gyr.'],
+      hints: [
+        'Resta la edad con −0,25 a cada una de tus dos edades, y compara el resultado con el ancho del intervalo.',
+      ],
       because:
-        'El intervalo del ajuste depende de la metalicidad, así que no puede incluirla. La edad que sale es la edad con esa metalicidad, y citarla con su supuesto (y el cambio que produce un intervalo plausible de metalicidad) es lo que permite al lector sopesarla. El registro del panel dice lo supuesto por esto.',
+        'El intervalo del ajuste depende de la metalicidad, así que no puede incluirla. Mover el supuesto 0,25 dex movió la edad de A 1,3 Gyr en un sentido y 0,55 Gyr en el otro, frente a un intervalo de unos 0,05 Gyr de ancho. La edad que sale es la edad con esa metalicidad, y citarla con su supuesto (y el cambio que produce un intervalo plausible de metalicidad) es lo que permite al lector sopesarla. El registro del panel dice lo supuesto por esto.',
     },
     {
-      title: 'La diferencia se mantiene',
-      body: 'Ahora el cúmulo B. Con [Fe/H] 0 lee su edad y réstale la del cúmulo A con 0 (1,47 Gyr). Con −0,25 la diferencia fue 1,14 Gyr. Con −0,50 el panel da la edad de B como más vieja de lo que alcanzan los modelos: el intervalo está abierto.',
-      fields: [
-        { label: 'Edad de B con [Fe/H] 0' },
-        { label: 'Edad de B menos edad de A con 0' },
-      ],
+      title: 'La diferencia con la metalicidad del Sol',
+      body: 'Tomaste las edades de ambos cúmulos con [Fe/H] 0. Con &minus;0,25 la resta de «¿Cuánto más viejo?» dio 1,14 Gyr.',
+      prompt: 'La edad de B menos la edad de A con 0, en gigaaños',
+      hints: ['Resta las dos edades que tomaste con 0.'],
+      worked:
+        '2,24 − 1,47 = 0,78 Gyr. El orden nunca cambió, B más viejo, pero el tamaño de la diferencia sí: 1,14 con −0,25 y 0,78 con 0. La diferencia es más estable que las edades, no exacta.',
+      feedback: {
+        close: 'Casi. Resta la edad de A a la de B, ambas con 0.',
+        'wrong-order-of-magnitude':
+          'Se pasa una potencia de diez: las dos edades difieren en menos de un gigaaño.',
+        off: 'La edad de B con 0 menos la edad de A con 0.',
+      },
     },
     {
       title: '¿Cuál es más estable?',
-      body: 'En las tres metalicidades el cúmulo A fue de 1,47 a 3,35 Gyr y B de 2,24 a más allá de los modelos. B fue más viejo que A cada vez.',
+      body: 'Pon lado a lado las edades que tomaste para A y para B con las metalicidades que probaste, con la diferencia entre ellas en cada una.',
       prompt: '¿Qué dice eso?',
       options: [
         'Que cuál cúmulo es más viejo es más estable frente a la metalicidad supuesta que cuán viejo es cada uno, cuando ambos se ajustan igual',
@@ -623,13 +1114,36 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
           say: 'Aquí la metalicidad nunca se ajusta; se probó ajustarla también por separado y sus intervalos no cubrieron la verdad, así que no se ofrece.',
         },
       ],
-      hints: ['Mira cuál cúmulo es más viejo en cada uno de los tres valores.'],
+      hints: ['Mira cuál cúmulo es más viejo con cada valor que probaste.'],
       because:
         'Un error compartido por dos ajustes, como una metalicidad falsa para ambos, desplaza ambas edades igual, así que su orden sobrevive y parte de su diferencia también. Una afirmación de cuál es más viejo, o de cuánto aproximadamente, es más estable que cada edad. Es más estable, no segura: una metalicidad distinta entre los cúmulos no se cancelaría.',
     },
     {
+      title: '¿Avisará el intervalo?',
+      body: 'Los cúmulos reales tienen estrellas binarias, cuyas dos estrellas suman su luz y quedan sobre la secuencia principal. El modelo del ajuste <em>no</em> tiene binarias. Le darás al cúmulo A un 30 por ciento de ellas y activarás la verdad, que muestra la distancia con que se generó el cúmulo. Comprométete primero.',
+      prompt:
+        'Con las binarias añadidas, el intervalo de la distancia ajustada…',
+      options: [
+        'se ensanchará lo bastante para contener la distancia verdadera, porque el ajuste ve que algo va mal',
+        'seguirá estrecho y no contendrá la distancia verdadera, porque el modelo no puede ver lo que omite',
+        'no se moverá, porque las binarias no cambian el ajuste',
+        'se encogerá, porque hay más estrellas que ajustar',
+      ],
+      misconceptions: [
+        {
+          say: 'Un intervalo mide cómo sube el estadístico en torno a su mejor valor dentro del modelo. Un modelo sin binarias no tiene nada que pueda subir cuando hay binarias.',
+        },
+        {
+          say: 'Sí lo cambian: la mejor isocrona sube con la luz de las segundas estrellas.',
+        },
+      ],
+      hints: ['¿Qué sabe el intervalo de las binarias?'],
+      because:
+        'Seguirá estrecho y no contendrá la distancia verdadera. Un intervalo es una afirmación dentro de un modelo; cuando las estrellas vienen de algo que el modelo omite, el ajuste da un número y un intervalo estrecho y nada avisa. Lo lees a continuación.',
+    },
+    {
       title: 'Añade estrellas binarias',
-      body: 'Los cúmulos reales tienen estrellas binarias, cuyas dos estrellas suman su luz y quedan sobre la secuencia principal. El modelo del ajuste <em>no</em> tiene binarias. Elige el cúmulo A con [Fe/H] −0,25, pon <em>Estrellas binarias</em> en 30 por ciento, activa <em>Mostrar la verdad</em> y lee el módulo de distancia que da el ajuste y cuánto dista del 12,10 verdadero.',
+      body: 'Elige el cúmulo A con [Fe/H] &minus;0,25, pon <em>Estrellas binarias</em> en 30 por ciento, activa <em>Mostrar la verdad</em> y lee el módulo de distancia que da el ajuste y cuánto dista del 12,10 verdadero.',
       fields: [
         { label: 'Módulo de distancia con binarias' },
         { label: 'Verdadero menos ajustado' },
@@ -659,8 +1173,48 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
       body: 'El panel de cúmulos del Observatorio ajusta el mismo modelo a las estrellas de un cúmulo real, NGC 2420, de SDSS y SEGUE. Con la metalicidad supuesta allí (−0,25) da 2,34 Gyr y un módulo de distancia de 11,82. Los valores publicados son 1,7 a 2,2 Gyr y 12,06 a 12,54. El ajuste <strong>no</strong> concuerda con ellos, y esto es un límite declarado del método, no una medición del cúmulo: una metalicidad supuesta distinta mueve la edad y la distancia mucho más que el intervalo, como viste. Una prueba de ajustar también la metalicidad, fijada antes de hacerla, no dio intervalos que contuvieran la verdad, así que el panel no la ofrece.',
     },
     {
+      title: 'Quién queda',
+      body: 'Una población vieja, como el halo de la Galaxia, tiene unos 12 mil millones de años. El panel de evolución reproduce la vida de una estrella modelo desde su nube hasta su final. Antes de abrirlo en una estrella, comprométete.',
+      prompt:
+        '¿Qué estrellas de esa población siguen en la secuencia principal?',
+      options: [
+        'Solo las un poco más ligeras que el Sol; toda la más pesada se ha ido',
+        'Todas las más pesadas que el Sol, que son más grandes y viven más',
+        'Todas, porque la secuencia principal dura para siempre',
+        'Solo las más pesadas, que arden más rápido',
+      ],
+      misconceptions: [
+        {
+          say: 'Las estrellas más pesadas viven menos, no más: la duración de su vida cae con fuerza con la masa.',
+        },
+        {
+          say: 'Toda estrella modelo deja la secuencia principal en algún momento; las enanas rojas solo tardan más que la edad del universo.',
+        },
+      ],
+      hints: [
+        'Una estrella más pesada gasta su hidrógeno antes. ¿Dónde cae 12 mil millones de años?',
+      ],
+      because:
+        'Solo las un poco más ligeras que el Sol. Un modelo de una masa solar deja la secuencia principal a los 9,9 mil millones de años, así que a los 12 mil millones toda estrella de esa masa o más se ha ido, y lo que queda en la secuencia principal son las más ligeras. Cuanto más ligera la estrella, más larga la espera, y una enana roja de una quinta parte de masa solar tiene billones de años. La masa del punto de giro la lees a continuación.',
+    },
+    {
+      title: 'El punto de giro de una población vieja',
+      body: 'En el panel de evolución elige la estrella de <strong>1 masa solar</strong>, mueve la posición hasta su secuencia principal y lee cuánto dura esa fase («Esta fase»). Haz lo mismo con la estrella de <strong>0,5 masas solares</strong>. Entre las dos, la duración cae como una potencia de la masa. Usa tus dos duraciones para hallar la potencia y calcula la masa cuya secuencia principal termina a los 12 mil millones de años.',
+      fields: [
+        { label: 'Secuencia principal de la estrella de 1 masa solar (Gyr)' },
+        {
+          label:
+            'Secuencia principal de la estrella de 0,5 masas solares (Gyr)',
+        },
+        {
+          label:
+            'Masa del punto de giro de una población de 12 Gyr (masas solares)',
+        },
+      ],
+    },
+    {
       title: 'Qué es una edad',
-      body: 'La edad de un cúmulo por un ajuste es la lectura de un modelo de un diagrama, dados una metalicidad, un enrojecimiento y estrellas simples. Declara los tres con ella, cita el cambio que produce una variación plausible de ellos, y di que la diferencia de dos edades ajustadas igual es más estable que cada edad.',
+      body: 'La edad de un cúmulo por un ajuste es la lectura de un modelo de un diagrama, dados una metalicidad, un enrojecimiento y estrellas simples. Declara los tres con ella, cita el cambio que produce una variación plausible de ellos, y di que la diferencia de dos edades ajustadas igual es más estable que cada edad.\n\nHay dos cosas que ordenan las poblaciones en el cielo que esta investigación no dibuja. Una es el <strong>movimiento</strong>: las estrellas de Población I se mueven en el disco de la Galaxia en órbitas casi circulares y las de Población II en un halo en órbitas excéntricas, y ningún panel de aquí tiene las velocidades que lo mostrarían. La otra son las trayectorias evolutivas, que son para la composición del Sol: una estrella pobre en metales de la misma masa vive algo menos, así que una masa del punto de giro leída de ellas es una cota para una población vieja, no una respuesta.',
     },
   ],
 };
@@ -668,13 +1222,13 @@ export const TWO_CLUSTERS_TWO_AGES_DEEPER_ES = {
 const CONTENT = {
   'two-clusters-two-ages': {
     topic:
-      'What a fit of isochrones to a cluster’s color–magnitude diagram gives and what it assumes: the turnoff reads an age (the older cluster’s is fainter and redder); an age and a distance modulus come with one-sigma intervals that hold the truth about two times in three when every assumption is true; the intervals are conditional on the metallicity (never fitted here), the reddening and single stars; a change of 0.25 dex of metallicity moves the age by ten to twenty-four interval widths, while which of two clusters is older, and roughly by how much, is steadier; binaries that the model lacks bias the distance without widening the interval; and the real cluster NGC 2420 falls outside the published range at the stated metallicity, a labeled limit.',
+      'What a fit of isochrones to a cluster’s color–magnitude diagram gives and what it assumes: the turnoff reads an age (the older cluster’s is fainter and redder); an age and a distance modulus come with one-sigma intervals that hold the truth about two times in three when every assumption is true; the intervals are conditional on the metallicity (never fitted here), the reddening and single stars; [Fe/H] is a logarithm (−0.5 is about a third of the Sun’s iron), and assuming the same stars more metal-poor gives an older age and a nearer distance; a change of 0.25 dex of metallicity moves the age by ten to twenty-four interval widths, while which of two clusters is older, and roughly by how much, is steadier; binaries that the model lacks bias the distance without widening the interval; the real cluster NGC 2420 falls outside the published range at the stated metallicity, a labeled limit; and in a population 12 Gyr old only stars a little under one solar mass are left on the main sequence.',
     difficulty:
-      'Majors (read an age and a distance from a fit and say what it assumes); the deeper steps add the metallicity shift, the steadier difference and the binary limit',
+      'Majors (read an age and a distance from a fit and say what it assumes, and predict what a different assumed metallicity does); the deeper steps add the shift against the interval, the steadier difference, the binary limit and the turnoff mass of an old population',
     placement:
       'After the investigation on the lives of stars, in a course that has met the main sequence and its turnoff. It supports OpenStax Astronomy 2e chapter 21. It needs a ratio and a subtraction at the survey depth.',
     overview:
-      'Students predict that the older of two clusters has the fainter, redder turnoff, fit two synthetic clusters of 2.0 and 3.2 Gyr at one distance (2.02 and 3.16 Gyr, distance modulus 12.10 and 12.09), subtract the ages (1.14 Gyr) and read what a one-sigma interval claims; at depth they change the assumed metallicity (2.02 Gyr becomes 3.35 at −0.50 and 1.47 at 0, with the distance modulus moving by 0.56 mag), find the difference steadier than either age (B older every time; 1.14 Gyr at −0.25, 0.78 at 0), see 30 percent binaries bias the distance by 0.06 mag with no warning, and meet NGC 2420 as a stated limit.',
+      'Students predict that the older of two clusters has the fainter, redder turnoff, fit two synthetic clusters of 2.0 and 3.2 Gyr at one distance (2.02 and 3.16 Gyr, distance modulus 12.10 and 12.09), subtract the ages (1.14 Gyr) and read what a one-sigma interval claims. They say what [Fe/H] = −0.5 means, predict what assuming the same stars more metal-poor does to the age and to which cluster is older, and take the ages and distances at −0.50 and at 0 (cluster A 3.35 Gyr at 2,358 pc and 1.47 Gyr at 3,055 pc; cluster B 3.98 and 2.24 Gyr, still the older). At depth they set the shifts against the interval, find the difference steadier than either age (1.14 Gyr at −0.25, 0.78 at 0), predict and then see 30 percent binaries bias the distance by 0.06 mag with no warning, meet NGC 2420 as a stated limit, and predict which stars of a 12 Gyr population are left before reading the turnoff mass (about 0.94 solar masses) from two stars’ lifetimes.',
     priorKnowledge: [
       'That the stars of a cluster formed together, so they share an age and a distance',
       'The main sequence and that massive stars leave it first',
@@ -701,7 +1255,11 @@ const CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: change the metallicity, compare a shift with an interval, find the difference steadier. Advanced: binaries that the model lacks, NGC 2420 as a labeled limit, what an age is.',
+        text: 'Quantitative: compare a shift with an interval, find the difference steadier. Advanced: binaries that the model lacks (predicted first), NGC 2420 as a labeled limit, the turnoff mass of an old population read from the evolution panel, what an age is.',
+      },
+      {
+        name: 'The evolution panel (stellar-evolution)',
+        text: 'Opened only at the advanced depth, parked at the start of a star’s life: the student moves into the main sequence and reads how long the phase lasts for the 1 and the 0.5 solar-mass star.',
       },
       {
         name: 'Synthetic data, stated',
@@ -723,6 +1281,12 @@ const CONTENT = {
         claim: 'A fit that gives a narrow interval has no problem.',
         response:
           'With 30 percent binaries the fit is 0.06 mag off and its interval does not widen; nothing in the fit can see an assumption it does not contain.',
+      },
+      {
+        claim:
+          'The same stars should give the same age whatever metallicity is assumed.',
+        response:
+          'The fit matches the stars to the model for the metallicity it is told. A metal-poor model of a given mass is hotter and brighter, so the turnoff needs lower-mass stars, which live longer: the same stars come out older (3.35 Gyr against 1.47) and nearer.',
       },
       {
         claim: 'The panel agrees with the published age of NGC 2420.',
@@ -758,9 +1322,9 @@ const FLOW = {
       text: 'Two synthetic clusters and the prediction of which is older from its turnoff, before the fit shows it.',
     },
     {
-      from: 'fit-a',
+      from: 'which-way-the-stars-move',
       to: 'fit-b',
-      text: 'The two fits at one metallicity: 2.02 and 3.16 Gyr at one distance.',
+      text: 'Which way a distance moves every star of a cluster, asked before the fit, and then the two fits at one metallicity: 2.02 and 3.16 Gyr at one distance.',
     },
     {
       from: 'how-much-older',
@@ -769,8 +1333,18 @@ const FLOW = {
     },
     {
       from: 'what-the-interval-says',
+      to: 'what-the-interval-says',
+      text: 'What a one-sigma interval claims, read against the age the cluster was drawn with.',
+    },
+    {
+      from: 'what-fe-h-means',
+      to: 'ages-at-two-assumptions',
+      text: 'What [Fe/H] = −0.5 means, the prediction of what a more metal-poor assumption does, and the readings that settle it.',
+    },
+    {
+      from: 'what-a-fit-gives',
       to: 'what-a-fit-gives',
-      text: 'What a one-sigma interval claims, and that it is conditional on what was assumed.',
+      text: 'That an age is the best value given what was assumed, and that its interval is conditional on those assumptions.',
     },
   ],
 };
@@ -783,6 +1357,8 @@ const EXPECTATIONS = {
       'The age of cluster B about 3.16 Gyr (within 0.08) and its distance modulus about 12.09 (within 0.03).',
     'how-much-older':
       'The age of cluster B minus the age of cluster A, about 1.14 Gyr (within 0.1).',
+    'ages-at-two-assumptions':
+      'Cluster A at [Fe/H] −0.50: 3.35 Gyr (within 0.1) and 2,358 pc (within 30); at 0: 1.47 Gyr (within 0.06) and 3,055 pc (within 35). Cluster B: 3.98 Gyr or more at −0.50 (within 0.15) and 2.24 Gyr at 0 (within 0.07). Each reading is taken from the panel at the cluster and metallicity its label names.',
   },
 };
 

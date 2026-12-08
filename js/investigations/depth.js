@@ -158,6 +158,8 @@ const EXTENSIONS = {
     import('../data/investigations/depth/two-stars-eclipsing.js'),
   'two-clusters-two-ages': () =>
     import('../data/investigations/depth/two-clusters-two-ages.js'),
+  'lives-of-stars': () =>
+    import('../data/investigations/depth/lives-of-stars.js'),
   'weighing-the-stars-for-real': () =>
     import('../data/investigations/depth/weighing-the-stars-for-real.js'),
   'how-fast-does-the-star-spin': () =>
@@ -167,16 +169,8 @@ const EXTENSIONS = {
     import('../data/investigations/depth/how-old-is-this-white-dwarf.js'),
   'the-metallicity-term': () =>
     import('../data/investigations/depth/the-metallicity-term.js'),
-  'reading-the-hr-diagram': () =>
-    import('../data/investigations/depth/reading-the-hr-diagram.js'),
-  'a-stars-life-in-numbers': () =>
-    import('../data/investigations/depth/a-stars-life-in-numbers.js'),
   'when-a-star-explodes': () =>
     import('../data/investigations/depth/when-a-star-explodes.js'),
-  'populations-i-and-ii': () =>
-    import('../data/investigations/depth/populations-i-and-ii.js'),
-  'spectra-tell-temperature-and-gravity': () =>
-    import('../data/investigations/depth/spectra-tell-temperature-and-gravity.js'),
   'one-planet-every-method': () =>
     import('../data/investigations/depth/one-planet-every-method.js'),
   'what-kinds-of-planets-exist': () =>
@@ -341,6 +335,8 @@ const WORDS = {
       import('../data/investigations/depth/es/two-stars-eclipsing.js'),
     'two-clusters-two-ages': () =>
       import('../data/investigations/depth/es/two-clusters-two-ages.js'),
+    'lives-of-stars': () =>
+      import('../data/investigations/depth/es/lives-of-stars.js'),
     'weighing-the-stars-for-real': () =>
       import('../data/investigations/depth/es/weighing-the-stars-for-real.js'),
     'how-fast-does-the-star-spin': () =>
@@ -350,16 +346,8 @@ const WORDS = {
       import('../data/investigations/depth/es/how-old-is-this-white-dwarf.js'),
     'the-metallicity-term': () =>
       import('../data/investigations/depth/es/the-metallicity-term.js'),
-    'reading-the-hr-diagram': () =>
-      import('../data/investigations/depth/es/reading-the-hr-diagram.js'),
-    'a-stars-life-in-numbers': () =>
-      import('../data/investigations/depth/es/a-stars-life-in-numbers.js'),
     'when-a-star-explodes': () =>
       import('../data/investigations/depth/es/when-a-star-explodes.js'),
-    'populations-i-and-ii': () =>
-      import('../data/investigations/depth/es/populations-i-and-ii.js'),
-    'spectra-tell-temperature-and-gravity': () =>
-      import('../data/investigations/depth/es/spectra-tell-temperature-and-gravity.js'),
     'one-planet-every-method': () =>
       import('../data/investigations/depth/es/one-planet-every-method.js'),
     'what-kinds-of-planets-exist': () =>

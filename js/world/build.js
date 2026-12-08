@@ -120,7 +120,7 @@ export const ENGINE_GEOMETRY = /* @__PURE__ */ Object.freeze({
   // prettier-ignore
   'earth-moon-system': { steps: [
     { body: { type: 'Planet', name: 'Earth', mass: { earths: 1 }, at: { x: 0, y: 0 }, velocity: { x: 0, y: 0 }, set: { diameter: 12742, orbital_period: 365, baseColor: '#4B7BE5', radius: 12, density: 'rocky', isEarth: true, temperature: 288, gravity: 9.81, rotation_period: 1, atmosphere: 'N2/O2', density_kg_m3: 5514, escape_velocity: 11.19, surface_pressure: 101325, magnetic_field: 25, albedo: 0.306 } } },
-    { body: { type: 'Planet', name: 'Luna', mass: { earths: 0.0123 }, orbit: { around: 'Earth', distance: { units: 35 }, barycentric: true, angle: { random: true } }, set: { diameter: 3474, orbital_period: 27.3, baseColor: '#8B8B8B', radius: 3, density: 'rocky', isMoon: true, temperature: 250, gravity: 1.62, rotation_period: 27.3, atmosphere: 'none', density_kg_m3: 3344, escape_velocity: 2.38, surface_pressure: 0, magnetic_field: 0, albedo: 0.136 } } },
+    { body: { type: 'Planet', name: 'Luna', mass: { earths: 0.0123 }, orbit: { around: 'Earth', distance: { units: 35 }, barycentric: true, angle: { random: true } }, set: { diameter: 3474, orbital_period: 27.3, baseColor: '#8B8B8B', radius: 3, density: 'rocky', isMoon: true, faceLocked: true, temperature: 250, gravity: 1.62, rotation_period: 27.3, atmosphere: 'none', density_kg_m3: 3344, escape_velocity: 2.38, surface_pressure: 0, magnetic_field: 0, albedo: 0.136 } } },
   ] },
   // 1I/'Oumuamua on its measured hyperbolic orbit, with Earth for scale. The
   // visitor's state is that orbit evaluated at four AU on the way in; its mass
@@ -2010,21 +2010,21 @@ export const buildWorld = ctx => {
       planets[i].name = binaryExoplanets[i];
     }
   } else if (starting_preset === 'pulsar-system') {
-    // Set up pulsar system with real pulsar and planet names
+    // The real pulsar and planets of PSR B1257+12, the first confirmed
+    // exoplanets; a named pulsar declares its status (declarePulsar).
     if (neutron_stars.length > 0) {
-      neutron_stars[0].name = 'PSR B1257+12'; // The real pulsar with the first confirmed exoplanets
+      neutron_stars[0].name = 'PSR B1257+12';
+      neutron_stars[0].declarePulsar();
     }
-
-    // Name planets with the real planets discovered around PSR B1257+12
     const pulsarPlanets = [
       'PSR B1257+12 b',
       'PSR B1257+12 c',
       'PSR B1257+12 d',
     ];
-
-    for (let i = 0; i < Math.min(planets.length, pulsarPlanets.length); i++) {
+    for (let i = 0; i < Math.min(planets.length, pulsarPlanets.length); i++)
       planets[i].name = pulsarPlanets[i];
-    }
+  } else if (starting_preset === 'millisecond-pulsar') {
+    neutron_stars[0]?.declarePulsar();
   }
 
   // --- Scenarios whose bodies are declared as data ------------------------------
@@ -2059,12 +2059,7 @@ export const buildWorld = ctx => {
     // the display masses from the mass it is handed, so all four are set; each body is
     // persistent because investigations match bodies between samples by identity.
     const published = d => ({
-      type:
-        d.kind === 'star'
-          ? 'Star'
-          : d.kind === 'gasGiant'
-            ? 'GasGiant'
-            : 'Planet',
+      type: { star: 'Star', gasGiant: 'GasGiant' }[d.kind] ?? 'Planet',
       ctor: d.kind === 'star' ? d.mass / SOLAR_MASS_UNIT : 1,
       pos: d.pos,
       vel: d.vel,
@@ -2077,6 +2072,7 @@ export const buildWorld = ctx => {
         radius: d.radius,
         baseColor: d.color,
         persistent: true,
+        ...(d.drawAs && { drawAs: d.drawAs, giantType: d.giantType }),
       },
     });
     const geometryRules = {
@@ -2231,6 +2227,8 @@ export const buildWorld = ctx => {
               ...common,
               massInEarths: d.mass,
               density: d.density,
+              // One Earth drawing in every scenario, as in the Earth-Moon one.
+              ...(d.name === 'Earth' && { isEarth: true }),
               ...physical,
               mass: Math.max(d.mass * EARTH_MASS_UNIT, 1e-7),
             },

@@ -26,6 +26,7 @@ import { ES_SUN } from '../js/i18n/es.sun.js';
 import ES_LESSONS from '../js/data/investigations/es/atmosphere-sequence.js';
 import ES_DEEP from '../js/data/investigations/depth/es/atmosphere-sequence.js';
 import { LAZY_FAMILIES } from '../js/widgets.js';
+import { matchMisconception } from '../js/answerFeedback.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const SIDE = JSON.parse(
@@ -319,15 +320,170 @@ describe('The Sun’s Power: every stated number from the kernel and the series'
     expect(step('the-suns-power', 'the-quoted-uncertainty').answer).toBe(0);
   });
 
-  test('zeros are fill values, and the nominal agreement is to a thousandth of a percent', () => {
-    expect(step('the-suns-power', 'zeros-are-not-data').answer).toBe(0);
-    const diff = (100 * (power.luminosityW - 3.828e26)) / 3.828e26;
-    expect(Math.abs(diff)).toBeLessThan(0.001);
-    holds(
-      'the-suns-power',
-      'compare-with-the-nominal',
-      { diff, dt: power.teffK - 5772 },
-      { diff: 2, dt: 30 }
+  test('the seven further rows: counted as days they would pull the mean to 6/13 of its value; the reasoned choice passes, the readings-first one fails with its authored message', () => {
+    const q = step('the-suns-power', 'seven-more-rows');
+    expect(q.kind).toBe('choice');
+    expect(q.answer).toBe(0);
+    // The consequence the stem asks about, recomputed from the series.
+    const six = rows.map(r => r.fluxEarth * r.distanceAu ** 2);
+    const sixMean = six.reduce((a, b) => a + b, 0) / 6;
+    const withZeros = (six.reduce((a, b) => a + b, 0) + 0) / 13;
+    expect(withZeros / sixMean).toBeCloseTo(6 / 13, 10);
+    expect(1 - withZeros / sixMean).toBeGreaterThan(0.5);
+    expect(withZeros).toBeGreaterThan(620);
+    expect(withZeros).toBeLessThan(640);
+    // No option gives a value, only direction and size in words.
+    for (const o of q.options) expect(o).not.toMatch(/\d{3}|W\/m/);
+    // The misreading of the screen (the mean there leaves them out) meets its own message.
+    const screen = matchMisconception(q, 1, 0);
+    expect(screen.id).toBe('screen');
+    expect(screen.message).toMatch(
+      /leaves them out because the instrument does/
+    );
+    for (const [option, id] of [
+      [2, 'steadier'],
+      [3, 'closer'],
+    ])
+      expect(matchMisconception(q, option, 0).id).toBe(id);
+    expect(matchMisconception(q, 0, 0)).toBeNull();
+    // The old tautological comparison is retired with no successor, and the old fill step moved here.
+    const l = INSTRUCTORS_LESSON('the-suns-power');
+    expect(l.retired['compare-with-the-nominal'].to).toBeNull();
+    expect(l.retired['zeros-are-not-data'].to).toBe('seven-more-rows');
+    expect(
+      lesson('the-suns-power').steps.some(
+        s =>
+          s.sid === 'compare-with-the-nominal' || s.sid === 'zeros-are-not-data'
+      )
+    ).toBe(false);
+    // The advanced depth that stays carries the quoted uncertainty.
+    expect(step('the-suns-power', 'the-quoted-uncertainty').depth).toBe(
+      'advanced'
+    );
+    expect(step('the-suns-power', 'the-quoted-uncertainty').after).toBe(
+      'seven-more-rows'
+    );
+  });
+});
+
+const INSTRUCTORS_LESSON = id => INVESTIGATIONS.find(l => l.id === id);
+
+describe('no answer is on screen before its step', () => {
+  const words = x => String(x ?? '');
+  const FILL = /fill value|fill row|filled row/i;
+
+  test('The Sun’s Power: no body, hint or readout row says what the seven further rows are before the question asks', () => {
+    const steps = lesson('the-suns-power').steps;
+    const at = steps.findIndex(s => s.sid === 'seven-more-rows');
+    expect(at).toBeGreaterThan(0);
+    for (const s of steps.slice(0, at))
+      expect(`${words(s.body)} ${(s.hints ?? []).join(' ')}`).not.toMatch(FILL);
+    for (const s of steps.slice(at))
+      if (s.sid === 'what-you-worked-out')
+        expect(words(s.body)).toMatch(/seven filled rows/);
+  });
+
+  test('The Sun’s Power’s instrument names the further rows without saying what they are (the row cannot be gated on a step without a control)', async () => {
+    const W = await import('../js/sunWidgets.js');
+    W.provideSidecar(SIDE);
+    const pw = W.SUN_WIDGETS[2];
+    // No control hides a row: the days control stops at the six measured days.
+    expect(pw.controls.find(c => c.id === 'days').max).toBe(6);
+    expect(pw.controls.map(c => c.id)).toEqual(['days', 'correct']);
+    const row = pw
+      .readout({ days: 6, correct: 1 })
+      .find(r => r.label === 'After the last day');
+    expect(row.value).toMatch(/7 more rows/);
+    expect(row.value).not.toMatch(FILL);
+    expect(row.value).not.toMatch(/0\.0|zero/);
+  });
+
+  test('the first step of each lesson says the six measured days; The Turning Sun gives the whole series and the missing counts', () => {
+    const sun = words(step('the-turning-sun', 'fourteen-days').body);
+    expect(sun).toMatch(/fourteen/);
+    expect(sun).toMatch(/thirteen rows/);
+    expect(sun).toMatch(/six measured days \(4 to 9 May\)/);
+    expect(sun).toMatch(/seven filled rows/);
+    expect(sun).toMatch(/not retrieved/);
+    const power = words(step('the-suns-power', 'a-flux-above-the-air').body);
+    expect(power).toMatch(/six measured days/);
+    expect(power).toMatch(/thirteen rows/);
+    expect(power).toMatch(/fourteen pictures/);
+    expect(power).toMatch(/not retrieved/);
+  });
+
+  test('The Turning Sun: the leak lines are gone from the steps, and the reveal carries them', () => {
+    const body = sid => words(step('the-turning-sun', sid).body);
+    expect(body('longer-or-shorter')).not.toMatch(/Earth/);
+    expect(
+      step('the-turning-sun', 'longer-or-shorter').hints.join(' ')
+    ).not.toMatch(/thirteenth|same direction/);
+    const which = step('the-turning-sun', 'which-way');
+    expect(JSON.stringify(which.misconceptions)).not.toMatch(/\b(452|912)\b/);
+    expect(body('how-far-in-three-days')).not.toMatch(/divide/);
+    expect(
+      step('the-turning-sun', 'how-far-in-three-days').validate({
+        lon4: 1,
+        rate: 1,
+      }).message
+    ).not.toMatch(/divide by 3|−7\.2/);
+    // The Earth's motion is said where the answer is revealed, in the explanation, not in the question.
+    expect(step('the-turning-sun', 'longer-or-shorter').because).toMatch(
+      /Earth moved round the Sun in the same direction/
+    );
+    expect(step('the-turning-sun', 'longer-or-shorter').reveal).toBe(
+      'the-sidereal-period'
+    );
+    expect(body('the-sidereal-period')).toMatch(/0\.96 degree a day/);
+  });
+
+  test('the law’s coefficients are explained in one plain sentence, and “typed from the paper” stays', () => {
+    const b = words(step('the-turning-sun', 'the-law-at-two-latitudes').body);
+    expect(b).toMatch(/three fixed numbers/);
+    expect(b).toMatch(/typed from the paper/);
+  });
+
+  test('the earth rate along the equator over these days is the 0.96 the step states (the mean 360/365.25 is 0.986)', () => {
+    expect(G1.earthRate).toBeCloseTo(0.963, 2);
+    expect(G1.sidereal.rate - G1.synodic.rate).toBeCloseTo(0.96, 2);
+    expect(360 / 365.25).toBeCloseTo(0.986, 3);
+  });
+
+  test('the readings the lessons capture come from rows that print one number first, and both lessons open on a quiet canvas', async () => {
+    const W = await import('../js/sunWidgets.js');
+    W.provideSidecar(SIDE);
+    const rot = W.SUN_WIDGETS[1];
+    const rr = rot.readout({ group: 0, first: 1, last: 9, limb: 0, mode: 0 });
+    const pw = W.SUN_WIDGETS[2].readout({ days: 6, correct: 1 });
+    const num = (rs, id) => rs.find(r => r.id === id).value.match(/[\d.]+/)[0];
+    expect(num(rr, 'synRate')).toBe('13.17');
+    expect(num(rr, 'synPeriod')).toBe('27.3');
+    expect(num(pw, 'lum')).toBe('3.828');
+    expect(num(pw, 'teff')).toBe('5772.0');
+    const one = W.SUN_WIDGETS[2].readout({ days: 1, correct: 1 });
+    expect(num(one, 'earth')).toBe('1338.90');
+    expect(num(one, 'au')).toBe('1361.60');
+    for (const id of IDS) {
+      const l = lesson(id);
+      expect(l.canvas).toBe('quiet');
+      expect(l.steps.some(s => s.stage)).toBe(false);
+    }
+    const take = (id, sid, f) =>
+      step(id, sid).fields.find(x => x.id === f).source.tool;
+    expect(take('the-turning-sun', 'track-the-group', 'rate')).toBe('synRate');
+    expect(take('the-suns-power', 'flux-at-one-au', 'au')).toBe('au');
+    expect(take('the-suns-power', 'luminosity', 'lum')).toBe('lum');
+    // The prediction reveals where the student's own luminosity can stand beside it.
+    expect(step('the-suns-power', 'power-predict').reveal).toBe(
+      'forget-the-au'
+    );
+    expect(step('the-suns-power', 'forget-the-au').evidence).toEqual([
+      { step: 'luminosity', field: 'lum' },
+    ]);
+    // Neither captured step opens at its answer.
+    expect(step('the-suns-power', 'luminosity').tool.values.correct).toBe(0);
+    expect(step('the-turning-sun', 'track-the-group').tool.values.group).toBe(
+      1
     );
   });
 });

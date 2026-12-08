@@ -352,6 +352,19 @@ export const ROUTES = {
     },
     action: 'Step advances the clock',
   },
+  // A page of saved work. It has no scene and no control that is not a
+  // download, so "usable" is the page's own ready mark with its title shown
+  // and the first useful action is the same moment.
+  'my-work': {
+    label: 'My work',
+    path: '/my-work/',
+    usable: { kind: 'ready+visible', arg: '#mwTitle' },
+    drag: { selector: '#mwTitle' },
+    async act() {
+      return { kind: 'ready+visible', arg: '#mwTitle' };
+    },
+    action: 'the page lists what is saved (nothing to operate)',
+  },
   // The route the budgets of e2e/deviceProfiles.spec.js have always judged:
   // the author's preview, not a student's link. Kept to reproduce 82 s.
   'author-lesson': {

@@ -11,7 +11,7 @@ The scoped conformance report, a status for each WCAG 2.1 and 2.2 A and AA crite
 <!-- a11y-shard:table -->
 | Check | Covers |
 | --- | --- |
-| `e2e/accessibility.spec.js` | axe-core over every page of the navigation inventory and the application's own surfaces and states: <!--fact:axeSurfaces-->61<!--/fact--> surfaces × <!--fact:locales-->2<!--/fact--> languages × <!--fact:axeAllThemes-->4<!--/fact--> themes (Midnight, Deep space, Observatory red, Daylight) — <!--fact:axeRuns-->488<!--/fact--> runs; a page added to the inventory with no named surface gets a run of its own |
+| `e2e/accessibility.spec.js` | axe-core over every page of the navigation inventory and the application's own surfaces and states: <!--fact:axeSurfaces-->64<!--/fact--> surfaces × <!--fact:locales-->2<!--/fact--> languages × <!--fact:axeAllThemes-->4<!--/fact--> themes (Midnight, Deep space, Observatory red, Daylight) — <!--fact:axeRuns-->512<!--/fact--> runs; a page added to the inventory with no named surface gets a run of its own |
 | `e2e/accessibilityManual.spec.js` | Focus order, focus traps, Escape, focus restoration, heading order, landmarks, reflow, reduced motion, and the canvas description |
 | `e2e/a11ySweep.spec.js` | Sweep I (Prompt 278): every surface of the walk inventory by keyboard and by single presses, in both languages (no trap, every stop named and on screen, every pressable control reached, the primary task done by its key); the view pads, the windows moved and sized without a drag, the observer's angle, a run of rows in the Observatory |
 | `e2e/a11ySweepII.spec.js` | Sweep II (Prompt 279): every page's outline against a record, in both languages; one test for each focus pattern; every page at rest with reduced motion, by the system and by the reader's own setting; every page at 320 CSS pixels; every page under forced colors; no checkbox or radio under 24 px |
@@ -36,7 +36,7 @@ two candidates for exemption during the pass and neither survived it: each was
 a real defect with a real fix.
 
 The surfaces, named as the spec names them: front door, sandbox, settings rail,
-scenario gallery, object inspector, investigations browser, active
+scenario gallery, object inspector, object inspector, all properties and the editor open, system builder, sound panel, investigations browser, active
 investigation, lesson opened at another version, lesson measurement screen, share dialog, A/B bench, observing
 panels, lecture mode, model page, instructor portal, teaching page, figure
 builder, evaluation kit, glossary, validation report, observatory, catalog, library,
@@ -417,6 +417,42 @@ a separate polite live region, and only when the reader caused them.
 `e2e/accessibilityManual.spec.js` watches that region for six seconds of
 ordinary running and fails if it is written to more than once.
 
+### The scene as a table, and the actions as a list (Prompt 484)
+
+The sentence above holds no per-body numbers. The rail's **Scene table** (State
+section, beside the Bodies list) does: a native table with a caption, one row
+for each body (capped at 50 and searchable as the Bodies list is) with its name,
+kind, mass, distance to its primary and speed, in the units on screen, and the
+body's orbit in words in a disclosure of the row. A row's name is a button that
+selects the body. The table is a record of a moment, not a display: it is built
+when it is opened, when **Refresh table** is pressed and when the world pauses
+(`gravitasWorldPaused`), never on a timer, and it carries no live region. Its
+mass and speed are the strings the inspector prints for the body; its orbit
+sentences are the inspector's orbit rows (two-body, marked approximate where the
+model says so), the orbit geometry's periapsis, apoapsis and foci, the barycentre
+marker's pair and system and their distance from the body, and the overlay's own
+Roche and Hill sentences while those rings are drawn (`tests/sceneTable.test.js`
+holds each to its authority in physical and in simulation units). **Describe this
+orbit** writes the same sentences for the selected body. Inside a lesson both are
+off, so a held answer is never described.
+
+The same panel lists the sandbox's workspace actions, each with its key and a
+button that presses the same control (`tests/sandboxActions.test.js`). Run, pause,
+step ("stepped to <time>"), selection (name and kind), a merger and a periapsis
+or another armed event are announced once each, after the change settles, through
+the one polite region; a burst of steps is one announcement
+(`tests/sandboxAnnounce.test.js`, `e2e/a11ySweep.spec.js`). The primary task (load
+a scenario, find a planet, follow it, read its period, restart) is walked by keys
+alone and by single presses alone, at 1366 and 375 px in English and Spanish, as
+an internal inspection of the controls, not a session with a user.
+
+This makes the state legible and nothing more. It is not equivalent to watching
+the scene, no user of assistive technology has been consulted, the Spanish text
+has had no fluent reader's review, and the ruler's printed distance is still a
+reading to keep (`js/sandboxReading.js`), not a sentence of this list. The moons
+count in the canvas sentence is still a constant zero (`js/canvasSummary.js`), left
+for the change that is drawing small bodies.
+
 ## The sound
 
 The sandbox makes sound, and it is worth being exact about what kind of thing
@@ -743,7 +779,7 @@ listed there and run as pending acceptance checks.
 links in a sentence, which WCAG 2.5.8 explicitly exempts. Enlarging them would
 mean changing a line of running text into a row of buttons.
 
-**Automated checks are a floor, not a ceiling.** <!--fact:axeRuns-->488<!--/fact--> clean axe runs mean no
+**Automated checks are a floor, not a ceiling.** <!--fact:axeRuns-->512<!--/fact--> clean axe runs mean no
 machine-detectable violation on those surfaces in those states. They do not
 mean the application is pleasant to use with a screen reader, and nothing here
 substitutes for testing with one. Nothing in this pass was made to pass by
@@ -791,7 +827,7 @@ only route to the material.
 
 ```bash
 npm run a11y            # all of them
-npm run a11y:axe        # axe only, all <!--fact:axeRuns-->488<!--/fact--> combinations
+npm run a11y:axe        # axe only, all <!--fact:axeRuns-->512<!--/fact--> combinations
 npm run a11y:manual     # keyboard, focus, reflow, reduced motion, the canvas
 npm run a11y:sweep2     # outlines, focus patterns, motion, 320 px reflow, forced colors, target size
 node tools/design-ratchet.mjs   # contrast in the four themes (and the colour, !important counts)

@@ -43,7 +43,8 @@
 // underlying curve is available separately and labeled as a teaching overlay.
 // =============================================================================
 
-import { mulberry32, normalizeSeed } from './rng.js';
+import { normalizeSeed } from './rng.js';
+import { state } from './random/streams.js';
 import { planSchedule, scheduleFingerprint } from './rvSchedule.js';
 
 /**
@@ -241,7 +242,7 @@ function mixSeed(seed, index) {
  * @returns {number} A draw from N(0, 1)
  */
 export function gaussianAt(seed, index) {
-  const gen = mulberry32(mixSeed(normalizeSeed(seed), index));
+  const gen = state('noise', mixSeed(normalizeSeed(seed), index));
   let u1 = gen();
   // log(0) is -Infinity. mulberry32 can return exactly 0.
   while (u1 <= Number.EPSILON) u1 = gen();

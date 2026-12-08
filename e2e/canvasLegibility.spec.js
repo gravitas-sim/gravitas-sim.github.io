@@ -349,3 +349,113 @@ test.describe('the label harness can pass and can fail', () => {
     expect(v.overlaps.length).toBe(1);
   });
 });
+
+// =============================================================================
+// The black hole overlay ("Explain this view")
+// -----------------------------------------------------------------------------
+// The overlay's labels used to be drawn into the world's own context, which is
+// flipped in y and scaled by the zoom: upside down, and as large as the hole.
+// They are now drawn upright in screen pixels, each part says what it is (to a
+// stated scale, modeled, illustration), and a last line says what is not
+// shown. This holds that to the same three questions as the panels above: at or
+// above the shared floor, inside the canvas, none on another, at both pixel
+// ratios and both viewports.
+// =============================================================================
+
+test.describe('the black hole overlay is legible', () => {
+  const VIEWS = [
+    { name: '1366x800', width: 1366, height: 800 },
+    { name: '375x812', width: 375, height: 812 },
+  ];
+  for (const ratio of [1, 2]) {
+    for (const view of VIEWS) {
+      test.describe(`${view.name} at ratio ${ratio}`, () => {
+        test.use({
+          deviceScaleFactor: ratio,
+          viewport: { width: view.width, height: view.height },
+        });
+
+        for (const zoom of [1.5, 6]) {
+          test(`black-hole-lab at zoom ${zoom}`, async ({ page, app }) => {
+            await page.addInitScript(installCanvasTextRecorder);
+            await app.boot();
+            await app.loadScenario('black-hole-lab', 'e2e', { run: false });
+            await page.evaluate(
+              async ({ zoom }) => {
+                const ui = await import('/js/ui.js');
+                const appState = await import('/js/appState.js');
+                ui.state.zoom = zoom;
+                ui.state.pan = { x: 0, y: 0 };
+                ui.state.paused = true;
+                appState.commitSettings('apply-panel', {
+                  bh_explain_view: true,
+                });
+              },
+              { zoom }
+            );
+            // The paused scene repaints a few times a second; the renderer and
+            // the words load with the first black hole drawn.
+            await expect
+              .poll(
+                () =>
+                  page.evaluate(() =>
+                    (window.__canvasText?.simulationCanvas?.last ?? []).some(
+                      b => /compressed scale/.test(b.text)
+                    )
+                  ),
+                { timeout: 15000 }
+              )
+              .toBe(true);
+            const boxes = await page.evaluate(() => {
+              const canvas = document.getElementById('simulationCanvas');
+              const scale = canvas.width / canvas.clientWidth;
+              return {
+                width: canvas.clientWidth,
+                height: canvas.clientHeight,
+                boxes: window.__canvasText.simulationCanvas.last
+                  .filter(b => /·|shown/.test(b.text))
+                  .map(b => ({
+                    text: b.text,
+                    size: (b.size * b.scale) / scale,
+                    x0: b.x0 / scale,
+                    x1: b.x1 / scale,
+                    y0: b.y0 / scale,
+                    y1: b.y1 / scale,
+                  })),
+              };
+            });
+            const texts = boxes.boxes.map(b => b.text);
+            // The three parts the scene draws, each with its status, and the
+            // line for what is not shown.
+            expect(
+              texts.some(s => /^Event horizon .*compressed scale/.test(s))
+            ).toBe(true);
+            expect(
+              texts.some(s => /^Accretion disk .*compressed scale/.test(s))
+            ).toBe(true);
+            expect(
+              texts.some(s => /^Approaching side .*modeled shape/.test(s))
+            ).toBe(true);
+            expect(
+              texts.some(s => /No lensing, redshift or time dilation/.test(s))
+            ).toBe(true);
+            const verdict = judgeLabels(boxes.boxes);
+            expect(verdict.small, 'labels below the floor').toEqual([]);
+            expect(verdict.overlaps, 'labels on one another').toEqual([]);
+            const off = boxes.boxes.filter(
+              b =>
+                b.x0 < -1 ||
+                b.x1 > boxes.width + 1 ||
+                b.y0 < -1 ||
+                b.y1 > boxes.height + 1
+            );
+            expect(
+              off.map(b => b.text),
+              'labels outside the canvas'
+            ).toEqual([]);
+          });
+        }
+      });
+    }
+  }
+});

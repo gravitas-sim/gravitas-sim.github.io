@@ -22,8 +22,10 @@ current, and the orchestrator checks it.
 | `author-check.mjs` | npm run author:check | `npm run author:check`, `npm run author:strict`, `npm run author:rules` |
 | `binaries-validate.mjs` | The eclipsing-binary model against its committed thresholds (Prompt 217) | `npm run binaries:validate` |
 | `binary-masses-validate.mjs` | Binary masses and radii against their committed thresholds (Prompt 218) | `npm run binary-masses:validate` |
+| `black-hole-conventions-shots.mjs` | Captures of the black-hole scenes, for the conventions work |  |
 | `blackhole-profile.mjs` | What a black hole costs to draw |  |
 | `blackhole-shots.mjs` | Captures of the black holes |  |
+| `body-marks-sheet.mjs` | The marks of a comet, an asteroid and a piece of debris at the marker floor, |  |
 | `body-shots.mjs` | Reference captures of the bodies, for a before-and-after on their drawing |  |
 | `branch-inventory.mjs` | Every remote branch, its state, and the commands the owner may run | `npm run branches:inventory` |
 | `browser-support.mjs` | The supported-browser statement, generated (Prompt 111) | `npm run support:sync`, `npm run support:check` |
@@ -92,6 +94,7 @@ current, and the orchestrator checks it.
 | `detector-effects-validate.mjs` | The detector effects against their committed thresholds (Prompt 211) | `npm run detector-effects:validate` |
 | `docs-facts.mjs` | Documentation facts: derive the numbers, then hold the docs to them | `npm run docs:facts`, `npm run docs:sync`, `npm run docs:check`, `npm run docs:check:tests`, `npm run docs:check:build` |
 | `docs-map.mjs` | DOCUMENTS.md, the map of every root document, from a committed table |  |
+| `draw-count.mjs` | Canvas calls per frame for a scene record |  |
 | `draw-trace.mjs` | The canvas calls a body makes, recorded and hashed |  |
 | `dynamics-measure.mjs` | (no header) |  |
 | `dynamics-runs.mjs` | The engine's precomputed cluster runs (Prompt 237, DYNAMICS_REFERENCE_GATE.md) |  |
@@ -201,6 +204,7 @@ current, and the orchestrator checks it.
 | `multimessenger-authentic.mjs` | Readers for the authentic files of the multi-messenger kernel (Prompt 244) |  |
 | `multimessenger-validate.mjs` | The multi-messenger kernel against its committed thresholds (Prompt 244) | `npm run multimessenger:validate` |
 | `navigation.mjs` | The navigation model, measured: the structural navigation checks' reader | `npm run navigation:check`, `npm run navigation:write`, `npm run navigation:report` |
+| `near-hole-tint-survey.mjs` | Which bodies the near-hole color shift reaches, before and after the rule |  |
 | `neutral-start-report.mjs` | Where do instruments open? Three lists over the catalog |  |
 | `new-investigation.mjs` | npm run author:new -- --id=<lesson-id> --title="..." | `npm run author:new` |
 | `number-ratchet.mjs` | Three migrations that may only go one way: numbers through the formatter, |  |
@@ -282,6 +286,7 @@ current, and the orchestrator checks it.
 | `storage-matrix.mjs` | npm run storage:matrix | `npm run storage:matrix` |
 | `storage-profile.mjs` | npm run storage:profile -- --capture | `npm run storage:profile` |
 | `strategy-validate.mjs` | The observing-strategy kernel against its committed thresholds (Prompt 214) | `npm run strategy:validate` |
+| `strip-runtime-imports.mjs` | The runtime chunk's bare imports, stripped |  |
 | `sun-frames-build.mjs` | The 14-day solar sequence (Prompt 194 part 2, SUN_KERNEL.md Part 2) |  |
 | `sun-validate.mjs` | The solar kernel against its committed thresholds (Prompt 194) | `npm run sun:validate` |
 | `surface-gate.mjs` | The surface gate: one decision function, the same for every surface | `npm run surface:check`, `npm run surface:measure`, `npm run surface:write`, `npm run surface:report` |
@@ -312,6 +317,7 @@ current, and the orchestrator checks it.
 | `visual-matrix.mjs` | The before-and-after matrix: the pilot scenes, photographed at matched states |  |
 | `visual-measure.mjs` | Measure the visual criteria on the pilot states and print the table |  |
 | `worker-probe.mjs` | npm run probe:workers - what the page's Workers hold, and what it keeps | `npm run probe:workers` |
+| `workspace-states.mjs` | The sandbox workspace's states: captures and measurements, at both widths |  |
 | `workspace-walk.mjs` | The sandbox workspace walk: seven tasks, by mouse, by keyboard and by touch |  |
 | `xray-scenes.mjs` | The committed scenes of the X-ray counts kernel's validation (Prompt 243) |  |
 | `xray-validate.mjs` | The X-ray counts kernel against its committed thresholds (Prompt 243) | `npm run xray:validate` |

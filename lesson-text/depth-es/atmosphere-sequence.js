@@ -4,6 +4,12 @@
 // Por qué Venus es caliente, pasos más profundos: paso a paso con el inglés.
 export const WHY_VENUS_IS_HOT_DEEPER = {
   steps: {
+    'earth-without-clouds-predict': {
+      title: 'La Tierra sin albedo: tu estimación',
+      body: 'La Tierra refleja el 30,6 por ciento de la luz solar que le llega, y con ese albedo su temperatura de equilibrio es 254 K. Supón que no reflejara nada: un planeta que lo absorbe todo. La temperatura va como la raíz cuarta de la luz solar absorbida.\n\nComprométete con un número. Queda sin marcar hasta que hayas leído el instrumento.',
+      prompt:
+        'La temperatura de equilibrio de la Tierra con albedo 0 será de unos',
+    },
     'earth-without-clouds': {
       title: 'La Tierra sin albedo',
       body: 'El albedo de Bond fija cuánta luz solar absorbe un planeta. Pon el planeta en <strong>Tierra</strong>, cambia el albedo a <strong>la mía</strong> y ponlo en <strong>0</strong>: un planeta que lo absorbe todo. Lee la nueva temperatura de equilibrio y cuánto más cálida es que con el propio albedo de la Tierra, 254 K.',
@@ -11,6 +17,40 @@ export const WHY_VENUS_IS_HOT_DEEPER = {
         { label: 'Temperatura de equilibrio de la Tierra con albedo 0' },
         { label: 'Cuánto más cálida que con su propio albedo' },
       ],
+    },
+    'earth-without-clouds-compared': {
+      title: 'Tu estimación y el instrumento',
+      body: 'Debajo están tu estimación y la temperatura de equilibrio que leíste con albedo 0.',
+      compare:
+        'Pon tu estimación junto a la lectura: perder todo el albedo calienta la Tierra en menos de una décima, porque la temperatura sigue la raíz cuarta de la luz solar absorbida.',
+    },
+    'what-the-depth-depends-on': {
+      title: 'De qué depende la profundidad ajustada',
+      body: 'Hallaste la profundidad óptica con la que el modelo gris da a Venus su temperatura superficial medida. Un número ajustado depende de los supuestos del modelo en el que se ajustó.',
+      prompt:
+        '¿De qué supuesto del modelo gris depende más directamente la profundidad que hallaste?',
+      options: [
+        'De que la opacidad es la misma en todas las longitudes de onda: con la opacidad real, que depende de la longitud de onda, haría falta otra profundidad',
+        'De que las nubes de Venus son de ácido sulfúrico',
+        'De que la atmósfera termina en el nivel de 1 bar',
+        'De nada: una profundidad óptica es una propiedad medida de la atmósfera, no un número ajustado',
+      ],
+      misconceptions: [
+        {
+          say: 'El modelo no sabe de qué están hechas las nubes ni el gas. Tiene un número libre, la profundidad óptica, y la temperatura de equilibrio de la que parte.',
+        },
+        {
+          say: 'Nada en el modelo se fija a 1 bar. La columna gris tiene un tope, con profundidad óptica cero, donde se encuentra con el espacio, y ningún otro nivel fijo.',
+        },
+        {
+          say: 'Aquí la profundidad se ajusta a una temperatura, no se mide. El mismo planeta dio dos números en dos modelos, y un modelo con otros supuestos daría un tercero.',
+        },
+      ],
+      hints: [
+        '¿Qué palabra del nombre del modelo es un supuesto sobre la longitud de onda?',
+      ],
+      because:
+        'La profundidad se ajusta bajo el supuesto de que la opacidad es gris, la misma en todas las longitudes de onda, sin convección, sin nubes y sin luz solar absorbida dentro de la atmósfera. La opacidad real depende de la longitud de onda, y la luz solar y el infrarrojo del planeta se absorben de maneras muy distintas, así que la profundidad que reproduce una temperatura superficial depende del supuesto.',
     },
     'how-thick-is-venus': {
       title: '¿Con qué rapidez se enrarece el aire?',
@@ -26,9 +66,25 @@ export const WHY_VENUS_IS_HOT_DEEPER = {
 // Dos modelos de efecto invernadero, pasos más profundos: paso a paso con el inglés.
 export const TWO_GREENHOUSE_MODELS_DEEPER = {
   steps: {
+    'mars-predict': {
+      title: 'Marte: ¿qué número es mayor?',
+      body: 'Marte tiene una atmósfera fina, y su temperatura superficial medida, 210 K, está a una fracción de kelvin de su temperatura de equilibrio. Los dos modelos se ajustarán a esa temperatura.',
+      prompt: 'El número que da a Marte 210 K será mayor para&hellip;',
+      options: [
+        'el modelo de una capa: su emisividad',
+        'el modelo gris: su profundidad óptica',
+        'ninguno: los dos números serán iguales',
+        'ninguno: Marte necesita un número grande en los dos modelos',
+      ],
+      hints: [
+        'Para un número muy pequeño, ¿qué modelo calienta más el suelo por cada unidad? El modelo que calienta más deprisa necesita menos de su número para cerrar la misma diferencia pequeña.',
+      ],
+      because:
+        'La emisividad es la mayor de las dos. Con valores pequeños, la columna gris calienta el suelo más deprisa por unidad de su número que una capa, así que necesita menos para cerrar la misma diferencia pequeña. Los dos números son diminutos, porque la temperatura medida de Marte está a una fracción de kelvin de su temperatura de equilibrio.',
+    },
     'mars-barely-a-greenhouse': {
       title: 'Marte en los dos modelos',
-      body: 'Marte tiene una atmósfera fina. Pon el planeta en <strong>Marte</strong> y lee la emisividad de una capa y la profundidad óptica que dan su temperatura superficial medida, 210 K.',
+      body: 'Pon el planeta en <strong>Marte</strong> y lee la emisividad de una capa y la profundidad óptica que dan su temperatura superficial medida, 210 K.',
       fields: [
         { label: 'Emisividad que da 210 K' },
         { label: 'Profundidad óptica que da 210 K' },
@@ -36,7 +92,7 @@ export const TWO_GREENHOUSE_MODELS_DEEPER = {
     },
     'one-unit-two-models': {
       title: 'Una unidad en cada modelo',
-      body: 'Pon el planeta en <strong>Tierra</strong>. Da al modelo de una capa una emisividad de <strong>1</strong> (una capa que absorbe todo el infrarrojo) y al modelo gris una profundidad óptica de <strong>1</strong>. Lee la temperatura del suelo que da cada uno.',
+      body: 'Los dos modelos tienen números libres distintos, así que para compararlos en pie de igualdad da a cada uno el mismo número, 1: es la comparación de números iguales, y la unidad se elige solo para poder poner lado a lado las dos temperaturas del suelo. Pon el planeta en <strong>Tierra</strong>. Da al modelo de una capa una emisividad de <strong>1</strong> (una capa que absorbe todo el infrarrojo) y al modelo gris una profundidad óptica de <strong>1</strong>. Lee la temperatura del suelo que da cada uno.',
       fields: [
         {
           label: 'Temperatura del suelo, modelo gris con profundidad óptica 1',
@@ -65,7 +121,7 @@ export const THE_TURNING_SUN_DEEPER = {
     },
     'the-law-at-two-latitudes': {
       title: 'Lo que dice la ley de referencia en cada uno',
-      body: 'La ley de referencia, Howard, Harvey y Forgach (1990), da la velocidad a cualquier latitud con una forma fija, <em>A</em> + <em>B</em> sen<sup>2</sup>(latitud) + <em>C</em> sen<sup>4</sup>(latitud). Se midió sobre rasgos magnéticos, no sobre manchas, y se copió del artículo sin volver a leerlo aquí. Lee lo que predice a la latitud de G1 y a la de G3: cambia entre los dos grupos.',
+      body: 'La ley de referencia, Howard, Harvey y Forgach (1990), da la velocidad a cualquier latitud con una forma fija, <em>A</em> + <em>B</em> sen<sup>2</sup>(latitud) + <em>C</em> sen<sup>4</sup>(latitud). Los coeficientes son tres números fijos: <em>A</em> es la velocidad en el ecuador, y <em>B</em> y <em>C</em> dicen cuánto más despacio gira el Sol hacia los polos. Se midió sobre rasgos magnéticos, no sobre manchas, y se copió del artículo sin volver a leerlo aquí. Lee lo que predice a la latitud de G1 y a la de G3: cambia entre los dos grupos.',
       fields: [
         {
           label:
@@ -169,29 +225,33 @@ export const THE_SUNS_POWER_DEEPER = {
         { label: 'La incertidumbre de la luminosidad (× 10²² W)' },
       ],
     },
-    'zeros-are-not-data': {
-      title: 'Siete filas de cero',
-      body: 'El archivo tiene siete filas más, del 10 al 16 de mayo, con una irradiancia de 0,0 y una incertidumbre de 0,0.',
-      prompt: '¿Qué significan, y qué debe hacerse con ellas?',
+    'seven-more-rows': {
+      title: 'Siete filas más',
+      body: 'Después de los seis días el archivo tiene siete filas más, del 10 al 16 de mayo, cada una con 0,0 y una incertidumbre de 0,0. La media de la pantalla es la media de los seis días.',
+      prompt:
+        'Si esas siete filas se contaran como días en la media, la media&hellip;',
       options: [
-        'Son valores de relleno, no medidas: no había ningún valor. Déjalas fuera de la media',
-        'El Sol no emitió luz esos días: inclúyelas',
-        'Son medidas muy pequeñas: inclúyelas con su incertidumbre de 0,0',
-        'Son errores de los seis días reales: descarta también esos',
+        'bajaría algo más de la mitad: seis días reales y siete ceros dan un promedio muy inferior a cualquier día real, y el resultado sería un error, no una media mejor',
+        'quedaría igual: la media de la pantalla ya las deja fuera, así que nada de ella depende de ellas',
+        'bajaría un pelo, dentro de la incertidumbre que tiene ahora: siete días más solo hacen la media más estable',
+        'subiría hacia el valor verdadero: más días acercan siempre una media a la verdad',
       ],
       misconceptions: [
         {
-          say: 'El Sol no se apaga. Una irradiancia de exactamente 0,0 con una incertidumbre de exactamente 0,0 es como un archivo marca un valor que no tiene, y una media que las incluyera quedaría baja en cientos de W/m².',
+          say: 'La media de la pantalla las deja fuera porque el instrumento lo hace; la pregunta es qué sería si estuvieran dentro. Un cero no suma nada, pero cuenta como un día en el divisor, así que siete de ellos bajarían mucho la media.',
         },
         {
-          say: 'Una incertidumbre de 0,0 daría a esas filas un peso infinito en una media ponderada. Un número que no puede ser una medida no debe serlo en ningún punto de un cálculo.',
+          say: 'Más días hacen una media más estable solo cuando cada uno es una medida de lo mismo. Siete ceros están muy lejos de los seis valores reales, así que bajarían la media mucho más que su incertidumbre, no la reducirían.',
+        },
+        {
+          say: 'Una media se acerca a la verdad solo con medidas reales. Un valor que no es una medida la aleja: aquí, hacia cero.',
         },
       ],
       hints: [
-        '¿Podría un instrumento real medir el Sol exactamente cero y sin ninguna incertidumbre?',
+        'De trece días en una media, ¿cuántos llevarían una medida real y cuántos un cero?',
       ],
       because:
-        'Los valores de relleno marcan datos que faltan. El paquete lo dice y no lleva irradiancia del 10 al 17 de mayo; la media y la luminosidad de arriba usan solo los seis días medidos. Los ceros silenciosos en una serie son una de las formas más comunes de que una media salga mal sin parecerlo.',
+        'La media bajaría algo más de la mitad, a unos 630 W/m² desde 1361: seis días reales de unos 1361 y siete de 0,0 dan 6/13 del valor real, y la luminosidad bajaría con ella. Las siete filas son valores de relleno: 0,0 con una incertidumbre de 0,0 es como el archivo marca un día sin valor, no una medida de ausencia de luz solar (el Sol no se apaga, y una incertidumbre de 0,0 les daría un peso infinito en una media ponderada). La media y la luminosidad de arriba usan solo los seis días medidos. Los ceros silenciosos en una serie son una de las formas más comunes de que una media salga mal sin parecerlo.',
     },
     'the-quoted-uncertainty': {
       title: '¿Qué incertidumbre es mayor?',
@@ -214,23 +274,32 @@ export const THE_SUNS_POWER_DEEPER = {
       because:
         'El doble. La dispersión de seis días dice cuán bien concuerdan entre sí; la incertidumbre citada del instrumento cubre además lo que comparten. Una afirmación justa de la potencia del Sol con estos días lleva la mayor, cerca de un 0,02 por ciento, y ninguna incluye el cambio real del Sol a lo largo de los días.',
     },
-    'compare-with-the-nominal': {
-      title: 'Frente al Sol nominal',
-      body: 'La luminosidad solar nominal de la Unión Astronómica Internacional es 3,828 &times; 10<sup>26</sup> W y su temperatura efectiva nominal 5772 K. Lee cuánto se aparta tu luminosidad de la nominal, en porcentaje, y tu temperatura, en kelvin.',
-      fields: [
-        { label: 'La luminosidad frente a la nominal' },
-        { label: 'La temperatura frente a 5772 K' },
-      ],
-    },
   },
 };
 
 // ¿Qué tan caliente está el lado diurno? y Fases y albedo, pasos más profundos: paso a paso con el inglés (Prompt 202).
 export const HOW_HOT_IS_THE_DAY_SIDE_DEEPER = {
   steps: {
+    'planet-y-misfit-predict': {
+      title: '¿Pueden ajustarse estas cuatro con un cuerpo negro?',
+      body: 'Un cuerpo negro ajustó las cuatro profundidades del planeta X. Las cuatro del planeta Y son las mismas, salvo en la banda C.',
+      prompt:
+        '¿Puede una sola temperatura de cuerpo negro ajustar las cuatro profundidades del planeta Y?',
+      options: [
+        'Sí, tan bien como ajustó al planeta X, con una temperatura entre las bandas',
+        'Sí, pero solo a una temperatura menor que la del planeta X',
+        'No: su chi cuadrado más bajo estará muy por encima del del planeta X, sea cual sea la temperatura',
+        'No se puede decir: un chi cuadrado nunca dice que un modelo esté mal',
+      ],
+      hints: [
+        'Una sola temperatura tiene que servir para tres bandas que coinciden con el planeta X y una que no. ¿Puede acertar con ambas?',
+      ],
+      because:
+        'No. Las tres bandas transparentes llevan la temperatura hacia la del planeta X y la banda C la baja, así que cualquier valor único falla al menos una de ellas por muchas veces el ruido. El paso siguiente halla cuánto.',
+    },
     'planet-y-misfit': {
       title: '¿Puede un cuerpo negro ajustar al planeta Y?',
-      body: 'Quédate con el <strong>Planeta Y</strong> y mueve <strong>Mi temperatura de cuerpo negro</strong> para hallar el chi cuadrado más bajo que da una sola temperatura a las cuatro profundidades. Anota ese chi cuadrado. El mejor del planeta X fue 6,5.',
+      body: 'Quédate con el <strong>Planeta Y</strong> y mueve <strong>Mi temperatura de cuerpo negro</strong> para hallar el chi cuadrado más bajo que da una sola temperatura a las cuatro profundidades. Sigue hasta que moverla en cualquier sentido haga mayor el chi cuadrado. Toma ese chi cuadrado. El mejor del planeta X fue 6,5.',
       fields: [{ label: 'El chi cuadrado más bajo del planeta Y' }],
     },
     'the-manifest': {
@@ -251,9 +320,33 @@ export const PHASES_AND_ALBEDO_DEEPER = {
         { label: 'Extremo superior del intervalo' },
       ],
     },
-    'another-sphere': {
+    'why-another-factor': {
       title: 'Otra esfera, otro factor',
-      body: 'La curva del planeta Q se hizo con una esfera de <strong>Lommel-Seeliger</strong>, una superficie distinta que se oscurece hacia el borde del disco de otra manera. Su integral de fase, la integral de su curva sobre todos los ángulos, es 1,64 y no el 3/2 de una esfera de Lambert. Para el mismo brillo a fase llena su albedo de Bond sería cerca de un 9 por ciento mayor, 1,64 frente a 1,5 veces el albedo geométrico. Así que el factor entre los dos albedos es una propiedad de la superficie, y el instrumento no da albedo para el planeta Q en lugar del albedo de la esfera equivocada.',
+      body: 'La curva del planeta Q se hizo con una esfera de <strong>Lommel-Seeliger</strong>, una ley de superficie distinta que se oscurece hacia el borde del disco de otra manera que una esfera de Lambert.',
+      prompt:
+        'Para el mismo brillo a fase llena, ¿por qué una esfera de Lommel-Seeliger tendría otro factor entre su albedo geométrico y su albedo de Bond?',
+      options: [
+        'El factor es la integral de fase, la integral de la curva sobre todos los ángulos, y otra ley de superficie da otra curva y por tanto otra integral',
+        'El factor es 3/2 para toda esfera, así que las dos esferas deben tener el mismo albedo de Bond',
+        'El factor cambia con el ruido de los puntos, que es mayor para el planeta Q',
+        'El factor depende de lo lejos que esté el planeta de su estrella, y el planeta Q está más cerca',
+      ],
+      misconceptions: [
+        {
+          say: 'El 3/2 es propio de una esfera de Lambert. Viene de la función de fase de esa esfera, y otra ley de superficie tiene otra función de fase.',
+        },
+        {
+          say: 'El ruido dispersa los puntos; no cambia la ley de superficie. El factor es una propiedad de la esfera, no de la medida.',
+        },
+        {
+          say: 'El planeta Q está a la misma distancia que el planeta P. La distancia fija cuánta luz llega al planeta, no el factor entre los dos albedos.',
+        },
+      ],
+      hints: [
+        'La integral de fase es la integral de la curva de fase sobre todos los ángulos. ¿Qué le pasa si la curva tiene otra forma?',
+      ],
+      because:
+        'Una esfera de Lommel-Seeliger tiene una integral de fase de 1,64 y no el 3/2 de una esfera de Lambert. Para el mismo brillo a fase llena su albedo de Bond sería cerca de un 9 por ciento mayor, 1,64 frente a 1,5 veces el albedo geométrico. Así que el factor entre los dos albedos es una propiedad de la superficie, y el instrumento no da albedo para el planeta Q en lugar del albedo de la esfera equivocada.',
     },
   },
 };

@@ -52,24 +52,24 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1082 | 16.9 MB |
-| Images | 121 | 830 KB |
+| JavaScript | 1122 | 17.2 MB |
+| Images | 125 | 850 KB |
 | Stylesheets | 10 | 520 KB |
-| Fonts | 9 | 140 KB |
+| Fonts | 6 | 100 KB |
 | Panel markup | 11 | 80 KB |
 | Pages | 12 | 340 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1261** | **19.6 MB** |
+| **Total** | **1302** | **19.9 MB** |
 
-Of those, 908 are core (the install fails without them), 129 optional (installed with them; a missing one is reported and costs nothing) and 224 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1037 files.
+Of those, 936 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1069 files.
 
-Gzipped, as Pages serves it, the whole is about 6 MB.
+Gzipped, as Pages serves it, the whole is about 7 MB.
 
 | Link | Precache transfer |
 | --- | --- |
-| 10 Mbps | ~5 s |
-| 3 Mbps | ~17 s |
-| 1.5 Mbps | ~34 s |
+| 10 Mbps | ~6 s |
+| 3 Mbps | ~20 s |
+| 1.5 Mbps | ~39 s |
 <!--/fact-block-->
 The Exoplanet Observatory's guide suite (`js/observatory/guides/exoplanet.js`, its words in `js/i18n/en.exoplanet.js` and `js/i18n/es.exoplanet.js`, and `js/data/exoplanetAnswerKey.js`) is in no tier: the first-visit tier is at its `tools/data-budget.json` ceiling, and the suite is fetched only when a reader opens that guide, then kept by the worker. A first visit made offline therefore shows "Available after one online visit." in the guided investigations panel for that suite, and the populations suite beside it still opens. One online visit that opens the guide makes it work offline from then on (`e2e/exoplanetGuides.spec.js` blocks the suite and checks the message).
 
@@ -109,8 +109,9 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 | mission lab | 41 | ~230 KB |
 | Sky Lab | 22 | ~170 KB |
 | image measurement | 9 | ~40 KB |
-| lesson canvas | 14 | ~20 KB |
-| Library | 12 | ~120 KB |
+| lesson canvas | 18 | ~30 KB |
+| sandbox plot | 5 | ~20 KB |
+| Library | 12 | ~130 KB |
 | composed report | 2 | ~20 KB |
 | three.js | 2 | ~240 KB |
 <!--/fact-block-->
@@ -123,7 +124,7 @@ capability package cannot declare an idle-tier path `core`; the build refuses.
 
 **Install cost, before and after the 2.0.1 tier change (D-PERF-02, change 1).** The investigation cards (37 images, about 180 KB) and the three authoring pages (Scenario Studio, the Investigation Composer and the course builder) joined the optional tier, so a first offline visit to a card list or to those pages works. Before: 1,012 files, 16.9 MB raw, 834 core and 178 optional. After: 1,052 files, 17.2 MB raw, 834 core and 218 optional. The core install did not change, so an install that cannot fetch the new files still succeeds; the gzipped total stays about 6 MB (WebP does not compress). `e2e/offline.spec.js` fetches a card image and opens the three pages with the network off.
 
-Pages serves gzip, so the real transfer is more than <!--fact:precacheGzipMB-->6<!--/fact--> MB. The images barely
+Pages serves gzip, so the real transfer is more than <!--fact:precacheGzipMB-->7<!--/fact--> MB. The images barely
 compress, being WebP already.
 
 The transfer times are computed from that payload rather than measured: CDP
@@ -141,11 +142,11 @@ visited: offline the reader is sent to the application, Prompt 284); the physics
 the `/validation/` page runs on demand; and `social-card.png` (only ever
 fetched by a link unfurler).
 
-### Which of the <!--fact:investigations-->124<!--/fact--> lessons
+### Which of the <!--fact:investigations-->120<!--/fact--> lessons
 
 Each lesson is one dynamically imported file, so this is a real decision.
 
-**All but three of the <!--fact:investigations-->124<!--/fact--> English bodies are precached** (the
+**All but three of the <!--fact:investigations-->120<!--/fact--> English bodies are precached** (the
 three are the measurement and claim investigations, D-R10-67), about a tenth of the
 payload. The reasoning: the lesson a class is already in when the wifi dies is
 by definition already fetched, so precaching buys nothing there. What it buys is
@@ -154,7 +155,7 @@ runtime cache has nothing. A tenth of the payload to remove that cliff is worth
 it, and picking a favorite subset would be guessing which lesson a class is
 about to want.
 
-**The <!--fact:spanishShadows-->127<!--/fact--> Spanish shadows are not**: they are only ever fetched
+**The <!--fact:spanishShadows-->123<!--/fact--> Spanish shadows are not**: they are only ever fetched
 when the interface is in Spanish. `js/offline.js` asks the worker to warm all
 of them the moment the language is switched and on every open in Spanish; the
 worker fetches only the ones its cache lacks, so a second visit costs no

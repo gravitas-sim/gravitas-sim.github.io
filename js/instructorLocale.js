@@ -116,6 +116,7 @@ import SAMPLING_A_POSTERIOR from './data/investigations/es/sampling-a-posterior.
 import MEASUREMENT_SHADOWS from './data/investigations/es/measurement-sequence.js';
 import MEASUREMENT_DEEPER from './data/investigations/depth/es/measurement-sequence.js';
 import SATELLITE_SHADOWS from './data/investigations/es/satellite-sequence.js';
+import WHY_RINGS_ES from './data/investigations/es/why-rings.js';
 import ATMOSPHERE_SHADOWS from './data/investigations/es/atmosphere-sequence.js';
 import { SHADOWS as PLANETS_SHADOWS } from './data/investigations/planets-sequence.js';
 import { SHADOWS as EXPOSURE_SHADOWS } from './data/investigations/exposure-sequence.js';
@@ -123,7 +124,7 @@ import { SHADOWS as STRATEGY_SHADOWS } from './data/investigations/strategy-sequ
 import { SHADOWS as BINARIES_SHADOWS } from './data/investigations/binaries-sequence.js';
 import { SHADOWS as CLUSTERS_SHADOWS } from './data/investigations/cluster-sequence.js';
 import { SHADOWS as MASSES_SHADOWS } from './data/investigations/binary-masses-sequence.js';
-import { SHADOWS as ACTIVITY_SHADOWS } from './data/investigations/stellar-activity-sequence.js';
+import { SHADOWS as ACTIVITY_SHADOWS } from './data/investigations/stellar-activity-guides.js';
 import { SHADOWS as REMNANTS_SHADOWS } from './data/investigations/remnants-sequence.js';
 import { SHADOWS as VETTING_SHADOWS } from './data/investigations/vetting-sequence.js';
 import { SHADOWS as IMAGING_SHADOWS } from './data/investigations/imaging-sequence.js';
@@ -141,6 +142,7 @@ import { SHADOWS as SPECTROGRAPH_SHADOWS } from './data/investigations/spectrogr
 import { SHADOWS as SATURATED_STAR_SHADOWS } from './data/investigations/saturated-star-sequence.js';
 import { SHADOWS as PHOTCAL_SHADOWS } from './data/investigations/photometric-calibration-sequence.js';
 import SATELLITE_DEEPER from './data/investigations/depth/es/satellite-sequence.js';
+import WHY_RINGS_DEEPER_ES from './data/investigations/depth/es/why-rings.js';
 import ATMOSPHERE_DEEPER from './data/investigations/depth/es/atmosphere-sequence.js';
 
 /** The Spanish shadow of each lesson, by lesson id. */
@@ -187,6 +189,7 @@ export const SHADOWS = Object.freeze({
   'sampling-a-posterior': SAMPLING_A_POSTERIOR,
   ...MEASUREMENT_SHADOWS,
   ...SATELLITE_SHADOWS,
+  'why-rings': WHY_RINGS_ES,
   ...ATMOSPHERE_SHADOWS,
   ...PLANETS_SHADOWS,
   ...EXPOSURE_SHADOWS,
@@ -273,6 +276,7 @@ export const DEEPER_SHADOWS = Object.freeze({
   'weighing-stars': WEIGHING_STARS_DEEPER,
   ...MEASUREMENT_DEEPER,
   ...SATELLITE_DEEPER,
+  'why-rings': WHY_RINGS_DEEPER_ES,
   ...ATMOSPHERE_DEEPER,
 });
 

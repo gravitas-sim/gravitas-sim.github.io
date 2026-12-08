@@ -16,8 +16,9 @@
 // the second pass sees warm caches. The recording context keeps the name and the
 // full-precision arguments of each call, each property it is given, each
 // gradient and its stops, and a hash of every sprite handed to drawImage, and
-// answers the bloom layer's question with a second recording context. A neutron
-// star's pulse phase, which drawing advances, is reset before each draw.
+// answers the bloom layer's question with a second recording context. Drawing
+// writes nothing to a body (a pulsar's beam is a function of the simulated
+// clock), so nothing is reset between draws.
 // =============================================================================
 
 import { chromium } from 'playwright';
@@ -39,7 +40,15 @@ function compare(a, b) {
       rows++;
       ops += ra[i]?.ops ?? 0;
       if (JSON.stringify(ra[i]) !== JSON.stringify(rb[i])) {
-        bad.push(`${id} ${ra[i]?.tier} zoom ${ra[i]?.zoom}`);
+        // which families drew differently, where the rows say
+        const ka = ra[i]?.kinds ?? {};
+        const kb = rb[i]?.kinds ?? {};
+        const named = [...new Set([...Object.keys(ka), ...Object.keys(kb)])]
+          .filter(k => ka[k] !== kb[k])
+          .join(', ');
+        bad.push(
+          `${id} ${ra[i]?.tier} zoom ${ra[i]?.zoom}${named ? ` (${named})` : ''}`
+        );
       }
     }
   }
@@ -462,7 +471,9 @@ async function record(args) {
         ...physics.accretion_disk_particles,
         ...physics.planets,
         ...physics.gas_giants,
+        ...physics.asteroids,
         ...physics.comets,
+        ...physics.debris,
         ...physics.bh_list,
       ];
       const counts = {
@@ -473,6 +484,10 @@ async function record(args) {
         particles: physics.particles.length,
         adp: physics.accretion_disk_particles.length,
         planets: physics.planets.length,
+        gg: physics.gas_giants.length,
+        asteroids: physics.asteroids.length,
+        comets: physics.comets.length,
+        debris: physics.debris.length,
         bh: physics.bh_list.length,
       };
       const rows = [];
@@ -485,22 +500,29 @@ async function record(args) {
           ops = 0;
           bloomAsked = 0;
           // twice the first frame's worth: the second pass sees the caches warm
+          // each family's own slice of the log, so a difference can be named
+          const byKind = {};
           for (let pass = 0; pass < 2; pass++) {
-            let pi = 0;
             for (const o of lists()) {
               if (o.alive === false) continue;
-              if (
-                Object.getOwnPropertyDescriptor(o, 'pulsar_phase') !==
-                  undefined &&
-                typeof o.pulsar_period === 'number'
-              ) {
-                o.pulsar_phase = 0.7 + pi++ * 0.9;
-              }
-              log.push(`#${o.kind || o.constructor.name}`);
+              const kind = o.kind || o.constructor.name;
+              const from = log.length;
+              log.push(`#${kind}`);
               o.draw(ctx);
+              (byKind[kind] ||= []).push(...log.slice(from));
             }
           }
-          rows.push({ tier, zoom, ops, bloomAsked, h: hashLog() });
+          const total = hashLog();
+          const kinds = {};
+          for (const [k, lines] of Object.entries(byKind)) {
+            const keep = log;
+            // gradient numbers count across the whole run, so a family drawn
+            // earlier that makes more of them would renumber every later one
+            log = lines.map(l => l.replace(/\bG\d+/g, 'G'));
+            kinds[k] = hashLog();
+            log = keep;
+          }
+          rows.push({ tier, zoom, ops, bloomAsked, h: total, kinds });
         }
       }
       if (eventRow) {

@@ -60,8 +60,10 @@ import {
   EV_SPEED_CHANGED,
   EV_STOP_SIGNAL_AUDIO,
   EV_UNITS_CHANGED,
+  EV_WORLD_PAUSED,
   KEY_RAIL_SECTIONS,
 } from './names.js';
+import { ACTION_KEYS } from './actionKeys.js';
 
 // --- Undo and redo ------------------------------------------------------------
 // Entries are recorded here, where the action happens; js/history.js applies
@@ -117,10 +119,15 @@ const ctx = {
 };
 /** The stack and its helpers, for js/history.js. */
 export const historyStack = () => ctx;
-/** Say one of the history's sentences once its words have arrived. */
-const say = (key, vars, action) =>
-  loadHistory().then(
-    () => toast(t(key, vars), action),
+/**
+ * Say one of the history's sentences once its words have arrived. `lead` is a
+ * promise of words to say first in the same toast, so two sentences that belong
+ * to one action do not take turns hiding each other.
+ */
+const say = (key, vars, action, lead) =>
+  Promise.all([loadHistory(), lead]).then(
+    ([, first]) =>
+      toast(first ? `${first} ${t(key, vars)}` : t(key, vars), action),
     () => {}
   );
 const step = undo => {
@@ -249,7 +256,9 @@ function rewindHere() {
 /** One step when paused and live, one recorded frame when looking back. */
 function stepForwardOrOne() {
   if (isScrubbing()) stepForward();
-  else if (state.paused) stepOnce();
+  else if (state.paused && stepOnce())
+    // Said once the pressing stops (js/sandboxAnnounce.js).
+    import('./sandboxAnnounce.js').then(m => m.saidStep());
 }
 
 /** Each live frame: the label follows the clock; so do the pause and speed. */
@@ -299,10 +308,16 @@ function onTimelineChange({ frameCount, offset, scrubbing, simClock, behind }) {
   refreshTransport();
 }
 
+let pausedSeen = false;
 function refreshTransport() {
   if (!playBtn) return;
   const scrubbingNow = isScrubbing();
   const paused = state.paused;
+  // Once, as the world stops: the Scene table is rebuilt on it, never on a timer.
+  if (paused !== pausedSeen) {
+    pausedSeen = paused;
+    if (paused) window.dispatchEvent(new CustomEvent(EV_WORLD_PAUSED));
+  }
   const showPlayIcon = scrubbingNow || paused;
   // The picture is an icon (css/icons.css) and the name is the aria-label
   // below, so swapping the class is all the glyph needs.
@@ -383,21 +398,31 @@ function readOpenSection() {
  */
 function addBodiesDisclosure() {
   const host = document.getElementById('railStateBody');
-  if (!host || document.getElementById('railBodies')) return;
-  const wrap = document.createElement('div');
-  wrap.innerHTML =
-    '<button type="button" class="ui-button secondary" id="railBodies" aria-expanded="false" aria-controls="railBodiesBody">' +
-    `<span data-i18n="rail.railBodies">${t('rail.railBodies')}</span></button>` +
-    '<div id="railBodiesBody" role="group" aria-labelledby="railBodies" hidden></div>';
-  host.append(wrap);
-  const button = wrap.firstElementChild;
-  const body = wrap.lastElementChild;
-  button.addEventListener('click', () => {
-    const open = button.getAttribute('aria-expanded') !== 'true';
-    button.setAttribute('aria-expanded', String(open));
-    body.hidden = !open;
-    import('./bodiesPanel.js').then(m => m.syncBodiesPanel(body, open));
-  });
+  if (!host) return;
+  // The Scene table is the same kind of disclosure: a table of the bodies, the
+  // text of every overlay and the list of actions (js/sceneTable.js).
+  for (const [id, load] of [
+    ['railBodies', m => m.syncBodiesPanel],
+    ['railSceneTable', m => m.syncSceneTable],
+  ]) {
+    if (document.getElementById(id)) continue;
+    const wrap = document.createElement('div');
+    wrap.innerHTML =
+      `<button type="button" class="ui-button secondary" id="${id}" aria-expanded="false" aria-controls="${id}Body">` +
+      `<span data-i18n="rail.${id}">${t(`rail.${id}`)}</span></button>` +
+      `<div id="${id}Body" role="group" aria-labelledby="${id}" hidden></div>`;
+    host.append(wrap);
+    const button = wrap.firstElementChild;
+    const body = wrap.lastElementChild;
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      button.setAttribute('aria-expanded', String(open));
+      body.hidden = !open;
+      import(id === 'railBodies' ? './bodiesPanel.js' : './sceneTable.js').then(
+        m => load(m)(body, open)
+      );
+    });
+  }
 }
 
 function setupRailSections() {
@@ -687,6 +712,20 @@ function setupShortcuts() {
       );
     },
   });
+
+  // The actions that had no key (js/actionKeys.js): each presses the control a
+  // pointer would, from js/sandboxActions.js, fetched on the first press. Not in
+  // a lesson, as the body keys above.
+  for (const a of ACTION_KEYS)
+    registerShortcut({
+      keys: a.keys,
+      match: a.match,
+      shift: a.shift,
+      group: 'Actions',
+      label: t(`shortcut.act.${a.id}`),
+      when: outsideLesson,
+      run: () => import('./sandboxActions.js').then(m => m.runAction(a.id)),
+    });
 
   registerShortcut({
     keys: 'Z',

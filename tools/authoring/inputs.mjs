@@ -13,6 +13,7 @@
 // deliberately not imported: what it does is covered by the browser walker.
 // =============================================================================
 
+import './variableData.mjs';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -87,6 +88,40 @@ export async function loadAuthoringInputs() {
     jovian.provideModel(
       openGalilean(await pack('galilean-moons'), await pack('ephemeris'))
     );
+  } catch {
+    /* a copy of the tools without the packs: the rows are not checked */
+  }
+  // The crater instruments read their regions from a file the page fetches; from disk, so their rows exist to be checked.
+  try {
+    const craters = await import('../../js/craterWidgets.js');
+    craters.provideRegions(
+      JSON.parse(await readFile('frames/craters-regions.json', 'utf8'))
+    );
+  } catch {
+    /* a copy of the tools without the regions: the rows are not checked */
+  }
+  // The Sun instruments read their picture record from a file the page fetches; from disk, so their rows exist to be checked.
+  try {
+    const sun = await import('../../js/sunWidgets.js');
+    sun.provideSidecar(
+      JSON.parse(await readFile('frames/sun-2024-05.json', 'utf8'))
+    );
+  } catch {
+    /* a copy of the tools without the record: the rows are not checked */
+  }
+  // The stellar-activity panels read two TESS light curves the page fetches; from disk, so the flare rows exist to be checked.
+  try {
+    const { activityCurveOf } = await import('../../js/activityData.js');
+    const { provideCurves } = await import('../../js/activityField.js');
+    const curve = async f =>
+      activityCurveOf({
+        PACK: JSON.parse(await readFile(`data-packs/${f}.json`, 'utf8')),
+        SERIES: JSON.parse(await readFile(`variables/${f}.json`, 'utf8')),
+      });
+    provideCurves({
+      auMic: await curve('tess-au-mic-s1'),
+      ekDra: await curve('tess-ek-dra-s16'),
+    });
   } catch {
     /* a copy of the tools without the packs: the rows are not checked */
   }

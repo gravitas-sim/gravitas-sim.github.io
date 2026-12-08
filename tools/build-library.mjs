@@ -45,6 +45,9 @@ export const SEARCH_OUT = 'library/search-index.json';
 export const DOC = 'LIBRARY.md';
 export { FORMAT, FORMAT_VERSION } from '../js/library/format.js';
 import { FORMAT, FORMAT_VERSION } from '../js/library/format.js';
+import { durationText } from '../js/library/card.js';
+import { EN_LIBRARY } from '../js/i18n/en.library.js';
+import { ES_LIBRARY } from '../js/i18n/es.library.js';
 import { currentRevision, withRevision } from '../js/shareState.js';
 import {
   BAND_LENGTH,
@@ -211,7 +214,49 @@ function entry(e) {
     route: e.route,
     // A built-in course's units, for /my-work/'s per-unit progress.
     ...(e.units ? { units: e.units } : {}),
+    ...(e.movedTo ? { movedTo: e.movedTo } : {}),
   };
+}
+
+/**
+ * The entries of lessons that were retired into others (js/data/retiredInvestigations.js):
+ * the entry stays for the support period, says where the lesson went, and opens
+ * through its old route, which the lesson route answers as the lesson it moved
+ * into. It has no steps of its own and belongs to no sequence.
+ *
+ * @param {object} record - RETIRED_INVESTIGATIONS, `{ old-id: { to, release } }`
+ * @param {object} said - RETIRED_INVESTIGATION_WORDS, `{ old-id: { title, summary } }`
+ * @param {Map<string, object>} byId - The Library's entries so far, by id
+ * @returns {Array<object>} One entry per retired id, in record order
+ */
+export function retiredEntries(record, said, byId) {
+  return Object.entries(record).map(([old, { to }]) => {
+    const w = said[old];
+    const target = byId.get(`investigation:${to}`);
+    if (!w?.title || !w?.summary)
+      throw new Error(`no words for retired lesson "${old}"`);
+    if (!target)
+      throw new Error(
+        `retired lesson "${old}" moved into "${to}", which is no entry`
+      );
+    return entry({
+      id: `investigation:${old}`,
+      kind: 'investigation',
+      format: 'lesson',
+      source: 'js/data/retiredInvestigations.js',
+      title: w.title,
+      summary: w.summary,
+      level: target.level,
+      courseLevel: target.courseLevel,
+      mathematics: target.mathematics,
+      subjects: target.subjects,
+      prerequisites: [],
+      textbook: target.textbook,
+      thumbnail: w.thumbnail ?? target.thumbnail,
+      route: `/#investigation=${old}`,
+      movedTo: target.id,
+    });
+  });
 }
 
 /**
@@ -360,6 +405,21 @@ export async function buildLibrary() {
       })
     );
   }
+
+  // --- Investigations: lessons retired into others (they stay for the period) --
+  const { RETIRED_INVESTIGATIONS } = await load(
+    'js/data/retiredInvestigations.js'
+  );
+  const { RETIRED_INVESTIGATION_WORDS } = await load(
+    'js/data/retiredInvestigationWords.js'
+  );
+  entries.push(
+    ...retiredEntries(
+      RETIRED_INVESTIGATIONS,
+      RETIRED_INVESTIGATION_WORDS,
+      new Map(entries.map(e => [e.id, e]))
+    )
+  );
 
   // --- Investigations: the guided investigations of the other surfaces --------
   const guideSets = [
@@ -1077,6 +1137,30 @@ const bilingual = ({ en, es }) =>
   `<span class="gs-en">${html(en)}</span><span class="gs-es" lang="es">${html(es)}</span>`;
 
 /**
+ * What a start item says about itself, in one language: how long it takes and
+ * how many steps, in the words the Library's cards use (lib.card.minutes,
+ * lib.card.range, lib.card.steps). Nothing for a fact the entry does not have.
+ */
+function startFacts(entry, messages) {
+  const t = (key, vars = {}) =>
+    messages[key].replace(/\{(\w+)\}/g, (_, k) => vars[k]);
+  return [
+    durationText(entry.duration, t),
+    entry.steps && entry.kind !== 'course'
+      ? t('lib.card.steps', { n: entry.steps })
+      : '',
+  ].filter(Boolean);
+}
+
+/** The facts as one static span after the title, or ''. */
+function startFactsSpan(entry) {
+  const en = startFacts(entry, EN_LIBRARY).join(' · ');
+  const es = startFacts(entry, ES_LIBRARY).join(' · ');
+  if (!en && !es) return '';
+  return ` <span class="wel-start-facts">${bilingual({ en, es })}</span>`;
+}
+
+/**
  * Home's recommended start, one per audience (Prompt 162): the committed list
  * in tools/navigation-inventory.json (`firstWeek`), each entry read from the
  * Library so no title or route is restated, and each action a button. A list
@@ -1100,7 +1184,7 @@ export function renderHome(library) {
       entry.kind === 'investigation'
         ? ` data-lesson="${html(entry.id.split(':')[1])}"`
         : '';
-    return `<li class="wel-start-item">${who}<a class="wel-start-go" href="${html(entry.route)}"${lesson}>${bilingual(entry.title)}</a></li>`;
+    return `<li class="wel-start-item">${who}<a class="wel-start-go" href="${html(entry.route)}"${lesson}>${bilingual(entry.title)}${startFactsSpan(entry)}</a></li>`;
   });
   return `<ul class="wel-start">\n${items.join('\n')}\n</ul>`;
 }

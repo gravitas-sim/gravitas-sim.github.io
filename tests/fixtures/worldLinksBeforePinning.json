@@ -1,0 +1,50 @@
+{
+ "note": "World links as the writers of v4 (02c336580) made them, before a link recorded the settings as built (`k`), for binary-bh with seed orbit-1: v1 names the scenario by its English name; seeded has gravitational_constant 3.5, zoom 1.25, paused; full carries three bodies and the changed gravity; unknownExtras has an `x` block with a key no build reads and a barycentre frame.",
+ "scenario": "binary-bh",
+ "seed": "orbit-1",
+ "v1": "1reyJ2IjoxLCJzIjoiQmluYXJ5IEJIIiwic2VlZCI6Im9yYml0LTEifQ",
+ "seeded": "2zFcdBCoAgEAXQu_z1GFm5matExJRSQpioBSHdPXq7V3GDO0IGY_FB0qOWHYTsnAUjukv0fwuu2JLcvkjxZ5BjXs-Qi4QC7hvzElbwqJvOkG5JDRMhgvX7AQ",
+ "full": "2zhc9NC4JAFIXh_3LW1xizNneXm1q2F4mrDSmNoziTJDL_PawIgj6W5108cCYM4CXBgVHUVvoxKioQnNZHMDp9kXjeAp5w6mWovfi6tWIOZWudF-vByWIdCCU4i0mRygkFOJvgx06DkRopz7vWaBC61s3SFRytFGEEq0AYtHnWR0sCoRHnwGulCFaa2dmYrhIE-gP_cKPPcKr9m7s3YrV_Q5fquxrf7z9YtUhe7FaaRhDycAM",
+ "unknownExtras": "2zHcwxDoAgDEbhu_xzHXDsbYqW6AAxBYyG9O4Gxy95eQM3eCVUMOJZxN4lHiBU1R2MS7uE6Qc8ZhoIqbduOi3g4IRkkn_nORF7Ny1NDe7-AQ",
+ "bodies": [
+  {
+   "type": "BlackHole",
+   "pos": {
+    "x": -40,
+    "y": 0
+   },
+   "vel": {
+    "x": 0,
+    "y": 3
+   },
+   "mass": 500,
+   "name": "Alpha"
+  },
+  {
+   "type": "BlackHole",
+   "pos": {
+    "x": 40,
+    "y": 0
+   },
+   "vel": {
+    "x": 0,
+    "y": -3
+   },
+   "mass": 500,
+   "name": "Beta"
+  },
+  {
+   "type": "Planet",
+   "pos": {
+    "x": 200,
+    "y": 0
+   },
+   "vel": {
+    "x": 0,
+    "y": 1.5
+   },
+   "mass": 0.3,
+   "name": "Gamma"
+  }
+ ]
+}

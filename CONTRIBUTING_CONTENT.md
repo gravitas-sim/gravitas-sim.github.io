@@ -20,7 +20,7 @@ instrument or anything else that runs code is a different path (the SDK's
    `npm run sdk -- validate extensions/<id>` and `npm run sdk -- test extensions/<id>`.
    Made it in the Composer, the course builder or the Scenario Studio? Do not
    copy the file by hand: `npm run sdk -- init investigation-pack <id> --from
-   <your-file>.json --author "<name>"` writes the package, manifest and README
+<your-file>.json --author "<name>"` writes the package, manifest and README
    for you (also `course-pack` and `scenario-pack`; sdk/README.md, "Make a
    Package from a pack").
 3. **Run the review yourself.** `npm run sdk -- review extensions/<id>`
@@ -37,6 +37,7 @@ instrument or anything else that runs code is a different path (the SDK's
 ## Requirements
 
 **License.**
+
 - Text you wrote (an investigation, a scenario's words, a course's notes) is
   **CC BY 4.0**, the license of Gravitas's own teaching material. A package
   declares it in `licenses`, for every file.
@@ -48,6 +49,7 @@ instrument or anything else that runs code is a different path (the SDK's
   a passage from a textbook or a paper.
 
 **Provenance.**
+
 - A data package pins its raw source by URL, size and SHA-256, cites it, and
   states a scientific check `sdk test` runs against a published value.
 - Every other package has a `README.md` with an **Author** line (who wrote it,
@@ -129,12 +131,24 @@ id, so an id is a promise that the task is the same. Four edits, and only these:
   point every older entry at the final one), or `null` when the step was
   removed. `was` says what it asked in both languages: an answer needs its
   question. A retired id is never reused.
+
 - **Insert, reorder or remove**: allowed (the Spanish follows by sid). A removal
   is a retirement with `to: null`.
-- **Merge or retire a whole investigation**: only by the consolidation gate. No
-  investigation has been retired, so there is no record of one and no reader for
-  it yet (a link to an old id, a course item and My work); the gate that retires
-  the first adds the record `{old-id: {to, release}}` and those readers with it.
+- **Merge or retire a whole investigation**: only by the consolidation gate
+  (`docs/consolidation-gate.md`), which writes the id into the retired-
+  investigation record, `js/data/retiredInvestigations.js`, as
+  `{old-id: {to, release}}` (never into `js/data/sequenceAliases.js`, which holds
+  sequence ids only), adds its title and Library line to
+  `js/data/retiredInvestigationWords.js`, and writes each of its step ids into
+  the `retired` map of the lesson it moved into, so that the answers under them
+  read as earlier ones. The readers carry it: `npm run registries` writes a
+  loader for the old id that loads the lesson it moved into, so the lesson route
+  opens that lesson with a line saying so; saved progress, an
+  assignment's progress and a backup are re-keyed to it; an assignment link, a
+  course pin and a report made under the old id still read, and the instructor
+  is told in words that the lesson moved; the Library entry and its teaching
+  page stay for the period, marked as moved. `tests/retiredInvestigation.test.js`
+  and `e2e/retiredLesson.spec.js` hold a test for each reader.
 
 What a reader does: saved answers under a retired id stay readable and are shown
 as "answered in an earlier version", never marked against the new step (lesson
@@ -187,22 +201,22 @@ them as words.
 `sdk review` runs the first six and prints the rest. The same function runs in
 `npm run catalog` and in CI, so the answer is the same everywhere.
 
-| Check | Mechanical | What it holds |
-|---|---|---|
-| `validate` | yes | the SDK's validation, with no errors |
-| `tests` | yes | `sdk test` passes |
-| `licenses` | yes | every license is accepted, authored text is CC-BY-4.0, every declared file is covered; the inventory is printed |
-| `provenance` | yes | a data package cites its sources; any other has the README's Author and Sources |
-| `locales` | yes | both languages in the title and the content, or one declared |
-| `content` | yes | no email, phone, national identifier, secret, script or code file; the archive fits the install limits (4 MB packed, 16 MB unpacked, 64 files) |
-| claims | person | scientific claims checked against the model page and the cited sources |
-| rights | person | the author holds the rights, or each third-party item is covered |
-| personal | person | nobody is identifiable beyond the stated attribution |
-| accessibility | person | the notes above |
-| Spanish | person | read by someone who reads Spanish, or one language declared and accepted |
-| interest | person | the reviewer's conflict of interest, stated |
-| attribution | person | the credit is the author's own words and they agree to it being archived |
-| versioning | person | a changed package has a new version; a breaking change a new major |
+| Check         | Mechanical | What it holds                                                                                                                                  |
+| ------------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `validate`    | yes        | the SDK's validation, with no errors                                                                                                           |
+| `tests`       | yes        | `sdk test` passes                                                                                                                              |
+| `licenses`    | yes        | every license is accepted, authored text is CC-BY-4.0, every declared file is covered; the inventory is printed                                |
+| `provenance`  | yes        | a data package cites its sources; any other has the README's Author and Sources                                                                |
+| `locales`     | yes        | both languages in the title and the content, or one declared                                                                                   |
+| `content`     | yes        | no email, phone, national identifier, secret, script or code file; the archive fits the install limits (4 MB packed, 16 MB unpacked, 64 files) |
+| claims        | person     | scientific claims checked against the model page and the cited sources                                                                         |
+| rights        | person     | the author holds the rights, or each third-party item is covered                                                                               |
+| personal      | person     | nobody is identifiable beyond the stated attribution                                                                                           |
+| accessibility | person     | the notes above                                                                                                                                |
+| Spanish       | person     | read by someone who reads Spanish, or one language declared and accepted                                                                       |
+| interest      | person     | the reviewer's conflict of interest, stated                                                                                                    |
+| attribution   | person     | the credit is the author's own words and they agree to it being archived                                                                       |
+| versioning    | person     | a changed package has a new version; a breaking change a new major                                                                             |
 
 ## The acceptance record
 
