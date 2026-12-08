@@ -568,6 +568,19 @@ threads, the raster tasks and the GPU process; and how busy each thread was.
 The trace bucket rules are unit-tested on synthetic traces
 (`tests/perfTrace.test.js`).
 
+**Frame-time percentiles.** Beside the mean, the probe keeps each frame's own
+time (the gap between animation frames) and reports the p50, p95 and maximum
+over the frames after a one second warm-up, by nearest rank (the value at rank
+ceil(p/100 x n) of the sorted times, always a measured frame), with the number
+of frames used: `frame p50 7.50ms, p95 25.60ms, max 30.30ms over 214 frames`.
+`--json` adds `framePercentiles` (`frames`, `warmupMs`, `p50`, `p95`, `max`) to
+each result. The mean still covers the whole `--seconds` window and is
+unchanged, and no threshold in `tools/perf-thresholds.json` changed. With
+`--seconds 1` or less no frame is left after the warm-up and the percentiles
+read n/a. The function is unit-tested (`tests/framePercentiles.test.js`).
+**No energy is measured.** Script, raster and GPU busy time stay in the output
+as a proxy for energy use and nothing more.
+
 Measured on the i5-10500 with GPU rasterisation through ANGLE, 1440x900,
 5-second samples (milliseconds per animation frame; busy is the share of the
 window):

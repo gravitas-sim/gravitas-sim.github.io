@@ -226,3 +226,31 @@ export function summarizeLoaf(entries) {
     worstMs,
   };
 }
+
+/**
+ * The p-th percentile of a list of numbers by the nearest-rank method: sort
+ * ascending, take the value at rank ceil(p / 100 * n), counting from 1. The
+ * answer is always one of the measured values, never an interpolation. p = 0
+ * gives the smallest value and p = 100 the largest. Returns null for an empty
+ * list.
+ */
+export function nearestRank(values, p) {
+  const n = values.length;
+  if (!n) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const rank = Math.min(n, Math.max(1, Math.ceil((p / 100) * n)));
+  return sorted[rank - 1];
+}
+
+/**
+ * Frame-time percentiles over a sample. `frames` is the number of frames used;
+ * p50, p95 and max are in milliseconds, or null when there are no frames.
+ */
+export function framePercentiles(times) {
+  return {
+    frames: times.length,
+    p50: nearestRank(times, 50),
+    p95: nearestRank(times, 95),
+    max: nearestRank(times, 100),
+  };
+}
