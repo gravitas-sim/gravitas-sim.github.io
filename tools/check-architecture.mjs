@@ -231,7 +231,13 @@ const LAYERS = [
       'by registration (registerBodyDrawers and registerEffects in ' +
       'js/physics.js), so an engine -> render import fails this check. Prompt ' +
       '107, step 2b.',
-    match: [/^js\/body(Draw(Sky)?|Effects|Labels)\.js$/, /^js\/blackHole\//],
+    match: [
+      /^js\/body(Draw(Sky)?|Effects|Labels)\.js$/,
+      // Which drawing style is in force: read by the drawers, set by the control
+      // (feature layer). Imports only state, the quality tier and the key names.
+      /^js\/drawingStyle\.js$/,
+      /^js\/blackHole\//,
+    ],
   },
   {
     name: 'feature',

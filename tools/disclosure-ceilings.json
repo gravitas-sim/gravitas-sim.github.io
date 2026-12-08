@@ -29,7 +29,7 @@
       "what": "The Settings dialog as it opens at the introductory course level",
       "scope": ["#settingsPanel"],
       "before": 111,
-      "ceiling": 78
+      "ceiling": 80
     }
   }
 }

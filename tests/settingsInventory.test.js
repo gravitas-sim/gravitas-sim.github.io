@@ -29,6 +29,8 @@ import {
 import { DEFAULT_SETTINGS } from '../js/appState.js';
 import { EN } from '../js/i18n/en.js';
 import { ES } from '../js/i18n/es.js';
+import { EN_DRAWING } from '../js/i18n/en.drawing.js';
+import { ES_DRAWING } from '../js/i18n/es.drawing.js';
 import { EN_SETTINGSHELP } from '../js/i18n/en.settingsHelp.js';
 import { ES_SETTINGSHELP } from '../js/i18n/es.settingsHelp.js';
 
@@ -79,8 +81,15 @@ describe('words', () => {
   test.each(SETTING_ITEMS.map(i => [i.key, i]))(
     '%s has a label in both languages',
     (key, item) => {
-      expect(EN[item.labelId]).toEqual(expect.any(String));
-      expect(ES[item.labelId]).toEqual(expect.any(String));
+      // The drawing style row's words are in js/i18n/en.drawing.js, which
+      // js/drawingStyle.js registers: the start-up catalogs are at their
+      // line ceilings.
+      expect({ ...EN, ...EN_DRAWING }[item.labelId]).toEqual(
+        expect.any(String)
+      );
+      expect({ ...ES, ...ES_DRAWING }[item.labelId]).toEqual(
+        expect.any(String)
+      );
     }
   );
 

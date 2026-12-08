@@ -9,6 +9,8 @@
 //   npm run perf -- 'star-cluster'   one or more scenarios by name
 //   npm run perf -- --seconds 8      longer sample
 //   npm run perf -- --tier low       pin the quality tier (low, full or ultra)
+//   npm run perf -- --drawing-style schematic   hold a drawing style (auto, schematic or
+//                                    rich) after each build, to compare what the two cost
 //   npm run perf -- --dpr 2          emulate a HiDPI display
 //   npm run perf -- --cpu 4          throttle the CPU by that factor
 //   npm run perf -- --viewport 375x812   another window size (default 1440x900)
@@ -48,6 +50,18 @@
 // draws fewer pixels and a tablet's sheets cover more of the canvas, and the
 // frame times at each width are recorded against the tiers (Prompt 55).
 //
+// Each scenario's line reports the mean frame time over the whole --seconds
+// window and, beside it, the p50, p95 and maximum of the individual frame
+// times (the gaps between animation frames) over the frames after a one second
+// warm-up, by nearest rank, with that frame count: `frame p50 .. p95 .. max ..
+// over N frames`. With --seconds 1 or less no frame is left after the warm-up
+// and the percentiles read n/a. --json adds `framePercentiles` to each result
+// ({ frames, warmupMs, p50, p95, max }, milliseconds). The mean and every
+// threshold in tools/perf-thresholds.json are unchanged by it.
+//
+// No energy is measured. Script, raster and GPU busy time (the trace lines
+// below each scenario) are a proxy for energy use and nothing more.
+//
 // The tier flag matters for a rendering change. Left to itself the tier is a
 // measurement of the machine, so a before-and-after pair taken on 'auto' can
 // differ because one run happened to demote and the other did not. Pinning it
@@ -72,6 +86,7 @@ import { applyScene } from './scene-capture.mjs';
 import {
   MAX_TRACE_BYTES,
   TRACE_CATEGORIES,
+  framePercentiles,
   summarizeLoaf,
   summarizeTrace,
   traceEvents,
@@ -93,6 +108,10 @@ const DEFAULT_SCENARIOS = [
 ];
 
 const ms = n => `${n.toFixed(2)}ms`;
+
+// Frames in the first second of a sample are left out of the percentiles (the
+// scene is still settling); the mean still covers the whole --seconds window.
+const WARMUP_MS = 1000;
 
 /**
  * The trace as milliseconds per animation frame, and how busy each thread was.
@@ -123,6 +142,14 @@ function describeTrace(row) {
 }
 
 const pad = (s, n) => String(s).padEnd(n);
+
+/** The percentile line: p50, p95 and the maximum, with the frame count. */
+function describePercentiles(fp) {
+  const body = fp.frames
+    ? `p50 ${ms(fp.p50)}, p95 ${ms(fp.p95)}, max ${ms(fp.max)}`
+    : 'p50 n/a, p95 n/a, max n/a';
+  return `${pad('', 24)} frame ${body} over ${fp.frames} frames (after ${fp.warmupMs / 1000}s warm-up)`;
+}
 
 async function main() {
   const args = process.argv.slice(2);
@@ -163,8 +190,14 @@ async function main() {
   const overlayView = wi >= 0 ? String(args[wi + 1]) : null;
   const gi = args.indexOf('--disc-scale');
   const discScale = gi >= 0 ? String(args[gi + 1]) : null;
+  const yi = args.indexOf('--drawing-style');
+  const drawingStyle = yi >= 0 ? String(args[yi + 1]) : null;
+  if (drawingStyle && !['auto', 'schematic', 'rich'].includes(drawingStyle))
+    throw new Error(
+      `--drawing-style ${drawingStyle} is not auto, schematic or rich`
+    );
   const valueIndexes = new Set(
-    [si, ti, ji, di, ci, vi, oi, wi, gi, ...sceneIndexes]
+    [si, ti, ji, di, ci, vi, oi, wi, gi, yi, ...sceneIndexes]
       .filter(i => i >= 0)
       .map(i => i + 1)
   );
@@ -216,7 +249,7 @@ async function main() {
     return metrics.find(m => m.name === 'JSHeapUsedSize').value / 1048576;
   };
   console.log(
-    `profile: viewport ${width}x${height}, dpr ${dpr}, cpu x${cpu}, tier ${tier}`
+    `profile: viewport ${width}x${height}, dpr ${dpr}, cpu x${cpu}, tier ${tier}${drawingStyle ? `, drawing style ${drawingStyle}` : ''}`
   );
 
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
@@ -234,7 +267,9 @@ async function main() {
 
   console.log(
     `\nFrame-time probe: ${seconds}s per scenario at ${width}x${height}, headless ` +
-      `Chromium, quality tier ${tier}\n`
+      `Chromium, quality tier ${tier}\n` +
+      `Percentiles: nearest rank over the frames after a ${WARMUP_MS / 1000}s warm-up. ` +
+      `No energy was measured; script, raster and GPU busy time are a proxy.\n`
   );
   console.log(
     `${pad('scenario', 24)} ${pad('fps', 7)} ${pad('frame', 9)} ${pad('starfield', 11)} ${pad('star%', 7)} ${pad('scene', 9)} ${pad('bloom', 9)} bloom%`
@@ -273,6 +308,11 @@ async function main() {
         },
         { key, tier }
       );
+    if (drawingStyle)
+      await page.evaluate(async style => {
+        const ui = await import('/js/ui.js');
+        ui.SETTINGS.drawing_style = style;
+      }, drawingStyle);
     if (orbitBody) {
       const found = await page.evaluate(async name => {
         const physics = await import('/js/physics.js');
@@ -329,13 +369,15 @@ async function main() {
 
         // Frame timing comes from rAF itself: the gap between callbacks is the
         // number a user actually feels, whatever the renderer spends inside it.
-        const stats = { frames: 0, total: 0 };
+        const stats = { frames: 0, total: 0, times: [] };
         await new Promise(done => {
           let last = performance.now();
           const started = last;
           const tick = now => {
             stats.total += now - last;
             stats.frames++;
+            // Each frame's own time, and when in the window it ended.
+            stats.times.push([now - started, now - last]);
             last = now;
             if (now - started < seconds * 1000) requestAnimationFrame(tick);
             else done();
@@ -356,10 +398,18 @@ async function main() {
           starPct: (render.perf.starPaints / r) * 100,
           bloomPct: (render.perf.bloomPaints / r) * 100,
           bodies: (await import('/js/physics.js')).allBodies?.().length ?? 0,
+          times: stats.times,
         };
       },
       { key, seconds }
     );
+    row.framePercentiles = {
+      ...framePercentiles(
+        row.times.filter(([at]) => at >= WARMUP_MS).map(([, dt]) => dt)
+      ),
+      warmupMs: WARMUP_MS,
+    };
+    delete row.times;
     if (trace) {
       const raw = await browser.stopTracing();
       // A busy uncapped loop writes hundreds of megabytes a minute; a trace
@@ -398,6 +448,7 @@ async function main() {
         `${row.heapAfterMB.toFixed(1)} MB, ${row.longTasks.count} long tasks ` +
         `(worst ${ms(row.longTasks.worstMs)})`
     );
+    console.log(describePercentiles(row.framePercentiles));
     if (row.trace) console.log(describeTrace(row, seconds));
   }
 

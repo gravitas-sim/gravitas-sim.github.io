@@ -11,7 +11,7 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1079 steps
+Across 120 investigations and 1563 steps: 1065 steps
 declare a scene, 159 let a reader change one, 172 read the
 running integration, 1019 show a prescribed model result, 149 draw
 on a stored dataset, 896 put a self-contained panel beside the text,
@@ -20,7 +20,7 @@ Of 220 prediction loops, 219 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 441; 1089 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1076,29 +1076,31 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 441;
 
 ## The Gaps in the Belt (`the-gaps-in-the-belt`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, choose-an-option, commit-a-prediction, record-values.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** belt-gaps.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** depletion-predict → count-the-gap, depletion, not-empty, the-second-gap, what-you-worked-out → depletion.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:belt-gaps`, control belt-gaps/gap, measures the depletion of a Jupiter resonance window of the numbered-asteroid catalog (H below 13) against a smooth baseline fitted outside the windows, in percent: 88.0 at the 3:1 window and 63.3 at the 5:2, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## How Fast Does It Spin? (`how-fast-does-it-spin`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** spin-curve.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** two-maxima-predict → rotation-period, amplitude-and-bound, ask-for-the-truth, what-you-worked-out → rotation-period.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spin-curve`, control spin-curve/target, measures the rotation period of a synthetic light curve by the two-maxima rule, in hours: 6.199 for target A and 8.002 for target C over five dense nights, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

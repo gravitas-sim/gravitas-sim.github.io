@@ -109,6 +109,8 @@ export const ES_SETTINGSHELP = {
     'Cuando los fotogramas van más lentos que el objetivo de 60 por segundo, las trazas se dibujan con menos puntos, hasta el 60 %, y conservan su duración; los puntos vuelven cuando la máquina se recupera; se revisa cada 5 segundos. No cambia nada más, y nunca la física. Surte efecto de inmediato.',
   'setHelp.quality_tier':
     'La opción automática pasa a Baja cuando la frecuencia medida se mantiene por debajo de unos 32 fotogramas por segundo y vuelve a Completa por encima de unos 48; Completa y Baja fijan el nivel. Baja dibuja el lienzo al 70 % de resolución, desactiva la lente gravitatoria y los anillos de ondas gravitatorias, dibuja las trazas con la mitad de los puntos, aclara el campo de estrellas y, en la siguiente reconstrucción, limita las poblaciones generadas (los escenarios con cuerpos colocados a mano los conservan todos). El dibujo cambia de inmediato, y la elección se mantiene al cargar otro escenario.',
+  'setHelp.drawing_style':
+    'Cuánto detalle se usa al dibujar los cuerpos. Esquemático dibuja discos y líneas simples para leer órbitas y medir; Detallado añade relieve, anillos y brillo; Automático es Detallado salvo que la calidad de este dispositivo sea Baja. Las posiciones, los números y los sucesos son los mismos en ambos. Una investigación puede fijar un estilo mientras está abierta, y tu elección vuelve al cerrarla. La elección se guarda en este dispositivo.',
   'settings.level.introductory.hint':
     'Los valores por defecto: unidades físicas, tres cifras significativas y la lectura de conservación desactivada. Ningún nivel oculta nada.',
   'settings.level.majors.hint':

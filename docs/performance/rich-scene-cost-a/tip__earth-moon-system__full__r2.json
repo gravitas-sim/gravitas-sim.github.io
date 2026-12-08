@@ -1,0 +1,72 @@
+{
+  "tier": "full",
+  "seconds": 5,
+  "cpu": 1,
+  "dpr": 1,
+  "viewport": [
+    1440,
+    900
+  ],
+  "results": [
+    {
+      "key": "earth-moon-system",
+      "fps": 201.75964807038497,
+      "frame": 4.9563924677899145,
+      "star": 0.027552031714903474,
+      "scene": 0.5375619425159824,
+      "bloom": 0.0002973240832968941,
+      "starPct": 9.415262636273539,
+      "bloomPct": 0,
+      "bodies": 0,
+      "framePercentiles": {
+        "frames": 869,
+        "p50": 3.4000000000005457,
+        "p95": 9.400000000000091,
+        "max": 15.899999999999864,
+        "warmupMs": 1000
+      },
+      "trace": {
+        "windowMs": 5086.29,
+        "buckets": {
+          "script": 598.433,
+          "layout": 345.535,
+          "paint": 216.926,
+          "commit": 3524.725,
+          "otherMain": 160.099,
+          "raster": 10.808,
+          "composite": 5760.382,
+          "gpu": 296.105
+        },
+        "threadBusyMs": {
+          "main": 4845.718,
+          "viz": 5041.543,
+          "other": 77.176,
+          "compositor": 718.839,
+          "pool": 450.061,
+          "gpu": 296.105
+        },
+        "slices": 159761
+      },
+      "traceBytes": 55998474,
+      "loaf": {
+        "frames": 0,
+        "scriptMs": 0,
+        "renderMs": 0,
+        "styleLayoutMs": 0,
+        "blockingMs": 0,
+        "worstMs": 0
+      },
+      "longTasks": {
+        "count": 0,
+        "worstMs": 0
+      },
+      "heapBeforeMB": 4.556964874267578,
+      "heapAfterMB": 5.3617706298828125
+    }
+  ],
+  "idle": {
+    "fps": 846.248708462471,
+    "drawMs": 0.008586057503109812,
+    "scenePct": 1.1421819614021267
+  }
+}

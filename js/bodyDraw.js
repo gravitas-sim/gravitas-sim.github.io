@@ -53,6 +53,7 @@ import {
   compute_dynamic_color,
   drawRadius,
   lodOf,
+  drawingTier,
   dominantStarFor,
   lightingFor,
   primaryFor,
@@ -430,7 +431,7 @@ function drawPlanet(o, ctx) {
   // so every planet wore the same bluish halo and paid for two gradients. The
   // alphas below are the two sets summed: the brightness is what it was.
   try {
-    if (currentTier() !== 'low' && !identity) {
+    if (drawingTier() !== 'low' && !identity) {
       // The halo follows the drawn body, not the model radius.
       const screenR = r * state.zoom;
       const bloom = screenR > 1 && bloomLayer();

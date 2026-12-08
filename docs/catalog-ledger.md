@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 109, REVISED 64. Redesign: OPEN 105, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 47. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 107, REVISED 66. Redesign: OPEN 103, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 49. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -66,7 +66,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:hohmann-transfer`                     | lesson      |   351 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT VERIFIED | -                                     |          2 |
 | `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:how-far-is-that-star`                 | lesson      |   404 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic star                        |          0 |
-| `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:how-fast-does-the-star-spin`          | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          0 |
 | `investigation:how-hot-is-the-day-side`              | lesson      |   389 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one authentic leg not measured        |          0 |
 | `investigation:how-many-earths`                      | lesson      |   397 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | stored synthetic survey (+1)          |          0 |
@@ -125,7 +125,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:the-completeness-curve`               | lesson      |   411 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-expanding-universe`               | lesson      |   401 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-first-rung`                       | lesson      |   385 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:the-gaps-in-the-belt`                 | lesson      |   391 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-gaps-in-the-belt`                 | lesson      |   391 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-limit`                            | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-metallicity-term`                 | lesson      |   386 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-rotating-disk`                    | lesson      |   398 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |

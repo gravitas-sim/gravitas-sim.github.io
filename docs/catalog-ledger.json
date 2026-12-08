@@ -3041,22 +3041,48 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts the rotation period from the periodogram's peak and the folded curve, reads it, turns the amplitude into a bound on the axis ratio, checks against the truth, and in the deeper steps shortens the run, rounds the body and samples once a night; a paragraph could not show how sampling changes the periodogram.",
+        "Q2": "The canvas is quiet, so only the light-curve instrument is on screen; each step names the target, nights and rows to read; the truth is off until the step that asks for it.",
+        "Q3": "The peak, the rotation period, the amplitude and the bound are one synthetic light curve read through one instrument; every stated figure is recomputed from the kernel in tests/smallBodiesLessons.test.js.",
+        "Q4": "The student decides what the rotation period is from the light's period, how a bound compares with a truth, how far a period is from the truth in units of its uncertainty, and what separates two readings the instrument lists; each can be answered badly.",
+        "Q5": "Met by the deeper steps: one night, the error as a floor, a nearly round body, a phase gap, sampling once a night, a period hidden by the sampling, a peak with nothing behind it and the one-maximum reading."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: ask-for-the-truth opens with the truth switch off (it opened on), and the steps that ask the student to choose a target, a number of nights or the once-a-night sampling (fewer-nights, the-error-is-a-floor, one-night-is-not-enough, once-a-night, not-periodic-is-the-samplings, nothing-to-find) open the instrument at its defaults through `tool.start`; the step's `values` stay the state its check reads. Browser look: ask-for-the-truth opens with the truth switch off.",
+        "L3": "HOLDS: two-maxima-predict no longer says an elongated body shows its long side twice a turn, nor does its title or hint; the student sees the peak and the folded curve first and the rule is in the reveal; the objective no longer names the rule.",
+        "L4": "HOLDS: the explanation of two-maxima-predict prints no period (the number is read at rotation-period); the hint does not hand over the factor; one-maximum states what is being decided without repeating the rule; the-error-is-a-floor asks the student to read the truth beside their period and uncertainty.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the instrument's rows, and the truth rows only after the student turns the switch on; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: REWORD only; no step id, task, field or answer changed, so saved progress is untouched.",
+        "T6: the medium is the instrument over a quiet canvas (K7); the placeholder star is gone. PATTERN: sampling changes the periodogram; the instrument refuses and the student says why."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: sampling changes the periodogram; the instrument refuses and the student says why.",
+      "step_revisions": [
+        {
+          "sid": "two-maxima-predict",
+          "change": "REWORDED: the body no longer says an elongated body shows its long side twice a turn; it points at the strongest peak and the folded curve. The title is 'From the light's period to the rotation's', the hint asks the student to count the maxima in one turn, and the rule and its assumption moved to the explanation shown at the reveal, without the period."
+        },
+        {
+          "sid": "one-maximum",
+          "change": "REWORDED: the body says the instrument lists two rotation periods from one peak and that only the assumption about the body differs, without repeating the two-maxima rule."
+        },
+        {
+          "sid": "the-error-is-a-floor",
+          "change": "REWORDED: the body asks the student to read the simulation's own period beside their period and uncertainty and say how far apart they are in units of that uncertainty; fields and answer unchanged."
+        },
+        {
+          "sid": "ask-for-the-truth",
+          "change": "REWORDED (opening state): the instrument opens with 'Show the truth' off and the student turns it on, as the body says; the same holds for the deeper steps listed under L2. The check state, task and answer are unchanged."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "ccf3fe93cdf878f631620dc7d739e49a9a027673e4b6b572714a191f6ad79692"
     },
     {
       "id": "investigation:how-fast-does-the-star-spin",
@@ -3611,7 +3637,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "6f5c6e3d5b55244bd6003a9a54ecffce1a0d47d41cb7e527a684bd1311d53f5d",
+      "hash": "f350fb07dd9bb1c4738a9b5dfbbe1c182da474071450821743a18e0fe3591d24",
       "depth_guidance": {
         "quantitative": {
           "en": "Students judge how far an interior sits from the heating maximum and how wide the band of acceptable Q is at fixed k2.",
@@ -7194,22 +7220,52 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student chooses how deep the 3:1 gap is, counts the window, reads the depletion with its interval, then changes the window, the cut and the baseline and watches a real catalog's depletion move; a paragraph could not show that a depth belongs to a stated window, cut and baseline.",
+        "Q2": "The canvas is quiet, so only the histogram instrument is on screen; each step names the window, width, H limit or degree to set and the row to read; the instrument's own description names its controls and no value.",
+        "Q3": "The counts, the depletion and its interval are one catalog read through one instrument; every stated figure is recomputed from the kernel and the committed pack in tests/smallBodiesLessons.test.js.",
+        "Q4": "The student decides what to say from a catalog of what was found, how deep a gap is before counting it, whether a thinning is a hole, which window is resolved, and what the verdict promises; each can be answered badly.",
+        "Q5": "Met by the deeper steps: the window, the cut, the baseline, the two windows the method cannot measure, and what a depletion does not say about Jupiter."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the steps that ask the student to choose a window, set a width, an H limit or a degree, or switch on the class counts or the survey model (the-second-gap, a-different-window, a-brighter-cut, which-gaps-are-resolved, hildas-and-trojans, what-a-survey-keeps, the-baseline-is-a-choice, resolved-is-not-precise) open the instrument at its defaults through `tool.start`; the step's `values` stay the state its check reads. Browser look: the-second-gap opens on the 3:1 window.",
+        "L3": "HOLDS: the resonance list of a-catalog-of-whats-found gives the repeating pull as the reason to look and says nothing of how deep a gap is; depletion-predict asks the depth before any count, and its verdict is held until depletion, beside the student's own two counts.",
+        "L4": "HOLDS: depletion-predict's explanation no longer prints 26 and 216, and depletion carries only the author's comparison sentence in its box; resolved-is-not-precise asks first and prints its counts (1 where 17 are expected, 94 percent, 80 to 100) in the explanation after the choice.",
+        "L5": "HOLDS: the accessible instrument description and the readout rows print only the instrument's rows; the reading buttons copy a row only on the student's press; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "task_rule_items": [
+        "T1: REWORD only; no step id, task, field or answer changed, so saved progress is untouched.",
+        "T6: the medium is the instrument over a quiet canvas (K7); the placeholder star is gone. PATTERN: the student changes the window, the cut and the baseline and watches a real catalog's depletion move."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Leaks removed and the K3 reveal added by rewording only; the pattern: the student changes the window, the cut and the baseline and watches a real catalog's depletion move.",
+      "step_revisions": [
+        {
+          "sid": "a-catalog-of-whats-found",
+          "change": "REWORDED: one sentence gives the physical reason the resonances are the places to look (Jupiter's pull comes back at the same point of the orbit turn after turn) and leaves how deep a gap is to the measurement; the claim asks for no clearing story."
+        },
+        {
+          "sid": "depletion-predict",
+          "change": "REWORDED: its explanation no longer prints the counts or the depletion; the prediction is still held until depletion."
+        },
+        {
+          "sid": "depletion",
+          "change": "REWORDED (K3): the reveal sets the student's choice beside their own two counts of count-the-gap with one comparison sentence. Evidence must cite an earlier step, so the depletion itself cannot sit beside the choice without a new step; the prediction stays on the central-experiment loop (depletion-predict, depletion)."
+        },
+        {
+          "sid": "resolved-is-not-precise",
+          "change": "REWORDED: the body asks the student to read the counts, the depletion with its interval and the verdict; the 1 where 17 are expected, 94 percent and 80 to 100 moved to the explanation."
+        },
+        {
+          "sid": "the-second-gap",
+          "change": "REWORDED (opening state): the instrument opens on the 3:1 window and the student chooses 5:2; the same holds for the deeper steps listed under L2. The check state, task and answer are unchanged."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "e518c8b94f53c2619b3c307ae8369c4dd8505baa56b3fbd827a0363ecf4f889e"
     },
     {
       "id": "investigation:the-limit",
@@ -8258,7 +8314,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "946dd9c915de3373a29b07c384df4c901999ddc2cd86fb7b94d28a2f28b85b04",
+      "hash": "77a0f54b1f1ddcb2f1d0e7b31a3b9a28e0ed235cf3da2298d604b53d00190999",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",

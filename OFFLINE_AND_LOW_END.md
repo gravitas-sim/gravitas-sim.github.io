@@ -52,16 +52,16 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1122 | 17.2 MB |
+| JavaScript | 1125 | 17.2 MB |
 | Images | 125 | 850 KB |
 | Stylesheets | 10 | 520 KB |
 | Fonts | 6 | 100 KB |
 | Panel markup | 11 | 80 KB |
 | Pages | 12 | 340 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1302** | **19.9 MB** |
+| **Total** | **1305** | **19.9 MB** |
 
-Of those, 936 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1069 files.
+Of those, 939 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1072 files.
 
 Gzipped, as Pages serves it, the whole is about 7 MB.
 
@@ -335,6 +335,151 @@ this window would choose", 5000 halves it, 0 empties the sky. It is deliberately
 `STARS_PER_MEGAPIXEL` and overriding both would multiply the two reductions
 together.
 
+### The tier table: what each tier draws
+
+Written from the code, and held to it by `tests/tierTable.test.js`: the test
+reads the data block below and fails, naming the key, when `renderOverrides()`,
+`populationCaps()`, the detail cap or one of the other tier constants returns
+something this block does not list. A removal added to the code has to be added
+here in the same change. `full` is the tier everything below is measured
+against; `ultra` exists in `TIERS` and is never selected, and at every place
+below it is treated as `full`.
+
+Two things set the tier the drawers see. The device's tier (`currentTier()` in
+`js/quality.js`) is what the overrides, the population caps, the render scale,
+the sky and the trail thinning read. The drawers (`js/bodyDraw.js`,
+`js/bodyDrawSky.js`, the black hole renderer) read `drawingTier()` instead,
+which is `resolveDrawing(currentTier(), drawing_style).tier`
+(`js/drawingStyle.js`): `low` when the device is at the low tier, and also when
+the drawing style in force is `schematic`, whatever the device. So choosing the
+schematic drawing at the full tier gives the low tier's *drawing* (detail cap,
+no planet halo, the lean black hole, no crowd detail grants) and nothing else of
+it: the world, the render scale, the overrides, the sky, the trails and the
+population stay the full tier's. At the low tier the style is always schematic
+(`why: 'device'`).
+
+<!--tier-table-->
+```json
+{
+  "renderOverrides": {
+    "low": {
+      "show_object_lensing": false,
+      "lensing_quality": "off",
+      "show_gravitational_waves": false,
+      "show_accretion_disk": false
+    },
+    "full": null
+  },
+  "populationCaps": {
+    "low": {
+      "num_asteroids": 40,
+      "num_comets": 8,
+      "num_planets": 12,
+      "num_gas_giants": 4,
+      "num_micro_stars": 60,
+      "num_stars": 40
+    },
+    "full": null
+  },
+  "detailCap": { "low": "shaded", "full": "detailed" },
+  "renderScale": { "low": 0.7, "full": 1 },
+  "starsPerMegapixel": { "low": 1000, "full": 2600 },
+  "glowTrailSprites": { "low": 24, "full": null },
+  "trailSampleThinning": { "low": 2, "full": 1 },
+  "blackHole": {
+    "stops": { "low": 8, "full": 18 },
+    "streaks": { "low": 0, "full": 10 },
+    "wedges": { "low": 24, "full": 64 }
+  }
+}
+```
+<!--/tier-table-->
+
+Reading the block: `null` is "no override or cap at this tier". `detailCap` is
+the highest level of detail `lodFor` (`js/bodyVisuals.js`) returns for a body of
+any size (levels are `point` under 3 px of drawn radius, `shaded` from 3 px,
+`detailed` from 10 px). `glowTrailSprites` is how many sprites a glow trail
+blits at most (`glowStride`); `null` is every point. `trailSampleThinning` is
+the multiple of the simulated time between trail samples
+(`trailSampleInterval`, `js/engine/state.js`). The trail's *span* is not
+shortened (`trail_length` is not an override; `tests/trailSpan.test.js`).
+
+**Effects, by overlay.**
+
+| Overlay or effect | Full | Low | Where it is read |
+| --- | --- | --- | --- |
+| Object lensing (`show_object_lensing`, `lensing_quality`) | the reader's settings | off | `q()` in `js/render.js` |
+| Gravitational-wave overlay (`show_gravitational_waves`) | the reader's setting | off | `q()` in `js/render.js` |
+| Accretion disc (`show_accretion_disk`) | the reader's setting | off | `q()` in `js/render.js` |
+| Lesson wave-front rings (`drawGwWavefronts`) | all crests, a 1.4 px line | the newest 4 crests, 1 px | `js/render.js` |
+| Backing store of the simulation canvas | 1.0, plus the device-pixel ratio up to a pixel budget | 0.7 of the CSS size (49% of the pixels), the ratio and budget not applied | `renderScale`, `js/quality.js` |
+| Background sky | 2600 stars per megapixel | 1000 per megapixel | `STARS_PER_MEGAPIXEL`, `js/bodyDrawSky.js` |
+| Trails: samples | one per reference step | one per two (span unchanged) | `trailSampleInterval`, `js/engine/state.js` |
+| Trails: glow style | every point blits a sprite | at most 24 sprites over the span | `glowStride`, `js/bodyVisuals.js`, `js/render.js` |
+| Planet halo (the additive bloom layer) | drawn when the planet is over 1 px | not drawn | `drawPlanet`, `js/bodyDraw.js` (`drawingTier()`) |
+| Star corona (the same layer) | drawn at the shaded level and above, over 2 px | **drawn** (it does not consult the tier) | `drawStar`, `js/bodyDrawSky.js` |
+| Population | what the scenario asks for | capped, see below | `populationCaps`, `js/world/build.js` |
+
+Not at the tier: the setting `quality_tier` itself is the reader's and
+round-trips through saves and links; nothing here is written into `SETTINGS`.
+
+**Families, by detail level.** The level comes from the body's drawn radius
+(point under 3 px, shaded from 3 px, detailed from 10 px). At the low tier, or
+under the schematic drawing, a body larger than 10 px is *shaded* rather than
+*detailed*. In a crowd (200 live bodies or more, `CROWD_SOFT_START`) every body
+up to 10 px is a point and the larger ones are shaded, except that at the full
+tier the 16 large bodies nearest the selection (or the view's middle) are
+granted *detailed*, and only 12 bodies keep trails (`js/bodyDrawSky.js`,
+`CROWD_DETAIL_CAP`, `CROWD_TRAIL_BODIES`). The low tier grants none of the 16.
+The columns say what each level adds, and which of them the low tier can reach.
+
+| Family | Point (all tiers) | Shaded (both tiers) | Detailed (full tier only) |
+| --- | --- | --- | --- |
+| Star | a plain dot | a limb-darkened disc sprite, and a corona over 2 px | nothing beyond shaded |
+| Neutron star | no level test: the same drawing at every size and tier | | |
+| White dwarf | the core | and a halo, over 3 px | nothing beyond shaded |
+| Black hole | the black silhouette | the black hole renderer at its lean setting (8 colour stops, up to 24 beaming wedges, no jet knots, no streaks) and the explain-view overlay | the renderer at its close setting (18 stops, up to 64 wedges, 3 jet knots a jet, 10 streaks) |
+| Planet | a disc | one shading gradient from the lit side | markings: polar caps, or for a rocky planet its maria (not the `terminator` comparison look) |
+| Gas giant | a disc | spherical shading; rings from 5 px, one annulus each side | flattening and bands from 4 px; ring bands and the division from 9 px |
+| Asteroid | a five-edge mark | the same mark | the cached silhouette |
+| Debris | four small circles | the same | grains, one per fragment up to 24 |
+| Comet, galaxy, accretion tracer | no level test in the drawer: the same drawing at every tier | | |
+
+A body's size on the screen is the same at every tier: the tier changes how it
+is drawn, never its radius, its hit area or its place.
+
+**Generated populations.** `populationCaps()` is read once per build
+(`js/world/build.js`), for the generic generator only; a scenario that places
+every body by hand (`placement: 'Empty'`) is not capped. Measured by
+`tools/tier-table.mjs`, from the same seed at both tiers, 24 of the 61 built-in
+scenarios build fewer bodies at the low tier, none of them loaded by a lesson:
+white-dwarf-binary, stellar-graveyard, galactic-center, supernova-remnant,
+intermediate-mass-bh, galactic-collision, micro-bh-swarm, exoplanet-lab,
+triple-bh-system, supermassive-bh, star-cluster, kuiper-belt, sagittarius-a,
+slingshot, quasar-cannon, the-pinwheel-galaxy-core, star-frisbee,
+kessler-cascade, alien-dyson-swarm-collapse, tidal-arm-tango,
+hungry-hungry-holes, slingshot-gauntlet, black-hole-billiards and
+stellar-nursery. The counts at both tiers are in `docs/tier-invariance.md`.
+The world a lesson builds is the same at both tiers.
+
+**Not appearance, and not in this table.** `COMPUTE_TIERS` in `js/quality.js`
+sizes analysis computations (bootstrap draws, Monte Carlo draws, profile
+points) at the low tier. It changes how many samples a computation draws and
+says so beside the result; it changes no drawing. It is documented under
+*Reduced computation* below and is out of scope here.
+
+**What does not change with the tier.** The integrator, its step, the list of
+bodies a scenario builds (apart from the population caps above), every body's
+place and every number a readout prints. `tests/tierInvariance.test.js` builds
+the world at both tiers and holds the bodies, their places and their readout
+numbers equal; a population cap is the one stated and announced exception (the
+canvas says "n of N bodies").
+
+**Other drawers that read the tier** (not the sandbox canvas): the
+gravitational-wave lab's wavefront rings (26 at the full tier, 13 at the low
+tier) and its ring particles (16, 8) in `js/gwWidgets.js`, and the number of
+notes in the sound map of a plot (48 at the full tier, 24 at the low tier; `js/plot/access.js`).
+
 ### The tier is the reader's, not the scenario's
 
 `quality_tier` lives in `DEFAULT_SETTINGS` so that it round-trips through save
@@ -567,6 +712,19 @@ thread's script, layout, paint and commit, and in the compositor and Viz
 threads, the raster tasks and the GPU process; and how busy each thread was.
 The trace bucket rules are unit-tested on synthetic traces
 (`tests/perfTrace.test.js`).
+
+**Frame-time percentiles.** Beside the mean, the probe keeps each frame's own
+time (the gap between animation frames) and reports the p50, p95 and maximum
+over the frames after a one second warm-up, by nearest rank (the value at rank
+ceil(p/100 x n) of the sorted times, always a measured frame), with the number
+of frames used: `frame p50 7.50ms, p95 25.60ms, max 30.30ms over 214 frames`.
+`--json` adds `framePercentiles` (`frames`, `warmupMs`, `p50`, `p95`, `max`) to
+each result. The mean still covers the whole `--seconds` window and is
+unchanged, and no threshold in `tools/perf-thresholds.json` changed. With
+`--seconds 1` or less no frame is left after the warm-up and the percentiles
+read n/a. The function is unit-tested (`tests/framePercentiles.test.js`).
+**No energy is measured.** Script, raster and GPU busy time stay in the output
+as a proxy for energy use and nothing more.
 
 Measured on the i5-10500 with GPU rasterisation through ANGLE, 1440x900,
 5-second samples (milliseconds per animation frame; busy is the share of the
@@ -1145,6 +1303,63 @@ for every route, cold, warm and offline). **The real-device profiles (`real-chro
 stay empty and the claim stays UNKNOWN: no laptop or phone was measured.** A
 repeated run varied by up to a factor of two with the machine's load, which is why a
 budget has room; CI is the gate for them.
+
+## Performance budget for the richer drawing phase (written before any "after" measurement)
+
+This section fixes what the drawing work that follows the rocky-world drawing
+(#848) may cost, before anyone has measured the build that carries it. A budget
+written after the numbers exist is a description, not a budget.
+
+**Which allocation applies.** The headroom allocation of `docs/BUDGET_POLICY_II.md`
+(its Part 2: the allocation of the saved weight, the appearance allocation and
+the rendering budget) is a proposal awaiting the maintainer; no row adopts it
+and its headroom ledger file was never created. It is **not** adopted, so it
+does not apply. The ceilings in force stand (`tools/budget-policy.json`, mode
+`"exact"`, and `tools/route-budgets.json`), and the budget below applies on top
+of them. If the proposal is adopted later, it governs byte spending from then on
+and does not change the frame-time budget here.
+
+**The budget.**
+
+| Quantity | Budget |
+| --- | --- |
+| Full tier, mean frame time | At most 1.10 times the pre-change value on each scene. A scene already at or above 16.7 ms before the change gets 1.00. |
+| Low tier, mean frame time | 1.00, within the measured spread of the same scene run three times. |
+| Heap after a forced collection | At most 1 MB more than before the change. |
+| Route bytes | Inside the ceiling in `tools/route-budgets.json`. |
+
+**The baseline.** The pre-change value is the build of v4 commit `a32511b52`, the
+commit just before the rocky-world drawing merged as #848. It is built in a
+separate worktree and served on its own port (set `GRAVITAS_E2E_PORT`, as in
+CONTRIBUTING.md, and give the probe's static server a port no other checkout
+uses), so the two builds are never confused. Compare the baseline and the changed
+build on the same machine, one after the other, with the same settings and no
+other heavy job.
+
+**The scenes.** The reference scenes of the earlier performance work, as the
+profiles in `tools/perf-thresholds.json` list them (`binary-pair`,
+`solar-system`, `trappist-1-system`, `star-cluster`, `gw150914`,
+`tidal-disruption-event`, and the scene records of the sandbox and crowded-scene
+profiles), plus `earth-moon-system`, `star-cluster`, `kuiper-belt`,
+`compact-object-zoo`, `binary-bh`, `ring-gap` and `pulsar-system`. Tiers: low and
+full.
+
+**The three device profiles.** Each runs with `--seconds 5 --trace --json`:
+
+| Profile | Settings |
+| --- | --- |
+| Throttled desktop | `--cpu 4` |
+| Low-end laptop | `--cpu 6 --tier low --viewport 1366x768` |
+| Mid-range phone | `--cpu 6 --tier low --viewport 412x915 --dpr 2.625` |
+
+**Runs.** Three runs per scene and profile. Report the median with the spread
+(the lowest and highest of the three). The low-tier budget is judged against
+that spread.
+
+**What this is not.** These are proxies on one machine, and the real-device
+profiles stay empty. No energy is measured: script, raster and GPU busy per
+second are a proxy for energy use, nothing more. Local gzip figures are not CI's,
+so no byte ceiling is set from them.
 
 ## Running the tests
 

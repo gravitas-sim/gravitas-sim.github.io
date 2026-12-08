@@ -3,7 +3,7 @@
   "ceilings": {
     "js/authoring/rules.js": 1640,
     "js/blackHoleWidgets.js": 1680,
-    "js/bodyDraw.js": 1516,
+    "js/bodyDraw.js": 1517,
     "js/composerPage.js": 2528,
     "js/coursePage.js": 2192,
     "js/darkMatterWidgets.js": 2328,
@@ -11,7 +11,7 @@
     "js/data/instructorFlow.js": 1923,
     "js/data/investigations/a-universe-of-stars.js": 1805,
     "js/data/investigations/depth/measurement-sequence.js": 2710,
-    "js/data/investigations/depth/satellite-sequence.js": 1760,
+    "js/data/investigations/depth/satellite-sequence.js": 1779,
     "js/data/investigations/exoplanet-sequence.js": 2515,
     "js/data/investigations/gaia-sequence.js": 2477,
     "js/data/investigations/listening-to-spacetime.js": 1541,
