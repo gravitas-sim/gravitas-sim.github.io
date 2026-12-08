@@ -1083,6 +1083,7 @@
       "leakFree": true
     },
     "the-gaps-in-the-belt": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-gaps-in-the-belt",
       "object": "panel:belt-gaps",
       "control": "belt-gaps/gap",
@@ -1091,10 +1092,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["depletion-predict", "depletion"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which fraction of the expected count the 3:1 window holds, committed as a guess before the counts are read and then set beside the student's own two counts; and, in the deeper steps, what a resolved verdict does and does not promise.",
       "leakFree": true
     },
     "how-fast-does-it-spin": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.how-fast-does-it-spin",
       "object": "panel:spin-curve",
       "control": "spin-curve/target",
@@ -1103,7 +1105,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["two-maxima-predict", "rotation-period"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Whether the rotation period is the light's period, twice it or half of it, committed from the periodogram's peak and the folded curve before the instrument gives it; and, in the deeper steps, what separates the two readings the instrument lists.",
       "leakFree": true
     },
     "moons-of-the-giants": {
