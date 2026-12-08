@@ -99,6 +99,7 @@ banner (`#previewBanner`), in the reader's language.
 |---|---|---|
 | `gravitas_locale` | The interface language, shared by every page | `js/i18n/index.js` and each page's catalog loader |
 | `gravitas_theme` | The theme | `js/theme.js` |
+| `gravitas_drawing_style` | How bodies are drawn: automatic, schematic or rich (absent means automatic). Written only when the person changes it with the control; a lesson that fixes a style never writes it | `js/drawingStyle.js` |
 | `gravitas_units` | Physical or simulation units | `js/units.js` |
 | `gravitas_motion` | The reader's motion override: reduced or step by step (absent means follow the device) | `js/quality.js` |
 | `gravitas_course_level` | The course level: introductory, majors or advanced (sets the readout precision) | `js/settingsSchema.js` |
@@ -160,6 +161,7 @@ Every record a student's browser holds, its owner, how it migrates, whether a ba
 | `gravitas_capability_versions` | The capability package versions loaded | — | `js/platform/resolver.js` | direct | none | platform: the site’s own state, not exported | `capability-package` |
 | `gravitas_locale` | The interface language | preferences | `js/i18n/index.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_theme` | The theme | preferences | `js/theme.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
+| `gravitas_drawing_style` | How bodies are drawn | preferences | `js/drawingStyle.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_motion` | The motion override | preferences | `js/quality.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_units` | Physical or simulation units | preferences | `js/units.js` | direct | none | preference: in a backup file only when ticked | a one-word preference |
 | `gravitas_lesson_objects_open` | Whether the objects list was left open | preferences | `js/investigations.js` | `js/storage/local.js` | none | preference: in a backup file only when ticked | a flag |
@@ -212,6 +214,7 @@ Still direct, and why, with what each lacks (measured at Prompt 146; `tests/stud
 | `js/main.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/welcomeGate.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/settingsSchema.js` | as world.js | 1 request on front-door, sandbox (build) |
+| `js/drawingStyle.js` | as world.js | 1 request on front-door, sandbox (build) |
 | `js/theme.js` | a preference on every route, several with no room | 1.4 KB and 1 request on my-work, sky, course-home and the other routes with 0.0 KB free |
 | `js/units.js` | as theme.js | 1.4 KB and 1 request on as theme.js |
 | `js/quality.js` | as theme.js: the motion override is a preference every route reads | 1.4 KB and 1 request on as theme.js |

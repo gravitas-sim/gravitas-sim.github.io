@@ -116,7 +116,9 @@ export function digest(key, seed, pending = null, revision) {
   for (const l of LISTS)
     physics[l].forEach((b, i) => rows.push(bodyRecord(l, i, b)));
   const sset = Object.keys(settings)
-    .filter(k => k !== 'quality_tier')
+    // The device's tier and the reader's drawing style are views of a world,
+    // not part of one.
+    .filter(k => k !== 'quality_tier' && k !== 'drawing_style')
     .sort()
     .map(k => `${k}=${JSON.stringify(settings[k])}`)
     .join('\n');

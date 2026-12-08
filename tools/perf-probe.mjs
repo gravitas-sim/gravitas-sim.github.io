@@ -9,6 +9,8 @@
 //   npm run perf -- 'star-cluster'   one or more scenarios by name
 //   npm run perf -- --seconds 8      longer sample
 //   npm run perf -- --tier low       pin the quality tier (low, full or ultra)
+//   npm run perf -- --drawing-style schematic   hold a drawing style (auto, schematic or
+//                                    rich) after each build, to compare what the two cost
 //   npm run perf -- --dpr 2          emulate a HiDPI display
 //   npm run perf -- --cpu 4          throttle the CPU by that factor
 //   npm run perf -- --viewport 375x812   another window size (default 1440x900)
@@ -163,8 +165,14 @@ async function main() {
   const overlayView = wi >= 0 ? String(args[wi + 1]) : null;
   const gi = args.indexOf('--disc-scale');
   const discScale = gi >= 0 ? String(args[gi + 1]) : null;
+  const yi = args.indexOf('--drawing-style');
+  const drawingStyle = yi >= 0 ? String(args[yi + 1]) : null;
+  if (drawingStyle && !['auto', 'schematic', 'rich'].includes(drawingStyle))
+    throw new Error(
+      `--drawing-style ${drawingStyle} is not auto, schematic or rich`
+    );
   const valueIndexes = new Set(
-    [si, ti, ji, di, ci, vi, oi, wi, gi, ...sceneIndexes]
+    [si, ti, ji, di, ci, vi, oi, wi, gi, yi, ...sceneIndexes]
       .filter(i => i >= 0)
       .map(i => i + 1)
   );
@@ -216,7 +224,7 @@ async function main() {
     return metrics.find(m => m.name === 'JSHeapUsedSize').value / 1048576;
   };
   console.log(
-    `profile: viewport ${width}x${height}, dpr ${dpr}, cpu x${cpu}, tier ${tier}`
+    `profile: viewport ${width}x${height}, dpr ${dpr}, cpu x${cpu}, tier ${tier}${drawingStyle ? `, drawing style ${drawingStyle}` : ''}`
   );
 
   await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
@@ -273,6 +281,11 @@ async function main() {
         },
         { key, tier }
       );
+    if (drawingStyle)
+      await page.evaluate(async style => {
+        const ui = await import('/js/ui.js');
+        ui.SETTINGS.drawing_style = style;
+      }, drawingStyle);
     if (orbitBody) {
       const found = await page.evaluate(async name => {
         const physics = await import('/js/physics.js');

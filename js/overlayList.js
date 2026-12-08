@@ -34,6 +34,13 @@ import {
 import { announce } from './notify.js';
 import { listeners } from './listeners.js';
 import { ringsNow, ringText } from './overlayRings.js';
+import {
+  DRAWING_STYLES,
+  chooseDrawingStyle,
+  drawingNow,
+  isPinned,
+  personalStyle,
+} from './drawingStyle.js';
 
 const WHERE = {
   names: 'settings',
@@ -98,6 +105,20 @@ let timer = null;
 let rows = null;
 let viewButtons = null;
 let viewLine = null;
+let drawButtons = null;
+let drawLine = null;
+
+/** The style in force and why, in words; under a lesson's pin, what comes back after it. */
+export function drawingWords(key = 'drawing.now') {
+  const now = drawingNow();
+  const said = t(key, {
+    name: t(`drawing.name.${now.style}`),
+    why: t(`drawing.why.${now.why}`),
+  });
+  return isPinned() && key === 'drawing.now'
+    ? `${said} ${t('drawing.after', { name: t(`drawing.name.${personalStyle()}`) })}`
+    : said;
+}
 
 function build() {
   listen.off();
@@ -126,6 +147,32 @@ function build() {
     viewButtons.set(id, b);
   }
   viewLine = el('p', { class: 'rail-field-note', role: 'status' });
+  // How bodies are drawn: a second switch group under the views. The choice is
+  // the person's; the line under it says what is in force and why.
+  const drawing = el('div', {
+    role: 'group',
+    'aria-label': t('drawing.label'),
+    class: 'overlay-views overlay-drawing',
+  });
+  drawButtons = new Map();
+  for (const id of DRAWING_STYLES) {
+    const b = el('button', {
+      type: 'button',
+      class: 'rail-chip',
+      'aria-pressed': 'false',
+      'data-drawing': id,
+    });
+    b.textContent = t(`drawing.style.${id}`);
+    listen(b, 'click', () => {
+      chooseDrawingStyle(id);
+      announce(drawingWords('drawing.said'));
+      refresh();
+    });
+    drawing.append(b);
+    drawButtons.set(id, b);
+  }
+  // A live region, but not role=status: the views line above is the list's one status.
+  drawLine = el('p', { class: 'rail-field-note', 'aria-live': 'polite' });
   const list = el('ul', {
     class: 'overlay-list',
     'aria-label': t('overlay.list.label'),
@@ -186,7 +233,7 @@ function build() {
     list.append(li);
     rows.set(o.id, { sw, status, name, word });
   }
-  body.append(views, viewLine, list);
+  body.append(views, viewLine, drawing, drawLine, list);
 }
 
 const viewName = v => t(`overlay.view.${v}`);
@@ -202,6 +249,14 @@ export function refresh() {
   }
   const line = t('overlay.view.current', { name: viewName(now) });
   if (viewLine.textContent !== line) viewLine.textContent = line;
+  const chosen = personalStyle();
+  for (const [id, b] of drawButtons) {
+    const on = String(id === chosen);
+    if (b.getAttribute('aria-pressed') !== on)
+      b.setAttribute('aria-pressed', on);
+  }
+  const drawn = drawingWords();
+  if (drawLine.textContent !== drawn) drawLine.textContent = drawn;
   for (const [id, row] of rows) {
     const words = stateWords(id);
     const on = String(availability(id).ok && isOn(id));

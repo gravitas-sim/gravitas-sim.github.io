@@ -23,6 +23,7 @@ export const COSMETIC_SETTINGS = new Set([
   'trail_length',
   'trail_style',
   'trail_color_mode',
+  'drawing_style',
   'planet_base_color',
   'star_base_color',
   'star_density',

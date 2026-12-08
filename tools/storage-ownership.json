@@ -219,6 +219,15 @@
       "export": "preference"
     },
     {
+      "prefix": "gravitas_drawing_style",
+      "name": "How bodies are drawn",
+      "owner": "js/drawingStyle.js",
+      "migration": "none",
+      "corpus": null,
+      "corpusWhy": "a one-word preference",
+      "export": "preference"
+    },
+    {
       "prefix": "gravitas_motion",
       "name": "The motion override",
       "owner": "js/quality.js",
@@ -463,6 +472,16 @@
     },
     {
       "file": "js/settingsSchema.js",
+      "reason": "as world.js",
+      "lacks": {
+        "kb": 0,
+        "requests": 1,
+        "route": "front-door, sandbox (build)"
+      },
+      "student": null
+    },
+    {
+      "file": "js/drawingStyle.js",
       "reason": "as world.js",
       "lacks": {
         "kb": 0,
