@@ -47,8 +47,8 @@ export const WEIGHING_JUPITER_DEEPER = {
     },
     {
       title: 'Frente al valor de JPL',
-      body: 'Las tablas de JPL dan el GM del planeta como 126,69 millones de km³/s². El de Ganímedes es 127,17 &plusmn; 0,17: 0,48 por encima, casi tres de sus propias incertidumbres.',
-      prompt: '¿Qué te dice ese desacuerdo?',
+      body: 'Las tablas de JPL dan el GM del planeta como 126,69 millones de km³/s². Pon junto a él el GM que obtuviste con Ganímedes, con la incertidumbre que indica el instrumento.',
+      prompt: '¿Qué te dice la comparación?',
       options: [
         'Ganímedes es la luna equivocada',
         'La ley de Kepler falla para las lunas',
@@ -61,10 +61,10 @@ export const WEIGHING_JUPITER_DEEPER = {
         },
       ],
       hints: [
-        'Tres errores estándar rara vez son casualidad. ¿Qué supone la medida del período sobre el observador?',
+        'Pon la diferencia junto a la incertidumbre. ¿Qué supone la medida del período sobre el observador?',
       ],
       because:
-        'La incertidumbre lleva la dispersión de los puntos y nada más. El período que ve la Tierra no es del todo el período orbital de la luna, porque la Tierra y Júpiter se mueven mientras la luna da la vuelta; eso desplaza el GM de Ganímedes en un 0,3 por ciento, más que el 0,13 indicado. Los pasos avanzados lo corrigen.',
+        'El GM de Ganímedes es 127,17 ± 0,17, 0,48 por encima del de JPL: casi tres de sus propias incertidumbres, demasiado para ser casualidad. La incertidumbre lleva la dispersión de los puntos y nada más. El período que ve la Tierra no es del todo el período orbital de la luna, porque la Tierra y Júpiter se mueven mientras la luna da la vuelta; eso desplaza el GM de Ganímedes en un 0,3 por ciento, más que el 0,13 indicado. Los pasos avanzados lo corrigen.',
     },
     {
       title: 'La Tierra también se mueve',
@@ -84,7 +84,7 @@ export const WEIGHING_JUPITER_DEEPER = {
     },
     {
       title: 'Cuatro lunas, corregidas',
-      body: 'Elige <strong>las cuatro</strong> (0) y pon la corrección en <strong>1</strong>. El instrumento convierte cada período aparente en el orbital con el giro del marco, pesa Júpiter con cada luna y combina las cuatro, con una prueba de chi cuadrado de cuán bien concuerdan. Sin la corrección las cuatro discrepan mucho (chi cuadrado 21 con 3 grados de libertad); lee la media ponderada corregida y el chi cuadrado.',
+      body: 'Elige <strong>las cuatro</strong> (0) y pon la corrección en <strong>1</strong>. El instrumento convierte cada período aparente en el orbital con el giro del marco, pesa Júpiter con cada luna y combina las cuatro, con una prueba de chi cuadrado de cuán bien concuerdan. Lee la media ponderada corregida y el chi cuadrado.',
       fields: [
         { label: 'GM medio ponderado, corregido (millones de km³/s²)' },
         { label: 'Chi cuadrado de las cuatro, corregido' },
@@ -130,53 +130,6 @@ export const WEIGHING_JUPITER_DEEPER = {
       body: 'En enero de 1610 Galileo dibujó Júpiter y sus «estrellas» noche tras noche, más o menos una vez por noche, y el día 13 había contado cuatro que se quedaban con el planeta y cambiaban de lado. Un año o más de esas noches dio los períodos de las lunas externas.',
       prompt:
         'En dos o tres frases: ¿qué podían establecer los dibujos de una vez por noche sobre las lunas, y qué no?',
-    },
-  ],
-};
-
-// Anillos y mareas, pasos más profundos (Prompt 204, segunda parte): paso a paso con el inglés.
-export const WHY_RINGS_DEEPER = {
-  steps: [
-    {
-      title: 'Hielo alrededor de Saturno',
-      body: 'El límite sale de las dos densidades: d = 2,44 R (ρ<sub>planeta</sub> / ρ<sub>satélite</sub>)<sup>1/3</sup> para un cuerpo que puede deformarse. Saturno tiene un radio de 60 268 km y una densidad media de 687 kg/m&sup3;, y el hielo ronda los 900 kg/m&sup3;.',
-      prompt:
-        '¿Cuál es el límite de Roche fluido del hielo alrededor de Saturno, en miles de km?',
-      hints: [
-        '(687 / 900) a la un tercio es 0,914; multiplica por 2,44 y por 60 268 km.',
-      ],
-      worked:
-        '2,44 × 60 268 × (687/900)^(1/3) = 2,44 × 60 268 × 0,9139 = 134 400 km: 134,4 miles de km. El borde exterior del anillo B está a 117 580 km, dentro de él.',
-      feedback: {
-        close:
-          'Casi. La densidad del satélite va en el denominador, dentro de la raíz cúbica.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: los radios del paso están en kilómetros y esta respuesta, en miles de km.',
-        off: '2,44 R (ρ del planeta / ρ del satélite)^(1/3).',
-      },
-    },
-    {
-      title: 'Las otras resonancias de Mimas',
-      body: 'La resonancia p:q está en a<sub>m</sub> (q/p)<sup>2/3</sup>, con a<sub>m</sub> = 185 540 km para Mimas. La resonancia 3:1, donde una partícula da tres vueltas por cada órbita de Mimas, queda mucho más adentro.',
-      prompt:
-        '¿Dónde está la resonancia 3:1 de Mimas, en miles de km desde el centro de Saturno?',
-      hints: ['(1/3) a las dos terceras es 0,4807.'],
-      worked:
-        '185 540 × (1/3)^(2/3) = 185 540 × 0,4807 = 89 200 km: 89,2 miles de km.',
-      feedback: {
-        close: 'Casi. El exponente es 2/3, y la razón es q/p = 1/3.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es un poco menos de cien mil km.',
-        off: 'a (q/p)^(2/3) con q = 1 y p = 3.',
-      },
-    },
-    {
-      rubric:
-        'Crédito completo por decir que un cuerpo rígido resiste que lo desgarren y uno fluido no, así que el fluido se rompe más lejos; que el límite real de un cuerpo real queda entre los dos; y que el límite depende de las densidades y no del tamaño del satélite. Crédito parcial por una de las tres.',
-      title: 'Dos límites para un par',
-      body: 'Para Fobos y Marte el límite rígido es 5 466 km y el fluido 10 585 km: casi un factor de dos de diferencia (2,44 frente a 1,26). Fobos orbita a 9 376 km.',
-      prompt:
-        'En dos o tres frases: ¿por qué hay dos límites, y dónde queda el de una luna real?',
     },
   ],
 };
@@ -550,7 +503,6 @@ export const HOW_FAST_DOES_IT_SPIN_DEEPER = {
 
 export default {
   'weighing-jupiter': WEIGHING_JUPITER_DEEPER,
-  'why-rings': WHY_RINGS_DEEPER,
   'tides-that-move-the-moon': TIDES_DEEPER,
   'ios-fire': IOS_DEEPER,
   'the-gaps-in-the-belt': THE_GAPS_IN_THE_BELT_DEEPER,

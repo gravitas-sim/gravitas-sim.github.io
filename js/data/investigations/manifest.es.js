@@ -902,21 +902,8 @@ export const MANIFEST = [
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/weighing-jupiter.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 5,
-    objectiveCount: 4,
-  },
-  {
-    id: 'why-rings',
-    title: '¿Por qué hay anillos?',
-    subtitle:
-      'Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo',
-    duration: '15-25 min',
-    level: 'Introductory astronomy',
-    thumbnail: 'images/investigations/why-rings.webp',
-    depths: 3,
     stepCount: 8,
-    gradedCount: 4,
+    gradedCount: 5,
     objectiveCount: 4,
   },
   {
@@ -969,6 +956,19 @@ export const MANIFEST = [
     depths: 3,
     stepCount: 6,
     gradedCount: 4,
+    objectiveCount: 4,
+  },
+  {
+    id: 'why-rings',
+    title: '¿Por qué hay anillos?',
+    subtitle:
+      'Dónde se deshace una luna y dónde el tirón de una luna deja una marca en un anillo',
+    duration: '15-25 min',
+    level: 'Introductory astronomy',
+    thumbnail: 'images/investigations/why-rings.webp',
+    depths: 3,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {

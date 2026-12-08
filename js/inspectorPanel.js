@@ -363,7 +363,32 @@ function renderAppearance(a) {
         >${a.explain ? 'On' : 'Off'}</button>
       </div>
       <p class="insp-appearance-note">${escapeHtml(a.scaleNote)}</p>
+      ${renderConventions(a.conventions)}
     </details>`;
+}
+
+/**
+ * What each part of a black hole picture is: one line a part, naming what holds
+ * it (modeled, drawn to a stated scale, illustration), and a last line for what
+ * is not shown. Text, so a reader who cannot see the picture has it too.
+ *
+ * @param {?object} list - From the black-hole conventions, or null before they load
+ * @returns {string} HTML
+ */
+function renderConventions(list) {
+  if (!list) return '';
+  const rows = list.rows
+    .map(
+      r => `
+        <li class="insp-appearance-note"><strong>${escapeHtml(r.label)}</strong>${
+          r.statusLabel ? ` (${escapeHtml(r.statusLabel)})` : ''
+        }: ${escapeHtml(r.text)}</li>`
+    )
+    .join('');
+  return `
+      <h4 class="insp-appearance-note" id="bhConventionsTitle">${escapeHtml(list.title)}</h4>
+      <p class="insp-appearance-note">${escapeHtml(list.intro)}</p>
+      <ul aria-labelledby="bhConventionsTitle" class="insp-conventions">${rows}</ul>`;
 }
 
 /**

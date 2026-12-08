@@ -43,6 +43,7 @@ const PINNED = {
   EV_STOP_SIGNAL_AUDIO: 'gravitasStopSignalAudio',
   EV_ESCAPE: 'gravitasEscape',
   EV_SPEED_CHANGED: 'gravitasSpeedChanged',
+  EV_WORLD_PAUSED: 'gravitasWorldPaused',
   EV_PLACEMENT_ARMED: 'gravitasPlacementArmed',
   EV_OBJECT_PLACED: 'gravitasObjectPlaced',
   EV_ORBIT_HELPER_REQUESTED: 'gravitasOrbitHelperRequested',

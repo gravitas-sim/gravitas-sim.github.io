@@ -13,7 +13,8 @@ import { t, registerMessages } from './i18n/index.js';
 import { EN_GIANTS } from './i18n/en.giants.js';
 import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
-import { bodyLabel } from './bodyLabels.js';
+import { bodyLabel, pixelScale } from './bodyLabels.js';
+import { currentTier } from './quality.js';
 import { ENVIRONMENT } from './blackHole/appearance.js';
 import {
   LOD,
@@ -26,6 +27,9 @@ import {
   LOD_SHADED_MAX_PX,
   scaleRgb,
   tailActivity,
+  tailLengthWorld,
+  tailShown,
+  debrisScale,
   ionTailDirection,
   dustTailDirection,
   giantPalette,
@@ -37,6 +41,8 @@ import { relativeInsolation } from './habitability.js';
 import {
   state,
   bh_list,
+  neutron_stars,
+  white_dwarfs,
   world_to_screen,
   physicsSettings,
   defaultAppearance,
@@ -54,6 +60,7 @@ import {
   rgba,
   bloomLayer,
   visualClockSeconds,
+  addSceneNotes,
 } from './bodyDrawSky.js';
 
 registerMessages('en', EN_GIANTS);
@@ -65,6 +72,35 @@ registerMessages('es', ES_GIANTS);
 // arrives the object is drawn as the simple mark the far level of detail uses,
 // which is a frame or two on a cold load and nothing on a warm one.
 let blackHoleRenderer = null;
+// What each part of the picture is (js/blackHole/conventions.js): the words of
+// the "Explain this view" labels and of the inspector's list, and the choice
+// of disc. It is fetched only when one of those is wanted (a hole selected,
+// the labels switched on), not with the renderer: the compressed disc needs
+// none of it, so a scene that merely has a hole in it does not pay for it.
+let blackHoleConventions = null;
+let conventionsPending = false;
+const ensureConventions = () => {
+  if (blackHoleConventions || conventionsPending) return blackHoleConventions;
+  conventionsPending = true;
+  Promise.all([
+    import('./blackHole/conventions.js'),
+    import('./blackHole/render.js'),
+  ])
+    .then(([m, renderer]) => {
+      m.useRenderer(renderer);
+      blackHoleConventions = m;
+    })
+    .catch(() => (conventionsPending = false));
+  return null;
+};
+// Said beside the notes on a thinned crowd while a hole, neutron star or white
+// dwarf is in the scene (its words are in the start-up catalog).
+addSceneNotes(() =>
+  currentTier() === 'low' &&
+  bh_list.length + neutron_stars.length + white_dwarfs.length > 0
+    ? [t('bhConv.lowTier')]
+    : []
+);
 let blackHoleRendererPending = false;
 const ensureBlackHoleRenderer = () => {
   if (blackHoleRenderer || blackHoleRendererPending) return blackHoleRenderer;
@@ -173,6 +209,46 @@ export function lightingNotes(o) {
     ...(giant && o.hasRings ? ringNotes(o, !!source) : []),
     ...(giant || primary ? [] : [t('inspector.light.noSpin')]),
   ];
+}
+
+/**
+ * What each part of a black hole picture is, for the inspector's "Explain this
+ * view" block: the list of conventions, each modeled, to a stated scale, or
+ * illustration, and what is not shown. Null until the words have loaded, which
+ * they do with the renderer, the first time a hole is drawn.
+ *
+ * @param {object} hole - The selected black hole
+ * @returns {?{title: string, intro: string, rows: object[]}}
+ */
+export function blackHoleConventionList(hole) {
+  const words = ensureConventions();
+  if (!words) return null;
+  return {
+    title: t('bhConv.title'),
+    intro: t('bhConv.intro'),
+    rows: words.conventionRows(
+      words.discFor(hole.radius * ((state && state.zoom) || 1))
+    ),
+  };
+}
+
+/**
+ * The black-hole sentences of the canvas description: the whole list for a
+ * selected hole, one pointing at it for a scene that has holes and none
+ * selected, nothing for a scene without.
+ *
+ * @param {?object} hole - The selected black hole, if one is selected
+ * @returns {string[]} Sentences
+ */
+export function blackHoleNotes(hole) {
+  if (!hole) return bh_list.length ? [`${t('bhConv.summary.short')}.`] : [];
+  const words = ensureConventions();
+  if (!words) return [];
+  return words
+    .conventionSentences(
+      words.discFor(hole.radius * ((state && state.zoom) || 1))
+    )
+    .map(sentence => `${sentence}.`.replace(/\.\.$/, '.'));
 }
 
 /** Markings, when the level allows them and the look has them. */
@@ -959,6 +1035,21 @@ function drawGasGiant(o, ctx) {
   }
 }
 
+// The marks small bodies keep at the marker floor and in a crowd (drawing only;
+// the hit radius is not touched). An asteroid is five straight edges, a piece
+// of debris four specks, a comet a round nucleus with a stroke away from the
+// star when it is active and its tail is too short to draw.
+const MARK_STEP = (2 * Math.PI) / 5;
+const ASTEROID_MARK = [1.4, 0.9, 1.25, 0.8, 1.15];
+// x, y and radius of each speck, in drawn radii.
+const DEBRIS_MARK = [
+  -0.55, -0.3, 0.4, 0.2, -0.62, 0.32, 0.62, 0.18, 0.38, -0.12, 0.58, 0.34,
+];
+/** The most grains a piece of debris shows at full detail. */
+const DEBRIS_GRAINS = 24;
+/** How far past the nucleus the short comet stroke reaches, in screen pixels. */
+const COMET_STROKE_PX = 4;
+
 /**
  * A rock.
  *
@@ -982,8 +1073,20 @@ function drawAsteroid(o, ctx) {
   ctx.fillStyle = '#8B4513';
 
   if (!lodAtLeast(level, LOD.DETAILED)) {
+    // The mark, in a crowd and at the marker floor as well: five straight
+    // edges turned by the body's seed, so a belt reads as rock, not as dots.
+    // Drawing only: the hit radius is the one it was.
+    const rot = hash01(visualSeed(o), 11) * Math.PI * 2;
     ctx.beginPath();
-    ctx.arc(world_pos.x, world_pos.y, r, 0, 2 * Math.PI);
+    for (let i = 0; i < 5; i++) {
+      const a = rot + i * MARK_STEP;
+      const rr = r * ASTEROID_MARK[i];
+      const x = world_pos.x + Math.cos(a) * rr;
+      const y = world_pos.y + Math.sin(a) * rr;
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
     ctx.fill();
     return;
   }
@@ -1022,15 +1125,55 @@ function drawAsteroid(o, ctx) {
   ctx.restore();
 }
 
+/**
+ * Debris: a cloud of fragments.
+ *
+ * Drawn radius follows the cube root of the fragment count, a cluster of equal
+ * fragments (debrisScale); the model and collision radius stay one fragment's.
+ * A speck cluster is the mark at any size short of full detail, so it is
+ * never mistaken for an asteroid or a comet; at full detail each fragment is a
+ * grain, no more than DEBRIS_GRAINS of them (the crowd's grant of detail
+ * still decides who gets it, js/bodyDrawSky.js). Near a black hole the tint
+ * is the one it was.
+ *
+ * @param {CanvasRenderingContext2D} ctx - World-transformed context
+ */
 function drawDebris(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
+  const r = drawRadius(o, 'Debris', debrisScale(o.massInFragments));
   ctx.fillStyle = compute_dynamic_color('#c8c8c8', o.pos, bh_list, 200.0, {
     r: 255,
     g: 100,
     b: 0,
   });
+  const seed = visualSeed(o);
   ctx.beginPath();
-  ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Debris'), 0, 2 * Math.PI);
+  if (lodAtLeast(lodOf(o, 'Debris'), LOD.DETAILED)) {
+    const n = Math.min(
+      Math.max(1, Math.round(o.massInFragments)),
+      DEBRIS_GRAINS
+    );
+    for (let i = 0; i < n; i++) {
+      const a = hash01(seed, 2 * i) * Math.PI * 2;
+      const d = Math.sqrt(hash01(seed, 2 * i + 1)) * r * 0.85;
+      const x = world_pos.x + Math.cos(a) * d;
+      const y = world_pos.y + Math.sin(a) * d;
+      ctx.moveTo(x + r * 0.2, y);
+      ctx.arc(x, y, r * 0.2, 0, 2 * Math.PI);
+    }
+  } else {
+    const rot = hash01(seed, 3) * Math.PI * 2;
+    const c = Math.cos(rot);
+    const s = Math.sin(rot);
+    for (let i = 0; i < 4; i++) {
+      const k = 3 * i;
+      const x = world_pos.x + (DEBRIS_MARK[k] * c - DEBRIS_MARK[k + 1] * s) * r;
+      const y = world_pos.y + (DEBRIS_MARK[k] * s + DEBRIS_MARK[k + 1] * c) * r;
+      const sr = r * DEBRIS_MARK[k + 2];
+      ctx.moveTo(x + sr, y);
+      ctx.arc(x, y, sr, 0, 2 * Math.PI);
+    }
+  }
   ctx.fill();
 }
 
@@ -1055,6 +1198,11 @@ function drawBlackHole(o, ctx) {
   };
 
   const renderer = ensureBlackHoleRenderer();
+  // Which disc: today's compressed one unless a to-scale disc was asked for and
+  // this hole's horizon is drawn large enough to carry it.
+  const disc = blackHoleConventions
+    ? blackHoleConventions.discFor(world_radius * state.zoom)
+    : null;
   if (renderer && lodAtLeast(bhLevel, LOD.SHADED)) {
     renderer.drawBlackHole(ctx, {
       at: world_pos,
@@ -1065,6 +1213,7 @@ function drawBlackHole(o, ctx) {
       time: visualClockSeconds(),
       tier: lodAtLeast(bhLevel, LOD.DETAILED) ? 'full' : 'low',
       alpha: 1,
+      edges: disc?.edges ?? undefined,
     });
   } else {
     // Far away or on the low tier: the silhouette and nothing else. It used
@@ -1081,42 +1230,26 @@ function drawBlackHole(o, ctx) {
   }
 
   // "Explain this view": labels on the parts of the picture. Off unless
-  // asked for, because a diagram covered in captions is not a sandbox.
+  // asked for, because a diagram covered in captions is not a sandbox. Each
+  // part says what it is: to a stated scale, modeled, or illustration.
+  if (renderer && physicsSettings.bh_explain_view) ensureConventions();
   if (
     renderer &&
+    blackHoleConventions &&
     physicsSettings.bh_explain_view &&
     lodAtLeast(bhLevel, LOD.SHADED)
   ) {
-    ctx.save();
-    ctx.font = `${Math.max(9, world_radius * 0.22)}px ui-monospace, monospace`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'middle';
-    // The one boundary the picture is allowed to show, and only here: a
-    // dashed line on a labeled diagram, at the silhouette's edge. See
-    // drawHorizonBoundary in js/blackHole/render.js for why it is not drawn
-    // the rest of the time.
-    renderer.drawHorizonBoundary(
-      ctx,
-      world_pos,
-      world_radius,
-      1 / (state.zoom || 1)
-    );
-    for (const mark of renderer.annotations(shown, world_radius)) {
-      const x = world_pos.x + mark.x;
-      const y = world_pos.y + mark.y;
-      ctx.strokeStyle = 'rgba(160,200,255,0.75)';
-      ctx.lineWidth = Math.max(0.4, world_radius * 0.02);
-      ctx.beginPath();
-      ctx.arc(x, y, mark.r * 0.35, 0, 2 * Math.PI);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(x + mark.r * 0.35, y);
-      ctx.lineTo(x + mark.r * 0.9, y);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(210,230,255,0.95)';
-      ctx.fillText(t(`inspector.bh.label.${mark.key}`), x + mark.r * 1.0, y);
-    }
-    ctx.restore();
+    blackHoleConventions.drawOverlay(ctx, {
+      at: world_pos,
+      unit: world_radius,
+      zoom: state.zoom || 1,
+      scale: pixelScale(),
+      screen: world_to_screen(world_pos),
+      width: ctx.canvas?.width ?? Infinity,
+      height: ctx.canvas?.height ?? Infinity,
+      appearance: shown,
+      disc,
+    });
   }
 
   const sr = world_radius * state.zoom;
@@ -1138,6 +1271,51 @@ function drawBlackHole(o, ctx) {
 }
 
 /**
+ * A comet's activity at a place: from the flux received at the dominant star
+ * (onset at one ninth of Earth's, full at Earth's), none without a star.
+ */
+const cometActivityAt = (pos, sun) =>
+  sun
+    ? tailActivity(
+        relativeInsolation(
+          sun.luminosity,
+          simToAu(Math.hypot(pos.x - sun.pos.x, pos.y - sun.pos.y))
+        )
+      )
+    : 0;
+
+/**
+ * What a comet's tail is doing now, as the drawing sees it: the star, the
+ * distance, the flux, the activity, and the length on screen the tail would be
+ * drawn at and whether that is long enough to draw. For the label and the
+ * capture tools; the drawing itself calls the same functions.
+ *
+ * @param {object} o - A comet
+ * @returns {{star: ?object, au: number, flux: number, activity: number, px: number, shown: boolean}}
+ */
+export function cometState(o) {
+  const z = (state && state.zoom) || 1;
+  const sun = dominantStarFor(o.pos);
+  if (!sun)
+    return { star: null, au: 0, flux: 0, activity: 0, px: 0, shown: false };
+  const au = simToAu(Math.hypot(o.pos.x - sun.pos.x, o.pos.y - sun.pos.y));
+  const flux = relativeInsolation(sun.luminosity, au);
+  const activity = tailActivity(flux);
+  const len =
+    activity > 0
+      ? tailLengthWorld(o.tailLength, z, drawRadius(o, 'Comet'), activity)
+      : 0;
+  return {
+    star: sun,
+    au,
+    flux,
+    activity,
+    px: len * z,
+    shown: tailShown(len, z),
+  };
+}
+
+/**
  * Draw the nucleus, the coma and the tail.
  *
  * In world coordinates like every other body: the render pass has already
@@ -1156,27 +1334,44 @@ function drawComet(o, ctx) {
   const world_pos = o.pos;
   const r = drawRadius(o, 'Comet');
   const z = (state && state.zoom) || 1;
-  const level = lodOf(o, 'Comet');
 
   // Where the light is, which is what a comet's appearance is entirely about.
   // The tails are not exhaust: the ion tail is blown radially outward by the
   // stellar wind and points away from the star whichever way the comet is
   // traveling, and there is no coma at all until something warms the ice.
   const sun = dominantStarFor(world_pos);
-  const activity = sun
-    ? tailActivity(
-        relativeInsolation(
-          sun.luminosity,
-          simToAu(Math.hypot(world_pos.x - sun.pos.x, world_pos.y - sun.pos.y))
-        )
-      )
-    : 0;
+  const activity = cometActivityAt(world_pos, sun);
+
+  // A tail is drawn when the length it is drawn at is at least TAIL_MIN_PX on
+  // screen, whatever the size of the nucleus: it is the length the code really
+  // draws (js/bodyVisuals.js tailLengthWorld), so a nucleus held at the marker
+  // floor still shows a tail whenever the Sun is warming it enough for one.
+  const len = activity > 0 ? tailLengthWorld(o.tailLength, z, r, activity) : 0;
 
   ctx.save();
 
-  if (activity > 0 && lodAtLeast(level, LOD.SHADED)) {
-    drawTails(o, ctx, world_pos, r, z, sun, activity);
+  if (tailShown(len, z)) {
+    drawTails(o, ctx, world_pos, r, z, sun, activity, len);
     drawComa(ctx, world_pos, r, activity);
+  } else if (activity > 0) {
+    // Warm, but the tail is too short to read: a short stroke away from the
+    // star says which way it points. No allocation, and no tail geometry.
+    const dx = world_pos.x - sun.pos.x;
+    const dy = world_pos.y - sun.pos.y;
+    const d = Math.hypot(dx, dy);
+    if (d > 0) {
+      const reach = r + COMET_STROKE_PX / z;
+      ctx.strokeStyle = 'rgba(190,235,255,0.85)';
+      ctx.lineWidth = 1.2 / z;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(world_pos.x, world_pos.y);
+      ctx.lineTo(
+        world_pos.x + (dx / d) * reach,
+        world_pos.y + (dy / d) * reach
+      );
+      ctx.stroke();
+    }
   }
 
   // The nucleus. Always drawn, at the shared screen-space floor, so a comet
@@ -1227,15 +1422,11 @@ function drawComa(ctx, at, r, activity) {
  * behind the nucleus's orbital motion: broader, yellower, an arc between
  * anti-solar and the orbital trail. Geometry is in js/bodyVisuals.js.
  */
-function drawTails(o, ctx, at, r, z, sun, activity) {
-  // `tailLength` was written as screen pixels at zoom 1, so it carries over
-  // to world units one for one. Capped so a zoomed-in comet does not streak
-  // across the whole canvas, floored so a zoomed-out one is not swallowed by
-  // its own nucleus.
-  const len = Math.max(
-    Math.min(o.tailLength, 140 / z) * activity,
-    r * 4 * activity
-  );
+function drawTails(o, ctx, at, r, z, sun, activity, len) {
+  // `len` is tailLengthWorld: `tailLength` was written as screen pixels at
+  // zoom 1, so it carries over to world units one for one. Capped so a
+  // zoomed-in comet does not streak across the whole canvas, floored so a
+  // zoomed-out one is not swallowed by its own nucleus.
   if (!(len > 0)) return;
 
   const ion = ionTailDirection(at, sun.pos, o.vel);

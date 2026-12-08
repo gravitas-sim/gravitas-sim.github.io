@@ -289,6 +289,11 @@
     color: var(--text-muted);
   }
 
+  /* Effect particles are not bodies: the label says so, and the chip is set apart. */
+  .readout-count.readout-effects {
+    font-style: italic;
+  }
+
   .readout-count b {
     font-variant-numeric: tabular-nums;
     font-size: var(--text-xs);

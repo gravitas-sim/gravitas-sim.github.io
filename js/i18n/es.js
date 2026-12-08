@@ -150,7 +150,7 @@ export const ES = {
   'rail.stopwatchMark.hint': 'Empezar a contar desde ahora',
   'rail.stopwatchStop.hint': 'Congelar la lectura actual',
   'rail.stopwatchLatch.hint':
-    'Engancharse a los pasos por el periastro del cuerpo seleccionado, de modo que cada vuelta sea una órbita medida desde la máxima aproximación',
+    'Engancharse a la órbita del cuerpo seleccionado, de modo que cada vuelta sea una órbita: medida desde la máxima aproximación donde la órbita la tiene, y como una vuelta completa donde es casi circular',
   'rail.stopwatchReset.hint': 'Volver a cero',
   'rail.record.hint':
     'Grabar un clip de la simulación en marcha: un MP4 si el navegador puede codificarlo, un WebM si no. El nombre del escenario, la barra de escala y el reloj simulado se graban en cada fotograma, de modo que el clip se documenta a sí mismo en una diapositiva. La grabación se detiene sola a los 3 minutos o a los 80 MB, lo que llegue antes.',
@@ -586,7 +586,7 @@ export const ES = {
   'settings.label.showBhJets': 'Mostrar los chorros relativistas',
   'settings.label.starDensity': 'Densidad del campo de estrellas',
   'settings.label.showAmbientLighting': 'Iluminación ambiental',
-  'settings.label.dynamicObjectProperties': 'Colores dinámicos de los objetos',
+  'settings.label.dynamicObjectProperties': 'Color cerca de agujeros negros',
   'settings.label.planetBaseColor': 'Color de las trazas de los planetas',
   'settings.label.interactiveAdd': 'Añadir objetos con el ratón',
   'settings.label.followMode': 'Modo de seguimiento',
@@ -1513,4 +1513,10 @@ export const ES = {
     'Recarga para terminar de actualizar. Se conserva tu punto en la investigación.',
   'update.dismiss.label': 'Ahora no',
   'update.dismiss.hint': 'Mantener la versión actual por ahora',
+  // The two sentences of the black hole conventions that a scene with holes needs
+  // before anything is selected (js/bodyDraw.js); the rest are in ./es.bhConventions.js.
+  'bhConv.lowTier':
+    'Nivel de calidad bajo: el desplazamiento de estrellas alrededor de los objetos compactos y la superposición de ondas están apagados, y el disco del agujero negro se dibuja de forma sencilla, para mantener la fluidez',
+  'bhConv.summary.short':
+    'Los agujeros negros de aquí se dibujan con convenciones: el horizonte y el disco tienen el tamaño comprimido, el lado brillante es un modelo acotado, y los colores, los chorros y el desplazamiento de estrellas son ilustración. No se muestra nada relativista. Selecciona un agujero negro para ver la lista completa',
 };

@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 793.5,
+    limit: 798.5,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -167,12 +167,16 @@ const BUDGETS = [
       '\n\nSaving and sharing a world (D-R4-479-CI-01): raised from 789.4 to 791.6 KB, the measurement by CI of the branch (head 27a727468): 810,576 bytes (791.58 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nSaving and sharing a world, after the variable-key rule moved to its own module (D-R4-479-CI-02): raised from 791.6 to 791.7 KB, the measurement by CI of the branch (head 697ce51db): 810,670 bytes (791.67 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
       '\n\nSaving and sharing a world, after Load said what opened and offered Undo in one message (D-R4-479-CI-04): raised from 791.7 to 791.8 KB, the measurement by CI of the branch (head c7bc231de): 810,801 bytes (791.80 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe sandbox measure kit (D-R4-480-CI-01): raised from 791.8 to 793.5 KB, the measurement by CI of the branch (head fe8bb4e04): 812,470 bytes (793.43 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe sandbox measure kit (D-R4-480-CI-01): raised from 791.8 to 793.5 KB, the measurement by CI of the branch (head fe8bb4e04): 812,470 bytes (793.43 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe small-body drawing (D-R4-472-CI-01): raised from 793.5 to 795.7 KB, the production build of the branch (head 72b54fb88) after the drawing code was kept in its start-up chunk: 814,721 bytes (795.63 KB), rounded up to 0.1 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox scene table and action keys (D-R4-484-CI-01): raised from 795.7 to 797.3 KB, the production build of the branch by the merge queue (head 79db14cbb), which matched CI to the byte on the previous change: 816,333 bytes (797.20 KB), rounded up to 0.1 KB. The action keys and their words are start-up code (the rail label and the shortcut sheet read them at start-up) and so are the disclosure of the Scene table and the action list in js/controls.js; the table itself loads on first use. Under the standing approval of 2026-10-10.' +
+      '\n\nThe black hole conventions (D-R4-BHCONV-CI-01): raised from 797.3 to 797.9 KB, the production build of the branch by the merge queue (head aae711d87): 817,010 bytes (797.86 KB), rounded up to 0.1 KB. The words and the drawing of the conventions load with the black hole renderer, but the choice of disc, the canvas sentences and the inspector list are start-up drawing code. Under the standing approval of 2026-10-10.' +
+      '\n\nThe black hole conventions, loaded on selection (D-R4-BHCONV-CI-04): raised from 797.9 to 798.5 KB, the production build of the branch by CI (head 621584575): 817,628 bytes (798.46 KB), rounded up to 0.1 KB, which the local build of the merge queue matched. Taking the conventions out of the renderer fetch moved the two sentences the canvas description and the low-tier note need before any selection into the start-up catalogs, and the loader that fetches the conventions on demand is start-up code. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3417.5,
+    limit: 3443.0,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -844,7 +848,12 @@ const BUDGETS = [
       '\n\nThe greenhouse lessons (D-R4-387-CI-01): raised from 3384.8 to 3394.6 KB, the measurement by CI of the branch (head 27e85c831) with every earlier lesson change already in v4: 3,476,063 bytes gzipped (3394.59 KB), rounded up to 0.1 KB, a grant of 9.8 KB with the cumulative cap raised to 1408.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe variable star lessons (D-R4-385-CI-01): raised from 3394.6 to 3399.6 KB, the measurement by CI of the branch (head 2d38120cb) with every earlier lesson change already in v4: 3,481,114 bytes gzipped (3399.53 KB), rounded up to 0.1 KB, a grant of 5.0 KB with the cumulative cap raised from 1408.8 to 1413.8 KB. Under the standing approval of 2026-10-10.' +
       '\n\nThe binary star lessons (D-R4-383-CI-01): raised from 3399.6 to 3405.6 KB, the measurement by CI of the branch (head 3d985e34d) with every earlier lesson change already in v4: 3,487,274 bytes gzipped (3405.54 KB), rounded up to 0.1 KB, a grant of 6.0 KB with the cumulative cap raised from 1413.8 to 1419.8 KB. Under the standing approval of 2026-10-10.' +
-      '\n\nThe sandbox measure kit (D-R4-480-CI-03): raised from 3405.6 to 3417.5 KB, the measurement by CI of the branch (head 3be66974a): 3,499,465 bytes gzipped (3417.45 KB), rounded up to 0.1 KB, a grant of 11.9 KB with the cumulative cap raised from 1419.8 to 1431.7 KB. Under the standing approval of 2026-10-10.',
+      '\n\nThe sandbox measure kit (D-R4-480-CI-03): raised from 3405.6 to 3417.5 KB, the measurement by CI of the branch (head 3be66974a): 3,499,465 bytes gzipped (3417.45 KB), rounded up to 0.1 KB, a grant of 11.9 KB with the cumulative cap raised from 1419.8 to 1431.7 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe small-body drawing (D-R4-472-CI-02): raised from 3417.5 to 3420.1 KB, the production build of the branch by the merge queue (head 2b11de779): 3,502,166 bytes gzipped (3420.08 KB), rounded up to 0.1 KB (the build of head 72b54fb88, after the start-up chunk was removed, measures 3420.0 KB and passes), a grant of 2.6 KB with the cumulative cap raised from 1431.7 to 1434.3 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe giant-planet lessons (D-R4-390-CI-01): raised from 3420.1 to 3427.4 KB, the production build of the branch by the merge queue (head 772d50987), which matched CI on the last three changes: 3,509,602 bytes gzipped (3427.35 KB), rounded up to 0.1 KB, a grant of 7.3 KB with the cumulative cap raised from 1434.3 to 1441.6 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe stopwatch lap timing (D-R4-STOPWATCH-CI-01): the lap detector moved out of the start-up download into js/instruments/lapTiming.js, fetched when a body is first latched, so the initial ceiling is unchanged; raised from 3427.4 to 3428.4 KB, the production build of the branch by the merge queue (head ffec9943a): 3,510,586 bytes gzipped (3428.31 KB), rounded up to 0.1 KB, a grant of 1.0 KB with the cumulative cap raised from 1441.6 to 1442.6 KB. Under the standing approval of 2026-10-10.' +
+      '\n\nThe sandbox scene table and action keys (D-R4-484-CI-02): raised from 3428.4 to 3437.6 KB, the production build of the branch by CI (head 1c965f3c3): 3,520,033 bytes gzipped (3437.53 KB; the local build of the merge queue at 79db14cbb was 3,519,988 bytes, 45 bytes less), rounded up to 0.1 KB, a grant of 9.2 KB with the cumulative cap raised from 1442.6 to 1451.8 KB. The table, the actions, the announcements and their Spanish words load on demand. Under the standing approval of 2026-10-10.' +
+      '\n\nThe black hole conventions (D-R4-BHCONV-CI-02): raised from 3437.6 to 3443.0 KB, the production build of the branch by the merge queue (head aae711d87): 3,525,554 bytes gzipped (3442.92 KB), rounded up to 0.1 KB, a grant of 5.4 KB with the cumulative cap raised from 1451.8 to 1457.2 KB. The conventions words in both languages, the overlay drawing and the new survey data load on demand. Under the standing approval of 2026-10-10.',
   },
 ];
 

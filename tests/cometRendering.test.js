@@ -161,7 +161,12 @@ describe('a comet is big enough to see and to click', () => {
     rock.draw(rockCtx);
 
     const cometNucleus = Math.min(...cometCtx.calls.arc.map(a => a.r));
-    const rockDot = Math.min(...rockCtx.calls.arc.map(a => a.r));
+    // The asteroid's mark has no arc; its longest vertex is 1.4 drawn radii out
+    // (ASTEROID_MARK in js/bodyDraw.js), so the drawn radius is that over 1.4.
+    const reach = [...rockCtx.calls.moveTo, ...rockCtx.calls.lineTo].map(p =>
+      Math.hypot(p.x - POS.x, p.y - POS.y)
+    );
+    const rockDot = Math.max(...reach) / 1.4;
     // Both are below the floor at this zoom, so both are held at exactly it.
     expect(cometNucleus).toBeCloseTo(rockDot, 9);
   });

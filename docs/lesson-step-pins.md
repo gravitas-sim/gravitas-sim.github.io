@@ -9,7 +9,7 @@ on a 60 Hz screen, a 144 Hz screen and a throttled tab. A reading step
 that holds the clock (`holdsClock` in `js/timestep.js`) does not run and
 is not pinned. Closing the lesson lifts the pin.
 
-555 steps in 23 lessons run on an integrated scene; 438 are pinned and 117 hold the clock.
+557 steps in 23 lessons run on an integrated scene; 441 are pinned and 116 hold the clock.
 
 | Lesson | Step | Id | Type | Scene | Own scene | Pinned step |
 |---|---|---|---|---|---|---|
@@ -548,8 +548,10 @@ is not pinned. Closing the lesson lifts the pin.
 | power-law-gravity | 20 | near-three | read | Solar System | inherited | none (holds the clock) |
 | power-law-gravity | 21 | closing-question | question | Solar System | inherited | 1/60 s |
 | power-law-gravity | 22 | the-honest-caveat | read | Solar System | inherited | none (holds the clock) |
-| why-rings | 5 | a-pass-inside-the-limit | read | Roche Pass | yes | 1/60 s |
-| why-rings | 7 | a-ring-with-a-resonance | read | Ring Gap | yes | none (holds the clock) |
+| why-rings | 5 | a-pass-with-a-prediction | predict | Roche Pass | yes | 1/60 s |
+| why-rings | 6 | the-clump-after-the-pass | question | Roche Pass | inherited | 1/60 s |
+| why-rings | 8 | a-ring-with-a-prediction | predict | Ring Gap | yes | 1/60 s |
+| why-rings | 9 | the-ring-after-the-run | question | Ring Gap | inherited | 1/60 s |
 | the-scale-of-the-solar-system | 1 | a-picture-you-have-seen | read | Solar System | yes | none (holds the clock) |
 | the-scale-of-the-solar-system | 2 | three-distances | measure | Solar System | inherited | 1/60 s |
 | the-scale-of-the-solar-system | 3 | light-time-predict | predict | Solar System | inherited | 1/60 s |

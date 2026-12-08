@@ -296,10 +296,6 @@ export const BROWSE_META = {
     tags: ['observing'],
     numericCount: 0,
   },
-  'why-rings': {
-    tags: ['solar-system'],
-    numericCount: 0,
-  },
   'tides-that-move-the-moon': {
     tags: ['solar-system'],
     numericCount: 0,
@@ -314,6 +310,10 @@ export const BROWSE_META = {
   },
   'how-fast-does-it-spin': {
     tags: ['observing', 'solar-system'],
+    numericCount: 0,
+  },
+  'why-rings': {
+    tags: ['solar-system'],
     numericCount: 0,
   },
   'why-venus-is-hot': {

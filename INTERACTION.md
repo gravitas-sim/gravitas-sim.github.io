@@ -204,6 +204,37 @@ as pending acceptance; Prompt 278 activates them.
 | `sandbox.observer` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` | not applicable: a native slider says its own value |
 | `sandbox.orbitGeometry` | `e2e/orbitGeometry.spec.js` | `e2e/orbitGeometry.spec.js` (one press on a marker; no drag) | `e2e/orbitGeometry.spec.js` (the distance, when the second point is chosen) |
 | `sandbox.spacetime` | `e2e/a11ySweep.spec.js` | `e2e/a11ySweep.spec.js` | not applicable: a picture of a grid moves |
+| `sandbox.sceneTable` | `e2e/a11ySweep.spec.js` (the primary task by keys alone, at 1366 and 375 px, in English and Spanish) | `e2e/a11ySweep.spec.js` (the same task by single presses alone) | `e2e/a11ySweep.spec.js` (a step is said once, after the pressing stops) |
+
+### The sandbox's action list (Prompt 484)
+
+The Scene table, in the State section of the rail beside the Bodies list, is the
+scene as a native table (a caption, a row for each body, the same cap and search
+as the Bodies list): name, kind, mass, distance to its primary and speed, in the
+units on screen, with the body's orbit in words in a disclosure of the row. It is
+built when it is opened, on **Refresh table** and when the world pauses, never on
+a timer, and it is not a live region. **Describe this orbit** writes the same
+sentences for the selected body: the elements about its primary (the inspector's
+orbit rows, marked two-body), the periapsis and apoapsis distances and the foci,
+the barycentre of the pair and of the system with the distance to each, and the
+Roche and Hill radii when the overlay is drawing them. Inside a lesson both are
+off, so no held answer is described. The table does not claim to be equivalent to
+watching the scene.
+
+The same panel lists every workspace action with its key and a one-press button:
+run, pause, step, speed, select, next, previous, follow, frame, overlay view, add,
+orbit this body, edit, undo, redo, restart, share and keep reading. The rows are
+`sandboxActions.rows` in `tools/interaction-contract.json` and `ACTIONS` in
+`js/sandboxActions.js`; `tests/sandboxActions.test.js` fails an action whose key
+is not registered or whose control does not exist. Seven actions had no key and
+now have one, registered in `js/actionKeys.js` and so in the `?` sheet: **F**
+follow, **C** next reference frame, **Shift+B** next overlay view, **J** orbit
+this body, **Shift+E** edit the selected body, **Shift+R** restart the scenario
+and **Shift+K** keep the reading on screen. None is a letter of the pan handler,
+none is outside a lesson (they do nothing there), and each presses the control a
+pointer presses. `-`, `=` and Shift+Arrow stay as K3 and K1 declare them; no key
+was moved. Whether these seven letters are the ones the maintainer wants is a
+decision for the maintainer; nothing else depends on the choice.
 
 ### The walk inventory
 

@@ -25,6 +25,9 @@
 //   npm run perf -- --overlay-view forces   choose a view of the rail's Overlays list
 //                                    (quiet, explore, measure, forces, orbits) before each
 //                                    sample, to measure what a view costs a scene
+//   npm run perf -- --disc-scale toScale   draw black-hole disks to scale (from 3 to 30
+//                                    horizon radii, where the drawn horizon is 12 px or
+//                                    more) instead of compressed, to compare their cost
 //   npm run perf -- --orbit-geometry Earth   switch the orbit geometry overlay on
 //                                    for the named body before each sample, to compare
 //                                    a scene's frame time with the overlay off and on
@@ -160,6 +163,8 @@ async function main() {
   const orbitBody = oi >= 0 ? String(args[oi + 1]) : null;
   const wi = args.indexOf('--overlay-view');
   const overlayView = wi >= 0 ? String(args[wi + 1]) : null;
+  const gi = args.indexOf('--disc-scale');
+  const discScale = gi >= 0 ? String(args[gi + 1]) : null;
   const yi = args.indexOf('--drawing-style');
   const drawingStyle = yi >= 0 ? String(args[yi + 1]) : null;
   if (drawingStyle && !['auto', 'schematic', 'rich'].includes(drawingStyle))
@@ -167,7 +172,7 @@ async function main() {
       `--drawing-style ${drawingStyle} is not auto, schematic or rich`
     );
   const valueIndexes = new Set(
-    [si, ti, ji, di, ci, vi, oi, wi, yi, ...sceneIndexes]
+    [si, ti, ji, di, ci, vi, oi, wi, gi, yi, ...sceneIndexes]
       .filter(i => i >= 0)
       .map(i => i + 1)
   );
@@ -294,6 +299,12 @@ async function main() {
       }, orbitBody);
       if (!found)
         throw new Error(`--orbit-geometry: no body named ${orbitBody}`);
+    }
+    if (discScale) {
+      await page.evaluate(async mode => {
+        const words = await import('/js/blackHole/conventions.js');
+        words.setDiscScale(mode);
+      }, discScale);
     }
     if (overlayView) {
       const view = await page.evaluate(async name => {

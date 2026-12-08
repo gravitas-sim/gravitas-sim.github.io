@@ -6733,6 +6733,15 @@
     color: var(--text-muted);
     margin: var(--space-1) 0 var(--space-2);
   }
+  /* What each part of a black hole picture is: a short list of plain lines. */
+  .insp-appearance h4.insp-appearance-note {
+    font-weight: 600;
+    margin-top: var(--space-3);
+  }
+  .insp-conventions {
+    margin: 0;
+    padding-left: var(--space-4);
+  }
   .insp-appearance .insp-toggle-row > label {
     flex: 1 1 auto;
     font-size: var(--text-xs);

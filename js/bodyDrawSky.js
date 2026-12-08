@@ -48,6 +48,7 @@ import {
   gas_giants,
   asteroids,
   comets,
+  debris,
   neutron_stars,
   white_dwarfs,
   bh_list,
@@ -97,9 +98,11 @@ const visualClockSeconds = () =>
  *
  * @param {Object} obj - Body with a model radius
  * @param {string} type - Which family, for the display policy
+ * @param {number} [scale] - A drawing-only factor on the model radius (debris
+ *   grows with its fragment count); 1 leaves the radius as it was
  * @returns {number} Radius to draw, never below a few screen pixels
  */
-const drawRadius = (obj, type) =>
+const drawRadius = (obj, type, scale = 1) =>
   // `stageRadius` is a presentation override: a lesson comparing stellar sizes
   // sets it to say how big to draw this body. It is used *instead of* the
   // model radius so the family display factor cannot compress a size the
@@ -110,7 +113,12 @@ const drawRadius = (obj, type) =>
         obj.stageRadius,
         markerFloorPx(liveBodyCount) / ((state && state.zoom) || 1)
       )
-    : drawnRadius(obj.radius, type, (state && state.zoom) || 1, liveBodyCount);
+    : drawnRadius(
+        obj.radius * scale,
+        type,
+        (state && state.zoom) || 1,
+        liveBodyCount
+      );
 
 // --- A crowd: trails, detail and notes (drawing only; no body is moved, hidden or removed) ---
 
@@ -161,6 +169,7 @@ const FAMILIES = [
   ['GasGiant', () => gas_giants],
   ['Asteroid', () => asteroids],
   ['Comet', () => comets],
+  ['Debris', () => debris],
   ['Star', () => stars],
   ['NeutronStar', () => neutron_stars],
   ['WhiteDwarf', () => white_dwarfs],
@@ -199,9 +208,21 @@ const crowdDetail = o => DETAILED.has(o);
 
 // --- What the readout says ---------------------------------------------------------
 
+/**
+ * Notes a lazily loaded module adds to the scene's own: each is a function that
+ * returns sentences, or none. The black-hole words add the low-tier note this
+ * way, because their wording loads with the black-hole renderer and not here.
+ */
+const sceneNoteSources = [];
+/** Add a source of scene notes; the same function is added once. */
+function addSceneNotes(source) {
+  if (!sceneNoteSources.includes(source)) sceneNoteSources.push(source);
+}
+
 /** Sentences on what the tier or the crowd left out; empty when nothing. */
 function crowdNotes() {
   const out = [];
+  for (const source of sceneNoteSources) out.push(...source());
   const built = builtPopulation();
   if (built)
     out.push(
@@ -426,24 +447,23 @@ const rgba = (c, a) => `rgba(${c.r},${c.g},${c.b},${a})`;
 
 // Color utilities (using utils)
 /**
- * Compute dynamic color based on proximity to black holes
- * @param {string} base_color_hex - Base color in hex format
+ * The near-hole tint (js/utils.js nearHoleTint), with the engine's own settings
+ * so the "Color shift near black holes" setting works.
+ *
+ * One rule for every kind of body: the strength comes from the distance in the
+ * hole's model radii, and the only thing a caller chooses is the color. The
+ * fourth argument is the threshold in world units that each caller used to
+ * pass; it is accepted so the callers need not change and is not read.
+ *
+ * @param {string} hex - Base color in hex format
  * @param {Object} pos - Position object with x, y properties
  * @param {Array} bh_list - Array of black hole objects
- * @param {number} threshold - Distance threshold for color change
- * @param {Object} target_color - Target RGB color to blend towards
+ * @param {number} [_threshold] - Not used (see above)
+ * @param {Object} [target_color] - RGB to blend towards; a warning red if omitted
  * @returns {string} RGB color string
- * With the engine's own settings, so "Dynamic Object Properties" works.
  */
-const compute_dynamic_color = (hex, pos, bh_list, threshold, target_color) =>
-  computeDynamicColor(
-    hex,
-    pos,
-    bh_list,
-    threshold,
-    target_color,
-    physicsSettings
-  );
+const compute_dynamic_color = (hex, pos, bh_list, _threshold, target_color) =>
+  computeDynamicColor(hex, pos, bh_list, target_color, physicsSettings);
 
 // --- The drawers --------------------------------------------------------------
 
@@ -950,6 +970,7 @@ export {
   beginCrowdFrame,
   crowdDetail,
   crowdNotes,
+  addSceneNotes,
   crowdTrails,
   isCrowd,
   dominantStarFor,

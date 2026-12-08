@@ -44,7 +44,7 @@
  "steps": {
   "en": {
    "sl9-limits": {
-    "validate": {"calls":232,"distinct":2,"digest":"44a9cbf53d5e4893","samples":[null,{"level":"error","message":"Choose the pair “SL9, Jupiter”, leave the distance on “the real one”, then read “Rigid limit” and “Fluid limit” in planet radii (R)."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"2572b0fc3e65f6ab","samples":[null,{"level":"error","message":"Choose the pair “SL9, Jupiter”, then read “Rigid limit” and “Fluid limit” in planet radii (R)."}]}
    },
    "phobos-where": {
     "validate": {"calls":232,"distinct":2,"digest":"18339bc14b473b36","samples":[null,{"level":"error","message":"Choose the pair “Phobos, Mars” with the distance on “the real one”, then read “Rigid limit” and “Fluid limit” in kilometers."}]}

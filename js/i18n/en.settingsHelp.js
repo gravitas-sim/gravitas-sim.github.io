@@ -86,7 +86,7 @@ export const EN_SETTINGSHELP = {
   'setHelp.show_ambient_lighting':
     'Paints the background as a soft gradient from very dark blue at the top to near-black at the bottom; off gives a flat dark background. It does not light or shade the bodies. Takes effect at once.',
   'setHelp.dynamic_object_properties':
-    "Shifts a body's color as it comes within a few hundred units of a black hole, so close approaches stand out. A drawn effect only: it does not change the motion. Takes effect at once.",
+    "Shifts a body's color toward red (white for neutron stars and white dwarfs, orange for debris) as it comes within 20 model radii of a black hole, so close approaches stand out. It is for emphasis, not temperature: no heating and no redshift is computed, and the motion is not changed. The shift fades steadily from full at the hole's center to none at 20 radii; the model radius is the drawn size, not 2GM/c^2. Takes effect at once.",
   'setHelp.planet_base_color':
     'Color of planet trails (in By type mode) and of the debris when a black hole swallows a planet, for planets the scenario has not colored. Takes effect at once.',
   'setHelp.interactive_add':
