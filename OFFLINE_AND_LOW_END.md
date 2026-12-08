@@ -1146,6 +1146,63 @@ stay empty and the claim stays UNKNOWN: no laptop or phone was measured.** A
 repeated run varied by up to a factor of two with the machine's load, which is why a
 budget has room; CI is the gate for them.
 
+## Performance budget for the richer drawing phase (written before any "after" measurement)
+
+This section fixes what the drawing work that follows the rocky-world drawing
+(#848) may cost, before anyone has measured the build that carries it. A budget
+written after the numbers exist is a description, not a budget.
+
+**Which allocation applies.** The headroom allocation of `docs/BUDGET_POLICY_II.md`
+(its Part 2: the allocation of the saved weight, the appearance allocation and
+the rendering budget) is a proposal awaiting the maintainer; no row adopts it
+and its headroom ledger file was never created. It is **not** adopted, so it
+does not apply. The ceilings in force stand (`tools/budget-policy.json`, mode
+`"exact"`, and `tools/route-budgets.json`), and the budget below applies on top
+of them. If the proposal is adopted later, it governs byte spending from then on
+and does not change the frame-time budget here.
+
+**The budget.**
+
+| Quantity | Budget |
+| --- | --- |
+| Full tier, mean frame time | At most 1.10 times the pre-change value on each scene. A scene already at or above 16.7 ms before the change gets 1.00. |
+| Low tier, mean frame time | 1.00, within the measured spread of the same scene run three times. |
+| Heap after a forced collection | At most 1 MB more than before the change. |
+| Route bytes | Inside the ceiling in `tools/route-budgets.json`. |
+
+**The baseline.** The pre-change value is the build of v4 commit `a32511b52`, the
+commit just before the rocky-world drawing merged as #848. It is built in a
+separate worktree and served on its own port (set `GRAVITAS_E2E_PORT`, as in
+CONTRIBUTING.md, and give the probe's static server a port no other checkout
+uses), so the two builds are never confused. Compare the baseline and the changed
+build on the same machine, one after the other, with the same settings and no
+other heavy job.
+
+**The scenes.** The reference scenes of the earlier performance work, as the
+profiles in `tools/perf-thresholds.json` list them (`binary-pair`,
+`solar-system`, `trappist-1-system`, `star-cluster`, `gw150914`,
+`tidal-disruption-event`, and the scene records of the sandbox and crowded-scene
+profiles), plus `earth-moon-system`, `star-cluster`, `kuiper-belt`,
+`compact-object-zoo`, `binary-bh`, `ring-gap` and `pulsar-system`. Tiers: low and
+full.
+
+**The three device profiles.** Each runs with `--seconds 5 --trace --json`:
+
+| Profile | Settings |
+| --- | --- |
+| Throttled desktop | `--cpu 4` |
+| Low-end laptop | `--cpu 6 --tier low --viewport 1366x768` |
+| Mid-range phone | `--cpu 6 --tier low --viewport 412x915 --dpr 2.625` |
+
+**Runs.** Three runs per scene and profile. Report the median with the spread
+(the lowest and highest of the three). The low-tier budget is judged against
+that spread.
+
+**What this is not.** These are proxies on one machine, and the real-device
+profiles stay empty. No energy is measured: script, raster and GPU busy per
+second are a proxy for energy use, nothing more. Local gzip figures are not CI's,
+so no byte ceiling is set from them.
+
 ## Running the tests
 
 ```bash
