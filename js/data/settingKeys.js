@@ -115,6 +115,7 @@ export const SETTING_KEYS = Object.freeze([
   'barnes_hut_theta',
   'adaptive_detail',
   'quality_tier',
+  'drawing_style',
   'target_fps',
   'chart_update_hz',
   'star_only_gravity',

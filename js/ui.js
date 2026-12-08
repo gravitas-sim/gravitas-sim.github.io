@@ -49,6 +49,7 @@ import {
   paintSeed,
   addBodyFromState,
 } from './world.js';
+import { takeStyleFrom } from './drawingStyle.js';
 import { initSoundPanel } from './soundPanel.js';
 import {
   showObjectInspector,
@@ -750,7 +751,8 @@ document.getElementById('settingsApply').onclick = () => {
   // Reachable only from the open panel, which is only open once its code is.
   if (!settingsModule) return;
   const { localSettings, getPendingCourseLevel } = settingsModule;
-  const next = JSON.parse(JSON.stringify(localSettings));
+  // The drawing style is kept on this device and a lesson's pin is left alone.
+  const next = takeStyleFrom(JSON.parse(JSON.stringify(localSettings)));
   const needsRebuild = changedRebuildKeys(next);
   const starfieldChanged =
     next.star_density !== SETTINGS.star_density ||

@@ -40,6 +40,8 @@ async function restoreOf(load, payload) {
   };
   delete settings.preset_scenario;
   delete settings.quality_tier;
+  // The reader's view of a world, which an older build does not have.
+  delete settings.drawing_style;
   return { accepted: true, value: { settings, bodies: payload.b ?? null } };
 }
 
@@ -70,6 +72,7 @@ export default {
     const expected = { ...world };
     delete expected.preset_scenario;
     delete expected.quality_tier;
+    delete expected.drawing_style;
     const stored = capture(true);
     // What a writer without form (i) would make: a delta from revision 2's row.
     const naive = { ...stored, v: 2, d: { sim_speed: 9 } };

@@ -156,6 +156,7 @@ import {
 } from './presentation.js';
 import { fixTheme, forgetThemes } from './theme.js';
 import { reduceMotion } from './quality.js';
+import { keptStyle } from './drawingStyle.js';
 import {
   EV_GALAXY_GRAVITY_CHANGED,
   EV_OBJECT_PLACED,
@@ -179,6 +180,10 @@ const apply_preset = () => {
   const id = scenarioId(SETTINGS.preset_scenario);
   const row = id && rowFor(id, buildRevision ?? currentRevision(id));
   applyPreset(SETTINGS, DEFAULT_SETTINGS, state, row || undefined);
+  // Every build starts from the person's own drawing style: a lesson's pin
+  // lasts until the next build, and a step that pins one sets it again after
+  // this, through the pending settings.
+  Object.assign(SETTINGS, keptStyle());
 };
 /**
  * The settings a scenario sets, as the defaults with its preset laid over them,
@@ -662,7 +667,11 @@ const openSavedRecord = (record, source) => {
     saySaved('newer', record, source);
     return false;
   }
-  setSettings(migrateSettings(record.settings) || { ...DEFAULT_SETTINGS });
+  // The drawing style is the reader's view, not part of the saved world.
+  setSettings({
+    ...(migrateSettings(record.settings) || DEFAULT_SETTINGS),
+    ...keptStyle(),
+  });
   const view = record.view || { zoom: 1.5, pan: { x: 0, y: 0 } };
   applyCssView(view.zoom, view.pan?.x ?? 0, view.pan?.y ?? 0);
   state.cameraTouchedAt = Date.now(); // a loaded view is the reader's
@@ -974,6 +983,7 @@ const applyShareState = (payload, origin) => {
     setSettings({
       ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
       quality_tier: SETTINGS.quality_tier ?? DEFAULT_SETTINGS.quality_tier,
+      ...keptStyle(),
     });
     setCurrentScenarioName('None');
   }
@@ -1261,7 +1271,10 @@ export function initWorld() {
   onClick('resetAllBtn', () =>
     replaceWorld('reset', () => {
       // Reset to default settings and ensure Binary BH scenario
-      setSettings(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)));
+      setSettings({
+        ...JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+        ...keptStyle(),
+      });
       SETTINGS.preset_scenario = 'binary-bh'; // Ensure default scenario
       initialize_simulation();
       state.paused = false;

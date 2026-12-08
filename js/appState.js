@@ -283,6 +283,10 @@ export const DEFAULT_SETTINGS = {
   // user-agent string - the same Chromebook is fast on one scenario and slow on
   // another, and the label on the box does not say which.
   quality_tier: 'auto',
+  // How bodies are drawn: 'auto', 'schematic' or 'rich' (js/drawingStyle.js). A
+  // view choice that is the reader's, kept beside quality_tier and, unlike it,
+  // a thing a lesson step may pin. Never part of a world, so never in a link.
+  drawing_style: 'auto',
   target_fps: 60,
   chart_update_hz: 8,
   star_only_gravity: false,
