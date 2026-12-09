@@ -14,6 +14,10 @@
 //   npm run perf -- --dpr 2          emulate a HiDPI display
 //   npm run perf -- --cpu 4          throttle the CPU by that factor
 //   npm run perf -- --viewport 375x812   another window size (default 1440x900)
+//   npm run perf -- --port 8127      serve the page on another port (default 8126; 0 takes
+//                                    any free one), so two probes at once, or a port
+//                                    something else holds, do not collide. Nothing it
+//                                    prints or writes names the port
 //   npm run perf -- --json out.json  also write the numbers, for a comparison
 //   npm run perf -- --trace          separate raster and composite from script
 //   npm run perf -- --scene tests/fixtures/scene-records/solar-system-midnight-1366.json
@@ -94,7 +98,8 @@ import {
 } from './perf-trace.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PORT = 8126;
+// The port the page is served on unless --port says another.
+const DEFAULT_PORT = 8126;
 
 // A spread of shapes rather than the easiest one: a two-body system, a
 // multi-body system at real scale, a tightly integrated one, a dense cluster,
@@ -184,6 +189,12 @@ async function main() {
   if (!(width > 0 && height > 0)) {
     throw new Error(`--viewport ${args[vi + 1]} is not WIDTHxHEIGHT`);
   }
+  const pti = args.indexOf('--port');
+  const port = pti >= 0 ? Number(args[pti + 1]) : DEFAULT_PORT;
+  if (!(Number.isInteger(port) && port >= 0 && port <= 65535))
+    throw new Error(
+      `--port ${args[pti + 1]} is not a whole number from 0 to 65535`
+    );
   const trace = args.includes('--trace');
   const oi = args.indexOf('--orbit-geometry');
   const orbitBody = oi >= 0 ? String(args[oi + 1]) : null;
@@ -198,7 +209,7 @@ async function main() {
       `--drawing-style ${drawingStyle} is not auto, schematic or rich`
     );
   const valueIndexes = new Set(
-    [si, ti, ji, di, ci, vi, oi, wi, gi, yi, ...sceneIndexes]
+    [si, ti, ji, di, ci, vi, pti, oi, wi, gi, yi, ...sceneIndexes]
       .filter(i => i >= 0)
       .map(i => i + 1)
   );
@@ -211,7 +222,7 @@ async function main() {
       ? wanted
       : DEFAULT_SCENARIOS;
 
-  const server = await serveStatic({ root: ROOT, port: PORT });
+  const server = await serveStatic({ root: ROOT, port });
   // Headless Chromium rasterises the canvas in software by default, which caps
   // the loop far below what a real machine does and hides every saving that
   // comes from skipping work: if each frame already takes 80ms, no throttle
@@ -253,7 +264,7 @@ async function main() {
     `profile: viewport ${width}x${height}, dpr ${dpr}, cpu x${cpu}, tier ${tier}${drawingStyle ? `, drawing style ${drawingStyle}` : ''}`
   );
 
-  await page.goto(`http://localhost:${PORT}/`, { waitUntil: 'load' });
+  await page.goto(`http://localhost:${server.port}/`, { waitUntil: 'load' });
   await page.evaluate(() => {
     try {
       localStorage.setItem('gravitas_welcome_seen_v1', '1');

@@ -389,12 +389,21 @@ test.describe('the choice is kept', () => {
         await import('/js/drawingStyle.js');
       const app = await import('/js/appState.js');
       document.getElementById('saveBtn').click();
+      // The record holds no style: it is the reader's view, not the world's.
+      const saved = JSON.parse(
+        localStorage.getItem('gravitas_simulation_save')
+      );
+      const carried = 'drawing_style' in saved.settings;
       chooseDrawingStyle('rich');
       document.getElementById('loadBtn').click();
       // The load replaces the settings object, so read it from the module.
-      return { style: app.SETTINGS.drawing_style, pinned: isPinned() };
+      return {
+        style: app.SETTINGS.drawing_style,
+        pinned: isPinned(),
+        carried,
+      };
     });
-    expect(afterLoad).toEqual({ style: 'rich', pinned: false });
+    expect(afterLoad).toEqual({ style: 'rich', pinned: false, carried: false });
     expect(await stored(page)).toBe('rich');
     await page.evaluate(async () => {
       const { chooseDrawingStyle } = await import('/js/drawingStyle.js');

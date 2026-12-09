@@ -17,7 +17,7 @@ Both ran in separate detached worktrees on the same machine. The probe serves th
 - Chromium 158.0.8127.88 headless (Playwright 1.63.0), the probe's own flags (`--use-gl=angle`, software rendering on this VM, `--disable-gpu-vsync`, `--disable-frame-rate-limit`).
 - Node v22.23.5 (not Node 24).
 - One probe at a time; builds interleaved (baseline, tip, baseline, tip) within every run, nothing else heavy running. 60 probe invocations, 19:50 to 20:25 UTC on 2026-12-08.
-- The tier is pinned in the full and low settings and in the laptop and phone settings. The throttled desktop setting follows the brief (`--cpu 4` only), so its tier is the probe's default (`auto`) and can differ between runs; that is one source of its wide spread.
+- The tier is pinned in the full and low settings and in the laptop and phone settings. The throttled desktop setting follows the brief (`--cpu 4` only), so its tier is the probe's default (`auto`): the classifier's for a scenario, which can differ between runs (one source of its wide spread), and the record's own pinned tier (`full`) for a scene record.
 
 ## Instrument
 
@@ -198,7 +198,7 @@ Reading the OVER rows with the spread (not a reinterpretation of the budget):
 - CPU throttle only; no GPU, no radio, no real device. The VM renders in software, so raster and GPU busy time are near zero and say nothing about a phone's GPU.
 - One machine, three runs per cell, one 5 s window each; a shared cloud VM drifts. Interleaving cancels slow drift but not run-to-run noise, which the lowest-highest columns show.
 - No energy was measured.
-- Tier `auto` in the throttled desktop setting; the realised tier is not recorded in the probe's JSON.
+- Tier `auto` in the throttled desktop setting; the realised tier of a scenario is not recorded in the probe's JSON (a scene record runs at its pinned `full`).
 - Local Node 22 and this Chromium's numbers are not CI's. No byte ceiling is set from them and route bytes are NOT RUN.
 - The tip adds more than the rich drawing (everything merged after `a32511b52`), so a ratio is the cost of the whole interval, not of one change. The probe's `--drawing-style` flag exists only at the tip, so a schematic-against-rich split on the same build is NOT RUN here.
 - Scene groups A and B are measured elsewhere.

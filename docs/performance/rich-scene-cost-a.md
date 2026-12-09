@@ -27,7 +27,7 @@ The baseline keeps its own `tools/scene-capture.mjs`, which differs from the tip
 - Headless Chromium with software raster on a virtual machine. Its animation loop is not paced to a display, so frame times are short and are comparable only between the two builds on this machine.
 - One probe at a time, nothing else heavy running. Order interleaved: baseline, tip, baseline, tip, for every scene and setting, three pairs each. 180 runs, none failed.
 - `--cpu` is a CPU throttle in Chromium and the only throttle used. There is no GPU, no radio and no real device here, and a single machine. No energy was measured: script, raster and GPU busy milliseconds per second are a proxy and nothing more.
-- The settings without `--tier` (the throttled desktop) use the automatic tier. The probe's JSON records it as `auto`.
+- The settings without `--tier` (the throttled desktop) use the automatic tier for a scenario, and the record's own pinned tier (`full` in every scene record) for a scene record. The probe's JSON records the request as `auto`.
 
 ## Commands
 
