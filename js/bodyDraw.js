@@ -14,7 +14,7 @@ import { EN_GIANTS } from './i18n/en.giants.js';
 import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
 import { bodyLabel, pixelScale } from './bodyLabels.js';
-import { currentTier } from './quality.js';
+import { currentTier, smallBodyMarks } from './quality.js';
 import { ENVIRONMENT } from './blackHole/appearance.js';
 import {
   LOD,
@@ -30,6 +30,10 @@ import {
   tailLengthWorld,
   tailShown,
   debrisScale,
+  traceAsteroidMark,
+  traceDebrisGrains,
+  traceDebrisMark,
+  strokeAwayFrom,
   ionTailDirection,
   dustTailDirection,
   giantPalette,
@@ -1035,21 +1039,6 @@ function drawGasGiant(o, ctx) {
   }
 }
 
-// The marks small bodies keep at the marker floor and in a crowd (drawing only;
-// the hit radius is not touched). An asteroid is five straight edges, a piece
-// of debris four specks, a comet a round nucleus with a stroke away from the
-// star when it is active and its tail is too short to draw.
-const MARK_STEP = (2 * Math.PI) / 5;
-const ASTEROID_MARK = [1.4, 0.9, 1.25, 0.8, 1.15];
-// x, y and radius of each speck, in drawn radii.
-const DEBRIS_MARK = [
-  -0.55, -0.3, 0.4, 0.2, -0.62, 0.32, 0.62, 0.18, 0.38, -0.12, 0.58, 0.34,
-];
-/** The most grains a piece of debris shows at full detail. */
-const DEBRIS_GRAINS = 24;
-/** How far past the nucleus the short comet stroke reaches, in screen pixels. */
-const COMET_STROKE_PX = 4;
-
 /**
  * A rock.
  *
@@ -1073,20 +1062,16 @@ function drawAsteroid(o, ctx) {
   ctx.fillStyle = '#8B4513';
 
   if (!lodAtLeast(level, LOD.DETAILED)) {
+    if (!smallBodyMarks()) {
+      // The low tier: the disc the asteroid was before it had a mark.
+      ctx.beginPath();
+      ctx.arc(world_pos.x, world_pos.y, r, 0, 2 * Math.PI);
+      ctx.fill();
+      return;
+    }
     // The mark, in a crowd and at the marker floor as well: five straight
     // edges turned by the body's seed, so a belt reads as rock, not as dots.
-    // Drawing only: the hit radius is the one it was.
-    const rot = hash01(visualSeed(o), 11) * Math.PI * 2;
-    ctx.beginPath();
-    for (let i = 0; i < 5; i++) {
-      const a = rot + i * MARK_STEP;
-      const rr = r * ASTEROID_MARK[i];
-      const x = world_pos.x + Math.cos(a) * rr;
-      const y = world_pos.y + Math.sin(a) * rr;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
+    traceAsteroidMark(ctx, world_pos, r, visualSeed(o));
     ctx.fill();
     return;
   }
@@ -1140,40 +1125,23 @@ function drawAsteroid(o, ctx) {
  */
 function drawDebris(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
-  const r = drawRadius(o, 'Debris', debrisScale(o.massInFragments));
+  const marks = smallBodyMarks();
+  const r = drawRadius(o, 'Debris', marks ? debrisScale(o.massInFragments) : 1);
   ctx.fillStyle = compute_dynamic_color('#c8c8c8', o.pos, bh_list, 200.0, {
     r: 255,
     g: 100,
     b: 0,
   });
-  const seed = visualSeed(o);
   ctx.beginPath();
-  if (lodAtLeast(lodOf(o, 'Debris'), LOD.DETAILED)) {
-    const n = Math.min(
-      Math.max(1, Math.round(o.massInFragments)),
-      DEBRIS_GRAINS
-    );
-    for (let i = 0; i < n; i++) {
-      const a = hash01(seed, 2 * i) * Math.PI * 2;
-      const d = Math.sqrt(hash01(seed, 2 * i + 1)) * r * 0.85;
-      const x = world_pos.x + Math.cos(a) * d;
-      const y = world_pos.y + Math.sin(a) * d;
-      ctx.moveTo(x + r * 0.2, y);
-      ctx.arc(x, y, r * 0.2, 0, 2 * Math.PI);
-    }
-  } else {
-    const rot = hash01(seed, 3) * Math.PI * 2;
-    const c = Math.cos(rot);
-    const s = Math.sin(rot);
-    for (let i = 0; i < 4; i++) {
-      const k = 3 * i;
-      const x = world_pos.x + (DEBRIS_MARK[k] * c - DEBRIS_MARK[k + 1] * s) * r;
-      const y = world_pos.y + (DEBRIS_MARK[k] * s + DEBRIS_MARK[k + 1] * c) * r;
-      const sr = r * DEBRIS_MARK[k + 2];
-      ctx.moveTo(x + sr, y);
-      ctx.arc(x, y, sr, 0, 2 * Math.PI);
-    }
+  // The low tier: one fragment's disc, as before the marks; no seed or specks.
+  if (!marks) {
+    ctx.arc(world_pos.x, world_pos.y, r, 0, 2 * Math.PI);
+    ctx.fill();
+    return;
   }
+  if (lodAtLeast(lodOf(o, 'Debris'), LOD.DETAILED))
+    traceDebrisGrains(ctx, world_pos, r, visualSeed(o), o.massInFragments);
+  else traceDebrisMark(ctx, world_pos, r, visualSeed(o));
   ctx.fill();
 }
 
@@ -1287,8 +1255,11 @@ const cometActivityAt = (pos, sun) =>
 /**
  * What a comet's tail is doing now, as the drawing sees it: the star, the
  * distance, the flux, the activity, and the length on screen the tail would be
- * drawn at and whether that is long enough to draw. For the label and the
- * capture tools; the drawing itself calls the same functions.
+ * drawn at and whether it is drawn. For the label and the capture tools; the
+ * drawing itself calls the same functions. At the full tier a tail is drawn
+ * when that length is long enough (and a short stroke when it is not); at the
+ * low tier, where the marks are not drawn, when the comet is warm and its
+ * nucleus reaches the shaded level, as before the marks.
  *
  * @param {object} o - A comet
  * @returns {{star: ?object, au: number, flux: number, activity: number, px: number, shown: boolean}}
@@ -1311,7 +1282,9 @@ export function cometState(o) {
     flux,
     activity,
     px: len * z,
-    shown: tailShown(len, z),
+    shown: smallBodyMarks()
+      ? tailShown(len, z)
+      : activity > 0 && lodAtLeast(lodOf(o, 'Comet'), LOD.SHADED),
   };
 }
 
@@ -1342,36 +1315,27 @@ function drawComet(o, ctx) {
   const sun = dominantStarFor(world_pos);
   const activity = cometActivityAt(world_pos, sun);
 
-  // A tail is drawn when the length it is drawn at is at least TAIL_MIN_PX on
-  // screen, whatever the size of the nucleus: it is the length the code really
-  // draws (js/bodyVisuals.js tailLengthWorld), so a nucleus held at the marker
-  // floor still shows a tail whenever the Sun is warming it enough for one.
-  const len = activity > 0 ? tailLengthWorld(o.tailLength, z, r, activity) : 0;
+  // The low tier draws a comet as it was before the marks: a coma and tails
+  // from the shaded level up while the star warms it, no length rule and no
+  // stroke, and nothing is computed for the rest. At the full tier a tail is
+  // drawn when the length it is drawn at (js/bodyVisuals.js tailLengthWorld)
+  // is at least TAIL_MIN_PX on screen whatever the nucleus, so a nucleus held
+  // at the marker floor still shows a tail whenever the star warms it.
+  const lean = !smallBodyMarks();
+  const len =
+    activity > 0 && (!lean || lodAtLeast(lodOf(o, 'Comet'), LOD.SHADED))
+      ? tailLengthWorld(o.tailLength, z, r, activity)
+      : 0;
 
   ctx.save();
 
-  if (tailShown(len, z)) {
+  if (lean ? len > 0 : tailShown(len, z)) {
     drawTails(o, ctx, world_pos, r, z, sun, activity, len);
     drawComa(ctx, world_pos, r, activity);
-  } else if (activity > 0) {
+  } else if (!lean && activity > 0) {
     // Warm, but the tail is too short to read: a short stroke away from the
-    // star says which way it points. No allocation, and no tail geometry.
-    const dx = world_pos.x - sun.pos.x;
-    const dy = world_pos.y - sun.pos.y;
-    const d = Math.hypot(dx, dy);
-    if (d > 0) {
-      const reach = r + COMET_STROKE_PX / z;
-      ctx.strokeStyle = 'rgba(190,235,255,0.85)';
-      ctx.lineWidth = 1.2 / z;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(world_pos.x, world_pos.y);
-      ctx.lineTo(
-        world_pos.x + (dx / d) * reach,
-        world_pos.y + (dy / d) * reach
-      );
-      ctx.stroke();
-    }
+    // star says which way it points.
+    strokeAwayFrom(ctx, world_pos, sun.pos, r, z);
   }
 
   // The nucleus. Always drawn, at the shared screen-space floor, so a comet

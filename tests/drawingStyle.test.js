@@ -210,6 +210,7 @@ const FAMILIES = [
   ],
 ];
 
+const SMALL_BODIES = new Set(['Asteroid', 'Comet', 'Debris']);
 const familyOf = kind => ({ StarObject: 'Star' })[kind] ?? kind;
 
 /** Draw at a chosen drawn radius, in pixels. */
@@ -249,13 +250,30 @@ describe('schematic is the low tier, and rich is the full tier', () => {
       };
       for (const px of [2, 6, 40]) {
         const low = at('low', 'auto', px);
-        expect(at('full', 'schematic', px)).toEqual(low);
+        // The small-body marks follow the device's tier and not the style
+        // (js/quality.js smallBodyMarks): the schematic style at the full tier
+        // keeps them, so for these three it is not the low tier's drawing.
+        if (!SMALL_BODIES.has(body.kind))
+          expect(at('full', 'schematic', px)).toEqual(low);
         expect(at('low', 'rich', px)).toEqual(low);
         expect(at('low', 'schematic', px)).toEqual(low);
         const full = at('full', 'auto', px);
         expect(at('full', 'rich', px)).toEqual(full);
       }
     });
+
+  test('the small-body marks follow the device tier: schematic at the full tier keeps them', () => {
+    const rock = new Asteroid({ x: 100, y: 0 }, { x: 0, y: 1 }, 1);
+    const calls = (tier, style) => {
+      setTier(tier);
+      SETTINGS.drawing_style = style;
+      clearVisualCaches();
+      return drawAt(rock, 2).filter(c => c.startsWith('lineTo')).length;
+    };
+    expect(calls('full', 'schematic')).toBe(4);
+    expect(calls('full', 'rich')).toBe(4);
+    expect(calls('low', 'auto')).toBe(0);
+  });
 
   test('rich unlocks detail that schematic does not draw', () => {
     for (const [, make] of FAMILIES.slice(0, 3)) {

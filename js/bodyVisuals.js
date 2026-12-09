@@ -766,6 +766,83 @@ export const tailShown = (lengthWorld, zoom) =>
 export const debrisScale = fragments =>
   Number.isFinite(fragments) && fragments > 1 ? Math.cbrt(fragments) : 1;
 
+// The marks small bodies keep at the marker floor and in a crowd (drawing only;
+// the hit radius is not touched). An asteroid is five straight edges, a piece
+// of debris four specks, a comet a round nucleus with a stroke away from the
+// star when it is active and its tail is too short to draw.
+const MARK_STEP = (2 * Math.PI) / 5;
+const ASTEROID_MARK = [1.4, 0.9, 1.25, 0.8, 1.15];
+// x, y and radius of each speck, in drawn radii.
+const DEBRIS_MARK = [
+  -0.55, -0.3, 0.4, 0.2, -0.62, 0.32, 0.62, 0.18, 0.38, -0.12, 0.58, 0.34,
+];
+/** The most grains a piece of debris shows at full detail. */
+const DEBRIS_GRAINS = 24;
+/** How far past the nucleus the short comet stroke reaches, in screen pixels. */
+const COMET_STROKE_PX = 4;
+
+/**
+ * The asteroid mark as a closed path: five straight edges turned by the seed.
+ * Drawing only; the caller fills it.
+ */
+export function traceAsteroidMark(ctx, at, r, seed) {
+  const rot = hash01(seed, 11) * Math.PI * 2;
+  ctx.beginPath();
+  for (let i = 0; i < 5; i++) {
+    const a = rot + i * MARK_STEP;
+    const rr = r * ASTEROID_MARK[i];
+    const x = at.x + Math.cos(a) * rr;
+    const y = at.y + Math.sin(a) * rr;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+/** Debris at full detail: one grain per fragment, at most DEBRIS_GRAINS, in one path. */
+export function traceDebrisGrains(ctx, at, r, seed, fragments) {
+  const n = Math.min(Math.max(1, Math.round(fragments)), DEBRIS_GRAINS);
+  for (let i = 0; i < n; i++) {
+    const a = hash01(seed, 2 * i) * Math.PI * 2;
+    const d = Math.sqrt(hash01(seed, 2 * i + 1)) * r * 0.85;
+    const x = at.x + Math.cos(a) * d;
+    const y = at.y + Math.sin(a) * d;
+    ctx.moveTo(x + r * 0.2, y);
+    ctx.arc(x, y, r * 0.2, 0, 2 * Math.PI);
+  }
+}
+
+/** Debris at any size short of full detail: four specks in one path. */
+export function traceDebrisMark(ctx, at, r, seed) {
+  const rot = hash01(seed, 3) * Math.PI * 2;
+  const c = Math.cos(rot);
+  const s = Math.sin(rot);
+  for (let i = 0; i < 4; i++) {
+    const k = 3 * i;
+    const x = at.x + (DEBRIS_MARK[k] * c - DEBRIS_MARK[k + 1] * s) * r;
+    const y = at.y + (DEBRIS_MARK[k] * s + DEBRIS_MARK[k + 1] * c) * r;
+    const sr = r * DEBRIS_MARK[k + 2];
+    ctx.moveTo(x + sr, y);
+    ctx.arc(x, y, sr, 0, 2 * Math.PI);
+  }
+}
+
+/** A warm comet's short stroke away from the star (screen-sized, so zoom z); nothing at the star itself. */
+export function strokeAwayFrom(ctx, at, star, r, z) {
+  const dx = at.x - star.x;
+  const dy = at.y - star.y;
+  const d = Math.hypot(dx, dy);
+  if (!(d > 0)) return;
+  const reach = r + COMET_STROKE_PX / z;
+  ctx.strokeStyle = 'rgba(190,235,255,0.85)';
+  ctx.lineWidth = 1.2 / z;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(at.x, at.y);
+  ctx.lineTo(at.x + (dx / d) * reach, at.y + (dy / d) * reach);
+  ctx.stroke();
+}
+
 // --- Ring systems ------------------------------------------------------------
 //
 // A quarter of generated gas giants get rings: a choice about variety, not a

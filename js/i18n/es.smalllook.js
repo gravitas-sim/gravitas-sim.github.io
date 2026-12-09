@@ -20,6 +20,14 @@ export const ES_SMALLLOOK = {
     'La forma del asteroide es ilustración: un contorno generado con semilla al acercarse y una marca de cinco lados a escala del sistema. Ninguna forma aquí es medida.',
   'inspector.small.debris':
     'El tamaño de los restos se modela a partir de la masa: el radio dibujado crece con la raíz cúbica del número de fragmentos, solo una regla de dibujo; el radio del modelo y de colisión sigue siendo el de un fragmento. Un racimo de puntos marca los restos a escala del sistema: ilustración.',
+  'inspector.small.cometPlain':
+    'En este momento: a {au} UA de {star}, con {flux} veces el flujo de la Tierra, actividad {activity}: está caliente, pero con este zoom el núcleo mide menos de {min} px de radio en pantalla, así que el nivel bajo dibuja un punto liso, sin coma ni cola.',
+  'inspector.small.tailLengthLow':
+    'La longitud de la cola es ilustración: una longitud aleatoria guardada, limitada a {cap} px en pantalla y nunca menor de {floor} radios del núcleo. En el nivel bajo se dibuja una cola siempre que el cometa esté caliente y su núcleo tenga al menos {min} px de radio en pantalla.',
+  'inspector.small.asteroidLow':
+    'La forma del asteroide es ilustración: en el nivel bajo todo asteroide se dibuja como un punto redondo liso. Ninguna forma aquí es medida.',
+  'inspector.small.debrisLow':
+    'En el nivel bajo los restos se dibujan como un solo punto liso del tamaño de un fragmento, sea cual sea el número de fragmentos que contienen: el dibujo no muestra su masa. El radio del modelo y de colisión es el de un fragmento.',
   'inspector.small.bursts':
     '{n} partículas de explosión son efectos, no cuerpos. Sus colores son ilustración.',
   'inspector.small.tracers':
