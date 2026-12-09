@@ -37,6 +37,8 @@ import {
   inFrame,
   corotating,
   elementsProblem,
+  isRadial,
+  RADIAL,
   SINGULAR,
 } from '../js/lab3d/elements.js';
 import {
@@ -171,6 +173,107 @@ describe('orbital elements', () => {
     const q = toElements(p.x, p.v, 1);
     expect(q.Omega).toBe(0);
     expect(angleDiff(q.omega, 1.2)).toBeLessThan(1e-9);
+  });
+
+  describe('a radial path (r x v = 0)', () => {
+    const ANGLES = ['i', 'Omega', 'omega', 'M', 'nu'];
+    const radial = (v, mu = 1, x = [1, 0, 0]) => toElements(x, v, mu);
+
+    test('rest, inward and outward, bound and unbound, keep a, e = 1 and the energy and say the five angles are not defined', () => {
+      // [v, a, energy, radialSpeed]
+      const cases = [
+        [[0, 0, 0], 0.5, -1, 0],
+        [[0.5, 0, 0], 4 / 7, -0.875, 0.5],
+        [[-0.5, 0, 0], 4 / 7, -0.875, -0.5],
+        [[2, 0, 0], -0.5, 1, 2],
+        [[-2, 0, 0], -0.5, 1, -2],
+      ];
+      for (const [v, a, energy, vr] of cases) {
+        const el = radial(v);
+        expect(el.radial).toBe(true);
+        expect(el.a).toBeCloseTo(a, 14);
+        expect(el.e).toBe(1);
+        expect(el.energy).toBeCloseTo(energy, 14);
+        expect(el.radialSpeed).toBe(vr);
+        // null: not NaN, and not a signed zero read as a measurement.
+        for (const k of ANGLES) expect(el[k]).toBeNull();
+      }
+    });
+
+    test('radial with a finite negative energy is a bound collision course, not a parabola: a parabola has energy 0 and is not flagged', () => {
+      const bound = radial([0.5, 0, 0]);
+      expect(bound.energy).toBeLessThan(0);
+      expect(Number.isFinite(bound.a) && bound.a > 0).toBe(true);
+      // Radial at exactly the escape speed: energy 0, no finite axis.
+      const escape = radial([Math.SQRT2, 0, 0]);
+      expect(escape.radial).toBe(true);
+      expect(Math.abs(escape.energy)).toBeLessThan(1e-15);
+      // A parabola with angular momentum is an ordinary record.
+      const parabola = radial([0, Math.SQRT2, 0]);
+      expect(parabola.radial).toBeUndefined();
+      expect(parabola.i).toBe(0);
+    });
+
+    test('the threshold scales with |r||v|: the same shape is radial in code units, AU and meters, and a tilt above it is not', () => {
+      for (const [len, speed, mu] of [
+        [1, 1, 1],
+        [1e-9, 1e-3, 1e-15],
+        [1.496e11, 2.98e4, 1.327e20],
+        [1e12, 3e-5, 1e3],
+      ]) {
+        const x = [len, 0, 0];
+        for (const tilt of [0, 1e-14, 1e-12]) {
+          const v = [0.3 * speed, tilt * speed, 0];
+          expect(isRadial(x, v)).toBe(true);
+          expect(toElements(x, v, mu).radial).toBe(true);
+        }
+        for (const tilt of [1e-9, 1e-6, 1e-3]) {
+          const v = [0.3 * speed, tilt * speed, 0];
+          expect(isRadial(x, v)).toBe(false);
+          const el = toElements(x, v, mu);
+          expect(el.radial).toBeUndefined();
+          for (const k of ANGLES) expect(Number.isFinite(el[k])).toBe(true);
+        }
+      }
+      expect(RADIAL).toBe(SINGULAR);
+    });
+
+    test('near-radial finite states keep their plane: a thin ellipse in the xy plane has i = 0 and a finite periapsis', () => {
+      const el = radial([1e-9, 1e-3, 0]);
+      expect(el.radial).toBeUndefined();
+      expect(el.e).toBeCloseTo(0.999999, 12);
+      expect(el.i).toBe(0);
+      for (const k of ANGLES) expect(Number.isFinite(el[k])).toBe(true);
+    });
+
+    test('circular and inclined controls are bit-for-bit what they were', () => {
+      const circ = toElements([1, 0, 0], [0, 1, 0], 1);
+      expect(circ).toEqual({
+        a: 1,
+        e: 0,
+        i: 0,
+        Omega: 0,
+        omega: 0,
+        M: 0,
+        nu: 0,
+      });
+      expect(Object.keys(circ)).toEqual([
+        'a',
+        'e',
+        'i',
+        'Omega',
+        'omega',
+        'M',
+        'nu',
+      ]);
+      const s = fromElements(
+        { a: 2, e: 0.3, i: 0.5, Omega: 1.1, omega: 0.7, M: 0.4 },
+        1
+      );
+      const back = toElements(s.x, s.v, 1);
+      expect(back.radial).toBeUndefined();
+      expect(back.i).toBeCloseTo(0.5, 12);
+    });
   });
 
   test('a parabola, a negative eccentricity and an axis of the wrong sign are refused by name', () => {

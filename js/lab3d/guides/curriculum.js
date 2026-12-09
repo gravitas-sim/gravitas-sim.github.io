@@ -359,7 +359,7 @@ function orbitOf(f, id, G) {
   const i = idx(f, id);
   if (i < 0 || !f.alive[i]) return null;
   const p = hierarchy(f).primary[i];
-  return p < 0 ? null : elementsAbout(f, i, p, G);
+  return p < 0 ? null : elementsAbout(f, i, p, G, { angles: true });
 }
 
 /**

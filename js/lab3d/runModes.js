@@ -77,7 +77,9 @@ function conserved(m, x, v, G) {
  * A Kepler-only session (see the header). The roots of the hierarchy (the
  * bodies that orbit nothing) move in straight lines at their own velocities;
  * every other body is on the two-body orbit it has about its primary at the
- * start, mu = G (m + m_primary), advanced by the mean motion.
+ * start, mu = G (m + m_primary), advanced by the mean motion. A body on a
+ * radial path (no angular momentum) has no plane or phase to advance, so the
+ * session refuses it (`ready` rejects with code 'radial').
  * @param {object} system - A validated gravitas.system3d/1
  * @param {{interval: number}} o - Simulation time per tick
  */
@@ -88,6 +90,7 @@ export function createKeplerSession(system, { interval }) {
   const h = hierarchy(f);
   const order = [...Array(n).keys()].sort((a, b) => h.depth[a] - h.depth[b]);
   const orbit = new Array(n).fill(null);
+  let radial = null;
   for (const i of order) {
     const p = h.primary[i];
     if (p < 0) continue;
@@ -95,8 +98,29 @@ export function createKeplerSession(system, { interval }) {
     const q = system.bodies[p];
     const mu = G * (b.m + q.m);
     const el = toElements(sub(b.x, q.x), sub(b.v, q.v), mu);
+    // A radial path has no plane or phase to advance by the mean motion.
+    if (el.radial) {
+      radial ??= i;
+      continue;
+    }
     const A = Math.abs(el.a);
     orbit[i] = { p, el, mu, n: Math.sqrt(mu / (A * A * A)) };
+  }
+  if (radial !== null) {
+    // Advancing by the mean motion needs a plane and a phase, which a radial
+    // path does not have; refused, not played with invented ones.
+    const err = Object.assign(new Error('radial'), {
+      code: 'radial',
+      body: system.bodies[radial].id,
+      problems: [{ code: 'radial' }],
+    });
+    const ready = Promise.reject(err);
+    ready.catch(() => {});
+    return {
+      ready,
+      advance: () => Promise.reject(err),
+      stop() {},
+    };
   }
   const t0 = system.t ?? 0;
   const start = conserved(f.m, f.x, f.v, G);

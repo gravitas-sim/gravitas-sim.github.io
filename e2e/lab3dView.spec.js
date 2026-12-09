@@ -12,7 +12,8 @@
 //   - a lost WebGL context is recovered while the run goes on, and with no
 //     WebGL at all the tables are the lab;
 //   - reduced motion does not start a run by itself;
-//   - a system file opens, and a merger is an event;
+//   - a system file opens, and a merger is an event; a body at rest has a
+//     radial path, and the tables say its plane is not defined;
 //   - it reads in Spanish, passes axe in both languages and fits a phone.
 // =============================================================================
 
@@ -356,6 +357,76 @@ test.describe('the 3-D lab', () => {
     await expect(page.locator('#l3-elements tbody tr').first()).toContainText(
       /1\.00\d length units/
     );
+  });
+
+  test('a body released at rest has a radial path: the tables say its plane is not defined', async ({
+    page,
+  }) => {
+    // A system file is the way a reader brings a Cartesian state to the lab:
+    // here a body at rest beside a star, which falls straight in.
+    const system = {
+      format: 'gravitas.system3d',
+      formatVersion: 1,
+      units: 'code',
+      integrator: { scheme: 'yoshida4c', h: 0.005 },
+      t: 0,
+      bodies: [
+        {
+          id: 'star',
+          name: 'Star',
+          m: 1,
+          radius: 0,
+          x: [0, 0, 0],
+          v: [0, 0, 0],
+        },
+        {
+          id: 'p',
+          name: 'Faller',
+          m: 0.001,
+          radius: 0,
+          x: [1, 0, 0],
+          v: [0, 0, 0],
+        },
+      ],
+    };
+    for (const [locale, said, notDefined] of [
+      ['en', /not defined for a radial path/, /radial path about Star/],
+      [
+        'es',
+        /no definido para una trayectoria radial/,
+        /trayectoria radial alrededor de Star/,
+      ],
+    ]) {
+      await openLab(page, 'R3', { locale });
+      await pause(page);
+      await page.locator('#l3-system').selectOption('file');
+      await page.locator('#l3-file').setInputFiles({
+        name: 'fall.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(system)),
+      });
+      // The body falls in a straight line, so hold the run before reading.
+      await expect(page.locator('#l3-tree')).toContainText('Faller');
+      await pause(page);
+      const row = page.locator('#l3-elements tbody tr').first();
+      await expect(row).toContainText(said);
+      // The axis is still there (about 0.5 as it starts), e is 1, and no
+      // angle is NaN or a made-up 0.
+      await expect(row.locator('td').nth(1)).toContainText(/^0[.,]\d/);
+      await expect(row.locator('td').nth(2)).toHaveText(/^1([.,]0+)?$/);
+      await expect(page.locator('#l3-elements')).not.toContainText('NaN');
+      await page.locator('#l3-tool').selectOption('elements');
+      await page.locator('#l3-a').selectOption('1');
+      await expect(page.locator('#l3-reading')).toContainText(notDefined);
+      await expect(page.locator('#l3-reading')).not.toContainText(/NaN|i = /);
+      await page.locator('#l3-orbit').click();
+      await expect(page.locator('#l3o-frame')).toContainText(
+        locale === 'es'
+          ? /no están definidos para una trayectoria radial/
+          : /are not defined for a radial path/
+      );
+      await expect(page.locator('#l3-orbit-panel')).not.toContainText('NaN');
+    }
   });
 
   test('reads in Spanish, passes axe in both languages and fits a phone', async ({

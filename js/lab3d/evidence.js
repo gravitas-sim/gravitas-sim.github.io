@@ -142,6 +142,14 @@ export function readingQuantities(system, f, r) {
       if (p < 0) return null;
       const e = elementsAbout(f, r.a, p, G);
       if (!e) return null;
+      if (e.radial) {
+        // A radial path has no plane, node, periapsis or phase to record,
+        // and no repeat period; the axis and e = 1 are still measured.
+        if (Number.isFinite(e.a)) q.push(quantity('a', e.a, u.length));
+        q.push(quantity('e', e.e, ''));
+        warnings.push('radial');
+        return out([r.a, p]);
+      }
       q.push(
         quantity('a', e.a, u.length),
         quantity('e', e.e, ''),

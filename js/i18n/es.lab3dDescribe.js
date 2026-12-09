@@ -25,6 +25,8 @@ export const ES_LAB3DDESCRIBE = {
   'd.reach':
     'El cuerpo más alejado del centro de masa es {name}, a {distance}.',
   'd.orbit': '{name} alrededor de {primary}: a = {a}, e = {e}, i = {i}°.',
+  'd.orbit.radial':
+    '{name} alrededor de {primary}: en una trayectoria radial, a = {a}, e = 1; plano y ángulos no definidos para una trayectoria radial.',
   'd.orbit.unbound':
     '{name} alrededor de {primary}: no ligado, e = {e}, i = {i}°.',
   'd.orbits.more': 'Y {more} órbitas más están en la tabla de órbitas.',

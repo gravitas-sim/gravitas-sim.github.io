@@ -154,13 +154,19 @@ export function sentences(d, tr) {
   }
   for (const { i, p, e } of orbits.slice(0, MAX_ORBITS))
     out.push(
-      tr(e.bound ? 'd.orbit' : 'd.orbit.unbound', {
-        name: d.names[i],
-        primary: d.names[p],
-        a: length(e.a),
-        e: num(e.e),
-        i: num(e.i * DEG),
-      })
+      e.radial
+        ? tr('d.orbit.radial', {
+            name: d.names[i],
+            primary: d.names[p],
+            a: Number.isFinite(e.a) ? length(e.a) : '∞',
+          })
+        : tr(e.bound ? 'd.orbit' : 'd.orbit.unbound', {
+            name: d.names[i],
+            primary: d.names[p],
+            a: length(e.a),
+            e: num(e.e),
+            i: num(e.i * DEG),
+          })
     );
   if (orbits.length > MAX_ORBITS)
     out.push(tr('d.orbits.more', { more: orbits.length - MAX_ORBITS }));
@@ -170,6 +176,8 @@ export function sentences(d, tr) {
   for (let a = 0; a < orbits.length && pairs < MAX_PAIRS; a++)
     for (let b = a + 1; b < orbits.length && pairs < MAX_PAIRS; b++) {
       if (orbits[a].p !== orbits[b].p) continue;
+      // A radial path has no plane, so there is no mutual inclination to say.
+      if (orbits[a].e.radial || orbits[b].e.radial) continue;
       pairs++;
       out.push(
         tr('d.mutual', {

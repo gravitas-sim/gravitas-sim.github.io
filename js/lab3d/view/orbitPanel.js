@@ -387,6 +387,9 @@ export function createOrbitPanel(root, lab) {
     if (!f) return null;
     const p = hierarchy(f).primary[i];
     if (p < 0 || !f.alive[i]) return null;
+    // A radial path has no plane, node or periapsis for the layer to read.
+    const own = elementsAbout(f, i, p, lab.G());
+    if (own?.radial) return { f, p, radial: own, el: null };
     return { f, p, el: layerElements(lab.origin(), f, i, p, lab.G(), f.t) };
   }
 
@@ -396,6 +399,15 @@ export function createOrbitPanel(root, lab) {
     const frame = root.querySelector('#l3o-frame');
     if (!o) {
       frame.textContent = tr('o.noPrimary');
+      box.replaceChildren();
+      return;
+    }
+    if (o.radial) {
+      frame.textContent = tr('o.radial', {
+        body: names()[ui.body],
+        primary: names()[o.p],
+        a: Number.isFinite(o.radial.a) ? fmt(o.radial.a) : '∞',
+      });
       box.replaceChildren();
       return;
     }
@@ -465,6 +477,7 @@ export function createOrbitPanel(root, lab) {
   async function apply() {
     const o = readOrbit(ui.body);
     if (!o) return say(tr('o.noPrimary'));
+    if (o.radial) return say(tr('o.radialNote'));
     const edits = {};
     for (const k of FIELDS) {
       const input = root.querySelector(`#l3o-f-${k}`);
@@ -499,7 +512,7 @@ export function createOrbitPanel(root, lab) {
     const o = readOrbit(ui.body);
     const figures = root.querySelector('#l3o-figures');
     const table = root.querySelector('#l3o-sky');
-    if (!o || !(o.el.e < 1)) {
+    if (!o || o.radial || !(o.el.e < 1)) {
       figures.replaceChildren(
         el('p', { class: 'ui-note', text: tr('o.noSky') })
       );
@@ -769,7 +782,7 @@ export function createOrbitPanel(root, lab) {
     });
     $('l3o-load').addEventListener('click', () => {
       const o = readOrbit(ui.body);
-      if (o) load(o.el);
+      if (o && !o.radial) load(o.el);
       say(tr('o.loaded'));
     });
     $('l3o-apply').addEventListener('click', apply);

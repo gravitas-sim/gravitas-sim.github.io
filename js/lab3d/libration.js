@@ -79,9 +79,20 @@ export const rotate = (R, v) => [dot(R[0], v), dot(R[1], v), dot(R[2], v)];
  * Mean longitude and longitude of periapsis (degrees) of a relative state,
  * lambda = Omega + omega + M and varpi = Omega + omega, with the semi-major
  * axis and eccentricity. The state is relative to the primary; mu = G (M + m).
+ * On a radial path (no angular momentum) there is no longitude or plane: the
+ * angles are null, `radial` is true, and a and e (= 1) are still given.
  */
 export function orbitalAngles(x, v, mu) {
   const el = toElements(x, v, mu);
+  if (el.radial)
+    return {
+      radial: true,
+      lambda: null,
+      varpi: null,
+      a: el.a,
+      e: el.e,
+      i: null,
+    };
   return {
     lambda: wrap360((el.Omega + el.omega + el.M) * DEG),
     varpi: wrap360((el.Omega + el.omega) * DEG),

@@ -55,12 +55,24 @@ import {
 import {
   KM_S_PER_AU_DAY,
   angleAt,
+  between,
+  editElements,
   elementsAbout,
   hierarchy,
+  kozaiOf,
   mutualInclination,
   relative,
+  resonantArgument,
 } from '../js/lab3d/view/instruments.js';
 import { toFrame, trailToFrame } from '../js/lab3d/view/frames.js';
+import { chooseInterval } from '../js/lab3d/view/tick.js';
+import {
+  loadLanguage as loadDescribe,
+  sentences,
+  translator,
+} from '../js/lab3d/view/describe.js';
+import { createKeplerSession } from '../js/lab3d/runModes.js';
+import { orbitalAngles } from '../js/lab3d/libration.js';
 import { arcPoints } from '../js/lab3d/view/scene.js';
 
 const TAU = 2 * Math.PI;
@@ -521,6 +533,165 @@ describe('instruments', () => {
     expect(got.period).toBeCloseTo(TAU * Math.sqrt(8 / mu), 10);
     expect(mutualInclination(got.normal, [0, 0, 1])).toBeCloseTo(0.5, 10);
     expect(KM_S_PER_AU_DAY).toBeCloseTo(1731.4568368, 6);
+  });
+});
+
+describe('radial paths in the instruments', () => {
+  // A star (0.9) and a body (0.1), mu = 1, the body at (1, 0, 0) with
+  // velocity v relative to a star at rest: radial whenever v is along x.
+  const pair = v =>
+    frameOf([
+      { m: 0.9, x: [0, 0, 0], v: [0, 0, 0] },
+      { m: 0.1, x: [1, 0, 0], v },
+    ]);
+  const NO_ANGLE = ['i', 'Omega', 'omega', 'M', 'nu'];
+
+  test.each([
+    ['rest', [0, 0, 0], 0.5, -1, true],
+    ['outward, bound', [0.5, 0, 0], 4 / 7, -0.875, true],
+    ['inward, bound', [-0.5, 0, 0], 4 / 7, -0.875, true],
+    ['outward, unbound', [2, 0, 0], -0.5, 1, false],
+  ])(
+    '%s: a, e and the energy are kept, the plane and angles are null, and there is no repeat period',
+    (_, v, a, energy, bound) => {
+      const el = elementsAbout(pair(v), 1, 0, 1);
+      expect(el.radial).toBe(true);
+      expect(el.a).toBeCloseTo(a, 14);
+      expect(el.e).toBe(1);
+      expect(el.energy).toBeCloseTo(energy, 14);
+      expect(el.bound).toBe(bound);
+      for (const k of [...NO_ANGLE, 'normal', 'period'])
+        expect(el[k]).toBeNull();
+    }
+  );
+
+  test('a circular control and an inclined control come back exactly as before', () => {
+    const circ = elementsAbout(pair([0, 1, 0]), 1, 0, 1);
+    expect(circ).toEqual({
+      a: 1,
+      e: 0,
+      i: 0,
+      Omega: 0,
+      omega: 0,
+      M: 0,
+      nu: 0,
+      bound: true,
+      period: 2 * Math.PI,
+      energy: -0.5,
+      normal: [0, 0, 1],
+    });
+    const tilt = elementsAbout(pair([0, 0.8, 0.6]), 1, 0, 1);
+    expect(tilt.radial).toBeUndefined();
+    expect(tilt.normal).toEqual([0, -0.6, 0.8]);
+    expect(tilt.i).toBeCloseTo(Math.acos(0.8), 14);
+  });
+
+  test('no instrument invents a normal, a tilt or a period for a radial path', () => {
+    // The body at rest orbits the star radially; a second body is on a
+    // circular orbit in the xy plane. The pair has no mutual inclination.
+    const f = frameOf([
+      { m: 0.9, x: [0, 0, 0], v: [0, 0, 0] },
+      { m: 0.1, x: [1, 0, 0], v: [0, 0, 0] },
+      { m: 0.001, x: [0, 2, 0], v: [0.7, 0, 0] },
+    ]);
+    expect(between(f, 1, 2, 1)).toBeNull();
+    expect(kozaiOf(f, 1, 1)).toBeNull();
+    expect(resonantArgument(f, 1, 2, 0, 1)).toBeNull();
+  });
+
+  test('the orbit editor refuses a radial body as having no orbit to read, not as NaN elements', () => {
+    const system = {
+      bodies: [
+        { m: 0.9, x: [0, 0, 0], v: [0, 0, 0] },
+        { m: 0.1, x: [1, 0, 0], v: [0, 0, 0] },
+      ],
+    };
+    expect(() => editElements(system, 1, { e: 0.2 }, 1)).toThrow(/degenerate/);
+  });
+
+  test('libration angles of a radial state are null, not NaN', () => {
+    const got = orbitalAngles([1, 0, 0], [0.5, 0, 0], 1);
+    expect(got).toEqual({
+      radial: true,
+      lambda: null,
+      varpi: null,
+      a: 4 / 7,
+      e: 1,
+      i: null,
+    });
+  });
+
+  test('the tick of a radial pair is the Kepler time of its axis over 400, as the rest state had', () => {
+    const system = {
+      units: 'code',
+      bodies: [
+        { m: 0.9, x: [0, 0, 0], v: [0, 0, 0] },
+        { m: 0.1, x: [1, 0, 0], v: [0.5, 0, 0] },
+      ],
+    };
+    const want = (2 * Math.PI * Math.sqrt((4 / 7) ** 3)) / 400;
+    expect(chooseInterval(system)).toBeCloseTo(want, 14);
+  });
+
+  test('a Kepler-only session refuses a radial body by name instead of playing NaN positions', async () => {
+    const system = {
+      format: 'gravitas.system3d',
+      formatVersion: 1,
+      units: 'code',
+      t: 0,
+      bodies: [
+        { id: 'star', m: 0.9, radius: 0, x: [0, 0, 0], v: [0, 0, 0] },
+        { id: 'fall', m: 0.1, radius: 0, x: [1, 0, 0], v: [0, 0, 0] },
+      ],
+    };
+    const session = createKeplerSession(system, { interval: 0.01 });
+    await expect(session.ready).rejects.toMatchObject({
+      code: 'radial',
+      body: 'fall',
+    });
+    await expect(session.advance(1)).rejects.toMatchObject({ code: 'radial' });
+    // The circular control still plays.
+    system.bodies[1].v = [0, 1, 0];
+    const ok = createKeplerSession(system, { interval: 0.01 });
+    expect(ok.first.x.every(Number.isFinite)).toBe(true);
+  });
+
+  test('the written description says a radial path is not defined, in English and Spanish, with no angle or mutual tilt', async () => {
+    await loadDescribe('es');
+    const f = frameOf([
+      { m: 0.9, x: [0, 0, 0], v: [0, 0, 0] },
+      { m: 0.1, x: [1, 0, 0], v: [0, 0, 0] },
+      { m: 0.001, x: [0, 2, 0], v: [0.7, 0, 0] },
+    ]);
+    const d = {
+      frame: f,
+      names: ['Star', 'Fall', 'Probe'],
+      G: 1,
+      solar: false,
+      mode: {
+        mode: 'nbody',
+        integrator: { scheme: 'yoshida4c', h: 0.01 },
+        interval: 0.01,
+      },
+      labels: { frame: 'f', plane: 'p', projection: 'q' },
+      camera: null,
+      held: false,
+    };
+    for (const [lang, said] of [
+      [
+        'en',
+        /Fall about Star: on a radial path, a = .*e = 1; plane and angles not defined for a radial path/,
+      ],
+      [
+        'es',
+        /Fall alrededor de Star: en una trayectoria radial, a = .*no definidos para una trayectoria radial/,
+      ],
+    ]) {
+      const text = sentences(d, translator(lang)).join('\n');
+      expect(text).toMatch(said);
+      expect(text).not.toMatch(/NaN|Infinity/);
+      expect(text).not.toMatch(/i = 0°|Mutual inclination|Inclinación mutua/);
+    }
   });
 });
 

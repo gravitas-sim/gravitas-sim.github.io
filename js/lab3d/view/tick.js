@@ -28,7 +28,12 @@ export function chooseInterval(system) {
     const p = h.primary[i];
     if (p < 0) continue;
     const el = elementsAbout(f, i, p, g);
-    if (el?.bound) best = Math.min(best, el.period / 400);
+    if (el?.bound && el.radial) {
+      // A radial path never repeats, but the Kepler time of its semi-major
+      // axis is still the scale on which it moves: only the tick reads it.
+      const mu = g * (f.m[i] + f.m[p]);
+      best = Math.min(best, (2 * Math.PI * Math.sqrt(el.a ** 3 / mu)) / 400);
+    } else if (el?.bound) best = Math.min(best, el.period / 400);
     else {
       const r = relative(f, p, i);
       if (r.speed > 0) best = Math.min(best, r.distance / r.speed / 100);
