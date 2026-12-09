@@ -44,6 +44,11 @@ anyone. A deploy that regenerated it would publish an instructor area nobody can
 open. So the deploy regenerates nothing, and `tools/verify-release.mjs` refuses
 the tree if a throwaway bundle reached it by some other route.
 
+Running `npm run build:ci` locally leaves tracked files modified:
+`instructors/materials.enc.json` and `social-card.png`. Restore them with
+`git checkout -- instructors/materials.enc.json social-card.png` before committing.
+The `dist/` it writes is a preview (no `sw.js`, no `sw-manifest.js`) and is never published.
+
 ### When it declines to publish
 
 In every case the previous successful deployment stays exactly where it is.
