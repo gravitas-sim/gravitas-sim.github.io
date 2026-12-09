@@ -458,9 +458,6 @@ export function loadInvestigation(id, locale = lessonLocale, spoken = true) {
           return null;
         })
       : null,
-    // The merge is the one thing a translated lesson needs that an English one
-    // does not, so its module is fetched beside the translation and an English
-    // lesson never downloads it.
     translate ? import('./i18n.js') : null,
   ])
     .then(async ([mod, words, merger]) => {

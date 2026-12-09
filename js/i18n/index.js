@@ -126,6 +126,9 @@ const CATALOGS = { [DEFAULT_LOCALE]: EN };
 /** In-flight loads, so choosing a language twice fetches it once. */
 const pending = new Map();
 
+/** Locale -> the fetches of words kept with registerMessagesLater. */
+const later = Object.create(null);
+
 /**
  * Locales whose BASE catalog is in memory.
  *
@@ -141,9 +144,6 @@ const pending = new Map();
  * Presence in this set means the base file has been loaded. Nothing else does.
  */
 const baseLoaded = new Set([DEFAULT_LOCALE]);
-
-/** Locale -> words kept by registerMessagesLater: {load, quiet, done}. */
-const later = Object.create(null);
 
 /**
  * Strings registered at runtime, per locale, kept beside the base catalogs so
@@ -164,11 +164,7 @@ export async function loadLocale(id) {
   if (!pending.has(id)) {
     pending.set(
       id,
-      // The start-up modules' words for this locale come with its catalog.
-      Promise.all([
-        entry.load(),
-        ...(later[id] || []).map(words => fetchLater(id, words)),
-      ])
+      Promise.all([entry.load(), ...(later[id] || []).map(go => go())])
         .then(([catalog]) => {
           CATALOGS[id] = catalog;
           baseLoaded.add(id);
@@ -218,9 +214,7 @@ export function registerMessages(locale, messages, quiet) {
 
 /**
  * Keep a locale's words for a start-up module and fetch them with that
- * locale's catalog (loadLocale), so a reader of another language never
- * downloads them. Only for a module evaluated before the language is applied;
- * a later one registers with registerMessages.
+ * locale's catalog, so a reader of another language never downloads them.
  *
  * @param {string} locale - Which catalog to extend
  * @param {() => Promise<object>} load - Resolves to the messages
@@ -228,22 +222,13 @@ export function registerMessages(locale, messages, quiet) {
  * @returns {void}
  */
 export function registerMessagesLater(locale, load, quiet) {
-  const words = { load, quiet, done: null };
-  (later[locale] ||= []).push(words);
+  const fetchWords = () =>
+    load()
+      .then(messages => registerMessages(locale, messages, quiet))
+      .catch(err => console.warn(`[i18n] no "${locale}" words:`, err));
+  (later[locale] ||= []).push(fetchWords);
   // The locale is here or on its way: do not wait for a change.
-  if (baseLoaded.has(locale) || pending.has(locale)) fetchLater(locale, words);
-}
-
-/** Fetch and register one entry, once; a failure leaves the English words. */
-function fetchLater(locale, words) {
-  words.done ??= Promise.resolve()
-    .then(() => words.load())
-    .then(messages => registerMessages(locale, messages, words.quiet))
-    .catch(err => {
-      console.warn(`[i18n] could not load "${locale}" words:`, err);
-      words.done = null;
-    });
-  return words.done;
+  if (baseLoaded.has(locale) || pending.has(locale)) fetchWords();
 }
 
 let current = DEFAULT_LOCALE;
