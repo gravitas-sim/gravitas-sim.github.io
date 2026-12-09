@@ -202,8 +202,11 @@ async function digestCatalog(page) {
       // by the boot fixture, so construction here is measured at a known tier;
       // digesting the pin as well would bake a test-harness choice into the
       // golden and make every scenario's hash change if that choice ever did.
+      // drawing_style is left out for the same reason: it is how the reader
+      // likes bodies drawn, never part of a world (the Jest digests leave it
+      // out too, tests/scenarioDigest.js).
       const settingsRows = Object.keys(settings)
-        .filter(k => k !== 'quality_tier')
+        .filter(k => k !== 'quality_tier' && k !== 'drawing_style')
         .sort()
         .map(k => `${k}=${JSON.stringify(settings[k])}`);
 

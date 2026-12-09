@@ -380,14 +380,26 @@ test.describe('the choice is kept', () => {
       await app.loadScenario(key);
       expect(await styleNow(page), key).toBe('schematic');
     }
-    // A saved world, opened again.
-    await page.evaluate(async () => {
+    // A saved world, opened again: the style the world was saved under is not
+    // the style the person has now, so a load that took it from the record
+    // would show. Saved in one task and opened in the next, because the world
+    // runs on between frames; Load State replaces the world synchronously.
+    const afterLoad = await page.evaluate(async () => {
+      const { chooseDrawingStyle, isPinned } =
+        await import('/js/drawingStyle.js');
+      const app = await import('/js/appState.js');
       document.getElementById('saveBtn').click();
-      await new Promise(r => setTimeout(r, 100));
+      chooseDrawingStyle('rich');
       document.getElementById('loadBtn').click();
-      await new Promise(r => setTimeout(r, 300));
+      // The load replaces the settings object, so read it from the module.
+      return { style: app.SETTINGS.drawing_style, pinned: isPinned() };
     });
-    expect(await styleNow(page)).toBe('schematic');
+    expect(afterLoad).toEqual({ style: 'rich', pinned: false });
+    expect(await stored(page)).toBe('rich');
+    await page.evaluate(async () => {
+      const { chooseDrawingStyle } = await import('/js/drawingStyle.js');
+      chooseDrawingStyle('schematic');
+    });
     // No link carries it.
     const link = await page.evaluate(async () => {
       const { captureShareState } = await import('/js/world.js');
