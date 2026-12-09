@@ -607,6 +607,14 @@ const stepRK4 = (objs, count, dt, halo) => {
     for (let i = 0; i < count; i++) {
       const obj = objs[i];
       if (!obj.alive) continue;
+      // A body a prescribed model owns is not carried to a stage position
+      // either. Its stored velocity is whatever the model last left there, not
+      // a motion anybody asked the integrator to follow, and the sources the
+      // later stages sum over are these same objects: stepping it here would
+      // pull every neighbour's force off a source that never moved. It stays in
+      // the source list, at the position the model put it, for every stage -
+      // writeState refuses the final write for the same reason.
+      if (obj.model_owned) continue;
       const sx = intX0[i] + intKx[i] * frac;
       const sy = intY0[i] + intKy[i] * frac;
       // A stage position is written straight onto the body, where the gravity
