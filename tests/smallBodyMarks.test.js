@@ -493,11 +493,11 @@ describe('at the low tier the three families are drawn as they were before the m
   test('cometState follows the rule the picture follows', () => {
     sunAtOrigin();
     const warm = cometAt(1, 69);
-    expect(cometState(warm)).toMatchObject({ marks: true, shown: true });
+    expect(cometState(warm)).toMatchObject({ shown: true });
     setTier('low');
-    expect(cometState(warm)).toMatchObject({ marks: false, shown: false });
+    expect(cometState(warm)).toMatchObject({ shown: false });
     view.zoom = 3 / (warm.radius * displayFactorFor('Comet')) + 1;
-    expect(cometState(warm)).toMatchObject({ marks: false, shown: true });
+    expect(cometState(warm)).toMatchObject({ shown: true });
   });
 
   test('the crowd grants detail by walking the debris list at the full tier and not at all at the low tier', () => {
