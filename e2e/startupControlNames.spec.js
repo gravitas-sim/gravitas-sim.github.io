@@ -20,8 +20,9 @@
 // sessions; the Spanish rows check that the stored language does not change
 // that and that the script then speaks Spanish.
 //
-// DOM-only, for the sources and for dist/. The rules are axe's name rules; no
-// rule is disabled and no node is hidden from assistive technology.
+// Against the sources (it reads the catalogues in Node, and holds back whatever
+// scripts the page requests). The rules are axe's name rules; no rule is
+// disabled and no node is hidden from assistive technology.
 // =============================================================================
 
 import AxeBuilder from '@axe-core/playwright';
