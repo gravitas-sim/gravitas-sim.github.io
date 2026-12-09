@@ -402,21 +402,42 @@ export const worldReplaced = () => {
  * @returns {?object} Settings overrides, or null at the full tier
  */
 export function renderOverrides() {
-  if (tier !== 'low') return null;
-  return {
-    show_object_lensing: false,
-    lensing_quality: 'off',
-    show_gravitational_waves: false,
-    show_accretion_disk: false,
-    // Trails are not here any more: the low tier thins their samples in the
-    // engine (trailSampleInterval) and keeps their span, because a trail that
-    // covers a stated time must not shorten on a slow machine.
-    //
-    // star_density is deliberately not here either. The tier reaches the sky
-    // through js/bodyDrawSky.js's STARS_PER_MEGAPIXEL, which scales with the
-    // window as well as the tier, and star_density is a proportion of that.
-  };
+  return tier === 'low' ? LOW_OVERRIDES : null;
 }
+
+const LOW_OVERRIDES = Object.freeze({
+  show_object_lensing: false,
+  lensing_quality: 'off',
+  show_gravitational_waves: false,
+  show_accretion_disk: false,
+  // The marks added so that comets, asteroids and debris differ at system
+  // scale (five-edged rocks, speck clusters, comet comas and tails at any
+  // size, the short stroke). False at the low tier: those three families are
+  // drawn as they were before the marks, a plain disc each and a coma and tail
+  // only from the shaded level up. Read by smallBodyMarks() below, which every
+  // drawer and every sentence about the marks asks, so this is the one place
+  // that decides. It is the device's tier and not the drawing style that
+  // decides: the schematic style at the full tier keeps the marks.
+  small_body_marks: false,
+  // Trails are not here any more: the low tier thins their samples in the
+  // engine (trailSampleInterval) and keeps their span, because a trail that
+  // covers a stated time must not shorten on a slow machine.
+  //
+  // star_density is deliberately not here either. The tier reaches the sky
+  // through js/bodyDrawSky.js's STARS_PER_MEGAPIXEL, which scales with the
+  // window as well as the tier, and star_density is a proportion of that.
+});
+
+/**
+ * Whether comets, asteroids and debris are drawn with their system-scale marks
+ * (and described as such). True at the full tier, false at the low tier; the
+ * answer is renderOverrides().small_body_marks, with nothing else behind it.
+ * No allocation, so a drawer may ask once per body per frame.
+ *
+ * @returns {boolean} Whether the marks are drawn
+ */
+export const smallBodyMarks = () =>
+  renderOverrides()?.small_body_marks !== false;
 
 // --- What the tier does to computation (Prompt 285) -----------------------------
 //

@@ -53,7 +53,7 @@ const BUDGETS = [
   {
     id: 'initial',
     label: 'Initial download (CSS + eager JS)',
-    limit: 800.6,
+    limit: 801.1,
     reason:
       'Was 743 KB when this budget was first asked for. The application had ' +
       'already grown to 771 KB on its own - the extracted state module, the ' +
@@ -172,12 +172,13 @@ const BUDGETS = [
       '\n\nThe sandbox scene table and action keys (D-R4-484-CI-01): raised from 795.7 to 797.3 KB, the production build of the branch by the merge queue (head 79db14cbb), which matched CI to the byte on the previous change: 816,333 bytes (797.20 KB), rounded up to 0.1 KB. The action keys and their words are start-up code (the rail label and the shortcut sheet read them at start-up) and so are the disclosure of the Scene table and the action list in js/controls.js; the table itself loads on first use. Under the standing approval of 2026-10-10.' +
       '\n\nThe black hole conventions (D-R4-BHCONV-CI-01): raised from 797.3 to 797.9 KB, the production build of the branch by the merge queue (head aae711d87): 817,010 bytes (797.86 KB), rounded up to 0.1 KB. The words and the drawing of the conventions load with the black hole renderer, but the choice of disc, the canvas sentences and the inspector list are start-up drawing code. Under the standing approval of 2026-10-10.' +
       '\n\nThe black hole conventions, loaded on selection (D-R4-BHCONV-CI-04): raised from 797.9 to 798.5 KB, the production build of the branch by CI (head 621584575): 817,628 bytes (798.46 KB), rounded up to 0.1 KB, which the local build of the merge queue matched. Taking the conventions out of the renderer fetch moved the two sentences the canvas description and the low-tier note need before any selection into the start-up catalogs, and the loader that fetches the conventions on demand is start-up code. Under the standing approval of 2026-10-10.' +
-      '\n\nThe drawing style (D-R4-474-CI-01): raised from 798.5 to 800.6 KB, the production build of the branch by CI (head 8ce951829): 819,740 bytes (800.53 KB), rounded up to 0.1 KB, which the local build of the merge queue matched to the byte. The style module and the words of both languages are start-up code because the drawing authorities read the style when they draw; start-up goes from 61 to 62 files. Under the standing approval of 2026-10-10.',
+      '\n\nThe drawing style (D-R4-474-CI-01): raised from 798.5 to 800.6 KB, the production build of the branch by CI (head 8ce951829): 819,740 bytes (800.53 KB), rounded up to 0.1 KB, which the local build of the merge queue matched to the byte. The style module and the words of both languages are start-up code because the drawing authorities read the style when they draw; start-up goes from 61 to 62 files. Under the standing approval of 2026-10-10.' +
+      '\n\nThe small-body marks following the tier (D-R4-877-CI-01): raised from 800.6 to 801.1 KB, the production build of the branch by CI (head 136eea3e1): 820,247 bytes (801.02 KB), rounded up to 0.1 KB. The low-tier drawing helpers and the override the three drawers read are start-up code because the drawing authorities choose the marks when they draw. Under the standing approval of 2026-10-10.',
   },
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3444.1,
+    limit: 3444.5,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -857,7 +858,8 @@ const BUDGETS = [
       '\n\nThe black hole conventions (D-R4-BHCONV-CI-02): raised from 3437.6 to 3443.0 KB, the production build of the branch by the merge queue (head aae711d87): 3,525,554 bytes gzipped (3442.92 KB), rounded up to 0.1 KB, a grant of 5.4 KB with the cumulative cap raised from 1451.8 to 1457.2 KB. The conventions words in both languages, the overlay drawing and the new survey data load on demand. Under the standing approval of 2026-10-10.' +
       '\n\nThe drawing style (D-R4-474-CI-02): raised from 3443.0 to 3443.6 KB, the production build of the branch by CI (head 8ce951829): 3,526,203 bytes gzipped (3443.57 KB; the local build read 3,526,285), rounded up to 0.1 KB, a grant of 0.6 KB with the cumulative cap raised from 1457.2 to 1457.8 KB. The growth is the drawing style code and words outside the start-up files. Under the standing approval of 2026-10-10.' +
       '\n\nThe small-body lessons (D-R4-391-CI-01): raised from 3443.6 to 3444.0 KB, the production build of the branch by CI (head 2aad36928): 3,526,652 bytes gzipped (3444.01 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised from 1457.8 to 1458.2 KB. The growth is the reworked lessons words and steps outside the start-up files. Under the standing approval of 2026-10-10.' +
-      '\n\nThe deeper small-body steps (D-R4-874-CI-01): raised from 3444.0 to 3444.1 KB, the production build of the branch by CI (head 31ee34583): 3,526,679 bytes gzipped (3444.02 KB), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised from 1458.2 to 1458.3 KB. The growth is the helper that carries the opening position into the deeper steps, outside the start-up files. Under the standing approval of 2026-10-10.',
+      '\n\nThe deeper small-body steps (D-R4-874-CI-01): raised from 3444.0 to 3444.1 KB, the production build of the branch by CI (head 31ee34583): 3,526,679 bytes gzipped (3444.02 KB), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised from 1458.2 to 1458.3 KB. The growth is the helper that carries the opening position into the deeper steps, outside the start-up files. Under the standing approval of 2026-10-10.' +
+      '\n\nThe small-body marks following the tier (D-R4-877-CI-02): raised from 3444.1 to 3444.5 KB, the production build of the branch by CI (head 136eea3e1): 3,527,124 bytes gzipped (3444.46 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised from 1458.3 to 1458.7 KB. The growth is the low-tier words and drawing helpers outside the start-up files. Under the standing approval of 2026-10-10.',
   },
 ];
 

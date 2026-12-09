@@ -4,31 +4,31 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 2090.6,
+        "kb": 2093.3,
         "requests": 124
       },
       "sandbox": {
-        "kb": 2090.6,
+        "kb": 2093.3,
         "requests": 124
       },
       "kepler": {
-        "kb": 2653.2,
+        "kb": 2655.9,
         "requests": 157
       },
       "transit": {
-        "kb": 2658.4,
+        "kb": 2661.0,
         "requests": 157,
-        "toolKb": 3100.9,
+        "toolKb": 3103.6,
         "toolRequests": 184
       },
       "power-law": {
-        "kb": 2618.5,
+        "kb": 2621.2,
         "requests": 157,
-        "toolKb": 2888.7,
+        "toolKb": 2891.3,
         "toolRequests": 165
       },
       "largest-lesson": {
-        "kb": 3113.6,
+        "kb": 3116.3,
         "requests": 169
       },
       "teaching": {
@@ -44,11 +44,11 @@
         "requests": 48
       },
       "figure": {
-        "kb": 2394.6,
+        "kb": 2397.3,
         "requests": 145
       },
       "experiments": {
-        "kb": 1146.5,
+        "kb": 1150.4,
         "requests": 65
       },
       "observatory": {
@@ -68,7 +68,7 @@
         "requests": 10
       },
       "studio": {
-        "kb": 1032.3,
+        "kb": 1036.1,
         "requests": 54
       },
       "composer": {
@@ -130,31 +130,31 @@
     },
     "build": {
       "front-door": {
-        "kb": 593.7,
+        "kb": 594.1,
         "requests": 66
       },
       "sandbox": {
-        "kb": 593.7,
+        "kb": 594.1,
         "requests": 66
       },
       "kepler": {
-        "kb": 841.3,
+        "kb": 841.8,
         "requests": 87
       },
       "transit": {
-        "kb": 848.8,
+        "kb": 849.3,
         "requests": 87,
-        "toolKb": 1119.6,
+        "toolKb": 1120.1,
         "toolRequests": 109
       },
       "power-law": {
-        "kb": 818.6,
+        "kb": 819.1,
         "requests": 87,
-        "toolKb": 996.7,
+        "toolKb": 997.2,
         "toolRequests": 92
       },
       "largest-lesson": {
-        "kb": 1109.9,
+        "kb": 1110.4,
         "requests": 95
       },
       "teaching": {
@@ -170,11 +170,11 @@
         "requests": 2
       },
       "figure": {
-        "kb": 739.2,
+        "kb": 739.7,
         "requests": 68
       },
       "experiments": {
-        "kb": 311.1,
+        "kb": 311.3,
         "requests": 4
       },
       "observatory": {
@@ -194,7 +194,7 @@
         "requests": 4
       },
       "studio": {
-        "kb": 235.4,
+        "kb": 235.6,
         "requests": 3
       },
       "composer": {

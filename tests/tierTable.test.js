@@ -25,6 +25,7 @@ import {
   renderOverrides,
   renderScale,
   setTier,
+  smallBodyMarks,
 } from '../js/quality.js';
 import {
   lodFor,
@@ -49,6 +50,12 @@ import { Planet, StarObject, stars, setStateReference } from '../js/physics.js';
 import '../js/bodyDraw.js';
 import { trailSampleInterval } from '../js/engine/state.js';
 import { DRAWN } from '../js/blackHole/render.js';
+import { state as appState } from '../js/appState.js';
+import { Asteroid, Comet, Debris, StarObject } from '../js/physics.js';
+import { setStateReference } from '../js/physics.js';
+import { setBodyList, setLiveBodyCount } from '../js/engine/state.js';
+import { auToSim } from '../js/constants.js';
+import '../js/bodyDraw.js';
 
 const DOC = 'OFFLINE_AND_LOW_END.md';
 
@@ -95,18 +102,28 @@ function keyProblems(name, tier, code, doc) {
 }
 
 /**
- * The low tier's override keys that js/render.js never reads through q(): a
- * value in renderOverrides() that nothing asks for changes nothing, so the
- * table must not call it an effect that is off.
+ * The low tier's override keys that nothing reads. A value in renderOverrides()
+ * that nothing asks for changes nothing, so the table must not call it an
+ * effect that is off. A key is read when js/render.js asks for it through q(),
+ * or when the table names the function that reads it (`renderOverridesReadBy`)
+ * and the source bears that out: the function reads the key from
+ * renderOverrides() and every file the table lists calls it.
  */
-function unreadOverrides() {
-  const source = readFileSync(
-    new URL('../js/render.js', import.meta.url),
-    'utf8'
-  );
+function unreadOverrides(table) {
+  const read = path =>
+    readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const source = read('js/render.js');
   setTier('low');
   const keys = Object.keys(renderOverrides());
-  return keys.filter(key => !source.includes(`q('${key}')`));
+  return keys.filter(key => {
+    if (source.includes(`q('${key}')`)) return false;
+    const by = table.renderOverridesReadBy?.[key];
+    if (!by) return true;
+    return !(
+      read('js/quality.js').includes(`renderOverrides()?.${key}`) &&
+      by.callers.every(file => read(file).includes(`${by.reader}()`))
+    );
+  });
 }
 
 const table = readTable();
@@ -128,7 +145,7 @@ describe('the tier table in OFFLINE_AND_LOW_END.md', () => {
       );
       expect(problems).toEqual([]);
       if (name === 'renderOverrides')
-        expect(unreadOverrides()).toEqual(table.renderOverridesUnread);
+        expect(unreadOverrides(table)).toEqual(table.renderOverridesUnread);
     }
   );
 
@@ -167,6 +184,95 @@ describe('the tier table in OFFLINE_AND_LOW_END.md', () => {
     expect(DRAWN.stops).toEqual(table.blackHole.stops);
     expect(DRAWN.streaks).toEqual(table.blackHole.streaks);
     expect(DRAWN.wedges).toEqual(table.blackHole.wedges);
+  });
+
+  test('comets, asteroids and debris are drawn as the table says at each tier', () => {
+    setStateReference(appState);
+    appState.pan = { x: 0, y: 0 };
+    appState.frameOffset = { x: 0, y: 0 };
+    appState.selectedObject = null;
+    const sun = new StarObject({ x: 0, y: 0 }, { x: 0, y: 0 }, 1);
+    sun.alive = true;
+    setBodyList('stars', [sun]);
+    setLiveBodyCount(1);
+    try {
+      const probes = Object.fromEntries(
+        Object.entries(table.smallBodyDrawing.probes).map(([name, p]) => {
+          const make = {
+            Asteroid: () => new Asteroid({ x: 100, y: 0 }, { x: 0, y: 1 }, 1),
+            Debris: () =>
+              new Debris({ x: 100, y: 0 }, { x: 0, y: 1 }, p.fragments),
+            Comet: () => {
+              const c = new Comet(
+                { x: auToSim(p.au ?? 1), y: 0 },
+                { x: 0, y: 1 },
+                0.05
+              );
+              c.tailLength = p.tailLength;
+              return c;
+            },
+          }[p.family]();
+          make.alive = true;
+          return [name, { make, zoom: p.zoom }];
+        })
+      );
+      const drawn = tier => {
+        setTier(tier);
+        return Object.fromEntries(
+          Object.entries(probes).map(([name, { make, zoom }]) => {
+            appState.zoom = zoom;
+            const ops = {};
+            const ctx = new Proxy(
+              {},
+              {
+                get: (_, k) => {
+                  // A gradient is counted as the call that made it.
+                  if (
+                    k === 'createRadialGradient' ||
+                    k === 'createLinearGradient'
+                  )
+                    return () => {
+                      ops[k] = (ops[k] || 0) + 1;
+                      return { addColorStop() {} };
+                    };
+                  return () => {
+                    if (k !== 'save' && k !== 'restore')
+                      ops[k] = (ops[k] || 0) + 1;
+                  };
+                },
+                set: () => true,
+              }
+            );
+            make.draw(ctx);
+            return [name, ops];
+          })
+        );
+      };
+      const got = { low: drawn('low'), full: drawn('full') };
+      expect(got.low).toEqual(
+        Object.fromEntries(
+          Object.entries(table.smallBodyDrawing.probes).map(([n, p]) => [
+            n,
+            p.low,
+          ])
+        )
+      );
+      expect(got.full).toEqual(
+        Object.fromEntries(
+          Object.entries(table.smallBodyDrawing.probes).map(([n, p]) => [
+            n,
+            p.full,
+          ])
+        )
+      );
+      expect(table.smallBodyDrawing.smallBodyMarks).toEqual({
+        low: atTier('low', smallBodyMarks),
+        full: atTier('full', smallBodyMarks),
+      });
+    } finally {
+      setBodyList('stars', []);
+      setLiveBodyCount(0);
+    }
   });
 
   test('an undocumented key is named in the failure', () => {

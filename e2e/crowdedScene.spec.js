@@ -30,7 +30,7 @@ import { LABEL_CAP } from '../js/bodyLabels.js';
 
 const SCENES = ['star-cluster', 'kuiper-belt'];
 const WIDTHS = [1366, 375];
-// The tier test also takes the solar system: comets, asteroids and its own marks.
+// The tier test also takes the solar system: comets and asteroids, whose marks the low tier does not draw (the bodies must not move).
 const TIER_SCENES = [...SCENES, 'solar-system'];
 const record = (scene, width) =>
   loadRecord(`tests/fixtures/scene-records/${scene}-midnight-${width}.json`);
@@ -166,6 +166,7 @@ test.describe('the tiers', () => {
           'gas_giants',
           'asteroids',
           'comets',
+          'debris',
           'neutron_stars',
           'white_dwarfs',
           'galaxies',

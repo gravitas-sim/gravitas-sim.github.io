@@ -3,7 +3,9 @@
 // js/i18n/{en,es}.smalllook.js, fetched on the first such selection and not at
 // start-up. Walked here in a cold page, in both languages: nothing is fetched
 // before the selection, the card opens with its notes (never a raw key), and
-// the canvas description says the same.
+// the canvas description says the same. The cases above are the full tier's
+// words (the marks are drawn there); the low tier draws the three families as
+// they were before the marks, and its rows say so and name none of them.
 import { test, expect } from './fixtures.js';
 
 test.beforeEach(async ({ page }) => {
@@ -48,7 +50,7 @@ for (const locale of ['en', 'es']) {
       page.on('request', r => {
         if (/smalllook\.js/.test(r.url())) fetched.push(r.url());
       });
-      await app.boot();
+      await app.boot({ qualityTier: 'full' });
       await page.evaluate(async lang => {
         const i18n = await import('/js/i18n/index.js');
         await i18n.setLocale(lang, { persist: false });
@@ -115,7 +117,7 @@ for (const locale of ['en', 'es']) {
     page,
     app,
   }) => {
-    await app.boot();
+    await app.boot({ qualityTier: 'full' });
     await app.loadScenario('solar-system');
     await page.evaluate(async lang => {
       const i18n = await import('/js/i18n/index.js');
@@ -164,6 +166,106 @@ for (const locale of ['en', 'es']) {
       (await import('/js/canvasSummary.js')).summaryText()
     );
     expect(text).toContain(burstLine);
+    expect(text).not.toMatch(/inspector\.small\./);
+  });
+}
+
+// The low tier: the same bodies, the plain drawing, and words that say so.
+const LOW_CASES = [
+  {
+    kind: 'comet',
+    list: 'comets',
+    type: 'Comet',
+    en: [
+      'Coma and tails are modeled from sunlight',
+      'At the low tier a tail is drawn whenever the comet is warm',
+    ],
+    es: [
+      'La coma y las colas se modelan a partir de la luz de la estrella',
+      'En el nivel bajo se dibuja una cola siempre que el cometa esté caliente',
+    ],
+  },
+  {
+    kind: 'asteroid',
+    list: 'asteroids',
+    type: 'Asteroid',
+    en: ['at the low tier every asteroid is drawn as a plain round dot'],
+    es: [
+      'en el nivel bajo todo asteroide se dibuja como un punto redondo liso',
+    ],
+  },
+];
+const MARK_CLAIMS = {
+  en: /five-edged|cluster of specks|short stroke|cube root|at least 6 px/,
+  es: /cinco lados|racimo|trazo corto|raíz cúbica|al menos 6 px/,
+};
+
+for (const locale of ['en', 'es']) {
+  for (const c of LOW_CASES) {
+    test(`${c.kind}: at the low tier the rows describe the plain drawing (${locale})`, async ({
+      page,
+      app,
+    }) => {
+      await app.boot({ qualityTier: 'low' });
+      await page.evaluate(async lang => {
+        const i18n = await import('/js/i18n/index.js');
+        await i18n.setLocale(lang, { persist: false });
+      }, locale);
+      await app.loadScenario('solar-system');
+      await page.evaluate(
+        async ([list, type]) => {
+          const physics = await import('/js/physics.js');
+          const gate = await import('/js/inspectorGate.js');
+          gate.showObjectInspector(physics[list][0], type);
+        },
+        [c.list, c.type]
+      );
+      const details = page.locator('#detailsTab');
+      for (const text of c[locale]) await expect(details).toContainText(text);
+      const card = await page.locator('#objectInspector').innerText();
+      expect(card).not.toMatch(MARK_CLAIMS[locale]);
+      expect(card).not.toMatch(/inspector\.small\./);
+      await expect
+        .poll(async () =>
+          page.evaluate(async () =>
+            (await import('/js/canvasSummary.js')).summaryText()
+          )
+        )
+        .toContain(c[locale][0]);
+    });
+  }
+
+  test(`debris at the low tier is described as one plain dot (${locale})`, async ({
+    page,
+    app,
+  }) => {
+    await app.boot({ qualityTier: 'low' });
+    await app.loadScenario('solar-system');
+    await page.evaluate(async lang => {
+      const i18n = await import('/js/i18n/index.js');
+      await i18n.setLocale(lang, { persist: false });
+      const physics = await import('/js/physics.js');
+      const ui = await import('/js/ui.js');
+      ui.state.user_has_interacted = true;
+      const piece = new physics.Debris({ x: 50, y: 50 }, { x: 0, y: 0 }, 8);
+      piece.alive = true;
+      physics.debris.push(piece);
+    }, locale);
+    const line =
+      locale === 'en'
+        ? 'At the low tier debris is drawn as one plain dot'
+        : 'En el nivel bajo los restos se dibujan como un solo punto liso';
+    await expect
+      .poll(async () =>
+        page.evaluate(async () =>
+          (await import('/js/canvasSummary.js')).summaryText()
+        )
+      )
+      .toContain(line);
+    const text = await page.evaluate(async () =>
+      (await import('/js/canvasSummary.js')).summaryText()
+    );
+    expect(text).not.toMatch(MARK_CLAIMS[locale]);
     expect(text).not.toMatch(/inspector\.small\./);
   });
 }

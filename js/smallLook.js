@@ -17,7 +17,13 @@ import { state } from './appState.js';
 import { t, registerMessages } from './i18n/index.js';
 import { formatNumber, grouped } from './format.js';
 import { particles, accretion_disk_particles, debris } from './physics.js';
-import { TAIL_MIN_PX, TAIL_CAP_PX, TAIL_FLOOR_RADII } from './bodyVisuals.js';
+import {
+  TAIL_MIN_PX,
+  TAIL_CAP_PX,
+  TAIL_FLOOR_RADII,
+  LOD_POINT_MAX_PX,
+} from './bodyVisuals.js';
+import { smallBodyMarks } from './quality.js';
 
 let words = null;
 let retryAt = 0;
@@ -65,35 +71,42 @@ export function smallNotes(o, cometState) {
     loadSmallLook().catch(() => {});
     return [];
   }
-  if (o.kind === 'Asteroid') return [t('inspector.small.asteroid')];
+  // The low tier does not draw the marks (js/quality.js smallBodyMarks), so its
+  // rows say what it does draw and claim none of them.
+  const marks = smallBodyMarks();
+  if (o.kind === 'Asteroid')
+    return [
+      t(marks ? 'inspector.small.asteroid' : 'inspector.small.asteroidLow'),
+    ];
   const c = cometState(o);
   const flux = formatNumber(c.flux);
+  const here = {
+    star: c.star?.name || t('summary.unnamedBody'),
+    au: formatNumber(c.au),
+    flux,
+    activity: formatNumber(c.activity),
+    px: formatNumber(c.px),
+    min: marks ? TAIL_MIN_PX : LOD_POINT_MAX_PX,
+  };
   const now = !c.star
     ? t('inspector.small.cometNoStar')
     : c.activity <= 0
-      ? t('inspector.small.cometCold', {
-          star: c.star.name || t('summary.unnamedBody'),
-          au: formatNumber(c.au),
-          flux,
-        })
+      ? t('inspector.small.cometCold', here)
       : t(
-          c.shown ? 'inspector.small.cometTail' : 'inspector.small.cometShort',
-          {
-            star: c.star.name || t('summary.unnamedBody'),
-            au: formatNumber(c.au),
-            flux,
-            activity: formatNumber(c.activity),
-            px: formatNumber(c.px),
-            min: TAIL_MIN_PX,
-          }
+          c.shown
+            ? 'inspector.small.cometTail'
+            : marks
+              ? 'inspector.small.cometShort'
+              : 'inspector.small.cometPlain',
+          here
         );
   return [
     t('inspector.small.comet'),
     now,
-    t('inspector.small.tailLength', {
+    t(marks ? 'inspector.small.tailLength' : 'inspector.small.tailLengthLow', {
       cap: TAIL_CAP_PX,
       floor: TAIL_FLOOR_RADII,
-      min: TAIL_MIN_PX,
+      min: marks ? TAIL_MIN_PX : LOD_POINT_MAX_PX,
     }),
   ];
 }
@@ -122,7 +135,15 @@ export function sceneNotes() {
     return [];
   }
   return [
-    ...(pieces ? [t('inspector.small.debris')] : []),
+    ...(pieces
+      ? [
+          t(
+            smallBodyMarks()
+              ? 'inspector.small.debris'
+              : 'inspector.small.debrisLow'
+          ),
+        ]
+      : []),
     ...(bursts ? [t('inspector.small.bursts', { n: grouped(bursts) })] : []),
     ...(tracers ? [t('inspector.small.tracers', { n: grouped(tracers) })] : []),
   ];
