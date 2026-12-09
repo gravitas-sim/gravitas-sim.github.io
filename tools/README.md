@@ -153,7 +153,8 @@ current, and the orchestrator checks it.
 | `index-fragments.mjs` | The panels index.html no longer carries, and where each one went |  |
 | `inference-bench.mjs` | npm run bench:inference - how long a fit takes in its Workers, and what the | `npm run bench:inference` |
 | `inference-cases.mjs` | The cases the inference core is validated and timed on |  |
-| `inference-validate.mjs` | npm run validate:inference - what the inference core recovers, and how often | `npm run validate:inference` |
+| `inference-validate.mjs` | npm run validate:inference - what the inference core recovers, and how often; the real-data line names the parameters of each fit warning, and the JSON keeps the warning codes and adds `warningDetails` | `npm run validate:inference` |
+| `inference-warnings.mjs` | The validator's warning labels: the parameter pair and correlation each fit warning carried, with the model's own parameter names | imported by `inference-validate.mjs` |
 | `injection-validate.mjs` | Completeness by injection against its committed thresholds (Prompt 184) | `npm run injection:validate` |
 | `instructor-digest-audit.mjs` | Prove the freshness digest covers everything the build reads | `npm run instructors:audit` |
 | `instructor-fixture.mjs` | Is the disposable instructor fixture the one these sources would build? |  |

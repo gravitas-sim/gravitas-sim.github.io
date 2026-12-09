@@ -34,6 +34,8 @@ import { fileURLToPath } from 'node:url';
 
 import { fitOnce, profileTask } from '../js/inference/infer.js';
 import { CASES, EXPOSURE } from './inference-cases.mjs';
+import { warningDetail, warningLabel } from './inference-warnings.mjs';
+import { MODELS } from '../js/inference/models.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const argv = process.argv.slice(2);
@@ -203,6 +205,8 @@ async function realData() {
     beta: fit.redNoise?.beta ?? null,
     residualRmsPpm: fit.residualRms * 1e6,
     warnings: fit.warnings.map(w => w.code),
+    // Additive: the parameters each warning named, for the text report.
+    warningDetails: fit.warnings.map(warningDetail),
     rows: published.map(p => {
       const g = get(p.name);
       const sigmaStated = g.sigma;
@@ -262,7 +266,7 @@ for (const r of report.cases) {
 const R = report.real;
 if (R)
   console.log(
-    `\nHD 209458 b, TESS sector 56: reduced chi-square ${R.reducedChi2.toFixed(2)}, beta ${fmt(R.beta, 2)}, residual rms ${R.residualRmsPpm.toFixed(0)} ppm; ${R.warnings.join(', ')}`
+    `\nHD 209458 b, TESS sector 56: reduced chi-square ${R.reducedChi2.toFixed(2)}, beta ${fmt(R.beta, 2)}, residual rms ${R.residualRmsPpm.toFixed(0)} ppm; ${R.warningDetails.map(d => warningLabel(d, MODELS['transit-quadratic'])).join('; ')}`
   );
 for (const r of R?.rows || []) {
   console.log(
