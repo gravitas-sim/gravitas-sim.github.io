@@ -122,7 +122,7 @@ export const REF = {
   sunJupiterSemiAmplitudeMs: 12.5,
   sunJupiterSignatureAt10pcMicroarcsec: 497,
 
-  // Kopparapu et al. (2013) ApJ 765, 131 with the 2014 erratum (ApJ 787, L29).
+  // Kopparapu et al. (2013) ApJ 765, 131 with its erratum (ApJ 770, 82).
   // Conservative habitable zone of the Sun for a 1 Earth-mass planet, as the
   // prescription is usually quoted.
   sunHzInnerAU: 0.99,

@@ -73,7 +73,7 @@ export default async function run({ habitability, trappist, add }) {
     unit: 'S_eff',
     tolerance: 1e-12,
     why: 'At T_eff = 5780 K every term of the quartic vanishes and only the constant survives, so this checks the tabulated coefficient against the published one exactly.',
-    source: 'Kopparapu et al. (2014) ApJ 787, L29 (erratum)',
+    source: 'Kopparapu et al. (2013) ApJ 765, 131, erratum ApJ 770, 82',
   });
 
   add({
@@ -87,7 +87,7 @@ export default async function run({ habitability, trappist, add }) {
     expected: 0.3507,
     unit: 'S_eff',
     tolerance: 1e-12,
-    source: 'Kopparapu et al. (2014) ApJ 787, L29 (erratum)',
+    source: 'Kopparapu et al. (2013) ApJ 765, 131, erratum ApJ 770, 82',
     why: 'As for the inner edge: at T_eff = 5780 K the quartic collapses to its constant term, so this compares the stored coefficient directly against the published one.',
   });
 
@@ -104,7 +104,7 @@ export default async function run({ habitability, trappist, add }) {
     unit: 'AU',
     tolerance: 2e-2,
     why: 'The prescription is usually quoted for the Sun as 0.99 to 1.70 AU, rounded to two figures. Evaluating the erratum coefficients exactly gives 0.981 AU, 1% below the rounded quote; 2% accommodates that without accommodating a wrong coefficient, which would move the edge by tens of percent.',
-    source: 'Kopparapu et al. (2013, 2014)',
+    source: 'Kopparapu et al. (2013) ApJ 765, 131, with its erratum',
   });
 
   add({
@@ -115,7 +115,7 @@ export default async function run({ habitability, trappist, add }) {
     expected: REF.sunHzOuterAU,
     unit: 'AU',
     tolerance: 2e-2,
-    source: 'Kopparapu et al. (2013, 2014)',
+    source: 'Kopparapu et al. (2013) ApJ 765, 131, with its erratum',
     why: 'As above; the exact evaluation gives 1.689 AU against the quoted 1.70.',
   });
 
@@ -138,7 +138,7 @@ export default async function run({ habitability, trappist, add }) {
       habitability.habitableZoneStatus(0.723, sunHz).status,
     expected: 'inside/inner',
     why: "The result that makes the investigation worth teaching, and the one that catches an outer edge placed by intuition rather than by the model. Kopparapu's maximum-greenhouse edge is at 1.69 AU, beyond Mars: by insolation alone Mars is in the habitable zone. It is not habitable, and the reason has nothing to do with how much sunlight it gets. Venus, at 0.723 AU, is inside the inner edge - which is the half of the Solar System comparison the intuition does get right.",
-    source: 'Kopparapu et al. (2013, 2014)',
+    source: 'Kopparapu et al. (2013) ApJ 765, 131, with its erratum',
   });
 
   add({

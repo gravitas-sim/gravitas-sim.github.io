@@ -69,8 +69,12 @@ export const distanceForInsolation = (luminositySolar, insolation) =>
 
 // --- Habitable zone boundaries -----------------------------------------------
 
-// Kopparapu et al. (2013), ApJ 765, 131, with the coefficients from the 2014
-// erratum (ApJ 787, L29), for a 1 Earth-mass planet. Each boundary is an
+// Kopparapu et al. (2013), ApJ 765, 131, with the corrected coefficients of
+// its erratum, ApJ 770, 82 (doi:10.1088/0004-637X/770/1/82), for a 1 Earth-mass
+// planet. This is not the 2014 planetary-mass table of Kopparapu et al. (2014),
+// ApJ 787, L29, whose Sun values differ (runaway greenhouse 1.107 Earths of
+// starlight, inner edge 0.95044325 AU, against 1.0385 and 0.98128859 AU here).
+// Each boundary is an
 // effective stellar flux S_eff, in Earth units, expressed as a quartic in
 // T* = T_eff - 5780 K:
 //
