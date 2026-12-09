@@ -65,10 +65,14 @@ export function createCosmology({ H0, Om, OL }) {
     return Math.sqrt(Om * x * x * x + Ok0 * x * x + OL);
   };
   const panels = z => Math.max(1, Math.ceil(Math.log1p(z) / 0.25));
+  // A nonfinite z has no panel count: NaN is answered NaN (it used to fall
+  // through as 0) and +Infinity, which would be an infinite panel count, as NaN.
   const integ = (g, z) =>
-    z > 0
-      ? gl(u => g(Math.expm1(u)) * Math.exp(u), 0, Math.log1p(z), panels(z))
-      : 0;
+    Number.isNaN(z) || z === Infinity
+      ? NaN
+      : z > 0
+        ? gl(u => g(Math.expm1(u)) * Math.exp(u), 0, Math.log1p(z), panels(z))
+        : 0;
   const comoving = z => dh * integ(zp => 1 / E(zp), z);
   const transverse = z => {
     const dc = comoving(z);
@@ -164,16 +168,47 @@ export function wedgePoint(cosmology, raDeg, z, ra0 = 180) {
   return { r, x: r * Math.sin(th), y: r * Math.cos(th) };
 }
 
-/** The inverse of wedgePoint: the RA (degrees) and redshift of a point of the wedge. */
+/**
+ * The compute domain of wedgeInverse: redshifts 0 to 1e9. The quadrature takes
+ * about 83 panels there, and in the flat 0.3/0.7 model D_C(1e9) is under a Mpc
+ * short of the particle horizon (14154.8115 Mpc, radiation omitted). The matter
+ * horizon is not assumed: with Om = 0 the distance keeps growing like ln(1+z),
+ * so the bound is on z, and a radius is refused when D_C at this z is below it.
+ */
+export const WEDGE_Z_MAX = 1e9;
+
+/**
+ * The inverse of wedgePoint: the RA (degrees) and redshift of a point (x, y) of
+ * the wedge, in Mpc, x across and y along the line of sight. Negative x and y
+ * are valid (the RA is ra0 + atan2(x, y)). The origin returns z = 0.
+ *
+ * Refuses with a RangeError, and never searches without a bound: x, y or ra0
+ * not a finite number (a call with y missing included), a radius that
+ * overflows, and a radius beyond the distance this cosmology reaches at
+ * WEDGE_Z_MAX (for the flat 0.3/0.7 model, about 14154 Mpc). The search brackets
+ * z by doubling to at most WEDGE_Z_MAX and then bisects 200 times.
+ */
 export function wedgeInverse(cosmology, x, y, ra0 = 180) {
+  if (![x, y, ra0].every(v => typeof v === 'number' && Number.isFinite(v)))
+    throw new RangeError('wedgeInverse needs finite numbers x, y and ra0');
   const r = Math.hypot(x, y);
+  if (!Number.isFinite(r))
+    throw new RangeError('wedgeInverse: the radius overflows');
+  const ra = ra0 + Math.atan2(x, y) / DEG;
+  if (r === 0) return { ra, z: 0 };
   let lo = 0;
   let hi = 1;
-  while (cosmology.comovingDistance(hi) < r) hi *= 2;
+  while (cosmology.comovingDistance(hi) < r) {
+    if (hi >= WEDGE_Z_MAX)
+      throw new RangeError(
+        `wedgeInverse: radius ${r} Mpc is beyond the distance reached at z = ${WEDGE_Z_MAX}`
+      );
+    hi = Math.min(hi * 2, WEDGE_Z_MAX);
+  }
   for (let i = 0; i < 200; i++) {
     const m = (lo + hi) / 2;
     if (cosmology.comovingDistance(m) < r) lo = m;
     else hi = m;
   }
-  return { ra: ra0 + Math.atan2(x, y) / DEG, z: (lo + hi) / 2 };
+  return { ra, z: (lo + hi) / 2 };
 }
