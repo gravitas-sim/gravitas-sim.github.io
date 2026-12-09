@@ -5,7 +5,8 @@
 // arrangement. It is deliberately small and deliberately quiet: nothing here
 // blocks start-up, nothing here shows a banner, and a browser without service
 // workers - or a page opened over file:// - simply does not get offline support
-// and is not told about it.
+// and is not told about it. The one exception is the one-time signal that the
+// first install has finished (announceReady).
 //
 // Registered after the first frame rather than during boot. Installing means
 // fetching 5.5MB, and doing that while the application is still building its
@@ -161,6 +162,28 @@ export function installIdle() {
 }
 
 /**
+ * Say, once, that the app can now be opened without a connection.
+ *
+ * Asked only by the page whose worker has just claimed it from nothing (the
+ * first install). The worker's own status reply is the judge: absent, late or
+ * false is "not known", and not known says nothing. The words are not this
+ * module's: the coordinator passes in `ready` (js/notify.js, the shared toast:
+ * a polite live region, no focus, no sound, reduced-motion safe). Nothing is
+ * stored.
+ *
+ * @param {?Function} ready - Says it, in the reader's language
+ */
+async function announceReady(ready) {
+  const reply = await cacheStatus();
+  if (!reply || reply.coreComplete !== true) return;
+  try {
+    ready?.();
+  } catch {
+    /* a signal that cannot be shown is not shown; the install is fine */
+  }
+}
+
+/**
  * Show the update badge, and wire its two buttons.
  *
  * Called once, when a version is actually waiting. Nothing is created up front:
@@ -204,9 +227,11 @@ function showUpdateBadge() {
 /**
  * Register the worker. Safe to call once, from main.js, after the first frame.
  *
+ * @param {object} [options]
+ * @param {Function} [options.ready] - Says that the first install has finished
  * @returns {Promise<void>} Resolves when registration has been attempted
  */
-export async function initOffline() {
+export async function initOffline({ ready } = {}) {
   if (!('serviceWorker' in navigator)) return;
   // A worker cannot be registered from file:// and will not be from a test
   // harness that has opted out.
@@ -234,9 +259,19 @@ export async function initOffline() {
     // first visit. So the reload is conditional on there having been a
     // controller to replace.
     let controlled = Boolean(navigator.serviceWorker.controller);
+    // A first install: this page opened with no worker anywhere (a forced
+    // reload is uncontrolled too, but its registration has an active worker).
+    // Worked out now because after the claim the new worker is the active one;
+    // derived from the registration, so nothing is stored.
+    let firstInstall = !controlled && !registration.active;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (!controlled) {
         controlled = true;
+        // The claim that ends a first install: the app is now available offline.
+        if (firstInstall) {
+          firstInstall = false;
+          announceReady(ready);
+        }
         return;
       }
       reloadOnce();
@@ -270,11 +305,21 @@ export async function initOffline() {
         // A worker that fails to install is a version that will not activate,
         // which is the core-precache guarantee doing its job. Worth saying so:
         // silence here looks identical to no update being available.
+        // An upgrade that fails leaves the current version whole; a first
+        // install that fails leaves none, so it must not claim one.
         if (installing.state === 'redundant' && !registration.waiting) {
-          console.warn(
-            '[gravitas] a new version failed to install and was discarded; ' +
-              'the current one is still complete.'
-          );
+          if (registration.active || navigator.serviceWorker.controller) {
+            console.warn(
+              '[gravitas] a new version failed to install and was discarded; ' +
+                'the current one is still complete.'
+            );
+          } else {
+            console.warn(
+              '[gravitas] the offline copy could not be completed and was ' +
+                'discarded; the page works as usual, and the next visit will ' +
+                'try to install it again.'
+            );
+          }
         }
       });
     });
