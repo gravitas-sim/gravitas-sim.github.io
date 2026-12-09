@@ -52,9 +52,9 @@
 //
 // Each scenario's line reports the mean frame time over the whole --seconds
 // window and, beside it, the p50, p95 and maximum of the individual frame
-// times (the gaps between animation frames) over the frames after a one second
-// warm-up, by nearest rank, with that frame count: `frame p50 .. p95 .. max ..
-// over N frames`. With --seconds 1 or less no frame is left after the warm-up
+// times (the gaps between animation frames) over the frames that begin after a
+// one second warm-up, by nearest rank, with that frame count: `frame p50 ..
+// p95 .. max .. over N frames`. With --seconds 1 or less no frame is left after the warm-up
 // and the percentiles read n/a. --json adds `framePercentiles` to each result
 // ({ frames, warmupMs, p50, p95, max }, milliseconds). The mean and every
 // threshold in tools/perf-thresholds.json are unchanged by it.
@@ -87,6 +87,7 @@ import {
   MAX_TRACE_BYTES,
   TRACE_CATEGORIES,
   framePercentiles,
+  framesAfterWarmup,
   summarizeLoaf,
   summarizeTrace,
   traceEvents,
@@ -376,8 +377,8 @@ async function main() {
           const tick = now => {
             stats.total += now - last;
             stats.frames++;
-            // Each frame's own time, and when in the window it ended.
-            stats.times.push([now - started, now - last]);
+            // Each frame's own time, and when in the window it began.
+            stats.times.push([last - started, now - last]);
             last = now;
             if (now - started < seconds * 1000) requestAnimationFrame(tick);
             else done();
@@ -404,9 +405,7 @@ async function main() {
       { key, seconds }
     );
     row.framePercentiles = {
-      ...framePercentiles(
-        row.times.filter(([at]) => at >= WARMUP_MS).map(([, dt]) => dt)
-      ),
+      ...framePercentiles(framesAfterWarmup(row.times, WARMUP_MS)),
       warmupMs: WARMUP_MS,
     };
     delete row.times;

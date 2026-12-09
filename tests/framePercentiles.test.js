@@ -2,7 +2,11 @@
 // The probe itself needs a browser and is not run in CI.
 
 import { describe, test, expect } from '@jest/globals';
-import { framePercentiles, nearestRank } from '../tools/perf-trace.mjs';
+import {
+  framePercentiles,
+  framesAfterWarmup,
+  nearestRank,
+} from '../tools/perf-trace.mjs';
 
 describe('nearestRank', () => {
   test('one frame is every percentile', () => {
@@ -47,12 +51,30 @@ describe('framePercentiles', () => {
     });
   });
 
-  test('no frames gives nulls', () => {
+  test('no frames gives nulls; the warm-up drops frames that began in it', () => {
     expect(framePercentiles([])).toEqual({
       frames: 0,
       p50: null,
       p95: null,
       max: null,
     });
+    // A one second window at 100 fps: every frame, the last one included,
+    // began before the one second warm-up ended.
+    const oneSecond = Array.from({ length: 100 }, (_, i) => [i * 10, 10]);
+    expect(framesAfterWarmup(oneSecond, 1000)).toEqual([]);
+    expect(framePercentiles(framesAfterWarmup(oneSecond, 1000)).frames).toBe(0);
+
+    // A 600 ms stall from 700 to 1300 ms is warm-up, not a slow frame after it.
+    const window = [
+      [0, 16],
+      [700, 600],
+      [1300, 16],
+      [1316, 17],
+      [1333, 18],
+    ];
+    expect(framesAfterWarmup(window, 1000)).toEqual([16, 17, 18]);
+    expect(framePercentiles(framesAfterWarmup(window, 1000)).max).toBe(18);
+    // A frame that begins exactly at the boundary is kept.
+    expect(framesAfterWarmup([[1000, 5]], 1000)).toEqual([5]);
   });
 });
