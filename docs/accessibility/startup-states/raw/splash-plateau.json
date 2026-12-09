@@ -1,0 +1,53 @@
+{
+ "note": "dist, 1280x900, English, read at about 2.0 s when the splash and its wordmark are at full opacity. ratio = WCAG 2.1 contrast of the wordmark colour on the splash background (text-shadow not counted); the wordmark is 102.4 px, 600 weight, so the large-text 3:1 applies and 4.5:1 is shown too.",
+ "themes": [
+  {
+   "theme": "midnight",
+   "t": 2017,
+   "fg": "rgb(34, 211, 238)",
+   "wop": "1",
+   "sop": "1",
+   "bg": "rgb(0, 1, 5)",
+   "fs": "102.4px",
+   "fw": "600",
+   "shadow": "rgb(34, 211, 238) 0px 0px 25px",
+   "ratio": 11.54
+  },
+  {
+   "theme": "deep",
+   "t": 2025,
+   "fg": "rgb(56, 189, 248)",
+   "wop": "1",
+   "sop": "1",
+   "bg": "rgb(7, 8, 15)",
+   "fs": "102.4px",
+   "fw": "600",
+   "shadow": "rgb(56, 189, 248) 0px 0px 25px",
+   "ratio": 9.33
+  },
+  {
+   "theme": "observatory",
+   "t": 2025,
+   "fg": "rgb(251, 113, 133)",
+   "wop": "1",
+   "sop": "1",
+   "bg": "rgb(12, 6, 5)",
+   "fs": "102.4px",
+   "fw": "600",
+   "shadow": "rgb(251, 113, 133) 0px 0px 25px",
+   "ratio": 7.47
+  },
+  {
+   "theme": "daylight",
+   "t": 2018,
+   "fg": "rgb(2, 105, 159)",
+   "wop": "1",
+   "sop": "1",
+   "bg": "rgb(238, 242, 249)",
+   "fs": "102.4px",
+   "fw": "600",
+   "shadow": "rgb(2, 105, 159) 0px 0px 25px",
+   "ratio": 5.31
+  }
+ ]
+}
