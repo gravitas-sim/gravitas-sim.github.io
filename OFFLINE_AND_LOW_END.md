@@ -715,7 +715,7 @@ The trace bucket rules are unit-tested on synthetic traces
 
 **Frame-time percentiles.** Beside the mean, the probe keeps each frame's own
 time (the gap between animation frames) and reports the p50, p95 and maximum
-over the frames after a one second warm-up, by nearest rank (the value at rank
+over the frames that begin after a one second warm-up, by nearest rank (the value at rank
 ceil(p/100 x n) of the sorted times, always a measured frame), with the number
 of frames used: `frame p50 7.50ms, p95 25.60ms, max 30.30ms over 214 frames`.
 `--json` adds `framePercentiles` (`frames`, `warmupMs`, `p50`, `p95`, `max`) to
