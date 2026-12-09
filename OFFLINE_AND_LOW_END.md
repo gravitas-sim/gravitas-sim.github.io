@@ -313,9 +313,11 @@ lesson number; the Observatory's fit panel states its own reduction. Not
 adopted, and unchanged: the mission lab's transfer grid and the fixed-count
 Monte Carlos of the visual-binary and orbit fits.
 
-**Effects off** — object lensing, lensing quality, gravitational-wave overlay,
-and the accretion disc. Each is a full-screen or per-body pass an integrated GPU
-pays for in fill rate. Applied as a read-time override, never written into
+**Effects off** — object lensing, lensing quality and the gravitational-wave
+overlay. Each is a full-screen or per-body pass an integrated GPU pays for in
+fill rate. (`renderOverrides()` also returns `show_accretion_disk: false`, which
+nothing reads: the low tier draws the accretion disc plainly instead, with fewer
+colour stops and no streaks.) Applied as a read-time override, never written into
 `SETTINGS`: writing them would destroy the reader's own choice the first time a
 machine dipped below the threshold.
 
@@ -370,6 +372,7 @@ population stay the full tier's. At the low tier the style is always schematic
     },
     "full": null
   },
+  "renderOverridesUnread": ["show_accretion_disk"],
   "populationCaps": {
     "low": {
       "num_asteroids": 40,
@@ -395,7 +398,10 @@ population stay the full tier's. At the low tier the style is always schematic
 ```
 <!--/tier-table-->
 
-Reading the block: `null` is "no override or cap at this tier". `detailCap` is
+Reading the block: `null` is "no override or cap at this tier".
+`renderOverridesUnread` names the override keys that `q()` in `js/render.js`
+never asks for, so the value the tier gives them changes nothing; the test finds
+them in the source, and an override that is read cannot stay on the list. `detailCap` is
 the highest level of detail `lodFor` (`js/bodyVisuals.js`) returns for a body of
 any size (levels are `point` under 3 px of drawn radius, `shaded` from 3 px,
 `detailed` from 10 px). `glowTrailSprites` is how many sprites a glow trail
@@ -410,7 +416,7 @@ shortened (`trail_length` is not an override; `tests/trailSpan.test.js`).
 | --- | --- | --- | --- |
 | Object lensing (`show_object_lensing`, `lensing_quality`) | the reader's settings | off | `q()` in `js/render.js` |
 | Gravitational-wave overlay (`show_gravitational_waves`) | the reader's setting | off | `q()` in `js/render.js` |
-| Accretion disc (`show_accretion_disk`) | the reader's setting | off | `q()` in `js/render.js` |
+| Accretion disc (`show_accretion_disk`) | the reader's setting | the reader's setting, drawn plainly (see the black hole row below); `renderOverrides()` returns `false` for the key, but nothing reads that value | `physicsSettings.show_accretion_disk` in `js/bodyDraw.js` and `js/engine/blackHole.js` |
 | Lesson wave-front rings (`drawGwWavefronts`) | all crests, a 1.4 px line | the newest 4 crests, 1 px | `js/render.js` |
 | Backing store of the simulation canvas | 1.0, plus the device-pixel ratio up to a pixel budget | 0.7 of the CSS size (49% of the pixels), the ratio and budget not applied | `renderScale`, `js/quality.js` |
 | Background sky | 2600 stars per megapixel | 1000 per megapixel | `STARS_PER_MEGAPIXEL`, `js/bodyDrawSky.js` |
@@ -715,7 +721,7 @@ The trace bucket rules are unit-tested on synthetic traces
 
 **Frame-time percentiles.** Beside the mean, the probe keeps each frame's own
 time (the gap between animation frames) and reports the p50, p95 and maximum
-over the frames after a one second warm-up, by nearest rank (the value at rank
+over the frames that begin after a one second warm-up, by nearest rank (the value at rank
 ceil(p/100 x n) of the sorted times, always a measured frame), with the number
 of frames used: `frame p50 7.50ms, p95 25.60ms, max 30.30ms over 214 frames`.
 `--json` adds `framePercentiles` (`frames`, `warmupMs`, `p50`, `p95`, `max`) to

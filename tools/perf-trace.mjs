@@ -243,6 +243,17 @@ export function nearestRank(values, p) {
 }
 
 /**
+ * The frame times left after a warm-up. `samples` are [start, duration] pairs
+ * in milliseconds, `start` counted from the beginning of the window. A frame is
+ * kept when it began at or after `warmupMs`: a frame that began during the
+ * warm-up (a settling stall that runs past the boundary) is still warm-up.
+ * With a window no longer than the warm-up, no frame is left.
+ */
+export function framesAfterWarmup(samples, warmupMs) {
+  return samples.filter(([start]) => start >= warmupMs).map(([, dt]) => dt);
+}
+
+/**
  * Frame-time percentiles over a sample. `frames` is the number of frames used;
  * p50, p95 and max are in milliseconds, or null when there are no frames.
  */
