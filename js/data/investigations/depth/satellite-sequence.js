@@ -360,18 +360,18 @@ export const TIDES_DEEPER = {
 // more lessons in this file, and their instructor content. Every number is
 // recomputed in tests/smallBodiesLessons.test.js.
 // -----------------------------------------------------------------------------
-const BG = (values = {}, hide = []) => ({
-  id: 'belt-gaps',
-  values,
-  hide,
-  ...(hide.length ? { presets: false } : {}),
-});
-const SC = (values = {}, hide = []) => ({
-  id: 'spin-curve',
-  values,
-  hide,
-  ...(hide.length ? { presets: false } : {}),
-});
+// `start` is where the instrument opens when that is not where the step's check reads it.
+const tool =
+  id =>
+  (values = {}, hide = [], start) => ({
+    id,
+    values,
+    hide,
+    ...(hide.length ? { presets: false } : {}),
+    ...(start && { start }),
+  });
+const BG = tool('belt-gaps');
+const SC = tool('spin-curve');
 
 // -----------------------------------------------------------------------------
 // The Gaps in the Belt: the deeper steps.
