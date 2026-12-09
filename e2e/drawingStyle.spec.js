@@ -387,11 +387,12 @@ test.describe('the choice is kept', () => {
     const afterLoad = await page.evaluate(async () => {
       const { chooseDrawingStyle, isPinned } =
         await import('/js/drawingStyle.js');
-      const { SETTINGS } = await import('/js/appState.js');
+      const app = await import('/js/appState.js');
       document.getElementById('saveBtn').click();
       chooseDrawingStyle('rich');
       document.getElementById('loadBtn').click();
-      return { style: SETTINGS.drawing_style, pinned: isPinned() };
+      // The load replaces the settings object, so read it from the module.
+      return { style: app.SETTINGS.drawing_style, pinned: isPinned() };
     });
     expect(afterLoad).toEqual({ style: 'rich', pinned: false });
     expect(await stored(page)).toBe('rich');
