@@ -438,3 +438,30 @@ describe('the deploy sequence keeps its artifacts describing one candidate', () 
     expect(registry).toMatch(/KEY_META_REVISION =\s*'gravitas-revision'/);
   });
 });
+
+// dist/ is a preview, not a site. It has no sw.js or sw-manifest.js, and the
+// CI build's instructor bundle is a throwaway nobody can open, so the last line
+// the build prints must not tell a new self-hoster to publish it.
+describe('the build says what dist/ is for', () => {
+  const build = read('build.js');
+
+  test('it no longer tells anyone to publish dist/', () => {
+    expect(build).not.toMatch(/publish that directory/);
+  });
+
+  test('it says dist/ is not publishable and points at the release job', () => {
+    expect(build).toMatch(/This is not a publishable site/);
+    expect(build).toMatch(/no sw\.js or sw-manifest\.js/);
+    expect(build).toMatch(/npm run serve:dist/);
+    expect(build).toMatch(/\.github\/workflows\/ci\.yml/);
+    expect(build).toMatch(/RELEASE\.md/);
+  });
+
+  test('it names the CI build by the marker the bundle carries', () => {
+    expect(build).toMatch(/bundle\.unpublishable === true/);
+  });
+
+  test('the README no longer calls dist/ publishable as-is', () => {
+    expect(read('README.md')).not.toMatch(/can be published as-is/);
+  });
+});

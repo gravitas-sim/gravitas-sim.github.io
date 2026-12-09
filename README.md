@@ -341,13 +341,13 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->25015<!--/fact--> tests across <!--fact:jestSuites-->788<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->25019<!--/fact--> tests across <!--fact:jestSuites-->788<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
 npm run format:check      # prettier
 npm run build             # bundle + minify into dist/
-npm run preview           # build, then serve dist/ at :8004 (needs the passphrase)
+npm run preview           # build, then serve dist/ at :8004 as a preview (needs the passphrase)
 npm run docs:check        # the counts in the docs still match the source
 npm run manual            # rebuild the user manual PDF from manual/*.tex
 ```
@@ -360,8 +360,11 @@ random throwaway secret, so the site builds and the materials in it cannot be
 opened by anyone — including us. `npm run archive:check` restores the archive
 into a temporary directory and does exactly this, end to end.
 
-`npm run build` writes a self-contained `dist/` that can be published as-is. It
-reports what the browser downloads at start-up separately from what is deferred:
+`npm run build` writes a bundled `dist/` for testing and previewing; it is not
+what gets published. `dist/` has no `sw.js` or `sw-manifest.js`, and the live
+site is the committed root tree, which the release job in `.github/workflows/ci.yml`
+publishes (see [RELEASE.md](RELEASE.md)). Preview `dist/` with `npm run serve:dist`.
+It reports what the browser downloads at start-up separately from what is deferred:
 
 | What                   | Size                                                   | Files / chunks                                |
 | ---------------------- | ------------------------------------------------------ | --------------------------------------------- |
