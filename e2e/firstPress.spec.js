@@ -199,17 +199,20 @@ test.describe('after the first visit, with no network', () => {
     testInfo.setTimeout(180_000);
     await app.boot();
     // The whole precache is in, so the two files the press fetches are too.
-    const deadline = Date.now() + 90_000;
-    let status = null;
-    while (Date.now() < deadline) {
-      status = await page.evaluate(async () => {
-        const m = await import('/js/offline.js');
-        return m.cacheStatus(2000);
-      });
-      if (status && status.cachedCount >= status.precacheCount) break;
-      await page.waitForTimeout(500);
-    }
-    expect(status.cachedCount).toBeGreaterThanOrEqual(status.precacheCount);
+    await expect
+      .poll(
+        () =>
+          page.evaluate(async () => {
+            const status = await (
+              await import('/js/offline.js')
+            ).cacheStatus(2000);
+            return (
+              Boolean(status) && status.cachedCount >= status.precacheCount
+            );
+          }),
+        { timeout: 90_000, intervals: [500] }
+      )
+      .toBe(true);
     await context.setOffline(true);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.splashScreenEnded === true, null, {
