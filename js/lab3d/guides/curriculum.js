@@ -359,7 +359,11 @@ function orbitOf(f, id, G) {
   const i = idx(f, id);
   if (i < 0 || !f.alive[i]) return null;
   const p = hierarchy(f).primary[i];
-  return p < 0 ? null : elementsAbout(f, i, p, G);
+  if (p < 0) return null;
+  const el = elementsAbout(f, i, p, G);
+  // A guide reads the orbit's angles and normal, which a radial path has
+  // none of: it counts as having no orbit to read, never as angles of 0.
+  return el?.radial ? null : el;
 }
 
 /**

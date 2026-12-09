@@ -45,6 +45,10 @@ export const ES_LAB3DORBIT = {
   'o.refused.inclination': 'La inclinación está entre 0° y 180°.',
   'o.refused.notFinite': 'Cada elemento debe ser un número finito.',
   'o.refused.degenerate': 'Este cuerpo no tiene una órbita que leer ahora.',
+  'o.radial':
+    '{body} se mueve en una trayectoria radial alrededor de {primary}: a = {a}, e = 1. Su plano, nodo, periastro y fase no están definidos para una trayectoria radial, así que no hay elementos orbitales que leer ni editar.',
+  'o.radialNote':
+    'No definido para una trayectoria radial: no tiene plano orbital, así que no se pueden editar sus elementos.',
   'o.sky': 'El cielo, visto por un observador',
   'o.az': 'Dirección del observador, acimut (grados desde +x hacia +y)',
   'o.el':

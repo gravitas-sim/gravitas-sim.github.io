@@ -101,6 +101,12 @@ export function hierarchy(f) {
  * a, e, i, Omega, omega, M and nu (angles in radians; a < 0 when unbound),
  * the period when bound, the specific orbital energy and the angular
  * momentum's direction (the orbit's normal).
+ *
+ * On a radial path (no angular momentum; see toElements) the record is
+ * flagged `radial: true` and keeps a, e = 1, the energy and `bound`. The
+ * plane, node, periapsis, phase, normal and period are null: a bound radial
+ * path runs into the primary, so it has no ordinary repeat period either.
+ * Null when mu or the separation is not positive.
  */
 export function elementsAbout(f, i, p, G) {
   const x = sub(at(f.x, i), at(f.x, p));
@@ -108,15 +114,17 @@ export function elementsAbout(f, i, p, G) {
   const mu = G * (f.m[i] + f.m[p]);
   if (!(mu > 0) || !(norm(x) > 0)) return null;
   const el = toElements(x, v, mu);
-  const h = cross(x, v);
   const energy = dot(v, v) / 2 - mu / norm(x);
+  if (el.radial)
+    return { ...el, bound: energy < 0, period: null, energy, normal: null };
+  const h = cross(x, v);
   return {
     ...el,
     bound: energy < 0,
     period:
       energy < 0 ? 2 * Math.PI * Math.sqrt((el.a * el.a * el.a) / mu) : null,
     energy,
-    normal: norm(h) > 0 ? h.map(c => c / norm(h)) : [0, 0, 1],
+    normal: h.map(c => c / norm(h)),
   };
 }
 
@@ -157,7 +165,8 @@ export function between(f, a, b, G) {
   if (pa < 0 || pb < 0) return null;
   const ea = elementsAbout(f, a, pa, G);
   const eb = elementsAbout(f, b, pb, G);
-  if (!ea || !eb) return null;
+  // A radial path has no orbit plane, so there is no angle between orbits.
+  if (!ea?.normal || !eb?.normal) return null;
   return {
     angle: mutualInclination(ea.normal, eb.normal),
     about: [pa, pb],
@@ -175,7 +184,9 @@ export function kozaiOf(f, i, G) {
   const p = h.primary[i];
   if (p < 0) return null;
   const e = elementsAbout(f, i, p, G);
-  return e ? Math.sqrt(Math.max(0, 1 - e.e * e.e)) * Math.cos(e.i) : null;
+  return e && !e.radial
+    ? Math.sqrt(Math.max(0, 1 - e.e * e.e)) * Math.cos(e.i)
+    : null;
 }
 
 // --- Reference planes, the resonant argument, the sky and the editor -------------------
@@ -335,7 +346,8 @@ const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
  * phi = j lambda_outer - (j - 1) lambda_inner - varpi_(inner or outer), in
  * (-pi, pi], with lambda = Omega + omega + M and varpi = Omega + omega
  * (osculating, from the instant's positions and velocities). Null when
- * either orbit is not bound about the primary.
+ * either orbit is not bound about the primary, or is a radial path (no
+ * longitude to measure).
  */
 export function resonantArgument(
   f,
@@ -347,7 +359,7 @@ export function resonantArgument(
 ) {
   const ei = elementsAbout(f, inner, primary, G);
   const eo = elementsAbout(f, outer, primary, G);
-  if (!ei?.bound || !eo?.bound) return null;
+  if (!ei?.bound || !eo?.bound || ei.radial || eo.radial) return null;
   const lam = e => e.Omega + e.omega + e.M;
   const varpi = about === 'outer' ? eo.Omega + eo.omega : ei.Omega + ei.omega;
   return wrapPi(j * lam(eo) - (j - 1) * lam(ei) - varpi);
@@ -510,7 +522,7 @@ export function editElements(system, index, edits, G, R = null) {
   if (p < 0) throw refuse('noPrimary');
   const turned = R ? reorient(f, R) : f;
   const el0 = elementsAbout(turned, index, p, G);
-  if (!el0) throw refuse('degenerate');
+  if (!el0 || el0.radial) throw refuse('degenerate');
   const el1 = {
     a: el0.a,
     e: el0.e,

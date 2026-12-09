@@ -421,6 +421,17 @@ pixels:
 A body's primary is the heavier body that pulls on it hardest, and ties go
 to the lower index.
 
+A **radial path** (no angular momentum: a body at rest beside its primary,
+or moving straight toward or away from it) has no orbital plane, node,
+argument of periapsis or phase. The orbit table, the readout, the written
+description and the orbit panel keep its semi-major axis, e = 1 and its
+energy, say that the plane and angles are "not defined for a radial path", show
+no period (a bound radial path runs into the primary and does not repeat) and
+no mutual inclination with it. A state counts as radial when |r x v| is at most
+1e-11 of |r||v|, so the test reads the same in any units. The Kepler-only
+mode refuses such a body, since it has no plane or phase to advance. A system
+file is the way a reader brings such a state to the lab.
+
 **The tables are the lab too.** Under the view:
 - the hierarchy (which body orbits which, and what merged);
 - positions, distances and speeds in the chosen frame;

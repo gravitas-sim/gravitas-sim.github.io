@@ -26,6 +26,8 @@ export const EN_LAB3DDESCRIBE = {
   'd.reach':
     'The farthest body from the center of mass is {name}, at {distance}.',
   'd.orbit': '{name} about {primary}: a = {a}, e = {e}, i = {i}°.',
+  'd.orbit.radial':
+    '{name} about {primary}: on a radial path, a = {a}, e = 1; plane and angles not defined for a radial path.',
   'd.orbit.unbound': '{name} about {primary}: unbound, e = {e}, i = {i}°.',
   'd.orbits.more': 'And {more} more orbits are in the orbits table.',
   'd.mutual': 'Mutual inclination of {a} and {b}: {angle}°.',
