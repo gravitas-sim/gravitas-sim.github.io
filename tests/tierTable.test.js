@@ -46,16 +46,21 @@ import {
   setBloomLayer,
 } from '../js/bodyDrawSky.js';
 import { NOTES } from '../js/sonify/series.js';
-import { Planet, StarObject, stars, setStateReference } from '../js/physics.js';
+import {
+  Asteroid,
+  Comet,
+  Debris,
+  Planet,
+  StarObject,
+  stars,
+  setStateReference,
+} from '../js/physics.js';
 import '../js/bodyDraw.js';
 import { trailSampleInterval } from '../js/engine/state.js';
 import { DRAWN } from '../js/blackHole/render.js';
 import { state as appState } from '../js/appState.js';
-import { Asteroid, Comet, Debris, StarObject } from '../js/physics.js';
-import { setStateReference } from '../js/physics.js';
 import { setBodyList, setLiveBodyCount } from '../js/engine/state.js';
 import { auToSim } from '../js/constants.js';
-import '../js/bodyDraw.js';
 
 const DOC = 'OFFLINE_AND_LOW_END.md';
 
