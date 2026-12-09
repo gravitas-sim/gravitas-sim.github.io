@@ -1,0 +1,205 @@
+{
+ "scenario": "s2",
+ "profile": "healthy",
+ "profileDef": {
+  "cpu": 1,
+  "link": null,
+  "viewport": [
+   1440,
+   900
+  ],
+  "quality": "auto"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "times": {
+    "usable": 588,
+    "installed": 3209.9000000001397,
+    "activated": 3210.9000000001397,
+    "ready": 3268.4000000001397,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 676.8000000000466
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2699,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 642,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 1,
+   "wallS": 4.1
+  },
+  {
+   "times": {
+    "usable": 448.19999999995343,
+    "installed": 2562.5,
+    "activated": 2562.9000000001397,
+    "ready": 2646.5,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 529.6000000000931
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2210,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 600.0999999998603,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 2,
+   "wallS": 3.5
+  },
+  {
+   "times": {
+    "usable": 442.60000000009313,
+    "installed": 2351.6999999999534,
+    "activated": 2352.6999999999534,
+    "ready": 2446.600000000093,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 526.1000000000931
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2007,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 571,
+    "reachedServer": 4,
+    "reachedScripts": 0,
+    "reachedPaths": [
+     "/js/data/instructorFlow.es.js 200 install",
+     "/js/data/instructorFlow.js 200 install",
+     "/js/data/instructorLabels.js 200 install",
+     "/js/data/instructorTimeBands.js 200 install"
+    ],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 3,
+   "wallS": 3.2
+  },
+  {
+   "times": {
+    "usable": 418.30000000004657,
+    "installed": 2250.100000000093,
+    "activated": 2251.399999999907,
+    "ready": 2343.8000000000466,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 489.60000000009313
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1935,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 640.1000000000931,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 4,
+   "wallS": 3.2
+  },
+  {
+   "times": {
+    "usable": 398.5,
+    "installed": 2370.600000000093,
+    "activated": 2371.600000000093,
+    "ready": 2446.8000000000466,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 481.80000000004657
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2070,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 550.1000000000931,
+    "reachedServer": 6,
+    "reachedScripts": 0,
+    "reachedPaths": [
+     "/js/assignments/assignmentBuilder.js 200 install",
+     "/js/authoring/instructorSchema.js 200 install",
+     "/js/data/ephemeris/solarSystem2025.js 200 install",
+     "/js/data/ephemeris/solarSystem2025Check.js 200 install",
+     "/js/data/instructorContent.es.js 200 install"
+    ],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 5,
+   "wallS": 3.3
+  },
+  {
+   "times": {
+    "usable": 434.4000000001397,
+    "installed": 2542.600000000093,
+    "activated": 2544.3000000000466,
+    "ready": 2682.3000000000466,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 517.1000000000931
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2268,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 769.9000000001397,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 6,
+   "wallS": 3.7
+  },
+  {
+   "times": {
+    "usable": 395.29999999981374,
+    "installed": 2250.399999999907,
+    "activated": 2251.5,
+    "ready": 2333.399999999907,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 472.69999999995343
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1942,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 566,
+    "reachedServer": 1,
+    "reachedScripts": 0,
+    "reachedPaths": [
+     "/js/data/instructorTimeBands.js 200 install"
+    ],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 7,
+   "wallS": 3
+  }
+ ]
+}

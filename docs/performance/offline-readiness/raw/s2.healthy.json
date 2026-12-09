@@ -1,0 +1,206 @@
+{
+ "scenario": "s2",
+ "profile": "healthy",
+ "profileDef": {
+  "cpu": 1,
+  "link": null,
+  "viewport": [
+   1440,
+   900
+  ],
+  "quality": "auto"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "times": {
+    "usable": 500.70000000018626,
+    "installed": 2687.2000000001863,
+    "activated": 2690.3000000002794,
+    "ready": 2767.3000000002794,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 583.3999999999069
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 2291,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 511,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 1,
+   "wallS": 3.5
+  },
+  {
+   "times": {
+    "usable": 374,
+    "installed": 2140.899999999907,
+    "activated": 2142,
+    "ready": 2244.5,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 448.20000000018626
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1881,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 518.8000000002794,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 2,
+   "wallS": 3
+  },
+  {
+   "times": {
+    "usable": 387.10000000009313,
+    "installed": 2115.2000000001863,
+    "activated": 2116.2999999998137,
+    "ready": 2234.2999999998137,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 457.60000000009313
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1881,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 460.89999999990687,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 3,
+   "wallS": 2.8
+  },
+  {
+   "times": {
+    "usable": 363.39999999990687,
+    "installed": 2022.7999999998137,
+    "activated": 2023.3999999999069,
+    "ready": 2131.2999999998137,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 427.29999999981374
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1788,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 541.6000000000931,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 4,
+   "wallS": 2.9
+  },
+  {
+   "times": {
+    "usable": 356.1999999997206,
+    "installed": 2057.1999999997206,
+    "activated": 2058.5,
+    "ready": 2151.6999999997206,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 421.79999999981374
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1798,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 494,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 5,
+   "wallS": 2.8
+  },
+  {
+   "times": {
+    "usable": 339.8000000002794,
+    "installed": 2217.7000000001863,
+    "activated": 2218.100000000093,
+    "ready": 2251.600000000093,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 412.10000000009313
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1934,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 634.8999999999069,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 6,
+   "wallS": 3.1
+  },
+  {
+   "times": {
+    "usable": 381.6999999997206,
+    "installed": 2309,
+    "activated": 2309.399999999907,
+    "ready": 2346.5999999996275,
+    "idleComplete": null,
+    "redundant": null,
+    "updatefound": 446.29999999981374
+   },
+   "cutAfterReadyMs": 0,
+   "readyWaitedMs": 1986,
+   "readyReached": true,
+   "offline": {
+    "opened": true,
+    "usable": 787.1000000000931,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 7,
+   "wallS": 3.4
+  }
+ ]
+}
