@@ -17,7 +17,6 @@
 // The two regions below are generated (tools/capability-registries.mjs).
 // =============================================================================
 
-import { mergeTranslation } from './i18n.js';
 // Re-exported for the registry and the engine: reached only through this
 // module, the two pure helpers share its chunk instead of making their own.
 export { gradedSteps, positionIn } from './catalog.js';
@@ -459,10 +458,14 @@ export function loadInvestigation(id, locale = lessonLocale, spoken = true) {
           return null;
         })
       : null,
+    // The merge is the one thing a translated lesson needs that an English one
+    // does not, so its module is fetched beside the translation and an English
+    // lesson never downloads it.
+    translate ? import('./i18n.js') : null,
   ])
-    .then(async ([mod, words]) => {
+    .then(async ([mod, words, merger]) => {
       const merged = words
-        ? mergeTranslation(mod.default, words.default)
+        ? merger.mergeTranslation(mod.default, words.default)
         : mod.default;
       const inv = spoken
         ? ((await words?.messages?.())?.speak(merged) ?? merged)
