@@ -30,7 +30,7 @@ import { setBodyList, setLiveBodyCount } from '../js/engine/state.js';
 import { auToSim } from '../js/constants.js';
 import '../js/bodyDraw.js';
 import { cometState } from '../js/bodyDraw.js';
-import { setTier } from '../js/quality.js';
+import { renderOverrides, setTier, smallBodyMarks } from '../js/quality.js';
 import {
   DISPLAY_MIN_PX,
   HIT_MIN_PX,
@@ -43,7 +43,11 @@ import {
   tailLengthWorld,
   tailShown,
 } from '../js/bodyVisuals.js';
-import { beginCrowdFrame, setCrowdCaps } from '../js/bodyDrawSky.js';
+import {
+  beginCrowdFrame,
+  crowdDetail,
+  setCrowdCaps,
+} from '../js/bodyDrawSky.js';
 import * as i18n from '../js/i18n/index.js';
 import { loadSmallLook, sceneNotes, smallNotes } from '../js/smallLook.js';
 import { particles } from '../js/physics.js';
@@ -369,13 +373,149 @@ describe('debris is drawn from its mass', () => {
     expect(huge).toBe(24);
   });
 
-  test('the low tier is capped one level down, and crowds grant detail by the cap', () => {
+  test('the low tier draws one plain disc at any size and any count', () => {
     const z = 40;
     setTier('low');
-    // a single piece of debris large enough on screen draws shaded at the low
-    // tier: the specks of the mark, not the grains
-    const { arcs } = debrisArcs(1000, z);
-    expect(arcs.length).toBe(4);
+    // The marks are the full tier's (js/quality.js smallBodyMarks): the low
+    // tier draws what debris was before them, one fragment's disc.
+    for (const m of [1, 8, 1000]) {
+      const { arcs } = debrisArcs(m, z);
+      expect(arcs).toHaveLength(1);
+      expect(arcs[0][3]).toBe(drawnRadius(DEBRIS_RADIUS, 'Debris', z, 0));
+    }
+  });
+});
+
+describe('at the low tier the three families are drawn as they were before the marks', () => {
+  const draw = o => {
+    const { ctx, calls } = recorder();
+    o.draw(ctx);
+    return calls;
+  };
+  const small = () => ({
+    comet: Object.assign(new Comet({ x: 100, y: 0 }, { x: 0, y: 1 }, 0.05), {
+      alive: true,
+    }),
+    rock: Object.assign(new Asteroid({ x: 100, y: 0 }, { x: 0, y: 1 }, 1), {
+      alive: true,
+    }),
+    grit: Object.assign(new Debris({ x: 100, y: 0 }, { x: 0, y: 1 }, 1), {
+      alive: true,
+    }),
+  });
+
+  test('one place decides, and it is the device tier', () => {
+    expect(smallBodyMarks()).toBe(true);
+    setTier('low');
+    expect(smallBodyMarks()).toBe(false);
+    expect(renderOverrides().small_body_marks).toBe(false);
+    setTier('ultra');
+    expect(smallBodyMarks()).toBe(true);
+    // The schematic style at the full tier keeps the marks: the style is not
+    // what decides.
+    setTier('full');
+    SETTINGS.drawing_style = 'schematic';
+    try {
+      expect(smallBodyMarks()).toBe(true);
+      expect(count(draw(small().rock), 'lineTo')).toBe(4);
+    } finally {
+      SETTINGS.drawing_style = 'auto';
+    }
+  });
+
+  test('an asteroid is a disc, in a crowd and at the floor', () => {
+    setTier('low');
+    const { rock } = small();
+    const calls = draw(rock);
+    expect(count(calls, 'arc')).toBe(1);
+    expect(count(calls, 'lineTo')).toBe(0);
+    expect(count(calls, 'fill')).toBe(1);
+    setLiveBodyCount(255);
+    beginCrowdFrame();
+    const crowded = draw(rock);
+    expect(count(crowded, 'arc')).toBe(1);
+    expect(count(crowded, 'lineTo')).toBe(0);
+  });
+
+  test('a comet at the floor is its nucleus alone: no stroke, no coma, no tail', () => {
+    sunAtOrigin();
+    setTier('low');
+    const warm = cometAt(1, 69);
+    // a long tail at full activity: the full tier draws it, the low tier does not
+    expect(cometState(warm).activity).toBe(1);
+    const lowCalls = draw(warm);
+    expect(count(lowCalls, 'arc')).toBe(1);
+    expect(count(lowCalls, 'createRadialGradient')).toBe(0);
+    expect(count(lowCalls, 'stroke')).toBe(0);
+    setTier('full');
+    const fullCalls = draw(warm);
+    expect(count(fullCalls, 'createRadialGradient')).toBeGreaterThan(0);
+    expect(fullCalls.length).toBeGreaterThan(lowCalls.length);
+    // a warm comet whose tail is too short to draw: the full tier's stroke
+    // is not drawn at the low tier either
+    let au = 2.9;
+    let c = cometAt(au, 20);
+    while (cometState(c).activity <= 0) c = cometAt((au += 0.01), 20);
+    expect(names(draw(c))).toContain('stroke');
+    setTier('low');
+    expect(names(draw(c))).not.toContain('stroke');
+  });
+
+  test('from the shaded level up a warm comet has its coma and tails, as it did, at both tiers', () => {
+    sunAtOrigin();
+    const warm = cometAt(1, 69);
+    // the nucleus is over 3 px in radius before the floor: shaded
+    view.zoom = 3 / (warm.radius * displayFactorFor('Comet')) + 1;
+    setTier('low');
+    const low = draw(warm);
+    expect(cometState(warm).shown).toBe(true);
+    expect(count(low, 'createRadialGradient')).toBeGreaterThan(0);
+    setTier('full');
+    expect(JSON.stringify(draw(warm))).toBe(JSON.stringify(low));
+  });
+
+  test('every number the rows print is the same at both tiers; only the drawing threshold named differs', () => {
+    sunAtOrigin();
+    const warm = cometAt(1, 69);
+    // large enough that both tiers draw the tail, so the length is a number
+    // both print
+    view.zoom = 3 / (warm.radius * displayFactorFor('Comet')) + 1;
+    const numbers = () => {
+      const c = cometState(warm);
+      return [c.au, c.flux, c.activity, c.px];
+    };
+    setTier('full');
+    const full = numbers();
+    setTier('low');
+    expect(numbers()).toEqual(full);
+  });
+
+  test('cometState follows the rule the picture follows', () => {
+    sunAtOrigin();
+    const warm = cometAt(1, 69);
+    expect(cometState(warm)).toMatchObject({ marks: true, shown: true });
+    setTier('low');
+    expect(cometState(warm)).toMatchObject({ marks: false, shown: false });
+    view.zoom = 3 / (warm.radius * displayFactorFor('Comet')) + 1;
+    expect(cometState(warm)).toMatchObject({ marks: false, shown: true });
+  });
+
+  test('the crowd grants detail by walking the debris list at the full tier and not at all at the low tier', () => {
+    const grit = new Debris({ x: 5, y: 5 }, { x: 0, y: 0 }, 1);
+    grit.alive = true;
+    setBodyList('debris', [grit]);
+    setLiveBodyCount(255);
+    // over 10 px of display radius, so it is eligible for a grant
+    view.zoom = 40;
+    try {
+      beginCrowdFrame();
+      expect(crowdDetail(grit)).toBe(true);
+      setTier('low');
+      beginCrowdFrame();
+      expect(crowdDetail(grit)).toBe(false);
+    } finally {
+      setBodyList('debris', []);
+    }
   });
 });
 
@@ -465,6 +605,53 @@ describe('what the label says, in both languages', () => {
     expect(text).toMatch(/cube root of the number of fragments/);
     expect(text).toMatch(/3 burst particles are effects, not bodies/);
     expect(text).toMatch(/Their colors are illustration/);
+  });
+
+  test('the low tier says what it draws and claims none of the marks', async () => {
+    sunAtOrigin();
+    setTier('low');
+    const claims =
+      /five-edged|speck|short stroke|cube root|at least 6 px|under 6 px/i;
+    const piece = new Debris({ x: 1, y: 1 }, { x: 0, y: 0 }, 8);
+    piece.alive = true;
+    setBodyList('debris', [piece]);
+    const warm = cometAt(1, 69);
+    // too small on screen for the low tier's coma and tail
+    const plain = smallNotes(warm, cometState).join(' ');
+    expect(plain).toMatch(
+      /the low tier draws a plain dot with no coma or tail/
+    );
+    expect(plain).toMatch(
+      /At the low tier a tail is drawn whenever the comet is warm and its nucleus is at least 3 px in radius/
+    );
+    // large enough: the tail is drawn, and the words say so
+    view.zoom = 3 / (warm.radius * displayFactorFor('Comet')) + 1;
+    expect(smallNotes(warm, cometState).join(' ')).toMatch(
+      /a tail about [\d.,]+ px long on screen is drawn/
+    );
+    const rock = smallNotes(new Asteroid({ x: 0, y: 0 }, { x: 0, y: 0 }, 1));
+    expect(rock).toEqual([
+      'Asteroid shape is illustration: at the low tier every asteroid is drawn as a plain round dot. No shape here is measured.',
+    ]);
+    const scene = sceneNotes().join(' ');
+    expect(scene).toMatch(/At the low tier debris is drawn as one plain dot/);
+    for (const text of [plain, rock.join(' '), scene])
+      expect(text).not.toMatch(claims);
+    await i18n.setLocale('es', { persist: false });
+    view.zoom = 0.25;
+    const es = [
+      smallNotes(warm, cometState).join(' '),
+      smallNotes(new Asteroid({ x: 0, y: 0 }, { x: 0, y: 0 }, 1)).join(' '),
+      sceneNotes().join(' '),
+    ].join(' ');
+    expect(es).toMatch(/el nivel bajo dibuja un punto liso, sin coma ni cola/);
+    expect(es).toMatch(/todo asteroide se dibuja como un punto redondo liso/);
+    expect(es).toMatch(
+      /En el nivel bajo los restos se dibujan como un solo punto liso/
+    );
+    expect(es).not.toMatch(
+      /cinco lados|racimo|trazo corto|raíz cúbica|inspector\.small\./
+    );
   });
 
   test('Spanish says the same things, and no raw key shows in either language', async () => {

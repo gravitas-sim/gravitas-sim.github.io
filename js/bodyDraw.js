@@ -14,7 +14,7 @@ import { EN_GIANTS } from './i18n/en.giants.js';
 import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
 import { bodyLabel, pixelScale } from './bodyLabels.js';
-import { currentTier } from './quality.js';
+import { currentTier, smallBodyMarks } from './quality.js';
 import { ENVIRONMENT } from './blackHole/appearance.js';
 import {
   LOD,
@@ -1073,6 +1073,13 @@ function drawAsteroid(o, ctx) {
   ctx.fillStyle = '#8B4513';
 
   if (!lodAtLeast(level, LOD.DETAILED)) {
+    if (!smallBodyMarks()) {
+      // The low tier: the disc the asteroid was before it had a mark.
+      ctx.beginPath();
+      ctx.arc(world_pos.x, world_pos.y, r, 0, 2 * Math.PI);
+      ctx.fill();
+      return;
+    }
     // The mark, in a crowd and at the marker floor as well: five straight
     // edges turned by the body's seed, so a belt reads as rock, not as dots.
     // Drawing only: the hit radius is the one it was.
@@ -1140,6 +1147,19 @@ function drawAsteroid(o, ctx) {
  */
 function drawDebris(o, ctx) {
   const world_pos = o.pos; // Use direct world coordinates since canvas is already transformed
+  if (!smallBodyMarks()) {
+    // The low tier: one fragment's disc, as it was before the marks. The
+    // cluster's scale, its seed and its specks are not computed.
+    ctx.fillStyle = compute_dynamic_color('#c8c8c8', o.pos, bh_list, 200.0, {
+      r: 255,
+      g: 100,
+      b: 0,
+    });
+    ctx.beginPath();
+    ctx.arc(world_pos.x, world_pos.y, drawRadius(o, 'Debris'), 0, 2 * Math.PI);
+    ctx.fill();
+    return;
+  }
   const r = drawRadius(o, 'Debris', debrisScale(o.massInFragments));
   ctx.fillStyle = compute_dynamic_color('#c8c8c8', o.pos, bh_list, 200.0, {
     r: 255,
@@ -1287,17 +1307,30 @@ const cometActivityAt = (pos, sun) =>
 /**
  * What a comet's tail is doing now, as the drawing sees it: the star, the
  * distance, the flux, the activity, and the length on screen the tail would be
- * drawn at and whether that is long enough to draw. For the label and the
- * capture tools; the drawing itself calls the same functions.
+ * drawn at and whether it is drawn. For the label and the capture tools; the
+ * drawing itself calls the same functions. At the full tier a tail is drawn
+ * when that length is long enough (and a short stroke when it is not); at the
+ * low tier, where the marks are not drawn, when the comet is warm and its
+ * nucleus reaches the shaded level, as before the marks. `marks` says which
+ * rule `shown` follows, so the words can say what the picture does.
  *
  * @param {object} o - A comet
- * @returns {{star: ?object, au: number, flux: number, activity: number, px: number, shown: boolean}}
+ * @returns {{star: ?object, au: number, flux: number, activity: number, px: number, shown: boolean, marks: boolean}}
  */
 export function cometState(o) {
   const z = (state && state.zoom) || 1;
+  const marks = smallBodyMarks();
   const sun = dominantStarFor(o.pos);
   if (!sun)
-    return { star: null, au: 0, flux: 0, activity: 0, px: 0, shown: false };
+    return {
+      star: null,
+      au: 0,
+      flux: 0,
+      activity: 0,
+      px: 0,
+      shown: false,
+      marks,
+    };
   const au = simToAu(Math.hypot(o.pos.x - sun.pos.x, o.pos.y - sun.pos.y));
   const flux = relativeInsolation(sun.luminosity, au);
   const activity = tailActivity(flux);
@@ -1311,7 +1344,10 @@ export function cometState(o) {
     flux,
     activity,
     px: len * z,
-    shown: tailShown(len, z),
+    shown: marks
+      ? tailShown(len, z)
+      : activity > 0 && lodAtLeast(lodOf(o, 'Comet'), LOD.SHADED),
+    marks,
   };
 }
 
@@ -1342,35 +1378,56 @@ function drawComet(o, ctx) {
   const sun = dominantStarFor(world_pos);
   const activity = cometActivityAt(world_pos, sun);
 
-  // A tail is drawn when the length it is drawn at is at least TAIL_MIN_PX on
-  // screen, whatever the size of the nucleus: it is the length the code really
-  // draws (js/bodyVisuals.js tailLengthWorld), so a nucleus held at the marker
-  // floor still shows a tail whenever the Sun is warming it enough for one.
-  const len = activity > 0 ? tailLengthWorld(o.tailLength, z, r, activity) : 0;
-
   ctx.save();
 
-  if (tailShown(len, z)) {
-    drawTails(o, ctx, world_pos, r, z, sun, activity, len);
-    drawComa(ctx, world_pos, r, activity);
-  } else if (activity > 0) {
-    // Warm, but the tail is too short to read: a short stroke away from the
-    // star says which way it points. No allocation, and no tail geometry.
-    const dx = world_pos.x - sun.pos.x;
-    const dy = world_pos.y - sun.pos.y;
-    const d = Math.hypot(dx, dy);
-    if (d > 0) {
-      const reach = r + COMET_STROKE_PX / z;
-      ctx.strokeStyle = 'rgba(190,235,255,0.85)';
-      ctx.lineWidth = 1.2 / z;
-      ctx.lineCap = 'round';
-      ctx.beginPath();
-      ctx.moveTo(world_pos.x, world_pos.y);
-      ctx.lineTo(
-        world_pos.x + (dx / d) * reach,
-        world_pos.y + (dy / d) * reach
+  if (!smallBodyMarks()) {
+    // The low tier: the comet as it was drawn before the marks. A coma and
+    // tails from the shaded level up (a nucleus at least 3 px in radius before
+    // the floor) and only while the star warms it; no stroke, and no tail
+    // gate on the length. Nothing else is computed.
+    if (activity > 0 && lodAtLeast(lodOf(o, 'Comet'), LOD.SHADED)) {
+      drawTails(
+        o,
+        ctx,
+        world_pos,
+        r,
+        z,
+        sun,
+        activity,
+        tailLengthWorld(o.tailLength, z, r, activity)
       );
-      ctx.stroke();
+      drawComa(ctx, world_pos, r, activity);
+    }
+  } else {
+    // A tail is drawn when the length it is drawn at is at least TAIL_MIN_PX
+    // on screen, whatever the size of the nucleus: it is the length the code
+    // really draws (js/bodyVisuals.js tailLengthWorld), so a nucleus held at
+    // the marker floor still shows a tail whenever the Sun is warming it
+    // enough for one.
+    const len =
+      activity > 0 ? tailLengthWorld(o.tailLength, z, r, activity) : 0;
+    if (tailShown(len, z)) {
+      drawTails(o, ctx, world_pos, r, z, sun, activity, len);
+      drawComa(ctx, world_pos, r, activity);
+    } else if (activity > 0) {
+      // Warm, but the tail is too short to read: a short stroke away from the
+      // star says which way it points. No allocation, and no tail geometry.
+      const dx = world_pos.x - sun.pos.x;
+      const dy = world_pos.y - sun.pos.y;
+      const d = Math.hypot(dx, dy);
+      if (d > 0) {
+        const reach = r + COMET_STROKE_PX / z;
+        ctx.strokeStyle = 'rgba(190,235,255,0.85)';
+        ctx.lineWidth = 1.2 / z;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(world_pos.x, world_pos.y);
+        ctx.lineTo(
+          world_pos.x + (dx / d) * reach,
+          world_pos.y + (dy / d) * reach
+        );
+        ctx.stroke();
+      }
     }
   }
 

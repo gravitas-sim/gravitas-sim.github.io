@@ -360,6 +360,14 @@ it: the world, the render scale, the overrides, the sky, the trails and the
 population stay the full tier's. At the low tier the style is always schematic
 (`why: 'device'`).
 
+One family of marks reads the device's tier and not the drawing style: the
+system-scale marks of comets, asteroids and debris (`small_body_marks`, below).
+The schematic drawing at the full tier keeps them, and only the low tier
+(`smallBodyMarks()` in `js/quality.js`, which reads the override) draws those
+three families as they were drawn before the marks were added (maintainer
+decision, 2026-12-09, option A of O-1 in
+[docs/performance/rich-scene-cost.md](docs/performance/rich-scene-cost.md)).
+
 <!--tier-table-->
 ```json
 {
@@ -368,11 +376,92 @@ population stay the full tier's. At the low tier the style is always schematic
       "show_object_lensing": false,
       "lensing_quality": "off",
       "show_gravitational_waves": false,
-      "show_accretion_disk": false
+      "show_accretion_disk": false,
+      "small_body_marks": false
     },
     "full": null
   },
   "renderOverridesUnread": ["show_accretion_disk"],
+  "renderOverridesReadBy": {
+    "small_body_marks": {
+      "reader": "smallBodyMarks",
+      "callers": ["js/bodyDraw.js", "js/smallLook.js"]
+    }
+  },
+  "smallBodyDrawing": {
+    "smallBodyMarks": { "low": false, "full": true },
+    "probes": {
+      "asteroid at the marker floor": {
+        "family": "Asteroid",
+        "zoom": 0.25,
+        "low": { "beginPath": 1, "arc": 1, "fill": 1 },
+        "full": { "beginPath": 1, "moveTo": 1, "lineTo": 4, "closePath": 1, "fill": 1 }
+      },
+      "debris of one fragment at the marker floor": {
+        "family": "Debris",
+        "fragments": 1,
+        "zoom": 0.25,
+        "low": { "beginPath": 1, "arc": 1, "fill": 1 },
+        "full": { "beginPath": 1, "moveTo": 4, "arc": 4, "fill": 1 }
+      },
+      "debris of 1000 fragments, close": {
+        "family": "Debris",
+        "fragments": 1000,
+        "zoom": 40,
+        "low": { "beginPath": 1, "arc": 1, "fill": 1 },
+        "full": { "beginPath": 1, "moveTo": 24, "arc": 24, "fill": 1 }
+      },
+      "warm comet, long tail, at the marker floor": {
+        "family": "Comet",
+        "tailLength": 69,
+        "zoom": 0.25,
+        "low": { "beginPath": 1, "arc": 1, "fill": 1 },
+        "full": {
+          "createLinearGradient": 2,
+          "beginPath": 4,
+          "moveTo": 2,
+          "lineTo": 14,
+          "closePath": 2,
+          "fill": 4,
+          "createRadialGradient": 1,
+          "arc": 2
+        }
+      },
+      "warm comet, short tail, at the marker floor": {
+        "family": "Comet",
+        "tailLength": 20,
+        "au": 2.95,
+        "zoom": 0.25,
+        "low": { "beginPath": 1, "arc": 1, "fill": 1 },
+        "full": { "beginPath": 2, "moveTo": 1, "lineTo": 1, "stroke": 1, "arc": 1, "fill": 1 }
+      },
+      "warm comet, long tail, nucleus over 3 px": {
+        "family": "Comet",
+        "tailLength": 69,
+        "zoom": 400,
+        "low": {
+          "createLinearGradient": 2,
+          "beginPath": 4,
+          "moveTo": 2,
+          "lineTo": 14,
+          "closePath": 2,
+          "fill": 4,
+          "createRadialGradient": 1,
+          "arc": 2
+        },
+        "full": {
+          "createLinearGradient": 2,
+          "beginPath": 4,
+          "moveTo": 2,
+          "lineTo": 14,
+          "closePath": 2,
+          "fill": 4,
+          "createRadialGradient": 1,
+          "arc": 2
+        }
+      }
+    }
+  },
   "populationCaps": {
     "low": {
       "num_asteroids": 40,
@@ -399,9 +488,16 @@ population stay the full tier's. At the low tier the style is always schematic
 <!--/tier-table-->
 
 Reading the block: `null` is "no override or cap at this tier".
-`renderOverridesUnread` names the override keys that `q()` in `js/render.js`
-never asks for, so the value the tier gives them changes nothing; the test finds
-them in the source, and an override that is read cannot stay on the list. `detailCap` is
+`renderOverridesUnread` names the override keys that nothing reads, so the value
+the tier gives them changes nothing; the test finds them in the source, and an
+override that is read cannot stay on the list. A key is read when `q()` in
+`js/render.js` asks for it, or when `renderOverridesReadBy` names the function
+that reads it (`smallBodyMarks`, which reads `renderOverrides()` in
+`js/quality.js` and is called by the files listed); the test checks the source
+for both. `smallBodyDrawing` holds the canvas calls (by name, `save` and
+`restore` left out) that one probe body of each kind makes at each tier; the
+test draws the probes and fails when a count differs, so the table cannot say
+what the low tier draws unless it is true. `detailCap` is
 the highest level of detail `lodFor` (`js/bodyVisuals.js`) returns for a body of
 any size (levels are `point` under 3 px of drawn radius, `shaded` from 3 px,
 `detailed` from 10 px). `glowTrailSprites` is how many sprites a glow trail
@@ -416,6 +512,7 @@ shortened (`trail_length` is not an override; `tests/trailSpan.test.js`).
 | --- | --- | --- | --- |
 | Object lensing (`show_object_lensing`, `lensing_quality`) | the reader's settings | off | `q()` in `js/render.js` |
 | Gravitational-wave overlay (`show_gravitational_waves`) | the reader's setting | off | `q()` in `js/render.js` |
+| Small-body marks (`small_body_marks`) | comets, asteroids and debris keep the marks that make them differ at system scale (the families table below) | not drawn: the three families are drawn as they were before the marks, and the sentences about the marks say so | `smallBodyMarks()` in `js/quality.js`, called by `js/bodyDraw.js` and `js/smallLook.js` |
 | Accretion disc (`show_accretion_disk`) | the reader's setting | the reader's setting, drawn plainly (see the black hole row below); `renderOverrides()` returns `false` for the key, but nothing reads that value | `physicsSettings.show_accretion_disk` in `js/bodyDraw.js` and `js/engine/blackHole.js` |
 | Lesson wave-front rings (`drawGwWavefronts`) | all crests, a 1.4 px line | the newest 4 crests, 1 px | `js/render.js` |
 | Backing store of the simulation canvas | 1.0, plus the device-pixel ratio up to a pixel budget | 0.7 of the CSS size (49% of the pixels), the ratio and budget not applied | `renderScale`, `js/quality.js` |
@@ -447,12 +544,37 @@ The columns say what each level adds, and which of them the low tier can reach.
 | Black hole | the black silhouette | the black hole renderer at its lean setting (8 colour stops, up to 24 beaming wedges, no jet knots, no streaks) and the explain-view overlay | the renderer at its close setting (18 stops, up to 64 wedges, 3 jet knots a jet, 10 streaks) |
 | Planet | a disc | one shading gradient from the lit side | markings: polar caps, or for a rocky planet its maria (not the `terminator` comparison look) |
 | Gas giant | a disc | spherical shading; rings from 5 px, one annulus each side | flattening and bands from 4 px; ring bands and the division from 9 px |
-| Asteroid | a five-edge mark | the same mark | the cached silhouette |
-| Debris | four small circles | the same | grains, one per fragment up to 24 |
-| Comet, galaxy, accretion tracer | no level test in the drawer: the same drawing at every tier | | |
+| Asteroid | full tier: a five-edge mark. **Low tier: a plain disc** | the same as point, at each tier | the cached silhouette (full tier only) |
+| Debris | full tier: four small circles, the cluster scaled by the cube root of the fragment count. **Low tier: one disc the size of one fragment, whatever the count** | the same as point, at each tier | grains, one per fragment up to 24 (full tier only) |
+| Comet | the nucleus, and at the full tier a coma and tails whenever the tail is drawn at 6 px or more on screen and a short stroke away from the star when it is warm but shorter. **At the low tier the nucleus only**: no stroke, and no coma or tail, since a point-level comet has none | a coma and tails while the star warms it, at each tier, as before the marks; the low tier has no 6 px rule and no stroke | no further level |
+| Galaxy, accretion tracer | no level test in the drawer: the same drawing at every tier | | |
 
 A body's size on the screen is the same at every tier: the tier changes how it
 is drawn, never its radius, its hit area or its place.
+
+**The small-body marks at the low tier.** The marks were added so a comet, an
+asteroid and a piece of debris differ at system scale (a five-edge rock, a
+cluster of specks, a coma and tail at any size, a short stroke). They cost
+frame time on the solar-system scenes that the low tier's budget (1.00 of the
+baseline within the measured spread, below) does not allow, so at the low tier
+the three drawers draw what they drew before: a disc for an asteroid, a disc
+the size of one fragment for debris, and for a comet its nucleus with a coma
+and tails only from the shaded level up. The per-frame work the marks added is
+not done there: no tail length is computed for the 6 px rule, no stroke, no
+seed or cluster scale for debris (the crowd's grant of detail does not walk the
+debris list at the low tier either; it never granted any detail at that tier).
+The full tier, and the schematic drawing at the full tier, are unchanged
+call for call (`tools/draw-trace.mjs`, `docs/performance/rich-scene-cost.md`).
+
+Only drawing changes: no body, place, speed, step, readout number or number
+printed at any tier differs (`tests/tierInvariance.test.js`,
+`e2e/crowdedScene.spec.js`). What the reader is told follows the picture: the
+inspector's Appearance rows and the canvas description of a comet, an asteroid
+and debris (`js/smallLook.js`, with its English and Spanish words) describe the
+plain drawing at the low tier and name none of the marks (no five-edge mark, no
+speck cluster, no cube-root radius, no short stroke, no 6 px rule). For a comet
+they say whether a tail is drawn at this zoom, by the low tier's own rule: the
+comet is warm and its nucleus is at least 3 px in radius on screen.
 
 **Generated populations.** `populationCaps()` is read once per build
 (`js/world/build.js`), for the generic generator only; a scenario that places
