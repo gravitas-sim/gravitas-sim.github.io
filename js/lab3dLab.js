@@ -48,6 +48,7 @@ import {
   between,
   onTheSky,
   elementsAbout,
+  elementsReading,
   hierarchy,
   planeAxes,
   relative,
@@ -793,29 +794,14 @@ function reading(f) {
       angle: deg(angleAt(f, a, v, b)),
     });
   } else if (tool === 'elements') {
-    const h = hierarchy(f);
-    const p = h.primary[a];
-    if (p < 0) text = t('l3.read.noPrimary', { a: nameOf(a) });
-    else {
-      const e = elementsAbout(f, a, p, G());
-      text = e?.radial
-        ? t('l3.read.radial', {
-            a: nameOf(a),
-            p: nameOf(p),
-            sma: Number.isFinite(e.a) ? length(e.a) : '∞',
-            energy: num(e.energy),
-          })
-        : e
-          ? t(e.bound ? 'l3.read.elements' : 'l3.read.unbound', {
-              a: nameOf(a),
-              p: nameOf(p),
-              sma: length(e.a),
-              e: num(e.e),
-              i: deg(e.i),
-              period: e.period ? time(e.period) : '—',
-            })
-          : '';
-    }
+    text = elementsReading(f, a, G(), {
+      t,
+      name: nameOf,
+      length,
+      num,
+      deg,
+      time,
+    });
   } else if (tool === 'sky' && a !== b) {
     const r = onTheSky(f, a, b, viewDirection());
     text = t('l3.read.sky', {
@@ -994,7 +980,6 @@ function updateTables(force) {
         el('td', { text: nameOf(p) }),
         el('td', { text: e.bound ? length(e.a) : t('l3.col.unbound') }),
         el('td', { text: num(e.e) }),
-        // A radial path has no plane, node or periapsis: say so, not 0.
         el('td', { text: e.radial ? t('l3.col.radial') : deg(e.i) }),
         el('td', { text: e.radial ? t('l3.col.radial') : turn(e.Omega) }),
         el('td', { text: e.radial ? t('l3.col.radial') : turn(e.omega) }),

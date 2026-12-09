@@ -106,9 +106,11 @@ export function hierarchy(f) {
  * flagged `radial: true` and keeps a, e = 1, the energy and `bound`. The
  * plane, node, periapsis, phase, normal and period are null: a bound radial
  * path runs into the primary, so it has no ordinary repeat period either.
- * Null when mu or the separation is not positive.
+ * Null when mu or the separation is not positive. With `{ angles: true }` it
+ * is also null on a radial path, for a reader that needs the angles or the
+ * normal and has nothing to say without them.
  */
-export function elementsAbout(f, i, p, G) {
+export function elementsAbout(f, i, p, G, { angles = false } = {}) {
   const x = sub(at(f.x, i), at(f.x, p));
   const v = sub(at(f.v, i), at(f.v, p));
   const mu = G * (f.m[i] + f.m[p]);
@@ -116,7 +118,9 @@ export function elementsAbout(f, i, p, G) {
   const el = toElements(x, v, mu);
   const energy = dot(v, v) / 2 - mu / norm(x);
   if (el.radial)
-    return { ...el, bound: energy < 0, period: null, energy, normal: null };
+    return angles
+      ? null
+      : { ...el, bound: energy < 0, period: null, energy, normal: null };
   const h = cross(x, v);
   return {
     ...el,
@@ -126,6 +130,30 @@ export function elementsAbout(f, i, p, G) {
     energy,
     normal: h.map(c => c / norm(h)),
   };
+}
+
+/**
+ * The elements readout for body a about its primary, as one sentence. `fmt`
+ * brings the page's translator and number formats: {t, name, length, num,
+ * deg, time}. A radial path says its plane and angles are not defined.
+ */
+export function elementsReading(f, a, G, fmt) {
+  const { t, name, length, num, deg, time } = fmt;
+  const p = hierarchy(f).primary[a];
+  if (p < 0) return t('l3.read.noPrimary', { a: name(a) });
+  const e = elementsAbout(f, a, p, G);
+  if (!e) return '';
+  const vars = {
+    a: name(a),
+    p: name(p),
+    sma: Number.isFinite(e.a) ? length(e.a) : '∞',
+    e: num(e.e),
+    i: deg(e.i),
+    energy: num(e.energy),
+    period: e.period ? time(e.period) : '—',
+  };
+  if (e.radial) return t('l3.read.radial', vars);
+  return t(e.bound ? 'l3.read.elements' : 'l3.read.unbound', vars);
 }
 
 /** The angle between two orbits' normals: their mutual inclination, radians. */
