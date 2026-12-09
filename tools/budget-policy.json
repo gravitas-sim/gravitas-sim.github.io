@@ -16,27 +16,27 @@
     "deferredCoreKb": 1985.8,
     "routes": {
       "front-door": {
-        "kb": 2090.6,
+        "kb": 2093.3,
         "requests": 124
       },
       "sandbox": {
-        "kb": 2090.6,
+        "kb": 2093.3,
         "requests": 124
       },
       "kepler": {
-        "kb": 2653.2,
+        "kb": 2655.9,
         "requests": 157
       },
       "transit": {
-        "kb": 2658.4,
+        "kb": 2661.0,
         "requests": 157
       },
       "power-law": {
-        "kb": 2618.5,
+        "kb": 2621.2,
         "requests": 157
       },
       "largest-lesson": {
-        "kb": 3113.6,
+        "kb": 3116.3,
         "requests": 169
       },
       "observatory": "the Observatory with one observation open: read from tools/route-budgets.json"
