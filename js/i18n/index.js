@@ -142,10 +142,7 @@ const pending = new Map();
  */
 const baseLoaded = new Set([DEFAULT_LOCALE]);
 
-/**
- * Words registered with registerMessagesLater, per locale, and the load of each.
- * @type {Record<string, Array<{load: () => Promise<object>, quiet: boolean|undefined, done: ?Promise<void>}>>}
- */
+/** Locale -> words kept by registerMessagesLater: {load, quiet, done}. */
 const later = Object.create(null);
 
 /**
@@ -167,8 +164,7 @@ export async function loadLocale(id) {
   if (!pending.has(id)) {
     pending.set(
       id,
-      // The words that start-up modules keep for this locale come with its
-      // catalog, so the locale is applied with all of them in place.
+      // The start-up modules' words for this locale come with its catalog.
       Promise.all([
         entry.load(),
         ...(later[id] || []).map(words => fetchLater(id, words)),
@@ -221,16 +217,10 @@ export function registerMessages(locale, messages, quiet) {
 }
 
 /**
- * Keep a locale's words for a module that starts with the application, and
- * fetch them only when that locale is wanted.
- *
- * Such a module used to import its Spanish words beside its English ones, so an
- * English reader downloaded a file for every one of them that they could not
- * read. Registered here, the words arrive with the locale's own catalog
- * (loadLocale), before the locale is applied: for a module that is part of
- * start-up, which has always been evaluated by then, that is the same
- * moment the import gave. A module that can be evaluated later than that
- * keeps registering them with registerMessages.
+ * Keep a locale's words for a start-up module and fetch them with that
+ * locale's catalog (loadLocale), so a reader of another language never
+ * downloads them. Only for a module evaluated before the language is applied;
+ * a later one registers with registerMessages.
  *
  * @param {string} locale - Which catalog to extend
  * @param {() => Promise<object>} load - Resolves to the messages
@@ -240,19 +230,11 @@ export function registerMessages(locale, messages, quiet) {
 export function registerMessagesLater(locale, load, quiet) {
   const words = { load, quiet, done: null };
   (later[locale] ||= []).push(words);
-  // The locale is here or on its way: fetch now rather than wait for a change
-  // that will not come.
+  // The locale is here or on its way: do not wait for a change.
   if (baseLoaded.has(locale) || pending.has(locale)) fetchLater(locale, words);
 }
 
-/**
- * Fetch and register one registerMessagesLater entry, once.
- *
- * @param {string} locale - Which catalog to extend
- * @param {{load: Function, quiet: boolean|undefined, done: ?Promise<void>}} words - The entry
- * @returns {Promise<void>} Settles when registered; never rejects: a failed
- *   fetch leaves the English words standing, as a string not yet arrived does
- */
+/** Fetch and register one entry, once; a failure leaves the English words. */
 function fetchLater(locale, words) {
   words.done ??= Promise.resolve()
     .then(() => words.load())
