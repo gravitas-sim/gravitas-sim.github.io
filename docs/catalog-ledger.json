@@ -793,9 +793,9 @@
         "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
+      "editorial": "REVISED",
       "redesign": "CONSOLIDATED",
-      "reason": "Consolidated into lives-of-stars (register D-R4-375-05, outcome A, class R; applied under D-R4-382-02): its seven steps that read or restate the 1 and 20 solar mass pair are written into that lesson's `retired` map with predict-massive-lifetime and massive-versus-sun as successors, its two other deeper steps (the-slope-changes, the-turnoff-as-a-clock) are now deeper steps of lives-of-stars under the same ids, `/#investigation=a-stars-life-in-numbers` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "reason": "Consolidated into lives-of-stars (register D-R4-375-05, outcome A, class R; applied under D-R4-382-02): its seven steps that read or restate the 1 and 20 solar mass pair are written into that lesson's `retired` map with predict-massive-lifetime and massive-versus-sun as successors, its two other deeper steps (the-slope-changes, the-turnoff-as-a-clock) are now deeper steps of lives-of-stars under the same ids, `/#investigation=a-stars-life-in-numbers` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record. Editorial REVISED (the lesson has no words of its own left): the Library’s title and summary for the id say it moved and are in both languages (js/data/retiredInvestigationWords.js), and each of the 7 steps recorded here is in the `retired` map of lives-of-stars with its successor (or none), release 3.1 and `was` in both languages, as the register rows named above describe; the survivor’s own review is its row. Walk: none, the lesson no longer runs.",
       "step_revisions": [
         {
           "sid": "fuel-and-rate",
@@ -3229,23 +3229,121 @@
         "failed_legs": [],
         "register": ["D-R10-202-01", "D-R10-207-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-301-14",
+          "owner": 389,
+          "note": "Step a-planet-behind-its-star, reflected-light: The eclipse puts the planet at 8 planet radii (the field is a / R_p) with a radius ratio of 0.12, which is 0.96 stellar radii: inside the star. The 4,688 ppm bound is 0.3 / 64 of that geometry. The register row records it as DEFERRED to the day-sides batch with a question for the maintainer (a separation in stellar radii); PR 847 leaves the geometry text unchanged, so it stays open."
+        },
+        {
+          "ref": "D-R4-LEDGER-05",
+          "owner": 389,
+          "note": "Step planet-y-misfit refusal (depth/atmosphere-sequence.js, validate): The refusal for a chi-square that is not yet the lowest says 'near 1,990 K', the temperature of the answer the student is asked to find by moving the line (L5). Any stop from 1,950 to 2,020 K passes, so the refusal could name no temperature."
+        },
+        {
+          "ref": "D-R4-LEDGER-05",
+          "owner": 389,
+          "note": "Step four-bands -> why-the-scatter, planet-y-cause -> what-a-dip-says: The body and the correct-answer message of four-bands state the answer of why-the-scatter, and the because of planet-y-cause states the answer of what-a-dip-says, which also repeats its question (L3). A wording pass is needed; not changed here."
+        }
+      ],
+      "questions": {
+        "Q1": "The student takes the brightness temperature of Planet X in band C and then in all four bands and finds they scatter by about 100 K, chooses what the spread means, predicts and then finds for themselves, by moving the blackbody temperature from a line that opens at 1,200 K, that one temperature goes through all four depths to about their noise (a chi-square near 6.5 at about 2,090 K, taken from the instrument beside the temperature they stopped at), counts the bands the converter still turns into a temperature when reflected light is allowed for (none), and takes the four temperatures of Planet Y to find the one band that reads about 314 K low before the lesson says why. The depths are synthetic (the opening and the close say so and that no published table was compared); every temperature and chi-square is a reading of the eclipse panel, the canvas is quiet, and the planet's temperature is never measured. Deeper, the student finds that no single temperature fits Planet Y (a least chi-square near 231) and counts the intervals that hold the manifest's 2,100 K (three of four).",
+        "Q2": "Each step names the panel control and the row: Planet (X or Y), My blackbody temperature, Reflected light (assume none or allow for it), the Brightness temperature rows for bands A to D and the row My blackbody against the four depths; the measure steps use Take reading (one-band, match-by-hand, planet-y-first-look, planet-y-misfit) and the student types the stop temperature, the highest and lowest of the four, or the count. The held predictions return where they are settled: one-blackbody-predict at one-blackbody-compared beside the student's own temperature and chi-square, and planet-y-misfit-predict at the measure step it precedes. The step text sets Planet Y and the reflected-light setting; the star stage of the earlier version is gone and the canvas is quiet, so the panel is the only instrument.",
+        "Q3": "Panel rows, controls and prose use the same names (brightness temperature, chi-square, band A to D, Planet X and Planet Y, kelvin and ppm), and the numbers the lesson quotes (2,094 K in band C; 2,171 K and 2,067 K as the highest and lowest; 6.5 at 2,090 K; 4,688 ppm of reflected light against a largest depth of 2,817 ppm; 314 K and 1,780 K for band C of Planet Y; 231 at 1,990 K; three of four intervals) are recomputed from the kernel in tests/atmosphereLessonsII.test.js. The Spanish is step for step (12 core and 3 deeper, with the same number of options, misconceptions, hints and fields); the validators' verdict messages stay English in Spanish, as in the other atmosphere lessons. One quantity is not consistent: the eclipse puts the planet at 8 planet radii with a radius ratio of 0.12, which is 0.96 stellar radii, inside the star (D-R4-301-14, deferred to this lesson's batch and still open).",
+        "Q4": "The student decides, before any reading, whether one blackbody temperature will fit all four depths of Planet X (a held prediction, judged when it returns); where to stop moving the blackbody temperature: the step gives the rule (stop when a step either way raises the chi-square) but not the temperature or the step size, and a stop with a chi-square above 15 or more than 30 K from 2,090 K is refused in words (on the slider's steps of 10 K, 2,070 to 2,110 K pass and 2,060 and 2,120 K do not), while a temperature typed that is more than 15 K from where the chi-square was taken is warned; which reading of the scatter and which cause of Planet Y's one low band, from four options each, with authored replies on the wrong ones; and, deeper, whether one blackbody can serve Planet Y and where to stop for its least chi-square (any stop from 1,950 to 2,020 K passes). The settings the other steps ask for (assume none, allow for it, Planet Y) are named in the step text and are not decisions. The stop is the weaker decision because the step supplies the stopping rule.",
+        "Q5": "The quantitative depth asks the student to predict whether one blackbody can fit Planet Y (held, settled at the measure step) and then to move the temperature from 1,200 K to Planet Y's least chi-square and set it against the 6.5 of Planet X (about 231 against 6.5, so the one-temperature model does not describe it). The advanced step, the-manifest, has the student count how many of the four 95 percent intervals hold the true 2,100 K (three); it is a reading with no choice in it and carries no `decides`, which is the one finding the lesson standard's depth/decision rule records for this lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this checkout together with tests/atmosphereLessonsII.test.js: 30 tests pass); the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS for every step where the student finds a value (the PR's change): the blackbody line opens at 1,200 K at every step, more than 500 K from 2,090 K and 1,990 K (tests/atmosphereLessonsII.test.js), the hand fit opens with a chi-square in the thousands, reflected-light opens at 'assume none' (it used to open at the setting that shows the refusals), and planet-y-first-look opens on Planet X so the student has to set Planet Y. The reading steps open on the rows they ask the student to read: one-band declares prepared (`prepared: true`), four-bands and the deeper the-manifest do not declare it and tools/neutral-start-map.json does not map their fields to a row, so the detector does not judge them. Read from the step definitions and js/atmosphereWidgets.js, not run in a browser.",
+        "L3": "DOES NOT HOLD at three places, read from the step definitions and the panel, not run in a browser (the mechanical rule leak/prediction-stated-earlier finds none, and leakFree is true in docs/lesson-acceptance.json, which records only that no pattern was found): (1) four-bands says 'one planet at one temperature' in its body, and its verdict message on a correct answer says the spread is noise and the four numbers are 'four readings of one temperature, not four temperatures', which is the answer of why-the-scatter that follows (option 2 and the reply to option 1); the because of why-the-scatter then says four readings of one blackbody scatter by about the noise, the premise of one-blackbody-predict. (2) The because of planet-y-cause says Planet Y has a cooler skin, opaque in band C, whose temperature is 2^(-1/4) of the planet's, which is the answer of what-a-dip-says, the next step (the two steps ask nearly the same question, and both carry a reply to 'cooler everywhere'). (3) The panel's own 'assumes' row, on every step, says a depth is not turned into a temperature unless the student says no reflected light is there, before reflected-light asks how many bands convert (the instrument's statement, not lesson text). The prediction and the reveal themselves hold: the Planet Y description 'opaque' or 'skin' appears in no step before planet-y-cause (tested).",
+        "L4": "HOLDS: no value the student reads or finds is printed in a body, prompt or hint before the student's own reading: one-band, four-bands, match-by-hand, reflected-light and planet-y-first-look print none of 2,094, 2,171, 2,067, 6.5, 2,090, 4,688, 2,817 or 1,780 (the figures appear in verdict messages after a correct answer, in the compare and close steps, and in the instructor text); why-the-scatter and what-a-dip-says no longer quote 2,067 to 2,171 K or 314 K; planet-y-misfit prints Planet X's 6.5 (the student's own earlier minimum), not its own 231. Planet Y's body tells the student that one band reads low but not which. Read from the source, not run in a browser.",
+        "L5": "DOES NOT HOLD at one step: the refusal of planet-y-misfit (shown when the chi-square is not yet the lowest) says 'near 1,990 K', which names the temperature of the least chi-square the student is asked to find by moving the line, so a student who reads it can go straight there; the refusal of match-by-hand names no value. Misconception texts show only with the verdict; the verdict messages are English in Spanish. The instructor text (expected readings, flow, the manifest of values) sits in js/data/investigations/depth/atmosphere-sequence.js with the deeper steps and is shown on the instructor pages; whether the production student chunk carries it was not checked here."
+      },
+      "task_rule_items": [
+        "T1: the brightness temperatures of band C (one-band) and of all four bands of Planet Y (planet-y-first-look), the chi-square at the temperature the student stopped at (match-by-hand) and Planet Y's least chi-square (planet-y-misfit) are taken from the eclipse panel with Take reading (K1, provenance kept); the student types the stop temperature, the highest and lowest of four rows, and the count of converted bands. The page warns if the temperature typed is more than 15 K from where the chi-square was taken.",
+        "T2: the prediction of whether one blackbody fits (one-blackbody-predict, held) returns at one-blackbody-compared beside the student's own temperature and chi-square (K3); the quantitative prediction (planet-y-misfit-predict, held) is revealed at planet-y-misfit, the measure step itself, with no separate compare step.",
+        "T3: the experiment moves the blackbody temperature only, from a start at 1,200 K; Planet Y is Planet X with one change (the dataset), and reflected light is the one other setting, named in each step.",
+        "T4: the transfer is Planet Y: the standard Planet X sets (one temperature fits to about the noise) is applied to a second planet whose four readings the student takes, and the deeper steps ask whether that standard holds for it.",
+        "T5: authored feedback on why-the-scatter (two of the three wrong options), planet-y-cause (all three) and what-a-dip-says (all three); the hand fit refuses a stop above the window in words and warns on a temperature that is not where the chi-square was taken; planet-y-misfit refuses a chi-square that is not yet the lowest. The two predictions and the reading steps carry no authored misconception (open).",
+        "T6: the canvas is quiet and stages nothing (the star stage of the earlier version was removed from every step); the atmosphere-eclipse panel carries the experiment and the readings (docs/lesson-scene-record.md)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the blackbody line opens at 1,200 K, 890 K from the fit, so the student moves it, takes the chi-square the instrument gives there and decides where to stop (a stop above the window is refused in words); a held prediction of whether one blackbody fits returns beside the student's own temperature and chi-square; Planet Y is Planet X with one change until the student has taken its four temperatures and chosen the cause; the quantitative depth asks whether one blackbody can fit Planet Y before the student finds that none does; the star stage is gone and the canvas is quiet (PR 847; no decision-register row was written for the change, so the evidence is the PR, its commit, the code diff and tests/atmosphereLessonsII.test.js). Two steps were retired with a successor (planet-y-predict and planet-y into planet-y-first-look), so the task is REVISED. Leaks remain and are recorded in L3 and L5 (four-bands and planet-y-cause give the answers of the questions after them; the refusal at planet-y-misfit names 1,990 K), left for a wording pass; the eclipse geometry (a planet at 8 planet radii with a radius ratio of 0.12 lies at 0.96 stellar radii) stays deferred under D-R4-301-14; the walk column is not set here.",
+      "step_revisions": [
+        {
+          "sid": "a-planet-behind-its-star",
+          "change": "REVISED: no wording change; the panel opens at 1,200 K (it opened at 2,090 K) and the star stage is removed, so the canvas is quiet."
+        },
+        {
+          "sid": "one-band",
+          "change": "REVISED: declared prepared; the band C reading is taken with Take reading from the panel; the panel opens at 1,200 K."
+        },
+        {
+          "sid": "four-bands",
+          "change": "REWORDED: the body asks the student to read all four bands with the reflected light on 'assume none' and report the highest and the lowest (it said Planet X is one blackbody but the four bands do not give one number)."
+        },
+        {
+          "sid": "why-the-scatter",
+          "change": "REWORDED: the body no longer quotes 2,067 K to 2,171 K; the because now says the next steps ask whether one temperature fits all four."
+        },
+        {
+          "sid": "one-blackbody-predict",
+          "change": "INSERTED: a held choice of how well one blackbody will fit the four depths of Planet X, revealed at one-blackbody-compared."
+        },
+        {
+          "sid": "match-by-hand",
+          "change": "REVISED: the line opens at 1,200 K (it opened at 1,500 K); the student moves it until a step either way raises the chi-square, takes the chi-square from the panel and enters the temperature they stopped at; a stop above the window is refused in words and a temperature that is not where the chi-square was taken is warned."
+        },
+        {
+          "sid": "one-blackbody-compared",
+          "change": "INSERTED: shows the student's own temperature and chi-square beside the held prediction."
+        },
+        {
+          "sid": "reflected-light",
+          "change": "REVISED: no wording change; the panel opens on 'assume none' and the student sets 'allow for it' and counts (it opened at 'allow for it', showing the refusals), and opens at 1,200 K."
+        },
+        {
+          "sid": "planet-y-predict",
+          "change": "RETIRED: to planet-y-first-look; it told the student Planet Y had a cooler skin opaque in band C and asked whether band C would read higher, the same, lower or unreadable."
+        },
+        {
+          "sid": "planet-y",
+          "change": "RETIRED: to planet-y-first-look; it asked for the band C temperature of Planet Y and how many kelvin below Planet X's 2,094 K."
+        },
+        {
+          "sid": "planet-y-first-look",
+          "change": "INSERTED: the successor of both; Planet Y is Planet X with one change, and the student takes the four band temperatures from the panel and sees which band reads low."
+        },
+        {
+          "sid": "planet-y-cause",
+          "change": "INSERTED: a choice of what could make one band read low, with authored replies to band width, noise and 'cooler everywhere'; the opaque-skin description appears only in its explanation."
+        },
+        {
+          "sid": "what-a-dip-says",
+          "change": "REWORDED: the body no longer says 314 K cooler; it says band C of Planet Y reads cooler than the other three."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REVISED: no wording change; the panel opens at 1,200 K and the star stage is removed."
+        },
+        {
+          "sid": "planet-y-misfit-predict",
+          "change": "INSERTED: quantitative; a held choice of whether one blackbody can fit the four depths of Planet Y, revealed at planet-y-misfit."
+        },
+        {
+          "sid": "planet-y-misfit",
+          "change": "REVISED: quantitative; now follows planet-y-cause (it followed planet-y); the line opens at 1,200 K, the student moves it until a step either way raises the chi-square and takes their own least chi-square; a `decides` line is added."
+        },
+        {
+          "sid": "the-manifest",
+          "change": "REVISED: advanced; no wording change; the panel opens at 1,200 K (it opened at 2,100 K)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 847,
+      "hash": "9b5065d7de99ba82f94bd7f3c70713743d3d2ba9a4455a7b9e42528160a80414"
     },
     {
       "id": "investigation:how-many-earths",
@@ -5294,23 +5392,91 @@
         "failed_legs": [],
         "register": ["D-R10-202-01", "D-R10-207-01"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-LEDGER-05",
+          "owner": 389,
+          "note": "Step full-phase-albedo -> why-three-halves, atmosphere-phase 'assumes' and Bond rows: The factor 3/2 that why-three-halves asks the student to explain is already on screen: in the correct-answer message of full-phase-albedo ('which is 3/2 of it'), in the Bond row ('3/2 times 0.35') and in the panel's 'assumes' row on every step, and the answer option carries it (L3). A wording pass is needed; the two panel rows are the instrument's own text (js/i18n/en.atmospheres.js lines 94 and 136), not lesson text."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds the geometric albedo of Planet P by moving My geometric albedo from 0.2 with the instrument's own fit rows withheld, stopping where the chi-square stops falling (31.2 for 24 points at 0.35), then reads the albedo the instrument fits (0.35, interval 0.34 to 0.36) and its Bond albedo (0.52) and sets the first beside the one they found, chooses why the two differ, predicts whether a Lambert sphere describes Planet Q, fits Planet Q by hand and finds that no albedo takes the chi-square below about 82, and then sees the instrument return no albedo (82 for 23 degrees of freedom against a limit near 41.7) as the same finding. The curves are synthetic (the opening and the close say so and that no published table was compared); every chi-square, albedo and Bond albedo is a reading of the phase panel, the canvas is quiet, and no real planet is measured.",
+        "Q2": "Each step names the panel and its controls: Planet (P or Q), My geometric albedo, and the rows My albedo against the curve, Geometric albedo of a Lambert sphere that fits and Bond albedo of that Lambert sphere; the hand fits use Take reading on the chi-square row and the student types the albedo they stopped at; full-phase-albedo takes both fit rows with Take reading. The held prediction returns where it is settled: planet-q-predict at planet-q-compared, beside the student's own albedo and lowest chi-square. The fit rows are withheld on every step before full-phase-albedo and on the Planet Q hand fit; the canvas is quiet and stages nothing, so the panel is the only instrument.",
+        "Q3": "Panel rows, controls and prose use the same names (geometric albedo, Bond albedo, Lambert sphere, chi-square, Planet P and Planet Q); the numbers the lesson quotes (0.35 with 0.34 to 0.36, 0.52, 31.2 at 0.35, 186 and 191 at 0.30 and 0.40, 82 for 23 degrees of freedom, the limit 41.7, the Lommel-Seeliger phase integral 1.64) are recomputed from the kernel in tests/atmosphereLessonsII.test.js. The Spanish is step for step (8 core and 2 deeper, with the same numbers of options, misconceptions, hints and fields); the validators' verdict messages stay English in Spanish, as in the other atmosphere lessons. The lesson gives the distance in planet radii (10) and does not give a radius ratio, so it has no geometry that contradicts itself.",
+        "Q4": "The student decides where to stop moving the albedo for Planet P, from a start at 0.2: the step gives the stopping rule (stop when a step either way raises the chi-square) but not the albedo or the step size, and a stop with a chi-square above 45 or more than 0.015 from 0.35 is refused in words (0.34, 0.35 and 0.36 pass; 0.30, 0.33 and 0.37 do not); the same for Planet Q, where only 0.35 and 0.36 give a chi-square in the accepted range 81 to 87 and 0.30 is refused as not yet the lowest; whether a Lambert sphere will describe Planet Q (a held prediction, judged when it returns); which reason makes the Bond albedo larger, from four options with authored replies; and, deeper, why a different surface law changes the factor. A typed albedo that is more than 0.015 from where the chi-square was taken is warned. The stop is the weaker decision because the step supplies the stopping rule, and the prediction and the choice questions are the stronger ones.",
+        "Q5": "The quantitative step, the-interval, has the student read the two ends of the 95 percent interval of Planet P's fit (0.34 and 0.36), a reading with no choice in it and no `decides`, which is the one finding the lesson standard's depth/decision rule records for this lesson. The advanced step, why-another-factor, is a choice question: why a Lommel-Seeliger sphere would have a different factor between its geometric and Bond albedos (the phase integral, 1.64 against 3/2), with authored replies on the three wrong options."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this checkout together with tests/atmosphereLessonsII.test.js: 30 tests pass); the expected value is the field's `want`, which no page reads.",
+        "L2": "HOLDS for the steps where the student finds a value (PR 847 closes the lead recorded in D-R4-320-03: full-phase-albedo used to open at 0.35 and now opens at 0.2): the albedo opens at 0.2 on every step, more than 0.1 from 0.35 (tests/atmosphereLessonsII.test.js), the hand fits open with a chi-square above 1,000 (e2e/centralExperiments.spec.js, read, not run), and the fit rows (fit, bond, chi) are withheld on every step before full-phase-albedo and on planet-q-predict and planet-q-best-fit. full-phase-albedo and planet-q-compared then show the instrument's fit rows on purpose, after the student's own hand fit; full-phase-albedo declares prepared (`prepared: true`). Read from the step definitions and js/atmosphereWidgets.js, not run in a browser.",
+        "L3": "DOES NOT HOLD at two places, read from the step definitions and the panel, not run in a browser (the mechanical rule leak/prediction-stated-earlier finds none, and leakFree is true in docs/lesson-acceptance.json, which records only that no pattern was found): (1) the factor of why-three-halves, 3/2 for a Lambert sphere, is on screen before the question: the verdict message of full-phase-albedo says the Bond albedo is 'which is 3/2 of it', the panel's Bond row reads '(3/2 times 0.35)' at that step, and the panel's 'assumes' row says on every step that the Bond albedo is the assumption 'times 3/2'; the body of why-three-halves no longer prints the albedos (tested), but the answer option still carries the factor. (2) why-another-factor, deeper, asks why another surface law changes the factor; its body says the law darkens toward the edge 'differently from a Lambert sphere', the because of why-three-halves already says the factor is the phase integral and rests on the surface scattering like a Lambert sphere, and planet-q-compared names the Lommel-Seeliger generator. The held prediction holds: planet-q-predict's answer (the shape differs) is not stated in an earlier body, hint or option, beyond the panel's generic 'a planet that is not a Lambert sphere (real phase functions differ)' in its 'assumes' row.",
+        "L4": "HOLDS: no value the student finds is printed in a body, prompt or hint before the student's own reading: match-by-hand prints only the comparator 'about 23 when a model fits', full-phase-albedo prints 10 planet radii and 24 points, planet-q-best-fit prints none; 0.52 and 0.35 left why-three-halves and 41.7 left the planet-q-predict hint (tested); 82 and 41.7 are printed at planet-q-compared, after the student's own lowest chi-square. The refusals of match-by-hand and planet-q-best-fit name a step of 0.01 and no albedo. Read from the source, not run in a browser.",
+        "L5": "HOLDS: the misconception texts of why-three-halves and why-another-factor and the refusal and warning messages show only with the verdict, and none names the albedo or the chi-square sought; the verdict messages are English in Spanish. The instructor text (expected readings, flow) sits in js/data/investigations/depth/atmosphere-sequence.js with the deeper steps and is shown on the instructor pages; whether the production student chunk carries it was not checked here."
+      },
+      "task_rule_items": [
+        "T1: the chi-square at the albedo the student stopped at (match-by-hand, planet-q-best-fit) is taken from the phase panel with Take reading, and the fitted albedo and Bond albedo (full-phase-albedo) are taken the same way (K1, provenance kept); the student types the albedo they stopped at and reads the two ends of the interval. The page warns if the albedo typed is more than 0.015 from where the chi-square was taken.",
+        "T2: the prediction of whether a Lambert sphere describes Planet Q (planet-q-predict, held) returns at planet-q-compared beside the student's own albedo and lowest chi-square (K3); the student's hand-fit albedo for Planet P is set beside the instrument's fit at full-phase-albedo.",
+        "T3: the experiment moves the albedo only, from a start at 0.2; Planet P and Planet Q differ in the dataset and nothing else, and the instrument's fit rows are withheld until the student has fitted by hand.",
+        "T4: the transfer is Planet Q: the method that gave Planet P an albedo (a chi-square near 23 when a model fits) is applied to a curve that looks the same and cannot reach it.",
+        "T5: authored feedback on why-three-halves (all three wrong options) and why-another-factor (all three); the hand fits refuse a stop above the window in words and warn on an albedo that is not where the chi-square was taken. The prediction and the reading steps carry no authored misconception (open).",
+        "T6: the canvas is quiet and stages nothing (the star stage of the earlier version was removed from every step); the atmosphere-phase panel carries the experiment and the readings (docs/lesson-scene-record.md)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: the fit rows are withheld until the student has fitted Planet P by hand from an albedo of 0.2, stopping where the chi-square stops falling; match-by-hand comes before full-phase-albedo; why-three-halves no longer prints the two albedos and the 41.7 threshold is out of the planet-q-predict hint; the student fits Planet Q by hand, cannot get below about 82, and then reads the instrument's refusal as the same finding, beside a held prediction; the Lommel-Seeliger reading became a question (PR 847; no decision-register row was written for the change, so the evidence is the PR, its commit, the code diff and tests/atmosphereLessonsII.test.js; it also closes the opening-state lead on full-phase-albedo in D-R4-320-03). Two steps were retired with a successor (planet-q into planet-q-best-fit, another-sphere into why-another-factor), so the task is REVISED. Leaks remain and are recorded in the L3 field (the factor 3/2 is on screen before why-three-halves, in a verdict message and in two panel rows), left for a wording pass; the walk column is not set here.",
+      "step_revisions": [
+        {
+          "sid": "reflected-light-has-phases",
+          "change": "REVISED: no wording change; the star stage is removed and the panel opens on the albedo 0.2 with the fit rows withheld."
+        },
+        {
+          "sid": "match-by-hand",
+          "change": "REVISED: moved to second place, before full-phase-albedo (it followed why-three-halves); the fit rows are withheld; the student moves the albedo from 0.2 until a step either way raises the chi-square, takes the chi-square and enters the albedo they stopped at; a stop above the window is refused in words and an albedo that is not where the chi-square was taken is warned."
+        },
+        {
+          "sid": "full-phase-albedo",
+          "change": "REWORDED: declared prepared; the body asks the student to set the fitted albedo beside the one they found by hand; both fit rows are taken with Take reading; the panel opens at 0.2 (it opened at 0.35)."
+        },
+        {
+          "sid": "why-three-halves",
+          "change": "REWORDED: the body no longer prints the Bond albedo 0.52 and the geometric albedo 0.35; it points to the albedo the student found by hand."
+        },
+        {
+          "sid": "planet-q-predict",
+          "change": "REWORDED: the third option and the hint no longer print '24 points' and the 41.7 threshold (the hint points to the chi-square the student reached for Planet P); the reveal moves to planet-q-compared; the panel opens on Planet Q at 0.2 with the fit rows withheld."
+        },
+        {
+          "sid": "planet-q",
+          "change": "RETIRED: to planet-q-best-fit; it asked the student to read the chi-square of the instrument's best Lambert fit to Planet Q and the degrees of freedom, and to see that no albedo is returned."
+        },
+        {
+          "sid": "planet-q-best-fit",
+          "change": "INSERTED: the successor; the student moves the albedo for Planet Q to the lowest chi-square they can reach, takes it and enters the albedo they stopped at (it stays near 82)."
+        },
+        {
+          "sid": "planet-q-compared",
+          "change": "INSERTED: shows the student's own albedo and chi-square beside the held prediction, then the instrument's refusal (82 for 23 degrees of freedom against 41.7) as the same finding."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: adds that the student found the albedo by moving it until the chi-square stopped falling, and that for Planet Q no albedo gets the chi-square down; the panel opens at 0.2."
+        },
+        {
+          "sid": "the-interval",
+          "change": "REVISED: quantitative; no wording change; the panel opens at 0.2 (it opened at 0.35)."
+        },
+        {
+          "sid": "another-sphere",
+          "change": "RETIRED: to why-another-factor; it was a read step giving the Lommel-Seeliger phase integral 1.64 against 3/2."
+        },
+        {
+          "sid": "why-another-factor",
+          "change": "INSERTED: advanced; a choice question of why a different surface law gives a different factor between the two albedos, with authored replies and a `decides` line; the 1.64 moves to its explanation."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 847,
+      "hash": "e52f32d41cb0f2ee7ce6c10216e238c0483605536afc7d2cc61c7658ad084a30"
     },
     {
       "id": "investigation:phases-and-eclipses",
@@ -6167,9 +6333,9 @@
         "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
+      "editorial": "REVISED",
       "redesign": "CONSOLIDATED",
-      "reason": "Consolidated into two-clusters-two-ages (register D-R4-375-03, outcome A, class R; applied under D-R4-382-01): its eight steps are written into that lesson's `retired` map (a successor where one exists, null for the star D steps, which A Universe of Stars teaches at hot-and-faint), `/#investigation=reading-the-hr-diagram` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record (js/data/retiredInvestigations.js).",
+      "reason": "Consolidated into two-clusters-two-ages (register D-R4-375-03, outcome A, class R; applied under D-R4-382-01): its eight steps are written into that lesson's `retired` map (a successor where one exists, null for the star D steps, which A Universe of Stars teaches at hot-and-faint), `/#investigation=reading-the-hr-diagram` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record (js/data/retiredInvestigations.js). Editorial REVISED (the lesson has no words of its own left): the Library’s title and summary for the id say it moved and are in both languages (js/data/retiredInvestigationWords.js), and each of the 8 steps recorded here is in the `retired` map of two-clusters-two-ages with its successor (or none), release 3.1 and `was` in both languages, as the register rows named above describe; the survivor’s own review is its row. Walk: none, the lesson no longer runs.",
       "step_revisions": [
         {
           "sid": "two-numbers-one-picture",
@@ -6695,9 +6861,9 @@
         "L5": "Not applicable: no steps remain."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
+      "editorial": "REVISED",
       "redesign": "CONSOLIDATED",
-      "reason": "Consolidated into a-universe-of-stars (register D-R4-375-02, outcome A, class R; applied under D-R4-382-03): the temperature half of its ten steps is written into that lesson's `retired` map with successors among the steps that read the same four SDSS spectra, the gravity half and the two sampling steps retire with no successor, `/#investigation=spectra-tell-temperature-and-gravity` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record.",
+      "reason": "Consolidated into a-universe-of-stars (register D-R4-375-02, outcome A, class R; applied under D-R4-382-03): the temperature half of its ten steps is written into that lesson's `retired` map with successors among the steps that read the same four SDSS spectra, the gravity half and the two sampling steps retire with no successor, `/#investigation=spectra-tell-temperature-and-gravity` opens the survivor with a line saying so, and saved progress, an assignment, a course pin, a report and a backup made under the old id are read through the retired-investigation record. Editorial REVISED (the lesson has no words of its own left): the Library’s title and summary for the id say it moved and are in both languages (js/data/retiredInvestigationWords.js), and each of the 10 steps recorded here is in the `retired` map of a-universe-of-stars with its successor (or none), release 3.1 and `was` in both languages, as the register rows named above describe; the survivor’s own review is its row. Walk: none, the lesson no longer runs.",
       "step_revisions": [
         {
           "sid": "a-thermometer-and-a-scale",
@@ -7381,23 +7547,91 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step the-distance-twice: The panel lists Distance modulus, term left out and term included, the shift and the ratio at once whatever the term control says, so both answers are on screen when the step opens (and when which-way-does-metal-go opens, together with the signed coefficient row); the refusal text names both accepted values (29.403 and 29.444). D-R4-386-01 says the sign first appears in the explanation, which holds for the step text and not for the panel. Read from js/variablesIIWidgets.js and the printed opening readouts; not run in a browser."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step what-a-term-this-size-does: The body says the distance rows give the two distances and the ratio is the last row of the readout. The panel lists one Distance shown, which follows the term control, so the second distance needs the term switched, and the ratio row (Distance, term included over left out) is followed by the maser, error, Range and Assumes rows."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step two-published-coefficients: The worked answer (English and Spanish) calls 0.012 mag a quarter of 'the 0.047 error of the corrected modulus'. The panel and the core steps give the corrected modulus's error as 0.053 mag (0.0527 from plzView); 0.012 is then about a quarter of it still, but the quoted figure is not the panel's. The tests do not cover this number."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step which-way-does-metal-go: The explanation ends 'The next step measures it', and the engine holds it until the-distance-twice, so a student reads it on the step that does the measuring (js/investigations/stepView.js, held prediction)."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step the-distance-twice: The computed verdict and refusal texts of this step have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student reads, from the panel for NGC 4258, the distance modulus with the cited metallicity term left out and included (29.403 and 29.444 mag), then the ratio of the two distances, the error rows and the Range warning when the galaxy's metallicity is set 0.6 dex below the LMC's; one prediction is held before the reading (which way metal moves a Cepheid's brightness at a given period). Nothing is measured in the scene (the canvas is quiet): the Cepheids are authentic (Riess et al. 2022), the coefficient (-0.217 +/- 0.046 mag per dex) and each galaxy's [O/H] are cited values the lesson says it did not measure, and the shift, distances and error budget are computed by the page from them.",
+        "Q2": "Each step names its panel control and the row it reads: the galaxy NGC 4258, The metallicity term set to left out and then included, the rows Distance modulus, term left out and Distance modulus, term included (the field labels repeat them), the distance rows and the ratio, The galaxy's metallicity set to mine with the Mine, above the LMC slider at its lowest value, the Range row, and the Effect picture. The held prediction returns at the-distance-twice by the plain verdict (what the student said, whether it happened, the explanation); no evidence box that sets it beside the student's readings is declared. One sentence does not match the panel: what-a-term-this-size-does says the distance rows give the two distances and that the ratio is the last row of the readout (open item).",
+        "Q3": "Panel, steps and prose use the same names and units (NGC 4258 and the LMC, distance modulus in mag, [O/H] in dex relative to the Sun, the coefficient in mag per dex, distances in Mpc, errors in mag), and the numbers the lesson quotes (29.403 and 29.444 mag, a shift of 0.041, 1.9 percent, 7.59 and 7.74 Mpc, errors of 0.051 and 0.053 with 0.009, 0.011, 0.004, 0.043 and 0.026 in the budget, the cited span -0.72 to +0.17, M101's 0.085 mag and 4.0 percent with 6.95 and 7.23 Mpc, 0.1 and 0.8 combined errors against the masers) are recomputed from the panel in tests/variablesIILessons.test.js, which passes on this branch. One number is not: the worked answer of two-published-coefficients calls 0.012 mag a quarter of 'the 0.047 error of the corrected modulus', where the panel and the core steps give 0.053 mag (open item). The Spanish shadow follows step for step (7 core, 4 deeper); the computed verdict and refusal texts of the-distance-twice have no Spanish entry in the message catalogs, so a Spanish student reads them in English (open item).",
+        "Q4": "Not applicable: no step leaves the student a choice it does not dictate. The measure step names every setting (NGC 4258, the term left out and then included) and the student types two numbers the panel lists, a swapped pair being refused as a reading slip, and beyond-the-calibration dictates the metallicity and the slider value. The student does choose an option on the held prediction and on three core questions (what the term does to the distance, to the error, and what the Range warning means; one more in the advanced layer, what one galaxy says about the term); each is judged and some wrong options carry authored feedback, but they are answers about what the panel shows and a held guess, not a choice of variable, value or sampling.",
+        "Q5": "The deeper version has four steps. Quantitative: the student works out by hand the shift for M101 (0.217 x 0.39 = 0.085 mag, within 0.003) and what it does to M101's distance (4 percent, within 0.2), against a panel that opens on M101 and already lists both. Advanced: the student works out how far the shifts of the two published coefficients (-0.217 and -0.280) differ for NGC 4258 (0.063 x 0.19 = 0.012 mag, within 0.001), and judges what one galaxy with a maser distance says about the term (nothing decisive: both values lie within 0.1 and 0.8 combined errors of the masers, and the case rests on many hosts together). The numeric steps carry feedback for a close miss, a power of ten and any other miss; none names what the student decides (the lesson-standard ratchet counts four depth/decision findings for this lesson)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
+      "leak": {
+        "L1": "HOLDS: the fields carry `want` and no cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this branch: passes); the expected value is the field's `want`, which no page reads. Before D-R4-299-01 (PR 613) the cue of the-distance-twice held 29.40 and 29.44.",
+        "L2": "DOES NOT HOLD at three core steps (read from the step definitions and from the panel's readout code, with the readout printed for each step's opening state by a script over the repository's own modules; not run in a browser). The panel always lists Distance modulus, term left out (29.403), Distance modulus, term included (29.444), the shift (0.041) and the ratio (1.019), whatever the term control says, so the-distance-twice opens with both of its answers on screen and switching the term is not needed to read the second. which-way-does-metal-go opens on the same panel, whose coefficient row reads -0.217 +/- 0.046 mag/dex from the first step on and whose two moduli differ in the direction the prediction asks about, although the step text no longer says it (D-R4-386-01 describes the text). beyond-the-calibration opens at the state its body asks the student to set (mine, -0.6 dex) with the Range warning already shown. The mechanical rule leak/opens-at-answer reports nothing for this lesson because none of its fields is mapped in tools/neutral-start-map.json, which the rule counts as unmapped, not as fine. At depth the quantitative steps open on M101 with the shift (0.085) and the ratio (1.040) listed, which suits steps that ask for a hand calculation to compare with the panel.",
+        "L3": "HOLDS for the prediction in the lesson text; NOT RE-AUDITED beyond it: no body, tip, checklist, option or hint before the reveal says which way metal moves the brightness (the sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go in PR 846; leak/prediction-stated-earlier reports nothing). The explanation shown at the-distance-twice after the student's choice gives the shift as -0.04 mag, before the reading; the body of what-a-term-this-size-does states it again as 0.041 after the reading. The library card summary still says the shift is about two percent in distance, the answer to what-a-term-this-size-does (js/data/investigations/summaries.js, outside this row's source files). The correct option of what-the-term-adds-to-the-error is the only one that quotes the readout's numbers (0.009, 0.011, 0.004, 0.043), so it can be picked without reading the rows; recorded, not changed. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS for the values the fields ask: no modulus is printed before the student's own reading in a body, tip, checklist or explanation (the card summary lost 29.403 and 29.444 in PR 846, and the instructor expectation that names them sits in INSTRUCTOR in the same module, imported by the instructor catalogs; I did not check whether any student view reads it). The explanation at the-distance-twice does give the size of the shift, which no field asks for. The panel's rows are the exception, see L2.",
+        "L5": "DOES NOT HOLD at one step: the refusal of the-distance-twice names both accepted values ('29.403 with the term left out and 29.444 with it included'), so a student who types anything else is handed the answer (read from the validate function, not run). The misconception texts of what-a-term-this-size-does, what-the-term-adds-to-the-error, beyond-the-calibration and does-one-galaxy-prove-the-term show only after an answer is marked (stepView.js); the instructor text is not in the student step."
+      },
+      "task_rule_items": [
+        "T1: the two moduli of the-distance-twice are typed by the student from the rows Distance modulus, term left out and term included (typed fields, no reading capture and no `source` declared, so provenance is not kept); each is accepted within 0.01 mag and a swapped pair is refused. The shift, ratio and error rows are read in choice steps and not typed.",
+        "T2: one held prediction, which-way-does-metal-go, revealed at the-distance-twice by the plain verdict and explanation; no `evidence` box is declared, so the prediction is not set beside the student's own readings on screen.",
+        "T3: one setting changes between the two readings (the term, left out then included) with the galaxy and the metallicity held at NGC 4258 and the cited value; the panel lists both results at once, see L2.",
+        "T4: no transfer step in the core; the quantitative steps repeat the calculation on M101, a second host, and the advanced steps compare two published coefficients and set one galaxy against the maser distance.",
+        "T5: authored feedback on the wrong options of what-a-term-this-size-does (large, periods), what-the-term-adds-to-the-error (exact, none), beyond-the-calibration (cannot) and does-one-galaxy-prove-the-term (wrong, always), and for a close miss, a power of ten and any other miss at the three numeric steps; which-way-does-metal-go carries none (open), and the measure step's refusal says the reading is wrong and names the values (L5).",
+        "T6: the canvas is quiet and stages nothing (lesson-level canvas 'quiet'; the two placeholder stars were removed in PR 846); the panel carries the whole experiment with a relation plot, an effect plot and the readout."
+      ],
+      "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "reason": "STRONG: words only. The coefficient and its sign left a-term-for-the-gas and the body and hint of which-way-does-metal-go and now first appear in the explanation shown after the prediction, the card summary lost the two moduli and the direction, and the staged placeholder stars were removed for a quiet canvas (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the panel's readout lists both answers of the-distance-twice and the signed coefficient from the first step (L2), the refusal at the-distance-twice names the values (L5), what-a-term-this-size-does mis-describes the distance rows, and the worked answer of two-published-coefficients quotes 0.047 where the panel says 0.053. The walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-term-for-the-gas",
+          "change": "REWORDED: the coefficient (-0.217 +/- 0.046 magnitudes per dex) is no longer printed in the body, which now says only that the panel uses the coefficient of Riess et al. 2022 and the galaxies' average [O/H]; the staged placeholder stars are removed (quiet canvas); Spanish follows."
+        },
+        {
+          "sid": "which-way-does-metal-go",
+          "change": "REWORDED: the body no longer says the coefficient is negative or that a magnitude gets smaller as a star gets brighter, the hint asks which way metal changes a Cepheid's brightness without naming the sign, and the explanation now carries the sign and the size (-0.04 mag), shown at the-distance-twice; stars removed; Spanish follows."
+        },
+        {
+          "sid": "the-distance-twice",
+          "change": "REVISED: the field cue (`hint`, which held 29.40 and 29.44 in the empty boxes) became `want` and no value shows in an empty box (PR 613); the placeholder stars are removed; step, fields, validator and tolerance unchanged."
+        },
+        {
+          "sid": "what-a-term-this-size-does",
+          "change": "REVISED: the staged placeholder stars are removed; words, options and answer unchanged."
+        },
+        {
+          "sid": "what-the-term-adds-to-the-error",
+          "change": "REVISED: the staged placeholder stars are removed; words, options and answer unchanged."
+        },
+        {
+          "sid": "beyond-the-calibration",
+          "change": "REVISED: the staged placeholder stars are removed; words, options and answer unchanged."
+        },
+        {
+          "sid": "what-the-term-says",
+          "change": "REVISED: the staged placeholder stars are removed; words unchanged."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 846,
+      "hash": "5be4c47065e8caebf010282f4b4326ece65faee38792b5287fd553c89df2b64f"
     },
     {
       "id": "investigation:the-rotating-disk",
@@ -9000,23 +9234,110 @@
         "failed_legs": [],
         "register": ["D-R10-74"]
       },
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-390-01",
+          "owner": 390,
+          "note": "Step what-once-a-night-gave: At the quantitative and advanced depths the reveal of the held once-a-night prediction lands after the deeper steps (laid out in node: ganymede-period-and-radius is anchored after try-once-a-night, so the reveal follows four or nine steps later), and the message after try-once-a-night says “The next step sets the period you read beside what you predicted”, which is false there; at the advanced depth the-alias-exercise comes before the reveal. The core order is right. Fixing it changes a step anchor or a message, so it is a lesson edit."
+        },
+        {
+          "ref": "D-R4-390-01",
+          "owner": 390,
+          "note": "Step weigh-again-corrected, keplers-third-law, jupiters-mass: The panel opens on the answer: weigh-again-corrected has no `start` (the deeper-file helper for the Jupiter-weigh panel takes none) and shows the weighted mean and the chi-square at the opening state it asks the student to set; keplers-third-law and jupiters-mass open on Ganymede with GM and mass showing, which D-R4-390-01 records as needing an instrument change to hide rows. The reading steps io-period-and-radius, ganymede-period-and-radius and how-fast-does-ganymede-move open on their numbers too (L2)."
+        },
+        {
+          "ref": "D-R4-390-01",
+          "owner": 390,
+          "note": "Step INSTRUCTOR: The instructor text with the expected readings sits in js/data/investigations/depth/satellite-sequence.js, which the student’s deeper-step loader imports through depth/weighing-jupiter.js; the other lessons of this train keep it in a module only the instructor catalogs import. Not rendered to students; whether the build drops it was not checked."
+        },
+        {
+          "ref": "D-R4-390-01",
+          "owner": 390,
+          "note": "Step io-period-and-radius: Minor: the message after a right answer says the period is the one the Earth sees and “it is the next steps' question how it differs from the true one”; the eight core steps never take that question up (the-sky-frame-turns, at the advanced depth, does), and the next core steps are about the alias."
+        }
+      ],
+      "questions": {
+        "Q1": "The student identifies the four Galilean moons in frame 13 of 51 synthetic frames (made from Horizons positions; the opening says no picture of Jupiter was observed for the lesson) with the ephemeris overlay as the check, reads how far Ganymede moves between frames 14 and 16 (0.89 Jupiter radii), reads Io’s period and orbit radius from the sinusoid the fit panel has fitted (1.768 days at 5.89 radii on the designed sampling), predicts what one frame a night will give, reads that period at Sampling 0 (2.30 days, an alias of Io’s) and sees the prediction beside their own reading. The deeper steps fit Ganymede, turn its period and radius into Jupiter’s GM and mass by hand, set the GM against JPL’s value, correct the period for the motion of the Earth and Jupiter and weigh the four moons together. Every position, period, radius, GM, weighted mean and chi-square is a readout of the instrument panels, computed by the page from the frames; the student computes only the hand calculations of the quantitative and advanced steps, which the panel then checks. The core never weighs Jupiter: its eight steps end at the alias, and the weighing is the quantitative depth.",
+        "Q2": "Each step names its panel and controls: Frame and Ephemeris overlay on the frames panel (frame 13; then frames 14 and 16); Moon (1 to 4) and Sampling (0 or 1) on the fit panel, with its Period and Amplitude rows; Moon (0 to 4) and Correct (0 or 1) on the Jupiter-weigh panel, with its “Weighted mean of the four” and “Do the four agree?” rows. The canvas is quiet and stages nothing (the placeholder star is gone), so the panels are the only instruments. The prediction at once-a-night is held and returns at what-once-a-night-gave beside the period the student read at try-once-a-night, with a compare line; the step bodies say the period read is the one the Earth sees. At the quantitative and advanced depths the reveal does not follow the reading directly (L3).",
+        "Q3": "Panel rows, field labels and prose use the same names (Frame, Moon, Sampling, Period, Amplitude, Correct), days for periods, Jupiter radii for distances and amplitudes, millions of km³/s² for GM and 10²⁷ kg for the mass, and the moons in the panel’s order (Io, Europa, Ganymede, Callisto). Every number the lesson states (Callisto 26.3 radii east in frame 13; Ganymede 9.66 radii in frame 14 and 0.89 closer in frame 16; Io 1.768 days and 5.89 radii, 2.30 days from once a night, 0.565 and 0.435 turns a day; GM 127.2 million and mass 1.905 × 10²⁷ kg; 127.17 ± 0.17 against JPL’s 126.69; 0.38 percent; 126.85 ± 0.13 with chi-square 6.1 and p = 0.11; 0.63 radii north-south) is recomputed in tests/galileanMoons.test.js, which passes. The Spanish file has the English steps one for one (8 core, 9 deeper); its own header says no fluent reader has read it and that the validator messages stay in English.",
+        "Q4": "Not applicable: the measure steps dictate their settings (frame 14 then frame 16, Moon 1 at Sampling 1, Sampling 0, Moon 3, all four moons with the correction on) and a value taken at another setting is refused with the setting named, which is a slip and not a decision; no step lets the student choose a moon, a sampling or a frame to measure at. What the student does commit to are judgments: the once-a-night prediction (four options, judged beside the reading), who is farthest (one named misconception) and, at the deeper depths, what the comparison with JPL’s value tells (one named misconception) and a short answer on what Galileo’s nightly drawings could and could not show (rubric). None of them chooses what to measure or how.",
+        "Q5": "The quantitative depth (4 steps) fits Ganymede (7.141 days, 14.97 radii), has the student apply GM = 4π²a³/P² by hand (127.2 million km³/s²), report Jupiter’s mass as a value ± its uncertainty (1.905 × 10²⁷ kg, uncertainty at most 0.04) and judge the comparison with JPL’s 126.69 (Ganymede’s value is almost three of its own uncertainties above it). The advanced depth (5 steps) works out how far the Earth’s and Jupiter’s motion shifts Callisto’s period (0.38 percent), has the student weigh all four moons with the correction on and read the weighted mean and chi-square (126.85, 6.1), find Callisto’s north-south offset seen 1.37 degrees off the equatorial plane (0.63 radii), derive Io’s once-a-night alias by hand (2.30 days) and write two or three sentences on what Galileo’s nightly drawings could and could not establish."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. At the baseline the field cues were `hint` values that rendered in the empty boxes (9.7, 0.9, 1.77, 5.9, 2.30, 7.14, 15.0, 126.9, 6.1) and the mass step’s placeholder read “e.g. 1.5 ± 0.05”; PR 613 moved the values to `want` and the placeholder now says “a value, then ± its uncertainty”, which fieldCue holds in both languages.",
+        "L2": "HOLDS for the prediction: once-a-night, try-once-a-night and the-alias-exercise open the fit panel at Sampling 1 (D-R4-390-01; tests/galileanMoons.test.js), so the opening readout of once-a-night is Io 1.7682 d with “Other periods the points fit as well: none”, and the alias shows only after the student sets Sampling 0. DOES NOT HOLD at the reading steps: io-period-and-radius and ganymede-period-and-radius open on the moon and sampling the step names, with the Period and Amplitude rows already reading 1.7682 d and 5.888 R, and 7.1413 d and 14.972 R; how-fast-does-ganymede-move opens at frame 14 with Ganymede’s 9.66 R in the readout; keplers-third-law and jupiters-mass open the Jupiter-weigh panel on Ganymede with GM 1.2717 × 10^8 km³/s² and mass 1.905 × 10^27 kg showing, which are the answers of the hand calculation (D-R4-390-01 records this as left open: hiding rows needs an instrument change); weigh-again-corrected has no `start`, so it opens with all four moons and the correction on, and the weighted mean 1.2685 × 10^8 and “yes: chi-square 6.12 for 3 degrees of freedom, p = 0.106” are in the readout the step asks the student to produce. The mechanical rule leak/opens-at-answer did not judge any of these steps (tools/neutral-start-map.json has no row for the lesson, so they are unmapped) and `node tools/lesson-standard.mjs --list` lists no leak finding for it. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "HOLDS for the prediction (revised, 390): the explanation (0.565 against 0.435 turns a day, 2.30 days) is at what-once-a-night-gave, after the student’s own reading; the question, its option and its hint no longer say which periods are searched or that the period is not Io’s (tested); the against-the-ephemeris judgment is asked before 127.17 ± 0.17 and “almost three”, which wait in its explanation; the uncorrected chi-square of 21 is no longer given before the student reads the corrected one (tested). Not clean: the messages shown after how-fast-does-ganymede-move and io-period-and-radius tell the student, before the prediction, that a moon moving this fast “matters in a moment” and that how the period differs from the true one is the next steps' question; neither states the answer. Timing fault: at the quantitative and advanced depths the layout puts ganymede-period-and-radius directly after try-once-a-night, so what-once-a-night-gave arrives after four (quantitative) or nine (advanced) deeper steps, and the message after try-once-a-night (“The next step sets the period you read beside what you predicted”) is wrong there; at the advanced depth the-alias-exercise, which gives the alias formula, comes before the reveal (after the student has predicted and read, so it states nothing the prediction needed). Read from the step definitions and from laying the three depths out in node; not walked as a student.",
+        "L4": "HOLDS: no value the student is asked to read is printed in a body, option, hint or tip before the step that asks for it; the numbers that appear are the student’s own readings from the step before (1.77 days at once-a-night, 14.97 and 7.141 in keplers-third-law, GM in the hint of jupiters-mass) or inputs (G, 71,492 km, 0.083 degrees a day, 1.37 degrees, JPL’s 126.69). tests/galileanMoons.test.js holds the once-a-night, against-the-ephemeris and chi-square wording, and `node tools/lesson-standard.mjs --list` lists no leak/question-states-answer finding. The panels print the same numbers (L2).",
+        "L5": "DOES NOT HOLD at file level, HOLDS in the lesson view: the instructor text (INSTRUCTOR: the overview with 2.30 days, 1.905 and 126.85, and the expected readings for how-fast-does-ganymede-move, io-period-and-radius and try-once-a-night) is exported from js/data/investigations/depth/satellite-sequence.js, the module that depth/weighing-jupiter.js re-exports for the student’s deeper steps, so it is fetched with them; no lesson view renders it, and whether the production build drops the unused export was not checked. The authored misconception texts (“brightest” at which-moon-is-farthest, “law-fails” at against-the-ephemeris) show with the wrong-answer feedback only (js/investigations/stepView.js), the validator messages after the student enters values, and the held prediction’s explanation at the reveal. The instrument change that matters here, a Period uncertainty row and ids on the Period rows of the fit panel (PR 720), adds a number the lesson does not use and changes no step."
+      },
+      "task_rule_items": [
+        "T1: every number the student enters is read from a panel (frame distances, Period, Amplitude, the weighted mean and the chi-square); the hand calculations of the quantitative and advanced steps (GM, mass with its uncertainty, the 0.38 percent, the north-south offset, the alias) are typed and checked against the panel’s own row, not copied; the core has no computed field.",
+        "T2: one prediction is held: once-a-night returns at what-once-a-night-gave beside the student’s period from try-once-a-night (evidence), with the 1.77 days of the hourly frames named in the compare line; at the deeper depths it returns late (L3).",
+        "T3: Sampling is the one variable the experiment changes (1, then 0) with the moon held at Io; the lesson dictates both settings and does not ask the student to try others, and Moon and Correct are the settings of the deeper steps, also dictated.",
+        "T4: the transfer is the quantitative and advanced depths, which carry the same moon-fit readings to Kepler’s law, to the JPL comparison and to the corrected four-moon weighing; the core has no transfer step.",
+        "T5: authored feedback on which-moon-is-farthest (brightest) and against-the-ephemeris (law-fails); the once-a-night prediction, the measure steps and the numeric steps carry no authored misconception beyond the validators' setting messages and the numeric feedback classes (open).",
+        "T6: the canvas is quiet and stages nothing, since a scenario of the moons would show positions that are not the frames' nights; the portraits proposed for it were not built (D-R4-390-01), and the three instrument panels carry the whole experiment."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG: the once-a-night prediction no longer meets its answer on the screen (the question and its option stop saying which periods are searched and that the period is not Io’s, the fit panel opens on the designed sampling) and is held and revealed at a new read step beside the student’s own reading; against-the-ephemeris asks for the comparison before it gives the numbers, the uncorrected chi-square waits for the student, Ganymede’s step is titled two hours, and the canvas is quiet (register D-R4-390-01; PR 857, with PR 613 for the field cues and the mass step’s placeholder). One step was inserted and no existing step id changed, so the task is REVISED for its added comparison and its quiet scene. Leaks remain and are recorded in L2, L3 and L5 (the reading steps and the hand calculations open on their own answers; at the deeper depths the reveal comes after four or nine deeper steps; the instructor text shares the deeper-step module), left for a wording and layout pass; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "a-sequence-of-frames",
+          "change": "REVISED: the staged placeholder star is removed and the step is on a quiet canvas; no wording changed (PR 857)."
+        },
+        {
+          "sid": "which-moon-is-farthest",
+          "change": "REVISED: the staged placeholder star is removed; no wording changed (PR 857)."
+        },
+        {
+          "sid": "how-fast-does-ganymede-move",
+          "change": "REWORDED: the title says two hours (it said an hour) and the message after a right answer no longer says the moon is “changing visibly between the nights” (PR 857); the field cues became `want` (PR 613)."
+        },
+        {
+          "sid": "io-period-and-radius",
+          "change": "REVISED: the staged star is removed and the field cues became `want` (PR 613, PR 857); no wording changed."
+        },
+        {
+          "sid": "once-a-night",
+          "change": "REWORDED: the body no longer says the periods are searched longer than two days, the option reads “about 2.3 days”, the hint asks what fraction of an orbit Io completes between frames, the fit panel opens on the designed sampling, and the reveal moves to what-once-a-night-gave (PR 857)."
+        },
+        {
+          "sid": "try-once-a-night",
+          "change": "REWORDED: the message after a right answer no longer carries the alias, the 1.77 days or the other moons' periods, the panel opens at Sampling 1 and the check state stays Sampling 0, and the field cue became `want` (PR 857, PR 613)."
+        },
+        {
+          "sid": "what-once-a-night-gave",
+          "change": "INSERTED: a read step that sets the prediction beside the student’s once-a-night reading and carries the alias arithmetic (0.565, 0.435, 2.30 days) and the statement that the slower moons are not aliased (PR 857)."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 857)."
+        },
+        {
+          "sid": "ganymede-period-and-radius",
+          "change": "REVISED: the field cues became `want`; no wording changed (PR 613)."
+        },
+        {
+          "sid": "jupiters-mass",
+          "change": "REWORDED: the placeholder was “e.g. 1.5 ± 0.05” and is “a value, then ± its uncertainty” (PR 613)."
+        },
+        {
+          "sid": "against-the-ephemeris",
+          "change": "REWORDED: the body asks the student to set the GM they got beside JPL’s value before any number is given, the question now reads “What does the comparison tell you?”, the hint no longer says “three standard errors”, and 127.17 ± 0.17, 0.48 and “almost three” move into the explanation (PR 857)."
+        },
+        {
+          "sid": "weigh-again-corrected",
+          "change": "REWORDED: the body no longer gives the uncorrected chi-square of 21 or “disagree badly”, and the message after a right answer explains 6.1 for three degrees of freedom, p = 0.11, and what 21 would have meant (PR 857); the field cues became `want` (PR 613)."
+        },
+        {
+          "sid": "the-alias-exercise",
+          "change": "REVISED: the fit panel opens at Sampling 1 while the check state stays Sampling 0 (PR 857); no wording changed."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 857,
+      "hash": "00493ca40e048dc2c1d034e9cf4ad9ac9ea0387db6b881615b2cb3477531fbe7"
     },
     {
       "id": "investigation:weighing-stars",
@@ -10160,23 +10481,103 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step why-the-eclipsers-are-lost: The body says the eclipsing binaries spread across the same periods as the pulsators, which is the correct option, and the verdict of read-the-table has already said an eclipsing binary is taken for a pulsator of similar period. predict-the-amplitude is stated earlier by the four steps before it (leak/prediction-stated-earlier, recorded in the ratchet), and the verdict of period-alone says 'That one number hides the story' ahead of what-a-single-number-hides."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step period-alone: period-alone, read-the-table, add-the-amplitude and the-shape open with the rows their fields ask for already showing their answers, and the instruction to choose the period and amplitude (or the shape) is already carried out on arrival. Read from the step definitions and the printed opening readouts; not run in a browser."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step five-kinds-of-star: The body introduces R21 'as in the first investigation'. The lesson text of its prerequisite, the-beat-of-a-star, never names R21 or the second harmonic (the fold panel it uses lists an R21 row). A doubt about the reference, not a wrong number."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step predict-the-amplitude: The explanation ends 'The next step reads the new numbers', and the engine holds it until add-the-amplitude, so a student reads it on the step that reads them (js/investigations/stepView.js, held prediction)."
+        },
+        {
+          "ref": "D-R4-386-01",
+          "owner": 386,
+          "note": "Step period-alone: The computed verdict and refusal texts of the four measure steps (period-alone, read-the-table, add-the-amplitude, the-shape) have no Spanish entry in the message catalogs (checked by the lesson-text key lookup in js/i18n/lesson.js), so a Spanish student reads them in English. No register row accepts this gap for this lesson (D-R4-361-06 and D-R4-362-09 record it for others)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student reads, from a labeled synthetic sample of 120 stars (24 each of RRab, RRc, Cepheid, delta Scuti and eclipsing binary, made by the periodic forward model from stylised templates and measured by the same pipeline as a real light curve), the share classified correctly (nearest-neighbor vote, k = 5, leave one out) and the eclipsing binaries' share found with the period only, then with the amplitude added, then with the shape (R21) added, and the eclipsing binary row of the confusion table (6 called RRab, 7 called eclipsing); they predict before the amplitude which kind improves most, and say what a confusion table shows that one accuracy figure does not. The lesson says the sample is synthetic and balanced; nothing is observed and the canvas is quiet. The deeper layer adds the accuracy from the table by hand, the accuracy on the four pulsator kinds, the same classifier on a skewed mix, the R21 of SU Draconis with its error from a TESS light curve, a run too short for shape numbers, and a classifier allowed to leave stars open.",
+        "Q2": "Each step names the control and the rows it reads: The classifier may use (the period only, the period and the amplitude, the period, the amplitude and the shape), Picture (Shape (R21) against period), the rows Share classified correctly (leave one out), Truly an eclipsing binary, called and an eclipsing binary: share found; predict-the-amplitude says not to change the instrument yet. The held prediction returns at add-the-amplitude by the plain verdict and explanation; no evidence box sets it beside the student's readings. The panel opens at the setting each step names, so the instruction to choose the period and amplitude, or the shape, is already carried out when the step opens (L2).",
+        "Q3": "Panel rows, field labels and prose use the same names and units (share classified correctly and share found as percentages, the eclipsing row of the table, RRab, RRc, Cepheid, delta Scuti, eclipsing), and the numbers the lesson quotes (83.3 and 29.2, 90.8 and 54.2, 99.2 and 100 percent; 6 and 7 of 24 with 5, 4 and 2 for the rest; the table sums 100 of 120 and 93 of 96, and 48.5 percent on a 1-1-1-1-10 mix; R21 = 0.539 +/- 0.007 over 39 cycles for SU Draconis; 0.83 and 3.7 cycles for Eta Aquilae; 11 stars left open, 109 called at 94.5 percent, 37 left open at 5 of 5) are recomputed from the classifier in tests/variableInvestigations.test.js and tests/variablesIILessons.test.js, which pass on this branch. The sentence that an eclipsing binary's R21 is about 0.9 and a pulsator's at most about half matches the sample (eclipsing mean 0.87, smallest 0.76; pulsators at most 0.56). The Spanish shadow follows step for step (9 core, 6 deeper), but the computed verdict and refusal texts of the four measure steps have no Spanish entry and appear in English (open item), and five-kinds-of-star says R21 is 'as in the first investigation' while the text of the-beat-of-a-star never names R21 (its fold panel carries an R21 row; open item).",
+        "Q4": "Not applicable: no step leaves the student a choice it does not dictate. Every measure step names its setting, and on add-the-amplitude and the-shape the panel is already at it when the step opens; the student types the numbers the panel lists (a value more than 0.6 percentage points off, or a count other than 6 and 7, is refused in words that name the setting to choose and no value). The student does choose an option on one held prediction (which kind improves most) and on two questions (why the binaries are lost, what one number hides); each is judged, and the two questions carry two authored misconceptions each, but they are answers about what the table shows, and the prediction is a held guess, not a choice of variable, value or sampling. At depth the star, run length, neighbor vote and mix are set by the steps.",
+        "Q5": "The deeper version has six steps. Quantitative: the student works out the accuracy from the diagonal of the table (100 of 120, 83.3 percent, within 0.3), the accuracy on the four pulsator kinds (93 of 96, 96.9 percent, within 0.3), reads R21 and its error for SU Draconis on a real TESS light curve (0.539, within 0.01), says why the panel withdraws the shape numbers for six days of Eta Aquilae (a run of 0.83 cycles, under the three it needs), and reads how many stars a classifier that must see 4 of 5 neighbors agree leaves open (11, within 0.5). Advanced: the student works out the accuracy the same classifier would give on a mix with ten times as many eclipsing binaries (48.5 percent, within 1), the base-rate effect. The numeric steps carry feedback for a close miss, a power of ten and any other miss; none names what the student decides (the ratchet counts six depth/decision findings for this lesson)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
+      "leak": {
+        "L1": "HOLDS: the fields carry `want` and no cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run on this branch: passes); the expected value is the field's `want`, which no page reads. Before D-R4-299-01 (PR 613) the cues of the four measure steps held 83.3, 29.2, 6, 7, 90.8, 54.2, 99.2 and 100 in the empty boxes.",
+        "L2": "DOES NOT HOLD at four core steps (read from the step definitions and the panel's readout code, with the readout printed for each step's opening state by a script over the repository's own modules; not run in a browser): period-alone, read-the-table, add-the-amplitude and the-shape open on the setting their bodies name, with the rows the fields ask for already showing (83.3 and 29.2; 6 and 7; 90.8 and 54.2; 99.2 and 100), and the instruction to choose the period and amplitude, or the shape and the R21 picture, is already satisfied on arrival (tool values features 1; features 2 with view 1). predict-the-amplitude opens at the period only, as its body says, and shows no later answer, so it holds. The mechanical rule leak/opens-at-answer reports nothing because none of the fields is mapped in tools/neutral-start-map.json, which the rule counts as unmapped, not as fine. At depth the steps open at the state their bodies name with the answer's row on screen (R21 0.539; 'not constrained: fewer than 3 cycles'; 11 stars left open; 83.3 for the accuracy steps), not re-audited further.",
+        "L3": "DOES NOT HOLD at three core steps (read from the step definitions; not walked in order as a student). why-the-eclipsers-are-lost: the body says the eclipsing binaries 'spread across the same periods as the pulsators', which is the correct option, after the verdict of read-the-table has said an eclipsing binary 'is taken for whichever pulsator has a similar period'. predict-the-amplitude: the kind is named by the four steps before it and by the verdict of period-alone ('one is lost almost completely'); leak/prediction-stated-earlier reports it and the ratchet records it; PR 846 changed the hint from asking which kind was found least often to asking which the period alone confuses most and what the amplitude adds. what-a-single-number-hides: the verdict of period-alone already says 'That one number hides the story', and the library card summary states the lesson's conclusions (js/data/investigations/summaries.js, outside this row's source files). The half-orbital-period fact now appears only in the explanation of why-the-eclipsers-are-lost (PR 846), not in its body.",
+        "L4": "HOLDS for the readings: no value the fields ask for is printed before the student's own reading in a body, tip, checklist or explanation (the explanation of predict-the-amplitude, shown at add-the-amplitude, names the kind and no figure, and the refusals name the setting to choose and no value); the verdicts that quote figures appear after a correct reading. accuracy-from-the-table gives the diagonal counts in its body for the arithmetic it asks for, which the table also lists; by design.",
+        "L5": "HOLDS: the misconception texts (no-variation, no-training, enough, confidence) show only after an answer is marked, the verdicts of the measure steps after the reading, and the refusals name the setting and no value; the instructor text is not in this lesson's files. Not re-audited: whether any student view reads the instructor catalog."
+      },
+      "task_rule_items": [
+        "T1: the accuracies and shares found of period-alone, add-the-amplitude and the-shape, and the two counts of read-the-table, are typed by the student from the panel's rows (typed fields, no reading capture and no `source` declared, so provenance is not kept); percentages are accepted within 0.6 and the counts exactly.",
+        "T2: one held prediction, predict-the-amplitude, revealed at add-the-amplitude by the plain verdict and explanation; no `evidence` box is declared, so the prediction is not set beside the student's own readings on screen.",
+        "T3: one setting changes from reading to reading (what the classifier may use: the period only, then with the amplitude, then with the shape) on the same sample; at the third reading the picture changes with it, which does not change the numbers. The student takes each reading at a setting a step dictates.",
+        "T4: no transfer step in the core; what-a-single-number-hides asks what a different mix would do (judged) and the advanced step a-skewed-sky works it out.",
+        "T5: authored feedback on the wrong options of why-the-eclipsers-are-lost (no-variation, no-training) and what-a-single-number-hides (enough, confidence), and for a close miss, a power of ten and any other miss at the five numeric deeper steps; predict-the-amplitude carries none (open), and the measure steps refuse in words that name the setting to choose and no value.",
+        "T6: the canvas is quiet and stages nothing (lesson-level canvas 'quiet'; the two placeholder stars were removed in PR 846); the classifier panel carries the experiment with a scatter of the 120 stars (amplitude or R21 against period) and the readout."
+      ],
+      "editorial": "REVISED",
       "redesign": "OPEN",
-      "reason": "Corrections I reworded steps for factual consistency (register D-R4-300-25); editorial pass still OPEN.",
-      "step_revisions": [],
+      "reason": "STRONG: words only. The half-orbital-period fact moved from the body of why-the-eclipsers-are-lost into its explanation, the hint of predict-the-amplitude no longer names the kind, and the staged placeholder stars were removed for a quiet canvas on all nine steps (register D-R4-386-01; PR 846); the field cues became `want` (D-R4-299-01; PR 613); the worked answer of features-with-their-errors now says R21 = 0.539 sits inside the template's scatter and the template is not fitted to the star (D-R4-300-25; PR 623). No step id, task, answer, tolerance or control changed, so the task stays OPEN. The read leaves open, recorded in the leak fields and open items: the four measure steps open on their answers (L2), three steps state an answer before it is asked (L3), the computed verdicts are English in Spanish, and two sentences refer to a step or a panel that does not say what they claim. Considered and not done under D-R4-386-01: a prediction of the abstention count at five of five votes, and numeric feedback where a step has none. The walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "five-kinds-of-star",
+          "change": "REVISED: the staged placeholder stars are removed (quiet canvas); words unchanged."
+        },
+        {
+          "sid": "period-alone",
+          "change": "REVISED: the field cue (`hint`, which held 83.3 and 29.2 in the empty boxes) became `want` (PR 613); stars removed; step, validator and tolerance unchanged."
+        },
+        {
+          "sid": "read-the-table",
+          "change": "REVISED: the field cue (`hint`, which held 6 and 7) became `want` (PR 613); stars removed; step, validator and answer unchanged."
+        },
+        {
+          "sid": "why-the-eclipsers-are-lost",
+          "change": "REWORDED: the sentence that a period search finds half the orbital period left the body and joined the explanation; stars removed; Spanish follows."
+        },
+        {
+          "sid": "predict-the-amplitude",
+          "change": "REWORDED: the hint no longer asks which kind was found least often but which kind the period alone confuses most and what the amplitude adds; stars removed; Spanish follows."
+        },
+        {
+          "sid": "add-the-amplitude",
+          "change": "REVISED: the field cue (`hint`, which held 90.8 and 54.2) became `want` (PR 613); stars removed; step, validator and tolerance unchanged."
+        },
+        {
+          "sid": "the-shape",
+          "change": "REVISED: the field cue (`hint`, which held 99.2 and 100) became `want` (PR 613); stars removed; step, validator and tolerance unchanged."
+        },
+        {
+          "sid": "what-a-single-number-hides",
+          "change": "REVISED: the staged placeholder stars are removed; words, options and answer unchanged."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REVISED: the staged placeholder stars are removed; words unchanged."
+        },
+        {
+          "sid": "features-with-their-errors",
+          "change": "REWORDED: the worked answer no longer says 0.54 is the value the RRab template takes; it says an ideal sawtooth has R21 = 0.5, that 0.54 sits inside the template's scatter and that the template is not fitted to this star (D-R4-300-25, PR 623); Spanish follows; answer and tolerance unchanged."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 846,
+      "hash": "6e86427cd0b05e4aeecdb5cc2b705e91ffd49e5186b954bbe3e633bb3ec80384"
     },
     {
       "id": "investigation:which-surface-is-older",
@@ -10343,23 +10744,109 @@
       "audit": "FOCUSED",
       "scene_class": "setup scenario",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-390-02",
+          "owner": 390,
+          "note": "Step rings-and-limits: The first step has no `start`: the Roche panel opens on SL9 at its real distance, 1.3 R from Jupiter’s center, showing both limits and “inside the rigid limit: nothing held by gravity alone survives”, the regime of the pass the held prediction asks about and the numbers sl9-limits asks for. The register and the test name sl9-limits, phobos-predict and the pass prediction only."
+        },
+        {
+          "ref": "D-R4-390-02",
+          "owner": 390,
+          "note": "Step saturn-ice-limit, mimas-3-to-1: The two quantitative hand calculations open their panels on their own answers (fluid limit 134,394 km for 134.4 thousand km; the 3:1 resonance at 89,198 km for 89.2 thousand km). The reading steps sl9-limits, phobos-where and where-the-gap-falls open with their numbers on screen too (L2)."
+        },
+        {
+          "ref": "D-R4-390-02",
+          "owner": 390,
+          "note": "Step what-the-formula-assumes: Wording: the body says the fluid-limit formula “has two densities in it and nothing else: no strength and no size”, but the formula printed in the same sentence, d = 2.44 R (ρ planet / ρ satellite)^(1/3), has the planet’s radius R in it, and the misconception for “size matters most” says “only the two densities are”. What is meant is that the satellite’s size and strength are not in it."
+        }
+      ],
+      "questions": {
+        "Q1": "The student reads the rigid and fluid Roche limits of Shoemaker-Levy 9 about Jupiter (1.64 and 3.18 planet radii) and of Phobos about Mars (5,466 and 10,585 km) from the tides-roche panel, predicts where Phobos’s orbit lies against them, and reads where Mimas’s 2:1 resonance falls (116,883 km, 0.59 percent inside the B ring’s outer edge) from the tides-resonance panel. In two scale-model scenes they predict what a loose clump of 60 particles will do on a pass 1.3 planet radii from its planet and what a ring with a resonant moon will look like after about twenty orbits, run each, and say what the run shows. The limits and the resonance radius are readings of the panels (the kernel’s closed forms); the scenes are Newtonian displays with no counter, in lengths and a gravitational constant of their own, and the lesson says the ring run shows a thinning and no clear gap because its particles never collide, which does not show that a real gap cannot open (the committed record records three ring legs as failed, D-R10-88).",
+        "Q2": "Each step names its panel and setting: the pair SL9, Jupiter or Phobos, Mars on the Roche panel with its Rigid limit and Fluid limit rows, and Mimas with p = 2 and q = 1 on the resonance panel. The scene steps say the scene is paused, to press Play in the timeline bar (or the space bar), that the pass stops by itself when one particle of the clump is at its closest to the planet (a watch on “Rubble 1” about “Planet”, armed by the step), and that the ring scene counts no particles, so the picture is the evidence. The held predictions return at the question after each run (a-pass-with-a-prediction at the-clump-after-the-pass, a-ring-with-a-prediction at the-ring-after-the-run) and phobos-predict at phobos-where; both scene steps say the scene’s lengths and constant are its own and not kilometers, so a distance in one cannot be set beside one in the other. Not checked in a browser: whether a stretch of ring thinned from 25 to 19 particles can be told from an unchanged one by eye, which is what the ring question’s second and third options turn on.",
+        "Q3": "Panel rows, labels and prose use the same pair names, “rigid limit” and “fluid limit”, planet radii for SL9 and the scene and kilometers for Phobos and the ring, and the closest point of 1.3 planet radii is the same in sl9-limits and in the pass. Every number the lesson states from the kernel (1.64 and 3.18; 5,466 and 10,585 km against Phobos at 9,376 km; 116,883 km and 0.59 percent; the 134.4 and 89.2 thousand km of the quantitative steps) is recomputed in tests/tidesLessons.test.js, which passes. The two run figures, a stream about sixteen times its start and 19 particles against 24 or 25, are the committed record’s (tests/fixtures/tides/display-record.json) and are held in the explanations as “the run recorded”; the engine gives the closest point of the clump’s middle as 1.3 to about 2.5 radii and the stream as roughly 9 to 21 times, which the explanation of the pass question states as a range (tests/scenarioNumerics.test.js bounds). The Spanish files have the English steps one for one (10 core, 4 deeper).",
+        "Q4": "Not applicable: the three measure steps name every setting (the pair SL9, Jupiter; the pair Phobos, Mars; Mimas with p = 2 and q = 1) and a wrong value is refused with the setting named, and the two scenes are watched, not set up: the pass stops by itself at the clump’s closest point, and the ring run’s pause is the student’s, with nothing checking when. What the student does commit to are judgments, each with named responses: the Phobos prediction (three options), the pass and ring predictions (four options each, two named misconceptions each), what each run shows (four options each, three named misconceptions each) and, at the quantitative depth, which assumptions of the fluid-limit formula a loose rock pile breaks (what-the-formula-assumes names this as its decision, with three named misconceptions). None of them is a choice of what to vary, what to set or how to sample.",
+        "Q5": "The quantitative depth (3 steps) has the student work out the fluid Roche limit of ice about Saturn from the two densities (134.4 thousand km, outside the B ring’s edge at 117,580 km), choose which assumptions of that formula a loose rock pile breaks (uniform body, free deformation, no strength; a pile has some strength from friction, so it comes apart between the two limits) and find Mimas’s 3:1 resonance from a (q/p)^(2/3) (89.2 thousand km). The advanced depth (1 step) is a short answer on why one pair of bodies has two limits and where a real moon’s lies (the rigid body resists and the fluid one does not, the real limit is between, and the limit depends on the densities and not on the satellite’s size)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js, run: passes); the expected value is the field’s `want`, which no page reads. At the baseline the field cues were `hint` values that rendered in the empty boxes (1.64, 3.18, 5466, 10585, 116883, 0.59); PR 613 moved them to `want`.",
+        "L2": "HOLDS at the three steps the register names (D-R4-390-02): sl9-limits, phobos-predict and a-pass-with-a-prediction open the Roche panel on SL9 at 6 planet radii, away from the pass and from Phobos, where its regime row reads “outside the fluid limit: it holds together” (tests/tidesLessons.test.js, passes). DOES NOT HOLD at rings-and-limits: the first step has no `start`, so the panel opens on SL9 at its real distance, 1.3 R, with the limits (1.64 R, 3.18 R) and “inside the rigid limit: nothing held by gravity alone survives”, which is the regime of the pass that a-pass-with-a-prediction asks the student to predict and the pair of numbers sl9-limits asks for; the test that no instrument names the regime before its step lists only the three steps above. DOES NOT HOLD at the reading steps and the hand calculations: sl9-limits, phobos-where (the reveal of the Phobos prediction, by design) and where-the-gap-falls open with both numbers they ask for on screen (where-the-gap-falls at Mimas, p = 2, q = 1: 116,883 km and −0.59 %), and the quantitative saturn-ice-limit and mimas-3-to-1 open on their own answers (fluid limit 134,394 km; 3:1 at 89,198 km), which the student is asked to work out. The mechanical rule leak/opens-at-answer did not judge them (tools/neutral-start-map.json has no row for the lesson) and `node tools/lesson-standard.mjs --list` lists no leak finding. Read from the step definitions and from running each panel’s readout at each step’s opening state in node; not run in a browser.",
+        "L3": "HOLDS for the two scene predictions (revised, 390): the stream, “about sixteen times” and the particle counts appear only in the held explanations, and the ring null (a thinning, no clear gap) only in the correct option and the explanation (tests/tidesLessons.test.js: nothing the run shows is on screen before the run); phobos-predict no longer says to compute the limits and its hint gives the 2.8 Mars radii and the density rule. Not clean: the body of sl9-limits says Shoemaker-Levy 9 passed 1.3 Jupiter radii from the center and broke into pieces, and the pass prediction says the clump is about as dense as SL9 on a pass of 1.3, so a student can answer by recalling it (the lesson’s own method, the closest point beside the two limits, is also the hint); and the panel at the first step says what SL9 at 1.3 R is (L2). Not walked in order as a student.",
+        "L4": "HOLDS in the step texts: sl9-limits and phobos-where print no limit before the student’s reading, saturn-ice-limit and mimas-3-to-1 print inputs (densities, a_m = 185,540 km, the exponent) and the hints print the factors 0.914 and 0.4807 and not the answers, why-two-limits prints the Phobos limits the student read at phobos-where, and the explanation of phobos-predict, which holds both limits, shows at phobos-where; `node tools/lesson-standard.mjs --list` lists no leak/question-states-answer finding. The panels print the same numbers before the student asks for them (L2).",
+        "L5": "HOLDS: the authored misconception texts (a-pass-with-a-prediction two, the-clump-after-the-pass three, a-ring-with-a-prediction two, the-ring-after-the-run three, what-the-formula-assumes three) show only with the verdict (js/investigations/stepView.js), the held explanations show at the reveal, and the lesson’s own files (why-rings.js and depth/why-rings.js) import nothing and carry no instructor text; the instructor expectations are in depth/satellite-sequence.js, imported by the instructor catalogs. No scene snapshot or particle count is shown to the student (none exists for these scenarios, D-R4-390-02). The tides panels' new row ids (day, power) belong to the Moon and heating panels and change nothing here."
+      },
+      "task_rule_items": [
+        "T1: the limits and the resonance radius are read from the panels (Rigid limit, Fluid limit, Radius of the 2:1 resonance, From that feature) and typed; the two quantitative calculations (134.4 and 89.2 thousand km) are worked by hand and checked against the formulas the steps give, not copied; the scenes give nothing to type.",
+        "T2: three predictions are held: phobos-predict returns at phobos-where, a-pass-with-a-prediction at the-clump-after-the-pass and a-ring-with-a-prediction at the-ring-after-the-run, each in the question that shows the run, with no counter and no snapshot to compare (none exists).",
+        "T3: the lesson changes nothing between runs; the instruments are read at the pair or the moon, p and q the step names, and the scenes are each run once.",
+        "T4: the transfer is the second scene: the ring question asks the student to carry the lesson’s reading of a resonance (the formula of where-the-gap-falls) to what a run shows, and the quantitative steps carry the formula to ice about Saturn and to Mimas’s 3:1.",
+        "T5: authored feedback on every prediction and every run question of the scenes (two or three named misconceptions each) and on what-the-formula-assumes; the three measure steps and the numeric steps carry the validators' setting messages and the numeric feedback classes only (open).",
+        "T6: the canvas is quiet except in the two scene pairs, which use their own scenarios (Roche Pass, Ring Gap); the scene steps say the scales are different, the pass watch is armed by the step, and the ring scene counts no particles (D-R4-390-02)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED: each scene now opens paused with a prediction and is followed by a question that shows what the run did, the stream length and the particle counts wait in the held explanations, the ring question states the null (a thinning, no clear gap, particles that never collide), the Roche instrument opens away from the pass on three steps, phobos-predict loses its method hint, a quantitative step on what the formula assumes is added, and the canvas is quiet except in the scenes (register D-R4-390-02; PR 857, with PR 821 for the stated range of the pass and PR 613 for the field cues). Two steps were retired with successors, so the task is REVISED. The ring scenario’s three legs recorded as failed (D-R10-88) are what the ring steps state as a null. Leaks remain and are recorded in L2 and L3 (the first step’s panel opens on the pass’s regime; the reading steps and the two quantitative calculations open on their own answers), left for a wording pass; the walk column stays NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "rings-and-limits",
+          "change": "REVISED: the staged placeholder star is removed and the step is on a quiet canvas; no wording changed (PR 857)."
+        },
+        {
+          "sid": "sl9-limits",
+          "change": "REWORDED: the message after a right answer no longer says the comet “passed at 1.3, inside both: nothing held together by gravity alone survives there” and asks the student to set 1.3 beside the two limits; the error message no longer says to leave the distance on “the real one”; the panel opens away from the pass; the field cues became `want` (PR 857, PR 613)."
+        },
+        {
+          "sid": "phobos-predict",
+          "change": "REWORDED: the hint no longer says to compute both limits with the instrument below and gives the 2.8 Mars radii and the density rule; the panel opens away from the pass (PR 857)."
+        },
+        {
+          "sid": "phobos-where",
+          "change": "REVISED: the field cues became `want` (PR 613) and the staged star is removed; no wording changed."
+        },
+        {
+          "sid": "a-pass-inside-the-limit",
+          "change": "RETIRED: a read step that said the clump is drawn out about sixteen times (restated by PR 821 as a range of ten to twenty times and a closest point of 1.3 to about 2.5 radii); replaced by a-pass-with-a-prediction and the-clump-after-the-pass, with the old text in both languages in the `retired` map (PR 857)."
+        },
+        {
+          "sid": "a-pass-with-a-prediction",
+          "change": "INSERTED: successor of a-pass-inside-the-limit; the Roche Pass scene opens paused, with a four-option prediction, two authored misconceptions, and the scales named as the scene’s own (PR 857)."
+        },
+        {
+          "sid": "the-clump-after-the-pass",
+          "change": "INSERTED: the question that reveals the pass prediction; the run stops by itself at the clump’s closest point, with four options and three authored misconceptions (PR 857)."
+        },
+        {
+          "sid": "where-the-gap-falls",
+          "change": "REVISED: the staged star is removed and the field cues became `want` (PR 857, PR 613); no wording changed."
+        },
+        {
+          "sid": "a-ring-with-a-resonance",
+          "change": "RETIRED: a read step that gave the ring run’s result (19 particles against 24, no gap); replaced by a-ring-with-a-prediction and the-ring-after-the-run, with the old text in both languages in the `retired` map (PR 857)."
+        },
+        {
+          "sid": "a-ring-with-a-prediction",
+          "change": "INSERTED: successor of a-ring-with-a-resonance; the Ring Gap scene opens paused, with a four-option prediction and two authored misconceptions (PR 857)."
+        },
+        {
+          "sid": "the-ring-after-the-run",
+          "change": "INSERTED: the question that reveals the ring prediction, whose correct option states the null and says the run does not reproduce the Cassini Division; three authored misconceptions (PR 857)."
+        },
+        {
+          "sid": "what-rings-tell",
+          "change": "REVISED: the staged star is removed; no wording changed (PR 857)."
+        },
+        {
+          "sid": "what-the-formula-assumes",
+          "change": "INSERTED: a quantitative question on what the fluid-limit formula assumes and what a loose rock pile changes, with a named decision and three authored misconceptions (PR 857)."
+        },
+        {
+          "sid": "why-two-limits",
+          "change": "REVISED: now anchored after the-ring-after-the-run and on a quiet canvas; the rubric and the words are unchanged (PR 857)."
+        }
+      ],
       "walk": "NOT RUN",
-      "pr": null,
-      "hash": null
+      "pr": 857,
+      "hash": "acabe5d58e93172d7e42bbb0be215404553c2bcb095c7595507b668e90a6aadf"
     },
     {
       "id": "investigation:why-the-bright-ones-win",
