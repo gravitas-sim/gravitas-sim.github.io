@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 323,
-  "sourceDigest": "5a8e81e0849de112549d701e97d5f0ee064f810e610f328ddfd96f6caa152876",
+  "sourceDigest": "93c0eb60fe54f837f414cb75059a54cbfa9b24b80d9760490f89977775c41735",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -325,10 +325,10 @@
     "js/investigations/depthAll.js": "a59c53b45803b8b03b4fa3fc91aebdd6b60242c72f511652bca254ddbedc9398",
     "js/investigations/depthPure.js": "61ea6369eef1b8b9c39c2395f2be1a1ebaf83772180520f6ec7fbe3c8ea085f6",
     "js/investigations/progressBackup.js": "d1d05e68a2b3a3007e2ba51214ac3089a200028a7255dfec95ab18f20c542003",
-    "js/lab3d/elements.js": "6a951db87df0d36795285e1ea6abb6ab473c48cda372ea985279bc498a34d043",
-    "js/lab3d/guides/curriculum.js": "2a8e4407f0f378bb414bbc4dbe57bdaa3356243b2f7f8b9160788b7fc68b0dd6",
+    "js/lab3d/elements.js": "a7878e63a02acca90544ea95e6adb695f12bf232fb90452bbfc80e4c2e2e4012",
+    "js/lab3d/guides/curriculum.js": "f70178406a3c3e1e79e21d71ec967f6b882a7d750da56130cda86764627ea8c6",
     "js/lab3d/state.js": "6518031efb99fb3aa244c61561ad331f29e3d9ce882632595d8e1f492824507c",
-    "js/lab3d/view/instruments.js": "d8d8798757a8d5ee0ad66440a4e7c8ed9a63a8a806116d43c3a2ead0222cc9f0",
+    "js/lab3d/view/instruments.js": "92f42c130589e7645062e4942a6c2195b4787fe0c98895e90573ad417d629517",
     "js/lab3d/view/projection.js": "e601c656a2e61f8ef8afb475292ad253254bef5ae601eb3338041d189aa1b967",
     "js/lab3dGuideDocs.js": "c211ebe05009874616c7ec22c3ea3777c7b305e3a38e7b79bb41f7defb38d8d0",
     "js/lessonMarkup.js": "e3c22af58e5c886b8ca361197b332f7d2753b8c5ec9ca92b865911582792ad53",
