@@ -7,7 +7,7 @@
 // The checks are held against the instruments and against physics done here
 // from the definitions alone, not from js/habitability.js: the starlight on a
 // planet is L over d squared; the edges of the zone are the published quartic
-// in the star's temperature (Kopparapu et al. 2013, with the 2014 erratum),
+// in the star's temperature (Kopparapu et al. 2013, with its erratum),
 // typed again below; any three readings a reader could take pass, a reading
 // taken at another distance or off the panel is refused in words, and the
 // answers saved under the two steps that were retired come back as an earlier

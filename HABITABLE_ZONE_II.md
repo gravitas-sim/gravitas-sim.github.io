@@ -23,7 +23,7 @@ climate trajectory is not built.** A planet's climate over time is deferred (D-R
 Fluxes in the unit of the flux Earth receives from the Sun (1361 W per square metre, `habitability.js`); distances in AU.
 
 - **Limit flux.** `S_eff(T) = S_sun + a T + b T^2 + c T^3 + d T^4`, `T = Teff - 5780 K`, for each of four limits
-  (Kopparapu et al. 2013 with the 2014 erratum, one Earth mass): runaway greenhouse (inner edge of the conservative
+  (Kopparapu et al. 2013 with its erratum, ApJ 770, 82, one Earth mass): runaway greenhouse (inner edge of the conservative
   zone), maximum greenhouse (outer edge), recent Venus (inner edge of the optimistic zone) and early Mars (outer
   edge). The first two come from a climate model; the last two from what the history of Venus and Mars rules out.
 - **Distance of a limit.** `d = sqrt((L / L_sun) / S_eff)`: the inverse-square law, solved for the distance.
@@ -37,6 +37,28 @@ Fluxes in the unit of the flux Earth receives from the Sun (1361 W per square me
   exactly, with `t_lock(a_ref)` from the tides kernel. A planet inside `a_lock` is despun to synchronous rotation
   within the age in this model. `a_lock` goes as `M^(1/3) age^(1/6) (k2/Q)^(1/6) omega^(-1/6)`.
 - **The zone along a track.** `stateAtAge(track, age)` gives `L` and `Teff`; the limits follow.
+
+## Which published table this is
+
+The coefficients are those of Kopparapu et al. (2013), ApJ 765, 131, as corrected in its erratum, ApJ 770, 82
+(doi:10.1088/0004-637X/770/1/82), for one Earth mass and `Teff` 2600 K to 7200 K. They are not the table of Kopparapu
+et al. (2014), ApJ 787, L29 (arXiv:1404.5292), which is a Letter on the dependence on planetary mass, not an erratum, and
+whose Table 1 for one Earth mass is a later fit with different coefficients. The model keeps the 2013 table; it does not
+use the 2014 one and has no planetary-mass selector. The two give different Suns, with the flux in the unit of the flux
+Earth receives (a flux, not a distance) and the distance in AU, for a star of 5780 K and one solar luminosity:
+
+| Limit at 5780 K, 1 solar luminosity | 2013 paper with erratum (this model) | 2014 Letter, Table 1, one Earth mass (not used) |
+|---|---|---|
+| Runaway greenhouse, flux | 1.0385 | 1.107 |
+| Runaway greenhouse, distance | 0.98128859 AU | 0.95044325 AU |
+| Maximum greenhouse, flux | 0.3507 | 0.356 |
+| Maximum greenhouse, distance | 1.68862073 AU | 1.6760038 AU |
+
+A reference away from the Sun, evaluated by hand from the erratum's quartic at 3200 K (`T = -2580 K`, the M dwarf of
+"The Goldilocks Question"): runaway greenhouse flux 0.867922549 and maximum greenhouse flux 0.236722997, so that for
+one solar luminosity the distances are 1.07339487 AU and 2.05532155 AU. The coefficients were checked against the
+erratum's updated table as published by the journal (all four limits, all five constants each), and the 2014 column
+against Table 1 of arXiv:1404.5292. `tests/habitableZoneII.test.js` pins the citation text and these values.
 
 ## Limits and assumptions, stated
 
@@ -78,7 +100,7 @@ same equations: no external habitable-zone code was available and none is claime
 fetched). The coefficient table in the oracle was typed by the same author from the same source as the kernel's: it
 guards against a slip in transcription, not against an error in the source.
 
-Sources typed for tier (b): Kopparapu et al. 2013, ApJ 765, 131 and the erratum, ApJ 787, L29 (the coefficients and the
+Sources typed for tier (b): Kopparapu et al. 2013, ApJ 765, 131 and its erratum, ApJ 770, 82, doi:10.1088/0004-637X/770/1/82 (the coefficients and the
 Sun's edges); Gough 1981, Solar Physics 74, 21 (the solar luminosity's rise); Dotter 2016, ApJS 222, 8 and Choi et al.
 2016, ApJ 823, 102 (MIST, through the pack); Ribas et al. 2016, A&A 596, A111 and Barnes et al. 2016, Astrobiology 16, 919
 (Proxima b); Gillon et al. 2017, Nature 542, 456 (TRAPPIST-1); Dole 1964, *Habitable Planets for Man*, and Kasting,
@@ -136,7 +158,7 @@ existing habitability panel does not import, so every existing step's grading an
   10.8 percent brighter than the Sun at 4.57 Gyr, not the Sun.
 
 The upper depth of "The Goldilocks Question" adds nine steps (`depth/goldilocks-question.js`, Spanish shadow aligned by
-index): the limits, why a Sun-like star's runaway limit sits at 1.0385 AU, an M dwarf's zone and the flux its planets
+index): the limits, why a Sun-like star's runaway limit receives 1.0385 Earths of starlight and sits at 0.9813 AU, an M dwarf's zone and the flux its planets
 see, locking, and the zone's edge moving with age (0.8946, 1.0287 and 1.2393 AU for the inner edge at 1, 4.57 and 8 Gyr). The
 expected values come from the kernel, which the oracle of Part A checked independently. The reading step on why a
 climate trajectory is not built is in the depth. Climate trajectory, spectra and the escape bar stay out

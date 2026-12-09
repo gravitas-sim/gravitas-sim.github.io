@@ -3106,7 +3106,7 @@ export const INSTRUCTOR_CONTENT = {
       \n\nThe semi-amplitude, reflex orbit, astrometric signature and bulk density all come
       from js/exoplanetObservables.js, and the insolation and habitable-zone boundaries from
       js/habitability.js, the same module The Goldilocks Question uses. The habitable-zone
-      prescription is Kopparapu et al. (2013) with the 2014 erratum, valid for stellar
+      prescription is Kopparapu et al. (2013) with the coefficients corrected in its erratum, valid for stellar
       effective temperatures between 2600 and 7200 K.
       \n\nSystem parameters for HD 209458 are stored in js/data/exoplanetSystems.js and shared
       by the scenario, the widgets and the tests, so a change in one place cannot leave the
@@ -3640,7 +3640,7 @@ export const INSTRUCTOR_CONTENT = {
       'For students ready for it: the zone edges scale as the square root of luminosity, but luminosity itself scales steeply with stellar mass. Work out how the zone distance depends on mass, and why that makes low-mass stars such awkward hosts.',
     ],
     modelNotes: `The habitable-zone boundaries come from the Kopparapu et al. (2013) prescription with
-      the 2014 erratum coefficients, evaluated from each star’s luminosity and effective temperature.
+      the coefficients corrected in its erratum, evaluated from each star’s luminosity and effective temperature.
       The same module draws the ring in the live simulation and the bands in the investigation panels, so a
       student who reads 0.98 AU off a panel and then looks at the ring on screen is looking at one
       calculation drawn twice. Measured stellar luminosities are used wherever a scenario carries one,
