@@ -519,8 +519,8 @@ shortened (`trail_length` is not an override; `tests/trailSpan.test.js`).
 | Background sky | 2600 stars per megapixel | 1000 per megapixel | `STARS_PER_MEGAPIXEL`, `js/bodyDrawSky.js` |
 | Trails: samples | one per reference step | one per two (span unchanged) | `trailSampleInterval`, `js/engine/state.js` |
 | Trails: glow style | every point blits a sprite | at most 24 sprites over the span | `glowStride`, `js/bodyVisuals.js`, `js/render.js` |
-| Planet halo (the additive bloom layer) | drawn when the planet is over 1 px | not drawn | `drawPlanet`, `js/bodyDraw.js` (`drawingTier()`) |
-| Star corona (the same layer) | drawn at the shaded level and above, over 2 px | **drawn** (it does not consult the tier) | `drawStar`, `js/bodyDrawSky.js` |
+| Planet halo (the additive bloom layer) | drawn (the drawer tests for over 1 px, which a planet always exceeds: it is drawn at 1.35 px at least) | not drawn | `drawPlanet`, `js/bodyDraw.js` (`drawingTier()`) |
+| Star corona (the same layer) | drawn from the shaded level (3 px) up (the drawer also tests for over 2 px, which that level always exceeds) | **drawn** (it does not consult the tier) | `drawStar`, `js/bodyDrawSky.js` |
 | Population | what the scenario asks for | capped, see below | `populationCaps`, `js/world/build.js` |
 
 Not at the tier: the setting `quality_tier` itself is the reader's and
@@ -548,6 +548,19 @@ The columns say what each level adds, and which of them the low tier can reach.
 | Debris | full tier: four small circles, the cluster scaled by the cube root of the fragment count. **Low tier: one disc the size of one fragment, whatever the count** | the same as point, at each tier | grains, one per fragment up to 24 (full tier only) |
 | Comet | the nucleus, and at the full tier a coma and tails whenever the tail is drawn at 6 px or more on screen and a short stroke away from the star when it is warm but shorter. **At the low tier the nucleus only**: no stroke, and no coma or tail, since a point-level comet has none | a coma and tails while the star warms it, at each tier, as before the marks; the low tier has no 6 px rule and no stroke | no further level |
 | Galaxy, accretion tracer | no level test in the drawer: the same drawing at every tier | | |
+
+What `tests/tierTable.test.js` holds of these two tables: the level boundaries
+(3 and 10 px), the crowd constants (200 bodies, 16 granted detail, 12 trails)
+and what the low tier can reach, the backing-store scale and its budget, the
+halo and the corona at both tiers, the sound map's 48 and 24 notes, and (read
+from the source, as the unread overrides are, not run) the lesson wave-front
+rings' 4 crests and 1 px line, the gravitational-wave lab's 26 rings and 16 ring
+particles halved at the low tier, and the black hole's 3 jet knots. The black
+hole's stops, wedges and streaks are the data block's. **Not held by a test:**
+the thresholds and counts inside one family's drawer (a white dwarf's halo over
+3 px, a gas giant's rings from 5 px, its bands from 4 px and its ring bands from
+9 px, a planet's markings, a debris piece's grains up to 24); they were read from
+`js/bodyDraw.js` when the table was written and are not guarded.
 
 A body's size on the screen is the same at every tier: the tier changes how it
 is drawn, never its radius, its hit area or its place.
@@ -1476,9 +1489,16 @@ full.
 
 | Profile | Settings |
 | --- | --- |
-| Throttled desktop | `--cpu 4` |
+| Throttled desktop | `--cpu 4` (no `--tier`: see below) |
 | Low-end laptop | `--cpu 6 --tier low --viewport 1366x768` |
 | Mid-range phone | `--cpu 6 --tier low --viewport 412x915 --dpr 2.625` |
+
+The throttled desktop passes no `--tier`, so the probe leaves the tier alone
+(`tier auto` in its output and its JSON): a scenario's tier is whatever the
+classifier has chosen when the sample is taken, which can differ between runs,
+and a scene record (`--scene`) runs at the tier the record pinned, which is
+`full` in every record in `tests/fixtures/scene-records/`. The other two profiles
+pin `low`; `--tier full` and `--tier low` are the two tiers measured above.
 
 **Runs.** Three runs per scene and profile. Report the median with the spread
 (the lowest and highest of the three). The low-tier budget is judged against

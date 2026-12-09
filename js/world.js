@@ -156,7 +156,7 @@ import {
 } from './presentation.js';
 import { fixTheme, forgetThemes } from './theme.js';
 import { reduceMotion } from './quality.js';
-import { keptStyle } from './drawingStyle.js';
+import { keptStyle, withoutStyle } from './drawingStyle.js';
 import {
   EV_GALAXY_GRAVITY_CHANGED,
   EV_OBJECT_PLACED,
@@ -598,7 +598,7 @@ const applyCssView = (zoom, panX, panY) => {
  * record without it is a save from before saves named their world.
  */
 const savedRecord = () => ({
-  settings: SETTINGS,
+  settings: withoutStyle(SETTINGS),
   view: cssView(),
   objects: allBodies().map(o => o.get_state()),
   world: captureShareState({ identityOnly: true, includeCamera: false }),

@@ -73,7 +73,11 @@ It is in `NOT_PINNED` (`js/shareState.js`), skipped by `settingsDelta`,
 `diffSettings` and the full-settings record, listed among the settings an
 exported file's header leaves out (`js/exportHeader.js`) and counted as cosmetic
 by the A/B bench (`js/experiments/variableKeys.js`). No payload field is added;
-old links, saved worlds and lessons open with auto.
+old links and lessons open with the person's own style, and a saved world
+(`savedRecord` in `js/world.js` writes its settings through `withoutStyle`) holds
+no `drawing_style`. A record saved before that change may hold one; a load lays
+`keptStyle()` over it, so it is ignored (`tests/worldShareLink.test.js` writes
+one by hand and `e2e/drawingStyle.spec.js` opens a save under another style).
 
 ## Evidence
 

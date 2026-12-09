@@ -130,31 +130,31 @@
     },
     "build": {
       "front-door": {
-        "kb": 594.1,
+        "kb": 594.2,
         "requests": 66
       },
       "sandbox": {
-        "kb": 594.1,
+        "kb": 594.2,
         "requests": 66
       },
       "kepler": {
-        "kb": 841.8,
+        "kb": 841.9,
         "requests": 87
       },
       "transit": {
-        "kb": 849.3,
+        "kb": 849.4,
         "requests": 87,
-        "toolKb": 1120.1,
+        "toolKb": 1120.2,
         "toolRequests": 109
       },
       "power-law": {
-        "kb": 819.1,
+        "kb": 819.2,
         "requests": 87,
-        "toolKb": 997.2,
+        "toolKb": 997.3,
         "toolRequests": 92
       },
       "largest-lesson": {
-        "kb": 1110.4,
+        "kb": 1110.5,
         "requests": 95
       },
       "teaching": {

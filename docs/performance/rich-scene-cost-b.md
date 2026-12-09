@@ -54,8 +54,8 @@ so the low-tier rows compare a much lighter scene.
 
 A scene record is run at its own viewport (1366 wide) unless `--viewport` is
 given, and with its own tier unless `--tier` is given; the scenarios use the
-probe's default 1440x900. Setting (c) pins no tier (`auto`), so which tier each
-scene resolved to is not recorded here; it is judged by the full-tier ratio rule,
+probe's default 1440x900. Setting (c) pins no tier (`auto`): a scene record then runs at its own pinned
+tier (`full`), and for a scenario the tier it resolved to is not recorded here; it is judged by the full-tier ratio rule,
 the closest reading of the budget for an unpinned desktop run.
 
 Settings, each with `--seconds 5 --trace --json`:

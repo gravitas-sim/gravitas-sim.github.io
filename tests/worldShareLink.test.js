@@ -503,6 +503,32 @@ describe('a saved world names its world', () => {
     expect(record.world.seed).toBeTruthy();
   });
 
+  test('the drawing style is the reader’s view: a save does not carry it, and a load does not take it from a record', async () => {
+    const style = await import('../js/drawingStyle.js');
+    style.chooseDrawingStyle('schematic');
+    world.save_simulation_state();
+    const saved = localStorage.getItem(KEY);
+    const record = JSON.parse(saved);
+    // Not in the settings, and not anywhere else in the record or its file.
+    expect(record.settings).not.toHaveProperty('drawing_style');
+    expect(saved).not.toContain('drawing_style');
+    expect(JSON.stringify(world.savedRecord())).not.toContain('drawing_style');
+    // Every other setting is still there, so the record is otherwise as it was.
+    const others = JSON.parse(JSON.stringify(app.SETTINGS));
+    delete others.drawing_style;
+    expect(Object.keys(record.settings).sort()).toEqual(
+      Object.keys(others).sort()
+    );
+    // A record from before that change may carry one; a load ignores it.
+    record.settings.drawing_style = 'rich';
+    localStorage.setItem(KEY, JSON.stringify(record));
+    expect(world.load_simulation_state()).toBe(true);
+    expect(app.SETTINGS.drawing_style).toBe('schematic');
+    expect(style.isPinned()).toBe(false);
+    expect(localStorage.getItem('gravitas_drawing_style')).toBe('schematic');
+    style.chooseDrawingStyle('auto');
+  });
+
   test('loading it gives back the scenario, the seed, the clock and the bodies', () => {
     world.save_simulation_state();
     const record = JSON.parse(localStorage.getItem(KEY));

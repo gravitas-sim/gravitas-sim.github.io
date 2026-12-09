@@ -4,20 +4,20 @@
 // A schematic drawing for reading orbits and measuring, a richer one with
 // surface detail and glow. Nothing here touches a body: the style decides only
 // how much detail the drawers spend (drawingTier in js/bodyDrawSky.js asks for
-// it) and the numbers, positions and events are the same either way.
+// it); numbers, positions and events are the same either way.
 //
 // Who decides, in order:
 //   1. a lesson step that sets `drawing_style` in its setup (a pin);
 //   2. the person's own choice, kept on this device;
 //   3. "auto", which is rich unless the device's quality tier is low.
-// The quality tier is a ceiling: the device may be unable to afford the rich
-// drawing, and no style raises it.
+// The quality tier is a ceiling: no style raises it.
 //
-// SETTINGS.drawing_style holds what is in force. The person's choice is kept
+// SETTINGS.drawing_style holds what is in force; the person's choice is kept
 // apart (`personal`, and the storage key), so a lesson's pin can sit in
-// SETTINGS and be lifted by the next world build, which puts the person's
-// choice back there (keptStyle, used wherever quality_tier is kept). The key is
-// written only by chooseDrawingStyle, which only the control calls.
+// SETTINGS and the next world build lifts it by putting the choice back
+// (keptStyle, used wherever quality_tier is kept). Only chooseDrawingStyle,
+// which only the control calls, writes the key. A saved world holds none
+// (withoutStyle); a load ignores one.
 // =============================================================================
 
 import { SETTINGS } from './appState.js';
@@ -46,7 +46,7 @@ const readStored = () => {
   }
 };
 
-/** The person's own choice: read once, as the theme is, and changed only by the control. */
+/** The person's own choice: read once, changed only by the control. */
 let personal = readStored();
 SETTINGS.drawing_style = personal;
 
@@ -54,12 +54,18 @@ SETTINGS.drawing_style = personal;
 export const personalStyle = () => personal;
 
 /**
- * What a world build keeps of the drawing style, to be laid over the defaults
- * beside quality_tier. The person's choice, not whatever is in SETTINGS: a
- * lesson's pin is in SETTINGS and a build is where it is lifted.
+ * What a world build keeps of the style, laid over the defaults beside
+ * quality_tier: the person's choice, not a lesson's pin in SETTINGS.
  * @returns {{drawing_style: string}} The key and its value
  */
 export const keptStyle = () => ({ drawing_style: personal });
+
+/** Settings for a saved world: a copy without the drawing style. */
+export const withoutStyle = settings => {
+  const out = { ...settings };
+  delete out.drawing_style;
+  return out;
+};
 
 /** @returns {boolean} Whether a lesson has fixed a style other than the person's */
 export const isPinned = () =>
@@ -76,7 +82,7 @@ export const isPinned = () =>
  */
 export function resolveDrawing(tier, style, pinned = false) {
   const named = known(style) ? style : 'auto';
-  // The device's ceiling comes first: it is what the person's machine can do.
+  // The device's ceiling comes first.
   if (tier === 'low') return { style: 'schematic', tier: 'low', why: 'device' };
   if (named === 'schematic')
     return { style: 'schematic', tier: 'low', why: pinned ? 'pin' : 'choice' };
@@ -94,8 +100,8 @@ export const drawingNote = () => t(`canvas.drawing.${drawingNow().style}`);
 
 /**
  * The person chooses a style with the control (the rail's list or the Settings
- * row). The choice is kept on this device. A lesson's pin stays in force until
- * the lesson ends; the choice is what comes back after it.
+ * row). The choice is kept on this device; a lesson's pin stays in force until
+ * the lesson ends, and the choice is what comes back.
  * @param {string} style - One of DRAWING_STYLES
  * @returns {boolean} Whether the choice is in force now (false under a pin)
  */
@@ -113,10 +119,9 @@ export function chooseDrawingStyle(style) {
 }
 
 /**
- * Settings Apply: the staged settings were copied from the person's choice (the
- * row shows it), so a different value in them is a choice. It is kept, and the
- * staged copy then carries what is in force, so applying never lifts or writes
- * a pin.
+ * Settings Apply: the staged settings were copied from the person's choice, so
+ * a different value in them is a choice. It is kept, and the staged copy then
+ * carries what is in force: applying never lifts or writes a pin.
  * @param {object} next - The staged settings, changed in place
  * @returns {object} The same object
  */
