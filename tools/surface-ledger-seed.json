@@ -1907,7 +1907,7 @@
       "kind": "not-a-surface",
       "locator": {
         "glob": "js/fragments/*.html",
-        "count": 11
+        "count": 10
       },
       "purpose": "Panel markup fetched into the sandbox page at run time; not pages.",
       "audience": "n/a",
