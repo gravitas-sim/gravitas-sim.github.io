@@ -343,7 +343,7 @@ Local, Node 22, not CI's figure; no ceiling was set or raised from it. `npm run 
 - A bisect of the CPU x4 star-cluster record, the other CPU x4 cells and the full-tier star-cluster beyond pass A: NOT RUN (no cell other than the solar-system family showed a consistent paired shift).
 - Captures for the star cluster: NOT RUN (cause not isolated).
 - Real devices, GPU, radio, energy: NOT RUN.
-- A repeat of the star cluster on a quieter machine with a rotated build order: NOT RUN; it is the proposed next action for O-2.
+- A repeat of the star cluster with a rotated build order: run on 2026-12-09 (see [O-2 settled](#o-2-settled-the-confirming-run-2026-12-09)); not on a quieter machine than the one above, because none was available.
 
 ## Acceptance statement
 
@@ -351,7 +351,7 @@ Every scene and profile is inside the committed budget or carries an overrun ite
 
 ## After option A: the low tier draws the small bodies as before (2026-12-09)
 
-The maintainer settled O-1 as its option A (maintainer decision, 2026-12-09; register rows D-R4-PERF-R-05 to D-R4-PERF-R-07). At the low tier asteroids, comets and debris are drawn as they were before #856; at the full tier they are drawn exactly as they are. One override decides: `small_body_marks` in `renderOverrides()` (`js/quality.js`), read through `smallBodyMarks()` by the three drawers in `js/bodyDraw.js` and by the sentences in `js/smallLook.js`. The device's tier decides and the drawing style does not, so the schematic style at the full tier keeps the marks. The tier table in [OFFLINE_AND_LOW_END.md](../../OFFLINE_AND_LOW_END.md) says what the low tier draws for these families and `tests/tierTable.test.js` draws a probe of each at both tiers against it.
+The maintainer settled O-1 as its option A (maintainer decision, 2026-12-09; register rows D-R4-PERF-R-06 to D-R4-PERF-R-08). At the low tier asteroids, comets and debris are drawn as they were before #856; at the full tier they are drawn exactly as they are. One override decides: `small_body_marks` in `renderOverrides()` (`js/quality.js`), read through `smallBodyMarks()` by the three drawers in `js/bodyDraw.js` and by the sentences in `js/smallLook.js`. The device's tier decides and the drawing style does not, so the schematic style at the full tier keeps the marks. The tier table in [OFFLINE_AND_LOW_END.md](../../OFFLINE_AND_LOW_END.md) says what the low tier draws for these families and `tests/tierTable.test.js` draws a probe of each at both tiers against it.
 
 ### What is the same, and what is not
 
@@ -424,3 +424,47 @@ Pooled over both sets (tip against baseline, paired by round):
 - `docs/performance/rich-scene-cost/analysis/summarise.mjs` and `original-over.json`: the script that prints every table above, and the 30 earlier OVER cells with the earlier pages' wording.
 - `docs/performance/rich-scene-cost/follow-tier/`, `follow-tier-v4/`: the probe output of the "After option A" section; `analysis/follow-tier.mjs` prints its tables and `analysis/family-bench.mjs` and `family-bench-raster.mjs` time the three families in a tight loop (`follow-tier-v4/family-bench.jsonl`).
 - In the bisect folders the build names are `base` (`a32511b52`), `m848` (`614298d03`), `m850` (`7c07696fb`), `m853` (`ebbb53f88`), `m854` (`e62683649`), `m855` (`b59120027`), `m856` (`d5eadda23`), `m859` (`876ceefbb`), `m860` (`d9aa2519a`) and `tip` (`fa3771763`). The cell names are `fullsc` (star-cluster, full), `laptopsm` (solar-system record, laptop), `phoness` (solar-system scenario, phone), `cpu4ss` (solar-system scenario, CPU x4) and `phonesm` (solar-system record, phone).
+
+## O-2 settled: the confirming run (2026-12-09)
+
+The star cluster at the full tier was measured again, fifteen paired rounds with the build order rotated round by round, to decide O-2 by the maintainer's rule: the cost **reproduces** if the paired ratio of the tip over the baseline is at or above 1.12 and the tip's lower quartile is above the baseline's upper quartile; otherwise it does not, and option B is taken. **It does not reproduce.** The paired ratio is 1.056 and the tip's lower quartile (19.97 ms) is below the baseline's upper quartile (26.87 ms). Option B is taken, and no drawing code is changed.
+
+### What was run
+
+- Scenario `star-cluster`, `--tier full`, 1440x900, no throttle, five seconds a probe: `node tools/perf-probe.mjs star-cluster --seconds 5 --trace --tier full --json <file>`. The tip is v4 at `25f359989`; the baseline is `a32511b52`. Both ran the tip's `tools/perf-probe.mjs` and `tools/perf-trace.mjs`, copied into the baseline worktree and never committed, with the static-server port changed to 8127 in the copies.
+- Fifteen rounds. In each round the baseline, the tip, the tip held to the rich style (`--drawing-style rich`) and the tip held to the schematic style (`--drawing-style schematic`) ran once, one probe at a time. The order rotated: odd rounds ran baseline, tip, rich, schematic; even rounds ran tip, baseline, schematic, rich. The round-by-round table is in `confirm/summary.txt`.
+- Machine: a cloud virtual machine, Intel Xeon 2.30 GHz, 4 vCPUs, 15 GB, Linux 6.18, freshly started (13 minutes up at the end), Node 22.23.5, Chrome for Testing 158.0.8127.88 headless shell, Playwright 1.63.0, software raster, no GPU. It is the same class of machine as the one above, not a quieter one: no quieter machine was available. Nothing else ran. The load average read 0.46 before the first probe and 3.4 to 4.4 during the rounds, which is the probe's own browser (main thread, compositor and the software raster each want a core), not another job.
+- The same instrument measured both builds. Numbers are the probe's mean frame time over the whole five seconds, in milliseconds, median with the lowest and highest of fifteen. The ratio is the geometric mean of the fifteen per-round ratios; its interval is a 95 percent Student t interval on the log ratios (a bootstrap interval is in `confirm/summary.txt` and agrees).
+
+### What it read
+
+| Comparison | Baseline or other | Tip | Paired ratio (95 percent interval) | Tip slower in |
+| --- | --- | --- | --- | --- |
+| Tip over baseline | 21.99 (17.67-37.41), quartiles 19.26 and 26.87 | 22.46 (17.68-37.38), quartiles 19.97 and 28.94 | **1.056** (0.910 to 1.224) | 9 of 15 (sign test p 0.61) |
+| Tip, rich style, over baseline | 21.99 | 21.32 (18.03-37.97) | 0.987 (0.851 to 1.144) | 7 of 15 |
+| Tip, rich style, over tip, schematic style | 17.88 (16.51-23.22) | 21.32 | **1.244** (1.129 to 1.371) | 14 of 15 (p 0.001) |
+
+- **The rule fails on both parts.** 1.056 is under 1.12, and the tip's lower quartile is under the baseline's upper quartile. The interval is wide (0.91 to 1.22): it holds both no cost and the 1.12 of the five-run pass, and this run cannot separate them. It does not show a cost, and it does not show there is none. The rule asks for a reproduction, and there is none.
+- **Build order mattered, which is the reason it was rotated.** In the eight rounds that ran the baseline first the tip read 1.007 of the baseline (slower in 3 of 8); in the seven that ran the tip first it read 1.114 (slower in 6 of 7). The earlier fixed-order passes could not tell an order effect from a cost.
+- **The same machine and build swing from 17.7 to 37.4 ms between rounds** (the baseline's own range), in steps and not gradually. A single cell on this machine cannot show a shift of under about 20 percent; the paired figures are what can.
+- **The rich style costs more than the schematic style there, and that reproduces:** 21.32 against 17.88 ms in the medians (1.19), 1.244 paired, in 14 of 15 rounds. That is about +3.4 ms a frame at the style's home tier. The schematic style also draws no bloom there (0.00 ms a frame against 0.32 to 0.34).
+- **Work the trace attributes to the main thread did not move between the baseline and the tip:** script 336 (326 to 358) ms a second at the baseline and 343 (325 to 357) at the tip; commit 562 and 555; compositor and viz busy 1001 and 999. The scene drawing reads 3.48 ms a frame (2.97 to 5.62) at the baseline and 3.80 (2.91 to 5.59) at the tip, ranges overlapping. Heap after collection: 6.60 MB against 6.77 MB (+0.17 MB, inside the budget's 1 MB).
+
+### Decision: option B
+
+**Option B of O-2** (maintainer decision, 2026-12-09, the option that applies when the confirming run does not reproduce 1.12): the star cluster at the full tier is accepted at a ratio of up to 1.12 over the baseline, the highest ratio any pass measured (the five-run pass, ranges overlapping; the fifteen-round pass 1.064; the fixed-order bisect 1.005; this run 1.056, interval 0.91 to 1.22). Reason: the full tier is the rich style's home, and the cost it may carry is a few milliseconds on a frame that is already about 22 to 28 ms on software raster. A scene measured above 1.12 under the same rule would not be covered by this exception and would need its own item. The row is D-R4-PERF-R-05 in `DECISION_REGISTER.md`. The budget rule in `OFFLINE_AND_LOW_END.md` is not weakened: the row records one accepted exception for one cell, and every other scene, tier and profile keeps the rule as written. No drawing, body, position, reading or integrator code was changed, so the schematic style and the low tier are as they were.
+
+### What was not run
+
+- A quieter machine: NOT AVAILABLE; this is the same class of virtual machine as the passes above.
+- The star cluster under a CPU throttle, at the low tier, or as a scene record, and any other scene: NOT RUN; O-2 names the full tier at 1440x900 with no throttle.
+- A profile or a family-by-family switch-off of the crowd's rich detail: NOT RUN, because option A was not taken.
+- Heap, route bytes and the device profiles were not re-measured beyond the heap figure above. No energy was measured; script, raster and GPU busy time are a proxy and nothing more.
+
+### Acceptance statement, updated
+
+Every scene and profile is inside the committed budget or carries an overrun item or an accepted exception. O-1 (the four solar-system cells) was settled as option A and implemented (the section "After option A" above, register row D-R4-PERF-R-06); its measured result is there. O-2 (the star cluster at the full tier) is settled: the confirming run did not reproduce a cost under the maintainer's rule (paired ratio 1.056, interval 0.91 to 1.22; the rule needed 1.12 with separated quartiles), and the cell is an accepted exception up to 1.12 under D-R4-PERF-R-05. The statements above about the 30 re-measured cells are unchanged. No source, threshold or ceiling file was changed.
+
+### Files
+
+`docs/performance/rich-scene-cost/confirm/`: the probe's `--json` output unchanged, one file per probe (`r01-base.json` is round 1, the baseline; the names are `base`, `tip`, `rich` and `schem`), `conditions.log` (the time and load average at the start of each round) and `summary.txt` (the tables above and the round-by-round figures). `analysis/summarise-confirm.mjs` prints `summary.txt` from the JSON.

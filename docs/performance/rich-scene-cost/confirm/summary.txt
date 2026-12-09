@@ -1,0 +1,40 @@
+base   mean frame ms, median (min-max) 21.99 (17.67-37.41)  Q1 19.26  Q3 26.87  p50-frame 22.80 (13.60-38.40)
+tip    mean frame ms, median (min-max) 22.46 (17.68-37.38)  Q1 19.97  Q3 28.94  p50-frame 23.40 (15.00-39.00)
+rich   mean frame ms, median (min-max) 21.32 (18.03-37.97)  Q1 19.15  Q3 25.19  p50-frame 22.20 (15.00-37.80)
+schem  mean frame ms, median (min-max) 17.88 (16.51-23.22)  Q1 17.33  Q3 18.21  p50-frame 15.70 (12.60-22.40)
+median-over-median tip/base 1.022  rich/schem 1.193
+
+tip over base       : n=15  geo-mean ratio 1.056  t 95% 0.910-1.224  bootstrap 95% 0.917-1.207  slower 9 of 15 (sign p 0.6072)  median of pair ratios 1.054
+tip rich over base  : n=15  geo-mean ratio 0.987  t 95% 0.851-1.144  bootstrap 95% 0.857-1.115  slower 7 of 15 (sign p 1.0000)  median of pair ratios 0.984
+tip rich over schem : n=15  geo-mean ratio 1.244  t 95% 1.129-1.371  bootstrap 95% 1.143-1.355  slower 14 of 15 (sign p 0.0010)  median of pair ratios 1.208
+tip(auto) over tip rich (same style, a noise check): n=15  geo-mean ratio 1.069  t 95% 0.960-1.192  bootstrap 95% 0.979-1.181  slower 8 of 15 (sign p 1.0000)  median of pair ratios 1.014
+
+base-first rounds (odd) : n=8  geo-mean ratio 1.007  t 95% 0.892-1.137  bootstrap 95% 0.921-1.118  slower 3 of 8 (sign p 0.7266)  median of pair ratios 0.971
+tip-first rounds (even): n=7  geo-mean ratio 1.114  t 95% 0.792-1.566  bootstrap 95% 0.845-1.414  slower 6 of 7 (sign p 0.1250)  median of pair ratios 1.158
+
+rule: paired ratio 1.056 >= 1.12 ? false   tip Q1 19.97 > base Q3 26.87 ? false
+
+round  order  base   tip   rich  schem
+01 B,T,R,S  25.33  21.36  19.57  20.72
+02 T,B,S,R  25.96  30.07  28.78  17.88
+03 B,T,R,S  27.78  37.38  37.97  23.22
+04 T,B,S,R  23.04  24.28  23.94  17.74
+05 B,T,R,S  37.41  37.21  23.91  18.01
+06 T,B,S,R  17.67  34.17  21.32  16.77
+07 B,T,R,S  20.04  22.46  19.41  16.80
+08 T,B,S,R  32.57  18.12  18.57  18.01
+09 B,T,R,S  18.98  17.68  18.03  17.38
+10 T,B,S,R  19.54  20.82  21.05  17.42
+11 B,T,R,S  18.47  19.12  26.05  22.35
+12 T,B,S,R  21.99  27.81  30.64  18.40
+13 B,T,R,S  29.04  26.58  24.34  18.02
+14 T,B,S,R  18.36  22.08  18.06  16.51
+15 B,T,R,S  19.73  18.70  18.89  17.28
+
+script ms/s  base 336.00 (325.94-358.20)  tip 342.63 (325.08-356.98)  rich 335.80 (322.08-359.15)  schem 355.31 (339.36-368.63)
+commit ms/s  base 562.26 (536.24-583.80)  tip 555.36 (531.27-575.32)  rich 566.97 (539.61-574.93)  schem 551.33 (540.42-571.16)
+composite ms/s  base 1000.93 (934.70-1032.37)  tip 998.64 (948.01-1030.97)  rich 992.96 (961.09-1029.83)  schem 1036.28 (1018.58-1048.31)
+scene ms/frame  base 3.48 (2.97-5.62)  tip 3.80 (2.91-5.59)  rich 3.68 (3.06-5.54)  schem 3.27 (3.03-4.15)
+star ms/frame  base 1.50 (1.19-4.32)  tip 1.74 (1.17-4.47)  rich 1.53 (1.17-4.38)  schem 1.41 (1.17-2.32)
+bloom ms/frame  base 0.34 (0.29-0.50)  tip 0.34 (0.27-0.53)  rich 0.32 (0.27-0.57)  schem 0.00 (0.00-0.00)
+heap after MB  base 6.60 (6.38-7.05)  tip 6.77 (6.52-6.97)
