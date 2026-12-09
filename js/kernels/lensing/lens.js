@@ -86,12 +86,15 @@ export function pointMagnification(u) {
  * ring, on the other side, negative), with the magnification of each
  * (parity-signed: the inner image is flipped, so its signed value is
  * negative) and the total. y = 0 is the Einstein ring: both images at |x| = 1,
- * infinite point-source magnification.
+ * infinite point-source magnification. Negative y is outside the domain (the
+ * callers pass |y|); it is not refused here.
  */
 export function pointImages(y) {
-  const s = Math.sqrt(y * y + 4);
+  const s = Math.hypot(y, 2);
   const xp = (y + s) / 2;
-  const xm = (y - s) / 2;
+  // (y - s) / 2 loses every digit once y >> 2; the product x+ x- = -1 gives
+  // the same root without the subtraction.
+  const xm = -2 / (s + y);
   const f = y > 0 ? (y * y + 2) / (2 * y * s) : Infinity;
   return {
     x: [xp, xm],
@@ -103,14 +106,16 @@ export function pointImages(y) {
 /**
  * The time delay between the two images of a point lens, seconds:
  * dt = (4GM/c^3)(1 + zl) [ y sqrt(y^2+4)/2 + ln((sqrt(y^2+4)+y)/(sqrt(y^2+4)-y)) ].
- * The first term is the geometric delay, the second the Shapiro delay.
+ * The first term is the geometric delay, the second the Shapiro delay. The
+ * logarithm is evaluated as 2 asinh(y/2), the same number without the
+ * subtraction sqrt(y^2+4) - y that cancels at large y. Valid for y >= 0.
  */
 export function pointTimeDelay(massKg, y, zl = 0) {
-  const s = Math.sqrt(y * y + 4);
+  const s = Math.hypot(y, 2);
   return (
     ((4 * G_SI * massKg) / (C_SI * C_SI * C_SI)) *
     (1 + zl) *
-    ((y * s) / 2 + Math.log((s + y) / (s - y)))
+    ((y * s) / 2 + 2 * Math.asinh(y / 2))
   );
 }
 

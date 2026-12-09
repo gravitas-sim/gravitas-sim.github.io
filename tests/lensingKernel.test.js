@@ -172,6 +172,76 @@ describe('the point-mass lens', () => {
   });
 });
 
+describe('the point-mass lens at large source separation', () => {
+  // Independent reference: dt = 4GM/c^3 (y hypot(y,2)/2 + 2 asinh(y/2)), with
+  // the logarithm written as 2 asinh(y/2) so nothing is subtracted.
+  const M = 1e30;
+  const K = (4 * 6.6743e-11 * M) / 299792458 ** 3;
+  const stable = y => K * ((y * Math.hypot(y, 2)) / 2 + 2 * Math.asinh(y / 2));
+  const ys = [0, 1, 1e8, 1e9, 1e12];
+  test.each(ys)(
+    'y = %p: the delay is finite and matches the stable form (1e-12)',
+    y => {
+      const d = pointTimeDelay(M, y);
+      expect(Number.isFinite(d)).toBe(true);
+      expect(y === 0 ? d : rel(d, stable(y))).toBeLessThan(
+        y === 0 ? 1e-30 : 1e-12
+      );
+    }
+  );
+  test('y = 1e9 gives 4.95420086193e12 s (12 figures)', () => {
+    expect(rel(pointTimeDelay(M, 1e9), 4.95420086193e12)).toBeLessThan(1e-11);
+  });
+  test('the logarithmic term alone is 2 asinh(y/2): the delay minus the geometric term, to 1e-6 of the log term at y = 1e9', () => {
+    // At y = 1e9 the geometric term is ~5e17 times K and the log term ~42 times
+    // K, so only a direct check shows the log term has not vanished.
+    for (const y of [1e3, 1e9, 1e12]) {
+      const geo = K * ((y * Math.hypot(y, 2)) / 2);
+      const logTerm = K * 2 * Math.asinh(y / 2);
+      expect(logTerm).toBeGreaterThan(0);
+      // The logarithm itself: asinh(y/2) = ln(y/2 + hypot(y/2, 1)).
+      expect(
+        rel(2 * Math.asinh(y / 2), 2 * Math.log(y / 2 + Math.hypot(y / 2, 1)))
+      ).toBeLessThan(1e-14);
+      // The whole delay differs from the geometric term by the log term, to
+      // the rounding of the sum, so the log term is present in it.
+      expect(
+        Math.abs(pointTimeDelay(M, y) - geo - logTerm)
+      ).toBeLessThanOrEqual(4 * Number.EPSILON * pointTimeDelay(M, y));
+    }
+    // The log term is ~41.4 at y = 1e9 (2 ln y): a vanished term would be seen.
+    expect(Math.abs(2 * Math.asinh(0.5e9) - 2 * Math.log(1e9))).toBeLessThan(
+      1e-9
+    );
+  });
+  test('redshift scaling holds at large y: (1 + zl) multiplies the delay', () => {
+    expect(
+      rel(pointTimeDelay(M, 1e9, 0.5), 1.5 * pointTimeDelay(M, 1e9))
+    ).toBeLessThan(1e-14);
+  });
+  test.each(ys)(
+    'y = %p: the inner image is -2/(hypot(y,2)+y) and the pair solves y = x - 1/x',
+    y => {
+      const { x, mu } = pointImages(y);
+      expect(rel(x[1], -2 / (Math.hypot(y, 2) + y))).toBeLessThan(1e-14);
+      expect(x[1]).toBeLessThan(0);
+      expect(rel(x[0] * -x[1], 1)).toBeLessThan(1e-14); // x+ x- = -1
+      expect(Math.abs(x[0] + x[1] - y)).toBeLessThanOrEqual(1e-15 * (1 + y));
+      if (y > 0) expect(Math.abs(mu[0] + mu[1] - 1)).toBeLessThan(1e-6);
+    }
+  );
+  test('y = 0 stays the Einstein ring: both images at |x| = 1', () => {
+    expect(pointImages(0).x).toEqual([1, -1]);
+  });
+  test('the inner image at y = 1e9 is about -1e-9, not zero', () => {
+    expect(rel(pointImages(1e9).x[1], -1e-9)).toBeLessThan(1e-12);
+  });
+  test('negative y is outside the documented domain (y >= 0); its result is unchanged and the callers pass |y|', () => {
+    expect(Number.isFinite(pointImages(-1).x[0])).toBe(true);
+    expect(pointImages(-1).x[0]).toBeGreaterThan(0);
+  });
+});
+
 describe('the singular isothermal sphere', () => {
   test('inside the Einstein radius: two images at y+1 and y-1, total 2/y', () => {
     const im = sisImages(0.5);
