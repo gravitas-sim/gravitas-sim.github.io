@@ -12,12 +12,15 @@
 // test (tests/sandboxActions.test.js) can read it without the page.
 // =============================================================================
 
-import { registerMessages } from './i18n/index.js';
+import { registerMessages, registerMessagesLater } from './i18n/index.js';
 import { EN_ACTIONKEYS } from './i18n/en.actionKeys.js';
-import { ES_ACTIONKEYS } from './i18n/es.actionKeys.js';
 
 registerMessages('en', EN_ACTIONKEYS, true);
-registerMessages('es', ES_ACTIONKEYS, true);
+registerMessagesLater(
+  'es',
+  () => import('./i18n/es.actionKeys.js').then(m => m.ES_ACTIONKEYS),
+  true
+);
 
 /** @type {ReadonlyArray<Readonly<{id: string, keys: string, match: string, shift?: boolean}>>} */
 export const ACTION_KEYS = Object.freeze(

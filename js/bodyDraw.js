@@ -9,9 +9,8 @@
 import { EARTH_MASSES_PER_JUPITER_MASS, SOLAR_MASS_UNIT } from './constants.js';
 import { simToAu } from './units.js';
 import { formatNumber, withUnit } from './format.js';
-import { t, registerMessages } from './i18n/index.js';
+import { t, registerMessages, registerMessagesLater } from './i18n/index.js';
 import { EN_GIANTS } from './i18n/en.giants.js';
-import { ES_GIANTS } from './i18n/es.giants.js';
 import { EARTH_SYMBOL, hexToRgb } from './utils.js';
 import { bodyLabel, pixelScale } from './bodyLabels.js';
 import { currentTier, smallBodyMarks } from './quality.js';
@@ -68,7 +67,9 @@ import {
 } from './bodyDrawSky.js';
 
 registerMessages('en', EN_GIANTS);
-registerMessages('es', ES_GIANTS);
+registerMessagesLater('es', () =>
+  import('./i18n/es.giants.js').then(m => m.ES_GIANTS)
+);
 
 // Fetched the first time a black hole is drawn, not at start-up. A scenario
 // with no black holes in it never asks for the renderer at all, and the four
