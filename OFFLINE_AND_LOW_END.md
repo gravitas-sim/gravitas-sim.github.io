@@ -59,7 +59,7 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 | Panel markup | 11 | 80 KB |
 | Pages | 12 | 340 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1305** | **19.9 MB** |
+| **Total** | **1305** | **20.0 MB** |
 
 Of those, 939 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1072 files.
 
@@ -1296,6 +1296,20 @@ is unchanged.
 
 Unchanged open items of D-R10-284-06: 166 pages need a connection (no document
 is stored when visited); Save-Data keeps the idle tier off.
+
+**Knowing when the first install has finished.** The pages above open offline
+as soon as the install has finished, which is later than the lesson is usable.
+`js/offline.js` says so once: when the worker that has just installed for the
+first time takes the page and its own status reply says `coreComplete`, the
+shared toast and its polite live region (`offlineReady` in `js/notify.js`,
+passed in by `js/main.js`, since a services module imports no toast) say, in
+English or Spanish, that Gravitas can now be opened without a connection. Nothing is stored: only the
+page that opened with no worker at all asks, so a later visit, an upgrade and a
+forced reload say nothing, and a browser with no worker is told nothing. If the
+first install is rejected, the console says the offline copy could not be
+completed and that the next visit tries again (an upgrade that is rejected still
+says the current version is complete); the student sees nothing either way.
+Tested by `tests/offlineReady.test.js` and `e2e/offlineReady.spec.js`.
 
 ### A keep-this-lesson control, priced and not built
 
