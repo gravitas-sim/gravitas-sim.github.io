@@ -1,0 +1,18 @@
+profile: viewport 412x915, dpr 2.625, cpu x6, tier low
+
+Frame-time probe: 5s per scenario at 412x915, headless Chromium, quality tier low
+Percentiles: nearest rank over the frames after a 1s warm-up. No energy was measured; script, raster and GPU busy time are a proxy.
+
+scenario                 fps     frame     starfield   star%   scene     bloom     bloom%
+--------------------------------------------------------------------------------------------
+solar-system             57.3    17.45ms   0.32ms      30%     4.96ms    0.00ms    0%
+                         heap 5.6 -> 5.3 MB, 0 long tasks (worst 0.00ms)
+                         frame p50 15.80ms, p95 33.70ms, max 35.80ms over 234 frames (after 1s warm-up)
+                         per frame: script 7.19ms, layout 1.20ms, paint 0.73ms, commit 7.30ms; compositor+viz 8.64ms, raster 0.00ms, GPU 0.00ms
+                         busy: main 96%, compositor 4%, viz 46%, GPU 0%; long animation frames 1 (script 72.70ms, render 43.30ms, worst 80.00ms)
+--------------------------------------------------------------------------------------------
+mean                     57.3    17.45ms   0.32ms      30%     4.96ms    0.00ms    0%
+
+Paused: 482.8 fps loop, 0.12ms drawing per frame, starfield repainted on 2% of frames
+
+Wrote /home/user/gravitas-sim.github.io/docs/performance/rich-scene-cost/follow-tier/phone.scen.tip.r2.json

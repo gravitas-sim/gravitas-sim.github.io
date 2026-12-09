@@ -1,0 +1,18 @@
+profile: viewport 1440x900, dpr 1, cpu x1, tier full
+
+Frame-time probe: 5s per scenario at 1440x900, headless Chromium, quality tier full
+Percentiles: nearest rank over the frames after a 1s warm-up. No energy was measured; script, raster and GPU busy time are a proxy.
+
+scenario                 fps     frame     starfield   star%   scene     bloom     bloom%
+--------------------------------------------------------------------------------------------
+solar-system             124.7   8.02ms    0.03ms      15%     1.14ms    0.08ms    100%
+                         heap 4.5 -> 5.9 MB, 0 long tasks (worst 0.00ms)
+                         frame p50 6.30ms, p95 13.10ms, max 27.60ms over 533 frames (after 1s warm-up)
+                         per frame: script 1.42ms, layout 0.41ms, paint 0.26ms, commit 5.29ms; compositor+viz 8.71ms, raster 0.01ms, GPU 0.13ms
+                         busy: main 94%, compositor 9%, viz 99%, GPU 2%; long animation frames 1 (script 43.70ms, render 10.30ms, worst 53.90ms)
+--------------------------------------------------------------------------------------------
+mean                     124.7   8.02ms    0.03ms      15%     1.14ms    0.08ms    100%
+
+Paused: 840.8 fps loop, 0.01ms drawing per frame, starfield repainted on 1% of frames
+
+Wrote /home/user/gravitas-sim.github.io/docs/performance/rich-scene-cost/follow-tier/full.scen.base.r4.json
