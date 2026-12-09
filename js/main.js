@@ -79,7 +79,7 @@ import {
   setLocale,
   t,
 } from './i18n/index.js';
-import { announce } from './notify.js';
+import { announce, offlineReady } from './notify.js';
 import { initI18nDom } from './i18n/dom.js';
 import { createDoubleTapRecognizer } from './bodyEffects.js';
 import { setRequestedLessonLocale } from './lessonLocale.js';
@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // a lesson, not the first second of one.
       requestAnimationFrame(() => {
         import('./offline.js')
-          .then(m => m.initOffline())
+          .then(m => m.initOffline({ ready: offlineReady }))
           .catch(() => {
             /* offline support is an enhancement, not an error to report */
           });

@@ -88,6 +88,9 @@ export function toast(message, action) {
   );
 }
 
+/** The first offline install has finished (js/offline.js asks, once, on that visit). */
+export const offlineReady = () => toast(t('offline.ready'));
+
 /** A link was refused: the dialog (js/assignments/linkNotice.js), or a toast without one. */
 export const refuseLink = what =>
   import('./assignments/linkNotice.js')

@@ -1504,14 +1504,14 @@ export const EN = {
   'stellar.class.degenerate': 'degenerate remnant',
   'stellar.class.unknown': 'star',
 
-  // The service-worker update badge. Eager, because index.html carries the
-  // markup and an unresolved key there is a warning on every start-up.
+  // The update badge (eager: index.html carries it) and the offline signal.
   'update.ready': 'A new version is ready',
   'update.apply': 'Reload',
   'update.apply.hint':
     'Reload to finish updating. Your place in the investigation is kept.',
   'update.dismiss.label': 'Not now',
   'update.dismiss.hint': 'Keep the current version for now',
+  'offline.ready': 'Gravitas can now be opened without a connection.',
   // The two sentences of the black hole conventions that a scene with holes needs
   // before anything is selected (js/bodyDraw.js); the rest are in ./en.bhConventions.js.
   'bhConv.lowTier':
