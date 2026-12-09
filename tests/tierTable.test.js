@@ -69,6 +69,21 @@ function keyProblems(name, tier, code, doc) {
   return out;
 }
 
+/**
+ * The low tier's override keys that js/render.js never reads through q(): a
+ * value in renderOverrides() that nothing asks for changes nothing, so the
+ * table must not call it an effect that is off.
+ */
+function unreadOverrides() {
+  const source = readFileSync(
+    new URL('../js/render.js', import.meta.url),
+    'utf8'
+  );
+  setTier('low');
+  const keys = Object.keys(renderOverrides());
+  return keys.filter(key => !source.includes(`q('${key}')`));
+}
+
 const table = readTable();
 afterEach(() => setTier('full'));
 
@@ -87,6 +102,8 @@ describe('the tier table in OFFLINE_AND_LOW_END.md', () => {
         keyProblems(name, tier, atTier(tier, fn), table[name][tier])
       );
       expect(problems).toEqual([]);
+      if (name === 'renderOverrides')
+        expect(unreadOverrides()).toEqual(table.renderOverridesUnread);
     }
   );
 

@@ -3082,7 +3082,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ccf3fe93cdf878f631620dc7d739e49a9a027673e4b6b572714a191f6ad79692"
+      "hash": "cae749a0f761662db7ab177fa40c04757415083fc897365bff7c3f75a8b925c7"
     },
     {
       "id": "investigation:how-fast-does-the-star-spin",
@@ -7265,7 +7265,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "e518c8b94f53c2619b3c307ae8369c4dd8505baa56b3fbd827a0363ecf4f889e"
+      "hash": "aa4838444973a0f11f48879e64ee77748ea6018e5053c7f5706859cfd45c4046"
     },
     {
       "id": "investigation:the-limit",
@@ -8314,7 +8314,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 676,
-      "hash": "77a0f54b1f1ddcb2f1d0e7b31a3b9a28e0ed235cf3da2298d604b53d00190999",
+      "hash": "0ff4e07133bb4f0d038d2c4390875e6a5e229eb94f047ec876ed3c0fc112efe0",
       "depth_guidance": {
         "quantitative": {
           "en": "Students carry the constant-Q model to a new question: how long the Moon would take to lock.",

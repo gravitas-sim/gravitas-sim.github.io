@@ -26,7 +26,7 @@ import { EN_SMALLBODIES } from '../js/i18n/en.smallbodies.js';
 import { ES_SMALLBODIES } from '../js/i18n/es.smallbodies.js';
 import ES_LESSONS from '../js/data/investigations/es/satellite-sequence.js';
 import ES_DEEP from '../js/data/investigations/depth/es/satellite-sequence.js';
-import { LAZY_FAMILIES } from '../js/widgets.js';
+import { LAZY_FAMILIES, openingValues, widgetDefaults } from '../js/widgets.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PACK = JSON.parse(
@@ -131,6 +131,43 @@ describe('the lessons are registered whole', () => {
       expect(s.tool.id).toBe('belt-gaps');
     for (const s of lesson('how-fast-does-it-spin').steps)
       expect(s.tool.id).toBe('spin-curve');
+  });
+
+  test('a step that asks for a setting opens the instrument at its defaults, core and deeper alike', () => {
+    // The check reads `values`; `start` is where the panel opens, so the control the body names is the student's to set.
+    const asks = {
+      'the-gaps-in-the-belt': [
+        'the-second-gap',
+        'a-different-window',
+        'a-brighter-cut',
+        'which-gaps-are-resolved',
+        'hildas-and-trojans',
+        'what-a-survey-keeps',
+        'the-baseline-is-a-choice',
+        'resolved-is-not-precise',
+      ],
+      'how-fast-does-it-spin': [
+        'ask-for-the-truth',
+        'fewer-nights',
+        'the-error-is-a-floor',
+        'one-night-is-not-enough',
+        'once-a-night',
+        'not-periodic-is-the-samplings',
+        'nothing-to-find',
+      ],
+    };
+    for (const [id, sids] of Object.entries(asks))
+      for (const sid of sids) {
+        const spec = step(id, sid).tool;
+        const widget = W.SMALL_BODIES_WIDGETS.find(w => w.id === spec.id);
+        const defaults = widgetDefaults(widget, {});
+        expect({ sid, opens: openingValues(widget, spec) }).toEqual({
+          sid,
+          opens: defaults,
+        });
+        // ...and the step's own check still reads a position that is not the defaults.
+        expect(widgetDefaults(widget, spec.values)).not.toEqual(defaults);
+      }
   });
 
   test('every prediction reveals a step that exists in the lesson, and unique sids', () => {
