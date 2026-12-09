@@ -488,19 +488,23 @@ describe('energy, in joules and in history', () => {
     expect(physics.calculateKineticEnergy(body(1, 0, 0, 0, 3, 4))).toBe(0);
   });
 
-  test('the pair potential is softened at the floor: -1.2 sim units inside 5', () => {
+  test('the pair potential is softened at the floor: -1.8 sim units at coincidence, -1.2 at 5', () => {
     const pe = d =>
       physics.calculateGravitationalPotentialEnergy(
         body(1, 3, 0, 0, 0, 0),
         body(2, 1, d, 0, 0, 0),
         d
       );
-    // G m1 m2 / r with r = max(d, 5) = 5 for d = 1 and d = 4.
-    expect(pe(1)).toBeCloseTo(-1.2 * joulesPerUnit(2), -26);
-    expect(pe(4) / pe(1)).toBe(1);
+    // Inside the floor R = 5 the force is G m1 m2 r / R^3, so the potential is
+    // -G m1 m2 (3 - (r/R)^2) / (2 R): with G m1 m2 = 6, -1.776 at d = 1 and
+    // -1.416 at d = 4, joining the Newtonian -6 / 5 = -1.2 at d = 5 and
+    // reaching -1.8 where the bodies coincide.
+    expect(pe(1) / (-1.776 * joulesPerUnit(2))).toBeCloseTo(1, 12);
+    expect(pe(4) / (-1.416 * joulesPerUnit(2))).toBeCloseTo(1, 12);
+    expect(pe(5) / (-1.2 * joulesPerUnit(2))).toBeCloseTo(1, 12);
     expect(pe(10) / (-0.6 * joulesPerUnit(2))).toBeCloseTo(1, 12);
     expect(pe(10)).toBeCloseTo(-5.29498764511363e34, -22);
-    expect(pe(0)).toBe(0);
+    expect(pe(0) / (-1.8 * joulesPerUnit(2))).toBeCloseTo(1, 12);
   });
 
   test('the Barnes-Hut potential is used only while the worker path runs', () => {
