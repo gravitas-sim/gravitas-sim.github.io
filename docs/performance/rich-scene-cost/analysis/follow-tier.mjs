@@ -100,4 +100,72 @@ for (const r of rows)
   console.log(
     `| ${r.label} | ${r.n} | ${r.base} | ${r.tip} | ${r.ratio} | ${r.paired} | ${r.scene} | ${r.budget} | ${r.separated} | ${r.verdict} | ${r.heap} |`
   );
-process.exit(0);
+
+// --- The second set: baseline, the build before this change (v4) and the tip,
+// interleaved, in ../follow-tier-v4/, and the two sets pooled for the cells
+// that both measured. -------------------------------------------------------
+{
+  const V4 = join(DIR, '..', 'follow-tier-v4');
+  const sets = {};
+  for (const f of readdirSync(V4).filter(
+    f => f.endsWith('.json') && f !== 'family-bench.jsonl'
+  )) {
+    const m = f.match(/^(\w+)\.(scen|rec)\.(base|v4|tip)\.r(\d+)\.json$/);
+    if (!m) continue;
+    const r = JSON.parse(readFileSync(join(V4, f), 'utf8')).results[0];
+    ((sets[`${m[1]}|${m[2]}`] ??= {})[m[3]] ??= {})[m[4]] = {
+      frame: r.frame,
+      scene: r.scene,
+    };
+  }
+  const geo = (c, a, b, k = 'frame') => {
+    const ids = Object.keys(c[a]).filter(r => c[b]?.[r]);
+    const p = ids.map(r => c[a][r][k] / c[b][r][k]);
+    return {
+      g: geoMean(p),
+      slower: p.filter(x => x > 1).length,
+      n: ids.length,
+    };
+  };
+  console.log('\nSecond set (three builds interleaved, rotating order):\n');
+  console.log(
+    '| Cell | Build | Frame median ms (lowest-highest) | Scene drawing median ms | Ratio of medians to baseline | Paired ratio to baseline | Paired ratio to v4 |'
+  );
+  console.log('| --- | --- | --- | --- | --- | --- | --- |');
+  for (const [key, label] of CELLS) {
+    const c = sets[key];
+    if (!c) continue;
+    for (const b of ['base', 'v4', 'tip']) {
+      if (!c[b]) continue;
+      const fr = Object.values(c[b]).map(x => x.frame);
+      const sc = Object.values(c[b]).map(x => x.scene);
+      const ref = c.base
+        ? median(Object.values(c.base).map(x => x.frame))
+        : null;
+      const pb = c.base && b !== 'base' ? geo(c, b, 'base') : null;
+      const pv = c.v4 && b === 'tip' ? geo(c, 'tip', 'v4') : null;
+      console.log(
+        `| ${label} | ${b === 'base' ? 'baseline a32511b52' : b === 'v4' ? 'v4 25f35998 (marks at every tier)' : 'tip'} | ${f2(median(fr))} (${rng(fr)}) | ${f2(median(sc))} | ${ref && b !== 'base' ? f3(median(fr) / ref) : '-'} | ${pb ? `${f3(pb.g)}, ${pb.slower} of ${pb.n} slower` : '-'} | ${pv ? `${f3(pv.g)}, ${pv.slower} of ${pv.n} slower` : '-'} |`
+      );
+    }
+  }
+  // pooled tip against baseline over both sets, where both measured the cell
+  console.log(
+    '\nPooled over both sets (tip against baseline, paired by round):\n'
+  );
+  for (const key of ['laptop|rec', 'lowkb|scen']) {
+    const p = [];
+    for (const [name, c] of [
+      [0, runs[key]],
+      [1, sets[key]],
+    ]) {
+      if (!c) continue;
+      for (const r of Object.keys(c.base))
+        if (c.tip[r]) p.push(c.tip[r].frame / c.base[r].frame);
+    }
+    const label = CELLS.find(x => x[0] === key)[1];
+    console.log(
+      `- ${label}: ${f3(geoMean(p))} over ${p.length} rounds, tip slower in ${p.filter(x => x > 1).length} of ${p.length}`
+    );
+  }
+}
