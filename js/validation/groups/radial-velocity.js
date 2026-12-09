@@ -106,7 +106,7 @@ export default async function run({ observables, exoSystems, add }) {
     expected: params.planetMassJupiter,
     unit: 'Jupiter masses',
     tolerance: 1e-6,
-    why: "The planet mass appears on both sides of the relation, so the inverse is solved by fixed-point iteration. Four passes is far more than a planetary-mass companion needs; the residual is the iteration's own convergence, not physics.",
+    why: "The planet mass appears on both sides of the relation, so the inverse is solved numerically to a stated residual. The residual is the solver's own convergence, not physics.",
   });
 
   add({
