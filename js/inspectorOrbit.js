@@ -25,6 +25,7 @@ import { twoBodyModel } from './twoBodyModel.js';
 import { twoBodySettings } from './twoBodySettings.js';
 import { formatDistance, timeUnitSeconds } from './units.js';
 import { formatNumber, withUnit } from './format.js';
+import { escapeHtml } from './lessonMarkup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_INSPECTORORBIT } from './i18n/en.inspectorOrbit.js';
 import { ES_INSPECTORORBIT } from './i18n/es.inspectorOrbit.js';
@@ -129,6 +130,9 @@ export const formatPeriod = period => {
 /**
  * The orbit rows for the inspector.
  *
+ * Row values are markup, as everywhere in the inspector: the Primary row's
+ * value is the primary's name escaped, so a name is shown as typed.
+ *
  * Primary always; with a two-body orbit, semi-major axis, eccentricity and
  * period, labelled two-body and marked approximate under a halo whose pull is
  * at least 1 percent of the primary's; without one, the period row says why.
@@ -146,7 +150,7 @@ export function orbitRows(body, readout = orbitReadout(body), opts = {}) {
       label: t('inspector.stat.primary'),
       value:
         primary && state !== 'no-primary'
-          ? primary.name || t('inspector.orbit.unnamed')
+          ? escapeHtml(primary.name) || t('inspector.orbit.unnamed')
           : t('inspector.orbit.noPrimary'),
     });
   if (state !== 'bound') {
