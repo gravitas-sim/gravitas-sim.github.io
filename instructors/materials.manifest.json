@@ -1,6 +1,6 @@
 {
   "version": "December 2026",
-  "generated": "2026-12-08",
+  "generated": "2026-12-09",
   "documents": 1184,
   "inventory": {
     "documents": 1184,
@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 323,
-  "sourceDigest": "3cc6421624a4ff615c29eee9088bca3f6e879005d6cb914be411d2981e8b0fd0",
+  "sourceDigest": "4a56c4a50ff3322a746c64ff1f86891a4985ad62332a6d6aefa23de143ccbbbf",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -123,7 +123,7 @@
     "js/data/investigations/depth/missing-mass.js": "edaadde5966bff010c4765bed9704aa8caa27324818c6a0da45c56629a773143",
     "js/data/investigations/depth/phases-and-eclipses.js": "6e902a64645bbc1eacdb6d59e709999988bd20a922a4dca2d81b0e09f6779a98",
     "js/data/investigations/depth/plan-a-night.js": "144f6304ee740473afa3fb34104f3b98e57b535ecde37cb6c2bc1ea7cc6608e2",
-    "js/data/investigations/depth/satellite-sequence.js": "18fdf1e6353dc31557e032e8aeb93ab24a17d823acc320c754de58c939e8ba02",
+    "js/data/investigations/depth/satellite-sequence.js": "74f782d01d4e641194c0615dc1e62fb6417b481764411e16313e18aecb996197",
     "js/data/investigations/depth/scaling-the-main-sequence.js": "cf7bcc338748a810d40489d280b7dd209150928e3d72775c1c012e4d7feaa760",
     "js/data/investigations/depth/signal-noise-and-exposure.js": "b94490a7f3c6e1a6137d7e2a442c4a44bab8f6974fa9c3982a0846aa7634a0ee",
     "js/data/investigations/depth/standard-candles.js": "76b21582d5e4ca925a25e021eb641b455ec31d8f41e85d6c5de0ae6719b1fd89",
