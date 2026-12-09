@@ -157,28 +157,28 @@ try {
         aria-label="Scenario file"
         data-i18n-aria-label="studio.toolbar.label"
       >
-        <button id="st-new" type="button" class="ui-button" data-i18n="studio.action.new"></button>
-        <button id="st-open" type="button" class="ui-button" data-i18n="studio.action.open"></button>
+        <button id="st-new" type="button" class="ui-button" data-i18n="studio.action.new">New scenario</button>
+        <button id="st-open" type="button" class="ui-button" data-i18n="studio.action.open">Open a file</button>
         <input class="ui-file" id="st-file" type="file" accept="application/json,.json" hidden />
-        <button id="st-save" type="button" class="ui-button is-primary" data-i18n="studio.action.save"></button>
-        <button id="st-copy" type="button" class="ui-button" data-i18n="studio.action.copy"></button>
+        <button id="st-save" type="button" class="ui-button is-primary" data-i18n="studio.action.save">Save as a file</button>
+        <button id="st-copy" type="button" class="ui-button" data-i18n="studio.action.copy">Copy link</button>
         <a id="st-open-app" class="ui-button" target="_blank" rel="noopener" data-i18n="studio.action.openApp" hidden></a>
         <a id="st-open-3d" class="ui-button" target="_blank" rel="noopener" data-i18n="studio.action.open3d" hidden></a>
         <span class="ui-button-group">
-          <button id="st-undo" type="button" class="ui-button" data-i18n="studio.action.undo"></button>
-          <button id="st-redo" type="button" class="ui-button" data-i18n="studio.action.redo"></button>
+          <button id="st-undo" type="button" class="ui-button" data-i18n="studio.action.undo">Undo</button>
+          <button id="st-redo" type="button" class="ui-button" data-i18n="studio.action.redo">Redo</button>
         </span>
       </div>
       <div class="ui-toolbar">
-        <label for="st-from" data-i18n="studio.action.fromLabel"></label>
+        <label for="st-from" data-i18n="studio.action.fromLabel">Start from a built-in scenario</label>
         <select class="ui-select" id="st-from"></select>
-        <button id="st-from-go" type="button" class="ui-button" data-i18n="studio.action.from"></button>
+        <button id="st-from-go" type="button" class="ui-button" data-i18n="studio.action.from">Start from it</button>
       </div>
       <div class="ui-toolbar">
-        <label for="st-drafts" data-i18n="studio.drafts.label"></label>
+        <label for="st-drafts" data-i18n="studio.drafts.label">Drafts in this browser</label>
         <select class="ui-select" id="st-drafts"></select>
-        <button id="st-drafts-open" type="button" class="ui-button" data-i18n="studio.drafts.open"></button>
-        <button id="st-drafts-delete" type="button" class="ui-button" data-i18n="studio.drafts.delete"></button>
+        <button id="st-drafts-open" type="button" class="ui-button" data-i18n="studio.drafts.open">Open draft</button>
+        <button id="st-drafts-delete" type="button" class="ui-button" data-i18n="studio.drafts.delete">Delete draft</button>
       </div>
       <p id="st-storage" class="ui-error" data-i18n="studio.storage.failed" hidden></p>
       <p id="st-status" class="ui-status" role="status" aria-live="polite"></p>
@@ -187,7 +187,7 @@ try {
         <div>
           <div id="st-editor"></div>
           <details id="st-raw" class="ui-card ui-disclosure">
-            <summary data-i18n="studio.raw.heading"></summary>
+            <summary data-i18n="studio.raw.heading">Raw data</summary>
             <label for="st-raw-text" data-i18n="studio.raw.label"></label>
             <textarea class="ui-textarea is-code" id="st-raw-text" spellcheck="false" aria-describedby="st-raw-error"></textarea>
             <p id="st-raw-error" class="ui-error" role="alert" hidden></p>
@@ -199,13 +199,13 @@ try {
         </div>
         <div class="ui-split-aside">
           <section class="ui-card" aria-labelledby="st-checks-h">
-            <h2 id="st-checks-h" data-i18n="studio.checks.heading"></h2>
+            <h2 id="st-checks-h" data-i18n="studio.checks.heading">Checks</h2>
             <p id="st-checks-summary" class="ui-hint"></p>
             <ul id="st-checks" class="ui-issues"></ul>
           </section>
           <section class="ui-card" aria-labelledby="st-preview-h">
-            <h2 id="st-preview-h" data-i18n="studio.preview.heading"></h2>
-            <button id="st-preview-go" type="button" class="ui-button" data-i18n="studio.action.preview"></button>
+            <h2 id="st-preview-h" data-i18n="studio.preview.heading">Preview</h2>
+            <button id="st-preview-go" type="button" class="ui-button" data-i18n="studio.action.preview">Preview</button>
             <iframe
               id="st-preview"
               class="ui-plot ui-sky st-preview"
@@ -214,7 +214,7 @@ try {
             ></iframe>
           </section>
           <section class="ui-card" aria-labelledby="st-diff-h">
-            <h2 id="st-diff-h" data-i18n="studio.diff.heading"></h2>
+            <h2 id="st-diff-h" data-i18n="studio.diff.heading">Changes</h2>
             <p id="st-diff-summary" class="ui-hint"></p>
             <ul id="st-diff" class="ui-issues"></ul>
           </section>
