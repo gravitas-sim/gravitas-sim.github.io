@@ -1,0 +1,107 @@
+{
+  "throttled-desktop": {
+    "boot": {
+      "timeToUsableMs": 4858,
+      "interactionMs": 1403
+    },
+    "authorLesson": {
+      "timeToUsableMs": 17057,
+      "interactionMs": 439
+    },
+    "studentLesson": {
+      "timeToUsableMs": 1974,
+      "interactionMs": 3222
+    },
+    "image": {
+      "timeToUsableMs": 1634,
+      "interactionMs": 575
+    },
+    "fit": {
+      "timeToUsableMs": 1590,
+      "interactionMs": 16505
+    },
+    "run3d": {
+      "timeToUsableMs": 245,
+      "interactionMs": 230
+    },
+    "classifier": {
+      "tier": "low",
+      "fps": 20,
+      "decided": true
+    },
+    "memory": {
+      "heapMB": 2.9,
+      "ledgerBytes": 0
+    }
+  },
+  "low-end-laptop": {
+    "boot": {
+      "timeToUsableMs": 6552,
+      "interactionMs": 2330
+    },
+    "authorLesson": {
+      "timeToUsableMs": 33312,
+      "interactionMs": 789
+    },
+    "studentLesson": {
+      "timeToUsableMs": 3856,
+      "interactionMs": 2689
+    },
+    "image": {
+      "timeToUsableMs": 3057,
+      "interactionMs": 858
+    },
+    "fit": {
+      "timeToUsableMs": 3310,
+      "interactionMs": 13640
+    },
+    "run3d": {
+      "timeToUsableMs": 793,
+      "interactionMs": 933
+    },
+    "classifier": {
+      "tier": "low",
+      "fps": 6.671114076050676,
+      "decided": true
+    },
+    "memory": {
+      "heapMB": 2.9,
+      "ledgerBytes": 0
+    }
+  },
+  "mid-range-phone": {
+    "boot": {
+      "timeToUsableMs": 23474,
+      "interactionMs": 1857
+    },
+    "authorLesson": {
+      "timeToUsableMs": 83066,
+      "interactionMs": 601
+    },
+    "studentLesson": {
+      "timeToUsableMs": 10111,
+      "interactionMs": 295
+    },
+    "image": {
+      "timeToUsableMs": 6282,
+      "interactionMs": 2061
+    },
+    "fit": {
+      "timeToUsableMs": 9453,
+      "interactionMs": 23422
+    },
+    "run3d": {
+      "timeToUsableMs": 3271,
+      "interactionMs": 2069
+    },
+    "classifier": {
+      "tier": "low",
+      "fps": 6.002400960384075,
+      "decided": true
+    },
+    "memory": {
+      "heapMB": 3,
+      "ledgerBytes": 0
+    }
+  }
+}

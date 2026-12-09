@@ -1,0 +1,72 @@
+{
+  "tier": "low",
+  "seconds": 5,
+  "cpu": 6,
+  "dpr": 2.625,
+  "viewport": [
+    412,
+    915
+  ],
+  "results": [
+    {
+      "key": "solar-system",
+      "fps": 45.589970206547775,
+      "frame": 21.93464912281028,
+      "star": 0.4671052631497252,
+      "scene": 5.843421052683864,
+      "bloom": 0.006140350878826882,
+      "starPct": 35.526315789473685,
+      "bloomPct": 0,
+      "bodies": 0,
+      "framePercentiles": {
+        "frames": 187,
+        "p50": 21.399999999999636,
+        "p95": 34.599999999998545,
+        "max": 45.899999999999636,
+        "warmupMs": 1000
+      },
+      "trace": {
+        "windowMs": 5252.12,
+        "buckets": {
+          "script": 2118.812,
+          "layout": 328.068,
+          "paint": 250.597,
+          "commit": 2280.966,
+          "otherMain": 100.307,
+          "raster": 1.623,
+          "composite": 2586.863,
+          "gpu": 0.56
+        },
+        "threadBusyMs": {
+          "main": 5078.75,
+          "viz": 2395.242,
+          "compositor": 191.621,
+          "pool": 95.75,
+          "other": 0.65,
+          "gpu": 0.56
+        },
+        "slices": 53020
+      },
+      "traceBytes": 18472742,
+      "loaf": {
+        "frames": 1,
+        "scriptMs": 77.70000000111759,
+        "renderMs": 39,
+        "styleLayoutMs": 0.2999999988824129,
+        "blockingMs": 28,
+        "worstMs": 85.40000000037253
+      },
+      "longTasks": {
+        "count": 0,
+        "worstMs": 0
+      },
+      "heapBeforeMB": 4.382354736328125,
+      "heapAfterMB": 5.0962677001953125
+    }
+  ],
+  "idle": {
+    "fps": 461.2515402802996,
+    "drawMs": 0.1498916967479438,
+    "scenePct": 2.0938628158844765
+  }
+}
