@@ -17,7 +17,7 @@ This page settles the frame-cost question for the richer drawing. It reads the t
 | Build | v4 commit | Role |
 | --- | --- | --- |
 | Baseline | `a32511b52` | the commit before the rocky-world drawing merged (#848) |
-| Tip | `fa3771763`, with the drawing code unchanged at `ada32beda` | v4 head when this was measured; `js/`, `css/`, `index.html` and `sw.js` are byte-identical to `d43e11e46`, the tip the three earlier pages measured |
+| Tip | `fa3771763` | v4 head when this was measured. `js/`, `css/`, `index.html` and `sw.js` are byte-identical to `d43e11e46`, the tip the three earlier pages measured, and they are unchanged at `3d981c9e9`, the v4 head this page was merged with (the only `js/` difference since is the text data of one investigation) |
 
 Bisect builds, all first-parent merges of v4 (the merge commit, its number): `614298d03` (#848 rocky worlds), `7c07696fb` (#850 gas giants), `ebbb53f88` (#853 stars, white dwarfs and neutron stars), `e62683649` (#854 shared link rebuilds the world), `b59120027` (#855 readings from the sandbox tools), `d5eadda23` (#856 comets, asteroids and debris), `876ceefbb` (#859 the black hole picture) and `d9aa2519a` (#860 the drawing style).
 
@@ -25,7 +25,7 @@ Bisect builds, all first-parent merges of v4 (the merge commit, its number): `61
 
 - Cloud virtual machine, Intel Xeon 2.10 GHz, 4 vCPUs, 15 GB, Linux 6.18. **It is not the machine of the earlier pages and is slower than it**: the same baseline reads for example 37.7 ms on the CPU x4 binary-pair here against 26.9 ms there, and 6.9 ms against 5.4 ms on the low tier. Compare figures within this page and with the earlier pages' ratios, never their milliseconds.
 - Node 22.23.5 (not Node 24), Chrome for Testing 158.0.8127.88 headless shell, Playwright 1.63.0 for the probes (the repository pins 1.64.0 for the end-to-end run; its browser lookup was pointed at the installed build through a directory of symlinks). Software raster, no GPU.
-- The same instrument measured every build: the tip's `tools/perf-probe.mjs` and `tools/perf-trace.mjs` copied into each older worktree and never committed, with the static-server port changed to 8127 in the copies. The older builds keep their own scene-capture and record tools; both scene records used exist at the baseline and are identical there.
+- The same instrument measured every build: the tip's `tools/perf-probe.mjs` and `tools/perf-trace.mjs` (as at `fa3771763`; v4 has since corrected which frames the percentiles count, which does not touch the mean frame time every verdict here uses) copied into each older worktree and never committed, with the static-server port changed to 8127 in the copies. The older builds keep their own scene-capture and record tools; both scene records used exist at the baseline and are identical there.
 - One probe at a time, nothing else heavy running. Builds were interleaved within each round: in the five-run pass the baseline ran before the tip in every round, in the bisect passes a build's place in the round was fixed in the first pass and rotated in the second and third (see Limits).
 - `--cpu` is a CPU throttle in Chromium and the only throttle used. No GPU, no radio, no real device, one machine. No energy was measured: script, raster and GPU busy per second are a proxy for it and nothing more.
 - Settings (each `--seconds 5 --trace --json`): full `--tier full`; low `--tier low`; throttled desktop `--cpu 4` (tier automatic); low-end laptop `--cpu 6 --tier low --viewport 1366x768`; mid-range phone `--cpu 6 --tier low --viewport 412x915 --dpr 2.625`. Scene records run at their own 1366 window unless a viewport is given.
@@ -322,7 +322,7 @@ The classifier reached a verdict on the heaviest scene in all three profiles (ti
 
 ## Route bytes (indicative only)
 
-Local, Node 22, not CI's figure; no ceiling was set or raised from it. `npm run build` stops at the instructor materials step without the passphrase, which this work does not use, so the last build step (`node build.js`) was run alone; `npm run budget:check` then read **initial download 800.5 KB of a 800.6 KB ceiling** (819,740 bytes) and **deferred JavaScript 3444.0 KB of 3444.0 KB** (3,526,656 bytes gzipped); `npm run budget:routes` reported **every route within its ceiling**. The initial download has 0.1 KB of headroom on this build. The merge queue relays CI's exact figures; this page changes no byte.
+Local, Node 22, not CI's figure; no ceiling was set or raised from it. `npm run build` stops at the instructor materials step without the passphrase, which this work does not use, so the last build step (`node build.js`) was run alone; `npm run budget:check`, on the tree of `ada32beda` (before #874 raised the deferred ceiling by 0.1 KB, which this page does not touch), read **initial download 800.5 KB of a 800.6 KB ceiling** (819,740 bytes) and **deferred JavaScript 3444.0 KB of 3444.0 KB** (3,526,656 bytes gzipped); `npm run budget:routes` reported **every route within its ceiling**. The initial download has 0.1 KB of headroom on this build. The merge queue relays CI's exact figures; this page changes no byte.
 
 ## Limits
 
