@@ -55,10 +55,12 @@ export function createScene(canvas, o = {}) {
   const orthographic = new THREE.OrthographicCamera(-1, 1, 1, -1, -1e5, 1e5);
   let camera = perspective;
   let controls = null;
+  let disposed = false;
   let width = 1;
   let height = 1;
 
   const makeControls = () => {
+    if (disposed) return;
     controls?.dispose();
     controls = new OrbitControls(camera, canvas);
     controls.enableDamping = !o.reduced;
@@ -73,7 +75,18 @@ export function createScene(canvas, o = {}) {
   const world = new THREE.Group();
   scene.add(world);
 
-  // --- Bodies, trails, drop lines, arrows
+  // --- What the scene owns, and who lets it go
+  // Every geometry and material made here is released by this module, once:
+  //   - one sphere, shared by every body's marker: made once, kept across
+  //     replacements, released by dispose();
+  //   - per body (setBodies): its marker's material and its trail, drop line
+  //     and arrow (a geometry and a material each): released when the bodies
+  //     are replaced, or by dispose();
+  //   - the reference plane (setGrid): released when it is replaced, or by
+  //     dispose();
+  //   - the measuring lines, made with the scene: released by dispose().
+  // Controls and the renderer are released last. This is bookkeeping about
+  // ownership; the lab's frame time and video memory are not measured here.
   let bodies = [];
   const segments = () => (low ? 12 : 28);
   const sphere = new THREE.SphereGeometry(1, segments(), segments() / 2);
@@ -94,6 +107,10 @@ export function createScene(canvas, o = {}) {
     line.frustumCulled = false;
     return line;
   };
+  const disposeLine = line => {
+    line.geometry.dispose();
+    line.material.dispose();
+  };
   const setLine = (line, coords, count) => {
     const attr = line.geometry.getAttribute('position');
     attr.array.set(coords.subarray(0, count * 3));
@@ -101,19 +118,25 @@ export function createScene(canvas, o = {}) {
     line.geometry.setDrawRange(0, count);
   };
 
+  const releaseBodies = () => {
+    for (const b of bodies) {
+      world.remove(b.mesh, b.trail, b.drop, b.arrow);
+      // The sphere is shared; only the marker's own material goes with it.
+      b.mesh.material.dispose();
+      disposeLine(b.trail);
+      disposeLine(b.drop);
+      disposeLine(b.arrow);
+    }
+    bodies = [];
+  };
   /**
    * One slot per body id: its marker, trail, drop line and velocity arrow.
    * @param {{id: string, color: string}[]} list
    * @param {number} trailPoints - How many trail points each body keeps
    */
   const setBodies = (list, trailPoints) => {
-    for (const b of bodies) {
-      world.remove(b.mesh, b.trail, b.drop, b.arrow);
-      b.trail.geometry.dispose();
-      b.drop.geometry.dispose();
-      b.arrow.geometry.dispose();
-      b.mesh.material.dispose();
-    }
+    if (disposed) return;
+    releaseBodies();
     bodies = list.map(({ id, color }) => {
       const mesh = new THREE.Mesh(
         sphere,
@@ -143,11 +166,16 @@ export function createScene(canvas, o = {}) {
 
   // --- The reference plane and the instruments
   let grid = null;
+  const releaseGrid = () => {
+    if (!grid) return;
+    world.remove(grid);
+    // GridHelper releases its own geometry and material.
+    grid.dispose();
+    grid = null;
+  };
   const setGrid = (size, divisions) => {
-    if (grid) {
-      world.remove(grid);
-      grid.geometry.dispose();
-    }
+    if (disposed) return;
+    releaseGrid();
     grid = new THREE.GridHelper(size, divisions, 0x3d4660, 0x232a3d);
     grid.rotation.x = Math.PI / 2; // GridHelper lies in xz; the plane is z = 0
     world.add(grid);
@@ -158,13 +186,14 @@ export function createScene(canvas, o = {}) {
   world.add(measure, angleLines, arc);
 
   // --- Context loss: stop drawing, say so, and draw again when it returns.
+  // The handlers are kept by reference so dispose() can take them off.
   let lost = false;
-  canvas.addEventListener('webglcontextlost', e => {
+  const onContextLost = e => {
     e.preventDefault();
     lost = true;
     o.onLost?.();
-  });
-  canvas.addEventListener('webglcontextrestored', () => {
+  };
+  const onContextRestored = () => {
     lost = false;
     // three re-creates its GL state; every buffer is uploaded again.
     for (const b of bodies) {
@@ -173,7 +202,9 @@ export function createScene(canvas, o = {}) {
       b.arrow.geometry.getAttribute('position').needsUpdate = true;
     }
     o.onRestored?.();
-  });
+  };
+  canvas.addEventListener('webglcontextlost', onContextLost);
+  canvas.addEventListener('webglcontextrestored', onContextRestored);
 
   return {
     renderer,
@@ -264,6 +295,7 @@ export function createScene(canvas, o = {}) {
      * @param {number[][]|null} d.angle - [a, vertex, b], or null
      */
     draw(d) {
+      if (disposed) return;
       bodies.forEach((b, i) => {
         const on = Boolean(d.alive[i]);
         const x = d.x[3 * i];
@@ -394,7 +426,24 @@ export function createScene(canvas, o = {}) {
       controls.enableDamping = !o.reduced;
     },
 
+    /**
+     * The end of the scene: release everything it owns, the controls, then the
+     * renderer. Calling it again does nothing, and a disposed scene draws and
+     * builds nothing.
+     */
     dispose() {
+      if (disposed) return;
+      disposed = true;
+      canvas.removeEventListener('webglcontextlost', onContextLost);
+      canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      lost = false;
+      releaseBodies();
+      releaseGrid();
+      world.remove(measure, angleLines, arc);
+      disposeLine(measure);
+      disposeLine(angleLines);
+      disposeLine(arc);
+      sphere.dispose();
       controls?.dispose();
       renderer.dispose();
     },
