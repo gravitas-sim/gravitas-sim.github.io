@@ -16,11 +16,11 @@
     "deferredCoreKb": 1985.8,
     "routes": {
       "front-door": {
-        "kb": 2093.3,
+        "kb": 2096.5,
         "requests": 124
       },
       "sandbox": {
-        "kb": 2093.3,
+        "kb": 2096.5,
         "requests": 124
       },
       "kepler": {
