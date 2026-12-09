@@ -21,6 +21,7 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 
 import {
+  FINISH_MARKER,
   FRAGMENTS,
   STATIC_SET,
   assembledIndexHtml,
@@ -112,10 +113,25 @@ describe('the fragments', () => {
   const files = readdirSync('js/fragments').filter(f => f.endsWith('.html'));
 
   test('every file is one the list names, and every file the list names exists', () => {
-    const named = FRAGMENTS.filter(f => f.kind === 'file').map(
-      f => `${f.host}.html`
+    const named = new Set(
+      FRAGMENTS.filter(f => f.kind === 'file').map(
+        f => `${f.file ?? f.host}.html`
+      )
     );
     expect(files.sort()).toEqual([...named].sort());
+  });
+
+  test('the lesson engine is one file for its two hosts, split on one line', () => {
+    // One request instead of two; the hosts stay apart because the export
+    // dialog's host sits between them in index.html.
+    const text = read('js/fragments/lesson.html');
+    expect(text.split(FINISH_MARKER)).toHaveLength(2);
+    expect(read('js/investigationsLoader.js')).toContain(`'${FINISH_MARKER}'`);
+    const [first, second] = text.split(FINISH_MARKER);
+    expect(first).toContain('id="investigationPanel"');
+    expect(first).not.toContain('id="investigationFinish"');
+    expect(second).toContain('id="investigationFinish"');
+    expect(second).toContain('id="investigationRestart"');
   });
 
   test.each(FRAGMENTS.map(f => [f.host, f]))(
@@ -161,12 +177,14 @@ describe('the fragments', () => {
   test('is precached with its family, and built where the page asks for it', () => {
     const manifest = read('sw-manifest.js');
     for (const f of FRAGMENTS.filter(e => e.kind === 'file')) {
-      expect(manifest).toContain(`'./js/fragments/${f.host}.html'`);
+      expect(manifest).toContain(`'./js/fragments/${f.file ?? f.host}.html'`);
     }
     expect(read('build.js')).toMatch(/STATIC_DIRS = \[[^\]]*'js\/fragments'/);
     if (existsSync('dist/index.html')) {
       for (const f of FRAGMENTS.filter(e => e.kind === 'file')) {
-        expect(existsSync(`dist/js/fragments/${f.host}.html`)).toBe(true);
+        expect(existsSync(`dist/js/fragments/${f.file ?? f.host}.html`)).toBe(
+          true
+        );
       }
     }
   });
