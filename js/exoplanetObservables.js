@@ -208,16 +208,31 @@ export const massRatio = (companionSolar, primarySolar) =>
 /**
  * Minimum mass implied by a measured K, the quantity RV alone can deliver.
  *
- * Inverts the semi-amplitude relation for M_p sin i. Because sin i is unknown
- * without another measurement, what comes back is a floor on the mass, not the
+ * Solves the single-companion Keplerian semi-amplitude relation exactly for the
+ * edge-on companion mass, whatever its size: the answer is the mass that
+ * reproduces K at sin i = 1, and the actual mass is at least this large. It is
+ * only approximately M sin i away from the small-companion limit, because that
+ * identification assumes the companion adds a negligible part of the total
  * mass. A transit is what turns the floor into a value, by pinning sin i near 1.
+ *
+ * With q = M_p / M_star the relation reads q / (1 + q)^(2/3) = c, where c is
+ * built from K, P, e and M_star alone. The left side is increasing and concave,
+ * so a Newton iteration started at the lower bound max(c, c^3) climbs to the
+ * root monotonically; it stops on a relative residual of 1e-14 and is capped at
+ * 100 steps, so the cost is bounded and the result deterministic. q from 1e-5
+ * to well past 1e3 converges in a handful of steps.
+ *
+ * Invalid input returns NaN: K that is negative or not finite, a period or
+ * stellar mass that is not a positive finite number, an eccentricity that is
+ * not finite or is outside [0, 1) (a missing eccentricity means 0), and a
+ * result too large to represent. K = 0 returns 0.
  *
  * @param {object} params - Measurement and known quantities
  * @param {number} params.semiAmplitudeMs - Measured K in m/s
  * @param {number} params.starMassSolar - Stellar mass in solar masses
  * @param {number} params.periodDays - Orbital period in days
  * @param {number} [params.eccentricity] - Orbital eccentricity
- * @returns {number} M_p sin i in Jupiter masses
+ * @returns {number} Edge-on (minimum) companion mass in Jupiter masses
  */
 export function minimumPlanetMass({
   semiAmplitudeMs,
@@ -228,20 +243,34 @@ export function minimumPlanetMass({
   const K = Number(semiAmplitudeMs);
   const P = Number(periodDays) * SECONDS_PER_DAY;
   const mStar = Number(starMassSolar) * SOLAR_MASS_KG;
-  const e = Number(eccentricity) || 0;
-  if (!(K >= 0) || !(P > 0) || !(mStar > 0) || e < 0 || e >= 1) return NaN;
-
-  // The planet mass appears on both sides through (M_star + M_p)^(2/3). For a
-  // planetary companion the correction is a fraction of a per cent, but two
-  // fixed-point passes cost nothing and make the function exact enough to
-  // invert its own forward calculation in a test.
-  const scale = Math.cbrt((2 * Math.PI * G_SI) / P);
-  const damping = Math.sqrt(1 - e * e);
-  let mPlanet = 0;
-  for (let i = 0; i < 4; i++) {
-    mPlanet = (K * damping * Math.pow(mStar + mPlanet, 2 / 3)) / scale;
+  const e = eccentricity === null ? 0 : Number(eccentricity);
+  if (
+    !(K >= 0 && Number.isFinite(K)) ||
+    !(P > 0 && Number.isFinite(P)) ||
+    !(mStar > 0 && Number.isFinite(mStar)) ||
+    !(e >= 0 && e < 1)
+  ) {
+    return NaN;
   }
-  return mPlanet / JUPITER_MASS_KG;
+  if (K === 0) return 0;
+
+  // q / (1 + q)^(2/3) = c
+  const scale = Math.cbrt((2 * Math.PI * G_SI) / P);
+  const c = (K * Math.sqrt(1 - e * e)) / (scale * Math.cbrt(mStar));
+  if (!Number.isFinite(c) || !(c > 0)) return NaN;
+
+  const g = q => q / Math.pow(1 + q, 2 / 3);
+  // g(q) <= q, and g(q) <= q^(1/3) for q >= 1, so max(c, c^3) lies at or below
+  // the root; g is concave, so Newton from there never overshoots.
+  let q = Math.max(c, c * c * c);
+  for (let i = 0; i < 100; i++) {
+    const residual = c - g(q);
+    if (residual <= 1e-14 * c) break;
+    q += (residual * Math.pow(1 + q, 5 / 3)) / (1 + q / 3);
+  }
+  if (!(Math.abs(c - g(q)) <= 1e-9 * c)) return NaN;
+  const mass = (q * mStar) / JUPITER_MASS_KG;
+  return Number.isFinite(mass) ? mass : NaN;
 }
 
 /**
