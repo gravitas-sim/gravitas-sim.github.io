@@ -1,0 +1,162 @@
+{
+ "note": "dist front page, reduced motion by the system, one run, midnight, English, 1280x900. The one axe run (of 23) that overlapped the window, and the frame samples either side of it.",
+ "chromium": "158.0.8127.88",
+ "axeRun": {
+  "t0": 925,
+  "t1": 1131,
+  "findings": [
+   {
+    "rule": "link-name",
+    "impact": "serious",
+    "nodes": [
+     {
+      "node": ".gs-brand",
+      "message": "Element does not have text that is visible to screen readers"
+     }
+    ]
+   },
+   {
+    "rule": "select-name",
+    "impact": "critical",
+    "nodes": [
+     {
+      "node": "select[data-gs-lang=\"\"]",
+      "message": "Element does not have an implicit (wrapped) <label>"
+     },
+     {
+      "node": "select[data-gs-theme=\"\"]",
+      "message": "Element does not have an implicit (wrapped) <label>"
+     }
+    ]
+   }
+  ]
+ },
+ "frames": [
+  {
+   "t": 761,
+   "shell": {
+    "visible": false,
+    "name": ""
+   },
+   "lang": "",
+   "theme": ""
+  },
+  {
+   "t": 789,
+   "shell": {
+    "visible": false,
+    "name": ""
+   },
+   "lang": "",
+   "theme": ""
+  },
+  {
+   "t": 860,
+   "shell": {
+    "visible": true,
+    "name": ""
+   },
+   "lang": "",
+   "theme": ""
+  }
+ ],
+ "browserTree": [
+  {
+   "id": "d-root-std-0",
+   "polls": 339,
+   "exposedUnnamed": []
+  },
+  {
+   "id": "d-root-red-0",
+   "polls": 302,
+   "exposedUnnamed": [
+    {
+     "t": 295,
+     "brand": {
+      "ignored": false,
+      "role": "link",
+      "name": ""
+     },
+     "lang": {
+      "ignored": false,
+      "role": "combobox",
+      "name": "Language"
+     },
+     "theme": {
+      "ignored": false,
+      "role": "combobox",
+      "name": "Theme"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d-root-std-1",
+   "polls": 407,
+   "exposedUnnamed": []
+  },
+  {
+   "id": "d-root-red-1",
+   "polls": 327,
+   "exposedUnnamed": [
+    {
+     "t": 287,
+     "brand": {
+      "ignored": false,
+      "role": "link",
+      "name": ""
+     },
+     "lang": {
+      "ignored": false,
+      "role": "combobox",
+      "name": "Language"
+     },
+     "theme": {
+      "ignored": false,
+      "role": "combobox",
+      "name": "Theme"
+     }
+    }
+   ]
+  },
+  {
+   "id": "d-root-std-2",
+   "polls": 417,
+   "exposedUnnamed": []
+  },
+  {
+   "id": "d-root-red-2",
+   "polls": 322,
+   "exposedUnnamed": []
+  },
+  {
+   "id": "d-root-std-3",
+   "polls": 413,
+   "exposedUnnamed": []
+  },
+  {
+   "id": "d-root-red-3",
+   "polls": 343,
+   "exposedUnnamed": [
+    {
+     "t": 342,
+     "brand": {
+      "ignored": true,
+      "role": "none",
+      "name": null
+     },
+     "lang": {
+      "ignored": false,
+      "role": "combobox",
+      "name": ""
+     },
+     "theme": {
+      "ignored": false,
+      "role": "combobox",
+      "name": "Theme"
+     }
+    }
+   ]
+  }
+ ]
+}
