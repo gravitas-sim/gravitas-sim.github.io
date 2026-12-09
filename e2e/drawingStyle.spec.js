@@ -45,6 +45,10 @@ async function run(page, scene, style) {
       const render = await import('/js/render.js');
       const physics = await import('/js/physics.js');
       const { captureShareState } = await import('/js/world.js');
+      // Pinned, not only set in SETTINGS: the adaptive tier may fall to low on a
+      // loaded machine, and the low tier draws small bodies the same in both
+      // styles, so the two pictures would stop differing.
+      (await import('/js/quality.js')).setTier('full');
       // The same random stream for each run, so a difference between the runs
       // can only be the drawing's: a draw that took numbers from it, or that
       // changed the world, would show as a divergence.
