@@ -132,14 +132,11 @@ let activeTag = ALL;
 let query = '';
 
 /**
- * js/dialog.js, fetched on the first open rather than with the page: the
- * gallery is initialized at start-up, and the dialog machinery is not start-up
- * code. Primed when a reader points at or focuses the button, so the press
- * finds it here.
+ * js/dialog.js, fetched with the gallery on the first press of its button
+ * (js/main.js), not with the page.
  */
 let dialogs = null;
 const loadDialogs = async () => (dialogs ??= await import('./dialog.js'));
-const primeDialogs = () => loadDialogs().catch(() => {});
 
 // --- The catalog, as the gallery sees it -------------------------------------
 
@@ -499,8 +496,6 @@ export function initScenarioBrowser({ onScenarioSelected } = {}) {
   button?.addEventListener('click', () =>
     isScenarioBrowserOpen() ? closeScenarioBrowser() : openScenarioBrowser()
   );
-  button?.addEventListener('pointerenter', primeDialogs, { once: true });
-  button?.addEventListener('focus', primeDialogs, { once: true });
 
   // js/dialog.js takes an Escape pressed inside the gallery. This is the one
   // pressed with focus on <body>, where a chip that redrew itself leaves it.

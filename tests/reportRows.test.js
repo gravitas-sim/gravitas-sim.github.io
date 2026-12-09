@@ -551,7 +551,7 @@ describe('the name of the file handed in', () => {
     }
     // The dialog's sentence is built from the same function, in both languages.
     document.body.innerHTML = readFileSync(
-      new URL('../js/fragments/lesson-finish.html', import.meta.url),
+      new URL('../js/fragments/lesson.html', import.meta.url),
       'utf8'
     );
     const { fileLine } = await import('../js/investigations/ending.js');

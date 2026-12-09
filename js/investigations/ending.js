@@ -9,7 +9,7 @@
 // from a readout). Nothing here is a key, a `want` or a mark: what the student
 // entered is all it reads, and a multiple-choice check is left to the report.
 // A lesson without a question keeps the dialog as it was. The words are the
-// fragment's (js/fragments/lesson-finish.html), as "What next" does, so the
+// fragment's (js/fragments/lesson.html), as "What next" does, so the
 // catalog carries none.
 // =============================================================================
 

@@ -268,6 +268,7 @@ function render() {
 
 /** Open the tour at the first step. */
 export function openTutorial() {
+  initTutorial(); // wired the first time it is wanted, by the button or Home
   if (!els.popup) return;
   open = true;
   step = 0;
@@ -298,8 +299,15 @@ function go(delta) {
   render();
 }
 
-/** Wire up the tour. Safe to call once, from init. */
+let wired = false;
+
+/**
+ * Wire up the tour, once.
+ * @returns {boolean} True when this call wired it
+ */
 export function initTutorial() {
+  if (wired) return false;
+  wired = true;
   mountFragment('tutorial', TUTORIAL_MARKUP);
   els = {
     btn: document.getElementById('tutorialBtn'),
@@ -309,7 +317,7 @@ export function initTutorial() {
     next: document.getElementById('tutorialNextBtn'),
     close: document.getElementById('tutorialCloseBtn'),
   };
-  if (!els.btn || !els.popup || !els.body) return;
+  if (!els.btn || !els.popup || !els.body) return true;
 
   els.btn.addEventListener('click', () =>
     open ? closeTutorial() : openTutorial()
@@ -334,4 +342,5 @@ export function initTutorial() {
 
   window.addEventListener('resize', reposition);
   window.addEventListener(EV_ESCAPE, () => open && closeTutorial());
+  return true;
 }

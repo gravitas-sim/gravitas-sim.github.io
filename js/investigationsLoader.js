@@ -21,6 +21,10 @@ import {
 
 let loading = null;
 
+// One file, two hosts: split where the finish dialogs begin
+// (tools/index-fragments.mjs splits on the same line).
+export const FINISH_MARKER = '<!-- host: lesson-finish -->';
+
 /** Run once, when the system is first requested, whichever route asked. */
 const onFirstLoad = new Set();
 
@@ -42,7 +46,7 @@ export function ensureInvestigations() {
     // is the only module that reads it, it is the largest family of strings in
     // the application, and a visitor who never opens a lesson was downloading
     // all of it. Registered here, before initInvestigations() renders anything.
-    // The engine's markup is two js/fragments/ files, mounted before it binds
+    // The engine's markup is one js/fragments/ file, mounted before it binds
     // and after the deferred words, so it goes in translated
     // (INDEX_DECOMPOSITION.md).
     //
@@ -51,8 +55,8 @@ export function ensureInvestigations() {
       import('./investigations.js'),
       ensureOpeningMessages().catch(() => {}),
       loadFragment('lesson'),
-      loadFragment('lesson-finish'),
-    ]).then(([mod, , lesson, finish]) => {
+    ]).then(([mod, , html]) => {
+      const [lesson, finish] = html.split(FINISH_MARKER);
       const signal = mountFragment('lesson', lesson);
       mountFragment('lesson-finish', finish);
       mod.initInvestigations({ signal: signal ?? undefined });

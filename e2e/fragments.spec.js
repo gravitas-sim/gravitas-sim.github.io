@@ -13,9 +13,11 @@
 // added with a signal is gone when the signal aborts: WeakRef targets, and
 // only window, document and connected nodes count.
 //
-// The start-up panels (sound, scenario gallery, black-hole masses, inspector,
-// tour) mount with the modules that bind them at load, and stay: they are
-// checked to be at their hosts, once, from the first frame.
+// The start-up panels (sound, black-hole masses, inspector) mount with the
+// modules that bind them at load, and stay: they are checked to be at their
+// hosts, once, from the first frame. The scenario gallery and the tour mount
+// on the first press of their buttons (e2e/firstPress.spec.js) and are
+// checked here to be at their hosts, once, from then on.
 // =============================================================================
 
 import { test, expect } from './fixtures.js';
@@ -264,10 +266,8 @@ test.describe('a family mounts and unmounts its own markup', () => {
 test.describe('the start-up panels', () => {
   const STARTUP = [
     ['sound', 'soundPanel'],
-    ['scenario-list', 'scenarioListModal'],
     ['bh-masses', 'bhMassesModal'],
     ['inspector', 'objectInspector'],
-    ['tutorial', 'tutorialPopup'],
   ];
 
   test('are at their hosts from the first frame, once each', async ({
@@ -294,6 +294,36 @@ test.describe('the start-up panels', () => {
       return [...new Set(all.filter((id, i) => all.indexOf(id) !== i))];
     });
     expect(repeated).toEqual([]);
+  });
+
+  test('the gallery and the tour are at their hosts, once, from their first press', async ({
+    page,
+    app,
+  }) => {
+    await app.boot();
+    for (const id of ['scenarioListModal', 'tutorialPopup'])
+      await expect(page.locator(`#${id}`)).toHaveCount(0);
+    await page.locator('#tutorialBtn').click();
+    await expect(page.locator('#tutorialPopup')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await page.locator('#loadScenarioBtn').click();
+    await expect(page.locator('#scenarioListModal')).toBeVisible();
+    const where = await page.evaluate(() =>
+      [
+        ['scenario-list', 'scenarioListModal'],
+        ['tutorial', 'tutorialPopup'],
+      ].map(([host, id]) => ({
+        host,
+        next:
+          document.querySelector(`template[data-host="${host}"]`)
+            ?.nextElementSibling?.id ?? null,
+        copies: document.querySelectorAll(`#${id}`).length,
+      }))
+    );
+    expect(where).toEqual([
+      { host: 'scenario-list', next: 'scenarioListModal', copies: 1 },
+      { host: 'tutorial', next: 'tutorialPopup', copies: 1 },
+    ]);
   });
 
   test('the inspector is hidden before it is ever painted', async ({
