@@ -40,7 +40,7 @@ export const K_B = 1.380649e-23;
 export { SOLAR_MASS_KG };
 /** One solar radius, m. */
 export const SOLAR_RADIUS_M = 6.957e8;
-/** Earth's equatorial radius, m. */
+/** Earth's mean radius, m (6.371e6; not the 6.3781e6 equatorial value). */
 export { EARTH_RADIUS_M };
 /** One astronomical unit, m. */
 export const AU_M = 1.496e11;
