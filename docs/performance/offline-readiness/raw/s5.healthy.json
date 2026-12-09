@@ -1,0 +1,912 @@
+{
+ "scenario": "s5",
+ "profile": "healthy",
+ "profileDef": {
+  "cpu": 1,
+  "link": null,
+  "viewport": [
+   1440,
+   900
+  ],
+  "quality": "auto"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "fault": {
+    "path": "/catalog/catalog.json",
+    "kind": "optional"
+   },
+   "visit1": {
+    "times": {
+     "usable": 572.1999999999534,
+     "installed": 3098.1999999999534,
+     "activated": 3099.9000000001397,
+     "ready": 3173.5,
+     "idleComplete": 3865.100000000093,
+     "redundant": null,
+     "updatefound": 671.6999999999534
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated"
+    ],
+    "controller": true,
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "console": [],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.66,
+      "lastS": 0.67,
+      "meanReqPerS": 148.2,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.68,
+      "lastS": 2.8,
+      "meanReqPerS": 441.6,
+      "peakReqPerS": 479,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 168,
+      "bodyBytes": 1088551,
+      "headerBytes": 46215,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.03,
+      "lastS": 0.65,
+      "meanReqPerS": 269.3,
+      "peakReqPerS": 168,
+      "peakConcurrent": 6
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 903960,
+      "headerBytes": 28167,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 2.81,
+      "lastS": 3.1,
+      "meanReqPerS": 459.5,
+      "peakReqPerS": 133,
+      "peakConcurrent": 2
+     },
+     "idle.install": {
+      "requests": 233,
+      "bodyBytes": 1753839,
+      "headerBytes": 64540,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.13,
+      "lastS": 3.76,
+      "meanReqPerS": 370.8,
+      "peakReqPerS": 233,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 3,
+      "bodyBytes": 4758,
+      "headerBytes": 829,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.6,
+      "lastS": 0.66,
+      "meanReqPerS": 54.2,
+      "peakReqPerS": 3,
+      "peakConcurrent": 2
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.01,
+      "lastS": 0.02,
+      "meanReqPerS": 102.4,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false,
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "offline": {
+     "opened": true,
+     "usable": 610.5,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "visit2": {
+    "times": {
+     "usable": 436.5,
+     "installed": null,
+     "activated": null,
+     "ready": 166.5,
+     "idleComplete": 166.5,
+     "redundant": null,
+     "updatefound": null
+    },
+    "wire": {
+     "script.page": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "headerBytes": 208,
+      "non200": 1,
+      "status304": 1,
+      "firstS": 0.95,
+      "lastS": 0.96,
+      "meanReqPerS": 880.5,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "fetchedOnline": 200,
+    "missingAfterFetch": [],
+    "usedBy": "/catalog/catalog.json"
+   },
+   "run": 1,
+   "wallS": 7.4
+  },
+  {
+   "fault": {
+    "path": "/catalog/catalog.json",
+    "kind": "optional"
+   },
+   "visit1": {
+    "times": {
+     "usable": 488.80000000004657,
+     "installed": 2511.600000000093,
+     "activated": 2513.3000000000466,
+     "ready": 2638,
+     "idleComplete": 3037.7000000001863,
+     "redundant": null,
+     "updatefound": 582.1000000000931
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated"
+    ],
+    "controller": true,
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "console": [],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.57,
+      "lastS": 0.57,
+      "meanReqPerS": 252.7,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.58,
+      "lastS": 2.29,
+      "meanReqPerS": 551.1,
+      "peakReqPerS": 480,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 168,
+      "bodyBytes": 1088551,
+      "headerBytes": 46215,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.01,
+      "lastS": 0.56,
+      "meanReqPerS": 309.6,
+      "peakReqPerS": 168,
+      "peakConcurrent": 6
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 903960,
+      "headerBytes": 28167,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 2.29,
+      "lastS": 2.51,
+      "meanReqPerS": 608.1,
+      "peakReqPerS": 133,
+      "peakConcurrent": 2
+     },
+     "idle.install": {
+      "requests": 233,
+      "bodyBytes": 1753839,
+      "headerBytes": 64540,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 2.55,
+      "lastS": 2.95,
+      "meanReqPerS": 574.3,
+      "peakReqPerS": 233,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 3,
+      "bodyBytes": 4758,
+      "headerBytes": 829,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.52,
+      "lastS": 0.56,
+      "meanReqPerS": 79.5,
+      "peakReqPerS": 3,
+      "peakConcurrent": 2
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0,
+      "meanReqPerS": 943.9,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false,
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "offline": {
+     "opened": true,
+     "usable": 646.2999999998137,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "visit2": {
+    "times": {
+     "usable": 423.60000000009313,
+     "installed": null,
+     "activated": null,
+     "ready": 164.5,
+     "idleComplete": 164.5,
+     "redundant": null,
+     "updatefound": null
+    },
+    "wire": {
+     "script.page": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "headerBytes": 208,
+      "non200": 1,
+      "status304": 1,
+      "firstS": 0.97,
+      "lastS": 0.97,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "fetchedOnline": 200,
+    "missingAfterFetch": [],
+    "usedBy": "/catalog/catalog.json"
+   },
+   "run": 2,
+   "wallS": 6.8
+  },
+  {
+   "fault": {
+    "path": "/catalog/catalog.json",
+    "kind": "optional"
+   },
+   "visit1": {
+    "times": {
+     "usable": 437,
+     "installed": 2283.6999999999534,
+     "activated": 2284.1999999999534,
+     "ready": 2342.899999999907,
+     "idleComplete": 2732.1999999999534,
+     "redundant": null,
+     "updatefound": 508.30000000004657
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated"
+    ],
+    "controller": true,
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "console": [],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.5,
+      "lastS": 0.51,
+      "meanReqPerS": 200.6,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.51,
+      "lastS": 2.11,
+      "meanReqPerS": 590.4,
+      "peakReqPerS": 558,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 168,
+      "bodyBytes": 1088551,
+      "headerBytes": 46215,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.01,
+      "lastS": 0.49,
+      "meanReqPerS": 353.1,
+      "peakReqPerS": 168,
+      "peakConcurrent": 6
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 903960,
+      "headerBytes": 28167,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 2.11,
+      "lastS": 2.28,
+      "meanReqPerS": 755,
+      "peakReqPerS": 133,
+      "peakConcurrent": 2
+     },
+     "idle.install": {
+      "requests": 233,
+      "bodyBytes": 1753839,
+      "headerBytes": 64540,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 2.32,
+      "lastS": 2.66,
+      "meanReqPerS": 684,
+      "peakReqPerS": 233,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 3,
+      "bodyBytes": 4758,
+      "headerBytes": 829,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.46,
+      "lastS": 0.49,
+      "meanReqPerS": 80.4,
+      "peakReqPerS": 3,
+      "peakConcurrent": 2
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.01,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false,
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "offline": {
+     "opened": true,
+     "usable": 559,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "visit2": {
+    "times": {
+     "usable": 435.60000000009313,
+     "installed": null,
+     "activated": null,
+     "ready": 193.20000000018626,
+     "idleComplete": 193.20000000018626,
+     "redundant": null,
+     "updatefound": null
+    },
+    "wire": {
+     "script.page": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "headerBytes": 208,
+      "non200": 1,
+      "status304": 1,
+      "firstS": 0.96,
+      "lastS": 0.96,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "fetchedOnline": 200,
+    "missingAfterFetch": [],
+    "usedBy": "/catalog/catalog.json"
+   },
+   "run": 3,
+   "wallS": 6.4
+  },
+  {
+   "fault": {
+    "path": "/catalog/catalog.json",
+    "kind": "optional"
+   },
+   "visit1": {
+    "times": {
+     "usable": 399.60000000009313,
+     "installed": 2234.5,
+     "activated": 2235.5,
+     "ready": 2333.5,
+     "idleComplete": 2732.600000000093,
+     "redundant": null,
+     "updatefound": 475.4000000001397
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated"
+    ],
+    "controller": true,
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "console": [],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.47,
+      "lastS": 0.47,
+      "meanReqPerS": 229.4,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.48,
+      "lastS": 2.04,
+      "meanReqPerS": 601.2,
+      "peakReqPerS": 568,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 168,
+      "bodyBytes": 1088551,
+      "headerBytes": 46215,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.01,
+      "lastS": 0.46,
+      "meanReqPerS": 381.1,
+      "peakReqPerS": 168,
+      "peakConcurrent": 6
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 903960,
+      "headerBytes": 28167,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 2.05,
+      "lastS": 2.23,
+      "meanReqPerS": 710.2,
+      "peakReqPerS": 133,
+      "peakConcurrent": 2
+     },
+     "idle.install": {
+      "requests": 233,
+      "bodyBytes": 1753839,
+      "headerBytes": 64540,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 2.3,
+      "lastS": 2.64,
+      "meanReqPerS": 676,
+      "peakReqPerS": 233,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 3,
+      "bodyBytes": 4758,
+      "headerBytes": 829,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.42,
+      "lastS": 0.46,
+      "meanReqPerS": 82.3,
+      "peakReqPerS": 3,
+      "peakConcurrent": 1
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.01,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false,
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "offline": {
+     "opened": true,
+     "usable": 643.5999999998603,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "visit2": {
+    "times": {
+     "usable": 451.39999999990687,
+     "installed": null,
+     "activated": null,
+     "ready": 184.79999999981374,
+     "idleComplete": 184.79999999981374,
+     "redundant": null,
+     "updatefound": null
+    },
+    "wire": {
+     "script.page": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "headerBytes": 208,
+      "non200": 1,
+      "status304": 1,
+      "firstS": 0.92,
+      "lastS": 0.92,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "fetchedOnline": 200,
+    "missingAfterFetch": [],
+    "usedBy": "/catalog/catalog.json"
+   },
+   "run": 4,
+   "wallS": 6.7
+  },
+  {
+   "fault": {
+    "path": "/catalog/catalog.json",
+    "kind": "optional"
+   },
+   "visit1": {
+    "times": {
+     "usable": 410.30000000004657,
+     "installed": 2190.1999999999534,
+     "activated": 2190.5,
+     "ready": 2235.100000000093,
+     "idleComplete": 2547.4000000001397,
+     "redundant": null,
+     "updatefound": 496
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated"
+    ],
+    "controller": true,
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "console": [],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.48,
+      "lastS": 0.49,
+      "meanReqPerS": 229,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.5,
+      "lastS": 2.02,
+      "meanReqPerS": 617.3,
+      "peakReqPerS": 552,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 168,
+      "bodyBytes": 1088551,
+      "headerBytes": 46215,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.01,
+      "lastS": 0.47,
+      "meanReqPerS": 364.7,
+      "peakReqPerS": 168,
+      "peakConcurrent": 6
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 903960,
+      "headerBytes": 28167,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 2.02,
+      "lastS": 2.19,
+      "meanReqPerS": 824.6,
+      "peakReqPerS": 133,
+      "peakConcurrent": 2
+     },
+     "idle.install": {
+      "requests": 233,
+      "bodyBytes": 1753839,
+      "headerBytes": 64540,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 2.23,
+      "lastS": 2.5,
+      "meanReqPerS": 849.5,
+      "peakReqPerS": 233,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 3,
+      "bodyBytes": 4758,
+      "headerBytes": 829,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.44,
+      "lastS": 0.48,
+      "meanReqPerS": 73.7,
+      "peakReqPerS": 3,
+      "peakConcurrent": 2
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false,
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "offline": {
+     "opened": true,
+     "usable": 621.6000000000931,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "visit2": {
+    "times": {
+     "usable": 424.69999999995343,
+     "installed": null,
+     "activated": null,
+     "ready": 180.80000000004657,
+     "idleComplete": 180.80000000004657,
+     "redundant": null,
+     "updatefound": null
+    },
+    "wire": {
+     "script.page": {
+      "requests": 1,
+      "bodyBytes": 0,
+      "headerBytes": 208,
+      "non200": 1,
+      "status304": 1,
+      "firstS": 0.96,
+      "lastS": 0.96,
+      "meanReqPerS": 1000,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1304,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1304
+    },
+    "missingOptional": [
+     "/catalog/catalog.json"
+    ],
+    "fetchedOnline": 200,
+    "missingAfterFetch": [],
+    "usedBy": "/catalog/catalog.json"
+   },
+   "run": 5,
+   "wallS": 6.3
+  }
+ ]
+}

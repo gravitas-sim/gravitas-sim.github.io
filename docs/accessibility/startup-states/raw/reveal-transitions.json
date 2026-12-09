@@ -1,0 +1,114 @@
+{
+ "chromium": "158.0.8127.88",
+ "note": "dist front page, midnight, English, 1280x900, first load. One run each of reduced motion by the system and ordinary motion. A record is written each frame in which anything below changed: t ms from navigation; the computed visibility of the shell container, the brand link, its visually hidden label span, the English span inside it and the two selects labels; the computed transition of the brand link; and the transitions running on visibility at that frame (target, ms into the transition).",
+ "runs": [
+  {
+   "motion": "reduced, by the system",
+   "frames": [
+    {
+     "t": 320,
+     "splash": false,
+     "shell": "hidden",
+     "brand": "hidden",
+     "vh": "hidden",
+     "en": "hidden",
+     "langLabel": "hidden",
+     "brandTransition": "all 0.001s",
+     "running": [
+      "gs-shell gs-ap:0",
+      "gs-vh:0",
+      "gs-en:0",
+      "SPAN:0",
+      "LI:0",
+      "gs-en:0",
+      "LI:0",
+      "gs-en:0"
+     ]
+    },
+    {
+     "t": 363,
+     "splash": false,
+     "shell": "visible",
+     "brand": "hidden",
+     "vh": "hidden",
+     "en": "hidden",
+     "langLabel": "hidden",
+     "brandTransition": "all 0.001s",
+     "running": [
+      "gs-brand:0",
+      "gs-nav:0",
+      "LABEL:0",
+      "LABEL:0"
+     ]
+    },
+    {
+     "t": 402,
+     "splash": false,
+     "shell": "visible",
+     "brand": "visible",
+     "vh": "hidden",
+     "en": "hidden",
+     "langLabel": "hidden",
+     "brandTransition": "all 0.001s",
+     "running": [
+      "gs-vh:0",
+      "SPAN:0",
+      "UL:0",
+      "gs-vh:0",
+      "OPTION:0",
+      "OPTION:0",
+      "gs-vh:0",
+      "OPTION:0"
+     ]
+    },
+    {
+     "t": 445,
+     "splash": false,
+     "shell": "visible",
+     "brand": "visible",
+     "vh": "visible",
+     "en": "hidden",
+     "langLabel": "visible",
+     "brandTransition": "all 0.001s",
+     "running": [
+      "gs-en:0",
+      "LI:0",
+      "A:0",
+      "gs-en:0",
+      "LI:0",
+      "A:0",
+      "gs-en:0",
+      "LI:0"
+     ]
+    },
+    {
+     "t": 471,
+     "splash": false,
+     "shell": "visible",
+     "brand": "visible",
+     "vh": "visible",
+     "en": "visible",
+     "langLabel": "visible",
+     "brandTransition": "all 0.001s",
+     "running": []
+    }
+   ]
+  },
+  {
+   "motion": "ordinary",
+   "frames": [
+    {
+     "t": 3599,
+     "splash": false,
+     "shell": "visible",
+     "brand": "visible",
+     "vh": "visible",
+     "en": "visible",
+     "langLabel": "visible",
+     "brandTransition": "all 0s",
+     "running": []
+    }
+   ]
+  }
+ ]
+}

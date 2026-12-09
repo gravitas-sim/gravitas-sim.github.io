@@ -18,6 +18,10 @@
 //       undefined; it is 0, and the phase is measured from the node
 //   M   mean anomaly (hyperbolic mean anomaly for e > 1)
 //
+// A radial state (r x v = 0, a rest state included) has no orbital plane:
+// toElements returns a record flagged `radial` with a, e = 1 and the energy,
+// and null for the five angles (see toElements).
+//
 // Angles are radians throughout; the forms convert degrees at their edge.
 // =============================================================================
 
@@ -30,6 +34,24 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const norm = a => Math.sqrt(dot(a, a));
 /** Below this, e is circular and i is in the plane, for the conventions above. */
 export const SINGULAR = 1e-11;
+/**
+ * A relative state is a radial path when |r x v| is at most this fraction of
+ * |r||v| (the sine of the angle between position and velocity), the rest
+ * state included. A fraction of |r||v|, not a fixed size, so it reads the
+ * same in code units, AU and meters: the rounding in r x v is of the order of
+ * 1e-16 |r||v| and the direction of the plane is noise well before this.
+ */
+export const RADIAL = 1e-11;
+
+/**
+ * Is the relative state (x, v) a radial path: no angular momentum, so the
+ * orbit is a straight line through the primary? Its plane, node, argument of
+ * periapsis and phase are then undefined, while the semi-major axis and the
+ * signed energy are not.
+ */
+export function isRadial(x, v) {
+  return norm(cross(x, v)) <= RADIAL * norm(x) * norm(v);
+}
 
 /** Why a set of elements cannot be turned into a state, or null. */
 export function elementsProblem({ a, e, i, Omega, omega, M }, mu) {
@@ -118,11 +140,36 @@ export function fromElements(el, mu) {
   return { x: rot(r), v: rot(vp) };
 }
 
-/** Elements of a relative state, with the conventions above. */
+/**
+ * Elements of a relative state, with the conventions above.
+ *
+ * A radial path (isRadial) has no plane, node, periapsis or phase, and none
+ * is invented: the record is flagged `radial: true`, keeps the quantities
+ * that are defined (the semi-major axis `a`, `e` = 1 as the limit of a
+ * degenerate conic, the signed specific `energy`, and `radialSpeed`, negative
+ * inward) and holds `null` for i, Omega, omega, M and nu. Radial with a
+ * finite negative energy is a bound collision course, not a parabola: a
+ * non-radial parabola has energy 0 and an unflagged record.
+ */
 export function toElements(x, v, mu) {
+  const r = norm(x);
+  if (isRadial(x, v)) {
+    const energy = dot(v, v) / 2 - mu / r;
+    return {
+      radial: true,
+      a: 1 / (2 / r - dot(v, v) / mu),
+      e: 1,
+      energy,
+      radialSpeed: dot(x, v) / r,
+      i: null,
+      Omega: null,
+      omega: null,
+      M: null,
+      nu: null,
+    };
+  }
   const h = cross(x, v);
   const hn = norm(h);
-  const r = norm(x);
   const ev = cross(v, h).map((c, k) => c / mu - x[k] / r);
   const e = norm(ev);
   const a = 1 / (2 / r - dot(v, v) / mu);

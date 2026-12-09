@@ -1,0 +1,318 @@
+{
+ "scenario": "s0",
+ "profile": "healthy",
+ "profileDef": {
+  "cpu": 1,
+  "link": null,
+  "viewport": [
+   1440,
+   900
+  ],
+  "quality": "auto"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "usable": 801.5,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.03,
+     "lastS": 0.88,
+     "meanReqPerS": 197.1,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.84,
+     "lastS": 0.89,
+     "meanReqPerS": 54.5,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.02,
+     "meanReqPerS": 94.8,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 1,
+   "wallS": 2.4
+  },
+  {
+   "usable": 431.4000000001397,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.48,
+     "meanReqPerS": 356.9,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.45,
+     "lastS": 0.49,
+     "meanReqPerS": 76.5,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 614.3,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 2,
+   "wallS": 2
+  },
+  {
+   "usable": 490.30000000004657,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.56,
+     "meanReqPerS": 308.2,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.52,
+     "lastS": 0.56,
+     "meanReqPerS": 63.9,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 996.9,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 3,
+   "wallS": 2
+  },
+  {
+   "usable": 437,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.5,
+     "meanReqPerS": 345.8,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.46,
+     "lastS": 0.5,
+     "meanReqPerS": 75.2,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 1000,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 4,
+   "wallS": 2
+  },
+  {
+   "usable": 419.60000000009313,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.47,
+     "meanReqPerS": 365.1,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.44,
+     "lastS": 0.48,
+     "meanReqPerS": 68,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 1000,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 5,
+   "wallS": 2
+  },
+  {
+   "usable": 404.69999999995343,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.47,
+     "meanReqPerS": 364.9,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.44,
+     "lastS": 0.48,
+     "meanReqPerS": 81.6,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 1000,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 6,
+   "wallS": 1.9
+  },
+  {
+   "usable": 379.69999999995343,
+   "wire": {
+    "core.page": {
+     "requests": 168,
+     "bodyBytes": 1088551,
+     "headerBytes": 46215,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.43,
+     "meanReqPerS": 403.4,
+     "peakReqPerS": 168,
+     "peakConcurrent": 6
+    },
+    "idle.page": {
+     "requests": 3,
+     "bodyBytes": 4758,
+     "headerBytes": 829,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.4,
+     "lastS": 0.43,
+     "meanReqPerS": 90.2,
+     "peakReqPerS": 3,
+     "peakConcurrent": 2
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0,
+     "meanReqPerS": 1000,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 7,
+   "wallS": 1.9
+  }
+ ]
+}

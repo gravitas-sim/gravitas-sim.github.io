@@ -202,7 +202,12 @@ export const showObjectInspector = (object, type) => {
       return;
     }
 
-    inspectorTitle.innerHTML = `<span class="object-icon">${info.icon}</span>${info.title}`;
+    // The icon is a fixed string the info functions own; the title can be a
+    // name the student typed or a shared world carried in, so it is text.
+    const iconEl = document.createElement('span');
+    iconEl.className = 'object-icon';
+    iconEl.textContent = info.icon;
+    inspectorTitle.replaceChildren(iconEl, document.createTextNode(info.title));
 
     // Check if this is a new object selection or just a real-time update
     const existingMassSlider = document.getElementById('bodyEditToggle');

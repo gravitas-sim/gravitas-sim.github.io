@@ -45,6 +45,10 @@ export const EN_LAB3DORBIT = {
   'o.refused.inclination': 'The inclination is between 0° and 180°.',
   'o.refused.notFinite': 'Every element must be a finite number.',
   'o.refused.degenerate': 'This body has no orbit to read right now.',
+  'o.radial':
+    '{body} moves on a radial path about {primary}: a = {a}, e = 1. Its plane, node, periapsis and phase are not defined for a radial path, so there are no orbital elements to read or edit.',
+  'o.radialNote':
+    'Not defined for a radial path: it has no orbital plane, so its elements cannot be edited.',
   'o.sky': 'The sky, seen by an observer',
   'o.az': 'Observer’s direction, azimuth (degrees from +x toward +y)',
   'o.el': 'Observer’s direction, elevation (degrees from the reference plane)',

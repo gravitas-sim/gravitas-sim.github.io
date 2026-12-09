@@ -21,16 +21,17 @@
 // =============================================================================
 
 import { SETTINGS } from './appState.js';
-import { t, registerMessages } from './i18n/index.js';
+import { t, registerMessages, registerMessagesLater } from './i18n/index.js';
 import { EN_DRAWING } from './i18n/en.drawing.js';
-import { ES_DRAWING } from './i18n/es.drawing.js';
 import { KEY_DRAWING_STYLE } from './names.js';
 import { currentTier } from './quality.js';
 
 // The Settings row's words and the canvas summary's line, kept out of the
 // start-up catalogs (which are at their line ceilings) and registered here.
 registerMessages('en', EN_DRAWING);
-registerMessages('es', ES_DRAWING);
+registerMessagesLater('es', () =>
+  import('./i18n/es.drawing.js').then(m => m.ES_DRAWING)
+);
 
 /** The three styles a person or a lesson can name. */
 export const DRAWING_STYLES = Object.freeze(['auto', 'schematic', 'rich']);

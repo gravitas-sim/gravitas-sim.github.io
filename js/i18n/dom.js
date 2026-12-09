@@ -1,26 +1,20 @@
 // =============================================================================
 // Translating the static markup
 // -----------------------------------------------------------------------------
-// index.html carries about a hundred and eighty user-facing strings in the
-// document itself: rail labels, dialog headings, and a great many `title`
-// tooltips that are the application's main form of inline help.
-//
-// Rewriting all of that into JavaScript would move a lot of copy out of the
-// place a reviewer can read it and into template literals. Instead each element
-// names the message it should carry:
+// index.html carries its own English, so it reads with JavaScript off: each
+// element names its message and keeps its authored text as the default.
 //
 //   <span data-i18n="rail.group.tools">Tools</span>
 //   <button data-i18n-title="rail.action.screenshot.hint" title="Take a ...">
 //   <div data-i18n-aria-label="gallery.dialog.label" aria-label="Scenarios">
 //
-// The English text stays in the markup as the rendered default, so the page is
-// readable with JavaScript disabled and a reviewer can see what an element says
-// without a lookup. On boot, and on every language change, the sweep below
-// overwrites it from the catalog - which is also what catches an id that has
-// drifted away from the markup, because the element visibly changes to the id.
+// On boot and on every language change the sweep below overwrites it from the
+// catalog, and an id that drifted from the markup visibly shows as itself.
+// Except an id in a deferred namespace whose catalog has not arrived: it keeps
+// its authored text until the sweep runs again.
 // =============================================================================
 
-import { t, onLocaleChange } from './index.js';
+import { t, mayBeDeferred, missingMessages, onLocaleChange } from './index.js';
 
 /** Attribute name -> the element property or attribute it sets. */
 const ATTRS = [
@@ -30,12 +24,27 @@ const ATTRS = [
   ['data-i18n-alt', 'alt'],
 ];
 
+/** Set text or an attribute from the catalog; t() always runs, so ids stay held or reported. */
+function setSlot(el, slot, id) {
+  const was = (el._i18n ??= {}); // the markup's own words
+  if (!(slot in was))
+    was[slot] = slot === 'text' ? el.textContent : el.getAttribute(slot);
+  const text = t(id);
+  // On its way, not missing: keep the authored words (also after a switch).
+  const pending =
+    text === id && mayBeDeferred(id) && !missingMessages().includes(id);
+  const v = pending ? was[slot] : text;
+  if (slot !== 'text')
+    v == null ? el.removeAttribute(slot) : el.setAttribute(slot, v);
+  else el.textContent = v ?? '';
+}
+
 /**
  * Apply the catalog to a subtree.
  *
- * Idempotent, and safe to call on markup that has already been translated: the
- * message id is the source, never the current contents, so re-running it in a
- * second language does not translate a translation.
+ * Idempotent: the message id is the source, never the current contents, so a
+ * second language does not translate a translation. An id a deferred catalog
+ * has yet to supply keeps its authored words; one not coming is written as itself.
  *
  * @param {ParentNode} [root] - Subtree to sweep; defaults to the document
  */
@@ -44,27 +53,21 @@ export function applyTranslations(root = document) {
     const id = el.getAttribute('data-i18n');
     if (!id) continue;
     // textContent, not innerHTML: a catalog is data, and a translator must
-    // not be able to inject markup into the page by writing a tag in a message.
-    // The handful of strings that genuinely need emphasis carry it in the
-    // markup around a translated span instead.
-    el.textContent = t(id);
+    // not be able to inject markup by writing a tag in a message.
+    setSlot(el, 'text', id);
   }
   for (const [dataAttr, target] of ATTRS) {
     for (const el of root.querySelectorAll(`[${dataAttr}]`)) {
       const id = el.getAttribute(dataAttr);
       if (!id) continue;
-      el.setAttribute(target, t(id));
+      setSlot(el, target, id);
     }
   }
 }
 
 /**
  * Sweep now, and again whenever the language changes.
- *
- * The returned unsubscribe exists for tests; the application never stops
- * listening.
- *
- * @returns {Function} Unsubscribe
+ * @returns {Function} Unsubscribe (for tests)
  */
 export function initI18nDom() {
   applyTranslations();
@@ -74,9 +77,8 @@ export function initI18nDom() {
 // =============================================================================
 // Panel markup that ships with its family (INDEX_DECOMPOSITION.md)
 // -----------------------------------------------------------------------------
-// A js/fragments/ file fetched with the family, or a start-up module's
-// template, inserted after its empty `<template data-host>` in index.html: the
-// same parent and order the static markup had, translated before it is seen.
+// A js/fragments/ file or start-up template, inserted after its empty
+// `<template data-host>` in index.html and translated before it is seen.
 // =============================================================================
 
 /** Host name -> {nodes, controller} for every fragment in the document. */
@@ -97,11 +99,10 @@ export async function loadFragment(name) {
 
 /**
  * Insert markup at its host, translated, once. Declines (null) without the
- * host, or when one of its ids is already in the page: never a duplicate.
+ * host or when an id is already in the page: never a duplicate.
  * @param {string} host - The host's data-host
  * @param {string} html - The markup
- * @returns {?AbortSignal} Aborted on unmount: for every listener the family
- *   adds outside its markup
+ * @returns {?AbortSignal} Aborted on unmount, for the family's other listeners
  */
 export function mountFragment(host, html) {
   if (mounted.has(host)) return null;

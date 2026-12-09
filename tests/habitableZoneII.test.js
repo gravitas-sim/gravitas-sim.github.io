@@ -124,6 +124,121 @@ describe('the domain is enforced, not clamped', () => {
   });
 });
 
+describe('which published table the limits are, so the provenance cannot drift', () => {
+  // The coefficients of the erratum of Kopparapu et al. (2013), ApJ 770, 82,
+  // typed here again from that erratum's updated table, and (for contrast) the
+  // one-Earth-mass column of Table 1 of Kopparapu et al. (2014), ApJ 787, L29,
+  // arXiv:1404.5292, a later fit for the dependence on planetary mass. The
+  // kernel holds the first and does not use the second.
+  const ERRATUM_2013 = {
+    runawayGreenhouse: [1.0385, 1.2456e-4, 1.4612e-8, -7.6345e-12, -1.7511e-15],
+    maximumGreenhouse: [0.3507, 5.9578e-5, 1.6707e-9, -3.0058e-12, -5.1925e-16],
+  };
+  const LETTER_2014_ONE_EARTH_MASS = {
+    runawayGreenhouse: [1.107, 1.332e-4, 1.58e-8, -8.308e-12, -1.931e-15],
+    maximumGreenhouse: [0.356, 6.171e-5, 1.698e-9, -3.198e-12, -5.575e-16],
+  };
+  const flux = (c, teffK) => {
+    const t = teffK - 5780;
+    return c[0] + c[1] * t + c[2] * t ** 2 + c[3] * t ** 3 + c[4] * t ** 4;
+  };
+
+  test('the kernel cites the 2013 paper and its 2013 erratum, with the DOI', () => {
+    const c = K.PARAMETERISATION.citation;
+    expect(c).toBe(
+      'Kopparapu et al. (2013), ApJ 765, 131, with its erratum, ApJ 770, 82 (doi:10.1088/0004-637X/770/1/82)'
+    );
+    expect(c).not.toMatch(/787|L29|2014/);
+    expect(
+      K.zoneLimits({ luminositySolar: 1, teffK: 5780 }).parameterisation
+        .citation
+    ).toBe(c);
+  });
+
+  test('the Sun: flux in Earth units and distance in AU are not confused, and the 2014 table is not the one held', () => {
+    const z = K.zoneLimits({ luminositySolar: 1, teffK: 5780 });
+    const rg = z.limits.runawayGreenhouse;
+    const mg = z.limits.maximumGreenhouse;
+    // erratum of 2013, the table in use
+    expect(rg.flux).toBeCloseTo(1.0385, 12);
+    expect(rg.distanceAU).toBeCloseTo(0.98128859, 8);
+    expect(mg.flux).toBeCloseTo(0.3507, 12);
+    expect(mg.distanceAU).toBeCloseTo(1.68862073, 8);
+    // Table 1 of the 2014 Letter, one Earth mass: a different fit
+    const rg14 = flux(LETTER_2014_ONE_EARTH_MASS.runawayGreenhouse, 5780);
+    const mg14 = flux(LETTER_2014_ONE_EARTH_MASS.maximumGreenhouse, 5780);
+    expect(rg14).toBeCloseTo(1.107, 12);
+    expect(Math.sqrt(1 / rg14)).toBeCloseTo(0.95044325, 8);
+    expect(Math.sqrt(1 / mg14)).toBeCloseTo(1.6760038, 7);
+    expect(rg.flux).not.toBeCloseTo(rg14, 2);
+    expect(rg.distanceAU).not.toBeCloseTo(Math.sqrt(1 / rg14), 2);
+  });
+
+  test('a star away from the Sun, 3200 K, from the erratum quartic typed here', () => {
+    const z = K.zoneLimits({ luminositySolar: 1, teffK: 3200 });
+    for (const key of Object.keys(ERRATUM_2013)) {
+      const f = flux(ERRATUM_2013[key], 3200);
+      expect(z.limits[key].flux).toBeCloseTo(f, 12);
+      expect(z.limits[key].distanceAU).toBeCloseTo(Math.sqrt(1 / f), 12);
+    }
+    // evaluated to nine figures by hand from the same quartic
+    expect(z.limits.runawayGreenhouse.flux).toBeCloseTo(0.867922549, 9);
+    expect(z.limits.runawayGreenhouse.distanceAU).toBeCloseTo(1.07339487, 8);
+    expect(z.limits.maximumGreenhouse.flux).toBeCloseTo(0.236722997, 9);
+    expect(z.limits.maximumGreenhouse.distanceAU).toBeCloseTo(2.05532155, 8);
+  });
+
+  test('the sources and surfaces that state the provenance say the same thing and none calls the 2014 Letter an erratum', () => {
+    const files = [
+      'js/kernels/habitablezone/limits.js',
+      'js/habitability.js',
+      'js/validation/harness.js',
+      'js/validation/groups/habitable-zone.js',
+      'js/data/instructorContent.js',
+      'model/index.html',
+      'tools/habitable-zone-oracle/oracle.py',
+      'HABITABLE_ZONE_II.md',
+      'PHYSICS_VALIDATION.md',
+      'tests/fixtures/habitable-zone-ii/thresholds.json',
+    ];
+    const wrong = [
+      /2014 erratum/i,
+      /erratum[^\n]{0,15}787/i,
+      /787,?\s+L29\s*\(erratum\)/i,
+      /fe de erratas de 2014/i,
+    ];
+    for (const f of files) {
+      const text = read(f).toString('utf8');
+      for (const re of wrong) expect([f, re.test(text)]).toEqual([f, false]);
+    }
+    for (const f of [
+      'js/kernels/habitablezone/limits.js',
+      'js/habitability.js',
+      'tools/habitable-zone-oracle/oracle.py',
+      'HABITABLE_ZONE_II.md',
+      'PHYSICS_VALIDATION.md',
+      'tests/fixtures/habitable-zone-ii/thresholds.json',
+    ]) {
+      expect([f, /ApJ 770, 82/.test(read(f).toString('utf8'))]).toEqual([
+        f,
+        true,
+      ]);
+    }
+  });
+
+  test('the learner-facing prose says the coefficients are corrected in the 2013 paper’s erratum, in English and in Spanish', () => {
+    const page = read('model/index.html').toString('utf8').replace(/\s+/g, ' ');
+    expect(page).toContain('with the coefficients corrected in its erratum)');
+    expect(page).toContain(
+      'con los coeficientes corregidos en su fe de erratas)'
+    );
+    const instructor = read('js/data/instructorContent.js').toString('utf8');
+    expect(
+      instructor.match(/coefficients corrected in its erratum/g)
+    ).toHaveLength(2);
+  });
+});
+
 describe('what the kernel says it leaves out', () => {
   test('a zone names its model, the parameterisation and what it does not model', () => {
     const z = K.zoneLimits({ luminositySolar: 1, teffK: 5780 });

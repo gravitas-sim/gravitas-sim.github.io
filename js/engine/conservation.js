@@ -85,6 +85,33 @@ export const bankDiscardedMomentum = (px, py) => {
 // =============================================================================
 
 /**
+ * The pair potential inside the softening length, per unit of G m1 m2, for the
+ * force js/engine/forces.js applies.
+ *
+ * There the force holds the squared distance at R^2 (R is the floor,
+ * minInteractionDistance) and scales the displacement by 1/R^3, so the
+ * attraction toward a source of mass M at separation r < R is G M r / R^3: linear
+ * in r, zero at coincidence and equal to the Newtonian G M / R^2 at r = R. The
+ * potential whose slope that is, joined to -G m1 m2 / r outside, is
+ *
+ *   U(r) = -G m1 m2 (3 - (r/R)^2) / (2 R)        for r < R,
+ *
+ * which equals -G m1 m2 / R at R (no step), has dU/dr = G m1 m2 r / R^3 (the
+ * force, which is also the Newtonian G m1 m2 / R^2 at R) and the finite limit
+ * -3 G m1 m2 / (2 R) at coincidence. This returns the factor multiplying
+ * -G m1 m2; it takes r squared so a coincident pair needs no square root.
+ * Outside R each caller keeps its own -G m1 m2 / r arithmetic, which is
+ * unchanged. The model sum and the per-object readout both use this, so
+ * neither can disagree with the force or with the other.
+ *
+ * @param {number} r2 - The squared separation, below R^2
+ * @param {number} rmin - The softening floor R
+ * @returns {number} (3 - r^2/R^2) / (2 R), the interior "1/r"
+ */
+const interiorInverseDistance = (r2, rmin) =>
+  (3 - r2 / (rmin * rmin)) / (2 * rmin);
+
+/**
  * The bodies the conserved quantities are summed over.
  * @returns {Array} Live list, rebuilt on each call
  */
@@ -212,9 +239,12 @@ export const conservedQuantities = () => {
       const ij = table[ki + kj] && moves[j];
       const ji = table[kj * K + kindOf[i]] && moves[i];
       if (!ij && !ji) continue;
-      // Inside the softening length the force is held at its value there, so
-      // the potential is linear in r: continuous at rmin.
-      modelPot -= r >= rmin ? mass[j] / r : (mass[j] * (2 - r / rmin)) / rmin;
+      // Inside the softening length the force falls off linearly with r (it
+      // is G m r / R^3, js/engine/forces.js), so the potential is the
+      // quadratic that goes with it, finite at coincidence and joined to the
+      // Newtonian one at rmin in value and in slope.
+      modelPot -=
+        r >= rmin ? mass[j] / r : mass[j] * interiorInverseDistance(r2, rmin);
       if (ij) pulledBy[j] = 1;
       if (ji) pulledBy[i] = 1;
       if (!ij || !ji) {
@@ -567,6 +597,10 @@ const MAX_ENERGY_HISTORY_POINTS = 5000; // Maximum data points per object to pre
 //
 //   KE_sim = 1/2 * m * v^2          PE_sim = -G_sim * m1 * m2 / r
 //
+// (PE_sim is the Newtonian form outside the softening length; inside it the
+// pair potential is the one that goes with the engine's softened force,
+// interiorInverseDistance above.)
+//
 // Both then share a single conversion to joules, so kinetic and potential
 // energy are directly comparable and their sum is meaningful.
 //
@@ -637,7 +671,7 @@ export const calculateKineticEnergy = object =>
  * @returns {number} Gravitational potential energy in joules
  */
 export const calculateGravitationalPotentialEnergy = (obj1, obj2, distance) => {
-  if (!obj1 || !obj2 || distance <= 0) return 0;
+  if (!obj1 || !obj2 || distance < 0) return 0;
   return (
     calculateGravitationalPotentialEnergySim(obj1, obj2, distance) *
     getSimEnergyToJoules()
@@ -652,12 +686,21 @@ export const calculateGravitationalPotentialEnergy = (obj1, obj2, distance) => {
  * @returns {number} Pair potential energy in simulation energy units
  */
 const calculateGravitationalPotentialEnergySim = (obj1, obj2, distance) => {
-  if (!obj1 || !obj2 || distance <= 0) return 0;
-  // Match the softening the integrator uses so the reported potential cannot
-  // diverge for objects that are effectively on top of each other.
-  const r = Math.max(distance, minInteractionDistance());
+  // Zero is a separation (coincident objects have a finite potential, below);
+  // only a negative one is not.
+  if (!obj1 || !obj2 || distance < 0) return 0;
+  // The potential of the softened force the integrator applies, so the
+  // reported value neither diverges for objects on top of each other nor
+  // disagrees with the force inside the softening length.
+  const rmin = minInteractionDistance();
   const G_sim = physicsSettings.gravitational_constant;
-  return (-G_sim * obj1.mass * obj2.mass) / r;
+  if (distance >= rmin) return (-G_sim * obj1.mass * obj2.mass) / distance;
+  return (
+    -G_sim *
+    obj1.mass *
+    obj2.mass *
+    interiorInverseDistance(distance * distance, rmin)
+  );
 };
 
 /**
@@ -697,7 +740,7 @@ const calculateTotalPotentialEnergySim = (object, allObjects) => {
     const dy = object.pos.y - otherObject.pos.y;
     const distance = Math.sqrt(dx * dx + dy * dy);
 
-    if (distance > 0) {
+    if (distance >= 0) {
       totalPotentialEnergy += calculateGravitationalPotentialEnergySim(
         object,
         otherObject,

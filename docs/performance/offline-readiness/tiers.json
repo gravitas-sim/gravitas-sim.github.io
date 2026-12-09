@@ -1,0 +1,109 @@
+{
+ "version": "gravitas-686a9865d8c4",
+ "precacheBytesField": 20918273,
+ "tiers": {
+  "core": {
+   "files": 939,
+   "raw": 14707541,
+   "gzipAll": 4780868,
+   "served": 4780755,
+   "kinds": {
+    ".css": {
+     "files": 10,
+     "raw": 536006,
+     "gzipAll": 122392,
+     "served": 122392
+    },
+    ".html": {
+     "files": 12,
+     "raw": 190933,
+     "gzipAll": 47317,
+     "served": 47317
+    },
+    ".js": {
+     "files": 911,
+     "raw": 13883246,
+     "gzipAll": 4513690,
+     "served": 4513690
+    },
+    ".woff2": {
+     "files": 6,
+     "raw": 97356,
+     "gzipAll": 97469,
+     "served": 97356
+    }
+   }
+  },
+  "optional": {
+   "files": 133,
+   "raw": 1042874,
+   "gzipAll": 874270,
+   "served": 911970,
+   "kinds": {
+    ".json": {
+     "files": 1,
+     "raw": 31252,
+     "gzipAll": 8036,
+     "served": 8036
+    },
+    ".html": {
+     "files": 7,
+     "raw": 146220,
+     "gzipAll": 38532,
+     "served": 38532
+    },
+    ".ico": {
+     "files": 1,
+     "raw": 15406,
+     "gzipAll": 2495,
+     "served": 15406
+    },
+    ".png": {
+     "files": 1,
+     "raw": 18064,
+     "gzipAll": 17512,
+     "served": 18064
+    },
+    ".webp": {
+     "files": 123,
+     "raw": 831932,
+     "gzipAll": 807695,
+     "served": 831932
+    }
+   }
+  },
+  "idle": {
+   "files": 233,
+   "raw": 5167858,
+   "gzipAll": 1753839,
+   "served": 1753839,
+   "kinds": {
+    ".html": {
+     "files": 4,
+     "raw": 91867,
+     "gzipAll": 23927,
+     "served": 23927
+    },
+    ".json": {
+     "files": 15,
+     "raw": 886632,
+     "gzipAll": 364853,
+     "served": 364853
+    },
+    ".js": {
+     "files": 214,
+     "raw": 4189359,
+     "gzipAll": 1365059,
+     "served": 1365059
+    }
+   }
+  }
+ },
+ "firstVisit": {
+  "files": 1072,
+  "raw": 15750415,
+  "gzipAll": 5655138,
+  "served": 5692725
+ },
+ "allTiersRaw": 20918273
+}

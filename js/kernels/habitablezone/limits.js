@@ -1,9 +1,9 @@
 // The habitable-zone limits as flux thresholds (Prompt 205, HABITABLE_ZONE_II.md).
 //
-// Kopparapu et al. (2013), ApJ 765, 131, with the coefficients of the 2014
-// erratum (ApJ 787, L29), for a planet of one Earth mass. Each limit is an
-// effective stellar flux S_eff, in the unit of the flux Earth receives, as a
-// quartic in T = Teff - 5780 K:
+// Kopparapu et al. (2013), ApJ 765, 131, with the corrected coefficients of
+// its erratum, ApJ 770, 82 (doi:10.1088/0004-637X/770/1/82), for a planet of
+// one Earth mass. Each limit is an effective stellar flux S_eff, in the unit of
+// the flux Earth receives, as a quartic in T = Teff - 5780 K:
 //
 //     S_eff = S_sun + a T + b T^2 + c T^3 + d T^4
 //
@@ -13,6 +13,13 @@
 // here only because that module reads message catalogues and a kernel reads
 // nothing. Unlike that module, this one REFUSES outside the fit's own range of
 // stellar temperature instead of clamping to the nearest calibrated value.
+//
+// This is not the later planetary-mass model, Kopparapu et al. (2014), ApJ 787,
+// L29 (arXiv:1404.5292), a Letter and not an erratum. Its Table 1 for one Earth
+// mass has a different runaway-greenhouse flux at the Sun (1.107, not 1.0385,
+// both in the flux Earth receives) and puts the Sun's inner edge at 0.95044325
+// AU, where this table gives 0.98128859 AU. That table is not used here, and
+// nothing here selects a planetary mass.
 import { HabitableZoneError, finite, params, positive } from './errors.js';
 
 /** The unit: the solar constant, W per square metre (as js/habitability.js). */
@@ -25,7 +32,7 @@ export const HZ_TEFF_DOMAIN = Object.freeze({ min: 2600, max: 7200 });
 /** Where the numbers come from, for a caller that has to cite them. */
 export const PARAMETERISATION = Object.freeze({
   citation:
-    'Kopparapu et al. (2013), ApJ 765, 131, with the 2014 erratum, ApJ 787, L29',
+    'Kopparapu et al. (2013), ApJ 765, 131, with its erratum, ApJ 770, 82 (doi:10.1088/0004-637X/770/1/82)',
   planet: 'one Earth mass',
   model:
     'a one-dimensional cloud-free radiative-convective climate model (a water-rich planet for the inner limit, a CO2 planet for the outer), with the empirical limits from Venus and Mars',

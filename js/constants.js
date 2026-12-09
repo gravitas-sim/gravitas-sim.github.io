@@ -14,7 +14,9 @@
 // touches `document` would take that away from them.
 //
 // Values are CODATA 2018 for G and c, IAU 2015 nominal for the solar and
-// planetary quantities. Jupiter and Earth radii are equatorial.
+// planetary quantities. The Jupiter radius is the IAU nominal equatorial value;
+// the Earth radius here is the rounded MEAN radius (the IAU nominal equatorial
+// radius is 6.3781e6 m; see EARTH_RADIUS_M).
 // =============================================================================
 
 /** Gravitational constant, m^3 kg^-1 s^-2. CODATA 2018. */
@@ -23,13 +25,21 @@ export const G_SI = 6.6743e-11;
 /** Speed of light in vacuum, m/s. Exact by definition. */
 export const C_SI = 299792458;
 
-/** Solar mass, kg. The model's; IAU nominal is 1.98841e30. */
+/**
+ * Solar mass, kg. The model's rounded value. IAU 2015 B3 defines a nominal solar
+ * GM parameter (1.3271244e20 m^3 s^-2), not a mass in kilograms; dividing it by
+ * G gives about 1.98841e30 kg, 0.03 percent below this value.
+ */
 export const SOLAR_MASS_KG = 1.989e30;
 
 /** Solar radius, m. IAU 2015 nominal. */
 export const SOLAR_RADIUS_M = 6.957e8;
 
-/** Astronomical unit, m. The model's; exactly 149597870700. */
+/**
+ * Astronomical unit, m. The model's rounded value, about 14 ppm above the exact
+ * IAU 2012 B2 value, 149597870700 m (used where the exact AU is meant, as in the
+ * unit registry).
+ */
 export const AU_METERS = 1.496e11;
 
 /** Parsec, m. */
@@ -38,13 +48,18 @@ export const PARSEC_M = 3.085677581e16;
 /** Earth mass, kg. */
 export const EARTH_MASS_KG = 5.972e24;
 
-/** Earth equatorial radius, m. */
+/**
+ * Earth radius, m: the rounded MEAN radius (6.371e6 m), not the equatorial one.
+ * The IAU 2015 B3 nominal equatorial radius is 6.3781e6 m, 0.111 percent larger;
+ * the units registry, imaging and occurrence kernels and tides oracle use that.
+ * Used here as a size and conversion scale (R-earth), where the mean is apt.
+ */
 export const EARTH_RADIUS_M = 6.371e6;
 
 /** Jupiter mass, kg. */
 export const JUPITER_MASS_KG = 1.898e27;
 
-/** Jupiter equatorial radius, m. */
+/** Jupiter equatorial radius, m. IAU 2015 B3 nominal equatorial value. */
 export const JUPITER_RADIUS_M = 7.1492e7;
 
 /** Seconds in a day. */

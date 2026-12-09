@@ -12,8 +12,10 @@ the time-mean flux are computed by sampling that solution, not by the closed for
 kernel uses.
 
 The coefficient table below was typed by the author from Kopparapu et al. (2013, ApJ 765,
-131) with the 2014 erratum (ApJ 787, L29), the same source as the kernel's table, and not
-re-read: it guards against a slip in transcription, not against an error in the source.
+131) with its erratum (2013, ApJ 770, 82, doi:10.1088/0004-637X/770/1/82), the same source
+as the kernel's table, and not re-read: it guards against a slip in transcription, not
+against an error in the source. It is not the 2014 planetary-mass table of Kopparapu et al.
+(2014, ApJ 787, L29), whose one-Earth-mass runaway-greenhouse constant is 1.107, not 1.0385.
 """
 
 import base64

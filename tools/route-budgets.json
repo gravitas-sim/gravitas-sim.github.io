@@ -4,11 +4,11 @@
   "routes": {
     "sources": {
       "front-door": {
-        "kb": 2093.3,
+        "kb": 2096.5,
         "requests": 124
       },
       "sandbox": {
-        "kb": 2093.3,
+        "kb": 2096.5,
         "requests": 124
       },
       "kepler": {
@@ -44,11 +44,11 @@
         "requests": 48
       },
       "figure": {
-        "kb": 2397.3,
+        "kb": 2401.4,
         "requests": 145
       },
       "experiments": {
-        "kb": 1150.4,
+        "kb": 1154.8,
         "requests": 65
       },
       "observatory": {
@@ -68,11 +68,11 @@
         "requests": 10
       },
       "studio": {
-        "kb": 1036.1,
+        "kb": 1040.5,
         "requests": 54
       },
       "composer": {
-        "kb": 550.7,
+        "kb": 551.8,
         "requests": 31
       },
       "course-builder": {
@@ -84,15 +84,15 @@
         "requests": 21
       },
       "lab3d": {
-        "kb": 89,
+        "kb": 90.7,
         "requests": 11
       },
       "lab3d-lab": {
-        "kb": 814.6,
+        "kb": 821.9,
         "requests": 36
       },
       "lab3d-guide": {
-        "kb": 993.9,
+        "kb": 1001.4,
         "requests": 41
       },
       "mission": {
@@ -100,7 +100,7 @@
         "requests": 8
       },
       "mission-lab": {
-        "kb": 427.9,
+        "kb": 429.6,
         "requests": 36
       },
       "adoption": {
@@ -174,7 +174,7 @@
         "requests": 68
       },
       "experiments": {
-        "kb": 311.3,
+        "kb": 311.4,
         "requests": 4
       },
       "observatory": {
@@ -210,7 +210,7 @@
         "requests": 4
       },
       "lab3d": {
-        "kb": 31.4,
+        "kb": 31.5,
         "requests": 2
       },
       "lab3d-lab": {
@@ -218,7 +218,7 @@
         "requests": 3
       },
       "lab3d-guide": {
-        "kb": 790.1,
+        "kb": 791.8,
         "requests": 5
       },
       "mission": {

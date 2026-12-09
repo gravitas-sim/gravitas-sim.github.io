@@ -1170,6 +1170,30 @@ async function copyStatic() {
   await writeFile(path.join(OUT, '.nojekyll'), '');
 }
 
+// What the finished build is for. dist/ is a bundled variant that is tested and
+// previewed, never published: it has no sw.js or sw-manifest.js (the root tree
+// supplies those), and the release job publishes the committed tree instead.
+// The CI build (npm run build:ci) also carries a throwaway-key instructor bundle
+// marked `unpublishable`, which nobody can decrypt.
+function buildScopeMessage() {
+  let throwaway = false;
+  try {
+    const bundle = JSON.parse(
+      readFileSync(path.join(OUT, 'instructors', 'materials.enc.json'), 'utf8')
+    );
+    throwaway = bundle.unpublishable === true;
+  } catch {
+    // Absent or unreadable bundle: the warning above has already said so.
+  }
+  return [
+    `Built to ${OUT}/ (${throwaway ? 'CI build, throwaway instructor key' : 'bundled preview'}). This is not a publishable site.`,
+    `  ${OUT}/ has no sw.js or sw-manifest.js${throwaway ? ', and its instructor bundle cannot be opened' : ''}.`,
+    `  Preview it with: npm run serve:dist`,
+    '  Publishable bytes come from the release job in .github/workflows/ci.yml,',
+    '  which publishes the committed root tree. See RELEASE.md.',
+  ].join('\n');
+}
+
 async function run() {
   await rm(OUT, { recursive: true, force: true });
   await mkdir(path.join(OUT, 'js'), { recursive: true });
@@ -1248,7 +1272,7 @@ async function run() {
     ) + '\n'
   );
 
-  console.log(`Built to ${OUT}/: publish that directory.`);
+  console.log(buildScopeMessage());
 }
 
 if (watch) {

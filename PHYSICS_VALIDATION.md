@@ -417,14 +417,17 @@ barycenter is the amplitude the mass ratio demands.
 ### Habitable zone and insolation
 
 The habitable-zone model is Kopparapu et al. (2013), ApJ 765, 131, with the
-coefficients from the 2014 erratum (ApJ 787, L29), for a 1 Earth-mass planet.
+coefficients corrected in its erratum (ApJ 770, 82, doi:10.1088/0004-637X/770/1/82),
+for a 1 Earth-mass planet. It is not the 2014 planetary-mass table of Kopparapu
+et al. (2014), ApJ 787, L29, which gives 1.107 and 0.9504 AU at the Sun's
+runaway-greenhouse limit; `HABITABLE_ZONE_II.md` sets the two side by side.
 
 | Quantity | Measured | Reference | Source |
 | --- | --- | --- | --- |
-| `S_eff` at runaway greenhouse, `T_eff` = 5780 K | 1.0385 | 1.0385 | Kopparapu erratum |
-| `S_eff` at maximum greenhouse, `T_eff` = 5780 K | 0.3507 | 0.3507 | Kopparapu erratum |
-| Solar conservative HZ, inner edge | 0.9813 AU | 0.99 AU | Kopparapu (2013, 2014) |
-| Solar conservative HZ, outer edge | 1.6886 AU | 1.70 AU | Kopparapu (2013, 2014) |
+| `S_eff` at runaway greenhouse, `T_eff` = 5780 K | 1.0385 | 1.0385 | Kopparapu (2013) erratum |
+| `S_eff` at maximum greenhouse, `T_eff` = 5780 K | 0.3507 | 0.3507 | Kopparapu (2013) erratum |
+| Solar conservative HZ, inner edge | 0.9813 AU | 0.99 AU | Kopparapu (2013) with its erratum |
+| Solar conservative HZ, outer edge | 1.6886 AU | 1.70 AU | Kopparapu (2013) with its erratum |
 | TRAPPIST-1 conservative HZ, inner edge | 0.02541 AU | 0.024 AU | Gillon et al. (2017) |
 | TRAPPIST-1 conservative HZ, outer edge | 0.04994 AU | 0.049 AU | Gillon et al. (2017) |
 | Planets inside TRAPPIST-1's conservative HZ | e, f, g | e, f, g | Gillon et al. (2017) |

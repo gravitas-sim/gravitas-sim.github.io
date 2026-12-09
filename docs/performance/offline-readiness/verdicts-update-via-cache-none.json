@@ -1,0 +1,81 @@
+{
+ "ceiling": 5655080,
+ "usableBudget": {
+  "low-end-laptop": 19300,
+  "mid-range-phone": 45800
+ },
+ "verdicts": {
+  "s3.healthy": {
+   "n": 3,
+   "asCommitted": {
+    "verdict": "PASS",
+    "failing": [],
+    "runs": [],
+    "perRun": [
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     },
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     },
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     }
+    ]
+   },
+   "pageRequestsOnly": {
+    "verdict": "PASS",
+    "failing": [],
+    "runs": []
+   }
+  },
+  "s3.low-end-laptop": {
+   "n": 3,
+   "asCommitted": {
+    "verdict": "PASS",
+    "failing": [],
+    "runs": [],
+    "perRun": [
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     },
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     },
+     {
+      "C3.1": true,
+      "C3.2": true,
+      "C3.3": true,
+      "C3.4": true,
+      "C3.5": true
+     }
+    ]
+   },
+   "pageRequestsOnly": {
+    "verdict": "PASS",
+    "failing": [],
+    "runs": []
+   }
+  }
+ }
+}

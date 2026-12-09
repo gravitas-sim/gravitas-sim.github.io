@@ -94,7 +94,9 @@ period, [sense] })` checks and freezes a set of elements:
 - **3-D**: the conventions of the 3-D kernel (`js/lab3d/elements.js`): a
   negative for a hyperbola, e = 1 refused (a parabola has no a), Omega 0 and
   the node undefined for a flat orbit, omega 0 and the phase measured from the
-  node for a circular one, `mu` required.
+  node for a circular one, `mu` required. A radial state (no angular momentum)
+  is flagged `radial` by `toElements`, with a, e = 1 and the energy and null
+  angles; the layer's own conversion still refuses it as `degenerate`.
 - **The anomaly** is one of `mean`, `true` or `eccentric` (the hyperbolic
   anomaly H when e > 1), a kind named and an angle.
 

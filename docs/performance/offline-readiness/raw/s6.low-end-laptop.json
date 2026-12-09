@@ -1,0 +1,740 @@
+{
+ "scenario": "s6",
+ "profile": "low-end-laptop",
+ "profileDef": {
+  "cpu": 6,
+  "link": {
+   "downKbps": 10000,
+   "rttMs": 40
+  },
+  "viewport": [
+   1366,
+   768
+  ],
+  "quality": "low"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "clearedHttpCache": true,
+    "tCall": 7842.4000000003725
+   },
+   "faultFired": 1,
+   "states": [
+    "updatefound",
+    "seen:installing",
+    "redundant"
+   ],
+   "statusAfterFault": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "cacheAfterFault": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterFault": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "wireFault": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 23115,
+     "headerBytes": 555,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.09,
+     "lastS": 0.19,
+     "meanReqPerS": 20,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4757402,
+     "headerBytes": 259289,
+     "non200": 1,
+     "status304": 0,
+     "firstS": 0.22,
+     "lastS": 22.24,
+     "meanReqPerS": 42.6,
+     "peakReqPerS": 45,
+     "peakConcurrent": 3
+    }
+   },
+   "offlineAfterFault": {
+    "opened": true,
+    "usable": 2345.600000000093,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "how2": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 8,
+    "clearedHttpCache": true,
+    "tCall": 34808.5
+   },
+   "recovery": {
+    "installedAt": 52714.5,
+    "installFromCheckMs": 17906,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated",
+     "updatefound",
+     "seen:installing",
+     "redundant",
+     "updatefound",
+     "seen:installing",
+     "installed"
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.53,
+      "lastS": 0.63,
+      "meanReqPerS": 20.4,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.63,
+      "lastS": 16.08,
+      "meanReqPerS": 60.8,
+      "peakReqPerS": 64,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 16.09,
+      "lastS": 18.26,
+      "meanReqPerS": 61.1,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-9f9c9a678435": {
+      "entries": 1305,
+      "coreHeld": 939
+     },
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "status": {
+     "version": "gravitas-9f9c9a678435",
+     "coreComplete": true
+    }
+   },
+   "run": 1,
+   "wallS": 54.5
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "clearedHttpCache": true,
+    "tCall": 7659.600000000093
+   },
+   "faultFired": 1,
+   "states": [
+    "updatefound",
+    "seen:installing",
+    "redundant"
+   ],
+   "statusAfterFault": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "cacheAfterFault": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterFault": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "wireFault": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 23115,
+     "headerBytes": 555,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.02,
+     "lastS": 0.12,
+     "meanReqPerS": 20.7,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4757402,
+     "headerBytes": 259289,
+     "non200": 1,
+     "status304": 0,
+     "firstS": 0.14,
+     "lastS": 21.53,
+     "meanReqPerS": 43.9,
+     "peakReqPerS": 46,
+     "peakConcurrent": 3
+    }
+   },
+   "offlineAfterFault": {
+    "opened": true,
+    "usable": 2186.2000000001863,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "how2": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 8,
+    "clearedHttpCache": true,
+    "tCall": 33638.5
+   },
+   "recovery": {
+    "installedAt": 51229.10000000009,
+    "installFromCheckMs": 17591,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated",
+     "updatefound",
+     "seen:installing",
+     "redundant",
+     "updatefound",
+     "seen:installing",
+     "installed"
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.51,
+      "lastS": 0.61,
+      "meanReqPerS": 20.4,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.62,
+      "lastS": 15.74,
+      "meanReqPerS": 62.1,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 15.75,
+      "lastS": 17.88,
+      "meanReqPerS": 62.4,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-9f9c9a678435": {
+      "entries": 1305,
+      "coreHeld": 939
+     },
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "status": {
+     "version": "gravitas-9f9c9a678435",
+     "coreComplete": true
+    }
+   },
+   "run": 2,
+   "wallS": 53.3
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "clearedHttpCache": true,
+    "tCall": 7836.299999999814
+   },
+   "faultFired": 1,
+   "states": [
+    "updatefound",
+    "seen:installing",
+    "redundant"
+   ],
+   "statusAfterFault": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "cacheAfterFault": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterFault": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "wireFault": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 23115,
+     "headerBytes": 555,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.11,
+     "meanReqPerS": 20.6,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4757402,
+     "headerBytes": 259289,
+     "non200": 1,
+     "status304": 0,
+     "firstS": 0.12,
+     "lastS": 21.74,
+     "meanReqPerS": 43.4,
+     "peakReqPerS": 46,
+     "peakConcurrent": 3
+    }
+   },
+   "offlineAfterFault": {
+    "opened": true,
+    "usable": 2163.899999999907,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "how2": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 8,
+    "clearedHttpCache": true,
+    "tCall": 34229.10000000009
+   },
+   "recovery": {
+    "installedAt": 51893.10000000009,
+    "installFromCheckMs": 17664,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated",
+     "updatefound",
+     "seen:installing",
+     "redundant",
+     "updatefound",
+     "seen:installing",
+     "installed"
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.5,
+      "lastS": 0.6,
+      "meanReqPerS": 20.6,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.61,
+      "lastS": 15.8,
+      "meanReqPerS": 61.8,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 15.8,
+      "lastS": 18,
+      "meanReqPerS": 60.7,
+      "peakReqPerS": 63,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-9f9c9a678435": {
+      "entries": 1305,
+      "coreHeld": 939
+     },
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "status": {
+     "version": "gravitas-9f9c9a678435",
+     "coreComplete": true
+    }
+   },
+   "run": 3,
+   "wallS": 54
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "clearedHttpCache": true,
+    "tCall": 7982.899999999907
+   },
+   "faultFired": 1,
+   "states": [
+    "updatefound",
+    "seen:installing",
+    "redundant"
+   ],
+   "statusAfterFault": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "cacheAfterFault": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterFault": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "wireFault": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 23115,
+     "headerBytes": 555,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.2,
+     "lastS": 0.3,
+     "meanReqPerS": 20.7,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4757402,
+     "headerBytes": 259289,
+     "non200": 1,
+     "status304": 0,
+     "firstS": 0.3,
+     "lastS": 21.95,
+     "meanReqPerS": 43.4,
+     "peakReqPerS": 46,
+     "peakConcurrent": 3
+    }
+   },
+   "offlineAfterFault": {
+    "opened": true,
+    "usable": 2334.5,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "how2": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 8,
+    "clearedHttpCache": true,
+    "tCall": 34700.200000000186
+   },
+   "recovery": {
+    "installedAt": 52629.10000000009,
+    "installFromCheckMs": 17929,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated",
+     "updatefound",
+     "seen:installing",
+     "redundant",
+     "updatefound",
+     "seen:installing",
+     "installed"
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.56,
+      "lastS": 0.65,
+      "meanReqPerS": 20.4,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.66,
+      "lastS": 16.08,
+      "meanReqPerS": 60.9,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 16.09,
+      "lastS": 18.29,
+      "meanReqPerS": 60.3,
+      "peakReqPerS": 63,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-9f9c9a678435": {
+      "entries": 1305,
+      "coreHeld": 939
+     },
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "status": {
+     "version": "gravitas-9f9c9a678435",
+     "coreComplete": true
+    }
+   },
+   "run": 4,
+   "wallS": 55
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "clearedHttpCache": true,
+    "tCall": 10302.100000000093
+   },
+   "faultFired": 1,
+   "states": [
+    "updatefound",
+    "seen:installing",
+    "redundant"
+   ],
+   "statusAfterFault": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "cacheAfterFault": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterFault": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "wireFault": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 23115,
+     "headerBytes": 555,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.13,
+     "lastS": 0.23,
+     "meanReqPerS": 20.1,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4757402,
+     "headerBytes": 259289,
+     "non200": 1,
+     "status304": 0,
+     "firstS": 0.24,
+     "lastS": 22.23,
+     "meanReqPerS": 42.7,
+     "peakReqPerS": 46,
+     "peakConcurrent": 3
+    }
+   },
+   "offlineAfterFault": {
+    "opened": true,
+    "usable": 2064.600000000093,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "how2": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 8,
+    "clearedHttpCache": true,
+    "tCall": 36790
+   },
+   "recovery": {
+    "installedAt": 54502.299999999814,
+    "installFromCheckMs": 17712,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "installed",
+     "activating",
+     "activated",
+     "updatefound",
+     "seen:installing",
+     "redundant",
+     "updatefound",
+     "seen:installing",
+     "installed"
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.38,
+      "lastS": 0.48,
+      "meanReqPerS": 20.6,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.48,
+      "lastS": 15.78,
+      "meanReqPerS": 61.4,
+      "peakReqPerS": 65,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 15.79,
+      "lastS": 17.94,
+      "meanReqPerS": 62.1,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-9f9c9a678435": {
+      "entries": 1305,
+      "coreHeld": 939
+     },
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "status": {
+     "version": "gravitas-9f9c9a678435",
+     "coreComplete": true
+    }
+   },
+   "run": 5,
+   "wallS": 56.8
+  }
+ ]
+}

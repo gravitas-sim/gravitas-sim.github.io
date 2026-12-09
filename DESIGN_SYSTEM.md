@@ -326,8 +326,8 @@ This section sets no page family's direction. A family (a workspace for doing,
 a reference for finding, a catalogue for choosing, a lesson for reasoning, an
 instructor page for preparing and reviewing) is given its identity once, by its
 pilot, from two or three composed alternatives shown as matched captures and
-chosen by the maintainer; the choice is recorded here when it is made. None has
-been chosen.
+chosen by the maintainer; the choice is recorded here when it is made, in the
+family's own section below. A family with no such statement has none.
 
 ### Record page, for finding and reopening one's own work
 
@@ -490,6 +490,94 @@ widths in both languages; Tab presses per stage at 1280 are 53, 21, 26, 8, 33
 and 2 (390: 47, 15, 20, 8, 33, 2). The first stage is long because the
 adoption pages are linked from the Teach page's "Find something to teach"
 section, below the start card; that order is Prompt 491's.
+
+### Entry page for starting (Home)
+
+Home is the pilot of this family (Prompt 487; `js/welcome.js` and its sections,
+`js/fragments/home.html`). The family's direction (its first-screen
+composition) is **chosen**: alternative A of the matched captures, as built, by
+maintainer decision of 2026-12-10 (register row D-R4-DIRECTION-02, taken on the
+coordinator's recommendation from the captures in `docs/captures/home-start/`,
+rule 7.2 item 19). It reopens only if a walk or a capture shows the composition
+fails a family task.
+
+**Identity.** Home answers three questions, in this order: where was I
+(continue, shown only when there is something to continue), what should I start
+(one start for each way in), where else can I go (the five places). A first
+visit puts the introduction first (three screens, by keyboard, skippable,
+once); a collection marked as the first week puts its list in place of the
+first two.
+
+**The composition chosen.** Each start item is one link, its title first, then
+on its own muted line how long it takes and how many steps it has: A, as built.
+The time and steps never compete with the title for width, so the row wraps the
+same way at 1366 and at 375 and in Spanish. B (the facts at the right edge of
+the row on a wide screen, a phone as A) is not taken. A course shows its time
+and no steps, and the sandbox button has no entry and shows nothing. The start
+items stay a list of links with no picture. This decision adds no other Home
+composition: type scale and line length, rows or cards with pictures, how much
+of the scene stays visible, and the arrangement for no lesson, a lesson in
+progress and the first week are as they are.
+
+**Task walk** (internal inspection by emulation, keyboard only, Chromium,
+English and Spanish, 1366 by 800 and 375 by 812, `e2e/homeLibraryWalk.spec.js`):
+a first-time student skips the introduction and starts Kepler's Laws; a
+returning student continues where they left off; a student in a class opens the
+first item of the first week; an instructor opens the course Home offers. Each
+completes at both widths in both languages. Tab presses, from where focus
+starts: Skip 1; Kepler's Laws after the skip 22 at 1366 and 16 at 375; Continue
+2; the first week's first item 2; the course 5. Open item: after Skip, focus is
+on "Open the sandbox", the third start item, so the first student item is
+behind a Tab round of the page; where focus lands after Skip is not decided
+here.
+
+### Catalogue for choosing (the Library)
+
+The Library is the pilot of this family (Prompts 455 and 488; `js/libraryPage.js`,
+`js/library/`). The family's direction is **chosen**: the composition Prompt 488
+landed (browse as compact rows, topic sections and a start note, one of three
+compositions captured in `spike/library-browse/`), by maintainer decision
+of 2026-12-10 (register row D-R4-DIRECTION-02, taken on the coordinator's
+recommendation, rule 7.2 item 19). It reopens only if a walk or a capture shows
+the composition fails a family task.
+
+**Identity.** One page, four views, each answering a question. Start: where you
+left off, what to start (a committed handful for each way in, drawn as cards
+with picture, kind, title, summary and facts), the sequences and courses as
+pathways, the subjects as topics. Browse: every entry, with four facets and the
+rest behind More filters. Topic: one subject's sections. Item: one entry, what
+it is and how to open it.
+
+**The composition chosen.**
+
+- Browse draws a list longer than 48 that nobody narrowed as compact rows: a
+  picture 6.5 rem wide, the title, the kind, the progress and one line of time,
+  steps and level, the link to the item kept. A narrowed list keeps full cards.
+  An arranged list opens with a labelled list of links to its groups, with
+  counts.
+- A topic page opens with its blurb, a picture from one of its own entries and a
+  list of its sections with counts; its one `h1` is the topic's title. An item
+  page's one `h1` is the item's.
+- The start note reads "Up to two for each way in." and a course link is a plain
+  link like a sequence link.
+- Not taken: the text-only row (denser, loses the picture that tells entries
+  apart), the larger picture row (taller) and Arrange by subject as the default
+  for Browse (the default list 2.2 times taller).
+
+No filter, kind, tab, entry or card is added or removed by the composition;
+search ranking, Save and Your collections are not part of it.
+
+**Task walk** (internal inspection by emulation, keyboard only, Chromium,
+English and Spanish, 1366 by 800 and 375 by 812, `e2e/homeLibraryWalk.spec.js`):
+the first start card opens what it names; a search reaches a result and opens
+it; Browse lists rows and a row opens; a topic opens and its section list moves
+to a section; an item page reaches Open it and opens it. Each completes at both
+widths in both languages. Tab presses at 1366 (375 in brackets): first start
+card 16 (10); search box 10 (4) then first result 8; Browse 15 (9) then first
+row 2; the Stars topic 49 (43) then a section link 11 (5); Open it on an item
+page 11 (5). Open item: the topics are the last section of the start view, so
+reaching one by Tab passes the start cards and the pathways first; this
+composition does not move them.
 
 ## Breakpoints
 

@@ -1,0 +1,113 @@
+{
+ "scenario": "s0",
+ "profile": "mid-range-phone",
+ "profileDef": {
+  "cpu": 6,
+  "link": {
+   "downKbps": 1600,
+   "rttMs": 150
+  },
+  "viewport": [
+   412,
+   915
+  ],
+  "quality": "low"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "usable": 8568.399999999907,
+   "wire": {
+    "core.page": {
+     "requests": 166,
+     "bodyBytes": 1071343,
+     "headerBytes": 45727,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.22,
+     "lastS": 8.16,
+     "meanReqPerS": 20.9,
+     "peakReqPerS": 35,
+     "peakConcurrent": 6
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.01,
+     "lastS": 0.25,
+     "meanReqPerS": 4.1,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 1,
+   "wallS": 10.1
+  },
+  {
+   "usable": 8800.100000000093,
+   "wire": {
+    "core.page": {
+     "requests": 166,
+     "bodyBytes": 1071343,
+     "headerBytes": 45727,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.21,
+     "lastS": 8.4,
+     "meanReqPerS": 20.3,
+     "peakReqPerS": 33,
+     "peakConcurrent": 6
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0.24,
+     "meanReqPerS": 4.3,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 2,
+   "wallS": 10.3
+  },
+  {
+   "usable": 8906.799999999814,
+   "wire": {
+    "core.page": {
+     "requests": 166,
+     "bodyBytes": 1071343,
+     "headerBytes": 45727,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.21,
+     "lastS": 8.44,
+     "meanReqPerS": 20.2,
+     "peakReqPerS": 29,
+     "peakConcurrent": 6
+    },
+    "other.page": {
+     "requests": 1,
+     "bodyBytes": 25246,
+     "headerBytes": 272,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0,
+     "lastS": 0.24,
+     "meanReqPerS": 4.3,
+     "peakReqPerS": 1,
+     "peakConcurrent": 1
+    }
+   },
+   "run": 3,
+   "wallS": 10.4
+  }
+ ]
+}

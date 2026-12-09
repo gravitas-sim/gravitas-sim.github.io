@@ -131,6 +131,8 @@ function orbitAbout(system, s, j, G) {
   const energy = dot(v, v) / 2 - mu / rn;
   if (!(energy < 0) || !(norm(h) > 0)) return null;
   const el = toElements(r, v, mu);
+  // A near-radial state has no plane the models could use either.
+  if (el.radial) return null;
   const W = unit(h);
   const ev = cross(v, h).map((c, k) => c / mu - r[k] / rn);
   const e = norm(ev);

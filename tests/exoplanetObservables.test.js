@@ -242,6 +242,79 @@ describe('minimum mass, the quantity RV alone delivers', () => {
   });
 });
 
+describe('minimum mass inversion converges across the declared domain', () => {
+  // Independent oracle: the forward relation built from the constants the
+  // function itself uses, so a constants mismatch cannot hide an iteration error.
+  const G = 6.6743e-11;
+  const MSTAR = 1.989e30;
+  const MJUP = 1.898e27;
+  const forwardK = (q, P, e) =>
+    (Math.cbrt((2 * Math.PI * G * MSTAR) / (P * 86400)) * q) /
+    Math.pow(1 + q, 2 / 3) /
+    Math.sqrt(1 - e * e);
+  const Q = [1e-5, 1e-3, 0.005, 0.1, 1, 5];
+  const CASES = [
+    [10, 0.2],
+    [1, 0],
+    [365.25, 0.5],
+    [3.52, 0.9],
+    [0.5, 0.99],
+  ];
+
+  test.each(CASES.flatMap(([P, e]) => Q.map(q => [P, e, q])))(
+    'P=%p e=%p q=%p recovers the mass to 1e-8 and a consistent residual',
+    (P, e, q) => {
+      const K = forwardK(q, P, e);
+      const m = minimumPlanetMass({
+        semiAmplitudeMs: K,
+        starMassSolar: 1,
+        periodDays: P,
+        eccentricity: e,
+      });
+      const truth = (q * MSTAR) / MJUP;
+      expect(Math.abs(m / truth - 1)).toBeLessThanOrEqual(1e-8);
+      // Mass-function residual: the recovered mass must reproduce K.
+      const qBack = (m * MJUP) / MSTAR;
+      expect(Math.abs(forwardK(qBack, P, e) / K - 1)).toBeLessThanOrEqual(
+        1e-12
+      );
+    }
+  );
+
+  test('zero K gives zero', () => {
+    expect(
+      minimumPlanetMass({
+        semiAmplitudeMs: 0,
+        starMassSolar: 1,
+        periodDays: 10,
+      })
+    ).toBe(0);
+  });
+
+  test('invalid or nonfinite input returns NaN', () => {
+    const ok = { semiAmplitudeMs: 50, starMassSolar: 1, periodDays: 10 };
+    expect(minimumPlanetMass(ok)).toBeGreaterThan(0);
+    for (const bad of [
+      { semiAmplitudeMs: -1 },
+      { semiAmplitudeMs: NaN },
+      { semiAmplitudeMs: Infinity },
+      { semiAmplitudeMs: 'x' },
+      { periodDays: 0 },
+      { periodDays: -3 },
+      { periodDays: Infinity },
+      { starMassSolar: 0 },
+      { starMassSolar: Infinity },
+      { eccentricity: 1 },
+      { eccentricity: -0.1 },
+      { eccentricity: NaN },
+      { eccentricity: Infinity },
+      { semiAmplitudeMs: 1e300 },
+    ]) {
+      expect(minimumPlanetMass({ ...ok, ...bad })).toBeNaN();
+    }
+  });
+});
+
 describe('stellar reflex orbit', () => {
   test('splits the separation by the mass ratio', () => {
     const aStar = stellarReflexSemimajorAxis(HD209458);

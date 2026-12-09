@@ -102,6 +102,8 @@ export const EN_LAB3DLAB = {
   'l3.read.elements':
     '{a} about {p}: a = {sma}, e = {e}, i = {i}, period {period}.',
   'l3.read.unbound': '{a} is not bound to {p}: e = {e}, i = {i}.',
+  'l3.read.radial':
+    '{a} moves on a radial path about {p}, straight along the line between them: a = {sma}, e = 1, energy {energy}. Its plane, node, periapsis and phase are not defined for a radial path, and it has no repeat period.',
   'l3.read.noPrimary': '{a} is the heaviest body: it orbits nothing here.',
 
   'l3.legend.frame.barycentric': 'Frame: barycentric.',
@@ -156,6 +158,7 @@ export const EN_LAB3DLAB = {
   'l3.col.omega': 'Argument of periapsis',
   'l3.col.period': 'Period',
   'l3.col.unbound': 'unbound',
+  'l3.col.radial': 'not defined for a radial path',
   'l3.conserved':
     'Since the start: energy has changed by a fraction {e}, angular momentum by {l} and momentum by {p}. The kernel conserves all three; these are its errors.',
   'l3.conserved.merged':
