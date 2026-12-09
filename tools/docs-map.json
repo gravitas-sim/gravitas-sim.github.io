@@ -1034,6 +1034,14 @@
       "student": true
     },
     {
+      "file": "RENDERER_GATE.md",
+      "kind": "gate",
+      "purpose": "Renderer gate: whether any scene needs a drawing path other than the 2-D canvas (not run).",
+      "owner": 486,
+      "added": "2026-12-09",
+      "student": false
+    },
+    {
       "file": "RESET_VOCABULARY.md",
       "kind": "feature",
       "purpose": "The two ways to put an investigation back, Reset the scene and Start this investigation over: their words, where each is used and what each does to the record.",
