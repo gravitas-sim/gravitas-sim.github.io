@@ -1,0 +1,874 @@
+{
+ "scenario": "s4",
+ "profile": "low-end-laptop",
+ "profileDef": {
+  "cpu": 6,
+  "link": {
+   "downKbps": 10000,
+   "rttMs": 40
+  },
+  "viewport": [
+   1366,
+   768
+  ],
+  "quality": "low"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "fault": {
+    "path": "/css/chrome.css",
+    "kind": "core"
+   },
+   "visit1": {
+    "times": {
+     "usable": 3254.100000000093,
+     "installed": null,
+     "activated": null,
+     "ready": null,
+     "idleComplete": null,
+     "redundant": 27026.700000000186,
+     "updatefound": 4953.200000000186
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "redundant"
+    ],
+    "controller": false,
+    "cache": {},
+    "console": [
+     "warning: [gravitas] a new version failed to install and was discarded; the current one is still complete."
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.78,
+      "lastS": 4.89,
+      "meanReqPerS": 18.5,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4757402,
+      "headerBytes": 259289,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 4.9,
+      "lastS": 26.95,
+      "meanReqPerS": 42.6,
+      "peakReqPerS": 44,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 169,
+      "bodyBytes": 1149525,
+      "headerBytes": 46493,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.1,
+      "lastS": 11.4,
+      "meanReqPerS": 15,
+      "peakReqPerS": 68,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 7,
+      "bodyBytes": 12806,
+      "headerBytes": 1937,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.43,
+      "lastS": 8.66,
+      "meanReqPerS": 1.3,
+      "peakReqPerS": 4,
+      "peakConcurrent": 3
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.07,
+      "meanReqPerS": 15.1,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false
+   },
+   "visit2": {
+    "times": {
+     "usable": 1819.8999999999069,
+     "installed": 21463.899999999907,
+     "activated": 21464.200000000186,
+     "ready": 21718.100000000093,
+     "idleComplete": null,
+     "redundant": null,
+     "updatefound": 4255
+    },
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 0,
+      "headerBytes": 416,
+      "non200": 2,
+      "status304": 2,
+      "firstS": 4.11,
+      "lastS": 4.21,
+      "meanReqPerS": 21.1,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.22,
+      "lastS": 19.25,
+      "meanReqPerS": 62.5,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 19.25,
+      "lastS": 21.41,
+      "meanReqPerS": 61.6,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "idle.install": {
+      "requests": 24,
+      "bodyBytes": 188055,
+      "headerBytes": 6379,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 22.23,
+      "lastS": 22.59,
+      "meanReqPerS": 66.8,
+      "peakReqPerS": 24,
+      "peakConcurrent": 6
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1090,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1088
+    },
+    "offline": {
+     "opened": true,
+     "usable": 2417.600000000093,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedInstall": 0,
+     "reachedPage": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "run": 1,
+   "wallS": 54.2
+  },
+  {
+   "fault": {
+    "path": "/css/chrome.css",
+    "kind": "core"
+   },
+   "visit1": {
+    "times": {
+     "usable": 3027.100000000093,
+     "installed": null,
+     "activated": null,
+     "ready": null,
+     "idleComplete": null,
+     "redundant": 26269.80000000028,
+     "updatefound": 4709.4000000003725
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "redundant"
+    ],
+    "controller": false,
+    "cache": {},
+    "console": [
+     "warning: [gravitas] a new version failed to install and was discarded; the current one is still complete."
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.54,
+      "lastS": 4.65,
+      "meanReqPerS": 19.4,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4757402,
+      "headerBytes": 259289,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 4.65,
+      "lastS": 26.26,
+      "meanReqPerS": 43.5,
+      "peakReqPerS": 46,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 169,
+      "bodyBytes": 1149525,
+      "headerBytes": 46493,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.09,
+      "lastS": 11.13,
+      "meanReqPerS": 15.3,
+      "peakReqPerS": 79,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 7,
+      "bodyBytes": 12806,
+      "headerBytes": 1937,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.24,
+      "lastS": 8.63,
+      "meanReqPerS": 1.3,
+      "peakReqPerS": 4,
+      "peakConcurrent": 3
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.06,
+      "meanReqPerS": 18.5,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false
+   },
+   "visit2": {
+    "times": {
+     "usable": 1948.2000000001863,
+     "installed": 21852.399999999907,
+     "activated": 21854.899999999907,
+     "ready": 22194.299999999814,
+     "idleComplete": null,
+     "redundant": null,
+     "updatefound": 4591
+    },
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 0,
+      "headerBytes": 416,
+      "non200": 2,
+      "status304": 2,
+      "firstS": 4.43,
+      "lastS": 4.51,
+      "meanReqPerS": 22.7,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.52,
+      "lastS": 19.58,
+      "meanReqPerS": 62.4,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 19.58,
+      "lastS": 21.73,
+      "meanReqPerS": 61.8,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "idle.install": {
+      "requests": 12,
+      "bodyBytes": 96910,
+      "headerBytes": 3328,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 22.91,
+      "lastS": 23.03,
+      "meanReqPerS": 93.7,
+      "peakReqPerS": 12,
+      "peakConcurrent": 6
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1085,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1079
+    },
+    "offline": {
+     "opened": true,
+     "usable": 2123.100000000093,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedInstall": 0,
+     "reachedPage": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "run": 2,
+   "wallS": 53.7
+  },
+  {
+   "fault": {
+    "path": "/css/chrome.css",
+    "kind": "core"
+   },
+   "visit1": {
+    "times": {
+     "usable": 2885.899999999907,
+     "installed": null,
+     "activated": null,
+     "ready": null,
+     "idleComplete": null,
+     "redundant": 25533.099999999627,
+     "updatefound": 4412.899999999907
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "redundant"
+    ],
+    "controller": false,
+    "cache": {},
+    "console": [
+     "warning: [gravitas] a new version failed to install and was discarded; the current one is still complete."
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.25,
+      "lastS": 4.35,
+      "meanReqPerS": 19.8,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4757402,
+      "headerBytes": 259289,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 4.36,
+      "lastS": 25.53,
+      "meanReqPerS": 44.4,
+      "peakReqPerS": 46,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 169,
+      "bodyBytes": 1149525,
+      "headerBytes": 46493,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.09,
+      "lastS": 11,
+      "meanReqPerS": 15.5,
+      "peakReqPerS": 85,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 7,
+      "bodyBytes": 12806,
+      "headerBytes": 1937,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.02,
+      "lastS": 8.19,
+      "meanReqPerS": 1.4,
+      "peakReqPerS": 4,
+      "peakConcurrent": 3
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.06,
+      "meanReqPerS": 18.5,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false
+   },
+   "visit2": {
+    "times": {
+     "usable": 1768.2999999998137,
+     "installed": 20241.399999999907,
+     "activated": 20243.399999999907,
+     "ready": 20324.19999999972,
+     "idleComplete": null,
+     "redundant": null,
+     "updatefound": 3256.5
+    },
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 0,
+      "headerBytes": 416,
+      "non200": 2,
+      "status304": 2,
+      "firstS": 3.12,
+      "lastS": 3.21,
+      "meanReqPerS": 22.2,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.21,
+      "lastS": 18.1,
+      "meanReqPerS": 63.1,
+      "peakReqPerS": 69,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 18.1,
+      "lastS": 20.23,
+      "meanReqPerS": 62.5,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "idle.install": {
+      "requests": 72,
+      "bodyBytes": 701014,
+      "headerBytes": 19122,
+      "non200": 3,
+      "status304": 0,
+      "firstS": 20.29,
+      "lastS": 21.22,
+      "meanReqPerS": 76.8,
+      "peakReqPerS": 72,
+      "peakConcurrent": 6
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1150,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1137
+    },
+    "offline": {
+     "opened": true,
+     "usable": 2006.6999999997206,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedInstall": 0,
+     "reachedPage": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "run": 3,
+   "wallS": 50.8
+  },
+  {
+   "fault": {
+    "path": "/css/chrome.css",
+    "kind": "core"
+   },
+   "visit1": {
+    "times": {
+     "usable": 2827.399999999907,
+     "installed": null,
+     "activated": null,
+     "ready": null,
+     "idleComplete": null,
+     "redundant": 25707,
+     "updatefound": 4540.799999999814
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "redundant"
+    ],
+    "controller": false,
+    "cache": {},
+    "console": [
+     "warning: [gravitas] a new version failed to install and was discarded; the current one is still complete."
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.41,
+      "lastS": 4.51,
+      "meanReqPerS": 19.9,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4757402,
+      "headerBytes": 259289,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 4.52,
+      "lastS": 25.71,
+      "meanReqPerS": 44.3,
+      "peakReqPerS": 46,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 169,
+      "bodyBytes": 1149525,
+      "headerBytes": 46493,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.09,
+      "lastS": 10.93,
+      "meanReqPerS": 15.6,
+      "peakReqPerS": 91,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 7,
+      "bodyBytes": 12806,
+      "headerBytes": 1937,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 2.99,
+      "lastS": 7.71,
+      "meanReqPerS": 1.5,
+      "peakReqPerS": 4,
+      "peakConcurrent": 3
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.06,
+      "meanReqPerS": 18.5,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false
+   },
+   "visit2": {
+    "times": {
+     "usable": 1862.1000000000931,
+     "installed": 20828.30000000028,
+     "activated": 20831.100000000093,
+     "ready": 21193.899999999907,
+     "idleComplete": null,
+     "redundant": null,
+     "updatefound": 4191.600000000093
+    },
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 0,
+      "headerBytes": 416,
+      "non200": 2,
+      "status304": 2,
+      "firstS": 3.31,
+      "lastS": 3.4,
+      "meanReqPerS": 22,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.41,
+      "lastS": 18.67,
+      "meanReqPerS": 61.5,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 18.67,
+      "lastS": 20.79,
+      "meanReqPerS": 62.8,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1072
+    },
+    "offline": {
+     "opened": true,
+     "usable": 2293.899999999907,
+     "reachedServer": 0,
+     "reachedScripts": 0,
+     "reachedInstall": 0,
+     "reachedPage": 0,
+     "reachedPaths": [],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "run": 4,
+   "wallS": 53
+  },
+  {
+   "fault": {
+    "path": "/css/chrome.css",
+    "kind": "core"
+   },
+   "visit1": {
+    "times": {
+     "usable": 2984,
+     "installed": null,
+     "activated": null,
+     "ready": null,
+     "idleComplete": null,
+     "redundant": 26211.100000000093,
+     "updatefound": 4801.5
+    },
+    "faultFired": 1,
+    "states": [
+     "seen:installing",
+     "updatefound",
+     "redundant"
+    ],
+    "controller": false,
+    "cache": {},
+    "console": [
+     "warning: [gravitas] a new version failed to install and was discarded; the current one is still complete."
+    ],
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 23115,
+      "headerBytes": 555,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.64,
+      "lastS": 4.74,
+      "meanReqPerS": 19.5,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4757402,
+      "headerBytes": 259289,
+      "non200": 1,
+      "status304": 0,
+      "firstS": 4.75,
+      "lastS": 26.15,
+      "meanReqPerS": 43.9,
+      "peakReqPerS": 46,
+      "peakConcurrent": 3
+     },
+     "core.page": {
+      "requests": 169,
+      "bodyBytes": 1149525,
+      "headerBytes": 46493,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0.09,
+      "lastS": 11.11,
+      "meanReqPerS": 15.3,
+      "peakReqPerS": 83,
+      "peakConcurrent": 6
+     },
+     "idle.page": {
+      "requests": 7,
+      "bodyBytes": 12806,
+      "headerBytes": 1937,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 3.15,
+      "lastS": 8.44,
+      "meanReqPerS": 1.3,
+      "peakReqPerS": 4,
+      "peakConcurrent": 3
+     },
+     "other.page": {
+      "requests": 1,
+      "bodyBytes": 25246,
+      "headerBytes": 272,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 0,
+      "lastS": 0.06,
+      "meanReqPerS": 18.2,
+      "peakReqPerS": 1,
+      "peakConcurrent": 1
+     }
+    },
+    "updateBadge": false
+   },
+   "visit2": {
+    "times": {
+     "usable": 2063.7000000001863,
+     "installed": 21803.600000000093,
+     "activated": 21806.30000000028,
+     "ready": 22223.900000000373,
+     "idleComplete": null,
+     "redundant": null,
+     "updatefound": 4586.700000000186
+    },
+    "wire": {
+     "script.page": {
+      "requests": 2,
+      "bodyBytes": 0,
+      "headerBytes": 416,
+      "non200": 2,
+      "status304": 2,
+      "firstS": 4.45,
+      "lastS": 4.54,
+      "meanReqPerS": 22,
+      "peakReqPerS": 2,
+      "peakConcurrent": 1
+     },
+     "core.install": {
+      "requests": 939,
+      "bodyBytes": 4780755,
+      "headerBytes": 259560,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 4.55,
+      "lastS": 19.64,
+      "meanReqPerS": 62.2,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     },
+     "optional.install": {
+      "requests": 133,
+      "bodyBytes": 911970,
+      "headerBytes": 28445,
+      "non200": 0,
+      "status304": 0,
+      "firstS": 19.64,
+      "lastS": 21.78,
+      "meanReqPerS": 62.1,
+      "peakReqPerS": 66,
+      "peakConcurrent": 3
+     }
+    },
+    "cache": {
+     "gravitas-686a9865d8c4": {
+      "entries": 1072,
+      "coreHeld": 939
+     }
+    },
+    "status": {
+     "coreComplete": true,
+     "cachedCount": 1072
+    },
+    "offline": {
+     "opened": true,
+     "usable": 2207.7999999998137,
+     "reachedServer": 2,
+     "reachedScripts": 0,
+     "reachedInstall": 2,
+     "reachedPage": 0,
+     "reachedPaths": [
+      "/js/assignments/adapted.js 200 install",
+      "/js/assignments/adaptText.js 200 install"
+     ],
+     "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+     "error": null
+    }
+   },
+   "run": 5,
+   "wallS": 54.6
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+{
+ "scenario": "s3",
+ "profile": "low-end-laptop",
+ "profileDef": {
+  "cpu": 6,
+  "link": {
+   "downKbps": 10000,
+   "rttMs": 40
+  },
+  "viewport": [
+   1366,
+   768
+  ],
+  "quality": "low"
+ },
+ "tipVersion": "gravitas-686a9865d8c4",
+ "priorVersion": "gravitas-9f9c9a678435",
+ "runs": [
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "tCall": 8411.69999999972
+   },
+   "scriptRequests": [
+    "/sw.js 304 conditional tip",
+    "/sw-manifest.js 200 conditional tip"
+   ],
+   "states": [
+    "seen:installing@4577:installing",
+    "updatefound@4577",
+    "installed@7118:installing",
+    "activating@7118:installing",
+    "activated@7119:installing",
+    "updatefound@8535",
+    "seen:installing@8535:update",
+    "installed@26582:update"
+   ],
+   "updatefound": 4577.0999999996275,
+   "installed": 26581.599999999627,
+   "installFromCheckMs": 18170,
+   "activatedBeforeAccept": true,
+   "wire": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 16451,
+     "headerBytes": 486,
+     "non200": 1,
+     "status304": 1,
+     "firstS": 0.21,
+     "lastS": 0.31,
+     "meanReqPerS": 20,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4780755,
+     "headerBytes": 259560,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.32,
+     "lastS": 16.1,
+     "meanReqPerS": 59.5,
+     "peakReqPerS": 65,
+     "peakConcurrent": 3
+    },
+    "optional.install": {
+     "requests": 133,
+     "bodyBytes": 911970,
+     "headerBytes": 28445,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 16.1,
+     "lastS": 18.31,
+     "meanReqPerS": 60.2,
+     "peakReqPerS": 63,
+     "peakConcurrent": 3
+    }
+   },
+   "install": {
+    "coreRequests": 939,
+    "optionalRequests": 133,
+    "non200": 0,
+    "conditional": 0,
+    "compressedBodyBytes": 5692725
+   },
+   "cacheWaiting": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    },
+    "gravitas-686a9865d8c4": {
+     "entries": 1072,
+     "coreHeld": 939
+    }
+   },
+   "revisionWaiting": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "badgeVisible": true,
+   "statusWaiting": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "offlineWhileWaiting": {
+    "opened": true,
+    "usable": 2378.600000000093,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "tipRevision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "acceptToUsableMs": 3556,
+   "navigationsAfterAccept": 1,
+   "controllerChangesInNewPage": 0,
+   "cacheAfterSwap": {
+    "gravitas-686a9865d8c4": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterSwap": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "offlineAfterSwap": {
+    "opened": true,
+    "usable": 1945.0999999996275,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 1,
+   "wallS": 39
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "tCall": 7975.700000000186
+   },
+   "scriptRequests": [
+    "/sw.js 304 conditional tip",
+    "/sw-manifest.js 200 conditional tip"
+   ],
+   "states": [
+    "seen:installing@4613:installing",
+    "updatefound@4613",
+    "installed@6924:installing",
+    "activating@6924:installing",
+    "activated@6926:installing",
+    "updatefound@8084",
+    "seen:installing@8084:update",
+    "installed@25617:update"
+   ],
+   "updatefound": 4613.399999999441,
+   "installed": 25616.599999999627,
+   "installFromCheckMs": 17641,
+   "activatedBeforeAccept": true,
+   "wire": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 16451,
+     "headerBytes": 486,
+     "non200": 1,
+     "status304": 1,
+     "firstS": 0.02,
+     "lastS": 0.11,
+     "meanReqPerS": 20.6,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4780755,
+     "headerBytes": 259560,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.12,
+     "lastS": 15.43,
+     "meanReqPerS": 61.3,
+     "peakReqPerS": 66,
+     "peakConcurrent": 3
+    },
+    "optional.install": {
+     "requests": 133,
+     "bodyBytes": 911970,
+     "headerBytes": 28445,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 15.43,
+     "lastS": 17.61,
+     "meanReqPerS": 61,
+     "peakReqPerS": 65,
+     "peakConcurrent": 3
+    }
+   },
+   "install": {
+    "coreRequests": 939,
+    "optionalRequests": 133,
+    "non200": 0,
+    "conditional": 0,
+    "compressedBodyBytes": 5692725
+   },
+   "cacheWaiting": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    },
+    "gravitas-686a9865d8c4": {
+     "entries": 1072,
+     "coreHeld": 939
+    }
+   },
+   "revisionWaiting": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "badgeVisible": true,
+   "statusWaiting": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "offlineWhileWaiting": {
+    "opened": true,
+    "usable": 2347.4000000003725,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "tipRevision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "acceptToUsableMs": 3448,
+   "navigationsAfterAccept": 1,
+   "controllerChangesInNewPage": 0,
+   "cacheAfterSwap": {
+    "gravitas-686a9865d8c4": {
+     "entries": 1075,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterSwap": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "offlineAfterSwap": {
+    "opened": true,
+    "usable": 2108.300000000745,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 2,
+   "wallS": 38.4
+  },
+  {
+   "priorVersion": "gravitas-9f9c9a678435",
+   "priorRevision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "how": {
+    "foundWithManifestFresh": null,
+    "how": "registration.update()",
+    "base": 5,
+    "tCall": 8830.900000000373
+   },
+   "scriptRequests": [
+    "/sw.js 304 conditional tip",
+    "/sw-manifest.js 200 conditional tip"
+   ],
+   "states": [
+    "seen:installing@4397:installing",
+    "updatefound@4397",
+    "installed@7177:installing",
+    "activating@7177:installing",
+    "activated@7177:installing",
+    "updatefound@9028",
+    "seen:installing@9029:update",
+    "installed@26756:update"
+   ],
+   "updatefound": 4397.100000000559,
+   "installed": 26756.299999999814,
+   "installFromCheckMs": 17925,
+   "activatedBeforeAccept": true,
+   "wire": {
+    "script.page": {
+     "requests": 2,
+     "bodyBytes": 16451,
+     "headerBytes": 486,
+     "non200": 1,
+     "status304": 1,
+     "firstS": 0.03,
+     "lastS": 0.12,
+     "meanReqPerS": 20.4,
+     "peakReqPerS": 2,
+     "peakConcurrent": 1
+    },
+    "core.install": {
+     "requests": 939,
+     "bodyBytes": 4780755,
+     "headerBytes": 259560,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 0.14,
+     "lastS": 15.74,
+     "meanReqPerS": 60.2,
+     "peakReqPerS": 66,
+     "peakConcurrent": 3
+    },
+    "optional.install": {
+     "requests": 133,
+     "bodyBytes": 911970,
+     "headerBytes": 28445,
+     "non200": 0,
+     "status304": 0,
+     "firstS": 15.74,
+     "lastS": 17.92,
+     "meanReqPerS": 61,
+     "peakReqPerS": 66,
+     "peakConcurrent": 3
+    }
+   },
+   "install": {
+    "coreRequests": 939,
+    "optionalRequests": 133,
+    "non200": 0,
+    "conditional": 0,
+    "compressedBodyBytes": 5692725
+   },
+   "cacheWaiting": {
+    "gravitas-9f9c9a678435": {
+     "entries": 1305,
+     "coreHeld": 939
+    },
+    "gravitas-686a9865d8c4": {
+     "entries": 1072,
+     "coreHeld": 939
+    }
+   },
+   "revisionWaiting": "25f359989e0ee359dead1129b3e05d55a99ad055",
+   "badgeVisible": true,
+   "statusWaiting": {
+    "version": "gravitas-9f9c9a678435",
+    "coreComplete": true
+   },
+   "offlineWhileWaiting": {
+    "opened": true,
+    "usable": 2411.7000000001863,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "25f359989e0ee359dead1129b3e05d55a99ad055",
+    "error": null
+   },
+   "tipRevision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "acceptToUsableMs": 3923,
+   "navigationsAfterAccept": 1,
+   "controllerChangesInNewPage": 0,
+   "cacheAfterSwap": {
+    "gravitas-686a9865d8c4": {
+     "entries": 1305,
+     "coreHeld": 939
+    }
+   },
+   "revisionAfterSwap": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+   "offlineAfterSwap": {
+    "opened": true,
+    "usable": 2178.2000000001863,
+    "reachedServer": 0,
+    "reachedScripts": 0,
+    "reachedInstall": 0,
+    "reachedPage": 0,
+    "reachedPaths": [],
+    "revision": "bb9c3784d448d5d39624831b152d6ca57c38fbc9",
+    "error": null
+   },
+   "run": 3,
+   "wallS": 40.2
+  }
+ ]
+}
