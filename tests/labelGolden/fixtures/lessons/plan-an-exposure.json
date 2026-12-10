@@ -9,9 +9,9 @@
     ["steps.twenty-exposures.fields.1.unit","%"],
     ["steps.airmass-cost.unit",""],
     ["steps.the-moon.unit",""],
-    ["steps.predict-the-frame.unit","signal-to-noise"],
-    ["steps.read-the-frame.fields.0.unit","signal-to-noise"],
-    ["steps.read-the-frame.fields.1.unit","signal-to-noise"]
+    ["steps.predict-the-frame.unit","×"],
+    ["steps.read-the-frame.fields.0.unit","×"],
+    ["steps.read-the-frame.fields.1.unit","×"]
    ],
    "numbered": [
     ["steps.the-plan.fields.1.label","Faintest object (5σ)"]

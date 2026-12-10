@@ -10,10 +10,10 @@
     "butterfly-effect",
     "measuring-the-moon",
     "weighing-stars",
+    "a-night-at-the-telescope",
     "binary-star-planets",
     "black-holes",
     "tides",
-    "a-night-at-the-telescope",
     "color-and-temperature",
     "extending-an-experiment",
     "phases-and-eclipses",
@@ -217,6 +217,10 @@
       "key:measure.showBarycenter",
       "key:read.showBarycenter"
     ],
+    "a-night-at-the-telescope": [
+      "key:predict.range",
+      "key:question.reflect"
+    ],
     "binary-star-planets": [
       "key:explore.requires",
       "lock:{\"placement\":true}"
@@ -228,9 +232,6 @@
     "tides": [
       "key:explore.canvas",
       "key:read.allowInspector"
-    ],
-    "a-night-at-the-telescope": [
-      "key:question.reflect"
     ],
     "color-and-temperature": [
       "key:measure.picture"
@@ -326,16 +327,16 @@
   ],
   "totals": {
     "investigations": 120,
-    "steps": 2032,
+    "steps": 2033,
     "activityCuts": 6,
-    "lessonTokens": 188,
+    "lessonTokens": 189,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 379,
-      "predict": 233,
-      "measure": 548,
+      "read": 380,
+      "predict": 237,
+      "measure": 549,
       "ellipse": 1,
-      "question": 728,
+      "question": 723,
       "explore": 142,
       "wedges": 1
     }

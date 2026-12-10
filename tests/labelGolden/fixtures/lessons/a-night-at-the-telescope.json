@@ -11,21 +11,30 @@
     ["steps.station-expose.fields.1.unit","%"],
     ["steps.a-moonlit-night.unit",""],
     ["steps.two-exposures.unit",""],
+    ["steps.choose-and-expose.fields.0.unit","mag"],
+    ["steps.choose-and-expose.fields.1.unit","×"],
+    ["steps.choose-and-expose.fields.2.unit","s"],
     ["steps.station-calibrate.fields.0.unit","mag"],
     ["steps.station-calibrate.fields.1.unit","mag/airmass"],
     ["steps.station-calibrate.fields.2.unit","mag"],
-    ["steps.station-measure.fields.0.unit",""],
-    ["steps.station-measure.fields.1.unit",""],
-    ["steps.station-report.unit","mag"]
+    ["steps.predict-the-measure.unit","×"],
+    ["steps.take-your-frame.fields.0.unit","×"],
+    ["steps.take-your-frame.fields.1.unit","×"],
+    ["steps.take-your-frame.fields.2.unit","×"],
+    ["steps.take-your-frame.fields.3.unit","mag"],
+    ["steps.take-your-frame.fields.4.unit","mag"],
+    ["steps.take-your-frame.fields.5.unit","mag"]
    ],
    "numbered": [
-    ["steps.station-calibrate.fields.0.label","Zero point at airmass 1"]
+    ["steps.station-calibrate.fields.0.label","Zero point at airmass 1"],
+    ["steps.take-your-frame.fields.3.label","Calibration uncertainty (station 3)"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.station-calibrate.fields.0.label","Punto cero a masa de aire 1"]
+    ["steps.station-calibrate.fields.0.label","Punto cero a masa de aire 1"],
+    ["steps.take-your-frame.fields.3.label","Incertidumbre de la calibración (estación 3)"]
    ]
   }
  },
@@ -48,15 +57,18 @@
     "answer": "1.19",
     "tolerance": "0.04",
     "unit": ""
-   },
-   {
-    "sid": "station-report",
-    "answer": "0.0231",
-    "tolerance": "0.0015",
-    "unit": "mag"
    }
   ],
-  "decimals": []
+  "decimals": [
+   [
+    "take-your-frame.photon",
+    4
+   ],
+   [
+    "take-your-frame.total",
+    4
+   ]
+  ]
  },
  "precision": [],
  "steps": {
@@ -65,13 +77,16 @@
     "validate": {"calls":242,"distinct":2,"digest":"0985fe58b7230b93","samples":[null,{"level":"error","message":"Set the latitude to 30° and the night to 2025-01-29, then read “Astronomical dark” and the row for Regulus: “hours usable; best airmass”."}]}
    },
    "station-expose": {
-    "validate": {"calls":232,"distinct":2,"digest":"35d36a42de0c2bd6","samples":[null,{"level":"error","message":"Choose “Las Cumbres 1.0 m, V”, brightness 19, a target of 50, one exposure and an airmass of 1.1, then read “Total exposure” and “Noise budget: the target’s photons”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"c59ac08ffc1e920d","samples":[null,{"level":"error","message":"Choose “Las Cumbres 1.0 m, V”, brightness 19, a target of 50, one exposure and an airmass of 1.1, then take “Total exposure” and “Noise budget: the target’s photons”."}]}
+   },
+   "choose-and-expose": {
+    "validate": {"calls":242,"distinct":3,"digest":"f429041a9f7008ad","samples":[null,{"level":"error","message":"Choose a brightness between 15 and 21 so the star can be calibrated against the standards of the next station."},{"level":"error","message":"Choose a goal between 20 and 100: the chain below is built on goals the frame can check."}]}
    },
    "station-calibrate": {
     "validate": {"calls":242,"distinct":2,"digest":"c18183caffc882f3","samples":[null,{"level":"error","message":"On the clear night read “Zero point at airmass 1”, “Extinction of the air” and the “±” after the calibrated magnitude in “Target star”."}]}
    },
-   "station-measure": {
-    "validate": {"calls":232,"distinct":2,"digest":"0c359023d7b1da76","samples":[null,{"level":"error","message":"Read the rows “Predicted for the frame’s own aperture” and “Measured on the frame”: about 49.5 and 49.9 for this plan."}]}
+   "take-your-frame": {
+    "validate": {"calls":242,"distinct":3,"digest":"419995d442f7eaf3","samples":[null,{"level":"error","message":"Type the uncertainty of the calibrated target you read at station 3, in magnitudes."},{"level":"error","message":"The frame’s predicted signal-to-noise is not near your goal. Set the planner to the plan you chose at station 2 (the telescope, brightness, goal, one exposure and an airmass of 1.1), then take the “Predicted for the frame’s own aperture” row again."}]}
    }
   },
   "es": "same"

@@ -244,6 +244,9 @@ describe('loading a lesson', () => {
         // What opening one lesson needs, apart from the catalog of all of them.
         'loaders.js',
         'manifest.js',
+        // The instructor guides of the observing lessons, which only the
+        // instructor bundle reads, kept out of the lesson route.
+        'observing-instructor.js',
         // The instructor guides of the planet lessons, which only the
         // instructor bundle reads, kept out of the lesson route.
         'planets-guides.js',

@@ -5,7 +5,7 @@
    "units": [
     ["steps.sky-against-the-star.unit",""],
     ["steps.the-best-aperture.fields.0.unit","s"],
-    ["steps.the-best-aperture.fields.1.unit","× the seeing"],
+    ["steps.the-best-aperture.fields.1.unit","×"],
     ["steps.the-best-aperture.fields.2.unit","s"],
     ["steps.two-magnitudes-brighter.fields.0.unit","s"],
     ["steps.two-magnitudes-brighter.fields.1.unit","s"],

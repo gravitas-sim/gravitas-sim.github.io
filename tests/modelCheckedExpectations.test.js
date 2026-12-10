@@ -50,7 +50,7 @@ describe('the digits a literal is written to', () => {
 });
 
 describe('the allowlist only shrinks', () => {
-  test('there are 61 numeric literals, and each is in exactly one table', () => {
+  test('there are 57 numeric literals, and each is in exactly one table', () => {
     // 52 after Plan an Exposure (Prompt 210): two literals, both model-checked.
     // 65 after the five observing closeout investigations (Prompt 216): 13 more, all model-checked.
     // 64 after Kepler's Laws was reworked: its period question is retired.
@@ -60,7 +60,8 @@ describe('the allowlist only shrinks', () => {
     // 63 with the slope-rate step of What If Gravity Were Not Inverse Square?, model-checked.
     // 61 with Phases and Eclipses and Wanderers on the Sky, whose eclipse-year, fastest-westward and synodic-period questions became measure steps.
     // 60 with The Sky Background, whose two magnitude-arithmetic steps became one hand step and whose redder-sky check is now a read of the panel.
-    expect(literals).toHaveLength(60);
+    // 57 with Coordinates and Time, A Night at the Telescope and From Photons to a Number, whose short-day, panel-gap and report steps became readings, measures or a held prediction.
+    expect(literals).toHaveLength(57);
     for (const l of literals) {
       const homes = [MODELS, SOURCED, UNCHECKED].filter(t => t[l.key]);
       expect({ key: l.key, homes: homes.length }).toEqual({
@@ -76,7 +77,7 @@ describe('the allowlist only shrinks', () => {
     expect(UNCHECKED_CEILING).toBe(34);
     expect(
       Object.keys(MODELS).length + Object.keys(SOURCED).length + UNCHECKED_COUNT
-    ).toBe(60);
+    ).toBe(57);
   });
 
   test('every entry names a real literal and gives a reason', () => {
@@ -253,7 +254,7 @@ describe('the instructor expectations record', () => {
     // 574: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 573 (574 in all).
     // 569: five fewer with Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell Temperature and Gravity retired into other lessons (their expectations leave with them; the new choice in Two Clusters, Two Ages holds none), over v4's 574.
     // 568: one fewer with The Sky Background's five retired steps (sky-in-the-aperture, sky-over-the-star, a-sky-limited-plan, the-moon-and-a-bright-star, a-redder-sky) replaced by four (sky-against-the-star, the-best-aperture, the-moon-on-two-stars, sky-in-g-and-i).
-    expect(total).toBe(568);
+    expect(total).toBe(567);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

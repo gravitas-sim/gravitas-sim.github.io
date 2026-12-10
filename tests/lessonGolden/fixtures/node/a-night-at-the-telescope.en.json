@@ -2,15 +2,15 @@
  "id": "a-night-at-the-telescope",
  "locale": "en",
  "title": "A Night at the Telescope, End to End",
- "steps": 13,
+ "steps": 14,
  "depths": [
   [
    "core",
-   11
+   12
   ],
   [
    "quantitative",
-   13
+   14
   ]
  ],
  "grading": [
@@ -228,66 +228,10 @@
    ]
   },
   {
-   "sid": "station-report",
-   "type": "question",
-   "kind": "numeric",
-   "tolerance": 0.0015,
-   "grades": [
-    [
-     "0.0231",
-     true,
-     "correct",
-     0.0231,
-     null,
-     false,
-     null
-    ],
-    [
-     "0.02385",
-     true,
-     "correct",
-     0.02385,
-     null,
-     false,
-     null
-    ],
-    [
-     "0.0276",
-     false,
-     "incorrect",
-     0.0276,
-     null,
-     false,
-     null
-    ],
-    [
-     "0.0231 mag",
-     true,
-     "correct",
-     0.0231,
-     "mag",
-     false,
-     null
-    ],
-    [
-     "not a number",
-     false,
-     "unreadable",
-     null,
-     null,
-     false,
-     "notANumber"
-    ],
-    [
-     "",
-     false,
-     "unreadable",
-     null,
-     null,
-     false,
-     "blank"
-    ]
-   ]
+   "sid": "predict-the-measure",
+   "type": "predict",
+   "kind": "estimate",
+   "grades": []
   },
   {
    "sid": "which-term-dominates",
@@ -341,8 +285,6 @@
     "a-night-at-the-telescope:a-moonlit-night:locale": "en",
     "a-night-at-the-telescope:two-exposures": "1.19",
     "a-night-at-the-telescope:two-exposures:locale": "en",
-    "a-night-at-the-telescope:station-report": "0.0231",
-    "a-night-at-the-telescope:station-report:locale": "en",
     "a-night-at-the-telescope:which-term-dominates": 1,
     "a-night-at-the-telescope:what-could-go-wrong": "A fixed sentence for the golden."
    },
@@ -351,7 +293,6 @@
     "a-night-at-the-telescope:predict-the-limit": 1,
     "a-night-at-the-telescope:a-moonlit-night": 1,
     "a-night-at-the-telescope:two-exposures": 1,
-    "a-night-at-the-telescope:station-report": 1,
     "a-night-at-the-telescope:which-term-dominates": 1
    },
    "visited": [
@@ -362,9 +303,10 @@
     "station-expose",
     "a-moonlit-night",
     "two-exposures",
+    "choose-and-expose",
     "station-calibrate",
-    "station-measure",
-    "station-report",
+    "predict-the-measure",
+    "take-your-frame",
     "which-term-dominates",
     "what-could-go-wrong",
     "what-you-worked-out"
@@ -383,8 +325,6 @@
     "a-night-at-the-telescope:a-moonlit-night:locale": "en",
     "a-night-at-the-telescope:two-exposures": "1.19",
     "a-night-at-the-telescope:two-exposures:locale": "en",
-    "a-night-at-the-telescope:station-report": "0.0231",
-    "a-night-at-the-telescope:station-report:locale": "en",
     "a-night-at-the-telescope:which-term-dominates": 1,
     "a-night-at-the-telescope:what-could-go-wrong": "A fixed sentence for the golden."
    },
@@ -393,19 +333,19 @@
     "a-night-at-the-telescope:predict-the-limit": 1,
     "a-night-at-the-telescope:a-moonlit-night": 1,
     "a-night-at-the-telescope:two-exposures": 1,
-    "a-night-at-the-telescope:station-report": 1,
     "a-night-at-the-telescope:which-term-dominates": 1
    },
    "visited": [
     "a-moonlit-night",
+    "choose-and-expose",
     "five-stations",
     "predict-the-limit",
+    "predict-the-measure",
     "station-calibrate",
     "station-expose",
-    "station-measure",
-    "station-report",
     "station-weather",
     "station-when",
+    "take-your-frame",
     "two-exposures",
     "what-could-go-wrong",
     "what-you-worked-out",
@@ -429,7 +369,7 @@
    "lesson": {
     "id": "a-night-at-the-telescope",
     "title": "A Night at the Telescope, End to End",
-    "stepCount": 13
+    "stepCount": 14
    },
    "student": null,
    "progress": {
@@ -443,9 +383,10 @@
      "station-expose",
      "a-moonlit-night",
      "two-exposures",
+     "choose-and-expose",
      "station-calibrate",
-     "station-measure",
-     "station-report",
+     "predict-the-measure",
+     "take-your-frame",
      "which-term-dominates",
      "what-could-go-wrong",
      "what-you-worked-out"
@@ -458,8 +399,6 @@
      "a-night-at-the-telescope:a-moonlit-night:locale": "en",
      "a-night-at-the-telescope:two-exposures": "1.19",
      "a-night-at-the-telescope:two-exposures:locale": "en",
-     "a-night-at-the-telescope:station-report": "0.0231",
-     "a-night-at-the-telescope:station-report:locale": "en",
      "a-night-at-the-telescope:which-term-dominates": 1,
      "a-night-at-the-telescope:what-could-go-wrong": "A fixed sentence for the golden."
     },
@@ -468,7 +407,6 @@
      "a-night-at-the-telescope:predict-the-limit": 1,
      "a-night-at-the-telescope:a-moonlit-night": 1,
      "a-night-at-the-telescope:two-exposures": 1,
-     "a-night-at-the-telescope:station-report": 1,
      "a-night-at-the-telescope:which-term-dominates": 1
     }
    },
@@ -494,7 +432,7 @@
     {
      "index": 3,
      "sid": "predict-the-limit",
-     "fingerprint": "predict|-|exposure-planner|-|-|4|a=0;c=0",
+     "fingerprint": "predict|-|-|-|-|4|a=0;c=0",
      "optionCount": 4
     },
     {
@@ -517,38 +455,44 @@
     },
     {
      "index": 7,
+     "sid": "choose-and-expose",
+     "fingerprint": "measure|-|exposure-planner|-|mag+goal+total|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 8,
      "sid": "station-calibrate",
      "fingerprint": "measure|-|photometric-calibration|-|z+k+sigma|-|-",
      "optionCount": null
     },
     {
-     "index": 8,
-     "sid": "station-measure",
-     "fingerprint": "measure|-|exposure-planner|-|pred+meas|-|-",
-     "optionCount": null
-    },
-    {
      "index": 9,
-     "sid": "station-report",
-     "fingerprint": "question|numeric|exposure-planner|-|-|-|a=0.0231;t=0.0015;u=mag",
+     "sid": "predict-the-measure",
+     "fingerprint": "predict|estimate|-|-|-|-|u=×",
      "optionCount": null
     },
     {
      "index": 10,
-     "sid": "which-term-dominates",
-     "fingerprint": "question|choice|exposure-planner|-|-|4|a=1;c=1",
-     "optionCount": 4
+     "sid": "take-your-frame",
+     "fingerprint": "measure|-|exposure-planner|-|goal+pred+meas+sigcal+photon+total|-|-",
+     "optionCount": null
     },
     {
      "index": 11,
+     "sid": "which-term-dominates",
+     "fingerprint": "question|choice|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 12,
      "sid": "what-could-go-wrong",
      "fingerprint": "question|short|-|-|-|-|-",
      "optionCount": null
     },
     {
-     "index": 12,
+     "index": 13,
      "sid": "what-you-worked-out",
-     "fingerprint": "read|-|exposure-planner|-|-|-|-",
+     "fingerprint": "read|-|-|-|-|-|-",
      "optionCount": null
     }
    ]
@@ -565,8 +509,6 @@
     "a-night-at-the-telescope:a-moonlit-night:locale": "en",
     "a-night-at-the-telescope:two-exposures": "1.19",
     "a-night-at-the-telescope:two-exposures:locale": "en",
-    "a-night-at-the-telescope:station-report": "0.0231",
-    "a-night-at-the-telescope:station-report:locale": "en",
     "a-night-at-the-telescope:which-term-dominates": 1,
     "a-night-at-the-telescope:what-could-go-wrong": "A fixed sentence for the golden."
    },
@@ -575,25 +517,25 @@
     "a-night-at-the-telescope:predict-the-limit": 1,
     "a-night-at-the-telescope:a-moonlit-night": 1,
     "a-night-at-the-telescope:two-exposures": 1,
-    "a-night-at-the-telescope:station-report": 1,
     "a-night-at-the-telescope:which-term-dominates": 1
    },
    "visited": [
     "a-moonlit-night",
+    "choose-and-expose",
     "five-stations",
     "predict-the-limit",
+    "predict-the-measure",
     "station-calibrate",
     "station-expose",
-    "station-measure",
-    "station-report",
     "station-weather",
     "station-when",
+    "take-your-frame",
     "two-exposures",
     "what-could-go-wrong",
     "what-you-worked-out",
     "which-term-dominates"
    ],
-   "stepIndex": 12,
+   "stepIndex": 13,
    "startedAt": "2026-01-02T03:04:05.000Z",
    "moved": [],
    "dropped": [],
@@ -668,11 +610,6 @@
      "locale": "en"
     },
     {
-     "sid": "station-report",
-     "value": "0.0231",
-     "locale": "en"
-    },
-    {
      "sid": "which-term-dominates",
      "value": 1,
      "locale": "en"
@@ -714,11 +651,6 @@
     {
      "sid": "two-exposures",
      "value": "1.19",
-     "locale": "en"
-    },
-    {
-     "sid": "station-report",
-     "value": "0.0231",
      "locale": "en"
     },
     {
@@ -790,11 +722,6 @@
      "locale": "en"
     },
     {
-     "sid": "station-report",
-     "value": "0.0231",
-     "locale": "en"
-    },
-    {
      "sid": "which-term-dominates",
      "value": 1,
      "locale": "en"
@@ -837,11 +764,6 @@
     {
      "sid": "two-exposures",
      "value": "1.19",
-     "locale": "en"
-    },
-    {
-     "sid": "station-report",
-     "value": "0.0231",
      "locale": "en"
     },
     {
