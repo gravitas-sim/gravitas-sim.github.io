@@ -258,8 +258,7 @@ describe('loading a lesson', () => {
         'measurement-claims.js',
         // The instructor guides of the stellar-activity lessons, likewise.
         'stellar-activity-guides.js',
-        // The instructor content of the observing and survey lessons, likewise.
-        'observing-instructor.js',
+        // The instructor content of the survey lessons, likewise.
         'survey-instructor.js',
         // The steps of Propose an Observation, split out of survey-sequence.js
         // to keep it under the module-size default; the sequence imports it.
