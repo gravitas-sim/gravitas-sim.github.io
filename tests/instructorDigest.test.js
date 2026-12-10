@@ -232,7 +232,8 @@ describe('the digest the derived closure produces', () => {
     // 323: Why Rings?'s four own files (its English, its deeper steps and their Spanish), split out of the shared satellite files to keep both inside their line ceilings.
     // 324 after the Gaia lessons' instructor text moved into gaia-instructor.js: one new closure file beside gaia-sequence.js, which sits at its line ceiling; the lesson route stays byte-neutral.
     // 325: the direct-imaging lessons' guides (imaging-guides.js), moved out of imaging-sequence.js, which had reached its line ceiling.
-    expect(current.length).toBeLessThan(326);
+    // 326: the observing closeout lessons' instructor content (observing-instructor.js), moved out of observing-sequence.js, which sits at its line ceiling.
+    expect(current.length).toBeLessThan(327);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).

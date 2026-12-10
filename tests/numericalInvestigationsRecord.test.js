@@ -56,7 +56,8 @@ describe('what was not built', () => {
     // 319 with the greenhouse lessons' four closure files, see tests/instructorDigest.test.js.
     // 323 with Why Rings?'s four own files, see tests/instructorDigest.test.js.
     // 324 with the Gaia lessons' instructor file, see tests/instructorDigest.test.js.
-    expect(sourcePathsFor(REPO).length).toBeLessThan(325);
+    // 326 with the imaging guides and the observing instructor file, see tests/instructorDigest.test.js.
+    expect(sourcePathsFor(REPO).length).toBeLessThan(327);
     const ceilings = JSON.parse(
       read('tools/module-size-ceilings.json')
     ).ceilings;
