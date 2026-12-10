@@ -702,7 +702,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "03cf608e034542e1d497799b0a3da005b09093dddbae7cf19adf7a98b80106fd"
+      "hash": "e82634db5d12f2badee20fb93f56da978cacdaa52013d502bd30b6b19aa4787c"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -1897,7 +1897,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "bd728000674b91b08198321a708f94ebec0596d71e2ff20150fff53cd9d9aabf"
+      "hash": "2b1932e5e9d099a023862920d5e1e836e129ca7775de4c1d230b8056674732aa"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3178,7 +3178,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "3a0267f57465b9635cbe0d07d38e43ef7cef870f92f31f32468a786446cb79be"
+      "hash": "727a3b1d2342e39e551b23a706cbec4167bc7161761da04bf48978c76096291f"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -5009,7 +5009,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "84eaaf67a7b653ebf6a24b5067c84131d0dce883d862fccebfcfc0d1cf0a8ab0",
+      "hash": "d48ea50d5fb9616276ff124113e184b4077c9c4fb38e0ee805220399079294fa",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -9981,7 +9981,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "34a9fdbb4c3a69f728e80b023fd4bcc7a73891ad666cea04a55d8019de3f73ba"
+      "hash": "0fe7b2633ba6054e07e53d4ae753b7906d7bf9b61a2f7f88f575ba2e04af300c"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -10187,7 +10187,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1d7222b5698828ae7586028b2808ad973c7625b8f4460aba7156ab919630bb87"
+      "hash": "ce08f4ebc15b3a735341f50361ec60526babd9a3c4676d5d3493d53f83594f2e"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -10446,7 +10446,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "7a54a21f8e2e97ce305eef722191314fefa402dde4d71afd4f0c5abbacbb7c7a"
+      "hash": "e71286ad2867751c5a498dcf83ffbce912bca3d2b86b4e4f7237fd9b2214eac0"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -10542,7 +10542,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a91cb7153abcfeff97f4f3b6f14dc98a0ced99668e1cb401f85b3975585291f8"
+      "hash": "26546db02518cfc78efa4dbb9866fcfd870bdffa881758d5104502edeef16029"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -10908,7 +10908,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "151a9ad03f5d4bebff0e3e97f710c972beafacec1cab8f470d170af9617e46bc"
+      "hash": "33479a3b73a621e73cf87e649a080eea635c501b7c6363f720b51659390f55b7"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -11261,7 +11261,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "87c4bbcac20a6c6454720642d7340604224a63369faba987a7b8959b661a6775"
+      "hash": "e1b4a88c47b63668eac047a29294ecda72e760f2cdaedf87314227f3182b9641"
     },
     {
       "id": "investigation:who-gets-counted",

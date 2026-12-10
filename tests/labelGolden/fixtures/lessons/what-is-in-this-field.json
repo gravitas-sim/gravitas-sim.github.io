@@ -5,9 +5,9 @@
    "units": [
     ["steps.how-many-sources.fields.0.unit",""],
     ["steps.how-many-sources.fields.1.unit",""],
-    ["steps.predict-the-noise.unit","sources"],
-    ["steps.count-the-noise.fields.0.unit","sources"],
-    ["steps.count-the-noise.fields.1.unit","sources"],
+    ["steps.predict-the-noise.unit","count"],
+    ["steps.count-the-noise.fields.0.unit","count"],
+    ["steps.count-the-noise.fields.1.unit","count"],
     ["steps.the-width.fields.0.unit",""],
     ["steps.the-width.fields.1.unit","px"],
     ["steps.the-width.fields.2.unit","px"],
