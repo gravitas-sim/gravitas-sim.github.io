@@ -443,44 +443,40 @@ export const COORDINATES_AND_TIME_ES = {
       title: 'Dos relojes',
       body: 'Un día del reloj es el tiempo que tarda el Sol en volver al mismo lugar del cielo. Las estrellas vuelven antes, porque en ese tiempo la Tierra también se ha movido un grado a lo largo de su órbita: un <strong>día sidéreo</strong> es el tiempo que tardan las estrellas en volver, <strong>23 horas 56 minutos 4,09 segundos</strong> de tiempo del reloj. Los observatorios llevan los dos. El <strong>tiempo sidéreo</strong> de un lugar es la ascensión recta que está ahora en su meridiano.\n\nEl panel del <strong>cielo que gira</strong> de la investigación de nivel básico <em>El cielo que gira</em> da, para una estrella y una noche, el tiempo sidéreo a la medianoche que cierra la fecha, y cuándo la estrella sale, cruza el meridiano y se pone. Cada número se calcula con el núcleo del Laboratorio del Cielo, un modelo del cielo y no una observación.',
     },
-    'a-day-that-is-short': {
-      title: 'Cuánto más corto que un día',
-      body: 'Un día solar son 24 horas, u 86 400 segundos. Un día sidéreo son 23 horas 56 minutos 4,09 segundos.',
-      prompt: '¿Cuántos segundos más corto es un día sidéreo que un día solar?',
-      hints: ['Convierte 23 h 56 min 4,09 s en segundos y réstalo de 86 400.'],
-      worked:
-        '23 × 3600 + 56 × 60 + 4,09 = 86 164,09 segundos; 86 400 − 86 164,09 = 235,9 segundos, o 3 minutos 55,9 segundos. Una estrella que cruza el meridiano a una hora del reloj lo cruza 3 minutos 56 segundos antes la noche siguiente.',
-    },
     'earlier-each-night': {
       title: 'Medir la ganancia en el cielo',
-      body: 'Elige <strong>Sirio</strong> a 40° de latitud. Lee los minutos tras el mediodía en que <strong>cruza el meridiano</strong> la primera noche (<strong>0</strong> noches desde el 01-01-2025) y treinta noches después. El instrumento divide la diferencia entre 30.',
+      body: 'Elige <strong>Sirio</strong> a 40° de latitud. Pulsa <strong>Tomar la lectura</strong> junto a cada campo mientras la fila <strong>Cruza el meridiano</strong> del panel muestra el cruce la primera noche (<strong>0</strong> noches desde el 01-01-2025) y treinta noches después. El instrumento divide la diferencia entre 30.',
       fields: [
         { label: 'Cruce, noche 0' },
         { label: 'Cruce, noche 30' },
         { label: 'Antes cada noche' },
       ],
     },
-    'from-sidereal-time-to-crossing': {
-      title: '¿Cuándo cruza?',
-      body: 'Una estrella cruza el meridiano cuando el tiempo sidéreo es igual a su ascensión recta. El panel dice que el tiempo sidéreo a la medianoche que cierra la fecha es <strong>6,792 h</strong> y la ascensión recta de catálogo de Sirio es <strong>6,752 h</strong>: la estrella cruza <em>antes</em> de la medianoche, cuando el tiempo sidéreo era menor. El tiempo sidéreo avanza 1,0027379 horas por cada hora del reloj, así que fue estas horas antes de la medianoche: (6,792 − 6,752) ÷ 1,0027379. Escribe las dos lecturas del panel; el instrumento da el cruce en minutos tras el mediodía (la medianoche es 720).',
+    'the-short-day': {
+      title: 'Un día que es corto',
+      body: 'La ganancia que mediste es el día sidéreo asomando en el cielo. Un día solar son 24 horas, 86 400 segundos; un día sidéreo son 23 horas 56 minutos 4,09 segundos, 86 164,09 segundos, es decir 235,9 segundos más corto, o 3 minutos 55,9 segundos. Una estrella que cruza el meridiano a una hora del reloj lo cruza 3 minutos 56 segundos antes la noche siguiente, y el panel lo halló solo con el cielo.',
+    },
+    'compute-the-crossing': {
+      title: '¿Cuándo cruza? Calcúlalo',
+      body: 'Una estrella cruza el meridiano cuando el tiempo sidéreo es igual a su ascensión recta, y el tiempo sidéreo avanza 1,0027379 horas por cada hora del reloj. Así que la estrella cruza, en horas del reloj, a la diferencia de las dos dividida entre 1,0027379 de la medianoche que cierra la fecha: antes de la medianoche cuando la ascensión recta es la menor. La medianoche es 720 minutos tras el mediodía.\n\nElige una <strong>estrella</strong> y un número de <strong>noches</strong> en el panel. Pulsa <strong>Tomar la lectura</strong> para el tiempo sidéreo a medianoche y para la ascensión recta de la estrella, calcula tú el cruce y escríbelo, en minutos tras el mediodía. El panel imprime un cruce propio en otra fila; este paso trata del tuyo.',
       fields: [
         { label: 'Tiempo sidéreo a medianoche' },
-        { label: 'Ascensión recta de Sirio' },
-        { label: 'Cruce, minutos tras el mediodía' },
+        { label: 'Ascensión recta de la estrella' },
+        { label: 'Tu cruce, minutos tras el mediodía' },
       ],
     },
-    'the-panel-is-later': {
-      title: 'Un minuto de diferencia',
-      body: 'Tu cruce es 717,6 minutos tras el mediodía. La fila «Cruza el meridiano» del panel dice 718,7.',
-      prompt:
-        '¿Cuántos minutos más tarde es el cruce del panel que el que calculaste?',
-      hints: ['Resta tu cruce del del panel.'],
-      worked:
-        '718,7 − 717,6 = 1,1 minutos. La ascensión recta del catálogo es para una referencia fija (J2000,0); el panel cruza la estrella donde está en la fecha. Los pasos siguientes dicen por qué las dos difieren.',
+    'the-gap-to-the-panel': {
+      title: 'Tu cruce frente al del panel',
+      body: 'Conserva la misma estrella y la misma noche. Pulsa <strong>Tomar la lectura</strong> para la fila <strong>Cruza el meridiano</strong> del panel y escribe el cruce que calculaste en el paso anterior. El instrumento resta.',
+      fields: [
+        { label: 'El cruce del panel' },
+        { label: 'Tu cruce' },
+        { label: 'El panel es más tardío en' },
+      ],
     },
     'why-later': {
       title: 'Por qué el panel es más tardío',
-      body: 'El catálogo da la ascensión recta de Sirio como 6,752 h. El Sirio del núcleo cruza 1,1 minutos más tarde que un cálculo con ese número.',
+      body: 'El catálogo da la ascensión recta de cada estrella para una referencia fija, el ecuador y el equinoccio del año 2000 (J2000,0). Tu cruce usó ese número. El cruce del panel es más tardío que el tuyo en la diferencia que hallaste: para Sirio, 1,1 minutos.',
       prompt: '¿Cuál es la razón principal?',
       options: [
         'El reloj del panel va lento',
@@ -510,43 +506,63 @@ export const COORDINATES_AND_TIME_ES = {
     },
     'what-you-worked-out': {
       title: 'Lo que averiguaste',
-      body: 'Un día sidéreo es 235,9 segundos más corto que un día solar, lo que el panel confirmó como 3,93 minutos antes cada noche para Sirio. Con el tiempo sidéreo a medianoche y la ascensión recta hallaste que la estrella cruza el meridiano a los 717,6 minutos tras el mediodía, y que el cruce del núcleo es un minuto más tardío porque una posición de catálogo lleva una época: la ascensión recta de la fecha se ha movido desde 2000. El modelo de apuntado de un telescopio hace esta aritmética para cada objetivo.\n\nEl panel es un modelo del cielo, calculado con el núcleo del Laboratorio del Cielo. Usa el lugar aparente de la estrella, con precesión, nutación y aberración; esta investigación separó la primera, la mayor, y dejó las otras para una mirada más profunda.',
+      body: 'Un día sidéreo es 235,9 segundos más corto que un día solar, lo que el panel mostró como 3,93 minutos antes cada noche para Sirio. Con el tiempo sidéreo a medianoche y la ascensión recta de una estrella que elegiste, calculaste el minuto en que cruza el meridiano, y hallaste que el cruce del panel es más tardío en cerca de un minuto porque una posición de catálogo lleva una época: la ascensión recta de la fecha se ha movido desde 2000. El modelo de apuntado de un telescopio hace esta aritmética para cada objetivo.\n\nEl panel es un modelo del cielo, calculado con el núcleo del Laboratorio del Cielo. Usa el lugar aparente de la estrella, con precesión, nutación y aberración; esta investigación separó la primera, la mayor, y dejó las otras para una mirada más profunda.',
     },
   },
 };
 
 export const COORDINATES_AND_TIME_DEEPER_ES = {
   steps: {
-    'ra-shift': {
-      title: 'El cambio en ascensión recta',
-      body: 'A primer orden, una posición se mueve cada año <em>m</em> + <em>n</em> sen α tan δ segundos de tiempo en ascensión recta, con <em>m</em> = 3,075 s y <em>n</em> = 1,336 s al año, y 20,04 cos α segundos de arco en declinación. Sirio está en α = 101,29° (6,752 h) y δ = −16,72°. La fecha del panel es 25 años después de J2000.',
+    'will-it-be-on-the-frame': {
+      title: '¿Seguirá la estrella en la imagen?',
+      body: 'Se apunta un telescopio a Sirio con su posición de catálogo J2000,0 y sin corrección de precesión. La cámara del telescopio de 1,0 m ve un campo de 26,5 minutos de arco de ancho, y la fecha del panel es 25 años después de J2000,0. Todavía no lo calcules.',
       prompt:
-        '¿Cuántos segundos de tiempo ha cambiado su ascensión recta en 25 años?',
+        'Apuntada a la posición de catálogo, tras 25 años la estrella estará…',
+      options: [
+        'Cerca del centro de la imagen: el desplazamiento es de unos segundos de arco',
+        'En la imagen, pero hacia su borde',
+        'Fuera de la imagen por completo',
+        'Imposible de decir sin el movimiento propio de la estrella',
+      ],
+      misconceptions: [
+        {
+          say: 'Un desplazamiento de unos segundos de arco serían unos pocos píxeles, y la precesión no es tan pequeña: mueve toda ascensión recta un minuto de tiempo en un cuarto de siglo.',
+        },
+        {
+          say: 'El movimiento propio de Sirio es de unos 1,3 segundos de arco al año y es una parte pequeña de esto; la precesión mueve a todas las estrellas, en una cantidad fijada por dónde están en el cielo.',
+        },
+      ],
       hints: [
-        'Primero el ritmo anual: 3,075 + 1,336 × sen(101,29°) × tan(−16,72°).',
-        'El ritmo es de unos 2,7 segundos al año.',
+        'Compara el ancho de la imagen con lo que se ha movido la ascensión recta de catálogo en 25 años, que el minuto que hallaste ya mide.',
+      ],
+      because:
+        'La estrella ha salido de la imagen. En 25 años la ascensión recta de Sirio se ha movido cerca de 67 segundos de tiempo, que son 16 minutos de arco en el cielo a esta declinación: más de la mitad de los 26,5 minutos de arco de la imagen, así que la posición de catálogo apunta a un lugar donde la estrella ya no está. Los modelos de apuntado siempre aplican la precesión.',
+    },
+    'years-to-half-the-frame': {
+      title:
+        '¿Cuánto hasta que la posición de catálogo se desvíe media imagen?',
+      body: 'A primer orden, la precesión cambia una posición cada año <em>m</em> + <em>n</em> sen α tan δ segundos de tiempo en ascensión recta, con <em>m</em> = 3,075 s y <em>n</em> = 1,336 s, y 20,04 cos α segundos de arco en declinación. Sirio está en α = 101,29° (6,752 h) y δ = −16,72°. Un segundo de tiempo en ascensión recta son 15 segundos de arco en el ecuador, y 15 cos δ en el cielo a esta declinación.\n\nEl campo de la cámara mide 26,5 minutos de arco de ancho. Un telescopio apuntado con la posición de catálogo pierde la estrella cuando está a más de la mitad de eso del centro.',
+      prompt:
+        '¿Tras cuántos años la posición de catálogo se desvía media imagen (13,25 minutos de arco)?',
+      misconceptions: [
+        {
+          say: 'Un segundo de tiempo en ascensión recta son 15 segundos de arco en el ecuador, pero en el cielo son 15 cos δ: las líneas de ascensión recta se juntan al alejarse del ecuador.',
+        },
+        {
+          say: 'El cambio en ascensión recta está en segundos de tiempo y la imagen en minutos de arco; convierte uno en el otro (un segundo de tiempo son 15 segundos de arco) antes de dividir.',
+        },
+      ],
+      hints: [
+        'Convierte cada cambio anual en segundos de arco en el cielo, suma los dos como los lados de un triángulo rectángulo, y divide la media imagen, en segundos de arco, entre eso.',
       ],
       worked:
-        '3,075 + 1,336 × 0,9806 × (−0,3008) = 2,681 segundos al año; × 25 = 67,0 segundos. La precesión rigurosa del núcleo da 67,1 segundos (0,2797 grados): la fórmula de primer orden es buena a una décima de segundo en este intervalo y a esta declinación. 67 segundos son 1,1 minutos: el minuto del paso anterior.',
-    },
-    'dec-shift': {
-      title: 'El cambio en declinación',
-      body: 'Usa la fórmula de declinación: 20,04 cos α segundos de arco al año, con α = 101,29° (cos α = −0,196), durante 25 años.',
-      prompt:
-        '¿Cuántos segundos de arco ha cambiado la declinación de Sirio (da el número con signo)?',
-      hints: ['Multiplica el ritmo anual por cos α y por el número de años.'],
-      worked:
-        '20,04 × (−0,196) × 25 = −98,4 segundos de arco; la precesión rigurosa da −99,5. La declinación disminuye: Sirio queda 1,7 minutos de arco más al sur de lo que dice el catálogo.',
-    },
-    'pointing-in-pixels': {
-      title: 'Lo que cuesta una posición sin corregir',
-      body: 'Se apunta un telescopio con la posición de catálogo J2000 de Sirio y sin precesión. La cámara del telescopio de 1,0 m tiene píxeles de 0,389 segundos de arco, así que un desplazamiento de 99,5 segundos de arco en declinación es cierto número de píxeles.',
-      prompt: '¿Cuántos píxeles son solo el error en declinación?',
-      hints: [
-        'Divide los segundos de arco entre los segundos de arco por píxel.',
-      ],
-      worked:
-        '99,5 ÷ 0,389 = 256 píxeles en declinación, y un desplazamiento en ascensión recta de 67 segundos de tiempo son 1007 segundos de arco, 965 en el cielo (× cos δ), otros 2500 píxeles. La estrella ni siquiera está en la imagen: su campo mide 26,5 minutos de arco de ancho, 4096 píxeles, y el apuntado se equivoca en 16 minutos de arco. Los modelos de apuntado siempre aplican la precesión.',
+        'Ascensión recta: 3,075 + 1,336 × 0,9806 × (−0,3008) = 2,681 s al año, × 15 × cos(−16,72°) = 38,5 segundos de arco en el cielo. Declinación: 20,04 × (−0,196) = −3,9 segundos de arco. Juntos, 38,7 segundos de arco al año, así que 795 segundos de arco (13,25 minutos de arco) tardan 20,5 años. La precesión rigurosa del núcleo da 38,8 segundos de arco al año, lo mismo a la precisión de la respuesta. La fecha del panel está 25 años después: la estrella ya está fuera de la imagen.',
+      feedback: {
+        close:
+          'Cerca. La media imagen en segundos de arco entre el cambio anual en el cielo.',
+        'wrong-order-of-magnitude': 'Decenas de años, no unos pocos ni miles.',
+        off: 'La media imagen en segundos de arco dividida entre el cambio anual en el cielo, con las dos partes del cambio.',
+      },
     },
   },
 };
@@ -558,13 +574,13 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
   objectives: [
     'Seguir una observación por sus cinco estaciones (plan, exposición, calibración, medida e informe) y nombrar lo que cada una entrega a la siguiente',
     'Leer las horas utilizables y la mejor masa de aire de un plan de noche, y decir qué supone un plan sobre el tiempo',
-    'Planificar la exposición para una señal a ruido, calibrar con estrellas patrón, comprobar una imagen sintética con la predicción y combinar las incertidumbres en cuadratura',
+    'Elegir un objetivo y una meta de señal a ruido, planificar la exposición, calibrar con estrellas patrón, comprobar una imagen sintética con la predicción y combinar las incertidumbres en cuadratura',
     'Decir qué término de la incertidumbre final es el mayor y qué mejoraría más el número',
   ],
   steps: {
     'five-stations': {
       title: 'Cinco estaciones',
-      body: 'Una observación es una cadena. Un <strong>plan</strong> dice cuándo un objetivo está alto y a oscuras; una <strong>exposición</strong> es lo bastante larga para alcanzar una señal a ruido; una <strong>calibración</strong> convierte cuentas en una magnitud; una <strong>medida</strong> lee las cuentas de la imagen; y un <strong>informe</strong> da el número con aquello a lo que es bueno. Cada estación es un instrumento que ya conoces, y cada una entrega a la siguiente un número.\n\nEsta investigación sigue un plan preparado: una estrella de magnitud 19 en el telescopio de 1,0 m de Las Cumbres, la noche del 29-01-2025 (Luna nueva), desde un sitio a 30° de latitud norte. Cada imagen y cada noche de estrellas patrón es <strong>sintética</strong>, y los valores de la instalación son los de la biblioteca de instrumentos; nadie ha observado esto. La primera estación es el planificador de noche.',
+      body: '¿Puedes llevar una estrella de un plan a una magnitud que puedas informar, y decir lo buena que es? Una observación es una cadena. Un <strong>plan</strong> dice cuándo un objetivo está alto y a oscuras; una <strong>exposición</strong> es lo bastante larga para alcanzar una señal a ruido; una <strong>calibración</strong> convierte cuentas en una magnitud; una <strong>medida</strong> lee las cuentas de la imagen; y un <strong>informe</strong> da el número con aquello a lo que es bueno. Cada estación es un instrumento que ya conoces, y cada una entrega a la siguiente un número.\n\nLas primeras estaciones usan una noche preparada: el 29-01-2025 (Luna nueva), desde un sitio a 30° de latitud norte, con una estrella de magnitud 19 en el telescopio de 1,0 m de Las Cumbres. Después eliges tu propio objetivo y tu meta de señal a ruido y los llevas hasta el informe. Cada imagen y cada noche de estrellas patrón es <strong>sintética</strong>, y los valores de la instalación son los de la biblioteca de instrumentos; nadie ha observado esto. La primera estación es el planificador de noche.',
     },
     'station-when': {
       title: 'Estación 1: ¿cuándo está alta?',
@@ -588,7 +604,7 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
     },
     'predict-the-limit': {
       title: 'Estación 2: ¿qué limita la exposición?',
-      body: 'La estrella es de magnitud 19 y el cielo oscuro del telescopio de 1,0 m es de 22 magnitudes por segundo de arco cuadrado. Queremos una señal a ruido de 50 en una exposición con una masa de aire de 1,1. Todavía no leas el planificador.',
+      body: 'La estrella preparada es de magnitud 19 y el cielo oscuro del telescopio de 1,0 m es de 22 magnitudes por segundo de arco cuadrado. Queremos una señal a ruido de 50 en una exposición con una masa de aire de 1,1. Todavía no leas el planificador.',
       prompt: 'El mayor término del presupuesto de ruido será&hellip;',
       options: [
         'Los fotones de la propia estrella',
@@ -597,17 +613,26 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
         'El ruido de lectura de la cámara',
       ],
       hints: [
-        'Compara la estrella de magnitud 19 con el cielo dentro de su abertura, que en este sitio sale cerca de la magnitud 20.',
+        'Pon el brillo de la estrella junto al del cielo, repartido en los segundos de arco cuadrados que contiene la abertura de la estrella, y pregunta cuál manda más luz a la abertura.',
       ],
       because:
         'Los fotones de la propia estrella, el 49 por ciento, con el ruido de lectura el 28 y el cielo el 23. Una estrella tan brillante contra un cielo oscuro está limitada por sí misma, no por el cielo como las más débiles.',
     },
     'station-expose': {
-      title: 'Estación 2: ¿cuánto exponer?',
-      body: 'Usa el <strong>planificador de exposición</strong>: Las Cumbres 1,0 m en V, un brillo de <strong>19</strong>, una señal a ruido objetivo de <strong>50</strong>, una exposición y una masa de aire de <strong>1,1</strong> (la del plan). Lee la <strong>exposición total</strong> y el por ciento del ruido al cuadrado que viene de los <strong>fotones del objetivo</strong>.',
+      title: 'Estación 2: ¿cuánto exponer la estrella preparada?',
+      body: 'Usa el <strong>planificador de exposición</strong>: Las Cumbres 1,0 m en V, un brillo de <strong>19</strong>, una señal a ruido objetivo de <strong>50</strong>, una exposición y una masa de aire de <strong>1,1</strong> (la del plan). Pulsa <strong>Tomar la lectura</strong> para la <strong>exposición total</strong> y para el por ciento del ruido al cuadrado que viene de los <strong>fotones del objetivo</strong>.',
       fields: [
         { label: 'Exposición total' },
         { label: 'Parte de los fotones del objetivo' },
+      ],
+    },
+    'choose-and-expose': {
+      title: 'Otra vez la estación 2: elige tu objetivo y tu meta',
+      body: 'Ahora la observación es tuya. En el <strong>planificador de exposición</strong> elige un telescopio de <strong>Las Cumbres</strong> en <strong>V</strong> (las estrellas patrón de la estación siguiente están en V), un <strong>brillo</strong> entre 15 y 21 para tu objetivo y una <strong>señal a ruido objetivo</strong> entre 20 y 100 como tu meta, con una exposición y una masa de aire de 1,1. Los objetivos débiles y las metas altas cuestan tiempo de exposición; si el plan no se alcanza en el límite el planificador lo dice y no muestra exposición.\n\nEscribe el brillo y la meta que elegiste y pulsa <strong>Tomar la lectura</strong> para la <strong>exposición total</strong> que pide.',
+      fields: [
+        { label: 'El brillo de tu objetivo' },
+        { label: 'Tu meta de señal a ruido', unit: '×' },
+        { label: 'Exposición total de tu plan' },
       ],
     },
     'station-calibrate': {
@@ -619,44 +644,47 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
         { label: 'Incertidumbre del objetivo calibrado' },
       ],
     },
-    'station-measure': {
-      title: 'Estación 4: ¿qué dice la imagen?',
-      body: 'Vuelve al planificador de exposición con el mismo plan. La imagen junto a la lectura es una exposición sintética de exactamente ese plan. Lee la señal a ruido <strong>predicha</strong> para su abertura y la señal a ruido <strong>medida</strong> en ella con fotometría de abertura.',
+    'predict-the-measure': {
+      title: 'Lo que medirá tu imagen',
+      body: 'Con el planificador viene una imagen sintética de exactamente tu plan, y la fotometría de abertura medirá su señal a ruido. El planificador no se muestra en este paso: estima primero.\n\nDa un intervalo en el que apostarías que cae el valor medido, dada tu meta.',
+      unit: '×',
+      prompt: 'La señal a ruido medida en tu imagen estará entre',
+    },
+    'take-your-frame': {
+      title: 'Estaciones 4 y 5: tu imagen y tu número',
+      body: 'Pon el planificador otra vez en tu plan: el mismo telescopio de Las Cumbres en V, brillo, meta, una exposición y una masa de aire de 1,1. Pulsa <strong>Tomar la lectura</strong> para la señal a ruido <strong>predicha</strong> para la abertura de la imagen y la <strong>medida</strong>. Escribe tu meta y la incertidumbre de la calibración que leíste en la estación 3. El instrumento convierte la señal a ruido predicha en la incertidumbre de fotones de la estrella en magnitudes (1,0857 ÷ la señal a ruido) y suma la calibración en cuadratura, la raíz de la suma de los cuadrados.',
       fields: [
-        { label: 'Señal a ruido predicha' },
-        { label: 'Señal a ruido medida' },
+        { label: 'Tu meta de señal a ruido', unit: '×' },
+        { label: 'Señal a ruido predicha', unit: '×' },
+        { label: 'Señal a ruido medida', unit: '×' },
+        { label: 'Incertidumbre de la calibración (estación 3)' },
+        { label: 'La incertidumbre de fotones de la estrella' },
+        { label: 'Incertidumbre total de una sigma del informe' },
       ],
     },
-    'station-report': {
-      title: 'Estación 5: el número y a qué es bueno',
-      body: 'Una señal a ruido de 50 (redondeada de 49,5) es una incertidumbre fotométrica de 1,0857 ÷ 50 = 0,0217 magnitudes (1,0857 es 2,5 ÷ ln 10). La calibración deja 0,008. Dos incertidumbres independientes se combinan como la raíz cuadrada de la suma de sus cuadrados.',
-      prompt:
-        '¿Cuál es la incertidumbre total de una sigma de la magnitud informada, en magnitudes?',
-      hints: ['Eleva al cuadrado cada incertidumbre, súmalas y toma la raíz.'],
-      worked:
-        '√(0,0217² + 0,008²) = √(0,000471 + 0,000064) = 0,0231 magnitudes: el informe dice «V = (valor calibrado) ± 0,023». Sumarlas como 0,0217 + 0,008 = 0,0297 la exageraría; los errores independientes no caen todos en el mismo sentido.',
-    },
     'which-term-dominates': {
-      title: '¿Qué mejoraría más el número?',
-      body: 'El informe es bueno a 0,023 magnitudes: 0,022 de los fotones de la estrella y 0,008 de la calibración.',
+      title: '¿Qué mejoraría más tu número?',
+      body: 'Tu informe combina el término de fotones de la estrella y el de la calibración. Sus valores y tu total están junto a este paso, con el intervalo que diste para la señal a ruido medida.',
+      compare:
+        'Pon tu intervalo junto al valor medido: ¿cayó dentro?, y, si la imagen falló respecto de la predicción, ¿hacia qué lado?',
       prompt: '¿Qué cambio mejoraría más la incertidumbre final?',
       options: [
-        'Calibrar mejor: reducir a la mitad los 0,008 de la calibración',
+        'Calibrar mejor: reducir a la mitad el término de la calibración',
         'Recoger más luz de la estrella: una exposición más larga o un telescopio mayor',
         'Usar un filtro distinto',
-        'Nada: 0,023 magnitudes es lo mejor que da la fotometría',
+        'Nada: esto es lo mejor que da la fotometría',
       ],
       misconceptions: [
         {
-          say: 'Reducir a la mitad el término de la calibración baja el total de 0,0231 a 0,0225, menos de un tres por ciento: el término mayor en una suma en cuadratura es casi todo.',
+          say: 'Reducir a la mitad el término de la calibración baja el total solo una pequeña fracción cuando el término de fotones de la estrella es el mayor: en una suma en cuadratura el término mayor es casi todo.',
         },
         {
-          say: 'La fotometría llega a 0,01 magnitudes y menos para estrellas brillantes; un suelo del aplanado ronda el uno por ciento, y los pasos profundos de la investigación lo encuentran.',
+          say: 'La fotometría llega a 0,01 magnitudes y menos para estrellas brillantes; un suelo del aplanado ronda el uno por ciento, y la investigación siguiente, De fotones a un número, encuentra dónde toma el mando.',
         },
       ],
       hints: ['En una suma de cuadrados domina el término mayor.'],
       because:
-        'El ruido de fotones de la estrella es el término mayor, así que más luz es lo que ayuda: doblar la señal a ruido lo reduce a la mitad. La calibración ya es pequeña y mejorarla más cambia poco hasta que se reduzca el ruido de fotones.',
+        'Para metas de hasta 100 el término de fotones de la estrella es el mayor, así que más luz es lo que ayuda: doblar la señal a ruido lo reduce a la mitad. La calibración ya es pequeña y mejorarla más cambia poco hasta que se reduzca el ruido de fotones.',
     },
     'what-could-go-wrong': {
       title: 'Qué podría salir mal',
@@ -666,7 +694,7 @@ export const A_NIGHT_AT_THE_TELESCOPE_ES = {
     },
     'what-you-worked-out': {
       title: 'Lo que averiguaste',
-      body: 'La estación 1 halló 8,1 horas utilizables con una masa de aire de 1,05 en una noche de Luna nueva, y el planificador de estrategia mostró que un plan de varias noches pierde el 43 por ciento de sus visitas con una cadena de tiempo declarada. La estación 2 pidió 59 segundos para una señal a ruido de 50, limitada por los fotones de la propia estrella. La estación 3 calibró con patrones a 0,008 magnitudes. La estación 4 halló la señal a ruido medida de la imagen a un sorteo de la predicción. La estación 5 combinó 0,022 y 0,008 en 0,023 magnitudes, y el término mayor, los fotones de la estrella, es el que hay que mejorar.\n\nCada imagen y noche de aquí es sintética y los valores de la instalación son los de la biblioteca; la cadena es una predicción con suposiciones declaradas, y deja fuera el error de aplanado y de resta de cielo, el amontonamiento, las nubes y una atmósfera cambiante. La siguiente investigación, <em>De fotones a un número</em>, traza la aritmética de las estaciones 2 a 5 en un solo cálculo.',
+      body: 'La estación 1 halló 8,1 horas utilizables con una masa de aire de 1,05 en una noche de Luna nueva, y el planificador de estrategia mostró que un plan de varias noches pierde el 43 por ciento de sus visitas con una cadena de tiempo declarada. La estación 2 pidió 59 segundos para una señal a ruido de 50 en la estrella preparada, limitada por sus propios fotones, y luego la exposición para el objetivo y la meta que elegiste. La estación 3 calibró con patrones a 0,008 magnitudes. Las estaciones 4 y 5 tomaron una imagen de tu plan, comprobaron que su señal a ruido predicha cerraba en tu meta y combinaron el término de fotones de la estrella con la calibración en cuadratura en una incertidumbre para tu informe. El término mayor, los fotones de la estrella, es el que hay que mejorar.\n\nCada imagen y noche de aquí es sintética y los valores de la instalación son los de la biblioteca; la cadena es una predicción con suposiciones declaradas, y deja fuera el error de aplanado y de resta de cielo, el amontonamiento, las nubes y una atmósfera cambiante. Para la estrella preparada la misma aritmética da 0,0234 magnitudes con los 49,45 predichos por el planificador; la siguiente investigación, <em>De fotones a un número</em>, la traza y encuentra dónde toma el mando un suelo de aplanado.',
     },
   },
 };
@@ -707,22 +735,13 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
   steps: {
     'a-number-from-photons': {
       title: 'Un número, trazado',
-      body: 'La investigación anterior recorrió las estaciones de una noche. Esta escribe la aritmética de las cuatro últimas como una sola traza: los <strong>electrones</strong> que la estrella pone en su abertura, el <strong>ruido</strong> sobre ellos, la <strong>señal a ruido</strong> y la incertidumbre de la magnitud que implica, la <strong>magnitud</strong> de la estrella a partir de su tasa y la <strong>calibración</strong> sumada en cuadratura.\n\nEl planificador de exposición da los electrones y el ruido de una estrella de magnitud 19 en el telescopio de 1,0 m de Las Cumbres con una masa de aire de 1,1, una señal a ruido de 50 y una exposición. Todas las imágenes son sintéticas; el punto cero del planificador es un modelo de rendimiento con un rendimiento aportado de 0,5, un valor didáctico, no el del telescopio.',
-    },
-    'the-counts': {
-      title: 'Paso 1: señal y ruido',
-      body: 'En la fila <strong>Predicho para la abertura de la propia imagen</strong> el planificador da los electrones que la estrella pone en la abertura, con su ruido. Escríbelos; el instrumento forma la señal a ruido.',
-      fields: [
-        { label: 'Señal' },
-        { label: 'Ruido' },
-        { label: 'Señal a ruido' },
-      ],
+      body: 'La investigación anterior, <em>Una noche en el telescopio</em>, recorrió las estaciones de una noche y dejó la aritmética a los instrumentos. Esta escribe la aritmética de las cuatro últimas como una sola traza: los <strong>electrones</strong> que la estrella pone en su abertura, el <strong>ruido</strong> sobre ellos, la <strong>señal a ruido</strong> y la incertidumbre de la magnitud que implica, la <strong>magnitud</strong> de la estrella a partir de su tasa y la <strong>calibración</strong> sumada en cuadratura.\n\nEl planificador de exposición da los electrones y el ruido de una estrella de magnitud 19 en el telescopio de 1,0 m de Las Cumbres con una masa de aire de 1,1, una señal a ruido de 50 y una exposición. Todas las imágenes son sintéticas; el punto cero del planificador es un modelo de rendimiento con un rendimiento aportado de 0,5, un valor didáctico, no el del telescopio.',
     },
     'the-magnitude-uncertainty': {
       title: 'Paso 2: la incertidumbre de una magnitud',
-      body: 'Una incertidumbre fraccionaria del flujo δF ÷ F es una incertidumbre en la magnitud de 2,5 ÷ ln 10 = 1,0857 veces eso. La incertidumbre fraccionaria es la inversa de la señal a ruido.',
+      body: 'La fila <strong>Predicho para la abertura de la propia imagen</strong> del planificador da los electrones de la estrella, su ruido y la señal a ruido. Una incertidumbre fraccionaria del flujo δF ÷ F es una incertidumbre en la magnitud de 2,5 ÷ ln 10 = 1,0857 veces eso. La incertidumbre fraccionaria es la inversa de la señal a ruido.',
       prompt:
-        '¿Cuál es la incertidumbre de una sigma de la magnitud instrumental, con una señal a ruido de 49,45, en magnitudes?',
+        '¿Cuál es la incertidumbre de una sigma de la magnitud instrumental, con la señal a ruido predicha del planificador, en magnitudes?',
       hints: ['1,0857 dividido entre la señal a ruido.'],
       worked:
         '1,0857 ÷ 49,45 = 0,02195 magnitudes. Una regla para llevar en la cabeza: una señal a ruido de 100 son 0,011 magnitudes, y de 20 son 0,054.',
@@ -748,12 +767,12 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
     },
     'adding-in-quadrature': {
       title: 'Paso 5: el total',
-      body: 'Dos incertidumbres independientes: 0,02195 de los fotones de la estrella y 0,008 de la calibración.',
+      body: 'Dos incertidumbres independientes: el término de fotones de la estrella del paso 2 y el de la calibración del paso 4.',
       prompt:
         '¿Cuál es la incertidumbre total de una sigma de la magnitud calibrada?',
       hints: ['La raíz cuadrada de la suma de los cuadrados.'],
       worked:
-        '√(0,02195² + 0,008²) = √(0,000482 + 0,000064) = 0,0234 magnitudes. El informe: V = 19,00 ± 0,02 (el segundo decimal es el último que sostiene la incertidumbre).',
+        '√(0,02195² + 0,008²) = √(0,000482 + 0,000064) = 0,0234 magnitudes, con los 49,45 predichos por el planificador sin redondear: el informe de la noche para la misma estrella da el mismo valor. El informe: V = 19,00 ± 0,02 (el segundo decimal es el último que sostiene la incertidumbre).',
     },
     'which-term-wins': {
       title: 'De dónde viene la incertidumbre',
@@ -779,7 +798,7 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
     },
     'halve-it': {
       title: 'Reducir a la mitad la incertidumbre',
-      body: 'El doble de señal a ruido reduce a la mitad el término de fotones. Lee la exposición total para una señal a ruido objetivo de <strong>50</strong> y de <strong>100</strong> (lo demás sin cambiar); el instrumento divide.',
+      body: 'El doble de señal a ruido reduce a la mitad el término de fotones. Pulsa <strong>Tomar la lectura</strong> para la exposición total con una señal a ruido objetivo de <strong>50</strong> y de <strong>100</strong> (lo demás sin cambiar); el instrumento divide.',
       fields: [
         { label: 'Exposición total, señal a ruido 50' },
         { label: 'Exposición total, señal a ruido 100' },
@@ -801,25 +820,15 @@ export const FROM_PHOTONS_TO_A_NUMBER_ES = {
 
 export const FROM_PHOTONS_TO_A_NUMBER_DEEPER_ES = {
   steps: {
-    'a-flat-field-floor': {
-      title: 'Un suelo bajo la incertidumbre',
-      body: 'Un aplanado nunca es perfecto. Supón que queda un error sistemático del 1 por ciento (0,0109 magnitudes) en el flujo de la estrella, independiente de los demás.',
-      prompt:
-        '¿Cuál es la incertidumbre total con el término de fotones (0,02195), la calibración (0,008) y el suelo (0,0109)?',
-      hints: ['Eleva los tres al cuadrado, súmalos y toma la raíz.'],
-      worked:
-        '√(0,02195² + 0,008² + 0,0109²) = √(0,000482 + 0,000064 + 0,000119) = 0,0258 magnitudes: el suelo añade un 10 por ciento al total, todavía por detrás de los fotones de la estrella.',
-    },
-    'where-the-floor-wins': {
-      title: 'Dónde gana el suelo',
-      body: 'El término de fotones baja al subir la señal a ruido; el suelo no. Un suelo del 1 por ciento del flujo son 0,0109 magnitudes, y el término de fotones es el mismo 1,0857 por el error fraccionario 1 ÷ (señal a ruido). El planificador avisa de esto por encima de una señal a ruido de 100.',
-      prompt:
-        '¿A qué señal a ruido iguala el término de fotones a un suelo del 1 por ciento?',
-      hints: [
-        '¿Dónde el error fraccionario de fotones, 1 ÷ S, es igual a 0,01?',
+    'sweep-the-goal': {
+      title: 'Dónde dejar de subir la meta',
+      body: 'El término de fotones baja al subir la meta, y un aplanado nunca es perfecto: parte del error queda sea cual sea la exposición. Sube la <strong>señal a ruido objetivo</strong> por pasos y observa la fila <strong>Avisos</strong> del planificador y su <strong>exposición total</strong>. Pulsa <strong>Tomar la lectura</strong> para la exposición con una meta de 50. Luego encuentra la meta más baja con la que la fila Avisos nombra el aplanado, escríbela y toma la exposición ahí.\n\nLa decisión es dónde parar: una meta más allá de ese punto cuesta exposición y, dice el aviso, compra poco que el planificador pueda prometer.',
+      fields: [
+        { label: 'Exposición total, meta 50' },
+        { label: 'La meta más baja con el aviso de aplanado' },
+        { label: 'Exposición total con esa meta' },
+        { label: 'Veces mayor que para la meta 50' },
       ],
-      worked:
-        'El suelo es un error fraccionario de 0,01; el término de fotones es un error fraccionario de 1 ÷ S, así que son iguales en S = 100. Ese es el punto donde empieza el aviso del planificador: más allá, más exposición no compra casi nada, porque el suelo no disminuye con el tiempo.',
     },
   },
 };

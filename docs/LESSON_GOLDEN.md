@@ -90,19 +90,18 @@ The browser half takes about seven minutes on the private port.
 | 8 | `butterfly-effect` | 3: `key:explore.rubric`, `key:predict.requires`, `lock:null` |
 | 9 | `measuring-the-moon` | 3: `key:question.maxUncertainty`, `key:question.minUncertainty`, `key:question.valueWithin` |
 | 10 | `weighing-stars` | 3: `key:explore.showBarycenter`, `key:measure.showBarycenter`, `key:read.showBarycenter` |
-| 11 | `binary-star-planets` | 2: `key:explore.requires`, `lock:{"placement":true}` |
-| 12 | `black-holes` | 2: `key:question.checklist`, `key:read.explainView` |
-| 13 | `tides` | 2: `key:explore.canvas`, `key:read.allowInspector` |
-| 14 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
+| 11 | `a-night-at-the-telescope` | 2: `key:predict.range`, `key:question.reflect` |
+| 12 | `binary-star-planets` | 2: `key:explore.requires`, `lock:{"placement":true}` |
+| 13 | `black-holes` | 2: `key:question.checklist`, `key:read.explainView` |
+| 14 | `tides` | 2: `key:explore.canvas`, `key:read.allowInspector` |
 | 15 | `color-and-temperature` | 1: `key:measure.picture` |
 | 16 | `extending-an-experiment` | 1: `key:measure.compute` |
 | 17 | `phases-and-eclipses` | 1: `key:measure.hints` |
-| 18 | `plan-an-exposure` | 1: `key:predict.range` |
-| 19 | `power-law-gravity` | 1: `key:question.explain` |
-| 20 | `propose-an-observation` | 1: `key:measure.plan` |
-| 21 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 22 | `the-first-rung` | 1: `depth-step:advanced/predict` |
-| 23 | `why-venus-is-hot` | 1: `key:read.decides` |
+| 18 | `power-law-gravity` | 1: `key:question.explain` |
+| 19 | `propose-an-observation` | 1: `key:measure.plan` |
+| 20 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
+| 21 | `the-first-rung` | 1: `depth-step:advanced/predict` |
+| 22 | `why-venus-is-hot` | 1: `key:read.decides` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|

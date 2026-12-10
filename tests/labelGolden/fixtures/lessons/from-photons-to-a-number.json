@@ -3,21 +3,22 @@
  "static": {
   "en": {
    "units": [
-    ["steps.the-counts.fields.0.unit","electrons"],
-    ["steps.the-counts.fields.1.unit","electrons"],
-    ["steps.the-counts.fields.2.unit",""],
     ["steps.the-magnitude-uncertainty.unit","mag"],
     ["steps.the-rate-to-a-magnitude.unit","mag"],
     ["steps.the-calibration-term.fields.0.unit","mag"],
     ["steps.the-calibration-term.fields.1.unit","mag"],
     ["steps.adding-in-quadrature.unit","mag"],
-    ["steps.a-flat-field-floor.unit","mag"],
-    ["steps.where-the-floor-wins.unit",""],
+    ["steps.sweep-the-goal.fields.0.unit","s"],
+    ["steps.sweep-the-goal.fields.1.unit",""],
+    ["steps.sweep-the-goal.fields.2.unit","s"],
+    ["steps.sweep-the-goal.fields.3.unit",""],
     ["steps.halve-it.fields.0.unit","s"],
     ["steps.halve-it.fields.1.unit","s"],
     ["steps.halve-it.fields.2.unit",""]
    ],
    "numbered": [
+    ["steps.sweep-the-goal.fields.0.label","Total exposure, goal 50"],
+    ["steps.sweep-the-goal.fields.3.label","Times longer than for goal 50"],
     ["steps.halve-it.fields.0.label","Total exposure, signal-to-noise 50"],
     ["steps.halve-it.fields.1.label","Total exposure, signal-to-noise 100"]
    ]
@@ -25,6 +26,8 @@
   "es": {
    "units": [],
    "numbered": [
+    ["steps.sweep-the-goal.fields.0.label","Exposición total, meta 50"],
+    ["steps.sweep-the-goal.fields.3.label","Veces mayor que para la meta 50"],
     ["steps.halve-it.fields.0.label","Exposición total, señal a ruido 50"],
     ["steps.halve-it.fields.1.label","Exposición total, señal a ruido 100"]
    ]
@@ -49,23 +52,11 @@
     "answer": "0.0234",
     "tolerance": "0.0012",
     "unit": "mag"
-   },
-   {
-    "sid": "a-flat-field-floor",
-    "answer": "0.0258",
-    "tolerance": "0.0012",
-    "unit": "mag"
-   },
-   {
-    "sid": "where-the-floor-wins",
-    "answer": "100",
-    "tolerance": "3",
-    "unit": ""
    }
   ],
   "decimals": [
    [
-    "the-counts.snr",
+    "sweep-the-goal.cost",
     1
    ],
    [
@@ -77,14 +68,14 @@
  "precision": [],
  "steps": {
   "en": {
-   "the-counts": {
-    "validate": {"calls":242,"distinct":2,"digest":"0f0d21ebef7b6fba","samples":[null,{"level":"error","message":"Read the row “Predicted for the frame’s own aperture”: signal-to-noise, then the electrons “±” the noise (about 5101 ± 103)."}]}
-   },
    "the-calibration-term": {
     "validate": {"calls":232,"distinct":2,"digest":"4f90e76e06bc09f9","samples":[null,{"level":"error","message":"On the clear night read the “±” after “Zero point at airmass 1” and after the calibrated magnitude in “Target star”."}]}
    },
+   "sweep-the-goal": {
+    "validate": {"calls":242,"distinct":2,"digest":"333b5a0a4375f324","samples":[null,{"level":"error","message":"Keep the Las Cumbres 1.0 m in V, brightness 19, one exposure and an airmass of 1.1, set the goal to 50 and take “Total exposure”."}]}
+   },
    "halve-it": {
-    "validate": {"calls":242,"distinct":2,"digest":"d2a14a51d8d676b7","samples":[null,{"level":"error","message":"Keep the facility, brightness 19, one exposure and airmass 1.1; set the target to 50, then to 100, and read “Total exposure”."}]}
+    "validate": {"calls":242,"distinct":2,"digest":"f5f473d177638c4c","samples":[null,{"level":"error","message":"Keep the facility, brightness 19, one exposure and airmass 1.1; set the target to 50, then to 100, and take “Total exposure”."}]}
    }
   },
   "es": "same"

@@ -1209,6 +1209,7 @@
       "loop": ["predict-more-exposures", "twenty-exposures"],
       "evidenceFrom": "model",
       "decision": "Which way the frame's measured signal-to-noise will fall against the plan (an estimated range, held before the planner is shown), and whether the frame agrees with the plan given the scatter one draw of the noise has.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "which-instrument-for-which-question": {
@@ -1222,6 +1223,7 @@
       "loop": ["a-question-first", "the-same-star-three-ways"],
       "evidenceFrom": "model",
       "decision": "Which instrument answers each of three questions (a faint star, a large field and a wavelength) and which property decides it: light, field or wavelength.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "the-sky-background": {
@@ -1235,6 +1237,7 @@
       "loop": ["predict-the-moon", "two-magnitudes-brighter"],
       "evidenceFrom": "model",
       "decision": "Which aperture radius needs the least exposure within the control's range of 0.5 to 2.5 times the seeing, which of a faint and a bright star the Moon costs more (chosen before either is set), and which night gives a faint-source program its dark hours.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "coordinates-and-time": {
@@ -1244,9 +1247,10 @@
       "quantity": "the minutes after noon at which Sirius crosses the meridian at latitude 40 degrees: 718.7 on the first night and 600.8 thirty nights later, 3.93 minutes earlier each night",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["earlier-each-night", "from-sidereal-time-to-crossing"],
+      "loop": ["earlier-each-night", "compute-the-crossing"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which star and which night to work the crossing for, and the crossing the student works out from the sidereal time and the right ascension before the panel’s own is read; in the deeper steps, how many years of precession put the catalog position off by half the frame.",
+      "canvas": ["quiet"],
       "leakFree": false
     },
     "a-night-at-the-telescope": {
@@ -1258,7 +1262,8 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-limit", "station-expose"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which Las Cumbres telescope, which target brightness and which signal-to-noise goal to plan, and whether a frame of that plan closes at the goal (a goal the exposure limit cannot reach, or a frame that does not agree, is refused with its reason).",
+      "canvas": ["quiet"],
       "leakFree": false
     },
     "from-photons-to-a-number": {
@@ -1270,8 +1275,9 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["a-number-from-photons", "halve-it"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "In the deeper step, how far to raise the signal-to-noise goal before the planner’s flat-field warning begins, and what the exposure costs there: when to stop.",
+      "canvas": ["quiet"],
+      "leakFree": true
     },
     "why-the-period-is-wrong": {
       "centralExperimentId": "ce.why-the-period-is-wrong",
@@ -1422,6 +1428,7 @@
       "loop": ["a-wave", "read-the-wave"],
       "evidenceFrom": "model",
       "decision": "unreviewed",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "what-a-telescope-resolves": {
@@ -1520,6 +1527,7 @@
       ],
       "evidenceFrom": "model",
       "decision": "Which radius and period bin to set before taking the share of transiting planets the search recovers, and what that share says about a count of listings: the student predicts the share first, takes it from the panel, and sets the two side by side.",
+      "canvas": ["quiet"],
       "leakFree": true
     },
     "what-is-it-made-of": {
@@ -1636,6 +1644,7 @@
       "loop": ["mark-the-transit-nights", "run-the-weather-draws"],
       "evidenceFrom": "model",
       "decision": "Which nights hold the whole transit and its baseline inside the window, which weather draws to read and which nights to count in each, and what a plan can state when the count moves from draw to draw.",
+      "canvas": ["quiet"],
       "leakFree": true
     }
   }

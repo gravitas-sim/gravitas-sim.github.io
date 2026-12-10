@@ -70,7 +70,7 @@ const CASES = [
   },
   {
     id: 'from-photons-to-a-number',
-    sid: 'the-counts',
+    sid: 'the-magnitude-uncertainty',
     row: /Total exposure/i,
     rowEs: /Exposición total/i,
     titleEs: /^De fotones a un número/,

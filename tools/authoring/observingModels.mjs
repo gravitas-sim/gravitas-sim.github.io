@@ -68,24 +68,6 @@ export const OBSERVING_MODELS = {
       return 10 ** (0.4 * (b.g.v - b.i.v));
     },
   },
-  'coordinates-and-time/a-day-that-is-short': {
-    via: 'js/kernels/sky time.js gmstDeg: the sidereal time gained in one solar day, as a share of the solar day',
-    value: async () => {
-      const T = await import('../../js/kernels/sky/time.js');
-      const j = T.julianDate(2025, 1, 1, 0);
-      const d = (((T.gmstDeg(j + 1) - T.gmstDeg(j)) % 360) + 360) % 360;
-      return (86400 * d) / (360 + d);
-    },
-  },
-  'coordinates-and-time/the-panel-is-later': {
-    via: 'js/skyWidgets.js turningFacts: the panel’s crossing for Sirius at 40 N less the one from the rounded sidereal time (6.792 h) and right ascension (6.752 h)',
-    value: async () => {
-      const W = await sky();
-      const f = W.turningFacts({ lat: 40, nights: 0, star: 0 });
-      const mine = 720 - (60 * (6.792 - 6.752)) / 1.0027379;
-      return Number(f.transitMinAfterNoon.toFixed(1)) - Number(mine.toFixed(1));
-    },
-  },
   'a-night-at-the-telescope/station-weather': {
     via: 'js/strategyWidgets.js strategy-plan readout: the share of the planned visits the weather chain took, from the Visits row',
     value: async () => {
@@ -98,10 +80,6 @@ export const OBSERVING_MODELS = {
       const [, done, planned] = /(\d+) executed of (\d+)/.exec(row.value);
       return (100 * (planned - done)) / planned;
     },
-  },
-  'a-night-at-the-telescope/station-report': {
-    via: 'js/exposureWidgets.js (the planner’s signal-to-noise target of 50): the quadrature sum of the photometric uncertainty (1.0857 over it) and the calibration’s 0.008 magnitude',
-    value: () => Math.hypot(ONE / 50, 0.008),
   },
   'from-photons-to-a-number/the-magnitude-uncertainty': {
     via: 'js/exposureWidgets.js exposureView: 1.0857 over the signal-to-noise predicted for the frame’s own aperture',

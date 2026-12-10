@@ -5,6 +5,7 @@
 // (js/assignments/assessed.js).
 
 export const TEACH_LEDGER = {
+  'a-night-at-the-telescope': { decision: true },
   'a-universe-of-stars': { decision: true },
   architectures: { decision: true },
   'binary-star-planets': { decision: true },
@@ -13,6 +14,7 @@ export const TEACH_LEDGER = {
   'cluster-membership': { decision: true },
   'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
+  'coordinates-and-time': { decision: true },
   'craters-by-size': { decision: true },
   'design-the-schedule': {
     decision: true,
@@ -27,6 +29,7 @@ export const TEACH_LEDGER = {
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
   flares: { decision: true },
+  'from-photons-to-a-number': { decision: true },
   'from-star-to-remnant': { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },

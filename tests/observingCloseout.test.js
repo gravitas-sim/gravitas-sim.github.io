@@ -312,7 +312,8 @@ describe('Coordinates and Time at Depth', () => {
   const ID = 'coordinates-and-time';
   const f = nights => turningFacts({ lat: 40, nights, star: 0 });
   test('a sidereal day is 235.9 seconds short; the panel gains 3.93 minutes a night', () => {
-    near(86400 - 86164.09, step(ID, 'a-day-that-is-short').answer, 2);
+    expect(step(ID, 'the-short-day').type).toBe('read');
+    expect(step(ID, 'the-short-day').body).toContain('235.9');
     ok(ID, 'earlier-each-night', {
       t0: f(0).transitMinAfterNoon,
       t30: f(30).transitMinAfterNoon,
@@ -323,18 +324,49 @@ describe('Coordinates and Time at Depth', () => {
       0.02
     );
   });
-  test('the crossing from the sidereal time and the right ascension is a minute earlier than the panel’s', () => {
+  test('the student’s own crossing is checked against the two readings, and the panel’s row is refused', () => {
     const t = f(0);
-    ok(ID, 'from-sidereal-time-to-crossing', {
-      lst: t.lstMidnightH,
-      ra: t.star.raDeg / 15,
+    const lst = t.lstMidnightH;
+    const ra = t.star.raDeg / 15;
+    const mine = 720 - (60 * (lst - ra)) / 1.0027379;
+    ok(ID, 'compute-the-crossing', { lst, ra, cross: mine });
+    ok(ID, 'compute-the-crossing', { lst, ra, cross: mine + 0.4 });
+    // the panel's own row is a minute later: it is refused, with a message that does not hand over the value
+    const refused = step(ID, 'compute-the-crossing').validate({
+      lst,
+      ra,
+      cross: t.transitMinAfterNoon,
     });
-    const mine = 720 - (60 * (6.792 - 6.752)) / 1.0027379;
-    near(
-      t.transitMinAfterNoon - mine,
-      step(ID, 'the-panel-is-later').answer,
-      0.3
-    );
+    expect(refused.level).toBe('error');
+    expect(refused.message).not.toMatch(/\d{3}\.\d/);
+    bad(ID, 'compute-the-crossing', { lst, ra, cross: mine + 20 });
+    // a star the student chooses: Aldebaran, night 30
+    const o = turningFacts({ lat: 40, nights: 30, star: 3 });
+    if (o.ready) {
+      const r = o.star.raDeg / 15;
+      let d = (o.lstMidnightH - r) % 24;
+      if (d > 12) d -= 24;
+      if (d < -12) d += 24;
+      ok(ID, 'compute-the-crossing', {
+        lst: o.lstMidnightH,
+        ra: r,
+        cross: 720 - (60 * d) / 1.0027379,
+      });
+    }
+  });
+  test('the panel is later than the arithmetic by 1.1 minutes for Sirius', () => {
+    const t = f(0);
+    const mine = 720 - (60 * (t.lstMidnightH - t.star.raDeg / 15)) / 1.0027379;
+    near(t.transitMinAfterNoon - mine, 1.1, 0.3);
+    ok(ID, 'the-gap-to-the-panel', { panel: t.transitMinAfterNoon, mine });
+    bad(ID, 'the-gap-to-the-panel', {
+      panel: t.transitMinAfterNoon,
+      mine: t.transitMinAfterNoon,
+    });
+    bad(ID, 'the-gap-to-the-panel', {
+      panel: t.transitMinAfterNoon,
+      mine: 600,
+    });
   });
   test('precession moves Sirius 67.1 seconds of time and −99.5 arcseconds in 25 years', () => {
     const s = f(0).star;
@@ -343,22 +375,40 @@ describe('Coordinates and Time at Depth', () => {
       s.decDeg,
       ttFromUt(julianDate(2025, 1, 1, 0))
     );
-    near(((p.raDeg - s.raDeg) / 15) * 3600, step(ID, 'ra-shift').answer, 0.3);
-    near((p.decDeg - s.decDeg) * 3600, step(ID, 'dec-shift').answer, 1);
-    near(
-      Math.abs((p.decDeg - s.decDeg) * 3600) / 0.389,
-      step(ID, 'pointing-in-pixels').answer,
-      3
+    near(((p.raDeg - s.raDeg) / 15) * 3600, 67.1, 0.3);
+    near((p.decDeg - s.decDeg) * 3600, -99.5, 1);
+    // the years until the catalog position is off by half the 26.5 arcminute frame
+    const cosD = Math.cos((s.decDeg * Math.PI) / 180);
+    const yearly = Math.hypot(
+      ((p.raDeg - s.raDeg) * 3600 * cosD) / 25,
+      ((p.decDeg - s.decDeg) * 3600) / 25
     );
-    // the first-order formulas are inside the tolerances
+    near(
+      (13.25 * 60) / yearly,
+      step(ID, 'years-to-half-the-frame').answer,
+      0.3
+    );
+    // after 25 years the star is off the frame: the held prediction's answer
+    expect(25 * yearly).toBeGreaterThan(13.25 * 60);
+    expect(step(ID, 'will-it-be-on-the-frame').answer).toBe(2);
+    expect(step(ID, 'will-it-be-on-the-frame').type).toBe('predict');
+    expect(step(ID, 'will-it-be-on-the-frame').body).not.toMatch(/\d\.\d+ s\b/);
+    // the first-order formulas give the same years inside the tolerance
     const a = (s.raDeg * Math.PI) / 180;
     const d = (s.decDeg * Math.PI) / 180;
-    near(
-      25 * (3.075 + 1.336 * Math.sin(a) * Math.tan(d)),
-      step(ID, 'ra-shift').answer,
-      1.5
+    const first = Math.hypot(
+      (3.075 + 1.336 * Math.sin(a) * Math.tan(d)) * 15 * cosD,
+      20.04 * Math.cos(a)
     );
-    near(25 * 20.04 * Math.cos(a), step(ID, 'dec-shift').answer, 3);
+    near((13.25 * 60) / first, step(ID, 'years-to-half-the-frame').answer, 0.6);
+    // the slip that leaves out cos δ is named, not accepted
+    expect(
+      (13.25 * 60) /
+        Math.hypot(
+          (3.075 + 1.336 * Math.sin(a) * Math.tan(d)) * 15,
+          20.04 * Math.cos(a)
+        )
+    ).toBeCloseTo(19.7, 0);
   });
 });
 
@@ -375,8 +425,18 @@ describe('A Night at the Telescope', () => {
     });
     near(p.moonUpHours, 0, 0.01);
   });
-  test('station 2: 59.3 seconds, 49 percent of the noise squared the star’s', () => {
+  test('station 2: 59.3 seconds, 49 percent of the noise squared the star’s; then the student’s own target and goal', () => {
     ok(ID, 'station-expose', { total: secs(N), source: share(N, 'source') });
+    const mine = {
+      setup: 1,
+      mag: 17.5,
+      target: 80,
+      exposures: 1,
+      airmass: 1.1,
+    };
+    ok(ID, 'choose-and-expose', { mag: 17.5, goal: 80, total: secs(mine) });
+    bad(ID, 'choose-and-expose', { mag: 25, goal: 80, total: secs(mine) });
+    bad(ID, 'choose-and-expose', { mag: 17.5, goal: 400, total: secs(mine) });
     expect(exposureView(N).plan.dominant).toBe('source');
     near(secs({ ...N, moon: 2 }) / secs(N), 2.08, 0.04);
     near(secs({ ...N, exposures: 2 }) / secs(N), 1.19, 0.02);
@@ -388,30 +448,58 @@ describe('A Night at the Telescope', () => {
       k: c.solution.parameters.k.value,
       sigma: c.calibrated.sigma,
     });
+    // the chain closes at the student's own goal, whichever plan they chose
+    for (const mine of [
+      N,
+      { setup: 1, mag: 17.5, target: 80, exposures: 1, airmass: 1.1 },
+      { setup: 0, mag: 16, target: 30, exposures: 1, airmass: 1.1 },
+    ]) {
+      const fr = exposureView({ kind: 0, ...mine }).frame;
+      ok(ID, 'take-your-frame', {
+        goal: mine.target,
+        pred: fr.predicted.snr,
+        meas: fr.measured.snr,
+        sigcal: 0.008,
+      });
+    }
+    // a chain that does not close at the goal fails with the authored message
     const fr = exposureView({ kind: 0, ...N }).frame;
-    ok(ID, 'station-measure', {
+    const open = step(ID, 'take-your-frame').validate({
+      goal: 90,
       pred: fr.predicted.snr,
       meas: fr.measured.snr,
+      sigcal: 0.008,
     });
-    bad(ID, 'station-measure', { pred: 49.5, meas: 20 });
+    expect(open.level).toBe('error');
+    expect(open.message).toMatch(/not near your goal/);
   });
-  test('station 5: 0.0231 magnitude, and the star’s photons are 88 percent of the variance', () => {
-    const s = 1.0857 / 50;
-    near(Math.hypot(s, 0.008), step(ID, 'station-report').answer, 0.0015);
-    near(s ** 2 / (s ** 2 + 0.008 ** 2), 0.88, 0.01);
+  test('the report: one value from the planner’s unrounded signal-to-noise, 0.0234 magnitude, in both lessons', () => {
+    const snr = exposureView({ kind: 0, ...N }).frame.predicted.snr;
+    near(Math.hypot(1.0857 / snr, 0.008), 0.0234, 0.00005);
+    near(
+      Math.hypot(0.02195, 0.008),
+      step('from-photons-to-a-number', 'adding-in-quadrature').answer,
+      0.0012
+    );
+    expect(step(ID, 'which-term-dominates').answer).toBe(1);
+    expect(step(ID, 'which-term-dominates').body).not.toMatch(/0\.0\d\d/);
+    // the floor is taught in the photons lesson only: no step of this lesson has it as its task
+    expect(lesson(ID).steps.some(x => /floor/.test(x.sid))).toBe(false);
+    expect(DEPTH[ID].steps.some(x => /floor/.test(x.sid))).toBe(false);
   });
 });
 
 describe('From Photons to a Number', () => {
   const ID = 'from-photons-to-a-number';
   const N = { setup: 1, mag: 19, target: 50, exposures: 1, airmass: 1.1 };
-  test('step 1: 5101 electrons, a noise of 103, a signal-to-noise of 49.5', () => {
+  test('the retyped counts are gone and the planner’s predicted signal-to-noise is 49.45', () => {
+    expect(lesson(ID).steps.some(x => x.sid === 'the-counts')).toBe(false);
     const m = exposureView({ kind: 0, ...N });
-    ok(ID, 'the-counts', {
-      signal: m.frame.predicted.signal,
-      noise: m.frame.predicted.sigma,
-    });
     near(m.frame.predicted.snr, 49.45, 0.05);
+    expect(step(ID, 'the-magnitude-uncertainty').prompt).not.toMatch(/49\.45/);
+    expect(step(ID, 'adding-in-quadrature').body).not.toMatch(
+      /0\.02195|0\.008/
+    );
   });
   test('steps 2 and 3: 0.02195 magnitude, and the rate gives magnitude 19.00', () => {
     const m = exposureView({ kind: 0, ...N });
@@ -440,16 +528,33 @@ describe('From Photons to a Number', () => {
     ok(ID, 'halve-it', { t50: secs(N), t100: secs({ ...N, target: 100 }) });
     near(secs({ ...N, target: 100 }) / secs(N), 3.23, 0.05);
   });
-  test('the floor: 0.0258 magnitude, and the photon term equals a 1 percent floor at a signal-to-noise of 100', () => {
-    near(
-      Math.hypot(0.02195, 0.008, 0.0109),
-      step(ID, 'a-flat-field-floor').answer,
-      0.0012
-    );
-    near(1 / 0.01, step(ID, 'where-the-floor-wins').answer, 3);
-    const w = exposureView({ kind: 0, ...N, target: 150 }).plan.warnings.map(
-      x => x.code
-    );
-    expect(w).toContain('beyond-flat-field-accuracy');
+  test('the goal sweep: the flat-field warning begins at a goal of 105, an exposure of 209 s', () => {
+    const at = target => exposureView({ kind: 0, ...N, target }).plan;
+    let first = null;
+    for (let g = 20; g <= 200; g += 5)
+      if (
+        first === null &&
+        at(g)
+          .warnings.map(x => x.code)
+          .includes('beyond-flat-field-accuracy')
+      )
+        first = g;
+    expect(first).toBe(105);
+    ok(ID, 'sweep-the-goal', {
+      t50: at(50).seconds,
+      floor: first,
+      tfloor: at(first).seconds,
+    });
+    bad(ID, 'sweep-the-goal', {
+      t50: at(50).seconds,
+      floor: 100,
+      tfloor: at(100).seconds,
+    });
+    bad(ID, 'sweep-the-goal', {
+      t50: at(50).seconds,
+      floor: 105,
+      tfloor: at(50).seconds,
+    });
+    expect(step(ID, 'sweep-the-goal').depth).toBe('quantitative');
   });
 });
