@@ -418,6 +418,7 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]
@@ -447,6 +448,7 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]

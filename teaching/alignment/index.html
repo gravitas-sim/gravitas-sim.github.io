@@ -35,6 +35,19 @@
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+      .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+      @media (min-width: 48em) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
+      .ad-facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }
+      .ad-facts > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+      @media (min-width: 40em) { .ad-facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--space-3); } }
+      .ad-facts dt { align-self: baseline; }
+      .ad-facts dd { margin-bottom: 0; }
+      .ad-facts dd { margin: 0; }
+      @media (min-width: 64em) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+      .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+      .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
@@ -100,8 +113,38 @@ try {
 <p class="doc-eyebrow"><span class="gs-en">Teach</span><span class="gs-es" lang="es">Enseñar</span></p>
 <h1><span class="gs-en">Textbook alignment</span><span class="gs-es" lang="es">Alineación con el libro de texto</span></h1>
 <p class="doc-lede"><span class="gs-en">Which investigations go with which chapter of OpenStax Astronomy 2e.</span><span class="gs-es" lang="es">Qué investigaciones van con cada capítulo de OpenStax Astronomy 2e.</span></p>
+
 </div>
 <p><span class="gs-en">The chapter is the claim; check it against the edition you teach from (the chapters were matched from the table of contents). Each link opens the investigation’s adoption page.</span><span class="gs-es" lang="es">El capítulo es la afirmación; compruébelo con la edición que usa (los capítulos se asociaron a partir del índice). Cada enlace abre la página de adopción de la investigación.</span></p>
+<p id="toc-h"><strong><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></strong></p>
+<nav class="ad-toc" aria-labelledby="toc-h"><ul>
+<li><a href="#ch2-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 2</a></li>
+<li><a href="#ch3-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 3</a></li>
+<li><a href="#ch4-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 4</a></li>
+<li><a href="#ch5-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 5</a></li>
+<li><a href="#ch6-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 6</a></li>
+<li><a href="#ch7-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 7</a></li>
+<li><a href="#ch8-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 8</a></li>
+<li><a href="#ch9-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 9</a></li>
+<li><a href="#ch10-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 10</a></li>
+<li><a href="#ch12-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 12</a></li>
+<li><a href="#ch13-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 13</a></li>
+<li><a href="#ch15-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 15</a></li>
+<li><a href="#ch16-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 16</a></li>
+<li><a href="#ch17-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 17</a></li>
+<li><a href="#ch18-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 18</a></li>
+<li><a href="#ch19-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 19</a></li>
+<li><a href="#ch20-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 20</a></li>
+<li><a href="#ch21-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 21</a></li>
+<li><a href="#ch22-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 22</a></li>
+<li><a href="#ch23-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 23</a></li>
+<li><a href="#ch24-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 24</a></li>
+<li><a href="#ch25-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 25</a></li>
+<li><a href="#ch26-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 26</a></li>
+<li><a href="#ch28-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 28</a></li>
+<li><a href="#ch29-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 29</a></li>
+<li><a href="#ch30-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 30</a></li>
+</ul></nav>
 <section aria-labelledby="ch2-h">
 <h2 id="ch2-h"><span class="gs-en">chapter</span><span class="gs-es" lang="es">capítulo</span> 2: <span lang="en">Observing the Sky: The Birth of Astronomy</span></h2>
 <ul>

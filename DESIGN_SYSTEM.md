@@ -491,6 +491,32 @@ and 2 (390: 47, 15, 20, 8, 33, 2). The first stage is long because the
 adoption pages are linked from the Teach page's "Find something to teach"
 section, below the start card; that order is Prompt 491's.
 
+**The generated pages of the family (investigation, activity, Find, alignment).**
+One frame in `tools/build-adoption-pages.mjs` gives all 152 pages the same
+opening, and the same inline style block is the only place their look is set.
+
+- Investigation pages (146): the title, the lede and the investigation's own
+  Library picture beside them (from the wide-screen width up; the picture is
+  decorative and loads lazily), then Start and Preview, the facts, a labelled
+  "On this page" row of links to the headings below, "Hand it out" and
+  "Instructor materials" (both with a primary action), then the long sections in
+  their earlier order, with the step outline before what is marked. The four
+  pages that only point to a moved investigation keep their single section.
+- Activity pages: the formats, each with its start action, directly under the
+  lede; then the facts and the question.
+- Find: the filters before the table, as before. Alignment: the same contents
+  row, with the chapter numbers as links, before the 26 chapters. The adoption
+  guide keeps its own contents list, now in the same row style.
+- The facts are a compact two-column list from 64 em wide and a stacked list
+  below it; the step list has a rule between steps so a long outline can be
+  scanned, and each step's kind stays in words.
+
+The contents row is a wrapped row of links, not a disclosure and not a
+two-column list. Matched captures of both are in `spike/teaching-contents/`
+(1366 and 375 px, two themes, both languages): the row is 114 px tall against
+341 px for the two columns at 1366 and the same at 375 px (398 against 407),
+so it takes less of the first screens.
+
 ### Entry page for starting (Home)
 
 Home is the pilot of this family (Prompt 487; `js/welcome.js` and its sections,
