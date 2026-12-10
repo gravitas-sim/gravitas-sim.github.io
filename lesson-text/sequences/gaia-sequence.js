@@ -11,11 +11,11 @@ export const HOW_FAR_AND_HOW_SURE_ES = {
   steps: {
     'a-parallax-is-not-a-distance': {
       title: 'Una paralaje no es una distancia',
-      body: `Mientras la Tierra gira alrededor del Sol, una estrella cercana parece desplazarse contra las estrellas del fondo. La mitad de ese desplazamiento es su <strong>paralaje</strong>, y en milisegundos de arco es uno dividido entre la distancia en kiloparsecs. Una estrella a 2,5 kpc tiene una paralaje de 0,4 mas.\n\nPero Gaia mide la paralaje, no la distancia, y la mide con un <strong>error</strong>. Lo que se conoce es entonces una verosimilitud: cuánto concuerda cada distancia posible con el número medido. El panel dibuja esa verosimilitud para una paralaje y un error que fijas tú (son datos de entrada, no una estrella de Gaia). Su punto más alto es uno dividido entre la paralaje; su anchura es el error llevado a través de la división.`,
+      body: `Mientras la Tierra gira alrededor del Sol, una estrella cercana parece desplazarse contra las estrellas del fondo. La mitad de ese desplazamiento es su <strong>paralaje</strong>, y en milisegundos de arco es uno dividido entre la distancia en kiloparsecs.\n\nPero Gaia mide la paralaje, no la distancia, y la mide con un <strong>error</strong>. Lo que se conoce es entonces una verosimilitud: cuánto concuerda cada distancia posible con el número medido. El panel dibuja esa verosimilitud para una paralaje y un error que fijas tú (son datos de entrada, no una estrella de Gaia). Prueba los dos controles y mira qué hace cada uno con la curva.`,
     },
     'commit-to-a-distance': {
       title: 'Compromete una distancia',
-      body: `La paralaje de una estrella se mide como 0,40 mas, con un error de 0,05 mas. Antes de leer el panel, di dónde debería alcanzar su máximo la verosimilitud de su distancia.`,
+      body: `La paralaje de una estrella se mide como 0,40 mas, con un error de 0,05 mas. Antes de poner el panel en esos números, di dónde debería alcanzar su máximo la verosimilitud de su distancia. El panel está abierto en otra estrella, y la respuesta queda retenida hasta que te comprometas.`,
       prompt: '¿Dónde alcanza su máximo la verosimilitud de la distancia?',
       options: [
         'En 0,4 kpc, la paralaje leída como distancia',
@@ -64,13 +64,13 @@ export const HOW_FAR_AND_HOW_SURE_ES = {
       body: `Sube el error de la paralaje y mira la verosimilitud. Luego prueba los botones «Señal baja» y «Paralaje negativa». Fíjate dónde tiene un máximo la verosimilitud, si cae a nada en el lado lejano y qué dicen las líneas de la derecha que respalda una paralaje.`,
       checklist: [
         'La verosimilitud se ensancha al subir el error, y su máximo sigue en uno dividido entre la paralaje',
-        'Con «Señal baja» el intervalo no tiene extremo lejano: la verosimilitud nunca cae en el lado lejano',
-        'Con «Paralaje negativa» hay una verosimilitud y ninguna distancia',
+        'Con «Señal baja», mira el lado lejano de la verosimilitud y qué dicen las líneas de la derecha sobre el intervalo',
+        'Con «Paralaje negativa», mira si el panel da una distancia',
       ],
     },
     'when-it-is-too-faint': {
       title: 'Una paralaje tan grande como su error',
-      body: `Pulsa «Señal baja»: una paralaje de 0,10 mas con un error de 0,10 mas, una paralaje corregida igual a su error. El panel dice qué respalda esto, y el intervalo no tiene extremo lejano.`,
+      body: `Pulsa «Señal baja»: una paralaje de 0,10 mas con un error de 0,10 mas, una paralaje corregida igual a su error. El panel dice qué respalda esto.`,
       prompt: '¿Qué se puede decir de la distancia de esta estrella?',
       options: [
         'Está a 10 kpc, con una incertidumbre',
@@ -128,20 +128,10 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
       body: `Para la paralaje de 0,40 mas con un error de 0,05 mas, el panel dice que la paralaje corregida es un número de veces su error. El error relativo de la distancia es igual al error relativo de la paralaje. Dalo en porcentaje.`,
       fields: [{ label: 'Error de la paralaje como parte de la paralaje' }],
     },
-    'where-the-threshold-falls': {
-      title: 'Dónde cae el umbral',
-      body: `Una distancia puntual necesita una paralaje corregida de al menos cinco veces su error. Deja la paralaje en 0,40 mas y sube el error paso a paso (el deslizador avanza de 0,01 en 0,01 mas), y lee qué dice el panel que respalda.`,
-      prompt:
-        '¿Con qué error deja 0,40 mas de respaldar una distancia puntual?',
-      options: [
-        'Por encima de 0,04 mas',
-        'Por encima de 0,08 mas',
-        'Por encima de 0,20 mas',
-        'Nunca, porque 0,40 es positivo',
-      ],
-      hints: ['Cinco veces el error no debe superar 0,40.'],
-      because:
-        'Por encima de 0,08 mas: 0,40 dividido entre 0,08 es 5, y con 0,09 el cociente es 4,4 y el panel dice señal baja. El umbral de cinco es una elección declarada, no una ley de la naturaleza; por debajo, la distancia es el máximo de una verosimilitud ancha y no una medición.',
+    'find-the-error-that-ends-the-distance': {
+      title: 'Empeora la estrella',
+      body: `Una distancia puntual necesita una paralaje corregida de al menos cinco veces su error: una elección declarada, no una ley. El panel se abre en una paralaje de 0,40 mas con un error pequeño. Sube el error paso a paso (el deslizador avanza de 0,01 en 0,01 mas) hasta que ya no darías una distancia para esta estrella, y lee en cada paso qué dice el panel que respalda. Anota el mayor error con el que aún respalda una distancia puntual.`,
+      fields: [{ label: 'Mayor error que aún respalda una distancia puntual' }],
     },
     'an-interval-with-no-far-end': {
       title: 'Un intervalo sin extremo lejano',
@@ -168,13 +158,13 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
         'Las paralajes de Gaia están sesgadas al alza',
         'Uno entre la paralaje nunca es un buen estimador de la distancia',
         'El sesgo es el punto cero',
-        'La media de uno entre una paralaje con ruido está sesgada al alza, en una proporción que baja al crecer la paralaje frente a su error, y la mediana no',
+        'La media de uno entre una paralaje con ruido está sesgada al alza, en una proporción que baja al crecer la paralaje frente a su error, y la mediana, donde se comprobó, no',
       ],
       hints: [
-        '¿Cuál de las dos, la media o la mediana, se quedó en 1,000 con veinte veces? ¿Qué hace la proporción al subir el cociente?',
+        '¿Cuál de las dos, la media o la mediana, se quedó cerca de 1,000 con veinte veces? ¿Qué hace la proporción al subir el cociente?',
       ],
       because:
-        'El sesgo está en el promedio de uno entre p, no en p. Una p con ruido a veces sale pequeña, y uno entre una p pequeña es una distancia enorme; el promedio sube por esas, un 4,3 por ciento con un cociente de cinco y un 0,25 por ciento con veinte. La mediana no sube. Es una propiedad de la inversión, así que se declara y se muestra, y no se aplica ninguna corrección general a ninguna muestra.',
+        'El sesgo está en el promedio de uno entre p, no en p. Una p con ruido a veces sale pequeña, y uno entre una p pequeña es una distancia enorme; el promedio sube por esas, un 4,3 por ciento con un cociente de cinco y un 0,25 por ciento con veinte. La mediana no sube: uno entre la paralaje conserva el orden, así que la mediana de uno entre p es uno entre la mediana de p, como muestra la mediana con veinte veces (1,00007). Es una propiedad de la inversión, así que se declara y se muestra, y no se aplica ninguna corrección general a ninguna muestra.',
       misconceptions: [
         {
           say: 'Las paralajes aquí se sortearon sin ningún sesgo. El sesgo viene de tomar uno entre un número con ruido.',
@@ -311,7 +301,7 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
     },
     'the-cluster-and-the-zero-point': {
       title: 'Un cúmulo, con y sin',
-      body: `El segundo panel contiene las 993 estrellas de Gaia del cúmulo abierto NGC 2420. Sus miembros (estrellas cuyo movimiento propio por sí solo las pone en el cúmulo con probabilidad 0,9 o más) tienen una paralaje media y, con el punto cero de cada estrella aplicado, una distancia. Lee la distancia con el punto cero activado, luego desactiva el punto cero por estrella y léela otra vez.`,
+      body: `Este paso usa un segundo panel: contiene las 993 estrellas de Gaia del cúmulo abierto NGC 2420 y convierte la paralaje media de sus miembros (estrellas cuyo movimiento propio por sí solo las pone en el cúmulo con probabilidad 0,9 o más) en una distancia. Lee la línea «Distancia del cúmulo» con «Punto cero por estrella» activado, luego desactívalo y vuelve a leer la línea.`,
       fields: [
         { label: 'Distancia con el punto cero' },
         { label: 'Distancia sin él' },
@@ -391,7 +381,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
     },
     'commit-to-a-cut': {
       title: 'Compromete un corte',
-      body: `Antes de mover un deslizador: pon el límite de magnitud en G menor que 16, un corte que conserva solo las estrellas más brillantes que la magnitud 16. La mayoría de las estrellas del paquete son débiles, porque las estrellas más débiles son más numerosas.`,
+      body: `El panel está abierto sin ningún corte. Piensa en un límite de magnitud de G menor que 16, un corte que conserva solo las estrellas más brillantes que la magnitud 16. Antes de mover un deslizador, di cuánto del paquete quita. Puedes fijar el límite después para comprobarlo.`,
       prompt: '¿Cuánto del paquete quita G menor que 16, más o menos?',
       options: [
         'Una décima parte',
@@ -434,31 +424,40 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
         },
       ],
     },
-    'a-cut-on-parallax-over-error': {
-      title: 'Un corte en paralaje sobre error',
-      body: `Restablece el límite de magnitud y conserva solo las estrellas cuya paralaje es al menos diez veces su error. El panel dice que se quitan 513 de 993 estrellas. Su magnitud media es 16,7 y la de las conservadas, 14,9.`,
-      prompt:
-        '¿Por qué un corte en paralaje sobre error quita sobre todo estrellas débiles?',
+    'will-the-distance-move': {
+      title: '¿Se moverá la distancia?',
+      body: `Añade ahora otro tipo de corte: conserva solo las estrellas cuya paralaje es al menos diez veces su error. La distancia del cúmulo se toma de la paralaje media de las estrellas que quedan. Antes de mover el deslizador, di qué pasa con esa distancia.`,
+      prompt: '¿Qué hace el corte con la distancia del cúmulo?',
       options: [
-        'Las estrellas débiles tienen errores de paralaje mayores, así que el cociente es menor',
-        'Las estrellas débiles tienen paralajes menores',
-        'Gaia no ve estrellas más débiles que 16',
-        'El corte es de magnitud disfrazado, y nada más',
+        'Sube: el corte conserva las estrellas más cercanas',
+        'Baja',
+        'Se queda igual: las estrellas son más precisas pero el cúmulo es el mismo',
+        'El panel ya no puede dar una distancia',
       ],
       hints: [
-        'Todas las estrellas de un cúmulo tienen casi la misma paralaje verdadera. ¿Qué cambia de una estrella a otra?',
+        'El corte mira la paralaje medida de cada estrella y su error. ¿Qué estrellas con un error grande pueden aún pasarlo?',
       ],
       because:
-        'El error. Las estrellas de un cúmulo están a una distancia y tienen una paralaje verdadera, así que el cociente cambia de una estrella a otra porque cambia el error: crece hacia las magnitudes débiles. Un corte en paralaje sobre error es aquí casi un corte de magnitud, pero no lo mismo: también quita estrellas cuya paralaje se midió baja.',
+        'Baja, de 2,324 a 2,299 kpc. El corte es sobre la paralaje medida sobre su error, así que una estrella débil con un error grande solo pasa si su paralaje salió alta; una media de esas es una paralaje mayor, que es una distancia menor. Las estrellas son más precisas, pero la muestra ya no es un sorteo parejo del cúmulo.',
       misconceptions: [
         {
-          say: 'Estas estrellas están a una distancia, así que comparten una paralaje verdadera. Ser débil no hace menor una paralaje; hace mayor su error.',
+          say: 'El cúmulo es el mismo, pero la muestra no: el corte usa la propia paralaje medida para elegir estrellas, y eso mueve la media.',
         },
+      ],
+    },
+    'the-distance-before-and-after': {
+      title: 'La distancia antes y después del corte',
+      body: `Sin ningún corte, lee la línea «Distancia del cúmulo»: su distancia y los dos extremos de su intervalo. Luego pon «Paralaje sobre error: conservar al menos» en 10 y vuelve a leer la línea. Anota la distancia sin corte y el extremo inferior de su intervalo, y luego la distancia con el corte y el extremo superior de su intervalo.`,
+      fields: [
+        { label: 'Distancia sin corte' },
+        { label: 'Extremo inferior del intervalo sin corte' },
+        { label: 'Distancia con el corte' },
+        { label: 'Extremo superior del intervalo con el corte' },
       ],
     },
     'the-distance-moves': {
       title: 'La distancia se mueve',
-      body: `Con todos los cortes desactivados la distancia del cúmulo es 2,324 kpc, con un intervalo estadístico de 2,316 a 2,332 kpc. Ahora conserva solo las estrellas cuya paralaje es al menos diez veces su error: la distancia es 2,299 kpc, intervalo de 2,291 a 2,308 kpc.`,
+      body: `Mira tus dos lecturas: la distancia del cúmulo con todos los cortes desactivados y con paralaje sobre error de al menos 10, cada una con su intervalo estadístico. Compara el desplazamiento entre ellas con los intervalos.`,
       prompt: '¿Qué dicen los dos intervalos?',
       options: [
         'El corte no importó: las dos distancias concuerdan',
@@ -473,10 +472,13 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
         'No se solapan, 2,308 frente a 2,316, y el movimiento es de 0,025 kpc, tres veces la semianchura del primer intervalo. Conservar estrellas por su paralaje sobre error medidos favorece a las estrellas cuya paralaje salió alta, así que la distancia baja. La muestra más limpia no es la mejor: es otra, y los intervalos del panel no contienen el movimiento.',
       misconceptions: [
         {
+          say: 'Ninguna distancia es errónea: cada una pertenece a una muestra distinta. Juzga el desplazamiento por los intervalos, no por cuál muestra parece más limpia.',
+        },
+        {
           say: 'Cada estrella es más precisa, pero la muestra se eligió con la propia paralaje, lo que empuja la media en un sentido. Una respuesta precisa a una pregunta sesgada sigue sesgada.',
         },
         {
-          say: 'Los intervalos son de 2,316 a 2,332 y de 2,291 a 2,308 kpc: no se tocan.',
+          say: 'Compara el extremo superior de un intervalo con el inferior del otro, con tus dos lecturas: ¿se tocan?',
         },
       ],
     },
@@ -513,8 +515,8 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     'which-way-it-pushes': {
       title: 'En qué sentido empuja un corte',
-      body: `La paralaje media de los miembros es 0,4303 mas con todos los cortes desactivados y 0,4349 mas con paralaje sobre error de al menos 10. La distancia baja de 2,324 a 2,299 kpc.`,
-      prompt: '¿Por qué el corte sube la paralaje media?',
+      body: `Lee la línea «Paralaje media de los miembros» con todos los cortes desactivados y otra vez con paralaje sobre error de al menos 10, y compara las dos medias.`,
+      prompt: '¿Por qué cambia la paralaje media al añadir el corte?',
       options: [
         'Las estrellas débiles están más lejos',
         'Las estrellas más brillantes tienen paralajes mayores',
@@ -528,13 +530,16 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
         'Una estrella con un error grande solo puede pasar el corte si su paralaje medida es alta; una cuya medición salió baja lo suspende. Las estrellas que quedan en el extremo débil son las altas, así que su media queda por encima de la paralaje verdadera del cúmulo. Los miembros están a una distancia, así que ni el brillo ni la distancia lo explican, y el punto cero se aplica una vez, por estrella.',
       misconceptions: [
         {
+          say: 'El brillo de una estrella no hace mayor ni menor su paralaje: los miembros comparten una paralaje verdadera, y un corte no puede acercar ni alejar el cúmulo. Cambia qué mediciones se conservan.',
+        },
+        {
           say: 'Estas estrellas son miembros de un cúmulo, a una distancia con una paralaje verdadera. El brillo de una estrella no cambia su distancia.',
         },
       ],
     },
     'the-zero-point-under-cuts': {
       title: 'El punto cero depende de las estrellas que se conservan',
-      body: `El punto cero es función de la magnitud, el color y la latitud de una estrella, así que su media sobre las estrellas conservadas depende de cuáles sean. Con todos los cortes desactivados el panel lee un punto cero medio de −0,0368 mas. Conserva solo las estrellas con paralaje sobre error de al menos 10 y léelo otra vez.`,
+      body: `El punto cero es función de la magnitud, el color y la latitud de una estrella, así que su media sobre las estrellas conservadas depende de cuáles sean. Lee el punto cero medio con todos los cortes desactivados, luego conserva solo las estrellas con paralaje sobre error de al menos 10 y léelo otra vez. Anota la segunda lectura.`,
       fields: [{ label: 'Punto cero medio de las estrellas usadas' }],
     },
     'the-velocity-scatter': {
@@ -634,7 +639,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     'what-the-pack-already-cut': {
       title: 'Un corte hecho antes de ver los datos',
-      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
+      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta lección no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
       prompt: '¿Qué te dice eso de una muestra de un catálogo?',
       options: [
         'El paquete no es de Gaia',
@@ -650,7 +655,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     'a-pack-that-gives-no-distance': {
       title: 'Un paquete que no da distancia',
-      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. En la validación, el 80 por ciento de sus 1.570 estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
+      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta lección; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
       prompt: '¿Por qué no se toma ninguna distancia de ella?',
       options: [
         'Sus estrellas están demasiado cerca para la paralaje',

@@ -32,6 +32,9 @@ import {
   WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES as SEE_DEEP_ES,
 } from '../js/data/investigations/gaia-sequence.js';
 import { INSTRUCTOR } from '../js/data/investigations/gaia-instructor.js';
+import { INVESTIGATIONS } from '../js/data/investigations.js';
+import { withAllDepths } from '../js/investigations/depthAll.js';
+import { lessonAt } from '../js/investigations/depthPure.js';
 
 const RESULTS = JSON.parse(
   readFileSync(
@@ -270,6 +273,118 @@ describe('What Gaia does not see: the sample panel', () => {
   });
 });
 
+describe('the paths a student meets', () => {
+  const path = (id, depth) =>
+    lessonAt(
+      withAllDepths(INVESTIGATIONS.find(i => i.id === id)),
+      depth
+    ).steps.map(x => x.sid);
+  const FAR_QUANT = [
+    'the-relative-error',
+    'find-the-error-that-ends-the-distance',
+    'an-interval-with-no-far-end',
+    'from-parallax-to-speed',
+    'why-one-over-p-is-biased',
+    'justify-a-report',
+  ];
+  const FAR_ADV = [
+    'add-a-prior',
+    'double-the-scale-length',
+    'when-the-data-win',
+    'what-the-prior-assumes',
+    'the-zero-point',
+    'the-cluster-and-the-zero-point',
+    'what-the-interval-leaves-out',
+  ];
+  const SEE_QUANT = [
+    'cuts-overlap',
+    'which-way-it-pushes',
+    'the-zero-point-under-cuts',
+    'the-velocity-scatter',
+    'answer-a-colleague',
+  ];
+  const SEE_ADV = [
+    'far-stars-need-to-be-bright',
+    'the-diagram-changes-shape',
+    'what-the-pack-already-cut',
+    'a-pack-that-gives-no-distance',
+    'say-what-the-sample-is',
+  ];
+  test('how far, and how sure? lists its steps at each depth and the quantitative path has no advanced step', () => {
+    const far = d => path('how-far-and-how-sure', d);
+    expect(far('core')).toHaveLength(8);
+    expect(far('quantitative')).toHaveLength(14);
+    expect(far('advanced')).toHaveLength(21);
+    for (const sid of FAR_QUANT) expect(far('quantitative')).toContain(sid);
+    for (const sid of FAR_ADV) {
+      expect(far('quantitative')).not.toContain(sid);
+      expect(far('advanced')).toContain(sid);
+    }
+    // The core student meets the low-signal question first; the others meet the interval with no far end first.
+    for (const d of ['quantitative', 'advanced'])
+      expect(far(d).indexOf('an-interval-with-no-far-end')).toBeLessThan(
+        far(d).indexOf('when-it-is-too-faint')
+      );
+  });
+  test('what Gaia does not see lists its steps at each depth and the quantitative path has no advanced step', () => {
+    const see = d => path('what-gaia-does-not-see', d);
+    expect(see('core')).toHaveLength(9);
+    expect(see('quantitative')).toHaveLength(14);
+    expect(see('advanced')).toHaveLength(19);
+    for (const sid of SEE_QUANT) expect(see('quantitative')).toContain(sid);
+    for (const sid of SEE_ADV) {
+      expect(see('quantitative')).not.toContain(sid);
+      expect(see('advanced')).toContain(sid);
+    }
+    for (const d of ['core', 'quantitative', 'advanced']) {
+      const p = see(d);
+      expect(p.indexOf('will-the-distance-move')).toBeLessThan(
+        p.indexOf('the-distance-before-and-after')
+      );
+      expect(p.indexOf('the-distance-before-and-after')).toBeLessThan(
+        p.indexOf('the-distance-moves')
+      );
+    }
+  });
+  test('the two retired steps name their successors, in both languages', () => {
+    const was = FAR_DEEP.retired['where-the-threshold-falls'];
+    expect(was.to).toBe('find-the-error-that-ends-the-distance');
+    expect(was.was.en).toBeTruthy();
+    expect(was.was.es).toBeTruthy();
+    const cut = SEE.retired['a-cut-on-parallax-over-error'];
+    expect(cut.to).toBe('the-distance-before-and-after');
+    expect(cut.was.es).toBeTruthy();
+    const ids = new Set([...all, ...SEE.steps].map(x => x.sid));
+    expect(ids.has('where-the-threshold-falls')).toBe(false);
+    expect(ids.has('a-cut-on-parallax-over-error')).toBe(false);
+  });
+  test('the lessons stage nothing behind the panels', () => {
+    for (const x of [FAR, SEE]) {
+      expect(x.canvas).toBe('quiet');
+      expect(x.steps.some(st => st.stage)).toBe(false);
+    }
+  });
+  test('the steps that ask the student to set or add something open before the answer', () => {
+    const open = sid => {
+      const st = step(sid);
+      const tool = st.tool;
+      return { ...tool.values, ...tool.start };
+    };
+    expect(step('commit-to-a-distance').tool.start.plx).toBe(0);
+    expect(D(open('commit-to-a-distance')).record.distance).toBeNull();
+    expect(open('find-the-error-that-ends-the-distance').err).toBe(0.02);
+    expect(open('commit-to-a-cut').mag).toBe(17.5);
+    expect(S(open('the-distance-before-and-after')).kept).toBe(993);
+    // The student text no longer pairs 2.5 kpc with 0.4 mas before the prediction, nor prints the shift.
+    const first = step('a-parallax-is-not-a-distance').body;
+    expect(first).not.toMatch(/2\.5 kpc|0\.4 mas/);
+    expect(step('when-it-is-too-faint').body).not.toMatch(/no far end/);
+    expect(step('commit-to-a-cut').body).not.toMatch(/faint/);
+    expect(step('the-distance-moves').body).not.toMatch(/2\.29|2\.32/);
+    expect(step('which-way-it-pushes').body).not.toMatch(/0\.43/);
+  });
+});
+
 describe('the steps', () => {
   test('the validators accept the readings the panels give and refuse others', () => {
     const d = D({ plx: 0.4, err: 0.05 }).record;
@@ -280,6 +395,14 @@ describe('the steps', () => {
     });
     bad('read-the-distance', { distance: 2.5, lo: 2.5, hi: 2.5 });
     bad('read-the-distance', { distance: 0.4, lo: 0.35, hi: 0.45 });
+    // The threshold: a corrected parallax of five times the error still gives a point distance; one step more does not.
+    const status = err => D({ plx: 0.4, err }).record.status;
+    expect(status(0.08)).not.toBe(status(0.09));
+    expect(status(0.09)).toBe(D({ plx: 0.1, err: 0.1 }).record.status);
+    ok('find-the-error-that-ends-the-distance', { error: 0.08 });
+    ok('find-the-error-that-ends-the-distance', { error: 0.09 - 0.005 });
+    bad('find-the-error-that-ends-the-distance', { error: 0.2 });
+    bad('find-the-error-that-ends-the-distance', { error: 0.04 });
     ok('the-relative-error', { relative: 12.5 });
     bad('the-relative-error', { relative: 8 });
     ok('an-interval-with-no-far-end', { lo: 5, hi: 20 });
@@ -370,6 +493,61 @@ describe('the steps', () => {
         SEE_DEEP.steps.length -
         1 // what-you-worked-out is the closing step of both lessons
     );
+  });
+});
+
+describe('the cut’s shift is judged from the student’s two readings with their intervals', () => {
+  const none = S({}).record;
+  const cut = S({ poe: 10 }).record;
+  const readings = {
+    before: none.distance,
+    beforeLo: none.interval.lo,
+    after: cut.distance,
+    afterHi: cut.interval.hi,
+  };
+  test('the readings the panel gives are accepted and the two intervals do not touch', () => {
+    ok('the-distance-before-and-after', readings);
+    expect(cut.interval.hi).toBeLessThan(none.interval.lo);
+  });
+  test('a shift read without the cut, or with the wrong ends, fails with the authored message', () => {
+    bad('the-distance-before-and-after', {
+      ...readings,
+      after: readings.before,
+    });
+    const same = step('the-distance-before-and-after').validate({
+      ...readings,
+      after: readings.before,
+    });
+    expect(same.message).toMatch(/second reading|same/);
+    bad('the-distance-before-and-after', {
+      ...readings,
+      afterHi: none.interval.hi,
+    });
+    bad('the-distance-before-and-after', {
+      ...readings,
+      beforeLo: none.interval.hi,
+    });
+    expect(
+      step('the-distance-before-and-after').validate({
+        ...readings,
+        afterHi: 2.332,
+      }).message
+    ).toMatch(/twice/);
+  });
+  test('judging the shift without the interval is met with its own feedback', () => {
+    const moves = step('the-distance-moves');
+    const miss = moves.misconceptions.map(m => m.option).sort();
+    expect(miss).toEqual([0, 1, 2]);
+    expect(moves.answer).toBe(3);
+  });
+  test('the prediction held before the readings is authored for the plausible wrong turn', () => {
+    const p = step('will-the-distance-move');
+    expect(p.reveal).toBe('the-distance-before-and-after');
+    expect(p.answer).toBe(1);
+    expect(p.misconceptions.length).toBeGreaterThan(0);
+    expect(
+      step('which-way-it-pushes').misconceptions.some(m => m.option === 1)
+    ).toBe(true);
   });
 });
 

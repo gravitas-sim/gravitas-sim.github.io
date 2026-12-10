@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1564 steps: 1049 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
-409 keep something, and 90 are prose.
-Of 220 prediction loops, 219 are returned to,
-216 produce a measurement before they are answered, and
+running integration, 1020 show a prescribed model result, 149 draw
+on a stored dataset, 897 put a self-contained panel beside the text,
+410 keep something, and 90 are prose.
+Of 221 prediction loops, 220 are returned to,
+217 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+216 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 472; 1059 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1513,29 +1513,31 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## How far, and how sure? (`how-far-and-how-sure`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, tick-a-checklist.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** gaia-distance.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** commit-to-a-distance → read-the-distance, why-the-interval-leans, try-the-controls, when-it-is-too-faint, a-negative-parallax, what-you-worked-out → read-the-distance.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:gaia-distance`, control gaia-distance/err, measures the distance at the likelihood's maximum and its 68 percent interval for a parallax and an error the student sets, and what the corrected parallax over its error supports (a distance, a lower limit with no far end, or a likelihood and no distance), evidence `none`, covered by `e2e/gaiaLesson.spec.js`.
 
 ## What Gaia does not see (`what-gaia-does-not-see`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** member, field.
+- **Objects the steps declare:** none.
 - **Instruments:** gaia-sample.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** commit-to-a-cut → read-what-is-left, which-stars-go, a-cut-on-parallax-over-error, the-distance-moves, not-gaias-selection, what-you-worked-out → read-what-is-left.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** commit-to-a-cut → read-what-is-left, which-stars-go → read-what-is-left; will-the-distance-move → the-distance-before-and-after, the-distance-moves, not-gaias-selection, what-you-worked-out → the-distance-before-and-after.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:gaia-sample`, control gaia-sample/mag, measures the stars each cut removes from NGC 2420's 993 Gaia stars, alone and in order, the stars and members left, and the cluster's distance with its statistical interval (no systematic floor, not validated against a published catalogue), evidence `none`, covered by `e2e/gaiaLesson.spec.js`.
 

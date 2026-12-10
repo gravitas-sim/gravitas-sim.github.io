@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 98, REVISED 75. Redesign: OPEN 99, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 53. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 96, REVISED 77. Redesign: OPEN 97, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 55. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -64,7 +64,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:goldilocks-question`                  | lesson      |   356 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          1 |
 | `investigation:gravity-assist`                       | lesson      |   351 | STRONG   | setup scenario          | REVISED   | REVIEWED CLEAR | NOT VERIFIED | -                                     |          1 |
 | `investigation:hohmann-transfer`                     | lesson      |   351 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT VERIFIED | -                                     |          2 |
-| `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:how-far-and-how-sure`                 | lesson      |   399 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:how-far-is-that-star`                 | lesson      |   404 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic star                        |          0 |
 | `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:how-fast-does-the-star-spin`          | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          0 |
@@ -157,7 +157,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:what-a-spectrum-is-made-of`           | lesson      |   378 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:what-a-telescope-resolves`            | lesson      |   409 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic double star or field (+1)   |          0 |
 | `investigation:what-does-plus-minus-claim`           | lesson      |   403 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic data with known truth       |          1 |
-| `investigation:what-gaia-does-not-see`               | lesson      |   399 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:what-gaia-does-not-see`               | lesson      |   399 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:what-is-a-gravitational-wave`         | lesson      |   353 | FOCUSED  | model-owned stage       | REVISED   | REVISED        | NOT VERIFIED | -                                     |          0 |
 | `investigation:what-is-a-measurement`                | lesson      |   403 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic data with known truth       |          1 |
 | `investigation:what-is-in-this-field`                | lesson      |   404 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | one synthetic frame                   |          1 |

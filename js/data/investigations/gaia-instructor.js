@@ -185,7 +185,7 @@ const CONTENT = {
       'Compare the mean zero point with the cuts on and off, and say why a single quoted value cannot stand in for the per-star correction.',
     ],
     assessment:
-      'Core: the prediction of half the dataset removed by G below 16, the counts at G below 15 (755 removed, 238 left), the faint end of the diagram, why parallax over error removes faint stars, and the two intervals that do not overlap (2.324 and 2.299 kpc). Quantitative: the overlap of cuts (189 alone, 5 after the limit), the direction of a cut’s push, the zero point under cuts, the velocity scatter, and the answer to a colleague. Advanced: completeness in distance, the diagram’s shape, the dataset’s own cut, the dataset that gives no distance, and the methods sentence with its labels.',
+      'Core: the prediction of half the dataset removed by G below 16, the counts at G below 15 (755 removed, 238 left), the faint end of the diagram, the prediction of which way a cut on parallax over error moves the distance, the two readings with their intervals (2.324 and 2.299 kpc) and whether the shift is larger than the interval. Quantitative: the overlap of cuts (189 alone, 5 after the limit), the direction of a cut’s push, the zero point under cuts, the velocity scatter, and the answer to a colleague. Advanced: completeness in distance, the diagram’s shape, the dataset’s own cut, the dataset that gives no distance, and the methods sentence with its labels.',
     modelNotes:
       'js/kernels/galactic/cuts.js (the cuts as selection objects, 154), astrometry.js (the cluster’s mean parallax and distance), zeropoint.js, js/gaiaField.js, js/gaiaWidgets.js, GAIA_WORKFLOWS.md. The dataset is gaia-dr3-ngc2420 version 1.1.0 (CC BY-NC 3.0 IGO, ESA/Gaia/DPAC; non-commercial). The cuts are the three a table carries, not a model of Gaia’s selection function.',
   },
@@ -226,9 +226,9 @@ const FLOW = {
       text: 'A magnitude limit removes the faint end of the diagram, and the counts say how many stars each cut takes.',
     },
     {
-      from: 'a-cut-on-parallax-over-error',
+      from: 'will-the-distance-move',
       to: 'the-distance-moves',
-      text: 'A cut on parallax over error removes faint stars and also moves the cluster’s distance outside its statistical interval.',
+      text: 'Students predict which way a cut on parallax over error moves the cluster’s distance, then read it with and without the cut and judge the shift against the intervals they read.',
     },
     {
       from: 'not-gaias-selection',
@@ -249,6 +249,8 @@ const EXPECTATIONS = {
   'what-gaia-does-not-see': {
     'read-what-is-left':
       'With G below 15 and every other cut off the cut removes 755 of the 993 stars and leaves 238.',
+    'the-distance-before-and-after':
+      'The distance is read twice: 2.324 kpc with its lower end 2.316 and no cut, and 2.299 kpc with its upper end 2.308 with parallax over error at least 10 (each within 0.002).',
     'the-distance-moves':
       'The cluster’s distance is 2.324 kpc (statistical interval 2.316 to 2.332) with no cut and 2.299 kpc (2.291 to 2.308) with parallax over error at least 10: the intervals do not overlap, and neither has a systematic floor.',
   },
@@ -274,4 +276,3 @@ export const INSTRUCTOR = {
   expectations: EXPECTATIONS,
   bands: BANDS,
 };
-
