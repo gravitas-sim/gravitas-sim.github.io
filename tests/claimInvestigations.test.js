@@ -4,7 +4,10 @@
 // value; the statistics the instruments rest on are checked against closed
 // forms and published values; the shared files and their per-lesson re-exports
 // agree. Cheap on purpose: seconds, no browser.
+import fs from 'node:fs';
+import path from 'node:path';
 import { INVESTIGATIONS } from '../js/data/investigations.js';
+import { lessonKey } from '../js/i18n/lesson.js';
 import {
   CASES,
   CLAIM_WIDGETS,
@@ -25,17 +28,25 @@ import {
 } from '../js/claimWidgets.js';
 import { EN_CLAIM } from '../js/i18n/en.claim.js';
 import { ES_CLAIM } from '../js/i18n/es.claim.js';
+import { ES_CLAIMSENTENCES } from '../js/i18n/es.claimSentences.js';
 import { withAllDepths } from '../js/investigations/depthAll.js';
 import * as EN from '../js/data/investigations/measurement-sequence.js';
 import * as ES from '../js/data/investigations/es/measurement-sequence.js';
 import * as DEEP from '../js/data/investigations/depth/measurement-sequence.js';
 import * as DEEP_ES from '../js/data/investigations/depth/es/measurement-sequence.js';
 
+const root = path.resolve(
+  path.dirname(new URL(import.meta.url).pathname),
+  '..'
+);
 const IDS = [
   'what-is-a-measurement',
   'what-does-plus-minus-claim',
   'when-the-method-must-refuse',
 ];
+const marksSeq = Array.from({ length: 31 }, (_, n) =>
+  n < 2 ? null : marksView({ blur: 4, n }).seX
+);
 const near = (got, want, tol) =>
   expect(Math.abs(got - want)).toBeLessThanOrEqual(tol);
 const lesson = id => INVESTIGATIONS.find(l => l.id === id);
@@ -302,10 +313,22 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
       sex: f5.seX,
       sey: f5.seY,
     });
-    ok('what-is-a-measurement', 'twenty-marks', {
+    // The student's own target and count decide the verdict; the page's table is the instrument's.
+    const first = target =>
+      marksSeq.findIndex((x, i) => i >= 20 && x <= target);
+    ok('what-is-a-measurement', 'marks-to-a-target', {
       sex: marks(20).seX,
-      factor: f5.seX / marks(20).seX,
+      target: 0.16,
+      n: first(0.16),
     });
+    const target = deeper('what-is-a-measurement', 'marks-to-a-target');
+    const at = (n, t, sex = marks(20).seX) =>
+      target.validate({ sex, target: t, n });
+    expect(at(first(0.15) - 1, 0.15).level).toBe('error');
+    expect(at(first(0.15) + 2, 0.15).level).toBe('warn');
+    expect(at(first(0.15), 0.15).level).toBe('ok');
+    expect(at(25, 0.1).level).toBe('warn');
+    expect(at(25, 0.3).level).toBe('warn');
     const t5 = marks(5, { truth: 1 });
     ok('what-is-a-measurement', 'reveal-the-truth', {
       err: t5.errX,
@@ -314,10 +337,21 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
     const b = marks(5, { blur: 8 });
     ok('what-is-a-measurement', 'a-blurrier-star', { sd: b.sdX, sex: b.seX });
     const o = marks(30, { offset: 1, truth: 1 });
-    ok('what-is-a-measurement', 'a-pointer-offset', {
+    ok('what-is-a-measurement', 'the-offset-pointer', {
+      mean: o.meanX,
       sex: o.seX,
       inse: o.errInSe,
     });
+    // An unbiased-sounding conclusion from a biased offset fails with the authored message.
+    const offset = deeper('what-is-a-measurement', 'the-offset-pointer');
+    const wrong = offset.validate({ mean: o.meanX, sex: o.seX, inse: 0.8 });
+    expect(wrong.level).toBe('error');
+    expect(wrong.message).toMatch(/offset to 1\.0/);
+    // The 25 to 30 marks that reach 0.15 pixel, from the student's own spread.
+    const want = deeper('what-is-a-measurement', 'marks-for-a-target');
+    expect(want.validate({ n: 28, sex: marks(28).seX }).level).toBe('ok');
+    expect(want.validate({ n: 10, sex: marks(10).seX }).level).toBe('error');
+    expect(want.validate({ n: 30, sex: marks(10).seX }).level).toBe('error');
   });
   test('What Does ± Claim?', () => {
     const one = cover({ case: 0, k: 1, repeats: 2000 });
@@ -383,11 +417,10 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
       marks(5).meanX,
       0.05
     );
-    near(
-      deeper('what-is-a-measurement', 'how-many-marks-by-hand').answer,
-      (0.8 / 0.1) ** 2,
-      0.5
-    );
+    // marks-for-a-target: the spread of five marks, squared over the target, lies in the accepted counts.
+    const needed = (marks(5).sdX / 0.15) ** 2;
+    expect(needed).toBeGreaterThan(25);
+    expect(needed).toBeLessThan(31);
     near(
       deeper('what-does-plus-minus-claim', 'the-binomial-by-hand').answer,
       100 * Math.sqrt((0.68 * 0.32) / 2000),
@@ -404,9 +437,9 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
       0.01
     );
     near(
-      deeper('when-the-method-must-refuse', 'the-95-percent-bound-by-hand')
+      deeper('when-the-method-must-refuse', 'the-99-percent-bound-by-hand')
         .answer,
-      lowerMass(3.84),
+      lowerMass(6.635),
       0.001
     );
     expect(
@@ -436,3 +469,87 @@ function erf(x) {
       Math.exp(-a * a);
   return s * y;
 }
+
+describe('predictions carry authored feedback, and every computed sentence is translated', () => {
+  const PREDICTIONS = {
+    'what-is-a-measurement': [
+      'predict-the-marks',
+      'predict-more-marks',
+      'predict-the-truth',
+      'predict-the-blurrier-star',
+    ],
+    'what-does-plus-minus-claim': [
+      'predict-one-sigma',
+      'predict-the-biased-instrument',
+      'predict-the-upper-limit',
+    ],
+    'when-the-method-must-refuse': [
+      'predict-the-mass',
+      'predict-the-line',
+      'predict-the-parabola',
+    ],
+  };
+  test.each(Object.entries(PREDICTIONS))(
+    '%s: every wrong option of every prediction has its own feedback line, in both languages',
+    (id, sids) => {
+      const es = {
+        'what-is-a-measurement': ES.WHAT_IS_A_MEASUREMENT,
+        'what-does-plus-minus-claim': ES.WHAT_DOES_PLUS_MINUS_CLAIM,
+        'when-the-method-must-refuse': ES.WHEN_THE_METHOD_MUST_REFUSE,
+      }[id];
+      for (const sid of sids) {
+        const at = lesson(id).steps.findIndex(s => s.sid === sid);
+        const step = lesson(id).steps[at];
+        expect(step.type).toBe('predict');
+        const wrong = step.options
+          .map((_, i) => i)
+          .filter(i => i !== step.answer);
+        const given = (step.misconceptions || []).map(m => m.option).sort();
+        expect(given).toEqual(wrong);
+        for (const m of step.misconceptions) {
+          expect(m.say.length).toBeGreaterThan(40);
+          expect(m.say).not.toMatch(/\b(the answer is|correct answer)\b/i);
+        }
+        expect(es.steps[at].misconceptions).toHaveLength(wrong.length);
+      }
+    }
+  );
+  test('every validate message of the three lessons has a Spanish sentence', () => {
+    const read = f => fs.readFileSync(path.join(root, f), 'utf8');
+    const main = read('js/data/investigations/measurement-sequence.js');
+    const depth = read('js/data/investigations/depth/measurement-sequence.js');
+    const cut = (s, a, b) => s.slice(s.indexOf(a), s.indexOf(b));
+    const parts = [
+      cut(main, 'export const WHAT_IS_A_MEASUREMENT = {', 'const SP ='),
+      cut(
+        depth,
+        'export const WHAT_IS_A_MEASUREMENT_DEEPER',
+        'export const HOW_FAR'
+      ),
+    ];
+    let count = 0;
+    for (const part of parts) {
+      const re = /message:\s*(?:\n\s*)?'((?:[^'\\]|\\.)*)'/g;
+      let m;
+      while ((m = re.exec(part))) {
+        count += 1;
+        const text = m[1].replace(/\\'/g, "'");
+        expect(ES_CLAIMSENTENCES[lessonKey(text)]).toBeTruthy();
+      }
+    }
+    expect(count).toBeGreaterThan(40);
+  });
+  test("the table of standard errors in the lesson files is the instrument's", () => {
+    const src = fs.readFileSync(
+      path.join(root, 'js/data/investigations/measurement-sequence.js'),
+      'utf8'
+    );
+    const at = src.indexOf('const SE4 = [');
+    const table = src
+      .slice(at, src.indexOf('];', at))
+      .match(/[0-9]\.[0-9]+/g)
+      .map(Number);
+    expect(table).toHaveLength(29);
+    table.forEach((x, i) => near(x, marksSeq[i + 2], 0.0006));
+  });
+});

@@ -28,10 +28,12 @@ const STAGE = {
   fit: true,
   stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
 };
-const FM = (values = {}, hide = ['offset', 'truth']) => ({
+/** The marking instrument; `start` is where it opens when that differs from the state the step checks (D-R4-320-01). */
+const FM = (values = {}, hide = ['offset', 'truth'], start = null) => ({
   id: 'frame-marks',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
 const CR = (values = {}, hide = ['case', 'form', 'rate', 'repeats']) => ({
   id: 'coverage-repeats',
@@ -43,6 +45,52 @@ const PR = (values = {}, hide = ['terms']) => ({
   values,
   hide,
 });
+/** A field read from the instrument row `tool` by Take reading (a reading with its provenance, not a typed number). */
+const TAKE = (id, label, tool, extra = {}) => ({
+  id,
+  label,
+  source: { tool },
+  ...extra,
+});
+/** Standard error of x for 2 to 30 marks at a width of 4 pixels (marksView, recomputed in tests/claimInvestigations.test.js). */
+const SE4 = [
+  null,
+  null,
+  0.243,
+  0.178,
+  0.31,
+  0.357,
+  0.36,
+  0.306,
+  0.266,
+  0.238,
+  0.26,
+  0.246,
+  0.227,
+  0.244,
+  0.226,
+  0.211,
+  0.197,
+  0.2,
+  0.188,
+  0.178,
+  0.174,
+  0.168,
+  0.173,
+  0.165,
+  0.158,
+  0.152,
+  0.146,
+  0.141,
+  0.149,
+  0.146,
+  0.141,
+];
+/** The first number of marks from 20 up whose standard error reaches `target`, or 0 when none of the 30 does. */
+const firstMarks = target => {
+  const n = SE4.findIndex((x, i) => i >= 20 && x <= target);
+  return n < 0 ? 0 : n;
+};
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
@@ -64,6 +112,7 @@ export const WHAT_IS_A_MEASUREMENT = {
   prerequisites: [],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Say why five marks of one star are five different numbers, and that the spread belongs to the marking and is not a mistake',
     'Read the mean of the marks and its standard error from the spread and the number of marks',
@@ -73,14 +122,15 @@ export const WHAT_IS_A_MEASUREMENT = {
   steps: [
     {
       sid: 'a-star-on-a-frame',
-      stage: STAGE,
       type: 'read',
       title: 'One star, marked again and again',
       body: `A measurement of where a star is begins with a mark on a picture.
-             The frame below is <strong>synthetic</strong>: a star was put at a
+             The frame in the instrument is <strong>synthetic</strong>: a star was put at a
              position we chose, blurred the way a telescope blurs it, and given
-             a little sky noise. Each cross is one mark, the place a careful
-             person would put the center of the blurred spot.
+             a little sky noise. The marks are <strong>made for you</strong>, by a
+             program that places each one the way a careful person would put the
+             center of the blurred spot. What you decide is how many marks to
+             take, how blurred the star is, and when to stop.
              \n\nBecause we made the frame, we know where the star really is.
              A real frame never tells you that. The truth is hidden for now.
              Five marks are shown, each as its position in pixels (x, y) in the
@@ -89,7 +139,6 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     {
       sid: 'predict-the-marks',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-the-spread',
       title: 'Will the marks agree?',
@@ -103,6 +152,23 @@ export const WHAT_IS_A_MEASUREMENT = {
         'scattered only if the frame is poor',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'careful-means-identical',
+          option: 0,
+          say: 'Care narrows where a mark lands. It does not remove the blur: a spot several pixels wide has no single pixel that is its center, so two careful marks seldom land in the same place.',
+        },
+        {
+          id: 'scatter-means-mistakes',
+          option: 2,
+          say: 'A mistake would be a cross placed on something other than the star. Look at whether any cross sits away from the spot: they all sit on it, and they still differ.',
+        },
+        {
+          id: 'only-a-poor-frame',
+          option: 3,
+          say: 'A poorer frame changes how large the scatter is. It does not decide whether there is any: even a sharp frame leaves careful marks a little apart.',
+        },
+      ],
       hints: ['Look at where the crosses sit on the blurred spot.'],
       because:
         'Scattered a little. The star is a blur several pixels wide, so even a careful mark lands a little to one side or the other, and no single mark is the truth. The spread is a property of the marking. The next step measures it.',
@@ -110,21 +176,18 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     {
       sid: 'read-the-spread',
-      stage: STAGE,
       type: 'measure',
       title: 'The mean and the spread',
-      body: `With <strong>5</strong> marks, read the <strong>mean</strong> x
+      body: `Set <strong>How many marks</strong> to 5. Then read the <strong>mean</strong> x
              position and the <strong>spread</strong> of the x marks, their
              standard deviation. The mean is the best single position the marks
              give; the spread says how far one mark typically lies from it.`,
       fields: [
-        { id: 'mean', label: 'Mean x', unit: 'px', want: '31.1' },
-        {
-          id: 'sd',
-          label: 'Spread of x (standard deviation)',
+        TAKE('mean', 'Mean x', 'meanX', { unit: 'px', want: '31.1' }),
+        TAKE('sd', 'Spread of x (standard deviation)', 'sdX', {
           unit: 'px',
           want: '0.80',
-        },
+        }),
       ],
       validate: v => {
         if (![v.mean, v.sd].every(Number.isFinite)) return null;
@@ -141,20 +204,20 @@ export const WHAT_IS_A_MEASUREMENT = {
             'Set “How many marks” to 5 and read “Mean x position” and “Spread of the x marks”.',
         };
       },
-      tool: FM({ n: 5, blur: 4 }),
+      tool: FM({ n: 5, blur: 4 }, undefined, { n: 3 }),
     },
     {
       sid: 'the-standard-error',
-      stage: STAGE,
       type: 'measure',
       title: 'How well is the mean known?',
       body: `The mean of five marks is better known than any one of them. The
              <strong>standard error</strong> says by how much: it is the spread
-             divided by the square root of the number of marks. Read it for
-             the x marks and for the y marks.`,
+             of the marks scaled down by an amount that depends on how many
+             marks there are. With <strong>How many marks</strong> at 5, read it for the
+             x marks and for the y marks.`,
       fields: [
-        { id: 'sex', label: 'Standard error of x', unit: 'px', want: '0.36' },
-        { id: 'sey', label: 'Standard error of y', unit: 'px', want: '0.34' },
+        TAKE('sex', 'Standard error of x', 'seX', { unit: 'px', want: '0.36' }),
+        TAKE('sey', 'Standard error of y', 'seY', { unit: 'px', want: '0.34' }),
       ],
       validate: v => {
         if (![v.sex, v.sey].every(Number.isFinite)) return null;
@@ -171,13 +234,12 @@ export const WHAT_IS_A_MEASUREMENT = {
             'Read the rows “Standard error of x” and “Standard error of y” with 5 marks.',
         };
       },
-      tool: FM({ n: 5, blur: 4 }),
+      tool: FM({ n: 5, blur: 4 }, undefined, { n: 3 }),
     },
     {
       sid: 'predict-more-marks',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'twenty-marks',
+      reveal: 'marks-to-a-target',
       title: 'What do more marks buy?',
       body: `You will mark the star twenty times instead of five, which is four
              times as many marks.`,
@@ -189,96 +251,156 @@ export const WHAT_IS_A_MEASUREMENT = {
         'fall to zero, given enough marks',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'care-fixes-the-mean',
+          option: 0,
+          say: 'Each mark is as careful as before, but the standard error describes the mean of the marks, not one mark. A mean of more marks wanders less than a mean of few.',
+        },
+        {
+          id: 'gain-is-in-proportion',
+          option: 2,
+          say: 'Four times the marks do help, but not four times as much: each added mark buys a little less than the one before. Compare the fall you read at twenty marks with this prediction.',
+        },
+        {
+          id: 'enough-marks-reach-zero',
+          option: 3,
+          say: 'More marks narrow the wander of the mean without limit in number but never to nothing: every mark still carries its own spread. See how far twenty marks go.',
+        },
+      ],
       hints: [
-        'The standard error is the spread divided by the square root of the number of marks.',
+        'Compare the standard error you read for 5 marks with what you expect from a mean that has four times as many marks behind it.',
       ],
       because:
-        'About half. Four times the marks is a factor of two in the square root, so the standard error falls to about half. The next step measures it.',
+        'About half. The standard error is the spread divided by the square root of the number of marks, and four times the marks is a factor of two in that square root. The next step measures it.',
       tool: FM({ n: 5, blur: 4 }),
     },
     {
-      sid: 'twenty-marks',
-      stage: STAGE,
+      sid: 'marks-to-a-target',
       type: 'measure',
-      title: 'Twenty marks',
-      body: `Set <strong>How many marks</strong> to 20. Read the standard error of
-             x again, and work out how many times smaller it is than the
-             standard error with five marks (0.36&nbsp;px).`,
+      title: 'Twenty marks, then a target',
+      body: `Set <strong>How many marks</strong> to 20 and read the standard error of x.
+             Then choose a <strong>target</strong> for the standard error of x, a little below
+             what 20 marks gave, anywhere from 0.145 to 0.17&nbsp;px, and add marks until the standard error is at or below it. Record the target
+             you chose and the number of marks at which you stopped. The frame allows at most 30 marks.`,
       fields: [
-        {
-          id: 'sex',
-          label: 'Standard error of x, 20 marks',
+        TAKE('sex', 'Standard error of x, 20 marks', 'seX', {
           unit: 'px',
           want: '0.17',
+        }),
+        {
+          id: 'target',
+          label: 'Your target for the standard error of x',
+          unit: 'px',
+          want: '0.16',
         },
         {
-          id: 'factor',
-          label: 'How many times smaller than with 5 marks',
+          id: 'n',
+          label: 'Number of marks at which you stopped',
           unit: '',
-          want: '2.06',
+          want: '24',
         },
       ],
       validate: v => {
-        if (![v.sex, v.factor].every(Number.isFinite)) return null;
-        if (near(v.sex, 0.17, 0.02) && near(v.factor, 2.06, 0.2)) {
+        if (![v.sex, v.target, v.n].every(Number.isFinite)) return null;
+        if (!near(v.sex, 0.17, 0.02)) {
           return {
-            level: 'ok',
+            level: 'error',
             message:
-              'The standard error fell by a factor of about two, as four times the marks predicts. The factor is not exactly two because twenty marks have their own spread, a little different from five.',
+              'Set “How many marks” to 20 and read “Standard error of x” first.',
+          };
+        }
+        if (v.target < 0.145 || v.target > 0.17) {
+          return {
+            level: 'warn',
+            message:
+              'Choose a target between 0.145 and 0.17 pixel: a little below what 20 marks gave, and no count of the 30 the frame allows goes much below 0.14.',
+          };
+        }
+        const first = firstMarks(v.target);
+        if (
+          !Number.isInteger(v.n) ||
+          v.n < 20 ||
+          v.n > 30 ||
+          SE4[v.n] > v.target
+        ) {
+          return {
+            level: 'error',
+            message:
+              'That many marks do not reach your target. Set “How many marks” to your count, read “Standard error of x”, and add marks until it is at or below the target.',
+          };
+        }
+        if (v.n > first) {
+          return {
+            level: 'warn',
+            message:
+              'Your target was already met with fewer marks. Stopping when the target is met saves marks, and marks cost effort.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Set “How many marks” to 20, read “Standard error of x”, then divide 0.36 by it.',
+            'You stopped at the first count that meets your target. Twenty marks brought the standard error to about half of its value with five: four times the marks is a factor of two. Each further step down costs more marks than the last.',
         };
       },
       tool: FM({ n: 20, blur: 4 }),
     },
     {
       sid: 'predict-the-truth',
-      stage: STAGE,
       type: 'predict',
       reveal: 'reveal-the-truth',
       title: 'Where is the star really?',
       body: `Back to <strong>5</strong> marks. The star's true position is hidden.
-             Your mean is a good estimate of it, but it is only an estimate.`,
+             The mean of the marks is an estimate of it, and nothing in the panel says yet how good.`,
       prompt: 'When the truth is shown, it will lie&hellip;',
       options: [
         'exactly at the mean of the marks',
-        'close to the mean, typically within about one or two standard errors of it, but not exactly on it',
+        'close to the mean, but not exactly on it',
         'at the first mark, which was made before the others could influence it',
         'anywhere in the frame, because five marks say nothing about it',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'mean-is-the-truth',
+          option: 0,
+          say: 'A mean of marks that scatter is an estimate with a standard error of its own, which you read. An error of exactly zero would need that standard error to be zero.',
+        },
+        {
+          id: 'the-first-mark',
+          option: 2,
+          say: 'The first mark is one draw from the same scatter as the rest. Being first gives it no extra authority, and one mark is less well known than the mean of five.',
+        },
+        {
+          id: 'marks-say-nothing',
+          option: 3,
+          say: 'Five marks do say something: every one sits on the star’s spot, and their mean has a standard error you have read. The truth is not free to be anywhere.',
+        },
+      ],
       hints: [
         'What did the standard error say about how far the mean wanders?',
       ],
       because:
-        'Close, but not exactly on it. The standard error is how far the mean typically lies from the truth, so the truth should sit within about one or two of them. The next step shows it.',
+        'Close, but not exactly on it. For marks that scatter at random about the truth, with no offset, the standard error is how far the mean typically lies from it. How close this mean is, in standard errors, is the next measurement.',
       tool: FM({ n: 5, blur: 4 }),
     },
     {
       sid: 'reveal-the-truth',
-      stage: STAGE,
       type: 'measure',
       title: 'The true position',
-      body: `The dashed ring now marks the star's <strong>true</strong> position. Read
+      body: `Switch <strong>The true position</strong> to shown: a dashed ring marks the
+             star's <strong>true</strong> position. Read
              the error of your mean in x (the mean minus the truth), and that
              error in units of the standard error.`,
       fields: [
-        {
-          id: 'err',
-          label: 'Error of the mean in x (mean minus truth)',
+        TAKE('err', 'Error of the mean in x (mean minus truth)', 'errX', {
           unit: 'px',
           want: '-0.30',
-        },
-        {
-          id: 'inse',
-          label: 'That error in standard errors',
+        }),
+        TAKE('inse', 'That error in standard errors', 'errSe', {
           unit: '',
           want: '-0.84',
-        },
+        }),
       ],
       validate: v => {
         if (![v.err, v.inse].every(Number.isFinite)) return null;
@@ -286,7 +408,7 @@ export const WHAT_IS_A_MEASUREMENT = {
           return {
             level: 'ok',
             message:
-              'The mean is 0.3 pixel left of the truth, which is less than one standard error. The sign matters: the mean is below the truth. The truth was inside the range the standard error describes, as the prediction said.',
+              'The mean is 0.3 pixel left of the truth, which is less than one standard error. The sign matters: the mean is below the truth. The truth was inside the range the standard error describes.',
           };
         }
         return {
@@ -295,20 +417,56 @@ export const WHAT_IS_A_MEASUREMENT = {
             'Show the truth, then read “Error of the mean in x” and “That error in standard errors”, with 5 marks and the sign shown.',
         };
       },
-      tool: FM({ n: 5, blur: 4, truth: 1 }, ['offset']),
+      tool: FM({ n: 5, blur: 4, truth: 1 }, ['offset'], { truth: 0 }),
+    },
+    {
+      sid: 'predict-the-blurrier-star',
+      type: 'predict',
+      reveal: 'a-blurrier-star',
+      title: 'A blurrier night',
+      body: `A different night, the same star, but the seeing is worse and the
+             spot is <strong>twice as wide</strong>: 8 pixels instead of 4. Five marks
+             are made again, as carefully as before. Do not change the instrument yet.`,
+      prompt:
+        'Compared with the 4 pixel night, the standard error of x will be&hellip;',
+      options: [
+        'about the same, because the number of marks is the same',
+        'about twice as large',
+        'about four times as large',
+        'smaller, because a wider spot gives more light to aim at',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'only-the-count-matters',
+          option: 0,
+          say: 'The number of marks is one thing the standard error depends on. The spread of the marks is the other, and a different night can change it.',
+        },
+        {
+          id: 'square-of-the-width',
+          option: 2,
+          say: 'A wider spot is harder to place, but whether the scatter grows with the width, or faster than the width, is what the next step reads: compare it with your prediction.',
+        },
+        {
+          id: 'more-light-is-sharper',
+          option: 3,
+          say: 'A wider spot spreads the same light over more pixels, so there is no sharper peak to aim at. The marks land further apart, not closer.',
+        },
+      ],
+      hints: ['What does a wider spot do to where a careful mark lands?'],
+      because:
+        'About twice as large. The scatter of a mark follows the width of the spot, so twice the width gives about twice the spread, and the same number of marks gives a mean known about half as well. The next step measures it.',
+      tool: FM({ n: 5, blur: 4 }),
     },
     {
       sid: 'a-blurrier-star',
-      stage: STAGE,
       type: 'measure',
       title: 'A star twice as blurred',
-      body: `A different night, the same star, but the seeing is worse and the
-             spot is <strong>twice as wide</strong>. Set <strong>Width of the
-             star</strong> to 8 pixels, with 5 marks, and read the spread and the
-             standard error of x.`,
+      body: `Set <strong>Width of the star</strong> to 8 pixels, with 5 marks, and
+             read the spread and the standard error of x.`,
       fields: [
-        { id: 'sd', label: 'Spread of x', unit: 'px', want: '1.60' },
-        { id: 'sex', label: 'Standard error of x', unit: 'px', want: '0.71' },
+        TAKE('sd', 'Spread of x', 'sdX', { unit: 'px', want: '1.60' }),
+        TAKE('sex', 'Standard error of x', 'seX', { unit: 'px', want: '0.71' }),
       ],
       validate: v => {
         if (![v.sd, v.sex].every(Number.isFinite)) return null;
@@ -325,11 +483,10 @@ export const WHAT_IS_A_MEASUREMENT = {
             'Set “Width of the star” to 8 pixels and “How many marks” to 5, then read the spread and the standard error of x.',
         };
       },
-      tool: FM({ n: 5, blur: 8 }),
+      tool: FM({ n: 5, blur: 8 }, undefined, { blur: 4 }),
     },
     {
       sid: 'why-it-doubled',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Why did both numbers double?',
@@ -357,7 +514,6 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     {
       sid: 'what-you-would-report',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -370,16 +526,15 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `Careful marks of one star differ, because the spot is blurred, and the
              spread of the marks says how precisely a mark can be made. The
              mean of the marks is the best estimate they give, and its standard
              error, the spread over the square root of the number of marks,
-             says how near the truth the mean typically lies. More marks lower
+             says how near the truth the mean typically lies, for unbiased marks. More marks lower
              it slowly: four times the marks halve it. A blurrier picture raises
-             it. Here the truth was known, so we could see the mean land within one standard error of it. The next
+             it. Here the truth was known, so we could see how far the mean landed from it, in standard errors. The next
              investigation asks what a stated "plus or minus" claims, and how
              to check a claim like that.`,
       tool: FM({ n: 5, blur: 4 }),
@@ -405,6 +560,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   prerequisites: ['what-is-a-measurement'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Say what coverage means: of many repeats of a measurement, the share whose stated interval holds the true value',
     'Check a stated one-sigma and two-sigma claim against a seeded ensemble of repeats',
@@ -414,14 +570,13 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   steps: [
     {
       sid: 'a-claim-to-check',
-      stage: STAGE,
       type: 'read',
       title: 'A claim you can check',
       body: `A measurement is reported as a value with an interval: “10.0
              ± 1.0”. If the interval is a <strong>one-sigma</strong>
-             claim, it says that, over many repeats of the measurement, about
-             two repeats in three would put the true value inside their own
-             interval.
+             claim, it is a claim about <em>repeats</em>: over many repeats of the
+             measurement, a certain share of them would put the true value inside
+             their own interval, and the claim says which share.
              \n\nThat claim can be checked, because here the data are
              <strong>synthetic</strong> and the true value is known (10.0). The
              picture shows the first forty of a seeded ensemble of repeats:
@@ -431,7 +586,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'predict-one-sigma',
-      stage: STAGE,
       type: 'predict',
       reveal: 'coverage-at-one-sigma',
       title: 'How many repeats hold the truth?',
@@ -446,6 +600,23 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
         'half (50 percent)',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'one-sigma-is-two-sigma',
+          option: 1,
+          say: 'Nineteen in twenty needs a wider interval than one sigma either side of each repeat’s value. Count with the interval as stated first, and widen it afterwards.',
+        },
+        {
+          id: 'honest-means-never-wrong',
+          option: 2,
+          say: 'An honest claim is not one that never fails. The stated sigma matches the real scatter, and a repeat whose value happens to land far from the truth has an interval that misses it: some repeats must miss.',
+        },
+        {
+          id: 'half-hold-the-truth',
+          option: 3,
+          say: 'Half is too few. Each interval reaches one full scatter either side of its repeat’s value, and a repeat’s value lies within one scatter of the truth more often than it lies outside.',
+        },
+      ],
       hints: [
         'Think of the normal curve: how much of it lies within one sigma of the center?',
       ],
@@ -455,7 +626,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'coverage-at-one-sigma',
-      stage: STAGE,
       type: 'measure',
       title: 'Count the repeats that hold the truth',
       body: `With the interval at <strong>±1 σ</strong> and 2000 repeats, read how
@@ -489,7 +659,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'coverage-at-two-sigma',
-      stage: STAGE,
       type: 'measure',
       title: 'Widen the interval',
       body: `Widen the interval to <strong>±2 σ</strong>. Read the count and the
@@ -526,7 +695,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'predict-the-biased-instrument',
-      stage: STAGE,
       type: 'predict',
       reveal: 'biased-coverage',
       title: 'A small plus-or-minus from a biased instrument',
@@ -542,6 +710,23 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
         'higher than two thirds, because its interval is smaller',
       ],
       answer: 2,
+      misconceptions: [
+        {
+          id: 'matching-sigma-means-honest',
+          option: 0,
+          say: 'The stated sigma matches the scatter, so the claim is honest about scatter. The offset is not scatter: every repeat is shifted the same way, and the interval moves with the repeat.',
+        },
+        {
+          id: 'two-sigma-share',
+          option: 1,
+          say: 'Nineteen in twenty is what a two-sigma interval holds for an instrument with no offset. This interval is one sigma wide, and this instrument has an offset.',
+        },
+        {
+          id: 'small-is-safe',
+          option: 3,
+          say: 'A small interval is not a safer one: it is a narrower target. The truth has to fall inside it, and a narrow interval shifted off the truth leaves the truth outside.',
+        },
+      ],
       hints: [
         'Compare the offset, 0.4, with the half-width of the interval, 0.3.',
       ],
@@ -556,7 +741,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'biased-coverage',
-      stage: STAGE,
       type: 'measure',
       title: 'Count them',
       body: `Read the share of the repeats that hold the truth at <strong>±1
@@ -589,7 +773,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'what-a-small-error-bar-says',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What does a small error bar say?',
@@ -624,16 +807,17 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'an-asymmetric-interval',
-      stage: STAGE,
       type: 'measure',
       title: 'An interval that is not symmetric',
       body: `A star's parallax is 3.0&nbsp;mas, measured to ±0.9&nbsp;mas, and its
              distance in parsecs is 1000 divided by the parallax. The interval on
              the parallax, carried through that division, is
              <strong>not symmetric</strong> about the distance: it runs further
-             above than below. Choose the <strong>asymmetric</strong> form at ±1 σ and read the
-             coverage, and how many repeats had no upper end at all, because
-             their parallax interval reached zero.`,
+             above than below. A parallax interval that reaches zero has no
+             finite distance at its edge, because 1000 divided by zero is not a
+             number, so that repeat’s distance interval has no upper end. Choose the
+             <strong>asymmetric</strong> form at ±1 σ and read the
+             coverage, and how many repeats had no upper end at all.`,
       fields: [
         {
           id: 'share',
@@ -671,7 +855,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'the-symmetric-shortcut',
-      stage: STAGE,
       type: 'measure',
       title: 'The symmetric shortcut',
       body: `A shortcut states the distance with a symmetric error bar instead, the
@@ -707,7 +890,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'predict-the-upper-limit',
-      stage: STAGE,
       type: 'predict',
       reveal: 'upper-limit-coverage',
       title: 'When nothing is seen well enough to measure',
@@ -724,6 +906,23 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
         'about half, because the limit is a one-sided bound',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'one-sigma-share',
+          option: 1,
+          say: 'Two thirds belongs to a one-sigma interval on a measured value. An upper limit is a different claim: a bound built to lie above the true rate in at least its stated share of repeats.',
+        },
+        {
+          id: 'exactly-the-level',
+          option: 2,
+          say: 'Counts are whole numbers, so the limit takes only certain values and the share cannot be tuned to a round figure; and 2000 repeats add a wobble of their own.',
+        },
+        {
+          id: 'one-sided-means-half',
+          option: 3,
+          say: 'A one-sided bound that claims 95 percent is not a coin toss: it is built to lie above the true rate in far more than half of the repeats.',
+        },
+      ],
       hints: [
         'The limit is built so that it holds the truth at least 95 times in 100.',
       ],
@@ -738,7 +937,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'upper-limit-coverage',
-      stage: STAGE,
       type: 'measure',
       title: 'Check the limit',
       body: `Read the coverage of the upper limits at a true rate of
@@ -780,7 +978,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'what-would-prove-it-wrong',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -793,7 +990,6 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A stated one-sigma interval is a claim about repeats: it should hold the
@@ -831,6 +1027,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
   prerequisites: ['what-does-plus-minus-claim'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
   objectives: [
     'Say what a profile is: the best fit left when one parameter is held at each trial value',
     'Find that data which fix only a product of two parameters give a lower bound on one of them and no upper bound',
@@ -840,7 +1037,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
   steps: [
     {
       sid: 'a-product-not-two-numbers',
-      stage: STAGE,
       type: 'read',
       title: 'Two parameters, one measurement',
       body: `The wobble of a star measures the pull of an unseen planet along
@@ -857,7 +1053,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'predict-the-mass',
-      stage: STAGE,
       type: 'predict',
       reveal: 'try-a-mass',
       title: 'What do the data say about the mass?',
@@ -871,6 +1066,23 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
         'anything at all: the data say nothing about it',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'product-is-the-mass',
+          option: 0,
+          say: 'That is the product of the mass and the sine of the tilt, and the tilt has not been measured, so the product is not the mass.',
+        },
+        {
+          id: 'product-error-bar-is-the-range',
+          option: 2,
+          say: 'That range is the product’s error bar moved onto the mass, which treats the tilt as known to be edge on. Nothing in the data says so.',
+        },
+        {
+          id: 'nothing-is-known',
+          option: 3,
+          say: 'The data say something: a sine never exceeds 1, so some masses are ruled out. The next steps find which.',
+        },
+      ],
       hints: [
         'If s can be anything up to 1, what does that do to m = 0.85 ÷ s?',
       ],
@@ -880,7 +1092,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'try-a-mass',
-      stage: STAGE,
       type: 'measure',
       title: 'Try a mass of 2 Jupiter masses',
       body: `Set the trial mass to <strong>2.0</strong> and read the tilt that fits
@@ -908,12 +1119,10 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'try-a-small-mass',
-      stage: STAGE,
       type: 'measure',
       title: 'Try a mass of 0.5',
-      body: `Now set the trial mass to <strong>0.5</strong>, below the product. The tilt
-             cannot exceed 1, so it cannot help. Read the best tilt and the
-             chi-square.`,
+      body: `Now set the trial mass to <strong>0.5</strong>, below the product.
+             Read the best tilt and the chi-square, and look at the profile at that mass.`,
       fields: [
         { id: 's', label: 'Best tilt, the sine s', unit: '', want: '1.000' },
         { id: 'chi', label: 'Chi-square of that fit', unit: '', want: '34.0' },
@@ -936,7 +1145,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'the-lower-limit',
-      stage: STAGE,
       type: 'measure',
       title: 'The smallest mass the data allow',
       body: `The profile shows the chi-square of the best fit at each trial mass,
@@ -975,7 +1183,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'is-there-a-largest-mass',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Is there a largest mass?',
@@ -1005,7 +1212,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'what-to-report',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What goes in the paper?',
@@ -1039,7 +1245,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'predict-the-line',
-      stage: STAGE,
       type: 'predict',
       reveal: 'fit-the-line',
       title: 'A straight line through six points',
@@ -1057,6 +1262,23 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
         '100, because the points scatter',
       ],
       answer: 1,
+      misconceptions: [
+        {
+          id: 'best-fit-is-zero',
+          option: 0,
+          say: 'A best fit has the smallest chi-square it can have, not zero: the points still scatter by their error bars about the true line.',
+        },
+        {
+          id: 'grows-with-points',
+          option: 2,
+          say: 'Six is the number of points. The reduced chi-square divides by the degrees of freedom, so it does not grow with the number of points.',
+        },
+        {
+          id: 'scatter-is-large',
+          option: 3,
+          say: 'The error bars already count the scatter: each point is compared with its own error bar. A model that describes the data leaves misses of about one error bar, not many.',
+        },
+      ],
       hints: [
         'Each point should miss the model by about its own error bar, and the chi-square sums the squares of those misses.',
       ],
@@ -1066,7 +1288,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'fit-the-line',
-      stage: STAGE,
       type: 'measure',
       title: 'Fit the line',
       body: `The line is fitted by weighted least squares, and the fit states a slope
@@ -1105,7 +1326,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'refuse-or-report',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What should the analysis say?',
@@ -1138,8 +1358,46 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
       tool: PR({ case: 1, terms: 2 }, ['case', 'mass', 'terms']),
     },
     {
+      sid: 'predict-the-parabola',
+      type: 'predict',
+      reveal: 'a-model-that-fits',
+      title: 'One more term',
+      body: `The line was refused. Fit the same six points with a
+             <strong>parabola</strong>, a curve with a squared term as well as a
+             line. Do not change the fit yet.`,
+      prompt:
+        'Compared with the line, the reduced chi-square of the parabola will be&hellip;',
+      options: [
+        'still near 7.6, because the points are the same six points',
+        'far smaller, near 1 or below',
+        'larger, because a parabola has one more thing to go wrong',
+        '0, because a parabola can pass through every point',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'same-points-same-misfit',
+          option: 0,
+          say: 'The points are the same, but the model is not: the misses are measured from the curve, and a curve that follows the points leaves smaller misses than a line that does not.',
+        },
+        {
+          id: 'more-terms-fit-worse',
+          option: 2,
+          say: 'More freedom cannot make the best fit worse: a line is a parabola whose squared term is zero, so the best parabola fits at least as well.',
+        },
+        {
+          id: 'three-terms-hit-every-point',
+          option: 3,
+          say: 'A parabola has three adjustable numbers and there are six points, so it cannot pass through all of them. Some misses remain, and the reduced chi-square divides by the three degrees of freedom left.',
+        },
+      ],
+      hints: ['Look at the shape of the points around the line in the plot.'],
+      because:
+        'Far smaller. The points curve, and a curve can follow them, so the misses fall to about the size of the error bars or below. The next step fits it.',
+      tool: PR({ case: 1, terms: 2 }, ['case', 'mass', 'terms']),
+    },
+    {
       sid: 'a-model-that-fits',
-      stage: STAGE,
       type: 'measure',
       title: 'A model with one more term',
       body: `Change the fit to a <strong>parabola</strong> (three terms). Read the reduced
@@ -1172,7 +1430,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'what-would-you-refuse',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -1186,7 +1443,6 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `Data that fix only a product give a lower bound on one factor and none
@@ -1806,8 +2062,6 @@ const CBD = (values = {}, hide = []) => ({
   values,
   hide,
 });
-/** A field read by Take reading from the instrument row `tool` (a reading, not a typed number). */
-const TAKE = (id, label, tool) => ({ id, label, source: { tool } });
 
 export const WHICH_SURFACE_IS_OLDER = {
   id: 'which-surface-is-older',

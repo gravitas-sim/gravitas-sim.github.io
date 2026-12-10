@@ -865,18 +865,20 @@
       "leakFree": true
     },
     "what-is-a-measurement": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-is-a-measurement",
       "object": "panel:frame-marks",
       "control": "frame-marks/n",
       "quantity": "the standard error of the mean of the marks of one star, which falls as the number of marks grows",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-more-marks", "twenty-marks"],
+      "loop": ["predict-more-marks", "marks-to-a-target"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How many marks to take and when to stop: the student chooses a target for the standard error and the number of marks that first meets it (too few is refused, more than needed is told fewer were enough), reads the width of the star at a second setting after predicting it, and at depth chooses the count a target needs from their own spread and judges what a small error bar leaves out.",
       "leakFree": true
     },
     "what-does-plus-minus-claim": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-does-plus-minus-claim",
       "object": "panel:coverage-repeats",
       "control": "coverage-repeats/k",
@@ -885,10 +887,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-one-sigma", "coverage-at-one-sigma"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which interval to count against the known truth (one sigma or two, the honest instrument or the biased one, the asymmetric or the symmetric distance interval, an upper limit at which rate): each count is read from the instrument by the student's own setting, and the closing question asks what would prove a claim wrong.",
       "leakFree": false
     },
     "when-the-method-must-refuse": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.when-the-method-must-refuse",
       "object": "panel:profile-refusal",
       "control": "profile-refusal/mass",
@@ -897,7 +900,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-mass", "try-a-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which trial mass to test and which model to fit (a line or a parabola, predicted before it is fitted), and what the analysis may then report: a lower bound and no upper bound for the mass, and no slope from a line the data reject.",
       "leakFree": true
     },
     "measuring-the-moon": {

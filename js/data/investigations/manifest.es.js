@@ -773,8 +773,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/what-is-a-measurement.webp',
     depths: 3,
-    stepCount: 12,
-    gradedCount: 10,
+    stepCount: 13,
+    gradedCount: 11,
     objectiveCount: 4,
   },
   {
@@ -798,8 +798,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/when-the-method-must-refuse.webp',
     depths: 3,
-    stepCount: 13,
-    gradedCount: 11,
+    stepCount: 14,
+    gradedCount: 12,
     objectiveCount: 4,
   },
   {

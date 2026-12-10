@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1565 steps: 1027 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
+running integration, 1021 show a prescribed model result, 149 draw
+on a stored dataset, 898 put a self-contained panel beside the text,
 409 keep something, and 90 are prose.
-Of 220 prediction loops, 219 are returned to,
-216 produce a measurement before they are answered, and
+Of 222 prediction loops, 221 are returned to,
+218 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+217 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 495; 1037 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -887,43 +887,46 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## What Is a Measurement? (`what-is-a-measurement`)
 
-- **Steps:** 12. Scene declared on 12; a reader can change something on 0; 12 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 13 prescribed model, 0 stored dataset, 13 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** frame-marks.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-marks → read-the-spread, the-standard-error → read-the-spread; predict-more-marks → twenty-marks → twenty-marks; predict-the-truth → reveal-the-truth, a-blurrier-star, why-it-doubled, what-you-would-report, what-you-worked-out → reveal-the-truth.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-marks → read-the-spread, the-standard-error → read-the-spread; predict-more-marks → marks-to-a-target → marks-to-a-target; predict-the-truth → reveal-the-truth → reveal-the-truth; predict-the-blurrier-star → a-blurrier-star, why-it-doubled, what-you-would-report, what-you-worked-out → a-blurrier-star.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:frame-marks`, control frame-marks/n, measures the standard error of the mean of the marks of one star, which falls as the number of marks grows, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What Does ± Claim? (`what-does-plus-minus-claim`)
 
-- **Steps:** 13. Scene declared on 13; a reader can change something on 0; 13 declare a scene nobody on that step can touch.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 13 prescribed model, 0 stored dataset, 13 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** coverage-repeats.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-one-sigma → coverage-at-one-sigma, coverage-at-two-sigma → coverage-at-one-sigma; predict-the-biased-instrument → biased-coverage, what-a-small-error-bar-says, an-asymmetric-interval, the-symmetric-shortcut → biased-coverage; predict-the-upper-limit → upper-limit-coverage, what-would-prove-it-wrong, what-you-worked-out → upper-limit-coverage.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:coverage-repeats`, control coverage-repeats/k, measures the share of seeded repeats whose stated interval holds the true value, at one and at two sigma, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## When the Method Must Refuse (`when-the-method-must-refuse`)
 
-- **Steps:** 13. Scene declared on 13; a reader can change something on 0; 13 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 13 prescribed model, 0 stored dataset, 13 self-contained panel.
+- **Steps:** 14. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 14 prescribed model, 0 stored dataset, 14 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** profile-refusal.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-mass → try-a-mass, try-a-small-mass, the-lower-limit, is-there-a-largest-mass, what-to-report → try-a-mass; predict-the-line → fit-the-line, refuse-or-report, a-model-that-fits, what-would-you-refuse, what-you-worked-out → fit-the-line.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-mass → try-a-mass, try-a-small-mass, the-lower-limit, is-there-a-largest-mass, what-to-report → try-a-mass; predict-the-line → fit-the-line, refuse-or-report → fit-the-line; predict-the-parabola → a-model-that-fits, what-would-you-refuse, what-you-worked-out → a-model-that-fits.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:profile-refusal`, control profile-refusal/mass, measures the chi-square of the best fit at a trial mass, which is zero above the product and rises below it, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

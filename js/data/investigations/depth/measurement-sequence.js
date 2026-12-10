@@ -27,9 +27,68 @@ const PR = (values = {}, hide = ['terms']) => ({
   values,
   hide,
 });
+/** A field read from the instrument row `tool` by Take reading (a reading with its provenance, not a typed number). */
+const TAKE = (id, label, tool, extra = {}) => ({
+  id,
+  label,
+  source: { tool },
+  ...extra,
+});
+/** Standard error of x for 2 to 30 marks at a width of 4 pixels (the same table as the lesson file; tests/claimInvestigations.test.js recomputes it). */
+const SE4 = [
+  null,
+  null,
+  0.243,
+  0.178,
+  0.31,
+  0.357,
+  0.36,
+  0.306,
+  0.266,
+  0.238,
+  0.26,
+  0.246,
+  0.227,
+  0.244,
+  0.226,
+  0.211,
+  0.197,
+  0.2,
+  0.188,
+  0.178,
+  0.174,
+  0.168,
+  0.173,
+  0.165,
+  0.158,
+  0.152,
+  0.146,
+  0.141,
+  0.149,
+  0.146,
+  0.141,
+];
 
 export const WHAT_IS_A_MEASUREMENT_DEEPER = {
   id: 'what-is-a-measurement',
+  retired: {
+    'how-many-marks-by-hand': {
+      to: 'marks-for-a-target',
+      release: '3.1',
+      was: {
+        en: 'Work out, from a spread of 0.8 pixel given in the step, how many marks a standard error of 0.1 pixel needs (64).',
+        es: 'Calcular, a partir de una dispersión de 0,8 píxeles dada en el paso, cuántas marcas necesita un error estándar de 0,1 píxeles (64).',
+      },
+    },
+    'a-pointer-offset': {
+      to: 'the-offset-pointer',
+      release: '3.1',
+      was: {
+        en: 'Set an offset of 1.0 pixel, take 30 marks and read the standard error of x and the error of the mean in standard errors.',
+        es: 'Poner un desplazamiento de 1,0 píxel, tomar 30 marcas y leer el error estándar de x y el error de la media en errores estándar.',
+      },
+    },
+  },
   steps: [
     {
       sid: 'a-position-with-an-error-bar',
@@ -40,8 +99,8 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       uncertainty: true,
       title: 'The position with its error bar',
       body: `A result is reported as a value, then ±, then its uncertainty. Report
-             the mean x position of the five marks with its standard error, from
-             the two rows you have already read.
+             the mean x position of the five marks with its standard error, as your
+             own panel gives them.
              \n\nIt counts as right when the range you give overlaps the range
              the marks allow, and is no wider than a few standard errors, because an
              uncertainty large enough to overlap anything has told nobody anything.`,
@@ -57,33 +116,61 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       tool: FM({ n: 5, blur: 4 }),
     },
     {
-      sid: 'how-many-marks-by-hand',
+      sid: 'marks-for-a-target',
       after: 'a-position-with-an-error-bar',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How many marks for a tenth of a pixel?',
-      body: `One mark of this star is scattered by about 0.8&nbsp;pixel. The
-             standard error is the spread over the square root of the number of
-             marks, N. You want the standard error to be 0.1&nbsp;pixel.`,
-      prompt: 'The number of marks needed',
-      unit: '',
-      answer: 64,
-      tolerance: 6,
-      hints: ['Solve 0.1 = 0.8 ÷ √N for N.', 'N = (0.8 ÷ 0.1)².'],
-      worked:
-        'N = (0.8 ÷ 0.1)² = 8² = 64 marks. Going from 5 marks to 64 buys a standard error of a tenth of a pixel, and the cost grows as the square of the precision wanted.',
-      feedback: {
-        close:
-          'Close. Square the ratio of the spread to the wanted standard error.',
-        'wrong-order-of-magnitude':
-          'A power of ten out. Remember the standard error falls only as the square root of N.',
-        off: 'N = (spread ÷ wanted standard error)², with 0.8 and 0.1.',
+      type: 'measure',
+      title: 'How many marks for a target?',
+      body: `Your own five marks gave the spread of one mark in x. You want the
+             standard error of x to be <strong>0.15&nbsp;px</strong>. From that spread, work out how
+             many marks that needs, set <strong>How many marks</strong> to your count
+             (the frame allows 30) and read the standard error you get.`,
+      fields: [
+        {
+          id: 'n',
+          label: 'The number of marks you chose',
+          unit: '',
+          want: '28',
+        },
+        TAKE('sex', 'Standard error of x at that number', 'seX', {
+          unit: 'px',
+          want: '0.15',
+        }),
+      ],
+      validate: v => {
+        if (![v.n, v.sex].every(Number.isFinite)) return null;
+        const n = Math.round(v.n);
+        if (n < 25 || n > 30 || n !== v.n) {
+          return {
+            level: 'error',
+            message:
+              'Divide the spread of one mark by the standard error you want, and square it. The frame allows 30 marks, so choose a count from 25 to 30 and set “How many marks” to it.',
+          };
+        }
+        if (Math.abs(v.sex - SE4[n]) > 0.01) {
+          return {
+            level: 'error',
+            message:
+              'Set “How many marks” to your count and “Width of the star” to 4 pixels, then read “Standard error of x”.',
+          };
+        }
+        if (v.sex > 0.155) {
+          return {
+            level: 'warn',
+            message:
+              'That count does not reach 0.15 pixel. Square the ratio of the spread to the standard error you want.',
+          };
+        }
+        return {
+          level: 'ok',
+          message:
+            'The count you worked out brings the standard error to about the target. The count is the square of the spread over the target, so a target half as large costs four times the marks, which is why the frame’s 30 marks stop short of 0.1 pixel.',
+        };
       },
       tool: FM({ n: 5, blur: 4 }),
     },
     {
-      sid: 'a-pointer-offset',
+      sid: 'the-offset-pointer',
       after: 'a-blurrier-star',
       depth: 'advanced',
       type: 'measure',
@@ -91,25 +178,29 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
       body: `A new instrument places every mark <strong>1.0 pixel</strong> too far
              right: the cross sits where the cursor's hot spot is, and nobody has
              checked it. Set <strong>Offset of every mark</strong> to 1.0, take 30 marks, and show
-             the truth. Read the standard error of x and the error of the mean in
-             standard errors.`,
+             the truth. Read the mean x position, its standard error and the error of the
+             mean in standard errors.`,
       fields: [
-        {
-          id: 'sex',
-          label: 'Standard error of x, 30 marks',
+        TAKE('mean', 'Mean x position, 30 marks', 'meanX', {
+          unit: 'px',
+          want: '32.27',
+        }),
+        TAKE('sex', 'Standard error of x, 30 marks', 'seX', {
           unit: 'px',
           want: '0.14',
-        },
-        {
-          id: 'inse',
-          label: 'Error of the mean in standard errors',
+        }),
+        TAKE('inse', 'Error of the mean in standard errors', 'errSe', {
           unit: '',
           want: '6.2',
-        },
+        }),
       ],
       validate: v => {
-        if (![v.sex, v.inse].every(Number.isFinite)) return null;
-        if (Math.abs(v.sex - 0.14) <= 0.02 && Math.abs(v.inse - 6.2) <= 0.6) {
+        if (![v.mean, v.sex, v.inse].every(Number.isFinite)) return null;
+        if (
+          Math.abs(v.mean - 32.27) <= 0.05 &&
+          Math.abs(v.sex - 0.14) <= 0.02 &&
+          Math.abs(v.inse - 6.2) <= 0.6
+        ) {
           return {
             level: 'ok',
             message:
@@ -119,14 +210,14 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
         return {
           level: 'error',
           message:
-            'Set the offset to 1.0, the number of marks to 30 and show the truth, then read the two rows.',
+            'Set the offset to 1.0, the number of marks to 30 and show the truth, then read the three rows.',
         };
       },
       tool: FM({ n: 30, blur: 4, offset: 1, truth: 1 }, []),
     },
     {
       sid: 'what-the-standard-error-leaves-out',
-      after: 'a-pointer-offset',
+      after: 'the-offset-pointer',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
@@ -311,7 +402,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
     },
     {
       sid: 'why-not-exactly-95',
-      after: 'why-a-real-claim-cannot-be-counted',
+      after: 'upper-limit-coverage',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
@@ -341,28 +432,41 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
 
 export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
   id: 'when-the-method-must-refuse',
+  retired: {
+    'the-95-percent-bound-by-hand': {
+      to: 'the-99-percent-bound-by-hand',
+      release: '3.1',
+      was: {
+        en: 'Work out the smallest mass inside a 95 percent two-sided range by hand, 0.85 − 1.96 × 0.06 = 0.732, the value the profile’s own rise of 3.84 had already given.',
+        es: 'Calcular a mano la masa más pequeña dentro de un intervalo bilateral del 95 por ciento, 0,85 − 1,96 × 0,06 = 0,732, el valor que ya había dado la subida de 3,84 del perfil.',
+      },
+    },
+  },
   steps: [
     {
-      sid: 'the-95-percent-bound-by-hand',
+      sid: 'the-99-percent-bound-by-hand',
       after: 'the-lower-limit',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
-      title: 'The 95 percent bound, by hand',
-      body: `For masses below the product the best fit has the tilt at its limit of 1,
-             so the chi-square is ((m − 0.85) ÷ 0.06)². The 95 percent range is
-             where the chi-square has risen by 3.84, which is 1.96 standard
-             errors: two-sided (one-sided: 1.645).`,
-      prompt: 'The smallest mass inside a 95 percent range, in Jupiter masses',
+      title: 'A bound at 99 percent, by hand',
+      body: `The profile drew the lines for a rise of 1 and of 3.84. A stricter
+             claim asks for a <strong>99 percent</strong> two-sided range. For masses
+             below the product the best fit has the tilt at its limit of 1, so the
+             chi-square is ((m − 0.85) ÷ 0.06)². A two-sided 99 percent range is
+             where that has risen by 6.63, which is 2.576 standard errors.`,
+      prompt: 'The smallest mass inside a 99 percent range, in Jupiter masses',
       unit: 'M_J',
-      answer: 0.732,
+      answer: 0.695,
       tolerance: 0.005,
-      hints: ['Subtract 1.96 times the error of the product from the product.'],
+      hints: [
+        'Subtract 2.576 times the error of the product from the product.',
+      ],
       worked:
-        '0.85 − 1.96 × 0.06 = 0.85 − 0.1176 = 0.732 Jupiter masses. The instrument reads the same. There is still no upper bound, whatever the confidence level.',
+        '0.85 − 2.576 × 0.06 = 0.85 − 0.1546 = 0.695 Jupiter masses. Setting the trial mass to 0.695 in the instrument gives a chi-square of 6.6, the rise the range stands for. A stricter claim moves the bound further down, and there is still no upper bound, whatever the confidence level.',
       feedback: {
         close: 'Close. The bound is below the product, not above it.',
-        off: 'm = 0.85 − 1.96 × 0.06.',
+        off: 'm = 0.85 − 2.576 × 0.06.',
       },
       tool: PR({ case: 0, mass: 2 }),
     },
@@ -2363,8 +2467,8 @@ export const INSTRUCTOR = {
       },
       {
         from: 'predict-more-marks',
-        to: 'twenty-marks',
-        text: 'Four times the marks halve the standard error.',
+        to: 'marks-to-a-target',
+        text: 'Four times the marks halve the standard error; the student then picks a target and the count that meets it.',
       },
       {
         from: 'predict-the-truth',
@@ -2372,9 +2476,9 @@ export const INSTRUCTOR = {
         text: 'The truth is shown: the mean is within one standard error of it.',
       },
       {
-        from: 'a-blurrier-star',
+        from: 'predict-the-blurrier-star',
         to: 'why-it-doubled',
-        text: 'A star twice as wide doubles the spread and the standard error.',
+        text: 'A star twice as wide: the prediction first, then the spread and the standard error double.',
       },
       {
         from: 'what-you-would-report',
@@ -2436,9 +2540,9 @@ export const INSTRUCTOR = {
         text: 'A line fitted to curved data: the graded refusal.',
       },
       {
-        from: 'a-model-that-fits',
+        from: 'predict-the-parabola',
         to: 'what-would-you-refuse',
-        text: 'A model with one more term, and a written account of what to refuse.',
+        text: 'The parabola predicted, then fitted: a model with one more term, and a written account of what to refuse.',
       },
       {
         from: 'what-you-worked-out',
@@ -2597,8 +2701,8 @@ export const INSTRUCTOR = {
         'With 5 marks: mean x 31.10 px (within 0.05) and spread 0.80 px (within 0.03).',
       'the-standard-error':
         'Standard error of x 0.36 px and of y 0.34 px, each within 0.02.',
-      'twenty-marks':
-        'With 20 marks: standard error of x 0.17 px (within 0.02), 2.06 times smaller than with 5 (within 0.2).',
+      'marks-to-a-target':
+        'With 20 marks: standard error of x 0.17 px (within 0.02). Then a target of the student’s own, 0.145 to 0.17 px, and a count of marks from 20 up whose standard error is at or below it (the first such count is the full mark; a larger count gets a note that fewer marks were enough). The standard errors by count are in the instrument’s readout.',
       'reveal-the-truth':
         'The error of the mean in x is −0.30 px (within 0.04), −0.84 standard errors (within 0.1).',
       'a-blurrier-star':

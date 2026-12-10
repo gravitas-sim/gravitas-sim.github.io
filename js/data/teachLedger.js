@@ -143,9 +143,12 @@ export const TEACH_LEDGER = {
   'weighing-the-stars-for-real': { decision: true },
   'what-a-crater-diameter-is-worth': { decision: true },
   'what-a-spectrum-is-made-of': { decision: true },
+  'what-does-plus-minus-claim': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
+  'what-is-a-measurement': { decision: true },
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
+  'when-the-method-must-refuse': { decision: true },
   'which-surface-is-older': { decision: true },
   'why-venus-is-hot': { decision: true },
 };
