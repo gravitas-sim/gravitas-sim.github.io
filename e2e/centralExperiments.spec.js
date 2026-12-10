@@ -4314,21 +4314,21 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'the-shape-of-expansion',
       title:
-        'the-shape-of-expansion: a matter-only universe fits far worse than the best fit @accepts:ce.the-shape-of-expansion',
-      row: /Chi-square above the best fit/,
+        'the-shape-of-expansion: a matter-only universe fits far worse than a curve near the best fit @accepts:ce.the-shape-of-expansion',
+      row: /Chi-square of the curve you chose/,
       values: [
-        [1, 1615.4, 6],
-        [0.5, 124.5, 3],
+        [1, 3303.4, 6],
+        [0.5, 1812.4, 4],
       ],
     },
     {
       id: 'where-galaxies-live',
       title:
-        'where-galaxies-live: a deeper redshift limit shows many more galaxies @accepts:ce.where-galaxies-live',
-      row: /Galaxies shown/,
+        'where-galaxies-live: the far shell is thinner than the near one at every matter density used for the distances @accepts:ce.where-galaxies-live',
+      row: /Galaxies per 10\^6 cubic Mpc, 300 to 325 Mpc/,
       values: [
-        [0.04, 363, 1],
-        [0.12, 2911, 1],
+        [0.1, 4350, 60],
+        [0.5, 5020, 60],
       ],
     },
   ];
@@ -4424,6 +4424,78 @@ test.describe('the central experiment of each investigation', () => {
     await scan([0.1, 0.2, -0.1, 0.3]);
     await expect(result).toHaveClass(/is-ok/);
     await expect(result).toContainText(/chi-square of the curve did not/i);
+  });
+  test('the-shape-of-expansion: a scan with no minimum found is told so, and a scan around the minimum passes', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'the-shape-of-expansion';
+    const sid = 'scan-for-the-best-fit';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const type = async (f, v) => {
+      const box = page.locator(
+        `#investigationBody [data-field="${id}:${sid}:${f}"]`
+      );
+      await box.fill(String(v));
+      await box.blur();
+    };
+    const scan = async oms => {
+      for (const [i, om] of oms.entries()) {
+        await setControl(page, 'om', om);
+        await take(`c${i + 1}`).click();
+      }
+    };
+    // The chi-square falls to the end of the scan: no minimum is found.
+    await scan([0.1, 0.15, 0.2, 0.25, 0.3]);
+    await type('best', 0.28);
+    await type('lo', 0.25);
+    await type('hi', 0.3);
+    await expect(result).toContainText(/No minimum is found/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Readings on both sides of the lowest do find it.
+    await scan([0.3, 0.35, 0.36, 0.37, 0.5]);
+    await type('best', 0.36);
+    await type('lo', 0.35);
+    await type('hi', 0.37);
+    await expect(result).toHaveClass(/is-ok/);
+    // The instrument's own best fit is not on the screen during the scan.
+    await expect(page.locator('#investigationToolReadout')).not.toContainText(
+      /Best-fit matter density/i,
+      { useInnerText: true }
+    );
+  });
+  test('where-galaxies-live: a scatter given as the root of the count is told how, and the scatter as a share of the count passes', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'where-galaxies-live';
+    const sid = 'densities-and-counts';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const type = async (f, v) => {
+      const box = page.locator(
+        `#investigationBody [data-field="${id}:${sid}:${f}"]`
+      );
+      await box.fill(String(v));
+      await box.blur();
+    };
+    for (const f of ['near', 'nearN', 'far', 'farN']) await take(f).click();
+    await type('nearErr', 9.6);
+    await type('farErr', 14.7);
+    await expect(result).toContainText(/in galaxies/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    await type('nearErr', 10.4);
+    await type('farErr', 6.8);
+    await expect(result).toHaveClass(/is-ok/);
   });
   // ---- The calibration investigations (Roadmap II, Prompt 86) ---------------------
   const CALIBRATION = [

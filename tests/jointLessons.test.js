@@ -149,16 +149,24 @@ describe('the steps', () => {
       });
     const moved = at(1.3);
     const rows = JOINT_WIDGETS[0].readout({
-      ...Object.fromEntries(JOINT_WIDGETS[0].controls.map(c => [c.id, c.value])),
+      ...Object.fromEntries(
+        JOINT_WIDGETS[0].controls.map(c => [c.id, c.value])
+      ),
       starRadius: 1.3,
     });
     const text = id => Number(rows.find(r => r.id === id).text);
     expect(text('radius')).toBeCloseTo(moved.Rp.value, 3);
     ok('move-the-star', { radius: text('radius'), rho: text('density') });
     // the panel opens at 1.15, where the readings are not the answer
-    bad('move-the-star', { radius: at(1.15).Rp.value, rho: at(1.15).rhoP.value });
+    bad('move-the-star', {
+      radius: at(1.15).Rp.value,
+      rho: at(1.15).rhoP.value,
+    });
     // a reading taken at another star is refused where the panel recorded the star
-    const got = { radius: { s: { starRadius: 1.15 } }, rho: { s: { starRadius: 1.3 } } };
+    const got = {
+      radius: { s: { starRadius: 1.15 } },
+      rho: { s: { starRadius: 1.3 } },
+    };
     expect(
       step('move-the-star').validate(
         { radius: text('radius'), rho: text('density') },
@@ -168,13 +176,21 @@ describe('the steps', () => {
     ).toBe('error');
     // no option prints a reading, and the held share is not in an option
     expect(JSON.stringify(step('whose-uncertainty').options)).not.toMatch(/87/);
-    expect(JSON.stringify(step('bigger-star-prediction').options)).not.toMatch(/0\.2/);
+    expect(JSON.stringify(step('bigger-star-prediction').options)).not.toMatch(
+      /0\.2/
+    );
     expect(step('move-the-star').options).toBeUndefined();
   });
 
   test('match the stars density: any radius where the stated star is within a sigma of the transit, with the density taken there', () => {
     for (const r of [1.05, 1.1, 1.15, 1.2]) {
-      const s = { massPct: 5, radiusPct: 3.5, correlation: 0.5, massValue: 1.1, radiusValue: r };
+      const s = {
+        massPct: 5,
+        radiusPct: 3.5,
+        correlation: 0.5,
+        massValue: 1.1,
+        radiusValue: r,
+      };
       expect(Math.abs(densityTension(s).z)).toBeLessThan(1);
       ok('match-the-stars-density', { rad: r, rho: planetFrom(s).rhoP.value });
     }
@@ -182,7 +198,13 @@ describe('the steps', () => {
     bad('match-the-stars-density', { rad: 1.15, rho: 0.135 });
     expect(
       Math.abs(
-        densityTension({ massPct: 5, radiusPct: 3.5, correlation: 0.5, massValue: 1.1, radiusValue: 1.04 }).z
+        densityTension({
+          massPct: 5,
+          radiusPct: 3.5,
+          correlation: 0.5,
+          massValue: 1.1,
+          radiusValue: 1.04,
+        }).z
       )
     ).toBeGreaterThan(0.9);
     expect(step('which-was-wrong').answer).toBe(0);
@@ -190,13 +212,17 @@ describe('the steps', () => {
 
   test('the retired steps name their successors, and the instrument carries no claim about a planet’s own weight', () => {
     expect(LESSON.retired['a-bigger-star'].to).toBe('move-the-star');
-    expect(LESSON.retired['a-star-that-does-not-fit'].to).toBe('match-the-stars-density');
+    expect(LESSON.retired['a-star-that-does-not-fit'].to).toBe(
+      'match-the-stars-density'
+    );
     const ids = new Set([...LESSON.steps, ...DEEP.steps].map(s => s.sid));
     expect(ids.has('a-bigger-star')).toBe(false);
     expect(ids.has('a-star-that-does-not-fit')).toBe(false);
     expect(step('what-the-density-says').because).not.toMatch(/own weight/);
     const rows = MR_ROWS();
-    expect(rows.find(r => /^What the density says/.test(r.label)).value).not.toMatch(/own weight/);
+    expect(
+      rows.find(r => /^What the density says/.test(r.label)).value
+    ).not.toMatch(/own weight/);
   });
 
   test('every readout row is text with no NaN, the planet is never reported without the star term, and the panel states what it assumes', () => {

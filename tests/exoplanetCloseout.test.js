@@ -186,10 +186,16 @@ describe('One Planet, Every Method: the numbers the steps state', () => {
       expect(s.rubric).toMatch(/Assumption/);
     }
     expect(step('record-verdict').rubric).toMatch(/not validated/);
-    expect(step('record-density').requires).toEqual(['read-the-record', 'star-share-hunt']);
+    expect(step('record-density').requires).toEqual([
+      'read-the-record',
+      'star-share-hunt',
+    ]);
     // read-the-record opens with the star exact, where the density's uncertainty is not the answer.
     expect(step('read-the-record').tool.values.massPct).toBe(0);
-    expect(step('read-the-record').validate({ rho: j.rho, sigma: j.rhoSigmaFit }).level).toBe('error');
+    expect(
+      step('read-the-record').validate({ rho: j.rho, sigma: j.rhoSigmaFit })
+        .level
+    ).toBe('error');
     for (const sid of ['read-the-record'])
       for (const f of step(sid).fields) expect(f.source.tool).toBeTruthy();
   });
