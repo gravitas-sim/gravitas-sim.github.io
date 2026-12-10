@@ -11,6 +11,9 @@ export const ES_LAB3DLAB = {
   'l3.intro':
     'Sistemas pequeños de cuerpos en tres dimensiones, integrados por el núcleo 3-D validado en un Worker. Muévete a su alrededor, cambia el marco desde el que se ven y mide distancias, ángulos y órbitas. Cada número que muestra la imagen está también en las tablas de abajo, que funcionan sin gráficos.',
   'l3.diagnostics': 'Los diagnósticos del núcleo',
+  'l3.about':
+    'Aquí se ejecutan y se ven los sistemas. Las comprobaciones del núcleo con sus problemas de referencia están en otra página:',
+  'l3.transport': 'Reproducir el sistema',
   'l3.docs': 'Cómo funciona (LAB3D.md)',
   'l3.keys':
     'Con la vista enfocada: las flechas giran, Mayús y una flecha desplazan, + y − acercan y alejan, del 1 al 5 eligen una vista, 0 encuadra todo y Espacio reproduce o pausa.',

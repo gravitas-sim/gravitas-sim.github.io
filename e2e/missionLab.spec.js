@@ -390,3 +390,22 @@ test.describe('the mission lab offline', () => {
     await expect(row(page, 'Departure C3')).toHaveText('9.2596 km²/s²');
   });
 });
+
+test.describe('the mission lab as a workspace', () => {
+  test('Compute is in the first screen at 1366x800 and 375x812, and the lab links to its diagnostics', async ({
+    page,
+  }) => {
+    for (const size of [
+      { width: 1366, height: 800 },
+      { width: 375, height: 812 },
+    ]) {
+      await page.setViewportSize(size);
+      await openLab(page);
+      const box = await page.locator('#ml-go').boundingBox();
+      expect(box.y + box.height).toBeLessThan(size.height);
+    }
+    await expect(
+      page.locator('main a[href="/mission/"]').first()
+    ).toBeVisible();
+  });
+});

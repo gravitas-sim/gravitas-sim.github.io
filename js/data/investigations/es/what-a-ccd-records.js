@@ -6,7 +6,7 @@ export default {
   objectives: [
     'Decir qué mide una imagen de sesgo, una de oscuro y una de campo plano, y leer sus números en un conjunto de calibración',
     'Mostrar que dividir por un campo plano cambia la luz medida de una estrella, y cuánto',
-    'Distinguir un rayo cósmico de una estrella, y decir qué ha perdido una estrella saturada',
+    'Distinguir un rayo cósmico de una estrella, y predecir y comprobar qué lee una estrella que llena sus píxeles',
     'Decir qué puede y qué no puede enseñar un detector sintético sobre uno real',
   ],
   steps: [
@@ -62,32 +62,34 @@ export default {
       fields: [{ label: 'Esquina, parte del centro' }, { label: 'Ganancia' }],
     },
     {
-      title: 'Dividir por el campo plano',
-      body: `La estrella B está cerca de una esquina de la imagen, donde el campo plano es tenue. Todavía no cambies el instrumento.`,
+      title: '¿Qué calibración basta?',
+      body: `Una imagen se puede calibrar en tres pasos, cada uno sobre el anterior: restar el sesgo, restar también el oscuro y dividir también por el campo plano. La estrella B está cerca de una esquina de la imagen. Por ahora el instrumento muestra el campo plano; las estrellas vienen después.`,
       prompt:
-        'Después de dividir la imagen por el campo plano, la luz medida de la estrella B será&hellip;',
+        '¿En cuál de estas calibraciones la luz medida de la estrella B llega por primera vez a un uno o dos por ciento de la verdad?',
       options: [
-        'menor que antes',
-        'mayor que antes',
-        'la misma, porque un campo plano solo cambia el aspecto de la imagen',
-        'mayor exactamente en la parte de la esquina, el 76 por ciento',
+        'Tras restar el sesgo',
+        'Tras restar también el oscuro',
+        'Solo tras dividir también por el campo plano',
+        'En ninguna: la estrella B no se acerca a su luz verdadera en ningún nivel',
       ],
       hints: [
-        'Donde la óptica atenúa la luz, la imagen en bruto contiene menos de la estrella de lo que la estrella envió. Dividir devuelve lo perdido.',
+        '¿Cuál de las tres imágenes registra cuánta luz convierte en cuentas cada píxel, y qué calibración la usa?',
       ],
       because:
-        'Mayor. La luz de la estrella B estaba atenuada por la baja sensibilidad de la esquina, así que la imagen en bruto la subestima; dividir por un campo plano menor que 1 allí la eleva. El paso siguiente lee los dos números.',
+        'Solo la división por el campo plano. Restar el sesgo y el oscuro quita cuentas que añadió la cámara; no deshace la menor sensibilidad de la esquina, que escala la luz de la estrella B. Los pasos siguientes leen la estrella B en cada nivel.',
     },
     {
       title: 'La estrella B, en bruto y calibrada',
-      body: `Elige «La imagen cruda de las estrellas» y lee la <strong>luz neta en la abertura de la estrella B</strong>, en electrones. Luego elige «Tras dividir por el plano» y léela otra vez. Las dos filas contienen la <strong>verdad</strong>, la luz que el modelo dio a la estrella.`,
+      body: `Pon <strong>Imagen mostrada</strong> en «La imagen cruda de las estrellas» y toma la <strong>luz neta en la abertura de la estrella B</strong>, en electrones. Luego elige el nivel de calibración que creas que necesita una medida y toma otra vez la estrella B. Las opciones son «Tras restar el sesgo», «Tras restar la oscura», «Tras dividir por el plano» y «Rayos cósmicos enmascarados». Cada fila imprime la <strong>verdad</strong>, la luz que el modelo dio a la estrella, para que veas lo que cuesta cada elección.`,
       fields: [
         { label: 'Estrella B, en bruto (electrones)' },
-        { label: 'Estrella B, calibrada (electrones)' },
+        { label: 'Estrella B, en la calibración que elegiste (electrones)' },
       ],
     },
     {
       title: 'Dividir, no restar',
+      compare:
+        'Pon tu elección junto a tus dos lecturas: con el sesgo y el oscuro quitados, la estrella B sigue leyendo cerca de un 12 por ciento por debajo de su verdad; el campo plano la eleva cerca de un 14 por ciento.',
       body: `El sesgo y el oscuro se restan. El campo plano se divide.`,
       prompt:
         '¿Por qué se divide la imagen por el campo plano en vez de restarlo?',
@@ -112,7 +114,23 @@ export default {
         'La sensibilidad multiplica: cuentas = sensibilidad × luz. Deshacer un producto es una división, píxel a píxel. El sesgo y el oscuro se suman a las cuentas, así que se restan primero, y el campo plano se divide al final, cuando ya no están; un campo plano dividido en una imagen que todavía tuviera bias escalaría también el bias.',
     },
     {
-      title: 'Rayos cósmicos y la estrella saturada',
+      title: 'La estrella más brillante',
+      body: `La estrella D es la más brillante de las cuatro, tanto que llena los píxeles de su centro. La imagen no se muestra todavía; la tabla dará la luz de cada estrella con su barra de error, junto a la verdad.`,
+      prompt: 'En la tabla calibrada, la luz de la estrella D será&hellip;',
+      options: [
+        'baja, con una barra de error grande que lo avisa',
+        'baja, con una barra de error pequeña que no sabe que es baja',
+        'rechazada: una tabla nunca da una estrella cuyos píxeles están llenos',
+        'correcta: la calibración repara un píxel lleno',
+      ],
+      hints: [
+        '¿Qué cuenta una barra de error: la carga que nunca se registró, o solo el ruido de la carga que sí se registró?',
+      ],
+      because:
+        'Un píxel lleno no guarda más que el pozo completo, así que la luz que pasa de eso se pierde, y la barra de error cuenta solo ruido de fotones y de lectura. Esta tabla no rechaza la estrella; La estrella saturada muestra una herramienta de fotometría que sí lo hace, y qué exposición mantiene segura una estrella brillante.',
+    },
+    {
+      title: 'Rayos cósmicos y píxeles llenos',
       body: `Elige «Rayos cósmicos enmascarados». El instrumento marca los píxeles que sobresalen mucho de sus vecinos, algo que una estrella, suave en varios píxeles, no hace. Lee el número de <strong>píxeles de rayos cósmicos marcados</strong> y el número de <strong>píxeles saturados</strong> en la imagen en bruto, los píxeles de la estrella D que llegaron al pozo completo.`,
       fields: [
         { label: 'Píxeles de rayos cósmicos marcados' },
@@ -120,33 +138,10 @@ export default {
       ],
     },
     {
-      title: 'La estrella demasiado brillante',
-      body: `Mira la estrella D en la tabla. Su luz calibrada es de cerca de 1,1 millones de electrones, frente a una verdad de 1,8 millones, y su barra de error es la más pequeña de las cuatro en proporción a su luz.`,
-      prompt:
-        '¿Por qué la luz medida de la estrella D es un 39 por ciento demasiado baja, con una barra de error diminuta?',
-      options: [
-        'El campo plano estaba mal en el lugar de la estrella',
-        'La máscara de rayos cósmicos quitó parte de la estrella',
-        'Sus píxeles más brillantes se llenaron hasta el pozo completo y dejaron de contar; la luz que perdieron ya no está, y la barra de error solo conoce el ruido',
-        'Una estrella más brillante tiene una corrección de abertura mayor',
-      ],
-      misconceptions: [
-        {
-          say: 'La máscara marca píxeles sueltos que destacan bruscamente, y el núcleo de una estrella no lo hace. Los 13 píxeles saturados son de la propia estrella.',
-        },
-        {
-          say: 'Una corrección de abertura es una fracción pequeña y conocida. Aquí falta un 39 por ciento, de los píxeles que estaban llenos.',
-        },
-      ],
-      hints: [
-        '¿Cuántos electrones puede contener un píxel, y qué pasa con un píxel que recibe más?',
-      ],
-      because:
-        'Un píxel contiene como máximo el pozo completo, aquí 50.000 electrones. La luz que pasa de eso se pierde, no se guarda, así que la luz medida es un límite inferior. La barra de error cuenta solo el ruido de fotones y de lectura; no puede saber de una carga que nunca se registró. El remedio es una exposición más corta, no una calibración.',
-    },
-    {
       title: 'Lo que calculaste',
-      body: `Una imagen de sesgo da el desfase (500 cuentas) y el ruido de lectura (8 electrones); un oscuro da la corriente de oscuridad (0,1 electrón por segundo y píxel); un campo plano da la sensibilidad de cada píxel, y la esquina recibe cerca del 76 por ciento de la luz del centro. El sesgo y el oscuro se restan, y el campo plano se divide al final. La estrella B, cerca de una esquina, leía un 12 por ciento de menos hasta que el campo plano lo elevó un 14 por ciento; un rayo cósmico se marca porque es agudo, y una estrella saturada no se puede reparar.
+      compare:
+        'Pon tu predicción junto a la tabla: la estrella D lee cerca de 1,1 millones de electrones, con una barra de error de cerca de mil, frente a una verdad de 1,8 millones, y aquí nada la rechaza. La estrella saturada trata de cómo una herramienta de fotometría rechaza una estrella así y de qué exposición la mantiene segura.',
+      body: `Una imagen de sesgo da el desfase (500 cuentas) y el ruido de lectura (8 electrones); un oscuro da la corriente de oscuridad (0,1 electrón por segundo y píxel); un campo plano da la sensibilidad de cada píxel, y la esquina recibe cerca del 76 por ciento de la luz del centro. El sesgo y el oscuro se restan, y el campo plano se divide al final. La estrella B, cerca de una esquina, leía cerca de un 12 por ciento de menos hasta que el campo plano lo elevó cerca de un 14 por ciento; un rayo cósmico se marca porque es agudo, y ninguna calibración repara una estrella que llena sus píxeles (La estrella saturada lo trata).
              \n\nLa cámara es <strong>sintética</strong>: cada número sale de un modelo declarado, sin blooming, sin no linealidad, con un campo plano para todos los colores y una estrella perfectamente redonda. Una cámara real añade todo eso, y cada una de sus imágenes de calibración tiene que ser tomada, revisada y combinada por alguien. Esto muestra para qué sirve cada imagen; no sustituye tomarlas.`,
     },
   ],

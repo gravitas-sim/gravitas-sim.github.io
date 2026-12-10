@@ -215,6 +215,7 @@ current, and the orchestrator checks it.
 | `numerics-instruments-validate.mjs` | (no header) | `npm run numerics:instruments:validate` |
 | `observability.mjs` | What CI costs run by run, and the trend page that charts it (Prompt 292) |  |
 | `observatory-bench.mjs` | npm run bench:observatory - what the observatory costs a reader | `npm run bench:observatory` |
+| `observatory-states.mjs` | The Observatory's states: captures and measurements, at both widths |  |
 | `occurrence-validate.mjs` | The occurrence kernel against its committed thresholds (Prompt 229) | `npm run occurrence:validate` |
 | `offline-pages.mjs` | What every page of the site needs, against what the worker saves (Prompt 284) |  |
 | `offline-tiers.mjs` | Reading the manifest for the page tour (Prompt 284) |  |
@@ -243,6 +244,7 @@ current, and the orchestrator checks it.
 | `pulsar-validate.mjs` | The pulsar kernel against its committed thresholds (Prompt 242, Part A) | `npm run pulsar:validate` |
 | `radio-validate.mjs` | The HI spectroscopy kernel against its committed thresholds (Prompt 241) | `npm run radio:validate` |
 | `reference-cases.mjs` | The sandbox's reference cases, stepped the way the page steps them | `npm run validate:reference` |
+| `reference-page-facts.mjs` | Input events from the top of the validation and glossary pages to six tasks |  |
 | `reference-physics.mjs` | Reference solutions for the sandbox's reference cases |  |
 | `release-check.mjs` | npm run release:check | `npm run release:check` |
 | `remnants-pin.mjs` | The cooling-table pin of the remnants validation (Prompt 222, REMNANTS.md) |  |

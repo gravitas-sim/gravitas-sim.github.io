@@ -35,6 +35,15 @@
          and the size already say "this is a tag". */
       .ek-aud { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;
                 border: 1px solid currentColor; border-radius: 3px; padding: 0 0.3rem; }
+      /* The three tasks and the contents: one list each, set in columns that
+         fall to one on a phone. Plain links, no button look, so the page's own
+         link colour and underline carry the affordance. */
+      .ek-tasks p, .ek-toc p { margin: var(--space-4, 1rem) 0 var(--space-2, 0.5rem); }
+      .ek-tasks ul { display: flex; flex-wrap: wrap; gap: var(--space-3, 0.75rem); list-style: none; padding: 0; margin: 0 0 var(--space-4, 1rem); }
+      .ek-tasks a { display: inline-block; padding: var(--space-3, 0.75rem) var(--space-4, 1rem); border: 1px solid var(--border-strong); border-radius: 6px; background: var(--surface-2); font-weight: 600; }
+      .ek-toc ul { columns: 14rem; column-gap: var(--space-5, 1.5rem); list-style: none; padding: 0; margin: 0 0 var(--space-4, 1rem); }
+      .ek-toc li { break-inside: avoid; }
+      .ek-toc a { display: inline-block; padding: var(--space-2, 0.5rem) 0; }
       .ek-warn { border-left: 3px solid #e0a458; padding: 0.6rem 0 0.6rem 0.9rem; margin: 1.2rem 0; }
       .ek-tools { border: 1px dashed var(--border-strong); border-radius: 8px; padding: 1rem; margin: 1.5rem 0; }
       .ek-tools[hidden] { display: none; }
@@ -44,6 +53,7 @@
       .ek-review td { height: 2.6rem; min-width: 4.5rem; }
       @media print {
         .ek-noprint { display: none !important; }
+        .ek-tasks { display: none; }
         .ek-rule { border-bottom: 1px solid #999; }
         a[href]::after { content: ""; }
       }
@@ -117,6 +127,30 @@ try {
         dataset &mdash; without an account, a server, or sending anything
         anywhere.</span><span class="gs-es" lang="es">Todo lo que un docente necesita para dar una sección con Gravitas, tomar una medición piloto defendible y entregar a un investigador un conjunto de datos sin identificar &mdash; sin cuenta, sin servidor y sin enviar nada a ningún sitio.</span>
       </p>
+
+      <nav class="ek-tasks" aria-labelledby="ek-tasks-h">
+        <p id="ek-tasks-h"><strong><span class="gs-en">Where to start</span><span class="gs-es" lang="es">Por dónde empezar</span></strong></p>
+        <ul>
+<li><a href="#ethics"><span class="gs-en">Before you collect: read the ethics note</span><span class="gs-es" lang="es">Antes de recoger datos: lee la nota de ética</span></a></li>
+<li><a href="#concept"><span class="gs-en">Give an instrument: the concept assessment</span><span class="gs-es" lang="es">Aplicar un instrumento: la evaluación de conceptos</span></a></li>
+<li><a href="#export"><span class="gs-en">Export and analyse the answers</span><span class="gs-es" lang="es">Exportar y analizar las respuestas</span></a></li>
+        </ul>
+      </nav>
+      <nav class="ek-toc" aria-labelledby="ek-toc-h">
+        <p id="ek-toc-h"><strong><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></strong></p>
+        <ul>
+<li><a href="#ethics"><span class="gs-en">Before you collect anything</span><span class="gs-es" lang="es">Antes de recoger nada</span></a></li>
+<li><a href="#sequence"><span class="gs-en">The sequence these items are written against</span><span class="gs-es" lang="es">La secuencia para la que se escribieron estos ítems</span></a></li>
+<li><a href="#fidelity"><span class="gs-en">1. Implementation and fidelity checklist</span><span class="gs-es" lang="es">1. Lista de verificación de implementación y fidelidad</span></a></li>
+<li><a href="#codes"><span class="gs-en">2. Anonymous participant codes</span><span class="gs-es" lang="es">2. Códigos anónimos de participante</span></a></li>
+<li><a href="#concept"><span class="gs-en">3. Pilot pre/post concept assessment</span><span class="gs-es" lang="es">3. Evaluación piloto de conceptos, previa y posterior</span></a></li>
+<li><a href="#conceptV2"><span class="gs-en">3b. Draft concept/2: sixteen items, one for each stated objective</span><span class="gs-es" lang="es">3b. Borrador concept/2: dieciséis ítems, uno por cada objetivo declarado</span></a></li>
+<li><a href="#usability"><span class="gs-en">4. Usability and adoption questionnaire</span><span class="gs-es" lang="es">4. Cuestionario de usabilidad y adopción</span></a></li>
+<li><a href="#export"><span class="gs-en">5. Exports and analysis</span><span class="gs-es" lang="es">5. Exportación y análisis</span></a></li>
+<li><a href="#schema"><span class="gs-en">6. What the files look like</span><span class="gs-es" lang="es">6. Cómo son los archivos</span></a></li>
+<li><a href="#review"><span class="gs-en">7. Expert review sheet</span><span class="gs-es" lang="es">7. Hoja de revisión por expertos</span></a></li>
+        </ul>
+      </nav>
 
       <div class="ek-warn">
         <p>

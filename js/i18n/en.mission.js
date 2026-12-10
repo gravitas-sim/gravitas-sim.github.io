@@ -7,8 +7,11 @@
 export const EN_MISSION = {
   'mission.doc.title': 'Mission design diagnostics | Gravitas',
   'mission.title': 'Mission design diagnostics',
+  'mission.what':
+    'This page checks the mission-design core against its reference answers. To plan a mission, use the lab:',
+  'mission.toLab': 'The mission lab',
   'mission.intro':
-    'The mission-design core, run in a Worker: transfers between circular orbits, plane changes, rendezvous, Lambert’s problem, patched conics, transfer windows and flybys. Each answer says what it assumed, how its solver converged, or why it was refused. This is a diagnostic page, not a curriculum.',
+    'The mission-design core, run in a Worker: transfers between circular orbits, plane changes, rendezvous, Lambert’s problem, patched conics, transfer windows and flybys. Each answer says what it assumed, how its solver converged, or why it was refused.',
   'mission.notFor':
     'An educational model. Its numbers are not operational mission design or navigation: the planets move on circles in one plane, burns are instantaneous, and only the bodies named pull.',
   'mission.lang': 'Language',

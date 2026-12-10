@@ -15,6 +15,11 @@ export const ES_EFFECTS = {
   'fxW.row.model': 'Modelo',
   'fxW.m':
     'Una imagen CCD sintética con efectos declarados: una caída tipo tanh por encima de un codo en 0,8 de la capacidad máxima, trazas de rayos cósmicos y desbordamiento de carga a lo largo de las columnas; un perfil gaussiano integrado sobre píxeles cuadrados',
+  'fxW.row.exposure': 'Exposición',
+  'fxW.v.exposure': '{s} segundos',
+  'fxW.row.dm': 'Error de magnitud',
+  'fxW.v.dm':
+    '{dm} magnitudes demasiado débil si se catalogara la suma recortada',
   'fxW.row.sampling': 'Muestreo',
   'fxW.v.sampling':
     'FWHM de {w} píxeles, {r} (hacen falta unos 2 para muestrear un perfil); el píxel del máximo guarda de {lo} a {hi} por ciento de la luz de una estrella, según dónde esté la estrella dentro de él; el flujo dentro de una apertura de radio 1,5 FWHM varía en {s} por ciento (1 sigma) con esa posición',

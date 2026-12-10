@@ -7,8 +7,11 @@
 export const ES_MISSION = {
   'mission.doc.title': 'Diagnóstico de diseño de misiones | Gravitas',
   'mission.title': 'Diagnóstico de diseño de misiones',
+  'mission.what':
+    'Esta página comprueba el núcleo de diseño de misiones con sus respuestas de referencia. Para planear una misión, usa el laboratorio:',
+  'mission.toLab': 'El laboratorio de misiones',
   'mission.intro':
-    'El núcleo de diseño de misiones, ejecutado en un Worker: transferencias entre órbitas circulares, cambios de plano, encuentros, el problema de Lambert, cónicas empalmadas, ventanas de transferencia y sobrevuelos. Cada respuesta dice qué supuso, cómo convergió su método o por qué se rechazó. Es una página de diagnóstico, no un plan de estudios.',
+    'El núcleo de diseño de misiones, ejecutado en un Worker: transferencias entre órbitas circulares, cambios de plano, encuentros, el problema de Lambert, cónicas empalmadas, ventanas de transferencia y sobrevuelos. Cada respuesta dice qué supuso, cómo convergió su método o por qué se rechazó.',
   'mission.notFor':
     'Un modelo educativo. Sus números no son diseño operativo de misiones ni navegación: los planetas se mueven en círculos en un mismo plano, los impulsos son instantáneos y solo atraen los cuerpos nombrados.',
   'mission.lang': 'Idioma',
