@@ -11,8 +11,14 @@ export default {
         { label: 'Rapidez circular ahí, leída de los puntos' },
         { label: 'Radio exterior que elegiste' },
         { label: 'Rapidez circular ahí, leída de los puntos' },
-        { label: 'Masa dentro del radio interior, calculada por la página' },
-        { label: 'Masa dentro del radio exterior, calculada por la página' },
+        {
+          label:
+            'Masa dentro del radio interior, en 10¹⁰ masas solares, calculada por la página',
+        },
+        {
+          label:
+            'Masa dentro del radio exterior, en 10¹⁰ masas solares, calculada por la página',
+        },
       ],
     },
     {

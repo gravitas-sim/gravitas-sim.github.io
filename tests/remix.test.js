@@ -42,6 +42,17 @@ beforeAll(async () => {
   await (
     await import('../js/variableWidgets.js')
   ).variablesReady;
+  // The galactic instruments read their packs' sidecars (gaia/*.json) the same way; the Sun's motion and
+  // rotating-disk lessons take readings from their rows.
+  const { diskFetch } = await import('../tools/authoring/galacticPacks.mjs');
+  const priorFetch = globalThis.fetch;
+  globalThis.fetch = (url, ...rest) =>
+    typeof url === 'string' && url.startsWith('/gaia/')
+      ? diskFetch(url)
+      : priorFetch?.(url, ...rest);
+  await (
+    await import('../js/galacticWidgets.js')
+  ).galacticReady;
   const pack = f => JSON.parse(readFileSync(`sky/${f}.json`, 'utf8'));
   const { provideModel } = await import('../js/jovianWidgets.js');
   provideModel(openGalilean(pack('galilean-moons'), pack('ephemeris')));

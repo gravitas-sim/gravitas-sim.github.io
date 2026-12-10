@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-211 steps in 66 lessons (of 1034 scene steps in those lessons).
+208 steps in 64 lessons (of 1012 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -35,8 +35,6 @@ of each lesson, for a reader who walks it in order.
 | lives-of-stars | 33 | 28 | three-futures, the-cloud, predict-protostar-power, contraction-luminosity, the-pms-track, compare-two-moments, compare-young-and-old, predict-what-runs-out, the-interior, core-in-envelope-out, predict-direction, measure-the-giant, true-size-then-and-now, helium-and-the-loop, the-agb-and-the-wind, not-a-supernova, planetary-nebula, white-dwarf-cooling, how-long-was-each-part, predict-the-red-dwarf, the-same-age, predict-massive-lifetime, massive-versus-sun, supergiant-and-burning, why-iron-stops-it, predict-core-and-envelope, the-neutron-star, neutron-star-scale |
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
-| the-suns-motion | 10 | 1 | predict-the-mean |
-| the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
 | the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
 | standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |

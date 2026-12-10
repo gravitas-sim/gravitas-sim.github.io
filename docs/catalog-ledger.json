@@ -1403,7 +1403,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "db312000ade5251e642d87847cdad3495af91cf00ed0697f8e105dc2a0c9ceb9"
+      "hash": "275abc6f74de3736c6b17394e088923c5c4521c3789e7487515e371898fc9c67"
     },
     {
       "id": "investigation:color-and-temperature",
@@ -4959,7 +4959,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "eaebc8a5231cebb17381d39890294dddeb42c79198dd5ac80bb8cfbcf05f2f17",
+      "hash": "dbb055a30fd799e160c95b6bdfa0b26c7e26bbd13c20003f1ce56223fa653e38",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -7753,7 +7753,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "66daba580b1dac497e9b20f74700af2ccc053ab4b4788b20fdda1d9a39ab7176"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -8167,7 +8167,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "a64e0741fc1881fc1127b7e1d63ba1dfe199431b5ab4d6b6fdb1bc366c80b481"
     },
     {
       "id": "investigation:the-suns-power",

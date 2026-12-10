@@ -52,15 +52,17 @@ export default {
         },
         {
           id: 'm1',
-          label: 'Mass inside the inner radius, worked out by the page',
-          unit: '10¹⁰ M☉',
+          label:
+            'Mass inside the inner radius, in 10¹⁰ solar masses, worked out by the page',
+          unit: '',
           compute: v => (v.v1 * v.v1 * v.r1) / 4.3e-6 / 1e10,
           decimals: 1,
         },
         {
           id: 'm2',
-          label: 'Mass inside the outer radius, worked out by the page',
-          unit: '10¹⁰ M☉',
+          label:
+            'Mass inside the outer radius, in 10¹⁰ solar masses, worked out by the page',
+          unit: '',
           compute: v => (v.v2 * v.v2 * v.r2) / 4.3e-6 / 1e10,
           decimals: 1,
         },

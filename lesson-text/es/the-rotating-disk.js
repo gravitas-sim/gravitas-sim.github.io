@@ -87,7 +87,7 @@ export default {
       ],
       hints: ['Compara la unidad de A − B con la unidad de una rapidez.'],
       because:
-        'La distancia. Una velocidad angular por una distancia es una rapidez: (A − B) × 8,3 kpc son unos 247 km/s, con una incertidumbre de unos 26 km/s. Coincide con los 244 km/s de la curva de rotación dentro de ella, con datos completamente distintos: movimientos propios, no corrimientos Doppler. Los 8,3 kpc son un supuesto, así que la rapidez vale tanto como él.',
+        'La distancia. Una velocidad angular por una distancia es una rapidez: (A − B) × 8,3 kpc son unos 247 km/s, con una incertidumbre de unos 26 km/s. Coincide con los 244 km/s de la curva de rotación dentro de ella, con datos completamente distintos (movimientos propios, no corrimientos Doppler). Los 8,3 kpc son un supuesto, así que la rapidez vale tanto como él.',
     },
     'the-rotation-curve': {
       title: 'La curva entera',

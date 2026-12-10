@@ -5,63 +5,86 @@
    "units": [
     ["steps.measure-a-and-b.fields.0.unit","km/s/kpc"],
     ["steps.measure-a-and-b.fields.1.unit","km/s/kpc"],
-    ["steps.speed-at-the-sun.fields.0.unit","km/s"],
-    ["steps.v0-by-hand.unit","km/s"],
-    ["steps.enclosed-mass.unit",""],
+    ["steps.mass-at-two-radii.fields.0.unit","kpc"],
+    ["steps.mass-at-two-radii.fields.1.unit","km/s"],
+    ["steps.mass-at-two-radii.fields.2.unit","kpc"],
+    ["steps.mass-at-two-radii.fields.3.unit","km/s"],
+    ["steps.mass-at-two-radii.fields.4.unit",""],
+    ["steps.mass-at-two-radii.fields.5.unit",""],
+    ["steps.fit-by-hand.fields.0.unit",""],
+    ["steps.fit-by-hand.fields.1.unit",""],
     ["steps.fit-stars-only.fields.0.unit",""],
     ["steps.fit-stars-only.fields.1.unit",""],
-    ["steps.fit-with-a-halo.fields.0.unit",""],
-    ["steps.fit-with-a-halo.fields.1.unit","km/s"],
-    ["steps.halo-share.unit","%"]
+    ["steps.read-the-halo-fit.fields.0.unit",""],
+    ["steps.read-the-halo-fit.fields.1.unit","km/s"],
+    ["steps.read-the-halo-fit.fields.2.unit","km/s"],
+    ["steps.read-the-halo-fit.fields.3.unit","km/s"],
+    ["steps.halo-share-two-disks.fields.0.unit","%"],
+    ["steps.halo-share-two-disks.fields.1.unit",""],
+    ["steps.halo-share-two-disks.fields.2.unit","%"]
    ],
    "numbered": [
-    ["steps.fit-stars-only.fields.1.label","Disk mass, in 10¹⁰ solar masses"]
+    ["steps.mass-at-two-radii.fields.4.label","Mass inside the inner radius, in 10¹⁰ solar masses, worked out by the page"],
+    ["steps.mass-at-two-radii.fields.5.label","Mass inside the outer radius, in 10¹⁰ solar masses, worked out by the page"],
+    ["steps.fit-by-hand.fields.1.label","Disk mass, in 10¹⁰ solar masses"],
+    ["steps.fit-stars-only.fields.1.label","Disk mass, in 10¹⁰ solar masses"],
+    ["steps.read-the-halo-fit.fields.2.label","Total speed the model gives at 8.3 kpc"],
+    ["steps.read-the-halo-fit.fields.3.label","That speed minus the 244 km/s adopted for the Sun, worked out by the page"],
+    ["steps.halo-share-two-disks.fields.0.label","Halo’s share of v² at 8.3 kpc, best fit with a halo"],
+    ["steps.halo-share-two-disks.fields.2.label","Halo’s share of v² at 8.3 kpc, your lighter-disk model"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.fit-stars-only.fields.1.label","Masa del disco, en 10¹⁰ masas solares"]
+    ["steps.mass-at-two-radii.fields.4.label","Masa dentro del radio interior, en 10¹⁰ masas solares, calculada por la página"],
+    ["steps.mass-at-two-radii.fields.5.label","Masa dentro del radio exterior, en 10¹⁰ masas solares, calculada por la página"],
+    ["steps.fit-by-hand.fields.1.label","Masa del disco, en 10¹⁰ masas solares"],
+    ["steps.fit-stars-only.fields.1.label","Masa del disco, en 10¹⁰ masas solares"],
+    ["steps.read-the-halo-fit.fields.2.label","Rapidez total que da el modelo a 8,3 kpc"],
+    ["steps.read-the-halo-fit.fields.3.label","Esa rapidez menos los 244 km/s adoptados para el Sol, calculada por la página"],
+    ["steps.halo-share-two-disks.fields.0.label","Parte del halo en v² a 8,3 kpc, mejor ajuste con halo"],
+    ["steps.halo-share-two-disks.fields.2.label","Parte del halo en v² a 8,3 kpc, tu modelo con disco más ligero"]
    ]
   }
  },
  "numeric": {
-  "answers": [
-   {
-    "sid": "v0-by-hand",
-    "answer": "247",
-    "tolerance": "5",
-    "unit": "km/s"
-   },
-   {
-    "sid": "enclosed-mass",
-    "answer": "11.5",
-    "tolerance": "0.5",
-    "unit": ""
-   },
-   {
-    "sid": "halo-share",
-    "answer": "43.5",
-    "tolerance": "2",
-    "unit": "%"
-   }
-  ],
-  "decimals": []
+  "answers": [],
+  "decimals": [
+   [
+    "mass-at-two-radii.m1",
+    1
+   ],
+   [
+    "mass-at-two-radii.m2",
+    1
+   ],
+   [
+    "read-the-halo-fit.excess",
+    1
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
    "measure-a-and-b": {
-    "validate": {"calls":232,"distinct":2,"digest":"e5763ae19bf6bd97","samples":[null,{"level":"error","message":"Set the picture to the Oort constants and the fit to weight stars by distance, then read the rows “Oort A” and “Oort B”. B is negative."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"0d8d5504c59a392b","samples":[null,{"level":"error","message":"Switch “Oort fit weights the stars” between its two settings, compare the curve with the binned points in each, then take the rows “Oort A” and “Oort B” from the setting whose curve follows them."}]}
    },
-   "speed-at-the-sun": {
-    "validate": {"calls":97,"distinct":2,"digest":"fd5682f8928cb3cf","samples":[null,{"level":"error","message":"Switch the fit back to weight by distance, then read the row “Circular speed at the Sun”. It is (A − B) × 8.3 kpc."}]}
+   "mass-at-two-radii": {
+    "validate": {"calls":242,"distinct":4,"digest":"c8dc5b2f2f4c8195","samples":[null,{"level":"error","message":"The plotted points run from about 2.6 kpc to about 18.6 kpc: choose radii inside them, where there is something to read."},{"level":"error","message":"Choose an outer radius at least half as far again as the inner one, so the two masses can differ."},{"level":"error","message":"Read the speed off the vertical axis at your radius: the points sit between about 200 and 330 km/s."}]}
+   },
+   "fit-by-hand": {
+    "validate": {"calls":232,"distinct":4,"digest":"593de90552687f33","samples":[null,{"level":"error","message":"A stars-only fit this good would need either a halo or a disk heavier than the bound. Check the halo speed and the disk mass you set."},{"level":"error","message":"That disk is heavier than the stars can supply, 8 in these units. Lower the disk mass and fit again."},{"level":"error","message":"That is no better than the starting guess. With the halo speed at 0, move the disk mass and the disk scale length to bring the curve toward the points."}]}
    },
    "fit-stars-only": {
-    "validate": {"calls":232,"distinct":2,"digest":"5346637ff7031623","samples":[null,{"level":"error","message":"Choose “best fit, stars only (no halo)”, then read “Reduced χ²” and “Disk mass” (in units of 10¹⁰)."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"d75e1f1dc6954909","samples":[null,{"level":"error","message":"Choose “best fit, stars only (no halo)”, then take “Reduced χ²” and “Disk mass” (in units of 10¹⁰)."}]}
    },
-   "fit-with-a-halo": {
-    "validate": {"calls":232,"distinct":2,"digest":"b8e19a650105e1ff","samples":[null,{"level":"error","message":"Choose “best fit, with a halo”, then read “Reduced χ²” and “Halo speed, far out”."}]}
+   "read-the-halo-fit": {
+    "validate": {"calls":242,"distinct":2,"digest":"75ef57eacf18e3a1","samples":[null,{"level":"error","message":"Choose “best fit, with a halo”, then take “Reduced χ²”, “Halo speed, far out” and the total in the row “At 8.3 kpc”."}]}
+   },
+   "halo-share-two-disks": {
+    "validate": {"calls":242,"distinct":2,"digest":"54cb1d6047fa8bc7","samples":[null,{"level":"error","message":"Check the first share: it comes from “best fit, with a halo”, in the row “Halo’s share of v² at 8.3 kpc”."}]}
    }
   },
   "es": "same"

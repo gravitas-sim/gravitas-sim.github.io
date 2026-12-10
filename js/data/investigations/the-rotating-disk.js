@@ -240,7 +240,7 @@ const THE_ROTATING_DISK = {
       ],
       hints: ['Compare the unit of A − B with the unit of a speed.'],
       because:
-        'The distance. An angular speed times a distance is a speed: (A − B) × 8.3 kpc is about 247 km/s, with an uncertainty of about 26 km/s. It agrees with the rotation curve’s 244 km/s inside that, from completely different data: proper motions, not Doppler shifts. The 8.3 kpc is an assumption, so the speed is only as good as it.',
+        'The distance. An angular speed times a distance is a speed: (A − B) × 8.3 kpc is about 247 km/s, with an uncertainty of about 26 km/s. It agrees with the rotation curve’s 244 km/s inside that, from completely different data (proper motions, not Doppler shifts). The 8.3 kpc is an assumption, so the speed is only as good as it.',
       tool: RD({ view: 0, weight: 0 }),
     },
     {
