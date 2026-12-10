@@ -58,5 +58,30 @@ export default {
         off: '0,017 ÷ ((0,372 − 0,349) ÷ 2).',
       },
     },
+    'what-the-ratio-says': {
+      title: 'Qué dice el cociente sobre los errores',
+      body: `La semianchura publicada es 1,48 veces la de este ajuste. Supón que los errores que el instrumento deja fuera son independientes de los que cuenta, de modo que se suman en cuadratura: la semianchura publicada al cuadrado es la del instrumento al cuadrado más la de los errores omitidos al cuadrado. Es una suposición, y el análisis publicado es otro cálculo, no una suma.`,
+      prompt:
+        '¿Cuán grandes son, más o menos, los errores omitidos frente a los contados?',
+      options: [
+        'Tan grandes como ellos: la semianchura omitida es cercana a 0,012, frente a 0,0115 contada',
+        'Despreciables, porque el intervalo publicado es solo una vez y media más ancho',
+        'La mitad de grandes, porque 1,48 es un 48 por ciento más que 1',
+        'No pueden compararse, porque los dos intervalos son mediciones distintas',
+      ],
+      misconceptions: [
+        {
+          say: 'Un intervalo una vez y media más ancho no es un cambio pequeño: los errores se suman en cuadratura, y 1,48 al cuadrado es más del doble del cuadrado de 1.',
+        },
+        {
+          say: 'Los errores independientes se suman en cuadratura, no en suma directa: toma el cuadrado de cada semianchura, resta, y saca la raíz.',
+        },
+      ],
+      hints: [
+        'Eleva al cuadrado la semianchura publicada, 0,017, y la de este ajuste, 0,0115, resta una de otra y saca la raíz cuadrada.',
+      ],
+      because:
+        '0,017² − 0,0115² = 0,000156, y su raíz cuadrada es 0,0125. Los errores omitidos, tomados como independientes, son del tamaño de los contados: más o menos la mitad de la varianza del intervalo publicado viene de errores que comparten todas las supernovas y que el instrumento no tiene. Es una estimación que se apoya en la suposición de independencia.',
+    },
   },
 };

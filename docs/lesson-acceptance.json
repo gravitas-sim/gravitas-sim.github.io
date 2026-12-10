@@ -729,27 +729,29 @@
       "leakFree": true
     },
     "the-shape-of-expansion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-shape-of-expansion",
       "object": "panel:hubble-diagram",
       "control": "hubble-diagram/om",
-      "quantity": "the chi-square of the flat Lambda-CDM curve above the best fit, for a matter density you set",
+      "quantity": "the chi-square of the flat Lambda-CDM curve for a matter density you set (Ωm = 1, then another value), and the best matter density found from five chi-square readings the student takes at values of their own",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-matter-only", "a-matter-only-universe"],
+      "loop": ["predict-matter-only", "matter-only-fit"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which five values of the matter density to take the chi-square at, and where to put the later ones; a scan whose lowest reading is at its edge (no minimum found), that stays in one corner of the control, or whose range contradicts its own readings is refused. The instrument's best fit is kept out of sight until the student compares it with their own.",
       "leakFree": true
     },
     "where-galaxies-live": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.where-galaxies-live",
       "object": "panel:redshift-wedge",
-      "control": "redshift-wedge/zmax",
-      "quantity": "the variance over mean of the galaxy counts in cells, and the galaxies shown, for the range you set",
+      "control": "redshift-wedge/om",
+      "quantity": "the galaxies per volume in the shell at 300 to 325 megaparsecs, with the count behind it, for the matter density used for the distances",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-clumping", "the-clumping"],
+      "loop": ["predict-the-thinning", "densities-and-counts"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which absolute magnitude of galaxy to ask about (one the survey sees in the shell at 100 to 125 megaparsecs and loses by 300 to 325), and which statement the two shells' densities, the scatter of their counts and that distance support: the limit must thin the sample, and the strip cannot say how much of the fall is real structure. The strip holds no magnitude, so the cut of the survey by brightness is not offered and the central claim is deferred.",
       "leakFree": true
     },
     "what-a-ccd-records": {
