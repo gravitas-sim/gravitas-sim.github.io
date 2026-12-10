@@ -930,8 +930,8 @@ export default {
         'Dark current 0.100 electron a second (within 0.01) and 12 electrons in 120 s (within 1.5).',
       'the-flat':
         'Corner 76.2 percent of the center (within 2) and gain 1.52 (within 0.08).',
-      'what-the-flat-does':
-        'Star B raw 47,300 electrons (within 500) and calibrated 54,080 (within 900); the truth is 53,988.',
+      'star-b-by-calibration':
+        'Star B raw 47,300 electrons (within 1,000) and in the calibration the student chose 54,080 (within 900); a choice that stops at the bias or the dark leaves it near 47,000, about 12 percent low; the truth is 53,988.',
       'cosmic-rays':
         '4 cosmic-ray pixels flagged and 13 saturated, both exactly.',
     },

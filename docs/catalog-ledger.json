@@ -7944,8 +7944,8 @@
         "js/data/investigations/saturated-star-sequence.js"
       ],
       "instrument_files": ["js/effectsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 5, "advanced": 5 },
-      "spanish_steps": { "core": 9, "deeper": 10 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 4 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 34 },
@@ -7956,23 +7956,76 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-405-01",
+          "owner": 405,
+          "note": "the validators’ feedback messages are English in both languages (the existing mechanism has no Spanish feedback path); text for text parity holds for steps, options, hints and fields."
+        }
+      ],
+      "questions": {
+        "Q1": "The student raises the exposure and finds where the photometry tool stops measuring a bright star and what it would have read, which a paragraph could not show; the answer is on the instrument, not in the text.",
+        "Q2": "The tool opens at 5 s where S is measured; the step names the Exposure control and the Star S row, and says to take the Exposure row where the tool refuses.",
+        "Q3": "The scene is quiet and the panel carries the numbers; the Star S row, the new Magnitude error row, the step text and the Spanish agree (30 percent at 60 s, 1.3 magnitudes).",
+        "Q4": "The student decides when to stop raising the exposure (core) and which exposure to use for S, checked at a width of 1.2 pixels (quantitative); a wrong choice shows its cost in the Star S row and in an authored message.",
+        "Q5": "Quantitative keeps the linear limit against the full well as a decision; advanced keeps undersampling (24 to 45 percent in the peak pixel) as the inference."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the lesson opens at 5 s, where S is measured; the refusal is the state the student is asked to reach.",
+        "L3": "HOLDS: the prediction no longer says the tool refuses S at its opening state, and its hint no longer says what the middle pixel receives; the objectives and subtitle no longer state that a bright star comes out too faint.",
+        "L4": "HOLDS: why-too-faint no longer states the smallest fraction before it is read; the first hint rung of the prediction names the bucket, not the value.",
+        "L5": "HOLDS: the readout rows are the instrument table; no accessible description states the refusal exposure."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "clipped-star",
+          "change": "RETIRED to refusal-exposure: the student finds the exposure at which the tool refuses S and takes it from the Exposure row."
+        },
+        {
+          "sid": "magnitude-error",
+          "change": "RETIRED to what-the-error-does: the page shows the magnitude error and the step asks what it does to a catalog."
+        },
+        {
+          "sid": "linear-limit",
+          "change": "RETIRED to limit-before-full: a decision in place of retyping the limit and the plateau."
+        },
+        {
+          "sid": "safe-flux",
+          "change": "RETIRED to safe-exposure: choose an exposure and check it at 1.2 pixels."
+        },
+        {
+          "sid": "phase-dependence",
+          "change": "RETIRED to peak-share-by-phase: the inference in place of four retyped shares."
+        },
+        {
+          "sid": "aperture-scatter",
+          "change": "RETIRED to what-undersampling-costs: the retyped variations are read in the Sampling row inside that question."
+        },
+        {
+          "sid": "bright-star-predict",
+          "change": "REWORDED in place: opens at 5 s, hint no longer says what the middle pixel receives; the reveal is refusal-exposure."
+        },
+        {
+          "sid": "why-too-faint",
+          "change": "REWORDED in place: no longer states the smallest fraction; the spill points at the trail step."
+        },
+        {
+          "sid": "a-bright-star",
+          "change": "REWORDED in place: opens at 5 s."
+        },
+        {
+          "sid": "what-undersampling-costs",
+          "change": "REWORDED in place: names the Sampling row and its last figure."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "da69881e0588d5000630b8ee63b5646d95f43131ef82c18161b1f7d7c0d1eb5f"
     },
     {
       "id": "investigation:the-scale-of-the-solar-system",
@@ -9790,8 +9843,8 @@
         "js/data/investigations/es/what-a-ccd-records.js"
       ],
       "instrument_files": ["js/detectorWidgets.js"],
-      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 11, "deeper": 5 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 11, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 7 },
@@ -9802,23 +9855,76 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-405-01",
+          "owner": 405,
+          "note": "the-bias, the-dark and the-flat still read printed table values (a measuring step with a retyped value); the extra readout rows needed to capture them are not added in this change."
+        }
+      ],
+      "questions": {
+        "Q1": "Star B read at each level of calibration: what a student finds is which calibration leaves a corner star about 12 percent low, which a paragraph could not show as well. The first three steps (bias, dark, flat) still read values off a table and are labelled as measuring steps with open items below.",
+        "Q2": "The prediction opens on the flat frame with no star rows; the measuring step opens after the bias is subtracted, names the Frame shown control and its five choices, and says to read the truth beside each row.",
+        "Q3": "The table row, the view names, the prose and the recap name star B, electrons and the same 12 percent low and 14 percent raised; the opener, the objectives and the recap agree.",
+        "Q4": "The student chooses the level of calibration to read star B at; a choice that stops at the bias or the dark fails with an authored message and the truth is on the row beside the reading.",
+        "Q5": "Quantitative keeps the offset in electrons, the dark crossover and the flat factor as checks on values the student took; advanced asks what an error bar cannot see, as a question with authored wrong turns."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the measuring step opens after the bias is subtracted (neither the raw reading nor the calibrated one) and the predictions open on views that print no star rows.",
+        "L3": "HOLDS: the prediction asks before the flat division is stated as the fix; the objectives no longer state what a saturated star has lost; the star D prediction opens on a view with no table.",
+        "L4": "HOLDS: the hint of dark-matches-read no longer gives 64.8; the-flats-correction no longer prints the two readings.",
+        "L5": "HOLDS: the view names and row labels do not state a read-low percent or a refusal; the percent appears only in the authored feedback and the held reveal."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "predict-the-flat",
+          "change": "RETIRED to which-calibration-leaves-b-low: the prediction is now which calibration is enough (held)."
+        },
+        {
+          "sid": "what-the-flat-does",
+          "change": "RETIRED to star-b-by-calibration: star B is taken from the instrument at the calibration the student chooses, with the view named."
+        },
+        {
+          "sid": "the-saturated-star",
+          "change": "RETIRED to will-star-d-read-faint: a prediction placed before the table, with a pointer to The Saturated Star (register D-R4-375-12, KEEP)."
+        },
+        {
+          "sid": "the-lost-share",
+          "change": "RETIRED, no successor: arithmetic on two printed numbers."
+        },
+        {
+          "sid": "the-bars-that-do-not-see",
+          "change": "RETIRED to what-an-error-bar-cannot-see: a question in place of a division of printed numbers."
+        },
+        {
+          "sid": "divide-not-subtract",
+          "change": "REWORDED in place: it is the reveal of the calibration prediction, with the student readings beside it."
+        },
+        {
+          "sid": "cosmic-rays",
+          "change": "REWORDED in place: the title no longer states the saturated star."
+        },
+        {
+          "sid": "dark-matches-read",
+          "change": "REWORDED in place: the hint no longer gives the answer."
+        },
+        {
+          "sid": "the-bias-in-electrons",
+          "change": "REWORDED in place: uses the bias level the student read, not a printed value."
+        },
+        {
+          "sid": "the-flats-correction",
+          "change": "REWORDED in place: uses the student readings of star B; anchor moved to star-b-by-calibration."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "5db0216522364399be72ff8c4fcf2fd3430603783e9d2effe0a799653f7a358d"
     },
     {
       "id": "investigation:what-a-crater-diameter-is-worth",

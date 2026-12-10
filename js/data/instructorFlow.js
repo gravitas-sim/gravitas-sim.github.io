@@ -1845,19 +1845,19 @@ export default {
         text: 'Bias 500.4 counts and read noise 8.05 electrons; dark 0.100 electron a second; flat corner 76.2 percent and gain 1.52.',
       },
       {
-        from: 'predict-the-flat',
-        to: 'what-the-flat-does',
-        text: 'Students predict the flat raises star B; 47,296 raw and 54,083 calibrated against a truth of 53,988.',
+        from: 'which-calibration-leaves-b-low',
+        to: 'star-b-by-calibration',
+        text: 'Students predict which calibration brings star B to its truth, take it raw and at the calibration they choose (47,300 raw; 54,080 after the flat; the truth is 53,988), and see their prediction set beside the readings.',
       },
       {
         from: 'divide-not-subtract',
         to: 'divide-not-subtract',
-        text: 'The flat is a sensitivity: it multiplies, so it is divided last.',
+        text: 'The prediction set beside the two readings, and why the flat is divided last: it is a sensitivity, so it multiplies.',
       },
       {
-        from: 'cosmic-rays',
-        to: 'the-saturated-star',
-        text: '4 cosmic-ray pixels flagged and 13 saturated; star D is 39 percent short with a small error bar.',
+        from: 'will-star-d-read-faint',
+        to: 'cosmic-rays',
+        text: 'Students predict how star D reads before the table is shown, then read 4 cosmic-ray pixels flagged and 13 saturated; star D is well short with a small error bar, which this table does not refuse. The Saturated Star takes up the refusal.',
       },
       {
         from: 'what-you-worked-out',

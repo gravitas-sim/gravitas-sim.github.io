@@ -1106,7 +1106,7 @@ export const MANIFEST = [
     id: 'the-saturated-star',
     title: 'The Saturated Star',
     subtitle:
-      'Why the brightest star in the frame has the wrong magnitude, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
+      'What a very bright star does to its own measurement, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-saturated-star.webp',
