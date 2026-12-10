@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 86, REVISED 87. Redesign: OPEN 87, CONSOLIDATED 4, REVIEWED CLEAR 19, REVISED 63. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 82, REVISED 91. Redesign: OPEN 83, CONSOLIDATED 4, REVIEWED CLEAR 19, REVISED 67. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -128,13 +128,13 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:the-gaps-in-the-belt`                 | lesson      |   391 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-limit`                            | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-metallicity-term`                 | lesson      |   386 | STRONG   | portrait or backdrop    | REVISED   | OPEN           | NOT RUN      | -                                     |          5 |
-| `investigation:the-rotating-disk`                    | lesson      |   398 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
-| `investigation:the-saturated-star`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-rotating-disk`                    | lesson      |   398 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          0 |
+| `investigation:the-saturated-star`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          1 |
 | `investigation:the-scale-of-the-solar-system`        | lesson      |   361 | FOCUSED  | setup scenario          | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-shape-of-expansion`               | lesson      |   402 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-sky-background`                   | lesson      |   407 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          1 |
 | `investigation:the-sun-through-the-year`             | lesson      |   376 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:the-suns-motion`                      | lesson      |   398 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:the-suns-motion`                      | lesson      |   398 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          0 |
 | `investigation:the-suns-power`                       | lesson      |   388 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-transit-that-was-a-star`          | lesson      |   394 | REDESIGN | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-turning-sky`                      | lesson      |   376 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
@@ -152,7 +152,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:weighing-jupiter`                     | lesson      |   390 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | synthetic frame sequence              |          4 |
 | `investigation:weighing-stars`                       | lesson      |   332 | FOCUSED  | engine-integrated stage | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:weighing-the-stars-for-real`          | lesson      |   383 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | synthetic data (+1)                   |          0 |
-| `investigation:what-a-ccd-records`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:what-a-ccd-records`                   | lesson      |   405 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT VERIFIED | -                                     |          1 |
 | `investigation:what-a-crater-diameter-is-worth`      | lesson      |   392 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:what-a-spectrum-is-made-of`           | lesson      |   378 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:what-a-telescope-resolves`            | lesson      |   409 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic double star or field (+1)   |          0 |
@@ -275,11 +275,11 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:slingshot-gauntlet`             | Slingshot Gauntlet                                                   | flybys and assists                                    | REVIEW   |   463 | REVISED        |
 | `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | REVISED        |
 | `scenario:stellar-nursery`                | Stellar Nursery                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
-| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | DEFERRED       |
+| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
