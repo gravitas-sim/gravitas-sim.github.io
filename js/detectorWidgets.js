@@ -165,10 +165,12 @@ const dot = (g, x, y, rad, fill) => {
 // What a CCD records
 // -----------------------------------------------------------------------------
 
-/** A number to four significant figures, as the table prints it (the capture takes this text). */
-const fourFigures = x => {
-  const unit = 10 ** (Math.floor(Math.log10(Math.abs(x))) - 3);
-  return Math.round(x / unit) * unit;
+/** A number to `n` significant figures, as the table prints it (the capture takes this text). */
+const sigFigs = (x, n) => {
+  const e = Math.floor(Math.log10(Math.abs(x))) - (n - 1);
+  return e >= 0
+    ? Math.round(x / 10 ** e) * 10 ** e
+    : Math.round(x * 10 ** -e) / 10 ** -e;
 };
 
 export const VIEWS = Object.freeze([
@@ -469,7 +471,7 @@ const FRAMES = {
         rows.push({
           // A reading the student can take with its view named (K1).
           id: `star-${star.id}`,
-          text: String(fourFigures(p.net)),
+          text: String(sigFigs(p.net, 4)),
           label: t('detW.f.row.star', { id: star.id }),
           value:
             view >= 6
@@ -712,7 +714,7 @@ const SNR = {
       {
         // A reading the student can take with its settings named (K1).
         id: 'read-share',
-        text: String(Number(readShare.toPrecision(3))),
+        text: String(sigFigs(readShare, 3)),
         label: t('detW.s.row.readShare'),
         value: `${num(readShare, 3)} %`,
       },
@@ -729,7 +731,7 @@ const SNR = {
       },
       {
         id: 'needed',
-        text: String(Number(a.needed.toPrecision(4))),
+        text: String(sigFigs(a.needed, 4)),
         label: t('detW.s.row.needed'),
         value: withUnit(num(a.needed, 4), 's'),
         emphasis: true,

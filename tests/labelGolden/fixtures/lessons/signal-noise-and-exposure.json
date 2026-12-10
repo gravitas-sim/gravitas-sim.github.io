@@ -82,7 +82,7 @@
     "validate": {"calls":232,"distinct":2,"digest":"348a717ee058e427","samples":[null,{"level":"error","message":"Set “a dark site”, a 5 pixel radius, and read “Faintest star at signal-to-noise 5” for 60 seconds and for 240 seconds; subtract."}]}
    },
    "test-the-pairs": {
-    "validate": {"calls":242,"distinct":3,"digest":"5645737380964b82","samples":[null,{"level":"error","message":"None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again."},{"level":"ok","message":"Your pairs reach both sides: where the read noise is a large share of the noise squared (45 percent or more) the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs."}]}
+    "validate": {"calls":242,"distinct":4,"digest":"bb80a67d98cb9ff4","samples":[null,{"level":"error","message":"Two of your readings are the same, so two of your pairs gave the same share. Set three different pairs and take the share for each. You can try again."},{"level":"error","message":"None of your three pairs has the read noise as a large share, so none of them shows a read-limited measurement. Take one with few electrons: a fainter star or a shorter exposure. You can try again."},{"level":"ok","message":"Your pairs reach both sides: where the read noise is a large share of the noise squared (45 percent or more) the pair is read-limited, and where it is a small share another term is larger. The change is between your pairs."}]}
    }
   },
   "es": "same"

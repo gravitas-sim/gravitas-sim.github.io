@@ -1,7 +1,7 @@
 {
  "family": "js/*Widgets.js",
- "calls": 135,
- "reached": 99,
+ "calls": 133,
+ "reached": 97,
  "unreached": [
   "js/binaryWidgets.js:1107:52",
   "js/binaryWidgets.js:1107:79",
