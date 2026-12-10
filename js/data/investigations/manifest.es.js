@@ -1340,8 +1340,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/what-gaia-does-not-see.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {

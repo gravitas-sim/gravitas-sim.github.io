@@ -2947,22 +2947,69 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student sets a parallax and an error and sees a likelihood of every distance, finds the error at which a parallax stops supporting a distance, and in the deeper steps changes the prior and the zero point on the same data; a paragraph could not show the curve open on the far side or a prior-dominated interval.",
+        "Q2": "The canvas is quiet, so only the distance panel (and, in the deeper steps, the cluster panel) is on screen; the panel opens where each step says it opens (a parallax of zero for the prediction, a different star where the student sets the numbers, a small error for the threshold), and each step names the controls and the lines to read.",
+        "Q3": "The panel, the status line, the lesson prose and the checks are one model, js/gaiaField.js over the kernel; every number a step states is recomputed in tests/gaiaLessons.test.js, and the cluster's distance keeps its labels (statistics only, no systematic floor, not checked against a published catalog).",
+        "Q4": "The student decides which distance to predict for a parallax, at what error to stop reporting a distance (a threshold recorded at the wrong error is refused in words), which prior scale to set, and whether a zero point or a prior is doing the work; each can be made badly and has authored feedback.",
+        "Q5": "Met by the deeper steps: the threshold, the lower limit, the 1/p bias (readings the student produces), then prior dependence, selection on parallax over error and the zero point on a cluster, each an inference. PATTERN: same data, the student changes the prior, then data so good the prior does not matter."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: commit-to-a-distance opens at a parallax of zero (no distance), read-the-distance at a different star, find-the-error-that-ends-the-distance and an-interval-with-no-far-end at a small error and the well-measured star, all through `tool.start`; the step's `values` stay the state its check reads.",
+        "L3": "HOLDS: a-parallax-is-not-a-distance no longer pairs 2.5 kpc with 0.4 mas or says the likelihood peaks at one over the parallax; the prediction is held to read-the-distance. The core checklist of try-the-controls no longer says the interval has no far end (the audit named only when-it-is-too-faint; the checklist said it first on the core path).",
+        "L4": "HOLDS: when-it-is-too-faint no longer says the interval has no far end; the threshold is found by the student, not asked as a choice that opens at the answer.",
+        "L5": "HOLDS: the instrument descriptions print only the panel's rows; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1: REWORD for read-the-distance, an-interval-with-no-far-end, the-cluster-and-the-zero-point (opening state and wording; fields and answers unchanged); where-the-threshold-falls is REVISED (a choice question that opened at the answer) as find-the-error-that-ends-the-distance.",
+        "T6: the medium is the distance panel over a quiet canvas (K7); the staged star is gone.",
+        "K forms: K2 (tool.start) A; K3 the existing held prediction; K7 A; K1 NOT used (typed from the panel: the panel's distance line carries the distance and its interval in one text, so a capture would need new readout rows); K8 existing misconception text kept."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG lesson, leak fixes and polish only; no step moved and no advanced step on the quantitative path. PATTERN: same data, the student changes the prior, then data so good the prior does not matter.",
+      "step_revisions": [
+        {
+          "sid": "where-the-threshold-falls",
+          "change": "REVISED under a new id, find-the-error-that-ends-the-distance (the old id is retired with this successor; saved answers stay readable as answered in an earlier version): it was a choice question whose instrument opened at the threshold error; the student now raises the error from a small one and records the largest error at which the panel still supports a point distance."
+        },
+        {
+          "sid": "a-parallax-is-not-a-distance",
+          "change": "REWORDED: the 2.5 kpc example and the sentence that the likelihood peaks at one over the parallax are gone; the panel opens at a parallax of zero."
+        },
+        {
+          "sid": "commit-to-a-distance",
+          "change": "REWORDED (opening state and body): the panel opens at a different star; the prediction is held until read-the-distance."
+        },
+        {
+          "sid": "read-the-distance",
+          "change": "REWORDED (opening state): the panel opens at a different star and the student sets 0.40 mas and 0.05 mas."
+        },
+        {
+          "sid": "try-the-controls",
+          "change": "REWORDED: the checklist no longer says the interval has no far end or that the likelihood never falls."
+        },
+        {
+          "sid": "when-it-is-too-faint",
+          "change": "REWORDED: the body no longer says the interval has no far end; the panel's own line is read."
+        },
+        {
+          "sid": "an-interval-with-no-far-end",
+          "change": "REWORDED (opening state): the panel opens at the well-measured star; the student presses Low signal."
+        },
+        {
+          "sid": "why-one-over-p-is-biased",
+          "change": "REWORDED: the median was settled at the ratio twenty from the recorded run (1.00007) and by a fresh simulation at five and twenty (within a thousandth of 1); the reason is that one over p keeps its order, so the median of one over p is one over the median of p; the option says the median, where it was checked, is not pulled."
+        },
+        {
+          "sid": "the-cluster-and-the-zero-point",
+          "change": "REWORDED: the second panel is introduced in two sentences; no leg id or validation-note reference was in the student text of the lesson (the instrument's one such line, in both languages, is reworded)."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "018cc5a52f8367d098854845dde43e24559a2a7be71ab12796f9864f2beca993"
     },
     {
       "id": "investigation:how-far-is-that-star",
@@ -9913,8 +9960,8 @@
         "js/data/investigations/gaia-sequence.js"
       ],
       "instrument_files": ["js/gaiaWidgets.js"],
-      "depths": { "core": 8, "quantitative": 5, "advanced": 5 },
-      "spanish_steps": { "core": 8, "deeper": 10 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 5 },
+      "spanish_steps": { "core": 9, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 3 }],
       "courses": [{ "id": "upper-level-modules", "position": 2 }],
@@ -9923,22 +9970,65 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "Yes: the student predicts how many stars a limit removes, adds a cut, reads the cluster's distance with and without it and sees whether the shift is larger than its interval; a paragraph could not show a distance moving because of which stars were kept.",
+        "Q2": "The canvas is quiet, so only the sample panel is on screen; it opens with no cut where the step asks the student to add one, and each step names the control and the lines to read.",
+        "Q3": "The diagram, the counts, the distance line and the prose are one sample under one set of cuts; the numbers are recomputed in tests/gaiaLessons.test.js and the shift is judged against the intervals the student read.",
+        "Q4": "The student decides how many stars a limit removes, which way a parallax-over-error cut moves the distance, and whether the shift is larger than the interval; a shift judged without the interval, two equal readings and the nearer-cluster idea each have authored feedback.",
+        "Q5": "Met by the deeper steps: overlap of cuts, the direction of a cut's push, the zero point under cuts, completeness in distance, the diagram's shape and the dataset's own cut; the two advanced steps that cite figures not shown here now say so."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: commit-to-a-cut, read-what-is-left, will-the-distance-move and the-distance-before-and-after open the panel with no cut (`tool.start`); the step's `values` stay the state its check reads.",
+        "L3": "HOLDS: commit-to-a-cut no longer says most stars are faint (the hint carries the shape of the counts only after the commitment); will-the-distance-move asks before the readings.",
+        "L4": "HOLDS: the-distance-moves and which-way-it-pushes no longer print the distances, intervals or mean parallaxes; the student reads them.",
+        "L5": "HOLDS: the instrument descriptions print only the panel's rows; docs/lesson-acceptance.json records leakFree for the lesson."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "task_rule_items": [
+        "T1/T2: a-cut-on-parallax-over-error (a question that printed the counts and mean magnitudes) is REVISED as will-the-distance-move (a held prediction) and the-distance-before-and-after (four readings); the-distance-moves judges the shift from the student's own readings.",
+        "T5: authored feedback for the nearer-cluster idea (which-way-it-pushes), the same-cluster idea (will-the-distance-move) and a shift judged without the interval (the-distance-moves).",
+        "T6: the medium is the sample panel over a quiet canvas (K7). K forms: K2 (tool.start) A; K3 the existing held prediction with a new one; K1 NOT used (typed from the panel's distance line); K8 authored misconceptions; K9 deeper steps unchanged in kind (the quantitative 'choose two cuts' and the advanced 'set a limit and say what disappears' were NOT built)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED lesson: the student predicts and then measures the shift a cut causes, and judges it against the interval; leaks removed.",
+      "step_revisions": [
+        {
+          "sid": "a-cut-on-parallax-over-error",
+          "change": "REVISED under two new ids: will-the-distance-move (a held prediction of which way the distance goes) and the-distance-before-and-after (the student reads the distance and its interval with and without the cut); the old id is retired with the-distance-before-and-after as its successor, and saved answers stay readable as answered in an earlier version. The core path is 9 steps (was 8), the quantitative 14 (was 13) and the advanced 19 (was 18)."
+        },
+        {
+          "sid": "commit-to-a-cut",
+          "change": "REWORDED: the panel opens with no cut and the 'most stars are faint' sentence is gone."
+        },
+        {
+          "sid": "read-what-is-left",
+          "change": "REWORDED (opening state): the panel opens with no cut and the student sets G below 15."
+        },
+        {
+          "sid": "the-distance-moves",
+          "change": "REWORDED: the body names the student's two readings and no longer prints the distances or intervals; feedback added for a judgement without the interval."
+        },
+        {
+          "sid": "which-way-it-pushes",
+          "change": "REWORDED: the body no longer prints the mean parallaxes or the distances, the prompt no longer says the cut raises the mean; an authored misconception for the nearer-cluster idea."
+        },
+        {
+          "sid": "the-zero-point-under-cuts",
+          "change": "REWORDED: the body no longer prints the zero point with every cut off; the student reads both."
+        },
+        {
+          "sid": "what-the-pack-already-cut",
+          "change": "REWORDED: says plainly that the 55 stars the dataset's own query dropped are not shown in this lesson."
+        },
+        {
+          "sid": "a-pack-that-gives-no-distance",
+          "change": "REWORDED: says plainly that neither the 1,570-star sample nor the synthetic check of its rounding is shown in this lesson."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "1372e37d05234ffd03312a47a39919fc9b240704a4ee8c561d8a403b20194202"
     },
     {
       "id": "investigation:what-is-a-gravitational-wave",

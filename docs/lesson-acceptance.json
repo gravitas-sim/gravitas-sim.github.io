@@ -1472,24 +1472,32 @@
       "centralExperimentId": "ce.how-far-and-how-sure",
       "object": "panel:gaia-distance",
       "control": "gaia-distance/err",
+      "canvas": ["quiet"],
       "quantity": "the distance at the likelihood's maximum and its 68 percent interval for a parallax and an error the student sets, and what the corrected parallax over its error supports (a distance, a lower limit with no far end, or a likelihood and no distance)",
       "evidence": "none",
       "test": "e2e/gaiaLesson.spec.js",
       "loop": ["commit-to-a-distance", "read-the-distance"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which parallax to predict a peak for before reading it; at what error to stop reporting a distance (the student raises the error from a small one and records the largest error at which the panel still supports a point distance, so a threshold found at the wrong error is refused in words); and, at the deeper depths, which prior scale to set and when a zero point matters.",
+      "leakFree": true
     },
     "what-gaia-does-not-see": {
       "centralExperimentId": "ce.what-gaia-does-not-see",
       "object": "panel:gaia-sample",
       "control": "gaia-sample/mag",
+      "canvas": ["quiet"],
       "quantity": "the stars each cut removes from NGC 2420's 993 Gaia stars, alone and in order, the stars and members left, and the cluster's distance with its statistical interval (no systematic floor, not validated against a published catalogue)",
       "evidence": "none",
       "test": "e2e/gaiaLesson.spec.js",
-      "loop": ["commit-to-a-cut", "read-what-is-left"],
+      "loop": [
+        "commit-to-a-cut",
+        "read-what-is-left",
+        "will-the-distance-move",
+        "the-distance-before-and-after",
+        "the-distance-moves"
+      ],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How many stars a magnitude limit removes, predicted before it is set; which way a cut on parallax over error moves the cluster’s distance, predicted and then read twice with its interval, and whether the shift is larger than the interval (a shift judged without the intervals, or two equal readings, is refused in words).",
       "leakFree": false
     },
     "how-many-earths": {

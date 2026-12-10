@@ -253,7 +253,8 @@ describe('the instructor expectations record', () => {
     // 574: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 573 (574 in all).
     // 569: five fewer with Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell Temperature and Gravity retired into other lessons (their expectations leave with them; the new choice in Two Clusters, Two Ages holds none), over v4's 574.
     // 568: one fewer with The Sky Background's five retired steps (sky-in-the-aperture, sky-over-the-star, a-sky-limited-plan, the-moon-and-a-bright-star, a-redder-sky) replaced by four (sky-against-the-star, the-best-aperture, the-moon-on-two-stars, sky-in-g-and-i).
-    expect(total).toBe(568);
+    // 570: the distance read before and after a cut in What Gaia does not see, over v4's 569.
+    expect(total).toBe(569);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });
