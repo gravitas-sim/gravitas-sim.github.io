@@ -115,7 +115,8 @@ const openLesson = (page, id) =>
 
 const READ = ['missing-mass', 'two-ways-to-weigh-a'];
 const LENS_READ = ['a-lens-passing-by', 'a-star-brightens'];
-const LENS_MEASURE = ['a-lens-passing-by', 'the-peak'];
+// how-long: the-peak folds its presets away since the lensing revision (D-R4-400-01, K2).
+const LENS_MEASURE = ['a-lens-passing-by', 'how-long'];
 const WAVE_READ = ['listening-to-spacetime', 'three-things-called-a-wave'];
 
 test.describe('the default views', () => {
