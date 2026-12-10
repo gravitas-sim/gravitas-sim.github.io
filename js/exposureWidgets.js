@@ -356,6 +356,7 @@ const EXPOSURE_PLANNER = {
     if (p.ok) {
       rows.push(
         {
+          id: 'exposure',
           label: t('expW.row.exposure'),
           value: t('expW.v.exposure', {
             t: fixed(p.seconds, 1),
@@ -373,6 +374,8 @@ const EXPOSURE_PLANNER = {
       );
       for (const b of p.budget)
         rows.push({
+          id: `budget-${b.term}`,
+          text: fixed(100 * b.share, 1),
           label: t(`expW.row.budget.${b.term}`),
           value: t('expW.v.budget', {
             v: fixed(b.variance, 0),
@@ -385,6 +388,7 @@ const EXPOSURE_PLANNER = {
       // magnitude over the patch, less 2.5 log10 of its area.
       const surface = m.source.kind === 'extended';
       rows.push({
+        id: 'limit',
         label: t(surface ? 'expW.row.limitSurface' : 'expW.row.limit'),
         value: t(surface ? 'expW.v.limitSurface' : 'expW.v.limit', {
           m: fixed(
@@ -417,6 +421,8 @@ const EXPOSURE_PLANNER = {
       const me = m.frame.measured;
       rows.push(
         {
+          id: 'frame',
+          text: fixed(pr.snr, 1),
           label: t('expW.row.frame'),
           value: t('expW.v.frame', {
             s: fixed(pr.snr, 1),
@@ -425,6 +431,8 @@ const EXPOSURE_PLANNER = {
           }),
         },
         {
+          id: 'measured',
+          text: fixed(me.snr, 1),
           label: t('expW.row.measured'),
           value: t('expW.v.measured', {
             s: fixed(me.snr, 1),

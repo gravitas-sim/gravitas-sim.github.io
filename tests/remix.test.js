@@ -29,11 +29,11 @@ const clone = v => JSON.parse(JSON.stringify(v));
 // only checked against its rows once they are in. The variable-star instruments
 // read their light curves and Cepheids from sidecars the page fetches (their
 // readout rows carry the ids a lesson takes readings from), so those are served
-// from disk and awaited too.
+// from disk and awaited too; so are the cosmology tables of the Hubble instruments.
 beforeAll(async () => {
   const realFetch = globalThis.fetch;
   globalThis.fetch = (url, ...rest) =>
-    typeof url === 'string' && url.startsWith('/variables/')
+    typeof url === 'string' && /^\/(variables|cosmology)\//.test(url)
       ? Promise.resolve({
           ok: true,
           json: async () => JSON.parse(readFileSync(url.slice(1), 'utf8')),
@@ -42,6 +42,9 @@ beforeAll(async () => {
   await (
     await import('../js/variableWidgets.js')
   ).variablesReady;
+  await (
+    await import('../js/cosmologyWidgets.js')
+  ).cosmologyReady;
   const pack = f => JSON.parse(readFileSync(`sky/${f}.json`, 'utf8'));
   const { provideModel } = await import('../js/jovianWidgets.js');
   provideModel(openGalilean(pack('galilean-moons'), pack('ephemeris')));

@@ -14,7 +14,7 @@ export const WHAT_IS_A_MEASUREMENT = {
   steps: {
     'a-star-on-a-frame': {
       title: 'Una estrella, marcada una y otra vez',
-      body: 'Una medición de dónde está una estrella empieza con una marca sobre una imagen. El cuadro de abajo es <strong>sintético</strong>: se puso una estrella en una posición que elegimos, se la desenfocó como la desenfoca un telescopio y se le dio un poco de ruido de cielo. Cada cruz es una marca, el lugar donde una persona cuidadosa pondría el centro de la mancha borrosa.\n\nComo hicimos el cuadro, sabemos dónde está realmente la estrella. Un cuadro real nunca lo dice. Por ahora la verdad está oculta. Se muestran cinco marcas, cada una con su posición en píxeles (x, y) en la lista bajo la imagen, y el anillo es su media.',
+      body: 'Una medición de dónde está una estrella empieza con una marca sobre una imagen. El cuadro del instrumento es <strong>sintético</strong>: se puso una estrella en una posición que elegimos, se la desenfocó como la desenfoca un telescopio y se le dio un poco de ruido de cielo. Las marcas <strong>se hacen por ti</strong>: un programa coloca cada una como lo haría una persona cuidadosa, en el centro de la mancha borrosa. Tú decides cuántas marcas tomar, cuán desenfocada está la estrella y cuándo parar.\n\nComo hicimos el cuadro, sabemos dónde está realmente la estrella. Un cuadro real nunca lo dice. Por ahora la verdad está oculta. Se muestran cinco marcas, cada una con su posición en píxeles (x, y) en la lista bajo la imagen, y el anillo es su media.',
     },
     'predict-the-marks': {
       title: '¿Coincidirán las marcas?',
@@ -26,13 +26,25 @@ export const WHAT_IS_A_MEASUREMENT = {
         'dispersas solo porque algunas marcas son errores',
         'dispersas solo si el cuadro es malo',
       ],
-      hints: ['Mira dónde están las cruces sobre la mancha borrosa.'],
-      because:
-        'Algo dispersas. La estrella es una mancha de varios píxeles de ancho, así que incluso una marca cuidadosa cae un poco a un lado u otro, y ninguna marca es la verdad. La dispersión es una propiedad del marcado. El paso siguiente la mide.',
+      misconceptions: [
+        {
+          say: 'El cuidado reduce dónde cae una marca, pero no quita el desenfoque: una mancha de varios píxeles de ancho no tiene un único píxel que sea su centro, así que dos marcas cuidadosas rara vez caen en el mismo sitio.',
+        },
+        {
+          say: 'Un error sería una cruz puesta sobre algo que no es la estrella. Mira si alguna cruz está lejos de la mancha: todas están sobre ella, y aun así difieren.',
+        },
+        {
+          say: 'Un cuadro peor cambia cuán grande es la dispersión, pero no decide si la hay: incluso un cuadro nítido deja las marcas cuidadosas un poco separadas.',
+        },
+      ],
+      hints: [
+        'Mira dónde están las cruces sobre la mancha borrosa.',
+      ],
+      because: 'Algo dispersas. La estrella es una mancha de varios píxeles de ancho, así que incluso una marca cuidadosa cae un poco a un lado u otro, y ninguna marca es la verdad. La dispersión es una propiedad del marcado. El paso siguiente la mide.',
     },
     'read-the-spread': {
       title: 'La media y la dispersión',
-      body: 'Con <strong>5</strong> marcas, lee la posición x <strong>media</strong> y la <strong>dispersión</strong> de las marcas en x, su desviación estándar. La media es la mejor posición única que dan las marcas; la dispersión dice cuánto se aparta típicamente una marca de ella.',
+      body: 'Pon <strong>Cuántas marcas</strong> en 5. Después lee la posición x <strong>media</strong> y la <strong>dispersión</strong> de las marcas en x, su desviación estándar. La media es la mejor posición única que dan las marcas; la dispersión dice cuánto se aparta típicamente una marca de ella.',
       fields: [
         { label: 'Media de x' },
         { label: 'Dispersión de x (desviación estándar)' },
@@ -40,7 +52,7 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     'the-standard-error': {
       title: '¿Cuán bien se conoce la media?',
-      body: 'La media de cinco marcas se conoce mejor que cualquiera de ellas. El <strong>error estándar</strong> dice cuánto mejor: es la dispersión dividida entre la raíz cuadrada del número de marcas. Léelo para las marcas en x y en y.',
+      body: 'La media de cinco marcas se conoce mejor que cualquiera de ellas. El <strong>error estándar</strong> dice cuánto mejor: es la dispersión de las marcas reducida en una cantidad que depende de cuántas marcas hay. Con <strong>Cuántas marcas</strong> en 5, léelo para las marcas en x y en y.',
       fields: [
         { label: 'Error estándar de x' },
         { label: 'Error estándar de y' },
@@ -56,46 +68,98 @@ export const WHAT_IS_A_MEASUREMENT = {
         'bajará a más o menos una cuarta parte',
         'bajará a cero, con suficientes marcas',
       ],
-      hints: [
-        'El error estándar es la dispersión dividida entre la raíz cuadrada del número de marcas.',
+      misconceptions: [
+        {
+          say: 'Cada marca es tan cuidadosa como antes, pero el error estándar describe la media de las marcas, no una marca. La media de más marcas se desvía menos que la media de pocas.',
+        },
+        {
+          say: 'Cuatro veces las marcas ayudan, pero no cuatro veces más: cada marca añadida compra un poco menos que la anterior. Compara la bajada que leíste con veinte marcas con esta predicción.',
+        },
+        {
+          say: 'Más marcas reducen cuánto se desvía la media, pero nunca a nada: cada marca sigue teniendo su propia dispersión. Mira hasta dónde llegan veinte marcas.',
+        },
       ],
-      because:
-        'Más o menos la mitad. Cuatro veces las marcas son un factor de dos en la raíz cuadrada, así que el error estándar baja a la mitad aproximadamente. El paso siguiente lo mide.',
+      hints: [
+        'Compara el error estándar que leíste con 5 marcas con lo que esperas de una media que tiene cuatro veces más marcas detrás.',
+      ],
+      because: 'Más o menos la mitad. El error estándar es la dispersión dividida entre la raíz cuadrada del número de marcas, y cuatro veces las marcas son un factor de dos en esa raíz cuadrada. El paso siguiente lo mide.',
     },
-    'twenty-marks': {
-      title: 'Veinte marcas',
-      body: 'Pon <strong>Cuántas marcas</strong> en 20. Lee otra vez el error estándar de x y calcula cuántas veces menor es que el error estándar con cinco marcas (0,36&nbsp;px).',
+    'marks-to-a-target': {
+      title: 'Veinte marcas y luego un objetivo',
+      body: 'Pon <strong>Cuántas marcas</strong> en 20 y lee el error estándar de x. Después elige un <strong>objetivo</strong> para el error estándar de x, un poco por debajo de lo que dieron 20 marcas, entre 0,145 y 0,17&nbsp;px, y añade marcas hasta que el error estándar sea igual o menor que él. Anota el objetivo que elegiste y el número de marcas en el que paraste. El cuadro permite como máximo 30 marcas.',
       fields: [
         { label: 'Error estándar de x, 20 marcas' },
-        { label: 'Cuántas veces menor que con 5 marcas' },
+        { label: 'Tu objetivo para el error estándar de x' },
+        { label: 'Número de marcas en el que paraste' },
       ],
     },
     'predict-the-truth': {
       title: '¿Dónde está realmente la estrella?',
-      body: 'De vuelta a <strong>5</strong> marcas. La posición verdadera de la estrella está oculta. Tu media es una buena estimación de ella, pero solo una estimación.',
+      body: 'De vuelta a <strong>5</strong> marcas. La posición verdadera de la estrella está oculta. La media de las marcas es una estimación de ella, y todavía nada en la tabla dice cuán buena es.',
       prompt: 'Cuando se muestre la verdad, estará&hellip;',
       options: [
         'exactamente en la media de las marcas',
-        'cerca de la media, típicamente a menos de uno o dos errores estándar de ella, pero no exactamente sobre ella',
+        'cerca de la media, pero no exactamente sobre ella',
         'en la primera marca, que se hizo antes de que las demás pudieran influir',
         'en cualquier lugar del cuadro, porque cinco marcas no dicen nada de ella',
       ],
-      hints: ['¿Qué dijo el error estándar sobre cuánto se desvía la media?'],
-      because:
-        'Cerca, pero no exactamente sobre ella. El error estándar es cuánto se aparta típicamente la media de la verdad, así que la verdad debería caer a menos de uno o dos de ellos. El paso siguiente lo muestra.',
+      misconceptions: [
+        {
+          say: 'La media de unas marcas que se dispersan es una estimación con un error estándar propio, que leíste. Un error exactamente cero exigiría que ese error estándar fuera cero.',
+        },
+        {
+          say: 'La primera marca es una extracción de la misma dispersión que las demás. Ser la primera no le da más autoridad, y una marca se conoce peor que la media de cinco.',
+        },
+        {
+          say: 'Cinco marcas sí dicen algo: todas están sobre la mancha de la estrella, y su media tiene un error estándar que leíste. La verdad no es libre de estar en cualquier sitio.',
+        },
+      ],
+      hints: [
+        '¿Qué dijo el error estándar sobre cuánto se desvía la media?',
+      ],
+      because: 'Cerca, pero no exactamente sobre ella. Para marcas que se dispersan al azar alrededor de la verdad, sin desplazamiento, el error estándar es cuánto se aparta típicamente la media de ella. Cuán cerca está esta media, en errores estándar, es la medición siguiente.',
     },
     'reveal-the-truth': {
       title: 'La posición verdadera',
-      body: 'El anillo discontinuo marca ahora la posición <strong>verdadera</strong> de la estrella. Lee el error de tu media en x (la media menos la verdad) y ese error en unidades del error estándar.',
+      body: 'Cambia <strong>La posición verdadera</strong> a mostrada: un anillo discontinuo marca la posición <strong>verdadera</strong> de la estrella. Lee el error de tu media en x (la media menos la verdad) y ese error en unidades del error estándar.',
       fields: [
         { label: 'Error de la media en x (media menos verdad)' },
         { label: 'Ese error en errores estándar' },
       ],
     },
+    'predict-the-blurrier-star': {
+      title: 'Una noche más borrosa',
+      body: 'Otra noche, la misma estrella, pero la turbulencia es peor y la mancha es <strong>el doble de ancha</strong>: 8 píxeles en lugar de 4. Se hacen otra vez cinco marcas, con el mismo cuidado. Todavía no cambies el instrumento.',
+      prompt: 'En comparación con la noche de 4 píxeles, el error estándar de x será&hellip;',
+      options: [
+        'más o menos el mismo, porque el número de marcas es el mismo',
+        'más o menos el doble de grande',
+        'más o menos cuatro veces más grande',
+        'menor, porque una mancha más ancha da más luz a la que apuntar',
+      ],
+      misconceptions: [
+        {
+          say: 'El número de marcas es una de las cosas de las que depende el error estándar. La dispersión de las marcas es la otra, y otra noche puede cambiarla.',
+        },
+        {
+          say: 'Una mancha más ancha es más difícil de situar, pero si la dispersión crece con el ancho o más deprisa que el ancho es lo que lee el paso siguiente: compáralo con tu predicción.',
+        },
+        {
+          say: 'Una mancha más ancha reparte la misma luz en más píxeles, así que no hay un pico más nítido al que apuntar. Las marcas caen más separadas, no más juntas.',
+        },
+      ],
+      hints: [
+        '¿Qué hace una mancha más ancha con cada marca?',
+      ],
+      because: 'Más o menos el doble. La dispersión de una marca sigue el ancho de la mancha, así que el doble de ancho da más o menos el doble de dispersión, y el mismo número de marcas da una media que se conoce la mitad de bien. El paso siguiente lo mide.',
+    },
     'a-blurrier-star': {
       title: 'Una estrella dos veces más desenfocada',
-      body: 'Otra noche, la misma estrella, pero la turbulencia es peor y la mancha es <strong>el doble de ancha</strong>. Pon <strong>Ancho de la estrella</strong> en 8 píxeles, con 5 marcas, y lee la dispersión y el error estándar de x.',
-      fields: [{ label: 'Dispersión de x' }, { label: 'Error estándar de x' }],
+      body: 'Pon <strong>Ancho de la estrella</strong> en 8 píxeles, con 5 marcas, y lee la dispersión y el error estándar de x.',
+      fields: [
+        { label: 'Dispersión de x' },
+        { label: 'Error estándar de x' },
+      ],
     },
     'why-it-doubled': {
       title: '¿Por qué se duplicaron los dos números?',
@@ -126,7 +190,7 @@ export const WHAT_IS_A_MEASUREMENT = {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: 'Las marcas cuidadosas de una misma estrella difieren, porque la mancha es borrosa, y la dispersión de las marcas dice con qué precisión se puede hacer una marca. La media de las marcas es la mejor estimación que dan, y su error estándar, la dispersión entre la raíz cuadrada del número de marcas, dice cuán cerca de la verdad queda típicamente la media. Más marcas lo reducen despacio: cuatro veces las marcas lo reducen a la mitad. Una imagen más borrosa lo aumenta. Aquí se conocía la verdad, y pudimos ver cómo la media caía a menos de un error estándar de ella. La próxima investigación pregunta qué afirma un «más menos» declarado y cómo comprobar una afirmación así.',
+      body: 'Las marcas cuidadosas de una misma estrella difieren, porque la mancha es borrosa, y la dispersión de las marcas dice con qué precisión se puede hacer una marca. La media de las marcas es la mejor estimación que dan, y su error estándar, la dispersión entre la raíz cuadrada del número de marcas, dice cuán cerca de la verdad queda típicamente la media, para marcas sin sesgo. Más marcas lo reducen despacio: cuatro veces las marcas lo reducen a la mitad. Una imagen más borrosa lo aumenta. Aquí se conocía la verdad, y pudimos ver a cuántos errores estándar de ella quedó la media. La próxima investigación pregunta qué afirma un «más menos» declarado y cómo comprobar una afirmación así.',
     },
   },
 };
@@ -143,7 +207,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
   steps: {
     'a-claim-to-check': {
       title: 'Una afirmación que puedes comprobar',
-      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, dice que, en muchas repeticiones de la medición, unas dos de cada tres pondrían el valor verdadero dentro de su propio intervalo.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Las barras que la fallan se dibujan discontinuas. La tabla cuenta todas.',
+      body: 'Una medición se informa como un valor con un intervalo: «10,0 ± 1,0». Si el intervalo es una afirmación de <strong>una sigma</strong>, es una afirmación sobre <em>repeticiones</em>: en muchas repeticiones de la medición, una cierta parte de ellas pondría el valor verdadero dentro de su propio intervalo, y la afirmación dice qué parte.\n\nEsa afirmación se puede comprobar, porque aquí los datos son <strong>sintéticos</strong> y el valor verdadero se conoce (10,0). La imagen muestra las primeras cuarenta de un conjunto sembrado de repeticiones: cada barra es el intervalo que declaró una repetición, la línea es la verdad. Las barras que la fallan se dibujan discontinuas. La tabla cuenta todas.',
     },
     'predict-one-sigma': {
       title: '¿Cuántas repeticiones contienen la verdad?',
@@ -155,11 +219,21 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
         'todas, porque la afirmación es honesta',
         'la mitad (50 por ciento)',
       ],
+      misconceptions: [
+        {
+          say: 'Diecinueve de cada veinte exigiría un intervalo más ancho que una sigma a cada lado del valor de cada repetición. Cuenta primero con el intervalo tal como se declara y ensánchalo después.',
+        },
+        {
+          say: 'Una afirmación honesta no es una que nunca falla. La sigma declarada coincide con la dispersión real, y una repetición cuyo valor cae lejos de la verdad tiene un intervalo que la falla: algunas repeticiones tienen que fallar.',
+        },
+        {
+          say: 'La mitad son pocas. Cada intervalo llega una dispersión completa a cada lado del valor de su repetición, y el valor de una repetición está a menos de una dispersión de la verdad más veces de las que está fuera.',
+        },
+      ],
       hints: [
         'Piensa en la curva normal: ¿cuánta de ella queda a menos de una sigma del centro?',
       ],
-      because:
-        'Unos dos tercios. Un intervalo de una sigma a cada lado contiene la verdad en el 68 por ciento de las repeticiones cuando la sigma declarada es la dispersión real. El paso siguiente las cuenta.',
+      because: 'Unos dos tercios. Un intervalo de una sigma a cada lado contiene la verdad en el 68 por ciento de las repeticiones cuando la sigma declarada es la dispersión real. El paso siguiente las cuenta.',
     },
     'coverage-at-one-sigma': {
       title: 'Cuenta las repeticiones que contienen la verdad',
@@ -180,19 +254,28 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     'predict-the-biased-instrument': {
       title: 'Un pequeño más-menos de un instrumento sesgado',
       body: 'Un segundo instrumento es mucho más preciso: se dispersa solo 0,3 y declara «± 0,3». Pero lee <strong>0,4 de más</strong> siempre, y nada en su barra de error lo dice.',
-      prompt:
-        'La parte de sus intervalos de una sigma que contienen la verdad será&hellip;',
+      prompt: 'La parte de sus intervalos de una sigma que contienen la verdad será&hellip;',
       options: [
         'unos dos tercios, porque su sigma declarada coincide con su dispersión',
         'unos diecinueve de cada veinte',
         'mucho menor que dos tercios',
         'mayor que dos tercios, porque su intervalo es más pequeño',
       ],
+      misconceptions: [
+        {
+          say: 'La sigma declarada coincide con la dispersión, así que la afirmación es honesta sobre la dispersión. El desplazamiento no es dispersión: todas las repeticiones se desplazan hacia el mismo lado, y el intervalo se mueve con la repetición.',
+        },
+        {
+          say: 'Diecinueve de cada veinte es lo que contiene un intervalo de dos sigmas en un instrumento sin desplazamiento. Este intervalo es de una sigma, y este instrumento tiene un desplazamiento.',
+        },
+        {
+          say: 'Un intervalo pequeño no es más seguro: es un blanco más estrecho. La verdad tiene que caer dentro de él, y un intervalo estrecho desplazado de la verdad la deja fuera.',
+        },
+      ],
       hints: [
         'Compara el desplazamiento, 0,4, con el semiancho del intervalo, 0,3.',
       ],
-      because:
-        'Mucho menor. Cada repetición se desplaza más de lo que mide el intervalo de ancho, así que la mayoría de los intervalos fallan la verdad: la barra de error describe la dispersión y no dice nada del desplazamiento. El paso siguiente cuenta.',
+      because: 'Mucho menor. Cada repetición se desplaza más de lo que mide el intervalo de ancho, así que la mayoría de los intervalos fallan la verdad: la barra de error describe la dispersión y no dice nada del desplazamiento. El paso siguiente cuenta.',
     },
     'biased-coverage': {
       title: 'Cuéntalas',
@@ -222,7 +305,7 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     },
     'an-asymmetric-interval': {
       title: 'Un intervalo que no es simétrico',
-      body: 'El paralaje de una estrella es 3,0&nbsp;mas, medido con ±0,9&nbsp;mas, y su distancia en parsecs es 1000 dividido entre el paralaje. El intervalo del paralaje, llevado a través de esa división, <strong>no es simétrico</strong> respecto de la distancia: se extiende más por arriba que por abajo. Elige la forma <strong>asimétrica</strong> con ±1 σ y lee la cobertura, y cuántas repeticiones no tenían extremo superior, porque su intervalo de paralaje llegaba a cero.',
+      body: 'El paralaje de una estrella es 3,0&nbsp;mas, medido con ±0,9&nbsp;mas, y su distancia en parsecs es 1000 dividido entre el paralaje. El intervalo del paralaje, llevado a través de esa división, <strong>no es simétrico</strong> respecto de la distancia: se extiende más por arriba que por abajo. Un intervalo de paralaje que llega a cero no tiene una distancia finita en su borde, porque 1000 dividido entre cero no es un número, así que el intervalo de distancia de esa repetición no tiene extremo superior. Elige la forma <strong>asimétrica</strong> con ±1 σ y lee la cobertura, y cuántas repeticiones no tenían extremo superior.',
       fields: [
         { label: 'Parte que contiene la distancia verdadera' },
         { label: 'Repeticiones sin extremo superior' },
@@ -236,19 +319,28 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM = {
     'predict-the-upper-limit': {
       title: 'Cuando no se ve lo bastante bien para medir',
       body: 'Un experimento cuenta sucesos de una fuente cuya media verdadera es 3,0 sucesos, e informa un <strong>límite superior del 95 por ciento</strong> para la tasa a partir de cada cuenta: un número por debajo del cual se afirma que está la tasa verdadera. No cambies el instrumento.',
-      prompt:
-        'Entre 2000 repeticiones, la parte cuyo límite superior queda por encima de la tasa verdadera será&hellip;',
+      prompt: 'Entre 2000 repeticiones, la parte cuyo límite superior queda por encima de la tasa verdadera será&hellip;',
       options: [
         'al menos el 95 por ciento, cerca del 95 por ciento aquí',
         'unos dos tercios',
         'exactamente 95,000 por ciento en cada muestra',
         'la mitad, porque el límite es una cota de un solo lado',
       ],
+      misconceptions: [
+        {
+          say: 'Dos tercios es lo que corresponde a un intervalo de una sigma sobre un valor medido. Un límite superior es otra afirmación: una cota construida para quedar por encima de la tasa verdadera en al menos la parte declarada de las repeticiones.',
+        },
+        {
+          say: 'Las cuentas son números enteros, así que el límite toma solo ciertos valores y la parte no se puede ajustar a una cifra redonda; y 2000 repeticiones añaden una oscilación propia.',
+        },
+        {
+          say: 'Una cota de un solo lado que afirma el 95 por ciento no es una moneda al aire: está construida para quedar por encima de la tasa verdadera en muchas más de la mitad de las repeticiones.',
+        },
+      ],
       hints: [
         'El límite está construido para contener la verdad al menos 95 veces de cada 100.',
       ],
-      because:
-        'Cerca del 95 por ciento, nunca por debajo por construcción. Las cuentas son números enteros, así que la cobertura no se puede ajustar a exactamente 95, y las 2000 repeticiones añaden una oscilación propia. El paso siguiente cuenta.',
+      because: 'Cerca del 95 por ciento, nunca por debajo por construcción. Las cuentas son números enteros, así que la cobertura no se puede ajustar a exactamente 95, y las 2000 repeticiones añaden una oscilación propia. El paso siguiente cuenta.',
     },
     'upper-limit-coverage': {
       title: 'Comprueba el límite',
@@ -298,9 +390,21 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
         'entre unas 0,79 y 0,91 masas de Júpiter',
         'cualquier valor: los datos no dicen nada de ella',
       ],
-      hints: ['Si s puede valer hasta 1, ¿qué le pasa a m = 0,85 ÷ s?'],
-      because:
-        'La masa es al menos más o menos el producto y podría ser mucho mayor, porque una s menor necesita una m mayor para dar el mismo producto. Los pasos siguientes miden la cota.',
+      misconceptions: [
+        {
+          say: 'Eso es el producto de la masa por el seno de la inclinación, y la inclinación no se ha medido, así que el producto no es la masa.',
+        },
+        {
+          say: 'Ese intervalo es la barra de error del producto trasladada a la masa, lo que trata la inclinación como conocida y de canto. Nada en los datos lo dice.',
+        },
+        {
+          say: 'Los datos sí dicen algo: un seno nunca pasa de 1, así que algunas masas quedan descartadas. Los pasos siguientes averiguan cuáles.',
+        },
+      ],
+      hints: [
+        'Si s puede valer hasta 1, ¿qué le pasa a m = 0,85 ÷ s?',
+      ],
+      because: 'La masa es al menos más o menos el producto y podría ser mucho mayor, porque una s menor necesita una m mayor para dar el mismo producto. Los pasos siguientes miden la cota.',
     },
     'try-a-mass': {
       title: 'Prueba una masa de 2 masas de Júpiter',
@@ -312,7 +416,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     },
     'try-a-small-mass': {
       title: 'Prueba una masa de 0,5',
-      body: 'Ahora pon la masa de prueba en <strong>0,5</strong>, por debajo del producto. La inclinación no puede pasar de 1, así que no ayuda. Lee la mejor inclinación y el chi cuadrado.',
+      body: 'Ahora pon la masa de prueba en <strong>0,5</strong>, por debajo del producto. Lee la mejor inclinación y el chi cuadrado, y mira el perfil con esa masa.',
       fields: [
         { label: 'Mejor inclinación, el seno s' },
         { label: 'Chi cuadrado de ese ajuste' },
@@ -374,19 +478,28 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
     'predict-the-line': {
       title: 'Una recta por seis puntos',
       body: 'Un segundo análisis ajusta una recta a seis puntos, cada uno con una barra de error de 0,1. Si una recta es el modelo correcto, el chi cuadrado del ajuste dividido entre sus grados de libertad, el <strong>chi cuadrado reducido</strong>, debería salir de un tamaño parecido en cada repetición del experimento. Todavía no ajustes.',
-      prompt:
-        'Si la recta es el modelo correcto, el chi cuadrado reducido estará cerca de&hellip;',
+      prompt: 'Si la recta es el modelo correcto, el chi cuadrado reducido estará cerca de&hellip;',
       options: [
         '0, porque el mejor ajuste no tiene error',
         '1',
         '6, el número de puntos',
         '100, porque los puntos se dispersan',
       ],
+      misconceptions: [
+        {
+          say: 'Un mejor ajuste tiene el chi cuadrado más pequeño que puede tener, no cero: los puntos aún se dispersan por sus barras de error alrededor de la recta verdadera.',
+        },
+        {
+          say: 'Seis es el número de puntos. El chi cuadrado reducido divide entre los grados de libertad, así que no crece con el número de puntos.',
+        },
+        {
+          say: 'Las barras de error ya cuentan la dispersión: cada punto se compara con su propia barra de error. Un modelo que describe los datos deja distancias de más o menos una barra de error, no muchas.',
+        },
+      ],
       hints: [
         'Cada punto debería caer a una barra de error del modelo, y el chi cuadrado suma los cuadrados de esas distancias.',
       ],
-      because:
-        'Cerca de 1. Cada punto debería estar a más o menos una barra de error del modelo, y los grados de libertad cuentan los puntos que no se usaron ya para fijar la recta. Un chi cuadrado reducido muy superior a 1 dice que el modelo falla.',
+      because: 'Cerca de 1. Cada punto debería estar a más o menos una barra de error del modelo, y los grados de libertad cuentan los puntos que no se usaron ya para fijar la recta. Un chi cuadrado reducido muy superior a 1 dice que el modelo falla.',
     },
     'fit-the-line': {
       title: 'Ajusta la recta',
@@ -418,6 +531,32 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
       hints: ['Pregunta primero si el modelo describe los datos.'],
       because:
         'Se rechaza el modelo. Una incertidumbre formal solo significa algo cuando el modelo describe los datos, y aquí un chi cuadrado reducido de 7,6 con un valor p inferior a 0,001 dice que no los describe. La respuesta honesta es el rechazo y un modelo mejor, no un número.',
+    },
+    'predict-the-parabola': {
+      title: 'Un término más',
+      body: 'La recta fue rechazada. Ajusta los mismos seis puntos con una <strong>parábola</strong>, una curva con un término al cuadrado además de la recta. Todavía no cambies el ajuste.',
+      prompt: 'En comparación con la recta, el chi cuadrado reducido de la parábola será&hellip;',
+      options: [
+        'todavía cerca de 7,6, porque los puntos son los mismos seis puntos',
+        'mucho menor, cerca de 1 o por debajo',
+        'mayor, porque una parábola tiene una cosa más que puede fallar',
+        '0, porque una parábola puede pasar por todos los puntos',
+      ],
+      misconceptions: [
+        {
+          say: 'Los puntos son los mismos, pero el modelo no: las distancias se miden desde la curva, y una curva que sigue a los puntos deja distancias menores que una recta que no los sigue.',
+        },
+        {
+          say: 'Más libertad no puede empeorar el mejor ajuste: una recta es una parábola cuyo término al cuadrado es cero, así que la mejor parábola ajusta al menos igual de bien.',
+        },
+        {
+          say: 'Una parábola tiene tres números ajustables y hay seis puntos, así que no puede pasar por todos ellos. Quedan algunas distancias, y el chi cuadrado reducido divide entre los tres grados de libertad que quedan.',
+        },
+      ],
+      hints: [
+        'Mira cómo se curvan los puntos respecto de la recta.',
+      ],
+      because: 'Mucho menor. Los puntos se curvan, y una curva puede seguirlos, así que las distancias bajan al tamaño de las barras de error o menos. El paso siguiente lo ajusta.',
     },
     'a-model-that-fits': {
       title: 'Un modelo con un término más',

@@ -9,7 +9,7 @@ import { INSTRUCTOR as PLANETS } from './investigations/planets-guides.js';
 import { INSTRUCTOR as EXPOSURE } from './investigations/exposure-sequence.js';
 import { INSTRUCTOR as STRATEGY } from './investigations/strategy-sequence.js';
 import { INSTRUCTOR as SURVEY } from './investigations/survey-sequence.js';
-import { INSTRUCTOR as OBSERVING } from './investigations/observing-sequence.js';
+import { INSTRUCTOR as OBSERVING } from './investigations/observing-instructor.js';
 import { INSTRUCTOR as TELESCOPE } from './investigations/telescope-sequence.js';
 import { INSTRUCTOR as SPECTROGRAPH } from './investigations/spectrograph-sequence.js';
 import { INSTRUCTOR as SATURATED_STAR } from './investigations/saturated-star-sequence.js';
@@ -20,10 +20,10 @@ import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js
 import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
-import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
+import { INSTRUCTOR as IMAGING } from './investigations/imaging-guides.js';
 import { INSTRUCTOR as JOINT } from './investigations/joint-sequence.js';
 import { INSTRUCTOR as OCCURRENCE } from './investigations/occurrence-sequence.js';
-import { INSTRUCTOR as GAIA } from './investigations/gaia-sequence.js';
+import { INSTRUCTOR as GAIA } from './investigations/gaia-instructor.js';
 import { INSTRUCTOR as VARIABLES_II } from './investigations/variables-ii-sequence.js';
 import { INSTRUCTOR as STELLAR } from './investigations/stellar-sequence.js';
 import { INSTRUCTOR as EXOPLANET } from './investigations/exoplanet-sequence.js';
@@ -1737,14 +1737,14 @@ export default {
         text: '197 supernovae out to z = 0.1 give 66.33 ± 0.24.',
       },
       {
-        from: 'predict-further-out',
-        to: 'further-out',
-        text: 'Students predict the slope falls; out to z = 0.5 it is 59.35 ± 0.20 (955 objects).',
+        from: 'predict-the-trend',
+        to: 'which-range-to-quote',
+        text: 'Students predict the slope falls, scan five ranges of their own (66.7 at z up to 0.05 to 59.35 at z up to 0.5), and say which range they would quote.',
       },
       {
         from: 'why-it-changes',
         to: 'why-it-changes',
-        text: 'Twenty-two errors apart: a line is the wrong shape beyond small redshift.',
+        text: 'The slope falls by many of its errors: a line is the wrong shape beyond small redshift.',
       },
       {
         from: 'what-you-worked-out',
@@ -1759,14 +1759,14 @@ export default {
         text: 'A candle and its distance; 1,829 supernovae, chi-square 1688 for 1827.',
       },
       {
-        from: 'predict-a-calibration-error',
-        to: 'a-calibration-error',
-        text: 'Students predict the Hubble constant falls; a tenth of a magnitude is 66.85, a 4.5 percent fall.',
+        from: 'predict-what-calibration-moves',
+        to: 'a-calibration-shift',
+        text: 'Students predict that the implied Hubble constant moves and the chi-square does not, then scan four shifts of their own and find about 4.5 percent for each tenth of a magnitude.',
       },
       {
         from: 'the-degeneracy',
         to: 'the-degeneracy',
-        text: 'The chi-square does not move: the supernovae cannot see the scale.',
+        text: 'The chi-square did not move in their scan: the supernovae cannot see the scale.',
       },
       {
         from: 'the-rung-below',

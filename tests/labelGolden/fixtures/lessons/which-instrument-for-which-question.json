@@ -11,7 +11,7 @@
     ["steps.pixels-across-the-seeing.fields.1.unit","arcsec"],
     ["steps.pixels-across-the-seeing.fields.2.unit",""],
     ["steps.the-field.unit",""],
-    ["steps.survey-speed.unit",""]
+    ["steps.survey-speed-from-your-runs.unit",""]
    ],
    "numbered": [
     ["steps.the-same-star-three-ways.fields.0.label","Las Cumbres 0.35 m"],
@@ -41,9 +41,9 @@
     "unit": ""
    },
    {
-    "sid": "survey-speed",
-    "answer": "2079",
-    "tolerance": "60",
+    "sid": "survey-speed-from-your-runs",
+    "answer": "1944",
+    "tolerance": "70",
     "unit": ""
    }
   ],
