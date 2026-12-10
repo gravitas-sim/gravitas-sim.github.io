@@ -24,17 +24,11 @@ export { MEASURING_THE_MOON };
 
 import * as CLAIMS from './measurement-claims.js';
 
-const {
+export const {
   WHAT_IS_A_MEASUREMENT,
   WHAT_DOES_PLUS_MINUS_CLAIM,
   WHEN_THE_METHOD_MUST_REFUSE,
 } = CLAIMS;
-
-export {
-  WHAT_IS_A_MEASUREMENT,
-  WHAT_DOES_PLUS_MINUS_CLAIM,
-  WHEN_THE_METHOD_MUST_REFUSE,
-};
 
 /** A placeholder star on the canvas: a display; the instrument is where the picture is. */
 const STAGE = {
