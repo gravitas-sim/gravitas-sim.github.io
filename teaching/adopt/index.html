@@ -35,6 +35,19 @@
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+      .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+      @media (min-width: 48em) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
+      .ad-facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }
+      .ad-facts > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+      @media (min-width: 40em) { .ad-facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--space-3); } }
+      .ad-facts dt { align-self: baseline; }
+      .ad-facts dd { margin-bottom: 0; }
+      .ad-facts dd { margin: 0; }
+      @media (min-width: 64em) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+      .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+      .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
@@ -100,6 +113,7 @@ try {
 <p class="doc-eyebrow"><span class="gs-en">Teach</span><span class="gs-es" lang="es">Enseñar</span></p>
 <h1><span class="gs-en">Adopter’s guide</span><span class="gs-es" lang="es">Guía de adopción</span></h1>
 <p class="doc-lede"><span class="gs-en">Everything an instructor needs to start: the first week, the first semester, what the software does and does not do, access, privacy, help and how to cite it.</span><span class="gs-es" lang="es">Todo lo que necesita quien enseña para empezar: la primera semana, el primer semestre, qué hace y qué no hace el software, acceso, privacidad, ayuda y cómo citarlo.</span></p>
+
 </div>
 <p id="toc-h"><strong><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></strong></p>
 <nav class="ad-toc" aria-labelledby="toc-h"><ul>
