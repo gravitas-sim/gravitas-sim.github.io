@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1578 steps: 894 steps
+Across 120 investigations and 1584 steps: 856 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1024 show a prescribed model result, 149 draw
-on a stored dataset, 901 put a self-contained panel beside the text,
-412 keep something, and 102 are prose.
+running integration, 1028 show a prescribed model result, 149 draw
+on a stored dataset, 905 put a self-contained panel beside the text,
+416 keep something, and 104 are prose.
 Of 229 prediction loops, 228 are returned to,
 225 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 224 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 641; 904 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 685; 866 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -602,31 +602,33 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 641;
 
 ## The Shape of Expansion (`the-shape-of-expansion`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** near, far.
+- **Objects the steps declare:** none.
 - **Instruments:** hubble-diagram.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-matter-only → a-matter-only-universe, the-best-fit, the-usual-value, what-the-interval-leaves-out → a-matter-only-universe; predict-the-degeneracy → the-degeneracy-check, what-you-worked-out → the-degeneracy-check.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-matter-only → matter-only-fit, scan-for-the-best-fit, compare-with-the-printed-fit, the-usual-value, what-the-interval-leaves-out → matter-only-fit; predict-the-best-density-with-a-shift → scan-at-a-shift, why-the-minimum-stays, what-you-worked-out → scan-at-a-shift.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-diagram`, control hubble-diagram/om, measures the chi-square of the flat Lambda-CDM curve above the best fit, for a matter density you set, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:hubble-diagram`, control hubble-diagram/om, measures the chi-square of the flat Lambda-CDM curve for a matter density you set (Ωm = 1, then another value), and the best matter density found from five chi-square readings the student takes at values of their own, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Where Galaxies Live (`where-galaxies-live`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** bright, faint.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
+- **Objects the steps declare:** none.
 - **Instruments:** redshift-wedge.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-clumping → the-clumping → the-clumping; predict-the-thinning → the-thinning, why-it-thins, what-you-worked-out → the-thinning.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-thinning → densities-and-counts, how-far-can-it-be-seen, what-the-fall-allows, what-you-worked-out → densities-and-counts.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:redshift-wedge`, control redshift-wedge/zmax, measures the variance over mean of the galaxy counts in cells, and the galaxies shown, for the range you set, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:redshift-wedge`, control redshift-wedge/om, measures the galaxies per volume in the shell at 300 to 325 megaparsecs, with the count behind it, for the matter density used for the distances, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What a CCD Records (`what-a-ccd-records`)
 
@@ -1498,15 +1500,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 641;
 
 ## What Is It Made Of? (`what-is-it-made-of`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** joint-fit, mass-radius.
+- **Canvas:** quiet.
 - **Stored data:** none.
-- **Evidence kept:** nothing — this lesson keeps nothing.
-- **Prediction loops:** bigger-star-prediction → a-bigger-star, whose-uncertainty, where-on-the-diagram, what-the-density-says, what-you-can-now-say → a-bigger-star.
-- **Recovery:** wrong body: the object list names what the step staged.
+- **Evidence kept:** notebook-fields.
+- **Prediction loops:** bigger-star-prediction → move-the-star, whose-uncertainty, where-on-the-diagram, what-the-density-says, what-you-can-now-say → move-the-star.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:joint-fit`, control joint-fit/starRadius, measures the planet's radius, mass and bulk density from the stored joint fit of a synthetic hot Jupiter when the star's stated radius changes: radius and density move with the star, the mass does not, and the density's uncertainty carries the star's share, evidence `none`, covered by `e2e/jointLesson.spec.js`.
 
@@ -1714,31 +1717,33 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 641;
 
 ## One Planet, Every Method (`one-planet-every-method`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, choose-an-option, record-values.
-- **Objects the steps declare:** star.
+- **What students do:** move-an-instrument-control, choose-an-option, record-values, answer-in-words.
+- **Objects the steps declare:** none.
 - **Instruments:** joint-fit, vetting-checklist.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:joint-fit`, control joint-fit/massPct, measures the uncertainty of a synthetic hot Jupiter's mass from a joint fit of its transit and velocity curve, in Jupiter masses, as the uncertainty stated for the star's mass moves from none to twelve percent: 0.009 with the star exact and 0.024 at five percent, the star carrying most of the variance, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## What Kinds of Planets Exist? (`what-kinds-of-planets-exist`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
-- **What students do:** move-an-instrument-control, choose-an-option, record-values.
-- **Objects the steps declare:** star.
-- **Instruments:** mass-radius, occurrence-efficiency, occurrence-grid.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
+- **What students do:** move-an-instrument-control, choose-an-option, commit-a-prediction, record-values.
+- **Objects the steps declare:** none.
+- **Instruments:** mass-radius, occurrence-grid.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-bins-are-missed → truth-beside-the-count, a-rate-from-few, what-an-atmosphere-needs, kinds-and-what-they-hide → truth-beside-the-count.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:occurrence-efficiency`, control occurrence-efficiency/period, measures the share of transiting planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars recovers, by orbital period: 20 percent at 32 to 64 days and 64 percent at 1 to 2 days, the rate a count of listings becomes being the count over that completeness, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:occurrence-grid`, control occurrence-grid/period, measures the true rate of planets of 0.5 to 1 Earth radii that a synthetic survey of 2000 stars lists almost none of, by orbital period, shown beside its listing once the truth is switched on: 0.25 planets per star at 32 to 64 days and 0.43 at 128 to 256 days, evidence `none`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Transit That Was a Star (`the-transit-that-was-a-star`)
 

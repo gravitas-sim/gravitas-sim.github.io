@@ -5316,8 +5316,8 @@
         "js/jointWidgets.js",
         "js/vettingWidgets.js"
       ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 30 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -10751,8 +10751,8 @@
         "js/data/investigations/joint-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 7, "deeper": 2 },
+      "depths": { "core": 7, "quantitative": 3, "advanced": 0 },
+      "spanish_steps": { "core": 7, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 22 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -10806,8 +10806,8 @@
         "js/data/investigations/exoplanet-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js", "js/occurrenceWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 8, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 27 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],

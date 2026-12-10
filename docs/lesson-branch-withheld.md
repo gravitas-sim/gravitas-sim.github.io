@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-186 steps in 50 lessons (of 879 scene steps in those lessons).
+181 steps in 47 lessons (of 854 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -35,8 +35,6 @@ of each lesson, for a reader who walks it in order.
 | lives-of-stars | 33 | 28 | three-futures, the-cloud, predict-protostar-power, contraction-luminosity, the-pms-track, compare-two-moments, compare-young-and-old, predict-what-runs-out, the-interior, core-in-envelope-out, predict-direction, measure-the-giant, true-size-then-and-now, helium-and-the-loop, the-agb-and-the-wind, not-a-supernova, planetary-nebula, white-dwarf-cooling, how-long-was-each-part, predict-the-red-dwarf, the-same-age, predict-massive-lifetime, massive-versus-sun, supergiant-and-burning, why-iron-stops-it, predict-core-and-envelope, the-neutron-star, neutron-star-scale |
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
-| the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
-| where-galaxies-live | 9 | 2 | predict-the-clumping, predict-the-thinning |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
 | bending-light | 8 | 1 | predict-the-far-ray |
@@ -55,7 +53,6 @@ of each lesson, for a reader who walks it in order.
 | why-two-lines-become-one | 6 | 1 | smallest-r-predict |
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
-| what-is-it-made-of | 7 | 1 | bigger-star-prediction |
 | how-many-earths | 7 | 1 | what-is-easy-prediction |
 | the-clock-that-drifts | 8 | 1 | a-wave |
 | deep-or-wide | 6 | 2 | predict-deep-or-wide, euclid-best |
