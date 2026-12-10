@@ -1,3 +1,4 @@
+import '../authoring/checksLine.js';
 import { KEY_STUDIO_DRAFT_PREFIX, KEY_STUDIO_LAST } from '../names.js';
 // =============================================================================
 // The Scenario Studio's state: history, drafts and differences

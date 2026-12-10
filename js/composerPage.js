@@ -29,9 +29,6 @@ import {
 } from './i18n/index.js';
 import { parseNumber } from './answerParse.js';
 import { EN_STUDIO } from './i18n/en.studio.js';
-// The checks line above the workspace mounts itself on import; bundled here so
-// the page needs no second script.
-import './authoring/checksLine.js';
 import { EN_COMPOSER } from './i18n/en.composer.js';
 import { SCENARIO_INFO } from './data/scenarioInfo.js';
 import { MANIFEST } from './data/investigations/manifest.js';

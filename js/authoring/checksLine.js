@@ -2,7 +2,9 @@
 // stand and links to the checks panel (below 901 px the aside stacks under the
 // workspace, so the panel is a scroll away). It holds no text of its own: it
 // copies the heading and the summary the page already writes, so both languages
-// and every state come from the page's own strings.
+// and every state come from the page's own strings. The three builder pages
+// all import js/studio/model.js, which pulls this in, so it is bundled with
+// each page's entry without a line added to the page modules.
 const mount = line => {
   const prefix = line.dataset.checksLine;
   const link = line.querySelector('a');
@@ -23,4 +25,5 @@ const mount = line => {
     if (n) new MutationObserver(sync).observe(n, opts);
   sync();
 };
-document.querySelectorAll('[data-checks-line]').forEach(mount);
+if (typeof document !== 'undefined')
+  document.querySelectorAll('[data-checks-line]').forEach(mount);
