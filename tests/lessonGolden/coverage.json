@@ -326,16 +326,16 @@
   ],
   "totals": {
     "investigations": 120,
-    "steps": 2029,
+    "steps": 2038,
     "activityCuts": 6,
     "lessonTokens": 188,
     "activityTokens": 29,
     "stepTypes": {
-      "read": 379,
-      "predict": 232,
-      "measure": 544,
+      "read": 381,
+      "predict": 233,
+      "measure": 549,
       "ellipse": 1,
-      "question": 730,
+      "question": 731,
       "explore": 142,
       "wedges": 1
     }
