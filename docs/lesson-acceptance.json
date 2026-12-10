@@ -698,27 +698,29 @@
       "leakFree": false
     },
     "the-expanding-universe": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-expanding-universe",
       "object": "panel:hubble-law",
       "control": "hubble-law/zmax",
-      "quantity": "the slope through the origin of velocity against distance for the supernovae, out to z = 0.1 against out to z = 0.5",
+      "quantity": "the slope through the origin of velocity against distance for the supernovae, at five ranges the student chooses between z = 0.05 and z = 0.5",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-further-out", "a-modern-sample"],
+      "loop": ["predict-the-trend", "scan-the-range"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which five ranges of the supernova sample to take the slope at, spread between the lowest and the highest the control allows, and then which range to quote as the Hubble constant; a scan that stays in one corner of the control, or that repeats a range, cannot show the drift and is refused.",
       "leakFree": true
     },
     "standard-candles": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.standard-candles",
       "object": "panel:hubble-diagram",
       "control": "hubble-diagram/calib",
-      "quantity": "the Hubble constant implied by an error in the supernovae’s absolute magnitude",
+      "quantity": "the Hubble constant implied by four shifts of the supernovae’s absolute magnitude that the student chooses, beside the chi-square of the curve, which does not move",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-a-calibration-error", "a-calibration-error"],
+      "loop": ["predict-what-calibration-moves", "a-calibration-shift"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which four shifts of the absolute magnitude to set, positive or negative and at least 0.2 magnitude apart, and whether the matter density and the curve’s Hubble constant stay where they are while only the shift changes; a scan at one shift, or one that moves another control, is refused.",
       "leakFree": true
     },
     "the-shape-of-expansion": {

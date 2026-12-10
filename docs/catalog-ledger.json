@@ -7048,8 +7048,8 @@
         "js/data/investigations/es/standard-candles.js"
       ],
       "instrument_files": ["js/cosmologyWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 4 },
+      "depths": { "core": 7, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 7, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 14 }],
       "courses": [
@@ -7061,22 +7061,81 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts which of the Hubble constant and the chi-square a calibration shift moves, then sets four shifts of their own and reads the Hubble constant move while the chi-square stays where it was, and finds the percent per tenth of a magnitude from their own readings. A paragraph could say the offset absorbs the shift; the readout shows it.",
+        "Q2": "The canvas is quiet, so only the Hubble-diagram instrument is on screen. The first step introduces the Error in the supernovae's absolute magnitude control as a stand-in for the calibration the rungs below would supply; the scan step names the control and the two rows (Hubble constant implied, Chi-square of the curve you chose) and each reading keeps the settings it was taken at.",
+        "Q3": "The implied Hubble constant, the chi-square, the shift and the percent per 0.1 magnitude are one set of readings of one instrument; 70 × 10^(−shift ÷ 5), the unchanged chi-square at every shift and the 4.5 percent are recomputed in tests/cosmologyInvestigations.test.js (the per-0.1 figure from any shift of ±0.1 to ±0.3 lies between 3.9 and 5, the bounds the step accepts).",
+        "Q4": "The student decides which four shifts to set (positive or negative, at least 0.2 mag apart; a scan at one value, a zero shift or two readings at one shift is refused in words), that the matter density and the curve's Hubble constant stay where they are (a moved control is told so), and which percent per tenth of a magnitude their readings give (a percent for a whole magnitude, or a fraction, is told which). Decision flag: YES.",
+        "Q5": "The quantitative step is a consistency check of the student's own scan (the distance factor gives the same 4.5 percent fall); the advanced steps check the logarithms against the student's scan constant and keep the reasoning in magnitudes; and-the-hubble-constant, which repeated the scan, is retired."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the scan fields carry no expected value that a page reads.",
+        "L2": "HOLDS: the instrument opens at the default shift of zero on every step that asks for a shift; the percent per tenth of a magnitude (the row 'Change in H0 for 0.1 mag') is withheld on the steps that ask for it.",
+        "L3": "HOLDS: predict-what-calibration-moves no longer says every distance is too small; it asks which of the Hubble constant and the chi-square moves and states neither; the readout's own sentence on the chi-square and the row that prints the chi-square range over H0 are withheld (`withhold: ['how', 'perTenth', 'h0range']`) until the degeneracy step.",
+        "L4": "HOLDS: the 4.5 percent and the unchanged chi-square are stated only after the scan step; the first rung of each hint names the fit's free offset and not a value.",
+        "L5": "HOLDS: the readout rows 'How to read it', 'Change in H0 for 0.1 mag' and the chi-square range are withheld on the held steps; the plot description reads the held mark; docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T1: the-sample and the scan take their numbers with Take reading (row ids n, chi2, chi2at, implied), each with its provenance; the percent per 0.1 mag is the student's own inference from their readings.",
+        "T3: the scan changes one thing (the shift) and holds the rest (Ωm and the curve's Hubble constant), and the step says so.",
+        "T4: not required: the lesson is itself a transfer of the calibration idea to the ladder (the-rung-below), and no honest second case exists on this instrument.",
+        "T5: the scan step names its plausible slips (a percent for a whole magnitude, a fraction, a moved control, a repeated shift); the predict step's wrong options are the plausible wrong turns.",
+        "T6: the medium is the Hubble-diagram instrument over a quiet canvas (K7).",
+        "T7: the control is introduced at step 1 as a stand-in, not a property of the universe, and the closing step says what the instrument leaves out.",
+        "Consolidation: D-R4-375-09 is KEEP. This lesson owns what a calibration shift moves (the implied Hubble constant, not the chi-square) and the-shape-of-expansion owns what the matter density moves; the remaining overlap, a degeneracy-check step that reads the chi-square and the implied H0 at one shift, belongs to the next prompt."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "step": "a-candle-and-its-distance",
+          "change": "REWORDED: introduces the Error in the supernovae's absolute magnitude control as a stand-in for the calibration the rungs below would supply."
+        },
+        {
+          "step": "the-sample",
+          "change": "REWORDED: the readings are taken with Take reading (same fields, same answer)."
+        },
+        {
+          "step": "predict-a-calibration-error",
+          "change": "Retired with successor predict-what-calibration-moves (release 3.1): the student predicts which of the Hubble constant and the chi-square a shift moves, and the sentence that every distance is too small is gone."
+        },
+        {
+          "step": "a-calibration-error",
+          "change": "Retired with successor a-calibration-shift (release 3.1): the student sets four shifts of their own, takes the implied Hubble constant and the chi-square, and works out the percent per 0.1 magnitude from their readings."
+        },
+        {
+          "step": "the-degeneracy",
+          "change": "REWORDED (body only): refers to the student's scan; the question, the options and the answer are unchanged."
+        },
+        {
+          "step": "the-rung-below",
+          "change": "REWORDED (body only): the conversion is set beside the one the student's scan found; the question, the options and the answer are unchanged."
+        },
+        {
+          "step": "what-you-worked-out",
+          "change": "REWORDED: names the prediction and the scan."
+        },
+        {
+          "step": "and-the-hubble-constant",
+          "change": "Retired with successor the-distance-factor (release 3.1): it repeated the scan; the fall of 4.5 percent is now the consistency check inside the-distance-factor's worked answer."
+        },
+        {
+          "step": "the-distance-factor",
+          "change": "REWORDED: the step is a check on the student's own scan."
+        },
+        {
+          "step": "the-calibration-for-one-percent",
+          "change": "REWORDED: checked against the student's scan constant."
+        },
+        {
+          "step": "a-five-percent-gap",
+          "change": "REWORDED: checked against the student's scan constant; the two methods stay unnamed because the lesson's pack label (DES-SN5YR) names neither."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "4ff634a6d2375f7fc2735f5c7863d96b49ab9c503a2a8e31af7bc3d5da12780f"
     },
     {
       "id": "investigation:the-beat-of-a-star",
@@ -7327,8 +7386,8 @@
         "js/data/investigations/es/the-expanding-universe.js"
       ],
       "instrument_files": ["js/cosmologyWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 9, "deeper": 4 },
+      "depths": { "core": 10, "quantitative": 3, "advanced": 3 },
+      "spanish_steps": { "core": 10, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 13 }],
       "courses": [
@@ -7340,22 +7399,84 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student scans the range of the supernova sample at five ranges of their own choosing and sees the slope fall as the far supernovae join, which a paragraph could state but not show; then chooses which range to quote. Choosing Hubble's own table from the Sample control and taking its slope is the other finding the instrument gives.",
+        "Q2": "The canvas is quiet, so only the Hubble-law instrument is on screen. The first step names the Sample and Supernovae out to controls and says the slope is in the readout; every reading is taken with Take reading from a named row and keeps the sample and range it was taken at.",
+        "Q3": "The slope, its error, the sample, the range and the object count are read from one instrument; the 424 ± 42, 66.33 ± 0.24 and 59.35 ± 0.20 are recomputed from the kernel in tests/cosmologyInvestigations.test.js, which also checks that the slope falls at every step of the control from z ≤ 0.05 to z ≤ 0.50.",
+        "Q4": "The student decides which five ranges to take (a scan in one corner, or one that repeats a range, is refused in words), whether a reading came from the supernovae and not Hubble's table, and which range to quote as the Hubble constant (and why the farthest or an average is not it). The quantitative step asks which of two slopes to trust at 150 Mpc, and the advanced step whether 22 standard deviations is credible when the samples overlap. Decision flag: YES.",
+        "Q5": "The deeper steps add reasoning, not arithmetic on supplied numbers: what the slope's error does to the age (the fraction carries over), which slope to trust at a distance neither sample reached and checking it on the plot, and whether the independence the 22 assumes holds for samples that share 197 supernovae."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the five scan fields carry no expected value at all.",
+        "L2": "HOLDS: every supernova step opens at the supernovae out to z ≤ 0.25, a range none of them asks for (the readings asked for are z ≤ 0.10, z ≤ 0.05 to z ≤ 0.50 and Hubble's table); the steps that ask for Hubble's slope open on the supernovae and the student chooses the table.",
+        "L3": "HOLDS: predict-the-slope no longer gives the 1,090 km/s, the 2 megaparsecs or the 70, and its hint no longer computes the slope; predict-the-trend states neither the direction nor the cause, and the readout's own sentence that far supernovae lie below a line is withheld (`withhold: ['how']`) on every step up to and including why-it-changes.",
+        "L4": "HOLDS: the hint of predict-the-slope gives no value; the first rung of every hint locates a comparison; the 22 standard deviations is out of the core feedback and appears only in the advanced step that computes it.",
+        "L5": "HOLDS: the instrument's readout rows 'How to read it' are withheld on the held steps, the plot description reads the held mark, and docs/lesson-acceptance.json records leakFree for the lesson."
+      },
+      "task_rule_items": [
+        "T1: hubbles-slope and a-modern-sample take their numbers with Take reading (row ids n, h0, sigma), each with its provenance; no step asks the student to retype a printed number.",
+        "T3: the scan changes one thing (the range) and holds the rest (the sample).",
+        "T4: a-velocity-at-a-new-distance is the transfer (150 Mpc, predicted with the slope the student trusts, then checked against the plot).",
+        "T5: which-range-to-quote and the two new deeper steps have an authored answer to each plausible wrong option; the numeric transfer names Hubble's own slope times 150 as its slip.",
+        "T6: the medium is the Hubble-law instrument over a quiet canvas (K7); the two placeholder galaxies are gone.",
+        "T7: the lesson says the supernova distances are on the release's scale (H0 = 70), so the slope shows how the line changes with the sample and is not a measurement of the scale; the near-peculiar-velocity limit stays in the closing step."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "step": "a-line-through-the-origin",
+          "change": "REWORDED: the instrument opens on the supernovae at a neutral range and the step names the Sample and Supernovae out to controls; Hubble's table is chosen later."
+        },
+        {
+          "step": "predict-the-slope",
+          "change": "REWORDED: the 1,090 km/s, the 2 megaparsecs and the 70 are out of the body and the 500 is out of the hint; the options compare Hubble's slope with the slope on the screen (same four options, same answer); held until hubbles-slope."
+        },
+        {
+          "step": "hubbles-slope",
+          "change": "REWORDED: the student chooses Hubble's table and takes the slope and its error with Take reading (same fields, same answer); a reading taken from the supernovae is told so."
+        },
+        {
+          "step": "a-modern-sample",
+          "change": "REWORDED: the readings are taken with Take reading (same fields, same answer); the instrument opens at z ≤ 0.25."
+        },
+        {
+          "step": "predict-further-out",
+          "change": "Retired with successor predict-the-trend (release 3.1): the student predicts the trend of the slope across the whole range of the control, not one value at z ≤ 0.50."
+        },
+        {
+          "step": "further-out",
+          "change": "Retired with successor scan-the-range (release 3.1): the student takes the slope at five ranges of their own, spread across the control, and the step refuses a scan that stays in one corner."
+        },
+        {
+          "step": "which-range-to-quote",
+          "change": "New question: which range to quote as the Hubble constant, with an authored answer to each wrong option (the farthest range, an average of the scan, none)."
+        },
+        {
+          "step": "why-it-changes",
+          "change": "REWORDED (body and one feedback line only): the body refers to the student's scan and the feedback no longer states twenty-two errors; the question, the options, the answer and the explanation are as the earlier correction left them, and the question put to the maintainer in D-R4-301-22 is still open."
+        },
+        {
+          "step": "what-you-worked-out",
+          "change": "REWORDED: names the scan and the range the student chose."
+        },
+        {
+          "step": "a-velocity-from-a-distance",
+          "change": "Retired with successor a-velocity-at-a-new-distance (release 3.1): a transfer at 150 megaparsecs, predicted with the slope the student trusts and checked against the plot."
+        },
+        {
+          "step": "the-age-and-its-error",
+          "change": "New quantitative question: what the slope's error does to the Hubble time, with an authored answer to each wrong option."
+        },
+        {
+          "step": "are-the-samples-independent",
+          "change": "New advanced question: whether 22 standard deviations is credible when the two samples overlap; how-many-errors-apart is kept."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "da3a00586e33972273c36d8a916b6b7c72e1620df45b5b897ed0dd9f4f7f9c6a"
     },
     {
       "id": "investigation:the-first-rung",
