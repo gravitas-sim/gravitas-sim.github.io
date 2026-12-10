@@ -45,7 +45,8 @@ const say = (level, message) => ({ level, message });
  * @returns {{level:string, message:string}|null} null until every field is a number
  */
 export function planVerdict(step, v) {
-  if (!PLAN_FIELDS.every(k => Number.isFinite(v[k]))) return null;
+  const need = step.plan.noPrediction ? PLAN_FIELDS.slice(0, 5) : PLAN_FIELDS;
+  if (!need.every(k => Number.isFinite(v[k]))) return null;
   const i = Math.round(v.facility) - 1;
   if (!(i >= 0 && i < FACILITIES.length))
     return say('error', t('sdP.badFacility', { n: FACILITIES.length }));
@@ -61,8 +62,27 @@ export function planVerdict(step, v) {
     return say('error', t('sdP.refused', { code: t(`sdP.code.${r.code}`) }));
   const goal = step.plan.goal;
   if (goal.maxNights && v.nights > goal.maxNights)
-    return say('error', t('sdP.tooManyNights', { n: goal.maxNights }));
+    return say(
+      'error',
+      t('sdP.tooManyNights', { n: goal.maxNights, m: fixed(v.nights, 0) })
+    );
   const verdict = assess(r, goal);
+  const why = verdict.reasons.map(c => t(`sdW.reason.${c}`)).join('; ');
+  if (
+    !verdict.feasible &&
+    verdict.reasons.includes('reliability') &&
+    v.threshold < 4
+  )
+    return say(
+      'error',
+      t('sdP.lowThreshold', {
+        s: fixed(v.threshold, 1),
+        r: fixed(100 * (r.counts?.reliability ?? 0), 0),
+        m: fixed(100 * (goal.minReliability ?? 0.95), 0),
+      })
+    );
+  if (!verdict.feasible && step.plan.held)
+    return say('error', t('sdP.notFeasibleHeld', { why }));
   if (!verdict.feasible)
     return say(
       'error',
@@ -72,6 +92,7 @@ export function planVerdict(step, v) {
         a: fixed(r.areaDeg2, r.areaDeg2 < 100 ? 1 : 0),
       })
     );
+  if (step.plan.noPrediction) return say('ok', t('sdP.okHeld'));
   const tol = step.plan.tolerance;
   const dOk = Math.abs(v.depth - r.depth) <= tol.depth;
   const nOk =

@@ -829,8 +829,7 @@ export function checkCatalog(inputs, { skip = [] } = {}) {
           'visits',
           'nights',
           'threshold',
-          'depth',
-          'n',
+          ...(p?.noPrediction ? [] : ['depth', 'n']),
         ];
         const have = new Set((step.fields || []).map(f => f.id));
         if (step.type !== 'measure')

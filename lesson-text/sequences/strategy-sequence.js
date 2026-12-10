@@ -11,7 +11,7 @@ export const WHY_THE_PERIOD_IS_WRONG_ES = {
   steps: {
     'a-star-seen-once-a-night': {
       title: 'Una estrella vista una vez por noche',
-      body: 'Una estrella se aviva y se apaga cada <strong>0,8 días</strong>, unas 19 horas. Puedes mirarla desde un observatorio, una vez por noche, durante cuarenta noches, a la misma hora sidérea cada noche. El panel de abajo es la vista de la búsqueda de períodos de ese plan: la curva azul es lo que devuelve la búsqueda para una señal <em>perfecta</em> en la frecuencia verdadera cuando se muestrea en tus épocas. El pico verdadero vale 1; cualquier otro pico es un <strong>alias</strong>, una frecuencia que tu cadencia no distingue de la verdadera. \n\nTodas las series son <strong>sintéticas</strong>: las hace el modelo, con el período fijado en 0,8 días. Nadie las observó.',
+      body: 'Una estrella se aviva y se apaga cada <strong>0,8 días</strong>, unas 19 horas. Puedes mirarla desde un observatorio, una vez por noche, durante cuarenta noches, a la misma hora sidérea cada noche, y pedir después a una búsqueda de períodos el período que mejor ajuste tus cuarenta puntos. \n\nUna búsqueda de períodos puede devolver un <strong>alias</strong>: un período que no es el de la estrella pero que los tiempos de tus visitas no pueden descartar. La pregunta de esta investigación es si este plan tiene alguno y qué los quitaría. \n\nTodas las series son <strong>sintéticas</strong>: las hace el modelo, con el período fijado en 0,8 días. Nadie las observó.',
     },
     'predict-the-period': {
       title: '¿Qué dirá la búsqueda?',
@@ -24,7 +24,7 @@ export const WHY_THE_PERIOD_IS_WRONG_ES = {
         'Un período de exactamente un día, la separación de las visitas',
       ],
       hints: [
-        'Mira la curva: ¿qué altura tiene el pico más alto aparte del verdadero?',
+        'Entre una visita y la siguiente, ¿cuántos pulsos completa la estrella y qué se mantiene igual de una noche a la siguiente?',
       ],
       because:
         'Los datos no los distinguen: una visita por noche a la misma hora sidérea se repite una vez por día sidéreo, así que una estrella que pulsa cada 0,8 días y otra que pulsa cada 4,04 días dan exactamente los mismos cuarenta puntos. La curva llega a 1 en el alias igual que en la verdad.',
@@ -39,7 +39,7 @@ export const WHY_THE_PERIOD_IS_WRONG_ES = {
     },
     'why-the-comb': {
       title: 'De dónde salen los alias',
-      body: 'Los períodos de los alias son 4,04, 0,444 y 0,307 días, ninguno múltiplo ni fracción simple de 0,8. Pero una visita por noche los pone todos en la lista.',
+      body: 'Los períodos de los alias de la lista no son múltiplos ni fracciones simples de 0,8 días. Pero una visita por noche los pone todos ahí.',
       prompt: '¿Por qué los produce una cadencia de una visita por noche?',
       options: [
         'Las visitas se repiten una vez por día sidéreo, así que una frecuencia y la misma desplazada un ciclo por día se ven idénticas en cada visita',
@@ -64,11 +64,39 @@ export const WHY_THE_PERIOD_IS_WRONG_ES = {
       because:
         'Entre dos visitas separadas un día la estrella avanza 1,25 pulsos, un cuarto más que un número entero. Una estrella que pulsara 0,25 veces al día avanzaría lo mismo, 0,25, así que en las visitas las dos se ven idénticas. Desplazar una frecuencia un ciclo por día, la tasa de visitas, no cambia nada de lo que las visitas pueden ver.',
     },
-    'break-the-tie': {
-      title: 'Deshaz el empate',
-      body: 'Cambia la cadencia a <em>tres por noche</em>: las mismas cuarenta noches, pero cada noche tres visitas a horas distintas. Lee la fila del alias más fuerte: cuánto sube su pico, en por ciento del pico verdadero, y la preferencia en chi cuadrado que ahora dan los datos a la verdad.',
+    'predict-the-alias-height': {
+      title: 'Dos maneras de arreglar el plan',
+      body: 'Dos ideas para librarte de los alias sin cambiar cuándo miras. Una: mantener las mismas visitas nocturnas a la misma hora durante <strong>sesenta noches</strong> en vez de cuarenta. Dos: usar un <strong>telescopio mayor</strong>, de modo que cada punto se mida con una señal diez veces el ruido en vez de cinco veces. El período verdadero es 0,8 días en ambos casos. El panel no se muestra en este paso: decide primero.',
+      prompt:
+        'Respecto de cuarenta noches, ¿qué pasa con la altura del alias más fuerte, en por ciento del pico verdadero?',
+      options: [
+        'Baja en los dos casos: más datos y más luz hacen desvanecerse los períodos falsos',
+        'Se queda igual en los dos casos: los alias vienen de cuándo ocurren las visitas, y ninguno de los dos cambios las mueve',
+        'Baja con sesenta noches y se queda igual con el telescopio mayor',
+        'Baja con el telescopio mayor y se queda igual con sesenta noches',
+      ],
+      hints: [
+        '¿Cuál de los dos cambios altera cuándo ocurren las visitas? ¿Cuál altera solo lo bien que se mide cada una?',
+      ],
+      because:
+        'Los dos dejan los tiempos de las visitas en el mismo peine nocturno. Las noches extra afilan todos los picos, alias incluidos, y la mejor señal baja el ruido de cada punto; ninguno baja el alias por debajo del pico verdadero.',
+    },
+    'nights-light-and-times': {
+      title: 'Prueba los dos cambios y luego cambia los tiempos',
+      body: 'Pon la cadencia en <em>nocturna, hora fija</em> con un período verdadero de 0,8 días. Primero pon las noches en <strong>60</strong> y lee la fila del alias más fuerte. Luego vuelve a poner las noches en 40 y la señal a ruido en <strong>10</strong> y léela otra vez. Por último vuelve a poner la señal a ruido en 5 y cambia solo la cadencia, a <em>tres por noche</em>, y lee la fila del alias más fuerte y la preferencia en chi cuadrado que ahora dan los datos a la verdad.',
       fields: [
-        { label: 'Alias más fuerte, por ciento del pico verdadero' },
+        {
+          label:
+            'Alias más fuerte con sesenta noches, por ciento del pico verdadero',
+        },
+        {
+          label:
+            'Alias más fuerte con una señal a ruido de 10, por ciento del pico verdadero',
+        },
+        {
+          label:
+            'Alias más fuerte con tres por noche, por ciento del pico verdadero',
+        },
         { label: 'Preferencia en chi cuadrado por la verdad' },
       ],
     },
@@ -84,13 +112,13 @@ export const WHY_THE_PERIOD_IS_WRONG_ES = {
       ],
       misconceptions: [
         {
-          say: 'Más noches a la misma hora dejan cada visita en el mismo peine. Prueba sesenta noches en el panel con la cadencia «nocturna, hora fija»: el alias sigue igual de alto que la verdad.',
+          say: 'Más noches a la misma hora dejan cada visita en el mismo peine. Probaste sesenta noches con la cadencia «nocturna, hora fija»: el alias seguía igual de alto que la verdad.',
         },
         {
           say: 'Una exposición más larga baja el ruido de cada punto. Los alias están en los tiempos de los puntos, no en su ruido.',
         },
         {
-          say: 'Un telescopio mayor también baja el ruido. Una señal sin ruido tiene los mismos alias.',
+          say: 'Un telescopio mayor también baja el ruido. Subiste la señal a ruido a 10 y el alias no se movió: una señal sin ruido tiene los mismos alias.',
         },
       ],
       hints: [

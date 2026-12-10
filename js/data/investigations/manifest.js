@@ -1149,8 +1149,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-the-period-is-wrong.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -1370,8 +1370,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/deep-or-wide.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
@@ -1396,8 +1396,8 @@ export const MANIFEST = [
     level: 'Upper-level astronomy',
     thumbnail: 'images/investigations/propose-an-observation.webp',
     depths: 3,
-    stepCount: 4,
-    gradedCount: 2,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
