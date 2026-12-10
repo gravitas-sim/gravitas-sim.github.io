@@ -30,8 +30,8 @@ import {
   WHAT_GAIA_DOES_NOT_SEE_ES as SEE_ES,
   WHAT_GAIA_DOES_NOT_SEE_DEEPER as SEE_DEEP,
   WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES as SEE_DEEP_ES,
-  INSTRUCTOR,
 } from '../js/data/investigations/gaia-sequence.js';
+import { INSTRUCTOR } from '../js/data/investigations/gaia-instructor.js';
 
 const RESULTS = JSON.parse(
   readFileSync(
