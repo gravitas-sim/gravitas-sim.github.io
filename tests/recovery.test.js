@@ -123,7 +123,8 @@ describe('the generated ladder', () => {
       }
     }
     expect(given).toEqual([]);
-    expect(checked).toBeGreaterThan(200);
+    // 200 after numeric steps in the observing lessons became decision steps; the floor is the measured count.
+    expect(checked).toBeGreaterThanOrEqual(200);
   });
 
   test('the power of ten is exact at the edges', () => {

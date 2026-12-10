@@ -1149,8 +1149,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-the-period-is-wrong.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -1352,7 +1352,7 @@ export const MANIFEST = [
     id: 'the-clock-that-drifts',
     title: 'The Clock That Drifts',
     subtitle:
-      'Measure when a planet transits, plot how far each transit is from a steady clock, and read the slow wave a second planet writes',
+      'Measure when a planet transits, plot how far each transit is from a steady clock, and see what a second planet near a resonance does to it',
     duration: '10-14 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-clock-that-drifts.webp',
@@ -1370,8 +1370,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/deep-or-wide.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
@@ -1396,8 +1396,8 @@ export const MANIFEST = [
     level: 'Upper-level astronomy',
     thumbnail: 'images/investigations/propose-an-observation.webp',
     depths: 3,
-    stepCount: 4,
-    gradedCount: 2,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
@@ -1436,7 +1436,7 @@ export const MANIFEST = [
     thumbnail: 'images/investigations/coordinates-and-time.webp',
     depths: 2,
     stepCount: 8,
-    gradedCount: 6,
+    gradedCount: 5,
     objectiveCount: 4,
   },
   {
@@ -1448,8 +1448,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/a-night-at-the-telescope.webp',
     depths: 2,
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 12,
+    gradedCount: 10,
     objectiveCount: 4,
   },
   {
@@ -1461,8 +1461,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/from-photons-to-a-number.webp',
     depths: 2,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -1522,7 +1522,7 @@ export const MANIFEST = [
     title: 'Planning a Transit Campaign',
     subtitle:
       'A planet with a known ephemeris, a site, ten nights and the weather: which transits can be caught whole, and what the sky leaves',
-    duration: '8-12 min',
+    duration: '10-14 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
     depths: 3,

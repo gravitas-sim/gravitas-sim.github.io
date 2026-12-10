@@ -237,3 +237,39 @@ describe('the claim rule: finer pixels do not raise the resolving power', () => 
     expect(es.filter(s => hit(s, 'es'))).toEqual([]);
   });
 });
+
+describe('the prediction is committed before the instrument can answer it', () => {
+  test('the resolving power control is closed on the intro and the prediction, and open on the dip step', () => {
+    expect(step('two-lines').tool.hide).toEqual(
+      expect.arrayContaining(['R', 'sep'])
+    );
+    expect(step('smallest-r-predict').tool.hide).toContain('R');
+    expect(step('dip-by-r').tool.hide).not.toContain('R');
+    // the view the student sees while predicting is one that shows two peaks at every option
+    expect(pair(7, 3).dipModel).toBeGreaterThan(0.5);
+  });
+  test('the slit step no longer states how the light falls with R', () => {
+    expect(step('light-through-the-slit').body).not.toMatch(/halves/);
+    expect(JSON.stringify(ES.steps)).not.toMatch(/reduce a la mitad/);
+  });
+  test('slips are authored for finer pixels, more R and a wide line', () => {
+    const ids = sid =>
+      step(sid)
+        .fields.flatMap(f => f.misconceptions || [])
+        .map(m => m.id);
+    expect(ids('dip-by-r')).toContain('more-is-better');
+    expect(ids('finer-pixels')).toContain('finer-would-split');
+    expect(ids('a-blend')).toContain('broken-instrument');
+  });
+  test('the lesson ends on a real pair from its own line list, and R = 1000 is the one to buy', () => {
+    const last = DEEP.steps[DEEP.steps.length - 1];
+    expect(last.sid).toBe('a-real-pair');
+    // the sodium D lines of the lamp's list: 588.9951 and 589.5924 nm in air
+    expect(588.9951 / (589.5924 - 588.9951)).toBeCloseTo(986, -1);
+    expect(last.options[last.answer]).toBe('R = 1000');
+    // the cost the options trade against, from the instrument
+    expect(trade(2).point.throughput).toBeGreaterThan(0.99); // R = 1000
+    expect(trade(7).point.throughput).toBeCloseTo(0.28, 1); // R = 10000
+    expect(last.misconceptions.map(m => m.option).sort()).toEqual([0, 2, 3]);
+  });
+});

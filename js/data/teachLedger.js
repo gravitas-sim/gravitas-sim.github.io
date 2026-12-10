@@ -5,6 +5,7 @@
 // (js/assignments/assessed.js).
 
 export const TEACH_LEDGER = {
+  'a-night-at-the-telescope': { decision: true },
   'a-universe-of-stars': { decision: true },
   architectures: { decision: true },
   'binary-star-planets': { decision: true },
@@ -13,7 +14,10 @@ export const TEACH_LEDGER = {
   'cluster-membership': { decision: true },
   'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
+  'coordinates-and-time': { decision: true },
+  'counts-to-magnitudes': { decision: true },
   'craters-by-size': { decision: true },
+  'deep-or-wide': { decision: true },
   'design-the-schedule': {
     decision: true,
     guidance: {
@@ -27,6 +31,7 @@ export const TEACH_LEDGER = {
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
   flares: { decision: true },
+  'from-photons-to-a-number': { decision: true },
   'from-star-to-remnant': { decision: true },
   'goldilocks-question': { decision: true },
   'gravity-assist': { decision: true },
@@ -35,6 +40,7 @@ export const TEACH_LEDGER = {
   'how-fast-does-it-spin': { decision: true },
   'how-fast-does-the-star-spin': { decision: true },
   'how-hot-is-the-day-side': { decision: true },
+  'how-many-earths': { decision: true },
   'how-old-is-this-white-dwarf': { decision: true },
   'inside-a-star': { decision: true },
   'integrators-in-practice': { decision: true },
@@ -101,7 +107,9 @@ export const TEACH_LEDGER = {
   'phases-and-eclipses': { decision: true },
   'plan-a-night': { decision: true },
   'plan-an-exposure': { decision: true },
+  'planning-a-transit-campaign': { decision: true },
   'power-law-gravity': { decision: true },
+  'propose-an-observation': { decision: true },
   'radial-velocity': {
     decision: true,
     guidance: {
@@ -117,6 +125,7 @@ export const TEACH_LEDGER = {
   'scaling-the-main-sequence': { decision: true },
   'standard-candles': { decision: true },
   'the-beat-of-a-star': { decision: true },
+  'the-clock-that-drifts': { decision: true },
   'the-expanding-universe': { decision: true },
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
@@ -149,11 +158,13 @@ export const TEACH_LEDGER = {
   'two-greenhouse-models': { decision: true },
   'two-periodograms': { decision: true },
   'two-stars-eclipsing': { decision: true },
+  'two-telescopes-one-question': { decision: true },
   'wanderers-on-the-sky': { decision: true },
   'weighing-the-stars-for-real': { decision: true },
   'what-a-ccd-records': { decision: true },
   'what-a-crater-diameter-is-worth': { decision: true },
   'what-a-spectrum-is-made-of': { decision: true },
+  'what-a-telescope-resolves': { decision: true },
   'what-does-plus-minus-claim': { decision: true },
   'what-gaia-does-not-see': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
@@ -164,6 +175,8 @@ export const TEACH_LEDGER = {
   'where-galaxies-live': { decision: true },
   'which-instrument-for-which-question': { decision: true },
   'which-surface-is-older': { decision: true },
+  'why-the-period-is-wrong': { decision: true },
+  'why-two-lines-become-one': { decision: true },
   'why-venus-is-hot': { decision: true },
   'why-we-cannot-see-earth': { decision: true },
 };

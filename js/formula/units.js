@@ -54,6 +54,8 @@ export const DIMS = Object.freeze({
   angle: [ZERO, 1],
   // One arcsec^2 in steradians, which are dimensionless.
   'solid-angle': [ZERO, (Math.PI / 648000) ** 2],
+  // A count per arcsec^2, in counts per steradian.
+  'per-solid-angle': [vec({ ct: 1 }), 1 / (Math.PI / 648000) ** 2],
   time: [vec({ s: 1 }), 1],
   length: [vec({ m: 1 }), 1],
   frequency: [vec({ s: -1 }), 1],

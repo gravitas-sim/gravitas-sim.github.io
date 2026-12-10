@@ -19,11 +19,17 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
-};
+/** Every control of the panel, hidden on the steps where the student predicts: nothing can be tried until the answer is committed. */
+const CLOSED = [
+  'aperture',
+  'focal',
+  'wavelength',
+  'seeing',
+  'obstruction',
+  'exposure',
+  'scene',
+  'separation',
+];
 /** The telescope panel with its controls set: aperture is an index (10 cm = 1, 20 = 2, 40 = 4, 100 = 6, 400 = 8). */
 const TEL = (values = {}, hide = []) => ({
   id: 'telescope',
@@ -44,6 +50,17 @@ const TEL = (values = {}, hide = []) => ({
 export const WHAT_A_TELESCOPE_RESOLVES = {
   id: 'what-a-telescope-resolves',
   thumbnail: 'images/investigations/what-a-telescope-resolves.webp',
+  canvas: 'quiet',
+  retired: {
+    'rayleigh-by-hand': {
+      to: 'rayleigh-yours-then-panel',
+      release: '3.1',
+      was: {
+        en: 'Type an aperture and a wavelength and let the panel compute the Rayleigh separation.',
+        es: 'Escribir una apertura y una longitud de onda y dejar que el panel calcule la separación de Rayleigh.',
+      },
+    },
+  },
   title: 'What a Telescope Resolves',
   subtitle:
     'Which aperture shows two stars as two, when the faint star appears, and why the width of a star is not the limit of the telescope',
@@ -66,7 +83,6 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
   steps: [
     {
       sid: 'a-pair-of-stars',
-      stage: STAGE,
       type: 'read',
       title: 'A pair of stars',
       body: `Two stars of the same brightness lie <strong>1.0 arcsecond</strong> apart, the
@@ -76,31 +92,33 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
              atmosphere&rsquo;s blur set to 0.6 arcseconds, a good night at a good site.
              Nobody observed it. The blue curve below the picture is what the model says
              the row of pixels through the pair should look like; the dots are this
-             frame&rsquo;s own row.`,
-      tool: TEL({ aperture: 1 }),
+             frame&rsquo;s own row.
+             \n\nThis first view is through a <strong>40 cm</strong> telescope, with the
+             controls fixed. Next you predict, and only after that can you change it.`,
+      tool: TEL({ aperture: 4 }, CLOSED),
     },
     {
       sid: 'smallest-aperture-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'dips',
       title: 'Which aperture shows two stars?',
       body: `Four apertures are on offer: 5, 10, 20 and 40 centimeters. A larger one
-             collects more light and gives a sharper image.`,
+             collects more light and gives a sharper image. The controls are not
+             offered on this step: commit to an answer first, and the next step lets you
+             set each aperture and read the dip between the stars.`,
       prompt:
         'The smallest of these that shows the pair as two stars will be&hellip;',
       options: ['5 cm', '10 cm', '20 cm', '40 cm'],
       answer: 2,
       hints: [
-        'Two stars are separate when the light has a dip between them. Try the apertures in turn and watch the curve.',
+        'Two stars are separate when the light has a dip between them. Decide what blurs the pair more: the aperture of the telescope, or the 0.6 arcseconds of blur from the air.',
       ],
       because:
         'About 20 centimeters: the dip between the stars is 27 percent there and nothing at 10. A 5 or 10 centimeter telescope shows one fat blob; a larger one only sharpens what the atmosphere already allows.',
-      tool: TEL({ aperture: 1 }),
+      tool: TEL({ aperture: 4 }, CLOSED),
     },
     {
       sid: 'dips',
-      stage: STAGE,
       type: 'measure',
       title: 'The dip between the stars',
       body: `Set the aperture to <strong>10 cm</strong>, then <strong>20 cm</strong>, then
@@ -131,14 +149,14 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
     },
     {
       sid: 'faint-star-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'faint-appears',
       title: 'Bringing out a faint star',
-      body: `Switch the field to <strong>faint field</strong>. A star of magnitude 19, about
+      body: `The panel shows the <strong>faint field</strong>. A star of magnitude 19, about
              a hundred thousand times fainter than the faintest star the eye can see, sits
              in the dashed circle. The detector lists a star when its signal rises well
-             above the noise.`,
+             above the noise. The controls are not offered on this
+             step: commit to an answer first, and the next step lets you set them.`,
       prompt: 'What will bring the faint star out?',
       options: [
         'A larger aperture and a longer exposure each help, because each collects more light',
@@ -147,20 +165,23 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
         'Neither: the star is fainter than any telescope can show',
       ],
       answer: 0,
-      hints: ['Light collected is area times time.'],
+      hints: [
+        'For each setting, ask what it changes about the light that reaches the detector, and whether the star needs more of it to rise above the noise.',
+      ],
       because:
         'Both: the light collected is proportional to the area of the aperture times the exposure, and the star appears when that is large enough above the sky’s and the detector’s noise.',
-      tool: TEL({ aperture: 2, scene: 1, seeing: 1 }),
+      tool: TEL({ aperture: 2, scene: 1, seeing: 1 }, CLOSED),
     },
     {
       sid: 'faint-appears',
-      stage: STAGE,
       type: 'measure',
       title: 'When the faint star appears',
       body: `With the seeing at 1.0 arcsecond, find the <strong>shortest exposure</strong>,
              in seconds, at which the faint star is listed (the row says so) for a
-             10 cm, a 20 cm and a 40 cm telescope. The exposures on offer are 5, 10, 30,
-             60, 120, 300 and 600 seconds.`,
+             10 cm, a 20 cm and a 40 cm telescope. The exposures on offer are discrete:
+             5, 10, 30, 60, 120, 300 and 600 seconds. You find the first one on the list
+             that works, so the times you record are not exactly in proportion to the
+             area of each aperture.`,
       fields: [
         {
           id: 't10',
@@ -200,7 +221,6 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
     },
     {
       sid: 'magnification',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Is magnification what a telescope is for?',
@@ -240,7 +260,6 @@ export const WHAT_A_TELESCOPE_RESOLVES = {
     },
     {
       sid: 'two-widths',
-      stage: STAGE,
       type: 'read',
       title: 'Two widths, kept apart',
       body: `The panel gives two numbers. The <strong>Rayleigh separation</strong> is computed
@@ -294,49 +313,61 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER = {
       tool: TEL({ aperture: 2 }),
     },
     {
-      sid: 'rayleigh-by-hand',
+      sid: 'rayleigh-yours-then-panel',
       after: 'measure-the-width',
       depth: 'quantitative',
       type: 'measure',
-      title: 'The Rayleigh separation, by hand',
-      body: `Compute the Rayleigh separation for the same telescope: 1.22 times the wavelength
-             over the diameter, in radians, times 206,265 to get arcseconds. Type the aperture
-             and the wavelength and the instrument does the arithmetic.`,
+      decides:
+        'Whether the number worked out by hand agrees with the panel’s computed row, and which unit or factor is wrong if it does not.',
+      title: 'Your Rayleigh separation, then the panel’s',
+      body: `Work out the Rayleigh separation of a <strong>60 cm</strong> telescope at
+             <strong>700 nm</strong> by hand: 1.22 times the wavelength over the diameter,
+             in radians, times 206,265 to get arcseconds. Write your result in the first
+             box <em>before</em> you change the panel. Then set the aperture to 60 cm and
+             the wavelength to 700 nm, and take the <em>Rayleigh separation</em> row into
+             the second box. The two should agree to the panel&rsquo;s rounding.`,
       fields: [
-        { id: 'd', label: 'Aperture', unit: 'cm', want: '20' },
-        { id: 'wl', label: 'Wavelength', unit: 'nm', want: '550' },
         {
-          id: 'r',
-          label: 'Rayleigh separation',
+          id: 'mine',
+          label: 'Your Rayleigh separation',
           unit: 'arcsec',
-          compute: v => (1.21967 * v.wl * 1e-9 * 206264.806) / (v.d / 100),
-          decimals: 3,
+          want: '0.293',
+        },
+        {
+          id: 'panel',
+          label: 'The panel’s Rayleigh separation',
+          unit: 'arcsec',
+          want: '0.29',
+          source: { tool: 'rayleigh' },
         },
       ],
       validate: v => {
-        if (![v.d, v.wl].every(Number.isFinite)) return null;
-        if (
-          near(v.d, 20, 0.5) &&
-          near(v.wl, 550, 1) &&
-          near(v.r, 0.692, 0.01)
-        ) {
+        if (![v.mine, v.panel].every(Number.isFinite)) return null;
+        if (!near(v.panel, 0.29, 0.006)) {
+          return {
+            level: 'error',
+            message:
+              'Set the aperture to 60 cm and the wavelength to 700 nm, then read the number in the “Rayleigh separation” row of the panel.',
+          };
+        }
+        if (near(v.mine, 0.2935, 0.01)) {
           return {
             level: 'ok',
             message:
-              '0.69 arcseconds, the figure the panel shows. Note that the measured width of 0.77 is not this number: the Rayleigh separation is a criterion for the aperture’s diffraction pattern; the measured width is a property of the frame.',
+              'Your 0.29 arcseconds and the panel’s agree. Note that this is a computed number, not a measured one: at 20 cm the Rayleigh separation is 0.69 arcseconds while the width measured in the frame is 0.77, and they are different quantities. The Rayleigh separation is a criterion for the aperture’s diffraction pattern; the measured width is a property of the frame.',
           };
         }
         return {
           level: 'error',
           message:
-            'Use 20 cm and 550 nm: 1.22 × 550e-9 / 0.20 radians, times 206,265.',
+            'Your number and the panel’s do not agree. Check the units: 1.22 × 700e-9 / 0.60 gives radians, and one radian is 206,265 arcseconds.',
         };
       },
       tool: TEL({ aperture: 2 }),
     },
     {
       sid: 'why-they-differ',
-      after: 'rayleigh-by-hand',
+      after: 'rayleigh-yours-then-panel',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
@@ -516,16 +547,16 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
   steps: [
     {
       title: 'Un par de estrellas',
-      body: 'Dos estrellas del mismo brillo están a <strong>1,0 segundo de arco</strong> una de otra, el ancho de una moneda vista a cuatro kilómetros. Con el panel del telescopio las mirarás con distintas aperturas y verás cuándo se separan.\n\nLa imagen es <strong>sintética</strong>: la hace el modelo, con el desenfoque de la atmósfera en 0,6 segundos de arco, una buena noche en un buen sitio. Nadie la observó. La curva azul bajo la imagen es lo que el modelo dice que debería ser la fila de píxeles que pasa por el par; los puntos son la fila de esta imagen.',
+      body: 'Dos estrellas del mismo brillo están a <strong>1,0 segundo de arco</strong> una de otra, el ancho de una moneda vista a cuatro kilómetros. Con el panel del telescopio las mirarás con distintas aperturas y verás cuándo se separan.\n\nLa imagen es <strong>sintética</strong>: la hace el modelo, con el desenfoque de la atmósfera en 0,6 segundos de arco, una buena noche en un buen sitio. Nadie la observó. La curva azul bajo la imagen es lo que el modelo dice que debería ser la fila de píxeles que pasa por el par; los puntos son la fila de esta imagen.\n\nEsta primera vista es con un telescopio de <strong>40 cm</strong>, con los controles fijos. A continuación haces una predicción, y solo después podrás cambiarla.',
     },
     {
       title: '¿Qué apertura muestra dos estrellas?',
-      body: 'Hay cuatro aperturas: 5, 10, 20 y 40 centímetros. Una mayor recoge más luz y da una imagen más nítida.',
+      body: 'Hay cuatro aperturas: 5, 10, 20 y 40 centímetros. Una mayor recoge más luz y da una imagen más nítida. En este paso no se ofrecen los controles: compromete primero una respuesta, y el paso siguiente te deja fijar cada apertura y leer la caída entre las estrellas.',
       prompt:
         'La menor de estas que muestra el par como dos estrellas será&hellip;',
       options: ['5 cm', '10 cm', '20 cm', '40 cm'],
       hints: [
-        'Dos estrellas están separadas cuando hay una caída de luz entre ellas. Prueba las aperturas una a una y mira la curva.',
+        'Dos estrellas están separadas cuando hay una caída de luz entre ellas. Decide qué desenfoca más el par: la apertura del telescopio o los 0,6 segundos de arco de desenfoque del aire.',
       ],
       because:
         'Unos 20 centímetros: allí la caída entre las estrellas es del 27 por ciento y con 10 no hay ninguna. Un telescopio de 5 o 10 centímetros muestra una mancha gorda; uno mayor solo afina lo que la atmósfera ya permite.',
@@ -534,14 +565,20 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
       title: 'La caída entre las estrellas',
       body: 'Pon la apertura en <strong>10 cm</strong>, luego en <strong>20 cm</strong> y luego en <strong>40 cm</strong>, y lee la caída entre las estrellas en la fila <em>El par</em>, en por ciento: cuánto baja la luz a medio camino entre ellas respecto de la luz en una estrella.',
       fields: [
-        { label: 'Caída con 10 cm' },
-        { label: 'Caída con 20 cm' },
-        { label: 'Caída con 40 cm' },
+        {
+          label: 'Caída con 10 cm',
+        },
+        {
+          label: 'Caída con 20 cm',
+        },
+        {
+          label: 'Caída con 40 cm',
+        },
       ],
     },
     {
       title: 'Sacar una estrella débil',
-      body: 'Cambia el campo a <strong>campo débil</strong>. Una estrella de magnitud 19, unas cien mil veces más débil que la más débil que ve el ojo, está en el círculo discontinuo. El detector anota una estrella cuando su señal sube bien por encima del ruido.',
+      body: 'El panel muestra el <strong>campo débil</strong>. Una estrella de magnitud 19, unas cien mil veces más débil que la más débil que ve el ojo, está en el círculo discontinuo. El detector anota una estrella cuando su señal sube bien por encima del ruido. En este paso no se ofrecen los controles: compromete primero una respuesta, y el paso siguiente te deja fijarlos.',
       prompt: '¿Qué sacará la estrella débil?',
       options: [
         'Una apertura mayor y una exposición más larga ayudan, cada una porque recoge más luz',
@@ -549,17 +586,25 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
         'Solo ayuda una exposición más larga: la apertura cambia el tamaño de la imagen',
         'Ninguna: la estrella es más débil de lo que cualquier telescopio puede mostrar',
       ],
-      hints: ['La luz recogida es área por tiempo.'],
+      hints: [
+        'Para cada ajuste, pregúntate qué cambia en la luz que llega al detector y si la estrella necesita más luz para subir por encima del ruido.',
+      ],
       because:
         'Ambas: la luz recogida es proporcional al área de la apertura por la exposición, y la estrella aparece cuando eso es lo bastante grande sobre el ruido del cielo y del detector.',
     },
     {
       title: 'Cuándo aparece la estrella débil',
-      body: 'Con el seeing en 1,0 segundo de arco, halla la <strong>exposición más corta</strong>, en segundos, con la que la estrella débil aparece en la lista (la fila lo dice) para un telescopio de 10 cm, de 20 cm y de 40 cm. Las exposiciones disponibles son 5, 10, 30, 60, 120, 300 y 600 segundos.',
+      body: 'Con el seeing en 1,0 segundo de arco, halla la <strong>exposición más corta</strong>, en segundos, con la que la estrella débil aparece en la lista (la fila lo dice) para un telescopio de 10 cm, de 20 cm y de 40 cm. Las exposiciones disponibles son discretas: 5, 10, 30, 60, 120, 300 y 600 segundos. Encuentras la primera de la lista que funciona, así que los tiempos que anotes no son exactamente proporcionales al área de cada apertura.',
       fields: [
-        { label: 'Exposición más corta con 10 cm' },
-        { label: 'Exposición más corta con 20 cm' },
-        { label: 'Exposición más corta con 40 cm' },
+        {
+          label: 'Exposición más corta con 10 cm',
+        },
+        {
+          label: 'Exposición más corta con 20 cm',
+        },
+        {
+          label: 'Exposición más corta con 40 cm',
+        },
       ],
     },
     {
@@ -602,17 +647,24 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER_ES = {
       title: 'La anchura de una estrella en esta imagen',
       body: 'Con la apertura en <strong>20 cm</strong> y el seeing en 0,6 segundos de arco, lee el <strong>FWHM medido</strong> en segundos de arco: la anchura que la herramienta de PSF ajusta a las estrellas de referencia de la imagen, y su incertidumbre.',
       fields: [
-        { label: 'FWHM medido con 20 cm' },
-        { label: 'Su incertidumbre' },
+        {
+          label: 'FWHM medido con 20 cm',
+        },
+        {
+          label: 'Su incertidumbre',
+        },
       ],
     },
     {
-      title: 'La separación de Rayleigh, a mano',
-      body: 'Calcula la separación de Rayleigh del mismo telescopio: 1,22 veces la longitud de onda entre el diámetro, en radianes, por 206&nbsp;265 para pasar a segundos de arco. Escribe la apertura y la longitud de onda y el instrumento hace la aritmética.',
+      title: 'Tu separación de Rayleigh, y luego la del panel',
+      body: 'Calcula a mano la separación de Rayleigh de un telescopio de <strong>60 cm</strong> a <strong>700 nm</strong>: 1,22 veces la longitud de onda entre el diámetro, en radianes, por 206&nbsp;265 para pasar a segundos de arco. Escribe tu resultado en la primera casilla <em>antes</em> de cambiar el panel. Luego pon la apertura en 60 cm y la longitud de onda en 700 nm, y toma la fila <em>Separación de Rayleigh</em> en la segunda casilla. Las dos deberían coincidir salvo el redondeo del panel.',
       fields: [
-        { label: 'Apertura' },
-        { label: 'Longitud de onda' },
-        { label: 'Separación de Rayleigh' },
+        {
+          label: 'Tu separación de Rayleigh',
+        },
+        {
+          label: 'La separación de Rayleigh del panel',
+        },
       ],
     },
     {
@@ -641,26 +693,42 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER_ES = {
       title: 'El seeing pone un suelo',
       body: 'Pon el seeing en <strong>1,0 segundo de arco</strong>, una noche corriente, y lee el <strong>FWHM del perfil combinado</strong> (una fila calculada: el seeing y el patrón de la apertura juntos) con 20 cm, con 1 m y con 4 m. Usa relación focal 6 para los 4 m.',
       fields: [
-        { label: 'FWHM combinado con 20 cm' },
-        { label: 'FWHM combinado con 1 m' },
-        { label: 'FWHM combinado con 4 m' },
+        {
+          label: 'FWHM combinado con 20 cm',
+        },
+        {
+          label: 'FWHM combinado con 1 m',
+        },
+        {
+          label: 'FWHM combinado con 4 m',
+        },
       ],
     },
     {
       title: 'Por qué el espacio sí',
       body: 'Ahora pon el seeing en <strong>0</strong>, como por encima de la atmósfera, y lee el <strong>FWHM propio del patrón de difracción</strong> para el mismo 1 m y 4 m (una fila calculada).',
       fields: [
-        { label: 'FWHM del patrón con 1 m' },
-        { label: 'FWHM del patrón con 4 m' },
+        {
+          label: 'FWHM del patrón con 1 m',
+        },
+        {
+          label: 'FWHM del patrón con 4 m',
+        },
       ],
     },
     {
       title: 'Dónde toma el relevo el aire',
       body: 'Para 1,0 segundo de arco de seeing, la apertura en la que el FWHM propio del patrón (1,029 longitudes de onda entre el diámetro) iguala al seeing es un cruce: por encima, un telescopio terrestre gana luz y poco más. Escribe el seeing y la longitud de onda y el instrumento da la apertura, en centímetros.',
       fields: [
-        { label: 'Seeing' },
-        { label: 'Longitud de onda' },
-        { label: 'Apertura de cruce' },
+        {
+          label: 'Seeing',
+        },
+        {
+          label: 'Longitud de onda',
+        },
+        {
+          label: 'Apertura de cruce',
+        },
       ],
     },
   ],
@@ -703,7 +771,7 @@ const CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the measured width, the Rayleigh separation by hand and why they differ. Advanced: the seeing floor, space, and the crossover aperture.',
+        text: 'Quantitative: the measured width, the student’s own Rayleigh separation for a 60 cm telescope at 700 nm set beside the panel’s, and why the two widths differ. Advanced: the seeing floor, space, and the crossover aperture.',
       },
       {
         name: 'Synthetic frames, stated',
@@ -759,7 +827,7 @@ const FLOW = {
     {
       from: 'a-pair-of-stars',
       to: 'smallest-aperture-predict',
-      text: 'A pair 1 arcsecond apart, and the prediction of the smallest aperture that shows two.',
+      text: 'A pair 1 arcsecond apart, seen through a 40 cm telescope with the aperture fixed, and the prediction of the smallest aperture that shows two. The aperture control opens only at the next step, so the prediction cannot be settled by trial.',
     },
     {
       from: 'dips',
@@ -769,7 +837,7 @@ const FLOW = {
     {
       from: 'faint-star-predict',
       to: 'faint-appears',
-      text: 'A magnitude-19 star: which setting brings it out, and the exposures at which it is listed.',
+      text: 'A magnitude-19 star: which setting brings it out (predicted with the aperture and exposure controls closed), and the exposures at which it is listed. The exposures offered are discrete, so the times found are not exactly in proportion to the area.',
     },
     {
       from: 'magnification',

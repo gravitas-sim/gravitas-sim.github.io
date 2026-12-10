@@ -381,6 +381,8 @@ describe('dimensions and units', () => {
     // The same dimension in the registry has the same exponents: any two
     // units with one dimension convert by their factor ratio, as coherent SI does.
     expect(multOf('km') / multOf('m')).toBe(1000);
+    // A count per square degree is 1/(pi/180)^2 counts per steradian.
+    expect(multOf('sources/deg2')).toBeCloseTo(3282.806, 3);
     expect(multOf('km/s') / multOf('m/s')).toBe(1000);
     // A jansky is 1e-26 W m^-2 Hz^-1; a W m^-2 nm^-1 is 1e9 W m^-3.
     expect(showDim(DIMS['flux-per-frequency'][0])).toBe('kg s^-2');
@@ -861,9 +863,10 @@ describe('the byte cost', () => {
   // DELEGATED, D-FORMULA-01: the module's own ceiling, recorded when it
   // landed (5,808 bytes gzipped, minified, for the grammar, the dimension
   // table and the evaluator). Raising it is a decision in DECISION_REGISTER.md.
-  test('the language is within 6144 bytes gzipped, and the question grader within 6656', () => {
+  test('the language is within 6157 bytes gzipped, and the question grader within 6656', () => {
     const s = sizes();
-    expect(s.engine.gzip).toBeLessThanOrEqual(6144);
+    // 6157 (D-R4-T4-CI-12): the count-per-solid-angle dimension row, CI's measured figure.
+    expect(s.engine.gzip).toBeLessThanOrEqual(6157);
     expect(s.grade.gzip).toBeLessThanOrEqual(6656);
   });
 });

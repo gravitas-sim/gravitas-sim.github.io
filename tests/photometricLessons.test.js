@@ -112,11 +112,16 @@ describe('the numbers the lesson states', () => {
     const lo = Math.min(...m.solution.residuals.map(x => x.X));
     const hi = Math.max(...m.solution.residuals.map(x => x.X));
     expect([r(lo, 2), r(hi, 2)]).toEqual([1.3, 1.42]);
-    const s = step('narrow-night');
-    const v = { lo: r(lo, 2), hi: r(hi, 2), c: r(p.c.value, 3) };
-    expect(s.fields[2].compute(v)).toBeCloseTo(0.12, 9);
-    expect(s.validate(v).level).toBe('ok');
-    expect(s.validate({ ...v, hi: 2.4 }).level).toBe('error');
+    // the revised step reads the clear night's uncertainty of k, beside the
+    // narrow night that has none; which night to use is a choice
+    const clear = view({ night: 0 });
+    const sk = r(clear.solution.parameters.k.sigma, 3);
+    const s = step('narrow-and-clear-night');
+    expect(s.validate({ sk }).level).toBe('ok');
+    expect(s.validate({ sk: 0.08 }).level).toBe('error');
+    const which = step('which-night-fixes-k');
+    expect(which.options[which.answer]).toMatch(/^The clear night/);
+    expect(which.misconceptions.map(x => x.option).sort()).toEqual([1, 2, 3]);
   });
   test('a cited coefficient calibrates the narrow night, flagged, with an assumed sigma', () => {
     const m = view({ night: 1, prior: 1 });
@@ -145,11 +150,22 @@ describe('the numbers the lesson states', () => {
     expect(b.solution.parameters.c.status).toBe('constrained');
     expect(a.calibrated.sigma).toBeCloseTo(0.0812, 4);
     expect(b.calibrated.sigma).toBeCloseTo(0.0088, 4);
-    const s = step('how-few-standards');
-    const v = { s2: r(a.calibrated.sigma, 4), s3: r(b.calibrated.sigma, 4) };
-    expect(s.fields[2].compute(v)).toBeCloseTo(9.2, 1);
-    expect(s.validate(v).level).toBe('ok');
-    expect(s.validate({ s2: 0.01, s3: 0.0088 }).level).toBe('error');
+    const s = step('how-few-would-you-trust');
+    // too few: the reading is honest and over the stated bar
+    const few = s.validate({ n: 2, s: r(a.calibrated.sigma, 3) });
+    expect(few.level).toBe('error');
+    expect(few.message).toMatch(/0\.02 magnitudes/);
+    // the smallest number that meets the bar
+    expect(s.validate({ n: 3, s: r(b.calibrated.sigma, 3) }).level).toBe('ok');
+    // more than needed is accepted and said to be more than the bar asks
+    const more = view({ stars: 8 }).calibrated.sigma;
+    const ok8 = s.validate({ n: 8, s: r(more, 3) });
+    expect(ok8.level).toBe('ok');
+    expect(ok8.message).toMatch(/more than the bar asks/);
+    // a reading taken at another number of standards is refused
+    expect(s.validate({ n: 3, s: 0.081 }).level).toBe('error');
+    expect(s.validate({ n: 14, s: 0 }).level).toBe('error');
+    expect(s.validate({ n: 40, s: 0.0085 }).level).toBe('error');
   });
   test('the colour-dependent night: the nested test, the second-order term and the blue target', () => {
     const first = view({ night: 2 });
@@ -204,7 +220,7 @@ describe('the lesson’s structure', () => {
     expect(EN.steps[0].body).toMatch(/synthetic/);
     for (const s of DEEP.steps) expect(sids).toContain(s.after);
     expect(EN.depths).toEqual(['core', 'quantitative', 'advanced']);
-    expect(DEEP.steps.filter(s => s.depth === 'quantitative').length).toBe(8);
+    expect(DEEP.steps.filter(s => s.depth === 'quantitative').length).toBe(9);
     expect(DEEP.steps.filter(s => s.depth === 'advanced').length).toBe(5);
     expect(EN.steps.length).toBe(6);
   });
@@ -222,6 +238,11 @@ describe('the lesson’s structure', () => {
       'truth',
     ];
     for (const s of [...EN.steps, ...DEEP.steps]) {
+      // the estimate before the plot is shown opens no instrument
+      if (s.sid === 'low-in-the-sky-estimate') {
+        expect(s.tool).toBeUndefined();
+        continue;
+      }
       expect(s.tool.id).toBe('photometric-calibration');
       for (const h of s.tool.hide) expect(ids).toContain(h);
       for (const k of Object.keys(s.tool.values)) expect(ids).toContain(k);

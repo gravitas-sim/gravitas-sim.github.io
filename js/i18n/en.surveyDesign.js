@@ -142,7 +142,14 @@ export const EN_SURVEYDESIGN = {
     'The plan is feasible, but what you say it reaches does not match it: check your {what} against the panel.',
   'sdP.what.depth': 'depth',
   'sdP.what.n': 'density',
-  'sdP.tooManyNights': 'This goal allows at most {n} nights.',
+  'sdP.tooManyNights':
+    'This goal allows at most {n} nights, and the plan asks for {m}. Shorten the plan to fit the nights, or spend fewer of them.',
+  'sdP.notFeasibleHeld':
+    'Not feasible for this goal: {why}. Change the plan and check it again.',
+  'sdP.lowThreshold':
+    'A threshold of {s} sigma lets so many noise peaks through that only about {r} percent of the detections would be real, and the goal needs {m}. A higher threshold lowers the false share and the depth together.',
+  'sdP.okHeld':
+    'Feasible: the plan meets the goal on the model. The next step shows what it reaches, beside your numbers.',
   'sdP.and': 'and',
   'sdP.ok':
     'Feasible, and what you say matches it: {d} mag over {a} square degrees, with about {f} false positives (reliability {r} percent). Other plans would also pass: the check is feasibility and consistency, not one answer.',

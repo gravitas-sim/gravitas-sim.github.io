@@ -20,11 +20,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 6000, lumSun: 1 }],
-};
 /** The pair panel with its controls set (R and sampling are indices; see PAIR_R and PAIR_SAMPLING). */
 const PAIR = (values = {}, hide = ['snr']) => ({
   id: 'spectrograph-lines',
@@ -56,6 +51,7 @@ const TRADE = (values = {}, hide = []) => ({
 export const WHY_TWO_LINES_BECOME_ONE = {
   id: 'why-two-lines-become-one',
   thumbnail: 'images/investigations/why-two-lines-become-one.webp',
+  canvas: 'quiet',
   title: 'Why Two Lines Become One',
   subtitle:
     'Why a spectrograph can show two lines as one, what pixels can and cannot fix, how a wavelength scale is calibrated from an arc and what it costs in light',
@@ -78,7 +74,6 @@ export const WHY_TWO_LINES_BECOME_ONE = {
   steps: [
     {
       sid: 'two-lines',
-      stage: STAGE,
       type: 'read',
       title: 'Two lines, one instrument',
       body: `A star&rsquo;s light carries two spectral lines <strong>0.5 nm</strong> apart,
@@ -88,31 +83,34 @@ export const WHY_TWO_LINES_BECOME_ONE = {
              wavelength over that width, measured at half the height (the FWHM).
              \n\nEverything in the panel is <strong>synthetic</strong>: a model with noise, not
              a night&rsquo;s data. The smooth curve is the instrument&rsquo;s response to the
-             pair; the dots are the pixels it lands on.`,
-      tool: PAIR(),
+             pair; the dots are the pixels it lands on.
+             \n\nThis first view is at <strong>R = 2000</strong>, with the controls
+             fixed. Next you predict, and only after that can you change it.`,
+      tool: PAIR({ R: 7 }, ['snr', 'R', 'sep', 'sampling']),
     },
     {
       sid: 'smallest-r-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'dip-by-r',
       title: 'Which resolving power shows two lines?',
       body: `Four spectrographs are on offer, with resolving powers of 300, 500, 750 and 1000
-             at 500 nm. A higher resolving power gives a narrower line-spread function.`,
+             at 500 nm. A higher resolving power gives a narrower line-spread function.
+             The controls are not offered on this step: commit to an answer
+             first, and the next step lets you set each one and read the dip between the
+             lines.`,
       prompt:
         'The smallest of these that shows two separate peaks will be&hellip;',
       options: ['R = 300', 'R = 500', 'R = 750', 'R = 1000'],
       answer: 3,
       hints: [
-        'Two lines are two when there is a dip between them. Set each resolving power in turn and watch the curve.',
+        'Two lines are two when there is a dip between them. Compare the width of the line-spread function, the wavelength over R, with the 0.5 nm between the lines.',
       ],
       because:
         'R = 1000: the line-spread width is then 0.5 nm, equal to the separation, and the curve dips by 7 percent. At 750 the two bumps have merged into one wide peak.',
-      tool: PAIR({ R: 2 }),
+      tool: PAIR({ R: 7 }, ['snr', 'R', 'sep', 'sampling']),
     },
     {
       sid: 'dip-by-r',
-      stage: STAGE,
       type: 'measure',
       title: 'The dip between the lines',
       body: `With the lines 0.5 nm apart, set the resolving power to <strong>500</strong>, then
@@ -123,7 +121,19 @@ export const WHY_TWO_LINES_BECOME_ONE = {
       fields: [
         { id: 'd500', label: 'Dip at R = 500', unit: '%', want: '0' },
         { id: 'd1000', label: 'Dip at R = 1000', unit: '%', want: '7.3' },
-        { id: 'd2000', label: 'Dip at R = 2000', unit: '%', want: '87.5' },
+        {
+          id: 'd2000',
+          label: 'Dip at R = 2000',
+          unit: '%',
+          want: '87.5',
+          misconceptions: [
+            {
+              id: 'more-is-better',
+              equals: 95,
+              say: 'The dip is large at this R, but it is not a full 100: the profile still has width. A higher resolving power is not better without limit, because a narrower line-spread function is bought with a narrower slit, and that costs light. Read the row again.',
+            },
+          ],
+        },
       ],
       validate: v => {
         if (![v.d500, v.d1000, v.d2000].every(Number.isFinite)) return null;
@@ -148,7 +158,6 @@ export const WHY_TWO_LINES_BECOME_ONE = {
     },
     {
       sid: 'finer-pixels',
-      stage: STAGE,
       type: 'measure',
       title: 'Do finer pixels help?',
       body: `A friend says smaller pixels would separate the lines. Test it. Keep the lines
@@ -162,6 +171,13 @@ export const WHY_TWO_LINES_BECOME_ONE = {
           label: 'Peaks at R = 500, 8 pixels per FWHM',
           unit: '',
           want: '1',
+          misconceptions: [
+            {
+              id: 'finer-would-split',
+              equals: 2,
+              say: 'Finer pixels would separate the lines only if the instrument had delivered two lines. At this R the line-spread function has already merged them into one bump, and a finer grid samples that one bump more closely. Read the “Peaks in the pixels” row again.',
+            },
+          ],
         },
         {
           id: 'p1000a',
@@ -195,7 +211,6 @@ export const WHY_TWO_LINES_BECOME_ONE = {
     },
     {
       sid: 'a-blend',
-      stage: STAGE,
       type: 'measure',
       title: 'What a blend looks like to a fit',
       body: `At <strong>R = 500</strong> the two lines have merged, but a fit that expects a
@@ -207,6 +222,13 @@ export const WHY_TWO_LINES_BECOME_ONE = {
           label: 'Broader than the instrument',
           unit: '%',
           want: '16',
+          misconceptions: [
+            {
+              id: 'broken-instrument',
+              equals: 0,
+              say: 'A fit that is wider than the instrument allows does not mean the instrument is broken: the instrument is behaving as set. The extra width comes from two lines lying under what the fit takes for one. Read the percent in the “Fitted as one line” row.',
+            },
+          ],
         },
       ],
       validate: v => {
@@ -228,7 +250,6 @@ export const WHY_TWO_LINES_BECOME_ONE = {
     },
     {
       sid: 'resolving-power-and-sampling',
-      stage: STAGE,
       type: 'read',
       title: 'Resolving power, sampling, resolution elements',
       body: `Three numbers, kept apart. The <strong>resolving power</strong> R is the wavelength
@@ -430,8 +451,7 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER = {
              power, and lets through less of a star whose image is wider than the slit. For a
              fixed grating and camera R is inversely proportional to the slit width, and the
              panel&rsquo;s <em>R at which the slit equals the seeing</em> is where the slit just
-             matches the seeing disk. Above it, every doubling of R halves the light that gets
-             through. The panel puts the trade on one curve for a star, a telescope from the
+             matches the seeing disk. The panel puts the trade on one curve for a star, a telescope from the
              instrument library and an exposure.`,
       tool: TRADE({}, ['facility', 'exposure', 'vmag']),
     },
@@ -536,6 +556,51 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER = {
       },
       tool: TRADE({ R: 5, width: 2 }, ['facility', 'exposure', 'vmag']),
     },
+    {
+      sid: 'a-real-pair',
+      after: 'the-best-r',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'choice',
+      decides:
+        'How much resolving power to buy for a real close pair: enough to separate it, and no more than the light it costs.',
+      title: 'A real pair: how much to buy',
+      body: `The line list this investigation draws its arc lamp from holds a real close pair, the
+             sodium D lines at <strong>588.995 nm</strong> and <strong>589.592 nm</strong>
+             (in air). You want to see them as two. A line-spread function whose width, the
+             wavelength over R, equals the separation just shows two peaks, and the
+             panel&rsquo;s light-passed figure is what each choice of R costs. Set the
+             <em>Resolving power</em> in the panel to each of the choices below and watch the
+             light. The panel is built at 500 nm and its seeing is 1.0 arcsecond, so its light
+             figure is a model of the cost, not the cost at the telescope. The pair&rsquo;s own
+             wavelength is what sets the R it needs.`,
+      prompt: 'Which resolving power do you buy?',
+      options: ['R = 500', 'R = 1000', 'R = 10000', 'R = 20000'],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'too-little',
+          option: 0,
+          say: 'At this resolving power the width of the line-spread function is about twice the separation, so the two lines merge into one wide peak. Saving light does not help if the pair is lost.',
+        },
+        {
+          id: 'overbuy',
+          option: 2,
+          say: 'The pair is certainly separated, but look at the light the slit lets through at that setting: you pay for resolving power you do not need. Buy what the separation calls for, no more.',
+        },
+        {
+          id: 'always-better',
+          option: 3,
+          say: 'More resolving power is not better without limit. The pair is fully resolved long before this, and the slit that makes this resolving power throws most of the star’s light away.',
+        },
+      ],
+      hints: [
+        'Divide the wavelength by the separation to find the resolving power at which the line-spread width equals the gap, then look at what the nearest setting above it costs.',
+      ],
+      because:
+        'About 1000: the pair’s own wavelength over its separation is close to 990, so R = 1000 just shows two peaks, and at that setting the slit is wider than the seeing, so nothing of the star’s light is lost. Buying 10 times more would keep only about a quarter of it. Choosing a resolving power is matching the instrument to the pair, not buying the most.',
+      tool: TRADE({ R: 5 }, ['facility', 'exposure', 'vmag', 'width']),
+    },
   ],
 };
 
@@ -552,15 +617,15 @@ export const WHY_TWO_LINES_BECOME_ONE_ES = {
   steps: [
     {
       title: 'Dos líneas, un instrumento',
-      body: 'La luz de una estrella lleva dos líneas espectrales separadas <strong>0,5 nm</strong>, cerca de 500 nm: demasiado juntas para distinguirlas a simple vista. Un espectrógrafo abre la luz en un espectro sobre un detector. Su <strong>función de dispersión</strong> convierte cada línea en un pequeño bulto de ancho propio, y el <strong>poder de resolución</strong> R es la longitud de onda entre ese ancho, medido a media altura (el FWHM).\n\nTodo en el panel es <strong>sintético</strong>: un modelo con ruido, no los datos de una noche. La curva suave es la respuesta del instrumento al par; los puntos son los píxeles donde cae.',
+      body: 'La luz de una estrella lleva dos líneas espectrales separadas <strong>0,5 nm</strong>, cerca de 500 nm: demasiado juntas para distinguirlas a simple vista. Un espectrógrafo abre la luz en un espectro sobre un detector. Su <strong>función de dispersión</strong> convierte cada línea en un pequeño bulto de ancho propio, y el <strong>poder de resolución</strong> R es la longitud de onda entre ese ancho, medido a media altura (el FWHM).\n\nTodo en el panel es <strong>sintético</strong>: un modelo con ruido, no los datos de una noche. La curva suave es la respuesta del instrumento al par; los puntos son los píxeles donde cae.\n\nEsta primera vista es con <strong>R = 2000</strong>, con los controles fijos. A continuación haces una predicción, y solo después podrás cambiarlo.',
     },
     {
       title: '¿Qué poder de resolución muestra dos líneas?',
-      body: 'Hay cuatro espectrógrafos, con poderes de resolución de 300, 500, 750 y 1000 a 500 nm. Un poder mayor da una función de dispersión más angosta.',
+      body: 'Hay cuatro espectrógrafos, con poderes de resolución de 300, 500, 750 y 1000 a 500 nm. Un poder mayor da una función de dispersión más angosta. En este paso no se ofrecen los controles: compromete primero una respuesta, y el paso siguiente te deja fijar cada uno y leer la caída entre las líneas.',
       prompt: 'El menor de estos que muestra dos picos separados será&hellip;',
       options: ['R = 300', 'R = 500', 'R = 750', 'R = 1000'],
       hints: [
-        'Dos líneas son dos cuando hay una caída entre ellas. Fija cada poder de resolución y mira la curva.',
+        'Dos líneas son dos cuando hay una caída entre ellas. Compara el ancho de la función de dispersión, la longitud de onda entre R, con los 0,5 nm que separan las líneas.',
       ],
       because:
         'R = 1000: entonces el ancho de dispersión es de 0,5 nm, igual a la separación, y la curva cae un 7 por ciento. Con 750 los dos bultos se fundieron en un solo pico ancho.',
@@ -569,24 +634,55 @@ export const WHY_TWO_LINES_BECOME_ONE_ES = {
       title: 'La caída entre las líneas',
       body: 'Con las líneas a 0,5 nm, fija el poder de resolución en <strong>500</strong>, luego en <strong>1000</strong> y luego en <strong>2000</strong>, y lee <em>Hundimiento entre las líneas</em>, en por ciento: cuánto baja el perfil suave entre los dos picos, respecto del pico menor. Si la fila dice que los picos se fundieron, la caída es 0.',
       fields: [
-        { label: 'Caída con R = 500' },
-        { label: 'Caída con R = 1000' },
-        { label: 'Caída con R = 2000' },
+        {
+          label: 'Caída con R = 500',
+        },
+        {
+          label: 'Caída con R = 1000',
+        },
+        {
+          label: 'Caída con R = 2000',
+          misconceptions: [
+            {
+              say: 'La caída es grande con este R, pero no es un 100 completo: el perfil aún tiene ancho. Un poder de resolución mayor no es mejor sin límite, porque una función de dispersión más angosta se compra con una rendija más angosta, y eso cuesta luz. Vuelve a leer la fila.',
+            },
+          ],
+        },
       ],
     },
     {
       title: '¿Ayudan los píxeles más finos?',
       body: 'Un amigo dice que píxeles más pequeños separarían las líneas. Compruébalo. Mantén las líneas a 0,5 nm. Con <strong>R = 500</strong> fija el muestreo en 8 píxeles por FWHM y lee <em>Picos en los píxeles</em> (1 o 2). Luego fija <strong>R = 1000</strong>, donde la caída es real, y lee los picos con 2 píxeles por FWHM y con 8.',
       fields: [
-        { label: 'Picos con R = 500, 8 píxeles por FWHM' },
-        { label: 'Picos con R = 1000, 2 píxeles por FWHM' },
-        { label: 'Picos con R = 1000, 8 píxeles por FWHM' },
+        {
+          label: 'Picos con R = 500, 8 píxeles por FWHM',
+          misconceptions: [
+            {
+              say: 'Los píxeles más finos solo separarían las líneas si el instrumento hubiera entregado dos líneas. Con este R la función de dispersión ya las fundió en un solo bulto, y una cuadrícula más fina muestrea ese bulto más de cerca. Vuelve a leer la fila «Picos en los píxeles».',
+            },
+          ],
+        },
+        {
+          label: 'Picos con R = 1000, 2 píxeles por FWHM',
+        },
+        {
+          label: 'Picos con R = 1000, 8 píxeles por FWHM',
+        },
       ],
     },
     {
       title: 'Qué aspecto tiene una mezcla para un ajuste',
       body: 'Con <strong>R = 500</strong> las dos líneas se fundieron, pero un ajuste que espera una sola línea sin resolver la encuentra demasiado ancha. Lee <em>Ajustadas como una sola línea</em>: ¿en qué por ciento es más ancho el FWHM ajustado que el del instrumento?',
-      fields: [{ label: 'Más ancha que el instrumento' }],
+      fields: [
+        {
+          label: 'Más ancha que el instrumento',
+          misconceptions: [
+            {
+              say: 'Un ajuste más ancho de lo que permite el instrumento no significa que el instrumento esté roto: se comporta como lo fijaste. El ancho extra viene de dos líneas bajo lo que el ajuste toma por una. Lee el por ciento en la fila «Ajustadas como una sola línea».',
+            },
+          ],
+        },
+      ],
     },
     {
       title: 'Poder de resolución, muestreo, elementos de resolución',
@@ -605,39 +701,67 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
       title: '¿Cuántas líneas necesita una cúbica?',
       body: 'Una cúbica tiene cuatro coeficientes. Deja el grado en <strong>3</strong> y marca <strong>5</strong> líneas, luego <strong>8</strong> y luego <strong>14</strong>. Lee los grados de libertad en <em>La solución</em> (el número de líneas menos cuatro). Con cuatro líneas la solución está <em>exactamente determinada</em>: pasa por todas las líneas y no queda nada con que comprobarla; con tres o dos está <em>no restringida</em>.',
       fields: [
-        { label: 'Grados de libertad con 5 líneas' },
-        { label: 'Grados de libertad con 8 líneas' },
-        { label: 'Grados de libertad con 14 líneas' },
+        {
+          label: 'Grados de libertad con 5 líneas',
+        },
+        {
+          label: 'Grados de libertad con 8 líneas',
+        },
+        {
+          label: 'Grados de libertad con 14 líneas',
+        },
       ],
     },
     {
       title: 'Qué dicen los residuos',
       body: 'Marca <strong>8</strong> líneas y lee el rms de los <em>Residuos</em>, en nm, para una solución de grado 3 y para una de grado 1. Una recta no puede seguir una escala de longitud de onda que se curva, y los residuos muestran la curva; el panel también dice cuándo la dispersión supera los errores.',
-      fields: [{ label: 'rms con grado 3' }, { label: 'rms con grado 1' }],
+      fields: [
+        {
+          label: 'rms con grado 3',
+        },
+        {
+          label: 'rms con grado 1',
+        },
+      ],
     },
     {
       title: 'Una velocidad desde una línea calibrada',
       body: 'La estrella del panel se mueve a lo largo de la línea de visión. Con <strong>8</strong> líneas marcadas y una cúbica, el panel ajusta la línea H&beta; de la estrella, convierte su píxel en longitud de onda con la incertidumbre de la solución y da la <em>Velocidad radial</em> con la suya. Lee ambas.',
-      fields: [{ label: 'Velocidad radial' }, { label: 'Su incertidumbre' }],
+      fields: [
+        {
+          label: 'Velocidad radial',
+        },
+        {
+          label: 'Su incertidumbre',
+        },
+      ],
     },
     {
       title: '¿Aire o vacío?',
       body: 'Las longitudes de onda de la lámpara de arco están en <strong>aire</strong>, así que la estrella se mide en aire. Una longitud de onda en reposo debe estar en el mismo medio. Cambia el medio de la longitud de onda en reposo a <strong>vacío</strong>: el panel la rechaza y muestra cuál habría sido la velocidad de mezclarlos. Para H&beta; la longitud de onda en reposo es 486,135 nm en aire y 486,2708 nm en vacío. Lee la velocidad equivocada y calcula a mano el desplazamiento que vale la confusión: c &times; (vacío entre aire &minus; 1), con c = 299 792 km/s.',
       fields: [
-        { label: 'Velocidad ignorando los medios' },
-        { label: 'El desplazamiento de la confusión' },
+        {
+          label: 'Velocidad ignorando los medios',
+        },
+        {
+          label: 'El desplazamiento de la confusión',
+        },
       ],
     },
     {
       title: 'La resolución cuesta luz',
-      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. Por encima, cada duplicación de R reduce a la mitad la luz que pasa. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
+      body: 'Una rendija más angosta da una función de dispersión más angosta, es decir un poder de resolución mayor, y deja pasar menos luz de una estrella cuya imagen es más ancha que la rendija. Para una red y una cámara fijas R es inversamente proporcional al ancho de la rendija, y el <em>R con el que la rendija iguala al seeing</em> del panel es donde la rendija iguala justo al disco de seeing. El panel pone el compromiso en una curva para una estrella, un telescopio de la biblioteca de instrumentos y una exposición.',
     },
     {
       title: 'La rendija y la luz que pasa',
       body: 'Con el seeing en 1,0 segundo de arco y la rendija igual al seeing con R = 3000, lee el por ciento de la luz de la estrella que pasa con <strong>R = 3000</strong> y con <strong>R = 10000</strong>.',
       fields: [
-        { label: 'Luz que pasa con R = 3000' },
-        { label: 'Luz que pasa con R = 10000' },
+        {
+          label: 'Luz que pasa con R = 3000',
+        },
+        {
+          label: 'Luz que pasa con R = 10000',
+        },
       ],
     },
     {
@@ -661,9 +785,35 @@ export const WHY_TWO_LINES_BECOME_ONE_DEEPER_ES = {
       title: 'El mejor poder de resolución para una línea con ancho propio',
       body: 'Ahora da a la línea un ancho propio: fija <em>Ancho propio de la línea</em> en <strong>0,1 nm</strong>. Su ancho observado ya no puede bajar de eso, así que más poder de resolución solo cuesta luz. Lee <em>El poder de resolución que la maximiza</em> y la señal a ruido allí.',
       fields: [
-        { label: 'Mejor poder de resolución' },
-        { label: 'Señal a ruido allí' },
+        {
+          label: 'Mejor poder de resolución',
+        },
+        {
+          label: 'Señal a ruido allí',
+        },
       ],
+    },
+    {
+      title: 'Un par real: cuánto comprar',
+      body: 'La lista de líneas de la que esta investigación saca su lámpara de arco tiene un par cercano real, las líneas D del sodio en <strong>588,995 nm</strong> y <strong>589,592 nm</strong> (en aire). Quieres verlas como dos. Una función de dispersión cuyo ancho, la longitud de onda entre R, iguala a la separación apenas muestra dos picos, y la luz que pasa en el panel es lo que cuesta cada R. Fija el <em>Poder de resolución</em> del panel en cada una de las opciones y mira la luz. El panel está hecho a 500 nm y su seeing es de 1,0 segundo de arco, así que su cifra de luz es un modelo del costo, no el costo en el telescopio. La longitud de onda propia del par es la que fija el R que necesita.',
+      prompt: '¿Qué poder de resolución compras?',
+      options: ['R = 500', 'R = 1000', 'R = 10000', 'R = 20000'],
+      misconceptions: [
+        {
+          say: 'Con este poder de resolución el ancho de la función de dispersión es casi el doble de la separación, y las dos líneas se funden en un solo pico ancho. Ahorrar luz no sirve si se pierde el par.',
+        },
+        {
+          say: 'El par queda separado, claro, pero mira la luz que deja pasar la rendija con este ajuste: pagas poder de resolución que no necesitas. Compra lo que pide la separación, y no más.',
+        },
+        {
+          say: 'Más poder de resolución no es mejor sin límite. El par queda totalmente resuelto mucho antes, y la rendija que da este poder de resolución tira la mayor parte de la luz de la estrella.',
+        },
+      ],
+      hints: [
+        'Divide la longitud de onda entre la separación para hallar el poder de resolución con el que el ancho de la función de dispersión iguala al hueco, y luego mira cuánto cuesta el ajuste siguiente por encima.',
+      ],
+      because:
+        'Cerca de 1000: la longitud de onda del par entre su separación es casi 990, así que R = 1000 apenas muestra dos picos, y con ese ajuste la rendija es más ancha que el seeing, así que no se pierde nada de la luz de la estrella. Comprar 10 veces más dejaría solo una cuarta parte aproximada. Elegir un poder de resolución es ajustar el instrumento al par, no comprar el máximo.',
     },
   ],
 };
@@ -757,6 +907,7 @@ const CONTENT = {
     ],
     extensions: [
       'Mark 5 lines with a degree-4 solution and read what the panel says.',
+      'The deeper path ends on a real pair, the sodium D lines: set the pair panel to a 0.6 nm separation and find the R at which it dips, remembering that the panel is built at 500 nm.',
       'Change the star’s line to H-delta and compare the velocity and its uncertainty with H-beta.',
     ],
     modelNotes:
@@ -769,7 +920,7 @@ const FLOW = {
     {
       from: 'two-lines',
       to: 'smallest-r-predict',
-      text: 'Two lines 0.5 nm apart, and the prediction of the smallest resolving power that shows two.',
+      text: 'Two lines 0.5 nm apart, seen at R = 2000 with the resolving power fixed, and the prediction of the smallest resolving power that shows two. The control opens only at the next step, so the prediction cannot be settled by trial.',
     },
     {
       from: 'dip-by-r',

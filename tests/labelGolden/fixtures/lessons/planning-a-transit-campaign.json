@@ -3,17 +3,53 @@
  "static": {
   "en": {
    "units": [
-    ["steps.which-nights.fields.0.unit",""],
+    ["steps.mark-the-transit-nights.fields.0.unit",""],
+    ["steps.mark-the-transit-nights.fields.1.unit",""],
     ["steps.the-share-of-the-night.unit","%"],
-    ["steps.what-the-weather-left.fields.0.unit",""],
+    ["steps.run-the-weather-draws.fields.0.unit",""],
+    ["steps.run-the-weather-draws.fields.1.unit",""],
+    ["steps.run-the-weather-draws.fields.2.unit",""],
+    ["steps.run-the-weather-draws.fields.3.unit",""],
+    ["steps.run-the-weather-draws.fields.4.unit",""],
+    ["steps.run-the-weather-draws.fields.5.unit",""],
+    ["steps.run-the-weather-draws.fields.6.unit",""],
+    ["steps.run-the-weather-draws.fields.7.unit",""],
+    ["steps.run-the-weather-draws.fields.8.unit",""],
+    ["steps.run-the-weather-draws.fields.9.unit",""],
+    ["steps.run-the-weather-draws.fields.10.unit",""],
     ["steps.the-expected-count.unit",""],
+    ["steps.clumped-weather.fields.0.unit",""],
+    ["steps.clumped-weather.fields.1.unit",""],
+    ["steps.clumped-weather.fields.2.unit",""],
     ["steps.the-ephemeris-grows-old.unit","h"]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.run-the-weather-draws.fields.0.label","Your clear nights, draw 0"],
+    ["steps.run-the-weather-draws.fields.1.label","Your clear nights, draw 1"],
+    ["steps.run-the-weather-draws.fields.2.label","Your clear nights, draw 2"],
+    ["steps.run-the-weather-draws.fields.3.label","Your clear nights, draw 3"],
+    ["steps.run-the-weather-draws.fields.4.label","Your clear nights, draw 4"],
+    ["steps.run-the-weather-draws.fields.5.label","Your clear nights, draw 5"],
+    ["steps.run-the-weather-draws.fields.6.label","Your clear nights, draw 6"],
+    ["steps.run-the-weather-draws.fields.7.label","Your clear nights, draw 7"],
+    ["steps.run-the-weather-draws.fields.8.label","Your clear nights, draw 8"],
+    ["steps.run-the-weather-draws.fields.9.label","Your clear nights, draw 9"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.run-the-weather-draws.fields.0.label","Tus noches despejadas, sorteo 0"],
+    ["steps.run-the-weather-draws.fields.1.label","Tus noches despejadas, sorteo 1"],
+    ["steps.run-the-weather-draws.fields.2.label","Tus noches despejadas, sorteo 2"],
+    ["steps.run-the-weather-draws.fields.3.label","Tus noches despejadas, sorteo 3"],
+    ["steps.run-the-weather-draws.fields.4.label","Tus noches despejadas, sorteo 4"],
+    ["steps.run-the-weather-draws.fields.5.label","Tus noches despejadas, sorteo 5"],
+    ["steps.run-the-weather-draws.fields.6.label","Tus noches despejadas, sorteo 6"],
+    ["steps.run-the-weather-draws.fields.7.label","Tus noches despejadas, sorteo 7"],
+    ["steps.run-the-weather-draws.fields.8.label","Tus noches despejadas, sorteo 8"],
+    ["steps.run-the-weather-draws.fields.9.label","Tus noches despejadas, sorteo 9"]
+   ]
   }
  },
  "numeric": {
@@ -37,16 +73,28 @@
     "unit": "h"
    }
   ],
-  "decimals": []
+  "decimals": [
+   [
+    "mark-the-transit-nights.count",
+    0
+   ],
+   [
+    "run-the-weather-draws.mean",
+    1
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
-   "which-nights": {
-    "validate": {"calls":97,"distinct":2,"digest":"2093653001f9f68b","samples":[null,{"level":"error","message":"The transit returns to the same hour every 2 days, so it is in the window on nights 1, 3, 5, 7 and 9."}]}
+   "mark-the-transit-nights": {
+    "validate": {"calls":97,"distinct":1,"digest":"99fe95b56ef1b9bb","samples":[{"level":"error","message":"A night with a whole transit is missing from your list. Add 2 days at a time to the first transit and check each night’s window in the panel against the 4.8 hours."}]}
    },
-   "what-the-weather-left": {
-    "validate": {"calls":97,"distinct":2,"digest":"23bcdc5e647bf19f","samples":[null,{"level":"error","message":"Check nights 1, 3, 5, 7 and 9 in the panel: the first and the ninth are clear, the others are lost to weather."}]}
+   "run-the-weather-draws": {
+    "validate": {"calls":242,"distinct":3,"digest":"90a9f05a1c16f59c","samples":[null,{"level":"error","message":"Check draw 0 again: set Weather draw to 0, and count only the nights you listed whose visits were made, not lost to weather."},{"level":"error","message":"A count of clear nights is a whole number from 0 to 5: you listed five nights, so no draw can leave more than five clear."}]}
+   },
+   "clumped-weather": {
+    "validate": {"calls":242,"distinct":2,"digest":"889f55f290e922e8","samples":[null,{"level":"error","message":"Set Weather persistence to 0.9, leave the rest, and count the clear nights among the nights you listed at each draw from 0 to 9. Then take the lowest, the highest and the mean."}]}
    }
   },
   "es": "same"

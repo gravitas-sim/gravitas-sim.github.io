@@ -20,6 +20,7 @@ import {
   spellingsOf,
   symbolOf,
   unitIdOf,
+  isUnit,
 } from '../js/units/registry.js';
 import { UNITS as ANSWER_UNITS, lookupUnit } from '../js/answerParse.js';
 import { METRIC_UNITS } from '../js/experiments/metrics.js';
@@ -98,6 +99,14 @@ describe('the registry', () => {
     expect(UNITS.ly.factor).toBe(299792458 * 365.25 * 86400);
     // IAU 2015 nominal solar mass parameter over CODATA 2018 G.
     expect(UNITS.Msun.factor).toBeCloseTo(1.3271244e20 / 6.6743e-11, -20);
+  });
+
+  test('a count per square degree is the inverse of a square degree', () => {
+    expect(UNITS['sources/deg2'].factor * UNITS.deg2.factor).toBe(1);
+    expect(UNITS.deg2.factor).toBe(3600 * 3600);
+    expect(unitIdOf('sources per square degree')).toBe('sources/deg2');
+    expect(unitIdOf('fuentes por grado cuadrado')).toBe('sources/deg2');
+    expect(isUnit('sources per square degree')).toBe(true);
   });
 
   test("the simulation's model constants agree with it to 3e-4", () => {

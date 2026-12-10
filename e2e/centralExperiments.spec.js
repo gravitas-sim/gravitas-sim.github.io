@@ -3837,9 +3837,17 @@ test.describe('the central experiment of each investigation', () => {
       await openInvestigation(page, app, c.id);
       const plan = await lessonPlan(page, c.id);
 
-      // 1. the prediction, committed and held
+      // 1. the prediction, committed and held (a choice, or an estimate typed
+      //    into its box and committed, as counts-to-magnitudes now asks)
       const predict = await walkToSid(page, plan, predictSid);
-      await commitPredictionHeld(page, predict);
+      if (predict.options > 1) await commitPredictionHeld(page, predict);
+      else {
+        await page.locator('#investigationBody [data-est]').fill('0.3');
+        await page.locator('#investigationBody [data-est-commit]').click();
+        const body = page.locator('#investigationBody');
+        await expect(body.locator('.inv-held')).toBeVisible();
+        await expect(body.locator('.inv-verdict')).toHaveCount(0);
+      }
 
       // 2. the declared control, moved, on the declared screen
       await walkToSid(page, plan, measureSid);
@@ -4041,8 +4049,10 @@ test.describe('the central experiment of each investigation', () => {
     const { control } = controlOf(entry);
     await openInvestigation(page, app, 'propose-an-observation');
     const plan = await lessonPlan(page, 'propose-an-observation');
-    await walkToSid(page, plan, 'propose-a-plan');
+    await walkToSid(page, plan, 'what-the-plan-reaches');
     const verdict = async () => (await readout(page)).Verdict ?? '';
+    // The panel opens on no valid plan (the 0.35 m at 10 s): the student sets the one-metre telescope.
+    await setControl(page, 'facility', 1);
     await setControl(page, control, 1.8);
     await expect.poll(verdict, { timeout: 5000 }).toMatch(/^feasible/i);
     await setControl(page, control, 0.6);

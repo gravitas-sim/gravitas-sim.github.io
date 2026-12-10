@@ -1158,8 +1158,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-the-period-is-wrong.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -1361,7 +1361,7 @@ export const MANIFEST = [
     id: 'the-clock-that-drifts',
     title: 'El reloj que se desajusta',
     subtitle:
-      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y lee la onda lenta que escribe un segundo planeta',
+      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y mira qué le hace un segundo planeta cerca de una resonancia',
     duration: '10-14 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-clock-that-drifts.webp',
@@ -1379,8 +1379,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/deep-or-wide.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
@@ -1405,8 +1405,8 @@ export const MANIFEST = [
     level: 'Upper-level astronomy',
     thumbnail: 'images/investigations/propose-an-observation.webp',
     depths: 3,
-    stepCount: 4,
-    gradedCount: 2,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 3,
   },
   {
@@ -1445,7 +1445,7 @@ export const MANIFEST = [
     thumbnail: 'images/investigations/coordinates-and-time.webp',
     depths: 2,
     stepCount: 8,
-    gradedCount: 6,
+    gradedCount: 5,
     objectiveCount: 4,
   },
   {
@@ -1457,8 +1457,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/a-night-at-the-telescope.webp',
     depths: 2,
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 12,
+    gradedCount: 10,
     objectiveCount: 4,
   },
   {
@@ -1470,8 +1470,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/from-photons-to-a-number.webp',
     depths: 2,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
@@ -1531,7 +1531,7 @@ export const MANIFEST = [
     title: 'Planificar una campaña de tránsitos',
     subtitle:
       'Un planeta con una efeméride conocida, un observatorio, diez noches y el tiempo: qué tránsitos pueden captarse enteros y qué deja el cielo',
-    duration: '8-12 min',
+    duration: '10-14 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
     depths: 3,
