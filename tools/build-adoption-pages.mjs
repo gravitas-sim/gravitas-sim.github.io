@@ -435,6 +435,7 @@ const STYLE = `<style>
       .ad-crumb a { display: inline-block; padding: 5px 0; }
       section[aria-labelledby="assign-h"] li { padding: 4px 0; line-height: 1.75; }
       section[aria-labelledby="assign-h"] li a ~ a { display: inline-block; padding: 4px 0; }
+      .ad-back a { display: inline-block; padding: 4px 0; margin-top: var(--space-3); }
       .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
       .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
       @media (min-width: 768px) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
@@ -873,7 +874,7 @@ export function movedPage(S, entry) {
       w('movedHeading'),
       `<p>${w('movedNote')}</p>\n<p><a class="ui-button is-primary" href="${html(entry.route)}">${w('movedOpen')}</a> <a href="/${BASE}/investigation/${entry.movedTo.replace('investigation:', '')}/">${plain(target.title)}</a></p>`
     ),
-    `<p><a href="/teaching/find/">${w('back')}</a></p>`,
+    `<p class="ad-back"><a href="/teaching/find/">${w('back')}</a></p>`,
   ].join('\n');
   const text = pageHtml({
     file,
@@ -1149,7 +1150,7 @@ ${templates.length ? `<h3>${w('templates')}</h3>\n${list(templates)}` : ''}`
     `<dl class="ad-facts">\n${facts}\n</dl>`,
     contentsRow(sections),
     ...sections,
-    `<p><a href="/teaching/find/">${w('back')}</a></p>`,
+    `<p class="ad-back"><a href="/teaching/find/">${w('back')}</a></p>`,
   ].join('\n');
 
   const text = pageHtml({
@@ -1236,7 +1237,7 @@ ${section('question', w('actQuestion'), `<p>${plain(question)}</p>`)}
 <p class="doc-note" id="ad-band-note">${w('bandStatement')}</p>
 <p>${w('readMore')}</p>
 <p>${w('actKey')}</p>
-<p><a href="/teaching/find/">${w('back')}</a></p>`;
+<p class="ad-back"><a href="/teaching/find/">${w('back')}</a></p>`;
   const text = pageHtml({
     file,
     title: { en: title.en, es: title.es, html: plain(title) },
@@ -1430,7 +1431,7 @@ ${chapterSections.join('\n')}
 <p class="doc-note">${w('alignOnly')}</p>
 <p class="doc-note" id="ad-band-note">${w('bandStatement')}</p>
 ${topicsLine(S)}
-<p><a href="/teaching/find/">${w('back')}</a></p>`;
+<p class="ad-back"><a href="/teaching/find/">${w('back')}</a></p>`;
   const title = {
     en: 'Textbook alignment',
     es: 'Alineación con el libro de texto',
