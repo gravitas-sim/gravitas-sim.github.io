@@ -19,7 +19,7 @@ import {
 const CASES = [
   {
     id: 'what-a-ccd-records',
-    sid: 'what-the-flat-does',
+    sid: 'star-b-by-calibration',
     row: /Master bias level/i,
     rowEs: /Nivel del sesgo maestro/i,
   },
