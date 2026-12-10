@@ -2,22 +2,56 @@
  "id": "propose-an-observation",
  "locale": "en",
  "title": "Propose an Observation",
- "steps": 7,
+ "steps": 12,
  "depths": [
   [
    "core",
-   4
+   9
   ],
   [
    "quantitative",
-   6
+   11
   ],
   [
    "advanced",
-   7
+   12
   ]
  ],
  "grading": [
+  {
+   "sid": "predict-the-depth",
+   "type": "predict",
+   "kind": "estimate",
+   "grades": []
+  },
+  {
+   "sid": "predict-the-density",
+   "type": "predict",
+   "kind": "estimate",
+   "grades": []
+  },
+  {
+   "sid": "how-close-was-the-depth",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  },
+  {
+   "sid": "how-close-was-the-density",
+   "type": "question",
+   "kind": "short",
+   "grades": [
+    [
+     "ungraded",
+     null
+    ]
+   ]
+  },
   {
    "sid": "justify-the-plan",
    "type": "question",
@@ -30,7 +64,7 @@
    ]
   },
   {
-   "sid": "compare-your-plans",
+   "sid": "compare-and-trade",
    "type": "question",
    "kind": "short",
    "grades": [
@@ -74,8 +108,10 @@
    "lesson": "propose-an-observation",
    "stepSid": "two-valid-plans",
    "responses": {
+    "propose-an-observation:how-close-was-the-depth": "A fixed sentence for the golden.",
+    "propose-an-observation:how-close-was-the-density": "A fixed sentence for the golden.",
     "propose-an-observation:justify-the-plan": "A fixed sentence for the golden.",
-    "propose-an-observation:compare-your-plans": "A fixed sentence for the golden.",
+    "propose-an-observation:compare-and-trade": "A fixed sentence for the golden.",
     "propose-an-observation:what-the-interval-misses": 0
    },
    "attempts": {
@@ -83,10 +119,15 @@
    },
    "visited": [
     "the-brief",
-    "propose-a-plan",
+    "write-your-plan",
+    "predict-the-depth",
+    "predict-the-density",
+    "what-the-plan-reaches",
+    "how-close-was-the-depth",
+    "how-close-was-the-density",
     "justify-the-plan",
     "a-second-plan",
-    "compare-your-plans",
+    "compare-and-trade",
     "what-the-interval-misses",
     "two-valid-plans"
    ],
@@ -97,8 +138,10 @@
   },
   "read": {
    "responses": {
+    "propose-an-observation:how-close-was-the-depth": "A fixed sentence for the golden.",
+    "propose-an-observation:how-close-was-the-density": "A fixed sentence for the golden.",
     "propose-an-observation:justify-the-plan": "A fixed sentence for the golden.",
-    "propose-an-observation:compare-your-plans": "A fixed sentence for the golden.",
+    "propose-an-observation:compare-and-trade": "A fixed sentence for the golden.",
     "propose-an-observation:what-the-interval-misses": 0
    },
    "attempts": {
@@ -106,12 +149,17 @@
    },
    "visited": [
     "a-second-plan",
-    "compare-your-plans",
+    "compare-and-trade",
+    "how-close-was-the-density",
+    "how-close-was-the-depth",
     "justify-the-plan",
-    "propose-a-plan",
+    "predict-the-density",
+    "predict-the-depth",
     "the-brief",
     "two-valid-plans",
-    "what-the-interval-misses"
+    "what-the-interval-misses",
+    "what-the-plan-reaches",
+    "write-your-plan"
    ],
    "stepSid": "two-valid-plans",
    "startedAt": "2026-01-02T03:04:05.000Z",
@@ -131,7 +179,7 @@
    "lesson": {
     "id": "propose-an-observation",
     "title": "Propose an Observation",
-    "stepCount": 7
+    "stepCount": 12
    },
    "student": null,
    "progress": {
@@ -139,16 +187,23 @@
     "startedAt": "2026-01-02T03:04:05.000Z",
     "visited": [
      "the-brief",
-     "propose-a-plan",
+     "write-your-plan",
+     "predict-the-depth",
+     "predict-the-density",
+     "what-the-plan-reaches",
+     "how-close-was-the-depth",
+     "how-close-was-the-density",
      "justify-the-plan",
      "a-second-plan",
-     "compare-your-plans",
+     "compare-and-trade",
      "what-the-interval-misses",
      "two-valid-plans"
     ],
     "responses": {
+     "propose-an-observation:how-close-was-the-depth": "A fixed sentence for the golden.",
+     "propose-an-observation:how-close-was-the-density": "A fixed sentence for the golden.",
      "propose-an-observation:justify-the-plan": "A fixed sentence for the golden.",
-     "propose-an-observation:compare-your-plans": "A fixed sentence for the golden.",
+     "propose-an-observation:compare-and-trade": "A fixed sentence for the golden.",
      "propose-an-observation:what-the-interval-misses": 0
     },
     "attempts": {
@@ -164,36 +219,66 @@
     },
     {
      "index": 1,
-     "sid": "propose-a-plan",
-     "fingerprint": "measure|-|survey-design-plan|-|facility+exposure+visits+nights+threshold+depth+n|-|-",
+     "sid": "write-your-plan",
+     "fingerprint": "measure|-|-|-|facility+exposure+visits+nights+threshold|-|-",
      "optionCount": null
     },
     {
      "index": 2,
+     "sid": "predict-the-depth",
+     "fingerprint": "predict|estimate|-|-|-|-|u=mag",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "predict-the-density",
+     "fingerprint": "predict|estimate|-|-|-|-|u=sources per square degree",
+     "optionCount": null
+    },
+    {
+     "index": 4,
+     "sid": "what-the-plan-reaches",
+     "fingerprint": "measure|-|survey-design-plan|-|d+n|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "how-close-was-the-depth",
+     "fingerprint": "question|short|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 6,
+     "sid": "how-close-was-the-density",
+     "fingerprint": "question|short|-|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 7,
      "sid": "justify-the-plan",
      "fingerprint": "question|short|-|-|-|-|-",
      "optionCount": null
     },
     {
-     "index": 3,
+     "index": 8,
      "sid": "a-second-plan",
      "fingerprint": "measure|-|survey-design-plan|-|facility+exposure+visits+nights+threshold+depth+n|-|-",
      "optionCount": null
     },
     {
-     "index": 4,
-     "sid": "compare-your-plans",
-     "fingerprint": "question|short|-|-|-|-|-",
+     "index": 9,
+     "sid": "compare-and-trade",
+     "fingerprint": "question|short|survey-design-plan|-|-|-|-",
      "optionCount": null
     },
     {
-     "index": 5,
+     "index": 10,
      "sid": "what-the-interval-misses",
      "fingerprint": "question|choice|-|-|-|4|a=0;c=0",
      "optionCount": 4
     },
     {
-     "index": 6,
+     "index": 11,
      "sid": "two-valid-plans",
      "fingerprint": "read|-|survey-design-plan|-|-|-|-",
      "optionCount": null
@@ -205,8 +290,10 @@
   },
   "restored": {
    "responses": {
+    "propose-an-observation:how-close-was-the-depth": "A fixed sentence for the golden.",
+    "propose-an-observation:how-close-was-the-density": "A fixed sentence for the golden.",
     "propose-an-observation:justify-the-plan": "A fixed sentence for the golden.",
-    "propose-an-observation:compare-your-plans": "A fixed sentence for the golden.",
+    "propose-an-observation:compare-and-trade": "A fixed sentence for the golden.",
     "propose-an-observation:what-the-interval-misses": 0
    },
    "attempts": {
@@ -214,14 +301,19 @@
    },
    "visited": [
     "a-second-plan",
-    "compare-your-plans",
+    "compare-and-trade",
+    "how-close-was-the-density",
+    "how-close-was-the-depth",
     "justify-the-plan",
-    "propose-a-plan",
+    "predict-the-density",
+    "predict-the-depth",
     "the-brief",
     "two-valid-plans",
-    "what-the-interval-misses"
+    "what-the-interval-misses",
+    "what-the-plan-reaches",
+    "write-your-plan"
    ],
-   "stepIndex": 6,
+   "stepIndex": 11,
    "startedAt": "2026-01-02T03:04:05.000Z",
    "moved": [],
    "dropped": [],
@@ -276,12 +368,22 @@
    },
    "answers": [
     {
+     "sid": "how-close-was-the-depth",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
+     "sid": "how-close-was-the-density",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
      "sid": "justify-the-plan",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
     {
-     "sid": "compare-your-plans",
+     "sid": "compare-and-trade",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
@@ -305,12 +407,22 @@
    },
    "answers": [
     {
+     "sid": "how-close-was-the-depth",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
+     "sid": "how-close-was-the-density",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
      "sid": "justify-the-plan",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
     {
-     "sid": "compare-your-plans",
+     "sid": "compare-and-trade",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
@@ -358,12 +470,22 @@
    },
    "answers": [
     {
+     "sid": "how-close-was-the-depth",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
+     "sid": "how-close-was-the-density",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
      "sid": "justify-the-plan",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
     {
-     "sid": "compare-your-plans",
+     "sid": "compare-and-trade",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
@@ -388,12 +510,22 @@
    },
    "answers": [
     {
+     "sid": "how-close-was-the-depth",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
+     "sid": "how-close-was-the-density",
+     "value": "A fixed sentence for the golden.",
+     "locale": "en"
+    },
+    {
      "sid": "justify-the-plan",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
     {
-     "sid": "compare-your-plans",
+     "sid": "compare-and-trade",
      "value": "A fixed sentence for the golden.",
      "locale": "en"
     },
