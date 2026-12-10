@@ -4,20 +4,16 @@
     "acceptance/decision-unreviewed": {
       "a-binary-stars-orbit": 1,
       "a-lens-passing-by": 1,
-      "a-night-at-the-telescope": 1,
       "a-universe-of-stars": 1,
       "a-variable-star-from-frames": 1,
       "bending-light": 1,
       "binary-star-planets": 1,
       "butterfly-effect": 1,
-      "coordinates-and-time": 1,
       "counts-to-magnitudes": 1,
       "deep-or-wide": 1,
       "einstein-rings-and-arcs": 1,
-      "from-photons-to-a-number": 1,
       "how-far-is-that-star": 1,
       "lagrange-points": 1,
-      "planning-a-transit-campaign": 1,
       "propose-an-observation": 1,
       "signal-noise-and-exposure": 1,
       "the-clock-that-drifts": 1,
@@ -45,13 +41,13 @@
       "a-night-at-the-telescope": 2,
       "a-variable-star-from-frames": 5,
       "bending-light": 2,
-      "coordinates-and-time": 3,
+      "coordinates-and-time": 2,
       "counts-to-magnitudes": 11,
       "craters-by-size": 4,
       "deep-or-wide": 4,
       "design-the-schedule": 3,
       "einstein-rings-and-arcs": 2,
-      "from-photons-to-a-number": 2,
+      "from-photons-to-a-number": 1,
       "goldilocks-question": 8,
       "how-far-and-how-sure": 12,
       "how-far-is-that-star": 6,
@@ -63,7 +59,7 @@
       "one-planet-every-method": 2,
       "phases-and-albedo": 1,
       "planet-or-not": 7,
-      "planning-a-transit-campaign": 3,
+      "planning-a-transit-campaign": 1,
       "propose-an-observation": 3,
       "radial-velocity": 3,
       "signal-noise-and-exposure": 9,
@@ -104,7 +100,9 @@
       "what-gaia-does-not-see": 1,
       "why-the-period-is-wrong": 1
     },
-    "leak/opens-at-answer": {},
+    "leak/opens-at-answer": {
+      "a-night-at-the-telescope": 1
+    },
     "leak/prediction-stated-earlier": {
       "a-universe-of-stars": 1,
       "binary-star-planets": 1,
@@ -115,10 +113,9 @@
       "which-kind-of-variable": 1
     },
     "leak/question-states-answer": {
-      "a-night-at-the-telescope": 4,
+      "a-night-at-the-telescope": 2,
       "butterfly-effect": 2,
       "coordinates-and-time": 2,
-      "from-photons-to-a-number": 2,
       "how-far-is-that-star": 2,
       "what-a-spectrum-is-made-of": 4,
       "what-does-plus-minus-claim": 2
