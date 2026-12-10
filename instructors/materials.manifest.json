@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 328,
-  "sourceDigest": "68a35672b3ef61ad8330e51c63de356ef8e244fba2b4781ce198a9f83365814f",
+  "sourceDigest": "755df23e181e9a04b55fe541ee0b5375d540f81ea17893a29a0839b55ce8c791",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -220,7 +220,7 @@
     "js/data/investigations/es/who-gets-counted.js": "9a8c6eb0edf2c5eeaae0b2cfa448b2784795dd5882f7caf059e3c50cd8b84634",
     "js/data/investigations/es/why-rings.js": "06ebaa3e35ed09f231213098755f4e23ecbb9d2d50f11306ac645456c9bce58c",
     "js/data/investigations/es/why-the-bright-ones-win.js": "e44b8549ae8ad24107e75558487552ed4fc01eb59c206c8a9b8907a704192f99",
-    "js/data/investigations/exoplanet-sequence.js": "b3f213a4ffdcf9e78ac7516680bbf3b888ff1bc2072bb229a606218c4305dce4",
+    "js/data/investigations/exoplanet-sequence.js": "1c197ab3711063940b4b8a2dada42c8e21750ecc432b8ed0b5f6a94c6766d959",
     "js/data/investigations/exposure-sequence.js": "b6c8bc7d1fa662eae332f05508d294a9efeec0551b73e1b620ac65072e9eef9d",
     "js/data/investigations/extending-an-experiment.js": "8dfe71c6f5b23c75f0ba0406a4193018ce42536197638f51d701ebf89c440729",
     "js/data/investigations/gaia-instructor.js": "72a097de4da2e914440d10ba91550ffd2c9001a19f8c89dcb5ed7617d9bf602d",
