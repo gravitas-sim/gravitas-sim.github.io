@@ -639,6 +639,21 @@ async function buildDocPages() {
     });
   }
 
+  // The checks line above the three Studio builders (/studio/, /studio/lesson/,
+  // /studio/course/): a module of its own that those pages load by URL, so the
+  // three page entries do not grow, and nothing else imports it.
+  if (existsSync('js/authoring/checksLine.js')) {
+    await bundle({
+      entryPoints: ['js/authoring/checksLine.js'],
+      bundle: true,
+      minify: true,
+      format: 'esm',
+      target: ['es2022'],
+      outfile: path.join(OUT, 'js', 'authoring', 'checksLine.js'),
+      legalComments: 'none',
+    });
+  }
+
   // The distribution kit (/teaching/kit/, INSTRUCTOR_FLOW.md): an entry of its
   // own, split so the registry it loads to read an activity's step titles, and
   // the QR encoder, arrive only when a link is given, and nothing else imports it.
