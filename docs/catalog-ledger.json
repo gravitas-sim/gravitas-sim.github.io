@@ -7647,8 +7647,8 @@
         "js/data/investigations/es/the-rotating-disk.js"
       ],
       "instrument_files": ["js/galacticWidgets.js"],
-      "depths": { "core": 12, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 12, "deeper": 4 },
+      "depths": { "core": 14, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 14, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 1 }],
       "courses": [
@@ -7997,8 +7997,8 @@
         "js/data/investigations/es/the-suns-motion.js"
       ],
       "instrument_files": ["js/galacticWidgets.js"],
-      "depths": { "core": 10, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 10, "deeper": 5 },
+      "depths": { "core": 12, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 12, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 0 }],
       "courses": [

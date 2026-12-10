@@ -9,7 +9,7 @@ export const ES_GALACTIC = {
   'galW.row.source': 'Qué es esto',
   'galW.sm.title': 'El movimiento del Sol',
   'galW.sm.note':
-    'Estrellas de Gaia DR3 con velocidad radial, cada una convertida en una velocidad (U hacia el centro galáctico, V en el sentido de la rotación, W hacia el polo norte galáctico). El movimiento del Sol es menos la velocidad media de las estrellas que conservas.',
+    'Estrellas de Gaia DR3 con velocidad radial, cada una convertida en una velocidad (U hacia el centro galáctico, V en el sentido de la rotación, W hacia el polo norte galáctico). El movimiento del Sol se mide respecto de las estrellas que conservas.',
   'galW.sm.control.maxPc': 'Usar estrellas más cercanas que',
   'galW.sm.control.frame': 'Medir la V del Sol respecto de',
   'galW.sm.control.view': 'Imagen',
@@ -39,8 +39,7 @@ export const ES_GALACTIC = {
   'galW.sm.row.sigmaU': 'Dispersión de velocidades de las estrellas σ_U',
   'galW.sm.row.lag': 'Retraso de Strömberg, σ_U² ÷ 80 km/s',
   'galW.sm.row.frame': 'V se mide respecto de',
-  'galW.sm.about.stars':
-    'la media de las estrellas conservadas, que se retrasan respecto de la rotación de la Galaxia',
+  'galW.sm.about.stars': 'la media de las estrellas conservadas',
   'galW.sm.about.stromberg':
     'el sistema local en reposo, tomando el retraso de las estrellas de su propia dispersión (unos 4 km/s)',
   'galW.sm.about.schonrich':
@@ -79,12 +78,10 @@ export const ES_GALACTIC = {
   'galW.rd.row.B': 'B de Oort',
   'galW.rd.row.omega':
     'A − B, la velocidad angular de la órbita circular local',
-  'galW.rd.row.v0': 'Rapidez circular en el Sol, (A − B) × 8,3 kpc',
+  'galW.rd.row.v0': 'Rapidez circular en el Sol',
   'galW.rd.row.weight': 'El ajuste',
-  'galW.rd.about.distance':
-    'pondera cada estrella por 1 ÷ paralaje², porque las estrellas más cercanas son las que más se dispersan en estas unidades',
-  'galW.rd.about.none':
-    'pondera todas las estrellas por igual, así que dominan las más cercanas, con la mayor dispersión',
+  'galW.rd.about.distance': 'pondera cada estrella por 1 ÷ paralaje²',
+  'galW.rd.about.none': 'pondera todas las estrellas por igual',
   'galW.rd.value.curve':
     'Medido: puntos publicados de la curva de rotación, tres conjuntos citados en el paquete de datos (este es el de R0 = 8,3 kpc). Las curvas son un modelo.',
   'galW.rd.row.points': 'Puntos (2 a 25 kpc)',
