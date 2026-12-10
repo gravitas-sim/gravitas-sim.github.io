@@ -400,6 +400,33 @@
     margin-top: 0;
   }
 
+  /* --- Reference pages: the validation list of areas, a reading measure --- */
+  .doc-main.val-main > p,
+  .doc-main.val-main > ul,
+  .doc-main.val-main > .doc-hero > .doc-lede {
+    max-width: 72ch;
+  }
+  .val-now {
+    margin: var(--space-3) 0 0;
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+  .val-areas-wide {
+    columns: 1;
+    margin-top: var(--space-4);
+  }
+  .val-areas-wide ul {
+    columns: 2;
+    column-gap: var(--space-6);
+  }
+  .val-toc-n {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* --- Narrow screens ---------------------------------------------------- */
   @media (max-width: 767px) {
     .doc-main {
