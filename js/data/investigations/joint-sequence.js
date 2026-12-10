@@ -16,14 +16,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a planet', teffK: 5900, lumSun: 1.4 },
-  ],
-};
-
 /** The joint-fit panel: stellar mass and radius uncertainty by step index (4 is 5 percent, 3 is 3.5, 5 is 8), correlation, stated mass and radius. */
 const JOINT = (values = {}) => ({
   id: 'joint-fit',
@@ -36,6 +28,9 @@ const JOINT = (values = {}) => ({
     ...values,
   },
 });
+
+/** A step this lesson no longer has under its old id, and the step that took its place. */
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
 /** The mass-radius diagram: the same uncertainty steps, the data-alone box (1 shown) and the constant-density lines (1 shown). */
 const MR = (values = {}) => ({
@@ -59,16 +54,28 @@ export const WHAT_IS_IT_MADE_OF = {
   tags: ['exoplanets', 'stars'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative'],
+  canvas: 'quiet',
+  retired: {
+    'a-bigger-star': gone(
+      'move-the-star',
+      'Set the stated stellar radius to 1.30 solar radii and read the planet’s radius and density: about 0.25 g/cm³ and 1.50 Jupiter radii, which of four options.',
+      'Pon el radio estelar declarado en 1,30 radios solares y lee el radio y la densidad del planeta: unos 0,25 g/cm³ y 1,50 radios de Júpiter, entre cuatro opciones.'
+    ),
+    'a-star-that-does-not-fit': gone(
+      'match-the-stars-density',
+      'Set the stated stellar radius to 1.60 solar radii and read how far the stated star is from the transit, in sigma, and the planet’s density around that star.',
+      'Pon el radio estelar declarado en 1,60 radios solares y lee a cuántas sigmas está la estrella declarada del tránsito, y la densidad del planeta alrededor de esa estrella.'
+    ),
+  },
   objectives: [
     'Say why a planet’s radius, mass and density each depend on the star’s radius and mass, and how',
     'Read how much of each uncertainty is the star’s and how much is the data’s',
-    'Say what happens to a planet’s radius and density when the star it is measured around is mis-stated',
+    'Move the stated radius of the star and say what happens to the planet’s radius and density',
     'Say what a bulk density can say about composition and what it cannot',
   ],
   steps: [
     {
       sid: 'a-radius-and-a-mass',
-      stage: STAGE,
       type: 'read',
       title: 'A radius and a mass',
       body: `A transit gives the planet&rsquo;s radius <em>as a fraction of the star&rsquo;s</em>. The star&rsquo;s wobble gives
@@ -80,9 +87,8 @@ export const WHAT_IS_IT_MADE_OF = {
     },
     {
       sid: 'bigger-star-prediction',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'a-bigger-star',
+      reveal: 'move-the-star',
       title: 'If the star is bigger',
       body: `The panel states the star at 1.15 solar radii. Suppose the star is really 13 percent larger, 1.30 solar radii,
              and nothing else changes: the transit and the velocities are the same.`,
@@ -103,35 +109,58 @@ export const WHAT_IS_IT_MADE_OF = {
       tool: JOINT(),
     },
     {
-      sid: 'a-bigger-star',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Try it',
-      body: `Set the <strong>stated stellar radius</strong> to 1.30 solar radii and read the planet&rsquo;s radius and density.`,
-      prompt: 'What does the panel say the density is now?',
-      options: [
-        'About 0.36 g/cm³, unchanged',
-        'About 0.25 g/cm³: the radius grew to 1.50 Jupiter radii and the density fell by nearly a third',
-        'About 0.48 g/cm³, higher, because the star is larger',
-        'About 0.12 g/cm³, a third of what it was',
-      ],
-      answer: 1,
-      hints: ['Read the density row, and the radius row above it.'],
-      because:
-        'The density falls from 0.36 to 0.25 g/cm³ and the radius rises from 1.33 to 1.50 Jupiter radii. The planet did not change; what was said of its star did.',
-      misconceptions: [
+      sid: 'move-the-star',
+      type: 'measure',
+      title: 'Move the star',
+      decides:
+        'How far to move the stated stellar radius, and which of the planet’s numbers to take once it has moved.',
+      body: `The panel opens with the star stated at 1.15 solar radii. Move the <strong>stated stellar radius</strong> to
+             the larger star of your prediction, 1.30 solar radii, and nothing else. Then take the planet&rsquo;s
+             <strong>radius</strong> and its <strong>density</strong> from the panel. The transit and the velocities have not
+             changed.`,
+      fields: [
         {
-          id: 'unchanged',
-          option: 0,
-          say: 'The transit did not change, and neither did the velocities, but what the radius ratio is a ratio of did. The planet’s radius is that ratio times the star’s radius.',
+          id: 'radius',
+          label: 'The planet’s radius at the star you set',
+          unit: 'RJup',
+          source: { tool: 'radius' },
+        },
+        {
+          id: 'rho',
+          label: 'The planet’s density at the star you set',
+          unit: 'g/cm3',
+          source: { tool: 'density' },
         },
       ],
-      tool: JOINT({ starRadius: 1.3 }),
+      validate: (v, _ctx, got = {}) => {
+        if (![v.radius, v.rho].every(Number.isFinite)) return null;
+        // The readings were taken at the star the step names, where the panel recorded where.
+        const at = id =>
+          got[id]?.s === undefined || near(got[id].s.starRadius, 1.3, 0.011);
+        if (!at('radius') || !at('rho')) {
+          return {
+            level: 'error',
+            message:
+              'Set the stated stellar radius to 1.30 solar radii, then take the radius and the density again.',
+          };
+        }
+        if (near(v.radius, 1.5, 0.015) && near(v.rho, 0.252, 0.006)) {
+          return {
+            level: 'ok',
+            message:
+              'You moved the star and the planet moved with it: the radius is now about 1.50 Jupiter radii (it was 1.33) and the density about 0.25 g/cm³ (it was 0.36). The planet did not change; what was said of its star did.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'These readings are not those of a star stated at 1.30 solar radii with everything else as it opened. Set the stated stellar radius, leave the other controls, and take the radius and the density from the panel.',
+        };
+      },
+      tool: JOINT(),
     },
     {
       sid: 'whose-uncertainty',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Whose uncertainty is it?',
@@ -140,7 +169,7 @@ export const WHAT_IS_IT_MADE_OF = {
       prompt: 'Which part of the mass’s uncertainty is the larger?',
       options: [
         'The data’s: the velocities are the weak link',
-        'The star’s: its mass, stated to 5 percent, holds about 87 percent of the variance',
+        'The star’s: its mass, stated to 5 percent, holds most of the variance',
         'They are about equal',
         'The star adds nothing to the mass: only the radius needs the star',
       ],
@@ -161,7 +190,6 @@ export const WHAT_IS_IT_MADE_OF = {
     },
     {
       sid: 'where-on-the-diagram',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'On the diagram',
@@ -177,7 +205,6 @@ export const WHAT_IS_IT_MADE_OF = {
     },
     {
       sid: 'what-the-density-says',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What the density says',
@@ -195,7 +222,7 @@ export const WHAT_IS_IT_MADE_OF = {
         'The line says what class a density below 1.8 belongs to, and what it cannot tell apart.',
       ],
       because:
-        'A density below 1.8 g/cm³ is volatile-rich by convention, and the class cannot tell hydrogen and helium from water ice. A large planet is also denser than the same material would be in a small one, because its own weight compresses it. It says something and not everything.',
+        'A density below 1.8 g/cm³ is volatile-rich by convention, and the class cannot tell hydrogen and helium from water ice. It says something and not everything.',
       misconceptions: [
         {
           id: 'hydrogen',
@@ -207,7 +234,6 @@ export const WHAT_IS_IT_MADE_OF = {
     },
     {
       sid: 'what-you-can-now-say',
-      stage: STAGE,
       type: 'read',
       title: 'What you can now say',
       body: `A planet&rsquo;s radius, mass and density are each measured <em>against its star</em>, and the star&rsquo;s mass and radius are
@@ -263,43 +289,97 @@ export const WHAT_IS_IT_MADE_OF_DEEPER = {
       tool: JOINT({ massPct: 5, radiusPct: 5 }),
     },
     {
-      sid: 'a-star-that-does-not-fit',
+      sid: 'match-the-stars-density',
       after: 'the-stars-share-of-density',
       depth: 'quantitative',
       type: 'measure',
-      title: 'A star that does not fit',
-      body: `The transit measures the star&rsquo;s density too, from the orbit&rsquo;s period and size. Set the stated stellar radius
-             to 1.60 solar radii (back to a 5 percent mass and a 3.5 percent radius). Read how far the stated star&rsquo;s density is
-             from the transit&rsquo;s, in sigma, and the planet&rsquo;s density around that star.`,
+      title: 'Move the star until it fits',
+      decides:
+        'Which stated radius to settle on: the transit measures the star’s density with an uncertainty, so a range of stars agrees with it, and you choose where in the range to stop.',
+      body: `The transit measures the star&rsquo;s density too, from the orbit&rsquo;s period and size. The panel is prepared
+             with the star stated at 1.60 solar radii, a star that does not fit. Move the <strong>stated stellar radius</strong>
+             until the row <em>Does the star fit the transit?</em> says the stated star and the transit differ by less than 1
+             sigma, and leave the other controls. Enter the radius you settled on, and take the planet&rsquo;s
+             <strong>density</strong> around that star.`,
       fields: [
         {
-          id: 'a',
-          label: 'Disagreement of the stated star with the transit',
-          unit: '',
-          want: '3.2',
+          id: 'rad',
+          label: 'The stated stellar radius you settled on',
+          unit: 'R☉',
         },
         {
-          id: 'b',
-          label: 'Density of the planet around that star',
+          id: 'rho',
+          label: 'The planet’s density around that star',
           unit: 'g/cm3',
-          want: '0.135',
+          source: { tool: 'density' },
         },
       ],
-      validate: v => {
-        if (![v.a, v.b].every(Number.isFinite)) return null;
-        if (near(Math.abs(v.a), 3.2, 0.3) && near(v.b, 0.135, 0.012)) {
+      validate: (v, _ctx, got = {}) => {
+        if (![v.rad, v.rho].every(Number.isFinite)) return null;
+        // Within 1 sigma of the transit's star density, for the stated mass of 1.10: radii from about 1.05 to 1.20.
+        if (v.rad < 1.05 - 0.005 || v.rad > 1.2 + 0.005) {
           return {
-            level: 'ok',
+            level: 'error',
             message:
-              'A star of 1.60 solar radii is 3.2 sigma from what the transit says, more than the 3 at which the panel flags it, and the planet around it would be 0.135 g/cm³, a third of what it was. A planet’s density is only as good as that star.',
+              'At that radius the stated star is still 1 sigma or more from the transit. Move the stated stellar radius until the row says the difference is less than 1, and enter the radius you stopped at.',
+          };
+        }
+        // The density taken is the one at that radius (the mass does not move with the star's radius).
+        const want = 0.365 * (1.15 / v.rad) ** 3;
+        const at =
+          got.rho?.s === undefined || near(got.rho.s.starRadius, v.rad, 0.011);
+        if (!at || !near(v.rho, want, 0.012)) {
+          return {
+            level: 'error',
+            message:
+              'Take the density with the stated radius left where you entered it: the planet’s density depends on the star it is measured around.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Set the stated radius to 1.60: the stated star is 3.2 sigma from the transit and the planet’s density around it is 0.135 g/cm³.',
+            'With the star stated near what the transit says, the planet’s density is about 0.3 to 0.5 g/cm³, not the 0.135 of a star at 1.60. The transit gives a range of stars that fit, so the density has a range too: it is only as good as the star you can defend.',
         };
       },
+      tool: JOINT({ starRadius: 1.6 }),
+    },
+    {
+      sid: 'which-was-wrong',
+      after: 'match-the-stars-density',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'choice',
+      title: 'Which was wrong?',
+      decides:
+        'Which of the stated star and the transit’s own measure to doubt when they disagree, and what that choice assumes.',
+      body: `At 1.60 solar radii the stated star differed from the transit by more than the 3 sigma at which the panel flags
+             it. The transit&rsquo;s measure of the star&rsquo;s density assumes a circular orbit, as the panel does.`,
+      prompt:
+        'What does a stated star that disagrees with the transit by more than 3 sigma say?',
+      options: [
+        'The stated star and the transit cannot both be right, and the stated radius is the first one to doubt: it is an input, and the transit’s measure comes from the data (unless the orbit is not circular)',
+        'The transit is wrong, because a stated star comes from a catalog',
+        'Nothing: a star’s radius is an input and cannot be wrong',
+        'The planet is wrong: its density has to be that of the stated star',
+      ],
+      answer: 0,
+      hints: [
+        'One of the two numbers comes from the data in the panel, and one was written in. Which assumption does the comparison also rest on?',
+      ],
+      because:
+        'The stated star and the transit disagree, so at least one is off. The transit measures the star’s density from the orbit’s size and period, with an uncertainty, so a stated star far from it is the first suspect; an eccentric orbit would move the transit’s value too, and the panel assumes a circular one. The planet follows whichever star it is measured around.',
+      misconceptions: [
+        {
+          id: 'catalog',
+          option: 1,
+          say: 'A catalog value can be wrong too, and a transit’s star density is measured from the data in hand; neither is exempt, but the transit’s has the planet’s own orbit behind it.',
+        },
+        {
+          id: 'input',
+          option: 2,
+          say: 'A stated value is an input, which is why it can be wrong: the transit’s measure of the star’s density is a check on it.',
+        },
+      ],
       tool: JOINT({ starRadius: 1.6 }),
     },
   ],
@@ -312,7 +392,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
   objectives: [
     'Decir por qué el radio, la masa y la densidad de un planeta dependen del radio y la masa de la estrella, y cómo',
     'Leer cuánto de cada incertidumbre es de la estrella y cuánto de los datos',
-    'Decir qué le pasa al radio y a la densidad de un planeta cuando se declara mal la estrella alrededor de la cual se mide',
+    'Mover el radio declarado de la estrella y decir qué le pasa al radio y a la densidad del planeta',
     'Decir qué puede decir una densidad media sobre la composición y qué no',
   ],
   steps: [
@@ -343,22 +423,13 @@ export const WHAT_IS_IT_MADE_OF_ES = {
         'El radio es el cociente de radios por el radio de la estrella, así que una estrella un 13 por ciento mayor da un planeta un 13 por ciento mayor. La masa no depende del radio de la estrella, así que se queda, en un volumen 1,13 al cubo o 1,44 veces mayor, y la densidad baja a 0,69 de la que era: casi un tercio menos.',
     },
     {
-      title: 'Pruébalo',
-      body: `Pon el <strong>radio estelar declarado</strong> en 1,30 radios solares y lee el radio y la densidad del planeta.`,
-      prompt: '¿Cuánto dice ahora el panel que es la densidad?',
-      options: [
-        'Unos 0,36 g/cm³, sin cambio',
-        'Unos 0,25 g/cm³: el radio creció a 1,50 radios de Júpiter y la densidad bajó casi un tercio',
-        'Unos 0,48 g/cm³, más alta, porque la estrella es mayor',
-        'Unos 0,12 g/cm³, un tercio de la que era',
-      ],
-      hints: ['Lee la fila de la densidad, y la del radio, encima.'],
-      because:
-        'La densidad baja de 0,36 a 0,25 g/cm³ y el radio sube de 1,33 a 1,50 radios de Júpiter. El planeta no cambió; cambió lo que se dijo de su estrella.',
-      misconceptions: [
-        {
-          say: 'El tránsito no cambió, ni las velocidades, pero sí aquello de lo que el cociente de radios es cociente. El radio del planeta es ese cociente por el radio de la estrella.',
-        },
+      title: 'Mueve la estrella',
+      body: `El panel se abre con la estrella declarada en 1,15 radios solares. Mueve el <strong>radio estelar declarado</strong> a la estrella
+             mayor de tu predicción, 1,30 radios solares, y nada más. Luego toma del panel el <strong>radio</strong> y la <strong>densidad</strong>
+             del planeta. El tránsito y las velocidades no han cambiado.`,
+      fields: [
+        { label: 'El radio del planeta con la estrella que fijaste' },
+        { label: 'La densidad del planeta con la estrella que fijaste' },
       ],
     },
     {
@@ -368,7 +439,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
       prompt: '¿Qué parte de la incertidumbre de la masa es mayor?',
       options: [
         'La de los datos: las velocidades son el eslabón débil',
-        'La de la estrella: su masa, declarada al 5 por ciento, tiene cerca del 87 por ciento de la varianza',
+        'La de la estrella: su masa, declarada al 5 por ciento, tiene la mayor parte de la varianza',
         'Son casi iguales',
         'La estrella no añade nada a la masa: solo el radio necesita la estrella',
       ],
@@ -409,7 +480,7 @@ export const WHAT_IS_IT_MADE_OF_ES = {
         'La línea dice a qué clase pertenece una densidad por debajo de 1,8, y qué no distingue.',
       ],
       because:
-        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Un planeta grande es además más denso que el mismo material en uno pequeño, porque su propio peso lo comprime. Dice algo y no todo.',
+        'Una densidad por debajo de 1,8 g/cm³ es rica en volátiles por convención, y la clase no distingue hidrógeno y helio del hielo de agua. Dice algo y no todo.',
       misconceptions: [
         {
           say: 'El hidrógeno y el helio son una manera de ser así de ligero y el hielo de agua a menor presión es otra; una densidad sola no puede elegir. La clase es una convención sobre un número.',
@@ -440,13 +511,40 @@ export const WHAT_IS_IT_MADE_OF_DEEPER_ES = {
       ],
     },
     {
-      title: 'Una estrella que no encaja',
-      body: `El tránsito mide también la densidad de la estrella, a partir del período y el tamaño de la órbita. Pon el radio estelar declarado en
-             1,60 radios solares (con masa al 5 por ciento y radio al 3,5 por ciento). Lee a cuántas sigmas está la densidad de la estrella
-             declarada de la del tránsito, y la densidad del planeta alrededor de esa estrella.`,
+      title: 'Mueve la estrella hasta que encaje',
+      body: `El tránsito mide también la densidad de la estrella, a partir del período y el tamaño de la órbita. El panel viene preparado con la estrella
+             declarada en 1,60 radios solares, una estrella que no encaja. Mueve el <strong>radio estelar declarado</strong> hasta que la fila
+             <em>¿Encaja la estrella con el tránsito?</em> diga que la estrella declarada y el tránsito difieren en menos de 1 sigma, y deja los demás
+             controles. Escribe el radio en el que te quedaste y toma la <strong>densidad</strong> del planeta alrededor de esa estrella.`,
       fields: [
-        { label: 'Desacuerdo de la estrella declarada con el tránsito' },
-        { label: 'Densidad del planeta alrededor de esa estrella' },
+        { label: 'El radio estelar declarado en el que te quedaste' },
+        { label: 'La densidad del planeta alrededor de esa estrella' },
+      ],
+    },
+    {
+      title: '¿Cuál estaba mal?',
+      body: `Con 1,60 radios solares la estrella declarada difería del tránsito en más de las 3 sigmas con las que el panel lo señala. La medida que el
+             tránsito hace de la densidad de la estrella supone una órbita circular, como el panel.`,
+      prompt:
+        '¿Qué dice una estrella declarada que discrepa del tránsito en más de 3 sigmas?',
+      options: [
+        'Que la estrella declarada y el tránsito no pueden estar ambos en lo cierto, y el radio declarado es el primero de quien dudar: es un dato de entrada, y la medida del tránsito sale de los datos (salvo que la órbita no sea circular)',
+        'Que el tránsito está mal, porque una estrella declarada viene de un catálogo',
+        'Nada: el radio de una estrella es un dato de entrada y no puede estar mal',
+        'Que el planeta está mal: su densidad tiene que ser la de la estrella declarada',
+      ],
+      hints: [
+        'Uno de los dos números sale de los datos del panel y el otro se escribió. ¿En qué supuesto se apoya también la comparación?',
+      ],
+      because:
+        'La estrella declarada y el tránsito discrepan, así que al menos uno falla. El tránsito mide la densidad de la estrella a partir del tamaño y el período de la órbita, con una incertidumbre, así que una estrella declarada muy lejos de ella es la primera sospechosa; una órbita excéntrica movería también el valor del tránsito, y el panel supone una circular. El planeta sigue a la estrella alrededor de la cual se mide.',
+      misconceptions: [
+        {
+          say: 'Un valor de catálogo también puede estar mal, y la densidad de la estrella que da un tránsito se mide con los datos que se tienen; ninguno está exento, pero el del tránsito tiene detrás la órbita del propio planeta.',
+        },
+        {
+          say: 'Un valor declarado es un dato de entrada, y por eso puede estar mal: la medida que el tránsito hace de la densidad de la estrella es una comprobación.',
+        },
       ],
     },
   ],
@@ -699,7 +797,7 @@ const CONTENT = {
       'Set the stellar uncertainties to 0 and say what the panel’s numbers are then, and why the fit does not report them.',
     ],
     assessment:
-      'Core: the prediction and the three choices (a bigger star lowers the density by nearly a third; the star holds about 87 percent of the mass variance; the nearest line is 0.3 g/cm³; a low density cannot tell hydrogen and helium from water ice). Quantitative: the density’s uncertainty at 8 percent (0.088 within 0.006) and the star’s share (82 percent within 3), and the 1.60-radius star (3.2 sigma within 0.3, 0.135 g/cm³ within 0.012).',
+      'Core: the prediction, the student’s own move of the star (the radius about 1.50 Jupiter radii and the density about 0.25 g/cm³, taken from the panel at a stated radius of 1.30), and the three choices (the star holds most of the mass variance; the nearest line is 0.3 g/cm³; a low density cannot tell hydrogen and helium from water ice). Quantitative: the density’s uncertainty at 8 percent (0.088 within 0.006) and the star’s share (82 percent within 3); a stated radius between 1.05 and 1.20 where the star agrees with the transit, with the density taken there; and which of the stated star and the transit to doubt.',
     modelNotes:
       'js/inference/jointPlanet.js, js/inference/jointModel.js, js/jointField.js, js/jointWidgets.js, JOINT_INFERENCE.md. The thresholds are tests/fixtures/joint-inference/thresholds.json, committed before the model; the oracle is tools/joint-inference-oracle/oracle.py (numpy, scipy, batman).',
   },
@@ -713,9 +811,9 @@ const FLOW = {
       text: 'A radius and a mass both depend on the star, and the prediction of what a star stated 13 percent too large does to the planet.',
     },
     {
-      from: 'a-bigger-star',
-      to: 'a-bigger-star',
-      text: 'The test in the panel: the planet is 13 percent larger and nearly a third less dense, and nothing about the data changed.',
+      from: 'move-the-star',
+      to: 'move-the-star',
+      text: 'The test in the panel: the student moves the star, and the planet is 13 percent larger and nearly a third less dense, and nothing about the data changed.',
     },
     {
       from: 'whose-uncertainty',
@@ -732,7 +830,7 @@ const FLOW = {
 
 const EXPECTATIONS = {
   'what-is-it-made-of': {
-    'a-bigger-star':
+    'move-the-star':
       'With the stated radius at 1.30 solar radii the planet’s radius reads about 1.50 Jupiter radii and its density about 0.25 g/cm³, down from 0.36.',
     'whose-uncertainty':
       'The star holds about 87 percent of the mass variance (the data alone give plus or minus 0.009 Jupiter masses, the star adds 0.023).',

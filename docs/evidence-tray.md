@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-60 short-answer steps in 49 lessons; 60 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+62 short-answer steps in 50 lessons; 62 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -72,6 +72,8 @@ after its reveal and never prints an authored answer.
 | coordinates-and-time | 7 | in-your-words | yes |  | 4 | earlier-each-night (2), from-sidereal-time-to-crossing (2) | none |
 | a-night-at-the-telescope | 10 | what-could-go-wrong | yes |  | 10 | station-when (3), station-expose (2), station-calibrate (3), station-measure (2) | predict-the-limit (revealed at station-expose) |
 | from-photons-to-a-number | 9 | the-number-you-would-report | yes |  | 6 | the-counts (2), the-calibration-term (2), halve-it (2) | none |
+| one-planet-every-method | 5 | record-density |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
+| one-planet-every-method | 7 | record-verdict |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
 
 ## Prediction loops that end without a written answer
 
@@ -95,7 +97,7 @@ compare a number the student committed with the one they read.
 | the-expanding-universe | 2 | 0 |
 | standard-candles | 1 | 0 |
 | the-shape-of-expansion | 2 | 0 |
-| where-galaxies-live | 2 | 0 |
+| where-galaxies-live | 1 | 0 |
 | what-a-ccd-records | 2 | 0 |
 | signal-noise-and-exposure | 1 | 0 |
 | a-variable-star-from-frames | 1 | 0 |
@@ -154,3 +156,4 @@ compare a number the student committed with the one they read.
 | deep-or-wide | 1 | 0 |
 | two-telescopes-one-question | 1 | 0 |
 | when-a-star-explodes | 1 | 0 |
+| what-kinds-of-planets-exist | 1 | 0 |

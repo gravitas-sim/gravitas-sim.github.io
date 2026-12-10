@@ -178,7 +178,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3484.6,
+    limit: 3502.5,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -863,7 +863,8 @@ const BUDGETS = [
       '\n\nThe audit fixes train (D-R4-AUDIT-CI-01): raised from 3444.5 to 3446.0 KB, the production build of the train by CI (head 07b1c998f): 3,528,609 bytes gzipped (3445.91 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised from 1458.7 to 1460.2 KB. The growth is the combined fixes of the train, which load outside the start-up files; no single item is itemised here because the train was measured as one build. Under the standing approval of 2026-10-10.' +
       '\n\nThe start-up and offline fixes (D-R4-AUDIT-CI-03): raised from 3446.0 to 3451.2 KB, the production build of the second combined branch by CI (head 6ff3ba815): 3,533,941 bytes gzipped (3451.11 KB), rounded up to 0.1 KB, a grant of 5.2 KB with the cumulative cap raised from 1460.2 to 1465.4 KB. The growth is the tutorial, the scenario gallery and their mounting code, which moved out of the start-up files into lazy chunks (the initial download fell from 800.7 to 788.6 KB), and the offline readiness signal. Under the standing approval of 2026-10-10.' +
       '\n\nThe first wave of lesson rewrites (D-R4-T4-CI-01): raised from 3451.2 to 3474.0 KB, the production build of the combined branch by CI (head 5e5485664): 3,557,280 bytes gzipped (3473.91 KB), rounded up to 0.1 KB, a grant of 22.8 KB with the cumulative cap raised from 1465.4 to 1488.2 KB. The growth is the content of six rewritten lessons, mostly lazy lesson chunks and their Spanish text. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
-      '\n\nThe page and lesson wave (D-R4-T4-CI-03): raised from 3474.0 to 3484.6 KB, the production build of the second combined branch by CI (head 81c66a3f9): 3,568,230 bytes gzipped (3484.60 KB), rounded up to 0.1 KB, a grant of 10.6 KB with the cumulative cap raised from 1488.2 to 1498.8 KB. The growth is the content of two rewritten lessons (detectors I, galactic motion); the seven page changes add no deferred bytes. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.',
+      '\n\nThe page and lesson wave (D-R4-T4-CI-03): raised from 3474.0 to 3484.6 KB, the production build of the second combined branch by CI (head 81c66a3f9): 3,568,230 bytes gzipped (3484.60 KB), rounded up to 0.1 KB, a grant of 10.6 KB with the cumulative cap raised from 1488.2 to 1498.8 KB. The growth is the content of two rewritten lessons (detectors I, galactic motion); the seven page changes add no deferred bytes. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.' +
+      '\n\nThe expansion and composition lessons (D-R4-T4-CI-05): raised from 3484.6 to 3502.5 KB, the production build of the third combined branch by CI (head 16fd90dce): 3,586,535 bytes gzipped (3502.47 KB), rounded up to 0.1 KB, a grant of 17.9 KB with the cumulative cap raised from 1498.8 to 1516.7 KB. The growth is the content of the two rewritten expansion lessons and the composition and census lessons. The initial download did not move (788.6 KB). Under the standing approval of 2026-10-10.',
   },
 ];
 

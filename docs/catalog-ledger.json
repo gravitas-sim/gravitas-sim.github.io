@@ -5316,8 +5316,8 @@
         "js/jointWidgets.js",
         "js/vettingWidgets.js"
       ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 30 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -6408,7 +6408,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "79ae728fe56d21a7e4cc51af2d91d58bcd77298de648d08d8693042e9f41d2e2",
+      "hash": "65942c9267be7928d9e20d3532c014757889bdd784fed512ea56f0856818488f",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -7135,7 +7135,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "4ff634a6d2375f7fc2735f5c7863d96b49ab9c503a2a8e31af7bc3d5da12780f"
+      "hash": "76ae2070e45573cce8e42a51742dfe77d2bbc25df9cdb300de04a3b634b9d854"
     },
     {
       "id": "investigation:the-beat-of-a-star",
@@ -7476,7 +7476,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "da3a00586e33972273c36d8a916b6b7c72e1620df45b5b897ed0dd9f4f7f9c6a"
+      "hash": "9775756b7c184c358f24362011b155200c7601df7e4798aa90bff63d6f8d4bdd"
     },
     {
       "id": "investigation:the-first-rung",
@@ -8203,8 +8203,8 @@
         "js/data/investigations/es/the-shape-of-expansion.js"
       ],
       "instrument_files": ["js/cosmologyWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 9, "deeper": 4 },
+      "depths": { "core": 11, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 15 }],
       "courses": [{ "id": "upper-level-modules", "position": 5 }],
@@ -8213,22 +8213,86 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Yes: the student predicts where a matter-only curve lies and takes its chi-square, finds the best matter density from five chi-square readings at values of their own with the instrument's fit withheld, compares it with the printed fit, and predicts and then tests that a calibration shift does not move the best density; a paragraph could not show where the minimum is or how the shift leaves it where it is.",
+        "Q2": "The canvas is quiet, so only the Hubble-diagram instrument is on screen, opening at Ωm 0.3. The first step says the instrument keeps its own best fit out of sight until the student has scanned; the scan step names the control, what to take, what to hold and what to give; the sign of the residual picture is restated at the prediction.",
+        "Q3": "The chi-square of the curve, the Ωm it was taken at, the best fit, its 68% interval and the interval of the student's own readings are rows and readings of one instrument; 3303 at Ωm 1, 1718.8 at 0.30, 1687.9 at 0.36 and the 0.349 to 0.372 interval are recomputed in tests/cosmologyInvestigations.test.js, and the published 0.352 ± 0.017 is the DES five-year flat ΛCDM supernovae-only value (arXiv 2401.02929, abstract).",
+        "Q4": "The student decides which five values of Ωm to read at and where to put the later ones (a lowest reading at the edge of the scan is refused as no minimum found; a scan in one corner, a repeated value, a best away from the lowest reading or a range a reading contradicts are refused in words), which shift to set and which three values to read it at, and whether their own best is inside the printed interval.",
+        "Q5": "The deeper steps add inference, not arithmetic on supplied numbers: the sigma count of 0.30, the published interval against this one, and what the ratio says about the errors left out (independent errors in quadrature, an assumption the step states); the dark-energy share and q0 keep the flat-universe assumption in view."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the scan and shift fields carry no expected value that a page reads.",
+        "L2": "HOLDS: the instrument opens at Ωm 0.3 (0.5 on the step that reads 0.30) and at a shift of zero except on the step that already has one; no step opens on the best fit, which is withheld until the compare step.",
+        "L3": "HOLDS: predict-matter-only no longer says 'shorter path' or sets Ωm to 1, and the rows that print the best fit and the explanation of the scale are withheld while it and the shift prediction are held.",
+        "L4": "HOLDS: the best fit, its interval and the chi-square above it are stated only at and after compare-with-the-printed-fit; the hints name what to compare, never a value.",
+        "L5": "HOLDS: bestOm, interval, chi2, delta, how, perTenth and h0range are withheld by the steps that would be answered by them (tests/cosmologyInvestigations.test.js); docs/lesson-acceptance.json records leakFree."
+      },
+      "task_rule_items": [
+        "T1: the chi-square readings, the printed best fit and the 0.30 distance are taken with Take reading (row ids chi2at, bestOm, delta), each with the Ωm it was taken at; the student's best and range are their own inference from the readings.",
+        "T2: not required: the matter-only prediction returns at matter-only-fit and the shift prediction at scan-at-a-shift, each beside the student's own reading.",
+        "T3: the shift scan changes one thing (Ωm) and holds the shift, and the scan holds the other two controls; each step says so.",
+        "T4: not required: the shift scan is the lesson's second case, tested after a prediction; no honest third case exists on this instrument.",
+        "T5: the scan names its plausible slips (no minimum found, one corner, a repeated value, a best away from the lowest, a range a reading contradicts); the 'why' step names too small a shift, the same quantity and a shift not applied.",
+        "T6: the medium is the Hubble-diagram instrument over a quiet canvas (K7).",
+        "T7: the closing step names what the model assumes (flat, w = -1, no radiation, statistical errors only) and the deeper step states that independent left-out errors is an assumption.",
+        "Consolidation: D-R4-375-09 KEEP as applied in D-R4-402-01: this lesson owns what the matter density moves and that a calibration shift does not move the best density; Standard Candles owns what a shift moves."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "step": "a-curve-through-the-diagram",
+          "change": "REWORDED: says the instrument keeps its own best fit out of sight until the student has scanned."
+        },
+        {
+          "step": "predict-matter-only",
+          "change": "REWORDED: neutral start at Ωm 0.3 in the residual picture, held, 'shorter path' removed, the residual's sign convention restated, hint no longer gives the rule; same options and answer."
+        },
+        {
+          "step": "a-matter-only-universe",
+          "change": "Retired with successor matter-only-fit (release 3.1): the student sets Ωm to 1 and takes the chi-square; the 'above the best fit' field is gone because the best fit is not yet known."
+        },
+        {
+          "step": "the-best-fit",
+          "change": "Retired with successor scan-for-the-best-fit (release 3.1): the student finds the best Ωm and a range from five readings of their own; the instrument's fit is withheld and compared in the next step."
+        },
+        {
+          "step": "compare-with-the-printed-fit",
+          "change": "Inserted: the printed best fit taken beside the student's own best."
+        },
+        {
+          "step": "the-usual-value",
+          "change": "REWORDED: the reading is taken with Take reading and the instrument opens at Ωm 0.5."
+        },
+        {
+          "step": "what-the-interval-leaves-out",
+          "change": "REWORDED (body only): names the source of the published 0.352 ± 0.017."
+        },
+        {
+          "step": "predict-the-degeneracy",
+          "change": "Retired with successor predict-the-best-density-with-a-shift (release 3.1): the held prediction is about the best Ωm, not the chi-square."
+        },
+        {
+          "step": "the-degeneracy-check",
+          "change": "Retired with successor scan-at-a-shift (release 3.1): three readings of the chi-square at one shift; the chi-square and implied Hubble constant at one shift are Standard Candles'."
+        },
+        {
+          "step": "why-the-minimum-stays",
+          "change": "Inserted: asks why the shift did not move the best Ωm."
+        },
+        {
+          "step": "what-you-worked-out",
+          "change": "REWORDED: names the prediction, the scan and the shift."
+        },
+        {
+          "step": "what-the-ratio-says",
+          "change": "Inserted (advanced): what the 1.48 ratio says about the errors left out."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "2180e6e734c43689d3f5539de7e0bc7341a587533d2a09b3e5c49b5c9afb45b2"
     },
     {
       "id": "investigation:the-sky-background",
@@ -10687,8 +10751,8 @@
         "js/data/investigations/joint-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 7, "deeper": 2 },
+      "depths": { "core": 7, "quantitative": 3, "advanced": 0 },
+      "spanish_steps": { "core": 7, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 22 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -10742,8 +10806,8 @@
         "js/data/investigations/exoplanet-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js", "js/occurrenceWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 8, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 27 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -11049,8 +11113,8 @@
         "js/data/investigations/es/where-galaxies-live.js"
       ],
       "instrument_files": ["js/cosmologyWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 9, "deeper": 4 },
+      "depths": { "core": 10, "quantitative": 3, "advanced": 4 },
+      "spanish_steps": { "core": 10, "deeper": 7 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 16 }],
       "courses": [{ "id": "upper-level-modules", "position": 5 }],
@@ -11060,27 +11124,91 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R10-253-01",
+          "ref": "D-R4-402-05",
           "owner": 402,
-          "note": "No interval on the clustering ratio; maintainer left it as it is on 2026-11-07"
+          "note": "Interval readout on the clustering ratio is a proposal only, built on the maintainer's yes; the maintainer left the lesson as it is on 2026-11-07 (D-R10-253 rows)."
+        },
+        {
+          "ref": "D-R4-402-02",
+          "owner": 402,
+          "note": "Fetch of the pinned raw SDSS file for the magnitude column awaits approval."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "Partly: the student predicts the shells' densities, counts and scatters them, and works out how far a galaxy of a brightness they choose can be seen through the limit; the cut by true brightness, which would show what the limit does to the shells, is DEFERRED because the strip holds no brightness.",
+        "Q2": "The canvas is quiet, so only the wedge instrument is on screen. The decision step names the two shells and the rows to read; the calculation step names the premise (17.77), the formula, what is ignored and the distance used.",
+        "Q3": "Density, count, scatter and per-shell variance over mean are rows of one instrument (92 and 217 galaxies, 15,800 and 4,860 per million cubic Mpc, 10.4 and 6.8 percent, 5.01 and 4.57); the greatest distance for an absolute magnitude is 10^((17.77 - M - 25)/5) Mpc, recomputed in tests/cosmologyInvestigations.test.js, with the luminosity distance 7 percent above the comoving one at 300 Mpc and the shells in comoving distance.",
+        "Q4": "The student decides which absolute magnitude to ask about (one seen at 100 to 125 Mpc and lost by 300 to 325; a choice outside is told so and not penalised) and which statement the numbers support; the key is that the limit must thin the sample while the strip cannot say the share, and 'structure only', 'the limit alone' and 'an accident of counting' fail against the student's own numbers.",
+        "Q5": "The deeper steps add reasoning: how the greatest distance scales with brightness, what a luminosity function adds, what the Euclidean 2.4 magnitudes omits (about 2.5 with the luminosity distance) and the limits of the variance-over-mean ratio in words."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
+        "L2": "HOLDS: the prediction opens on the wedge with the density and count rows withheld; the density step opens on the density picture only after the prediction.",
+        "L3": "HOLDS: predict-the-thinning states no cause and no factor; the readout's explanation row, which named the cause, is withheld on every step before the closing one and is reworded so that it no longer claims the fall is selection and not structure.",
+        "L4": "HOLDS: the densities and counts are stated at densities-and-counts; the key of what-the-fall-allows is in its reveal, after the answer.",
+        "L5": "HOLDS: the row 'How to read it' is withheld (tests/cosmologyInvestigations.test.js checks every step before the last); docs/lesson-acceptance.json records leakFree."
+      },
+      "task_rule_items": [
+        "T1: the densities and counts are taken with Take reading (row ids near, nearN, far, farN), each with the matter density it was taken at; the scatter is the student's own calculation from the count.",
+        "T2: not required: the thinning prediction returns at densities-and-counts beside the student's readings.",
+        "T3: not required: the dependence is on distance, which the shells vary; the matter density used for the distances is held and the step says so.",
+        "T4: DEFERRED: the transfer is the cut by brightness, which the strip cannot do (D-R4-402-02).",
+        "T5: the density step names the root-of-the-count slip; the distance step names parsecs, a sign error and a choice outside the shells; the decision steps name the plausible wrong readings.",
+        "T6: the medium is the redshift-wedge instrument over a quiet canvas (K7).",
+        "T7: the calculation names the premise (17.77), what is left out (K-correction, evolution, dust) and which distance it uses; the closing step names what the strip cannot do."
+      ],
+      "editorial": "REVISED",
+      "redesign": "DEFERRED",
+      "reason": "The central claim, a cut of the survey by true brightness and a second measurement of the shells, is deferred: the pinned raw file that holds the r-band magnitude is not in the local data cache and no fetch was approved (D-R4-402-02); the lesson takes fallback 3A and says what the strip cannot do.",
+      "step_revisions": [
+        {
+          "step": "the-clumping",
+          "change": "REWORDED: the 24-cell definition moves here from the retired prediction (same field, same answer)."
+        },
+        {
+          "step": "predict-the-clumping",
+          "change": "Retired with successor clumping-by-distance (release 3.1): a decision between two shells' variance over mean replaces a prediction the wedge on screen made trivial."
+        },
+        {
+          "step": "predict-the-thinning",
+          "change": "REWORDED: no cause or factor stated, the density rows withheld while held; same options and answer."
+        },
+        {
+          "step": "the-thinning",
+          "change": "Retired with successor densities-and-counts (release 3.1): the densities with the counts behind them and the scatter of each."
+        },
+        {
+          "step": "how-far-can-it-be-seen",
+          "change": "Inserted: the greatest distance at which a galaxy of a chosen absolute magnitude passes the limit 17.77."
+        },
+        {
+          "step": "why-it-thins",
+          "change": "Retired with successor what-the-fall-allows (release 3.1): the body no longer states the cause; the key is what the numbers support."
+        },
+        {
+          "step": "what-you-worked-out",
+          "change": "REWORDED: states what the student's numbers showed and what the strip cannot say."
+        },
+        {
+          "step": "the-fainter-galaxy",
+          "change": "Inserted (quantitative): how the greatest distance scales with brightness."
+        },
+        {
+          "step": "that-in-magnitudes",
+          "change": "REWORDED: the 2.39 is labelled as the Euclidean figure."
+        },
+        {
+          "step": "what-a-luminosity-function-adds",
+          "change": "Inserted (advanced)."
+        },
+        {
+          "step": "what-the-statistic-cannot-say",
+          "change": "Inserted (advanced): the ratio's limits in words; an interval readout is a proposal (D-R4-402-05)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "f8f17edd8963291d779f1810319bd6a4725f92263915a3d191847daa02e52d93"
     },
     {
       "id": "investigation:which-instrument-for-which-question",
