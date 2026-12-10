@@ -48,7 +48,8 @@ export default {
         { label: 'Parte del halo en v² a 8,3 kpc, mejor ajuste con halo' },
         { label: 'χ² reducido de tu modelo con disco más ligero' },
         {
-          label: 'Parte del halo en v² a 8,3 kpc, tu modelo con disco más ligero',
+          label:
+            'Parte del halo en v² a 8,3 kpc, tu modelo con disco más ligero',
         },
       ],
     },

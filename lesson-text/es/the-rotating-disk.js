@@ -172,9 +172,7 @@ export default {
           say: 'Compara tus dos lecturas entre sí, no solo con 1: el valor con halo es muy inferior al de solo estrellas.',
         },
       ],
-      hints: [
-        'Compara tus dos valores de χ² reducido entre sí y luego con 1.',
-      ],
+      hints: ['Compara tus dos valores de χ² reducido entre sí y luego con 1.'],
       because:
         'Mucho mejor, no tan bueno como los errores. El halo hace la mayor parte del trabajo de ajustar la curva, y la diferencia que queda dice que el modelo simple (un bulbo puntual, un disco, una forma de halo) o la distancia y la rapidez supuestas del Sol dejan algo fuera. La diferencia a 8,3 kpc que calculó la página es parte de eso: la rapidez del modelo en el Sol supera los 244 km/s adoptados para él.',
     },

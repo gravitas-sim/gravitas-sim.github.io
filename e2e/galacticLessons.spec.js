@@ -14,13 +14,15 @@ import { test, expect } from './fixtures.js';
 import {
   lessonPlan,
   openInvestigation,
+  readout,
+  setControl,
   walkToSid,
 } from './centralExperiment.js';
 
 const CASES = [
   {
     id: 'the-suns-motion',
-    sid: 'measure-the-sun',
+    sid: 'read-the-mean-cross',
     row: /U \(/i,
     rowEs: /U del Sol/i,
   },
@@ -88,6 +90,77 @@ for (const c of CASES) {
     });
   }
 }
+
+// The student's own decisions in the two measuring steps that leave a choice to them.
+test('the-suns-motion: a sample of a few dozen stars is refused in words, and two samples of the student’s own are accepted', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  const id = 'the-suns-motion';
+  const sid = 'choose-two-samples';
+  await openInvestigation(page, app, id);
+  const plan = await lessonPlan(page, id);
+  await walkToSid(page, plan, sid);
+  const take = async fields => {
+    for (const f of fields) await page.locator(`[data-take="${f}"]`).click();
+  };
+  const check = page.locator('#investigationBody .inv-check');
+  await expect(page.locator('#investigationToolReadout')).toContainText(
+    /Stars used/i,
+    { useInnerText: true }
+  );
+  await setControl(page, 'maxPc', 25);
+  await take(['uA', 'eA', 'nA']);
+  await setControl(page, 'maxPc', 1000);
+  await take(['uB', 'eB', 'nB']);
+  await expect(check).not.toHaveClass(/is-ok/);
+  await expect(check).toContainText('so few stars');
+  await setControl(page, 'maxPc', 60);
+  await take(['uA', 'eA', 'nA']);
+  await setControl(page, 'maxPc', 1000);
+  await take(['uB', 'eB', 'nB']);
+  await expect(check).toHaveClass(/is-ok/);
+});
+
+test('the-rotating-disk: a stars-only fit by hand is held to the disk’s bound', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  const id = 'the-rotating-disk';
+  const sid = 'fit-by-hand';
+  await openInvestigation(page, app, id);
+  const plan = await lessonPlan(page, id);
+  await walkToSid(page, plan, sid);
+  const take = async () => {
+    for (const f of ['hand', 'handDisc'])
+      await page.locator(`[data-take="${f}"]`).click();
+  };
+  const check = page.locator('#investigationBody .inv-check');
+  await expect(page.locator('#investigationToolReadout')).toContainText(
+    /Reduced/i,
+    { useInnerText: true }
+  );
+  const opening = await readout(page);
+  expect(Object.keys(opening).some(k => /Reduced/i.test(k))).toBe(true);
+  // A halo left on, then a disk heavier than the stars can supply: each is named.
+  await setControl(page, 'mdisk', 10.9);
+  await setControl(page, 'rd', 2.7);
+  await take();
+  await expect(check).not.toHaveClass(/is-ok/);
+  await expect(check).toContainText('halo speed above 0');
+  await setControl(page, 'vh', 0);
+  await setControl(page, 'mdisk', 11);
+  await setControl(page, 'rd', 3.1);
+  await take();
+  await expect(check).toContainText('heavier than the stars');
+  // Under the bound with no halo, the fit is held to what the stars can do.
+  await setControl(page, 'mdisk', 10.9);
+  await setControl(page, 'rd', 2.7);
+  await take();
+  await expect(check).toHaveClass(/is-ok/);
+});
 
 test('the Observatory sky panel draws the Galactic map and the vectors for a Gaia table', async ({
   page,

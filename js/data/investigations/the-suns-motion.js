@@ -159,7 +159,7 @@ const THE_SUNS_MOTION = {
       body: `Keep <strong>stars closer than 100 pc</strong> and set <strong>Measure
              the Sun’s V against</strong> to <strong>the mean of these
              stars</strong>. The picture plots each star’s velocity as seen from
-             the Sun, U across and V up; the blue cross is the mean of those
+             the Sun, U across and V up; the cross is the mean of those
              dots. Read the cross’s U and V from the axes, as closely as the
              axes let you. Then take the Sun’s <strong>U</strong>,
              <strong>V</strong> and <strong>W</strong> from the list with the
@@ -167,7 +167,7 @@ const THE_SUNS_MOTION = {
       fields: [
         {
           id: 'crossU',
-          label: 'Stars’ mean U (the blue cross)',
+          label: 'Stars’ mean U (the cross)',
           unit: 'km/s',
           want: '-10.5',
           tolerance: 8,
@@ -175,13 +175,13 @@ const THE_SUNS_MOTION = {
             {
               id: 'sunNotStars',
               factor: -1,
-              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the vertical axis the blue cross sits on.',
+              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the vertical axis the cross sits on.',
             },
           ],
         },
         {
           id: 'crossV',
-          label: 'Stars’ mean V (the blue cross)',
+          label: 'Stars’ mean V (the cross)',
           unit: 'km/s',
           want: '-21.9',
           tolerance: 8,
@@ -189,7 +189,7 @@ const THE_SUNS_MOTION = {
             {
               id: 'sunNotStars',
               factor: -1,
-              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the horizontal axis the blue cross sits on.',
+              say: 'That is the sign of the Sun’s motion, not of the cross. Look at which side of the horizontal axis the cross sits on.',
             },
           ],
         },
@@ -247,13 +247,15 @@ const THE_SUNS_MOTION = {
         },
       ],
       validate: (v, ctx, rd) => {
-        if (![v.crossU, v.crossV, v.sunU, v.sunV, v.sunW].every(Number.isFinite))
+        if (
+          ![v.crossU, v.crossV, v.sunU, v.sunV, v.sunW].every(Number.isFinite)
+        )
           return null;
         if (v.crossU > 0 || v.crossV > 0)
           return {
             level: 'error',
             message:
-              'Check which side of each axis the blue cross sits on: left of the vertical axis is a negative U, below the horizontal axis a negative V.',
+              'Check which side of each axis the cross sits on: left of the vertical axis is a negative U, below the horizontal axis a negative V.',
           };
         if (Math.abs(v.crossU + 10.5) > 8 || Math.abs(v.crossV + 21.9) > 8)
           return {

@@ -33,21 +33,21 @@ export default {
     },
     {
       title: 'El movimiento del Sol a partir de la media de las estrellas',
-      body: 'Deja las <strong>estrellas a menos de 100 pc</strong> y pon <strong>Medir la V del Sol respecto de</strong> en <strong>la media de estas estrellas</strong>. La imagen traza la velocidad de cada estrella vista desde el Sol, U en horizontal y V en vertical; la cruz azul es la media de esos puntos. Lee la U y la V de la cruz en los ejes, con la precisión que los ejes permitan. Luego toma de la lista la <strong>U</strong>, la <strong>V</strong> y la <strong>W</strong> del Sol con los botones de lectura, y comprueba el signo de cada una frente a la cruz.',
+      body: 'Deja las <strong>estrellas a menos de 100 pc</strong> y pon <strong>Medir la V del Sol respecto de</strong> en <strong>la media de estas estrellas</strong>. La imagen traza la velocidad de cada estrella vista desde el Sol, U en horizontal y V en vertical; la cruz es la media de esos puntos. Lee la U y la V de la cruz en los ejes, con la precisión que los ejes permitan. Luego toma de la lista la <strong>U</strong>, la <strong>V</strong> y la <strong>W</strong> del Sol con los botones de lectura, y comprueba el signo de cada una frente a la cruz.',
       fields: [
         {
-          label: 'U media de las estrellas (la cruz azul)',
+          label: 'U media de las estrellas (la cruz)',
           misconceptions: [
             {
-              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje vertical está la cruz azul.',
+              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje vertical está la cruz.',
             },
           ],
         },
         {
-          label: 'V media de las estrellas (la cruz azul)',
+          label: 'V media de las estrellas (la cruz)',
           misconceptions: [
             {
-              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje horizontal está la cruz azul.',
+              say: 'Ese es el signo del movimiento del Sol, no el de la cruz. Mira a qué lado del eje horizontal está la cruz.',
             },
           ],
         },
