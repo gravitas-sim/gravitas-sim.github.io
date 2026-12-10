@@ -304,6 +304,8 @@ const EXPECTATIONS = {
       'Any goal the student chooses: two hours taken from the First and Second rows, with the second smaller than the first (Rubin finishing first) and not the hours of the goal the panel opened with.',
   },
   'propose-an-observation': {
+    'what-the-plan-reaches':
+      'Two readings taken from the panel set to the student’s own plan (not the readings of the panel as it opened): the depth in magnitudes and the sources per square degree, which the student sets beside the ranges predicted before.',
     'write-your-plan':
       'Any plan the screen accepts: feasible for 22.5 mag over 100 square degrees in at most ten nights with 95 percent of the detections real. The panel then gives the depth and the density, which the student sets beside their own ranges.',
   },
