@@ -162,6 +162,8 @@ try {
         diferencias de lo que contiene, y no cambia nada.</span>
       </p>
 
+      <p class="ui-note st-checks-line" data-checks-line="cp" data-state="pending"><a href="#cp-checks-h"></a></p>
+
       <div
         class="ui-toolbar"
         role="group"
@@ -212,15 +214,6 @@ try {
             <p id="cp-checks-summary" class="ui-hint"></p>
             <ul id="cp-checks" class="ui-issues"></ul>
           </section>
-          <section class="ui-card" aria-labelledby="cp-estimate-h">
-            <h2 id="cp-estimate-h" data-i18n="composer.estimate.heading"></h2>
-            <ul id="cp-estimate" class="ui-issues"></ul>
-          </section>
-          <section class="ui-card" aria-labelledby="cp-translation-h">
-            <h2 id="cp-translation-h" data-i18n="composer.translation.heading"></h2>
-            <p id="cp-translation-summary" class="ui-hint"></p>
-            <ul id="cp-translation" class="ui-issues"></ul>
-          </section>
           <section class="ui-card" aria-labelledby="cp-preview-h">
             <h2 id="cp-preview-h" data-i18n="studio.preview.heading"></h2>
             <p class="ui-hint" data-i18n="composer.preview.hint"></p>
@@ -234,6 +227,20 @@ try {
               title="Gravitas, running this investigation as a student meets it"
               data-i18n-aria-label="composer.preview.frame"
             ></iframe>
+          </section>
+          <section class="ui-card" aria-labelledby="cp-diff-h">
+            <h2 id="cp-diff-h" data-i18n="studio.diff.heading"></h2>
+            <p id="cp-diff-summary" class="ui-hint"></p>
+            <ul id="cp-diff" class="ui-issues"></ul>
+          </section>
+          <section class="ui-card" aria-labelledby="cp-translation-h">
+            <h2 id="cp-translation-h" data-i18n="composer.translation.heading"></h2>
+            <p id="cp-translation-summary" class="ui-hint"></p>
+            <ul id="cp-translation" class="ui-issues"></ul>
+          </section>
+          <section class="ui-card" aria-labelledby="cp-estimate-h">
+            <h2 id="cp-estimate-h" data-i18n="composer.estimate.heading"></h2>
+            <ul id="cp-estimate" class="ui-issues"></ul>
           </section>
           <section class="ui-card" aria-labelledby="cp-publish-h">
             <h2 id="cp-publish-h" data-i18n="composer.publish.heading"></h2>
@@ -265,11 +272,6 @@ try {
               <a id="cp-report-open" class="ui-button" target="_blank" rel="noopener" data-i18n="composer.report.open" hidden></a>
             </div>
           </section>
-          <section class="ui-card" aria-labelledby="cp-diff-h">
-            <h2 id="cp-diff-h" data-i18n="studio.diff.heading"></h2>
-            <p id="cp-diff-summary" class="ui-hint"></p>
-            <ul id="cp-diff" class="ui-issues"></ul>
-          </section>
         </div>
       </div>
 
@@ -293,5 +295,6 @@ try {
 </footer>
 <!-- /shell:footer -->
     <script type="module" src="/js/composerPage.js"></script>
+    <script type="module" src="/js/authoring/checksLine.js"></script>
   </body>
 </html>

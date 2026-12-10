@@ -653,6 +653,22 @@ test.describe('the Scenario Studio', () => {
     });
   }
 
+  test('one line above the workspace states the checks and links to their panel, at 1024 and 375', async ({
+    page,
+  }) => {
+    for (const width of [1024, 375]) {
+      await page.setViewportSize({ width, height: 768 });
+      await openStudio(page);
+      const line = page.locator('[data-checks-line="st"]');
+      await expect(line).toBeVisible();
+      await expect(line.locator('a')).toHaveAttribute('href', '#st-checks-h');
+      await expect(line).toContainText(
+        (await page.locator('#st-checks-summary').textContent()).trim()
+      );
+      await expect(line).not.toHaveAttribute('data-state', 'pending');
+    }
+  });
+
   test('on a phone it reads and says so: nothing scrolls sideways, and every control shown is on screen', async ({
     page,
   }) => {

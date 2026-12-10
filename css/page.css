@@ -2717,3 +2717,28 @@
     padding: 0;
   }
 }
+
+/* --- The builders' checks line (authoring tools) ----------------------------
+   One line above the workspace says how the file's checks stand and links to
+   their panel, at every width the builder edits at (below 901 px the aside
+   stacks under the workspace). js/authoring/checksLine.js copies the page's
+   own heading and summary. A word and a mark say pass, fail or not yet run;
+   colour is never the only signal. */
+@layer components {
+  .st-checks-line {
+    margin-block: var(--space-2);
+    font-weight: 600;
+  }
+
+  .st-checks-line::before {
+    content: '\2026  ';
+  }
+
+  .st-checks-line[data-state='pass']::before {
+    content: '\2713  ';
+  }
+
+  .st-checks-line[data-state='fail']::before {
+    content: '\2717  ';
+  }
+}
