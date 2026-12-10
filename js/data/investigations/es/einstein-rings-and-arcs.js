@@ -140,7 +140,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: `Preguntaste qué tamaño tiene el anillo de una lente, si un anillo puede pesar una lente, y qué dicen las imágenes de ella. Un anillo tiene radio angular θ<sub>E</sub>: unos milisegundos de arco para una estrella y un segundo de arco para una galaxia, y su tamaño da la masa que hay dentro, para cualquier lente. Fuera del eje el anillo se parte en dos imágenes, y una masa puntual y una galaxia repartida pueden hacer las mismas dos posiciones: el brillo de las imágenes las distingue. La mayoría de las galaxias con lente son arcos porque la alineación exacta es rara. El anillo de una estrella es demasiado pequeño para verse, pero el brillo total de sus imágenes se puede vigilar mientras la lente se mueve: la investigación siguiente.`,
+      body: `Preguntaste qué tamaño tiene el anillo de una lente, si un anillo puede pesar una lente, y qué dicen las imágenes de ella. Un anillo tiene radio angular θ<sub>E</sub>: alrededor de un milisegundo de arco para una estrella y un segundo de arco para una galaxia, y su tamaño da la masa que hay dentro, para cualquier lente. Fuera del eje el anillo se parte en dos imágenes, y una masa puntual y una galaxia repartida pueden hacer las mismas dos posiciones: el brillo de las imágenes las distingue. La mayoría de las galaxias con lente son arcos porque la alineación exacta es rara. El anillo de una estrella es demasiado pequeño para verse, pero el brillo total de sus imágenes se puede vigilar mientras la lente se mueve: la investigación siguiente.`,
     },
   ],
 };
