@@ -93,10 +93,10 @@ The browser half takes about seven minutes on the private port.
 | 11 | `binary-star-planets` | 2: `key:explore.requires`, `lock:{"placement":true}` |
 | 12 | `black-holes` | 2: `key:question.checklist`, `key:read.explainView` |
 | 13 | `tides` | 2: `key:explore.canvas`, `key:read.allowInspector` |
-| 14 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
-| 15 | `color-and-temperature` | 1: `key:measure.picture` |
-| 16 | `extending-an-experiment` | 1: `key:measure.compute` |
-| 17 | `phases-and-eclipses` | 1: `key:measure.hints` |
+| 14 | `a-binary-stars-orbit` | 1: `key:measure.hints` |
+| 15 | `a-night-at-the-telescope` | 1: `key:question.reflect` |
+| 16 | `color-and-temperature` | 1: `key:measure.picture` |
+| 17 | `extending-an-experiment` | 1: `key:measure.compute` |
 | 18 | `plan-an-exposure` | 1: `key:predict.range` |
 | 19 | `power-law-gravity` | 1: `key:question.explain` |
 | 20 | `propose-an-observation` | 1: `key:measure.plan` |
