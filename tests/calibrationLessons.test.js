@@ -114,18 +114,35 @@ describe('What a CCD Records', () => {
     expect(grade(id, 'the-flat', { corner: 100, gain: 1 })).toBe('error');
   });
   test('the flat raises star B and lowers star A, as the lesson says', () => {
-    const rows = rowsAt(id, 'what-the-flat-does');
+    const rows = rowsAt(id, 'star-b-by-calibration');
     const calibrated = reading(rows, /Star B/);
     const raw = story.stars[1].stages[0].net;
-    expect(
-      grade(id, 'what-the-flat-does', { raw: Math.round(raw), cal: calibrated })
-    ).toBe('ok');
+    const step = 'star-b-by-calibration';
+    expect(grade(id, step, { raw: Math.round(raw), cal: calibrated })).toBe(
+      'ok'
+    );
     near(story.stars[1].truth, 54000, 50);
     near(raw / story.stars[1].truth, 0.876, 0.005);
     near(story.stars[0].stages[0].net / story.stars[0].truth, 1.124, 0.005);
-    expect(grade(id, 'what-the-flat-does', { raw: 54000, cal: 54000 })).toBe(
-      'error'
-    );
+    expect(grade(id, step, { raw: 54000, cal: 54000 })).toBe('error');
+  });
+  test('a calibration that leaves star B low fails with the authored message', () => {
+    const s = step(id, 'star-b-by-calibration');
+    const raw = story.stars[1].stages[0].net;
+    // bias and dark taken off, no flat: the stages the instrument shows as views 4 and 5
+    for (const stage of [1, 2]) {
+      const low = story.stars[1].stages[stage].net;
+      const out = s.validate({ raw: Math.round(raw), cal: Math.round(low) });
+      expect(out.level).toBe('error');
+      expect(out.message).toMatch(/leaves star B about 12 percent low/);
+    }
+    // the masked view is the same light for star B as the flat's
+    expect(
+      s.validate({
+        raw: Math.round(raw),
+        cal: Math.round(story.stars[1].stages[4].net),
+      }).level
+    ).toBe('ok');
   });
   test('cosmic rays and the saturated star', () => {
     const rows = rowsAt(id, 'cosmic-rays');
@@ -150,17 +167,13 @@ describe('What a CCD Records', () => {
       deep(CCD_DEEP, 'the-flats-correction').answer,
       0.02
     );
+    // the saturated star's loss is what the advanced question is about: the
+    // error bar is small against the shortfall
     const D = story.stars[3];
-    near(
-      100 * (1 - D.stages[3].net / D.truth),
-      deep(CCD_DEEP, 'the-lost-share').answer,
-      1
-    );
-    near(
-      (D.truth - D.stages[3].net) / D.stages[3].sigma,
-      deep(CCD_DEEP, 'the-bars-that-do-not-see').answer,
-      12
-    );
+    expect(D.stages[3].sigma * 20).toBeLessThan(D.truth - D.stages[3].net);
+    const q = deep(CCD_DEEP, 'what-an-error-bar-cannot-see');
+    expect(q.kind).toBe('choice');
+    expect(q.options[q.answer]).toMatch(/never recorded/);
   });
 });
 
@@ -334,13 +347,15 @@ describe('the two languages agree', () => {
           expect(e.misconceptions).toHaveLength(s.misconceptions.length);
       });
       expect(ESD[i].steps).toHaveLength(EN_DEEP[i].steps.length);
-      ESD[i].steps.forEach(s => expect(s.worked?.length).toBeGreaterThan(0));
+      ESD[i].steps.forEach(s =>
+        expect((s.worked ?? s.because)?.length).toBeGreaterThan(0)
+      );
     }
   );
   test('depth steps do not give the answer away in their feedback', () => {
     for (const d of [CCD_DEEP, SNR_DEEP, VAR_DEEP])
       for (const s of d.steps)
-        for (const msg of Object.values(s.feedback))
+        for (const msg of Object.values(s.feedback ?? {}))
           expect(msg).not.toMatch(
             new RegExp(
               `(^|[^0-9.])${String(s.answer).replace('.', '\\.')}([^0-9]|$)`

@@ -310,9 +310,13 @@ describe('the service worker manifest is current', () => {
     // the course-planning metadata generated with the manifest.
     // stellar-activity-guides.js is the instructor guide text of the stellar
     // activity lessons, split out of their sequence module; it is not a lesson.
+    // observing-instructor.js is the instructor content of the observing
+    // closeout lessons, split out of observing-sequence.js; it is not a lesson.
+    // measurement-claims.js holds three lessons moved out of measurement-sequence.js,
+    // which re-exports them; like the other sequence modules it is not one lesson.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims)\.js$/.test(
           p
         )
     );

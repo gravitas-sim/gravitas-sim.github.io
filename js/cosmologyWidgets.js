@@ -22,7 +22,7 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_COSMOLOGY } from './i18n/en.cosmology.js';
 import { ES_COSMOLOGY } from './i18n/es.cosmology.js';
-import { formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
@@ -57,6 +57,12 @@ export const cosmologyReady = loadCosmologyData()
   });
 
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
+/** The number a reading is taken as: the printed figures with no grouping, so it reads back in either language. */
+const plain = (v, sig) => {
+  const d = sig - 1 - Math.floor(Math.log10(Math.abs(v)));
+  const scale = 10 ** d;
+  return fixed(Math.round(v * scale) / scale, Math.max(0, d));
+};
 const signed = v => (v < 0 ? `−${num(-v)}` : num(v));
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
 const loading = () => [
@@ -277,20 +283,35 @@ const HUBBLE_LAW = {
     },
   ],
   draw: drawHubbleLaw,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = hubbleLawView(v);
     if (!f) return loading();
     const o = f.origin;
+    // The ids and `text` are what a lesson's Take button reads (a reading with
+    // the settings it was taken at); the printed rows are as they were.
     const rows = [
       sourceRow(f.sample === 0 ? 'cosW.h.source.1929' : 'cosW.h.source.des'),
-      { label: t('cosW.h.row.n'), value: String(f.n) },
       {
+        id: 'n',
+        label: t('cosW.h.row.n'),
+        value: String(f.n),
+        text: String(f.n),
+      },
+      {
+        id: 'h0',
         label: t('cosW.h.row.h0'),
         value: withUnit(
           `${num(o.H0, 4)} ± ${num(o.sigmaH0Scaled, 2)}`,
           'km/s/Mpc'
         ),
+        text: plain(o.H0, 4),
         emphasis: true,
+      },
+      {
+        id: 'sigma',
+        label: t('cosW.h.row.sigma'),
+        value: withUnit(num(o.sigmaH0Scaled, 2), 'km/s/Mpc'),
+        text: plain(o.sigmaH0Scaled, 2),
       },
     ];
     if (f.line)
@@ -304,13 +325,23 @@ const HUBBLE_LAW = {
       });
     rows.push(
       {
+        id: 'times',
         label: t('cosW.h.row.times'),
         value: num(o.H0 / 70, 3),
         emphasis: true,
       },
-      { label: t('cosW.h.row.how'), value: t(`cosW.h.value.how.${f.sample}`) }
+      {
+        id: 'how',
+        label: t('cosW.h.row.how'),
+        value: t(`cosW.h.value.how.${f.sample}`),
+      }
     );
-    return rows;
+    // A step that holds a prediction withholds the rows that would answer it
+    // (`withhold: ['how']`).
+    const hide = spec?.withhold;
+    return Array.isArray(hide) && hide.length
+      ? rows.filter(r => !hide.includes(r.id))
+      : rows;
   },
 };
 
@@ -527,55 +558,81 @@ const DIAGRAM = {
     },
   ],
   draw: drawDiagram,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = diagramView(v);
     if (!f) return loading();
     const b = f.best;
-    return [
+    // A step that asks the student to find a number withholds the row that
+    // prints it (`withhold: ['perTenth']`, or `['bestOm', 'interval', 'chi2',
+    // 'delta']` for the scan of the matter density), or the words that give it
+    // away.
+    const rows = [
       sourceRow('cosW.d.source'),
-      { label: t('cosW.d.row.n'), value: String(b.n) },
       {
+        id: 'n',
+        label: t('cosW.d.row.n'),
+        value: String(b.n),
+        text: String(b.n),
+      },
+      {
+        id: 'bestOm',
         label: t('cosW.d.row.om'),
         value: num(b.Om, 3),
+        text: plain(b.Om, 3),
         emphasis: true,
       },
       {
+        id: 'interval',
         label: t('cosW.d.row.interval'),
         value: `${num(b.omInterval[0], 3)} – ${num(b.omInterval[1], 3)}`,
         emphasis: true,
       },
       {
+        id: 'chi2',
         label: t('cosW.d.row.chi2'),
         value: `${num(b.chi2, 5)} / ${b.dof}`,
+        text: plain(b.chi2, 5),
         emphasis: true,
       },
       {
+        id: 'chi2at',
         label: t('cosW.d.row.chi2at'),
         value: num(f.at.chi2, 5),
+        text: plain(f.at.chi2, 5),
         emphasis: true,
       },
       {
+        id: 'delta',
         label: t('cosW.d.row.delta'),
         value: num(f.dchi2, 4),
+        text: plain(f.dchi2, 4),
         emphasis: true,
       },
       {
+        id: 'h0range',
         label: t('cosW.d.row.h0range'),
         value: formatNumber(f.degeneracy.range, { sig: 2, sci: true }),
         emphasis: true,
       },
       {
+        id: 'implied',
         label: t('cosW.d.row.implied'),
         value: withUnit(num(f.impliedH0, 4), 'km/s/Mpc'),
+        text: plain(f.impliedH0, 4),
         emphasis: true,
       },
       {
+        id: 'perTenth',
         label: t('cosW.d.row.perTenth'),
         value: `${num(f.perTenth, 3)} %`,
         emphasis: true,
       },
-      { label: t('cosW.d.row.how'), value: t('cosW.d.value.how') },
+      { id: 'how', label: t('cosW.d.row.how'), value: t('cosW.d.value.how') },
     ];
+    const hide = spec?.withhold;
+    return Array.isArray(hide) && hide.length
+      ? rows.filter(r => !hide.includes(r.id))
+      : rows;
   },
 };
 
@@ -721,17 +778,23 @@ const WEDGE = {
     },
   ],
   draw: drawWedge,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = wedgeView(v);
     if (!f) return loading();
+    // The ids and `text` are what a lesson's Take button reads; a step that
+    // holds a prediction or asks for an inference withholds the rows that
+    // would answer it (`withhold: ['how']`).
     const rows = [
       sourceRow('cosW.w.source'),
       {
+        id: 'shown',
         label: t('cosW.w.row.shown'),
         value: String(f.shown.length),
+        text: String(f.shown.length),
         emphasis: true,
       },
       {
+        id: 'rmax',
         label: t('cosW.w.row.rmax'),
         value: withUnit(num(f.rmax, 3), 'Mpc'),
         emphasis: true,
@@ -739,24 +802,47 @@ const WEDGE = {
     ];
     if (f.vmr !== null)
       rows.push({
+        id: 'vmr',
         label: t('cosW.w.row.vmr'),
         value: num(f.vmr, 3),
+        text: plain(f.vmr, 3),
         emphasis: true,
       });
-    if (f.near)
+    for (const [key, s] of [
+      ['near', f.near],
+      ['far', f.far],
+    ]) {
+      if (!s) continue;
       rows.push({
-        label: t('cosW.w.row.near'),
-        value: num(f.near.density, 3),
+        id: key,
+        label: t(`cosW.w.row.${key}`),
+        value: num(s.density, 3),
+        text: plain(s.density, 3),
         emphasis: true,
       });
-    if (f.far)
       rows.push({
-        label: t('cosW.w.row.far'),
-        value: num(f.far.density, 3),
-        emphasis: true,
+        id: `${key}N`,
+        label: t(`cosW.w.row.${key}N`),
+        value: String(s.total),
+        text: String(s.total),
       });
-    rows.push({ label: t('cosW.w.row.how'), value: t('cosW.w.value.how') });
-    return rows;
+      if (s.vmr !== null)
+        rows.push({
+          id: `${key}V`,
+          label: t(`cosW.w.row.${key}V`),
+          value: num(s.vmr, 3),
+          text: plain(s.vmr, 3),
+        });
+    }
+    rows.push({
+      id: 'how',
+      label: t('cosW.w.row.how'),
+      value: t('cosW.w.value.how'),
+    });
+    const hide = spec?.withhold;
+    return Array.isArray(hide) && hide.length
+      ? rows.filter(r => !hide.includes(r.id))
+      : rows;
   },
 };
 

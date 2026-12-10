@@ -393,3 +393,146 @@ describe('the textbook alignment', () => {
     }
   });
 });
+
+// The opening and the sections each family of pages needs (one frame, one
+// order). The counts are the headings the pages had before the order changed:
+// a lost heading or a filler heading fails.
+describe('the opening and the order of every generated page', () => {
+  const main = html =>
+    html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+  const h2Ids = html =>
+    [...main(html).matchAll(/<h2 id="([^"]+)-h">/g)].map(m => m[1]);
+  const at = (m, needle) => {
+    const i = m.indexOf(needle);
+    return i < 0 ? Infinity : i;
+  };
+  const LESSON = [
+    'assign',
+    'materials',
+    'objectives',
+    'guide',
+    'prereq',
+    'outline',
+    'instruments',
+    'data',
+    'wrong',
+    'scoring',
+    'access',
+    'embed',
+  ];
+  const GUIDED = LESSON.filter(id => id !== 'objectives' && id !== 'guide');
+  const family = file =>
+    file.startsWith('teaching/investigation/')
+      ? 'investigation'
+      : file.startsWith('teaching/activity/')
+        ? 'activity'
+        : file.replace('teaching/', '').replace('/index.html', '');
+
+  test('every page has one h1, unique ids, and a contents link that resolves', () => {
+    expect(built.pages).toHaveLength(152);
+    for (const { file, html } of built.pages) {
+      const m = main(html);
+      const ids = [...m.matchAll(/\sid="([^"]+)"/g)].map(x => x[1]);
+      expect({ file, h1: (m.match(/<h1[ >]/g) ?? []).length }).toEqual({
+        file,
+        h1: 1,
+      });
+      expect({
+        file,
+        dupes: ids.filter((x, i) => ids.indexOf(x) !== i),
+      }).toEqual({
+        file,
+        dupes: [],
+      });
+      const nav = m.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/);
+      if (nav)
+        for (const [, id] of nav[0].matchAll(/href="#([^"]+)"/g))
+          expect({ file, id, found: ids.includes(id) }).toEqual({
+            file,
+            id,
+            found: true,
+          });
+    }
+  });
+
+  test('investigation pages: Start and Preview, facts, contents, hand-out and materials, then the long sections', () => {
+    const tally = { 12: 0, 10: 0, moved: 0 };
+    for (const { file, html } of built.pages) {
+      if (family(file) !== 'investigation') continue;
+      const m = main(html);
+      const ids = h2Ids(html);
+      if (ids.length === 1) {
+        expect({ file, ids }).toEqual({ file, ids: ['moved'] });
+        tally.moved++;
+        continue;
+      }
+      const hasObjectives = ids.includes('objectives');
+      expect({ file, ids }).toEqual({
+        file,
+        ids: hasObjectives ? LESSON : GUIDED,
+      });
+      tally[ids.length]++;
+      const order = [
+        at(m, '<h1'),
+        at(m, 'class="doc-lede"'),
+        at(m, 'ui-button is-primary'), // Start
+        at(m, 'data-preview'),
+        at(m, 'class="ad-facts"'),
+        at(m, 'class="ad-toc"'),
+        at(m, 'id="assign-h"'),
+        at(m, 'id="materials-h"'),
+        at(m, 'id="outline-h"'),
+        at(m, 'id="scoring-h"'),
+      ];
+      expect({
+        file,
+        ordered: order.every((x, i) => !i || x > order[i - 1]),
+      }).toEqual({ file, ordered: true });
+      // Start leads to the investigation itself, before the facts.
+      expect(m.slice(order[2] - 40, order[2] + 120)).toMatch(/href="\/[^"]+"/);
+      // The contents row names every section, in the order they stand.
+      const nav = m.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/)[0];
+      expect([...nav.matchAll(/href="#([^"]+)-h"/g)].map(x => x[1])).toEqual(
+        ids
+      );
+    }
+    // 120 pages of a lesson, 22 of a guided investigation, 4 that point onward.
+    expect(tally).toEqual({ 12: 120, 10: 22, moved: 4 });
+  });
+
+  test('activity pages put the start actions directly under the lede, then the facts', () => {
+    const files = built.pages.filter(p => family(p.file) === 'activity');
+    expect(files).toHaveLength(3);
+    for (const { file, html } of files) {
+      const m = main(html);
+      expect({ file, ids: h2Ids(html) }).toEqual({
+        file,
+        ids: ['formats', 'question'],
+      });
+      expect(at(m, 'class="doc-lede"')).toBeLessThan(
+        at(m, 'class="ui-button"')
+      );
+      expect(at(m, 'class="ui-button"')).toBeLessThan(
+        at(m, 'class="ad-facts"')
+      );
+    }
+  });
+
+  test('Find puts the filters before the table; the alignment page lists its 26 chapters; the guide keeps its contents', () => {
+    const page = name =>
+      built.pages.find(p => p.file === `teaching/${name}/index.html`).html;
+    const find = main(page('find'));
+    expect(h2Ids(page('find'))).toEqual(['filters']);
+    expect(at(find, 'id="filters-h"')).toBeLessThan(at(find, 'id="adTable"'));
+    const align = main(page('alignment'));
+    const ids = h2Ids(page('alignment'));
+    expect(ids).toHaveLength(26);
+    const nav = align.match(/<nav class="ad-toc"[\s\S]*?<\/nav>/)[0];
+    expect([...nav.matchAll(/href="#([^"]+)-h"/g)].map(x => x[1])).toEqual(ids);
+    expect(at(align, 'class="ad-toc"')).toBeLessThan(
+      at(align, `id="${ids[0]}-h"`)
+    );
+    expect(h2Ids(page('adopt'))).toHaveLength(9);
+    expect(main(page('adopt'))).toContain('<nav class="ad-toc"');
+  });
+});

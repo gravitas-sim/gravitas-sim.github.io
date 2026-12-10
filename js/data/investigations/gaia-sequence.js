@@ -21,24 +21,10 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE_D = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a parallax', teffK: 5800, lumSun: 1 },
-  ],
-};
-const STAGE_S = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'member', name: 'A cluster star', teffK: 6200, lumSun: 2 },
-    { role: 'field', name: 'A field star', teffK: 4800, lumSun: 0.3 },
-  ],
-};
 /** The distance panel: plx and err in mas, zp the zero point in mas (0 none), prior 0 none or 1 falling as exp(-r/L), L in kpc, range the plot's far edge in kpc, mu the proper motion in mas/yr (0 none). */
-const DIST = (values = {}) => ({
+const DIST = (values = {}, start) => ({
   id: 'gaia-distance',
+  ...(start && { start }),
   values: {
     plx: 0.4,
     err: 0.05,
@@ -50,9 +36,14 @@ const DIST = (values = {}) => ({
     ...values,
   },
 });
+/** Where the distance panel opens when a step asks the student to set it: a parallax of zero, so it reads no distance. */
+const NO_PARALLAX = { plx: 0, err: 0.05 };
+/** Where the sample panel opens when the step asks the student to add a cut: no cut at all. */
+const NO_CUT = { mag: 17.5, poe: 0, ruwe: 1.4 };
 /** The sample panel: view 0 color and magnitude, 1 velocities; mag the magnitude limit (17.5 off), poe the parallax-over-error minimum (0 off), ruwe the RUWE limit (1.4 off), zp 1 applies a zero point per star. */
-const SAMP = (values = {}) => ({
+const SAMP = (values = {}, start) => ({
   id: 'gaia-sample',
+  ...(start && { start }),
   values: { view: 0, mag: 17.5, poe: 0, ruwe: 1.4, zp: 1, ...values },
 });
 
@@ -75,6 +66,8 @@ export const HOW_FAR_AND_HOW_SURE = {
   prerequisites: ['the-suns-motion'],
   tags: ['galaxies', 'stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: no staged star sits behind it.
+  canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
   objectives: [
     'Turn a parallax and its error into a distance with an interval, and say why the interval is not symmetric',
@@ -85,26 +78,25 @@ export const HOW_FAR_AND_HOW_SURE = {
   steps: [
     {
       sid: 'a-parallax-is-not-a-distance',
-      stage: STAGE_D,
+      canvas: 'quiet',
       type: 'read',
       title: 'A parallax is not a distance',
       body: `As the Earth goes round the Sun a nearby star seems to shift against the stars behind it. Half the
              size of that shift is its <strong>parallax</strong>, and in milliarcseconds it is one divided by the
-             distance in kiloparsecs. A star at 2.5 kpc has a parallax of 0.4 mas.\n\nBut Gaia measures the parallax, not
-             the distance, and it measures it with an <strong>error</strong>. So what is known is a likelihood: how
-             well each possible distance agrees with the number measured. The panel draws that likelihood for a parallax
-             and an error that you set (they are inputs, not a Gaia star). Its highest point is one divided by the
-             parallax; its width is the error carried through the division.`,
-      tool: DIST(),
+             distance in kiloparsecs.\n\nBut Gaia measures the parallax, not the distance, and it measures it with an
+             <strong>error</strong>. So what is known is a likelihood: how well each possible distance agrees with the
+             number measured. The panel draws that likelihood for a parallax and an error that you set (they are inputs,
+             not a Gaia star). Try the two controls and watch what each does to the curve.`,
+      tool: DIST({}, NO_PARALLAX),
     },
     {
       sid: 'commit-to-a-distance',
-      stage: STAGE_D,
       type: 'predict',
       reveal: 'read-the-distance',
       title: 'Commit to a distance',
-      body: `A star’s parallax is measured as 0.40 mas, with an error of 0.05 mas. Before you read the panel, say
-             where the likelihood of its distance should peak.`,
+      body: `A star’s parallax is measured as 0.40 mas, with an error of 0.05 mas. Before you set the panel to those
+             numbers, say where the likelihood of its distance should peak. The panel is open at a different star, and
+             the answer is held until you commit.`,
       prompt: 'Where does the likelihood of the distance peak?',
       options: [
         'At 0.4 kpc, the parallax read as a distance',
@@ -118,11 +110,10 @@ export const HOW_FAR_AND_HOW_SURE = {
       ],
       because:
         'At 2.5 kpc. A parallax is the inverse of a distance, so the distance that agrees best with 0.40 mas is one divided by 0.40. The error does not move the peak; it sets how wide the likelihood is.',
-      tool: DIST(),
+      tool: DIST({}, NO_PARALLAX),
     },
     {
       sid: 'read-the-distance',
-      stage: STAGE_D,
       type: 'measure',
       title: 'Read the distance and its interval',
       body: `Set the panel to a parallax of 0.40 mas and an error of 0.05 mas, with no prior and no zero point. Read
@@ -166,11 +157,10 @@ export const HOW_FAR_AND_HOW_SURE = {
             'Set the parallax to 0.40 and the error to 0.05, prior off, and read the “Distance from the likelihood” line: a distance with an interval from a lower to an upper end.',
         };
       },
-      tool: DIST(),
+      tool: DIST({}, { plx: 0.25, err: 0.1 }),
     },
     {
       sid: 'why-the-interval-leans',
-      stage: STAGE_D,
       type: 'question',
       kind: 'choice',
       title: 'An interval that leans',
@@ -200,7 +190,6 @@ export const HOW_FAR_AND_HOW_SURE = {
     },
     {
       sid: 'try-the-controls',
-      stage: STAGE_D,
       type: 'explore',
       title: 'Make the parallax worse',
       body: `Raise the parallax error and watch the likelihood. Then try the “Low signal” and “Negative parallax”
@@ -208,19 +197,18 @@ export const HOW_FAR_AND_HOW_SURE = {
              the lines on the right say a parallax supports.`,
       checklist: [
         'The likelihood widens as the error rises, and its peak stays at one divided by the parallax',
-        'With “Low signal” the interval has no far end: the likelihood never falls on the far side',
-        'With “Negative parallax” there is a likelihood and no distance',
+        'With “Low signal”, look at the far side of the likelihood and at what the lines on the right say about the interval',
+        'With “Negative parallax”, look at whether the panel gives a distance',
       ],
       tool: DIST({ err: 0.09 }),
     },
     {
       sid: 'when-it-is-too-faint',
-      stage: STAGE_D,
       type: 'question',
       kind: 'choice',
       title: 'A parallax as large as its error',
       body: `Press “Low signal”: a parallax of 0.10 mas with an error of 0.10 mas, a corrected parallax equal to its
-             error. The panel says what this supports, and the interval has no far end.`,
+             error. The panel says what this supports.`,
       prompt: 'What can be said about the distance of this star?',
       options: [
         'It is 10 kpc away, with an uncertainty',
@@ -250,7 +238,6 @@ export const HOW_FAR_AND_HOW_SURE = {
     },
     {
       sid: 'a-negative-parallax',
-      stage: STAGE_D,
       type: 'question',
       kind: 'choice',
       title: 'A negative parallax',
@@ -283,7 +270,6 @@ export const HOW_FAR_AND_HOW_SURE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE_D,
       type: 'read',
       title: 'What you worked out',
       body: `A parallax is one over a distance, measured with an error. What it supports is a likelihood: a maximum at
@@ -298,6 +284,16 @@ export const HOW_FAR_AND_HOW_SURE = {
 
 export const HOW_FAR_AND_HOW_SURE_DEEPER = {
   id: 'how-far-and-how-sure',
+  retired: {
+    'where-the-threshold-falls': {
+      to: 'find-the-error-that-ends-the-distance',
+      release: '3.1',
+      was: {
+        en: 'Choose, from four options, the error at which a parallax of 0.40 mas stops supporting a point distance.',
+        es: 'Elegir, entre cuatro opciones, el error con el que un paralaje de 0,40 mas deja de apoyar una distancia puntual.',
+      },
+    },
+  },
   steps: [
     {
       sid: 'the-relative-error',
@@ -334,31 +330,51 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER = {
       tool: DIST(),
     },
     {
-      sid: 'where-the-threshold-falls',
+      sid: 'find-the-error-that-ends-the-distance',
       after: 'the-relative-error',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'choice',
-      title: 'Where the threshold falls',
-      body: `A point distance needs a corrected parallax of at least five times its error. Keep the parallax at 0.40 mas
-             and raise the error one step at a time (the slider moves in 0.01 mas), and read what the panel says it
-             supports.`,
-      prompt: 'At what error does 0.40 mas stop supporting a point distance?',
-      options: [
-        'Above 0.04 mas',
-        'Above 0.08 mas',
-        'Above 0.20 mas',
-        'It never does, because 0.40 is positive',
+      type: 'measure',
+      decides:
+        'the error at which to stop reporting a distance, and whether to trust the panel’s line or the look of the curve',
+      title: 'Make the star worse',
+      body: `A point distance needs a corrected parallax at least five times its error: a stated choice, not a law. The
+             panel opens at a parallax of 0.40 mas with a small error. Raise the error one step at a time (the slider
+             moves in 0.01 mas) until you would no longer report a distance for this star, and read what the panel
+             says it supports at each step. Record the largest error at which it still supports a point distance.`,
+      fields: [
+        {
+          id: 'error',
+          label: 'Largest error that still supports a point distance',
+          unit: 'mas',
+          want: '0.08',
+        },
       ],
-      answer: 1,
-      hints: ['Five times the error must not exceed 0.40.'],
-      because:
-        'Above 0.08 mas: 0.40 divided by 0.08 is 5, and at 0.09 the ratio is 4.4 and the panel says low signal. The threshold of five is a stated choice, not a law of nature; below it the distance is a maximum of a wide likelihood and not a measurement.',
-      tool: DIST({ err: 0.08 }),
+      validate: v => {
+        if (!Number.isFinite(v.error)) return null;
+        if (near(v.error, 0.08, 0.005)) {
+          return {
+            level: 'ok',
+            message:
+              'At 0.08 mas the corrected parallax is 5 times its error, and at 0.09 the panel changes to low signal. The threshold of five is a stated choice: below it the distance is the maximum of a wide likelihood and not a measurement.',
+          };
+        }
+        if (v.error > 0.08)
+          return {
+            level: 'error',
+            message:
+              'Past that error the panel has already changed: read its status line at the value you gave. A point distance needs the parallax to be at least five times the error.',
+          };
+        return {
+          level: 'error',
+          message:
+            'The panel still supports a point distance at a larger error than that. Keep raising the error by one step and watch for the status line to change.',
+        };
+      },
+      tool: DIST({ err: 0.08 }, { plx: 0.4, err: 0.02 }),
     },
     {
       sid: 'an-interval-with-no-far-end',
-      after: 'where-the-threshold-falls',
+      after: 'find-the-error-that-ends-the-distance',
       depth: 'quantitative',
       type: 'measure',
       title: 'An interval with no far end',
@@ -383,7 +399,7 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER = {
             'With 0.10 mas and an error of 0.10, read the lower end (the interval has no upper one); then set the parallax to 0.15 and read the upper end, one divided by 0.05.',
         };
       },
-      tool: DIST({ plx: 0.1, err: 0.1, range: 30 }),
+      tool: DIST({ plx: 0.1, err: 0.1, range: 30 }, { plx: 0.4, err: 0.05 }),
     },
     {
       sid: 'from-parallax-to-speed',
@@ -445,14 +461,14 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER = {
         'Gaia’s parallaxes are biased high',
         'One over the parallax is never a good estimate of the distance',
         'The bias is the zero point',
-        'The mean of one over a noisy parallax is biased high, by a share that falls as the parallax grows against its error, and the median is not',
+        'The mean of one over a noisy parallax is biased high, by a share that falls as the parallax grows against its error, and the median, where it was checked, is not',
       ],
       answer: 3,
       hints: [
-        'Which of the two, the mean or the median, stayed at 1.000 at twenty times? What does the share do as the ratio rises?',
+        'Which of the two, the mean or the median, stayed near 1.000 at twenty times? What does the share do as the ratio rises?',
       ],
       because:
-        'The bias is in the average of one over p, not in p. A noisy p sometimes comes out small, and one over a small p is a very large distance; the average is pulled up by those, by 4.3 percent at a ratio of five and 0.25 percent at twenty. The median is not pulled. It is a property of the inversion, so it is stated and shown, and no blanket correction is applied to any sample.',
+        'The bias is in the average of one over p, not in p. A noisy p sometimes comes out small, and one over a small p is a very large distance; the average is pulled up by those, by 4.3 percent at a ratio of five and 0.25 percent at twenty. The median is not pulled: one over a parallax keeps its order, so the median of one over p is one over the median of p, as the median at twenty times shows (1.00007). It is a property of the inversion, so it is stated and shown, and no blanket correction is applied to any sample.',
       misconceptions: [
         {
           id: 'gaia-biased',
@@ -704,10 +720,10 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER = {
       depth: 'advanced',
       type: 'measure',
       title: 'A cluster, with and without',
-      body: `The second panel holds the 993 Gaia stars of the open cluster NGC 2420. Its members (stars whose proper
-             motion alone puts them in the cluster with probability 0.9 or more) have a mean parallax and, with the
-             zero point of each star applied, a distance. Read the distance with the zero point on, then switch the
-             zero point per star off and read it again.`,
+      body: `This step uses a second panel: it holds the 993 Gaia stars of the open cluster NGC 2420 and turns the mean
+             parallax of its members (stars whose proper motion alone puts them in the cluster with probability 0.9 or
+             more) into one distance. Read the “Distance of the cluster” line with “Zero point per star” on, then switch
+             it off and read the line again.`,
       fields: [
         {
           id: 'with',
@@ -846,7 +862,19 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
   prerequisites: ['cluster-membership', 'how-far-and-how-sure'],
   tags: ['galaxies', 'stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The panel is the subject: no staged star sits behind it.
+  canvas: 'quiet',
   depths: ['core', 'quantitative', 'advanced'],
+  retired: {
+    'a-cut-on-parallax-over-error': {
+      to: 'the-distance-before-and-after',
+      release: '3.1',
+      was: {
+        en: 'Say why a cut on parallax over error removes mostly faint stars, from being told how many it removes and the mean magnitudes of the stars removed and kept.',
+        es: 'Decir por qué un corte en paralaje sobre error quita sobre todo estrellas débiles, sabiendo cuántas quita y las magnitudes medias de las estrellas quitadas y conservadas.',
+      },
+    },
+  },
   objectives: [
     'Say that a catalog sample is the stars that passed its cuts, and read what each cut removes from NGC 2420’s stars',
     'Say which part of a color-magnitude diagram a magnitude limit and a parallax-over-error cut remove',
@@ -856,7 +884,7 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
   steps: [
     {
       sid: 'a-sample-is-what-passed',
-      stage: STAGE_S,
+      canvas: 'quiet',
       type: 'read',
       title: 'A sample is what passed its cuts',
       body: `No catalog holds every star. NGC 2420 is an old open cluster, and the dataset holds 993 Gaia stars in its
@@ -869,12 +897,12 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
     },
     {
       sid: 'commit-to-a-cut',
-      stage: STAGE_S,
       type: 'predict',
       reveal: 'read-what-is-left',
       title: 'Commit to a cut',
-      body: `Before you move a slider: set the magnitude limit to G below 16, a cut that keeps only stars brighter than
-             magnitude 16. Most of the dataset’s stars are faint, since fainter stars are more numerous.`,
+      body: `The panel is open with no cut added. Think about a magnitude limit of G below 16, a cut that keeps only stars
+             brighter than magnitude 16. Before you move a slider, say how much of the dataset it removes. You can set the
+             limit afterwards to check.`,
       prompt: 'About how much of the dataset does G below 16 remove?',
       options: [
         'About a tenth',
@@ -888,11 +916,10 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
       ],
       because:
         'About half: 526 of 993. Stars rise in number toward fainter magnitudes, so a cut at 16 removes the faint half of the dataset even though it is 1.5 magnitudes brighter than the limit the dataset was made with.',
-      tool: SAMP({ mag: 16 }),
+      tool: SAMP({ mag: 16 }, NO_CUT),
     },
     {
       sid: 'read-what-is-left',
-      stage: STAGE_S,
       type: 'measure',
       title: 'Read what is left',
       body: `Tighten the magnitude limit to G below 15. Read how many stars the cut removes from the dataset and how many
@@ -920,11 +947,10 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
             'Set the magnitude limit to 15.0 with every other cut off and read the “Cuts on” and “Stars left” lines; the two numbers add up to 993.',
         };
       },
-      tool: SAMP({ mag: 15 }),
+      tool: SAMP({ mag: 15 }, NO_CUT),
     },
     {
       sid: 'which-stars-go',
-      stage: STAGE_S,
       type: 'question',
       kind: 'choice',
       title: 'Which stars go',
@@ -953,45 +979,108 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
       tool: SAMP({ mag: 15 }),
     },
     {
-      sid: 'a-cut-on-parallax-over-error',
-      stage: STAGE_S,
-      type: 'question',
-      kind: 'choice',
-      title: 'A cut on parallax over error',
-      body: `Reset the magnitude limit and keep only stars whose parallax is at least ten times its error. The panel says
-             513 of 993 stars are removed. Their mean magnitude is 16.7 and that of the stars kept is 14.9.`,
-      prompt:
-        'Why does a cut on parallax over error remove mostly faint stars?',
+      sid: 'will-the-distance-move',
+      canvas: 'quiet',
+      type: 'predict',
+      reveal: 'the-distance-before-and-after',
+      title: 'Will the distance move?',
+      body: `Now add a different kind of cut: keep only the stars whose parallax is at least ten times its error. The
+             cluster’s distance is taken from the mean parallax of the stars that are left. Before you move the slider,
+             say what happens to that distance.`,
+      prompt: 'What does the cut do to the cluster’s distance?',
       options: [
-        'Faint stars have larger parallax errors, so the ratio is smaller',
-        'Faint stars have smaller parallaxes',
-        'Gaia does not see stars fainter than 16',
-        'The cut is on magnitude in disguise, and nothing else',
+        'It rises: the cut keeps the nearer stars',
+        'It falls',
+        'It stays: the stars are more precise but the cluster is the same',
+        'The panel can no longer give a distance',
       ],
-      answer: 0,
+      answer: 1,
       hints: [
-        'All the stars of a cluster have nearly the same true parallax. What differs from star to star?',
+        'The cut looks at each star’s measured parallax and its error. Which stars with a large error can still pass it?',
       ],
       because:
-        'The error. Stars of a cluster are at one distance and have one true parallax, so the ratio changes from star to star because the error does: it grows toward faint magnitudes. A cut on parallax over error is therefore close to a cut on magnitude here, but not the same: it also removes the stars whose parallax happened to be measured low.',
+        'It falls, from 2.324 to 2.299 kpc. The cut is on the measured parallax over its error, so a faint star with a large error passes only if its parallax came out high; a mean taken over those is a larger parallax, which is a smaller distance. The stars are more precise, but the sample is no longer an even draw from the cluster.',
       misconceptions: [
         {
-          id: 'smaller-parallax',
-          option: 1,
-          say: 'These stars are at one distance, so they share one true parallax. Faintness does not make a parallax smaller; it makes its error larger.',
+          id: 'same-cluster',
+          option: 2,
+          say: 'The cluster is the same, but the sample is not: the cut uses the measured parallax itself to choose stars, and that moves the mean.',
         },
       ],
-      tool: SAMP({ poe: 10 }),
+      tool: SAMP({}, NO_CUT),
+    },
+    {
+      sid: 'the-distance-before-and-after',
+      canvas: 'quiet',
+      type: 'measure',
+      decides:
+        'whether a shift in the distance is larger than the interval that was quoted for it',
+      title: 'The distance before and after the cut',
+      body: `With no cut, read the “Distance of the cluster” line: its distance and the two ends of its interval. Then set
+             “Parallax over error: keep at least” to 10 and read the line again. Record the distance with no cut and the lower
+             end of its interval, then the distance with the cut and the upper end of its interval.`,
+      fields: [
+        {
+          id: 'before',
+          label: 'Distance with no cut',
+          unit: 'kpc',
+          want: '2.324',
+        },
+        {
+          id: 'beforeLo',
+          label: 'Lower end of the interval with no cut',
+          unit: 'kpc',
+          want: '2.316',
+        },
+        {
+          id: 'after',
+          label: 'Distance with the cut',
+          unit: 'kpc',
+          want: '2.299',
+        },
+        {
+          id: 'afterHi',
+          label: 'Upper end of the interval with the cut',
+          unit: 'kpc',
+          want: '2.308',
+        },
+      ],
+      validate: v => {
+        if (![v.before, v.beforeLo, v.after, v.afterHi].every(Number.isFinite))
+          return null;
+        if (
+          near(v.before, 2.324, 0.002) &&
+          near(v.beforeLo, 2.316, 0.002) &&
+          near(v.after, 2.299, 0.002) &&
+          near(v.afterHi, 2.308, 0.002)
+        ) {
+          return {
+            level: 'ok',
+            message:
+              'The distance falls from 2.324 to 2.299 kpc, and the two intervals do not touch: the cut’s upper end is below the first interval’s lower end. The cut removes mostly faint stars, because parallax errors grow toward faint magnitudes, and it also removes stars whose parallax was measured low.',
+          };
+        }
+        if (near(v.before, v.after, 0.0005))
+          return {
+            level: 'error',
+            message:
+              'Your two distances are the same. Set “Parallax over error: keep at least” to 10 for the second reading and leave the other cuts off.',
+          };
+        return {
+          level: 'error',
+          message:
+            'Read the “Distance of the cluster” line twice, with every cut off and with “Parallax over error: keep at least” at 10, zero point per star on: a distance, then its lower and upper ends.',
+        };
+      },
+      tool: SAMP({}, NO_CUT),
     },
     {
       sid: 'the-distance-moves',
-      stage: STAGE_S,
       type: 'question',
       kind: 'choice',
       title: 'The distance moves',
-      body: `With every cut off the cluster’s distance is 2.324 kpc, with a statistical interval of 2.316 to 2.332 kpc. Now
-             keep only stars whose parallax is at least ten times its error: the distance is 2.299 kpc, interval 2.291
-             to 2.308 kpc.`,
+      body: `Look at your two readings: the cluster’s distance with every cut off and with parallax over error at
+             least 10, each with its statistical interval. Set the shift between them beside the intervals.`,
       prompt: 'What do the two intervals say?',
       options: [
         'The cut did not matter: the two distances agree',
@@ -1007,6 +1096,11 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
         'They do not overlap, 2.308 against 2.316, and the move is 0.025 kpc, three times the half-width of the first interval. Keeping stars by their measured parallax over error favours stars whose parallax came out high, so the distance falls. The cleaner sample is not the better one: it is a different one, and the panel’s intervals do not contain the move.',
       misconceptions: [
         {
+          id: 'which-is-right',
+          option: 2,
+          say: 'Neither distance is wrong: each belongs to a different sample. Judge the shift by the intervals, not by which sample looks cleaner.',
+        },
+        {
           id: 'more-precise',
           option: 1,
           say: 'Each star is more precise, but the sample was chosen with the parallax itself, which pushes the mean one way. A precise answer to a biased question is still biased.',
@@ -1014,14 +1108,13 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
         {
           id: 'agree',
           option: 0,
-          say: 'The intervals are 2.316 to 2.332 and 2.291 to 2.308 kpc: they do not touch.',
+          say: 'Compare the upper end of one interval with the lower end of the other, from your own two readings: do they touch?',
         },
       ],
       tool: SAMP({ poe: 10 }),
     },
     {
       sid: 'not-gaias-selection',
-      stage: STAGE_S,
       type: 'question',
       kind: 'choice',
       title: 'What the panel’s cuts are not',
@@ -1042,7 +1135,6 @@ export const WHAT_GAIA_DOES_NOT_SEE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE_S,
       type: 'read',
       title: 'What you worked out',
       body: `A sample is the stars that passed its cuts. A magnitude limit removes the faint end of the diagram; a cut on
@@ -1102,9 +1194,9 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Which way a cut pushes',
-      body: `The members’ mean parallax is 0.4303 mas with every cut off and 0.4349 mas with parallax over error at least 10.
-             The distance falls from 2.324 to 2.299 kpc.`,
-      prompt: 'Why does the cut raise the mean parallax?',
+      body: `Read the “Mean parallax of the members” line with every cut off and again with parallax over error at least
+             10, and compare the two means.`,
+      prompt: 'Why does the mean parallax change when the cut is added?',
       options: [
         'The faint stars are farther away',
         'Brighter stars have larger parallaxes',
@@ -1118,6 +1210,11 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       because:
         'A star with a large error can pass the cut only if its measured parallax is high; one whose measurement came out low fails it. The stars that remain at the faint end are the high ones, so their mean sits above the cluster’s true parallax. The members are at one distance, so neither brightness nor distance explains it, and the zero point is applied once, per star.',
       misconceptions: [
+        {
+          id: 'nearer',
+          option: 1,
+          say: 'A star’s brightness does not make its parallax larger or smaller: the members share one true parallax, and a cut cannot make the cluster nearer or farther. It changes which measurements are kept.',
+        },
         {
           id: 'farther',
           option: 0,
@@ -1133,8 +1230,8 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       type: 'measure',
       title: 'The zero point depends on the stars kept',
       body: `The zero point is a function of a star’s magnitude, color and latitude, so its mean over the stars kept
-             depends on which stars they are. With every cut off the panel reads a mean zero point of −0.0368 mas. Keep
-             only stars with parallax over error at least 10 and read it again.`,
+             depends on which stars they are. Read the mean zero point with every cut off, then keep only stars with
+             parallax over error at least 10 and read it again. Record the second reading.`,
       fields: [
         {
           id: 'zp',
@@ -1333,8 +1430,8 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       kind: 'choice',
       title: 'A cut made before you saw the data',
       body: `The dataset’s own query held 1,048 stars brighter than G = 17.5 in the field and kept the 993 with RUWE below 1.4: it
-             had already dropped 55. The panel’s RUWE slider starts at 1.4, so it does nothing there; moving it to 1.1
-             removes 168 more.`,
+             had already dropped 55. This investigation does not show those 55 stars, only the figures quoted here. The panel’s
+             RUWE slider starts at 1.4, so it does nothing there; moving it to 1.1 removes 168 more.`,
       prompt: 'What does that tell you about a catalog sample?',
       options: [
         'The dataset is not Gaia’s data',
@@ -1358,8 +1455,9 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       kind: 'choice',
       title: 'A dataset that gives no distance',
       body: `Gravitas holds a second Gaia sample, stars near the Sun with radial velocities, but its parallaxes are
-             rounded to 0.02 mas. In the validation, 80 percent of its 1,570 stars were rounded by more than a tenth of their
-             parallax error (the largest rounding was 0.00999 mas). The panel does not use it.`,
+             rounded to 0.02 mas. Neither that 1,570-star sample nor the synthetic check of its rounding is shown in this
+             investigation; the figures here are quoted. In that check, 80 percent of the stars were rounded by more than a tenth
+             of their parallax error (the largest rounding was 0.00999 mas). The panel does not use it.`,
       prompt: 'Why is no distance taken from it?',
       options: [
         'Its stars are too close for parallax',
@@ -1473,11 +1571,11 @@ export const HOW_FAR_AND_HOW_SURE_ES = {
   steps: [
     {
       title: 'Una paralaje no es una distancia',
-      body: `Mientras la Tierra gira alrededor del Sol, una estrella cercana parece desplazarse contra las estrellas del fondo. La mitad de ese desplazamiento es su <strong>paralaje</strong>, y en milisegundos de arco es uno dividido entre la distancia en kiloparsecs. Una estrella a 2,5 kpc tiene una paralaje de 0,4 mas.\n\nPero Gaia mide la paralaje, no la distancia, y la mide con un <strong>error</strong>. Lo que se conoce es entonces una verosimilitud: cuánto concuerda cada distancia posible con el número medido. El panel dibuja esa verosimilitud para una paralaje y un error que fijas tú (son datos de entrada, no una estrella de Gaia). Su punto más alto es uno dividido entre la paralaje; su anchura es el error llevado a través de la división.`,
+      body: `Mientras la Tierra gira alrededor del Sol, una estrella cercana parece desplazarse contra las estrellas del fondo. La mitad de ese desplazamiento es su <strong>paralaje</strong>, y en milisegundos de arco es uno dividido entre la distancia en kiloparsecs.\n\nPero Gaia mide la paralaje, no la distancia, y la mide con un <strong>error</strong>. Lo que se conoce es entonces una verosimilitud: cuánto concuerda cada distancia posible con el número medido. El panel dibuja esa verosimilitud para una paralaje y un error que fijas tú (son datos de entrada, no una estrella de Gaia). Prueba los dos controles y mira qué hace cada uno con la curva.`,
     },
     {
       title: 'Compromete una distancia',
-      body: `La paralaje de una estrella se mide como 0,40 mas, con un error de 0,05 mas. Antes de leer el panel, di dónde debería alcanzar su máximo la verosimilitud de su distancia.`,
+      body: `La paralaje de una estrella se mide como 0,40 mas, con un error de 0,05 mas. Antes de poner el panel en esos números, di dónde debería alcanzar su máximo la verosimilitud de su distancia. El panel está abierto en otra estrella, y la respuesta queda retenida hasta que te comprometas.`,
       prompt: '¿Dónde alcanza su máximo la verosimilitud de la distancia?',
       options: [
         'En 0,4 kpc, la paralaje leída como distancia',
@@ -1526,13 +1624,13 @@ export const HOW_FAR_AND_HOW_SURE_ES = {
       body: `Sube el error de la paralaje y mira la verosimilitud. Luego prueba los botones «Señal baja» y «Paralaje negativa». Fíjate dónde tiene un máximo la verosimilitud, si cae a nada en el lado lejano y qué dicen las líneas de la derecha que respalda una paralaje.`,
       checklist: [
         'La verosimilitud se ensancha al subir el error, y su máximo sigue en uno dividido entre la paralaje',
-        'Con «Señal baja» el intervalo no tiene extremo lejano: la verosimilitud nunca cae en el lado lejano',
-        'Con «Paralaje negativa» hay una verosimilitud y ninguna distancia',
+        'Con «Señal baja», mira el lado lejano de la verosimilitud y qué dicen las líneas de la derecha sobre el intervalo',
+        'Con «Paralaje negativa», mira si el panel da una distancia',
       ],
     },
     {
       title: 'Una paralaje tan grande como su error',
-      body: `Pulsa «Señal baja»: una paralaje de 0,10 mas con un error de 0,10 mas, una paralaje corregida igual a su error. El panel dice qué respalda esto, y el intervalo no tiene extremo lejano.`,
+      body: `Pulsa «Señal baja»: una paralaje de 0,10 mas con un error de 0,10 mas, una paralaje corregida igual a su error. El panel dice qué respalda esto.`,
       prompt: '¿Qué se puede decir de la distancia de esta estrella?',
       options: [
         'Está a 10 kpc, con una incertidumbre',
@@ -1591,19 +1689,9 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
       fields: [{ label: 'Error de la paralaje como parte de la paralaje' }],
     },
     {
-      title: 'Dónde cae el umbral',
-      body: `Una distancia puntual necesita una paralaje corregida de al menos cinco veces su error. Deja la paralaje en 0,40 mas y sube el error paso a paso (el deslizador avanza de 0,01 en 0,01 mas), y lee qué dice el panel que respalda.`,
-      prompt:
-        '¿Con qué error deja 0,40 mas de respaldar una distancia puntual?',
-      options: [
-        'Por encima de 0,04 mas',
-        'Por encima de 0,08 mas',
-        'Por encima de 0,20 mas',
-        'Nunca, porque 0,40 es positivo',
-      ],
-      hints: ['Cinco veces el error no debe superar 0,40.'],
-      because:
-        'Por encima de 0,08 mas: 0,40 dividido entre 0,08 es 5, y con 0,09 el cociente es 4,4 y el panel dice señal baja. El umbral de cinco es una elección declarada, no una ley de la naturaleza; por debajo, la distancia es el máximo de una verosimilitud ancha y no una medición.',
+      title: 'Empeora la estrella',
+      body: `Una distancia puntual necesita una paralaje corregida de al menos cinco veces su error: una elección declarada, no una ley. El panel se abre en una paralaje de 0,40 mas con un error pequeño. Sube el error paso a paso (el deslizador avanza de 0,01 en 0,01 mas) hasta que ya no darías una distancia para esta estrella, y lee en cada paso qué dice el panel que respalda. Anota el mayor error con el que aún respalda una distancia puntual.`,
+      fields: [{ label: 'Mayor error que aún respalda una distancia puntual' }],
     },
     {
       title: 'Un intervalo sin extremo lejano',
@@ -1630,13 +1718,13 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
         'Las paralajes de Gaia están sesgadas al alza',
         'Uno entre la paralaje nunca es un buen estimador de la distancia',
         'El sesgo es el punto cero',
-        'La media de uno entre una paralaje con ruido está sesgada al alza, en una proporción que baja al crecer la paralaje frente a su error, y la mediana no',
+        'La media de uno entre una paralaje con ruido está sesgada al alza, en una proporción que baja al crecer la paralaje frente a su error, y la mediana, donde se comprobó, no',
       ],
       hints: [
-        '¿Cuál de las dos, la media o la mediana, se quedó en 1,000 con veinte veces? ¿Qué hace la proporción al subir el cociente?',
+        '¿Cuál de las dos, la media o la mediana, se quedó cerca de 1,000 con veinte veces? ¿Qué hace la proporción al subir el cociente?',
       ],
       because:
-        'El sesgo está en el promedio de uno entre p, no en p. Una p con ruido a veces sale pequeña, y uno entre una p pequeña es una distancia enorme; el promedio sube por esas, un 4,3 por ciento con un cociente de cinco y un 0,25 por ciento con veinte. La mediana no sube. Es una propiedad de la inversión, así que se declara y se muestra, y no se aplica ninguna corrección general a ninguna muestra.',
+        'El sesgo está en el promedio de uno entre p, no en p. Una p con ruido a veces sale pequeña, y uno entre una p pequeña es una distancia enorme; el promedio sube por esas, un 4,3 por ciento con un cociente de cinco y un 0,25 por ciento con veinte. La mediana no sube: uno entre la paralaje conserva el orden, así que la mediana de uno entre p es uno entre la mediana de p, como muestra la mediana con veinte veces (1,00007). Es una propiedad de la inversión, así que se declara y se muestra, y no se aplica ninguna corrección general a ninguna muestra.',
       misconceptions: [
         {
           say: 'Las paralajes aquí se sortearon sin ningún sesgo. El sesgo viene de tomar uno entre un número con ruido.',
@@ -1773,7 +1861,7 @@ export const HOW_FAR_AND_HOW_SURE_DEEPER_ES = {
     },
     {
       title: 'Un cúmulo, con y sin',
-      body: `El segundo panel contiene las 993 estrellas de Gaia del cúmulo abierto NGC 2420. Sus miembros (estrellas cuyo movimiento propio por sí solo las pone en el cúmulo con probabilidad 0,9 o más) tienen una paralaje media y, con el punto cero de cada estrella aplicado, una distancia. Lee la distancia con el punto cero activado, luego desactiva el punto cero por estrella y léela otra vez.`,
+      body: `Este paso usa un segundo panel: contiene las 993 estrellas de Gaia del cúmulo abierto NGC 2420 y convierte la paralaje media de sus miembros (estrellas cuyo movimiento propio por sí solo las pone en el cúmulo con probabilidad 0,9 o más) en una distancia. Lee la línea «Distancia del cúmulo» con «Punto cero por estrella» activado, luego desactívalo y vuelve a leer la línea.`,
       fields: [
         { label: 'Distancia con el punto cero' },
         { label: 'Distancia sin él' },
@@ -1853,7 +1941,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
     },
     {
       title: 'Compromete un corte',
-      body: `Antes de mover un deslizador: pon el límite de magnitud en G menor que 16, un corte que conserva solo las estrellas más brillantes que la magnitud 16. La mayoría de las estrellas del paquete son débiles, porque las estrellas más débiles son más numerosas.`,
+      body: `El panel está abierto sin ningún corte. Piensa en un límite de magnitud de G menor que 16, un corte que conserva solo las estrellas más brillantes que la magnitud 16. Antes de mover un deslizador, di cuánto del paquete quita. Puedes fijar el límite después para comprobarlo.`,
       prompt: '¿Cuánto del paquete quita G menor que 16, más o menos?',
       options: [
         'Una décima parte',
@@ -1897,30 +1985,39 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
       ],
     },
     {
-      title: 'Un corte en paralaje sobre error',
-      body: `Restablece el límite de magnitud y conserva solo las estrellas cuya paralaje es al menos diez veces su error. El panel dice que se quitan 513 de 993 estrellas. Su magnitud media es 16,7 y la de las conservadas, 14,9.`,
-      prompt:
-        '¿Por qué un corte en paralaje sobre error quita sobre todo estrellas débiles?',
+      title: '¿Se moverá la distancia?',
+      body: `Añade ahora otro tipo de corte: conserva solo las estrellas cuya paralaje es al menos diez veces su error. La distancia del cúmulo se toma de la paralaje media de las estrellas que quedan. Antes de mover el deslizador, di qué pasa con esa distancia.`,
+      prompt: '¿Qué hace el corte con la distancia del cúmulo?',
       options: [
-        'Las estrellas débiles tienen errores de paralaje mayores, así que el cociente es menor',
-        'Las estrellas débiles tienen paralajes menores',
-        'Gaia no ve estrellas más débiles que 16',
-        'El corte es de magnitud disfrazado, y nada más',
+        'Sube: el corte conserva las estrellas más cercanas',
+        'Baja',
+        'Se queda igual: las estrellas son más precisas pero el cúmulo es el mismo',
+        'El panel ya no puede dar una distancia',
       ],
       hints: [
-        'Todas las estrellas de un cúmulo tienen casi la misma paralaje verdadera. ¿Qué cambia de una estrella a otra?',
+        'El corte mira la paralaje medida de cada estrella y su error. ¿Qué estrellas con un error grande pueden aún pasarlo?',
       ],
       because:
-        'El error. Las estrellas de un cúmulo están a una distancia y tienen una paralaje verdadera, así que el cociente cambia de una estrella a otra porque cambia el error: crece hacia las magnitudes débiles. Un corte en paralaje sobre error es aquí casi un corte de magnitud, pero no lo mismo: también quita estrellas cuya paralaje se midió baja.',
+        'Baja, de 2,324 a 2,299 kpc. El corte es sobre la paralaje medida sobre su error, así que una estrella débil con un error grande solo pasa si su paralaje salió alta; una media de esas es una paralaje mayor, que es una distancia menor. Las estrellas son más precisas, pero la muestra ya no es un sorteo parejo del cúmulo.',
       misconceptions: [
         {
-          say: 'Estas estrellas están a una distancia, así que comparten una paralaje verdadera. Ser débil no hace menor una paralaje; hace mayor su error.',
+          say: 'El cúmulo es el mismo, pero la muestra no: el corte usa la propia paralaje medida para elegir estrellas, y eso mueve la media.',
         },
       ],
     },
     {
+      title: 'La distancia antes y después del corte',
+      body: `Sin ningún corte, lee la línea «Distancia del cúmulo»: su distancia y los dos extremos de su intervalo. Luego pon «Paralaje sobre error: conservar al menos» en 10 y vuelve a leer la línea. Anota la distancia sin corte y el extremo inferior de su intervalo, y luego la distancia con el corte y el extremo superior de su intervalo.`,
+      fields: [
+        { label: 'Distancia sin corte' },
+        { label: 'Extremo inferior del intervalo sin corte' },
+        { label: 'Distancia con el corte' },
+        { label: 'Extremo superior del intervalo con el corte' },
+      ],
+    },
+    {
       title: 'La distancia se mueve',
-      body: `Con todos los cortes desactivados la distancia del cúmulo es 2,324 kpc, con un intervalo estadístico de 2,316 a 2,332 kpc. Ahora conserva solo las estrellas cuya paralaje es al menos diez veces su error: la distancia es 2,299 kpc, intervalo de 2,291 a 2,308 kpc.`,
+      body: `Mira tus dos lecturas: la distancia del cúmulo con todos los cortes desactivados y con paralaje sobre error de al menos 10, cada una con su intervalo estadístico. Compara el desplazamiento entre ellas con los intervalos.`,
       prompt: '¿Qué dicen los dos intervalos?',
       options: [
         'El corte no importó: las dos distancias concuerdan',
@@ -1935,10 +2032,13 @@ export const WHAT_GAIA_DOES_NOT_SEE_ES = {
         'No se solapan, 2,308 frente a 2,316, y el movimiento es de 0,025 kpc, tres veces la semianchura del primer intervalo. Conservar estrellas por su paralaje sobre error medidos favorece a las estrellas cuya paralaje salió alta, así que la distancia baja. La muestra más limpia no es la mejor: es otra, y los intervalos del panel no contienen el movimiento.',
       misconceptions: [
         {
+          say: 'Ninguna distancia es errónea: cada una pertenece a una muestra distinta. Juzga el desplazamiento por los intervalos, no por cuál muestra parece más limpia.',
+        },
+        {
           say: 'Cada estrella es más precisa, pero la muestra se eligió con la propia paralaje, lo que empuja la media en un sentido. Una respuesta precisa a una pregunta sesgada sigue sesgada.',
         },
         {
-          say: 'Los intervalos son de 2,316 a 2,332 y de 2,291 a 2,308 kpc: no se tocan.',
+          say: 'Compara el extremo superior de un intervalo con el inferior del otro, con tus dos lecturas: ¿se tocan?',
         },
       ],
     },
@@ -1975,8 +2075,8 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     {
       title: 'En qué sentido empuja un corte',
-      body: `La paralaje media de los miembros es 0,4303 mas con todos los cortes desactivados y 0,4349 mas con paralaje sobre error de al menos 10. La distancia baja de 2,324 a 2,299 kpc.`,
-      prompt: '¿Por qué el corte sube la paralaje media?',
+      body: `Lee la línea «Paralaje media de los miembros» con todos los cortes desactivados y otra vez con paralaje sobre error de al menos 10, y compara las dos medias.`,
+      prompt: '¿Por qué cambia la paralaje media al añadir el corte?',
       options: [
         'Las estrellas débiles están más lejos',
         'Las estrellas más brillantes tienen paralajes mayores',
@@ -1990,13 +2090,16 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
         'Una estrella con un error grande solo puede pasar el corte si su paralaje medida es alta; una cuya medición salió baja lo suspende. Las estrellas que quedan en el extremo débil son las altas, así que su media queda por encima de la paralaje verdadera del cúmulo. Los miembros están a una distancia, así que ni el brillo ni la distancia lo explican, y el punto cero se aplica una vez, por estrella.',
       misconceptions: [
         {
+          say: 'El brillo de una estrella no hace mayor ni menor su paralaje: los miembros comparten una paralaje verdadera, y un corte no puede acercar ni alejar el cúmulo. Cambia qué mediciones se conservan.',
+        },
+        {
           say: 'Estas estrellas son miembros de un cúmulo, a una distancia con una paralaje verdadera. El brillo de una estrella no cambia su distancia.',
         },
       ],
     },
     {
       title: 'El punto cero depende de las estrellas que se conservan',
-      body: `El punto cero es función de la magnitud, el color y la latitud de una estrella, así que su media sobre las estrellas conservadas depende de cuáles sean. Con todos los cortes desactivados el panel lee un punto cero medio de −0,0368 mas. Conserva solo las estrellas con paralaje sobre error de al menos 10 y léelo otra vez.`,
+      body: `El punto cero es función de la magnitud, el color y la latitud de una estrella, así que su media sobre las estrellas conservadas depende de cuáles sean. Lee el punto cero medio con todos los cortes desactivados, luego conserva solo las estrellas con paralaje sobre error de al menos 10 y léelo otra vez. Anota la segunda lectura.`,
       fields: [{ label: 'Punto cero medio de las estrellas usadas' }],
     },
     {
@@ -2096,7 +2199,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     {
       title: 'Un corte hecho antes de ver los datos',
-      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
+      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta investigación no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
       prompt: '¿Qué te dice eso de una muestra de un catálogo?',
       options: [
         'El paquete no es de Gaia',
@@ -2112,7 +2215,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     {
       title: 'Un paquete que no da distancia',
-      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. En la validación, el 80 por ciento de sus 1.570 estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
+      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta investigación; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
       prompt: '¿Por qué no se toma ninguna distancia de ella?',
       options: [
         'Sus estrellas están demasiado cerca para la paralaje',
@@ -2181,280 +2284,6 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
       ],
     },
   ],
-};
-
-// ---------------------------------------------------------------------------
-// Instructor materials
-// ---------------------------------------------------------------------------
-
-const CONTENT = {
-  'how-far-and-how-sure': {
-    topic:
-      'A Gaia parallax as a distance: a likelihood in one over the distance with a maximum at one over the corrected parallax, an interval that leans to the far side, a lower limit and no far end when the parallax is no larger than its error, no distance when it is not positive, a prior as a stated option with its sample assumptions, and the zero point as a stated offset',
-    difficulty:
-      'Introductory (one divided by the parallax, the interval, a parallax as large as its error, a negative parallax); majors (the relative error, the threshold of five, an interval with no far end, a speed from a proper motion, the bias of averaging one over a noisy parallax, a report sentence); upper (a prior and what it assumes, the zero point, a cluster’s distance with and without it, and the labels a distance needs)',
-    placement:
-      'In a unit on stellar distances or on Galactic structure, after the parallax and the distance ladder (The First Rung) and before a unit that uses Gaia samples (Cluster Membership by Motion, What Gaia does not see). The upper depth belongs in a statistics or data-analysis unit: the prior and the zero point are the investigation’s two assumptions.',
-    overview:
-      'Students set a parallax and an error and watch the likelihood of every distance. They predict where it peaks, read the distance with its interval, see why the interval leans, and meet the two cases that a bare one-over-p hides: a parallax as large as its error, which supports only a lower limit, and a negative one, which supports a likelihood and no distance. The majors depth fixes the threshold, reads an interval with no far end, takes a speed from a proper motion, and meets the bias of averaging one over a noisy parallax. The upper depth adds a prior and shows when it decides the answer, then the zero point and NGC 2420’s distance with and without it, and ends on the labels that distance needs.',
-    priorKnowledge: [
-      'Parallax as an angle that measures distance: one divided by the distance in kiloparsecs, in milliarcseconds',
-      'An uncertainty as a range a measurement is expected to fall in, and a 68 percent interval',
-      'For the upper depth: what a probability distribution is, and what it means that a model assumes something about a sample',
-    ],
-    keyConcepts: [
-      {
-        heading: 'A parallax is not a distance',
-        body: 'It is one divided by the distance, with an error. What it supports is a likelihood whose maximum is one over the corrected parallax; the interval is exactly one over (parallax plus k errors) to one over (parallax minus k errors) and so leans to the far side, and is open when the corrected parallax is not larger than k errors.',
-      },
-      {
-        heading: 'A point distance needs a signal',
-        body: 'The panel reports a point distance only where the corrected parallax is at least five times its error, a stated choice and not tuned to anything. Below it the answer is low-signal; at or below zero there is a likelihood and no distance, and so no velocity.',
-      },
-      {
-        heading: 'A prior is an option with assumptions, not a correction',
-        body: 'With a weak parallax the posterior is mostly the prior, and moves when the prior’s scale moves; with a strong one it barely does. The prior assumes the sample is complete in distance, which a cut on magnitude or on parallax over error breaks. No blanket correction is applied to any sample.',
-      },
-      {
-        heading: 'The zero point is a stated offset',
-        body: 'The catalog’s parallax is too small on average by an amount that depends on a star’s magnitude, color and latitude. The correction applied here is an independent reimplementation of Lindegren et al. (2021); its own uncertainty is not known here, so every distance with the correction has no systematic floor and says so.',
-      },
-    ],
-    features: [
-      {
-        name: 'The distance panel (gaia-distance)',
-        text: 'A parallax, an error, a zero-point offset, an optional prior with a scale length and a proper motion, all set by the student (it is not a Gaia star); the likelihood, the prior and the posterior drawn through the plot component; the corrected parallax over its error, what it supports, the distance and interval from the likelihood, the posterior where a prior is on, the prior’s stated assumptions, and the tangential speed with the distance’s interval.',
-      },
-      {
-        name: 'The sample panel (gaia-sample)',
-        text: 'Used in the upper depth for NGC 2420’s distance with and without the zero point (its cuts are the other investigation’s subject).',
-      },
-      {
-        name: 'Depth',
-        text: 'Quantitative: the relative error, the threshold, an interval with no far end, a speed, the inversion’s bias and a report sentence (a rubric with four criteria). Advanced: a prior, its scale, when the data win, what a prior assumes, the zero point, a cluster with and without it, and the sentence for a report (a rubric with four criteria).',
-      },
-      {
-        name: 'A model, validated before it was built',
-        text: 'The thresholds of the validation were committed before the kernel existed (GAIA_WORKFLOWS.md): the bias of one over the parallax against its closed form, an independent implementation as the oracle on ten stars, the coverage of the intervals at three signal levels, and a refusal for a negative parallax. One authentic leg, NGC 2420’s distance against published values, was NOT RUN.',
-      },
-    ],
-    misconceptions: [
-      {
-        claim:
-          'The distance is one divided by the parallax, with the error scaled the same way.',
-        response:
-          'One over the parallax is the maximum of the likelihood. The interval is not symmetric, and for a parallax no larger than its error it has no far end at all.',
-      },
-      {
-        claim:
-          'A negative parallax is a bad measurement and should be discarded.',
-        response:
-          'It is a measurement with noise. Discarding it cuts the noisy half of a sample and biases what is left; the panel keeps it as a likelihood with no distance.',
-      },
-      {
-        claim: 'A prior always improves a distance.',
-        response:
-          'It improves it only where it describes the sample. A prior with the wrong scale gave 68 percent intervals that covered 22 to 42 percent of the stars in the validation, and a cut on parallax over error breaks the prior’s completeness assumption.',
-      },
-      {
-        claim:
-          'The zero point is small enough to ignore, or has already been taken out.',
-        response:
-          'For NGC 2420’s members it moves the cluster’s distance from 2.555 to 2.324 kpc, more than 25 times the statistical half-width. The catalog’s parallaxes are not corrected, and the correction’s own uncertainty is not known here.',
-      },
-    ],
-    teachingNotes: [
-      'Every input of the distance panel is a number the student sets; no star is claimed. The cluster values in the upper depth are from the dataset and the validation (results.json), not from a literature table.',
-      'The point-distance threshold of five is stated, not derived. Show students that nothing happens at five: the maximum of the likelihood is the same at 4.9 as at 5.1, and only the wording changes.',
-      'The prior used is exponentially decreasing space density, so the prior on the distance is r squared times exp(−r over L), peaking at two L. Its scale length is the student’s to set; no value is claimed right. The panel states its sample assumptions beside it.',
-      'The zero point has no uncertainty of its own in the kernel (the paper’s statement of it was not in the material supplied), so no systematic floor is shown or invented; the distance of NGC 2420 says so each time it appears.',
-      'The distance of NGC 2420 is 2.324 kpc with a statistical interval of 2.316 to 2.332 kpc, members from proper motion alone at probability 0.9, a per-star zero point and a 3-sigma clip. Leg E1 of the validation, which would check it against a published Gaia-based catalog distance, was NOT RUN (Hunt and Reffert 2023 could not be fetched). The value is below every literature distance in the validation’s table, including the printed DR3 parallax’s lower end; the investigation says so and does not call it agreement.',
-    ],
-    discussion: [
-      'A catalog gives a star a parallax of 0.10 mas with an error of 0.10 mas. A colleague wants to put it on a map at 10 kpc. What would you put on the map instead?',
-      'Why is it more honest to keep a star with a negative parallax in a sample than to drop it? What does dropping it do to the mean?',
-      'When would you be comfortable choosing a prior scale length, and what would you need to know about the sample to defend it?',
-    ],
-    extensions: [
-      'Find the parallax at which a star with an error of 0.05 mas first has a point distance, and the distance that parallax gives (the threshold of five times the error).',
-      'With the prior on, find a parallax and an error at which doubling the scale length moves the posterior median by less than one percent, and say what that tells you about when to trust a prior.',
-    ],
-    assessment:
-      'Core: the prediction of where the likelihood peaks, the distance with its interval (2.5 kpc, 2.22 to 2.86), why the interval leans, what 0.10 mas with an error of 0.10 supports (a lower limit near 5 kpc), and what a negative parallax gives (a likelihood and no distance). Quantitative: the relative error of 12.5 percent, the threshold at 0.08 mas, the interval with no far end, a speed of 59.3 km/s and the inversion’s bias, and the report sentence. Advanced: the prior’s effect on a weak parallax and its absence on a strong one, what the prior assumes, the zero point’s shift of the distance, the cluster with and without it, and the sentence with its labels.',
-    modelNotes:
-      'js/kernels/galactic/astrometry.js (the likelihood, the interval, the prior, the status ladder), zeropoint.js and cuts.js, js/gaiaField.js, js/gaiaWidgets.js, GAIA_WORKFLOWS.md. The thresholds are tests/fixtures/gaia-workflows/thresholds.json, committed before the kernel existed; the numbers a step quotes about the validation are in results.json, and the sample is NGC 2420 from the dataset (version 1.1.0, CC BY-NC 3.0 IGO, ESA/Gaia/DPAC).',
-  },
-  'what-gaia-does-not-see': {
-    topic:
-      'A Gaia sample is what passed its cuts: a magnitude limit, a parallax-over-error minimum and RUWE, what each removes from NGC 2420’s stars, how the color-magnitude diagram changes, how the cluster’s distance moves with the cut, and what the panel’s cuts are not',
-    difficulty:
-      'Introductory (a cut and what it removes, the faint end of the diagram, parallax over error, a distance that moves); majors (overlapping cuts, the direction a cut on the measured parallax pushes, a zero point that depends on the stars kept, velocities at the cluster’s distance, answering a colleague); upper (completeness in distance, the diagram’s changed shape, cuts made before the data reached you, a dataset that gives no distance, and the sentence a methods section needs)',
-    placement:
-      'After Cluster Membership by Motion (which finds NGC 2420’s members) and How far, and how sure? (which says what a parallax supports), in a unit on survey samples, selection effects or data analysis. It pairs with the survey-design investigations, whose magnitude limits are the same idea in a different place.',
-    overview:
-      'Students open NGC 2420’s 993 Gaia stars and add cuts one at a time. They predict what a magnitude limit removes, read how many stars remain, see that the faint end of the main sequence goes, and then see that a cut on parallax over error is close to a cut on magnitude but also changes the distance: the cluster’s distance moves from 2.324 to 2.299 kpc, outside its statistical interval. The majors depth shows cuts that overlap, why a cut on the measured parallax pushes the mean one way, and that the zero point follows the stars kept. The upper depth asks what a cut does to completeness, to a diagram’s shape and to what a dataset already removed, and ends on the sentence a methods section needs.',
-    priorKnowledge: [
-      'A color-magnitude diagram and the main sequence, the turnoff and the giant branch (Cluster Membership by Motion)',
-      'Parallax as a measure of distance and what an error is (How far, and how sure?)',
-      'For the upper depth: what it means for a sample to be complete over a range',
-    ],
-    keyConcepts: [
-      {
-        heading: 'A sample is what passed its cuts',
-        body: 'The dataset holds the 993 stars of 1,048 brighter than G = 17.5 that had RUWE below 1.4; the panel adds a magnitude limit, a parallax-over-error minimum and a lower RUWE limit and says what each removes alone and in order. Cuts overlap, so the order matters for what a cut appears to do.',
-      },
-      {
-        heading: 'A cut changes the answer, not only the count',
-        body: 'Keeping stars by their measured parallax over error keeps high measurements and lowers the distance: with a minimum of ten the members’ mean parallax rises from 0.4303 to 0.4349 mas and the distance falls from 2.324 to 2.299 kpc, outside the first statistical interval. A precise sample is not a better one.',
-      },
-      {
-        heading: 'The diagram’s shape belongs to the sample',
-        body: 'A magnitude limit removes the faint end of the main sequence, so a luminosity function from the diagram stops at the limit. The cuts shown are the three a table carries, not Gaia’s own completeness, which is not built here.',
-      },
-    ],
-    features: [
-      {
-        name: 'The sample panel (gaia-sample)',
-        text: 'NGC 2420’s 993 stars from the Gaia dataset with cuts as controls, the color-magnitude diagram or the velocities of the members, what each cut removes alone and in order, the stars left and the members among them, the mean parallax, the distance with a statistical interval (no systematic floor) and the cluster’s velocities at its distance.',
-      },
-      {
-        name: 'Depth',
-        text: 'Quantitative: overlapping cuts, the direction of a cut’s push, the zero point under cuts, the velocity scatter and an answer to a colleague (a rubric with four criteria). Advanced: completeness in distance, the diagram’s shape, a cut made before the data, a dataset that gives no distance and the methods sentence (a rubric with four criteria).',
-      },
-      {
-        name: 'Validation',
-        text: 'The cuts were checked through the statistics kernel’s selection object against closed forms (legs S1 to S3 of GAIA_WORKFLOWS.md); the cluster’s distance is from the precise cluster dataset under a contract fixed before it was run; the rounded neighbourhood dataset is not used for a distance (leg E3).',
-      },
-    ],
-    misconceptions: [
-      {
-        claim:
-          'A cleaner sample, cut on parallax over error, gives a better distance.',
-        response:
-          'It gives a different one. The cut is on the measured parallax, so it keeps high measurements; in NGC 2420 the distance falls by more than three times the half-width of the first interval.',
-      },
-      {
-        claim:
-          'The stars removed by a magnitude limit were not in the cluster.',
-        response:
-          'They are in the cluster and not in the sample. A diagram or a count made from the sample falls to zero at the limit, whatever the cluster holds beyond it.',
-      },
-      {
-        claim: 'The cuts in the panel are Gaia’s own selection.',
-        response:
-          'They are three cuts that a table’s rows carry, applied to stars Gaia had already measured. Gaia’s own completeness (crowding, scanning, the thinning near the faint limit) is not modeled.',
-      },
-      {
-        claim: 'The data are what Gaia saw.',
-        response:
-          'The dataset had already dropped 55 stars with RUWE of 1.4 or more before any cut here. Every sample is the product of cuts made before it reached the student.',
-      },
-    ],
-    teachingNotes: [
-      'All numbers come from the dataset (993 stars, 55 dropped from 1,048 by its own query) and the cluster contract of leg E1: members from proper motion alone at probability 0.9, a per-star zero point, a 3-sigma clip, no systematic floor. The cuts are applied to those members after the fit, as the panel’s note says.',
-      'The cluster’s distance is 2.324 kpc with every cut off, with a statistical interval of 2.316 to 2.332 kpc, and no systematic floor. It has not been validated against a published catalog distance (E1 NOT RUN) and the panel and the investigations say so. The rounded neighbourhood dataset is not used for any distance (E3: 80 percent of its stars round by more than a tenth of their parallax error).',
-      'The direction of the move under a cut on parallax over error is what the panel computes; the investigation states the mechanism (a cut on the measured value keeps high measurements) without claiming the size of the effect for any other sample.',
-      'A RUWE limit of 1.1 removes 168 stars and leaves the distance at 2.325 kpc, unchanged. The removed stars are on average brighter than the kept ones; the investigation does not say why.',
-      'The velocity scatter includes the proper-motion errors, so it is an upper limit on the stars’ internal motion; the panel says so.',
-    ],
-    discussion: [
-      'You are asked for the cluster’s distance from stars with a parallax over error of at least 10. What do you tell the person who asked for the cut?',
-      'A magnitude limit removed the faint end of the diagram. What part of a cluster’s story can no longer be read from the sample, and what can?',
-      'List every cut that the stars in this panel passed before you moved a slider. Who made each one?',
-    ],
-    extensions: [
-      'Find the smallest parallax-over-error minimum at which the cluster’s statistical interval no longer overlaps the one with no cut, and say what that tells you about quoting such an interval.',
-      'Compare the mean zero point with the cuts on and off, and say why a single quoted value cannot stand in for the per-star correction.',
-    ],
-    assessment:
-      'Core: the prediction of half the dataset removed by G below 16, the counts at G below 15 (755 removed, 238 left), the faint end of the diagram, why parallax over error removes faint stars, and the two intervals that do not overlap (2.324 and 2.299 kpc). Quantitative: the overlap of cuts (189 alone, 5 after the limit), the direction of a cut’s push, the zero point under cuts, the velocity scatter, and the answer to a colleague. Advanced: completeness in distance, the diagram’s shape, the dataset’s own cut, the dataset that gives no distance, and the methods sentence with its labels.',
-    modelNotes:
-      'js/kernels/galactic/cuts.js (the cuts as selection objects, 154), astrometry.js (the cluster’s mean parallax and distance), zeropoint.js, js/gaiaField.js, js/gaiaWidgets.js, GAIA_WORKFLOWS.md. The dataset is gaia-dr3-ngc2420 version 1.1.0 (CC BY-NC 3.0 IGO, ESA/Gaia/DPAC; non-commercial). The cuts are the three a table carries, not a model of Gaia’s selection function.',
-  },
-};
-
-const FLOW = {
-  'how-far-and-how-sure': [
-    {
-      from: 'a-parallax-is-not-a-distance',
-      to: 'commit-to-a-distance',
-      text: 'A parallax is one over a distance with an error, not a distance. Students predict what a distance from one parallax looks like before the panel shows it.',
-    },
-    {
-      from: 'read-the-distance',
-      to: 'why-the-interval-leans',
-      text: 'The likelihood peaks at one over the parallax and its interval leans to the far side, which the panel draws.',
-    },
-    {
-      from: 'try-the-controls',
-      to: 'a-negative-parallax',
-      text: 'A parallax as large as its error supports a lower limit and no far end, and a negative one supports a likelihood and no distance.',
-    },
-    {
-      from: 'what-you-worked-out',
-      to: 'what-you-worked-out',
-      text: 'The summary: what a parallax supports at each signal level, and that nothing here was corrected beyond what the student set.',
-    },
-  ],
-  'what-gaia-does-not-see': [
-    {
-      from: 'a-sample-is-what-passed',
-      to: 'commit-to-a-cut',
-      text: 'A sample is what passed its cuts. Students predict how much of NGC 2420 a magnitude limit removes before the panel counts it.',
-    },
-    {
-      from: 'read-what-is-left',
-      to: 'which-stars-go',
-      text: 'A magnitude limit removes the faint end of the diagram, and the counts say how many stars each cut takes.',
-    },
-    {
-      from: 'a-cut-on-parallax-over-error',
-      to: 'the-distance-moves',
-      text: 'A cut on parallax over error removes faint stars and also moves the cluster’s distance outside its statistical interval.',
-    },
-    {
-      from: 'not-gaias-selection',
-      to: 'what-you-worked-out',
-      text: 'The cuts shown are three a table carries, not Gaia’s own completeness; the summary of what a cut does.',
-    },
-  ],
-};
-
-// The expectations are the core steps’ checked numbers; the deeper steps’ are in `assessment`.
-const EXPECTATIONS = {
-  'how-far-and-how-sure': {
-    'read-the-distance':
-      'A parallax of 0.40 mas with an error of 0.05 mas gives 2.5 kpc with a 68 percent interval of 2.22 to 2.86 kpc (within 0.05 and 0.04), prior off and no zero point.',
-    'when-it-is-too-faint':
-      'A parallax of 0.10 mas with an error of 0.10 supports a lower limit near 5 kpc with no far end, and not 10 kpc with an uncertainty.',
-  },
-  'what-gaia-does-not-see': {
-    'read-what-is-left':
-      'With G below 15 and every other cut off the cut removes 755 of the 993 stars and leaves 238.',
-    'the-distance-moves':
-      'The cluster’s distance is 2.324 kpc (statistical interval 2.316 to 2.332) with no cut and 2.299 kpc (2.291 to 2.308) with parallax over error at least 10: the intervals do not overlap, and neither has a systematic floor.',
-  },
-};
-
-const BANDS = {
-  'how-far-and-how-sure': {
-    core: 'short',
-    quantitative: 'medium',
-    advanced: 'long',
-  },
-  'what-gaia-does-not-see': {
-    core: 'short',
-    quantitative: 'medium',
-    advanced: 'medium',
-  },
-};
-
-/** The guides, flows, expectations and time bands of the lessons above. */
-export const INSTRUCTOR = {
-  content: CONTENT,
-  flow: FLOW,
-  expectations: EXPECTATIONS,
-  bands: BANDS,
 };
 
 /** The Spanish shadows by lesson id (what instructorLocale.js spreads). */

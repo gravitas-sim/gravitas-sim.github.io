@@ -21,10 +21,10 @@ import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js
 import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
-import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
+import { INSTRUCTOR as IMAGING } from './investigations/imaging-guides.js';
 import { INSTRUCTOR as JOINT } from './investigations/joint-sequence.js';
 import { INSTRUCTOR as OCCURRENCE } from './investigations/occurrence-sequence.js';
-import { INSTRUCTOR as GAIA } from './investigations/gaia-sequence.js';
+import { INSTRUCTOR as GAIA } from './investigations/gaia-instructor.js';
 import { INSTRUCTOR as VARIABLES_II } from './investigations/variables-ii-sequence.js';
 import { INSTRUCTOR as STELLAR } from './investigations/stellar-sequence.js';
 import { INSTRUCTOR as EXOPLANET } from './investigations/exoplanet-sequence.js';
@@ -61,22 +61,22 @@ export default {
     ...EXOPLANET.expectations,
     ...TTV.expectations,
     'the-suns-motion': {
-      'measure-the-sun':
-        'Within 100 pc against the mean of the stars the Sun reads U about 10.5, V about 21.9 and W about 9.1 km/s (489 stars). The validator accepts 10.5 and 9.1 within 1.5 and 21.9 within 2.',
-      'measure-farther':
-        'Within 1,000 pc U reads 9.74 with an uncertainty of 1.03 km/s (1,570 stars); accepted within 1 and 0.3.',
-      'record-both-frames':
-        'At 100 pc V is 3.77 km/s with the Strömberg correction and 12.24 with the Schönrich LSR, which the instrument adopts rather than measures. Accepted within 0.5 and 0.3. Either answer to the next step is acceptable if it is stated as an assumption.',
+      'read-the-mean-cross':
+        'Within 100 pc against the mean of the stars the blue cross sits at about (−10.5, −21.9) km/s, read from the axes to within 8; the Sun reads U about 10.5, V about 21.9 and W about 9.1 km/s (489 stars), the opposite sign to the cross. Accepted within 1.5, 2 and 1.5. A student who enters the stars’ sign is told the Sun’s motion is minus the stars’ mean; one who takes V in another frame is sent back to the frame control.',
+      'choose-two-samples':
+        'The student chooses two limits and takes U, its uncertainty and the star count at each. Accepted when the smaller sample holds at least 50 stars, the larger holds at least half as many again, and the larger has the smaller uncertainty. At 100 pc U is 10.48 ± 1.72 (489 stars); at 1,000 pc 9.74 ± 1.03 (1,570 stars). The uncertainty is the scatter over the square root of the count.',
+      'read-both-frames':
+        'At 100 pc V is 3.77 km/s with the Strömberg correction and 12.24 with the Schönrich LSR, which the instrument adopts rather than measures. Accepted within 0.5 and 0.3; the page works out the gap (8.5 km/s). Either answer to the later step is acceptable if it is stated as an assumption.',
     },
     'the-rotating-disk': {
       'measure-a-and-b':
-        'With the weighted fit A is 14.5 ± 2.6 and B is −15.2 ± 1.8 km/s/kpc; each accepted within 1.',
-      'speed-at-the-sun':
-        '(A − B) × 8.3 kpc = 247 km/s, accepted within 5; the uncertainty is about 26 km/s, so 244 km/s from the curve agrees.',
+        'With the weighted fit A is 14.5 ± 2.6 and B is −15.2 ± 1.8 km/s/kpc; each accepted within 1. The instrument opens with all stars counted alike (A about −1.9, B about −7.9); the student chooses the setting whose curve follows the points.',
+      'fit-by-hand':
+        'A stars-only fit by hand with the halo speed at 0: reduced chi-square above 48 (any fit better than the best bounded one has a halo or a disk above 8 × 10^10) and below 140 (better than the opening guess); disk mass at most 8.',
       'fit-stars-only':
         'Stars only, disk bounded at 8 × 10^10: reduced chi-square about 50 (within 5) and the disk at its bound, 8.0 (within 0.3).',
-      'fit-with-a-halo':
-        'With a halo the reduced chi-square is 4.79 (within 0.5) and the halo’s far speed 254 km/s (within 10).',
+      'read-the-halo-fit':
+        'With a halo the reduced chi-square is 4.79 (within 0.5), the halo’s far speed 254 km/s (within 10) and the total at 8.3 kpc 270 km/s (within 5), which runs 26 km/s above the 244 adopted for the Sun.',
     },
     'cluster-membership': {
       'measure-the-cluster':
@@ -865,22 +865,23 @@ export default {
         'Hubble’s 24 nebulae: slope 423.9 (within 3) and error 42 (within 2.5).',
       'a-modern-sample':
         'Supernovae to z = 0.1: 197 objects and slope 66.33 (within 0.3).',
-      'further-out':
-        'Supernovae to z = 0.5: 955 objects and slope 59.35 (within 0.3).',
+      'scan-the-range':
+        'Five supernova ranges the student chooses, spread at least 0.25 in z; the slope falls from about 66.7 (z up to 0.05) to 59.35 (z up to 0.5). Checked: five different ranges, all on the supernovae, and a fall of more than 3.',
     },
     'standard-candles': {
       'the-sample': '1,829 supernovae and chi-square 1688 (within 2).',
-      'a-calibration-error':
-        '0.10 mag: implied H0 66.85 (within 0.15) and 4.5 percent per 0.1 mag (within 0.1).',
+      'a-calibration-shift':
+        'Four shifts the student chooses (not zero, at least 0.2 mag apart): implied H0 is 70 × 10^(−shift ÷ 5), for example 66.85 at 0.10 and 63.84 at 0.20; the chi-square of the curve is the same at every shift; about 4.5 percent per 0.1 mag (accepted 3.9 to 5).',
     },
     'the-shape-of-expansion': {
-      'a-matter-only-universe':
-        'Ωm = 1: chi-square 3303 (within 4) and 1615 above the best fit (within 4).',
-      'the-best-fit':
-        'Ωm 0.361 (within 0.003), interval 0.349 to 0.372 (each within 0.003).',
+      'matter-only-fit': 'Ωm = 1: chi-square 3303 (within 4), taken at Ωm = 1.',
+      'scan-for-the-best-fit':
+        'Five readings at five different Ωm spread over at least 0.15, the lowest not at either end (for example 1718.8 at 0.30, 1688.8 at 0.35, 1687.9 at 0.36, 1688.6 at 0.37, 1812.4 at 0.50), the student’s best between the readings either side of the lowest and a range that no reading contradicts (a reading inside it more than 1.5 above the lowest, or one outside it within 0.7 of the lowest, is refused). The best fit is 0.361, 0.349 to 0.372.',
+      'compare-with-the-printed-fit':
+        'The printed best fit 0.361 (within 0.003) taken, and the student’s own best: inside 0.349 to 0.372 passes, within 0.05 of 0.361 passes with a note on the scan’s step, farther is refused.',
       'the-usual-value': 'Ωm = 0.30: 30.9 above the best fit (within 0.4).',
-      'the-degeneracy-check':
-        'Ωm 0.36, 0.15 mag: chi-square 1687.9 (within 2) and implied H0 65.33 (within 0.2).',
+      'scan-at-a-shift':
+        'A shift at least 0.05 mag from zero, held for three readings at three values of Ωm (one at the best found, one below, one above): the chi-square is lowest at the middle one and equals the unshifted reading at each Ωm. A shift moved between readings, or a middle value that is not the lowest, is refused.',
     },
     'where-galaxies-live': {
       'the-near-sample':
@@ -888,8 +889,10 @@ export default {
       'the-whole-strip':
         'z ≤ 0.12: 2911 galaxies and a farthest of 499.7 Mpc (within 2).',
       'the-clumping': 'Variance over mean 9.79 (within 0.2).',
-      'the-thinning':
-        'Near shell 15,800 (within 120) and far shell 4,860 (within 40) per million cubic Mpc.',
+      'densities-and-counts':
+        'Near shell 15,800 per million cubic Mpc from 92 galaxies and far shell 4,860 from 217, at Ωm 0.3; the scatter of each density is 100 ÷ √N percent, 10.4 and 6.8 (within 6 percent of themselves); the square root of the count itself is refused with a note.',
+      'how-far-can-it-be-seen':
+        'The student chooses M and gives d = 10^((17.77 − M − 25) ÷ 5) Mpc (within 4 percent), for example 226 Mpc for M = −19; an M whose distance lies outside 125 to 300 Mpc is told so; a distance in parsecs and a sign error are named.',
     },
     'bending-light': {
       'the-suns-limb':
@@ -930,8 +933,8 @@ export default {
         'Dark current 0.100 electron a second (within 0.01) and 12 electrons in 120 s (within 1.5).',
       'the-flat':
         'Corner 76.2 percent of the center (within 2) and gain 1.52 (within 0.08).',
-      'what-the-flat-does':
-        'Star B raw 47,300 electrons (within 500) and calibrated 54,080 (within 900); the truth is 53,988.',
+      'star-b-by-calibration':
+        'Star B raw 47,300 electrons (within 1,000) and in the calibration the student chose 54,080 (within 900); a choice that stops at the bias or the dark leaves it near 47,000, about 12 percent low; the truth is 53,988.',
       'cosmic-rays':
         '4 cosmic-ray pixels flagged and 13 saturated, both exactly.',
     },

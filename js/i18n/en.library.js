@@ -137,6 +137,8 @@ export const EN_LIBRARY = {
     'A sequence is a short run of investigations in a good order. A course is a term of work, in units.',
   'lib.pathway.seq': 'Sequence of {n}',
   'lib.pathway.course': 'Course',
+  'lib.seq.progress': '{done} of {total} finished.',
+  'lib.seq.next': 'Next: {title}.',
   'lib.tier.deeper': 'In depth',
   'lib.topics.title': 'Topics',
   'lib.topics.note':

@@ -627,6 +627,31 @@ test.describe('every link on a Library view is a 24 px target', () => {
   }
 });
 
+test.describe('a sequence shows its order', () => {
+  for (const seq of LIBRARY.sequences) {
+    test(`${seq.id}: every item is numbered and a line says where the reader is`, async ({
+      page,
+    }) => {
+      await openLibrary(page, `?sequence=${seq.id}&group=sequence`);
+      const items = page.locator(`#libResults ol[data-seq="${seq.id}"] > li`);
+      await expect(items).toHaveCount(seq.entries.length);
+      const positions = await items.evaluateAll(lis =>
+        lis.map(li => Number(li.style.getPropertyValue('--pos')))
+      );
+      expect(positions).toEqual(seq.entries.map((_, i) => i + 1));
+      await expect(
+        page.locator(
+          `#libResults section:has(ol[data-seq="${seq.id}"]) .lib-seqline`
+        )
+      ).toContainText(`0 of ${seq.entries.length} finished.`);
+      const shown = await items
+        .first()
+        .evaluate(li => getComputedStyle(li, '::before').content);
+      expect(shown).toBe('counter(seqn)');
+    });
+  }
+});
+
 test.describe('the one resume record', () => {
   test('a card opened from a sequence is noted with its pathway, and the next context is left', async ({
     page,

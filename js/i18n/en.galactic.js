@@ -10,7 +10,7 @@ export const EN_GALACTIC = {
   'galW.row.source': 'What this is',
   'galW.sm.title': 'The Sun’s motion',
   'galW.sm.note':
-    'Gaia DR3 stars with a radial velocity, each turned into a velocity (U toward the Galactic center, V in the direction of rotation, W toward the north Galactic pole). The Sun’s motion is minus the mean velocity of the stars you keep.',
+    'Gaia DR3 stars with a radial velocity, each turned into a velocity (U toward the Galactic center, V in the direction of rotation, W toward the north Galactic pole). The Sun’s motion is measured against the stars you keep.',
   'galW.sm.control.maxPc': 'Use stars closer than',
   'galW.sm.control.frame': 'Measure the Sun’s V against',
   'galW.sm.control.view': 'Picture',
@@ -31,6 +31,7 @@ export const EN_GALACTIC = {
     'Measured: Gaia DR3 astrometry and radial velocities (ESA/Gaia/DPAC)',
   'galW.sm.row.n': 'Stars used',
   'galW.sm.row.U': 'Sun’s U (toward the Galactic center)',
+  'galW.sm.row.errU': 'Uncertainty of U',
   'galW.sm.row.V': 'Sun’s V (direction of rotation)',
   'galW.sm.row.W': 'Sun’s W (toward the north Galactic pole)',
   'galW.sm.row.speed': 'Speed',
@@ -39,8 +40,7 @@ export const EN_GALACTIC = {
   'galW.sm.row.sigmaU': 'Stars’ velocity dispersion σ_U',
   'galW.sm.row.lag': 'Strömberg lag, σ_U² ÷ 80 km/s',
   'galW.sm.row.frame': 'V is measured against',
-  'galW.sm.about.stars':
-    'the mean of the stars kept, which lag the Galaxy’s rotation',
+  'galW.sm.about.stars': 'the mean of the stars kept',
   'galW.sm.about.stromberg':
     'the local standard of rest, taking the stars’ lag from their own dispersion (about 4 km/s)',
   'galW.sm.about.schonrich':
@@ -78,12 +78,10 @@ export const EN_GALACTIC = {
   'galW.rd.row.A': 'Oort A',
   'galW.rd.row.B': 'Oort B',
   'galW.rd.row.omega': 'A − B, the angular speed of the local circular orbit',
-  'galW.rd.row.v0': 'Circular speed at the Sun, (A − B) × 8.3 kpc',
+  'galW.rd.row.v0': 'Circular speed at the Sun',
   'galW.rd.row.weight': 'The fit',
-  'galW.rd.about.distance':
-    'weights each star by 1 ÷ parallax², because the nearest stars scatter most in these units',
-  'galW.rd.about.none':
-    'weights every star alike, so the nearest stars, with the largest scatter, dominate',
+  'galW.rd.about.distance': 'weights each star by 1 ÷ parallax²',
+  'galW.rd.about.none': 'weights every star alike',
   'galW.rd.value.curve':
     'Measured: published rotation-curve points, three sets cited in the data package (this is the R0 = 8.3 kpc set). The curves are a model.',
   'galW.rd.row.points': 'Points (2 to 25 kpc)',
@@ -94,6 +92,7 @@ export const EN_GALACTIC = {
   'galW.rd.row.atSun': 'At 8.3 kpc',
   'galW.rd.value.atSun':
     'model {total} km/s: stars and gas {visible}, halo {halo}',
+  'galW.rd.row.share': 'Halo’s share of v² at 8.3 kpc',
   'galW.rd.row.how': 'The model',
   'galW.rd.value.how':
     'A bulge fixed at 1.5 × 10¹⁰ M☉, an exponential disk, and a halo of constant speed far out. Errors are floored at 3 km/s. The disk is bounded at 8 × 10¹⁰ M☉ in the fits, since a disk with no bound can fit the curve alone and explain nothing.',

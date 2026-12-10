@@ -179,3 +179,23 @@ test.describe('the 3-D diagnostics page', () => {
     }
   });
 });
+
+test.describe('the 3-D diagnostics page points to its lab', () => {
+  for (const locale of ['en', 'es']) {
+    test(`it says what it checks and links to the lab (${locale})`, async ({
+      page,
+    }) => {
+      await openPage(page, locale);
+      const row = page.locator('.lb-checks-what');
+      await expect(row).toBeVisible();
+      const link = row.locator('a[href="/3d/"]');
+      await expect(link).toHaveCount(1);
+      await link.click();
+      await expect(page).toHaveURL(/\/3d\/$/);
+      // And the lab links back to this page.
+      await expect(
+        page.locator('main a[href="/lab3d/"]').first()
+      ).toBeVisible();
+    });
+  }
+});

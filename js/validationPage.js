@@ -287,12 +287,7 @@ function paintExact(checks) {
  * @param {Array} checks - Every check
  */
 function paintGroups(checks) {
-  const groups = [];
-  for (const c of checks) {
-    let g = groups.find(x => x.name === c.group);
-    if (!g) groups.push((g = { name: c.group, rows: [] }));
-    g.rows.push(c);
-  }
+  const groups = groupChecks(checks);
 
   $('valGroups2').innerHTML = groups
     .map(g => {
@@ -350,6 +345,77 @@ function paintGroups(checks) {
         </section>`;
     })
     .join('');
+}
+
+/**
+ * The checks by area, in the order the suite lists them. The tables and the
+ * contents list are built from this one grouping, so they cannot disagree.
+ *
+ * @param {Array} checks - Every check
+ * @returns {Array<{name: string, rows: Array}>} The areas
+ */
+function groupChecks(checks) {
+  const groups = [];
+  for (const c of checks) {
+    let g = groups.find(x => x.name === c.group);
+    if (!g) groups.push((g = { name: c.group, rows: [] }));
+    g.rows.push(c);
+  }
+  return groups;
+}
+
+/** A bilingual span pair, for the few strings this page writes in both languages. */
+const both = (en, es) =>
+  `<span class="gs-en">${en}</span><span class="gs-es" lang="es">${es}</span>`;
+
+/**
+ * The list of areas in the contents: one link to each area table, with its
+ * number of checks. At 768 px and above it is an open list in columns; below
+ * that it is one closed disclosure, because it is navigation and every area
+ * stays in the page.
+ *
+ * @param {Array} checks - Every check
+ */
+function paintAreaToc(checks) {
+  const el = $('areas-contents');
+  if (!el) return;
+  const groups = groupChecks(checks);
+  const items = groups
+    .map(
+      g =>
+        `<li><a href="#g-${esc(slug(g.name))}">${esc(g.name)}</a> <span class="val-toc-n">${g.rows.length}</span></li>`
+    )
+    .join('');
+  const head = both(`Areas (${groups.length})`, `Áreas (${groups.length})`);
+  el.innerHTML = `
+    <div class="doc-toc-wide val-areas-wide">
+      <h3>${head}</h3>
+      <ul>${items}</ul>
+    </div>
+    <div class="doc-toc-narrow">
+      <details class="ui-disclosure">
+        <summary>${head}</summary>
+        <ul>${items}</ul>
+      </details>
+    </div>`;
+}
+
+/**
+ * The pass count and date under the three tasks, from the same results the
+ * page shows.
+ *
+ * @param {object} data - The suite output
+ * @param {boolean} live - True when produced by a run in this tab
+ */
+function paintNow(data, live) {
+  const el = $('valNow');
+  if (!el) return;
+  const total = data.checks.length;
+  const when = live ? null : data.generatedAt || null;
+  el.innerHTML = both(
+    `${data.passed} of ${total} checks pass. ${live ? 'Run just now in this tab.' : `Last run ${esc(when || 'on an unknown date')}.`}`,
+    `${data.passed} de ${total} comprobaciones pasan. ${live ? 'Ejecutado ahora mismo en esta pestaña.' : `Última ejecución: ${esc(when || 'fecha desconocida')}.`}`
+  );
 }
 
 /**
@@ -420,6 +486,8 @@ function render(data, live = false) {
   paintChart(data.checks);
   paintExact(data.checks);
   paintGroups(data.checks);
+  paintAreaToc(data.checks);
+  paintNow(data, live);
   paintFilters(data.checks);
   // The table is painted after the page loads, so a link to one area waits.
   if (!live && location.hash) $(location.hash.slice(1))?.scrollIntoView();

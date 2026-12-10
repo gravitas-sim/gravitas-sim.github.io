@@ -28,6 +28,7 @@ export const ES_COSMOLOGY = {
   'cosW.h.row.n': 'Objetos en el ajuste',
   'cosW.h.row.h0': 'Pendiente por el origen (constante de Hubble)',
   'cosW.h.row.h0line': 'Pendiente con ordenada libre',
+  'cosW.h.row.sigma': 'Error de la pendiente',
   'cosW.h.row.times': 'Pendiente entre 70 km/s/Mpc',
   'cosW.h.row.how': 'Cómo leerlo',
   'cosW.h.value.how.0':
@@ -87,7 +88,11 @@ export const ES_COSMOLOGY = {
     'Varianza entre media de los recuentos por celda (1 si no hay agrupación)',
   'cosW.w.row.near': 'Galaxias por 10^6 Mpc cúbicos, de 100 a 125 Mpc',
   'cosW.w.row.far': 'Galaxias por 10^6 Mpc cúbicos, de 300 a 325 Mpc',
+  'cosW.w.row.nearN': 'Galaxias contadas, de 100 a 125 Mpc',
+  'cosW.w.row.farN': 'Galaxias contadas, de 300 a 325 Mpc',
+  'cosW.w.row.nearV': 'Varianza entre media, de 100 a 125 Mpc',
+  'cosW.w.row.farV': 'Varianza entre media, de 300 a 325 Mpc',
   'cosW.w.row.how': 'Cómo leerlo',
   'cosW.w.value.how':
-    'Las galaxias se reúnen en paredes y vacíos. El sondeo solo ve galaxias más brillantes que un límite, así que a gran distancia solo cuenta las más brillantes y la densidad cae: ese adelgazamiento es un efecto de selección, no un vacío.',
+    'Las galaxias se reúnen en paredes y vacíos. El sondeo solo ve galaxias más brillantes que un límite, así que a gran distancia solo cuenta las más brillantes, y eso solo ya hace que la densidad que encuentra caiga con la distancia. Esta franja no guarda el brillo de cada galaxia, así que no puede decir cuánto de una caída es estructura real.',
 };

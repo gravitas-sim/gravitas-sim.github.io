@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-61 short-answer steps in 50 lessons; 61 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+62 short-answer steps in 50 lessons; 62 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -53,24 +53,25 @@ after its reveal and never prints an authored answer.
 | plan-a-night | 9 | write-the-plan |  |  | 4 | dark-hours (2), what-the-moon-costs (2) | predict-the-dark (revealed at dark-hours) |
 | lines-and-motion | 10 | one-sentence |  |  | 2 | measure-one-shift (2) | predict-the-shift (revealed at measure-one-shift) |
 | what-a-spectrum-is-made-of | 7 | why-cool-absorbs |  |  | 2 | measure-two-clouds (2) | predict-the-cloud (revealed at measure-two-clouds) |
-| the-suns-motion | 9 | state-the-assumption |  |  | 7 | measure-the-sun (3), measure-farther (2), record-both-frames (2) | predict-the-mean (revealed at measure-the-sun) |
-| the-rotating-disk | 11 | say-what-it-assumes |  |  | 7 | measure-a-and-b (2), speed-at-the-sun (1), fit-stars-only (2), fit-with-a-halo (2) | predict-the-shape (revealed at measure-a-and-b), predict-stars-alone (revealed at fit-stars-only) |
+| the-suns-motion | 6 | which-sample |  |  | 11 | read-the-mean-cross (5), choose-two-samples (6) | predict-the-mean (revealed at why-v-is-big) |
+| the-suns-motion | 11 | state-the-assumption |  |  | 13 | read-the-mean-cross (5), choose-two-samples (6), read-both-frames (2) | predict-the-mean (revealed at why-v-is-big), predict-which-frame (revealed at the-lsr-problem) |
+| the-rotating-disk | 13 | say-what-it-assumes |  |  | 9 | measure-a-and-b (2), fit-by-hand (2), fit-stars-only (2), read-the-halo-fit (3) | predict-the-wave (revealed at measure-a-and-b), predict-stars-alone (revealed at fit-stars-only) |
 | cluster-membership | 10 | one-sentence |  |  | 7 | measure-the-cluster (3), move-the-threshold (2), read-the-distance (2) | predict-the-clump (revealed at measure-the-cluster) |
 | who-gets-counted | 9 | a-count-is-not-a-census |  |  | 8 | count-a-shallow-survey (2), count-a-deep-survey (2), how-far-can-it-see (2), the-average-star (2) | predict-what-is-missed (revealed at count-a-shallow-survey) |
 | why-the-bright-ones-win | 9 | say-what-follows |  |  | 6 | measure-the-shells (2), standard-candles (2), a-second-bias (2) | predict-the-shells (revealed at measure-the-shells) |
 | the-completeness-curve | 9 | state-the-residual |  |  | 8 | raw-against-truth (2), correct-the-fade (2), when-it-cannot-help (2), the-catalog-own-magnitudes (2) | predict-the-raw-count (revealed at raw-against-truth) |
-| what-is-a-measurement | 11 | what-you-would-report |  |  | 10 | read-the-spread (2), the-standard-error (2), twenty-marks (2), reveal-the-truth (2), a-blurrier-star (2) | predict-the-marks (revealed at read-the-spread), predict-more-marks (revealed at twenty-marks), predict-the-truth (revealed at reveal-the-truth) |
+| what-is-a-measurement | 12 | what-you-would-report |  |  | 11 | read-the-spread (2), the-standard-error (2), marks-to-a-target (3), reveal-the-truth (2), a-blurrier-star (2) | predict-the-marks (revealed at read-the-spread), predict-more-marks (revealed at marks-to-a-target), predict-the-truth (revealed at reveal-the-truth), predict-the-blurrier-star (revealed at a-blurrier-star) |
 | what-does-plus-minus-claim | 12 | what-would-prove-it-wrong |  |  | 11 | coverage-at-one-sigma (2), coverage-at-two-sigma (2), biased-coverage (2), an-asymmetric-interval (2), the-symmetric-shortcut (1), upper-limit-coverage (2) | predict-one-sigma (revealed at coverage-at-one-sigma), predict-the-biased-instrument (revealed at biased-coverage), predict-the-upper-limit (revealed at upper-limit-coverage) |
-| when-the-method-must-refuse | 12 | what-would-you-refuse |  |  | 11 | try-a-mass (2), try-a-small-mass (2), the-lower-limit (2), fit-the-line (3), a-model-that-fits (2) | predict-the-mass (revealed at try-a-mass), predict-the-line (revealed at fit-the-line) |
+| when-the-method-must-refuse | 13 | what-would-you-refuse |  |  | 11 | try-a-mass (2), try-a-small-mass (2), the-lower-limit (2), fit-the-line (3), a-model-that-fits (2) | predict-the-mass (revealed at try-a-mass), predict-the-line (revealed at fit-the-line), predict-the-parabola (revealed at a-model-that-fits) |
 | measuring-the-moon | 9 | what-would-change-it |  |  | 6 | mark-the-disc-width (2), a-pair-that-stops-short (2), measure-the-plain (1), squeezed-at-the-plain (1) | predict-the-scale (revealed at mark-the-disc-width), predict-the-plain (revealed at measure-the-plain) |
 | how-far-is-that-star | 9 | say-what-relative-means |  |  | 7 | the-shift (2), a-straight-line-fails (2), the-parallax (3) | predict-the-shift (revealed at the-shift), predict-a-straight-line (revealed at a-straight-line-fails) |
 | a-binary-stars-orbit | 8 | say-what-the-sum-needs |  |  | 6 | the-elliptical-fit (3), the-mass-sum (3) | predict-the-shape (revealed at a-circle-first) |
 | ios-fire | 6 | two-interiors-one-heat |  |  | 6 | heating-at-two-eccentricities (2), find-the-interiors (4) | double-predict (revealed at what-doubling-did) |
 | propose-an-observation | 3 | justify-the-plan |  |  | 7 | propose-a-plan (7) | none |
 | the-sky-background | 11 | a-sky-the-library-does-not-have | yes |  | 9 | the-best-aperture (3), two-magnitudes-brighter (2), the-moon-on-two-stars (4) | predict-the-moon (revealed at two-magnitudes-brighter), predict-the-moon-cost (revealed at the-moon-on-two-stars) |
-| coordinates-and-time | 7 | in-your-words | yes |  | 7 | earlier-each-night (2), compute-the-crossing (3), the-gap-to-the-panel (2) | none |
-| a-night-at-the-telescope | 11 | what-could-go-wrong | yes |  | 15 | station-when (3), station-expose (2), choose-and-expose (3), station-calibrate (3), take-your-frame (4) | predict-the-limit (revealed at station-expose), predict-the-measure (revealed at which-term-dominates) |
-| from-photons-to-a-number | 8 | the-number-you-would-report | yes |  | 4 | the-calibration-term (2), halve-it (2) | none |
+| coordinates-and-time | 7 | in-your-words | yes |  | 4 | earlier-each-night (2), from-sidereal-time-to-crossing (2) | none |
+| a-night-at-the-telescope | 10 | what-could-go-wrong | yes |  | 10 | station-when (3), station-expose (2), station-calibrate (3), station-measure (2) | predict-the-limit (revealed at station-expose) |
+| from-photons-to-a-number | 9 | the-number-you-would-report | yes |  | 6 | the-counts (2), the-calibration-term (2), halve-it (2) | none |
 | one-planet-every-method | 5 | record-density |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
 | one-planet-every-method | 7 | record-verdict |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
 
@@ -96,8 +97,8 @@ compare a number the student committed with the one they read.
 | the-expanding-universe | 2 | 0 |
 | standard-candles | 1 | 0 |
 | the-shape-of-expansion | 2 | 0 |
-| where-galaxies-live | 2 | 0 |
-| what-a-ccd-records | 1 | 0 |
+| where-galaxies-live | 1 | 0 |
+| what-a-ccd-records | 2 | 0 |
 | signal-noise-and-exposure | 1 | 0 |
 | a-variable-star-from-frames | 1 | 0 |
 | the-beat-of-a-star | 2 | 0 |
@@ -144,12 +145,12 @@ compare a number the student committed with the one they read.
 | how-old-is-this-white-dwarf | 1 | 0 |
 | from-star-to-remnant | 1 | 0 |
 | planet-or-not | 1 | 0 |
-| why-we-cannot-see-earth | 1 | 0 |
+| why-we-cannot-see-earth | 3 | 0 |
 | architectures | 1 | 0 |
 | what-is-it-made-of | 1 | 0 |
 | how-many-earths | 1 | 0 |
 | how-far-and-how-sure | 1 | 0 |
-| what-gaia-does-not-see | 1 | 0 |
+| what-gaia-does-not-see | 2 | 0 |
 | the-metallicity-term | 1 | 0 |
 | the-clock-that-drifts | 1 | 0 |
 | deep-or-wide | 1 | 0 |

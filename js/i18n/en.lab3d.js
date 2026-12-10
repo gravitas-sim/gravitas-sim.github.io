@@ -7,8 +7,11 @@
 export const EN_LAB3D = {
   'lab3d.doc.title': '3-D dynamics diagnostics | Gravitas',
   'lab3d.title': '3-D dynamics diagnostics',
+  'lab3d.what':
+    'This page checks the 3-D kernel against its reference problems and reports numbers and plots only. To run and view a system, use the lab:',
+  'lab3d.toLab': 'The 3-D lab',
   'lab3d.intro':
-    'The 3-D small-N kernel, run in a Worker of its own: the reference problems it is validated against, any system file, and how fast it runs here. Numbers and plain plots only; this is a diagnostic page, not a student view.',
+    'The 3-D small-N kernel, run in a Worker of its own: the reference problems it is validated against, any system file, and how fast it runs here.',
   'lab3d.lang': 'Language',
   'lab3d.docs': 'How the kernel works (LAB3D.md)',
   'lab3d.run.heading': 'Run',

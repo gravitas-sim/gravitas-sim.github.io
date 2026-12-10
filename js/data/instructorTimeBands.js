@@ -82,10 +82,10 @@ import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js
 import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
-import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
+import { INSTRUCTOR as IMAGING } from './investigations/imaging-guides.js';
 import { INSTRUCTOR as JOINT } from './investigations/joint-sequence.js';
 import { INSTRUCTOR as OCCURRENCE } from './investigations/occurrence-sequence.js';
-import { INSTRUCTOR as GAIA } from './investigations/gaia-sequence.js';
+import { INSTRUCTOR as GAIA } from './investigations/gaia-instructor.js';
 import { INSTRUCTOR as VARIABLES_II } from './investigations/variables-ii-sequence.js';
 import { INSTRUCTOR as STELLAR } from './investigations/stellar-sequence.js';
 import { INSTRUCTOR as EXOPLANET } from './investigations/exoplanet-sequence.js';
@@ -190,7 +190,11 @@ export const LESSON_BANDS = Object.freeze({
     quantitative: 'medium',
     advanced: 'long',
   },
-  'the-suns-motion': { core: 'medium', quantitative: 'long', advanced: 'long' },
+  'the-suns-motion': {
+    core: 'medium',
+    quantitative: 'medium',
+    advanced: 'long',
+  },
   'the-rotating-disk': {
     core: 'medium',
     quantitative: 'long',
@@ -230,7 +234,7 @@ export const LESSON_BANDS = Object.freeze({
   'where-galaxies-live': {
     core: 'short',
     quantitative: 'medium',
-    advanced: 'medium',
+    advanced: 'long',
   },
   'what-a-ccd-records': {
     core: 'short',

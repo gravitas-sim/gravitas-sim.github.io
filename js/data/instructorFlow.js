@@ -20,10 +20,10 @@ import { INSTRUCTOR as MASSES } from './investigations/binary-masses-sequence.js
 import { INSTRUCTOR as ACTIVITY } from './investigations/stellar-activity-guides.js';
 import { INSTRUCTOR as REMNANTS } from './investigations/remnants-sequence.js';
 import { INSTRUCTOR as VETTING } from './investigations/vetting-sequence.js';
-import { INSTRUCTOR as IMAGING } from './investigations/imaging-sequence.js';
+import { INSTRUCTOR as IMAGING } from './investigations/imaging-guides.js';
 import { INSTRUCTOR as JOINT } from './investigations/joint-sequence.js';
 import { INSTRUCTOR as OCCURRENCE } from './investigations/occurrence-sequence.js';
-import { INSTRUCTOR as GAIA } from './investigations/gaia-sequence.js';
+import { INSTRUCTOR as GAIA } from './investigations/gaia-instructor.js';
 import { INSTRUCTOR as VARIABLES_II } from './investigations/variables-ii-sequence.js';
 import { INSTRUCTOR as STELLAR } from './investigations/stellar-sequence.js';
 import { INSTRUCTOR as EXOPLANET } from './investigations/exoplanet-sequence.js';
@@ -62,18 +62,18 @@ export default {
     'the-suns-motion': [
       {
         from: 'from-stars-to-velocities',
-        to: 'measure-the-sun',
-        text: 'Parallax, proper motion and radial velocity make a velocity in space. Students predict what a still crowd looks like from a moving Sun and measure the Sun’s U, V and W from Gaia stars within 100 pc.',
+        to: 'why-v-is-big',
+        text: 'Parallax, proper motion and radial velocity make a velocity in space. Students predict what a still crowd looks like from a moving Sun, read the stars’ mean from the plot and give the Sun’s U, V and W as its opposite.',
       },
       {
-        from: 'why-v-is-big',
-        to: 'measure-farther',
-        text: 'V is largest because the stars lag the Galaxy’s rotation; using more stars from farther away shrinks the error.',
+        from: 'choose-two-samples',
+        to: 'which-sample',
+        text: 'V is largest because the stars lag the Galaxy’s rotation. Students choose two sample sizes, take the Sun’s U and its uncertainty at each, and say which sample to trust.',
       },
       {
-        from: 'the-lsr-problem',
+        from: 'predict-which-frame',
         to: 'state-the-assumption',
-        text: 'Two published values for the Sun’s V against the LSR disagree by 8 km/s. Students record both, see the apex move, and write which they assume.',
+        text: 'Two published values for the Sun’s V against the LSR disagree. Students predict which moves V more, find the gap in their own readings, see the apex move, and write which they assume.',
       },
       {
         from: 'what-you-worked-out',
@@ -84,13 +84,13 @@ export default {
     'the-rotating-disk': [
       {
         from: 'a-wave-in-the-proper-motions',
-        to: 'speed-at-the-sun',
-        text: 'A double wave in longitude: students predict it, measure the Oort constants, see why the fit needs weights, and turn A − B into the Sun’s circular speed.',
+        to: 'what-v0-needs',
+        text: 'The shape of the proper motions along the plane: students predict it with no instrument on screen, take the Oort constants from the weighting they trust, see why the fit needs weights, and say what turns A − B into the Sun’s circular speed.',
       },
       {
         from: 'the-rotation-curve',
-        to: 'fit-with-a-halo',
-        text: 'The measured rotation curve against a model: stars and gas alone fit it badly, a halo ten times better.',
+        to: 'is-the-halo-fit-good',
+        text: 'The measured rotation curve against a model: students fit stars alone by hand, then let the instrument do it, add a halo, and judge whether a reduced chi-square above 1 is good enough.',
       },
       {
         from: 'where-the-halo-matters',
@@ -1737,14 +1737,14 @@ export default {
         text: '197 supernovae out to z = 0.1 give 66.33 ± 0.24.',
       },
       {
-        from: 'predict-further-out',
-        to: 'further-out',
-        text: 'Students predict the slope falls; out to z = 0.5 it is 59.35 ± 0.20 (955 objects).',
+        from: 'predict-the-trend',
+        to: 'which-range-to-quote',
+        text: 'Students predict the slope falls, scan five ranges of their own (66.7 at z up to 0.05 to 59.35 at z up to 0.5), and say which range they would quote.',
       },
       {
         from: 'why-it-changes',
         to: 'why-it-changes',
-        text: 'Twenty-two errors apart: a line is the wrong shape beyond small redshift.',
+        text: 'The slope falls by many of its errors: a line is the wrong shape beyond small redshift.',
       },
       {
         from: 'what-you-worked-out',
@@ -1759,14 +1759,14 @@ export default {
         text: 'A candle and its distance; 1,829 supernovae, chi-square 1688 for 1827.',
       },
       {
-        from: 'predict-a-calibration-error',
-        to: 'a-calibration-error',
-        text: 'Students predict the Hubble constant falls; a tenth of a magnitude is 66.85, a 4.5 percent fall.',
+        from: 'predict-what-calibration-moves',
+        to: 'a-calibration-shift',
+        text: 'Students predict that the implied Hubble constant moves and the chi-square does not, then scan four shifts of their own and find about 4.5 percent for each tenth of a magnitude.',
       },
       {
         from: 'the-degeneracy',
         to: 'the-degeneracy',
-        text: 'The chi-square does not move: the supernovae cannot see the scale.',
+        text: 'The chi-square did not move in their scan: the supernovae cannot see the scale.',
       },
       {
         from: 'the-rung-below',
@@ -1787,13 +1787,13 @@ export default {
       },
       {
         from: 'predict-matter-only',
-        to: 'a-matter-only-universe',
-        text: 'Students predict a matter-only curve lies below the supernovae; chi-square 3303, 1615 above the best fit.',
+        to: 'matter-only-fit',
+        text: 'Students predict a matter-only curve lies below the supernovae; chi-square 3303 at Ωm = 1.',
       },
       {
-        from: 'the-best-fit',
-        to: 'the-best-fit',
-        text: 'Ωm = 0.361, interval 0.349 to 0.372.',
+        from: 'scan-for-the-best-fit',
+        to: 'compare-with-the-printed-fit',
+        text: 'Students find the best Ωm from five readings of their own, with a range from where their readings rise by 1, and compare it with the instrument’s 0.361 (0.349 to 0.372).',
       },
       {
         from: 'the-usual-value',
@@ -1801,9 +1801,9 @@ export default {
         text: '0.30 is 30.9 above (5.6 sigma); the interval leaves out the shared errors.',
       },
       {
-        from: 'predict-the-degeneracy',
-        to: 'the-degeneracy-check',
-        text: 'Moving the absolute magnitude by 0.15 mag leaves chi-square at 1687.9 and moves H0 to 65.33.',
+        from: 'predict-the-best-density-with-a-shift',
+        to: 'why-the-minimum-stays',
+        text: 'Students predict that a shift of the absolute magnitude leaves the best Ωm where it is, find the lowest chi-square at the same Ωm with the shift on, and say why: the fit’s free offset absorbs it.',
       },
       {
         from: 'what-you-worked-out',
@@ -1818,19 +1818,19 @@ export default {
         text: '363 galaxies out to 170 Mpc, 2,911 out to 500 Mpc.',
       },
       {
-        from: 'predict-the-clumping',
-        to: 'the-clumping',
-        text: 'Students predict clumping; the variance over mean is 9.79, where chance gives 1.',
+        from: 'the-clumping',
+        to: 'clumping-by-distance',
+        text: 'The variance over mean is 9.79, where chance gives 1; in the shells at 100 and 300 Mpc it is 5.0 and 4.6, close to each other.',
       },
       {
         from: 'predict-the-thinning',
-        to: 'the-thinning',
-        text: 'Students predict the far density is lower; 15,800 near and 4,860 far per million cubic Mpc.',
+        to: 'densities-and-counts',
+        text: 'Students predict the far density is lower; 15,800 near (92 galaxies) and 4,860 far (217) per million cubic Mpc, with scatters of 10 and 7 percent.',
       },
       {
-        from: 'why-it-thins',
-        to: 'why-it-thins',
-        text: 'The thinning is the flux limit, not a void.',
+        from: 'how-far-can-it-be-seen',
+        to: 'what-the-fall-allows',
+        text: 'Students work out how far a galaxy of a chosen brightness can be seen through the limit of 17.77, and say what the numbers support: the limit must thin the sample, and the strip cannot say how much of the fall is real structure.',
       },
       {
         from: 'what-you-worked-out',
@@ -1845,19 +1845,19 @@ export default {
         text: 'Bias 500.4 counts and read noise 8.05 electrons; dark 0.100 electron a second; flat corner 76.2 percent and gain 1.52.',
       },
       {
-        from: 'predict-the-flat',
-        to: 'what-the-flat-does',
-        text: 'Students predict the flat raises star B; 47,296 raw and 54,083 calibrated against a truth of 53,988.',
+        from: 'which-calibration-leaves-b-low',
+        to: 'star-b-by-calibration',
+        text: 'Students predict which calibration brings star B to its truth, take it raw and at the calibration they choose (47,300 raw; 54,080 after the flat; the truth is 53,988), and see their prediction set beside the readings.',
       },
       {
         from: 'divide-not-subtract',
         to: 'divide-not-subtract',
-        text: 'The flat is a sensitivity: it multiplies, so it is divided last.',
+        text: 'The prediction set beside the two readings, and why the flat is divided last: it is a sensitivity, so it multiplies.',
       },
       {
-        from: 'cosmic-rays',
-        to: 'the-saturated-star',
-        text: '4 cosmic-ray pixels flagged and 13 saturated; star D is 39 percent short with a small error bar.',
+        from: 'will-star-d-read-faint',
+        to: 'cosmic-rays',
+        text: 'Students predict how star D reads before the table is shown, then read 4 cosmic-ray pixels flagged and 13 saturated; star D is well short with a small error bar, which this table does not refuse. The Saturated Star takes up the refusal.',
       },
       {
         from: 'what-you-worked-out',

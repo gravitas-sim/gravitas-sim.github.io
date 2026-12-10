@@ -52,7 +52,7 @@
         "requests": 65
       },
       "observatory": {
-        "kb": 203.4,
+        "kb": 204.7,
         "requests": 18
       },
       "catalog": {
@@ -60,7 +60,7 @@
         "requests": 13
       },
       "library": {
-        "kb": 103.4,
+        "kb": 104.3,
         "requests": 12
       },
       "my-work": {
@@ -68,39 +68,39 @@
         "requests": 10
       },
       "studio": {
-        "kb": 1040.5,
-        "requests": 54
+        "kb": 1041.8,
+        "requests": 55
       },
       "composer": {
-        "kb": 551.8,
-        "requests": 31
+        "kb": 553.0,
+        "requests": 32
       },
       "course-builder": {
         "kb": 1238.8,
         "requests": 50
       },
       "course-home": {
-        "kb": 332.1,
+        "kb": 334.9,
         "requests": 21
       },
       "lab3d": {
-        "kb": 90.7,
+        "kb": 90.8,
         "requests": 11
       },
       "lab3d-lab": {
-        "kb": 821.9,
+        "kb": 822.1,
         "requests": 36
       },
       "lab3d-guide": {
-        "kb": 1001.4,
+        "kb": 1001.5,
         "requests": 41
       },
       "mission": {
-        "kb": 70.3,
+        "kb": 70.4,
         "requests": 8
       },
       "mission-lab": {
-        "kb": 429.6,
+        "kb": 429.8,
         "requests": 36
       },
       "adoption": {
@@ -178,7 +178,7 @@
         "requests": 4
       },
       "observatory": {
-        "kb": 96.7,
+        "kb": 97.7,
         "requests": 6
       },
       "catalog": {
@@ -186,7 +186,7 @@
         "requests": 2
       },
       "library": {
-        "kb": 38.8,
+        "kb": 39.2,
         "requests": 2
       },
       "my-work": {
@@ -194,7 +194,7 @@
         "requests": 4
       },
       "studio": {
-        "kb": 235.7,
+        "kb": 236.3,
         "requests": 3
       },
       "composer": {
@@ -203,14 +203,14 @@
       },
       "course-builder": {
         "kb": 751.9,
-        "requests": 13
+        "requests": 14
       },
       "course-home": {
         "kb": 123.1,
         "requests": 4
       },
       "lab3d": {
-        "kb": 31.5,
+        "kb": 31.6,
         "requests": 2
       },
       "lab3d-lab": {
@@ -218,7 +218,7 @@
         "requests": 3
       },
       "lab3d-guide": {
-        "kb": 791.8,
+        "kb": 792.0,
         "requests": 5
       },
       "mission": {
@@ -238,8 +238,8 @@
         "requests": 3
       },
       "teach-kit": {
-        "kb": 36.0,
-        "requests": 2
+        "kb": 36.1,
+        "requests": 3
       },
       "course-packs": {
         "kb": 345.8,

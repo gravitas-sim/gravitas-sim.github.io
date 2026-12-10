@@ -3,7 +3,9 @@
 // -----------------------------------------------------------------------------
 // The same instrument. Quantitative: the deceleration parameter and the share of
 // dark energy implied by the best fit. Advanced: the fit's distance from 0.30 in
-// standard deviations, and how much wider the published interval is.
+// standard deviations, how much wider the published interval is (0.352 +- 0.017,
+// DES Collaboration 2024, ApJL 973, L14), and what that ratio says about the
+// errors the instrument leaves out.
 // Every expected value is recomputed in tests/cosmologyInvestigations.test.js.
 // =============================================================================
 
@@ -14,7 +16,9 @@ export default {
   steps: [
     {
       sid: 'acceleration-today',
-      after: 'the-best-fit',
+      decides:
+        'whether the sign of the deceleration parameter at the matter density found says acceleration or deceleration',
+      after: 'compare-with-the-printed-fit',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -38,7 +42,9 @@ export default {
     },
     {
       sid: 'the-dark-energy-share',
-      after: 'the-best-fit',
+      decides:
+        'whether the share follows from the fit alone or also from the assumption that the universe is flat',
+      after: 'compare-with-the-printed-fit',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
@@ -61,6 +67,8 @@ export default {
     },
     {
       sid: 'how-many-sigma-is-0-3',
+      decides:
+        'whether a distance of 5.6 standard deviations is to be believed, or is a sign that the errors are too small',
       after: 'the-usual-value',
       depth: 'advanced',
       type: 'question',
@@ -84,6 +92,8 @@ export default {
     },
     {
       sid: 'the-published-interval',
+      decides:
+        'whether the published interval is wider because the instrument leaves out errors, or because one of the two is wrong',
       after: 'what-the-interval-leaves-out',
       depth: 'advanced',
       type: 'question',
@@ -104,6 +114,44 @@ export default {
           'A power of ten out: the published interval is a little wider, not many times.',
         off: '0.017 ÷ ((0.372 − 0.349) ÷ 2).',
       },
+      tool: DIAGRAM({ om: 0.3, h0: 70, calib: 0, view: 0 }),
+    },
+    {
+      sid: 'what-the-ratio-says',
+      after: 'the-published-interval',
+      depth: 'advanced',
+      type: 'question',
+      kind: 'choice',
+      decides:
+        'whether the extra width of the published interval is small enough to ignore, or as large as the errors the instrument already counts',
+      title: 'What the ratio says about the errors',
+      body: `The published half-width is 1.48 times this fit’s. Suppose the errors the instrument leaves out are independent of the ones it counts, so that the two add in quadrature: the published half-width squared is the instrument’s squared plus the left-out errors’ squared. That is an assumption, and the published analysis is a different calculation, not a sum.`,
+      prompt:
+        'About how large are the left-out errors, against the counted ones?',
+      options: [
+        'About as large: the left-out half-width is near 0.012, against 0.0115 counted',
+        'Negligible, because the published interval is only about one and a half times as wide',
+        'About half as large, because 1.48 is 48 percent more than 1',
+        'They cannot be compared, because the two intervals are different measurements',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'negligible',
+          option: 1,
+          say: 'An interval about one and a half times wider is not a small change: errors add in quadrature, and 1.48 squared is more than twice the square of 1.',
+        },
+        {
+          id: 'linear',
+          option: 2,
+          say: 'Independent errors add in quadrature, not in a straight sum: take the square of each half-width, subtract, then take the root.',
+        },
+      ],
+      hints: [
+        'Square the published half-width, 0.017, and this fit’s, 0.0115, subtract one from the other, and take the square root.',
+      ],
+      because:
+        '0.017² − 0.0115² = 0.000156, and its square root is 0.0125. The left-out errors, taken as independent, are about the size of the counted ones: roughly half of the published interval’s variance comes from errors that every supernova shares and the instrument does not have. It is an estimate that rests on the assumption of independence.',
       tool: DIAGRAM({ om: 0.3, h0: 70, calib: 0, view: 0 }),
     },
   ],

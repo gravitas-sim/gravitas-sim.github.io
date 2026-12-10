@@ -230,8 +230,12 @@ describe('the digest the derived closure produces', () => {
     // 315 after the stellar-activity lessons' guides moved into stellar-activity-guides.js and their Spanish into es/ beside each lesson (D-R4-384-05): three new closure files, which instructorLocale.js reads for the Spanish; the lesson route gets smaller, since neither the guides nor the Spanish is read there.
     // 319: the greenhouse lessons' four new closure files (why-venus-is-hot.js, two-greenhouse-models.js and their depth files), over v4's 315.
     // 323: Why Rings?'s four own files (its English, its deeper steps and their Spanish), split out of the shared satellite files to keep both inside their line ceilings.
-    // 324: Planning a Transit Campaign's own file (campaign-sequence.js), split out of exoplanet-sequence.js to keep it inside its line ceiling (D-R4-397-03).
-    expect(current.length).toBeLessThan(325);
+    // 324 after the Gaia lessons' instructor text moved into gaia-instructor.js: one new closure file beside gaia-sequence.js, which sits at its line ceiling; the lesson route stays byte-neutral.
+    // 325: the direct-imaging lessons' guides (imaging-guides.js), moved out of imaging-sequence.js, which had reached its line ceiling.
+    // 326: the observing closeout lessons' instructor content (observing-instructor.js), moved out of observing-sequence.js, which sits at its line ceiling.
+    // 328 after the measurement lessons moved into measurement-claims.js and depth/measurement-claims.js (D-R4-403-05): two files, the three lessons and their deeper steps, so the two sequence files stay under their line ceilings; no step, id or text changed.
+    // 329: Planning a Transit Campaign's own file (campaign-sequence.js), split out of exoplanet-sequence.js to keep it inside its line ceiling (D-R4-397-03).
+    expect(current.length).toBeLessThan(330);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).

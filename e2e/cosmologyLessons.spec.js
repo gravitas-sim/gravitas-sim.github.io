@@ -25,13 +25,13 @@ const CASES = [
   },
   {
     id: 'standard-candles',
-    sid: 'a-calibration-error',
+    sid: 'a-calibration-shift',
     row: /Hubble constant implied/i,
     rowEs: /Constante de Hubble que implica/i,
   },
   {
     id: 'the-shape-of-expansion',
-    sid: 'the-best-fit',
+    sid: 'compare-with-the-printed-fit',
     row: /Best-fit matter density/i,
     rowEs: /Densidad de materia del mejor ajuste/i,
   },

@@ -2675,7 +2675,7 @@ test.describe('the central experiment of each investigation', () => {
     await expectVerdictRevealed(page, plan, predict);
   });
 
-  test('the-suns-motion: a nearby-star sample gives the Sun about 10, 22 and 9 km/s against the stars @accepts:ce.the-suns-motion', async ({
+  test('the-suns-motion: the Sun’s motion is minus the stars’ mean, about 10, 22 and 9 km/s against the stars @accepts:ce.the-suns-motion', async ({
     page,
     app,
   }) => {
@@ -2684,6 +2684,10 @@ test.describe('the central experiment of each investigation', () => {
     const entry = declared(id);
     const { control } = controlOf(entry);
     const [predictSid, measureSid] = entry.loop;
+    const field = f =>
+      page.locator(
+        `#investigationBody [data-field="${id}:${measureSid}:${f}"]`
+      );
 
     await openInvestigation(page, app, id);
     const plan = await lessonPlan(page, id);
@@ -2692,9 +2696,21 @@ test.describe('the central experiment of each investigation', () => {
     const predict = await walkToSid(page, plan, predictSid);
     await commitPredictionHeld(page, predict);
 
-    // 2. the declared control, moved, on the declared screen
+    // 2. the instrument opens in a frame and at a limit that are not the answer
     await walkToSid(page, plan, measureSid);
     expect(step(plan, measureSid).tool).toBe('solar-motion');
+    await expect(page.locator('#investigationToolReadout')).toContainText(
+      /Sun.s V/i,
+      { useInnerText: true }
+    );
+    const opening = await readout(page);
+    expect(
+      Math.abs(reading(opening, /Sun.s V/i) - 21.9),
+      'the instrument does not open on the answer'
+    ).toBeGreaterThan(5);
+
+    // 3. the declared control, moved, with the frame the step names
+    await setControl(page, 'frame', 0);
     const at = {};
     for (const pc of [50, 100]) {
       const { before, after } = await setControl(page, control, pc);
@@ -2705,26 +2721,55 @@ test.describe('the central experiment of each investigation', () => {
         W: reading(after, /Sun.s W/i),
       };
     }
-
-    // 3. the model's numbers, within the validator's tolerances
     expect(Math.abs(at[100].U - 10.5)).toBeLessThan(1.5);
     expect(Math.abs(at[100].V - 21.9)).toBeLessThan(2);
     expect(Math.abs(at[100].W - 9.1)).toBeLessThan(1.5);
 
-    // 4. the evidence, written down and kept
-    const evidence = {
-      U: at[100].U.toFixed(1),
-      V: at[100].V.toFixed(1),
-      W: at[100].W.toFixed(1),
-    };
-    await recordFields(page, id, measureSid, evidence);
-    await expectEvidenceRetained(page, id, measureSid, evidence);
+    // 4. the stars' sign, typed where the Sun's motion goes, is met with the authored words
+    await recordFields(page, id, measureSid, {
+      crossU: '-10',
+      crossV: '-22',
+      sunU: String(-at[100].U.toFixed(1)),
+      sunV: String(-at[100].V.toFixed(1)),
+      sunW: String(-at[100].W.toFixed(1)),
+    });
+    await field('sunW').blur();
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a stars’ sign is named in words'
+    ).toContainText(/stars’ sign/);
 
-    // 5. and only now is the prediction settled
+    // 5. the right readings, taken by a press (the number printed, the controls recorded)
+    for (const f of ['sunU', 'sunV', 'sunW'])
+      await page.locator(`[data-take="${f}"]`).click();
+    // The text taken is the number as printed (three figures), never rounded again.
+    const evidence = {};
+    for (const [f, v] of [
+      ['sunU', at[100].U],
+      ['sunV', at[100].V],
+      ['sunW', at[100].W],
+    ]) {
+      evidence[f] = await field(f).inputValue();
+      expect(Number(evidence[f])).toBeCloseTo(v, 1);
+    }
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a reading taken with the right sign clears it'
+    ).toBeHidden();
+    await expectEvidenceRetained(page, id, measureSid, {
+      ...evidence,
+      crossU: '-10',
+      crossV: '-22',
+    });
+
+    // 6. and only now is the prediction settled, beside the readings
     await expectVerdictRevealed(page, plan, predict);
+    await expect(page.locator('#investigationBody .inv-verdict')).toContainText(
+      /Sun.s U/
+    );
   });
 
-  test('the-rotating-disk: weighting by distance gives the Oort constants, and weighting all alike does not @accepts:ce.the-rotating-disk', async ({
+  test('the-rotating-disk: counting every star alike hides the double wave, and weighting by distance gives the Oort constants @accepts:ce.the-rotating-disk', async ({
     page,
     app,
   }) => {
@@ -2737,13 +2782,24 @@ test.describe('the central experiment of each investigation', () => {
     await openInvestigation(page, app, id);
     const plan = await lessonPlan(page, id);
 
-    // 1. the prediction, committed and held
+    // 1. the prediction, committed and held, with no instrument on the screen
     const predict = await walkToSid(page, plan, predictSid);
+    expect(predict.tool, 'the prediction shows no instrument').toBeNull();
+    await expect(page.locator('#investigationTool')).toBeHidden();
     await commitPredictionHeld(page, predict);
 
-    // 2. the declared control, moved, on the declared screen
+    // 2. the declared control, on the declared screen: it opens at the setting that fails
     await walkToSid(page, plan, measureSid);
     expect(step(plan, measureSid).tool).toBe('rotating-disk');
+    await expect(page.locator('#investigationToolReadout')).toContainText(
+      /Oort A/i,
+      { useInnerText: true }
+    );
+    const opening = await readout(page);
+    expect(
+      reading(opening, /Oort A/i),
+      'the opening A is not the answer'
+    ).toBeLessThan(5);
     const at = {};
     for (const w of [1, 0]) {
       const { before, after } = await setControl(page, control, w);
@@ -2756,12 +2812,36 @@ test.describe('the central experiment of each investigation', () => {
     expect(Math.abs(at[0].B + 15.2)).toBeLessThan(1);
     expect(Math.abs(at[1].A - at[0].A)).toBeGreaterThan(5);
 
-    // 4. the evidence, written down and kept
-    const evidence = { A: at[0].A.toFixed(1), B: at[0].B.toFixed(1) };
-    await recordFields(page, id, measureSid, evidence);
-    await expectEvidenceRetained(page, id, measureSid, evidence);
+    // 4. a reading taken at the setting that counts every star alike is named in words
+    await setControl(page, control, 1);
+    for (const f of ['A', 'B'])
+      await page.locator(`[data-take="${f}"]`).click();
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'the fit with every star alike is named in words'
+    ).toContainText(/every star counted alike/);
 
-    // 5. and only now is the prediction settled
+    // 5. the right pair, taken at the setting whose curve follows the points
+    await setControl(page, control, 0);
+    for (const f of ['A', 'B'])
+      await page.locator(`[data-take="${f}"]`).click();
+    const evidence = {};
+    for (const [f, v] of [
+      ['A', at[0].A],
+      ['B', at[0].B],
+    ]) {
+      evidence[f] = await page
+        .locator(`#investigationBody [data-field="${id}:${measureSid}:${f}"]`)
+        .inputValue();
+      expect(Number(evidence[f].replace('−', '-'))).toBeCloseTo(v, 1);
+    }
+    await expectEvidenceRetained(page, id, measureSid, evidence);
+    await expect(
+      page.locator('#investigationBody [data-slip]'),
+      'a reading taken at the weighted fit clears it'
+    ).toBeHidden();
+
+    // 6. and only now is the prediction settled
     await expectVerdictRevealed(page, plan, predict);
   });
 
@@ -3696,6 +3776,8 @@ test.describe('the central experiment of each investigation', () => {
         'the-saturated-star: the clipped sum of the brightest star reads 30 percent of its flux at V = 9.5 and 55 at V = 10.5 @accepts:ce.the-saturated-star',
       row: /^Star S$/i,
       nth: 1,
+      // The step opens at 5 s, where the tool still measures S; the share the clipped sum reads is at 60 s.
+      preset: [['exposure', 3]],
       values: [
         [9.5, 30.2, 1],
         [10.5, 54.6, 1],
@@ -4222,21 +4304,21 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'the-shape-of-expansion',
       title:
-        'the-shape-of-expansion: a matter-only universe fits far worse than the best fit @accepts:ce.the-shape-of-expansion',
-      row: /Chi-square above the best fit/,
+        'the-shape-of-expansion: a matter-only universe fits far worse than a curve near the best fit @accepts:ce.the-shape-of-expansion',
+      row: /Chi-square of the curve you chose/,
       values: [
-        [1, 1615.4, 6],
-        [0.5, 124.5, 3],
+        [1, 3303.4, 6],
+        [0.5, 1812.4, 4],
       ],
     },
     {
       id: 'where-galaxies-live',
       title:
-        'where-galaxies-live: a deeper redshift limit shows many more galaxies @accepts:ce.where-galaxies-live',
-      row: /Galaxies shown/,
+        'where-galaxies-live: the far shell is thinner than the near one at every matter density used for the distances @accepts:ce.where-galaxies-live',
+      row: /Galaxies per 10\^6 cubic Mpc, 300 to 325 Mpc/,
       values: [
-        [0.04, 363, 1],
-        [0.12, 2911, 1],
+        [0.1, 4350, 60],
+        [0.5, 5020, 60],
       ],
     },
   ];
@@ -4273,6 +4355,138 @@ test.describe('the central experiment of each investigation', () => {
       await expectVerdictRevealed(page, plan, predict);
     });
   }
+  test('the-expanding-universe: a scan that stays at one range is told so, and five spread ranges pass', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'the-expanding-universe';
+    const sid = 'scan-the-range';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const scan = async zs => {
+      for (const [i, z] of zs.entries()) {
+        await setControl(page, 'zmax', z);
+        await take(`s${i + 1}`).click();
+      }
+    };
+    // Five readings inside one corner of the control show no trend.
+    await scan([0.1, 0.11, 0.12, 0.13, 0.14]);
+    await expect(result).toContainText(/stays in one part of the control/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Five that reach from the low end to the high end do.
+    await scan([0.05, 0.15, 0.25, 0.38, 0.5]);
+    await expect(result).toHaveClass(/is-ok/);
+    await expect(result).toContainText(/falls as the range reaches farther/i);
+  });
+  test('standard-candles: a scan at one shift is told so, and four spread shifts with the chi-square unchanged pass', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'standard-candles';
+    const sid = 'a-calibration-shift';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const pct = page.locator(
+      `#investigationBody [data-field="${id}:${sid}:pct"]`
+    );
+    const scan = async shifts => {
+      const ids = ['h1', 'h2', 'h3', 'h4'];
+      for (const [i, c] of shifts.entries()) {
+        await setControl(page, 'calib', c);
+        if (i === 0) await take('chiA').click();
+        await take(ids[i]).click();
+        if (i === 3) await take('chiB').click();
+      }
+      await pct.fill('4.5');
+      await pct.blur();
+    };
+    await scan([0.1, 0.11, 0.12, 0.13]);
+    await expect(result).toContainText(/stays near one value/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    await scan([0.1, 0.2, -0.1, 0.3]);
+    await expect(result).toHaveClass(/is-ok/);
+    await expect(result).toContainText(/chi-square of the curve did not/i);
+  });
+  test('the-shape-of-expansion: a scan with no minimum found is told so, and a scan around the minimum passes', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'the-shape-of-expansion';
+    const sid = 'scan-for-the-best-fit';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const type = async (f, v) => {
+      const box = page.locator(
+        `#investigationBody [data-field="${id}:${sid}:${f}"]`
+      );
+      await box.fill(String(v));
+      await box.blur();
+    };
+    const scan = async oms => {
+      for (const [i, om] of oms.entries()) {
+        await setControl(page, 'om', om);
+        await take(`c${i + 1}`).click();
+      }
+    };
+    // The chi-square falls to the end of the scan: no minimum is found.
+    await scan([0.1, 0.15, 0.2, 0.25, 0.3]);
+    await type('best', 0.28);
+    await type('lo', 0.25);
+    await type('hi', 0.3);
+    await expect(result).toContainText(/No minimum is found/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Readings on both sides of the lowest do find it.
+    await scan([0.3, 0.35, 0.36, 0.37, 0.5]);
+    await type('best', 0.36);
+    await type('lo', 0.35);
+    await type('hi', 0.37);
+    await expect(result).toHaveClass(/is-ok/);
+    // The instrument's own best fit is not on the screen during the scan.
+    await expect(page.locator('#investigationToolReadout')).not.toContainText(
+      /Best-fit matter density/i,
+      { useInnerText: true }
+    );
+  });
+  test('where-galaxies-live: a scatter given as the root of the count is told how, and the scatter as a share of the count passes', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'where-galaxies-live';
+    const sid = 'densities-and-counts';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const type = async (f, v) => {
+      const box = page.locator(
+        `#investigationBody [data-field="${id}:${sid}:${f}"]`
+      );
+      await box.fill(String(v));
+      await box.blur();
+    };
+    for (const f of ['near', 'nearN', 'far', 'farN']) await take(f).click();
+    await type('nearErr', 9.6);
+    await type('farErr', 14.7);
+    await expect(result).toContainText(/in galaxies/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    await type('nearErr', 10.4);
+    await type('farErr', 6.8);
+    await expect(result).toHaveClass(/is-ok/);
+  });
   // ---- The calibration investigations (Roadmap II, Prompt 86) ---------------------
   const CALIBRATION = [
     {

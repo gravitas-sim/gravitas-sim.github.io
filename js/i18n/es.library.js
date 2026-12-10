@@ -135,6 +135,8 @@ export const ES_LIBRARY = {
     'Una secuencia es una serie corta de investigaciones en buen orden. Un curso es el trabajo de un período, en unidades.',
   'lib.pathway.seq': 'Secuencia de {n}',
   'lib.pathway.course': 'Curso',
+  'lib.seq.progress': '{done} de {total} terminadas.',
+  'lib.seq.next': 'Siguiente: {title}.',
   'lib.tier.deeper': 'En profundidad',
   'lib.topics.title': 'Temas',
   'lib.topics.note':

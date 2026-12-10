@@ -4,7 +4,11 @@
   "en": {
    "units": [
     ["steps.the-zero-point-under-cuts.fields.0.unit","mas"],
-    ["steps.the-velocity-scatter.fields.0.unit","km/s"]
+    ["steps.the-velocity-scatter.fields.0.unit","km/s"],
+    ["steps.the-distance-before-and-after.fields.0.unit","kpc"],
+    ["steps.the-distance-before-and-after.fields.1.unit","kpc"],
+    ["steps.the-distance-before-and-after.fields.2.unit","kpc"],
+    ["steps.the-distance-before-and-after.fields.3.unit","kpc"]
    ],
    "numbered": []
   },
@@ -31,6 +35,9 @@
    },
    "the-velocity-scatter": {
     "validate": {"calls":97,"distinct":3,"digest":"3077246206e78177","samples":[null,{"level":"ok","message":"About 1.04 km/s along right ascension and 0.97 along declination. These include the proper-motion errors, so the stars’ real internal motion is smaller; the cluster hangs together to about a kilometre per second at 2.3 kpc."},{"level":"error","message":"Choose the velocities picture, with every cut off, and read the “Tangential velocities” line: the first of the two scatters."}]}
+   },
+   "the-distance-before-and-after": {
+    "validate": {"calls":242,"distinct":3,"digest":"4af5d1cda4a05785","samples":[null,{"level":"error","message":"Your two distances are the same. Set “Parallax over error: keep at least” to 10 for the second reading and leave the other cuts off."},{"level":"error","message":"Read the “Distance of the cluster” line twice, with every cut off and with “Parallax over error: keep at least” at 10, zero point per star on: a distance, then its lower and upper ends."}]}
    }
   },
   "es": "same"
