@@ -406,6 +406,17 @@ The rules it adds:
   of the Scenario section.
 - *One way out in reach.* A phone dialog shows one close button.
 
+**The labs (Prompt 494).** The 3-D lab, the mission lab and the bench apply the
+same hierarchy as pages: the control that runs the page is at hand under the
+title (`#l3-play` with Step and Restart; `#ml-go` with Save the plan and
+Evidence), the buttons that open a panel are one step away, and the language
+bar, the note and the link row come after. The bench keeps its four fieldsets in
+order and Run after the price line; Run is at y 836 at 1366 in English, one
+short scroll, and no input is folded. Each lab and its diagnostics page link to
+each other in a sentence that says what is on the other page, and the "not for"
+alerts keep their words. Register rows D-R4-494-01 to -03 hold the three places
+the 3-D controls were compared and the numbers.
+
 **Names say their effect.** A reset or a restore is named for what it touches,
 and its hint states what it changes of the world, the settings, the camera, the
 clock, the seed and the pause. This table is the source: the names and hints in
