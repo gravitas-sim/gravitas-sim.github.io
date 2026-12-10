@@ -35,6 +35,23 @@
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-crumb a { display: inline-block; padding: 5px 0; }
+      section[aria-labelledby="assign-h"] li { padding: 4px 0; line-height: 1.75; }
+      section[aria-labelledby="assign-h"] li a ~ a { display: inline-block; padding: 4px 0; }
+      .ad-back a { display: inline-block; padding: 4px 0; margin-top: var(--space-3); }
+      .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+      .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
+      .ad-facts { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--border-subtle); }
+      .ad-facts > div { padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
+      @media (min-width: 768px) { .ad-facts > div { display: grid; grid-template-columns: minmax(7rem, 11rem) minmax(0, 1fr); gap: var(--space-3); } }
+      .ad-facts dt { align-self: baseline; }
+      .ad-facts dd { margin-bottom: 0; }
+      .ad-facts dd { margin: 0; }
+      @media (min-width: 901px) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+      .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
+      .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>
     <!-- shell:head -->
 <link rel="stylesheet" href="/css/shell.css" />
@@ -99,6 +116,11 @@ try {
 <p class="doc-eyebrow"><span class="gs-en">Adoption page: investigation</span><span class="gs-es" lang="es">Página de adopción: investigación</span></p>
 <h1><span class="gs-en">4. Ages from models</span><span class="gs-es" lang="es">4. Edades a partir de modelos</span></h1>
 <p class="doc-lede"><span class="gs-en">MIST’s isochrones against the members: an age and a distance, and how metallicity and reddening trade against them.</span><span class="gs-es" lang="es">Las isócronas de MIST frente a los miembros: una edad y una distancia, y cómo la metalicidad y el enrojecimiento se compensan con ellas.</span></p>
+<div class="ad-actions">
+<a class="ui-button is-primary" href="/observatory/?guide=pop-age"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a>
+<a class="ui-button" href="/observatory/?guide=pop-age&amp;preview=student" data-preview><span class="gs-en">Preview as a student</span><span class="gs-es" lang="es">Vista previa como estudiante</span></a>
+</div>
+<p class="doc-note"><span class="gs-en">This opens it as a student would, with a banner that says it is a preview. It reads none of the progress saved in this browser and writes none.</span><span class="gs-es" lang="es">La abre como la vería un estudiante, con un aviso de que es una vista previa. No lee ni escribe nada del progreso guardado en este navegador.</span></p>
 </div>
 <dl class="ad-facts">
 <div><dt><span class="gs-en">Where it runs</span><span class="gs-es" lang="es">Dónde se ejecuta</span></dt><dd><span class="gs-en">In the Observatory</span><span class="gs-es" lang="es">En el Observatorio</span></dd></div>
@@ -112,11 +134,30 @@ try {
 <div><dt><span class="gs-en">Steps</span><span class="gs-es" lang="es">Pasos</span></dt><dd>21</dd></div>
 <div><dt><span class="gs-en">Offline</span><span class="gs-es" lang="es">Sin conexión</span></dt><dd><span class="gs-en">Yes, once the lab has been opened online once; the lab is saved on the device.</span><span class="gs-es" lang="es">Sí, una vez abierto el laboratorio con conexión; el laboratorio queda guardado en el dispositivo.</span></dd></div>
 </dl>
-<div class="ad-actions">
-<a class="ui-button is-primary" href="/observatory/?guide=pop-age"><span class="gs-en">Open it</span><span class="gs-es" lang="es">Abrirla</span></a>
-<a class="ui-button" href="/observatory/?guide=pop-age&amp;preview=student" data-preview><span class="gs-en">Preview as a student</span><span class="gs-es" lang="es">Vista previa como estudiante</span></a>
-</div>
-<p class="doc-note"><span class="gs-en">This opens it as a student would, with a banner that says it is a preview. It reads none of the progress saved in this browser and writes none.</span><span class="gs-es" lang="es">La abre como la vería un estudiante, con un aviso de que es una vista previa. No lee ni escribe nada del progreso guardado en este navegador.</span></p>
+<p id="toc-h"><strong><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></strong></p>
+<nav class="ad-toc" aria-labelledby="toc-h"><ul>
+<li><a href="#assign-h"><span class="gs-en">Hand it out</span><span class="gs-es" lang="es">Cómo repartirla</span></a></li>
+<li><a href="#materials-h"><span class="gs-en">Instructor materials</span><span class="gs-es" lang="es">Materiales docentes</span></a></li>
+<li><a href="#prereq-h"><span class="gs-en">Before this</span><span class="gs-es" lang="es">Antes de esto</span></a></li>
+<li><a href="#outline-h"><span class="gs-en">The steps</span><span class="gs-es" lang="es">Los pasos</span></a></li>
+<li><a href="#instruments-h"><span class="gs-en">Instruments students use</span><span class="gs-es" lang="es">Instrumentos que usa el estudiantado</span></a></li>
+<li><a href="#data-h"><span class="gs-en">Data it uses</span><span class="gs-es" lang="es">Datos que usa</span></a></li>
+<li><a href="#wrong-h"><span class="gs-en">Common wrong turns</span><span class="gs-es" lang="es">Errores frecuentes</span></a></li>
+<li><a href="#scoring-h"><span class="gs-en">What is marked, and what is not</span><span class="gs-es" lang="es">Qué se califica y qué no</span></a></li>
+<li><a href="#access-h"><span class="gs-en">Accessibility</span><span class="gs-es" lang="es">Accesibilidad</span></a></li>
+<li><a href="#embed-h"><span class="gs-en">Embed a figure</span><span class="gs-es" lang="es">Insertar una figura</span></a></li>
+</ul></nav>
+<section aria-labelledby="assign-h">
+<h2 id="assign-h"><span class="gs-en">Hand it out</span><span class="gs-es" lang="es">Cómo repartirla</span></h2>
+<p><span class="gs-en">This one is handed out as its own link, from the lab it runs in.</span><span class="gs-es" lang="es">Esta se reparte con su propio enlace, desde el laboratorio donde se ejecuta.</span></p>
+
+</section>
+<section aria-labelledby="materials-h">
+<h2 id="materials-h"><span class="gs-en">Instructor materials</span><span class="gs-es" lang="es">Materiales docentes</span></h2>
+<p><span class="gs-en">The instructor notes with the answer key is behind the instructor passphrase. The topic, placement, prior knowledge and wrong turns above are the public part.</span><span class="gs-es" lang="es">Las notas docentes con las respuestas está protegida con la contraseña docente. El tema, la ubicación, los conocimientos previos y los errores frecuentes de arriba son la parte pública.</span></p>
+<p><span class="gs-en">Where the key is: on this investigation’s card on the instructor resources page, under “Answer Key” and “Instructor Guide”. An activity cut from it asks the same questions, so the same key applies. The page explains how to ask for the passphrase.</span><span class="gs-es" lang="es">Dónde está la clave: en la tarjeta de esta investigación de la página de recursos para docentes, en «Answer Key» e «Instructor Guide». Una actividad recortada de ella hace las mismas preguntas, así que sirve la misma clave. La página explica cómo pedir la frase de acceso.</span></p>
+<p class="ad-actions"><a class="ui-button is-primary" href="/instructors/"><span class="gs-en">Open the instructor resources</span><span class="gs-es" lang="es">Abrir los recursos para docentes</span></a></p>
+</section>
 <section aria-labelledby="prereq-h">
 <h2 id="prereq-h"><span class="gs-en">Before this</span><span class="gs-es" lang="es">Antes de esto</span></h2>
 <h3><span class="gs-en">Investigations to have done first</span><span class="gs-es" lang="es">Investigaciones previas</span></h3>
@@ -184,22 +225,11 @@ try {
 <p><span class="gs-en">The interface, the Library and every investigation are available in Spanish as well as English, including the step text students read and answer. The language is chosen in the interface and remembered; the Spanish investigation text is downloaded only if it is asked for.</span><span class="gs-es" lang="es">La interfaz, el navegador de investigaciones y todas las investigaciones están disponibles en español además de en inglés, incluido el texto de los pasos que el estudiantado lee y responde. El idioma se elige en la interfaz y se recuerda; el texto en español de las investigaciones se descarga solo si se pide.</span></p>
 <p><span class="gs-en">The accessibility statement, with what was tested and how:</span><span class="gs-es" lang="es">La declaración de accesibilidad, con lo que se probó y cómo:</span> <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/ACCESSIBILITY.md">ACCESSIBILITY.md</a></p>
 </section>
-<section aria-labelledby="assign-h">
-<h2 id="assign-h"><span class="gs-en">Hand it out</span><span class="gs-es" lang="es">Cómo repartirla</span></h2>
-<p><span class="gs-en">This one is handed out as its own link, from the lab it runs in.</span><span class="gs-es" lang="es">Esta se reparte con su propio enlace, desde el laboratorio donde se ejecuta.</span></p>
-
-</section>
 <section aria-labelledby="embed-h">
 <h2 id="embed-h"><span class="gs-en">Embed a figure</span><span class="gs-es" lang="es">Insertar una figura</span></h2>
 <p><span class="gs-en">It runs in a lab of its own, which has no embeddable figure. The figure builder makes one from any simulation state:</span><span class="gs-es" lang="es">Se ejecuta en un laboratorio propio, sin figura insertable. El creador de figuras la hace a partir de cualquier estado de la simulación:</span> <a href="/figure/"><span class="gs-en">Open the figure builder</span><span class="gs-es" lang="es">Abrir el creador de figuras</span></a></p>
 </section>
-<section aria-labelledby="materials-h">
-<h2 id="materials-h"><span class="gs-en">Instructor materials</span><span class="gs-es" lang="es">Materiales docentes</span></h2>
-<p><span class="gs-en">The instructor notes with the answer key is behind the instructor passphrase. The topic, placement, prior knowledge and wrong turns above are the public part.</span><span class="gs-es" lang="es">Las notas docentes con las respuestas está protegida con la contraseña docente. El tema, la ubicación, los conocimientos previos y los errores frecuentes de arriba son la parte pública.</span></p>
-<p><span class="gs-en">Where the key is: on this investigation’s card on the instructor resources page, under “Answer Key” and “Instructor Guide”. An activity cut from it asks the same questions, so the same key applies. The page explains how to ask for the passphrase.</span><span class="gs-es" lang="es">Dónde está la clave: en la tarjeta de esta investigación de la página de recursos para docentes, en «Answer Key» e «Instructor Guide». Una actividad recortada de ella hace las mismas preguntas, así que sirve la misma clave. La página explica cómo pedir la frase de acceso.</span></p>
-<p><a class="ui-button" href="/instructors/"><span class="gs-en">Open the instructor resources</span><span class="gs-es" lang="es">Abrir los recursos para docentes</span></a></p>
-</section>
-<p><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
+<p class="ad-back"><a href="/teaching/find/"><span class="gs-en">Back to Teach</span><span class="gs-es" lang="es">Volver a Enseñar</span></a></p>
     </main>
     <!-- shell:footer -->
 <footer class="gs-foot">

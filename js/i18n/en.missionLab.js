@@ -14,6 +14,8 @@ export const EN_MISSIONLAB = {
     'Educational software, not operational mission design or navigation. The planets’ positions are JPL’s, to a few kilometers; everything else is a teaching model, and the list at the end of the page says what it leaves out.',
   'ml.lang': 'Language',
   'ml.core': 'The mission-design core',
+  'ml.about':
+    "Plan and compute a mission here. The core's checks against its reference answers are on a separate page:",
   'ml.docs': 'How the lab works (MISSION_LAB.md)',
   'ml.compute': 'Compute the mission',
   'ml.cancel': 'Cancel',

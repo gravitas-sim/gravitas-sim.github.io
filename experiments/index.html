@@ -19,6 +19,21 @@
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/page.css" />
     <style>
+      /* The four fieldsets sit two across where the page is wide enough, in
+         their own order, so the price line and Run come into the first screen
+         at a desktop width. They stack on a phone. */
+      #xpForm {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+        column-gap: var(--space-4);
+        align-items: start;
+      }
+      #xpForm > :not(fieldset):not(.xp-go) {
+        grid-column: 1 / -1;
+      }
+      .xp-go > fieldset {
+        margin-top: 0;
+      }
       /* Local to this page: its own plots' marks. The analysis laboratory's
          plot and table are js/plot/'s, the Observatory's too
          (PLOT_COMPONENT.md), drawn by css/page.css. */
@@ -273,25 +288,29 @@ try {
           </p>
         </fieldset>
 
-        <fieldset class="ui-fieldset">
-          <legend data-i18n="exp.measure.title">What to measure</legend>
-          <label class="ui-field">
-            <span data-i18n="exp.measure.metric">Measurement</span>
-            <select class="ui-select" id="xpMetric"></select>
-          </label>
-        </fieldset>
+        <!-- What to measure, the price line and Run share the last cell: the
+             order is the same, and Run follows the price line. -->
+        <div class="xp-go">
+          <fieldset class="ui-fieldset">
+            <legend data-i18n="exp.measure.title">What to measure</legend>
+            <label class="ui-field">
+              <span data-i18n="exp.measure.metric">Measurement</span>
+              <select class="ui-select" id="xpMetric"></select>
+            </label>
+          </fieldset>
 
-        <p id="xpDevice" class="ui-hint"></p>
-        <p id="xpEstimate" class="ui-status" role="status" aria-live="polite"></p>
-        <ul id="xpRefusals" class="ui-alert is-error" hidden></ul>
-        <div class="ui-toolbar">
-          <button id="xpRun" class="ui-button" type="submit" disabled data-i18n="exp.run">
-            Run
-          </button>
-          <button id="xpCancel" class="ui-button" type="button" hidden data-i18n="exp.cancel">
-            Cancel
-          </button>
-          <button id="xpResume" class="ui-button" type="button" hidden></button>
+          <p id="xpDevice" class="ui-hint"></p>
+          <p id="xpEstimate" class="ui-status" role="status" aria-live="polite"></p>
+          <ul id="xpRefusals" class="ui-alert is-error" hidden></ul>
+          <div class="ui-toolbar">
+            <button id="xpRun" class="ui-button" type="submit" disabled data-i18n="exp.run">
+              Run
+            </button>
+            <button id="xpCancel" class="ui-button" type="button" hidden data-i18n="exp.cancel">
+              Cancel
+            </button>
+            <button id="xpResume" class="ui-button" type="button" hidden></button>
+          </div>
         </div>
       </form>
 

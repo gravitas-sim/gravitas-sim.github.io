@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-59 short-answer steps in 49 lessons; 59 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+60 short-answer steps in 49 lessons; 60 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -53,8 +53,9 @@ after its reveal and never prints an authored answer.
 | plan-a-night | 9 | write-the-plan |  |  | 4 | dark-hours (2), what-the-moon-costs (2) | predict-the-dark (revealed at dark-hours) |
 | lines-and-motion | 10 | one-sentence |  |  | 2 | measure-one-shift (2) | predict-the-shift (revealed at measure-one-shift) |
 | what-a-spectrum-is-made-of | 7 | why-cool-absorbs |  |  | 2 | measure-two-clouds (2) | predict-the-cloud (revealed at measure-two-clouds) |
-| the-suns-motion | 9 | state-the-assumption |  |  | 7 | measure-the-sun (3), measure-farther (2), record-both-frames (2) | predict-the-mean (revealed at measure-the-sun) |
-| the-rotating-disk | 11 | say-what-it-assumes |  |  | 7 | measure-a-and-b (2), speed-at-the-sun (1), fit-stars-only (2), fit-with-a-halo (2) | predict-the-shape (revealed at measure-a-and-b), predict-stars-alone (revealed at fit-stars-only) |
+| the-suns-motion | 6 | which-sample |  |  | 11 | read-the-mean-cross (5), choose-two-samples (6) | predict-the-mean (revealed at why-v-is-big) |
+| the-suns-motion | 11 | state-the-assumption |  |  | 13 | read-the-mean-cross (5), choose-two-samples (6), read-both-frames (2) | predict-the-mean (revealed at why-v-is-big), predict-which-frame (revealed at the-lsr-problem) |
+| the-rotating-disk | 13 | say-what-it-assumes |  |  | 9 | measure-a-and-b (2), fit-by-hand (2), fit-stars-only (2), read-the-halo-fit (3) | predict-the-wave (revealed at measure-a-and-b), predict-stars-alone (revealed at fit-stars-only) |
 | cluster-membership | 10 | one-sentence |  |  | 7 | measure-the-cluster (3), move-the-threshold (2), read-the-distance (2) | predict-the-clump (revealed at measure-the-cluster) |
 | who-gets-counted | 9 | a-count-is-not-a-census |  |  | 8 | count-a-shallow-survey (2), count-a-deep-survey (2), how-far-can-it-see (2), the-average-star (2) | predict-what-is-missed (revealed at count-a-shallow-survey) |
 | why-the-bright-ones-win | 9 | say-what-follows |  |  | 6 | measure-the-shells (2), standard-candles (2), a-second-bias (2) | predict-the-shells (revealed at measure-the-shells) |
@@ -95,7 +96,7 @@ compare a number the student committed with the one they read.
 | standard-candles | 1 | 0 |
 | the-shape-of-expansion | 2 | 0 |
 | where-galaxies-live | 2 | 0 |
-| what-a-ccd-records | 1 | 0 |
+| what-a-ccd-records | 2 | 0 |
 | signal-noise-and-exposure | 1 | 0 |
 | a-variable-star-from-frames | 1 | 0 |
 | the-beat-of-a-star | 2 | 0 |

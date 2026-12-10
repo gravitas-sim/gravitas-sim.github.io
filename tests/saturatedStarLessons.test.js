@@ -35,23 +35,35 @@ const row = (m, id) => m.rows.find(r => r.id === id);
 const step = sid => [...EN.steps, ...DEEP.steps].find(s => s.sid === sid);
 
 describe('the numbers the lesson states', () => {
-  test('the clipped star reads 30 percent of the true flux, 1.3 magnitudes too faint', () => {
+  test('the tool measures the bright star at 5 s and refuses it from 10 s; the clipped sum at 60 s is 30 percent, 1.3 magnitudes too faint', () => {
+    expect(row(view({ exposure: 0 }), 'S').code).toBeUndefined();
+    expect(row(view({ exposure: 1 }), 'S').code).toBe('saturated');
     const m = view();
     const s = row(m, 'S');
     expect(s.code).toBe('saturated');
     const r = 100 * s.ignored.ratio;
     expect(r).toBeGreaterThan(28.2);
     expect(r).toBeLessThan(32.2);
-    expect(step('clipped-star').validate({ r }).level).toBe('ok');
-    expect(step('clipped-star').validate({ r: 90 }).level).toBe('error');
-    const dm = 2.5 * Math.log10(100 / r);
-    expect(
-      step('magnitude-error').validate({ r: Math.round(r), dm }).level
-    ).toBe('ok');
-    expect(step('magnitude-error').validate({ r: 90, dm: 0.1 }).level).toBe(
-      'error'
+    expect(2.5 * Math.log10(100 / r)).toBeCloseTo(1.3, 1);
+    const t = step('refusal-exposure');
+    expect(t.validate({ texp: 10 }).level).toBe('ok');
+    expect(t.validate({ texp: 5 }).level).toBe('error');
+    expect(t.validate({ texp: 60 }).level).toBe('error');
+    expect(t.fields[0].source).toEqual({ tool: 'exposure' });
+    // the rows the capture reads exist and carry the number as text
+    const rows = readoutRows({ ...base, exposure: 1 });
+    expect(rows.find(x => x.id === 'exposure').text).toBe('10');
+    expect(rows.find(x => x.id === 'magnitude-error').value).toMatch(
+      /^0\.\d magnitudes too faint/
     );
-    expect(step('magnitude-error').fields[1].compute({ r })).toBeCloseTo(dm, 9);
+    expect(
+      readoutRows(base).find(x => x.id === 'magnitude-error').value
+    ).toMatch(/^1\.3 magnitudes too faint/);
+    expect(
+      readoutRows({ ...base, exposure: 0 }).find(
+        x => x.id === 'magnitude-error'
+      )
+    ).toBeUndefined();
   });
   test('bleeding refuses the two faint stars on the column and feeds 85 pixels', () => {
     const m = view({ bleed: 1 });
@@ -78,16 +90,12 @@ describe('the numbers the lesson states', () => {
     const fx = m.result.frame.truth.effects;
     expect(fx.linearLimitElectrons).toBeCloseTo(45330.04, 1);
     expect(fx.plateauElectrons).toBeCloseTo(47615.94, 1);
-    expect(
-      step('linear-limit').validate({
-        lim: Math.round(fx.linearLimitElectrons),
-        plateau: Math.round(fx.plateauElectrons),
-      }).level
-    ).toBe('ok');
-    expect(step('linear-limit').fields[2].compute({ lim: 45330 })).toBeCloseTo(
-      90.66,
-      2
-    );
+    // the limit is a pixel level a little below the full well, which the question turns on
+    expect(fx.linearLimitElectrons).toBeLessThan(46000);
+    expect(fx.plateauElectrons).toBeLessThan(50000);
+    const q = step('limit-before-full');
+    expect(q.kind).toBe('choice');
+    expect(q.options[q.answer]).toMatch(/above the linear limit/);
     const measured = mag =>
       view({ nonlinear: 1, bright: mag }).rows.find(r => r.id === 'S').net !==
       undefined;
@@ -96,18 +104,26 @@ describe('the numbers the lesson states', () => {
     expect(step('brightest-measured').validate({ m: 12.5 }).level).toBe('ok');
     expect(step('brightest-measured').validate({ m: 12 }).level).toBe('error');
   });
-  test('the safe flux from the largest peak share', () => {
+  test('the safe exposure: 10 s is measured at 2.8 pixels and refused at 1.2, 5 s holds at both', () => {
+    const s = step('safe-exposure');
+    const at = (e, w) =>
+      view({ nonlinear: 1, bright: 11, exposure: e, fwhm: w }).rows.find(
+        r => r.id === 'S'
+      ).code;
+    expect(at(1, 2.8)).toBeUndefined();
+    expect(at(1, 1.2)).toBe('saturated');
+    expect(at(0, 2.8)).toBeUndefined();
+    expect(at(0, 1.2)).toBeUndefined();
+    expect(at(2, 2.8)).toBe('saturated');
+    expect(s.validate({ texp: 5 }).level).toBe('ok');
+    // a wrong choice fails with its own message, and a refused one says so
+    const ten = s.validate({ texp: 10 });
+    expect(ten.level).toBe('error');
+    expect(ten.message).toMatch(/refuses it/);
+    expect(s.validate({ texp: 60 }).message).toMatch(/refuses S at that/);
+    // the largest share the safe flux rests on
     const m = view({ nonlinear: 1, bright: 12.5 });
     expect(100 * m.phase.peakMax).toBeCloseTo(10.62, 2);
-    const s = step('safe-flux');
-    const v = { share: Math.round(100 * m.phase.peakMax) };
-    v.f = s.fields[1].compute(v);
-    v.m = s.fields[2].compute(v);
-    expect(s.validate(v).level).toBe('ok');
-    const w = { share: 9 };
-    w.m = s.fields[2].compute(w);
-    expect(s.validate(w).level).toBe('error');
-    // the star of that brightness really is the edge of what the tool measures
     expect(
       view({ nonlinear: 1, bright: 12.5 }).rows.find(r => r.id === 'S').net
     ).toBeDefined();
@@ -126,17 +142,11 @@ describe('the numbers the lesson states', () => {
       hi28: p(b, 'peakMax'),
     };
     expect(v).toEqual({ lo12: 24, hi12: 45, lo28: 9, hi28: 11 });
-    expect(step('phase-dependence').validate(v).level).toBe('ok');
-    expect(step('phase-dependence').validate({ ...v, hi12: 30 }).level).toBe(
-      'error'
-    );
-    const s = {
-      s12: Math.round(1000 * 100 * a.apRelStd) / 1000,
-      s28: Math.round(1000 * 100 * b.apRelStd) / 1000,
-    };
-    s.ratio = step('aperture-scatter').fields[2].compute(s);
-    expect(s).toMatchObject({ s12: 0.271, s28: 0.035 });
-    expect(step('aperture-scatter').validate(s).level).toBe('ok');
+    const q = step('peak-share-by-phase');
+    expect(q.kind).toBe('choice');
+    expect(q.options[q.answer]).toMatch(/very different shares/);
+    expect(a.apRelStd * 100).toBeCloseTo(0.271, 3);
+    expect(b.apRelStd * 100).toBeCloseTo(0.035, 3);
     expect(a.peakMax / a.peakMin).toBeGreaterThan(1.5);
     expect(b.peakMax / b.peakMin).toBeLessThan(1.25);
   });
@@ -173,7 +183,6 @@ describe('the lesson’s structure', () => {
       'quantitative',
       'quantitative',
       'quantitative',
-      'advanced',
       'advanced',
       'advanced',
       'advanced',

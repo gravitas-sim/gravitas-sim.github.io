@@ -170,6 +170,8 @@ try {
         diferencias de lo que contiene, y no cambia nada.</span>
       </p>
 
+      <p class="ui-note st-checks-line" data-checks-line="cb" data-state="pending"><a href="#cb-checks-h" data-i18n="studio.checks.heading">Checks</a></p>
+
       <div
         class="ui-toolbar"
         role="group"
@@ -223,33 +225,6 @@ try {
             <p id="cb-checks-summary" class="ui-hint"></p>
             <ul id="cb-checks" class="ui-issues"></ul>
           </section>
-          <section class="ui-card" aria-labelledby="cb-review-h">
-            <h2 id="cb-review-h" data-i18n="course.review.heading"></h2>
-            <p class="ui-hint" data-i18n="course.review.hint"></p>
-            <p id="cb-review-summary" class="ui-hint"></p>
-            <ul id="cb-review" class="ui-issues"></ul>
-            <div class="ui-toolbar">
-              <button id="cb-upgrade" type="button" class="ui-button" data-i18n="course.action.upgrade" disabled></button>
-            </div>
-          </section>
-          <section class="ui-card" aria-labelledby="cb-estimate-h">
-            <h2 id="cb-estimate-h" data-i18n="course.estimate.heading"></h2>
-            <ul id="cb-estimate" class="ui-issues"></ul>
-          </section>
-          <section class="ui-card" aria-labelledby="cb-translation-h">
-            <h2 id="cb-translation-h" data-i18n="course.translation.heading"></h2>
-            <p id="cb-translation-summary" class="ui-hint"></p>
-            <ul id="cb-translation" class="ui-issues"></ul>
-          </section>
-          <section class="ui-card" aria-labelledby="cb-graph-h">
-            <h2 id="cb-graph-h" data-i18n="course.graph.heading"></h2>
-            <div id="cb-graph"></div>
-          </section>
-          <section class="ui-card" aria-labelledby="cb-links-h">
-            <h2 id="cb-links-h" data-i18n="course.links.heading"></h2>
-            <p class="ui-hint" data-i18n="course.links.hint"></p>
-            <div id="cb-links"></div>
-          </section>
           <section class="ui-card" aria-labelledby="cb-preview-h">
             <h2 id="cb-preview-h" data-i18n="studio.preview.heading"></h2>
             <p class="ui-hint" data-i18n="course.preview.hint"></p>
@@ -267,6 +242,33 @@ try {
             <h2 id="cb-diff-h" data-i18n="studio.diff.heading"></h2>
             <p id="cb-diff-summary" class="ui-hint"></p>
             <ul id="cb-diff" class="ui-issues"></ul>
+          </section>
+          <section class="ui-card" aria-labelledby="cb-translation-h">
+            <h2 id="cb-translation-h" data-i18n="course.translation.heading"></h2>
+            <p id="cb-translation-summary" class="ui-hint"></p>
+            <ul id="cb-translation" class="ui-issues"></ul>
+          </section>
+          <section class="ui-card" aria-labelledby="cb-estimate-h">
+            <h2 id="cb-estimate-h" data-i18n="course.estimate.heading"></h2>
+            <ul id="cb-estimate" class="ui-issues"></ul>
+          </section>
+          <section class="ui-card" aria-labelledby="cb-review-h">
+            <h2 id="cb-review-h" data-i18n="course.review.heading"></h2>
+            <p class="ui-hint" data-i18n="course.review.hint"></p>
+            <p id="cb-review-summary" class="ui-hint"></p>
+            <ul id="cb-review" class="ui-issues"></ul>
+            <div class="ui-toolbar">
+              <button id="cb-upgrade" type="button" class="ui-button" data-i18n="course.action.upgrade" disabled></button>
+            </div>
+          </section>
+          <section class="ui-card" aria-labelledby="cb-graph-h">
+            <h2 id="cb-graph-h" data-i18n="course.graph.heading"></h2>
+            <div id="cb-graph"></div>
+          </section>
+          <section class="ui-card" aria-labelledby="cb-links-h">
+            <h2 id="cb-links-h" data-i18n="course.links.heading"></h2>
+            <p class="ui-hint" data-i18n="course.links.hint"></p>
+            <div id="cb-links"></div>
           </section>
         </div>
       </div>
@@ -291,5 +293,6 @@ try {
 </footer>
 <!-- /shell:footer -->
     <script type="module" src="/js/coursePage.js"></script>
+    <script type="module" src="/js/authoring/checksLine.js"></script>
   </body>
 </html>

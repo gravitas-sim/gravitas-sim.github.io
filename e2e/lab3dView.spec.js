@@ -457,3 +457,20 @@ test.describe('the 3-D lab', () => {
     }
   });
 });
+
+test.describe('the 3-D lab as a workspace', () => {
+  test('Play is in the first screen at 1366x800 and 375x812, and the lab links to its diagnostics', async ({
+    page,
+  }) => {
+    for (const size of [
+      { width: 1366, height: 800 },
+      { width: 375, height: 812 },
+    ]) {
+      await page.setViewportSize(size);
+      await openLab(page);
+      const box = await page.locator('#l3-play').boundingBox();
+      expect(box.y + box.height).toBeLessThan(size.height);
+    }
+    await expect(page.locator('main a[href="/lab3d/"]').first()).toBeVisible();
+  });
+});

@@ -99,6 +99,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:Where to start",
+        "navigation:On this page",
         "region",
         "contentinfo"
       ]
@@ -135,12 +137,13 @@
       "path": "/glossary/",
       "scope": "page",
       "h1": "The words Gravitas uses",
-      "headings": "1 2+ 3+ 2+",
+      "headings": "1 2 3 2+ 3+ 2+",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]
@@ -418,6 +421,7 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]
@@ -447,6 +451,7 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:On this page",
         "region+",
         "contentinfo"
       ]
@@ -469,14 +474,14 @@
       "path": "/validation/",
       "scope": "page",
       "h1": "What Gravitas Has Been Checked Against",
-      "headings": "1 2+ 3+ 2+ 3+ 2",
+      "headings": "1 2+ 3 2 3+ 2+ 3+ 2",
       "landmarks": [
         "banner",
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
         "region+",
-        "navigation:Contents",
+        "navigation:On this page",
         "contentinfo"
       ]
     }

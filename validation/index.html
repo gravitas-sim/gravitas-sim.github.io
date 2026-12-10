@@ -91,7 +91,7 @@ try {
 </div></template></div>
 <!-- /shell:header -->
 
-    <main class="doc-main is-wide" id="main">
+    <main class="doc-main is-wide val-main" id="main">
       <div class="doc-hero">
         <p class="doc-eyebrow"><span class="gs-en">Validation</span><span class="gs-es" lang="es">Validación</span></p>
         <h1><span class="gs-en">What Gravitas Has Been Checked Against</span><span class="gs-es" lang="es">Contra qué se ha comprobado Gravitas</span></h1>
@@ -101,6 +101,35 @@ try {
           that value came from, and how much error was allowed.</span><span class="gs-es" lang="es">No afirma que la física sea correcta. Es una lista de magnitudes, el valor que produce este motor para cada una, el valor que debería tener, de dónde sale ese valor y cuánto error se permitió.</span>
         </p>
       </div>
+
+      <div class="doc-tasks" role="group" aria-labelledby="tasks-h">
+        <p class="doc-tasks-label" id="tasks-h"><span class="gs-en">Three common tasks</span><span class="gs-es" lang="es">Tres usos frecuentes</span></p>
+        <ul>
+          <li><span class="gs-en"><strong>Run the checks again.</strong> <a href="#run">Run all checks</a> in this tab; it takes about ten seconds and sends nothing anywhere.</span><span class="gs-es" lang="es"><strong>Volver a ejecutar las comprobaciones.</strong> <a href="#run">Ejecuta todas las comprobaciones</a> en esta pestaña; tarda unos diez segundos y no envía nada a ningún sitio.</span></li>
+          <li><span class="gs-en"><strong>Find one area.</strong> Pick it from <a href="#areas-contents">the list of areas</a>, each with its number of checks.</span><span class="gs-es" lang="es"><strong>Encontrar un área.</strong> Elígela en <a href="#areas-contents">la lista de áreas</a>, cada una con su número de comprobaciones.</span></li>
+          <li><span class="gs-en"><strong>Read what is not established.</strong> <a href="#limits">What this does not establish</a> says what no check covers.</span><span class="gs-es" lang="es"><strong>Leer lo que no se establece.</strong> <a href="#limits">Lo que esto no establece</a> dice qué no cubre ninguna comprobación.</span></li>
+        </ul>
+        <p class="val-now" id="valNow" aria-live="polite"></p>
+      </div>
+
+      <section class="val-run" id="run" aria-label="Run the suite">
+        <div class="val-run-head">
+          <div>
+            <h2><span class="gs-en">Run it yourself</span><span class="gs-es" lang="es">Ejecútalo tú mismo</span></h2>
+            <p id="valRunNote">
+              <span class="gs-en">About ten seconds. Nothing is sent anywhere; the whole suite
+              executes in a background thread in this tab.</span><span class="gs-es" lang="es">Unos diez segundos. No se envía nada a ningún sitio; todo el conjunto se ejecuta en un hilo en segundo plano de esta pestaña.</span>
+            </p>
+          </div>
+          <button type="button" class="val-run-btn" id="valRunBtn">
+            <span class="gs-en">Run all checks</span><span class="gs-es" lang="es">Ejecutar todas las comprobaciones</span>
+          </button>
+        </div>
+        <div class="val-run-bar" id="valRunBar" hidden>
+          <div class="val-run-fill"></div>
+        </div>
+        <p class="val-run-result" id="valRunResult" hidden></p>
+      </section>
 
       <!-- The verdict, before any explanation of it. A reader who wants only
            the headline should not have to hunt for it. -->
@@ -138,38 +167,22 @@ try {
         >
         that both this page and the project's test suite read, so the table a
         reader prints and the suite that gates a commit cannot drift apart. You
-        do not have to take the table's word for it either: the button below
+        do not have to take the table's word for it either: the button above
         runs the entire suite again, here, on your machine, against the same
-        modules the simulation itself loads.</span><span class="gs-es" lang="es">Cada número de esta página salió de <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/js/validation/physicsChecks.js" rel="noopener" >un solo archivo</a > que leen tanto esta página como las pruebas del proyecto, de modo que la tabla que se imprime y las pruebas que controlan cada cambio no pueden separarse. Tampoco hace falta fiarse de la tabla: el botón de abajo vuelve a ejecutar todo el conjunto aquí, en tu equipo, contra los mismos módulos que carga la propia simulación.</span>
+        modules the simulation itself loads.</span><span class="gs-es" lang="es">Cada número de esta página salió de <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/js/validation/physicsChecks.js" rel="noopener" >un solo archivo</a > que leen tanto esta página como las pruebas del proyecto, de modo que la tabla que se imprime y las pruebas que controlan cada cambio no pueden separarse. Tampoco hace falta fiarse de la tabla: el botón de arriba vuelve a ejecutar todo el conjunto aquí, en tu equipo, contra los mismos módulos que carga la propia simulación.</span>
       </p>
 
-      <section class="val-run" aria-label="Run the suite">
-        <div class="val-run-head">
-          <div>
-            <h2><span class="gs-en">Run it yourself</span><span class="gs-es" lang="es">Ejecútalo tú mismo</span></h2>
-            <p id="valRunNote">
-              <span class="gs-en">About ten seconds. Nothing is sent anywhere; the whole suite
-              executes in a background thread in this tab.</span><span class="gs-es" lang="es">Unos diez segundos. No se envía nada a ningún sitio; todo el conjunto se ejecuta en un hilo en segundo plano de esta pestaña.</span>
-            </p>
-          </div>
-          <button type="button" class="val-run-btn" id="valRunBtn">
-            <span class="gs-en">Run all checks</span><span class="gs-es" lang="es">Ejecutar todas las comprobaciones</span>
-          </button>
-        </div>
-        <div class="val-run-bar" id="valRunBar" hidden>
-          <div class="val-run-fill"></div>
-        </div>
-        <p class="val-run-result" id="valRunResult" hidden></p>
-      </section>
 
-      <nav class="doc-toc" aria-label="Contents">
-        <h2><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></h2>
+
+      <nav class="doc-toc" id="contents" aria-labelledby="contents-h">
+        <h2 id="contents-h"><span class="gs-en">On this page</span><span class="gs-es" lang="es">En esta página</span></h2>
         <ol>
+          <li><span class="gs-en"><a href="#limits">What this does not establish</a></span><span class="gs-es" lang="es"><a href="#limits">Lo que esto no establece</a></span></li>
           <li><span class="gs-en"><a href="#kinds">Five kinds of check</a></span><span class="gs-es" lang="es"><a href="#kinds">Cinco tipos de comprobación</a></span></li>
           <li><span class="gs-en"><a href="#margin">How much room was left</a></span><span class="gs-es" lang="es"><a href="#margin">Cuánto margen quedó</a></span></li>
           <li><span class="gs-en"><a href="#areas">Every check, by area</a></span><span class="gs-es" lang="es"><a href="#areas">Cada comprobación, por área</a></span></li>
-          <li><span class="gs-en"><a href="#limits">What this does not establish</a></span><span class="gs-es" lang="es"><a href="#limits">Lo que esto no establece</a></span></li>
         </ol>
+        <div class="val-areas-toc" id="areas-contents"></div>
       </nav>
 
       <h2 id="kinds"><span class="gs-en">Five kinds of check</span><span class="gs-es" lang="es">Cinco tipos de comprobación</span></h2>

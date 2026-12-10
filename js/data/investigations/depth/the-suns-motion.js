@@ -1,10 +1,11 @@
 // =============================================================================
-// The Sun's Motion, deeper (Prompt 92)
+// The Sun's Motion, deeper
 // -----------------------------------------------------------------------------
-// The same instrument. Quantitative: the speed from the components, the
-// Stromberg lag by hand, the error of a mean. Advanced: what the choice of
-// frame does to the Sun's speed, and what would settle the choice. Every
-// expected value is recomputed from the model (tools/authoring/galacticModels.mjs).
+// The same instrument. Quantitative: the uncertainty of the student's own two
+// samples checked against the stars' scatter and counts. Advanced: what the
+// choice of frame does to the one sentence a report carries, and what would
+// settle the choice. The values the checks accept are recomputed from the model
+// (tools/authoring/galacticModels.mjs).
 // =============================================================================
 
 const SM = (values = {}) => ({ id: 'solar-motion', values });
@@ -13,117 +14,58 @@ export default {
   id: 'the-suns-motion',
   steps: [
     {
-      sid: 'speed-from-components',
-      after: 'measure-the-sun',
+      sid: 'size-your-error-bar',
+      after: 'which-sample',
       depth: 'quantitative',
       type: 'question',
-      kind: 'numeric',
-      title: 'The speed from the components',
-      body: `The three components are at right angles, so the Sun’s speed is
-             the square root of the sum of their squares:
-             √(U² + V² + W²). Use the three values you measured (10.5, 21.9
-             and 9.1&nbsp;km/s, or your own).`,
-      prompt: 'The Sun’s speed relative to these stars',
-      unit: 'km/s',
-      answer: 25.95,
-      tolerance: 0.8,
-      hints: ['Square each of the three, add them, and take the square root.'],
-      worked:
-        '10.48² + 21.92² + 9.10² = 109.8 + 480.5 + 82.8 = 673.2, and √673.2 = 25.95 km/s. The instrument lists the same number as the speed.',
-      feedback: {
-        close:
-          'Close. Check that you squared the components and added all three before the root.',
-        'wrong-order-of-magnitude':
-          'A power of ten out. The speed cannot be much more than the largest component, 22 km/s.',
-        off: 'Speed = √(U² + V² + W²), in km/s.',
-      },
-      tool: SM({ maxPc: 100, frame: 0, view: 0 }),
+      kind: 'short',
+      decides:
+        'Whether the ratio of the two uncertainties the student took matches what the stars’ scatter and counts predict, and what to conclude about the uncertainty when it does not.',
+      rubric:
+        'Full credit for working the prediction from the student’s own two samples: the uncertainty of a mean is the stars’ scatter divided by the square root of the count, so with similar scatter the ratio of the two uncertainties is the square root of the ratio of the two counts. Credit saying whether the student’s ratio agrees within about ten percent, and, where it differs, naming the scatter σ_U in the list as different between the samples. Credit saying the rule describes the random part of the error only, not a drift of the mean with distance. Do not credit a ratio that is not worked from the student’s own numbers.',
+      title: 'Check the uncertainty against your samples',
+      body: `The uncertainty of the Sun’s U in each of your samples is the stars’
+             scatter divided by the square root of how many stars there are. If the
+             scatter were the same in both samples, the ratio of your two
+             uncertainties would be the square root of the ratio of your two star
+             counts.`,
+      prompt:
+        'Use the counts and uncertainties you took. Work out the square root of your larger count over your smaller, and the ratio of your two uncertainties. Say whether they agree, and if they do not, what the σ_U row says about why.',
+      tool: SM({ maxPc: 250, frame: 0, view: 0 }),
     },
     {
-      sid: 'lag-arithmetic',
-      after: 'the-lsr-problem',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'Strömberg’s lag by hand',
-      body: `Read σ<sub>U</sub>, the stars’ velocity dispersion in U, from the
-             list at 100&nbsp;pc: 38.1&nbsp;km/s. Strömberg’s relation says the
-             stars lag the local standard of rest by σ<sub>U</sub>² ÷ 80&nbsp;km/s.`,
-      prompt: 'The lag',
-      unit: 'km/s',
-      answer: 18.15,
-      tolerance: 0.3,
-      hints: ['Square 38.1 first, then divide by 80.'],
-      worked:
-        '38.11² = 1,452 and 1,452 ÷ 80 = 18.15 km/s. The Sun’s V against the stars is 21.92, so against the LSR it is 21.92 − 18.15 = 3.77 km/s.',
-      feedback: {
-        close: 'Close. The lag is σ_U squared, divided by 80.',
-        off: 'Lag = σ_U² ÷ 80 km/s, with σ_U = 38.1 km/s.',
-      },
-      tool: SM({ maxPc: 100, frame: 1, view: 0 }),
-    },
-    {
-      sid: 'error-of-the-mean',
-      after: 'measure-farther',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'Where the uncertainty comes from',
-      body: `The uncertainty of the Sun’s U is the stars’ scatter divided by the
-             square root of how many there are. Within 1,000&nbsp;pc there are
-             1,570 stars and σ<sub>U</sub> is 41.0&nbsp;km/s.`,
-      prompt: 'The uncertainty of U',
-      unit: 'km/s',
-      answer: 1.03,
-      tolerance: 0.05,
-      hints: ['√1,570 is about 39.6.'],
-      worked:
-        '41.0 ÷ √1,570 = 41.0 ÷ 39.62 = 1.03 km/s. Four times the stars would halve it; it falls only as the square root.',
-      feedback: {
-        close:
-          'Close. Divide by the square root of the count, not by the count.',
-        off: 'Uncertainty = σ ÷ √N, with σ = 41.0 km/s and N = 1,570.',
-      },
-      tool: SM({ maxPc: 1000, frame: 0, view: 0 }),
-    },
-    {
-      sid: 'speed-two-frames',
-      after: 'record-both-frames',
+      sid: 'report-sentence',
+      after: 'read-both-frames',
       depth: 'advanced',
       type: 'question',
-      kind: 'numeric',
-      title: 'What the assumption costs',
-      body: `At 100&nbsp;pc, read the Sun’s <strong>speed</strong> in the
-             Strömberg frame (14.4&nbsp;km/s) and in the Schönrich frame
-             (18.5&nbsp;km/s). U and W are the same in both; only V is
-             different.`,
-      prompt: 'The difference in the Sun’s speed between the two frames',
-      unit: 'km/s',
-      answer: 4.12,
-      tolerance: 0.3,
-      hints: ['Read the Speed row in each frame and subtract.'],
-      worked:
-        'Strömberg: √(10.48² + 3.77² + 9.10²) = 14.38. Schönrich: √(10.48² + 12.24² + 9.10²) = 18.51. The difference is 4.12 km/s: nearly 30 percent of the smaller speed, from a choice of reference.',
-      feedback: {
-        close: 'Close. Subtract the smaller speed from the larger.',
-        off: 'Difference of the two Speed rows, at 100 pc.',
-      },
+      kind: 'short',
+      decides:
+        'Which frame to report the Sun’s speed against, and which words of the report sentence have to change when the frame does.',
+      rubric:
+        'Full credit for a sentence that states the Sun’s speed with its frame and distance limit, using the Speed row in the frame the student chose (about 14.4 km/s in the Strömberg frame and 18.5 km/s in the Schönrich frame at 100 pc), and that says what changed between the frames: only V, so only the speed and the apex, while U and W stay the same. Credit saying that the difference between the two speeds is a consequence of an assumption and not an uncertainty from the stars. Do not credit a speed with no frame.',
+      title: 'The sentence that changes',
+      body: `At 100&nbsp;pc, read the Sun’s <strong>speed</strong> in the Strömberg
+             frame and in the Schönrich frame. U and W are the same in both; only
+             V is different.`,
+      prompt:
+        'Write the one sentence of a report that gives the Sun’s speed. Say which words would have to change if you switched frame, and which would not.',
       tool: SM({ maxPc: 100, frame: 2, view: 0 }),
     },
     {
       sid: 'what-would-settle-it',
-      after: 'speed-two-frames',
+      after: 'report-sentence',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
+      decides:
+        'Which sample could separate the two published corrections, and why a smaller sample or an average cannot.',
       title: 'What would settle it?',
       body: `Strömberg’s correction treats the lag as set by the dispersion
              alone. Schönrich and colleagues found it depends on metallicity as
              well. Fitting the lag across color bins of this sample is the obvious
-             test. The project’s notes record it giving
-             12.3 ± 6.7&nbsp;km/s for one choice of bins: an error about as big as
-             the 8&nbsp;km/s between the two values, so it cannot settle them.
-             That is a recorded result, not something the instrument shows.`,
+             test. But the uncertainty of a mean falls only as the square root of
+             how many stars there are, and 1,570 stars split into color bins leave
+             few in each: the error bars of such a fit are wide.`,
       prompt: 'What would let a sample decide between the two values?',
       options: [
         'Many more stars with a radial velocity and a measured metallicity, split by both, so the lag can be fitted against each',

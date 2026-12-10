@@ -86,6 +86,12 @@
       .l3-panel .ui-choice {
         flex: 1 1 9rem;
       }
+      .l3-transport {
+        margin: var(--space-2) 0;
+      }
+      .l3-openers {
+        margin: 0 0 var(--space-3);
+      }
       .l3-readout {
         margin: var(--space-2) 0 0;
         font-variant-numeric: tabular-nums;
@@ -142,21 +148,19 @@
       html[data-embed] .gs-skip,
       html[data-embed] .gs-shell,
       html[data-embed] .gs-foot,
-      html[data-embed] main > :not(.l3-top):not(h1),
+      html[data-embed] main > :not(.l3-top):not(h1):not(.l3-transport),
       html[data-embed] .l3-keys,
-      html[data-embed] .l3-panel > :not(fieldset:first-of-type),
-      html[data-embed] .l3-panel > fieldset:first-of-type > :not(.ui-toolbar:nth-of-type(2)):not(legend) {
+      html[data-embed] .l3-panel {
         display: none;
       }
-      html[data-embed] main > h1,
-      html[data-embed] .l3-panel > fieldset:first-of-type > legend {
+      html[data-embed] main > h1 {
         position: absolute;
         width: 1px;
         height: 1px;
         overflow: hidden;
         clip-path: inset(50%);
       }
-      html[data-embed][data-controls='none'] .l3-panel {
+      html[data-embed][data-controls='none'] .l3-transport {
         display: none;
       }
       html[data-embed] .l3-top {
@@ -221,15 +225,17 @@ try {
 <script>(function(){var r=document.documentElement,en=document.title,es="El laboratorio 3-D | Gravitas";function s(){document.title=r.lang.indexOf('es')==0?es:en}s();new MutationObserver(s).observe(r,{attributeFilter:['lang']});})();</script>
 <!-- /shell:header -->
     <main class="ui-page is-full l3-wrap" id="main" aria-labelledby="l3-title">
-      <div id="langSwitch" class="ui-toolbar" role="group" aria-label="Language" data-i18n-aria-label="l3.lang"></div>
       <h1 id="l3-title" data-i18n="l3.title">The 3-D lab</h1>
-      <p class="ui-note"><span class="ui-badge is-accent"><span class="gs-en">New in 2.0</span><span class="gs-es" lang="es">Nuevo en 2.0</span></span> <span class="gs-en">Not yet used in a class.</span><span class="gs-es" lang="es">Aún no se ha usado en un grupo.</span></p>
-      <p data-i18n="l3.intro"></p>
-      <p>
-        <a href="/lab3d/" data-i18n="l3.diagnostics">The kernel's diagnostics</a> ·
-        <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/v2/LAB3D.md" data-i18n="l3.docs">How it works (LAB3D.md)</a>
-      </p>
-      <p>
+      <!-- The run controls come first (Prompt 494): Play, Step and Restart
+           are at hand under the title; the three buttons that open a panel
+           are one step away; what the page is and where its checks live come
+           after the view. -->
+      <div class="ui-toolbar l3-transport" id="l3-transport" role="group" aria-label="Play the system" data-i18n-aria-label="l3.transport">
+        <button id="l3-play" type="button" class="ui-button is-primary" data-i18n="l3.play">Play</button>
+        <button id="l3-step" type="button" class="ui-button" data-i18n="l3.step">Step</button>
+        <button id="l3-restart" type="button" class="ui-button" data-i18n="l3.restart">Restart</button>
+      </div>
+      <p class="l3-openers">
         <button id="l3-guides" type="button" class="ui-button" data-i18n="l3.guides">Guided investigations</button>
         <button id="l3-evidence" type="button" class="ui-button" data-i18n="l3.ev.open">Evidence and observing</button>
         <button id="l3-orbit" type="button" class="ui-button" data-i18n="l3.orbit.open">Orbit editor and sky view</button>
@@ -287,11 +293,6 @@ try {
                 <label for="l3-file" data-i18n="l3.file">System file</label>
                 <input class="ui-file" id="l3-file" type="file" accept="application/json,.json" />
               </div>
-            </div>
-            <div class="ui-toolbar is-fields">
-              <button id="l3-play" type="button" class="ui-button is-primary" data-i18n="l3.play">Play</button>
-              <button id="l3-step" type="button" class="ui-button" data-i18n="l3.step">Step</button>
-              <button id="l3-restart" type="button" class="ui-button" data-i18n="l3.restart">Restart</button>
             </div>
             <div class="ui-toolbar is-fields">
               <div class="ui-field">
@@ -379,6 +380,17 @@ try {
             <p class="l3-readout" id="l3-reading" aria-live="polite"></p>
           </fieldset>
         </div>
+      </div>
+
+      <div class="l3-about">
+        <div id="langSwitch" class="ui-toolbar" role="group" aria-label="Language" data-i18n-aria-label="l3.lang"></div>
+        <p class="ui-note"><span class="ui-badge is-accent"><span class="gs-en">New in 2.0</span><span class="gs-es" lang="es">Nuevo en 2.0</span></span> <span class="gs-en">Not yet used in a class.</span><span class="gs-es" lang="es">Aún no se ha usado en un grupo.</span></p>
+        <p data-i18n="l3.intro"></p>
+        <p>
+          <span data-i18n="l3.about">Run and view systems here. The kernel's checks against its reference problems are on a separate page:</span>
+          <a href="/lab3d/" data-i18n="l3.diagnostics">The kernel's diagnostics</a> ·
+          <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/v2/LAB3D.md" data-i18n="l3.docs">How it works (LAB3D.md)</a>
+        </p>
       </div>
 
       <section aria-labelledby="l3-scene-h">

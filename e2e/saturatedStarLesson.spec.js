@@ -22,7 +22,7 @@ import {
 const CASES = [
   {
     id: 'the-saturated-star',
-    sid: 'clipped-star',
+    sid: 'refusal-exposure',
     row: /Star S/i,
     rowEs: /Estrella S/i,
     row2: /Sampling/i,
