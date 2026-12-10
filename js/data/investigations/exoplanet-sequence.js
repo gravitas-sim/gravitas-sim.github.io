@@ -40,14 +40,6 @@ const near = (x, target, tolerance) =>
 /** A step this lesson no longer has under its old id, and what took its place (`to` null: nothing did). */
 const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 
-const VET_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a dip', teffK: 5800, lumSun: 1 },
-    { role: 'star', name: 'A neighbor', teffK: 5200, lumSun: 0.4 },
-  ],
-};
 const PLAN_STAGE = {
   spacing: 150,
   fit: true,
