@@ -105,7 +105,8 @@ export default {
       body: `Una estrella real tiene un radio, medido aquí en radios de Einstein. Pon el máximo acercamiento en <strong>0,05</strong> y deja el radio de la fuente en 0: una fuente puntual. Ahora sube el radio de la fuente paso a paso y mira el máximo. Decide a qué radio dejarías de llamar a la curva la de una fuente puntual, y anota ese radio y el máximo ahí.`,
       fields: [
         {
-          label: 'Radio de la fuente donde deja de parecer un punto',
+          label:
+            'Radio de la fuente donde deja de parecer un punto (radios de Einstein)',
           hint: 'tu decisión',
         },
         { label: 'Flujo máximo sobre el nivel base ahí' },

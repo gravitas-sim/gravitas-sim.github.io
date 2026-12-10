@@ -418,8 +418,9 @@ const A_LENS_PASSING_BY = {
       fields: [
         {
           id: 'rho',
-          label: 'Source radius where it stops looking like a point',
-          unit: 'Einstein radii',
+          label:
+            'Source radius where it stops looking like a point (Einstein radii)',
+          unit: '',
           hint: 'your decision',
         },
         {

@@ -272,7 +272,7 @@ const BENDING_LIGHT = {
         },
       ],
       tool: LB(
-        { logM: 0, logB: 2 },
+        { logM: 0, logB: 0 },
         { ...OWN, rows: ['mass', 'impact', 'alpha', 'rs'] }
       ),
       validate: v => {

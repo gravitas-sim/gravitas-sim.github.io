@@ -57,8 +57,9 @@ const isOn = x => x >= 0.5;
 /** A reading taken from a row is the number as written: three figures, never grouped, in the reader's convention. */
 const take = (v, sig = 3) => {
   if (!Number.isFinite(v) || v === 0) return fixed(v, 0);
-  const d = Math.floor(Math.log10(Math.abs(v)));
-  return fixed(Number(v.toPrecision(sig)), Math.max(0, sig - 1 - d));
+  const places = sig - 1 - Math.floor(Math.log10(Math.abs(v)));
+  const k = 10 ** places;
+  return fixed(Math.round(v * k) / k, Math.max(0, places));
 };
 /**
  * The rows a step shows. A step names the rows it keeps (`rows: [ids]`) or the ones that would print what
