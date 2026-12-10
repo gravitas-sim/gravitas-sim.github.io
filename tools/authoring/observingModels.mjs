@@ -17,7 +17,6 @@ const planner = async () => {
   return import('../../js/exposureWidgets.js');
 };
 const seconds = async v => (await planner()).exposureView(v).plan.seconds;
-const sky = async () => import('../../js/skyWidgets.js');
 const ONE = 1.0857;
 
 export const OBSERVING_MODELS = {
