@@ -2608,7 +2608,7 @@ export const INSTRUCTOR = {
       },
       {
         from: 'the-mass-of-the-pair',
-        to: 'say-what-the-sum-needs',
+        to: 'the-mass-of-the-pair',
         text: 'The axis, the period, the parallax and the mass of the pair, taken from the instrument.',
       },
       {
