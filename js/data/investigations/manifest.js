@@ -667,8 +667,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/who-gets-counted.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 13,
+    gradedCount: 10,
     objectiveCount: 5,
   },
   {

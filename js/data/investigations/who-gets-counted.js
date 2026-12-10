@@ -15,15 +15,6 @@
 // The stars are a model, not an observation, and the lesson says so.
 // =============================================================================
 
-/** Two placeholder stars on the canvas: a display; the instrument is where the stars are. */
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'bright', name: 'A bright star', teffK: 9000, lumSun: 30 },
-    { role: 'dwarf', name: 'A red dwarf', teffK: 3300, lumSun: 0.01 },
-  ],
-};
 const SC = (values = {}) => ({ id: 'survey-counts', values });
 
 const WHO_GETS_COUNTED = {
@@ -41,6 +32,8 @@ const WHO_GETS_COUNTED = {
   prerequisites: ['lives-of-stars'],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The instrument is the subject; nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Say what a magnitude limit selects: the stars that look bright, not the stars that are common',
     'Measure how much of a synthetic population a survey counts at three limits, and what is in the part it misses',
@@ -51,7 +44,6 @@ const WHO_GETS_COUNTED = {
   steps: [
     {
       sid: 'a-survey-counts-what-it-sees',
-      stage: STARS,
       type: 'read',
       title: 'A census of the sky',
       body: `A survey counts the stars it can see. To see a star, its light has
@@ -70,7 +62,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'predict-what-is-missed',
-      stage: STARS,
       type: 'predict',
       reveal: 'count-a-shallow-survey',
       title: 'What does a shallow survey miss?',
@@ -93,7 +84,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'count-a-shallow-survey',
-      stage: STARS,
       type: 'measure',
       title: 'Count a shallow survey',
       body: `With the limit at <strong>14</strong>, read how many stars the
@@ -122,7 +112,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'count-a-deep-survey',
-      stage: STARS,
       type: 'measure',
       title: 'Go four magnitudes deeper',
       body: `Raise the limit to <strong>18</strong>, a deep survey: a star four
@@ -153,7 +142,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'what-the-deep-survey-misses',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What is in the other half?',
@@ -175,81 +163,196 @@ const WHO_GETS_COUNTED = {
           say: 'A fair sample would contain bright and faint stars in the proportion they are made. The row says every missed star is faint: the survey did not pick at random, it picked on brightness.',
         },
       ],
-      hints: ['Read “Missed stars that are fainter than M = 8”.'],
+      hints: [
+        'Find the part of the instrument’s list that is about the stars the survey missed.',
+      ],
       because:
         'All of them. A star of absolute magnitude 8 reaches the limit of 18 only at 1,000 parsecs, the edge of the cone, so every star brighter than that is counted wherever it is. What a deep survey loses is the intrinsically faint end of the population, which is also the largest.',
       tool: SC({ limit: 18, view: 0 }),
     },
     {
-      sid: 'how-far-can-it-see',
-      stage: STARS,
+      sid: 'reach-of-your-limit',
       type: 'measure',
+      decides:
+        'Which limit from 14 to 18 to work at, and the arithmetic of the distance for each star: a swapped pair or a distance far too large is refused in words, and the reach rows are read only after the student has a number of their own.',
       title: 'How far can a star be?',
-      body: `Set the limit back to <strong>14</strong>. The instrument lists the
-             distance beyond which a star of a given brightness falls below the
-             limit: a Sun-like star (absolute magnitude 4.7) and a red dwarf
-             (absolute magnitude 10). Read both.`,
+      body: `A star of absolute magnitude M looks like apparent magnitude m at a
+             distance d, where m − M = 5 log<sub>10</sub>(d ÷ 10&nbsp;pc). It is
+             counted while m is at or below the limit. Choose a limit from 14 to 18
+             and set it. Then work out, with that relation, the distance beyond
+             which a star like the Sun (M = 4.74) and a red dwarf (M = 10) fall
+             below your limit. Enter your limit and your two distances, and only
+             then compare them with the two rows that list how far each star is
+             counted.`,
       fields: [
-        { id: 'sun', label: 'A star like the Sun', unit: 'pc', want: '711' },
-        { id: 'dwarf', label: 'A red dwarf', unit: 'pc', want: '63' },
-      ],
-      validate: v => {
-        if (![v.sun, v.dwarf].every(Number.isFinite)) return null;
-        if (Math.abs(v.sun - 711) <= 25 && Math.abs(v.dwarf - 63) <= 3) {
-          return {
-            level: 'ok',
-            message:
-              'A survey to magnitude 14 would see a Sun-like star out to 700 parsecs, but a red dwarf only to 63. The dwarfs it counts are the ones that happen to be near.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Use a limit of 14 and read the two rows “A star like the Sun is lost beyond” and “A red dwarf is lost beyond”.',
-        };
-      },
-      tool: SC({ limit: 14, view: 0 }),
-    },
-    {
-      sid: 'the-average-star',
-      stage: STARS,
-      type: 'measure',
-      title: 'The average star, counted and real',
-      body: `At a limit of <strong>14</strong>, read the mean absolute magnitude
-             of every star in the cone, and of the stars the survey counted. A
-             larger number is a fainter star.`,
-      fields: [
-        { id: 'all', label: 'Mean of every star', unit: 'mag', want: '8.3' },
+        { id: 'limit', label: 'The limit you set', unit: 'mag', want: '14' },
         {
-          id: 'counted',
-          label: 'Mean of the counted stars',
-          unit: 'mag',
-          want: '3.8',
+          id: 'sun',
+          label: 'Your distance, a star like the Sun',
+          unit: 'pc',
+          want: '711',
+        },
+        {
+          id: 'dwarf',
+          label: 'Your distance, a red dwarf',
+          unit: 'pc',
+          want: '63',
         },
       ],
       validate: v => {
-        if (![v.all, v.counted].every(Number.isFinite)) return null;
+        if (![v.limit, v.sun, v.dwarf].every(Number.isFinite)) return null;
+        if (v.limit < 14 || v.limit > 18) {
+          return {
+            level: 'error',
+            message:
+              'Choose a limit from 14 to 18, set it on the instrument, and work from that number.',
+          };
+        }
+        const reach = M => 10 * 10 ** ((v.limit - M) / 5);
+        const sun = reach(4.74);
+        const dwarf = reach(10);
         if (
-          Math.abs(v.all - 8.32) <= 0.15 &&
-          Math.abs(v.counted - 3.79) <= 0.2
+          Math.abs(v.sun / sun - 1) <= 0.04 &&
+          Math.abs(v.dwarf / dwarf - 1) <= 0.04
         ) {
           return {
             level: 'ok',
             message:
-              'The stars that were counted are, on average, four and a half magnitudes brighter than the stars there are: a factor of sixty in luminosity. A survey describes what it can see, and that is not the average.',
+              'Your two distances agree with the rows. The Sun-like star can be a long way off and still be counted; the red dwarf, eleven times less far, only if it is near. The dwarfs a survey counts are the ones that happen to be close.',
+          };
+        }
+        if (v.sun > 20 * sun || v.dwarf > 20 * dwarf) {
+          return {
+            level: 'error',
+            message:
+              'A distance this large means m − M was not divided by 5 before 10 was raised to it. d = 10 pc × 10 raised to ((limit − M) ÷ 5).',
+          };
+        }
+        if (v.sun < dwarf) {
+          return {
+            level: 'error',
+            message:
+              'The red dwarf is the fainter star, so it is lost at the shorter distance: check which M went with which star.',
           };
         }
         return {
           level: 'error',
           message:
-            'Use a limit of 14 and read the two “Mean absolute magnitude” rows. The first is every star, the second only the counted ones.',
+            'Check the arithmetic: d = 10 pc × 10 raised to ((limit − M) ÷ 5), with M = 4.74 for the Sun-like star and 10 for the red dwarf, then compare with “A star like the Sun is lost beyond” and “A red dwarf is lost beyond”.',
+        };
+      },
+      tool: { ...SC({ limit: 14, view: 0 }) },
+    },
+    {
+      sid: 'predict-the-shallow-mean',
+      type: 'predict',
+      kind: 'estimate',
+      unit: 'mag',
+      reveal: 'the-two-means-compared',
+      title: 'The average of the stars it counts',
+      body: `The Sun has an absolute magnitude of 4.7 and a red dwarf of about 10;
+             a smaller number is a brighter star. For the survey with a limit of
+             <strong>14</strong>, estimate the mean absolute magnitude of the stars
+             it counts.
+             \n\nCommit to a number. It stays unmarked until you have read the
+             instrument.`,
+      prompt:
+        'The mean absolute magnitude of the counted stars at limit 14 will be about',
+      tool: SC({ limit: 14, view: 0 }),
+    },
+    {
+      sid: 'predict-the-deep-mean',
+      type: 'predict',
+      kind: 'estimate',
+      unit: 'mag',
+      reveal: 'the-two-means-compared',
+      title: 'And a survey four magnitudes deeper',
+      body: `Now the survey with a limit of <strong>18</strong>.`,
+      prompt:
+        'The mean absolute magnitude of the counted stars at limit 18 will be about',
+      tool: SC({ limit: 18, view: 0 }),
+    },
+    {
+      sid: 'read-the-two-means',
+      type: 'measure',
+      decides:
+        'At which limit each reading is taken: a counted-star mean taken at a limit other than the one named in its label is flagged.',
+      title: 'Read the two averages',
+      body: `Read the mean absolute magnitude of the stars <strong>counted</strong>
+             at a limit of <strong>14</strong> and then at <strong>18</strong>, and
+             the mean of <strong>every</strong> star in the cone. Each is a button
+             press: set the limit, then take the reading beside its name. A larger
+             number is a fainter star.`,
+      fields: [
+        {
+          id: 'shallow',
+          label: 'Mean of the counted stars, limit 14',
+          unit: 'mag',
+          want: '3.8',
+          source: { tool: 'meanCounted' },
+        },
+        {
+          id: 'deep',
+          label: 'Mean of the counted stars, limit 18',
+          unit: 'mag',
+          want: '7.0',
+          source: { tool: 'meanCounted' },
+        },
+        {
+          id: 'all',
+          label: 'Mean of every star',
+          unit: 'mag',
+          want: '8.3',
+          source: { tool: 'meanAll' },
+        },
+      ],
+      validate: (v, _ctx, got = {}) => {
+        if (![v.shallow, v.deep, v.all].every(Number.isFinite)) return null;
+        const at = k => got[k]?.s?.limit;
+        if (
+          (Number.isFinite(at('shallow')) && at('shallow') !== 14) ||
+          (Number.isFinite(at('deep')) && at('deep') !== 18)
+        ) {
+          return {
+            level: 'warn',
+            message:
+              'One of the counted-star readings was taken at a different limit from the one named in its label. Set the limit first, then take the reading.',
+          };
+        }
+        if (
+          Math.abs(v.shallow - 3.79) <= 0.2 &&
+          Math.abs(v.deep - 6.99) <= 0.2 &&
+          Math.abs(v.all - 8.32) <= 0.15
+        ) {
+          return {
+            level: 'ok',
+            message:
+              'At limit 14 the counted stars average four and a half magnitudes brighter than the stars there are, a factor of sixty in luminosity. Four magnitudes deeper they are still brighter, by a little over one. A survey describes what it can see, and that is not the average.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Read the two “Mean absolute magnitude” rows at each limit: the counted stars at 14, the counted stars at 18, and the mean of every star, which does not change with the limit.',
         };
       },
       tool: SC({ limit: 14, view: 0 }),
     },
     {
+      sid: 'the-two-means-compared',
+      type: 'read',
+      title: 'Your estimates and the instrument',
+      body: `Your two estimates, and the two averages you read, are below.`,
+      evidence: [
+        { step: 'read-the-two-means', field: 'shallow' },
+        { step: 'read-the-two-means', field: 'deep' },
+      ],
+      compare:
+        'Set each estimate beside its reading. If your guess was fainter than the reading, the survey was selecting more strongly than you expected.',
+      tool: SC({ limit: 14, view: 0 }),
+    },
+    {
       sid: 'counts-by-magnitude',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Counting by magnitude',
@@ -272,7 +375,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'a-count-is-not-a-census',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -287,7 +389,6 @@ const WHO_GETS_COUNTED = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A survey counts what is above its magnitude limit. In this model a
@@ -295,8 +396,9 @@ const WHO_GETS_COUNTED = {
              in two; everything it misses is faint. A Sun-like star can be
              counted out to 700&nbsp;parsecs at the first limit, but a red dwarf
              only to 63. So a catalog is brighter than the population it was
-             drawn from, here by four and a half magnitudes. The next
-             investigation measures that bias, and the one after corrects for it.`,
+             drawn from, here by four and a half magnitudes at the first limit.
+             The next investigation asks how that bias grows with distance, and
+             the one after corrects for it.`,
       tool: SC({ limit: 14, view: 0 }),
     },
   ],

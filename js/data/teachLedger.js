@@ -113,6 +113,7 @@ export const TEACH_LEDGER = {
   'sampling-a-posterior': { decision: true },
   'scaling-the-main-sequence': { decision: true },
   'the-beat-of-a-star': { decision: true },
+  'the-completeness-curve': { decision: true },
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
   'the-limit': { decision: true },
@@ -147,5 +148,7 @@ export const TEACH_LEDGER = {
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
   'which-surface-is-older': { decision: true },
+  'who-gets-counted': { decision: true },
+  'why-the-bright-ones-win': { decision: true },
   'why-venus-is-hot': { decision: true },
 };

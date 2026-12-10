@@ -137,9 +137,9 @@ export default {
         text: 'Counts at limits 14 and 18, and the finding that everything missed is faint.',
       },
       {
-        from: 'how-far-can-it-see',
-        to: 'the-average-star',
-        text: 'How far a Sun-like star and a red dwarf can be counted, and the counted stars average four and a half magnitudes brighter than the truth.',
+        from: 'reach-of-your-limit',
+        to: 'the-two-means-compared',
+        text: 'Students derive how far a Sun-like star and a red dwarf can be counted, predict the average of the counted stars at two limits, then read both: the counted stars average four and a half magnitudes brighter than the truth at the first limit.',
       },
       {
         from: 'counts-by-magnitude',
@@ -159,9 +159,9 @@ export default {
         text: 'Bias by shells of distance: predicted, measured and explained.',
       },
       {
-        from: 'standard-candles',
+        from: 'bias-at-two-limits',
         to: 'double-the-scatter',
-        text: "Standard candles: the measured bias against Malmquist's closed form, and what doubling the scatter does.",
+        text: 'Standard candles: the bias at the limit read at two limits, and a prediction of what doubling the scatter does; the closed form comes after, at quantitative depth.',
       },
       {
         from: 'a-second-bias',

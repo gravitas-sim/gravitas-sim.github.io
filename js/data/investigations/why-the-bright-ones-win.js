@@ -9,14 +9,6 @@
 // tests/surveyInvestigations.test.js (tools/authoring/surveyModels.mjs).
 // =============================================================================
 
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'near', name: 'A near star', teffK: 5000, lumSun: 0.4 },
-    { role: 'far', name: 'A far star', teffK: 9000, lumSun: 30 },
-  ],
-};
 const MM = (values = {}) => ({ id: 'malmquist', values });
 
 const WHY_THE_BRIGHT_ONES_WIN = {
@@ -34,6 +26,8 @@ const WHY_THE_BRIGHT_ONES_WIN = {
   prerequisites: ['who-gets-counted'],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The instrument is the subject; nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Measure how much brighter the counted stars are than the stars there are, in shells of distance',
     'Explain why the bias grows with distance: a limit admits only the intrinsically bright stars from far away',
@@ -44,7 +38,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
   steps: [
     {
       sid: 'the-same-survey-by-distance',
-      stage: STARS,
       type: 'read',
       title: 'The same survey, by distance',
       body: `The last investigation found that a survey counts the bright stars.
@@ -61,7 +54,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'predict-the-shells',
-      stage: STARS,
       type: 'predict',
       reveal: 'measure-the-shells',
       title: 'Near and far',
@@ -77,7 +69,7 @@ const WHY_THE_BRIGHT_ONES_WIN = {
       ],
       answer: 0,
       hints: [
-        'The limit is the same everywhere. What does that do to which stars are bright enough at a large distance?',
+        'The limit is the same in every shell. Think about how far away the stars of each shell are, and what that does to how bright they look.',
       ],
       because:
         'Larger. The limit is one apparent magnitude, but a star far away needs a greater intrinsic brightness to reach it. So the farther the shell, the more only the brightest of its stars are counted and the larger the bias.',
@@ -85,7 +77,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'measure-the-shells',
-      stage: STARS,
       type: 'measure',
       title: 'Measure the bias in two shells',
       body: `With the limit at <strong>16</strong> and the stars set to the
@@ -115,7 +106,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'why-it-grows',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why does it grow?',
@@ -145,54 +135,83 @@ const WHY_THE_BRIGHT_ONES_WIN = {
       tool: MM({ limit: 16, lf: 0, snr: 5 }),
     },
     {
-      sid: 'standard-candles',
-      stage: STARS,
+      sid: 'bias-at-two-limits',
       type: 'measure',
+      decides:
+        'Which two different limits from 15 to 17 to read the bias at, and whether the two readings agree; a limit past 17, where the cone runs out of stars, gives a bias that is no longer the standard-candle one.',
       title: 'Standard candles with a scatter',
       body: `The textbook case: stars that are nearly the same brightness, with a
-             scatter of 0.7 magnitude. Set the stars to <strong>standard
-             candles</strong> (limit 16). Read the bias <em>at the limit</em>,
-             among stars in the last half magnitude before it, and
-             <strong>Malmquist’s closed form</strong>, −1.382&nbsp;σ², with
-             σ = 0.7. Enter both with the sign the instrument shows.`,
+             scatter of 0.7 magnitude (the instrument holds that scatter fixed).
+             Set the stars to <strong>standard candles</strong>. The row “At the
+             limit” gives the bias among stars in the last half magnitude before
+             the limit. Take it at one limit from 15 to 17, change the limit to a
+             different one in that range, and take it again. The bias at the limit
+             of one survey and of another are two readings of the same thing: you
+             decide whether they agree.`,
       fields: [
         {
-          id: 'measured',
-          label: 'Bias at the limit',
+          id: 'first',
+          label: 'Bias at the limit, first limit',
           unit: 'mag',
-          want: '-0.65',
+          want: '-0.67',
+          source: { tool: 'atLimit' },
         },
-        { id: 'formula', label: 'Closed form', unit: 'mag', want: '-0.68' },
+        {
+          id: 'second',
+          label: 'Bias at the limit, second limit',
+          unit: 'mag',
+          want: '-0.56',
+          source: { tool: 'atLimit' },
+        },
       ],
-      validate: v => {
-        if (![v.measured, v.formula].every(Number.isFinite)) return null;
+      validate: (v, _ctx, got = {}) => {
+        if (![v.first, v.second].every(Number.isFinite)) return null;
+        const a = got.first?.s?.limit;
+        const b = got.second?.s?.limit;
+        if (Number.isFinite(a) && Number.isFinite(b) && a === b) {
+          return {
+            level: 'warn',
+            message:
+              'Both readings were taken at the same limit. Change the limit to a different value from 15 to 17 before taking the second.',
+          };
+        }
+        if (v.first > -0.3 || v.second > -0.3) {
+          return {
+            level: 'error',
+            message:
+              'The bias at the limit is not meant to be near zero here. At a limit deeper than about 17 the cone runs out of stars to count, and a shallower one has too few; set the limit between 15 and 17 and read “At the limit” again.',
+          };
+        }
         if (
-          Math.abs(v.measured + 0.645) <= 0.12 &&
-          Math.abs(v.formula + 0.677) <= 0.02
+          Math.abs(v.first + 0.645) <= 0.2 &&
+          Math.abs(v.second + 0.645) <= 0.2
         ) {
           return {
             level: 'ok',
             message:
-              'The measured bias and the formula agree to within the scatter of a finite sample of stars. The formula is a result about a uniform field: it needs no particular distance, only that the stars are spread evenly and the survey is cut on apparent magnitude.',
+              'The two readings agree to within the scatter of a finite sample of stars: about two thirds of a magnitude brighter than the population, at either limit. The bias at the limit does not need a particular distance, only stars spread evenly and a survey cut on apparent magnitude. What sets its size is the scatter of the stars.',
           };
         }
         return {
           level: 'error',
           message:
-            'Set “Stars in the cone” to standard candles and the limit to 16, then read “At the limit” and the closed form.',
+            'Set “Stars in the cone” to standard candles, set a limit from 15 to 17, and read the row “At the limit” including its sign.',
         };
       },
-      tool: MM({ limit: 16, lf: 1, snr: 5 }),
+      tool: {
+        ...MM({ limit: 16, lf: 1, snr: 5 }),
+        start: { limit: 16, lf: 0, snr: 5 },
+      },
     },
     {
       sid: 'double-the-scatter',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Double the scatter',
-      body: `The closed form is −1.382&nbsp;σ². Suppose the stars were not
+      body: `The instrument holds the scatter at 0.7 magnitude, so this is a
+             question about a survey it cannot run. Suppose the stars were not
              0.7 magnitude apart but 1.4: twice as spread out.`,
-      prompt: 'The bias becomes&hellip;',
+      prompt: 'The bias at the limit becomes&hellip;',
       options: [
         'four times as large, because it goes as the square of the scatter',
         'twice as large',
@@ -200,14 +219,27 @@ const WHY_THE_BRIGHT_ONES_WIN = {
         'about 1.4 times as large',
       ],
       answer: 0,
-      hints: ['Square both scatters and compare.'],
+      misconceptions: [
+        {
+          id: 'linear',
+          option: 1,
+          say: 'Twice the spread does more than double the bias: more stars scatter across the limit, and each of those is further across it. Think about what the bias is made of before you decide how it scales.',
+        },
+        {
+          id: 'no-dependence',
+          option: 2,
+          say: 'The bias exists because stars scatter in brightness: with no scatter, every star would have the same brightness and the cut would select none of them. A wider scatter gives the limit more to select.',
+        },
+      ],
+      hints: [
+        'Ask whether doubling the spread doubles the effect or compounds it: how many stars scatter across the limit, and how far across it?',
+      ],
       because:
-        'Four times: σ goes from 0.7 to 1.4 and σ² from 0.49 to 1.96. A population with a wide luminosity function, like the real stars, has a large bias; a clean standard candle has almost none, which is why they are prized.',
+        'Four times: the closed form for this bias is proportional to σ², and σ goes from 0.7 to 1.4 and σ² from 0.49 to 1.96. The coefficient is −1.382, so the bias goes from about −0.68 to −2.71 magnitudes. A population with a wide luminosity function, like the real stars, has a large bias; a clean standard candle has almost none, which is why they are prized.',
       tool: MM({ limit: 16, lf: 1, snr: 5 }),
     },
     {
       sid: 'a-second-bias',
-      stage: STARS,
       type: 'measure',
       title: 'A second bias: trusting the good parallaxes',
       body: `A catalog gives parallaxes, and an analyst may keep only stars
@@ -246,7 +278,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'raise-the-cut',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Raise the cut',
@@ -268,7 +299,6 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'say-what-follows',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -283,14 +313,14 @@ const WHY_THE_BRIGHT_ONES_WIN = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A magnitude limit admits only the intrinsically bright stars from
              far away, so the counted stars are brighter than the stars there
              are: here by half a magnitude near and three and a half far. For
-             standard candles the bias at the limit is −1.382&nbsp;σ², and
-             the measured value agrees. Selecting on a well-measured parallax
+             standard candles the bias at the limit is about two thirds of a
+             magnitude at any limit in the cone, and it grows as the square of
+             the stars&rsquo; scatter. Selecting on a well-measured parallax
              adds the opposite error to a luminosity: it makes stars look
              closer and fainter. Both biases come from how stars were
              selected, not from how they were measured. The next investigation

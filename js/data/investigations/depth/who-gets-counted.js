@@ -10,65 +10,63 @@
 const SC = (values = {}) => ({ id: 'survey-counts', values });
 const OC = (values = {}) => ({ id: 'occurrence-grid', values });
 
+const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
+
 export default {
   id: 'who-gets-counted',
+  retired: {
+    'how-far-can-it-see': gone(
+      'reach-of-your-limit',
+      'Set the limit to 14 and read how far a star like the Sun (711 pc) and a red dwarf (63 pc) can be and still be counted.',
+      'Poner el límite en 14 y leer hasta qué distancia puede estar una estrella como el Sol (711 pc) y una enana roja (63 pc) y seguir contándose.'
+    ),
+    'the-average-star': gone(
+      'read-the-two-means',
+      'At a limit of 14, read the mean absolute magnitude of every star in the cone and of the stars the survey counted.',
+      'Con un límite de 14, leer la magnitud absoluta media de todas las estrellas del cono y de las estrellas que el sondeo contó.'
+    ),
+    'limit-distance-by-hand': gone(
+      'reach-of-your-limit',
+      'Work out by hand the distance at which a Sun-like star (M = 4.74) reaches a limit of 14 (711 pc).',
+      'Calcular a mano la distancia a la que una estrella como el Sol (M = 4,74) alcanza un límite de 14 (711 pc).'
+    ),
+    'volume-per-magnitude': gone(
+      'volume-from-two-limits',
+      'Cube the factor 1.585 that one magnitude of depth gives the distance, to find the factor for the volume.',
+      'Elevar al cubo el factor 1,585 que una magnitud de profundidad da a la distancia, para hallar el factor del volumen.'
+    ),
+  },
   steps: [
     {
-      sid: 'limit-distance-by-hand',
-      after: 'how-far-can-it-see',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The distance by hand',
-      body: `A star of absolute magnitude M is at apparent magnitude m at
-             a distance d, where m − M = 5 log<sub>10</sub>(d ÷ 10 pc). The
-             limit is reached when m equals it. Take the Sun-like star
-             (M = 4.74) and the limit 14.`,
-      prompt: 'The distance at which it reaches the limit',
-      unit: 'pc',
-      answer: 711,
-      tolerance: 15,
-      hints: [
-        'Solve for d: d = 10 pc × 10 raised to (m − M) ÷ 5, with m − M = 9.26.',
-      ],
-      worked:
-        'm − M = 14 − 4.74 = 9.26, so log₁₀(d ÷ 10) = 9.26 ÷ 5 = 1.852 and d = 10 × 10^1.852 = 711 pc. The instrument lists the same number.',
-      feedback: {
-        close:
-          'Close. Check that you divided m − M by 5 before raising 10 to it.',
-        'wrong-order-of-magnitude':
-          'A power of ten out. Ten parsecs is the distance at which m equals M; this star is dimmed by 9 magnitudes.',
-        off: 'd = 10 pc × 10^((m − M) ÷ 5), with m − M = 14 − 4.74.',
-      },
-      tool: SC({ limit: 14, view: 0 }),
-    },
-    {
-      sid: 'volume-per-magnitude',
-      after: 'limit-distance-by-hand',
+      sid: 'volume-from-two-limits',
+      after: 'reach-of-your-limit',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'What one magnitude buys',
-      body: `Each magnitude of depth lets a star of a given brightness be
-             counted at a distance 10<sup>0.2</sup> (1.585) times larger. Stars
-             are spread evenly, so the number inside grows as the
-             <em>cube</em> of the distance.`,
-      prompt: 'By what factor does the volume grow for one more magnitude?',
+      body: `Raise the limit by one magnitude from the one you used (keep it at 14
+             or deeper) and read the distance for a star like the Sun again.
+             Stars are spread evenly, so the number inside a distance grows as
+             the <em>cube</em> of the distance.`,
+      prompt:
+        'By what factor does the volume, and so the number of such stars, grow for the one magnitude?',
       unit: '',
       answer: 3.98,
-      tolerance: 0.1,
-      hints: ['Cube 1.585, or write it as 10 raised to 0.6.'],
+      tolerance: 0.15,
+      hints: [
+        'Divide the new distance by the one you read before, then cube the ratio.',
+      ],
       worked:
-        '1.585³ = 3.98: about four times the stars of any given brightness for each magnitude of depth. That is why a deeper survey is so much more expensive than it looks, and why the count keeps rising until the cone, or the population, runs out.',
+        'The distance grows by 10^0.2 = 1.585 for each magnitude whatever the limit, and 1.585³ = 3.98: about four times the stars of any given brightness for each magnitude of depth. That is why a deeper survey is so much more expensive than it looks, and why the count keeps rising until the cone, or the population, runs out.',
       feedback: {
         close: 'Close. The volume goes as the distance cubed.',
-        off: 'Volume factor = (10^0.2)³ = 10^0.6.',
+        off: 'Volume factor = (new distance ÷ old distance)³.',
       },
-      tool: SC({ limit: 16, view: 1 }),
+      tool: SC({ limit: 14, view: 0 }),
     },
     {
       sid: 'real-drift',
-      after: 'the-average-star',
+      after: 'the-two-means-compared',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
@@ -126,11 +124,11 @@ export default {
       depth: 'advanced',
       type: 'read',
       title: 'The same question for planets',
-      body: `A survey of planets has the same problem with two more causes of a miss. A planet is only seen if its orbit crosses our line of
+      body: `The panel below holds one synthetic survey of planets. You pick a bin of planet radius and a bin of orbital period, and it lists the planets found in that bin and how many of that kind the survey could have found. A survey of planets has the same problem with two more causes of a miss. A planet is only seen if its orbit crosses our line of
              sight, which is a matter of geometry and is rarer the wider the orbit, and only if the search can pick its dip out of the
              star&rsquo;s noise, which depends on the star and on how many transits its span holds. The completeness of a bin is
              the two chances multiplied and added over the stars, and a rate is the listings divided by it, which is the correction of
-             the second investigation done for planets. The panel below holds one synthetic survey of 2000 stars.`,
+             the second investigation done for planets. The survey is of 2000 stars.`,
       tool: OC({ seed: 1, radius: 1, period: 3 }),
     },
     {

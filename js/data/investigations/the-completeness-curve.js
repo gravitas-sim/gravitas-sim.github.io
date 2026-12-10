@@ -10,14 +10,6 @@
 // (tools/authoring/surveyModels.mjs).
 // =============================================================================
 
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'sun', name: 'A star like the Sun', teffK: 5772, lumSun: 1 },
-    { role: 'dwarf', name: 'A red dwarf', teffK: 3300, lumSun: 0.01 },
-  ],
-};
 const CC = (values = {}) => ({ id: 'completeness-lf', values });
 const SHARP = { limit: 20, m50: 20, width: 0.3, view: 0 };
 const FADE = { limit: 20, m50: 17, width: 0.5, view: 0 };
@@ -38,6 +30,8 @@ const THE_COMPLETENESS_CURVE = {
   prerequisites: ['why-the-bright-ones-win'],
   tags: ['stars', 'observing'],
   lock: { placement: true, inspector: true },
+  // The instrument is the subject; nothing is staged behind it.
+  canvas: 'quiet',
   objectives: [
     'Say what a completeness curve is, and what a raw count of the stars in a bin leaves out',
     'Correct a luminosity function by weighting each counted star by the volume it could have been seen in',
@@ -48,7 +42,6 @@ const THE_COMPLETENESS_CURVE = {
   steps: [
     {
       sid: 'a-survey-that-fades',
-      stage: STARS,
       type: 'read',
       title: 'A survey that fades out',
       body: `A real survey does not count every star above its limit. The
@@ -67,7 +60,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'predict-the-raw-count',
-      stage: STARS,
       type: 'predict',
       reveal: 'raw-against-truth',
       title: 'How much does a raw count lose?',
@@ -80,8 +72,15 @@ const THE_COMPLETENESS_CURVE = {
         'more than are there',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'one-number',
+          option: 1,
+          say: 'Completeness is not one number for the whole survey. Even with a sharp edge, how much of a kind of star is counted depends on how faint that kind is, because a faint star can be counted only in part of the cone.',
+        },
+      ],
       hints: [
-        'Remember how far a red dwarf can be seen at a limit of 20, compared with the depth of the cone.',
+        'Compare how far away a faint star can be counted with the depth of the cone.',
       ],
       because:
         'About half. Even with a sharp edge, a star of absolute magnitude 11 is lost beyond 630 parsecs, inside a cone 1,000 parsecs deep. The next step reads the number.',
@@ -89,7 +88,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'raw-against-truth',
-      stage: STARS,
       type: 'measure',
       title: 'Raw against truth, with a sharp edge',
       body: `The limit is 20 and the survey is 50 percent complete at 20, with
@@ -118,7 +116,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'why-raw-is-low',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why is the raw count low?',
@@ -142,7 +139,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'correct-the-fade',
-      stage: STARS,
       type: 'measure',
       title: 'Correct a survey that fades early',
       body: `Now the survey is 50 percent complete at magnitude 17, well before
@@ -178,7 +174,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'is-it-one',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Is 0.97 equal to 1?',
@@ -192,6 +187,13 @@ const THE_COMPLETENESS_CURVE = {
         'Only valid when the survey is complete',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'exact',
+          option: 1,
+          say: 'A corrected count is an estimate, not an exact value. Its error says how far chance alone would move it, so a result within that error of 1 is what a good correction looks like.',
+        },
+      ],
       hints: ['Compare the distance from 1 with the error.'],
       because:
         'Consistent with 1. The difference, 0.03, is half of the error. The error is the part of the answer that is chance: counting 368 stars gives a spread of about 5 percent, and a result inside it neither confirms nor refutes the correction.',
@@ -199,7 +201,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'when-it-cannot-help',
-      stage: STARS,
       type: 'measure',
       title: 'When a correction cannot help',
       body: `Switch to a poor survey: limit 17, 50 percent at 16, a wide
@@ -239,7 +240,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'the-catalog-own-magnitudes',
-      stage: STARS,
       type: 'measure',
       title: 'Correct with the catalog’s own magnitudes',
       body: `So far the correction used each star’s true absolute magnitude, which only
@@ -283,7 +283,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'state-the-residual',
-      stage: STARS,
       type: 'question',
       kind: 'short',
       rubric:
@@ -298,7 +297,6 @@ const THE_COMPLETENESS_CURVE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A raw count of the stars in a bin is too low for faint stars because

@@ -24,8 +24,13 @@ export default {
         'casi ninguna',
         'más de las que hay',
       ],
+      misconceptions: [
+        {
+          say: 'La completitud no es un único número para todo el sondeo. Incluso con un borde nítido, cuánto se cuenta de un tipo de estrella depende de lo débil que sea, porque una estrella débil solo puede contarse en parte del cono.',
+        },
+      ],
       hints: [
-        'Recuerda a qué distancia se ve una enana roja con un límite de 20, comparada con la profundidad del cono.',
+        'Compara hasta qué distancia puede contarse una estrella débil con la profundidad del cono.',
       ],
       because:
         'Cerca de la mitad. Incluso con un borde nítido, una estrella de magnitud absoluta 11 se pierde más allá de 630 parsecs, dentro de un cono de 1.000 parsecs de profundidad. El paso siguiente lee el número.',
@@ -69,6 +74,11 @@ export default {
         'Mal: no es exactamente 1',
         'Prueba de que el sondeo es completo',
         'Solo vale cuando el sondeo es completo',
+      ],
+      misconceptions: [
+        {
+          say: 'Un recuento corregido es una estimación, no un valor exacto. Su error dice cuánto lo movería el azar solo, así que un resultado dentro de ese error de 1 es lo que parece una buena corrección.',
+        },
       ],
       hints: ['Compara la distancia a 1 con el error.'],
       because:

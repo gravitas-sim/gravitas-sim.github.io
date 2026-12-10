@@ -112,6 +112,83 @@ describe('The Completeness Curve: the core numbers', () => {
   });
 });
 
+const step = (id, sid) =>
+  INVESTIGATIONS.find(l => l.id === id).steps.find(s => s.sid === sid);
+
+describe('the revised central steps grade the decisions a student makes', () => {
+  test('Who Gets Counted: the student derives the reach before reading it', () => {
+    const s = step(IDS[0], 'reach-of-your-limit');
+    const reach = (M, l) => 10 * 10 ** ((l - M) / 5);
+    const good = { limit: 16, sun: reach(4.74, 16), dwarf: reach(10, 16) };
+    expect(s.validate(good).level).toBe('ok');
+    // 10 raised to (m - M), not (m - M) / 5
+    expect(
+      s.validate({ ...good, sun: 10 * 10 ** (16 - 4.74) }).message
+    ).toMatch(/divided by 5/);
+    expect(s.validate({ ...good, limit: 22 }).level).toBe('error');
+    expect(
+      s.validate({ ...good, sun: good.dwarf, dwarf: good.sun }).level
+    ).toBe('error');
+    // The reach row's own number agrees with the student's derivation.
+    near(countsView({ limit: 16 }).sunPc, good.sun, 0.02 * good.sun);
+    expect(s.fields.every(f => !('value' in f))).toBe(true);
+  });
+  test('Who Gets Counted: both means are read, at the limit each names', () => {
+    const s = step(IDS[0], 'read-the-two-means');
+    const a = countsView({ limit: 14 });
+    const b = countsView({ limit: 18 });
+    const ok = { shallow: a.meanCounted, deep: b.meanCounted, all: a.meanAll };
+    expect(s.validate(ok, {}, {}).level).toBe('ok');
+    // a reading of one limit only (the deep mean typed for both) fails
+    expect(s.validate({ ...ok, deep: a.meanCounted }, {}, {}).level).toBe(
+      'error'
+    );
+    expect(s.validate(ok, {}, { shallow: { s: { limit: 16 } } }).level).toBe(
+      'warn'
+    );
+    near(b.meanCounted, 6.99, 0.2);
+  });
+  test('Why the Bright Ones Win: the bias is read at two different limits', () => {
+    const s = step(IDS[1], 'bias-at-two-limits');
+    const at = l => biasView({ limit: l, lf: 1, snr: 5 }).atLimit.bias;
+    const ok = { first: at(15), second: at(17) };
+    expect(s.validate(ok, {}, {}).level).toBe('ok');
+    expect(
+      s.validate(
+        ok,
+        {},
+        { first: { s: { limit: 16 } }, second: { s: { limit: 16 } } }
+      ).level
+    ).toBe('warn');
+    // at a limit past the cone's depth the bias is no longer the closed form's
+    expect(
+      s.validate({ first: at(15), second: at(19) }, {}, {}).message
+    ).toMatch(/cone runs out/);
+    // the closed form is not in any core body before the step that asks for it
+    const core = INVESTIGATIONS.find(l => l.id === IDS[1]).steps;
+    const upto = core.slice(
+      0,
+      core.findIndex(x => x.sid === 'double-the-scatter') + 1
+    );
+    for (const x of upto) expect(x.body ?? '').not.toMatch(/1\.382/);
+  });
+  test('The Completeness Curve: authored misconceptions, and the control range', () => {
+    const l = INVESTIGATIONS.find(x => x.id === IDS[2]);
+    for (const sid of ['predict-the-raw-count', 'is-it-one'])
+      expect(l.steps.find(x => x.sid === sid).misconceptions.length).toBe(1);
+    expect(
+      CURVE.steps.find(x => x.sid === 'what-the-bootstrap-says').misconceptions
+        .length
+    ).toBe(1);
+    // The finding that keeps `real-completeness` a reading: the real counts fall
+    // off past r = 21, and the instrument's 50 percent point stops at 21.
+    const m50 = SURVEY_WIDGETS.find(
+      w => w.id === 'completeness-lf'
+    ).controls.find(c => c.id === 'm50');
+    expect(m50.max).toBe(21);
+  });
+});
+
 describe('the real catalogues the advanced steps quote', () => {
   test('the Gaia solar-neighbourhood shells drift as the survey predicts', () => {
     const t = tableOf(galacticPack('solar'));

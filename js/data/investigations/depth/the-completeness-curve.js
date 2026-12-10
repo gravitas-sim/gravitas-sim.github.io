@@ -145,6 +145,13 @@ export default {
         'Whether the completeness curve is right',
       ],
       answer: 0,
+      misconceptions: [
+        {
+          id: 'bigger-sample',
+          option: 1,
+          say: 'More stars would narrow the interval, but not remove a bias: the interval only varies which stars were drawn, and a selection or a magnitude error stays the same however many are drawn.',
+        },
+      ],
       hints: ['What does it vary, and what does it keep fixed?'],
       because:
         'The sampling spread only. It resamples the stars that were counted and keeps the selection and the magnitudes as given, so a bias in either, like the 60 percent of the catalog-magnitude correction, is invisible to it. The interval says how well the data constrain the answer, not whether the answer is right.',
