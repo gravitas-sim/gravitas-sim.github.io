@@ -6,14 +6,21 @@
     ["steps.acceleration-today.unit",""],
     ["steps.the-dark-energy-share.unit","%"],
     ["steps.how-many-sigma-is-0-3.unit",""],
-    ["steps.the-published-interval.unit",""],
-    ["steps.the-degeneracy-check.fields.1.unit","km/s/Mpc"]
+    ["steps.the-published-interval.unit",""]
    ],
-   "numbered": []
+   "numbered": [
+    ["steps.matter-only-fit.fields.0.label","Chi-square of the curve at Ωm = 1"],
+    ["steps.scan-for-the-best-fit.fields.6.label","Lowest Ωm within 1 of your lowest chi-square"],
+    ["steps.scan-for-the-best-fit.fields.7.label","Highest Ωm within 1 of your lowest chi-square"]
+   ]
   },
   "es": {
    "units": [],
-   "numbered": []
+   "numbered": [
+    ["steps.matter-only-fit.fields.0.label","Chi cuadrado de la curva con Ωm = 1"],
+    ["steps.scan-for-the-best-fit.fields.6.label","Ωm más bajo a menos de 1 de tu chi cuadrado más bajo"],
+    ["steps.scan-for-the-best-fit.fields.7.label","Ωm más alto a menos de 1 de tu chi cuadrado más bajo"]
+   ]
   }
  },
  "numeric": {
@@ -48,17 +55,20 @@
  "precision": [],
  "steps": {
   "en": {
-   "a-matter-only-universe": {
-    "validate": {"calls":232,"distinct":2,"digest":"e7eb2cd3244ebdbd","samples":[null,{"level":"error","message":"Set Ωm to 1 and read “Chi-square of the curve you chose” and “Chi-square above the best fit”."}]}
+   "matter-only-fit": {
+    "validate": {"calls":97,"distinct":2,"digest":"c1647b2ed544dc3c","samples":[null,{"level":"error","message":"Set Ωm to 1 and take “Chi-square of the curve you chose”, not the best fit’s."}]}
    },
-   "the-best-fit": {
-    "validate": {"calls":242,"distinct":2,"digest":"d8f443b39166ea54","samples":[null,{"level":"error","message":"Read “Best-fit matter density”, and the lower and upper numbers of “68% interval for Ωm”."}]}
+   "scan-for-the-best-fit": {
+    "validate": {"calls":242,"distinct":1,"digest":"1d8fc6ceb1f94c63","samples":[null]}
+   },
+   "compare-with-the-printed-fit": {
+    "validate": {"calls":232,"distinct":5,"digest":"8969a9176117411c","samples":[null,{"level":"error","message":"Take “Best-fit matter density, Ωm”, not the chi-square or a number from your scan."},{"level":"warn","message":"Your 2.49204 is far from the best fit, 0.361. Go back to the scan and look at which readings are lowest: the best should lie between the two readings either side of the lowest one."},{"level":"warn","message":"Your 15.0721 is far from the best fit, 0.361. Go back to the scan and look at which readings are lowest: the best should lie between the two readings either side of the lowest one."},{"level":"warn","message":"Your 2.125 is far from the best fit, 0.361. Go back to the scan and look at which readings are lowest: the best should lie between the two readings either side of the lowest one."}]}
    },
    "the-usual-value": {
-    "validate": {"calls":97,"distinct":2,"digest":"510da8b9fd271f03","samples":[null,{"level":"error","message":"Set Ωm to 0.30 and read “Chi-square above the best fit”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"98353eec1dfd7a3c","samples":[null,{"level":"error","message":"Set Ωm to 0.30 and take “Chi-square above the best fit”."}]}
    },
-   "the-degeneracy-check": {
-    "validate": {"calls":232,"distinct":2,"digest":"e5e013d99ff3562b","samples":[null,{"level":"error","message":"Set Ωm to 0.36 and the error in the absolute magnitude to 0.15, and read “Chi-square of the curve you chose” and “Hubble constant implied by that magnitude error”."}]}
+   "scan-at-a-shift": {
+    "validate": {"calls":242,"distinct":1,"digest":"1d8fc6ceb1f94c63","samples":[null]}
    }
   },
   "es": "same"

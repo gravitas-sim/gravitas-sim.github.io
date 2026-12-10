@@ -94,7 +94,7 @@ compare a number the student committed with the one they read.
 | the-expanding-universe | 2 | 0 |
 | standard-candles | 1 | 0 |
 | the-shape-of-expansion | 2 | 0 |
-| where-galaxies-live | 2 | 0 |
+| where-galaxies-live | 1 | 0 |
 | what-a-ccd-records | 1 | 0 |
 | signal-noise-and-exposure | 1 | 0 |
 | a-variable-star-from-frames | 1 | 0 |
