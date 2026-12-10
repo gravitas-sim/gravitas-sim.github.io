@@ -5,8 +5,8 @@
 // (js/assignments/assessed.js).
 
 export const TEACH_LEDGER = {
-  'a-night-at-the-telescope': { decision: true },
   'a-lens-passing-by': { decision: true },
+  'a-night-at-the-telescope': { decision: true },
   'a-universe-of-stars': { decision: true },
   architectures: { decision: true },
   'bending-light': { decision: true },

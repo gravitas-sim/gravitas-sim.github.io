@@ -59,7 +59,7 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 | Panel markup | 10 | 80 KB |
 | Pages | 12 | 360 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1310** | **20.2 MB** |
+| **Total** | **1310** | **20.3 MB** |
 
 Of those, 944 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1077 files.
 
