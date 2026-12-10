@@ -367,6 +367,21 @@ describe('the re-baseline command refuses', () => {
       ['ge', 5.2],
     ])
       s = rebaseline(s, request({ kb, release }), clean);
+    // Release gf drew 22.8 KB, over the 20 KB per-release cap: a one-time
+    // exception granted by the maintainer on 2026-12-10 (D-R4-T4-CI-01).
+    // The command still refuses a single over-cap request; the grant is
+    // counted against the cumulative cap here.
+    s = {
+      ...s,
+      policy: {
+        ...s.policy,
+        allowance: {
+          ...s.policy.allowance,
+          grantedKb:
+            Math.round((s.policy.allowance.grantedKb + 22.8) * 10) / 10,
+        },
+      },
+    };
     expect(() =>
       rebaseline(s, request({ kb: 0.2, release: 'd' }), clean)
     ).toThrow(/cumulative cap/);

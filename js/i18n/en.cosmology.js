@@ -28,6 +28,7 @@ export const EN_COSMOLOGY = {
   'cosW.h.row.n': 'Objects in the fit',
   'cosW.h.row.h0': 'Slope through the origin (Hubble constant)',
   'cosW.h.row.h0line': 'Slope with a free intercept',
+  'cosW.h.row.sigma': 'Error on the slope',
   'cosW.h.row.times': 'Slope over 70 km/s/Mpc',
   'cosW.h.row.how': 'How to read it',
   'cosW.h.value.how.0':

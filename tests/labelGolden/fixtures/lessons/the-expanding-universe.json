@@ -7,9 +7,13 @@
     ["steps.hubbles-slope.fields.1.unit","km/s/Mpc"],
     ["steps.the-hubble-time.unit","Gyr"],
     ["steps.a-modern-sample.fields.1.unit","km/s/Mpc"],
-    ["steps.a-velocity-from-a-distance.unit","km/s"],
+    ["steps.a-velocity-at-a-new-distance.unit","km/s"],
     ["steps.the-slopes-error.unit","%"],
-    ["steps.further-out.fields.1.unit","km/s/Mpc"],
+    ["steps.scan-the-range.fields.0.unit","km/s/Mpc"],
+    ["steps.scan-the-range.fields.1.unit","km/s/Mpc"],
+    ["steps.scan-the-range.fields.2.unit","km/s/Mpc"],
+    ["steps.scan-the-range.fields.3.unit","km/s/Mpc"],
+    ["steps.scan-the-range.fields.4.unit","km/s/Mpc"],
     ["steps.how-many-errors-apart.unit",""]
    ],
    "numbered": []
@@ -28,9 +32,9 @@
     "unit": "Gyr"
    },
    {
-    "sid": "a-velocity-from-a-distance",
-    "answer": "6633",
-    "tolerance": "70",
+    "sid": "a-velocity-at-a-new-distance",
+    "answer": "9950",
+    "tolerance": "100",
     "unit": "km/s"
    },
    {
@@ -52,13 +56,13 @@
  "steps": {
   "en": {
    "hubbles-slope": {
-    "validate": {"calls":232,"distinct":2,"digest":"dc218a575ec755a3","samples":[null,{"level":"error","message":"With Hubble’s 24 nebulae chosen, read “Slope through the origin (Hubble constant)”: the number and the error after the ±."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"dded3c69cf69ff95","samples":[null,{"level":"error","message":"With Hubble’s 24 nebulae chosen, read “Slope through the origin (Hubble constant)” and “Error on the slope”."}]}
    },
    "a-modern-sample": {
-    "validate": {"calls":232,"distinct":2,"digest":"a22b9a19bda2bd4d","samples":[null,{"level":"error","message":"Choose “Dark Energy Survey supernovae”, set the range to z ≤ 0.10, and read “Objects in the fit” and the slope through the origin."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"4353643f8849b5d2","samples":[null,{"level":"error","message":"Choose “Dark Energy Survey supernovae”, set Supernovae out to z ≤ 0.10, and take “Objects in the fit” and the slope through the origin."}]}
    },
-   "further-out": {
-    "validate": {"calls":232,"distinct":2,"digest":"f3a780a5a8960f88","samples":[null,{"level":"error","message":"Set the range to z ≤ 0.50 and read “Objects in the fit” and the slope through the origin."}]}
+   "scan-the-range": {
+    "validate": {"calls":242,"distinct":53,"digest":"afada37d1d48cf3c","samples":[null,{"level":"error","message":"Your five slopes are almost the same, so the five ranges cannot have been spread across the control. Take one near z ≤ 0.05, one near z ≤ 0.50 and three between, and look at how the slope changes."},{"level":"ok","message":"Your slopes run from 742.1 to 8.319 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 128.5 to 0.348 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 157.5 to 0.0468 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 4186 to 0.0549 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 3059 to 0.0354 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 4209 to 1.404 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.7467 to 1 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 32.0283 to 1 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 14.0504 to 0.435693 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.7467 to 0.435693 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.7467 to 0.003 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 14.0504 to 0.003 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.7467 to 1.77208 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 40.0363 to 0.00336 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 40.0363 to 1.12 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 33.3638 to 1.12 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 29.7889 to 0.00000299999 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 29.7891 to 0.00000299999 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 33.3636 to 0.00000336 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 33.3638 to 0.00000336 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 15.0721 to 6e-7 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 32.0283 to 6e-7 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 16.8808 to 0.4032 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.8717 to 0.4032 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 16.8808 to 6.72e-7 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."},{"level":"ok","message":"Your slopes run from 35.8717 to 6.72e-7 kilometers per second per megaparsec. The same supernovae, measured the same way, give a slope that depends on how far out you look: the slope falls as the range reaches farther."}]}
    }
   },
   "es": "same"

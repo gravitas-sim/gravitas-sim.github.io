@@ -97,11 +97,12 @@ The browser half takes about seven minutes on the private port.
 | 15 | `color-and-temperature` | 1: `key:measure.picture` |
 | 16 | `extending-an-experiment` | 1: `key:measure.compute` |
 | 17 | `phases-and-eclipses` | 1: `key:measure.hints` |
-| 18 | `power-law-gravity` | 1: `key:question.explain` |
-| 19 | `propose-an-observation` | 1: `key:measure.plan` |
-| 20 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
-| 21 | `the-first-rung` | 1: `depth-step:advanced/predict` |
-| 22 | `why-venus-is-hot` | 1: `key:read.decides` |
+| 18 | `plan-an-exposure` | 1: `key:predict.range` |
+| 19 | `power-law-gravity` | 1: `key:question.explain` |
+| 20 | `propose-an-observation` | 1: `key:measure.plan` |
+| 21 | `retrograde-motion` | 1: `lock:{"placement":true,"inspector":false}` |
+| 22 | `the-first-rung` | 1: `depth-step:advanced/predict` |
+| 23 | `why-venus-is-hot` | 1: `key:read.decides` |
 
 | # | Activity cut | Tokens it adds |
 |---|---|---|

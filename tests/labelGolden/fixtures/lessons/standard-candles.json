@@ -3,21 +3,23 @@
  "static": {
   "en": {
    "units": [
-    ["steps.a-calibration-error.fields.0.unit","km/s/Mpc"],
-    ["steps.a-calibration-error.fields.1.unit","%"],
+    ["steps.a-calibration-shift.fields.0.unit","km/s/Mpc"],
+    ["steps.a-calibration-shift.fields.2.unit","km/s/Mpc"],
+    ["steps.a-calibration-shift.fields.3.unit","km/s/Mpc"],
+    ["steps.a-calibration-shift.fields.4.unit","km/s/Mpc"],
+    ["steps.a-calibration-shift.fields.6.unit","%"],
     ["steps.the-distance-factor.unit","%"],
-    ["steps.and-the-hubble-constant.unit","%"],
     ["steps.a-five-percent-gap.unit","mag"],
     ["steps.the-calibration-for-one-percent.unit","mag"]
    ],
    "numbered": [
-    ["steps.a-calibration-error.fields.1.label","Change in H₀ for 0.1 mag"]
+    ["steps.a-calibration-shift.fields.6.label","Change in H₀ for each 0.1 mag, from your readings"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.a-calibration-error.fields.1.label","Cambio en H₀ por 0,1 mag"]
+    ["steps.a-calibration-shift.fields.6.label","Cambio en H₀ por cada 0,1 mag, según tus lecturas"]
    ]
   }
  },
@@ -26,12 +28,6 @@
    {
     "sid": "the-distance-factor",
     "answer": "4.71",
-    "tolerance": "0.05",
-    "unit": "%"
-   },
-   {
-    "sid": "and-the-hubble-constant",
-    "answer": "4.5",
     "tolerance": "0.05",
     "unit": "%"
    },
@@ -54,10 +50,10 @@
  "steps": {
   "en": {
    "the-sample": {
-    "validate": {"calls":232,"distinct":2,"digest":"cfb7ece2ac525ff9","samples":[null,{"level":"error","message":"Read “Supernovae” and the first number of “Chi-square of the best fit, with its degrees of freedom”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"e808b68e9d27d03f","samples":[null,{"level":"error","message":"Take “Supernovae” and “Chi-square of the best fit, with its degrees of freedom”, which is the first number of the pair."}]}
    },
-   "a-calibration-error": {
-    "validate": {"calls":232,"distinct":2,"digest":"64b5299530dc1f74","samples":[null,{"level":"error","message":"Set the error in the absolute magnitude to 0.10 and read “Hubble constant implied by that magnitude error” and “Change in H0 for 0.1 mag”."}]}
+   "a-calibration-shift": {
+    "validate": {"calls":242,"distinct":5,"digest":"f9d09497abf7f7da","samples":[null,{"level":"error","message":"That does not follow from your readings. For each reading, take its distance from 70 as a percent of 70, then divide by the shift in tenths of a magnitude; the readings should agree to a few tenths of a percent."},{"level":"error","message":"That reads like a fraction of the Hubble constant, not a percent. Multiply by 100 to give it as a percent."},{"level":"warn","message":"The matter density or the Hubble constant of the curve was changed between readings, which moves the chi-square. Put both back where they were and take the readings again, so that only the shift changes."},{"level":"error","message":"That is the change for a whole magnitude, about ten times what a tenth of a magnitude gives. Divide it to the change for each 0.1 magnitude."}]}
    }
   },
   "es": "same"

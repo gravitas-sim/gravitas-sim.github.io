@@ -13,7 +13,11 @@ import { describe, test, expect, beforeAll } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 // The shared kernel modules first: Jest's VM loses a module several imports link at once.
 import '../js/kernels/detector/pipeline.js';
-import { exposureView, SETUPS } from '../js/exposureWidgets.js';
+import {
+  exposureView,
+  SETUPS,
+  EXPOSURE_WIDGETS,
+} from '../js/exposureWidgets.js';
 import { calibrationView } from '../js/photcalWidgets.js';
 import {
   skyReady,
@@ -29,11 +33,11 @@ import {
 import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { SEQUENCES } from '../js/data/investigations/sequences.js';
 import OBSERVING, {
-  INSTRUCTOR,
   SHADOWS,
   DEPTH,
   DEPTH_ES,
 } from '../js/data/investigations/observing-sequence.js';
+import { INSTRUCTOR } from '../js/data/investigations/observing-instructor.js';
 import { LESSON_BANDS } from '../js/data/instructorTimeBands.js';
 import { getInstrument } from '../js/instruments/index.js';
 
@@ -177,7 +181,13 @@ describe('Which Instrument for Which Question?', () => {
     expect(rubin.fieldArea.v).toBe(9.6);
     const area = 33.183;
     const speed = (area * 9.6) / (0.7854 * (b.fieldWidth.v / 60) ** 2);
-    near(speed, step(ID, 'survey-speed').answer, 60);
+    near(speed, 2079, 60);
+    // The survey speed from the student's own runs: the field over the exposure, Rubin against the 1.0 m telescope.
+    const fromRuns =
+      9.6 /
+      secs({ setup: 3, mag: 22, exposures: 1 }) /
+      ((b.fieldWidth.v / 60) ** 2 / secs({ setup: 1, mag: 22, exposures: 1 }));
+    near(fromRuns, step(ID, 'survey-speed-from-your-runs').answer, 70);
     // one star against a field: 40 against 2000
     near(
       secs({ setup: 1, mag: 22, exposures: 1 }) /
@@ -191,6 +201,9 @@ describe('Which Instrument for Which Question?', () => {
       'what-the-time-leaves-out',
       'a-big-galaxy',
       'the-wrong-wavelength',
+      'a-faint-star',
+      'a-large-field',
+      'a-wavelength-no-row-covers',
     ]) {
       const s = step(ID, sid);
       expect(s.options.length).toBe(4);
@@ -198,6 +211,25 @@ describe('Which Instrument for Which Question?', () => {
     }
     expect(step(ID, 'a-big-galaxy').answer).toBe(1);
     expect(step(ID, 'the-wrong-wavelength').answer).toBe(2);
+  });
+  test('the three questions: the faint star, the field and the wavelength each have the library’s answer', () => {
+    // A magnitude-25 star: Rubin plans it, the 1.0 m telescope cannot reach it in four hours.
+    const R = exposureView({ setup: 3, mag: 25, exposures: 1, target: 20 });
+    expect(R.plan.ok).toBe(true);
+    near(R.plan.seconds, 2794, 5);
+    const L = exposureView({ setup: 1, mag: 25, exposures: 1, target: 20 });
+    expect(L.plan.status).toBe('not-reachable');
+    expect(step(ID, 'a-faint-star').answer).toBe(1);
+    expect(step(ID, 'a-large-field').answer).toBe(2);
+    expect(step(ID, 'a-wavelength-no-row-covers').answer).toBe(3);
+    // 3 mm is about 100 GHz, far above the 1.15 to 1.73 GHz receiver the library lists.
+    const gbt = getInstrument('gbt').instrument;
+    expect(gbt.frequencyRange.v[1]).toBeLessThan(2);
+    // The deeper steps carry the decision they ask.
+    for (const sid of ['survey-speed-from-your-runs', 'one-star-or-a-field'])
+      expect(
+        DEPTH[ID].steps.find(x => x.sid === sid).decides.length
+      ).toBeGreaterThan(20);
   });
 });
 
@@ -208,15 +240,34 @@ describe('The Sky Background', () => {
     const { setup } = exposureView(R);
     const m =
       setup.skyMag - 2.5 * Math.log10(Math.PI * (1.5 * setup.fwhm) ** 2);
-    near(m, step(ID, 'sky-in-the-aperture').answer, 0.1);
-    near(10 ** (0.4 * (23 - m)), step(ID, 'sky-over-the-star').answer, 0.8);
-    const wide =
-      setup.skyMag - 2.5 * Math.log10(Math.PI * (2.5 * setup.fwhm) ** 2);
-    near(wide, step(ID, 'a-wider-aperture').answer, 0.1);
+    near(m, 20.01, 0.1);
+    near(10 ** (0.4 * (23 - m)), step(ID, 'sky-against-the-star').answer, 0.8);
+  });
+  test('the aperture control runs below its opening value, and the shortest plan is at 0.75 times the seeing', () => {
+    const at = aperture => secs({ ...R, aperture });
+    const radii = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2, 2.25, 2.5];
+    const totals = radii.map(at);
+    const best = radii[totals.indexOf(Math.min(...totals))];
+    expect(best).toBe(0.75);
+    const control = EXPOSURE_WIDGETS[0].controls.find(c => c.id === 'aperture');
+    expect([control.min, control.max, control.step]).toEqual([0.5, 2.5, 0.25]);
+    // The decision step: the best radius passes; the opening one, a wider one and a near miss fail with a message.
+    ok(ID, 'the-best-aperture', {
+      opening: at(1.5),
+      radius: 0.75,
+      chosen: at(0.75),
+    });
+    for (const r of [1.5, 2.5, 1]) {
+      const v = step(ID, 'the-best-aperture').validate({
+        opening: at(1.5),
+        radius: r,
+        chosen: at(r),
+      });
+      expect(v.level).toBe('error');
+      expect(v.message.length).toBeGreaterThan(40);
+    }
   });
   test('the dark plan, 2 and 3 magnitudes of Moon, and the bright star', () => {
-    ok(ID, 'a-sky-limited-plan', { total: secs(R), sky: share(R, 'sky') });
-    bad(ID, 'a-sky-limited-plan', { total: 30, sky: 20 });
     const m2 = secs({ ...R, moon: 2 });
     ok(ID, 'two-magnitudes-brighter', { dark: secs(R), moon: m2 });
     near(m2 / secs(R), 5.55, 0.05);
@@ -226,7 +277,7 @@ describe('The Sky Background', () => {
       0.5
     );
     const L = { setup: 1, exposures: 1, target: 20 };
-    ok(ID, 'the-moon-and-a-bright-star', {
+    ok(ID, 'the-moon-on-two-stars', {
       f0: secs({ ...L, mag: 20 }),
       f3: secs({ ...L, mag: 20, moon: 3 }),
       b0: secs({ ...L, mag: 17 }),
@@ -236,15 +287,24 @@ describe('The Sky Background', () => {
   test('Rubin’s sky is 5.15 times brighter in i than in g', () => {
     const b = getInstrument('rubin');
     expect(b).toBeTruthy();
-    near(10 ** (0.4 * (22.26 - 20.48)), step(ID, 'a-redder-sky').answer, 0.15);
+    near(
+      10 ** (0.4 * (22.26 - 20.48)),
+      step(ID, 'sky-in-g-and-i').answer,
+      0.15
+    );
   });
   test('the Moon is up for none of the dark on 2025-01-29 and all of it on 2025-01-13', () => {
     const at = day => planFacts({ lat: 30, day, airmassMax: 2, moonSep: 30 });
-    ok(ID, 'the-moon-up-hours', {
-      newMoon: at(28).moonUpHours,
-      fullMoon: at(12).moonUpHours,
-    });
     near(at(12).darkHours, at(12).moonUpHours, 0.01);
+    expect(at(28).moonUpHours).toBe(0);
+    // The night the student chooses: 8 hours of dark without the Moon on 2025-01-29, under 6 on 2025-01-21, none on 2025-01-13.
+    const free = day => at(day).darkHours - at(day).moonUpHours;
+    expect(free(28)).toBeGreaterThan(8);
+    expect(free(20)).toBeLessThan(8);
+    expect(free(12)).toBeLessThan(0.01);
+    expect(DEPTH[ID].steps.find(x => x.sid === 'choose-the-night').answer).toBe(
+      2
+    );
   });
 });
 

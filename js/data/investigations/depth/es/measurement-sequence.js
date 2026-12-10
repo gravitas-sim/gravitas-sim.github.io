@@ -5,7 +5,7 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
   steps: [
     {
       title: 'La posición con su barra de error',
-      body: 'Un resultado se informa como un valor, luego ±, luego su incertidumbre. Informa la posición x media de las cinco marcas con su error estándar, a partir de las dos filas que ya has leído.\n\nCuenta como correcto cuando el intervalo que das se solapa con el que permiten las marcas, y no es más ancho que unos pocos errores estándar, porque una incertidumbre tan grande que se solapa con cualquier cosa no ha dicho nada a nadie.',
+      body: 'Un resultado se informa como un valor, luego ±, luego su incertidumbre. Informa la posición x media de las cinco marcas con su error estándar, tal como las da tu propio panel.\n\nCuenta como correcto cuando el intervalo que das se solapa con el que permiten las marcas, y no es más ancho que unos pocos errores estándar, porque una incertidumbre tan grande que se solapa con cualquier cosa no ha dicho nada a nadie.',
       prompt: 'La posición x media, con su incertidumbre',
       placeholder: 'un valor y, luego, ± su incertidumbre',
       hints: ['Escribe la media, luego ±, luego el error estándar de x.'],
@@ -13,24 +13,18 @@ export const WHAT_IS_A_MEASUREMENT_DEEPER = {
         'La media es 31,10 píxeles y su error estándar 0,36, así que la posición es 31,10 ± 0,36 píxeles: un intervalo que queda alrededor de las marcas y, como muestran los pasos siguientes, alrededor de la verdad.',
     },
     {
-      title: '¿Cuántas marcas para una décima de píxel?',
-      body: 'Una marca de esta estrella se dispersa unos 0,8&nbsp;píxeles. El error estándar es la dispersión entre la raíz cuadrada del número de marcas, N. Quieres que el error estándar sea 0,1&nbsp;píxeles.',
-      prompt: 'El número de marcas necesarias',
-      hints: ['Despeja N en 0,1 = 0,8 ÷ √N.', 'N = (0,8 ÷ 0,1)².'],
-      worked:
-        'N = (0,8 ÷ 0,1)² = 8² = 64 marcas. Pasar de 5 marcas a 64 compra un error estándar de una décima de píxel, y el coste crece como el cuadrado de la precisión que se quiere.',
-      feedback: {
-        close:
-          'Casi. Eleva al cuadrado el cociente entre la dispersión y el error estándar deseado.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez. Recuerda que el error estándar solo baja como la raíz cuadrada de N.',
-        off: 'N = (dispersión ÷ error estándar deseado)², con 0,8 y 0,1.',
-      },
+      title: '¿Cuántas marcas para un objetivo?',
+      body: 'Tus propias cinco marcas dieron la dispersión de una marca en x. Quieres que el error estándar de x sea de <strong>0,15&nbsp;px</strong>. A partir de esa dispersión, calcula cuántas marcas hacen falta, pon <strong>Cuántas marcas</strong> en tu cuenta (el cuadro permite 30) y lee el error estándar que obtienes.',
+      fields: [
+        { label: 'El número de marcas que elegiste' },
+        { label: 'Error estándar de x con ese número' },
+      ],
     },
     {
       title: 'Lo que más marcas no pueden arreglar',
-      body: 'Un instrumento nuevo coloca cada marca <strong>1,0 píxel</strong> demasiado a la derecha: la cruz queda donde está el punto activo del cursor, y nadie lo ha comprobado. Pon <strong>Desplazamiento de cada marca</strong> en 1,0, toma 30 marcas y muestra la verdad. Lee el error estándar de x y el error de la media en errores estándar.',
+      body: 'Un instrumento nuevo coloca cada marca <strong>1,0 píxel</strong> demasiado a la derecha: la cruz queda donde está el punto activo del cursor, y nadie lo ha comprobado. Pon <strong>Desplazamiento de cada marca</strong> en 1,0, toma 30 marcas y muestra la verdad. Lee la posición x media, su error estándar y el error de la media en errores estándar.',
       fields: [
+        { label: 'Posición x media, 30 marcas' },
         { label: 'Error estándar de x, 30 marcas' },
         { label: 'Error de la media en errores estándar' },
       ],
@@ -145,16 +139,16 @@ export const WHAT_DOES_PLUS_MINUS_CLAIM_DEEPER = {
 export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
   steps: [
     {
-      title: 'La cota del 95 por ciento, a mano',
-      body: 'Para masas por debajo del producto el mejor ajuste tiene la inclinación en su límite de 1, así que el chi cuadrado es ((m − 0,85) ÷ 0,06)². El intervalo del 95 por ciento es donde el chi cuadrado ha subido 3,84, que son 1,96 errores estándar: de dos lados (unilateral: 1,645).',
+      title: 'Una cota del 99 por ciento, a mano',
+      body: 'El perfil dibujó las líneas de una subida de 1 y de 3,84. Una afirmación más estricta pide un intervalo de dos lados del <strong>99 por ciento</strong>. Para masas por debajo del producto el mejor ajuste tiene la inclinación en su límite de 1, así que el chi cuadrado es ((m − 0,85) ÷ 0,06)². Un intervalo de dos lados del 99 por ciento es donde ha subido 6,63, que son 2,576 errores estándar.',
       prompt:
-        'La masa más pequeña dentro de un intervalo del 95 por ciento, en masas de Júpiter',
-      hints: ['Resta al producto 1,96 veces el error del producto.'],
+        'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
+      hints: ['Resta al producto 2,576 veces el error del producto.'],
       worked:
-        '0,85 − 1,96 × 0,06 = 0,85 − 0,1176 = 0,732 masas de Júpiter. El instrumento lee lo mismo. Sigue sin haber cota superior, sea cual sea el nivel de confianza.',
+        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. Con la masa de prueba en 0,695, el instrumento da un chi cuadrado de 6,6, la subida que representa el intervalo. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
       feedback: {
         close: 'Casi. La cota queda por debajo del producto, no por encima.',
-        off: 'm = 0,85 − 1,96 × 0,06.',
+        off: 'm = 0,85 − 2,576 × 0,06.',
       },
     },
     {

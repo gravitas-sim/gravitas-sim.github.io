@@ -34,6 +34,7 @@ export const ES_CLAIM = {
   'claimW.m.row.truth': 'Posición verdadera',
   'claimW.m.row.errX': 'Error de la media en x',
   'claimW.m.row.errSe': 'Ese error en errores estándar',
+  'claimW.m.value.hidden': 'Oculta hasta que se muestre la posición verdadera',
   'claimW.m.value.how':
     'Las marcas se dispersan al azar alrededor de un centro, sin desplazamiento salvo que se ponga uno; el ruido de cielo es solo para la imagen',
   'claimW.c.title': 'Comprobar una afirmación repitiéndola',

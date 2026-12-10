@@ -102,6 +102,21 @@ describe('the instruments', () => {
 describe('The Expanding Universe', () => {
   const id = 'the-expanding-universe';
   const h = (sample, zmax = 0.1) => hubbleLawView({ sample, zmax }, data);
+  const step = sid => lesson(id).steps.find(s => s.sid === sid);
+  /** What a Take reading records: the slope's number and the settings it was taken at. */
+  const took = (zmax, sample = 1) => ({
+    s: { sample, zmax },
+    h: h(sample, zmax).origin.H0,
+  });
+  const scan = zs =>
+    Object.fromEntries(zs.map((z, i) => [`s${i + 1}`, took(z)]));
+  const run = (zs, typed) => {
+    const got = scan(zs);
+    const v =
+      typed ??
+      Object.fromEntries(Object.entries(got).map(([k, r]) => [k, r.h]));
+    return step('scan-the-range').validate(v, {}, got);
+  };
   test('the steps accept the fit’s own numbers', () => {
     const a = h(0);
     expect(
@@ -114,9 +129,65 @@ describe('The Expanding Universe', () => {
     expect(grade(id, 'a-modern-sample', { n: b.n, h0: b.origin.H0 })).toBe(
       'ok'
     );
-    const c = h(1, 0.5);
-    expect(grade(id, 'further-out', { n: c.n, h0: c.origin.H0 })).toBe('ok');
     expect(grade(id, 'hubbles-slope', { h0: 70, sigma: 42 })).toBe('error');
+  });
+  test('the retired steps name successors the lesson has', () => {
+    const l = lesson(id);
+    const ids = new Set(l.steps.map(s => s.sid));
+    for (const d of [EXPANDING_DEEP]) for (const s of d.steps) ids.add(s.sid);
+    for (const [old, r] of Object.entries(l.retired)) {
+      expect(ids.has(old)).toBe(false);
+      expect(ids.has(r.to)).toBe(true);
+      expect(r.was.en.length).toBeGreaterThan(0);
+      expect(r.was.es.length).toBeGreaterThan(0);
+    }
+  });
+  test('the readout rows a reading is taken from exist, and a reading keeps the range it was taken at', () => {
+    const w = COSMOLOGY_WIDGETS.find(x => x.id === 'hubble-law');
+    const rows = w.readout({ sample: 1, zmax: 0.3 });
+    for (const rid of ['n', 'h0', 'sigma'])
+      expect(rows.find(r => r.id === rid)?.text).toMatch(/^[0-9.]+$/);
+    near(Number(rows.find(r => r.id === 'h0').text), h(1, 0.3).origin.H0, 0.01);
+    // The step that holds the trend withholds the readout's own explanation of it.
+    const held = w.readout({ sample: 1, zmax: 0.3 }, {}, { withhold: ['how'] });
+    expect(held.find(r => r.id === 'how')).toBeUndefined();
+    expect(held.find(r => r.id === 'h0')).toBeTruthy();
+  });
+  test('the scan accepts five spread ranges and finds the slope falling', () => {
+    const r = run([0.05, 0.12, 0.25, 0.38, 0.5]);
+    expect(r.level).toBe('ok');
+    expect(r.message).toMatch(/falls as the range reaches farther/);
+  });
+  test('a scan that stops at one range fails with the authored message', () => {
+    const narrow = run([0.1, 0.11, 0.12, 0.13, 0.14]);
+    expect(narrow.level).toBe('error');
+    expect(narrow.message).toMatch(
+      /A scan that stays in one part of the control/
+    );
+    const repeated = run([0.1, 0.1, 0.3, 0.4, 0.5]);
+    expect(repeated.level).toBe('error');
+    expect(repeated.message).toMatch(/same range/);
+    const nebulae = step('scan-the-range').validate(
+      { s1: 1, s2: 2, s3: 3, s4: 4, s5: 5 },
+      {},
+      {
+        s1: { s: { sample: 0, zmax: 0.1 } },
+        s2: took(0.2),
+        s3: took(0.3),
+        s4: took(0.4),
+        s5: took(0.5),
+      }
+    );
+    expect(nebulae.level).toBe('error');
+    expect(nebulae.message).toMatch(/Hubble’s nebulae/);
+    // Typed values carry no range: five slopes that barely move are told so.
+    const typed = step('scan-the-range').validate(
+      { s1: 66.3, s2: 66.2, s3: 66.4, s4: 66.1, s5: 66.3 },
+      {},
+      {}
+    );
+    expect(typed.level).toBe('error');
+    expect(typed.message).toMatch(/almost the same/);
   });
   test('the sentences about the numbers are true', () => {
     const a = h(0);
@@ -137,6 +208,15 @@ describe('The Expanding Universe', () => {
     near(c.origin.sigmaH0Scaled, 0.196, 0.002);
     expect(c.origin.H0).toBeLessThan(b.origin.H0);
   });
+  test('the slope falls as the range grows, from z ≤ 0.05 to z ≤ 0.50 (the trend the prediction holds)', () => {
+    const zs = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5];
+    const slopes = zs.map(z => h(1, z).origin.H0);
+    for (let i = 1; i < slopes.length; i++)
+      expect(slopes[i]).toBeLessThan(slopes[i - 1]);
+    // "A few tenths" at the near end, as the which-range step says.
+    expect(slopes[0] - slopes[1]).toBeLessThan(0.6);
+    expect(h(1, 0.05).origin.sigmaH0Scaled).toBeLessThan(0.4);
+  });
   test('depth', () => {
     const a = h(0);
     const b = h(1, 0.1);
@@ -146,11 +226,24 @@ describe('The Expanding Universe', () => {
       977.8 / a.origin.H0,
       0.01
     );
+    // The age's error is the slope's fractional error.
     near(
-      deep(EXPANDING_DEEP, 'a-velocity-from-a-distance').answer,
-      100 * b.origin.H0,
-      5
+      (977.8 / a.origin.H0) * (a.origin.sigmaH0Scaled / a.origin.H0),
+      0.23,
+      0.01
     );
+    near(a.origin.sigmaH0Scaled / a.origin.H0, 0.1, 0.01);
+    // The new distance: 150 Mpc is inside the supernovae and outside Hubble's table.
+    const answer = deep(EXPANDING_DEEP, 'a-velocity-at-a-new-distance');
+    near(answer.answer, 150 * b.origin.H0, 5);
+    near(answer.misconceptions[0].equals, 150 * a.origin.H0, 60);
+    const nearby = [...b.x]
+      .map((x, i) => [x, b.y[i]])
+      .filter(([x]) => x > 130 && x < 170);
+    expect(nearby.length).toBeGreaterThan(20);
+    const mean = nearby.reduce((t, [, y]) => t + y, 0) / nearby.length;
+    near(mean, answer.answer, 400);
+    expect(Math.max(...a.x)).toBeLessThan(150);
     near(
       deep(EXPANDING_DEEP, 'the-slopes-error').answer,
       (100 * b.origin.sigmaH0Scaled) / b.origin.H0,
@@ -162,6 +255,8 @@ describe('The Expanding Universe', () => {
         Math.hypot(b.origin.sigmaH0Scaled, c.origin.sigmaH0Scaled),
       0.3
     );
+    // 197 of the 955 are shared, and 758 are not.
+    expect([b.n, c.n - b.n]).toEqual([197, 758]);
   });
 });
 
@@ -169,18 +264,104 @@ describe('Standard Candles', () => {
   const id = 'standard-candles';
   const d = (calib, om = 0.3) =>
     diagramView({ om, h0: 70, calib, view: 0 }, data);
+  const step = sid => lesson(id).steps.find(s => s.sid === sid);
+  /** A reading as Take records it: the number and the settings it was taken at. */
+  const at = (calib, om = 0.3, h0 = 70) => ({
+    s: { om, h0, calib, view: 0 },
+    h: d(calib, om).impliedH0,
+    c: d(calib, om).at.chi2,
+  });
+  const scan = (calibs, extra = {}) => {
+    const r = calibs.map(c => at(c));
+    const got = {
+      h1: r[0],
+      chiA: r[0],
+      h2: r[1],
+      h3: r[2],
+      h4: r[3],
+      chiB: r[3],
+      ...extra,
+    };
+    const v = {
+      h1: r[0].h,
+      chiA: r[0].c,
+      h2: r[1].h,
+      h3: r[2].h,
+      h4: r[3].h,
+      chiB: r[3].c,
+      pct: 4.5,
+    };
+    return { v, got };
+  };
+  const run = (calibs, over = {}, extra) => {
+    const { v, got } = scan(calibs, extra);
+    return step('a-calibration-shift').validate({ ...v, ...over }, {}, got);
+  };
   test('the steps accept the readout’s numbers', () => {
     const f = d(0);
     expect(grade(id, 'the-sample', { n: f.best.n, chi2: f.best.chi2 })).toBe(
       'ok'
     );
-    const g = d(0.1);
-    expect(
-      grade(id, 'a-calibration-error', {
-        implied: g.impliedH0,
-        pct: g.perTenth,
-      })
-    ).toBe('ok');
+    expect(run([0.1, 0.2, -0.1, 0.3]).level).toBe('ok');
+    expect(run([0.05, 0.15, 0.25, -0.2], { pct: 4.4 }).level).toBe('ok');
+  });
+  test('the retired steps name successors the lesson has', () => {
+    const l = lesson(id);
+    const ids = new Set(l.steps.map(s => s.sid));
+    for (const s of CANDLES_DEEP.steps) ids.add(s.sid);
+    for (const [old, r] of Object.entries(l.retired)) {
+      expect(ids.has(old)).toBe(false);
+      expect(ids.has(r.to)).toBe(true);
+      expect(r.was.en.length).toBeGreaterThan(0);
+      expect(r.was.es.length).toBeGreaterThan(0);
+    }
+  });
+  test('the readout rows a reading is taken from exist, and the rows that answer are withheld on request', () => {
+    const w = COSMOLOGY_WIDGETS.find(x => x.id === 'hubble-diagram');
+    const rows = w.readout({ om: 0.3, h0: 70, calib: 0.2, view: 0 });
+    near(Number(rows.find(r => r.id === 'implied').text), 63.84, 0.01);
+    expect(rows.find(r => r.id === 'chi2at').text).toMatch(/^[0-9.]+$/);
+    const held = w.readout(
+      { om: 0.3, h0: 70, calib: 0.2, view: 0 },
+      {},
+      { withhold: ['how', 'perTenth', 'h0range'] }
+    );
+    for (const rid of ['how', 'perTenth', 'h0range'])
+      expect(held.find(r => r.id === rid)).toBeUndefined();
+    expect(held.find(r => r.id === 'implied')).toBeTruthy();
+    expect(held.find(r => r.id === 'chi2at')).toBeTruthy();
+  });
+  test('a scan at one shift, or a calibration read without the Hubble constant moving, fails with the authored message', () => {
+    const nearOne = run([0.1, 0.11, 0.12, 0.13]);
+    expect(nearOne.level).toBe('error');
+    expect(nearOne.message).toMatch(/A scan that stays near one value/);
+    const same = run([0.1, 0.1, 0.2, 0.3]);
+    expect(same.level).toBe('error');
+    expect(same.message).toMatch(/same shift/);
+    const zero = run([0, 0.1, 0.2, 0.3]);
+    expect(zero.level).toBe('error');
+    expect(zero.message).toMatch(/no shift/);
+    // Missing the Hubble constant: the step has nothing to judge.
+    const { v, got } = scan([0.1, 0.2, -0.1, 0.3]);
+    delete v.h3;
+    expect(step('a-calibration-shift').validate(v, {}, got)).toBeNull();
+  });
+  test('a scan that moves another control is told so, and a percent for a whole magnitude or a fraction is told how', () => {
+    const { v, got } = scan([0.1, 0.2, -0.1, 0.3]);
+    got.h2 = at(0.2, 0.36);
+    const moved = step('a-calibration-shift').validate(v, {}, got);
+    expect(moved.level).toBe('warn');
+    expect(moved.message).toMatch(/matter density or the Hubble constant/);
+    expect(run([0.1, 0.2, -0.1, 0.3], { pct: 45 }).message).toMatch(
+      /whole magnitude/
+    );
+    expect(run([0.1, 0.2, -0.1, 0.3], { pct: 0.045 }).message).toMatch(
+      /fraction/
+    );
+    expect(run([0.1, 0.2, -0.1, 0.3], { pct: 9 }).level).toBe('error');
+    // The two chi-square readings must agree.
+    const different = run([0.1, 0.2, -0.1, 0.3], { chiB: 1750 });
+    expect(different.level).toBe('warn');
   });
   test('the sentences about the numbers are true', () => {
     const f = d(0);
@@ -191,8 +372,17 @@ describe('Standard Candles', () => {
     near(f.perTenth, 4.5, 0.01);
     // The chi-square of the curve does not move with the calibration, nor with H0.
     expect(d(0.1).at.chi2).toBe(f.at.chi2);
+    for (const c of [-0.3, -0.1, 0.05, 0.2, 0.3])
+      expect(d(c).at.chi2).toBe(f.at.chi2);
     expect(bestFit(data).degeneracy.range).toBeLessThan(1e-9);
     near(0.4605 * 0.051 * 100, 2.35, 0.01);
+    // The percent per tenth of a magnitude from any shift of the scan is inside what the step accepts.
+    for (const c of [-0.3, -0.2, -0.1, 0.1, 0.2, 0.3]) {
+      const per =
+        Math.abs(100 * (1 - d(c).impliedH0 / 70)) / (Math.abs(c) / 0.1);
+      expect(per).toBeGreaterThan(3.9);
+      expect(per).toBeLessThan(5);
+    }
     // 5 sigma-free arithmetic quoted in the lesson
     near(70 * 10 ** (-0.15 / 5), 65.33, 0.01);
   });
@@ -202,11 +392,11 @@ describe('Standard Candles', () => {
       100 * (10 ** 0.02 - 1),
       0.005
     );
-    near(
-      deep(CANDLES_DEEP, 'and-the-hubble-constant').answer,
-      d(0.1).perTenth,
-      0.005
-    );
+    // The fall in H0 the distance factor implies is the percent the scan finds.
+    near(100 * (1 - 1 / 10 ** 0.02), d(0.1).perTenth, 0.005);
+    expect(
+      CANDLES_DEEP.steps.find(s => s.sid === 'and-the-hubble-constant')
+    ).toBeUndefined();
     near(
       deep(CANDLES_DEEP, 'the-calibration-for-one-percent').answer,
       5 * Math.log10(1.01),
@@ -216,6 +406,17 @@ describe('Standard Candles', () => {
       deep(CANDLES_DEEP, 'a-five-percent-gap').answer,
       5 * Math.log10(1.05),
       0.001
+    );
+    // The scan constant (4.5 percent for 0.1 mag) agrees with the logarithms to the rounding the steps say.
+    near(
+      0.1 / 4.5,
+      deep(CANDLES_DEEP, 'the-calibration-for-one-percent').answer,
+      0.001
+    );
+    near(
+      0.1 * (5 / 4.5),
+      deep(CANDLES_DEEP, 'a-five-percent-gap').answer,
+      0.006
     );
   });
 });
@@ -371,13 +572,16 @@ describe('the two languages agree', () => {
       });
       const dd = ES.depth[id];
       expect(dd.steps.length).toBeGreaterThan(0);
-      dd.steps.forEach(s => expect(s.worked?.length).toBeGreaterThan(0));
+      // A numeric deeper step carries its worked answer; a choice step its reason.
+      dd.steps.forEach(s =>
+        expect((s.worked ?? s.because)?.length).toBeGreaterThan(0)
+      );
     }
   );
   test('depth steps do not give the answer away in their feedback', () => {
     for (const d of [EXPANDING_DEEP, CANDLES_DEEP, SHAPE_DEEP, WHERE_DEEP])
       for (const s of d.steps)
-        for (const msg of Object.values(s.feedback))
+        for (const msg of Object.values(s.feedback ?? {}))
           expect(msg).not.toMatch(
             new RegExp(
               `(^|[^0-9.])${String(s.answer).replace('.', '\\.')}([^0-9]|$)`

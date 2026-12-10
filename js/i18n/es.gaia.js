@@ -113,7 +113,7 @@ export const ES_GAIA = {
     '{d} kpc, intervalo estadístico de {lo} a {hi} kpc. No hay suelo sistemático: aquí no se conoce la incertidumbre del propio punto cero, así que este intervalo subestima el error.',
   'gaiaW.s.row.limit': 'No validada',
   'gaiaW.s.v.limit':
-    'Esta distancia no se ha comparado con la distancia de un catálogo publicado: el tramo E1 de la validación NO SE EJECUTÓ, a la espera de la tabla que no pudo obtenerse.',
+    'Esta distancia no se ha comparado con la distancia de un catálogo publicado: esa comprobación no se ha hecho, porque no pudo obtenerse la tabla que necesita.',
   'gaiaW.s.row.velocity': 'Velocidades tangenciales',
   'gaiaW.s.v.velocity':
     'A {d} kpc los miembros se mueven a ({a}, {b}) km/s en ascensión recta y declinación, con una dispersión de {sa} y {sb} km/s (con los errores de medida incluidos). El movimiento medio, {mu} mas/año, es {v} km/s, intervalo de {lo} a {hi} km/s (solo el intervalo estadístico de la distancia).',
