@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1566 steps: 1010 steps
+Across 120 investigations and 1570 steps: 948 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1020 show a prescribed model result, 149 draw
-on a stored dataset, 897 put a self-contained panel beside the text,
-412 keep something, and 92 are prose.
-Of 221 prediction loops, 220 are returned to,
-217 produce a measurement before they are answered, and
+running integration, 1017 show a prescribed model result, 149 draw
+on a stored dataset, 894 put a self-contained panel beside the text,
+413 keep something, and 104 are prose.
+Of 224 prediction loops, 223 are returned to,
+220 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-216 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 513; 1020 state none.
+219 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 579; 958 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1310,15 +1310,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 513;
 
 ## Plan an Exposure (`plan-an-exposure`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 13. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, read-a-prediction-prompt-that-collects-nothing, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** exposure-planner.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-limit → the-plan → the-plan; predict-more-exposures → twenty-exposures, airmass-cost, the-moon, on-the-frame, cannot-be-reached, what-the-plan-leaves-out, what-you-worked-out → twenty-exposures.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-limit → the-plan → the-plan; predict-more-exposures → twenty-exposures, airmass-cost, the-moon → twenty-exposures; predict-the-frame → read-the-frame, does-the-frame-agree, cannot-be-reached, what-the-plan-leaves-out, what-you-worked-out → does-the-frame-agree.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/exposures, measures the total exposure that reaches a signal-to-noise of 20 for a magnitude-24 star in the Rubin r band: 455 seconds in two exposures and 512 seconds in twenty, the read noise paid once per exposure, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1616,71 +1617,76 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 513;
 
 ## Which Instrument for Which Question? (`which-instrument-for-which-question`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** exposure-planner.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/setup, measures the total exposure that reaches a signal-to-noise of 20 for a magnitude-22 star in one exposure: 12,071 seconds on the Las Cumbres 0.35 m telescope, 602 seconds on the 1.0 m and 15 seconds on Rubin, the same star at the same quality, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## The Sky Background (`the-sky-background`)
 
-- **Steps:** 12. Scene declared on 12; a reader can change something on 0; 12 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, commit-a-prediction, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** exposure-planner.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-moon → two-magnitudes-brighter, three-magnitudes-brighter, time-follows-the-sky, the-moon-and-a-bright-star, a-redder-sky, what-you-worked-out → two-magnitudes-brighter.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-moon → two-magnitudes-brighter, three-magnitudes-brighter, time-follows-the-sky → two-magnitudes-brighter; predict-the-moon-cost → the-moon-on-two-stars, sky-in-g-and-i, what-you-worked-out → the-moon-on-two-stars.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/moon, measures the total exposure for a magnitude-23 star at a signal-to-noise of 20 in two exposures on Rubin in r: 79.8 seconds under a dark sky and 443.2 with the sky 2 magnitudes brighter, 5.6 times longer for 6.3 times the sky light, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Coordinates and Time at Depth (`coordinates-and-time`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-turning.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:sky-turning`, control sky-turning/nights, measures the minutes after noon at which Sirius crosses the meridian at latitude 40 degrees: 718.7 on the first night and 600.8 thirty nights later, 3.93 minutes earlier each night, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## A Night at the Telescope, End to End (`a-night-at-the-telescope`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, press-an-instrument-button, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
+- **What students do:** move-an-instrument-control, record-values, commit-a-prediction, press-an-instrument-button, read-a-prediction-prompt-that-collects-nothing, choose-an-option, answer-in-words, read.
+- **Objects the steps declare:** none.
 - **Instruments:** sky-plan, strategy-plan, exposure-planner, photometric-calibration.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-limit → station-expose, station-calibrate, station-measure, station-report, which-term-dominates, what-you-worked-out → station-expose.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-limit → station-expose, choose-and-expose, station-calibrate → station-expose; predict-the-measure → take-your-frame → which-term-dominates.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/mag, measures the total exposure on the Las Cumbres 1.0 m telescope for a signal-to-noise of 50 in one exposure at an airmass of 1.1: 59.3 seconds for a magnitude-19 star and 779.1 for magnitude 21, the dominant noise term moving from the star to the sky, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## From Photons to a Number (`from-photons-to-a-number`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, record-values, press-an-instrument-button, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** exposure-planner, photometric-calibration.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:exposure-planner`, control exposure-planner/target, measures the total exposure on the Las Cumbres 1.0 m telescope for a magnitude-19 star in one exposure at an airmass of 1.1: 59.3 seconds for a signal-to-noise of 50 and 191.4 for 100, 3.2 times longer for twice the quality, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

@@ -1445,7 +1445,7 @@ export const MANIFEST = [
     thumbnail: 'images/investigations/coordinates-and-time.webp',
     depths: 2,
     stepCount: 8,
-    gradedCount: 6,
+    gradedCount: 5,
     objectiveCount: 4,
   },
   {
@@ -1457,8 +1457,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/a-night-at-the-telescope.webp',
     depths: 2,
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 12,
+    gradedCount: 10,
     objectiveCount: 4,
   },
   {
@@ -1470,8 +1470,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/from-photons-to-a-number.webp',
     depths: 2,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {

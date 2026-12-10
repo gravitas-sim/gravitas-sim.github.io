@@ -722,8 +722,8 @@
         "js/skyWidgets.js",
         "js/strategyWidgets.js"
       ],
-      "depths": { "core": 11, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 11, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 2, "advanced": 0 },
+      "spanish_steps": { "core": 12, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-instruments", "position": 16 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],
@@ -1637,8 +1637,8 @@
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
-      "depths": { "core": 8, "quantitative": 3, "advanced": 0 },
-      "spanish_steps": { "core": 8, "deeper": 3 },
+      "depths": { "core": 8, "quantitative": 2, "advanced": 0 },
+      "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-instruments", "position": 8 }],
       "courses": [{ "id": "observing-lab", "position": 0 }],
@@ -2474,8 +2474,8 @@
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/photcalWidgets.js"],
-      "depths": { "core": 10, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 10, "deeper": 2 },
+      "depths": { "core": 9, "quantitative": 1, "advanced": 0 },
+      "spanish_steps": { "core": 9, "deeper": 1 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-instruments", "position": 18 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],

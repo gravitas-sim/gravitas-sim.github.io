@@ -354,16 +354,20 @@ const TURNING = {
     return [
       ...rows,
       {
+        id: 'ra',
         label: t('skyW.row.star'),
         value: t('skyW.value.star', {
           name: starName(v.star),
           ra: fixed(f.star.raDeg / 15, 3),
           dec: signed(f.star.decDeg, 1),
         }),
+        text: fixed(f.star.raDeg / 15, 3),
       },
       {
+        id: 'lst',
         label: t('skyW.row.lst'),
         value: hours(f.lstMidnightH, 3),
+        text: fixed(f.lstMidnightH, 3),
         emphasis: true,
       },
       {
@@ -374,8 +378,11 @@ const TURNING = {
         emphasis: true,
       },
       {
+        id: 'transit',
         label: t('skyW.row.transit'),
         value: when(f.transitMinAfterNoon, f.transitJd),
+        text:
+          f.transitMinAfterNoon === null ? '' : fixed(f.transitMinAfterNoon, 1),
       },
       { label: t('skyW.row.set'), value: when(f.setMinAfterNoon, f.setJd) },
       {

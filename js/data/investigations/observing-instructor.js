@@ -175,7 +175,7 @@ const CONTENT = {
   ),
   'coordinates-and-time': GUIDE(
     'Sidereal time and the hour angle, the minute a star crosses the meridian, and precession as the reason a catalog position carries an epoch',
-    'Students compute that a sidereal day is 235.9 seconds short, measure 3.93 minutes a night from the meridian crossings of Sirius, find the crossing from the sidereal time and the right ascension (717.6 minutes after noon against the panel’s 718.7), and say why the panel is later; the deeper steps compute the 25-year shift (67 seconds of time in right ascension, −99.5 arcseconds in declination) and what it does to pointing (256 pixels in declination alone).',
+    'Students measure 3.93 minutes a night from the meridian crossings of Sirius (the sidereal day, 235.9 seconds short), take the sidereal time at midnight and the right ascension of a star they choose and work out its crossing themselves before comparing it with the panel’s (for Sirius 717.6 minutes after noon against 718.7), and say why the panel is later; the deeper steps predict whether a catalog position is still on a 26.5 arcminute frame after 25 years and find how many years put it off by half the frame (20.5 for Sirius).',
     'Majors observing unit (the quantitative depth adds the precession arithmetic); the existing sky investigations are the survey tier',
     'In an observing unit after The Turning Sky and Plan a Night, before a pointing, a telescope or a catalog investigation.',
     [
@@ -239,7 +239,7 @@ const CONTENT = {
   ),
   'a-night-at-the-telescope': GUIDE(
     'One observation through its five stations: plan the night, expose to a signal-to-noise, calibrate against standards, measure a frame, and report a magnitude with its uncertainty, all from a prepared plan',
-    'Students read 8.1 usable hours at an airmass of 1.05 from the night planner, see the strategy planner lose 43 percent of a fortnight’s visits, predict and read a 59 second exposure limited by the star’s photons, read a calibration good to 0.008 magnitude, compare a predicted and a measured signal-to-noise (49.5 and 49.9) and combine 0.022 and 0.008 into 0.023 magnitude; the deeper steps add a bright Moon (2.1 times) and a split exposure (1.19 times).',
+    'Students read 8.1 usable hours at an airmass of 1.05 from the night planner, see the strategy planner lose 43 percent of a fortnight’s visits, predict and read a 59 second exposure limited by the star’s photons for a prepared star, then choose a Las Cumbres telescope, a target magnitude and a signal-to-noise goal of their own, read a calibration good to 0.008 magnitude, estimate and take a frame of their own plan, check that its predicted signal-to-noise closes at their goal and combine the photon term with the calibration in quadrature (0.0234 for the prepared star); the deeper steps add a bright Moon (2.1 times) and a split exposure (1.19 times).',
     'Majors observing unit (introductory path: follows a prepared plan; the quantitative depth changes the plan)',
     'In an observing unit after Plan an Exposure and Counts to Magnitudes; before From Photons to a Number.',
     [
@@ -302,7 +302,7 @@ const CONTENT = {
   ),
   'from-photons-to-a-number': GUIDE(
     'The whole chain as one traced calculation: electrons and noise, the signal-to-noise, the magnitude uncertainty (1.0857 over the signal-to-noise), the magnitude from the rate, the calibration added in quadrature, and where a systematic floor wins',
-    'Students read 5101 electrons and a noise of 103, form a signal-to-noise of 49.5 and a magnitude uncertainty of 0.022, turn 86 electrons a second into magnitude 19.00 after the air’s 0.02, add the calibration’s 0.008 to 0.0234, see the photons are 88 percent of the variance, and find halving the uncertainty costs 3.2 times the exposure; the deeper steps add a 1 percent floor (0.0258) and find it equals the photon term at a signal-to-noise of 100.',
+    'Students read the planner’s predicted signal-to-noise (49.45) into a magnitude uncertainty of 0.022, turn 86 electrons a second into magnitude 19.00 after the air’s 0.02, add the calibration’s 0.008 to 0.0234, see the photons are 88 percent of the variance, and find halving the uncertainty costs 3.2 times the exposure; the deeper step has them raise the goal from 20 and find where the planner’s flat-field warning begins (a goal of 105, an exposure of 209 s against 59 s at 50): where to stop.',
     'Upper-level observing unit (introductory path is the trace; the quantitative depth adds the floor)',
     'In an observing unit after A Night at the Telescope; a capstone for the unit’s uncertainty reasoning.',
     [
@@ -316,7 +316,7 @@ const CONTENT = {
       },
       {
         heading: 'A floor does not shrink with time',
-        body: 'A flat-field error of 1 percent equals the photon term at a signal-to-noise of 100, the point where the planner warns.',
+        body: 'A flat-field error of 1 percent equals the photon term at a signal-to-noise of 100, the point where the planner warns; the student finds it by raising the goal.',
       },
     ],
     [
@@ -413,18 +413,18 @@ const FLOW = {
   'coordinates-and-time': [
     {
       from: 'two-clocks',
-      to: 'a-day-that-is-short',
-      text: 'Two clocks, and the 235.9 seconds a sidereal day is short.',
+      to: 'the-short-day',
+      text: 'Two clocks, the gain measured from the sky, and the 235.9 seconds a sidereal day is short.',
     },
     {
-      from: 'earlier-each-night',
-      to: 'from-sidereal-time-to-crossing',
-      text: 'The gain measured from the sky, and the crossing from the sidereal time and the right ascension.',
+      from: 'compute-the-crossing',
+      to: 'the-gap-to-the-panel',
+      text: 'The student’s own crossing, worked out from the sidereal time and the right ascension of a star they chose, before the panel’s is read.',
     },
     {
-      from: 'the-panel-is-later',
+      from: 'why-later',
       to: 'why-later',
-      text: 'A minute apart, and why: a catalog position has an epoch.',
+      text: 'The gap between the two, and why: a catalog position has an epoch.',
     },
     {
       from: 'in-your-words',
@@ -440,18 +440,18 @@ const FLOW = {
     },
     {
       from: 'predict-the-limit',
-      to: 'station-expose',
-      text: 'Station 2: the prediction of what limits the exposure, and the exposure.',
+      to: 'choose-and-expose',
+      text: 'Station 2: the prediction of what limits the exposure, the prepared star’s exposure, and the student’s own target and goal.',
     },
     {
       from: 'station-calibrate',
-      to: 'station-measure',
-      text: 'Station 3 and station 4: the calibration and the frame.',
+      to: 'take-your-frame',
+      text: 'Station 3 to station 5: the calibration, an estimate of the frame’s measured signal-to-noise, and the frame of the student’s own plan with the report’s uncertainty.',
     },
     {
-      from: 'station-report',
+      from: 'which-term-dominates',
       to: 'what-you-worked-out',
-      text: 'Station 5: the report, which term to improve, what could go wrong, and the close.',
+      text: 'Which term to improve with the estimate beside the measurement, what could go wrong, and the close.',
     },
   ],
   'from-photons-to-a-number': [
@@ -504,13 +504,12 @@ const EXPECTATIONS = {
       'A ratio of 5.15 (within 0.15): the sky gives that many times more light in i than in g.',
   },
   'coordinates-and-time': {
-    'a-day-that-is-short': '235.9 seconds (within 2) shorter than a solar day.',
     'earlier-each-night':
-      'Crossings of 718.7 and 600.8 minutes after noon (each within 0.6), 3.93 minutes a night.',
-    'from-sidereal-time-to-crossing':
-      'A sidereal time of 6.792 h and a right ascension of 6.752 h (each within 0.003): a crossing at 717.6 minutes.',
-    'the-panel-is-later':
-      'A difference of 1.1 minutes (within 0.3) between the panel’s crossing and the arithmetic’s.',
+      'Crossings of 718.7 and 600.8 minutes after noon (each within 0.6), taken from the panel, 3.93 minutes a night.',
+    'compute-the-crossing':
+      'A crossing within 0.6 minute of 720 minus 60 times (sidereal time minus right ascension) over 1.0027379, for whichever star and night the student chose: 717.6 minutes after noon for Sirius on the first night.',
+    'the-gap-to-the-panel':
+      'The panel’s crossing taken from its row and the student’s own: a gap of about 1.1 minutes for Sirius on the first night, which is not zero and not many minutes.',
   },
   'a-night-at-the-telescope': {
     'station-when':
@@ -521,14 +520,12 @@ const EXPECTATIONS = {
       'About 59.3 s (within 1.2), with 49 percent of the noise squared from the target’s photons (within 2).',
     'station-calibrate':
       'A zero point of 24.803 (within 0.01), an extinction of 0.213 (within 0.01) and an uncertainty of 0.008 (within 0.0015).',
-    'station-measure':
-      'A predicted signal-to-noise of 49.5 (within 0.6) and a measured one of 49.9 (within 3.5).',
-    'station-report':
-      'A total uncertainty of 0.0231 magnitude (within 0.0015).',
+    'choose-and-expose':
+      'A brightness between 15 and 21, a goal between 20 and 100 and the planner’s total exposure for that plan, taken from its row.',
+    'take-your-frame':
+      'A predicted signal-to-noise within a tenth of the student’s goal and the calibration’s 0.008 (within 0.0015); the page forms 1.0857 over the predicted value and the total in quadrature (0.0234 for the prepared star’s 49.45).',
   },
   'from-photons-to-a-number': {
-    'the-counts':
-      'About 5101 electrons (within 60) and a noise of 103 (within 2).',
     'the-magnitude-uncertainty': '0.02195 magnitude (within 0.0008).',
     'the-rate-to-a-magnitude':
       'A magnitude of 19.00 (within 0.03) from the electrons a second and the zero point.',
