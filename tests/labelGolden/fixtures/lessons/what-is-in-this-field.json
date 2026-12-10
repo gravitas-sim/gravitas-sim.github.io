@@ -5,8 +5,9 @@
    "units": [
     ["steps.how-many-sources.fields.0.unit",""],
     ["steps.how-many-sources.fields.1.unit",""],
-    ["steps.lower-the-threshold.fields.0.unit",""],
-    ["steps.lower-the-threshold.fields.1.unit",""],
+    ["steps.predict-the-noise.unit","sources"],
+    ["steps.count-the-noise.fields.0.unit","sources"],
+    ["steps.count-the-noise.fields.1.unit","sources"],
     ["steps.the-width.fields.0.unit",""],
     ["steps.the-width.fields.1.unit","px"],
     ["steps.the-width.fields.2.unit","px"],
@@ -54,10 +55,10 @@
  "steps": {
   "en": {
    "how-many-sources": {
-    "validate": {"calls":232,"distinct":2,"digest":"108e21c1be4d6b01","samples":[null,{"level":"error","message":"Leave “Threshold” at 4 σ, then read “Sources listed” and “Sources carrying a flag”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"54b6f112fbe24742","samples":[null,{"level":"error","message":"Set “Threshold” to 4 σ, then read “Sources listed” and “Sources carrying a flag”."}]}
    },
-   "lower-the-threshold": {
-    "validate": {"calls":232,"distinct":2,"digest":"5f7cde5e2c42e5e0","samples":[null,{"level":"error","message":"Set “Threshold” to 2.5 σ, switch “Placed stars” to shown, then read “Sources listed” and “Sources that are not a star that was placed”."}]}
+   "count-the-noise": {
+    "validate": {"calls":232,"distinct":2,"digest":"f90b1008311e3429","samples":[null,{"level":"error","message":"Set “Threshold” to 2.5 σ, switch “Placed stars” to shown, then take “Sources listed” and “Sources that are not a star that was placed”."}]}
    },
    "the-width": {
     "validate": {"calls":242,"distinct":2,"digest":"0b5931d728bc8aca","samples":[null,{"level":"error","message":"Set “Threshold” to 4 σ with the truth hidden, then read “Stars used for the width” and “Width of the stars”."}]}
