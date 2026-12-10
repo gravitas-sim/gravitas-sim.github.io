@@ -289,6 +289,12 @@ const DETECTOR_EFFECTS = {
     const rows = [
       { label: t('fxW.row.model'), value: t('fxW.m'), emphasis: false },
       {
+        id: 'exposure',
+        text: String(cfg.exposureS),
+        label: t('fxW.row.exposure'),
+        value: t('fxW.v.exposure', { s: cfg.exposureS }),
+      },
+      {
         label: t('fxW.row.sampling'),
         value: t('fxW.v.sampling', {
           w: fixed(cfg.fwhmPx, 1),
@@ -335,6 +341,15 @@ const DETECTOR_EFFECTS = {
         value,
         emphasis: s.role === 'bright',
       });
+      // What the clipped sum would cost a catalog, computed here so the step asks for what it means.
+      if (s.role === 'bright' && s.net === undefined && s.ignored?.ratio > 0)
+        rows.push({
+          id: 'magnitude-error',
+          label: t('fxW.row.dm'),
+          value: t('fxW.v.dm', {
+            dm: fixed(2.5 * Math.log10(1 / s.ignored.ratio), 1),
+          }),
+        });
     }
     rows.push(
       {

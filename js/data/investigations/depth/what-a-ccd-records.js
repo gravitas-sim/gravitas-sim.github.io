@@ -23,7 +23,7 @@ export default {
       type: 'question',
       kind: 'numeric',
       title: 'The offset in electrons',
-      body: `The converter reports counts, and each count stands for a number of electrons, the <strong>gain</strong> you just read. Multiplying a count by the gain gives electrons. The bias level is 500.4 counts.`,
+      body: `The converter reports counts, and each count stands for a number of electrons, the <strong>gain</strong> you read from the flat. Multiplying a count by the gain gives electrons. Use the master bias level you read in the bias step.`,
       prompt: 'The bias level, in electrons',
       unit: '',
       answer: 759,
@@ -54,7 +54,9 @@ export default {
       unit: 's',
       answer: 648,
       tolerance: 12,
-      hints: ['Set 0.100 × t equal to 8.05², about 64.8.'],
+      hints: [
+        'The dark current’s variance is its rate times t. Set it equal to the read noise’s variance, and solve for t.',
+      ],
       worked:
         '8.05² = 64.8 and 64.8 ÷ 0.100 = 648 seconds. Below about eleven minutes the read noise outweighs the dark current’s noise in an ordinary pixel, so for a short exposure the dark matters as an offset to subtract, not as noise.',
       feedback: {
@@ -68,12 +70,12 @@ export default {
     },
     {
       sid: 'the-flats-correction',
-      after: 'what-the-flat-does',
+      after: 'star-b-by-calibration',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'How big the correction is',
-      body: `Star B read 47,296 electrons raw and 54,083 after the flat.`,
+      body: `Use the two readings of star B you took in the step on calibrating it: the raw light and the light after the flat.`,
       prompt: 'The factor the flat multiplied star B’s light by',
       unit: '',
       answer: 1.14,
@@ -90,50 +92,44 @@ export default {
       tool: FRAMES({ view: 6 }),
     },
     {
-      sid: 'the-lost-share',
-      after: 'the-saturated-star',
+      sid: 'what-an-error-bar-cannot-see',
+      after: 'cosmic-rays',
       depth: 'advanced',
       type: 'question',
-      kind: 'numeric',
-      title: 'How much of star D is lost',
-      body: `Star D’s calibrated light is 1,097,121 electrons and the table’s truth is 1,799,605.`,
-      prompt: 'The share of star D’s light that was never recorded, in percent',
-      unit: '%',
-      answer: 39,
-      tolerance: 1,
-      hints: ['One minus the measured light over the true light, times 100.'],
-      worked:
-        '1 − 1,097,121 ÷ 1,799,605 = 0.390, or 39 percent. The brightest pixels reached the full well and the rest of their light was not stored.',
-      feedback: {
-        close:
-          'Close. Divide the measured light by the true light and take the rest.',
-        'wrong-order-of-magnitude':
-          'A fraction of the whole: a share of the star’s light, between none and all of it.',
-        off: '100 × (truth − measured) ÷ truth.',
-      },
-      tool: FRAMES({ view: 6 }),
-    },
-    {
-      sid: 'the-bars-that-do-not-see',
-      after: 'the-saturated-star',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'How many error bars is that',
-      body: `The table’s error for star D is 1,060 electrons: photon and read noise only. The shortfall is the truth, 1,799,605, minus the measured light, 1,097,121.`,
-      prompt: 'The shortfall, in units of the error bar',
-      unit: '',
-      answer: 663,
-      tolerance: 12,
-      hints: ['The shortfall in electrons divided by the error in electrons.'],
-      worked:
-        '(1,799,605 − 1,097,121) ÷ 1,060 = 663 error bars. A noise-only error bar cannot see a systematic loss: no amount of care with the statistics would have flagged this star, only the pixel values at the full well did.',
-      feedback: {
-        close: 'Close. Divide the shortfall by the error.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the shortfall is hundreds of thousands of electrons and the error about a thousand.',
-        off: '(truth − measured) ÷ error.',
-      },
+      kind: 'choice',
+      title: 'What an error bar cannot see',
+      body: `The table gives star D’s light with an error bar of about a thousand electrons, and prints the truth beside it. The error bar counts photon noise and read noise.`,
+      prompt:
+        'What is the one thing about star D that its error bar cannot see?',
+      options: [
+        'Charge that was never recorded because its pixels were full: a loss that is the same every time, which noise statistics do not count',
+        'Random noise: it is too small to appear in a bar',
+        'Nothing: a long enough error bar includes every error',
+        'The corner’s dimming: the error bar already includes the flat',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'noise-only',
+          option: 1,
+          say: 'The bar is the noise, and it is small because star D is bright. The trouble is not scatter but light that is missing every time.',
+        },
+        {
+          id: 'covers-all',
+          option: 2,
+          say: 'A bar can be made longer only by something that scatters. A loss that is the same on every frame does not scatter, so repeating the measurement shrinks the bar and leaves the loss.',
+        },
+        {
+          id: 'flat',
+          option: 3,
+          say: 'The flat is divided out before the bar is computed, and star D is wrong after it. The missing light is in the pixels, not in the sensitivity.',
+        },
+      ],
+      hints: [
+        'Take the same frame ten times: which of the two, the scatter or the missing light, would change?',
+      ],
+      because:
+        'An error bar describes scatter: what repeating the measurement would average away. A pixel at the full well loses the same light every time, so the bar stays small and the star stays low, and no amount of statistics flags it. Only the pixel values at the full well do.',
       tool: FRAMES({ view: 6 }),
     },
   ],

@@ -1,22 +1,23 @@
 export const THE_SATURATED_STAR_ES = {
   title: 'La estrella saturada',
   subtitle:
-    'Por qué la estrella más brillante de la imagen tiene la magnitud equivocada, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
+    'Qué hace una estrella muy brillante a su propia medida, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
   objectives: [
-    'Predecir qué da la medida de una estrella saturada, leerla y decir por qué una estrella demasiado brillante sale demasiado débil',
-    'Convertir el flujo recortado en el error de magnitud que produce',
+    'Predecir qué da la medida de una estrella muy brillante, hallar la exposición con la que la herramienta la rechaza y decir por qué',
+    'Decir qué hace a un catálogo el error de magnitud de un flujo recortado',
     'Decir qué hace el desbordamiento de carga a las estrellas de la columna de una estrella saturada y por qué un píxel marcado se rechaza en vez de repararse a mano',
     'Decir qué hace la traza de un rayo cósmico a las estrellas que cruza y qué hace un observador al respecto',
   ],
   steps: {
     'a-bright-star': {
       title: 'La estrella más brillante de la imagen',
-      body: 'Un CCD registra la luz acumulando electrones en cada píxel, y un píxel solo puede guardar cierto número: la <strong>capacidad máxima</strong>, 50&nbsp;000 electrones aquí. La imagen muestra una estrella muy brillante, <strong>S</strong>, entre otras más débiles. La herramienta de fotometría mide cada estrella y, cuando no puede fiarse de un número, lo <em>rechaza</em> y dice por qué: las estrellas dibujadas en naranja son las que rechazó.\n\nLa imagen es <strong>sintética</strong>: la hizo un modelo, y los brillos de las estrellas y los electrones que pusieron en la imagen se conocen exactamente. Nadie la observó.',
+      body: 'Un CCD registra la luz acumulando electrones en cada píxel, y un píxel solo puede guardar cierto número: la <strong>capacidad máxima</strong>, 50&nbsp;000 electrones aquí. La imagen muestra una estrella muy brillante, <strong>S</strong>, entre otras más débiles. La herramienta de fotometría mide cada estrella y, cuando no puede fiarse de un número, lo <em>rechaza</em> y dice por qué: una estrella que rechaza se dibuja en naranja. Con la exposición con la que se abre, S se mide como las demás.\n\nLa imagen es <strong>sintética</strong>: la hizo un modelo, y los brillos de las estrellas y los electrones que pusieron en la imagen se conocen exactamente. Nadie la observó.',
     },
     'bright-star-predict': {
       title: '¿Cuál habría sido el número?',
-      body: 'La herramienta rechaza S. Supón que no lo hubiera hecho: suma la luz en un círculo alrededor de la estrella, como en todas las demás. La fila de S dice qué habría leído, como parte de los electrones que puso el modelo.',
-      prompt: 'Sumado de todos modos, el flujo de S sería&hellip;',
+      body: 'Con 5 segundos la herramienta mide S. Una exposición más larga deja que cada píxel reúna más electrones, y con 60 segundos la herramienta rechaza S. Supón que no lo hubiera hecho: sumaría la luz en un círculo alrededor de la estrella, como en todas las demás. Todavía no cambies la exposición.',
+      prompt:
+        'Sumado de todos modos con 60 segundos, el flujo de S sería&hellip;',
       options: [
         'casi el flujo verdadero, porque una estrella brillante es fácil de medir',
         'mucho menor, porque los píxeles más brillantes no pueden guardar más que la capacidad máxima',
@@ -24,27 +25,44 @@ export const THE_SATURATED_STAR_ES = {
         'imposible de decir sin más observaciones',
       ],
       hints: [
-        'Piensa en el píxel del centro de la estrella: recibe mucha más luz de la que un píxel puede guardar.',
+        'Un píxel es un cubo para electrones. ¿Qué hace una exposición más larga al cubo del centro de la estrella, donde la luz es más intensa?',
       ],
       because:
         'Mucho menor: los píxeles centrales guardan 50&nbsp;000 electrones cada uno y el resto de su luz no se registra.',
     },
-    'clipped-star': {
-      title: 'Lo que lee la estrella recortada',
-      body: 'Lee la fila de la <strong>Estrella S</strong>: sin tener en cuenta el rechazo, ¿qué parte de los electrones que puso el modelo habría leído la suma? Dala en porcentaje.',
-      fields: [{ label: 'Parte del flujo verdadero que leería' }],
+    'refusal-exposure': {
+      title: '¿Cuándo rechaza la herramienta a S?',
+      body: 'Sube la <strong>Exposición</strong> un paso cada vez y mira la fila <em>Estrella S</em>. Detente en la exposición más corta con la que la herramienta rechaza S en vez de medirla, y toma ahí la fila <em>Exposición</em>. Después sigue hasta 60 segundos y lee qué habría sido la suma recortada.',
+      fields: [{ label: 'Exposición más corta con la que se rechaza S' }],
     },
-    'magnitude-error': {
-      title: 'El error de magnitud',
-      body: 'Una estrella con el 30 por ciento de su flujo parece más débil en cierto número de magnitudes. Escribe de nuevo la parte y el instrumento da el error de magnitud, 2,5 veces el logaritmo del flujo verdadero entre el medido: lo demasiado débil que se catalogaría la estrella.',
-      fields: [
-        { label: 'Parte del flujo verdadero que leería' },
-        { label: 'Error de magnitud (demasiado débil)' },
+    'what-the-error-does': {
+      title: 'Lo que el error hace a un catálogo',
+      body: 'La fila <em>Estrella S</em> dice que la suma recortada sería cerca del 30 por ciento del flujo verdadero con 60 segundos, y la fila <em>Error de magnitud</em> lo convierte en magnitudes: cerca de 1,3 demasiado débil.',
+      prompt:
+        'Si esa suma recortada se catalogara, ¿qué haría una distancia calculada a partir del brillo de la estrella?',
+      options: [
+        'Saldría demasiado grande: la estrella parece más débil de lo que es, así que parece más lejana',
+        'Saldría demasiado pequeña: una estrella demasiado débil parece más cercana',
+        'Seguiría bien: el error de magnitud se cancela en una distancia',
+        'Solo estaría mal si el color de la estrella también lo estuviera',
       ],
+      misconceptions: [
+        {
+          say: 'Dalo la vuelta: para una estrella de potencia conocida, parecer más débil significa más distancia, no menos.',
+        },
+        {
+          say: 'Nada en una distancia cancela un flujo equivocado. El error entra tal cual, un factor de tres en el flujo.',
+        },
+      ],
+      hints: [
+        '¿Qué parece más lejana, una vela que se ve débil o una que se ve brillante?',
+      ],
+      because:
+        'Una distancia a partir del brillo supone que toda la luz que llegó se registró. Una estrella saturada registra menos, así que parece más débil, y la distancia sale demasiado grande; el color también sale mal, pero no es lo único que lo hace.',
     },
     'why-too-faint': {
       title: '¿Por qué demasiado débil?',
-      body: 'La estrella es lo más brillante de la imagen y su flujo medido es la fracción más pequeña de la verdad.',
+      body: 'La estrella es lo más brillante de la imagen, y la suma recortada se queda corta frente a su flujo verdadero.',
       prompt: '¿Por qué una estrella demasiado brillante sale demasiado débil?',
       options: [
         'Un píxel guarda como máximo la capacidad máxima, así que la luz de más no se registra y la suma se queda corta',
@@ -67,7 +85,7 @@ export const THE_SATURATED_STAR_ES = {
         '¿Cuál es el mayor número de electrones que puede guardar un píxel?',
       ],
       because:
-        'Cada píxel se satura en la capacidad máxima; la luz que llega cuando un píxel está lleno se pierde (o, como muestran los pasos que siguen, se derrama), y una suma de lo registrado se queda corta.',
+        'Cada píxel se satura en la capacidad máxima; la luz que llega cuando un píxel está lleno se pierde (o, como muestra el paso de la estela, se derrama a lo largo de la columna), y una suma de lo registrado se queda corta.',
     },
     'trail-predict': {
       title: 'Adónde va la carga de más',
@@ -138,30 +156,42 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
       title: 'Una respuesta que se curva antes de parar',
       body: 'Activa la <strong>no linealidad</strong>. Un detector real no registra los electrones linealmente hasta la capacidad máxima: la respuesta se curva cerca de ella. El modelo es aquí una curva declarada: lineal hasta un codo en 0,8 de la capacidad máxima y después una caída tipo tanh, de modo que un píxel lleno lee algo menos de 50&nbsp;000. El gráfico bajo la imagen muestra el máximo de cada estrella, registrado frente a la carga recogida. La línea vertical discontinua es el <strong>límite lineal</strong>, donde la respuesta está 1 por ciento por debajo de la recta.\n\nLa curva es <strong>una elección del modelo</strong>, no una medida de ningún detector. En uno real se mide, exponiéndolo a una luz uniforme y representando la salida frente a la exposición.',
     },
-    'linear-limit': {
-      title: 'El límite lineal y la meseta',
-      body: 'Lee la fila <em>Límite lineal</em>: el número de electrones con el que la respuesta está 1 por ciento por debajo de lo lineal, y lo que lee un píxel lleno. Después da el límite como porcentaje de la capacidad máxima.',
-      fields: [
-        { label: 'Límite lineal' },
-        { label: 'Lo que lee un píxel lleno' },
-        { label: 'Límite como parte de la capacidad máxima' },
+    'limit-before-full': {
+      title: 'El límite viene antes del pozo completo',
+      body: 'Con la no linealidad activada, la fila <em>Límite lineal</em> da la carga con la que la respuesta está 1 por ciento por debajo de la recta, y lo que lee un píxel lleno. La herramienta rechaza todo píxel por encima de ese límite. Un píxel de una estrella guarda 46&nbsp;000 electrones, por debajo de la capacidad máxima.',
+      prompt: '¿Debería una medida de esa estrella usar el píxel?',
+      options: [
+        'No: está por encima del límite lineal, donde la cuenta se queda corta frente a la carga reunida, así que la línea que no hay que pasar es el límite y no la capacidad máxima',
+        'Sí: está por debajo de la capacidad máxima, así que no está saturado',
+        'Sí: el modelo corrige la curva, así que todo píxel por debajo de la capacidad máxima es exacto',
+        'No: todo píxel con más de unos pocos miles de electrones se rechaza',
       ],
+      misconceptions: [
+        {
+          say: 'El píxel no está lleno, pero la respuesta ya se ha curvado: por encima del límite la cuenta se queda corta en más de 1 por ciento frente a la carga. Lee el límite en la fila frente a la capacidad máxima.',
+        },
+        {
+          say: 'La curva es aquí un modelo declarado, y la herramienta no aplica ninguna corrección; rechaza el píxel. La curva de un detector real habría que medirla antes.',
+        },
+        {
+          say: 'El límite es una parte grande de la capacidad, no unos pocos miles de electrones. Compara los dos números de la fila Límite lineal.',
+        },
+      ],
+      hints: [
+        'Compara 46&nbsp;000 con los dos números de la fila Límite lineal: ¿cuál de ellos supera?',
+      ],
+      because:
+        'La cuenta solo es fiable hasta el límite lineal, algo por debajo de la capacidad máxima. Un píxel entre el límite y la capacidad no está lleno, pero ya no lee lo que reunió, así que la herramienta lo rechaza.',
     },
     'brightest-measured': {
       title: '¿Cuánto puede brillar S y seguir midiéndose?',
       body: 'Con la no linealidad activada, sube la magnitud de S desde 12 (más brillante es más bajo). Halla la magnitud <strong>más brillante</strong>, con el medio punto de magnitud del control, con la que la herramienta todavía mide S en vez de rechazarla.',
       fields: [{ label: 'Magnitud más brillante aún medida' }],
     },
-    'safe-flux': {
-      title: 'Dónde es segura la medida',
-      body: 'El límite es de un <em>píxel</em>. El píxel más brillante de una estrella guarda solo una parte de su luz: la fila <em>Muestreo</em> da el intervalo, según dónde esté la estrella dentro de su píxel. Una estrella es segura si su píxel más brillante se queda por debajo del límite incluso en el peor sitio, la parte mayor. Escribe esa parte mayor (porcentaje); el instrumento da los electrones máximos que puede entregar una estrella y la magnitud de esa estrella en 60 segundos (una estrella de magnitud 0 da aquí 5,606 &times; 10<sup>8</sup> electrones por segundo).',
-      fields: [
-        { label: 'Mayor parte de la luz en un píxel' },
-        {
-          label: 'Máximo de electrones que puede entregar una estrella segura',
-        },
-        { label: 'Su magnitud en 60 s' },
-      ],
+    'safe-exposure': {
+      title: 'Elige una exposición para S',
+      body: 'La estrella S es ahora de V = 11 y la no linealidad está activada. Vas a tomar una exposición de ella, y una mala elección te cuesta la estrella. Elige la <strong>Exposición</strong> más larga con la que la herramienta todavía mide S. Después compruébala donde la luz más cae sobre un solo píxel: pon la anchura del perfil en <strong>1,2</strong> píxeles, que lo submuestrea, y lee otra vez la fila <em>Estrella S</em>. Si ahora la herramienta rechaza S, tu exposición era demasiado larga para el lugar que puede ocupar en un píxel; elige de nuevo. Da la exposición que usarías.',
+      fields: [{ label: 'La exposición que usarías para S' }],
     },
     'can-you-correct-it': {
       title: '¿Podría corregirse?',
@@ -208,28 +238,34 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
       because:
         'Un factor de unos dos: el píxel del máximo guarda el 45 por ciento de la luz en el centro y el 24 en la esquina.',
     },
-    'phase-dependence': {
+    'peak-share-by-phase': {
       title: 'El píxel del máximo, según la fase',
-      body: 'Lee la fila <em>Muestreo</em> con una anchura de <strong>1,2</strong> píxeles y luego de <strong>2,8</strong>: la parte menor y la mayor de la luz de una estrella que guarda el píxel más brillante.',
-      fields: [
-        { label: 'Parte menor con 1,2 px' },
-        { label: 'Parte mayor con 1,2 px' },
-        { label: 'Parte menor con 2,8 px' },
-        { label: 'Parte mayor con 2,8 px' },
+      body: 'Lee la fila <em>Muestreo</em> con una anchura de <strong>1,2</strong> píxeles y luego de <strong>2,8</strong>. Cada vez da la parte menor y la mayor de la luz de una estrella que guarda el píxel más brillante, según dónde esté la estrella dentro de su píxel.',
+      prompt:
+        '¿Qué afirmación apoyan las dos lecturas sobre lo bien que el píxel más brillante mide una estrella?',
+      options: [
+        'Con 1,2 píxeles guarda partes muy distintas para estrellas del mismo brillo, así que mide mal cuánta luz tiene una estrella; con 2,8 es una medida mucho más estable',
+        'Es igual de buena medida con las dos anchuras, porque la parte es siempre cerca de una décima',
+        'Es mejor medida con 1,2 píxeles, porque hay más luz en él',
+        'No dice nada con ninguna de las dos: un píxel nunca guarda una parte de la luz de una estrella',
       ],
-    },
-    'aperture-scatter': {
-      title: 'Qué le hace a la fotometría',
-      body: 'La fotometría suma el flujo en una apertura de radio 1,5 FWHM. La fila <em>Muestreo</em> da también cuánto varía ese flujo (una desviación típica, en porcentaje) al moverse la estrella dentro de su píxel. Léelo con <strong>1,2</strong> y con <strong>2,8</strong> píxeles; el instrumento da el cociente.',
-      fields: [
-        { label: 'Variación con 1,2 px' },
-        { label: 'Variación con 2,8 px' },
-        { label: 'Cociente (1,2 entre 2,8)' },
+      misconceptions: [
+        {
+          say: 'Una décima es la parte con 2,8 píxeles. Con 1,2 la fila Muestreo da un intervalo que abarca un factor de cerca de dos.',
+        },
+        {
+          say: 'La parte es mayor con 1,2, pero oscila con el lugar de la estrella en el píxel. Una medida que se mueve para la misma estrella no es mejor.',
+        },
       ],
+      hints: [
+        'Compara lo ancho que es el intervalo entre la parte menor y la mayor con cada anchura, no lo grandes que son las partes.',
+      ],
+      because:
+        'Lo que importa es el intervalo: con 1,2 píxeles el píxel del máximo guarda de cerca de una cuarta parte a casi la mitad de la luz solo por la fase, mientras que con 2,8 guarda del 9 al 11 por ciento. Dos estrellas iguales pueden diferir en un factor de dos en su píxel más brillante, así que que una estrella se sature depende de su lugar además de su brillo.',
     },
     'what-undersampling-costs': {
       title: 'Lo que cuesta el submuestreo',
-      body: 'El flujo de la apertura varió unas décimas de por ciento; el píxel del máximo, un factor de dos.',
+      body: 'La fotometría suma el flujo en una apertura de radio 1,5 FWHM. La última cifra de la fila <em>Muestreo</em> es cuánto varía ese flujo, en porcentaje, al moverse la estrella dentro de su píxel; compárala, con 1,2 y con 2,8 píxeles, con cuánto varía la parte del píxel del máximo.',
       prompt:
         'Para una estrella que hay que medir, ¿qué coste del submuestreo importa más?',
       options: [
@@ -247,10 +283,10 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
         },
       ],
       hints: [
-        'Mira cuánto varió la parte del máximo frente a cuánto varió el flujo de la apertura.',
+        'Pon la anchura en 1,2 y luego en 2,8 y compara cuánto varía la parte del máximo con cuánto varía el flujo de la apertura.',
       ],
       because:
-        'La suma sobrevive; el píxel del máximo no. Una estrella que es segura en la esquina de un píxel puede saturarse en su centro, así que el flujo seguro lo fija la parte mayor, como en el paso sobre dónde es segura la medida.',
+        'La suma sobrevive; el píxel del máximo no. Una estrella que es segura en la esquina de un píxel puede saturarse en su centro, así que la exposición segura la fija la parte mayor, como en el paso en que elegiste una exposición para S.',
     },
   },
 };

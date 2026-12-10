@@ -1115,7 +1115,7 @@ export const MANIFEST = [
     id: 'the-saturated-star',
     title: 'La estrella saturada',
     subtitle:
-      'Por qué la estrella más brillante de la imagen tiene la magnitud equivocada, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
+      'Qué hace una estrella muy brillante a su propia medida, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
     duration: '10-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-saturated-star.webp',
