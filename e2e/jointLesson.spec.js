@@ -179,7 +179,7 @@ for (const c of CASES) {
   }
 }
 
-test('what-is-it-made-of: a bigger stated star makes the planet larger and less dense and leaves its mass alone, and the prediction is held until the step that settles it @accepts:ce.what-is-it-made-of', async ({
+test('what-is-it-made-of: moving the stated star to a bigger radius makes the planet larger and less dense and leaves its mass alone, and the prediction is held until the step that settles it @accepts:ce.what-is-it-made-of', async ({
   page,
   app,
 }) => {
@@ -192,13 +192,14 @@ test('what-is-it-made-of: a bigger stated star makes the planet larger and less 
   await commitPredictionHeld(page, predict);
   await expectVerdictRevealed(page, plan, predict);
 
-  // The step that settles the prediction states the star at 1.30; put it back at 1.15.
-  const { before, after } = await setControl(page, 'starRadius', 1.15);
+  // The step that settles the prediction opens at the stated 1.15 and the student moves the star to 1.30.
+  const { before, after } = await setControl(page, 'starRadius', 1.3);
   expect(after.Radius).not.toBe(before.Radius);
   expect(after.Density).not.toBe(before.Density);
+  expect(after['Density, one-sigma uncertainty']).toBeTruthy();
   expect(after.Mass).toBe(before.Mass);
   const first = n => Number.parseFloat(n.match(/[\d.]+/)[0]);
-  expect(first(after.Radius)).toBeLessThan(first(before.Radius));
-  expect(first(after.Density)).toBeGreaterThan(first(before.Density));
+  expect(first(after.Radius)).toBeGreaterThan(first(before.Radius));
+  expect(first(after.Density)).toBeLessThan(first(before.Density));
   expect(after.Density).not.toMatch(/NaN|undefined/);
 });

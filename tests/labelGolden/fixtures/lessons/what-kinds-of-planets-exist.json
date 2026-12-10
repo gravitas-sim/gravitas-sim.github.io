@@ -4,7 +4,6 @@
   "en": {
    "units": [
     ["steps.jupiters-density.unit","g/cm³"],
-    ["steps.efficiency-ratio.unit",""],
     ["steps.a-rate-from-few.fields.0.unit",""],
     ["steps.a-rate-from-few.fields.1.unit",""]
    ],
@@ -22,12 +21,6 @@
     "answer": "1.33",
     "tolerance": "0.03",
     "unit": "g/cm³"
-   },
-   {
-    "sid": "efficiency-ratio",
-    "answer": "4",
-    "tolerance": "0.1",
-    "unit": ""
    }
   ],
   "decimals": []

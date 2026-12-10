@@ -234,6 +234,9 @@ const FIT = {
         emphasis: true,
       },
       {
+        id: 'radius',
+        // The radius in Jupiter radii, for a reading taken from the row.
+        text: fixed(p.Rp.value, 3),
         label: t('jointW.row.radius'),
         value: t('jointW.v.radius', {
           v: fixed(p.Rp.value, 3),
@@ -245,6 +248,9 @@ const FIT = {
         emphasis: true,
       },
       {
+        id: 'density',
+        // The density in g/cm3, for a reading taken from the row.
+        text: fixed(p.rhoP.value, 3),
         label: t('jointW.row.density'),
         value: t('jointW.v.density', {
           v: fixed(p.rhoP.value, 3),
@@ -254,6 +260,16 @@ const FIT = {
           p: share(p.rhoP),
         }),
         emphasis: true,
+      },
+      {
+        id: 'densitySigma',
+        // The density's one-sigma uncertainty in g/cm3, for a reading taken from the row.
+        text: fixed(p.rhoP.sigma, 3),
+        label: t('jointW.row.densitySigma'),
+        value: t('jointW.v.densitySigma', {
+          s: fixed(p.rhoP.sigma, 3),
+          p: fixed((100 * p.rhoP.sigma) / p.rhoP.value, 1),
+        }),
       },
       {
         label: t('jointW.row.tension'),

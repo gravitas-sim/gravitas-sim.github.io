@@ -1483,12 +1483,12 @@ export const MANIFEST = [
     title: 'One Planet, Every Method',
     subtitle:
       'Follow one planet through the transit, the velocity curve, the joint fit and the checklist, and write down every record with its uncertainty',
-    duration: '10-14 min',
+    duration: '12-16 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/one-planet-every-method.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 8,
+    gradedCount: 6,
     objectiveCount: 4,
   },
   {
@@ -1500,8 +1500,8 @@ export const MANIFEST = [
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/what-kinds-of-planets-exist.webp',
     depths: 3,
-    stepCount: 7,
-    gradedCount: 3,
+    stepCount: 8,
+    gradedCount: 4,
     objectiveCount: 4,
   },
   {
