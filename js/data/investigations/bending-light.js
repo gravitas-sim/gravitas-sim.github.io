@@ -53,8 +53,8 @@ const BENDING_LIGHT = {
   retired: {
     'the-bending-by-hand': WAS(
       'read-the-slope',
-      'Work out the bending of a ray at the Sun’s limb from GM ÷ c² and the Sun’s radius, and enter it in arcseconds.',
-      'Calcular la desviación de un rayo en el limbo del Sol a partir de GM ÷ c² y el radio del Sol, y escribirla en segundos de arco.'
+      'Work out the bending at the Sun’s limb from GM ÷ c² and the radius.',
+      'Calcular la desviación en el limbo del Sol a partir de GM ÷ c² y el radio.'
     ),
   },
   objectives: [
@@ -68,27 +68,14 @@ const BENDING_LIGHT = {
       sid: 'a-mass-turns-light',
       type: 'read',
       title: 'A mass turns a ray of light',
-      body: `General relativity says that mass curves space, and a ray of light
-             follows the curve: passing a mass, it is turned toward it. The
-             question for this investigation is how far, and what the answer
-             depends on.
-             \n\nThe instrument models one ray of light passing one point mass.
-             It plots the bending against the closest approach on logarithmic
-             axes: the gray line is the Sun, the colored line is the mass you
-             choose, and the dot is the ray. You will predict how the bending
-             changes when you move the ray or change the mass, then measure it,
-             and finish by finding where the model stops being true.`,
+      body: `General relativity says that mass curves space, and a ray of light follows the curve: passing a mass, it is turned toward it. The question for this investigation is how far, and what the answer depends on. \n\nThe instrument models one ray of light passing one point mass. It plots the bending against the closest approach on logarithmic axes: the gray line is the Sun, the colored line is the mass you choose, and the dot is the ray. You will predict how the bending changes when you move the ray or change the mass, then measure it, and finish by finding where the model stops being true.`,
       tool: LB(AWAY),
     },
     {
       sid: 'the-suns-limb',
       type: 'measure',
       title: 'Light grazing the Sun',
-      body: `A ray that just grazes the Sun passes at one solar radius from
-             its center. Set the mass of the lens to <strong>1</strong> solar mass and the closest
-             approach to <strong>1</strong> solar radius, then take the bending
-             the instrument gives, in arcseconds. This is the case the other
-             steps compare against.`,
+      body: `A ray that just grazes the Sun passes at one solar radius from its center. Set the mass of the lens to <strong>1</strong> solar mass and the closest approach to <strong>1</strong> solar radius, then take the bending the instrument gives, in arcseconds. This is the case the other steps compare against.`,
       fields: [
         {
           id: 'alpha',
@@ -112,7 +99,7 @@ const BENDING_LIGHT = {
           return {
             level: 'ok',
             message:
-              'That is the value you will use as the Sun’s own: the bending of a ray that grazes it, which this model gives and which Einstein calculated in 1915.',
+              'The bending of a ray that grazes the Sun, which Einstein calculated in 1915. The other steps compare against it.',
           };
         }
         const s = how?.alpha?.s;
@@ -126,7 +113,7 @@ const BENDING_LIGHT = {
         return {
           level: 'error',
           message:
-            'Set “Mass of the lens” to 1 and “Closest approach of the ray” to 1, then take “Bending of the ray”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -135,10 +122,7 @@ const BENDING_LIGHT = {
       type: 'predict',
       reveal: 'the-far-ray',
       title: 'A ray a hundred times farther out',
-      body: `The dot shows the ray that grazes the Sun. Imagine instead a ray
-             that passes the Sun at 100 solar radii. The lines are hidden here
-             so that you commit before you see them. Do not change the
-             instrument yet.`,
+      body: `The dot shows the ray that grazes the Sun. Imagine instead a ray that passes the Sun at 100 solar radii. The lines are hidden here so that you commit before you see them. Do not change the instrument yet.`,
       prompt: 'The bending of the farther ray will be&hellip;',
       options: [
         'a hundred times smaller',
@@ -168,9 +152,7 @@ const BENDING_LIGHT = {
       sid: 'the-far-ray',
       type: 'measure',
       title: 'Measure the far ray',
-      body: `Keep the mass at 1 solar mass and move the ray out to <strong>100</strong>
-             solar radii. Take the bending. The lines are back, so you can see
-             where the dot sits on the Sun’s line.`,
+      body: `Keep the mass at 1 solar mass and move the ray out to <strong>100</strong> solar radii. Take the bending. The lines are back, so you can see where the dot sits on the Sun’s line.`,
       fields: [
         {
           id: 'alpha',
@@ -208,7 +190,7 @@ const BENDING_LIGHT = {
         return {
           level: 'error',
           message:
-            'Keep “Mass of the lens” at 1 and set “Closest approach of the ray” to 100, then take “Bending of the ray”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -217,9 +199,7 @@ const BENDING_LIGHT = {
       type: 'predict',
       reveal: 'what-the-bending-depends-on',
       title: 'A star ten times as massive',
-      body: `Now keep the ray at the Sun’s limb, one solar radius out, and
-             swap the Sun for a star of <strong>ten</strong> solar masses. Do
-             not change the instrument yet.`,
+      body: `Now keep the ray at the Sun’s limb, one solar radius out, and swap the Sun for a star of <strong>ten</strong> solar masses. Do not change the instrument yet.`,
       prompt: 'The bending of the ray will be&hellip;',
       options: [
         'ten times larger',
@@ -251,10 +231,7 @@ const BENDING_LIGHT = {
       sid: 'ten-times-the-mass',
       type: 'measure',
       title: 'Ten times the mass',
-      body: `Go to a star of <strong>10</strong> solar masses with the ray at the
-             limb, <strong>1</strong> solar radius. Take the bending and the
-             Schwarzschild radius, 2GM/c², the size a mass of this much would
-             have as a black hole.`,
+      body: `Go to a star of <strong>10</strong> solar masses with the ray at the limb, <strong>1</strong> solar radius. Take the bending and the Schwarzschild radius, 2GM/c², the size a mass of this much would have as a black hole.`,
       fields: [
         {
           id: 'alpha',
@@ -287,7 +264,7 @@ const BENDING_LIGHT = {
         return {
           level: 'error',
           message:
-            'Set “Mass of the lens” to 10 and “Closest approach of the ray” to 1, then take the two rows.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -298,16 +275,7 @@ const BENDING_LIGHT = {
       compare:
         'Ten times the mass at the same distance bent the ray ten times as far, and a hundred times the distance at the same mass bent it a hundred times less. Together that is the model’s rule, 4GM ÷ (c²b).',
       title: 'What the bending depends on',
-      body: `Your two comparisons fit one rule. For a ray that passes a point
-             mass <em>M</em> at a closest approach <em>b</em>, far outside the
-             mass’s own Schwarzschild radius, the angle is
-             <strong>4GM ÷ (c²b)</strong>: in proportion to the mass and
-             inversely with the closest approach. A particle of matter moving at
-             the speed of light, in Newton’s gravity, would be turned by half as
-             much. The instrument lists that as its Newtonian row.
-             \n\nWhat you set was the mass and the closest approach. What you
-             observed and took was the bending. What the rule adds is an
-             inference: it holds at the settings you did not try.`,
+      body: `Your two comparisons fit one rule. For a ray that passes a point mass <em>M</em> at a closest approach <em>b</em>, far outside the mass’s own Schwarzschild radius, the angle is <strong>4GM ÷ (c²b)</strong>: in proportion to the mass and inversely with the closest approach. A particle of matter moving at the speed of light, in Newton’s gravity, would be turned by half as much. The instrument lists that as its Newtonian row. \n\nWhat you set was the mass and the closest approach. What you observed and took was the bending. What the rule adds is an inference: it holds at the settings you did not try.`,
       tool: LB({ logM: 1, logB: 0 }),
     },
     {
@@ -315,12 +283,7 @@ const BENDING_LIGHT = {
       type: 'question',
       kind: 'choice',
       title: 'What the 1919 eclipse decided',
-      body: `For a ray that grazes the Sun, the instrument gives the bending you
-             took at the start and, below it, the Newtonian half of that.
-             Eddington’s expeditions photographed stars near the Sun during the
-             eclipse of 29 May 1919 and measured 1.98 ± 0.12 and 1.61 ± 0.30
-             arcseconds at their two sites. Put those beside your own reading
-             and its Newtonian half.`,
+      body: `For a ray that grazes the Sun, the instrument gives the bending you took at the start and, below it, the Newtonian half of that. Eddington’s expeditions photographed stars near the Sun during the eclipse of 29 May 1919 and measured 1.98 ± 0.12 and 1.61 ± 0.30 arcseconds at their two sites. Put those beside your own reading and its Newtonian half.`,
       prompt: 'Which statement do the measurements support?',
       options: [
         'The bending is near the value you took, and the Newtonian half is ruled out',
@@ -355,11 +318,7 @@ const BENDING_LIGHT = {
       sid: 'where-the-formula-fails',
       type: 'measure',
       title: 'How far out is the ray?',
-      body: `Load “A black hole of 100 million Suns”. Take how many
-             Schwarzschild radii from the center the ray passes. The formula
-             assumes the ray passes far outside the Schwarzschild radius, and
-             the instrument says on its plot and in its note where that stops
-             being so.`,
+      body: `Load “A black hole of 100 million Suns”. Take how many Schwarzschild radii from the center the ray passes. The formula assumes the ray passes far outside the Schwarzschild radius, and the instrument says on its plot and in its note where that stops being so.`,
       fields: [
         {
           id: 'ratio',
@@ -385,7 +344,7 @@ const BENDING_LIGHT = {
         return {
           level: 'error',
           message:
-            'Use the black hole of 100 million Suns (set the mass to 10^8 and the closest approach to about 1,000 solar radii), then take “Closest approach divided by the Schwarzschild radius”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -394,9 +353,7 @@ const BENDING_LIGHT = {
       type: 'question',
       kind: 'choice',
       title: 'Do you trust the formula here?',
-      body: `The instrument’s formula, 4GM ÷ (c²b), gives a large angle for this
-             ray: with the weak-field limit hidden, read the bending row. Decide
-             what to make of it.`,
+      body: `The instrument’s formula, 4GM ÷ (c²b), gives a large angle for this ray: with the weak-field limit hidden, read the bending row. Decide what to make of it.`,
       prompt: 'What can you say about the bending the formula gives here?',
       options: [
         'Not to trust it: the ray passes within ten Schwarzschild radii, where the formula’s assumption fails and general relativity gives a different answer',
@@ -431,18 +388,7 @@ const BENDING_LIGHT = {
       sid: 'what-you-worked-out',
       type: 'read',
       title: 'What you worked out',
-      body: `You asked what a ray’s bending depends on. You predicted and then
-             measured two dependences: a ray a hundred times farther out is bent
-             a hundred times less, and a lens ten times as massive bends it ten
-             times more. Together that is the model’s rule, 4GM ÷ (c²b), which
-             gives 1.75 arcseconds for the Sun’s limb, twice the Newtonian
-             value, and the 1919 eclipse measurements favored it.
-             \n\nThe rule is a weak-field one, valid when the ray passes at many
-             Schwarzschild radii, and the instrument marks ten as its limit. For
-             a ray that passes a black hole’s edge, you found it cannot be
-             trusted. When the lens, the source and the observer line up, a
-             bending of this kind makes rings, and the next investigation makes
-             them.`,
+      body: `You asked what a ray’s bending depends on. You predicted and measured two dependences: a hundred times the distance gives a hundredth of the bending, and ten times the mass gives ten times. Together that is the model’s rule, 4GM ÷ (c²b): 1.75 arcseconds at the Sun’s limb, twice the Newtonian value, which the 1919 eclipse favored.\n\nThe rule is a weak-field one, and the instrument marks ten Schwarzschild radii as its limit: for a ray at a black hole’s edge you found it cannot be trusted. When lens, source and observer line up, such bending makes rings, and the next investigation makes them.`,
       tool: LB({ logM: 1, logB: 0 }),
     },
   ],

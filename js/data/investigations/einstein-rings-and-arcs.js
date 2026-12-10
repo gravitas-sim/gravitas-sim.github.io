@@ -24,35 +24,23 @@ const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
 const TARGET = { outer: 1.6, inner: 0.4, tolerance: 0.1 };
 /** What is wrong with one set of image readings: a sentence from a fixed list, so each can be translated. */
 const ISSUES = {
-  shape: {
-    first:
-      'First lens: the two images are at the wrong distances from each other, relative to one another. How lopsided the pair is depends on how far off to one side the source is: change the source offset.',
-    second:
-      'Second lens: the two images are at the wrong distances from each other, relative to one another. How lopsided the pair is depends on how far off to one side the source is: change the source offset.',
-  },
-  small: {
-    first:
-      'First lens: the pair has the right proportions but is too small. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
-    second:
-      'Second lens: the pair has the right proportions but is too small. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
-  },
-  large: {
-    first:
-      'First lens: the pair has the right proportions but is too big. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
-    second:
-      'Second lens: the pair has the right proportions but is too big. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
-  },
+  shape:
+    'One of your lenses puts the two images at the wrong distances from each other, relative to one another. How lopsided the pair is depends on how far off to one side the source is: change the source offset.',
+  small:
+    'One of your lenses has the right proportions but is too small. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
+  large:
+    'One of your lenses has the right proportions but is too big. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance.',
 };
 
-/** What is wrong with the first of two sets of image readings, or '' when both reproduce the target. */
-function issueOf(which, outer, inner) {
+/** What is wrong with one set of image readings, or '' when it reproduces the target. */
+function issueOf(outer, inner) {
   const near = (x, want) => Math.abs(x - want) <= want * TARGET.tolerance;
   if (near(outer, TARGET.outer) && near(inner, TARGET.inner)) return '';
   const scale = (outer + inner) / (TARGET.outer + TARGET.inner);
   const shape = outer / inner / (TARGET.outer / TARGET.inner);
-  const kind =
-    Math.abs(shape - 1) > 0.15 ? 'shape' : scale < 1 ? 'small' : 'large';
-  return ISSUES[kind][which];
+  return ISSUES[
+    Math.abs(shape - 1) > 0.15 ? 'shape' : scale < 1 ? 'small' : 'large'
+  ];
 }
 
 const EINSTEIN_RINGS_AND_ARCS = {
@@ -75,13 +63,13 @@ const EINSTEIN_RINGS_AND_ARCS = {
   retired: {
     'move-the-source': WAS(
       'find-the-lens',
-      'Load the point-mass lens with the source off to one side and read the outer image’s position and the total magnification.',
-      'Cargar la lente de masa puntual con la fuente desplazada a un lado y leer la posición de la imagen exterior y la amplificación total.'
+      'Read the outer image and total magnification of a point lens with the source off to one side.',
+      'Leer la imagen exterior y la amplificación total de una lente puntual con la fuente a un lado.'
     ),
     'mass-by-hand': WAS(
       'weigh-your-own-ring',
-      'Work out the mass inside a 1.0-arcsecond ring at 1 Gpc from the formula and enter it in units of 10^11 solar masses.',
-      'Calcular con la fórmula la masa dentro de un anillo de 1,0 segundos de arco a 1 Gpc y escribirla en unidades de 10^11 masas solares.'
+      'Work out the mass inside a 1.0-arcsecond ring at 1 Gpc.',
+      'Calcular la masa dentro de un anillo de 1,0 segundos de arco a 1 Gpc.'
     ),
   },
   objectives: [
@@ -96,19 +84,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'a-lens-makes-a-ring',
       type: 'read',
       title: 'A ring made of a lens',
-      body: `If a source lies exactly behind a lens, light can reach us all the
-             way around it. We see a <strong>ring</strong>, with an angular
-             radius called the <strong>Einstein radius</strong>:
-             θ<sub>E</sub> = √(4GM ÷ c² × D<sub>ls</sub> ÷ (D<sub>l</sub>D<sub>s</sub>)),
-             where D<sub>l</sub>, D<sub>s</sub> and D<sub>ls</sub> are the
-             distances to the lens, to the source and between them.
-             \n\nThe question for this investigation is how big the ring of a
-             star and of a galaxy are, whether a ring can weigh a lens, and what
-             an image of a lens tells you about it. The instrument draws the sky
-             around a lens in units of the Einstein radius (the dashed ring). The
-             orange disk is the source and the blue shapes are its images. It is
-             a <strong>model</strong>: one thin lens, a source at twice its
-             distance, ordinary Euclidean distances and no cosmology.`,
+      body: `If a source lies exactly behind a lens, light can reach us all the way around it. We see a <strong>ring</strong>, with an angular radius called the <strong>Einstein radius</strong>: θ<sub>E</sub> = √(4GM ÷ c² × D<sub>ls</sub> ÷ (D<sub>l</sub>D<sub>s</sub>)), where D<sub>l</sub>, D<sub>s</sub> and D<sub>ls</sub> are the distances to the lens, to the source and between them. \n\nThe question for this investigation is how big the ring of a star and of a galaxy are, whether a ring can weigh a lens, and what an image of a lens tells you about it. The instrument draws the sky around a lens in units of the Einstein radius (the dashed ring). The orange disk is the source and the blue shapes are its images. It is a <strong>model</strong>: one thin lens, a source at twice its distance, ordinary Euclidean distances and no cosmology.`,
       tool: LP(GALAXY),
     },
     {
@@ -116,11 +92,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       type: 'predict',
       reveal: 'a-star-ring',
       title: 'How big is the ring of a star?',
-      body: `The lens is a star of one solar mass, 4 kiloparsecs away, with the
-             source at 8. In the instrument the source is off to one side, so
-             there is no ring to see, and the rows that give the ring’s radius
-             are hidden. Think about the ring the same star would make if the
-             source were exactly behind it. Do not change the instrument yet.`,
+      body: `The lens is a star of one solar mass, 4 kiloparsecs away, with the source at 8. In the instrument the source is off to one side, so there is no ring to see, and the rows that give the ring’s radius are hidden. Think about the ring the same star would make if the source were exactly behind it. Do not change the instrument yet.`,
       prompt: 'The ring’s angular radius is about&hellip;',
       options: [
         'a milliarcsecond',
@@ -150,9 +122,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'a-star-ring',
       type: 'measure',
       title: 'The ring of a star',
-      body: `Make the same lens: one solar mass, 4 kiloparsecs away, with the
-             source straight behind it (offset 0). Take the Einstein radius in
-             milliarcseconds.`,
+      body: `Make the same lens: one solar mass, 4 kiloparsecs away, with the source straight behind it (offset 0). Take the Einstein radius in milliarcseconds.`,
       fields: [
         {
           id: 'theta',
@@ -185,7 +155,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
         return {
           level: 'error',
           message:
-            'Set the mass to 1, the distance to 4 kpc and the source offset to 0, then take “Einstein radius, in milliarcseconds”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -193,12 +163,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'a-galaxy-ring',
       type: 'measure',
       title: 'The ring of a galaxy',
-      body: `Now a galaxy: <strong>10<sup>11</sup></strong> solar masses inside the
-             ring, <strong>1 gigaparsec</strong> away, source straight behind
-             (offset 0). Take the Einstein radius in arcseconds and its size at the
-             lens in kiloparsecs. At a gigaparsec the true distances depend on the
-             expansion of the universe and this instrument uses plain Euclidean
-             ones, so the size at the lens is a rough figure.`,
+      body: `Now a galaxy: <strong>10<sup>11</sup></strong> solar masses inside the ring, <strong>1 gigaparsec</strong> away, source straight behind (offset 0). Take the Einstein radius in arcseconds and its size at the lens in kiloparsecs. At a gigaparsec the true distances depend on the expansion of the universe and this instrument uses plain Euclidean ones, so the size at the lens is a rough figure.`,
       fields: [
         {
           id: 'theta',
@@ -234,7 +199,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
         return {
           level: 'error',
           message:
-            'Set the mass to 10^11, the distance to 1 Gpc and the offset to 0, then take the two rows “Einstein radius, in arcseconds” and “Einstein radius at the lens”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -242,12 +207,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'weigh-the-lens',
       type: 'measure',
       title: 'Weigh a galaxy with its ring',
-      body: `A ring is seen around a galaxy 1 gigaparsec away, and measures
-             <strong>1.0 arcsecond</strong> in radius (an example for the model,
-             not a measured lens). Change the mass until the instrument's
-             Einstein radius is 1.0 arcsecond, keeping the distance at 1 Gpc and
-             the offset at 0, then take the mass. The mass is inside the ring,
-             whatever the lens is made of: stars, gas or dark matter.`,
+      body: `A ring is seen around a galaxy 1 gigaparsec away, and measures <strong>1.0 arcsecond</strong> in radius (an example for the model, not a measured lens). Change the mass until the instrument's Einstein radius is 1.0 arcsecond, keeping the distance at 1 Gpc and the offset at 0, then take the mass. The mass is inside the ring, whatever the lens is made of: stars, gas or dark matter.`,
       fields: [
         {
           id: 'mass',
@@ -285,7 +245,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
         return {
           level: 'error',
           message:
-            'Raise the mass from 10^11 until “Einstein radius, in arcseconds” reads 1.0, then take the mass, in units of 10^11.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -293,14 +253,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'find-the-lens',
       type: 'measure',
       title: 'Which lens made these images?',
-      body: `A source behind a lens shows two images, one at <strong>1.6
-             arcseconds</strong> from the lens and one at <strong>0.4
-             arcseconds</strong> on the opposite side (an example made from this
-             instrument, not an observed lens). Which lens made them? Reproduce
-             the two positions twice, once with a point mass and once with an
-             isothermal sphere, in either order. You choose the mass, the
-             distance and the source offset; the source radius does not matter.
-             Take the three readings for each lens.`,
+      body: `A source behind a lens shows two images, one at <strong>1.6 arcseconds</strong> from the lens and one at <strong>0.4 arcseconds</strong> on the opposite side (an example made from this instrument, not an observed lens). Which lens made them? Reproduce the two positions twice, once with a point mass and once with an isothermal sphere, in either order. You choose the mass, the distance and the source offset; the source radius does not matter. Take the three readings for each lens.`,
       fields: [
         {
           id: 'a_out',
@@ -370,14 +323,12 @@ const EINSTEIN_RINGS_AND_ARCS = {
                 : 'Both sets were taken with a point mass. Take the second set with the other kind of lens, an isothermal sphere.',
           };
         }
-        const issue =
-          issueOf('first', v.a_out, v.a_in) ||
-          issueOf('second', v.b_out, v.b_in);
+        const issue = issueOf(v.a_out, v.a_in) || issueOf(v.b_out, v.b_in);
         if (issue) return { level: 'error', message: issue };
         return {
           level: 'ok',
           message:
-            'Both lenses reproduce the two positions, within a tenth of each. They are different lenses, with different masses and source offsets: compare the other numbers you took.',
+            'Both lenses reproduce the two positions, within a tenth of each, with different masses and source offsets: compare the other numbers you took.',
         };
       },
     },
@@ -386,9 +337,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       type: 'question',
       kind: 'choice',
       title: 'Telling the lenses apart',
-      body: `Your two lenses put the images at the same two places. Look at
-             the other numbers you took for each: the total magnification, and,
-             in the instrument, the magnification of each image.`,
+      body: `Your two lenses put the images at the same two places. Look at the other numbers you took for each: the total magnification, and, in the instrument, the magnification of each image.`,
       prompt: 'What observation could tell the two kinds of lens apart?',
       options: [
         'How bright the two images are compared with each other, which the two kinds make different',
@@ -437,12 +386,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'an-isothermal-galaxy',
       type: 'measure',
       title: 'A galaxy is not a point',
-      body: `A real galaxy has its mass spread out. Make a singular isothermal
-             sphere with the same ring as the galaxy you weighed: 10<sup>11</sup>
-             solar masses, 1 gigaparsec away, with the source half an Einstein
-             radius off to one side (offset 0.5). Take the outer image and the
-             total magnification. Switch the kind of lens back and forth to see
-             how the same ring makes different images.`,
+      body: `A real galaxy has its mass spread out. Make a singular isothermal sphere with the same ring as the galaxy you weighed: 10<sup>11</sup> solar masses, 1 gigaparsec away, with the source half an Einstein radius off to one side (offset 0.5). Take the outer image and the total magnification. Switch the kind of lens back and forth to see how the same ring makes different images.`,
       fields: [
         {
           id: 'outer',
@@ -486,7 +430,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
         return {
           level: 'error',
           message:
-            'Choose the singular isothermal sphere, set the offset to 0.5, then take the same two rows.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -495,12 +439,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       type: 'question',
       kind: 'choice',
       title: 'Arcs, not rings',
-      body: `The point mass is the simplest lens, and it is the one you started
-             with. Real lensed arcs mostly come from extended lenses such as
-             galaxies, so use the isothermal sphere of the last step. Set the
-             offset to <strong>0.3</strong> and the source radius to
-             <strong>0.2</strong>: the source is a disk and not a point. Compare
-             the images with the ring you get at offset 0.`,
+      body: `The point mass is the simplest lens, and it is the one you started with. Real lensed arcs mostly come from extended lenses such as galaxies, so use the isothermal sphere of the last step. Set the offset to <strong>0.3</strong> and the source radius to <strong>0.2</strong>: the source is a disk and not a point. Compare the images with the ring you get at offset 0.`,
       prompt: 'Why are most lensed galaxies seen as arcs and not as rings?',
       options: [
         'The source is rarely exactly behind the lens, and an extended source is stretched into an arc along the ring',
@@ -527,17 +466,7 @@ const EINSTEIN_RINGS_AND_ARCS = {
       sid: 'what-you-worked-out',
       type: 'read',
       title: 'What you worked out',
-      body: `You asked how big a lens’s ring is, whether a ring can weigh a
-             lens, and what images tell you about the lens. A lens makes a ring
-             of angular radius θ<sub>E</sub>, which is about a milliarcsecond for
-             a star and about an arcsecond for a galaxy. The size of a ring gives
-             the mass inside it, for any lens. Off the axis the ring splits into
-             two images, and you found that two image positions are made equally
-             well by a point mass and by a spread-out galaxy: it takes the
-             brightness of the images to tell them apart. Most lensed galaxies
-             are arcs, not rings, because the alignment is rarely exact. A
-             star’s ring is too small to see, but its images’ total brightness
-             can be watched as the lens moves: the next investigation.`,
+      body: `You asked how big a lens’s ring is, whether a ring can weigh a lens, and what images tell you about it. A ring has angular radius θ<sub>E</sub>: about a milliarcsecond for a star and an arcsecond for a galaxy, and its size gives the mass inside, for any lens. Off the axis the ring splits into two images, and a point mass and a spread-out galaxy can make the same two positions: the brightness of the images tells them apart. Most lensed galaxies are arcs because exact alignment is rare. A star’s ring is too small to see, but the total brightness of its images can be watched as the lens moves: the next investigation.`,
       tool: LP(GALAXY),
     },
   ],

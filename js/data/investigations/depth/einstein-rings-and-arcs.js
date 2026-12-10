@@ -18,21 +18,12 @@ export default {
   steps: [
     {
       sid: 'weigh-your-own-ring',
-      decides:
-        'How the mass from a ring depends on the source distance, so that a change in the assumed distance can be turned into a change in the mass.',
+      decides: 'How the mass from a ring depends on the source distance.',
       after: 'weigh-the-lens',
       depth: 'quantitative',
       type: 'measure',
       title: 'What the Euclidean assumption costs',
-      body: `The mass inside a ring is M = θ<sub>E</sub>² c² D<sub>l</sub>D<sub>s</sub>
-             ÷ (4G D<sub>ls</sub>), so it depends on the distances only through
-             D<sub>l</sub>D<sub>s</sub> ÷ D<sub>ls</sub>. The instrument puts
-             the source at exactly twice the lens distance, with Euclidean
-             distances. Above is the mass you found from your own ring. Suppose the
-             lens distance and the ring are the same but the source is really
-             <strong>2.4</strong> times as far as the lens (D<sub>s</sub> = 2.4
-             D<sub>l</sub>, so D<sub>ls</sub> = 1.4 D<sub>l</sub>). Work out the mass the same ring
-             would then mean.`,
+      body: `The mass inside a ring is M = θ<sub>E</sub>² c² D<sub>l</sub>D<sub>s</sub> ÷ (4G D<sub>ls</sub>), so it depends on the distances only through D<sub>l</sub>D<sub>s</sub> ÷ D<sub>ls</sub>. The instrument puts the source at exactly twice the lens distance, with Euclidean distances. Above is the mass you found from your own ring. Suppose the lens distance and the ring are the same but the source is really <strong>2.4</strong> times as far as the lens (D<sub>s</sub> = 2.4 D<sub>l</sub>, so D<sub>ls</sub> = 1.4 D<sub>l</sub>). Work out the mass the same ring would then mean.`,
       fields: [
         {
           id: 'mine',
@@ -64,7 +55,7 @@ export default {
           return {
             level: 'ok',
             message:
-              'About 14 percent less. A source 20 percent farther than the instrument assumes moves the mass by 14 percent: the mass from a ring is only as good as the distances behind it, and the instrument’s Euclidean figures at a gigaparsec are rough.',
+              'About 14 percent less: the mass from a ring is only as good as the distances behind it, and the instrument’s Euclidean figures at a gigaparsec are rough.',
           };
         }
         if (Math.abs(v.other - v.mine * 1.2) <= 0.03 * v.mine) {
@@ -83,18 +74,13 @@ export default {
     },
     {
       sid: 'the-speed-spread',
-      decides:
-        'Which quantities to use and in which units, to turn a ring into the speed spread of the galaxy that makes it.',
+      decides: 'Which quantities and units turn a ring into a speed spread.',
       after: 'an-isothermal-galaxy',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'The speed spread of a lens',
-      body: `An isothermal galaxy has an Einstein radius
-             θ<sub>E</sub> = 4π (σ ÷ c)² D<sub>ls</sub> ÷ D<sub>s</sub>, where σ is
-             the one-dimensional speed spread of its stars. Take
-             θ<sub>E</sub> = 1.0 arcsecond and D<sub>ls</sub> ÷ D<sub>s</sub> = 0.5, as in the
-             instrument. The speed of light is 299,792 km/s.`,
+      body: `An isothermal galaxy has an Einstein radius θ<sub>E</sub> = 4π (σ ÷ c)² D<sub>ls</sub> ÷ D<sub>s</sub>, where σ is the one-dimensional speed spread of its stars. Take θ<sub>E</sub> = 1.0 arcsecond and D<sub>ls</sub> ÷ D<sub>s</sub> = 0.5, as in the instrument. The speed of light is 299,792 km/s.`,
       prompt: 'The speed spread that makes a one-arcsecond ring',
       unit: 'km/s',
       answer: 263,

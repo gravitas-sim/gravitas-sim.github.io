@@ -12,8 +12,7 @@ export default {
   steps: {
     'a-mass-turns-light': {
       title: 'Una masa desvía un rayo de luz',
-      body: `La relatividad general dice que la masa curva el espacio, y un rayo de luz sigue la curva: al pasar junto a una masa, se desvía hacia ella. La pregunta de esta investigación es cuánto, y de qué depende la respuesta.
-             \n\nEl instrumento modela un rayo de luz que pasa junto a una masa puntual. Dibuja la desviación frente al máximo acercamiento en ejes logarítmicos: la línea gris es el Sol, la de color es la masa que elijas y el punto es el rayo. Predecirás cómo cambia la desviación al mover el rayo o al cambiar la masa, y luego la medirás, y terminarás buscando dónde deja de ser cierto el modelo.`,
+      body: `La relatividad general dice que la masa curva el espacio, y un rayo de luz sigue la curva: al pasar junto a una masa, se desvía hacia ella. La pregunta de esta investigación es cuánto, y de qué depende la respuesta. \n\nEl instrumento modela un rayo de luz que pasa junto a una masa puntual. Dibuja la desviación frente al máximo acercamiento en ejes logarítmicos: la línea gris es el Sol, la de color es la masa que elijas y el punto es el rayo. Predecirás cómo cambia la desviación al mover el rayo o al cambiar la masa, y luego la medirás, y terminarás buscando dónde deja de ser cierto el modelo.`,
     },
     'the-suns-limb': {
       title: 'Luz que roza el Sol',
@@ -100,8 +99,7 @@ export default {
       title: 'De qué depende la desviación',
       compare:
         'Diez veces la masa a la misma distancia desvió el rayo diez veces más, y cien veces la distancia con la misma masa lo desvió cien veces menos. Juntas, esa es la regla del modelo, 4GM ÷ (c²b).',
-      body: `Tus dos comparaciones encajan en una sola regla. Para un rayo que pasa junto a una masa puntual <em>M</em> con un máximo acercamiento <em>b</em>, muy fuera del radio de Schwarzschild de la propia masa, el ángulo es <strong>4GM ÷ (c²b)</strong>: en proporción a la masa e inversamente al máximo acercamiento. Una partícula de materia que se moviera a la velocidad de la luz, con la gravedad de Newton, se desviaría la mitad. El instrumento la indica en su fila newtoniana.
-             \n\nLo que fijaste fueron la masa y el máximo acercamiento. Lo que observaste y tomaste fue la desviación. Lo que añade la regla es una inferencia: vale en los ajustes que no probaste.`,
+      body: `Tus dos comparaciones encajan en una sola regla. Para un rayo que pasa junto a una masa puntual <em>M</em> con un máximo acercamiento <em>b</em>, muy fuera del radio de Schwarzschild de la propia masa, el ángulo es <strong>4GM ÷ (c²b)</strong>: en proporción a la masa e inversamente al máximo acercamiento. Una partícula de materia que se moviera a la velocidad de la luz, con la gravedad de Newton, se desviaría la mitad. El instrumento la indica en su fila newtoniana. \n\nLo que fijaste fueron la masa y el máximo acercamiento. Lo que observaste y tomaste fue la desviación. Lo que añade la regla es una inferencia: vale en los ajustes que no probaste.`,
     },
     'what-1919-showed': {
       title: 'Lo que decidió el eclipse de 1919',
@@ -158,8 +156,7 @@ export default {
     },
     'what-you-worked-out': {
       title: 'Lo que has deducido',
-      body: `Preguntaste de qué depende la desviación de un rayo. Predijiste y luego mediste dos dependencias: un rayo cien veces más lejos se desvía cien veces menos, y una lente diez veces más masiva lo desvía diez veces más. Juntas son la regla del modelo, 4GM ÷ (c²b), que da 1,75 segundos de arco para el limbo del Sol, el doble del valor newtoniano, y las mediciones del eclipse de 1919 la favorecieron.
-             \n\nLa regla es de campo débil, válida cuando el rayo pasa a muchos radios de Schwarzschild, y el instrumento marca diez como su límite. Para un rayo que pasa por el borde de un agujero negro, viste que no es fiable. Cuando la lente, la fuente y el observador se alinean, una desviación así hace anillos, y la investigación siguiente los hace.`,
+      body: `Preguntaste de qué depende la desviación de un rayo. Predijiste y mediste dos dependencias: cien veces la distancia da una centésima de la desviación, y diez veces la masa da diez veces. Juntas son la regla del modelo, 4GM ÷ (c²b): 1,75 segundos de arco en el limbo del Sol, el doble del valor newtoniano, que el eclipse de 1919 favoreció.\n\nLa regla es de campo débil, y el instrumento marca diez radios de Schwarzschild como su límite: viste que para un rayo en el borde de un agujero negro no es fiable. Cuando lente, fuente y observador se alinean, una desviación así hace anillos, y la investigación siguiente los hace.`,
     },
   },
 };

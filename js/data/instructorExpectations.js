@@ -907,7 +907,7 @@ export default {
       'weigh-the-lens':
         'A 1.0-arcsecond ring at 1 Gpc: 2.46 × 10^11 solar masses (within 0.3); the slider’s 11.4 reads 1.01 arcseconds.',
       'find-the-lens':
-        'Images at 1.6 and 0.4 arcseconds on opposite sides, each within a tenth, from two lenses of different kind. Point mass: offset about 1.5, Einstein radius 0.8 arcseconds, total magnification about 1.1. Isothermal sphere: offset about 0.6, Einstein radius 1.0 arcsecond, total magnification about 3.3. Any lens inside the tolerance passes.',
+        'Images at 1.6 and 0.4 arcseconds, each within a tenth, from two kinds of lens. Point mass: offset about 1.5, total magnification about 1.1. Isothermal sphere: offset about 0.6, total about 3.3. Any lens inside the tolerance passes.',
       'an-isothermal-galaxy':
         'Isothermal sphere, offset 0.5: outer image 1.5 (within 0.03), total magnification 4 (within 0.1).',
     },
@@ -918,10 +918,10 @@ export default {
         '0.3 solar masses, 6 kpc, 200 km/s: tE 16.6 days (within 0.3) and 33 days above 1.34 (within 0.6).',
       'a-faster-lens': '400 km/s: tE 8.29 days (within 0.2).',
       'three-lenses-one-curve':
-        'Three lenses with different masses (at least 0.15 apart in log mass), each with chi-square per point of 1.3 or less against the synthetic event (truth: closest approach 0.15, source share 0.6, tE 25 days). Many settings pass; the three must differ in mass.',
+        'Three lenses of different mass (0.15 apart in log mass), each with chi-square per point of 1.3 or less against the synthetic event (truth: closest approach 0.15, source share 0.6, tE 25 days).',
       'blended-light': 'Half the light blended: peak 5.52 (within 0.1).',
       'when-the-star-has-a-size':
-        'Closest approach 0.05: a point source peaks at 20.0. The student’s radius and its peak must differ from that by more than 3 percent and by less than 50 percent (for instance 0.03 to 0.08).',
+        'Closest approach 0.05: a point source peaks at 20.0. The radius and peak must differ from it by more than 3 and less than 50 percent (for instance 0.03 to 0.08).',
     },
     'what-a-ccd-records': {
       'the-bias':

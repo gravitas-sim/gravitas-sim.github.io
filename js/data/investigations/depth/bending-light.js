@@ -21,16 +21,12 @@ export default {
     {
       sid: 'read-the-slope',
       decides:
-        'Which two closest approaches to read, far enough apart to give a slope the rounding does not spoil, with the mass held fixed.',
+        'Which two closest approaches to read, far enough apart, with the mass held.',
       after: 'the-far-ray',
       depth: 'quantitative',
       type: 'measure',
       title: 'The slope of the bending',
-      body: `On the instrument’s logarithmic plot a power law is a straight line,
-             and its slope says the power. Hold the mass at 1 solar mass. Choose
-             two closest approaches, take the bending at each, and the page works
-             out the slope of log(bending) against log(closest approach) between
-             them. Pick them at least a factor of ten apart.`,
+      body: `On the instrument’s logarithmic plot a power law is a straight line, and its slope says the power. Hold the mass at 1 solar mass. Choose two closest approaches, take the bending at each, and the page works out the slope of log(bending) against log(closest approach) between them. Pick them at least a factor of ten apart.`,
       fields: [
         {
           id: 'b1',
@@ -97,16 +93,13 @@ export default {
     {
       sid: 'what-the-slope-means',
       decides:
-        'What a slope of the log-log line says about how the bending depends on the closest approach, ruling out the inverse-square and the opposite sign.',
+        'What the slope says about the closest approach, ruling out the inverse square and the sign.',
       after: 'read-the-slope',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
       title: 'What the slope says',
-      body: `The slope you worked out is the power in a power law: a slope of
-             1 would mean the bending grows in proportion to the closest
-             approach, and a slope of 0 would mean it does not depend on it at
-             all. Use the slope the page gave you.`,
+      body: `The slope you worked out is the power in a power law: a slope of 1 would mean the bending grows in proportion to the closest approach, and a slope of 0 would mean it does not depend on it at all. Use the slope the page gave you.`,
       prompt:
         'What does the slope say about the bending as a ray passes farther from the mass?',
       options: [
@@ -138,18 +131,12 @@ export default {
     {
       sid: 'predict-a-new-body',
       decides:
-        'Which body to choose and where to place the ray, far enough out for the formula to hold, and what the formula predicts before the instrument says.',
+        'Which body and ray to choose, and what the rule predicts before the instrument says.',
       after: 'trust-the-formula',
       depth: 'quantitative',
       type: 'measure',
       title: 'A body of your choice',
-      body: `Choose a body this investigation has not used: a mass of at least 30 solar
-             masses (a star cluster, a galaxy’s center) and a closest approach
-             where you think the formula holds. Set them on the instrument but
-             do not read the bending yet. Predict it with the rule, starting from
-             the Sun’s value at one solar mass and one solar radius, and write
-             your prediction in the first box. Then take the instrument’s
-             bending and compare.`,
+      body: `Choose a body this investigation has not used: a mass of at least 30 solar masses (a star cluster, a galaxy’s center) and a closest approach where you think the formula holds. Set them on the instrument but do not read the bending yet. Predict it with the rule, starting from the Sun’s value at one solar mass and one solar radius, and write your prediction in the first box. Then take the instrument’s bending and compare.`,
       fields: [
         {
           id: 'pred',
@@ -207,18 +194,13 @@ export default {
     {
       sid: 'where-the-rays-cross',
       decides:
-        'Which angle and which distance to use, and in which units, to find where the limb rays meet.',
+        'Which angle, distance and units to use to find where the limb rays meet.',
       after: 'what-1919-showed',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'Where the rays cross',
-      body: `Rays that graze the Sun are all turned toward it by the angle the
-             instrument gives at its limb, so they cross the line through its
-             center at a distance <em>d</em> = R ÷ α from the Sun, where R is the
-             radius and α is in radians. A telescope placed there would see the
-             whole ring of the Sun's limb light focused. The astronomical unit
-             is 1.496 × 10<sup>8</sup> km.`,
+      body: `Rays that graze the Sun are all turned toward it by the angle the instrument gives at its limb, so they cross the line through its center at a distance <em>d</em> = R ÷ α from the Sun, where R is the radius and α is in radians. A telescope placed there would see the whole ring of the Sun's limb light focused. The astronomical unit is 1.496 × 10<sup>8</sup> km.`,
       prompt: 'The distance at which rays from the limb cross',
       unit: 'au',
       answer: 548,
@@ -239,17 +221,13 @@ export default {
     {
       sid: 'a-line-of-foci',
       decides:
-        'What a crossing distance that grows with the closest approach implies for a telescope, ruling out a single point focus.',
+        'What a crossing distance that grows with the closest approach implies for a telescope.',
       after: 'where-the-rays-cross',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
       title: 'A line of foci, and a telescope',
-      body: `A ray that passes the Sun at two solar radii is bent half as far as
-             one that grazes it, because the bending is inversely proportional
-             to the closest approach. Work out where it crosses the line through
-             the Sun’s center, then think about what that does to a telescope
-             placed on that line.`,
+      body: `A ray that passes the Sun at two solar radii is bent half as far as one that grazes it, because the bending is inversely proportional to the closest approach. Work out where it crosses the line through the Sun’s center, then think about what that does to a telescope placed on that line.`,
       prompt: 'What does the Sun’s lens do for a telescope on that line?',
       options: [
         'Rays from farther out cross at greater distances, so a telescope at one distance catches light from rays that passed at one closest approach, and moving along the line picks out different rays',

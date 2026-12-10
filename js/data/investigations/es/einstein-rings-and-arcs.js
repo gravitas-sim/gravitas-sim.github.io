@@ -13,8 +13,7 @@ export default {
   steps: [
     {
       title: 'Un anillo hecho con una lente',
-      body: `Si una fuente está exactamente detrás de una lente, la luz puede llegar hasta nosotros rodeándola por completo. Vemos un <strong>anillo</strong>, con un radio angular llamado <strong>radio de Einstein</strong>: θ<sub>E</sub> = √(4GM ÷ c² × D<sub>ls</sub> ÷ (D<sub>l</sub>D<sub>s</sub>)), donde D<sub>l</sub>, D<sub>s</sub> y D<sub>ls</sub> son las distancias a la lente, a la fuente y entre ambas.
-             \n\nLa pregunta de esta investigación es qué tamaño tienen los anillos de una estrella y de una galaxia, si un anillo puede pesar una lente, y qué dice de ella una imagen. El instrumento dibuja el cielo alrededor de una lente en unidades del radio de Einstein (el anillo de trazos). El disco naranja es la fuente y las formas azules son sus imágenes. Es un <strong>modelo</strong>: una lente delgada, una fuente al doble de su distancia, distancias euclídeas corrientes y sin cosmología.`,
+      body: `Si una fuente está exactamente detrás de una lente, la luz puede llegar hasta nosotros rodeándola por completo. Vemos un <strong>anillo</strong>, con un radio angular llamado <strong>radio de Einstein</strong>: θ<sub>E</sub> = √(4GM ÷ c² × D<sub>ls</sub> ÷ (D<sub>l</sub>D<sub>s</sub>)), donde D<sub>l</sub>, D<sub>s</sub> y D<sub>ls</sub> son las distancias a la lente, a la fuente y entre ambas. \n\nLa pregunta de esta investigación es qué tamaño tienen los anillos de una estrella y de una galaxia, si un anillo puede pesar una lente, y qué dice de ella una imagen. El instrumento dibuja el cielo alrededor de una lente en unidades del radio de Einstein (el anillo de trazos). El disco naranja es la fuente y las formas azules son sus imágenes. Es un <strong>modelo</strong>: una lente delgada, una fuente al doble de su distancia, distancias euclídeas corrientes y sin cosmología.`,
     },
     {
       title: '¿Qué tamaño tiene el anillo de una estrella?',
@@ -141,7 +140,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: `Preguntaste qué tamaño tiene el anillo de una lente, si un anillo puede pesar una lente, y qué dicen las imágenes de ella. Una lente hace un anillo de radio angular θ<sub>E</sub>, que es de unos milisegundos de arco para una estrella y de un segundo de arco para una galaxia. El tamaño de un anillo da la masa que hay dentro, para cualquier lente. Fuera del eje el anillo se parte en dos imágenes, y viste que dos posiciones de imagen las hacen igual de bien una masa puntual y una galaxia repartida: hace falta el brillo de las imágenes para distinguirlas. La mayoría de las galaxias con lente son arcos, no anillos, porque la alineación rara vez es exacta. El anillo de una estrella es demasiado pequeño para verse, pero el brillo total de sus imágenes se puede vigilar mientras la lente se mueve: la investigación siguiente.`,
+      body: `Preguntaste qué tamaño tiene el anillo de una lente, si un anillo puede pesar una lente, y qué dicen las imágenes de ella. Un anillo tiene radio angular θ<sub>E</sub>: unos milisegundos de arco para una estrella y un segundo de arco para una galaxia, y su tamaño da la masa que hay dentro, para cualquier lente. Fuera del eje el anillo se parte en dos imágenes, y una masa puntual y una galaxia repartida pueden hacer las mismas dos posiciones: el brillo de las imágenes las distingue. La mayoría de las galaxias con lente son arcos porque la alineación exacta es rara. El anillo de una estrella es demasiado pequeño para verse, pero el brillo total de sus imágenes se puede vigilar mientras la lente se mueve: la investigación siguiente.`,
     },
   ],
 };

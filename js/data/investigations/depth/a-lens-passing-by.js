@@ -34,17 +34,12 @@ export default {
   steps: [
     {
       sid: 'two-masses-one-crossing-time',
-      decides:
-        'Which two masses to run, and what to hold fixed so that the mass is the only thing that moves the crossing time.',
+      decides: 'Which two masses to run and what to hold fixed.',
       after: 'a-faster-lens',
       depth: 'quantitative',
       type: 'measure',
       title: 'Two masses, one crossing time',
-      body: `Hold the distance, the speed and the closest approach, and change only
-             the mass. Run two masses that differ by at least a factor of two, take
-             the crossing time of each, and use your two readings to say how the
-             crossing time depends on the mass: write the power <em>n</em> in
-             t<sub>E</sub> ∝ M<sup><em>n</em></sup>.`,
+      body: `Hold the distance, the speed and the closest approach, and change only the mass. Run two masses that differ by at least a factor of two, take the crossing time of each, and use your two readings to say how the crossing time depends on the mass: write the power <em>n</em> in t<sub>E</sub> ∝ M<sup><em>n</em></sup>.`,
       fields: [
         {
           id: 'ta',
@@ -98,7 +93,7 @@ export default {
             return {
               level: 'error',
               message:
-                'The two masses differ by less than a factor of two, so the readings barely differ. Take one at a clearly different mass.',
+                'The two masses differ by less than a factor of two. Take one at a clearly different mass.',
             };
           }
         }
@@ -106,7 +101,7 @@ export default {
           return {
             level: 'ok',
             message:
-              'A power of one half: four times the mass doubles the crossing time. The Einstein radius grows as the square root of the mass, and the lens moves across it at the same speed.',
+              'A power of one half: four times the mass doubles the crossing time, because the Einstein radius grows as the square root of the mass.',
           };
         }
         return {
@@ -119,14 +114,13 @@ export default {
     {
       sid: 'the-peak-by-hand',
       decides:
-        'Whether to trust the formula’s number, by working it out before comparing it with the instrument’s peak for the same pass.',
+        'Whether to trust the formula, by working it out before comparing.',
       after: 'two-masses-one-crossing-time',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'The peak by hand',
-      body: `The point-lens magnification is A(u) = (u² + 2) ÷ (u √(u² + 4)).
-             Take u = 0.5, a pass at half the Einstein radius.`,
+      body: `The point-lens magnification is A(u) = (u² + 2) ÷ (u √(u² + 4)). Take u = 0.5, a pass at half the Einstein radius.`,
       prompt: 'The magnification at u = 0.5',
       unit: '',
       answer: 2.18,
@@ -143,17 +137,12 @@ export default {
     {
       sid: 'read-both-fits',
       decides:
-        'Which readings to take from the two fits, so that the comparison between them rests on the same synthetic event.',
+        'Which readings to take so the two fits are compared on the same event.',
       after: 'when-the-star-has-a-size',
       depth: 'advanced',
       type: 'measure',
       title: 'Two fits to the synthetic event',
-      body: `The gray points are the synthetic event again: a model curve with 2 percent noise,
-             made for this investigation, so a truth exists though you are not told it. The
-             instrument fits it twice with the inference core's fitter. In one fit the
-             blend is held at none, which assumes all the light is the source's;
-             in the other it is free. Take the crossing time and the chi-square per
-             point of each.`,
+      body: `The gray points are the synthetic event again: a model curve with 2 percent noise, made for this investigation, so a truth exists though you are not told it. The instrument fits it twice with the inference core's fitter. In one fit the blend is held at none, which assumes all the light is the source's; in the other it is free. Take the crossing time and the chi-square per point of each.`,
       fields: [
         {
           id: 'free_tE',
@@ -213,22 +202,20 @@ export default {
         return {
           level: 'error',
           message:
-            'Take each number from its own row: “Best fit with blending free” for the first two and “Best fit with no blending” for the other two, with the synthetic event switched on.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
     {
       sid: 'which-fit-to-believe',
       decides:
-        'Which of two fits to believe, by weighing a smaller error bar against how well each fit describes the data.',
+        'Which of two fits to believe: a smaller error bar or a better match.',
       after: 'read-both-fits',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
       title: 'Which fit do you believe?',
-      body: `Both fits are in front of you, with the crossing time, its error
-             bar and the chi-square per point of each. Decide which crossing time
-             you would report, and why.`,
+      body: `Both fits are in front of you, with the crossing time, its error bar and the chi-square per point of each. Decide which crossing time you would report, and why.`,
       prompt: 'Which fit do you believe?',
       options: [
         'The free-blend fit: its chi-square per point is about 1, so it describes the data to within the noise, and its larger error bar allows for the unknown blend',
@@ -270,29 +257,18 @@ export default {
       depth: 'advanced',
       type: 'read',
       title: 'What the event was made from',
-      body: `The synthetic event was made with a crossing time of <strong>25 days</strong>, a
-             closest approach of 0.15 Einstein radii and a source share of 0.6.
-             The free fit gave 25.2 ± 0.7 days, which recovers the crossing time within its
-             error bar. The no-blend fit gave 17.4 ± 0.06 days: about eight days short,
-             a confident wrong answer whose small error bar covers only the noise. A real
-             event has no such answer to check against, which is why the chi-square
-             and the assumption matter. This was a model curve with
-             synthetic noise, so what it shows is how the fit behaves when the truth
-             is known, not a result about any real star.`,
+      body: `The synthetic event was made with a crossing time of <strong>25 days</strong>, a closest approach of 0.15 Einstein radii and a source share of 0.6. The free fit gave 25.2 ± 0.7 days, which recovers the crossing time within its error bar. The no-blend fit gave 17.4 ± 0.06 days: about eight days short, a confident wrong answer whose small error bar covers only the noise. A real event has no such answer to check against, which is why the chi-square and the assumption matter. This was a model curve with synthetic noise, so what it shows is how the fit behaves when the truth is known, not a result about any real star.`,
       tool: LM(EVENT_GRID, { presets: false, rows: ['HeldTE', 'FreeTE'] }),
     },
     {
       sid: 'what-would-settle-the-blend',
-      decides:
-        'Which extra observation would settle the blend, by judging which one measures the source’s own light.',
+      decides: 'Which extra observation measures the source’s own light.',
       after: 'the-truth-of-the-event',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
       title: 'What would settle the blend?',
-      body: `A real event has no truth to compare with. Think about what extra
-             observation would tell you how much of the pixel’s light is the
-             source’s.`,
+      body: `A real event has no truth to compare with. Think about what extra observation would tell you how much of the pixel’s light is the source’s.`,
       prompt: 'Which extra observation would settle the blend, and why?',
       options: [
         'An image sharp enough to separate the source from its neighbors, because it measures the source’s share of the light directly',

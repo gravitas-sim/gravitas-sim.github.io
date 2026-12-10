@@ -58,28 +58,28 @@ const A_LENS_PASSING_BY = {
   retired: {
     'one-curve-three-lenses': WAS(
       'three-lenses-one-curve',
-      'Read the mass that a lens at 2 kpc and 100 km/s, and one at 6 kpc and 300 km/s, would need to make the typical event’s curve.',
-      'Leer la masa que necesitaría una lente a 2 kpc y 100 km/s, y otra a 6 kpc y 300 km/s, para hacer la curva del suceso típico.'
+      'Read the masses that make the typical curve at two other distances and speeds.',
+      'Leer las masas que hacen la curva típica a otras dos distancias y velocidades.'
     ),
     'a-star-with-a-size': WAS(
       'when-the-star-has-a-size',
-      'Load a very close pass with a finite source and read the peak flux over the baseline.',
-      'Cargar un paso muy cercano con una fuente de tamaño finito y leer el flujo máximo sobre el nivel base.'
+      'Read the peak of a very close pass with a finite source.',
+      'Leer el máximo de un paso muy cercano con fuente finita.'
     ),
     'the-crossing-time-by-hand': WAS(
       'two-masses-one-crossing-time',
-      'Work out the crossing time of the typical lens from its Einstein radius and speed, and enter it in days.',
-      'Calcular el tiempo de cruce de la lente típica a partir de su radio de Einstein y su velocidad, y escribirlo en días.'
+      'Work out the typical lens’s crossing time in days.',
+      'Calcular en días el tiempo de cruce de la lente típica.'
     ),
     'fit-the-event-blend-free': WAS(
       'read-both-fits',
-      'Read the crossing time of the fit to the synthetic event in which the blend is free.',
-      'Leer el tiempo de cruce del ajuste al suceso sintético en el que la mezcla es libre.'
+      'Read the crossing time of the free-blend fit to the synthetic event.',
+      'Leer el tiempo de cruce del ajuste con mezcla libre al suceso sintético.'
     ),
     'the-wrong-blend': WAS(
       'which-fit-to-believe',
-      'Read the chi-square per point of the fit that assumes no blending.',
-      'Leer la chi cuadrado por punto del ajuste que supone que no hay mezcla.'
+      'Read the chi-square per point of the no-blend fit.',
+      'Leer el chi cuadrado por punto del ajuste sin mezcla.'
     ),
   },
   objectives: [
@@ -94,21 +94,7 @@ const A_LENS_PASSING_BY = {
       sid: 'a-star-brightens',
       type: 'read',
       title: 'A star brightens and fades',
-      body: `When a lens passes almost in front of a star, the two
-             images are too close together to resolve (a milliarcsecond
-             apart), but together they carry more light than the star alone.
-             The star <strong>brightens</strong> and fades again as the lens
-             moves on, for days or weeks.
-             \n\nThe question for this investigation is what a single light
-             curve can tell you about the lens that made it. The instrument draws
-             the curve: flux over its quiet baseline against time. It depends on
-             how close the pass is (<em>u</em><sub>0</sub>, in Einstein radii)
-             and on the <strong>crossing time</strong> t<sub>E</sub> the lens
-             takes to move one Einstein radius, which in turn depends on the
-             lens's mass, distance and speed. You will predict a peak, read it
-             off, find lenses that make the same curve, and decide how far to
-             trust a fit. This is a <strong>model</strong>: one point lens moving
-             in a straight line past one star.`,
+      body: `When a lens passes almost in front of a star, the two images are too close together to resolve (a milliarcsecond apart), but together they carry more light than the star alone. The star <strong>brightens</strong> and fades again as the lens moves on, for days or weeks. \n\nThe question for this investigation is what a single light curve can tell you about the lens that made it. The instrument draws the curve: flux over its quiet baseline against time. It depends on how close the pass is (<em>u</em><sub>0</sub>, in Einstein radii) and on the <strong>crossing time</strong> t<sub>E</sub> the lens takes to move one Einstein radius, which in turn depends on the lens's mass, distance and speed. You will predict a peak, read it off, find lenses that make the same curve, and decide how far to trust a fit. This is a <strong>model</strong>: one point lens moving in a straight line past one star.`,
       tool: LM({ ...TYPICAL, u0: 0.5 }),
     },
     {
@@ -116,10 +102,7 @@ const A_LENS_PASSING_BY = {
       type: 'predict',
       reveal: 'the-peak',
       title: 'How bright does it get?',
-      body: `The curve you see is for a lens that passes the star at 0.5 Einstein
-             radii, and the rows that print the peak are hidden. Now think of a
-             pass at <strong>0.1</strong> Einstein radii, five times closer. Do
-             not change the instrument yet.`,
+      body: `The curve you see is for a lens that passes the star at 0.5 Einstein radii, and the rows that print the peak are hidden. Now think of a pass at <strong>0.1</strong> Einstein radii, five times closer. Do not change the instrument yet.`,
       prompt: 'At closest approach the star will be about&hellip;',
       options: [
         'ten times brighter',
@@ -154,9 +137,7 @@ const A_LENS_PASSING_BY = {
       sid: 'the-peak',
       type: 'measure',
       title: 'The peak',
-      body: `Set the closest approach to <strong>0.1</strong> Einstein radii, keeping
-             the mass, the distance and the speed, and take the peak flux over the
-             baseline.`,
+      body: `Set the closest approach to <strong>0.1</strong> Einstein radii, keeping the mass, the distance and the speed, and take the peak flux over the baseline.`,
       fields: [
         {
           id: 'peak',
@@ -186,7 +167,7 @@ const A_LENS_PASSING_BY = {
         return {
           level: 'error',
           message:
-            'Set “Closest approach (Einstein radii)” to 0.1 and keep the other controls where they are, then take “Peak flux over baseline”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -194,10 +175,7 @@ const A_LENS_PASSING_BY = {
       sid: 'how-long',
       type: 'measure',
       title: 'How long it lasts',
-      body: `Load “A typical bulge event”: a lens of 0.3 solar masses, 6
-             kiloparsecs away, moving across the line of sight at 200 km/s, in
-             front of a star 8 kiloparsecs away. Take the crossing time and how
-             long the star is brighter than 1.34 times its baseline.`,
+      body: `Load “A typical bulge event”: a lens of 0.3 solar masses, 6 kiloparsecs away, moving across the line of sight at 200 km/s, in front of a star 8 kiloparsecs away. Take the crossing time and how long the star is brighter than 1.34 times its baseline.`,
       fields: [
         {
           id: 'tE',
@@ -230,7 +208,7 @@ const A_LENS_PASSING_BY = {
         return {
           level: 'error',
           message:
-            'Load the typical event (0.3 solar masses, 6 kpc, 200 km/s, closest approach 0.1), then take “Crossing time tE” and “Time brighter than 1.34 times baseline”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -238,9 +216,7 @@ const A_LENS_PASSING_BY = {
       sid: 'a-faster-lens',
       type: 'measure',
       title: 'Twice the speed',
-      body: `Start from the typical event and raise the lens's sideways speed to
-             <strong>400 km/s</strong>, changing nothing else. Take the crossing
-             time.`,
+      body: `Start from the typical event and raise the lens's sideways speed to <strong>400 km/s</strong>, changing nothing else. Take the crossing time.`,
       fields: [
         {
           id: 'tE',
@@ -263,7 +239,7 @@ const A_LENS_PASSING_BY = {
         return {
           level: 'error',
           message:
-            'Set “Sideways speed of the lens” to 400 km/s with the other values unchanged, then take “Crossing time tE”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -271,15 +247,7 @@ const A_LENS_PASSING_BY = {
       sid: 'three-lenses-one-curve',
       type: 'measure',
       title: 'Three lenses, one curve',
-      body: `The gray dots are a synthetic event: a model curve with 2 percent noise,
-             made for this investigation, so a truth exists though you are not told it. Find a lens
-             whose curve matches the dots. The instrument scores your curve against
-             them as <em>chi-square per point</em>: about 1 means the model matches the data
-             to within the noise. Count a lens as reproducing the event when
-             this is <strong>1.3 or less</strong>. Take the score for that lens. Then find a
-             second and a third lens, with different masses, that reproduce the
-             same dots, and take their scores. The closest approach and the share of
-             the light that is the source’s are yours to find too.`,
+      body: `The gray dots are a synthetic event: a model curve with 2 percent noise, made for this investigation, so a truth exists though you are not told it. Find a lens whose curve matches the dots. The instrument scores your curve against them as <em>chi-square per point</em>: about 1 means the model matches the data to within the noise. Count a lens as reproducing the event when this is <strong>1.3 or less</strong>. Take the score for that lens. Then find a second and a third lens, with different masses, that reproduce the same dots, and take their scores. The closest approach and the share of the light that is the source’s are yours to find too.`,
       fields: [
         {
           id: 'c1',
@@ -337,7 +305,7 @@ const A_LENS_PASSING_BY = {
         return {
           level: 'ok',
           message:
-            'Three lenses of different mass all make a curve that matches the same dots. The data fix the crossing time, and the mass, the distance and the speed are free to change together.',
+            'Three lenses of different mass match the same dots: the data fix the crossing time, and mass, distance and speed change together.',
         };
       },
     },
@@ -346,8 +314,7 @@ const A_LENS_PASSING_BY = {
       type: 'question',
       kind: 'choice',
       title: 'Can the light curve weigh the lens?',
-      body: `You have just set three lenses of different mass that all make the
-             same curve. Use that.`,
+      body: `You have just set three lenses of different mass that all make the same curve. Use that.`,
       prompt: 'What does the shape of one microlensing light curve fix?',
       options: [
         'Only the crossing time: one combination of mass, distance and speed, not each separately',
@@ -375,11 +342,7 @@ const A_LENS_PASSING_BY = {
       sid: 'blended-light',
       type: 'measure',
       title: 'Light from other stars',
-      body: `In a crowded field other stars fall in the same pixel. With the
-             typical event (closest approach 0.1), set
-             “Share of the light that is the source’s” to <strong>0.5</strong>: only half
-             of the baseline light is the source's. Take the peak flux over the
-             baseline.`,
+      body: `In a crowded field other stars fall in the same pixel. With the typical event (closest approach 0.1), set “Share of the light that is the source’s” to <strong>0.5</strong>: only half of the baseline light is the source's. Take the peak flux over the baseline.`,
       fields: [
         {
           id: 'peak',
@@ -396,13 +359,13 @@ const A_LENS_PASSING_BY = {
           return {
             level: 'ok',
             message:
-              'The same event peaks at 5.5, not 10: the unmagnified light of the other stars dilutes the rise. A fit that ignores the blend would call this a pass at about 0.18 Einstein radii.',
+              'The same event peaks at 5.5, not 10: the other stars’ light dilutes the rise. A fit that ignores the blend would call this a pass at about 0.18 Einstein radii.',
           };
         }
         return {
           level: 'error',
           message:
-            'Set “Share of the light that is the source’s” to 0.5 with the closest approach at 0.1, then take “Peak flux over baseline”.',
+            'Check the settings the step names, then take the reading again.',
         };
       },
     },
@@ -410,11 +373,7 @@ const A_LENS_PASSING_BY = {
       sid: 'when-the-star-has-a-size',
       type: 'measure',
       title: 'When a star is not a point',
-      body: `A real star has a radius, measured here in Einstein radii. Set the
-             closest approach to <strong>0.05</strong> and leave the source radius at 0: a
-             point source. Now raise the source radius a step at a time and watch
-             the peak. Decide at what radius you would stop calling the curve a point
-             source’s, and record that radius and the peak there.`,
+      body: `A real star has a radius, measured here in Einstein radii. Set the closest approach to <strong>0.05</strong> and leave the source radius at 0: a point source. Now raise the source radius a step at a time and watch the peak. Decide at what radius you would stop calling the curve a point source’s, and record that radius and the peak there.`,
       fields: [
         {
           id: 'rho',
@@ -467,7 +426,7 @@ const A_LENS_PASSING_BY = {
         return {
           level: 'ok',
           message:
-            'The star’s disk spreads over regions of very different magnification and averages them, so the peak moves once its radius is a fair fraction of the closest approach, here 0.05. For a pass much closer than the star’s radius the peak measures the star’s size, about 2 ÷ ρ, rather than the pass distance: a pass at 0.01 would be a hundred times brighter for a point, and a star of radius 0.1 gives about 20.',
+            'The star’s disk averages regions of very different magnification, so the peak moves once its radius is a fair fraction of the closest approach, here 0.05. For a pass much closer than the star’s radius the peak measures the star’s size, about 2 ÷ ρ: at 0.01 a point would be a hundred times brighter, and a star of radius 0.1 gives about 20.',
         };
       },
     },
@@ -475,16 +434,7 @@ const A_LENS_PASSING_BY = {
       sid: 'what-you-worked-out',
       type: 'read',
       title: 'What you worked out',
-      body: `You asked what one light curve can tell you about the lens. A lens
-             passing in front of a star brightens it by (u² + 2) ÷
-             (u √(u² + 4)), 10 for a pass at a tenth of the Einstein radius, over
-             a crossing time of weeks for a star-mass lens. You found that three
-             lenses of different mass match the same dots, so the curve fixes
-             that time but not the mass, the distance and the speed that made it.
-             Blended light lowers the peak, and a star’s size changes it once
-             the radius is a fair fraction of the closest approach. The dots were
-             synthetic and the curves a model. In the advanced depth you fit
-             them and decide which fit to believe.`,
+      body: `You asked what one light curve can tell you about the lens. A lens in front of a star brightens it by (u² + 2) ÷ (u √(u² + 4)), 10 for a pass at a tenth of the Einstein radius, over weeks for a star-mass lens. Three lenses of different mass match the same dots, so the curve fixes the crossing time but not the mass, the distance and the speed. Blended light lowers the peak, and a star’s size changes it once its radius is a fair fraction of the closest approach. The dots were synthetic and the curves a model. In the advanced depth you fit them and decide which fit to believe.`,
       tool: LM(TYPICAL),
     },
   ],

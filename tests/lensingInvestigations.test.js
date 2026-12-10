@@ -484,14 +484,14 @@ describe('Einstein Rings and Arcs: the inversion', () => {
     ).toMatch(/isothermal sphere/);
     const tooSmall = check(find, ...sets({ ...point, logM: 10.6 }, sphere));
     expect(tooSmall.message).toMatch(
-      /First lens: the pair has the right proportions but is too small/
+      /One of your lenses has the right proportions but is too small/
     );
     const tooLarge = check(find, ...sets(point, { ...sphere, logM: 12 }));
     expect(tooLarge.message).toMatch(
-      /Second lens: the pair has the right proportions but is too big/
+      /One of your lenses has the right proportions but is too big/
     );
     const lopsided = check(find, ...sets({ ...point, y: 0.5 }, sphere));
-    expect(lopsided.message).toMatch(/wrong distances from each other/);
+    expect(lopsided.message).toMatch(/at the wrong distances from each other/);
   });
   test('the offset 0 ring, and a source far off, are not solutions', () => {
     const ring = reading({ ...point, y: 0 });

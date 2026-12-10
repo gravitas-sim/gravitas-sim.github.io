@@ -13,8 +13,7 @@ export default {
   steps: [
     {
       title: 'Una estrella se aviva y se apaga',
-      body: `Cuando una lente pasa casi por delante de una estrella, las dos imágenes están demasiado juntas para resolverse (a un milisegundo de arco), pero juntas llevan más luz que la estrella sola. La estrella se <strong>aviva</strong> y vuelve a apagarse cuando la lente sigue su camino, durante días o semanas.
-             \n\nLa pregunta de esta investigación es qué puede decirte una sola curva de luz sobre la lente que la hizo. El instrumento dibuja la curva: el flujo sobre su nivel base tranquilo frente al tiempo. Depende de lo cerca que sea el paso (<em>u</em><sub>0</sub>, en radios de Einstein) y del <strong>tiempo de cruce</strong> t<sub>E</sub> que tarda la lente en recorrer un radio de Einstein, que a su vez depende de la masa, la distancia y la velocidad de la lente. Predecirás un máximo, lo leerás, hallarás lentes que hacen la misma curva y decidirás hasta dónde fiarte de un ajuste. Es un <strong>modelo</strong>: una lente puntual que se mueve en línea recta junto a una estrella.`,
+      body: `Cuando una lente pasa casi por delante de una estrella, las dos imágenes están demasiado juntas para resolverse (a un milisegundo de arco), pero juntas llevan más luz que la estrella sola. La estrella se <strong>aviva</strong> y vuelve a apagarse cuando la lente sigue su camino, durante días o semanas. \n\nLa pregunta de esta investigación es qué puede decirte una sola curva de luz sobre la lente que la hizo. El instrumento dibuja la curva: el flujo sobre su nivel base tranquilo frente al tiempo. Depende de lo cerca que sea el paso (<em>u</em><sub>0</sub>, en radios de Einstein) y del <strong>tiempo de cruce</strong> t<sub>E</sub> que tarda la lente en recorrer un radio de Einstein, que a su vez depende de la masa, la distancia y la velocidad de la lente. Predecirás un máximo, lo leerás, hallarás lentes que hacen la misma curva y decidirás hasta dónde fiarte de un ajuste. Es un <strong>modelo</strong>: una lente puntual que se mueve en línea recta junto a una estrella.`,
     },
     {
       title: '¿Cuánto brilla?',
@@ -114,7 +113,7 @@ export default {
     },
     {
       title: 'Lo que has deducido',
-      body: `Preguntaste qué puede decirte una sola curva de luz sobre la lente. Una lente que pasa por delante de una estrella la aviva en (u² + 2) ÷ (u √(u² + 4)), 10 para un paso a una décima del radio de Einstein, durante un tiempo de cruce de semanas para una lente de masa estelar. Viste que tres lentes de masa distinta coinciden con los mismos puntos, así que la curva fija ese tiempo pero no la masa, la distancia y la velocidad que lo hicieron. La luz mezclada baja el máximo, y el tamaño de una estrella lo cambia cuando su radio es una fracción apreciable del máximo acercamiento. Los puntos eran sintéticos y las curvas un modelo. En la profundidad avanzada los ajustas y decides qué ajuste creer.`,
+      body: `Preguntaste qué puede decirte una sola curva de luz sobre la lente. Una lente delante de una estrella la aviva en (u² + 2) ÷ (u √(u² + 4)), 10 para un paso a una décima del radio de Einstein, durante semanas para una lente de masa estelar. Tres lentes de masa distinta coinciden con los mismos puntos, así que la curva fija el tiempo de cruce pero no la masa, la distancia y la velocidad. La luz mezclada baja el máximo, y el tamaño de una estrella lo cambia cuando su radio es una fracción apreciable del máximo acercamiento. Los puntos eran sintéticos y las curvas un modelo. En la profundidad avanzada los ajustas y decides qué ajuste creer.`,
     },
   ],
 };
