@@ -14,14 +14,14 @@
     ["steps.calibrate-a-target.fields.2.unit","mag"],
     ["steps.the-airmass-limit.fields.0.unit",""],
     ["steps.the-airmass-limit.fields.1.unit","mag/airmass"],
-    ["steps.narrow-and-clear-night.fields.0.unit","mag/airmass"],
+    ["steps.narrow-and-clear-night.fields.0.unit",""],
     ["steps.a-cited-coefficient.fields.0.unit","mag"],
     ["steps.a-cited-coefficient.fields.1.unit","mag"],
     ["steps.a-cited-coefficient.fields.2.unit","mag"],
     ["steps.how-few-would-you-trust.fields.0.unit",""],
     ["steps.how-few-would-you-trust.fields.1.unit","mag"],
     ["steps.second-order.fields.0.unit",""],
-    ["steps.second-order.fields.1.unit","mag/airmass/color"],
+    ["steps.second-order.fields.1.unit","mag/airmass"],
     ["steps.a-blue-target.fields.0.unit","mag"],
     ["steps.a-blue-target.fields.1.unit","mag"],
     ["steps.a-blue-target.fields.2.unit","mag"]
@@ -31,7 +31,7 @@
     ["steps.the-zero-point.fields.0.label","Zero point at airmass 1, Z1"],
     ["steps.calibrate-a-target.fields.2.label","Half-width of the 95 percent interval"],
     ["steps.a-cited-coefficient.fields.2.label","Distance from the true 13.200"],
-    ["steps.second-order.fields.1.label","Color-dependent extinction, k2"]
+    ["steps.second-order.fields.1.label","Color-dependent extinction, k2 (magnitudes per airmass, for each magnitude of color)"]
    ]
   },
   "es": {
@@ -41,7 +41,7 @@
     ["steps.the-zero-point.fields.0.label","Punto cero a masa de aire 1, Z1"],
     ["steps.calibrate-a-target.fields.2.label","Semianchura del intervalo del 95 por ciento"],
     ["steps.a-cited-coefficient.fields.2.label","Distancia a la verdad, 13,200"],
-    ["steps.second-order.fields.1.label","Extinción que depende del color, k2"]
+    ["steps.second-order.fields.1.label","Extinción que depende del color, k2 (magnitudes por masa de aire, por cada magnitud de color)"]
    ]
   }
  },

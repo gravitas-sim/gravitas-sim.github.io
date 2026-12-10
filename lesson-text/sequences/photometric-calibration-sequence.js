@@ -186,7 +186,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
       body: 'El panel se abre en la noche estrecha. Lee su fila <em>Noche</em> para el intervalo de masa de aire y su fila <em>Extinción del aire, k</em>. Luego elige la noche <em>despejada</em> y toma como lectura la incertidumbre de la extinción, el número que sigue al signo más-menos.',
       fields: [
         {
-          label: 'Incertidumbre de k en la noche despejada',
+          label:
+            'Incertidumbre de k en la noche despejada (magnitudes por masa de aire)',
         },
       ],
     },
@@ -256,7 +257,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
           label: 'Bajada de la chi cuadrado',
         },
         {
-          label: 'Extinción que depende del color, k2',
+          label:
+            'Extinción que depende del color, k2 (magnitudes por masa de aire, por cada magnitud de color)',
         },
       ],
     },
