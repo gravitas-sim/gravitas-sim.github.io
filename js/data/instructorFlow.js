@@ -1846,13 +1846,13 @@ export default {
       },
       {
         from: 'which-calibration-leaves-b-low',
-        to: 'divide-not-subtract',
+        to: 'star-b-by-calibration',
         text: 'Students predict which calibration brings star B to its truth, take it raw and at the calibration they choose (47,300 raw; 54,080 after the flat; the truth is 53,988), and see their prediction set beside the readings.',
       },
       {
         from: 'divide-not-subtract',
         to: 'divide-not-subtract',
-        text: 'The flat is a sensitivity: it multiplies, so it is divided last.',
+        text: 'The prediction set beside the two readings, and why the flat is divided last: it is a sensitivity, so it multiplies.',
       },
       {
         from: 'will-star-d-read-faint',

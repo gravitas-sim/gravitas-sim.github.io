@@ -292,7 +292,7 @@ const DETECTOR_EFFECTS = {
         id: 'exposure',
         text: String(cfg.exposureS),
         label: t('fxW.row.exposure'),
-        value: t('fxW.v.exposure', { s: fixed(cfg.exposureS, 0) }),
+        value: t('fxW.v.exposure', { s: cfg.exposureS }),
       },
       {
         label: t('fxW.row.sampling'),

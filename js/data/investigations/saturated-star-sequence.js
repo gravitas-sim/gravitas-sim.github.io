@@ -190,7 +190,8 @@ export const THE_SATURATED_STAR = {
             'The tool had already refused S at a shorter exposure. Step Exposure down until the Star S row changes from a measurement to a refusal, and take the Exposure row there.',
         };
       },
-      tool: FX({ exposure: 3 }),
+      // K2: it opens at 5 s, where S is measured; the refusal is what the student reaches.
+      tool: { ...FX({ exposure: 3 }), start: { exposure: 0 } },
     },
     {
       sid: 'what-the-error-does',

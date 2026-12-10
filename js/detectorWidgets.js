@@ -165,6 +165,12 @@ const dot = (g, x, y, rad, fill) => {
 // What a CCD records
 // -----------------------------------------------------------------------------
 
+/** A number to four significant figures, as the table prints it (the capture takes this text). */
+const fourFigures = x => {
+  const unit = 10 ** (Math.floor(Math.log10(Math.abs(x))) - 3);
+  return Math.round(x / unit) * unit;
+};
+
 export const VIEWS = Object.freeze([
   'bias',
   'dark',
@@ -463,7 +469,7 @@ const FRAMES = {
         rows.push({
           // A reading the student can take with its view named (K1).
           id: `star-${star.id}`,
-          text: String(Number(p.net.toPrecision(4))),
+          text: String(fourFigures(p.net)),
           label: t('detW.f.row.star', { id: star.id }),
           value:
             view >= 6
