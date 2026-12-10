@@ -2,7 +2,7 @@
 export default {
   title: 'La forma de la expansión',
   subtitle:
-    'Hallar con tu propio recorrido la densidad de materia que mejor ajusta 1.829 supernovas, y lo que el ajuste puede y no puede decir',
+    'Hallar la densidad de materia de 1.829 supernovas, y lo que el ajuste puede y no puede decir',
   objectives: [
     'Decir de qué depende la curva del módulo de distancia frente al corrimiento al rojo, y predecir dónde queda un universo solo de materia frente a las supernovas',
     'Hallar la densidad de materia que mejor ajusta, y un intervalo para ella, con lecturas de chi cuadrado que tomas en valores propios, y compararlas con el ajuste del instrumento',

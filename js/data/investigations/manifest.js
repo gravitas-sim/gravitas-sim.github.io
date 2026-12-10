@@ -508,7 +508,7 @@ export const MANIFEST = [
     id: 'the-shape-of-expansion',
     title: 'The Shape of Expansion',
     subtitle:
-      'Finding the matter density that fits 1,829 supernovae best with your own scan, and what the fit can and cannot say',
+      'Finding the matter density of 1,829 supernovae, and what the fit can and cannot say',
     duration: '25-40 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-shape-of-expansion.webp',
@@ -521,7 +521,7 @@ export const MANIFEST = [
     id: 'where-galaxies-live',
     title: 'Where Galaxies Live',
     subtitle:
-      'A wedge of the sky from the Sloan survey: how clumped it is, and what a thinning with distance can and cannot mean',
+      'A wedge of the sky from the Sloan survey: its clustering, and what a thinning can and cannot mean',
     duration: '12-22 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/where-galaxies-live.webp',

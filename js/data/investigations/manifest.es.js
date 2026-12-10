@@ -516,7 +516,7 @@ export const MANIFEST = [
     id: 'the-shape-of-expansion',
     title: 'La forma de la expansión',
     subtitle:
-      'Hallar con tu propio recorrido la densidad de materia que mejor ajusta 1.829 supernovas, y lo que el ajuste puede y no puede decir',
+      'Hallar la densidad de materia de 1.829 supernovas, y lo que el ajuste puede y no puede decir',
     duration: '25-40 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-shape-of-expansion.webp',
@@ -529,7 +529,7 @@ export const MANIFEST = [
     id: 'where-galaxies-live',
     title: 'Dónde viven las galaxias',
     subtitle:
-      'Una cuña del cielo del sondeo Sloan: cuán agrupada está, y qué puede y qué no puede significar un enrarecimiento con la distancia',
+      'Una cuña del cielo del sondeo Sloan: su agrupación, y qué puede y no puede significar un enrarecimiento',
     duration: '12-22 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/where-galaxies-live.webp',

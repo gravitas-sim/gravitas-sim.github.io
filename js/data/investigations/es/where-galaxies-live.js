@@ -2,7 +2,7 @@
 export default {
   title: 'Dónde viven las galaxias',
   subtitle:
-    'Una cuña del cielo del sondeo Sloan: cuán agrupada está, y qué puede y qué no puede significar un enrarecimiento con la distancia',
+    'Una cuña del cielo del sondeo Sloan: su agrupación, y qué puede y no puede significar un enrarecimiento',
   objectives: [
     'Decir cómo un corrimiento al rojo se vuelve una posición, y leer una cuña de galaxias como un mapa',
     'Medir cuán agrupadas están las galaxias frente a una dispersión al azar, y si eso depende de la capa que miras',

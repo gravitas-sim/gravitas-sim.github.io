@@ -230,7 +230,7 @@ export const LESSON_BANDS = Object.freeze({
   'where-galaxies-live': {
     core: 'short',
     quantitative: 'medium',
-    advanced: 'medium',
+    advanced: 'long',
   },
   'what-a-ccd-records': {
     core: 'short',

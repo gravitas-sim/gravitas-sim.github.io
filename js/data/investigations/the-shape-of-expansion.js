@@ -51,7 +51,7 @@ const THE_SHAPE_OF_EXPANSION = {
   thumbnail: 'images/investigations/the-shape-of-expansion.webp',
   title: 'The Shape of Expansion',
   subtitle:
-    'Finding the matter density that fits 1,829 supernovae best with your own scan, and what the fit can and cannot say',
+    'Finding the matter density of 1,829 supernovae, and what the fit can and cannot say',
   duration: '25-40 min',
   level: 'Introductory astronomy',
   audience: 'intro',

@@ -33,7 +33,7 @@ const WHERE_GALAXIES_LIVE = {
   thumbnail: 'images/investigations/where-galaxies-live.webp',
   title: 'Where Galaxies Live',
   subtitle:
-    'A wedge of the sky from the Sloan survey: how clumped it is, and what a thinning with distance can and cannot mean',
+    'A wedge of the sky from the Sloan survey: its clustering, and what a thinning can and cannot mean',
   duration: '12-22 min',
   level: 'Introductory astronomy',
   audience: 'intro',
