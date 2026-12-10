@@ -244,6 +244,8 @@ describe('loading a lesson', () => {
         // What opening one lesson needs, apart from the catalog of all of them.
         'loaders.js',
         'manifest.js',
+        // From Photons to a Number's English lesson, moved whole out of observing-sequence.js.
+        'from-photons-sequence.js',
         // The instructor guides of the two direct-imaging lessons, likewise.
         'imaging-guides.js',
         // The instructor guides of the planet lessons, which only the

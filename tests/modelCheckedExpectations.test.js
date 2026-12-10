@@ -260,7 +260,9 @@ describe('the instructor expectations record', () => {
     // 568: The Saturated Star's retyped-value steps (clipped-star, magnitude-error) give way to one decision step, refusal-exposure (Prompt 405), one fewer.
     // 569: two more with the survey lessons (flattened-class, what-the-plan-reaches), over 567.
     // 572 with the expansion and composition revisions merged over the detector lessons.
-    expect(total).toBe(572);
+    // 570 with the three observing night-chain lessons’ retired and new steps, two fewer than 572.
+    // 572 with the expansion and composition revisions merged over the detector lessons.
+    expect(total).toBe(575);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });
