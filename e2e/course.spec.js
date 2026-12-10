@@ -127,6 +127,54 @@ test.describe('the course home', () => {
     );
   });
 
+  test('opens with the title, progress and Continue, then the units as links, then the controls', async ({
+    page,
+  }) => {
+    await openHome(page);
+    const order = await page.evaluate(() => {
+      const at = sel => document.querySelector(sel).getBoundingClientRect().top;
+      return [
+        '#ch-title',
+        '#ch-continue',
+        '.ch-units',
+        '#ch-tools',
+        '#ch-obj-h',
+        '.ch-unit',
+      ].map(at);
+    });
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    await expect(page.locator('.ch-units a')).toHaveCount(4);
+    // The fragment is left alone: a course link lives in it.
+    await page.locator('.ch-units a').nth(2).click();
+    await expect(page.locator('#ch-unit-2')).toBeFocused();
+    expect(new URL(page.url()).hash).toBe('');
+    await expect(page.locator('#ch-tools')).toContainText('Print the syllabus');
+  });
+
+  test('Continue opens the next lesson and leaves the record the item button leaves', async ({
+    page,
+  }) => {
+    await openHome(page);
+    const go = page.locator('#ch-continue');
+    await expect(go).toHaveAttribute('href', /#investigation=keplers-laws$/);
+    const record = async locator => {
+      await page.evaluate(() =>
+        localStorage.removeItem('gravitas_next_context')
+      );
+      await locator.evaluate(a => {
+        a.addEventListener('click', e => e.preventDefault(), { once: true });
+      });
+      await locator.click();
+      return page.evaluate(() => localStorage.getItem('gravitas_next_context'));
+    };
+    const viaContinue = await record(go);
+    const viaItem = await record(
+      page.locator('#ch-item-keplers-laws .ch-actions a')
+    );
+    expect(viaContinue).toBeTruthy();
+    expect(viaContinue).toBe(viaItem);
+  });
+
   test("its paths filter it, and the instructors' notes show on request", async ({
     page,
   }) => {
