@@ -261,8 +261,8 @@ describe('the instructor expectations record', () => {
     // 569: two more with the survey lessons (flattened-class, what-the-plan-reaches), over 567.
     // 572 with the expansion and composition revisions merged over the detector lessons.
     // 570 with the three observing night-chain lessons’ retired and new steps, two fewer than 572.
-    // 572 with the expansion and composition revisions merged over the detector lessons.
-    expect(total).toBe(575);
+    // 572 on the lesson train: the four observing and survey revisions over the expansion and composition lessons, measured.
+    expect(total).toBe(572);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });
