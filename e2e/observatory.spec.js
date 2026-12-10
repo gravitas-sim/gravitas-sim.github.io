@@ -461,4 +461,31 @@ test.describe('the observatory offline', () => {
     await openFixture(page, 'tess-aperture');
     await expect(page.locator('#obsLegend')).toContainText('23 pixels');
   });
+  test('the panel index lists every panel, says which apply, and moves focus to the summary', async ({
+    page,
+  }) => {
+    await openPage(page);
+    await openFixture(page, 'tess-light-curve');
+    const items = page.locator('#obsIndex .ow-ix-item');
+    await expect(items).toHaveCount(17);
+    const state = id =>
+      page.locator(`#obsIndex .ow-ix-item[data-for="${id}"]`).innerText();
+    // A light curve: the fit applies, the image panels do not, and it says why.
+    expect(await state('obsFitPanel')).toContain('closed');
+    expect(await state('obsPhotoPanel')).toContain(
+      'Not available: needs an image'
+    );
+    expect(await state('obsSkyPanel')).toContain('needs columns of RA and Dec');
+    // One click on the entry, one key to open: two input events.
+    await page.locator('#obsIndex a[href="#obsFitSum"]').click();
+    await expect(page.locator('#obsFitSum')).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page.locator('#obsFitPanel')).toHaveAttribute('open', '');
+    expect(await state('obsFitPanel')).toContain('open');
+    // The index names no limit and opens nothing by itself.
+    await expect(page.locator('#obsPhotoPanel')).toBeHidden();
+    await openFixture(page, 'tess-aperture');
+    expect(await state('obsPhotoPanel')).toContain('closed');
+    expect(await state('obsFitPanel')).toContain('Not available');
+  });
 });
