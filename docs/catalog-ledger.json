@@ -711,11 +711,13 @@
       "source": [
         "js/data/investigations/a-night-at-the-telescope.js",
         "js/data/investigations/depth/a-night-at-the-telescope.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/a-night-at-the-telescope.js",
         "js/data/investigations/es/a-night-at-the-telescope.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": [
@@ -796,7 +798,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "d8160ae358be9ed3dbdd4cef13bbae167d57a09666bbba4f273d8262eca2a42c"
+      "hash": "640ec13398e3e6ba6b1dcc6d9736f8f571432af545ef9c66da4e966c00d4ff66"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1715,11 +1717,13 @@
       "source": [
         "js/data/investigations/coordinates-and-time.js",
         "js/data/investigations/depth/coordinates-and-time.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/coordinates-and-time.js",
         "js/data/investigations/es/coordinates-and-time.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
@@ -1789,7 +1793,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "c53d3b75ace1ba7d9faadc7bb0166ce10981b6667ad78b57bcb1238ec2acf7d3"
+      "hash": "7838c3083223944e48948fc77a996401c2c84b05ec4a66f6842e5a00a35a2a06"
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -2668,12 +2672,14 @@
       "title": "From Photons to a Number",
       "source": [
         "js/data/investigations/depth/from-photons-to-a-number.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/from-photons-to-a-number.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/from-photons-to-a-number.js",
         "js/data/investigations/es/from-photons-to-a-number.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/photcalWidgets.js"],
@@ -2737,7 +2743,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "2fecb60396175b969a7c6cf1610a7634d21ba1ed5c009ba20425312a06fca424"
+      "hash": "1bd6e1b28e98b841a03958dd5f984eea3eaab2a2a2fd81dda37d48307148136a"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -8595,12 +8601,14 @@
       "title": "The Sky Background",
       "source": [
         "js/data/investigations/depth/the-sky-background.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/the-sky-background.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/the-sky-background.js",
         "js/data/investigations/es/the-sky-background.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/skyWidgets.js"],
@@ -8686,7 +8694,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "380124efc63a4271ab7b10229152293615869783dede6d89e5b50a1944d5cd76"
+      "hash": "47fe5ec956d409ce4733a695f5f299891c1f41c81ad15dd16b29219842647dd7"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -11587,12 +11595,14 @@
       "title": "Which Instrument for Which Question?",
       "source": [
         "js/data/investigations/depth/which-instrument-for-which-question.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/which-instrument-for-which-question.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/which-instrument-for-which-question.js",
         "js/data/investigations/es/which-instrument-for-which-question.js",
+        "js/data/investigations/from-photons-sequence.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js"],
@@ -11669,7 +11679,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "5dd60663a2125489b91d8fc47c21a557d556e1f958134c34637e9e7b47cf9146"
+      "hash": "3b54fbfff99627f8b77a43c31f25112fdd08180f0fde7c8ba76ceef0d3e1a2ec"
     },
     {
       "id": "investigation:which-kind-of-variable",

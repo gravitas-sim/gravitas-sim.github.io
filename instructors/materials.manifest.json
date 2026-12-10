@@ -23,8 +23,8 @@
       "notes": 120
     }
   },
-  "sourceFiles": 331,
-  "sourceDigest": "ab9a6b2959c0ead20b034daef4bb0d934ea14ffe1cf061ef315b626cf90f0a18",
+  "sourceFiles": 332,
+  "sourceDigest": "e5b4cc0f643c5246d2dd993eda6a83937dbd6d77a72f869a3f846a3cda10b629",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -224,6 +224,7 @@
     "js/data/investigations/exoplanet-sequence.js": "4326bd4755719e00c1be67b64bcf0117df9a833c4ccec14d622f8eb978d5a0aa",
     "js/data/investigations/exposure-sequence.js": "b6c8bc7d1fa662eae332f05508d294a9efeec0551b73e1b620ac65072e9eef9d",
     "js/data/investigations/extending-an-experiment.js": "8dfe71c6f5b23c75f0ba0406a4193018ce42536197638f51d701ebf89c440729",
+    "js/data/investigations/from-photons-sequence.js": "360d558e0b1f95d24ea8e1a62c5b61a3a7bfae5b4a74cba0623d61cb97d6ecba",
     "js/data/investigations/gaia-instructor.js": "72a097de4da2e914440d10ba91550ffd2c9001a19f8c89dcb5ed7617d9bf602d",
     "js/data/investigations/gaia-sequence.js": "2ce698823eaf5cf285a22cde89188224efb7aef5f9225b9d9d80bc3862558698",
     "js/data/investigations/goldilocks-question.js": "7ebe328468c96fdc9711350b99a925f727c6799d6611b5b5ade2b2f64bb627c9",
@@ -246,7 +247,7 @@
     "js/data/investigations/measuring-the-moon.js": "d675e7c4e87a868370d2b5b5487d2598512b3350d8f678ded2740efcba6650b2",
     "js/data/investigations/missing-mass.js": "34a5f6c5ec1376886dfb75cb367f70c0a1546cd4f36f9e4606350f91c88b8496",
     "js/data/investigations/observing-instructor.js": "591b66f3bdbefdd35e8bde99d66f949c2a051b906c38dfb01a0f300598f227e0",
-    "js/data/investigations/observing-sequence.js": "1444337edd1050c236f39ca586d2c54cfc558b3b08a4d05c72708302ede0cdac",
+    "js/data/investigations/observing-sequence.js": "1ffbdd7834c397e20040887ca272de374a71cd4a48af3395ad125b437b6cb03d",
     "js/data/investigations/occurrence-sequence.js": "bd7769d335afd2abf9b1ad7e086291e44553a610823506c408fcc1697a95061f",
     "js/data/investigations/orbital-energy.js": "5586b5fa115644fe28d0c4ea2f4eb52027be14de1ebd1c3e808e81c92505ca73",
     "js/data/investigations/phases-and-eclipses.js": "2edf136f66fc639f6558edcee9284c1ecad6d40171c8a360dcc2deb2b821d51d",
