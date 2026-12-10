@@ -261,12 +261,12 @@ try {
               <option value="turn" data-i18n="l3.pad.turn">turn the view</option>
               <option value="move" data-i18n="l3.pad.move">move the view</option>
             </select>
-            <button type="button" class="ui-button is-small" data-cam="-1,0"><span aria-hidden="true">&larr;</span></button>
-            <button type="button" class="ui-button is-small" data-cam="1,0"><span aria-hidden="true">&rarr;</span></button>
-            <button type="button" class="ui-button is-small" data-cam="0,1"><span aria-hidden="true">&uarr;</span></button>
-            <button type="button" class="ui-button is-small" data-cam="0,-1"><span aria-hidden="true">&darr;</span></button>
-            <button type="button" class="ui-button is-small" id="l3-pad-in" data-zoom="0.85" data-i18n-aria-label="l3.pad.in"><span aria-hidden="true">+</span></button>
-            <button type="button" class="ui-button is-small" id="l3-pad-out" data-zoom="1.1765" data-i18n-aria-label="l3.pad.out"><span aria-hidden="true">&minus;</span></button>
+            <button type="button" class="ui-button is-small" data-cam="-1,0" aria-label="Turn the view left"><span aria-hidden="true">&larr;</span></button>
+            <button type="button" class="ui-button is-small" data-cam="1,0" aria-label="Turn the view right"><span aria-hidden="true">&rarr;</span></button>
+            <button type="button" class="ui-button is-small" data-cam="0,1" aria-label="Turn the view up"><span aria-hidden="true">&uarr;</span></button>
+            <button type="button" class="ui-button is-small" data-cam="0,-1" aria-label="Turn the view down"><span aria-hidden="true">&darr;</span></button>
+            <button type="button" class="ui-button is-small" id="l3-pad-in" data-zoom="0.85" aria-label="Zoom in" data-i18n-aria-label="l3.pad.in"><span aria-hidden="true">+</span></button>
+            <button type="button" class="ui-button is-small" id="l3-pad-out" data-zoom="1.1765" aria-label="Zoom out" data-i18n-aria-label="l3.pad.out"><span aria-hidden="true">&minus;</span></button>
           </div>
           <p class="visually-hidden" id="l3-camera" role="status" aria-live="polite"></p>
           <p class="l3-readout" id="l3-clock" role="status" aria-live="polite"></p>

@@ -76,16 +76,19 @@ Moving both was tried first: four tests in three specs failed, and the blocks we
 | `precise-placement` | precise placement   | file     | `js/precisePlacement.js`                          | 1,731 |   743 |
 | `lesson`            | lesson engine       | file     | `js/investigationsLoader.js`                      | 11,503 | 3,455 |
 | `export`            | data export         | file     | `js/exportBridge.js`                              | 2,190 |   896 |
-| `lesson-finish`     | lesson engine       | file     | `js/investigationsLoader.js`                      | 3,565 | 1,119 |
+| `lesson-finish`     | lesson engine       | file (the second part of `lesson.html`) | `js/investigationsLoader.js` | 3,565 | 1,119 |
 | `lecture`           | Lecture Mode        | file     | `js/lecture.js`                                   | 3,820 | 1,249 |
 | `sound`             | start-up            | template | `js/ui.js`                                        | 2,708 | 1,142 |
-| `scenario-list`     | start-up            | template | `js/scenarioBrowser.js`                           | 2,311 |   880 |
+| `scenario-list`     | first press         | template | `js/scenarioBrowser.js`                           | 2,311 |   880 |
 | `bh-masses`         | start-up            | template | `js/ui.js`                                        |   784 |   370 |
 | `inspector`         | start-up            | template | `js/ui.js`                                        | 3,036 |   938 |
-| `tutorial`          | start-up            | template | `js/tutorial.js`                                  | 1,043 |   394 |
+| `tutorial`          | first press         | template | `js/tutorial.js`                                  | 1,043 |   394 |
 
-The start-up templates are unindented to save bytes, because every route that
-loads the application pays for them. The files keep their indentation and
+The scenario gallery and the tour are fetched on the first press of their
+buttons (`js/main.js`, `watchForPanel` in `js/instrumentGate.js`) and mount
+then; the lesson engine's two hosts share one file, `js/fragments/lesson.html`,
+split at the line `<!-- host: lesson-finish -->` (D-R4-REQ-02). The templates
+are unindented to save bytes, because the precache carries every one. The files keep their indentation and
 comments, which cost no route anything.
 
 ## Thresholds and measurements

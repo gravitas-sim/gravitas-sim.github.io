@@ -41,8 +41,11 @@ const EN_RESET = { ...own(EN), ...EN_LATE };
 const ES_RESET = { ...own(ES), ...ES_LATE };
 const SCENE = 'Reset the scene';
 const OVER = 'Start this investigation over';
-const lessonHtml = readFileSync('js/fragments/lesson.html', 'utf8');
-const finishHtml = readFileSync('js/fragments/lesson-finish.html', 'utf8');
+// One file, two hosts: the parts as the page mounts them.
+const [lessonHtml, finishHtml] = readFileSync(
+  'js/fragments/lesson.html',
+  'utf8'
+).split('<!-- host: lesson-finish -->');
 
 const lesson = {
   id: 'tides',

@@ -62,7 +62,7 @@ function build(letter) {
   import { LETTER } from './app.js';
   document.getElementById('from').textContent = LETTER;
   window.__moduleLetter = LETTER;
-  import('./offline.js').then(m => { window.__offline = m; return m.initOffline(); });
+  import('./offline.js').then(m => { window.__offline = m; return m.initOffline({ ready: () => (window.__toasts ??= []).push('offline.ready') }); });
 </script>
 </body></html>`,
     'app.js': `export const LETTER = '${letter}';\n`,
@@ -221,9 +221,15 @@ test.describe('a returning browser never mixes two revisions', () => {
     try {
       await page.goto(fixture.origin);
       await activated(page);
+      // The first install has finished, and the page says so once.
+      await expect
+        .poll(() => page.evaluate(() => window.__toasts ?? []))
+        .toEqual(['offline.ready']);
       await page.reload();
       await activated(page);
       expect(await revision(page)).toMatchObject({ shell: 'A', module: 'A' });
+      // A visit under the worker says nothing.
+      expect(await page.evaluate(() => window.__toasts ?? [])).toEqual([]);
     } finally {
       await fixture.close();
     }

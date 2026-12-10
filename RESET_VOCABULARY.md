@@ -37,7 +37,7 @@ because until the investigation closes they can come back.
   `#investigationResetWhy` says why (`reset.scene.none`); the button points at
   it with `aria-describedby`. It is on wherever there is anything to rebuild.
 - **The panel's More** holds `reset.restart` (tooltip `reset.restart.hint`).
-  Its dialog (`#investigationRestart`, `js/fragments/lesson-finish.html`) shows
+  Its dialog (`#investigationRestart`, `js/fragments/lesson.html`) shows
   the count (`reset.ask.count`, with `reset.ask.parts` for the split), says the
   scene resets too (`reset.ask.scene`), for an activity says its saved answers
   go too and the instructor's version does not change (`reset.ask.assigned`),

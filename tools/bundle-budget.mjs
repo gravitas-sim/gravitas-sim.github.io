@@ -178,7 +178,7 @@ const BUDGETS = [
   {
     id: 'deferred',
     label: 'Deferred JavaScript (lazy chunks, gzipped)',
-    limit: 3446.0,
+    limit: 3451.2,
     reason:
       'Jumped from 1369 KB to 2105 KB when three.js and Chart.js stopped being ' +
       'CDN requests and became bundled chunks. That is the point of the change ' +
@@ -860,7 +860,8 @@ const BUDGETS = [
       '\n\nThe small-body lessons (D-R4-391-CI-01): raised from 3443.6 to 3444.0 KB, the production build of the branch by CI (head 2aad36928): 3,526,652 bytes gzipped (3444.01 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised from 1457.8 to 1458.2 KB. The growth is the reworked lessons words and steps outside the start-up files. Under the standing approval of 2026-10-10.' +
       '\n\nThe deeper small-body steps (D-R4-874-CI-01): raised from 3444.0 to 3444.1 KB, the production build of the branch by CI (head 31ee34583): 3,526,679 bytes gzipped (3444.02 KB), rounded up to 0.1 KB, a grant of 0.1 KB with the cumulative cap raised from 1458.2 to 1458.3 KB. The growth is the helper that carries the opening position into the deeper steps, outside the start-up files. Under the standing approval of 2026-10-10.' +
       '\n\nThe small-body marks following the tier (D-R4-877-CI-02): raised from 3444.1 to 3444.5 KB, the production build of the branch by CI (head 136eea3e1): 3,527,124 bytes gzipped (3444.46 KB), rounded up to 0.1 KB, a grant of 0.4 KB with the cumulative cap raised from 1458.3 to 1458.7 KB. The growth is the low-tier words and drawing helpers outside the start-up files. Under the standing approval of 2026-10-10.' +
-      '\n\nThe audit fixes train (D-R4-AUDIT-CI-01): raised from 3444.5 to 3446.0 KB, the production build of the train by CI (head 07b1c998f): 3,528,609 bytes gzipped (3445.91 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised from 1458.7 to 1460.2 KB. The growth is the combined fixes of the train, which load outside the start-up files; no single item is itemised here because the train was measured as one build. Under the standing approval of 2026-10-10.',
+      '\n\nThe audit fixes train (D-R4-AUDIT-CI-01): raised from 3444.5 to 3446.0 KB, the production build of the train by CI (head 07b1c998f): 3,528,609 bytes gzipped (3445.91 KB), rounded up to 0.1 KB, a grant of 1.5 KB with the cumulative cap raised from 1458.7 to 1460.2 KB. The growth is the combined fixes of the train, which load outside the start-up files; no single item is itemised here because the train was measured as one build. Under the standing approval of 2026-10-10.' +
+      '\n\nThe start-up and offline fixes (D-R4-AUDIT-CI-03): raised from 3446.0 to 3451.2 KB, the production build of the second combined branch by CI (head 6ff3ba815): 3,533,941 bytes gzipped (3451.11 KB), rounded up to 0.1 KB, a grant of 5.2 KB with the cumulative cap raised from 1460.2 to 1465.4 KB. The growth is the tutorial, the scenario gallery and their mounting code, which moved out of the start-up files into lazy chunks (the initial download fell from 800.7 to 788.6 KB), and the offline readiness signal. Under the standing approval of 2026-10-10.',
   },
 ];
 

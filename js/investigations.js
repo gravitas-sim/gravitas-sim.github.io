@@ -2729,7 +2729,7 @@ export function initInvestigations({ signal } = {}) {
   els.finishBack?.addEventListener('click', closeFinish);
   const on = (id, fn) =>
     document.getElementById(id)?.addEventListener('click', fn);
-  // Starting over asks first (js/investigations/restart.js, lesson-finish.html).
+  // Starting over asks first (js/investigations/restart.js, lesson.html).
   const askRestart = () =>
     loadRestart().then(
       m => m.ask(restartHost),

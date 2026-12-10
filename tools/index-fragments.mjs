@@ -25,6 +25,9 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+/** Where a file's second host begins; the same line as js/investigationsLoader.js. */
+export const FINISH_MARKER = '<!-- host: lesson-finish -->';
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 /**
@@ -88,7 +91,7 @@ export const FRAGMENTS = [
   },
   {
     host: 'scenario-list',
-    family: 'start-up: scenario gallery',
+    family: 'scenario gallery (first press)',
     kind: 'template',
     owner: 'js/scenarioBrowser.js',
     name: 'SCENARIO_LIST_MARKUP',
@@ -98,6 +101,7 @@ export const FRAGMENTS = [
     host: 'lesson',
     family: 'lesson engine',
     kind: 'file',
+    part: 'start',
     owner: 'js/investigations.js',
     ids: [
       'investigationPanel',
@@ -115,9 +119,13 @@ export const FRAGMENTS = [
     ids: ['dataExport'],
   },
   {
+    // The second part of js/fragments/lesson.html (one file, one request;
+    // FINISH_MARKER in js/investigationsLoader.js splits it).
     host: 'lesson-finish',
     family: 'lesson engine',
     kind: 'file',
+    file: 'lesson',
+    part: 'finish',
     owner: 'js/investigations.js',
     ids: ['investigationFinish', 'investigationRestart'],
   },
@@ -147,7 +155,7 @@ export const FRAGMENTS = [
   },
   {
     host: 'tutorial',
-    family: 'start-up: guided tour',
+    family: 'guided tour (first press)',
     kind: 'template',
     owner: 'js/tutorial.js',
     name: 'TUTORIAL_MARKUP',
@@ -218,10 +226,16 @@ export const indexHtml = () =>
  */
 export function fragmentMarkup(entry) {
   if (entry.kind === 'file') {
-    return readFileSync(
-      path.join(ROOT, 'js', 'fragments', `${entry.host}.html`),
+    const text = readFileSync(
+      path.join(ROOT, 'js', 'fragments', `${entry.file ?? entry.host}.html`),
       'utf8'
     );
+    if (!entry.part) return text;
+    const at = text.indexOf(FINISH_MARKER);
+    if (at < 0) throw new Error(`${entry.file ?? entry.host}.html: no marker`);
+    return entry.part === 'finish'
+      ? text.slice(at + FINISH_MARKER.length)
+      : text.slice(0, at);
   }
   const src = readFileSync(path.join(ROOT, entry.owner), 'utf8');
   const m = new RegExp(`export const ${entry.name} = \`([^\`]*)\`;`).exec(src);

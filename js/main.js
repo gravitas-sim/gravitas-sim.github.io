@@ -13,13 +13,12 @@ import { watchForBench } from './experimentsBridge.js';
 import { watchForNotebook } from './notebookBridge.js';
 import { initLightCurve } from './lightCurve.js';
 import { initRadialVelocity } from './radialVelocity.js';
-import { initRotationCurve } from './instrumentGate.js';
+import { initRotationCurve, watchForPanel } from './instrumentGate.js';
 import { initAstrometry } from './astrometry.js';
 import { watchForPauseAtEvent } from './pauseAtEventBridge.js';
 import { initScenarioPanels } from './placement.js';
 import { initObservationLayout } from './observationLayout.js';
 import { initControls, setPlaying } from './controls.js';
-import { initTutorial } from './tutorial.js';
 import {
   initShare,
   hasSharedLink,
@@ -71,7 +70,6 @@ async function loadWelcome() {
   }
   return welcomeModule;
 }
-import { initScenarioBrowser } from './scenarioBrowser.js';
 import {
   initI18n,
   getLocale,
@@ -79,7 +77,7 @@ import {
   setLocale,
   t,
 } from './i18n/index.js';
-import { announce } from './notify.js';
+import { announce, offlineReady } from './notify.js';
 import { initI18nDom } from './i18n/dom.js';
 import { createDoubleTapRecognizer } from './bodyEffects.js';
 import { setRequestedLessonLocale } from './lessonLocale.js';
@@ -417,7 +415,15 @@ document.addEventListener('DOMContentLoaded', () => {
     resizeCanvas();
     // Controls own the theme, so they initialize before anything paints.
     initControls();
-    initTutorial();
+    // The tour and the gallery (below) are fetched on their first press.
+    watchForPanel({
+      buttonId: 'tutorialBtn',
+      load: async () => {
+        const mod = await import('./tutorial.js');
+        return { mod, fresh: mod.initTutorial() };
+      },
+      open: ({ mod, fresh }) => fresh && mod.openTutorial(),
+    });
     // Not init3DView(): that reaches three.js, 256KB from a CDN, for a panel
     // that starts closed. The bridge holds the button until it is pressed.
     watchFor3DView();
@@ -535,11 +541,22 @@ document.addEventListener('DOMContentLoaded', () => {
     // The gallery does not load scenarios itself: it hands the chosen key to
     // the one authoritative loader, the same one the front door's featured
     // cards use.
-    initScenarioBrowser({
-      onScenarioSelected: async key => {
-        const { loadScenarioByKey } = await import('./ui.js');
-        loadScenarioByKey(key, { record: true });
+    watchForPanel({
+      buttonId: 'loadScenarioBtn',
+      load: async () => {
+        const [mod] = await Promise.all([
+          import('./scenarioBrowser.js'),
+          import('./dialog.js'),
+        ]);
+        mod.initScenarioBrowser({
+          onScenarioSelected: async key => {
+            const { loadScenarioByKey } = await import('./ui.js');
+            loadScenarioByKey(key, { record: true });
+          },
+        });
+        return mod;
       },
+      open: mod => mod.openScenarioBrowser(),
     });
     // An assignment link names a lesson rather than a world, so it is checked
     // first and separately: the two fragments cannot be confused - a world's
@@ -582,7 +599,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // a lesson, not the first second of one.
       requestAnimationFrame(() => {
         import('./offline.js')
-          .then(m => m.initOffline())
+          .then(m => m.initOffline({ ready: offlineReady }))
           .catch(() => {
             /* offline support is an enhancement, not an error to report */
           });
