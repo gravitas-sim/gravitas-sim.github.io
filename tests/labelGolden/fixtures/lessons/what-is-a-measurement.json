@@ -8,28 +8,31 @@
     ["steps.the-standard-error.fields.0.unit","px"],
     ["steps.the-standard-error.fields.1.unit","px"],
     ["steps.a-position-with-an-error-bar.unit","px"],
-    ["steps.how-many-marks-by-hand.unit",""],
-    ["steps.twenty-marks.fields.0.unit","px"],
-    ["steps.twenty-marks.fields.1.unit",""],
+    ["steps.marks-for-a-target.fields.0.unit",""],
+    ["steps.marks-for-a-target.fields.1.unit","px"],
+    ["steps.marks-to-a-target.fields.0.unit","px"],
+    ["steps.marks-to-a-target.fields.1.unit","px"],
+    ["steps.marks-to-a-target.fields.2.unit",""],
     ["steps.reveal-the-truth.fields.0.unit","px"],
     ["steps.reveal-the-truth.fields.1.unit",""],
     ["steps.a-blurrier-star.fields.0.unit","px"],
     ["steps.a-blurrier-star.fields.1.unit","px"],
-    ["steps.a-pointer-offset.fields.0.unit","px"],
-    ["steps.a-pointer-offset.fields.1.unit",""]
+    ["steps.the-offset-pointer.fields.0.unit","px"],
+    ["steps.the-offset-pointer.fields.1.unit","px"],
+    ["steps.the-offset-pointer.fields.2.unit",""]
    ],
    "numbered": [
-    ["steps.twenty-marks.fields.0.label","Standard error of x, 20 marks"],
-    ["steps.twenty-marks.fields.1.label","How many times smaller than with 5 marks"],
-    ["steps.a-pointer-offset.fields.0.label","Standard error of x, 30 marks"]
+    ["steps.marks-to-a-target.fields.0.label","Standard error of x, 20 marks"],
+    ["steps.the-offset-pointer.fields.0.label","Mean x position, 30 marks"],
+    ["steps.the-offset-pointer.fields.1.label","Standard error of x, 30 marks"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.twenty-marks.fields.0.label","Error estándar de x, 20 marcas"],
-    ["steps.twenty-marks.fields.1.label","Cuántas veces menor que con 5 marcas"],
-    ["steps.a-pointer-offset.fields.0.label","Error estándar de x, 30 marcas"]
+    ["steps.marks-to-a-target.fields.0.label","Error estándar de x, 20 marcas"],
+    ["steps.the-offset-pointer.fields.0.label","Posición x media, 30 marcas"],
+    ["steps.the-offset-pointer.fields.1.label","Error estándar de x, 30 marcas"]
    ]
   }
  },
@@ -40,12 +43,6 @@
     "answer": "31.1",
     "tolerance": "0.1",
     "unit": "px"
-   },
-   {
-    "sid": "how-many-marks-by-hand",
-    "answer": "64",
-    "tolerance": "6",
-    "unit": ""
    }
   ],
   "decimals": []
@@ -59,8 +56,11 @@
    "the-standard-error": {
     "validate": {"calls":232,"distinct":2,"digest":"a7b28f3dd4af9551","samples":[null,{"level":"error","message":"Read the rows “Standard error of x” and “Standard error of y” with 5 marks."}]}
    },
-   "twenty-marks": {
-    "validate": {"calls":232,"distinct":2,"digest":"855876a6ea89aceb","samples":[null,{"level":"error","message":"Set “How many marks” to 20, read “Standard error of x”, then divide 0.36 by it."}]}
+   "marks-for-a-target": {
+    "validate": {"calls":232,"distinct":2,"digest":"819d0e5aeae1de3a","samples":[null,{"level":"error","message":"Divide the spread of one mark by the standard error you want, and square it. The frame allows 30 marks, so choose a count from 25 to 30 and set “How many marks” to it."}]}
+   },
+   "marks-to-a-target": {
+    "validate": {"calls":242,"distinct":2,"digest":"9581b1b584551677","samples":[null,{"level":"error","message":"Set “How many marks” to 20 and read “Standard error of x” first."}]}
    },
    "reveal-the-truth": {
     "validate": {"calls":232,"distinct":2,"digest":"91124f8d58ee80a6","samples":[null,{"level":"error","message":"Show the truth, then read “Error of the mean in x” and “That error in standard errors”, with 5 marks and the sign shown."}]}
@@ -68,8 +68,8 @@
    "a-blurrier-star": {
     "validate": {"calls":232,"distinct":2,"digest":"2690c5dc53c886ab","samples":[null,{"level":"error","message":"Set “Width of the star” to 8 pixels and “How many marks” to 5, then read the spread and the standard error of x."}]}
    },
-   "a-pointer-offset": {
-    "validate": {"calls":232,"distinct":2,"digest":"bf92831e794d7d7d","samples":[null,{"level":"error","message":"Set the offset to 1.0, the number of marks to 30 and show the truth, then read the two rows."}]}
+   "the-offset-pointer": {
+    "validate": {"calls":242,"distinct":2,"digest":"58a4c7047f9e625c","samples":[null,{"level":"error","message":"Set the offset to 1.0, the number of marks to 30 and show the truth, then read the three rows."}]}
    }
   },
   "es": "same"
