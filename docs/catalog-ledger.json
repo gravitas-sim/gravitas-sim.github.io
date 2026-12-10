@@ -621,8 +621,10 @@
       "source": [
         "js/data/investigations/a-binary-stars-orbit.js",
         "js/data/investigations/depth/a-binary-stars-orbit.js",
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -1782,8 +1784,10 @@
       "source": [
         "js/data/investigations/craters-by-size.js",
         "js/data/investigations/depth/craters-by-size.js",
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -1853,7 +1857,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "5afcc4a01aa2c5a9991e20c28cee837caaa8136e38d56a9319420e76d12aef0d"
+      "hash": "536e23bbd3e44060c07e5e93d9657da2f9f1aad78c68e1e486e394ea1ec92ae3"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3055,9 +3059,11 @@
       "title": "How Far Is That Star?",
       "source": [
         "js/data/investigations/depth/how-far-is-that-star.js",
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/how-far-is-that-star.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -4928,7 +4934,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "e02a1aa680ddcc74e8201979c79ba12e9841cef8819412c3f0f4a6dedb287b1e",
+      "hash": "97343698cdee7be9f97c15d333b37a1a05d0b790ed7e9e0cd514d333e643e915",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -9828,9 +9834,11 @@
       "format": "lesson",
       "title": "What a Crater Diameter Is Worth",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-a-crater-diameter-is-worth.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-a-crater-diameter-is-worth.js"
@@ -9898,7 +9906,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "b173c7c731138105010b8cd072e586cb56639e1689a47f7c2ec4f1f96c8afb32"
+      "hash": "25bfae2455d9e14ac2feb79628112da9ce04e8b4f2167c6382cb07acfb75f800"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -10036,9 +10044,11 @@
       "format": "lesson",
       "title": "What Does ± Claim?",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-does-plus-minus-claim.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-does-plus-minus-claim.js"
@@ -10100,7 +10110,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "265a77fe0f185f4cde6bfce75f1e664ff7ac127ff8b90be3cf1d4d5baebb2770"
+      "hash": "ab266a62fd8e15ba68bfb7dec59b7a3d4504ae6e259a063e79e653464cdf0859"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -10265,9 +10275,11 @@
       "format": "lesson",
       "title": "What Is a Measurement?",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-is-a-measurement.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-is-a-measurement.js"
@@ -10355,7 +10367,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "4657d264e046053f92165416575c3153cb875026ef0756a50f4a25794131b9f4"
+      "hash": "ccc8082bf221db9876ebd1cbcb2610cd2c4577f4625f7e315dec0228eaa06b1c"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -10363,9 +10375,11 @@
       "format": "lesson",
       "title": "What Is in This Field?",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-is-in-this-field.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-is-in-this-field.js"
@@ -10713,9 +10727,11 @@
       "format": "lesson",
       "title": "When the Method Must Refuse",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/when-the-method-must-refuse.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/when-the-method-must-refuse.js"
@@ -10777,7 +10793,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a288bf74ace621623ebc503f155ddbffd4e205cb221ba8c6d250d806037f2d84"
+      "hash": "33ed0b3c7a29a53f9ccce89c5ad74a6146f11b49d8047f19c8d1f79055745a7e"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -11053,9 +11069,11 @@
       "format": "lesson",
       "title": "Which Surface Is Older?",
       "source": [
+        "js/data/investigations/depth/measurement-claims.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/which-surface-is-older.js",
+        "js/data/investigations/measurement-claims.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/which-surface-is-older.js"
@@ -11128,7 +11146,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7d37a4633e612d86a7779439c2c48cd5d7de50fefef4a7b49fdf83589c584672"
+      "hash": "a27677be7018a24e2784d1ef29ad1832e953f854f3d65fdf0c9e64ba69c59311"
     },
     {
       "id": "investigation:who-gets-counted",

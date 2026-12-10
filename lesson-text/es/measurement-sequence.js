@@ -149,7 +149,7 @@ export const WHAT_IS_A_MEASUREMENT = {
         },
       ],
       hints: [
-        '¿Qué le hace una mancha más ancha al lugar donde cae una marca cuidadosa?',
+        '¿Qué hace una mancha más ancha con cada marca?',
       ],
       because: 'Más o menos el doble. La dispersión de una marca sigue el ancho de la mancha, así que el doble de ancho da más o menos el doble de dispersión, y el mismo número de marcas da una media que se conoce la mitad de bien. El paso siguiente lo mide.',
     },
@@ -554,7 +554,7 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
         },
       ],
       hints: [
-        'Mira la forma de los puntos alrededor de la recta en el gráfico.',
+        'Mira cómo se curvan los puntos respecto de la recta.',
       ],
       because: 'Mucho menor. Los puntos se curvan, y una curva puede seguirlos, así que las distancias bajan al tamaño de las barras de error o menos. El paso siguiente lo ajusta.',
     },

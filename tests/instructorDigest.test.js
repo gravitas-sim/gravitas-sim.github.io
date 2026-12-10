@@ -233,7 +233,8 @@ describe('the digest the derived closure produces', () => {
     // 324 after the Gaia lessons' instructor text moved into gaia-instructor.js: one new closure file beside gaia-sequence.js, which sits at its line ceiling; the lesson route stays byte-neutral.
     // 325: the direct-imaging lessons' guides (imaging-guides.js), moved out of imaging-sequence.js, which had reached its line ceiling.
     // 326: the observing closeout lessons' instructor content (observing-instructor.js), moved out of observing-sequence.js, which sits at its line ceiling.
-    expect(current.length).toBeLessThan(327);
+    // 328 after the measurement lessons moved into measurement-claims.js and depth/measurement-claims.js (D-R4-403-05): two files, the three lessons and their deeper steps, so the two sequence files stay under their line ceilings; no step, id or text changed.
+    expect(current.length).toBeLessThan(329);
     // 230 after the four variable-star investigations (Prompt 96): their shadows, deeper shadows and depth files;
     // 246 after the four cosmology investigations (Prompt 91).
     // 258 after the three calibration investigations (Prompt 86).
