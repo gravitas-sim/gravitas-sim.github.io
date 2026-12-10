@@ -31,7 +31,7 @@ const CASES = [
   },
   {
     id: 'the-shape-of-expansion',
-    sid: 'the-best-fit',
+    sid: 'compare-with-the-printed-fit',
     row: /Best-fit matter density/i,
     rowEs: /Densidad de materia del mejor ajuste/i,
   },

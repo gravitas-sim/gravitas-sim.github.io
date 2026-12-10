@@ -5,21 +5,30 @@
    "units": [
     ["steps.the-near-sample.fields.1.unit","Mpc"],
     ["steps.the-whole-strip.fields.1.unit","Mpc"],
+    ["steps.densities-and-counts.fields.4.unit","%"],
+    ["steps.densities-and-counts.fields.5.unit","%"],
     ["steps.the-density-ratio.unit",""],
     ["steps.the-volume-of-a-shell.unit",""],
+    ["steps.how-far-can-it-be-seen.fields.0.unit","mag"],
+    ["steps.how-far-can-it-be-seen.fields.1.unit","Mpc"],
+    ["steps.the-fainter-galaxy.unit",""],
     ["steps.how-much-brighter.unit",""],
     ["steps.that-in-magnitudes.unit","mag"]
    ],
    "numbered": [
-    ["steps.the-thinning.fields.0.label","At 100 to 125 Mpc"],
-    ["steps.the-thinning.fields.1.label","At 300 to 325 Mpc"]
+    ["steps.densities-and-counts.fields.0.label","Density at 100 to 125 Mpc"],
+    ["steps.densities-and-counts.fields.1.label","Galaxies counted at 100 to 125 Mpc"],
+    ["steps.densities-and-counts.fields.2.label","Density at 300 to 325 Mpc"],
+    ["steps.densities-and-counts.fields.3.label","Galaxies counted at 300 to 325 Mpc"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.the-thinning.fields.0.label","A 100 a 125 Mpc"],
-    ["steps.the-thinning.fields.1.label","A 300 a 325 Mpc"]
+    ["steps.densities-and-counts.fields.0.label","Densidad de 100 a 125 Mpc"],
+    ["steps.densities-and-counts.fields.1.label","Galaxias contadas de 100 a 125 Mpc"],
+    ["steps.densities-and-counts.fields.2.label","Densidad de 300 a 325 Mpc"],
+    ["steps.densities-and-counts.fields.3.label","Galaxias contadas de 300 a 325 Mpc"]
    ]
   }
  },
@@ -35,6 +44,12 @@
     "sid": "the-volume-of-a-shell",
     "answer": "5807",
     "tolerance": "40",
+    "unit": ""
+   },
+   {
+    "sid": "the-fainter-galaxy",
+    "answer": "0.316",
+    "tolerance": "0.01",
     "unit": ""
    },
    {
@@ -64,8 +79,11 @@
    "the-clumping": {
     "validate": {"calls":97,"distinct":2,"digest":"ac4313c255a821cf","samples":[null,{"level":"error","message":"With z ≤ 0.12, read “Variance over mean of counts in cells (1 for no clustering)”."}]}
    },
-   "the-thinning": {
-    "validate": {"calls":232,"distinct":2,"digest":"803417941fe36ab8","samples":[null,{"level":"error","message":"With the whole strip, read “Galaxies per 10^6 cubic Mpc, 100 to 125 Mpc” and “… 300 to 325 Mpc”."}]}
+   "densities-and-counts": {
+    "validate": {"calls":242,"distinct":59,"digest":"3fa31056362c08b1","samples":[null,{"level":"error","message":"That is the scatter of the count, in galaxies. As a share of the count it is 100 ÷ √N percent: divide by N and multiply by 100."},{"level":"ok","message":"Near: -1.5 galaxies per million cubic megaparsecs from -1.5 galaxies (-1.5 percent). Far: -1.5 from -1.5 (-1.5 percent). The far shell is 1 times thinner, and the counts’ scatter together is about 2 percent: a fall this large is not an accident of counting. What makes it fall is not in these numbers yet."},{"level":"ok","message":"Near: 0 galaxies per million cubic megaparsecs from 0 galaxies (0 percent). Far: 0 from 0 (0 percent). The far shell is NaN times thinner, and the counts’ scatter together is about 0 percent: a fall this large is not an accident of counting. What makes it fall is not in these numbers yet."},{"level":"error","message":"The scatter of a count N is √N, which is 44.4 percent of N = 5.076 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 68.1 percent of N = 2.158 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 220.3 percent of N = 0.206 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 22.5 percent of N = 19.8 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 450.8 percent of N = 0.0492 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 157.5 percent of N = 0.4032 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 25 percent of N = 16.05 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 20.9 percent of N = 22.95 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 100 percent of N = 1 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 26.7 percent of N = 14.0504 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 16.7 percent of N = 35.7467 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 62.7 percent of N = 2.54417 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 75.1 percent of N = 1.77208 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 151.5 percent of N = 0.435693 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 143.2 percent of N = 0.487976 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 1825.7 percent of N = 0.003 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 94.5 percent of N = 1.12 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 64.8 percent of N = 2.38 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 71 percent of N = 1.98473 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 1725.2 percent of N = 0.00336 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 15.8 percent of N = 40.0363 when written as 100 ÷ √N. Check the far shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 100 percent of N = 0.999997 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 100 percent of N = 0.999994 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 57735.1 percent of N = 0.00000299999 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 54554.6 percent of N = 0.00000335999 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 100 percent of N = 1.00001 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 57735 percent of N = 0.000003 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 54554.5 percent of N = 0.00000336 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 63.2 percent of N = 2.5 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 59.8 percent of N = 2.8 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 166.7 percent of N = 0.36 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 129099.4 percent of N = 6e-7 when written as 100 ÷ √N. Check the near shell’s figure against its own count."},{"level":"error","message":"The scatter of a count N is √N, which is 121987.5 percent of N = 6.72e-7 when written as 100 ÷ √N. Check the near shell’s figure against its own count."}]}
+   },
+   "how-far-can-it-be-seen": {
+    "validate": {"calls":232,"distinct":2,"digest":"ecad72232ac7b7a9","samples":[null,{"level":"error","message":"That absolute magnitude is outside the range of galaxies. Brighter is more negative: choose a value between about −16 and −22."}]}
    }
   },
   "es": "same"

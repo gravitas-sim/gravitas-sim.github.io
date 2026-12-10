@@ -86,7 +86,11 @@ export const EN_COSMOLOGY = {
     'Variance over mean of counts in cells (1 for no clustering)',
   'cosW.w.row.near': 'Galaxies per 10^6 cubic Mpc, 100 to 125 Mpc',
   'cosW.w.row.far': 'Galaxies per 10^6 cubic Mpc, 300 to 325 Mpc',
+  'cosW.w.row.nearN': 'Galaxies counted, 100 to 125 Mpc',
+  'cosW.w.row.farN': 'Galaxies counted, 300 to 325 Mpc',
+  'cosW.w.row.nearV': 'Variance over mean, 100 to 125 Mpc',
+  'cosW.w.row.farV': 'Variance over mean, 300 to 325 Mpc',
   'cosW.w.row.how': 'How to read it',
   'cosW.w.value.how':
-    'Galaxies gather into walls and voids. The survey sees only galaxies brighter than a limit, so far away it counts only the brightest and the density falls: that thinning is a selection effect, not a void.',
+    'Galaxies gather into walls and voids. The survey sees only galaxies brighter than a limit, so far away it counts only the brightest, and that alone makes the density it finds fall with distance. This strip holds no brightness for each galaxy, so it cannot say how much of a fall is real structure.',
 };

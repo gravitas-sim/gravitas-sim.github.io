@@ -118,6 +118,7 @@ export const TEACH_LEDGER = {
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
   'the-limit': { decision: true },
+  'the-shape-of-expansion': { decision: true },
   'the-sun-through-the-year': { decision: true },
   'the-suns-power': { decision: true },
   'the-turning-sky': { decision: true },
@@ -148,6 +149,7 @@ export const TEACH_LEDGER = {
   'what-is-a-gravitational-wave': { decision: true },
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
+  'where-galaxies-live': { decision: true },
   'which-surface-is-older': { decision: true },
   'why-venus-is-hot': { decision: true },
 };
