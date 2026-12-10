@@ -33,11 +33,11 @@ import {
 import { INVESTIGATIONS } from '../js/data/investigations.js';
 import { SEQUENCES } from '../js/data/investigations/sequences.js';
 import OBSERVING, {
-  INSTRUCTOR,
   SHADOWS,
   DEPTH,
   DEPTH_ES,
 } from '../js/data/investigations/observing-sequence.js';
+import { INSTRUCTOR } from '../js/data/investigations/observing-instructor.js';
 import { LESSON_BANDS } from '../js/data/instructorTimeBands.js';
 import { getInstrument } from '../js/instruments/index.js';
 
