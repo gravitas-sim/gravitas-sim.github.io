@@ -314,9 +314,11 @@ describe('the service worker manifest is current', () => {
     // closeout lessons, split out of observing-sequence.js; it is not a lesson.
     // measurement-claims.js holds three lessons moved out of measurement-sequence.js,
     // which re-exports them; like the other sequence modules it is not one lesson.
+    // measurement-images.js likewise holds the image lessons moved out of
+    // measurement-sequence.js; it is a sequence module, not one lesson.
     const bodies = lessons.filter(
       p =>
-        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims)\.js$/.test(
+        !/\/(manifest|manifest\.es|summaries|summaries\.es|registry|loaders|i18n|catalog|browse|browseData|discovery|sequences|provenance|stellar-activity-guides|observing-instructor|measurement-claims|measurement-images)\.js$/.test(
           p
         )
     );
@@ -344,7 +346,7 @@ describe('the service worker manifest is current', () => {
     expect(manifest).toContain('__GRAVITAS_LOCALE_WARM');
     expect(
       (manifest.match(/investigations\/es\/[a-z0-9-]+\.js/g) || []).length
-    ).toBe(MANIFEST.length + 3); // plus the three shared Spanish files (D-R10-67, D-R10-74, D-R10-81)
+    ).toBe(MANIFEST.length + 4); // plus the four shared Spanish files (D-R10-67, D-R10-74, D-R10-81, es/measurement-images.js)
   });
 
   test('it leaves out the downloads and the document pages', async () => {
