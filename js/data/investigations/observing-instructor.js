@@ -1,6 +1,6 @@
 // The instructor content of the observing closeout investigations: moved out of
-// observing-sequence.js, which sits at its line ceiling, and re-exported from it
-// (the instructor modules still read INSTRUCTOR from the sequence file).
+// observing-sequence.js, which sits at its line ceiling. Only the instructor modules
+// (js/data/instructor*.js) import it, so it stays off the student lesson route.
 
 // =============================================================================
 // Instructor content

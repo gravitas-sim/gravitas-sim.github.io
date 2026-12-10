@@ -3096,8 +3096,8 @@ export const FROM_PHOTONS_TO_A_NUMBER_DEEPER_ES = {
 };
 
 // The instructor content (guides, flows, expectations, time bands) is in
-// observing-instructor.js and re-exported here.
-export { INSTRUCTOR } from './observing-instructor.js';
+// observing-instructor.js, which only the instructor modules import: it is not
+// on the student lesson route.
 
 /** The Spanish shadows by lesson id (what instructorLocale.js spreads). */
 export const SHADOWS = {
