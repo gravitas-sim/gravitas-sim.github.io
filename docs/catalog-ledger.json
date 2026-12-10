@@ -5688,7 +5688,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Revised under register D-R4-407-01 to -03: the frame check is now an estimate, a reading and a judgment; predict-the-limit and what-the-plan-leaves-out lose the answer and the content of the warning from their hints; the Sun stage is replaced by a quiet canvas. cannot-be-reached is kept as it is (301's 'about 25 times' stands). Walk: the three central steps of the lesson were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish and the frame step was driven through the estimate, both readings and the judgment; no device and no screen reader was used.",
+      "reason": "Revised under register D-R4-407-01 and -02: the frame check is now an estimate, a reading and a judgment; predict-the-limit and what-the-plan-leaves-out lose the answer and the content of the warning from their hints; the Sun stage is replaced by a quiet canvas. cannot-be-reached is kept as it is (301's 'about 25 times' stands). Walk: the three central steps of the lesson were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish and the frame step was driven through the estimate, both readings and the judgment; no device and no screen reader was used.",
       "step_revisions": [
         {
           "sid": "on-the-frame",
@@ -5713,7 +5713,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "13d8cb809419e78c0b75794b7555bb91b4cab28bbdb2cc59b871f335c1b5613d"
     },
     {
       "id": "investigation:planet-or-not",
@@ -7921,7 +7921,7 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R4-407-03",
+          "ref": "D-R4-407-04",
           "owner": 407,
           "note": "the-moon-up-hours' typed hour counts are replaced by a choice; the lesson still uses the night planner's synthetic January 2025 nights and says no Moon geometry beyond what the planner models."
         }
@@ -7950,7 +7950,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Revised under register D-R4-407-04 to -06: the aperture is a decision within the control's own range (0.5 to 2.5, which is wider than the audit inferred), the moon cost on a faint and a bright star is predicted first, the night is chosen, and the magnitude arithmetic with every number in the body is reduced to one hand step. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish and the aperture step was driven through two radii; the depth step choose-the-night and the moon predict-to-measure pair were not driven through the browser; no device and no screen reader was used.",
+      "reason": "Revised under register D-R4-407-03 and -04: the aperture is a decision within the control's own range (0.5 to 2.5, which is wider than the audit inferred), the moon cost on a faint and a bright star is predicted first, the night is chosen, and the magnitude arithmetic with every number in the body is reduced to one hand step. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish and the aperture step was driven through two radii; the depth step choose-the-night and the moon predict-to-measure pair were not driven through the browser; no device and no screen reader was used.",
       "step_revisions": [
         {
           "sid": "sky-in-the-aperture",
@@ -7992,7 +7992,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "8251c4646b22c52ba5ec7b88525650fbd6fe2366e6ee609574a8149efafe6f6d"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -10526,7 +10526,7 @@
       "limits": null,
       "open_items": [
         {
-          "ref": "D-R4-407-07",
+          "ref": "D-R4-407-06",
           "owner": 407,
           "note": "the-field still asks for a division of two areas printed in its body (11.7 frames); the page does not yet divide them. a-big-galaxy and the-wrong-wavelength keep the library's field and receiver values in their options, which the planner does not show."
         }
@@ -10555,7 +10555,7 @@
       ],
       "editorial": "REVISED",
       "redesign": "REVISED",
-      "reason": "Revised under register D-R4-407-07 to -09: the survey speed (outcome B, KEEP) is computed from the student's own runs, the hints and the bodies lose the values they gave, how-much-longer's worked text lists the inputs that differ, and the free-text question becomes three questions with a named instrument and deciding property. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish; the depth steps were not driven through the browser; no device and no screen reader was used.",
+      "reason": "Revised under register D-R4-407-05 and -06: the survey speed (outcome B, KEEP) is computed from the student's own runs, the hints and the bodies lose the values they gave, how-much-longer's worked text lists the inputs that differ, and the free-text question becomes three questions with a named instrument and deciding property. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish; the depth steps were not driven through the browser; no device and no screen reader was used.",
       "step_revisions": [
         {
           "sid": "your-own-question",
@@ -10588,7 +10588,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "71ef2d8ba7949a60b23c94018cdca661c63bc80bb0b72cc319e49e281210079f"
     },
     {
       "id": "investigation:which-kind-of-variable",
