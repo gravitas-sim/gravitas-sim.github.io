@@ -148,7 +148,7 @@ compare a number the student committed with the one they read.
 | what-is-it-made-of | 1 | 0 |
 | how-many-earths | 1 | 0 |
 | how-far-and-how-sure | 1 | 0 |
-| what-gaia-does-not-see | 1 | 0 |
+| what-gaia-does-not-see | 2 | 0 |
 | the-metallicity-term | 1 | 0 |
 | the-clock-that-drifts | 1 | 0 |
 | deep-or-wide | 1 | 0 |

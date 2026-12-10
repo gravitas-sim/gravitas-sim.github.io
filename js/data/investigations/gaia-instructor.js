@@ -264,7 +264,7 @@ const BANDS = {
   },
   'what-gaia-does-not-see': {
     core: 'short',
-    quantitative: 'medium',
+    quantitative: 'short',
     advanced: 'medium',
   },
 };

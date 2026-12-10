@@ -639,7 +639,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     'what-the-pack-already-cut': {
       title: 'Un corte hecho antes de ver los datos',
-      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta lección no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
+      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta investigación no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
       prompt: '¿Qué te dice eso de una muestra de un catálogo?',
       options: [
         'El paquete no es de Gaia',
@@ -655,7 +655,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     'a-pack-that-gives-no-distance': {
       title: 'Un paquete que no da distancia',
-      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta lección; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
+      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta investigación; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
       prompt: '¿Por qué no se toma ninguna distancia de ella?',
       options: [
         'Sus estrellas están demasiado cerca para la paralaje',

@@ -1430,7 +1430,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       kind: 'choice',
       title: 'A cut made before you saw the data',
       body: `The dataset’s own query held 1,048 stars brighter than G = 17.5 in the field and kept the 993 with RUWE below 1.4: it
-             had already dropped 55. This lesson does not show those 55 stars, only the figures quoted here. The panel’s
+             had already dropped 55. This investigation does not show those 55 stars, only the figures quoted here. The panel’s
              RUWE slider starts at 1.4, so it does nothing there; moving it to 1.1 removes 168 more.`,
       prompt: 'What does that tell you about a catalog sample?',
       options: [
@@ -1456,7 +1456,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER = {
       title: 'A dataset that gives no distance',
       body: `Gravitas holds a second Gaia sample, stars near the Sun with radial velocities, but its parallaxes are
              rounded to 0.02 mas. Neither that 1,570-star sample nor the synthetic check of its rounding is shown in this
-             lesson; the figures here are quoted. In that check, 80 percent of the stars were rounded by more than a tenth
+             investigation; the figures here are quoted. In that check, 80 percent of the stars were rounded by more than a tenth
              of their parallax error (the largest rounding was 0.00999 mas). The panel does not use it.`,
       prompt: 'Why is no distance taken from it?',
       options: [
@@ -2199,7 +2199,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     {
       title: 'Un corte hecho antes de ver los datos',
-      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta lección no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
+      body: `La consulta del propio paquete tenía 1.048 estrellas más brillantes que G = 17,5 en el campo y conservó las 993 con RUWE menor que 1,4: ya había descartado 55. Esta investigación no muestra esas 55 estrellas, solo las cifras citadas aquí. El deslizador de RUWE del panel empieza en 1,4, así que ahí no hace nada; llevarlo a 1,1 quita 168 más.`,
       prompt: '¿Qué te dice eso de una muestra de un catálogo?',
       options: [
         'El paquete no es de Gaia',
@@ -2215,7 +2215,7 @@ export const WHAT_GAIA_DOES_NOT_SEE_DEEPER_ES = {
     },
     {
       title: 'Un paquete que no da distancia',
-      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta lección; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
+      body: `Gravitas tiene una segunda muestra de Gaia, estrellas cercanas al Sol con velocidades radiales, pero sus paralajes están redondeadas a 0,02 mas. Ni esa muestra de 1.570 estrellas ni la comprobación sintética de su redondeo se muestran en esta investigación; las cifras se citan. En esa comprobación, el 80 por ciento de las estrellas se redondeó en más de una décima de su error de paralaje (el mayor redondeo fue 0,00999 mas). El panel no la usa.`,
       prompt: '¿Por qué no se toma ninguna distancia de ella?',
       options: [
         'Sus estrellas están demasiado cerca para la paralaje',

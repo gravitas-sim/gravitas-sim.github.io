@@ -316,10 +316,6 @@
           "tier": "never"
         },
         {
-          "path": "/js/data/investigations/gaia-sequence.js",
-          "tier": "never"
-        },
-        {
           "path": "/js/data/investigations/imaging-sequence.js",
           "tier": "never"
         },
