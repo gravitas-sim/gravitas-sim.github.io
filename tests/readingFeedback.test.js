@@ -695,6 +695,7 @@ describe('the generated ladder', () => {
     expect(given).toEqual([]);
     expect(measure).toBeGreaterThan(400);
     // 200 after numeric steps in the observing lessons became decision steps; the floor is the measured count.
-    expect(numeric).toBeGreaterThanOrEqual(200);
+    // 195 after five numeric steps in the lensing lessons became decision steps (D-R4-400-01, D-R4-T4-CI-17).
+    expect(numeric).toBeGreaterThanOrEqual(195);
   });
 });
