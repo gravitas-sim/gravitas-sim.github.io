@@ -22,12 +22,6 @@ import { MEASURING_THE_MOON } from './measuring-the-moon.js';
 
 export { MEASURING_THE_MOON };
 
-/** A placeholder star on the canvas: a display; the instrument is where the picture is. */
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
-};
 /** The marking instrument; `start` is where it opens when that differs from the state the step checks (D-R4-320-01). */
 const FM = (values = {}, hide = ['offset', 'truth'], start = null) => ({
   id: 'frame-marks',
@@ -1463,15 +1457,17 @@ export const WHEN_THE_METHOD_MUST_REFUSE = {
 // The image investigations (Prompt 191): three more lessons in this file, on the
 // image-measurement instruments (js/imagingWidgets.js). Same rules as above.
 // -----------------------------------------------------------------------------
-const SP = (values = {}, hide = ['zero']) => ({
+const SP = (values = {}, hide = ['zero'], start = null) => ({
   id: 'star-parallax',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
-const BO = (values = {}, hide = ['plx']) => ({
+const BO = (values = {}, hide = ['plx'], start = null) => ({
   id: 'binary-orbit',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
 
 // -----------------------------------------------------------------------------
@@ -1493,6 +1489,25 @@ export const HOW_FAR_IS_THAT_STAR = {
   prerequisites: ['what-does-plus-minus-claim'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'six-epochs': {
+      to: 'fewest-epochs',
+      release: '3.1',
+      was: {
+        en: 'Choose 6 epochs with parallax and motion and say what the tool reports: it gives no parallax below eight epochs.',
+        es: 'Elegir 6 épocas con paralaje y movimiento y decir qué informa la herramienta: no da paralaje con menos de ocho épocas.',
+      },
+    },
+    'how-many-sigma': {
+      to: 'the-parallax-error-share',
+      release: '3.1',
+      was: {
+        en: 'Divide the parallax by its uncertainty, both from the panel with 14 epochs.',
+        es: 'Dividir el paralaje entre su incertidumbre, ambos del panel con 14 épocas.',
+      },
+    },
+  },
   objectives: [
     'Say why a shift between two positions is not a distance, and what a two-epoch shift assumes',
     'Say why a straight proper motion cannot describe a star that has a parallax, and read the chi-square that says so',
@@ -1502,7 +1517,6 @@ export const HOW_FAR_IS_THAT_STAR = {
   steps: [
     {
       sid: 'fourteen-positions',
-      stage: STAGE,
       type: 'read',
       title: 'One star, fourteen dates',
       body: `A star&rsquo;s position on the sky has been measured at fourteen dates over
@@ -1519,7 +1533,6 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       sid: 'predict-the-shift',
-      stage: STAGE,
       type: 'predict',
       reveal: 'the-shift',
       title: 'Does a shift give a distance?',
@@ -1540,20 +1553,22 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       sid: 'the-shift',
-      stage: STAGE,
       type: 'measure',
       title: 'The shift, first to last',
       body: `Set <strong>What to fit</strong> to the two-epoch shift and use all 14 epochs, so
              the shift is from the first position to the last. Read the size of the shift
              and the rate it would be if it were all motion.`,
       fields: [
-        { id: 'sep', label: 'Size of the shift', unit: 'mas', want: '549' },
-        {
-          id: 'rate',
-          label: 'Rate if it were all motion, in arcseconds a year',
-          unit: '',
-          want: '0.287',
-        },
+        TAKE('sep', 'Size of the shift', 'sep', { unit: 'mas', want: '549' }),
+        TAKE(
+          'rate',
+          'Rate if it were all motion, in arcseconds a year',
+          'rate',
+          {
+            unit: '',
+            want: '0.287',
+          }
+        ),
       ],
       validate: v => {
         if (![v.sep, v.rate].every(Number.isFinite)) return null;
@@ -1570,11 +1585,10 @@ export const HOW_FAR_IS_THAT_STAR = {
             'Choose the two-epoch shift with 14 epochs, then read “Size of the shift” and “Rate if it were all motion”.',
         };
       },
-      tool: SP({ fit: 0, n: 14 }),
+      tool: SP({ fit: 0, n: 14 }, undefined, { fit: 0, n: 6 }),
     },
     {
       sid: 'predict-a-straight-line',
-      stage: STAGE,
       type: 'predict',
       reveal: 'a-straight-line-fails',
       title: 'Does a straight line describe the path?',
@@ -1589,7 +1603,7 @@ export const HOW_FAR_IS_THAT_STAR = {
       ],
       answer: 1,
       hints: [
-        'The loop is about 60 mas across. How large is the error of one position?',
+        'Next you fit it yourself. In the panel, the rows that start “Chi-square” and “Residuals” say how well a model describes the positions.',
       ],
       because:
         'It will not. The loop is about fifteen times the 4 mas error of one position, so every position that is off the line is off it by a lot. A model that cannot make a loop cannot describe a star that makes one.',
@@ -1597,15 +1611,17 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       sid: 'a-straight-line-fails',
-      stage: STAGE,
       type: 'measure',
       title: 'The straight line, judged',
       body: `Set <strong>What to fit</strong> to the proper motion, with 14 epochs. Read the
              chi-square of the fit and its degrees of freedom: 28 numbers (14 positions in
              two coordinates) less the four the line has.`,
       fields: [
-        { id: 'chi2', label: 'Chi-square of the fit', unit: '', want: '1576' },
-        { id: 'dof', label: 'Degrees of freedom', unit: '', want: '24' },
+        TAKE('chi2', 'Chi-square of the fit', 'chi2', {
+          unit: '',
+          want: '1576',
+        }),
+        TAKE('dof', 'Degrees of freedom', 'dof', { unit: '', want: '24' }),
       ],
       validate: v => {
         if (![v.chi2, v.dof].every(Number.isFinite)) return null;
@@ -1622,29 +1638,29 @@ export const HOW_FAR_IS_THAT_STAR = {
             'Choose the proper motion with 14 epochs, then read “Chi-square of the fit” and “Degrees of freedom”.',
         };
       },
-      tool: SP({ fit: 1, n: 14 }),
+      tool: SP({ fit: 1, n: 14 }, undefined, { fit: 1, n: 6 }),
     },
     {
       sid: 'the-parallax',
-      stage: STAGE,
       type: 'measure',
       title: 'Parallax and motion together',
       body: `Set <strong>What to fit</strong> to parallax and motion, with 14 epochs. Read the
              parallax, its uncertainty and the distance.`,
       fields: [
-        { id: 'p', label: 'Parallax, relative', unit: 'mas', want: '60.3' },
+        TAKE('p', 'Parallax, relative', 'parallax', {
+          unit: 'mas',
+          want: '60.3',
+        }),
         {
           id: 'sigma',
           label: 'Uncertainty of the parallax',
           unit: 'mas',
           want: '1.5',
         },
-        {
-          id: 'd',
-          label: 'Distance, 1 over the parallax',
+        TAKE('d', 'Distance, 1 over the parallax', 'distance', {
           unit: 'pc',
           want: '16.6',
-        },
+        }),
       ],
       validate: v => {
         if (![v.p, v.sigma, v.d].every(Number.isFinite)) return null;
@@ -1665,30 +1681,28 @@ export const HOW_FAR_IS_THAT_STAR = {
             'Choose parallax and motion with 14 epochs, then read “Parallax, relative”, its uncertainty and “Distance, 1 over the parallax”.',
         };
       },
-      tool: SP({ fit: 2, n: 14 }),
+      tool: SP({ fit: 2, n: 14 }, undefined, { fit: 2, n: 8 }),
     },
     {
       sid: 'what-the-interval-says',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What the interval says',
-      body: `The tool gives the distance as 16.59 pc, with a 68 percent interval of 16.18
-             to 17.02 pc and a 95 percent interval of 15.80 to 17.45 pc. The parallax
-             has an uncertainty of 1.53 mas.`,
+      body: `Read the distance in the panel, with its 68 percent interval and its 95
+             percent interval, and the parallax with its uncertainty.`,
       prompt: 'Which sentence does the result support?',
       options: [
-        'The star is 16.59 pc away, exactly',
-        'If the reference stars have no parallax of their own, the distance is about 16.6 pc, and repeating the measurement would give an interval that holds the true distance about two times in three',
-        'The star is certainly between 16.18 and 17.02 pc',
-        'The star is 16.59 pc away, plus or minus 1.53 pc',
+        'The star is at the distance the panel gives, exactly',
+        'If the reference stars have no parallax of their own, the distance is about the middle of the 68 percent interval, and repeating the measurement would give an interval that holds the true distance about two times in three',
+        'The star is certainly inside the 68 percent interval',
+        'The star is at the distance the panel gives, plus or minus the uncertainty of the parallax in parsecs',
       ],
       answer: 1,
       misconceptions: [
         {
           id: 'exact',
           option: 0,
-          say: 'One over the parallax is the middle of an interval and not an exact distance: with an error on the parallax, the distance has one too, and it is not even symmetric.',
+          say: 'One over the parallax is the middle of an interval and not an exact distance: with an error on the parallax, the distance has one too, and it is not even symmetric. Compare how far the interval reaches on each side of the distance.',
         },
         {
           id: 'certain',
@@ -1698,52 +1712,70 @@ export const HOW_FAR_IS_THAT_STAR = {
         {
           id: 'mixed-units',
           option: 3,
-          say: 'The 1.53 is the uncertainty of the parallax, in milliarcseconds. The distance’s own interval comes from 1 over the ends of the parallax’s, and is not 1.53 parsecs.',
+          say: 'The uncertainty of the parallax is in milliarcseconds. The distance’s own interval comes from 1 over the ends of the parallax’s, and is not the same number in parsecs.',
         },
       ],
       hints: [
-        'An interval says what repeats would do, and the frame the parallax is measured in matters.',
+        'Look in the panel at the line that says what the parallax is relative to, and at what an interval promises about repeats.',
       ],
       because:
         'The interval is a statement about repeats of the measurement, as in What Does ± Claim?, and about the frame: the parallax is relative to the reference stars, so the distance is never smaller than the true one if they have a parallax of their own.',
       tool: SP({ fit: 2, n: 14 }),
     },
     {
-      sid: 'six-epochs',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Only six epochs',
-      body: `Set <strong>Epochs used</strong> to 6, and keep parallax and motion. The
-             first six epochs cover 0.74 of a year.`,
-      prompt: 'What does the tool report?',
-      options: [
-        'A parallax of the same size, with a larger error bar',
-        'Not constrained: a parallax needs at least eight epochs that sample the Earth’s orbit, so it gives no number',
-        'A parallax of zero, because the loop is not complete',
-        'The proper motion, relabeled as a parallax',
+      sid: 'fewest-epochs',
+      type: 'measure',
+      title: 'The fewest epochs that give a parallax',
+      body: `Keep <strong>What to fit</strong> at parallax and motion. The instrument opens with
+             only a few epochs. Raise <strong>Epochs used</strong> one at a time and watch the
+             panel&rsquo;s status after each. Find the fewest epochs for which the panel
+             gives a parallax, and read that parallax there.`,
+      fields: [
+        TAKE('n', 'Fewest epochs that give a parallax', 'n', {
+          unit: '',
+          want: '8',
+        }),
+        TAKE('p', 'Parallax, relative, at that count', 'parallax', {
+          unit: 'mas',
+          want: '61.4',
+        }),
       ],
-      answer: 1,
-      misconceptions: [
-        {
-          id: 'bigger-bar',
-          option: 0,
-          say: 'With too few epochs, or too little of the orbit, the loop is not fixed at all, so a wider bar would still hide that a number was made up.',
-        },
-        {
-          id: 'zero',
-          option: 2,
-          say: 'Zero is a measurement too, and it is not what the data say: they say nothing. The refusal is the honest answer.',
-        },
+      validate: v => {
+        if (![v.n, v.p].every(Number.isFinite)) return null;
+        if (v.n === 8 && near(v.p, 61.4, 0.1)) {
+          return {
+            level: 'ok',
+            message:
+              'Eight epochs give 61.4 ± 2.3 mas, against 60.3 ± 1.5 with all fourteen: nearly the same parallax with a wider bar. Seven epochs cover 0.88 of a year and are refused; eight cover 1.03 years. A refusal is a result, not a failure.',
+          };
+        }
+        if (v.n > 8) {
+          return {
+            level: 'warn',
+            message:
+              'The panel gave a parallax at a lower count too. Lower “Epochs used” one at a time, and record the lowest count at which it still gives a number.',
+          };
+        }
+        if (v.n < 8) {
+          return {
+            level: 'error',
+            message:
+              'The panel gives no parallax at that count. Raise “Epochs used” until the status changes, and record the first count that gives a number.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Read “Parallax, relative” at the count you recorded, with parallax and motion fitted.',
+        };
+      },
+      hints: [
+        'Where does the panel say whether a parallax is constrained? Look at the first lines under “Time covered”.',
       ],
-      hints: ['Read the line that starts “Not constrained”.'],
-      because:
-        'Not constrained. A parallax is the part of the star’s path that repeats every year, so the epochs must sample that loop; the tool requires eight epochs over at least 0.9 of a year and gives no number below that. A refusal is a result, not a failure.',
-      tool: SP({ fit: 2, n: 6 }),
+      tool: SP({ fit: 2, n: 8 }, undefined, { fit: 2, n: 5 }),
     },
     {
       sid: 'say-what-relative-means',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -1757,15 +1789,14 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `A shift between two positions mixes a star&rsquo;s own motion with a parallax
              and gives no distance. A straight proper motion fitted to a star that has a
              parallax is rejected by its own chi-square, here 1576 for 24 degrees of freedom.
              With the loop in the model, fourteen epochs gave 60.3 &plusmn; 1.5 mas, about 16.6
-             parsecs, with an interval, and with six epochs the tool gave nothing, which is
-             the right answer. The parallax is relative to the reference stars, so the
+             parsecs, with an interval. You found that the tool gives no parallax below eight
+             epochs, which is the right answer, and that eight give a wider bar. The parallax is relative to the reference stars, so the
              distance is never smaller than the true one. The data were synthetic; the star
              was made at 16.67 parsecs, a parallax of 60 mas, and the interval holds that.`,
       tool: SP({ fit: 2, n: 14 }),
@@ -1792,6 +1823,49 @@ export const A_BINARY_STARS_ORBIT = {
   prerequisites: ['how-far-is-that-star'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'predict-the-shape': {
+      to: 'predict-the-circle',
+      release: '3.1',
+      was: {
+        en: 'Predict what shape the path on the sky of a tilted circular orbit would be.',
+        es: 'Predecir qué forma tendría en el cielo la trayectoria de una órbita circular inclinada.',
+      },
+    },
+    'a-circle-first': {
+      to: 'what-the-refusal-says',
+      release: '3.1',
+      was: {
+        en: 'Fit a circular orbit to all twelve epochs and choose what the tool reports.',
+        es: 'Ajustar una órbita circular a las doce épocas y elegir qué informa la herramienta.',
+      },
+    },
+    'the-elliptical-fit': {
+      to: 'the-orbit-at-three-counts',
+      release: '3.1',
+      was: {
+        en: 'Fit the elliptical orbit with twelve epochs and read the period, the semi-major axis and the eccentricity.',
+        es: 'Ajustar la órbita elíptica con doce épocas y leer el período, el semieje mayor y la excentricidad.',
+      },
+    },
+    'the-mass-sum': {
+      to: 'the-mass-of-the-pair',
+      release: '3.1',
+      was: {
+        en: 'Read the mass sum and the ends of its 68 percent interval with the parallax at 100 mas.',
+        es: 'Leer la suma de masas y los extremos de su intervalo del 68 por ciento con el paralaje en 100 mas.',
+      },
+    },
+    'six-epochs': {
+      to: 'the-orbit-at-three-counts',
+      release: '3.1',
+      was: {
+        en: 'Choose 6 epochs with the elliptical model and say what the tool reports: it gives no orbit below eight epochs.',
+        es: 'Elegir 6 épocas con el modelo elíptico y decir qué informa la herramienta: no da órbita con menos de ocho épocas.',
+      },
+    },
+  },
   objectives: [
     'Say why the path of a companion on the sky is an ellipse even for a circular orbit, and why a circular model is refused for an eccentric one',
     'Read an orbit from positions over time, with its period, size and eccentricity and their uncertainties',
@@ -1801,7 +1875,6 @@ export const A_BINARY_STARS_ORBIT = {
   steps: [
     {
       sid: 'twelve-positions',
-      stage: STAGE,
       type: 'read',
       title: 'A companion, twelve dates',
       body: `A binary star is two stars that go round each other. Here the position of
@@ -1818,99 +1891,198 @@ export const A_BINARY_STARS_ORBIT = {
       tool: BO({ n: 12, model: 0 }),
     },
     {
-      sid: 'predict-the-shape',
-      stage: STAGE,
+      sid: 'predict-the-circle',
       type: 'predict',
-      reveal: 'a-circle-first',
-      title: 'What shape is the path on the sky?',
-      body: `Suppose the true orbit were a perfect circle, tilted away from face-on.`,
-      prompt: 'The path of the companion on the sky would be&hellip;',
+      reveal: 'what-the-refusal-says',
+      title: 'Will a circular orbit fit?',
+      body: `A circular orbit, seen at an angle, also draws an ellipse on the sky. You are about
+             to fit the twelve positions with a circular orbit, at whatever angle suits it
+             best, and the fit will report a chi-square: how many times its own error bars the
+             positions miss the model by, squared and added.`,
+      prompt: 'The circular orbit will&hellip;',
       options: [
-        'always a circle',
-        'an ellipse, unless the orbit is seen exactly face-on',
-        'a straight line',
-        'a spiral, because the stars attract each other',
-      ],
-      answer: 1,
-      hints: ['What does a tilted circle look like?'],
-      because:
-        'An ellipse. A circle seen at an angle is foreshortened in one direction and is an ellipse, so an ellipse on the sky does not by itself mean an eccentric orbit. The fit separates the two: it asks the data whether a circle, seen at some angle, describes them.',
-      tool: BO({ n: 12, model: 1 }),
-    },
-    {
-      sid: 'a-circle-first',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'A circular orbit, tried first',
-      body: `Set <strong>Orbit model</strong> to circular, with all twelve epochs, and read what the
-             tool says.`,
-      prompt: 'What does the tool report?',
-      options: [
-        'A circular orbit with a period of 13.3 years',
-        'Not constrained: the residuals are far larger than the stated errors, so a circular orbit does not describe these positions',
-        'An orbit with an eccentricity of zero and the mass of the pair',
-        'A circular orbit, with a note that the fit is poor',
+        'fit: a chi-square near its degrees of freedom, because a tilted circle is an ellipse on the sky',
+        'not fit: a chi-square far above its degrees of freedom, because the orbit behind this ellipse is eccentric',
+        'fit badly only because twelve positions are too few for any model',
+        'fit better than any other model, with a chi-square well below its degrees of freedom',
       ],
       answer: 1,
       misconceptions: [
         {
-          id: 'report-anyway',
+          id: 'tilt-explains-it',
           option: 0,
-          say: 'The tool does fit a period, 13.3 years, and then refuses it: a number from a model the data reject is not a result.',
+          say: 'A tilt turns a circle into an ellipse, but it fixes the ellipse’s shape: its two axes are in the ratio the angle gives, and its center is the star. An eccentric orbit has its star off-center. Whether this path has that is what the chi-square tests.',
         },
         {
-          id: 'note-and-report',
+          id: 'too-few-positions',
+          option: 2,
+          say: 'Twelve positions are enough to fit a circle: it has fewer parameters than the positions can fix. A bad fit says the model, not the number of positions.',
+        },
+        {
+          id: 'too-good',
           option: 3,
-          say: 'A note does not undo the number. The chi-square, 5225 for 19 degrees of freedom, says the model is wrong, and the tool gives no orbit.',
+          say: 'A chi-square well below its degrees of freedom would mean the errors are overstated, and no model gets there by being the wrong shape.',
         },
       ],
-      hints: ['Read the line that starts “Not constrained”.'],
+      hints: [
+        'Your prediction is held until you have read the fit. What does a chi-square close to the degrees of freedom say about a model?',
+      ],
       because:
-        'The circular model is refused. Its chi-square is 5225 for 19 degrees of freedom: the positions miss it by about sixteen of their own error bars each. The orbit is eccentric, and the data say so.',
-      tool: BO({ n: 12, model: 1 }),
+        'It will not fit. A circle seen at an angle is an ellipse with the star at its center; the true orbit is eccentric, and the star sits off-center. The chi-square says so, and the next two steps show it.',
+      tool: BO({ n: 12, model: 1 }, undefined, { model: 0, n: 6 }),
     },
     {
-      sid: 'the-elliptical-fit',
-      stage: STAGE,
+      sid: 'a-circle-tried',
       type: 'measure',
-      title: 'The elliptical orbit',
-      body: `Set <strong>Orbit model</strong> to elliptical, with all twelve epochs. Read the
-             period, the semi-major axis and the eccentricity.`,
+      title: 'A circular orbit, tried',
+      body: `Set <strong>Orbit model</strong> to circular, with all twelve epochs. Read the
+             chi-square the panel gives for the circular fit.`,
       fields: [
-        { id: 'P', label: 'Period', unit: 'yr', want: '14.13' },
-        { id: 'a', label: 'Semi-major axis', unit: 'arcsec', want: '0.908' },
-        { id: 'e', label: 'Eccentricity', unit: '', want: '0.443' },
+        TAKE('chi2', 'Chi-square of the circular fit', 'why', {
+          unit: '',
+          want: '5225',
+        }),
       ],
       validate: v => {
-        if (![v.P, v.a, v.e].every(Number.isFinite)) return null;
-        if (
-          near(v.P, 14.13, 0.15) &&
-          near(v.a, 0.908, 0.02) &&
-          near(v.e, 0.443, 0.02)
-        ) {
+        if (![v.chi2].every(Number.isFinite)) return null;
+        if (near(v.chi2, 5225, 30)) {
           return {
             level: 'ok',
             message:
-              'A period of 14.13 ± 0.06 years, a semi-major axis of 0.908 ± 0.008 arcseconds and an eccentricity of 0.443 ± 0.008, with a chi-square of 17.9 for 17 degrees of freedom: the residuals are now what the errors allow.',
+              'A chi-square of 5225 for 19 degrees of freedom: each position misses the circle by about sixteen of its own error bars. The panel refuses the fit and gives no orbit.',
           };
         }
         return {
           level: 'error',
           message:
-            'Choose the elliptical orbit with 12 epochs, then read “Period”, “Semi-major axis” and “Eccentricity”.',
+            'Set “Orbit model” to circular with 12 epochs, then read the chi-square in the panel’s refusal.',
         };
       },
+      hints: [
+        'Where does the panel say what is constrained, and why? Look at the line that starts “Why”.',
+      ],
+      tool: BO({ n: 12, model: 1 }, undefined, { model: 1, n: 6 }),
+    },
+    {
+      sid: 'what-the-refusal-says',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the refusal says about the orbit',
+      evidence: [{ step: 'a-circle-tried', field: 'chi2' }],
+      compare:
+        'Set your prediction beside the chi-square you read: a model that describes the positions leaves a chi-square near its degrees of freedom, and the circle left one far above.',
+      body: `The panel refused the circular fit and gave no period for it.`,
+      prompt: 'What does the refusal say about this binary?',
+      options: [
+        'Its orbit is circular, but the angle it is seen at is not the one the fit tried',
+        'Its orbit is not circular: the positions miss any circle by many times their errors, so the orbit is eccentric',
+        'The positions are too noisy to fit any orbit',
+        'A circle fits, and the tool only warns that the fit is poor',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'wrong-angle',
+          option: 0,
+          say: 'The fit tried every angle, and the angle is one of its free parameters. The chi-square is what is left after the best angle.',
+        },
+        {
+          id: 'too-noisy',
+          option: 2,
+          say: 'The same noise lets an elliptical orbit fit with a chi-square near its degrees of freedom. The errors are not too large for an orbit: this model is the wrong one.',
+        },
+        {
+          id: 'note-and-report',
+          option: 3,
+          say: 'A warning does not undo a number. The tool gives no orbit from a model the data reject.',
+        },
+      ],
+      hints: [
+        'Where does the panel say what is constrained? Compare the chi-square with the degrees of freedom the line gives.',
+      ],
+      because:
+        'The circular model is refused. Its chi-square is far above its degrees of freedom, so the positions miss it by many of their own error bars. The orbit is eccentric, and the data say so.',
+      tool: BO({ n: 12, model: 1 }),
+    },
+    {
+      sid: 'the-orbit-at-three-counts',
+      type: 'measure',
+      title: 'The orbit at 8, 10 and 12 epochs',
+      body: `The instrument opens with the circular model and a few epochs. Choose the orbit
+             model the positions allow. Then set <strong>Epochs used</strong> to 8, to 10 and to
+             12, and at each take the period and its uncertainty. The panel gives no orbit
+             at some counts and some models: that is its answer there.`,
+      fields: [
+        TAKE('p8', 'Period, 8 epochs', 'period', { unit: 'yr', want: '14.15' }),
+        TAKE('s8', 'Uncertainty of the period, 8 epochs', 'periodErr', {
+          unit: 'yr',
+          want: '0.16',
+        }),
+        TAKE('p10', 'Period, 10 epochs', 'period', {
+          unit: 'yr',
+          want: '14.18',
+        }),
+        TAKE('s10', 'Uncertainty of the period, 10 epochs', 'periodErr', {
+          unit: 'yr',
+          want: '0.09',
+        }),
+        TAKE('p12', 'Period, 12 epochs', 'period', {
+          unit: 'yr',
+          want: '14.13',
+        }),
+        TAKE('s12', 'Uncertainty of the period, 12 epochs', 'periodErr', {
+          unit: 'yr',
+          want: '0.06',
+        }),
+      ],
+      validate: v => {
+        const all = [v.p8, v.s8, v.p10, v.s10, v.p12, v.s12];
+        if (!all.every(Number.isFinite)) return null;
+        if (
+          near(v.p8, 14.15, 0.004) &&
+          near(v.s8, 0.16, 0.004) &&
+          near(v.p10, 14.18, 0.004) &&
+          near(v.s10, 0.09, 0.004) &&
+          near(v.p12, 14.13, 0.004) &&
+          near(v.s12, 0.06, 0.004)
+        ) {
+          return {
+            level: 'ok',
+            message:
+              'The period holds at 14.15, 14.18 and 14.13 years while its uncertainty falls from 0.16 to 0.09 to 0.06: more of the orbit does not move the period, it narrows it. Twelve epochs cover 1.16 of a period, the first count that covers more than one; below eight epochs the panel gives no orbit.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Choose the elliptical orbit, set “Epochs used” to 8, 10 and 12 in turn, and take “Period” and “Uncertainty of the period” at each count.',
+        };
+      },
+      hints: [
+        'Where does the panel say what is constrained? If a line starts with a refusal, change the model or the number of epochs.',
+      ],
+      tool: BO({ n: 12, model: 0 }, undefined, { model: 1, n: 6 }),
+    },
+    {
+      sid: 'which-count-to-trust',
+      type: 'question',
+      kind: 'short',
+      rubric:
+        'Full credit for choosing a count and giving a reason from the three periods and their uncertainties: the period barely moves between 8, 10 and 12 epochs (14.15, 14.18, 14.13 years) while its uncertainty falls (0.16, 0.09, 0.06), and twelve epochs cover more than one period (1.16) where eight cover 0.74. A student who picks 12 for those reasons, or says all three give the same period but 12 has the smallest bar, is credited. Do not credit a choice with no reason, or choosing 8 because it is the fewest the tool accepts, or saying the period changes a lot.',
+      title: 'Which epoch count would you trust?',
+      body: `You took the period at three counts of epochs.`,
+      prompt:
+        'In two or three sentences: which count would you trust for the period, and what in your three readings is the reason?',
       tool: BO({ n: 12, model: 0 }),
     },
     {
       sid: 'from-arcseconds-to-au',
-      stage: STAGE,
       type: 'question',
       kind: 'numeric',
       title: 'The orbit in astronomical units',
       body: `The binary&rsquo;s parallax, relative to its reference stars, is 100 mas: 0.100
-             arcsecond. Turn the semi-major axis of 0.908 arcseconds into astronomical units.`,
+             arcsecond. Turn the semi-major axis you read from the orbit fitted with twelve
+             epochs into astronomical units.`,
       prompt: 'The semi-major axis',
       unit: 'AU',
       answer: 9.08,
@@ -1929,34 +2101,27 @@ export const A_BINARY_STARS_ORBIT = {
       tool: BO({ n: 12, model: 0 }),
     },
     {
-      sid: 'the-mass-sum',
-      stage: STAGE,
+      sid: 'the-mass-of-the-pair',
       type: 'measure',
       title: 'The mass of the pair',
-      body: `With the parallax at 100 mas, read the mass sum and its 68 percent interval.
-             The interval comes from the orbit&rsquo;s uncertainty and the parallax&rsquo;s, 4 mas,
-             together.`,
+      body: `Use the elliptical orbit with 12 epochs and set <strong>Parallax</strong> to 100 mas, the
+             binary&rsquo;s parallax relative to its reference stars. Take the semi-major axis, the
+             period and the parallax the panel used, then the mass sum. Its 68 percent interval
+             carries the orbit&rsquo;s uncertainty and the parallax&rsquo;s, 4 mas, together: read how
+             wide it is beside the mass sum.`,
       fields: [
-        { id: 'm', label: 'Mass sum', unit: 'M_sun', want: '3.76' },
-        {
-          id: 'lo',
-          label: 'Mass sum, low end of the 68 percent interval',
-          unit: 'M_sun',
-          want: '3.33',
-        },
-        {
-          id: 'hi',
-          label: 'Mass sum, high end of the 68 percent interval',
-          unit: 'M_sun',
-          want: '4.25',
-        },
+        TAKE('a', 'Semi-major axis', 'a', { unit: 'arcsec', want: '0.908' }),
+        TAKE('P', 'Period', 'period', { unit: 'yr', want: '14.13' }),
+        TAKE('plx', 'Parallax used', 'plx', { unit: 'mas', want: '100' }),
+        TAKE('m', 'Mass sum', 'mass', { unit: 'M_sun', want: '3.76' }),
       ],
       validate: v => {
-        if (![v.m, v.lo, v.hi].every(Number.isFinite)) return null;
+        if (![v.a, v.P, v.plx, v.m].every(Number.isFinite)) return null;
         if (
-          near(v.m, 3.76, 0.06) &&
-          near(v.lo, 3.33, 0.08) &&
-          near(v.hi, 4.25, 0.1)
+          near(v.a, 0.908, 0.004) &&
+          near(v.P, 14.13, 0.04) &&
+          near(v.plx, 100, 0.5) &&
+          near(v.m, 3.76, 0.03)
         ) {
           return {
             level: 'ok',
@@ -1964,50 +2129,26 @@ export const A_BINARY_STARS_ORBIT = {
               'The two stars together weigh about 3.8 solar masses, between 3.3 and 4.2 at 68 percent. The interval is lopsided and wide, because the mass goes as the cube of the distance and the parallax is known to 4 percent.',
           };
         }
+        if (Number.isFinite(v.plx) && !near(v.plx, 100, 0.5)) {
+          return {
+            level: 'error',
+            message:
+              'Set “Parallax” to 100 mas, then take “Parallax used” and “Mass sum” again.',
+          };
+        }
         return {
           level: 'error',
           message:
-            'Use the elliptical orbit with 12 epochs and the parallax at 100 mas, then read “Mass sum” and its 68 percent interval.',
+            'Use the elliptical orbit with 12 epochs and the parallax at 100 mas, then take the axis, the period, the parallax and the mass sum.',
         };
       },
-      tool: BO({ n: 12, model: 0 }, []),
-    },
-    {
-      sid: 'six-epochs',
-      stage: STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Only the first six epochs',
-      body: `Set <strong>Epochs used</strong> to 6 with the elliptical model. The first six epochs
-             cover seven years of a fourteen-year orbit.`,
-      prompt: 'What does the tool report?',
-      options: [
-        'The same orbit with larger error bars',
-        'Not constrained: an elliptical orbit needs at least eight epochs, so it gives no orbit',
-        'A circular orbit instead, because the arc is short',
-        'The period only, since that is the best-fixed element',
+      hints: [
+        'Where does the panel say what is constrained and what it assumes? Look at the lines under the mass sum.',
       ],
-      answer: 1,
-      misconceptions: [
-        {
-          id: 'larger-bars',
-          option: 0,
-          say: 'With six positions the seven elements are not all fixed, so there is no orbit to put bars on.',
-        },
-        {
-          id: 'fallback',
-          option: 2,
-          say: 'The tool does not switch to a model the data reject. A circular fit of this binary is refused too.',
-        },
-      ],
-      hints: ['Read the line that starts “Not constrained”.'],
-      because:
-        'Not constrained. An elliptical orbit has seven parameters and needs at least eight epochs, covering enough of the period; six give nothing. As with the star, the refusal is the answer.',
-      tool: BO({ n: 6, model: 0 }),
+      tool: BO({ n: 12, model: 0, plx: 100 }, [], { plx: 60 }),
     },
     {
       sid: 'say-what-the-sum-needs',
-      stage: STAGE,
       type: 'question',
       kind: 'short',
       rubric:
@@ -2020,12 +2161,11 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
       body: `Twelve positions over sixteen years fixed an orbit: a period of 14.13 &plusmn;
              0.06 years, a semi-major axis of 0.908 arcseconds and an eccentricity of
-             0.44. A circle was refused outright, and six epochs gave nothing. With a
+             0.44. A circle was refused outright, and below eight epochs the tool gave nothing. With a
              parallax of 100 mas the orbit is 9.08 au across and the pair weighs about 3.8
              solar masses, between 3.3 and 4.2 at 68 percent. Positions fix only the sum, and
              the sum is the cube of the distance: the parallax is the weakest link. The data
@@ -2942,17 +3082,19 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH = {
 // closure cap, D-R10-67). Every number is recomputed in tests/fieldLesson.test.js
 // from the detector and injection tools. The frame is synthetic and says so.
 // A step that hides a control offers no preset: one could move it unseen.
-const FSO = (values = {}, hide = []) => ({
+const FSO = (values = {}, hide = [], start = null) => ({
   id: 'field-sources',
   values,
   hide,
   ...(hide.length ? { presets: false } : {}),
+  ...(start ? { start } : {}),
 });
-const FCO = (values = {}, hide = []) => ({
+const FCO = (values = {}, hide = [], start = null) => ({
   id: 'field-completeness',
   values,
   hide,
   ...(hide.length ? { presets: false } : {}),
+  ...(start ? { start } : {}),
 });
 
 export const WHAT_IS_IN_THIS_FIELD = {
@@ -2971,6 +3113,17 @@ export const WHAT_IS_IN_THIS_FIELD = {
   prerequisites: ['signal-noise-and-exposure'],
   tags: ['observing'],
   lock: { placement: true, inspector: true },
+  canvas: 'quiet',
+  retired: {
+    'lower-the-threshold': {
+      to: 'count-the-noise',
+      release: '3.1',
+      was: {
+        en: 'Set the threshold to 2.5 sigma, switch the placed stars on, and read how many sources are listed and how many are not a star that was placed.',
+        es: 'Poner el umbral en 2,5 sigma, mostrar las estrellas colocadas y leer cuántas fuentes hay en la lista y cuántas no son una estrella colocada.',
+      },
+    },
+  },
   objectives: [
     'Say that a list of sources is what stands out of the noise at a threshold, not what is there, and what lowering the threshold buys and costs',
     'Read the width of the stars in a frame with its uncertainty, and say why the stars added to test a search must have that width',
@@ -2980,7 +3133,6 @@ export const WHAT_IS_IN_THIS_FIELD = {
   steps: [
     {
       sid: 'a-field-of-stars',
-      stage: STAGE,
       type: 'read',
       title: 'A frame, and no list yet',
       body: `Below is one frame of a star field: forty stars, bright to faint, on a sky with noise.
@@ -2996,7 +3148,6 @@ export const WHAT_IS_IN_THIS_FIELD = {
     },
     {
       sid: 'predict-the-list',
-      stage: STAGE,
       type: 'predict',
       reveal: 'how-many-sources',
       title: 'What will the list hold?',
@@ -3013,24 +3164,21 @@ export const WHAT_IS_IN_THIS_FIELD = {
       answer: 1,
       hints: ['What does a faint star look like beside the noise of the sky?'],
       because:
-        'The brighter stars, with the faintest ones missed. At four sigma almost nothing but a star stands that far out of the noise, and a star whose light is spread over a few pixels of sky noise does not. The next steps show what a lower threshold does.',
+        'The brighter stars, with the faintest ones missed: a star whose light is spread over a few pixels of sky noise may not stand out of it. The next steps show what a different threshold does.',
       tool: FSO({}, ['sigma', 'truth']),
     },
     {
       sid: 'how-many-sources',
-      stage: STAGE,
       type: 'measure',
       title: 'How many sources?',
-      body: `Leave <strong>Threshold</strong> at 4 sigma. Read how many sources the detector lists,
+      body: `Set <strong>Threshold</strong> to 4 sigma. Read how many sources the detector lists,
              and how many of them carry a flag.`,
       fields: [
-        { id: 'n', label: 'Sources listed', unit: '', want: '30' },
-        {
-          id: 'flagged',
-          label: 'Sources carrying a flag',
+        TAKE('n', 'Sources listed', 'sources', { unit: '', want: '30' }),
+        TAKE('flagged', 'Sources carrying a flag', 'flagged', {
           unit: '',
           want: '0',
-        },
+        }),
       ],
       validate: v => {
         if (![v.n, v.flagged].every(Number.isFinite)) return null;
@@ -3044,26 +3192,39 @@ export const WHAT_IS_IN_THIS_FIELD = {
         return {
           level: 'error',
           message:
-            'Leave “Threshold” at 4 σ, then read “Sources listed” and “Sources carrying a flag”.',
+            'Set “Threshold” to 4 σ, then read “Sources listed” and “Sources carrying a flag”.',
         };
       },
+      tool: FSO({ sigma: 4 }, ['truth'], { sigma: 3 }),
+    },
+    {
+      sid: 'predict-the-noise',
+      type: 'predict',
+      kind: 'estimate',
+      unit: 'sources',
+      reveal: 'what-a-list-cannot-say',
+      title: 'How many of the new sources are noise?',
+      body: `Lower the threshold from 4 to 2.5 sigma and the list grows by 14 sources. A list does
+             not say which of its entries are stars. You will switch the placed stars on in the
+             next step, and count. Estimate first how many of the 14 new sources are not a star
+             that was placed: places where noise only crossed the threshold. The estimate stays
+             unmarked until the step after next.`,
+      prompt: 'New sources that are only noise',
       tool: FSO({ sigma: 4 }, ['truth']),
     },
     {
-      sid: 'lower-the-threshold',
-      stage: STAGE,
+      sid: 'count-the-noise',
       type: 'measure',
-      title: 'A lower threshold',
-      body: `Set <strong>Threshold</strong> to 2.5 sigma and switch <strong>Placed stars</strong> to shown. Read how many sources are listed, and how many of them are
-             not a star that was placed.`,
+      title: 'A lower threshold, and the placed stars',
+      body: `Set <strong>Threshold</strong> to 2.5 sigma and switch <strong>Placed stars</strong>
+             to shown. Take how many sources are listed, and how many of them are not a star
+             that was placed.`,
       fields: [
-        { id: 'n', label: 'Sources listed', unit: '', want: '44' },
-        {
-          id: 'noise',
-          label: 'Sources that are not a star that was placed',
-          unit: '',
+        TAKE('n', 'Sources listed', 'sources', { unit: 'sources', want: '44' }),
+        TAKE('noise', 'Sources that are not a star that was placed', 'false', {
+          unit: 'sources',
           want: '7',
-        },
+        }),
       ],
       validate: v => {
         if (![v.n, v.noise].every(Number.isFinite)) return null;
@@ -3071,20 +3232,62 @@ export const WHAT_IS_IN_THIS_FIELD = {
           return {
             level: 'ok',
             message:
-              'Forty-four sources, seven of them noise. The threshold bought seven more stars, 37 of the 40 now listed, and cost seven places that are only noise that crossed it. At 2 sigma the list has 73 sources and 36 are noise. A list does not say which entries are which; a real frame has no truth to switch on.',
+              'Forty-four sources, seven of them noise. The threshold bought seven more stars, 37 of the 40 now listed, and cost seven places that are only noise that crossed it. At 2 sigma the list has 73 sources and 36 are noise.',
           };
         }
         return {
           level: 'error',
           message:
-            'Set “Threshold” to 2.5 σ, switch “Placed stars” to shown, then read “Sources listed” and “Sources that are not a star that was placed”.',
+            'Set “Threshold” to 2.5 σ, switch “Placed stars” to shown, then take “Sources listed” and “Sources that are not a star that was placed”.',
         };
       },
-      tool: FSO({ sigma: 2.5, truth: 1 }),
+      tool: FSO({ sigma: 2.5, truth: 1 }, [], { sigma: 4, truth: 0 }),
+    },
+    {
+      sid: 'what-a-list-cannot-say',
+      type: 'question',
+      kind: 'choice',
+      title: 'What a list cannot say about itself',
+      evidence: [{ step: 'count-the-noise', field: 'noise' }],
+      compare:
+        'Set your estimate beside the count of sources that are only noise: with the truth switched on you could tell them apart, and the list alone could not.',
+      body: `At 2.5 sigma you counted the entries that are only noise. Switch the placed stars
+             off again.`,
+      prompt:
+        'Looking only at the list, as with a real frame, which entries are noise?',
+      options: [
+        'The faintest entries, because noise is always fainter than a star',
+        'The list does not say: noise that crosses the threshold looks like a faint star, and only a truth that a real frame does not offer could tell them apart',
+        'The flagged entries, because a flag marks noise',
+        'None of them: a detector lists only stars',
+      ],
+      answer: 1,
+      misconceptions: [
+        {
+          id: 'faintest-are-noise',
+          option: 0,
+          say: 'Some faint entries are stars and some are noise: a faint star and a bump of noise can look the same at the threshold. Look at the faintest entries with the placed stars shown.',
+        },
+        {
+          id: 'flags-mark-noise',
+          option: 2,
+          say: 'A flag says an entry is crowded, near the edge, saturated or sharp. It does not say whether the entry is a star. Compare the flagged entries with the placed stars.',
+        },
+        {
+          id: 'only-stars',
+          option: 3,
+          say: 'A detector lists what stands out of the noise at its threshold, and the count you took says some of those entries are not stars.',
+        },
+      ],
+      hints: [
+        'Which instrument control makes the difference between your count and the list on its own?',
+      ],
+      because:
+        'The list does not say. It holds what stood out of the noise at the threshold, and a bump of noise that crosses it looks like a faint star. You could count the noise only because the frame is synthetic and the truth can be switched on.',
+      tool: FSO({ sigma: 2.5, truth: 0 }),
     },
     {
       sid: 'the-width',
-      stage: STAGE,
       type: 'measure',
       title: 'The width of the stars',
       body: `Set <strong>Threshold</strong> back to 4 sigma and the truth to hidden. The detector
@@ -3092,8 +3295,8 @@ export const WHAT_IS_IN_THIS_FIELD = {
              and combines them. Read how many stars it used and the width (FWHM) with its
              uncertainty.`,
       fields: [
-        { id: 'n', label: 'Stars used for the width', unit: '', want: '6' },
-        { id: 'w', label: 'Width of the stars', unit: 'px', want: '3.00' },
+        TAKE('n', 'Stars used for the width', 'stars', { unit: '', want: '6' }),
+        TAKE('w', 'Width of the stars', 'width', { unit: 'px', want: '3.00' }),
         { id: 's', label: 'Its uncertainty', unit: 'px', want: '0.02' },
       ],
       validate: v => {
@@ -3111,11 +3314,10 @@ export const WHAT_IS_IN_THIS_FIELD = {
             'Set “Threshold” to 4 σ with the truth hidden, then read “Stars used for the width” and “Width of the stars”.',
         };
       },
-      tool: FSO({ sigma: 4, truth: 0 }, ['truth']),
+      tool: FSO({ sigma: 4, truth: 0 }, ['truth'], { sigma: 2.5 }),
     },
     {
       sid: 'why-the-width',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'What the width is for',
@@ -3138,7 +3340,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
         {
           id: 'refuses',
           option: 3,
-          say: 'The tool accepts other widths. A wrong width gives a curve that describes the wrong kind of star.',
+          say: 'The instrument accepts other widths: the Width of added stars control is on it. A width that is not the frame’s own gives a curve that describes another kind of star.',
         },
       ],
       hints: ['What is being tested: the detector, on which stars?'],
@@ -3148,26 +3350,21 @@ export const WHAT_IS_IN_THIS_FIELD = {
     },
     {
       sid: 'one-magnitude',
-      stage: STAGE,
       type: 'measure',
       title: 'Added stars, found and missed',
       body: `Twelve trials of twenty stars each were added at random places, between magnitude
-             minus 3.4 and minus 1.6, and the detector looked each time. With the threshold at 4
-             sigma and the width at 3 pixels, read the share found in the brightest bin (minus 3.4
+             minus 3.4 and minus 1.6, and the detector looked each time. Set <strong>Width of
+             added stars</strong> to the width you measured, with the threshold at 4 sigma, and read the share found in the brightest bin (minus 3.4
              to minus 3.1) and in the bin from minus 2.5 to minus 2.2.`,
       fields: [
-        {
-          id: 'bright',
-          label: 'Found, magnitude −3.4 to −3.1',
+        TAKE('bright', 'Found, magnitude −3.4 to −3.1', 'bin-34', {
           unit: '%',
           want: '100',
-        },
-        {
-          id: 'faint',
-          label: 'Found, magnitude −2.5 to −2.2',
+        }),
+        TAKE('faint', 'Found, magnitude −2.5 to −2.2', 'bin-25', {
           unit: '%',
           want: '31',
-        },
+        }),
       ],
       validate: v => {
         if (![v.bright, v.faint].every(Number.isFinite)) return null;
@@ -3184,29 +3381,25 @@ export const WHAT_IS_IN_THIS_FIELD = {
             'Use the threshold 4 σ and the width 3 px, then read the two bins’ shares (“Magnitude −3.4 to −3.1” and “Magnitude −2.5 to −2.2”).',
         };
       },
-      tool: FCO({ sigma: 4, width: 3 }, ['sigma', 'truth']),
+      tool: FCO({ sigma: 4, width: 3 }, ['sigma', 'truth'], { width: 4.5 }),
     },
     {
       sid: 'the-curve',
-      stage: STAGE,
       type: 'measure',
       title: 'The curve',
-      body: `The shares, bin by bin, are the completeness curve of this search of this frame. Read
+      body: `The shares, bin by bin, are the completeness curve of this search of this frame. Set
+             <strong>Threshold</strong> to 4 sigma and the width to the one you measured, then read
              the magnitude at which half of the added stars are found, and the one at which nine in
              ten are.`,
       fields: [
-        {
-          id: 'm50',
-          label: 'Magnitude at 50 percent found',
+        TAKE('m50', 'Magnitude at 50 percent found', 'm50', {
           unit: 'mag',
           want: '-2.47',
-        },
-        {
-          id: 'm90',
-          label: 'Magnitude at 90 percent found',
+        }),
+        TAKE('m90', 'Magnitude at 90 percent found', 'm90', {
           unit: 'mag',
           want: '-2.87',
-        },
+        }),
       ],
       validate: v => {
         if (![v.m50, v.m90].every(Number.isFinite)) return null;
@@ -3223,19 +3416,18 @@ export const WHAT_IS_IN_THIS_FIELD = {
             'Use the threshold 4 σ and the width 3 px, then read “Magnitude at 50 percent found” and “Magnitude at 90 percent found”.',
         };
       },
-      tool: FCO({ sigma: 4, width: 3 }, ['truth']),
+      tool: FCO({ sigma: 4, width: 3 }, ['truth'], { sigma: 3, width: 4.5 }),
     },
     {
       sid: 'how-faint',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'How faint can it see?',
-      body: `A question that wants one number has a curve for an answer.`,
+      body: `You read where the curve crosses 50 and 90 percent. Someone asks you for one number.`,
       prompt: 'How faint can this detector see?',
       options: [
-        'To magnitude −2.47: nothing fainter is ever found',
-        'There is no single limit: it finds nearly every star brighter than −2.9, about half of those near −2.5, and almost none fainter than −2.2',
+        'To one limiting magnitude: nothing fainter is ever found',
+        'There is no single limit: the share found falls from nearly all to almost none over a range of magnitudes, and where to put a limit depends on how sure you want to be',
         'As faint as the faintest source on its list',
         'To the magnitude where the threshold is 4 sigma, a fixed property of the telescope',
       ],
@@ -3244,7 +3436,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
         {
           id: 'a-wall',
           option: 0,
-          say: 'Half are found at −2.47, and a few fainter ones too: five percent of the added stars in the bin from −2.2 to −1.9. A limit is a choice of how sure to be, not a wall.',
+          say: 'Look at the bins fainter than the 50 percent magnitude: a few added stars are still found there. A limit is a choice of how sure to be, not a wall.',
         },
         {
           id: 'faintest-listed',
@@ -3254,27 +3446,26 @@ export const WHAT_IS_IN_THIS_FIELD = {
         {
           id: 'fixed-property',
           option: 3,
-          say: 'The threshold is a setting, not a property of the telescope. Change it and the curve moves.',
+          say: 'The threshold is a setting of the search, not a property of the telescope. The instrument’s Threshold control changes it, and the curve follows.',
         },
       ],
       hints: ['Look at the shares, bin by bin, and not at one number.'],
       because:
-        'It depends on how sure you want to be. The curve gives the whole answer: 90 percent at −2.87, half at −2.47 and 5 percent at −2.2. “How faint” without a share is not a measurement, and a faintest listed source is not an answer either.',
+        'It depends on how sure you want to be. The curve gives the whole answer: the magnitude for nine in ten, for half and for a few percent. “How faint” without a share is not a measurement, and a faintest listed source is not an answer either.',
       tool: FCO({ sigma: 4, width: 3 }, ['truth']),
     },
     {
       sid: 'what-you-worked-out',
-      stage: STAGE,
       type: 'read',
       title: 'What you worked out',
-      body: `At four sigma the detector listed 30 sources and flagged none. At 2.5 sigma it listed 44
-             and seven were only noise, which no list can say of itself. Six clean stars gave a width
-             of 3.00 &plusmn; 0.02 pixels. Stars of that width added at random places were found
-             nine times in ten at magnitude −2.87 and half the time at −2.47, with almost none
-             found beyond −2.2: the completeness curve is how a search answers &ldquo;how
+      body: `At four sigma the detector listed 30 sources and flagged none. At 2.5 sigma it listed
+             44, and you counted the entries that were only noise by switching the truth on,
+             which no list can do of itself. Stars of the width you measured, added at random
+             places, were found nine times in ten at one magnitude and half the time at a
+             fainter one: the completeness curve is how a search answers &ldquo;how
              faint&rdquo;. It belongs to this frame, this width and this threshold. The frame was
-             synthetic: forty stars of a table, a sky of 90 electrons a pixel and 8 of read noise,
-             and a width of 3.0 pixels, which the measurement recovered.`,
+             synthetic: forty stars of a table, a sky of 90 electrons a pixel and 8 of read
+             noise, and a width of 3.0 pixels, which the measurement recovered.`,
       tool: FSO({}, ['sigma', 'truth']),
     },
   ],

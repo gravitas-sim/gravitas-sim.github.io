@@ -755,7 +755,7 @@ export const HOW_FAR_IS_THAT_STAR = {
         'la describirá, porque el lazo es menor que los errores',
       ],
       hints: [
-        'El lazo mide unos 60 mas de ancho. ¿Cuán grande es el error de una posición?',
+        'Enseguida la ajustas tú. En el panel, las filas que empiezan con «Chi cuadrado» y «Residuos» dicen cuán bien un modelo describe las posiciones.',
       ],
       because:
         'No. El lazo es unas quince veces el error de 4 mas de una posición, así que cada posición fuera de la recta lo está por mucho. Un modelo que no puede hacer un lazo no puede describir una estrella que lo hace.',
@@ -779,52 +779,41 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       title: 'Lo que dice el intervalo',
-      body: 'La herramienta da la distancia como 16,59 pc, con un intervalo del 68 por ciento de 16,18 a 17,02 pc y un intervalo del 95 por ciento de 15,80 a 17,45 pc. El paralaje tiene una incertidumbre de 1,53 mas.',
+      body: 'Lee en el panel la distancia, con su intervalo del 68 por ciento y su intervalo del 95 por ciento, y el paralaje con su incertidumbre.',
       prompt: '¿Qué frase respalda el resultado?',
       options: [
-        'La estrella está a 16,59 pc, exactamente',
-        'Si las estrellas de referencia no tienen paralaje propio, la distancia es de unos 16,6 pc, y repetir la medición daría un intervalo que contiene la distancia verdadera unas dos veces de cada tres',
-        'La estrella está seguramente entre 16,18 y 17,02 pc',
-        'La estrella está a 16,59 pc, más o menos 1,53 pc',
+        'La estrella está a la distancia que da el panel, exactamente',
+        'Si las estrellas de referencia no tienen paralaje propio, la distancia es más o menos el medio del intervalo del 68 por ciento, y repetir la medición daría un intervalo que contiene la distancia verdadera unas dos veces de cada tres',
+        'La estrella está seguramente dentro del intervalo del 68 por ciento',
+        'La estrella está a la distancia que da el panel, más o menos la incertidumbre del paralaje en pársecs',
       ],
       misconceptions: [
         {
-          say: 'Uno sobre el paralaje es el medio de un intervalo y no una distancia exacta: con un error en el paralaje, la distancia tiene uno también, y ni siquiera es simétrico.',
+          say: 'Uno sobre el paralaje es el medio de un intervalo y no una distancia exacta: con un error en el paralaje, la distancia tiene uno también, y ni siquiera es simétrico. Compara cuánto se extiende el intervalo a cada lado de la distancia.',
         },
         {
           say: 'Un intervalo del 68 por ciento es una afirmación sobre repeticiones: una de cada tres lo fallaría. «Seguramente» es una afirmación que ningún intervalo hace.',
         },
         {
-          say: 'El 1,53 es la incertidumbre del paralaje, en milisegundos de arco. El intervalo propio de la distancia sale de uno sobre los extremos del del paralaje, y no es de 1,53 pársecs.',
+          say: 'La incertidumbre del paralaje está en milisegundos de arco. El intervalo propio de la distancia sale de uno sobre los extremos del del paralaje, y no es el mismo número en pársecs.',
         },
       ],
       hints: [
-        'Un intervalo dice qué harían las repeticiones, y el marco en que se mide el paralaje importa.',
+        'Mira en el panel la línea que dice respecto de qué es relativo el paralaje, y qué promete un intervalo sobre las repeticiones.',
       ],
       because:
         'El intervalo es una afirmación sobre repeticiones de la medición, como en ¿Qué afirma el ±?, y sobre el marco: el paralaje es relativo a las estrellas de referencia, así que la distancia nunca es menor que la verdadera si ellas tienen un paralaje propio.',
     },
     {
-      title: 'Solo seis épocas',
-      body: 'Pon <strong>Épocas usadas</strong> en 6, y deja paralaje y movimiento. Las seis primeras épocas cubren 0,74 de un año.',
-      prompt: '¿Qué informa la herramienta?',
-      options: [
-        'Un paralaje del mismo tamaño, con una barra de error mayor',
-        'Sin restricción: un paralaje necesita al menos ocho épocas que muestreen la órbita de la Tierra, así que no da ningún número',
-        'Un paralaje de cero, porque el lazo no está completo',
-        'El movimiento propio, rebautizado como paralaje',
+      title: 'Las menos épocas que dan un paralaje',
+      body: 'Deja <strong>Qué ajustar</strong> en paralaje y movimiento. El instrumento se abre con solo unas pocas épocas. Sube <strong>Épocas usadas</strong> de una en una y mira el estado del panel después de cada una. Halla las menos épocas con las que el panel da un paralaje, y lee ese paralaje ahí.',
+      fields: [
+        { label: 'Menos épocas que dan un paralaje' },
+        { label: 'Paralaje, relativo, con ese número' },
       ],
-      misconceptions: [
-        {
-          say: 'Con muy pocas épocas, o muy poca órbita, el lazo no queda fijado en absoluto, así que una barra más ancha seguiría ocultando que se inventó un número.',
-        },
-        {
-          say: 'El cero también es una medición, y no es lo que dicen los datos: no dicen nada. El rechazo es la respuesta honesta.',
-        },
+      hints: [
+        '¿Dónde dice el panel si un paralaje está restringido? Mira las primeras líneas bajo «Tiempo cubierto».',
       ],
-      hints: ['Lee la línea que empieza con «Sin restricción».'],
-      because:
-        'Sin restricción. Un paralaje es la parte de la trayectoria de la estrella que se repite cada año, así que las épocas deben muestrear ese lazo; la herramienta exige ocho épocas durante al menos 0,9 de un año y no da ningún número por debajo. Un rechazo es un resultado, no un fallo.',
     },
     {
       rubric:
@@ -836,7 +825,7 @@ export const HOW_FAR_IS_THAT_STAR = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'Un desplazamiento entre dos posiciones mezcla el movimiento propio de una estrella con un paralaje y no da distancia. Un movimiento propio recto ajustado a una estrella con paralaje lo rechaza su propio chi cuadrado, aquí 1576 con 24 grados de libertad. Con el lazo en el modelo, catorce épocas dieron 60,3 &plusmn; 1,5 mas, unos 16,6 pársecs, con un intervalo, y con seis épocas la herramienta no dio nada, que es la respuesta correcta. El paralaje es relativo a las estrellas de referencia, así que la distancia nunca es menor que la verdadera. Los datos eran sintéticos; la estrella se hizo a 16,67 pársecs, un paralaje de 60 mas, y el intervalo lo contiene.',
+      body: 'Un desplazamiento entre dos posiciones mezcla el movimiento propio de una estrella con un paralaje y no da distancia. Un movimiento propio recto ajustado a una estrella con paralaje lo rechaza su propio chi cuadrado, aquí 1576 con 24 grados de libertad. Con el lazo en el modelo, catorce épocas dieron 60,3 &plusmn; 1,5 mas, unos 16,6 pársecs, con un intervalo. Hallaste que la herramienta no da paralaje con menos de ocho épocas, que es la respuesta correcta, y que ocho dan una barra más ancha. El paralaje es relativo a las estrellas de referencia, así que la distancia nunca es menor que la verdadera. Los datos eran sintéticos; la estrella se hizo a 16,67 pársecs, un paralaje de 60 mas, y el intervalo lo contiene.',
     },
   ],
 };
@@ -857,53 +846,95 @@ export const A_BINARY_STARS_ORBIT = {
       body: 'Una estrella binaria son dos estrellas que giran una alrededor de otra. Aquí se ha medido la posición de la más tenue, respecto de la más brillante, en doce fechas durante dieciséis años, cada una con un error de 15 milisegundos de arco. Los datos son <strong>sintéticos</strong>: una binaria de elementos que elegimos, vista en ángulo, con errores aleatorios. La verdad queda oculta hasta el final.\n\nLa trayectoria en el cielo es la órbita vista en ángulo. Su tamaño en segundos de arco, a, y su período, P, es lo que fijan las posiciones. La tercera ley de Kepler da entonces la masa del par, M = a³/P² en masas solares cuando a está en unidades astronómicas y P en años, y a en unidades astronómicas necesita la distancia: un paralaje de p segundos de arco hace a (ua) = a (segundos de arco)/p. Las posiciones solas fijan solo la <em>suma</em> de las dos masas.',
     },
     {
-      title: '¿Qué forma tiene la trayectoria en el cielo?',
-      body: 'Supón que la órbita verdadera fuera un círculo perfecto, inclinado respecto de verlo de frente.',
-      prompt: 'La trayectoria de la compañera en el cielo sería&hellip;',
+      title: '¿Ajustará una órbita circular?',
+      body: 'Una órbita circular, vista en ángulo, también dibuja una elipse en el cielo. Vas a ajustar las doce posiciones con una órbita circular, con el ángulo que mejor le convenga, y el ajuste dará un chi cuadrado: cuántas veces sus propias barras de error fallan las posiciones el modelo, al cuadrado y sumadas.',
+      prompt: 'La órbita circular&hellip;',
       options: [
-        'siempre un círculo',
-        'una elipse, salvo que la órbita se vea exactamente de frente',
-        'una línea recta',
-        'una espiral, porque las estrellas se atraen',
-      ],
-      hints: ['¿Qué aspecto tiene un círculo inclinado?'],
-      because:
-        'Una elipse. Un círculo visto en ángulo queda acortado en una dirección y es una elipse, así que una elipse en el cielo no significa por sí sola una órbita excéntrica. El ajuste las separa: pregunta a los datos si un círculo, visto en algún ángulo, los describe.',
-    },
-    {
-      title: 'Primero, una órbita circular',
-      body: 'Pon <strong>Modelo de órbita</strong> en circular, con las doce épocas, y lee qué dice la herramienta.',
-      prompt: '¿Qué informa la herramienta?',
-      options: [
-        'Una órbita circular con un período de 13,3 años',
-        'Sin restricción: los residuos son mucho mayores que los errores indicados, así que una órbita circular no describe estas posiciones',
-        'Una órbita de excentricidad cero y la masa del par',
-        'Una órbita circular, con una nota de que el ajuste es malo',
+        'ajustará: un chi cuadrado cercano a sus grados de libertad, porque un círculo inclinado es una elipse en el cielo',
+        'no ajustará: un chi cuadrado muy superior a sus grados de libertad, porque la órbita tras esta elipse es excéntrica',
+        'ajustará mal solo porque doce posiciones son muy pocas para cualquier modelo',
+        'ajustará mejor que cualquier otro modelo, con un chi cuadrado muy inferior a sus grados de libertad',
       ],
       misconceptions: [
         {
-          say: 'La herramienta sí ajusta un período, 13,3 años, y luego lo rechaza: un número de un modelo que los datos rechazan no es un resultado.',
+          say: 'Una inclinación convierte un círculo en una elipse, pero fija la forma de la elipse: sus dos ejes guardan la proporción que da el ángulo, y su centro es la estrella. Una órbita excéntrica tiene la estrella descentrada. Lo que prueba el chi cuadrado es si esta trayectoria la tiene.',
         },
         {
-          say: 'Una nota no deshace el número. El chi cuadrado, 5225 con 19 grados de libertad, dice que el modelo es erróneo, y la herramienta no da órbita.',
+          say: 'Doce posiciones bastan para ajustar un círculo: tiene menos parámetros de los que las posiciones pueden fijar. Un mal ajuste habla del modelo, no del número de posiciones.',
+        },
+        {
+          say: 'Un chi cuadrado muy inferior a sus grados de libertad significaría que los errores están sobrestimados, y ningún modelo llega ahí por ser de la forma equivocada.',
         },
       ],
-      hints: ['Lee la línea que empieza con «Sin restricción».'],
+      hints: [
+        'Tu predicción queda retenida hasta que hayas leído el ajuste. ¿Qué dice de un modelo un chi cuadrado cercano a los grados de libertad?',
+      ],
       because:
-        'Se rechaza el modelo circular. Su chi cuadrado es 5225 con 19 grados de libertad: las posiciones lo fallan por unas dieciséis veces su propia barra de error cada una. La órbita es excéntrica, y los datos lo dicen.',
+        'No ajustará. Un círculo visto en ángulo es una elipse con la estrella en su centro; la órbita verdadera es excéntrica, y la estrella está descentrada. El chi cuadrado lo dice, y los dos pasos siguientes lo muestran.',
     },
     {
-      title: 'La órbita elíptica',
-      body: 'Pon <strong>Modelo de órbita</strong> en elíptica, con las doce épocas. Lee el período, el semieje mayor y la excentricidad.',
-      fields: [
-        { label: 'Período' },
-        { label: 'Semieje mayor' },
-        { label: 'Excentricidad' },
+      title: 'Una órbita circular, probada',
+      body: 'Pon <strong>Modelo de órbita</strong> en circular, con las doce épocas. Lee el chi cuadrado que da el panel para el ajuste circular.',
+      fields: [{ label: 'Chi cuadrado del ajuste circular' }],
+      hints: [
+        '¿Dónde dice el panel qué está restringido, y por qué? Mira la línea que empieza con «Por qué».',
       ],
+    },
+    {
+      title: 'Lo que dice el rechazo sobre la órbita',
+      compare:
+        'Pon tu predicción junto al chi cuadrado que leíste: un modelo que describe las posiciones deja un chi cuadrado cercano a sus grados de libertad, y el círculo dejó uno muy superior.',
+      body: 'El panel rechazó el ajuste circular y no dio período para él.',
+      prompt: '¿Qué dice el rechazo sobre esta binaria?',
+      options: [
+        'Su órbita es circular, pero el ángulo con que se ve no es el que probó el ajuste',
+        'Su órbita no es circular: las posiciones fallan cualquier círculo por muchas veces sus errores, así que la órbita es excéntrica',
+        'Las posiciones tienen demasiado ruido para ajustar cualquier órbita',
+        'Un círculo ajusta, y la herramienta solo avisa de que el ajuste es malo',
+      ],
+      misconceptions: [
+        {
+          say: 'El ajuste probó todos los ángulos, y el ángulo es uno de sus parámetros libres. El chi cuadrado es lo que queda tras el mejor ángulo.',
+        },
+        {
+          say: 'El mismo ruido deja que una órbita elíptica ajuste con un chi cuadrado cercano a sus grados de libertad. Los errores no son demasiado grandes para una órbita: este modelo es el equivocado.',
+        },
+        {
+          say: 'Un aviso no deshace un número. La herramienta no da órbita de un modelo que los datos rechazan.',
+        },
+      ],
+      hints: [
+        '¿Dónde dice el panel qué está restringido? Compara el chi cuadrado con los grados de libertad que da la línea.',
+      ],
+      because:
+        'Se rechaza el modelo circular. Su chi cuadrado es muy superior a sus grados de libertad, así que las posiciones lo fallan por muchas veces sus propias barras de error. La órbita es excéntrica, y los datos lo dicen.',
+    },
+    {
+      title: 'La órbita con 8, 10 y 12 épocas',
+      body: 'El instrumento se abre con el modelo circular y unas pocas épocas. Elige el modelo de órbita que permiten las posiciones. Luego pon <strong>Épocas usadas</strong> en 8, en 10 y en 12, y con cada una toma el período y su incertidumbre. El panel no da órbita con algunos números de épocas ni con algunos modelos: esa es su respuesta ahí.',
+      fields: [
+        { label: 'Período, 8 épocas' },
+        { label: 'Incertidumbre del período, 8 épocas' },
+        { label: 'Período, 10 épocas' },
+        { label: 'Incertidumbre del período, 10 épocas' },
+        { label: 'Período, 12 épocas' },
+        { label: 'Incertidumbre del período, 12 épocas' },
+      ],
+      hints: [
+        '¿Dónde dice el panel qué está restringido? Si una línea empieza con un rechazo, cambia el modelo o el número de épocas.',
+      ],
+    },
+    {
+      rubric:
+        'Crédito completo por elegir un número de épocas y dar una razón a partir de los tres períodos y sus incertidumbres: el período casi no se mueve entre 8, 10 y 12 épocas (14,15, 14,18 y 14,13 años) mientras su incertidumbre baja (0,16, 0,09 y 0,06), y doce épocas cubren más de un período (1,16) donde ocho cubren 0,74. Se da crédito a quien elige 12 por esas razones, o dice que los tres dan el mismo período pero 12 tiene la barra menor. No dar crédito por una elección sin razón, ni por elegir 8 porque es lo menos que acepta la herramienta, ni por decir que el período cambia mucho.',
+      title: '¿Con qué número de épocas te fiarías?',
+      body: 'Tomaste el período con tres números de épocas.',
+      prompt:
+        'En dos o tres frases: ¿con qué número te fiarías para el período, y qué hay en tus tres lecturas que sea la razón?',
     },
     {
       title: 'La órbita en unidades astronómicas',
-      body: 'El paralaje de la binaria, relativo a sus estrellas de referencia, es de 100 mas: 0,100 segundos de arco. Convierte el semieje mayor de 0,908 segundos de arco en unidades astronómicas.',
+      body: 'El paralaje de la binaria, relativo a sus estrellas de referencia, es de 100 mas: 0,100 segundos de arco. Convierte en unidades astronómicas el semieje mayor que leíste de la órbita ajustada con doce épocas.',
       prompt: 'El semieje mayor',
       hints: [
         'a en ua es a en segundos de arco dividido entre el paralaje en segundos de arco.',
@@ -920,38 +951,16 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       title: 'La masa del par',
-      body: 'Con el paralaje en 100 mas, lee la suma de masas y su intervalo del 68 por ciento. El intervalo sale de la incertidumbre de la órbita y de la del paralaje, 4 mas, juntas.',
+      body: 'Usa la órbita elíptica con 12 épocas y pon <strong>Paralaje</strong> en 100 mas, el paralaje de la binaria relativo a sus estrellas de referencia. Toma el semieje mayor, el período y el paralaje que usó el panel, y luego la suma de masas. Su intervalo del 68 por ciento lleva juntas la incertidumbre de la órbita y la del paralaje, 4 mas: lee cuán ancho es junto a la suma de masas.',
       fields: [
+        { label: 'Semieje mayor' },
+        { label: 'Período' },
+        { label: 'Paralaje usado' },
         { label: 'Suma de masas' },
-        {
-          label: 'Suma de masas, extremo bajo del intervalo del 68 por ciento',
-        },
-        {
-          label: 'Suma de masas, extremo alto del intervalo del 68 por ciento',
-        },
       ],
-    },
-    {
-      title: 'Solo las seis primeras épocas',
-      body: 'Pon <strong>Épocas usadas</strong> en 6 con el modelo elíptico. Las seis primeras épocas cubren siete años de una órbita de catorce.',
-      prompt: '¿Qué informa la herramienta?',
-      options: [
-        'La misma órbita con barras de error mayores',
-        'Sin restricción: una órbita elíptica necesita al menos ocho épocas, así que no da ninguna órbita',
-        'En su lugar una órbita circular, porque el arco es corto',
-        'Solo el período, ya que es el elemento mejor fijado',
+      hints: [
+        '¿Dónde dice el panel qué está restringido y qué supone? Mira las líneas bajo la suma de masas.',
       ],
-      misconceptions: [
-        {
-          say: 'Con seis posiciones los siete elementos no quedan todos fijados, así que no hay órbita a la que poner barras.',
-        },
-        {
-          say: 'La herramienta no cambia a un modelo que los datos rechazan. Un ajuste circular de esta binaria se rechaza también.',
-        },
-      ],
-      hints: ['Lee la línea que empieza con «Sin restricción».'],
-      because:
-        'Sin restricción. Una órbita elíptica tiene siete parámetros y necesita al menos ocho épocas, que cubran bastante del período; seis no dan nada. Como con la estrella, el rechazo es la respuesta.',
     },
     {
       rubric:
@@ -963,7 +972,7 @@ export const A_BINARY_STARS_ORBIT = {
     },
     {
       title: 'Lo que has deducido',
-      body: 'Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13 &plusmn; 0,06 años, un semieje mayor de 0,908 segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y seis épocas no dieron nada. Con un paralaje de 100 mas la órbita mide 9,08 ua de ancho y el par pesa unas 3,8 masas solares, entre 3,3 y 4,2 al 68 por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2 años, una excentricidad de 0,45, un semieje mayor de 0,9 segundos de arco y un paralaje de 100 mas, y el ajuste los contiene.',
+      body: 'Doce posiciones durante dieciséis años fijaron una órbita: un período de 14,13 &plusmn; 0,06 años, un semieje mayor de 0,908 segundos de arco y una excentricidad de 0,44. Un círculo se rechazó de plano, y con menos de ocho épocas la herramienta no dio nada. Con un paralaje de 100 mas la órbita mide 9,08 ua de ancho y el par pesa unas 3,8 masas solares, entre 3,3 y 4,2 al 68 por ciento. Las posiciones fijan solo la suma, y la suma es el cubo de la distancia: el paralaje es el eslabón más débil. Los datos eran sintéticos, hechos con un período de 14,2 años, una excentricidad de 0,45, un semieje mayor de 0,9 segundos de arco y un paralaje de 100 mas, y el ajuste los contiene.',
     },
   ],
 };
@@ -1390,23 +1399,58 @@ export const WHAT_IS_IN_THIS_FIELD = {
       ],
       hints: ['¿Cómo se ve una estrella tenue junto al ruido del cielo?'],
       because:
-        'Las estrellas más brillantes, con las más tenues sin hallar. A cuatro sigmas casi nada más que una estrella sobresale tanto del ruido, y una estrella cuya luz se reparte entre unos pocos píxeles de ruido de cielo no lo hace. Los pasos siguientes muestran qué hace un umbral más bajo.',
+        'Las estrellas más brillantes, con las más tenues sin hallar: una estrella cuya luz se reparte entre unos pocos píxeles de ruido de cielo puede no sobresalir de él. Los pasos siguientes muestran qué hace un umbral distinto.',
     },
     {
       title: '¿Cuántas fuentes?',
-      body: 'Deja el <strong>Umbral</strong> en 4 sigmas. Lee cuántas fuentes lista el detector y cuántas llevan una marca.',
+      body: 'Pon el <strong>Umbral</strong> en 4 sigmas. Lee cuántas fuentes lista el detector y cuántas llevan una marca.',
       fields: [
         { label: 'Fuentes listadas' },
         { label: 'Fuentes con una marca' },
       ],
     },
     {
-      title: 'Un umbral más bajo',
-      body: 'Pon el <strong>Umbral</strong> en 2,5 sigmas y activa <strong>Estrellas colocadas</strong> en mostradas. Lee cuántas fuentes se listan y cuántas de ellas no son una estrella colocada.',
+      title: '¿Cuántas de las fuentes nuevas son ruido?',
+      body: 'Baja el umbral de 4 a 2,5 sigmas y la lista crece en 14 fuentes. Una lista no dice cuáles de sus entradas son estrellas. En el paso siguiente activarás las estrellas colocadas y contarás. Estima antes cuántas de las 14 fuentes nuevas no son una estrella colocada: lugares donde solo el ruido cruzó el umbral. La estimación queda sin marcar hasta el paso posterior al siguiente.',
+      prompt: 'Fuentes nuevas que son solo ruido',
+    },
+    {
+      title: 'Un umbral más bajo, y las estrellas colocadas',
+      body: 'Pon el <strong>Umbral</strong> en 2,5 sigmas y activa <strong>Estrellas colocadas</strong> en mostradas. Toma cuántas fuentes se listan y cuántas de ellas no son una estrella colocada.',
       fields: [
         { label: 'Fuentes listadas' },
         { label: 'Fuentes que no son una estrella colocada' },
       ],
+    },
+    {
+      title: 'Lo que una lista no puede decir de sí misma',
+      compare:
+        'Pon tu estimación junto al recuento de fuentes que son solo ruido: con la verdad activada podías distinguirlas, y la lista sola no podía.',
+      body: 'A 2,5 sigmas contaste las entradas que son solo ruido. Vuelve a ocultar las estrellas colocadas.',
+      prompt:
+        'Mirando solo la lista, como con un cuadro real, ¿qué entradas son ruido?',
+      options: [
+        'Las entradas más tenues, porque el ruido es siempre más tenue que una estrella',
+        'La lista no lo dice: el ruido que cruza el umbral parece una estrella tenue, y solo una verdad que un cuadro real no ofrece podría distinguirlos',
+        'Las entradas con marca, porque una marca señala ruido',
+        'Ninguna: un detector solo lista estrellas',
+      ],
+      misconceptions: [
+        {
+          say: 'Algunas entradas tenues son estrellas y otras ruido: una estrella tenue y una joroba de ruido pueden parecerse en el umbral. Mira las entradas más tenues con las estrellas colocadas mostradas.',
+        },
+        {
+          say: 'Una marca dice que una entrada está apiñada, junto al borde, saturada o es nítida. No dice si la entrada es una estrella. Compara las entradas con marca con las estrellas colocadas.',
+        },
+        {
+          say: 'Un detector lista lo que sobresale del ruido con su umbral, y el recuento que tomaste dice que algunas de esas entradas no son estrellas.',
+        },
+      ],
+      hints: [
+        '¿Qué control del instrumento marca la diferencia entre tu recuento y la lista por sí sola?',
+      ],
+      because:
+        'La lista no lo dice. Contiene lo que sobresalió del ruido con el umbral, y una joroba de ruido que lo cruza parece una estrella tenue. Pudiste contar el ruido solo porque el cuadro es sintético y la verdad se puede activar.',
     },
     {
       title: 'El ancho de las estrellas',
@@ -1432,7 +1476,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
           say: 'Una estrella más ancha reparte la misma luz en más píxeles, así que cada uno es más tenue frente al mismo ruido, y es más difícil de hallar.',
         },
         {
-          say: 'La herramienta acepta otros anchos. Un ancho equivocado da una curva que describe la clase de estrella equivocada.',
+          say: 'El instrumento acepta otros anchos: tiene el control Ancho de las estrellas añadidas. Un ancho que no es el propio del cuadro da una curva que describe otra clase de estrella.',
         },
       ],
       hints: ['¿Qué se está probando: el detector, con qué estrellas?'],
@@ -1441,7 +1485,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
     },
     {
       title: 'Estrellas añadidas, halladas y perdidas',
-      body: 'Se añadieron doce ensayos de veinte estrellas cada uno en lugares al azar, entre la magnitud menos 3,4 y menos 1,6, y el detector miró cada vez. Con el umbral en 4 sigmas y el ancho en 3 píxeles, lee la proporción hallada en el intervalo más brillante (menos 3,4 a menos 3,1) y en el que va de menos 2,5 a menos 2,2.',
+      body: 'Se añadieron doce ensayos de veinte estrellas cada uno en lugares al azar, entre la magnitud menos 3,4 y menos 1,6, y el detector miró cada vez. Pon el <strong>Ancho de las estrellas añadidas</strong> en el ancho que mediste, con el umbral en 4 sigmas, y lee la proporción hallada en el intervalo más brillante (menos 3,4 a menos 3,1) y en el que va de menos 2,5 a menos 2,2.',
       fields: [
         { label: 'Halladas, magnitud −3,4 a −3,1' },
         { label: 'Halladas, magnitud −2,5 a −2,2' },
@@ -1449,7 +1493,7 @@ export const WHAT_IS_IN_THIS_FIELD = {
     },
     {
       title: 'La curva',
-      body: 'Las proporciones, intervalo a intervalo, son la curva de completitud de esta búsqueda de este cuadro. Lee la magnitud a la que se halla la mitad de las estrellas añadidas, y aquella a la que se hallan nueve de cada diez.',
+      body: 'Las proporciones, intervalo a intervalo, son la curva de completitud de esta búsqueda de este cuadro. Pon el <strong>Umbral</strong> en 4 sigmas y el ancho en el que mediste, y lee la magnitud a la que se halla la mitad de las estrellas añadidas, y aquella a la que se hallan nueve de cada diez.',
       fields: [
         { label: 'Magnitud con el 50 por ciento hallado' },
         { label: 'Magnitud con el 90 por ciento hallado' },
@@ -1457,34 +1501,34 @@ export const WHAT_IS_IN_THIS_FIELD = {
     },
     {
       title: '¿Cuán tenue puede ver?',
-      body: 'Una pregunta que quiere un solo número tiene por respuesta una curva.',
+      body: 'Leíste dónde la curva cruza el 50 y el 90 por ciento. Alguien te pide un solo número.',
       prompt: '¿Cuán tenue puede ver este detector?',
       options: [
-        'Hasta la magnitud −2,47: nunca se halla nada más tenue',
-        'No hay un límite único: halla casi todas las estrellas más brillantes que −2,9, la mitad de las que están cerca de −2,5 y casi ninguna más tenue que −2,2',
+        'Hasta una magnitud límite: nunca se halla nada más tenue',
+        'No hay un límite único: la proporción hallada baja de casi todas a casi ninguna a lo largo de un intervalo de magnitudes, y dónde poner un límite depende de cuán seguro quieras estar',
         'Tan tenue como la fuente más tenue de su lista',
         'Hasta la magnitud en que el umbral es de 4 sigmas, una propiedad fija del telescopio',
       ],
       misconceptions: [
         {
-          say: 'La mitad se halla en −2,47, y algunas más tenues también: el cinco por ciento de las estrellas añadidas en el intervalo de −2,2 a −1,9. Un límite es una elección de cuán seguro ser, no una pared.',
+          say: 'Mira los intervalos más tenues que la magnitud del 50 por ciento: todavía se halla alguna estrella añadida. Un límite es una elección de cuán seguro ser, no una pared.',
         },
         {
           say: 'La fuente más tenue listada es la más tenue que casualmente cruzó el umbral, con la mayoría de sus vecinas sin hallar. Una lista no recuerda lo que perdió; las estrellas añadidas lo aportan.',
         },
         {
-          say: 'El umbral es un ajuste, no una propiedad del telescopio. Cámbialo y la curva se mueve.',
+          say: 'El umbral es un ajuste de la búsqueda, no una propiedad del telescopio. El control Umbral del instrumento lo cambia, y la curva lo sigue.',
         },
       ],
       hints: [
         'Mira las proporciones, intervalo a intervalo, y no un solo número.',
       ],
       because:
-        'Depende de cuán seguro quieras estar. La curva da la respuesta completa: el 90 por ciento en −2,87, la mitad en −2,47 y el 5 por ciento en −2,2. «Cuán tenue» sin una proporción no es una medición, y una fuente tenue listada tampoco es una respuesta.',
+        'Depende de cuán seguro quieras estar. La curva da la respuesta completa: la magnitud de nueve de cada diez, la de la mitad y la de unos pocos por ciento. «Cuán tenue» sin una proporción no es una medición, y una fuente tenue listada tampoco es una respuesta.',
     },
     {
       title: 'Lo que has deducido',
-      body: 'A cuatro sigmas el detector listó 30 fuentes y no marcó ninguna. A 2,5 sigmas listó 44 y siete eran solo ruido, algo que ninguna lista puede decir de sí misma. Seis estrellas limpias dieron un ancho de 3,00 &plusmn; 0,02 píxeles. Estrellas de ese ancho añadidas en lugares al azar se hallaron nueve de cada diez veces en la magnitud −2,87 y la mitad de las veces en −2,47, con casi ninguna hallada más allá de −2,2: la curva de completitud es como una búsqueda responde a «cuán tenue». Pertenece a este cuadro, este ancho y este umbral. El cuadro era sintético: cuarenta estrellas de una tabla, un cielo de 90 electrones por píxel y 8 de ruido de lectura, y un ancho de 3,0 píxeles, que la medición recuperó.',
+      body: 'A cuatro sigmas el detector listó 30 fuentes y no marcó ninguna. A 2,5 sigmas listó 44, y contaste las entradas que eran solo ruido activando la verdad, algo que ninguna lista puede hacer de sí misma. Estrellas del ancho que mediste, añadidas en lugares al azar, se hallaron nueve de cada diez veces en una magnitud y la mitad de las veces en otra más tenue: la curva de completitud es como una búsqueda responde a «cuán tenue». Pertenece a este cuadro, este ancho y este umbral. El cuadro era sintético: cuarenta estrellas de una tabla, un cielo de 90 electrones por píxel y 8 de ruido de lectura, y un ancho de 3,0 píxeles, que la medición recuperó.',
     },
   ],
 };

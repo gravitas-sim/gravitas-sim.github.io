@@ -569,15 +569,17 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
 // -----------------------------------------------------------------------------
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
-const SP = (values = {}, hide = ['zero']) => ({
+const SP = (values = {}, hide = ['zero'], start = null) => ({
   id: 'star-parallax',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
-const BO = (values = {}, hide = ['plx']) => ({
+const BO = (values = {}, hide = ['plx'], start = null) => ({
   id: 'binary-orbit',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
 
 export const HOW_FAR_IS_THAT_STAR_DEEPER = {
@@ -590,7 +592,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'The distance by hand',
-      body: `The fit gives a relative parallax of 60.29 mas. Turn it into a distance.`,
+      body: `Take the relative parallax from the panel with all 14 epochs. Turn it into a distance, in parsecs, by hand.`,
       prompt: 'The distance, 1 over the parallax',
       unit: 'pc',
       answer: 16.59,
@@ -609,44 +611,46 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
       tool: SP({ fit: 2, n: 14 }),
     },
     {
-      sid: 'how-many-sigma',
+      sid: 'the-parallax-error-share',
       after: 'the-distance-by-hand',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
-      title: 'How many sigma',
-      body: `A parallax is only a measurement when it is well above its own uncertainty. The fit
-             gives 60.29 mas with an uncertainty of 1.53 mas.`,
-      prompt: 'The parallax over its uncertainty',
-      unit: '',
-      answer: 39.5,
-      tolerance: 1,
-      hints: ['Divide the parallax by its uncertainty.'],
+      title: 'How much of the parallax is its uncertainty',
+      body: `A parallax is only a measurement when its uncertainty is a small share of it. With all
+             14 epochs, take the parallax and its uncertainty from the panel. The panel does not
+             give this share.`,
+      prompt: 'The uncertainty as a percentage of the parallax',
+      unit: '%',
+      answer: 2.5,
+      tolerance: 0.2,
+      hints: ['Divide the uncertainty by the parallax, and multiply by 100.'],
       worked:
-        '60.29 ÷ 1.53 = 39.4, which the tool reports as 39.5 from the unrounded numbers: a parallax about forty times its own error, so the distance is well determined, to about 2.5 percent.',
+        '1.53 ÷ 60.29 = 0.0254, 2.5 percent: the parallax is about forty times its own error, so the distance is well determined, to about 2.5 percent. The same share holds for the distance, since one over a number carries its fractional error.',
       feedback: {
-        close: 'Close. The parallax divided by its uncertainty.',
+        close: 'Close. The uncertainty over the parallax, times 100.',
         'wrong-order-of-magnitude':
-          'A power of ten out: both are in milliarcseconds.',
-        off: '60.29 ÷ 1.53.',
+          'A power of ten out: both are in milliarcseconds, and the share is a few percent.',
+        off: '(uncertainty ÷ parallax) × 100.',
       },
       tool: SP({ fit: 2, n: 14 }),
     },
     {
       sid: 'fewer-epochs-wider',
-      after: 'how-many-sigma',
+      after: 'the-parallax-error-share',
       depth: 'quantitative',
       type: 'question',
       kind: 'numeric',
       title: 'Fewer epochs, a wider bar',
-      body: `Set <strong>Epochs used</strong> to 8, keeping parallax and motion, and read the
-             uncertainty of the parallax. With all 14 epochs it was 1.53 mas.`,
+      body: `Read the uncertainty of the parallax with all 14 epochs, then set <strong>Epochs used</strong>
+             to the fewest count you found that gives a parallax, keeping parallax and motion,
+             and read it again.`,
       prompt: 'By what factor is the uncertainty larger with 8 epochs?',
       unit: '',
       answer: 1.47,
       tolerance: 0.07,
       hints: [
-        'The uncertainty with 8 epochs, divided by the uncertainty with all 14 epochs.',
+        'The uncertainty with your fewest count, divided by the uncertainty with all 14 epochs.',
       ],
       worked:
         'About 2.25 ÷ 1.53 = 1.47. Eight epochs are the least the tool accepts, and they cover only 1.03 years, so the parallax is known to 2.25 mas and the distance to about 4 percent instead of 2.5.',
@@ -656,7 +660,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
         'wrong-order-of-magnitude': 'A factor near 1 and a half, not ten.',
         off: '(uncertainty with 8 epochs) ÷ (uncertainty with 14 epochs).',
       },
-      tool: SP({ fit: 2, n: 8 }),
+      tool: SP({ fit: 2, n: 8 }, undefined, { fit: 2, n: 14 }),
     },
     {
       sid: 'a-zero-point',
@@ -670,13 +674,14 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
              <strong>Correction</strong> to 1.0 mas, with 14 epochs and the parallax fit, and read
              the absolute parallax and the distance.`,
       fields: [
-        { id: 'abs', label: 'Parallax, absolute', unit: 'mas', want: '61.3' },
-        {
-          id: 'd',
-          label: 'Distance, 1 over the parallax',
+        TAKE('abs', 'Parallax, absolute', 'absolute', {
+          unit: 'mas',
+          want: '61.3',
+        }),
+        TAKE('d', 'Distance, 1 over the parallax', 'distance', {
           unit: 'pc',
           want: '16.3',
-        },
+        }),
       ],
       validate: v => {
         if (![v.abs, v.d].every(Number.isFinite)) return null;
@@ -693,7 +698,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
             'Set the correction to 1.0 mas with parallax and motion and 14 epochs, then read “Parallax, absolute” and the distance.',
         };
       },
-      tool: SP({ fit: 2, n: 14, zero: 1 }, []),
+      tool: SP({ fit: 2, n: 14, zero: 1 }, [], { zero: 0 }),
     },
     {
       sid: 'which-way-does-it-move',
@@ -702,15 +707,15 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Which way the distance moves',
-      body: `Compared with the distance from the relative parallax, 16.59 pc, the corrected one
-             is 16.32 pc.`,
+      body: `Switch the correction on and off and compare the distance the panel gives for the
+             relative parallax with the distance it gives for the absolute one.`,
       prompt:
-        'Why is the relative parallax’s distance too large, if the reference stars have a parallax?',
+        'Which way does the correction move the distance, and why, if the reference stars have a parallax of their own?',
       options: [
-        'The reference stars are nearer than the star, so they pull its parallax down',
-        'The star’s parallax is measured against stars that have a small parallax of their own, so the relative parallax is the difference and is too small, and 1 over it is too large',
-        'A relative parallax is always larger than the absolute one',
-        'Nothing: the distance is the same whichever frame is used',
+        'Larger: the reference stars are nearer than the star, so they pull its parallax down',
+        'Smaller: the star’s parallax is measured against stars that have a small parallax of their own, so the relative parallax is the difference and is too small, and 1 over it is too large',
+        'Larger: a relative parallax is always larger than the absolute one',
+        'It does not move: the distance is the same whichever frame is used',
       ],
       answer: 1,
       misconceptions: [
@@ -728,7 +733,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
       hints: ['What is measured when the reference stars also move a little?'],
       because:
         'The reference stars have a parallax of their own, so the star is measured against a frame that moves a little in the same way. What is measured is the difference, which is too small, and one over a number that is too small is too large. The tool says so beside every distance.',
-      tool: SP({ fit: 2, n: 14, zero: 1 }, []),
+      tool: SP({ fit: 2, n: 14, zero: 0 }, []),
     },
     {
       sid: 'what-limits-the-distance',
@@ -758,8 +763,8 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'The mass by hand',
-      body: `Use Kepler&rsquo;s third law, M = a&sup3;/P&sup2;, with the semi-major axis you found in
-             astronomical units, 9.08 au, and the period, 14.13 years.`,
+      body: `Use Kepler&rsquo;s third law, M = a&sup3;/P&sup2;, with the semi-major axis you turned into
+             astronomical units and the period you took from the orbit fitted with twelve epochs.`,
       prompt: 'The mass sum',
       unit: 'M_sun',
       answer: 3.75,
@@ -807,15 +812,15 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'Eight epochs, a wider period',
-      body: `Set <strong>Epochs used</strong> to 8 with the elliptical model and read the
-             uncertainty of the period. With all twelve it is 0.06 years.`,
+      body: `Use the uncertainty of the period you took at 8 epochs and at 12 epochs, with the
+             elliptical model.`,
       prompt:
         'By what factor is the period’s uncertainty larger with 8 epochs?',
       unit: '',
       answer: 2.5,
       tolerance: 0.3,
       hints: [
-        'The uncertainty with 8 epochs divided by the uncertainty with 12.',
+        'The uncertainty you took at 8 epochs divided by the one you took at 12.',
       ],
       worked:
         'About 0.16 ÷ 0.064 = 2.5. The first eight epochs cover 0.74 of a period and the twelve 1.16: the orbit has not yet come round once, and the period is held by less of the arc.',
@@ -824,7 +829,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
         'wrong-order-of-magnitude': 'A factor of two or three, not ten.',
         off: '(period uncertainty, 8 epochs) ÷ 0.064.',
       },
-      tool: BO({ n: 8, model: 0 }),
+      tool: BO({ n: 8, model: 0 }, undefined, { n: 12 }),
     },
     {
       sid: 'the-node',
@@ -1318,10 +1323,11 @@ export const WHAT_A_CRATER_DIAMETER_IS_WORTH_DEEPER = {
   ],
 };
 
-const FCO = (values = {}, hide = []) => ({
+const FCO = (values = {}, hide = [], start = null) => ({
   id: 'field-completeness',
   values,
   hide,
+  ...(start ? { start } : {}),
 });
 
 export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
@@ -1336,18 +1342,14 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
       body: `Set <strong>Threshold</strong> to 3 sigma, with the width at 3 pixels. Read the magnitude at
              which half of the added stars are found, and nine in ten.`,
       fields: [
-        {
-          id: 'm50',
-          label: 'Magnitude at 50 percent found',
+        TAKE('m50', 'Magnitude at 50 percent found', 'm50', {
           unit: 'mag',
           want: '-2.14',
-        },
-        {
-          id: 'm90',
-          label: 'Magnitude at 90 percent found',
+        }),
+        TAKE('m90', 'Magnitude at 90 percent found', 'm90', {
           unit: 'mag',
           want: '-2.53',
-        },
+        }),
       ],
       validate: v => {
         if (![v.m50, v.m90].every(Number.isFinite)) return null;
@@ -1364,7 +1366,7 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
             'Set “Threshold” to 3 σ and “Width of added stars” to 3 px, then read “Magnitude at 50 percent found” and “Magnitude at 90 percent found”.',
         };
       },
-      tool: FCO({ sigma: 3, width: 3 }, ['truth']),
+      tool: FCO({ sigma: 3, width: 3 }, ['truth'], { sigma: 4 }),
     },
     {
       sid: 'not-the-same-search',
@@ -1411,22 +1413,25 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'The curve against the stars that are there',
-      body: `Set the threshold to 4 sigma and the width to 3 pixels and switch <strong>Field&rsquo;s own stars</strong> to shown. The curve gives each star of the field a chance of being found
-             at its own magnitude. Read how many of the forty stars the curve says a search finds,
-             and how many the search listed.`,
+      body: `Set the threshold to 4 sigma and the width to 3 pixels and switch <strong>Field&rsquo;s own stars</strong> to shown. The curve was measured on stars added
+             at random places, so it is an average. It gives each star of the field a chance of
+             being found at its own magnitude, and the chances add up to how many of the forty a
+             search finds on average. The search of this one frame is a single draw. Read how many
+             of the forty stars the curve says a search finds, and how many the search listed.`,
       fields: [
-        {
-          id: 'expected',
-          label: 'Stars of the field this curve says a search finds',
-          unit: '',
-          want: '27.2',
-        },
-        {
-          id: 'found',
-          label: 'Stars of the field the search listed',
+        TAKE(
+          'expected',
+          'Stars of the field this curve says a search finds',
+          'expected',
+          {
+            unit: '',
+            want: '27.2',
+          }
+        ),
+        TAKE('found', 'Stars of the field the search listed', 'foundField', {
           unit: '',
           want: '30',
-        },
+        }),
       ],
       validate: v => {
         if (![v.expected, v.found].every(Number.isFinite)) return null;
@@ -1434,7 +1439,7 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
           return {
             level: 'ok',
             message:
-              'The curve says 27.2 of the forty and the search listed 30. The difference, 2.8, is 1.7 times the scatter of 1.6 that forty stars, each found with a chance and not a certainty, would show: the two are consistent, though not identical. The curve was measured on added stars and was never shown the field’s own: that it predicts them is the test.',
+              'The curve says 27.2 of the forty and the search listed 30. The curve is an average over 240 added stars; the search of this frame is one draw, in which each of the forty stars was found or missed. The difference, 2.8, is 1.7 times the scatter of 1.6 that forty stars, each found with a chance and not a certainty, would show: the two are consistent, though not identical. The curve was measured on added stars and was never shown the field’s own: that it predicts them is the test.',
           };
         }
         return {
@@ -1443,7 +1448,7 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
             'Use the threshold 4 σ and the width 3 px, switch “Field’s own stars” to shown, then read “Stars of the field this curve says a search finds” and “Stars of the field the search listed”.',
         };
       },
-      tool: FCO({ sigma: 4, width: 3, truth: 1 }),
+      tool: FCO({ sigma: 4, width: 3, truth: 1 }, [], { truth: 0 }),
     },
     {
       sid: 'a-wrong-width',
@@ -1455,18 +1460,14 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
              sigma, as if the measurement had given a worse focus. Read the magnitude at 50 percent
              found, and the share found in the brightest bin.`,
       fields: [
-        {
-          id: 'm50',
-          label: 'Magnitude at 50 percent found',
+        TAKE('m50', 'Magnitude at 50 percent found', 'm50', {
           unit: 'mag',
           want: '-2.79',
-        },
-        {
-          id: 'bright',
-          label: 'Found, magnitude −3.4 to −3.1',
+        }),
+        TAKE('bright', 'Found, magnitude −3.4 to −3.1', 'bin-34', {
           unit: '%',
           want: '90',
-        },
+        }),
       ],
       validate: v => {
         if (![v.m50, v.bright].every(Number.isFinite)) return null;
@@ -1483,7 +1484,7 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
             'Set “Width of added stars” to 4.5 px with the threshold at 4 σ, then read “Magnitude at 50 percent found” and the share in “Magnitude −3.4 to −3.1”.',
         };
       },
-      tool: FCO({ sigma: 4, width: 4.5 }, ['truth']),
+      tool: FCO({ sigma: 4, width: 4.5 }, ['truth'], { width: 3 }),
     },
     {
       sid: 'say-what-a-curve-needs',
@@ -1907,8 +1908,8 @@ const FIELD_FLOW = {
     },
     {
       from: 'how-many-sources',
-      to: 'lower-the-threshold',
-      text: 'Thirty sources at four sigma; 44 at 2.5 sigma, seven of them only noise.',
+      to: 'what-a-list-cannot-say',
+      text: 'Thirty sources at four sigma; students estimate how many of the 14 more at 2.5 sigma are noise, count them with the truth switched on, and say what a list cannot tell.',
     },
     {
       from: 'the-width',
@@ -1931,8 +1932,8 @@ const FIELD_FLOW = {
 const FIELD_EXPECTATIONS = {
   'what-is-in-this-field': {
     'how-many-sources': 'Exactly 30 sources and no flagged source.',
-    'lower-the-threshold':
-      'Exactly 44 sources, 7 of them not a star that was placed.',
+    'count-the-noise':
+      'Exactly 44 sources, 7 of them not a star that was placed, both taken from the instrument.',
     'the-width':
       'Six stars, a width of 3.00 px (within 0.03) and an uncertainty of 0.02 px (within 0.005).',
     'one-magnitude':
@@ -2589,26 +2590,26 @@ export const INSTRUCTOR = {
         text: 'The parallax, the distance and what its interval claims.',
       },
       {
-        from: 'six-epochs',
+        from: 'fewest-epochs',
         to: 'what-you-worked-out',
-        text: 'Too few epochs are refused; why a year, what relative means, and the close.',
+        text: 'Students raise the epoch count from a refusal to the first count that gives a parallax; why a year, what relative means, and the close.',
       },
     ],
     'a-binary-stars-orbit': [
       {
         from: 'twelve-positions',
-        to: 'a-circle-first',
-        text: 'Twelve positions, the shape of the path, and a circular orbit refused.',
+        to: 'what-the-refusal-says',
+        text: 'Twelve positions, a prediction of whether a circle fits, its chi-square read from the refusal, and what the refusal says.',
       },
       {
-        from: 'the-elliptical-fit',
+        from: 'the-orbit-at-three-counts',
         to: 'from-arcseconds-to-au',
-        text: 'The elliptical orbit, and the orbit in astronomical units.',
+        text: 'The period and its uncertainty at 8, 10 and 12 epochs, the epoch count the student would trust, and the orbit in astronomical units.',
       },
       {
-        from: 'the-mass-sum',
-        to: 'six-epochs',
-        text: 'The mass of the pair with its interval, and six epochs refused.',
+        from: 'the-mass-of-the-pair',
+        to: 'say-what-the-sum-needs',
+        text: 'The axis, the period, the parallax and the mass of the pair, taken from the instrument.',
       },
       {
         from: 'say-what-the-sum-needs',
@@ -2751,13 +2752,17 @@ export const INSTRUCTOR = {
         'Proper motion alone, 14 epochs: chi-square 1576 (within 12) for 24 degrees of freedom.',
       'the-parallax':
         'Parallax 60.3 mas (within 0.5), uncertainty 1.53 mas (within 0.1), distance 16.6 pc (within 0.15), chi-square 13.2 for 23 degrees of freedom.',
+      'fewest-epochs':
+        'Eight epochs, the fewest the panel gives a parallax for (seven cover 0.88 of a year and are refused), and a parallax of 61.4 mas (within 0.1) taken at that count.',
     },
     'a-binary-stars-orbit': {
-      'the-elliptical-fit':
-        'Period 14.13 yr (within 0.15), semi-major axis 0.908 arcsec (within 0.02), eccentricity 0.443 (within 0.02).',
+      'a-circle-tried':
+        'A chi-square of 5225 (within 30) taken from the refusal of the circular model with 12 epochs.',
+      'the-orbit-at-three-counts':
+        'Period and uncertainty at 8, 10 and 12 epochs: 14.15 ± 0.16, 14.18 ± 0.09 and 14.13 ± 0.06 yr (each within 0.004), each taken at its own count.',
       'from-arcseconds-to-au': '0.908 ÷ 0.100 = 9.08 au (within 0.1).',
-      'the-mass-sum':
-        'Mass sum 3.76 solar masses (within 0.06), with a 68 percent interval of 3.33 (within 0.08) to 4.25 (within 0.1).',
+      'the-mass-of-the-pair':
+        'Semi-major axis 0.908 arcsec, period 14.13 yr, parallax 100 mas and mass sum 3.76 solar masses (within 0.03), all taken from the instrument; the interval, 3.33 to 4.25, is read there.',
     },
   },
   bands: {

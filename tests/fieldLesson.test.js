@@ -42,8 +42,8 @@ describe('the lesson exists and is wired', () => {
     for (const s of withAllDepths(lesson).steps)
       expect(['field-sources', 'field-completeness']).toContain(s.tool.id);
     expect(lesson.depths).toEqual(['core', 'quantitative', 'advanced']);
-    expect(lesson.steps).toHaveLength(10);
-    expect(withAllDepths(lesson).steps).toHaveLength(15);
+    expect(lesson.steps).toHaveLength(12);
+    expect(withAllDepths(lesson).steps).toHaveLength(17);
   });
 
   test('the lesson, its Spanish and its deeper steps come from the shared files', async () => {
@@ -112,7 +112,7 @@ describe('the lesson exists and is wired', () => {
     expect(DEEP.INSTRUCTOR.flow[ID].length).toBeGreaterThan(3);
     expect(Object.keys(DEEP.INSTRUCTOR.expectations[ID])).toEqual([
       'how-many-sources',
-      'lower-the-threshold',
+      'count-the-noise',
       'the-width',
       'one-magnitude',
       'the-curve',
@@ -315,7 +315,13 @@ describe('the second instrument: the completeness curve', () => {
         'Stars of the field the search listed'
       ]
     ).toBe('30');
-    expect(r['Stars of the field the search listed']).toBeUndefined();
+    // With the truth hidden the row is there, so a reading can name it, and holds no number.
+    expect(r['Stars of the field the search listed']).toBe(
+      'Hidden until the truth is switched on'
+    );
+    expect(r['Stars of the field this curve says a search finds']).not.toMatch(
+      /\d/
+    );
     expect(
       rows({ sigma: 4, width: 4.5 })['Magnitude at 90 percent found']
     ).toBe('the curve never crosses it');
@@ -335,7 +341,7 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
     const a = W.sourcesView({ sigma: 4 });
     ok('how-many-sources', { n: a.sources.length, flagged: a.flagged });
     const b = W.sourcesView({ sigma: 2.5, truth: 1 });
-    ok('lower-the-threshold', {
+    ok('count-the-noise', {
       n: b.sources.length,
       noise: b.truth.false.length,
     });
@@ -362,16 +368,52 @@ describe('every validator accepts what the instrument reads and refuses a wrong 
       bright: 100 * w.curve.bins[0].p,
     });
   });
+  test('the noise count is predicted first, then compared with the student’s own count', () => {
+    const p = step('predict-the-noise');
+    expect(p.type).toBe('predict');
+    expect(p.kind).toBe('estimate');
+    expect(p.reveal).toBe('what-a-list-cannot-say');
+    // The estimate stays held: the step before the count does not show the truth or the count.
+    const rows = W.IMAGING_WIDGETS[3].readout({ ...p.tool.values });
+    expect(rows.find(r => r.id === 'false').value).toBe(
+      'Hidden until the truth is switched on'
+    );
+    const reveal = step('what-a-list-cannot-say');
+    expect(reveal.evidence).toEqual([
+      { step: 'count-the-noise', field: 'noise' },
+    ]);
+    const measure = step('count-the-noise');
+    expect(measure.fields.find(f => f.id === 'noise').unit).toBe(p.unit);
+    // The instrument opens with the truth hidden and the threshold away from the answer.
+    expect(measure.tool.start).toEqual({ sigma: 4, truth: 0 });
+    // The count is the one the instrument gives: 14 more sources at 2.5 sigma, 7 of them noise.
+    const b = W.sourcesView({ sigma: 2.5, truth: 1 });
+    const a = W.sourcesView({ sigma: 4 });
+    expect(b.sources.length - a.sources.length).toBe(14);
+    expect(b.truth.false.length).toBe(7);
+    expect(measure.validate({ n: 44, noise: 7 }).level).toBe('ok');
+    expect(measure.validate({ n: 44, noise: 0 }).level).toBe('error');
+  });
+  test('the curve is an average and a field is one draw: 27.2 expected, 30 listed', () => {
+    const c = W.completenessView({ sigma: 4, width: 3, truth: 1 });
+    near(c.expected, 27.2, 0.1);
+    expect(c.found).toBe(30);
+    // The curve is measured on 240 added stars, not on the field's own forty.
+    expect(c.curve.injected).toBe(240);
+    const s = step('the-curve-and-the-field');
+    expect(s.body).toMatch(/average/);
+    expect(s.body).toMatch(/single draw/);
+  });
   test('the choice answers are in range and the lesson’s predict step is held', () => {
     for (const s of withAllDepths(lesson).steps.filter(
-      x => x.kind === 'choice' || x.type === 'predict'
+      x => x.kind === 'choice' || (x.type === 'predict' && x.options)
     ))
       expect(s.answer).toBeLessThan(s.options.length);
     expect(step('predict-the-list').reveal).toBe('how-many-sources');
   });
   test('the stated values in the prose are the recomputed ones', () => {
     const text = JSON.stringify(withAllDepths(lesson).steps);
-    for (const n of ['30', '44', '2.5', '−2.47', '−2.87', '3.00', '0.02'])
+    for (const n of ['30', '44', '2.5', '-2.47', '-2.87', '3.00', '0.02'])
       expect(text).toContain(n);
   });
 });

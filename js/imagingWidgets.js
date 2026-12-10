@@ -605,7 +605,7 @@ const STAR_FIT = {
         value: t('imgW.p.value.source'),
         emphasis: true,
       },
-      { label: t('imgW.p.row.n'), value: String(f.n) },
+      { id: 'n', label: t('imgW.p.row.n'), value: String(f.n) },
       { label: t('imgW.p.row.span'), value: `${fix(f.spanYears, 2)} yr` },
     ];
     const r = f.res;
@@ -620,6 +620,8 @@ const STAR_FIT = {
         : 'imgW.p.no.other';
       rows.push(
         { label: t('imgW.refused'), value: r.code, emphasis: true },
+        // The row a reading names is there in a refusal too, holding no number.
+        { id: 'parallax', label: t('imgW.p.row.parallax'), value: '-' },
         {
           label: t('imgW.p.row.no'),
           value: t(key, {
@@ -642,11 +644,13 @@ const STAR_FIT = {
         { label: t('imgW.p.row.dx'), value: mas(r.displacement.x) },
         { label: t('imgW.p.row.dy'), value: mas(r.displacement.y) },
         {
+          id: 'sep',
           label: t('imgW.p.row.sep'),
           value: `${fix(r.separation * 1000, 1)} mas`,
           emphasis: true,
         },
         {
+          id: 'rate',
           label: t('imgW.p.row.rate'),
           value: `${fix(Math.hypot(r.rate.x.value, r.rate.y.value), 4)} arcsec/yr`,
         },
@@ -673,6 +677,7 @@ const STAR_FIT = {
         const d = r.distance;
         rows.push(
           {
+            id: 'parallax',
             label: t('imgW.p.row.parallax'),
             value: mas(r.params.parallax, 2),
             emphasis: true,
@@ -687,14 +692,15 @@ const STAR_FIT = {
               : t('imgW.p.value.noCorrection'),
           }
         );
-        if (d.parallax.absolute)
-          rows.push({
-            label: t('imgW.p.row.absolute'),
-            value: mas(d.parallax.absolute, 2),
-            emphasis: true,
-          });
+        rows.push({
+          id: 'absolute',
+          label: t('imgW.p.row.absolute'),
+          value: d.parallax.absolute ? mas(d.parallax.absolute, 2) : '-',
+          emphasis: !!d.parallax.absolute,
+        });
         rows.push(
           {
+            id: 'distance',
             label: t('imgW.p.row.distance'),
             value: d.value ? `${fix(d.value, 2)} pc` : '-',
             emphasis: true,
@@ -711,8 +717,8 @@ const STAR_FIT = {
         );
       }
       rows.push(
-        { label: t('imgW.p.row.chi2'), value: fix(r.chi2, 1) },
-        { label: t('imgW.p.row.dof'), value: String(r.dof) },
+        { id: 'chi2', label: t('imgW.p.row.chi2'), value: fix(r.chi2, 1) },
+        { id: 'dof', label: t('imgW.p.row.dof'), value: String(r.dof) },
         {
           label: t('imgW.p.row.pValue'),
           value: r.p < 0.001 ? '< 0.001' : fix(r.p, 3),
@@ -878,7 +884,7 @@ const BINARY_FIT = {
         value: t('imgW.o.value.source'),
         emphasis: true,
       },
-      { label: t('imgW.o.row.n'), value: String(f.n) },
+      { id: 'n', label: t('imgW.o.row.n'), value: String(f.n) },
       { label: t('imgW.o.row.span'), value: `${fix(f.spanYears, 1)} yr` },
     ];
     const r = f.fit;
@@ -890,6 +896,9 @@ const BINARY_FIT = {
       rows.push(
         { label: t('imgW.refused'), value: r.code, emphasis: true },
         {
+          id: 'why',
+          // The number a reading takes from a refusal for inconsistent residuals is its chi-square.
+          ...(r.code === 'inconsistent' ? { text: fix(d.chi2, 0) } : {}),
           label: t('imgW.o.row.no'),
           value: t(key, {
             depth: t(
@@ -905,6 +914,11 @@ const BINARY_FIT = {
           }),
         }
       );
+      // The rows a reading names are there in a refusal too, holding no number.
+      rows.push(
+        { id: 'period', label: t('imgW.o.row.period'), value: '-' },
+        { id: 'periodErr', label: t('imgW.o.row.periodErr'), value: '-' }
+      );
       rows.push({ label: t('imgW.row.how'), value: t('imgW.o.value.how') });
       return rows;
     }
@@ -912,21 +926,29 @@ const BINARY_FIT = {
     const pm = (e, d, u = '') => `${fix(e.value, d)} ± ${fix(e.sigma, d)}${u}`;
     rows.push(
       {
+        id: 'period',
         label: t('imgW.o.row.period'),
         value: `${pm(el.P, 2)} yr`,
         emphasis: true,
       },
       {
+        id: 'periodErr',
+        label: t('imgW.o.row.periodErr'),
+        value: `${fix(el.P.sigma, 2)} yr`,
+      },
+      {
+        id: 'a',
         label: t('imgW.o.row.a'),
         value: `${pm(el.a, 3)} arcsec`,
         emphasis: true,
       },
-      { label: t('imgW.o.row.e'), value: pm(el.e, 3), emphasis: true },
+      { id: 'e', label: t('imgW.o.row.e'), value: pm(el.e, 3), emphasis: true },
       { label: t('imgW.o.row.i'), value: `${pm(el.i, 1)}°` },
       { label: t('imgW.o.row.node'), value: `${pm(el.Omega, 1)}°` },
       { label: t('imgW.o.row.omega'), value: `${pm(el.omega, 1)}°` },
       { label: t('imgW.o.row.T'), value: pm(el.T, 2) },
       {
+        id: 'chi2',
         label: t('imgW.o.row.chi2'),
         value: `${fix(r.chi2, 1)}, ${r.dof}`,
       },
@@ -939,6 +961,7 @@ const BINARY_FIT = {
         value: fix(r.criterion.coverage, 2),
       },
       {
+        id: 'plx',
         label: t('imgW.o.row.plx'),
         value: t('imgW.o.value.plx', {
           value: fix(f.plx, 0),
@@ -952,6 +975,7 @@ const BINARY_FIT = {
         `${t('imgW.range', { lo: fix(x.lo, 2), hi: fix(x.hi, 2) })} M☉`;
       rows.push(
         {
+          id: 'mass',
           label: t('imgW.o.row.mass'),
           value: `${fix(m.value, 2)} M☉`,
           emphasis: true,
@@ -1133,17 +1157,27 @@ const FIELD_SOURCES = {
     }
     rows.push(
       {
+        id: 'sources',
         label: t('imgW.f.row.sources'),
         value: String(f.sources.length),
         emphasis: true,
       },
-      { label: t('imgW.f.row.flagged'), value: String(f.flagged) }
+      {
+        id: 'flagged',
+        label: t('imgW.f.row.flagged'),
+        value: String(f.flagged),
+      }
     );
     const p = f.psf;
     if (p.ok) {
       rows.push(
-        { label: t('imgW.f.row.stars'), value: String(p.stars.length) },
         {
+          id: 'stars',
+          label: t('imgW.f.row.stars'),
+          value: String(p.stars.length),
+        },
+        {
+          id: 'width',
           label: t('imgW.f.row.width'),
           value: `${fix(p.fwhm.mean, 2)} ± ${fix(p.fwhm.sigma, 2)} px`,
           emphasis: true,
@@ -1162,13 +1196,24 @@ const FIELD_SOURCES = {
         value: t('imgW.f.value.nostars'),
         emphasis: true,
       });
+    if (!f.showTruth)
+      rows.push({
+        id: 'false',
+        label: t('imgW.f.row.false'),
+        value: t('imgW.f.value.truthHidden'),
+      });
     if (f.showTruth) {
       const m = f.truth;
       rows.push(
         { label: t('imgW.f.row.placed'), value: String(STARS.length) },
-        { label: t('imgW.f.row.found'), value: String(m.found) },
+        {
+          id: 'foundTruth',
+          label: t('imgW.f.row.found'),
+          value: String(m.found),
+        },
         { label: t('imgW.f.row.missed'), value: String(m.missed.length) },
         {
+          id: 'false',
           label: t('imgW.f.row.false'),
           value: String(m.false.length),
           emphasis: true,
@@ -1370,6 +1415,9 @@ const COMPLETENESS = {
     });
     for (const b of c.bins.filter(x => x.n))
       rows.push({
+        id: `bin${Math.round(b.lo * 10)}`,
+        // The first number is the share found: the count of added stars is in the text beside it.
+        text: fix(100 * b.p, 0),
         label: t('imgW.c.row.bin', { bin: bin(b) }),
         value: t('imgW.c.value.bin', {
           k: b.k,
@@ -1379,10 +1427,11 @@ const COMPLETENESS = {
           hi: fix(100 * b.interval.hi, 0),
         }),
       });
-    const at = (cross, key) =>
+    const at = (cross, key, id) =>
       cross.m === null
-        ? { label: t(key), value: t('imgW.c.value.never') }
+        ? { id, label: t(key), value: t('imgW.c.value.never') }
         : {
+            id,
             label: t(key),
             value: t('imgW.c.value.cross', {
               m: fix(cross.m, 2),
@@ -1391,10 +1440,14 @@ const COMPLETENESS = {
             }),
             emphasis: true,
           };
-    rows.push(at(c.m50, 'imgW.c.row.m50'), at(c.m90, 'imgW.c.row.m90'), {
-      label: t('imgW.c.row.extra'),
-      value: fix(c.extraPerTrial, 2),
-    });
+    rows.push(
+      at(c.m50, 'imgW.c.row.m50', 'm50'),
+      at(c.m90, 'imgW.c.row.m90', 'm90'),
+      {
+        label: t('imgW.c.row.extra'),
+        value: fix(c.extraPerTrial, 2),
+      }
+    );
     rows.push({
       label: t('imgW.c.row.applies'),
       value: f.applies.ok
@@ -1402,13 +1455,35 @@ const COMPLETENESS = {
         : t('imgW.c.value.differs', { what: f.applies.differs.join(', ') }),
       emphasis: true,
     });
+    if (
+      !f.showTruth &&
+      f.found !== null &&
+      f.width === INJECTION.reference.fwhm
+    )
+      rows.push(
+        {
+          id: 'expected',
+          label: t('imgW.c.row.expected'),
+          value: t('imgW.f.value.truthHidden'),
+        },
+        {
+          id: 'foundField',
+          label: t('imgW.c.row.found'),
+          value: t('imgW.f.value.truthHidden'),
+        }
+      );
     if (f.showTruth && f.found !== null && f.width === INJECTION.reference.fwhm)
       rows.push(
         {
+          id: 'expected',
           label: t('imgW.c.row.expected'),
           value: fix(f.expected, 1),
         },
-        { label: t('imgW.c.row.found'), value: String(f.found) }
+        {
+          id: 'foundField',
+          label: t('imgW.c.row.found'),
+          value: String(f.found),
+        }
       );
     rows.push({ label: t('imgW.row.how'), value: t('imgW.c.value.how') });
     return rows;
