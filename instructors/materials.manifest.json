@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 332,
-  "sourceDigest": "367c3bb27fd41e8ecd1f6c08106fd1e02d28c4f0bcc325a915911d7b59c42baa",
+  "sourceDigest": "a5b253c01bb1add1b4536e5ab1618d64df795d8e14e5b1561cfb75b1139cad8b",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -167,7 +167,7 @@
     "js/data/investigations/es/color-and-temperature.js": "20107dc2164234174ccd8f1a663605c88aa8270866c2e006caaab4f52b143a9b",
     "js/data/investigations/es/design-the-schedule.js": "fb0ab27652a0f1079a64aff4c137953bd029f9cb75c818a93c52463a3013542e",
     "js/data/investigations/es/detect-this-planet.js": "5d7d19c269b3ef7e86e5df66eb56327e8115a0339ee1775e919af51787757cae",
-    "js/data/investigations/es/einstein-rings-and-arcs.js": "73554259a3512c34e39340ec067786f3ab7a2cced9a0fce4c90a19b1334d5e72",
+    "js/data/investigations/es/einstein-rings-and-arcs.js": "e46ef424294619ce3247726599ba3a5f1c0abc4adefc57bcf9fe1d4bca3ac0b6",
     "js/data/investigations/es/extending-an-experiment.js": "1024fdd570708f95b1687c8f0a1764c41c69b43a2ebc86dc5c2f1ba81f0029df",
     "js/data/investigations/es/flares.js": "16eb57739ba662ce5214385ac847997123ac14e89e39de47bcf664447656f9a5",
     "js/data/investigations/es/goldilocks-question.js": "91587dba0a8387de4e06ca6d5207b2ca51c5339e6b88c30d1891a2236d44f00e",
