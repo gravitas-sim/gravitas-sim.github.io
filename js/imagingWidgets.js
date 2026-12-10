@@ -610,6 +610,11 @@ const STAR_FIT = {
     ];
     const r = f.res;
     if (f.waiting) {
+      // The rows a reading names are there while the Earth's positions load, holding no number.
+      rows.push(
+        { id: 'parallax', label: t('imgW.p.row.parallax'), value: '-' },
+        { id: 'distance', label: t('imgW.p.row.distance'), value: '-' }
+      );
       rows.push({ label: t('imgW.row.how'), value: t('imgW.waiting') });
       return rows;
     }

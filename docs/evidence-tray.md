@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-60 short-answer steps in 50 lessons; 60 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+61 short-answer steps in 50 lessons; 61 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -59,12 +59,13 @@ after its reveal and never prints an authored answer.
 | who-gets-counted | 9 | a-count-is-not-a-census |  |  | 8 | count-a-shallow-survey (2), count-a-deep-survey (2), how-far-can-it-see (2), the-average-star (2) | predict-what-is-missed (revealed at count-a-shallow-survey) |
 | why-the-bright-ones-win | 9 | say-what-follows |  |  | 6 | measure-the-shells (2), standard-candles (2), a-second-bias (2) | predict-the-shells (revealed at measure-the-shells) |
 | the-completeness-curve | 9 | state-the-residual |  |  | 8 | raw-against-truth (2), correct-the-fade (2), when-it-cannot-help (2), the-catalog-own-magnitudes (2) | predict-the-raw-count (revealed at raw-against-truth) |
-| what-is-a-measurement | 11 | what-you-would-report |  |  | 10 | read-the-spread (2), the-standard-error (2), twenty-marks (2), reveal-the-truth (2), a-blurrier-star (2) | predict-the-marks (revealed at read-the-spread), predict-more-marks (revealed at twenty-marks), predict-the-truth (revealed at reveal-the-truth) |
+| what-is-a-measurement | 12 | what-you-would-report |  |  | 11 | read-the-spread (2), the-standard-error (2), marks-to-a-target (3), reveal-the-truth (2), a-blurrier-star (2) | predict-the-marks (revealed at read-the-spread), predict-more-marks (revealed at marks-to-a-target), predict-the-truth (revealed at reveal-the-truth), predict-the-blurrier-star (revealed at a-blurrier-star) |
 | what-does-plus-minus-claim | 12 | what-would-prove-it-wrong |  |  | 11 | coverage-at-one-sigma (2), coverage-at-two-sigma (2), biased-coverage (2), an-asymmetric-interval (2), the-symmetric-shortcut (1), upper-limit-coverage (2) | predict-one-sigma (revealed at coverage-at-one-sigma), predict-the-biased-instrument (revealed at biased-coverage), predict-the-upper-limit (revealed at upper-limit-coverage) |
-| when-the-method-must-refuse | 12 | what-would-you-refuse |  |  | 11 | try-a-mass (2), try-a-small-mass (2), the-lower-limit (2), fit-the-line (3), a-model-that-fits (2) | predict-the-mass (revealed at try-a-mass), predict-the-line (revealed at fit-the-line) |
+| when-the-method-must-refuse | 13 | what-would-you-refuse |  |  | 11 | try-a-mass (2), try-a-small-mass (2), the-lower-limit (2), fit-the-line (3), a-model-that-fits (2) | predict-the-mass (revealed at try-a-mass), predict-the-line (revealed at fit-the-line), predict-the-parabola (revealed at a-model-that-fits) |
 | measuring-the-moon | 9 | what-would-change-it |  |  | 6 | mark-the-disc-width (2), a-pair-that-stops-short (2), measure-the-plain (1), squeezed-at-the-plain (1) | predict-the-scale (revealed at mark-the-disc-width), predict-the-plain (revealed at measure-the-plain) |
-| how-far-is-that-star | 9 | say-what-relative-means |  |  | 7 | the-shift (2), a-straight-line-fails (2), the-parallax (3) | predict-the-shift (revealed at the-shift), predict-a-straight-line (revealed at a-straight-line-fails) |
-| a-binary-stars-orbit | 8 | say-what-the-sum-needs |  |  | 6 | the-elliptical-fit (3), the-mass-sum (3) | predict-the-shape (revealed at a-circle-first) |
+| how-far-is-that-star | 9 | say-what-relative-means |  |  | 9 | the-shift (2), a-straight-line-fails (2), the-parallax (3), fewest-epochs (2) | predict-the-shift (revealed at the-shift), predict-a-straight-line (revealed at a-straight-line-fails) |
+| a-binary-stars-orbit | 6 | which-count-to-trust |  |  | 7 | a-circle-tried (1), the-orbit-at-three-counts (6) | predict-the-circle (revealed at what-the-refusal-says) |
+| a-binary-stars-orbit | 9 | say-what-the-sum-needs |  |  | 11 | a-circle-tried (1), the-orbit-at-three-counts (6), the-mass-of-the-pair (4) | predict-the-circle (revealed at what-the-refusal-says) |
 | ios-fire | 6 | two-interiors-one-heat |  |  | 6 | heating-at-two-eccentricities (2), find-the-interiors (4) | double-predict (revealed at what-doubling-did) |
 | propose-an-observation | 3 | justify-the-plan |  |  | 7 | propose-a-plan (7) | none |
 | which-instrument-for-which-question | 9 | your-own-question | yes |  | 5 | the-same-star-three-ways (3), pixels-across-the-seeing (2) | none |
@@ -114,7 +115,7 @@ compare a number the student committed with the one they read.
 | which-surface-is-older | 1 | 0 |
 | craters-by-size | 1 | 0 |
 | what-a-crater-diameter-is-worth | 1 | 0 |
-| what-is-in-this-field | 1 | 0 |
+| what-is-in-this-field | 2 | 1 |
 | weighing-jupiter | 1 | 0 |
 | tides-that-move-the-moon | 1 | 0 |
 | the-gaps-in-the-belt | 1 | 0 |
