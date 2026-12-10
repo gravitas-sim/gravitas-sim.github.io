@@ -172,8 +172,8 @@ their ceilings:
 | --- | ---: | ---: |
 | `js/data/instructorContent.js` | 6,767 | 6,767 |
 | `js/i18n/es.rest.js` | 3,514 | 3,514 |
+| `js/data/investigations/observing-sequence.js` | 3,334 | 3,138 |
 | `js/i18n/en.rest.js` | 3,140 | 3,140 |
-| `js/data/investigations/observing-sequence.js` | 3,138 | 3,138 |
 | `js/investigations.js` | 2,908 | 2,908 |
 | `js/render.js` | 2,615 | 2,615 |
 | `js/world/build.js` | 2,535 | 2,535 |
@@ -510,7 +510,7 @@ npm run author:check -- --json            # for an editor
 that a step names a widget and that the widget has a control called `mass`; it
 cannot see that the widget painted, that the scenario built, that a probe
 produced rows against a live world, or that Next moved. The walker opens all <!--fact:investigations-->120<!--/fact--> investigations in
-a browser and takes all <!--fact:investigationSteps-->1584<!--/fact--> steps,
+a browser and takes all <!--fact:investigationSteps-->1593<!--/fact--> steps,
 sharded one lesson per test so contexts are reused and a failure names its lesson. It takes about two
 minutes and runs as part of `npm run e2e`.
 

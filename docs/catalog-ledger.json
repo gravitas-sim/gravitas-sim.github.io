@@ -796,7 +796,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "138b2d3c3e51fbb876439f55d0b01f0fcf072bbbc203ffd423dfc3b0d6d7e1de"
+      "hash": "d8160ae358be9ed3dbdd4cef13bbae167d57a09666bbba4f273d8262eca2a42c"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1789,7 +1789,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "23f3e00a89ae15dcfb76c65634864ca7c928aaa50df39904c081c337fd50a8dc"
+      "hash": "c53d3b75ace1ba7d9faadc7bb0166ce10981b6667ad78b57bcb1238ec2acf7d3"
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -2140,7 +2140,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "96614a7b99278dd5074464b341523592a547f984571fa377cecfbca402bda7cc",
+      "hash": "561cceaf8041f2ab6c68f2e8885fcfda2930626253f13ce72bea4dacbbbe9ab4",
       "depth_guidance": {
         "advanced": {
           "en": "Students test what the verdict assumes: the site, and an irregular night.",
@@ -2737,7 +2737,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "0860fd128f19711a10269077d440d037a4cfc95436f6324f2cb907321b6c2ffb"
+      "hash": "2fecb60396175b969a7c6cf1610a7634d21ba1ed5c009ba20425312a06fca424"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -5865,7 +5865,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "8890a24fb83c4d1fced801239487f104d1e12784e4fe5776b2ac639b12f9c83b"
+      "hash": "565ace79c465b89e6f393bf816973177eeda726d4381fbf0faa3055bcf1450bd"
     },
     {
       "id": "investigation:plan-a-night",
@@ -5925,7 +5925,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "318fb589fe0bf5bb3d06cd22a7b8d6931a9759eaf98d60515bebe6d924f6bac6"
+      "hash": "5f09118791f10c05a4db8032d518b7c98cf54d2ec108ed564f0afeb00e35c17e"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -8686,7 +8686,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "53f91018be258061e39c9dd05406bf5cbddc3e2fc106a41d57e4b1d4a71d8946"
+      "hash": "380124efc63a4271ab7b10229152293615869783dede6d89e5b50a1944d5cd76"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -8766,7 +8766,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c9600166b553d92f8959ff8c1d9fd50523bb86685a3b48b9121b4ce36a33e8ab"
+      "hash": "180fd3a6e01231e9e4b3dc197d62adc87f31989f58576083381f594411220839"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -9104,7 +9104,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "38612ecb7ca410d3476d0db2b3ffb5d39b9c3d4d1d1b2aab5052f2aa95183f59"
+      "hash": "97a63876da79a2aee871cb75e9371460142bdfa1f65fe5d1d051dfd365687475"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -10099,7 +10099,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "585836a0a27f3c312e621f7363c0370710cf3d0c4559e0b3dfded00c0503422a"
+      "hash": "e7fe9e8dbe8144e5f62671d355c3bae2096e9642705d10fa88e40222650fb01a"
     },
     {
       "id": "investigation:weighing-jupiter",
