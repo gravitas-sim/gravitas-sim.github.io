@@ -1816,7 +1816,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "536e23bbd3e44060c07e5e93d9657da2f9f1aad78c68e1e486e394ea1ec92ae3"
+      "hash": "34d2cd270ba4aa4f88c3e7cfe8b1a457ffdc8cb934681775078e82331a6c18fe"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -9602,7 +9602,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "25bfae2455d9e14ac2feb79628112da9ce04e8b4f2167c6382cb07acfb75f800"
+      "hash": "1b500e6eb10bb8b23b754f97d302eb99c41eeffe18bdc28cd8a302c895cf16aa"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -9806,7 +9806,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "ab266a62fd8e15ba68bfb7dec59b7a3d4504ae6e259a063e79e653464cdf0859"
+      "hash": "f1c2247f1ccd3f30820141b78e21b38dd89a2d014241cb81bddb10a978b049d4"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -10020,7 +10020,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "ccc8082bf221db9876ebd1cbcb2610cd2c4577f4625f7e315dec0228eaa06b1c"
+      "hash": "c27870d987c637f109be9cd88cd7e19902bb59f88cc63aad0294bbe148a975c8"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -10446,7 +10446,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "33ed0b3c7a29a53f9ccce89c5ad74a6146f11b49d8047f19c8d1f79055745a7e"
+      "hash": "c4dcbc585a6d19f6319cff08d8a3e9291817fe0e53962c585d626f6267ddfce6"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -10749,7 +10749,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a27677be7018a24e2784d1ef29ad1832e953f854f3d65fdf0c9e64ba69c59311"
+      "hash": "a44e3e581f78c9a7d06d43d388d6ba066b18b7a70cac2a178726fe5ca1e376b7"
     },
     {
       "id": "investigation:who-gets-counted",

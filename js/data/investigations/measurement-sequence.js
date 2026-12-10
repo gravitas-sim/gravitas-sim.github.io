@@ -22,11 +22,13 @@ import { MEASURING_THE_MOON } from './measuring-the-moon.js';
 
 export { MEASURING_THE_MOON };
 
-import {
+import * as CLAIMS from './measurement-claims.js';
+
+const {
   WHAT_IS_A_MEASUREMENT,
   WHAT_DOES_PLUS_MINUS_CLAIM,
   WHEN_THE_METHOD_MUST_REFUSE,
-} from './measurement-claims.js';
+} = CLAIMS;
 
 export {
   WHAT_IS_A_MEASUREMENT,
