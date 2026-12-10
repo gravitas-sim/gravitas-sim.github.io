@@ -292,6 +292,7 @@ const TELESCOPE = {
     const rows = [
       { label: t('telW.row.model'), value: t('telW.m'), emphasis: false },
       {
+        id: 'rayleigh',
         label: t('telW.row.rayleigh'),
         value: `${fixed(m.rayleighArcsec, 2)} arcsec`,
         emphasis: true,

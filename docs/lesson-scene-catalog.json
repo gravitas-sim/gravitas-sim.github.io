@@ -98696,6 +98696,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-pair-of-stars",
@@ -98703,23 +98706,15 @@
      "type": "read",
      "title": "A pair of stars",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -98765,9 +98760,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "smallest-aperture-predict",
@@ -98775,23 +98768,15 @@
      "type": "predict",
      "title": "Which aperture shows two stars?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -98839,9 +98824,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "dips",
@@ -98849,24 +98832,16 @@
      "type": "measure",
      "title": "The dip between the stars",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -98916,7 +98891,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -98926,23 +98900,15 @@
      "type": "predict",
      "title": "Bringing out a faint star",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -98990,9 +98956,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "faint-appears",
@@ -99000,24 +98964,16 @@
      "type": "measure",
      "title": "When the faint star appears",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -99067,7 +99023,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -99077,23 +99032,15 @@
      "type": "question",
      "title": "Is magnification what a telescope is for?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control"
@@ -99140,9 +99087,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "two-widths",
@@ -99150,23 +99095,15 @@
      "type": "read",
      "title": "Two widths, kept apart",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -99211,9 +99148,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -99264,7 +99199,7 @@
    ],
    "totals": {
     "steps": 7,
-    "declared": 7,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 7,
@@ -99272,7 +99207,7 @@
     "diagram": 7,
     "evidence": 2,
     "computation": 0,
-    "declaredButInert": 7,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -99285,6 +99220,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "two-lines",
@@ -99292,23 +99230,15 @@
      "type": "read",
      "title": "Two lines, one instrument",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -99354,9 +99284,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "smallest-r-predict",
@@ -99364,23 +99292,15 @@
      "type": "predict",
      "title": "Which resolving power shows two lines?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "commit-a-prediction",
       "move-an-instrument-control"
@@ -99428,9 +99348,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "dip-by-r",
@@ -99438,24 +99356,16 @@
      "type": "measure",
      "title": "The dip between the lines",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -99505,7 +99415,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -99515,24 +99424,16 @@
      "type": "measure",
      "title": "Do finer pixels help?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -99582,7 +99483,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -99592,24 +99492,16 @@
      "type": "measure",
      "title": "What a blend looks like to a fit",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control"
@@ -99659,7 +99551,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -99669,23 +99560,15 @@
      "type": "read",
      "title": "Resolving power, sampling, resolution elements",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control"
      ],
@@ -99730,9 +99613,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
@@ -99767,7 +99648,7 @@
    ],
    "totals": {
     "steps": 6,
-    "declared": 6,
+    "declared": 0,
     "student": 0,
     "engine": 0,
     "model": 6,
@@ -99775,7 +99656,7 @@
     "diagram": 6,
     "evidence": 3,
     "computation": 0,
-    "declaredButInert": 6,
+    "declaredButInert": 0,
     "prose": 0,
     "mismatched": 0,
     "rebuilds": 0
@@ -100532,6 +100413,9 @@
     "placement": true,
     "inspector": true
    },
+   "canvas": [
+    "quiet"
+   ],
    "steps": [
     {
      "sid": "a-night-of-standards",
@@ -100539,23 +100423,15 @@
      "type": "read",
      "title": "A night of standard stars",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-button"
@@ -100602,42 +100478,27 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
-     "sid": "low-in-the-sky-predict",
+     "sid": "low-in-the-sky-estimate",
      "index": 2,
      "type": "predict",
      "title": "Low in the sky",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
-     "kinds": [
-      "scene-declared",
-      "model-result",
-      "panel-diagram"
-     ],
+     "kinds": [],
+     "canvas": "quiet",
      "actions": [
-      "commit-a-prediction",
-      "move-an-instrument-control",
-      "press-an-instrument-button"
+      "read-a-prediction-prompt-that-collects-nothing"
      ],
      "requires": [],
-     "reveal": "bouguer",
+     "reveal": "why-fainter",
      "asks": {
-      "choice": true,
+      "choice": false,
       "numeric": false,
       "short": false,
       "rubric": false,
@@ -100652,13 +100513,10 @@
      "loop": {
       "declared": "predict",
       "actual": [
-       "predict",
-       "experiment",
-       "measure",
-       "interpret"
+       "read"
       ],
       "handTranscribed": false,
-      "mismatch": null
+      "mismatch": "typed predict but collects no commitment"
      },
      "scene": {
       "nameMatches": [],
@@ -100668,18 +100526,12 @@
       "mutates": [],
       "eventWatch": null
      },
-     "instrument": {
-      "id": "photometric-calibration",
-      "capture": false
-     },
+     "instrument": null,
      "evidence": [],
      "reset": [
-      "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "bouguer",
@@ -100687,24 +100539,16 @@
      "type": "measure",
      "title": "The slope is the air",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram",
       "captured-evidence"
      ],
+     "canvas": "quiet",
      "actions": [
       "record-values",
       "move-an-instrument-control",
@@ -100755,7 +100599,6 @@
       "lesson locks: placement, inspector"
      ],
      "recovery": [
-      "wrong body: the object list names what the step staged",
       "ambiguous result: the check says in words how close is close enough"
      ]
     },
@@ -100765,23 +100608,15 @@
      "type": "question",
      "title": "Why fainter?",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -100829,9 +100664,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "not-the-dust",
@@ -100839,23 +100672,15 @@
      "type": "question",
      "title": "Not the dust",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "choose-an-option",
       "move-an-instrument-control",
@@ -100903,9 +100728,7 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     },
     {
      "sid": "what-a-calibration-does",
@@ -100913,23 +100736,15 @@
      "type": "read",
      "title": "What a calibration does",
      "declares": {
-      "stage": {
-       "objects": 1,
-       "kind": "named",
-       "scale": "display",
-       "fits": true,
-       "anonymous": false
-      },
+      "stage": null,
       "bound": [],
-      "roles": [
-       "star"
-      ]
+      "roles": []
      },
      "kinds": [
-      "scene-declared",
       "model-result",
       "panel-diagram"
      ],
+     "canvas": "quiet",
      "actions": [
       "move-an-instrument-control",
       "press-an-instrument-button"
@@ -100975,16 +100790,14 @@
       "stamps instrument values",
       "lesson locks: placement, inspector"
      ],
-     "recovery": [
-      "wrong body: the object list names what the step staged"
-     ]
+     "recovery": []
     }
    ],
    "loops": [
     {
-     "predict": "low-in-the-sky-predict",
-     "predictCollects": true,
-     "heldUntil": "bouguer",
+     "predict": "low-in-the-sky-estimate",
+     "predictCollects": false,
+     "heldUntil": "why-fainter",
      "experiment": [
       "bouguer",
       "why-fainter",
@@ -101000,7 +100813,7 @@
      "evidence": [
       "bouguer"
      ],
-     "interpret": "bouguer",
+     "interpret": "why-fainter",
      "measuredBeforeAnswering": true,
      "explained": false,
      "answeredByTheExperiment": true,
@@ -101010,17 +100823,17 @@
    ],
    "totals": {
     "steps": 6,
-    "declared": 6,
+    "declared": 0,
     "student": 0,
     "engine": 0,
-    "model": 6,
+    "model": 5,
     "data": 0,
-    "diagram": 6,
+    "diagram": 5,
     "evidence": 1,
     "computation": 0,
-    "declaredButInert": 6,
-    "prose": 0,
-    "mismatched": 0,
+    "declaredButInert": 0,
+    "prose": 1,
+    "mismatched": 1,
     "rebuilds": 0
    }
   },
@@ -119525,23 +119338,23 @@
  ],
  "totals": {
   "steps": 1563,
-  "declared": 1065,
+  "declared": 1046,
   "student": 159,
   "engine": 172,
-  "model": 1019,
+  "model": 1018,
   "data": 149,
-  "diagram": 896,
+  "diagram": 895,
   "evidence": 409,
   "computation": 14,
-  "declaredButInert": 906,
-  "prose": 90,
-  "mismatched": 10,
+  "declaredButInert": 887,
+  "prose": 91,
+  "mismatched": 11,
   "rebuilds": 77,
   "canvas": {
    "scene": 19,
    "portrait": 14,
-   "quiet": 455,
-   "unstated": 1075
+   "quiet": 474,
+   "unstated": 1056
   },
   "lessons": 120,
   "loops": 220,

@@ -3755,9 +3755,17 @@ test.describe('the central experiment of each investigation', () => {
       await openInvestigation(page, app, c.id);
       const plan = await lessonPlan(page, c.id);
 
-      // 1. the prediction, committed and held
+      // 1. the prediction, committed and held (a choice, or an estimate typed
+      //    into its box and committed, as counts-to-magnitudes now asks)
       const predict = await walkToSid(page, plan, predictSid);
-      await commitPredictionHeld(page, predict);
+      if (predict.options > 1) await commitPredictionHeld(page, predict);
+      else {
+        await page.locator('#investigationBody [data-est]').fill('0.3');
+        await page.locator('#investigationBody [data-est-commit]').click();
+        const body = page.locator('#investigationBody');
+        await expect(body.locator('.inv-held')).toBeVisible();
+        await expect(body.locator('.inv-verdict')).toHaveCount(0);
+      }
 
       // 2. the declared control, moved, on the declared screen
       await walkToSid(page, plan, measureSid);

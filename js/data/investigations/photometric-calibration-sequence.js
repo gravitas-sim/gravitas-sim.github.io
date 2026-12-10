@@ -20,11 +20,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
-};
 /** The calibration panel with its controls set (night 0 clear, 1 narrow, 2 color-dependent; model 1 second order). */
 const PC = (values = {}, hide = []) => ({
   id: 'photometric-calibration',
@@ -49,6 +44,33 @@ const PLAIN = ['stars', 'noise', 'reach', 'model', 'prior', 'cindex'];
 export const COUNTS_TO_MAGNITUDES = {
   id: 'counts-to-magnitudes',
   thumbnail: 'images/investigations/counts-to-magnitudes.webp',
+  canvas: 'quiet',
+  retired: {
+    'low-in-the-sky-predict': {
+      to: 'low-in-the-sky-estimate',
+      release: '3.1',
+      was: {
+        en: 'Choose, from four statements, how much fainter the same star looks at airmass 2.15 than at 1.05.',
+        es: 'Elegir, entre cuatro enunciados, cuánto más débil se ve la misma estrella con masa de aire 2,15 que con 1,05.',
+      },
+    },
+    'narrow-night': {
+      to: 'narrow-and-clear-night',
+      release: '3.1',
+      was: {
+        en: 'Read the airmass range of the narrow night and its color term.',
+        es: 'Leer el intervalo de masa de aire de la noche estrecha y su término de color.',
+      },
+    },
+    'how-few-standards': {
+      to: 'how-few-would-you-trust',
+      release: '3.1',
+      was: {
+        en: 'Read the target’s uncertainty with 2 and with 3 standard stars.',
+        es: 'Leer la incertidumbre de la estrella problema con 2 y con 3 estrellas patrón.',
+      },
+    },
+  },
   title: 'Counts to Magnitudes',
   subtitle:
     'Why a star looks fainter low in the sky, how a night of standard stars turns counts into magnitudes, and what the calibration cannot tell you',
@@ -71,7 +93,6 @@ export const COUNTS_TO_MAGNITUDES = {
   steps: [
     {
       sid: 'a-night-of-standards',
-      stage: STAGE,
       type: 'read',
       title: 'A night of standard stars',
       body: `A detector counts electrons; a catalog lists magnitudes. To turn one into the
@@ -86,32 +107,21 @@ export const COUNTS_TO_MAGNITUDES = {
       tool: PC({}, PLAIN),
     },
     {
-      sid: 'low-in-the-sky-predict',
-      stage: STAGE,
+      sid: 'low-in-the-sky-estimate',
       type: 'predict',
-      reveal: 'bouguer',
+      kind: 'estimate',
+      unit: 'mag',
+      reveal: 'why-fainter',
       title: 'Low in the sky',
-      body: `The same star is measured overhead, at airmass 1.05, and again later when it
-             has sunk to airmass 2.15, more than twice as much air to look through. The
-             points on the plot tell you how much the air costs.`,
-      prompt: 'At the higher airmass the same star looks&hellip;',
-      options: [
-        'the same: a star’s brightness does not depend on where it is in the sky',
-        'about a quarter of a magnitude fainter',
-        'about two and a half magnitudes (a factor of 10) fainter',
-        'brighter, because it is closer to the horizon',
-      ],
-      answer: 1,
-      hints: [
-        'Read the slope of the points: how many magnitudes the line drops for each extra airmass.',
-      ],
-      because:
-        'About a quarter of a magnitude: the line falls by about 0.21 magnitudes for every extra airmass, and 2.15 is 1.1 airmasses above 1.05.',
-      tool: PC({}, PLAIN),
+      body: `The same star is measured overhead, at airmass 1, and again later when it
+             has sunk to airmass 2.4, more than twice as much air to look through. Nothing
+             about the star changes. You will measure what the air costs in the next
+             step; first commit to an estimate. The plot is not shown on this step.`,
+      prompt:
+        'About how many magnitudes fainter does the star look at airmass 2.4 than overhead?',
     },
     {
       sid: 'bouguer',
-      stage: STAGE,
       type: 'measure',
       title: 'The slope is the air',
       body: `The dashed line is the fit to the standards, and its slope is the
@@ -153,9 +163,14 @@ export const COUNTS_TO_MAGNITUDES = {
     },
     {
       sid: 'why-fainter',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
+      evidence: [
+        { step: 'bouguer', field: 'dm' },
+        { step: 'bouguer', field: 'k' },
+      ],
+      compare:
+        'Set your estimate beside the readings of the step before: the first row is how much fainter the star is at airmass 2.4, and the second is the slope that gives it, in magnitudes for each airmass.',
       title: 'Why fainter?',
       body: `The star did not change and the telescope did not move. Only the sky between
              them did.`,
@@ -188,12 +203,11 @@ export const COUNTS_TO_MAGNITUDES = {
         'What is between the star and the telescope, and how does its amount change with the star’s height?',
       ],
       because:
-        'More air, more extinction: the loss is about 0.21 magnitudes for every airmass of it, so a star low in the sky loses more than one overhead.',
+        'More air, more extinction: the loss is the k you read for every airmass of it, so a star low in the sky loses more than one overhead.',
       tool: PC({}, PLAIN),
     },
     {
       sid: 'not-the-dust',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Not the dust',
@@ -221,7 +235,7 @@ export const COUNTS_TO_MAGNITUDES = {
         {
           id: 'none',
           option: 3,
-          say: 'The slope of the points is the atmosphere dimming starlight: 0.21 magnitudes for every airmass.',
+          say: 'The slope of the points is the atmosphere dimming starlight, by the k you read for every airmass.',
         },
       ],
       hints: [
@@ -233,7 +247,6 @@ export const COUNTS_TO_MAGNITUDES = {
     },
     {
       sid: 'what-a-calibration-does',
-      stage: STAGE,
       type: 'read',
       title: 'What a calibration does',
       body: `A night of standards fixes three numbers: the <strong>zero point</strong>
@@ -423,7 +436,7 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       after: 'refuse-a-target',
       depth: 'quantitative',
       type: 'predict',
-      reveal: 'narrow-night',
+      reveal: 'narrow-and-clear-night',
       title: 'A night with one airmass',
       body: `Choose the night called <em>one narrow airmass range</em>: all its standards
              were measured between airmass 1.30 and 1.42, because the observer did not wait
@@ -451,43 +464,39 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       ]),
     },
     {
-      sid: 'narrow-night',
+      sid: 'narrow-and-clear-night',
       after: 'narrow-predict',
       depth: 'quantitative',
       type: 'measure',
-      title: 'The night that cannot say',
-      body: `Read the <em>Night</em> row for the airmass range, then the <em>Color term,
-             c</em> row. The color term is still fixed (the standards span a wide range
-             of color). Give the airmass range, and the color term.`,
+      decides:
+        'Which night’s uncertainty to read the extinction from: the night that has no number, or the one that has.',
+      title: 'The night that cannot say, and the one that can',
+      body: `The panel opens on the narrow night. Read its <em>Night</em> row for the airmass
+             range, and its <em>Extinction of the air, k</em> row. Then choose the
+             <em>clear</em> night and take the uncertainty of the extinction, the number after
+             the plus-minus sign, as a reading.`,
       fields: [
-        { id: 'lo', label: 'Lowest airmass', unit: '', want: '1.30' },
-        { id: 'hi', label: 'Highest airmass', unit: '', want: '1.42' },
         {
-          id: 'span',
-          label: 'Range',
-          unit: '',
-          compute: v => v.hi - v.lo,
-          decimals: 2,
+          id: 'sk',
+          label: 'Uncertainty of k on the clear night',
+          unit: 'mag/airmass',
+          want: '0.003',
+          source: { tool: 'k' },
         },
-        { id: 'c', label: 'Color term, c', unit: '', want: '0.079' },
       ],
       validate: v => {
-        if (![v.lo, v.hi, v.c].every(Number.isFinite)) return null;
-        if (
-          near(v.lo, 1.3, 0.011) &&
-          near(v.hi, 1.42, 0.011) &&
-          near(v.c, 0.0788, 0.008)
-        ) {
+        if (!Number.isFinite(v.sk)) return null;
+        if (near(v.sk, 0.003, 0.002)) {
           return {
             level: 'ok',
             message:
-              'A range of 0.12 in airmass: the tool says the extinction and the zero point are not constrained, and gives no number for either, not a zero and not a guess. The color term is fixed (0.079 with an uncertainty of 0.006), because the standards do span color. The target is refused: it was not observed at the standards’ airmass.',
+              'On the clear night the extinction is fixed to a few thousandths of a magnitude per airmass. On the narrow night, which spans an airmass range of 0.12, the tool gives no number for the extinction or the zero point, not a zero and not a guess, and refuses the target. The color term is still fixed there (0.079 with an uncertainty of 0.006), because those standards do span color.',
           };
         }
         return {
           level: 'error',
           message:
-            'Choose the narrow night and read the airmass range in the “Night” row (1.30 to 1.42) and the color term in its row (about 0.079).',
+            'Choose the clear night, then take the number after the plus-minus sign in the “Extinction of the air, k” row.',
         };
       },
       tool: PC({ night: 1 }, [
@@ -500,8 +509,59 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       ]),
     },
     {
+      sid: 'which-night-fixes-k',
+      after: 'narrow-and-clear-night',
+      depth: 'quantitative',
+      type: 'question',
+      kind: 'choice',
+      decides:
+        'Which night of standards to use for the extinction, judged by the range of airmass its standards cover.',
+      title: 'Which night do you use?',
+      body: `You need the extinction for tonight&rsquo;s target. You have two nights of standards
+             on the same instrument: the narrow night, with its airmass range of 0.12, and the
+             clear night, which runs from airmass 1.05 to 2.40. Both have 14 standards.`,
+      prompt: 'Which night fixes the extinction better, and why?',
+      options: [
+        'The clear night: its standards sit at very different airmasses, so the slope of the line through them is set by points far apart',
+        'The narrow night: its standards are measured through nearly the same air, so they scatter less',
+        'Both equally, because both have 14 standards',
+        'Neither: one night can never fix an extinction',
+      ],
+      answer: 0,
+      misconceptions: [
+        {
+          id: 'scatter',
+          option: 1,
+          say: 'Points close together in airmass can scatter very little and still say nothing about the slope: a slope needs a change in airmass to measure against. Look again at what the narrow night’s extinction row says.',
+        },
+        {
+          id: 'count',
+          option: 2,
+          say: 'The number of standards is not what sets the slope. Fourteen standards at one airmass carry about as much information about the slope as one. What matters is how far apart in airmass they are.',
+        },
+        {
+          id: 'never',
+          option: 3,
+          say: 'One night can fix an extinction, with an uncertainty, when its standards cover a range of airmass. The clear night in this lesson does.',
+        },
+      ],
+      hints: [
+        'A slope is a change in magnitude over a change in airmass. Which night has a change in airmass to measure it against?',
+      ],
+      because:
+        'The wide night: a slope is fixed by points far apart in airmass, and the narrow night has none, so any slope fits about as well and the extinction trades off against the zero point. Choosing the nights to use is choosing standards that cover the range of airmass you will observe through.',
+      tool: PC({ night: 0 }, [
+        'stars',
+        'noise',
+        'reach',
+        'model',
+        'prior',
+        'cindex',
+      ]),
+    },
+    {
       sid: 'a-cited-coefficient',
-      after: 'narrow-night',
+      after: 'which-night-fixes-k',
       depth: 'quantitative',
       type: 'measure',
       title: 'Borrow a coefficient',
@@ -545,52 +605,74 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       ]),
     },
     {
-      sid: 'how-few-standards',
+      sid: 'how-few-would-you-trust',
       after: 'a-cited-coefficient',
       depth: 'quantitative',
       type: 'measure',
-      title: 'How few standards?',
-      body: `On the clear night, lower <em>Standard stars used</em> to <strong>2</strong>,
-             then <strong>3</strong>. Two stars cannot fix both the extinction and a color
-             term, so the color term is not constrained and the tool adds a stated
-             uncertainty for it. Read the target&rsquo;s uncertainty each time.`,
+      decides:
+        'The smallest number of standards to trust a calibrated magnitude from, judged against the target’s uncertainty the tool reports.',
+      title: 'How few standards would you trust?',
+      body: `On the clear night, lower <em>Standard stars used</em> until you reach the
+             smallest number you would trust a calibrated magnitude from. For this exercise
+             trust means the target&rsquo;s uncertainty is under <strong>0.02 magnitudes</strong>.
+             Record the number of standards you chose, and take the target&rsquo;s uncertainty
+             at that number as a reading.`,
       fields: [
         {
-          id: 's2',
-          label: 'Uncertainty with 2 standards',
-          unit: 'mag',
-          want: '0.081',
-        },
-        {
-          id: 's3',
-          label: 'Uncertainty with 3 standards',
-          unit: 'mag',
-          want: '0.0088',
-        },
-        {
-          id: 'ratio',
-          label: 'Ratio',
+          id: 'n',
+          label: 'Smallest number of standards you trust',
           unit: '',
-          compute: v => v.s2 / v.s3,
-          decimals: 1,
+          want: '3',
+        },
+        {
+          id: 's',
+          label: 'Target uncertainty with that many',
+          unit: 'mag',
+          want: '0.009',
+          source: { tool: 'target' },
         },
       ],
       validate: v => {
-        if (![v.s2, v.s3].every(Number.isFinite)) return null;
-        if (near(v.s2, 0.0812, 0.008) && near(v.s3, 0.0088, 0.002)) {
+        if (![v.n, v.s].every(Number.isFinite)) return null;
+        if (
+          Number.isInteger(v.n) &&
+          v.n >= 2 &&
+          !near(v.s, v.n === 2 ? 0.081 : 0.0085, v.n === 2 ? 0.01 : 0.003)
+        ) {
+          return {
+            level: 'error',
+            message:
+              'Take the target’s uncertainty with the number of standards you chose: set that number in the “Standard stars used” control and take the reading again.',
+          };
+        }
+        if (!Number.isInteger(v.n) || v.n < 2 || v.n > 14) {
+          return {
+            level: 'error',
+            message:
+              'Choose a whole number of standards from 2 to 14, the range of the “Standard stars used” control.',
+          };
+        }
+        if (v.s >= 0.02) {
+          return {
+            level: 'error',
+            message:
+              'With that few standards the target’s uncertainty is above the 0.02 magnitudes you set as the bar, and the tool flags the fit. Two stars cannot fix both the extinction and a color term: raise the number until the uncertainty falls under the bar, and take the reading again.',
+          };
+        }
+        if (v.n === 3) {
           return {
             level: 'ok',
             message:
-              'Two standards leave the target uncertain to 0.081 magnitudes; three bring it to 0.009, nine times smaller. The third standard is not three-halves as good; it is the difference between a term being determined and being missing.',
+              'Three standards leave the target uncertain to about 0.009 magnitudes, under the bar, while two leave 0.081. The third standard is not three-halves as good as the second; it is the difference between a term being determined and being missing. A fourth and a fifth buy almost nothing more.',
           };
         }
         return {
-          level: 'error',
+          level: 'ok',
           message:
-            'Set the number of standards to 2, read the target’s uncertainty, then to 3 and read it again: about 0.081 and 0.0088.',
+            'That number is under the bar. Three standards already reach it (about 0.009 magnitudes), and every standard after the third buys almost nothing, so you have paid for more than the bar asks.',
         };
       },
-      tool: PC({ stars: 2 }, ['noise', 'reach', 'model', 'prior', 'cindex']),
+      tool: PC({}, ['noise', 'reach', 'model', 'prior', 'cindex']),
     },
     {
       sid: 'the-color-night',
@@ -803,30 +885,26 @@ export const COUNTS_TO_MAGNITUDES_ES = {
     },
     {
       title: 'Bajo en el cielo',
-      body: 'La misma estrella se mide en el cenit, con masa de aire 1,05, y de nuevo más tarde, cuando ha bajado a 2,15, más del doble de aire que atravesar. Los puntos del gráfico dicen cuánto cuesta el aire.',
-      prompt: 'Con la masa de aire mayor la misma estrella se ve&hellip;',
-      options: [
-        'igual: el brillo de una estrella no depende de dónde esté en el cielo',
-        'más débil en un cuarto de magnitud, aproximadamente',
-        'más débil en unas dos magnitudes y media (un factor 10)',
-        'más brillante, porque está más cerca del horizonte',
-      ],
-      hints: [
-        'Lee la pendiente de los puntos: cuántas magnitudes baja la recta por cada masa de aire más.',
-      ],
-      because:
-        'Un cuarto de magnitud, aproximadamente: la recta cae unas 0,21 magnitudes por cada masa de aire más, y de 1,05 a 2,15 hay 1,1.',
+      body: 'La misma estrella se mide en el cenit, con masa de aire 1, y de nuevo más tarde, cuando ha bajado a 2,4, más del doble de aire que atravesar. Nada de la estrella cambia. En el paso siguiente medirás cuánto cuesta el aire; antes, compromete una estimación. En este paso no se muestra el gráfico.',
+      prompt:
+        '¿Cuántas magnitudes más débil, aproximadamente, se ve la estrella con masa de aire 2,4 que en el cenit?',
     },
     {
       title: 'La pendiente es el aire',
       body: 'La recta discontinua es el ajuste a los patrones y su pendiente es el <strong>coeficiente de extinción</strong>, <em>k</em>, en magnitudes por masa de aire. Léelo en la fila <em>Extinción del aire</em>. El instrumento da cuánto más débil se ve una estrella con masa de aire 2,4 que en el cenit: <em>k</em> por las 1,4 masas de aire de diferencia.',
       fields: [
-        { label: 'Extinción del aire, k' },
-        { label: 'Más débil con masa de aire 2,4 que en el cenit' },
+        {
+          label: 'Extinción del aire, k',
+        },
+        {
+          label: 'Más débil con masa de aire 2,4 que en el cenit',
+        },
       ],
     },
     {
       title: '¿Por qué más débil?',
+      compare:
+        'Pon tu estimación junto a las lecturas del paso anterior: la primera fila es cuánto más débil está la estrella con masa de aire 2,4, y la segunda es la pendiente que lo da, en magnitudes por cada masa de aire.',
       body: 'La estrella no cambió y el telescopio no se movió. Solo cambió el cielo entre ambos.',
       prompt: '¿Por qué la misma estrella se ve más débil cerca del horizonte?',
       options: [
@@ -850,7 +928,7 @@ export const COUNTS_TO_MAGNITUDES_ES = {
         '¿Qué hay entre la estrella y el telescopio y cómo cambia su cantidad con la altura de la estrella?',
       ],
       because:
-        'Más aire, más extinción: la pérdida es de unas 0,21 magnitudes por cada masa de aire, así que una estrella baja pierde más que una en el cenit.',
+        'Más aire, más extinción: la pérdida es el k que leíste por cada masa de aire, así que una estrella baja pierde más que una en el cenit.',
     },
     {
       title: 'No es el polvo',
@@ -870,7 +948,7 @@ export const COUNTS_TO_MAGNITUDES_ES = {
           say: 'El polvo no sabe dónde está el horizonte. La parte del aire crece con la masa de aire; la del polvo no.',
         },
         {
-          say: 'La pendiente de los puntos es la atmósfera debilitando la luz de las estrellas: 0,21 magnitudes por cada masa de aire.',
+          say: 'La pendiente de los puntos es la atmósfera debilitando la luz de las estrellas, en el k que leíste por cada masa de aire.',
         },
       ],
       hints: [
@@ -892,24 +970,43 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
       title: 'El punto cero',
       body: 'Lee la fila <em>Punto cero a masa de aire 1</em>, <strong>Z1</strong>: la magnitud calibrada de una estrella que da un electrón por segundo, observada con masa de aire 1. Lee también la extinción; el instrumento da el punto cero <em>fuera</em> de la atmósfera, Z1 menos <em>k</em>.',
       fields: [
-        { label: 'Punto cero a masa de aire 1, Z1' },
-        { label: 'Extinción, k' },
-        { label: 'Punto cero fuera de la atmósfera' },
+        {
+          label: 'Punto cero a masa de aire 1, Z1',
+        },
+        {
+          label: 'Extinción, k',
+        },
+        {
+          label: 'Punto cero fuera de la atmósfera',
+        },
       ],
     },
     {
       title: 'Calibra una estrella problema',
       body: 'El panel mide también una estrella <strong>problema</strong>, con masa de aire 1,9 e índice de color 0,8. Lee la fila <em>Estrella problema</em>: su magnitud calibrada y la incertidumbre. Después activa <em>Mostrar la verdad</em> y compara con la magnitud que le dio el modelo.',
       fields: [
-        { label: 'Magnitud calibrada' },
-        { label: 'Su incertidumbre' },
-        { label: 'Semianchura del intervalo del 95 por ciento' },
+        {
+          label: 'Magnitud calibrada',
+        },
+        {
+          label: 'Su incertidumbre',
+        },
+        {
+          label: 'Semianchura del intervalo del 95 por ciento',
+        },
       ],
     },
     {
       title: 'Dónde se acaba una recta',
       body: 'Sube <em>Mayor masa de aire observada</em> a <strong>3,0</strong>. La noche tiene ahora patrones por encima de la masa de aire 2,5, donde el aire es espeso y ya no se fía una recta en la masa de aire. La herramienta los deja fuera y los marca. Lee cuántas medidas dejó fuera y la extinción que encuentra entonces.',
-      fields: [{ label: 'Medidas dejadas fuera' }, { label: 'Extinción, k' }],
+      fields: [
+        {
+          label: 'Medidas dejadas fuera',
+        },
+        {
+          label: 'Extinción, k',
+        },
+      ],
     },
     {
       title: 'Una estrella problema con masa de aire 3',
@@ -955,31 +1052,66 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
         'La pendiente es un cambio de magnitud sobre un cambio de masa de aire; si la masa de aire casi no cambia, cualquier pendiente ajusta casi igual de bien, y el punto cero y la extinción se compensan entre sí.',
     },
     {
-      title: 'La noche que no puede decirlo',
-      body: 'Lee la fila <em>Noche</em> para el intervalo de masa de aire y después la fila <em>Término de color, c</em>. El término de color sigue fijado (los patrones cubren un amplio intervalo de color). Da el intervalo de masa de aire y el término de color.',
+      title: 'La noche que no puede decirlo, y la que sí',
+      body: 'El panel se abre en la noche estrecha. Lee su fila <em>Noche</em> para el intervalo de masa de aire y su fila <em>Extinción del aire, k</em>. Luego elige la noche <em>despejada</em> y toma como lectura la incertidumbre de la extinción, el número que sigue al signo más-menos.',
       fields: [
-        { label: 'Masa de aire más baja' },
-        { label: 'Masa de aire más alta' },
-        { label: 'Intervalo' },
-        { label: 'Término de color, c' },
+        {
+          label: 'Incertidumbre de k en la noche despejada',
+        },
       ],
+    },
+    {
+      title: '¿Qué noche usas?',
+      body: 'Necesitas la extinción para la estrella problema de esta noche. Tienes dos noches de patrones con el mismo instrumento: la noche estrecha, con su intervalo de masa de aire de 0,12, y la noche despejada, que va de masa de aire 1,05 a 2,40. Las dos tienen 14 patrones.',
+      prompt: '¿Qué noche fija mejor la extinción, y por qué?',
+      options: [
+        'La noche despejada: sus patrones están a masas de aire muy distintas, así que la pendiente de la recta que pasa por ellos la fijan puntos muy separados',
+        'La noche estrecha: sus patrones se miden a través de casi el mismo aire, así que se dispersan menos',
+        'Las dos por igual, porque las dos tienen 14 patrones',
+        'Ninguna: una sola noche nunca puede fijar una extinción',
+      ],
+      misconceptions: [
+        {
+          say: 'Puntos muy juntos en masa de aire pueden dispersarse muy poco y aun así no decir nada sobre la pendiente: una pendiente necesita un cambio de masa de aire con el que medirla. Vuelve a mirar qué dice la fila de extinción de la noche estrecha.',
+        },
+        {
+          say: 'El número de patrones no es lo que fija la pendiente. Catorce patrones a una misma masa de aire dan casi tanta información sobre la pendiente como uno. Lo que importa es cuán separados están en masa de aire.',
+        },
+        {
+          say: 'Una sola noche puede fijar una extinción, con una incertidumbre, cuando sus patrones cubren un intervalo de masa de aire. La noche despejada de esta lección lo hace.',
+        },
+      ],
+      hints: [
+        'Una pendiente es un cambio de magnitud entre un cambio de masa de aire. ¿Qué noche tiene un cambio de masa de aire con el que medirla?',
+      ],
+      because:
+        'La noche amplia: una pendiente la fijan puntos muy separados en masa de aire, y la noche estrecha no los tiene, así que cualquier pendiente ajusta más o menos igual y la extinción se compensa con el punto cero. Elegir las noches que se usan es elegir patrones que cubran el intervalo de masa de aire con el que vas a observar.',
     },
     {
       title: 'Pide prestado un coeficiente',
       body: 'Activa <em>Usar un coeficiente citado del sitio</em>. La extinción se toma entonces de una tabla (el coeficiente del Observatorio Rubin para la banda r, 0,126, del artículo publicado del sondeo) con una incertidumbre <em>supuesta</em> de 0,05 magnitudes por masa de aire, porque la tabla no da ninguna. La noche puede entonces calibrar la estrella problema. Lee su magnitud calibrada y su incertidumbre.',
       fields: [
-        { label: 'Magnitud calibrada' },
-        { label: 'Su incertidumbre' },
-        { label: 'Distancia a la verdad, 13,200' },
+        {
+          label: 'Magnitud calibrada',
+        },
+        {
+          label: 'Su incertidumbre',
+        },
+        {
+          label: 'Distancia a la verdad, 13,200',
+        },
       ],
     },
     {
-      title: '¿Cuántos patrones como mínimo?',
-      body: 'En la noche despejada, baja <em>Estrellas patrón usadas</em> a <strong>2</strong> y luego a <strong>3</strong>. Dos estrellas no pueden fijar a la vez la extinción y un término de color, así que el término de color no queda determinado y la herramienta añade una incertidumbre declarada para él. Lee cada vez la incertidumbre de la estrella problema.',
+      title: '¿Cuántos patrones te darían confianza?',
+      body: 'En la noche despejada, baja <em>Estrellas patrón usadas</em> hasta llegar al menor número con el que te fiarías de una magnitud calibrada. En este ejercicio fiarse significa que la incertidumbre de la estrella problema es menor de <strong>0,02 magnitudes</strong>. Anota el número de patrones que elegiste y toma como lectura la incertidumbre de la estrella problema con ese número.',
       fields: [
-        { label: 'Incertidumbre con 2 patrones' },
-        { label: 'Incertidumbre con 3 patrones' },
-        { label: 'Cociente' },
+        {
+          label: 'Menor número de patrones en el que confías',
+        },
+        {
+          label: 'Incertidumbre de la estrella problema con ese número',
+        },
       ],
     },
     {
@@ -990,17 +1122,27 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
       title: '¿Hay más en los datos?',
       body: 'Lee la fila <em>¿Hay más en los datos?</em>: cuánto baja la chi cuadrado al añadir una extinción que depende del color. Después cambia el modelo a <em>con extinción que depende del color</em> y lee el término nuevo, <em>k2</em> (<em>Dependencia de la extinción con el color</em>).',
       fields: [
-        { label: 'Bajada de la chi cuadrado' },
-        { label: 'Extinción que depende del color, k2' },
+        {
+          label: 'Bajada de la chi cuadrado',
+        },
+        {
+          label: 'Extinción que depende del color, k2',
+        },
       ],
     },
     {
       title: 'Qué le hace a una estrella azul',
       body: 'Fija el <em>Índice de color del problema</em> en <strong>&minus;0,2</strong>, una estrella azul. Lee la magnitud calibrada en el modelo de primer orden y otra vez en el de segundo orden. La magnitud verdadera es 13,200.',
       fields: [
-        { label: 'Calibrada, primer orden' },
-        { label: 'Calibrada, segundo orden' },
-        { label: 'Diferencia' },
+        {
+          label: 'Calibrada, primer orden',
+        },
+        {
+          label: 'Calibrada, segundo orden',
+        },
+        {
+          label: 'Diferencia',
+        },
       ],
     },
     {
@@ -1047,7 +1189,7 @@ const CONTENT = {
     placement:
       'In a survey course beside the unit on the atmosphere and observing, and before photometry; in a majors course after the saturated-star investigation (the saturation limit comes before the calibration) and beside the exposure and the observing-strategy investigations. It supports OpenStax Astronomy 2e chapter 6 (astronomical instruments). It is the investigation behind the calibration kernel, on the detector pipeline.',
     overview:
-      'Students predict how much fainter a star looks at airmass 2.15 than at 1.05, read the slope of a synthetic night’s standards (k about 0.21 magnitudes per airmass), say why, and say that it is not the dust between the stars. At the quantitative depth they read the zero point (24.803 at airmass 1, 24.590 outside the atmosphere), calibrate a target (13.203 ± 0.008 against a truth of 13.200), see standards above airmass 2.5 left out and a target there refused, see a night of one airmass leave the extinction and zero point not constrained (and no number given), borrow a cited coefficient with an assumed uncertainty and see the flag, and see two standards leave the color term open (0.081 against 0.009 with three). At the advanced depth they read a color-dependent night (a drop in chi-square of 67.8 for one added term, k2 = −0.047 ± 0.006), the 0.015 magnitude error of a first-order calibration of a blue star, why the bigger model is not always the better one, and what a linear calibration assumes.',
+      'Students estimate how much fainter a star looks at airmass 2.4 than overhead before the plot is shown, read the slope of a synthetic night’s standards (k about 0.21 magnitudes per airmass), say why, and say that it is not the dust between the stars. At the quantitative depth they read the zero point (24.803 at airmass 1, 24.590 outside the atmosphere), calibrate a target (13.203 ± 0.008 against a truth of 13.200), see standards above airmass 2.5 left out and a target there refused, see a night of one airmass leave the extinction and zero point not constrained (and no number given), borrow a cited coefficient with an assumed uncertainty and see the flag, and see two standards leave the color term open (0.081 against 0.009 with three). At the advanced depth they read a color-dependent night (a drop in chi-square of 67.8 for one added term, k2 = −0.047 ± 0.006), the 0.015 magnitude error of a first-order calibration of a blue star, why the bigger model is not always the better one, and what a linear calibration assumes.',
     priorKnowledge: [
       'Magnitudes are a logarithmic scale: five magnitudes is a factor of 100 in brightness',
       'A straight-line fit has a slope and an intercept',
@@ -1132,8 +1274,8 @@ const FLOW = {
   'counts-to-magnitudes': [
     {
       from: 'a-night-of-standards',
-      to: 'low-in-the-sky-predict',
-      text: 'A night of standards on a plot of magnitude against airmass, and the prediction of how much fainter the same star looks at airmass 2.15 than at 1.05.',
+      to: 'low-in-the-sky-estimate',
+      text: 'A night of standards on a plot of magnitude against airmass, and then, with the plot not shown, the student’s estimate of how much fainter the same star looks at airmass 2.4 than overhead; the estimate returns beside the student’s own readings at Why fainter.',
     },
     {
       from: 'bouguer',

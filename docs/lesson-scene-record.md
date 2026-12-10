@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1563 steps: 1046 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
-409 keep something, and 90 are prose.
+running integration, 1018 show a prescribed model result, 149 draw
+on a stored dataset, 895 put a self-contained panel beside the text,
+409 keep something, and 91 are prose.
 Of 220 prediction loops, 219 are returned to,
 216 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 474; 1056 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1254,29 +1254,31 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## What a Telescope Resolves (`what-a-telescope-resolves`)
 
-- **Steps:** 7. Scene declared on 7; a reader can change something on 0; 7 declare a scene nobody on that step can touch.
+- **Steps:** 7. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 7 prescribed model, 0 stored dataset, 7 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** telescope.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** smallest-aperture-predict → dips → dips; faint-star-predict → faint-appears, magnification, two-widths → faint-appears.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:telescope`, control telescope/aperture, measures the dip between two stars 1 arcsecond apart, in percent of the light at a star, with 0.6 arcseconds of seeing: 0 at 10 cm and 50.3 at 40 cm, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Why Two Lines Become One (`why-two-lines-become-one`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** spectrograph-lines.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** smallest-r-predict → dip-by-r, finer-pixels, a-blend, resolving-power-and-sampling → dip-by-r.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:spectrograph-lines`, control spectrograph-lines/R, measures the dip between two spectral lines 0.5 nm apart at 500 nm, in percent of the lower peak: 7.3 at R = 1000 and 87.5 at R = 2000, none at R = 500, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1296,15 +1298,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## Counts to Magnitudes (`counts-to-magnitudes`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-button, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 5 prescribed model, 0 stored dataset, 5 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-button, read-a-prediction-prompt-that-collects-nothing, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** photometric-calibration.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** low-in-the-sky-predict → bouguer, why-fainter, not-the-dust, what-a-calibration-does → bouguer.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** low-in-the-sky-estimate → bouguer, why-fainter, not-the-dust, what-a-calibration-does → why-fainter.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:photometric-calibration`, control photometric-calibration/noise, measures the extinction of the air the standards of a synthetic night give, in magnitudes per airmass: 0.213 at 5 mmag of noise per measurement and 0.211 at 1 mmag, the night made with 0.210, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

@@ -11,7 +11,6 @@
       "binary-star-planets": 1,
       "butterfly-effect": 1,
       "coordinates-and-time": 1,
-      "counts-to-magnitudes": 1,
       "deep-or-wide": 1,
       "einstein-rings-and-arcs": 1,
       "from-photons-to-a-number": 1,
@@ -37,7 +36,6 @@
       "two-telescopes-one-question": 1,
       "weighing-jupiter": 1,
       "what-a-ccd-records": 1,
-      "what-a-telescope-resolves": 1,
       "what-does-plus-minus-claim": 1,
       "what-gaia-does-not-see": 1,
       "what-is-a-measurement": 1,
@@ -51,8 +49,7 @@
       "who-gets-counted": 1,
       "why-rings": 1,
       "why-the-bright-ones-win": 1,
-      "why-the-period-is-wrong": 1,
-      "why-two-lines-become-one": 1
+      "why-the-period-is-wrong": 1
     },
     "content/completion": {},
     "depth/decision": {
@@ -63,7 +60,7 @@
       "architectures": 3,
       "bending-light": 2,
       "coordinates-and-time": 3,
-      "counts-to-magnitudes": 11,
+      "counts-to-magnitudes": 9,
       "craters-by-size": 4,
       "deep-or-wide": 4,
       "design-the-schedule": 3,
@@ -104,7 +101,7 @@
       "weighing-jupiter": 9,
       "what-a-ccd-records": 5,
       "what-a-crater-diameter-is-worth": 4,
-      "what-a-telescope-resolves": 6,
+      "what-a-telescope-resolves": 5,
       "what-does-plus-minus-claim": 6,
       "what-gaia-does-not-see": 10,
       "what-is-a-measurement": 4,
