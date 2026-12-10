@@ -28,7 +28,7 @@ the week they are teaching.
 
 **<!--fact:libraryInvestigations-->146<!--/fact--> guided
 investigations**: <!--fact:investigations-->120<!--/fact--> that run in the
-simulation, <!--fact:investigationSteps-->1564<!--/fact--> steps between them
+simulation, <!--fact:investigationSteps-->1567<!--/fact--> steps between them
 (the table below), and <!--fact:guidedInvestigations-->22<!--/fact--> in the
 Observatory, the 3-D lab and the mission lab (the Library lists all of them):
 
@@ -306,7 +306,7 @@ service and works offline ([MISSION_LAB.md](MISSION_LAB.md)).
 
 **Spanish.** The interface ships in <!--fact:locales-->2<!--/fact--> languages
 — <!--fact:localeNames-->English, Español<!--/fact--> — from a catalog
-of <!--fact:uiStrings-->15398<!--/fact--> strings, and
+of <!--fact:uiStrings-->15402<!--/fact--> strings, and
 all <!--fact:investigations-->120<!--/fact--> investigations are translated. A
 translation carries only words: no scenario name, no seed, no widget id and no
 numeric answer can be reached from a locale file, so a mistranslation cannot
@@ -341,7 +341,7 @@ run directly, so debugging never requires a build step.
 ### Everything else
 
 ```bash
-npm test                  # <!--fact:jestTests-->25237<!--/fact--> tests across <!--fact:jestSuites-->797<!--/fact--> suites
+npm test                  # <!--fact:jestTests-->25250<!--/fact--> tests across <!--fact:jestSuites-->797<!--/fact--> suites
 npm run validate:physics  # the physics validation table
 npm run e2e               # browser smoke tests, against the sources
 npm run lint              # eslint
@@ -492,7 +492,7 @@ npm run e2e:ui                    # the Playwright inspector
 npm run e2e:report                # open the last HTML report
 ```
 
-The suite is <!--fact:e2eTests-->4783<!--/fact--> tests
+The suite is <!--fact:e2eTests-->4785<!--/fact--> tests
 in <!--fact:e2eFiles-->299<!--/fact--> files and takes several minutes in
 Chromium.
 
