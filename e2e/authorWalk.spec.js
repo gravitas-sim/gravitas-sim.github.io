@@ -213,7 +213,20 @@ for (const inv of lessons) {
         if (estimate) {
           const box = page.locator('#investigationBody [data-est]');
           if (await box.count()) {
-            await box.fill('1.5');
+            // A range estimate has a low and a high box; a single one has one.
+            if (
+              await box
+                .first()
+                .getAttribute('data-est')
+                .then(v => v === 'low')
+            ) {
+              await page
+                .locator('#investigationBody [data-est="low"]')
+                .fill('1.5');
+              await page
+                .locator('#investigationBody [data-est="high"]')
+                .fill('2.5');
+            } else await box.fill('1.5');
             await page.locator('#investigationBody [data-est-commit]').click();
             if (step.reveal) {
               const held = await page

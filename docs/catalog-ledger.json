@@ -732,22 +732,69 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student chooses a telescope, a target and a goal and then sees whether a synthetic frame of that plan closes at the goal; a paragraph cannot show how a plan fails to close.",
+        "Q2": "Each station names its instrument, the rows to take and the number it hands on; the student’s own goal, readings and total sit in one step.",
+        "Q3": "The same signal-to-noise runs from the goal through the planner’s predicted row, the measured row and the report; the calibration panel’s instrument is its own synthetic one and the step says so.",
+        "Q4": "Which Las Cumbres telescope, magnitude and goal to plan, and the range to bet for the measured value; a goal the exposure limit cannot reach, or a frame that does not close at the goal, fails with its reason.",
+        "Q5": "The quantitative depth keeps the moonlit ratio and the split-exposure cost as numeric steps on the prepared plan; they were not turned into predictions (open item)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: the new fields open empty.",
+        "L2": "FIXED: the student’s choice opens the planner on its default (Rubin r, magnitude 24), not on a plan.",
+        "L3": "FIXED: predict-the-limit’s hint no longer says the sky inside the aperture is near magnitude 20; the measured-value estimate is held.",
+        "L4": "FIXED: the bodies near the report no longer print 0.022 and 0.008 before the student combines them.",
+        "L5": "NOT RE-AUDITED: no accessible description was added; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the exposure, the budget share and the two signal-to-noise values are taken with Take reading; the report’s arithmetic is done by the page.",
+        "T2: the estimate for the frame’s measured value returns at which-term-dominates, beside the readings.",
+        "T3: not applicable (a chain, not a dependence).",
+        "T4: the student’s own plan is the second case; the prepared star is the worked one.",
+        "T5: authored refusals for a goal out of range, a frame that does not close at the goal and a missing calibration uncertainty.",
+        "T6: the canvas is quiet (K7).",
+        "T7: set, taken, calculated and inferred are named apart; every frame is synthetic and so is the calibration’s instrument."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-408-02: the student chooses the telescope, the target and the goal, estimates and takes a frame of that plan, and the report’s uncertainty is formed from their own readings; the prepared star stays as the worked plan that settles the first prediction. Open: the quantitative steps are still numeric on the prepared plan. Walk: the central steps were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish (the crossing, the gap, the choice, the estimate, the frame, the judgment and the goal sweep), driving each with the readings taken and the values typed; no device and no screen reader was used, so the row stays NOT VERIFIED.",
+      "step_revisions": [
+        {
+          "sid": "five-stations",
+          "change": "REWORDED in place (the question and what the student will do)."
+        },
+        {
+          "sid": "predict-the-limit",
+          "change": "REWORDED in place (the hint no longer answers; the planner is not shown on the held step)."
+        },
+        {
+          "sid": "station-expose",
+          "change": "REWORDED in place (the two values are taken from the panel rows)."
+        },
+        {
+          "sid": "choose-and-expose",
+          "change": "INSERTED (the student’s own telescope, target and goal)."
+        },
+        {
+          "sid": "predict-the-measure",
+          "change": "INSERTED (an estimate of the frame’s measured value, held)."
+        },
+        {
+          "sid": "station-measure",
+          "change": "RETIRED to take-your-frame (the student’s own frame, taken and not typed)."
+        },
+        {
+          "sid": "station-report",
+          "change": "RETIRED to take-your-frame (the uncertainty is formed from the student’s own readings)."
+        },
+        {
+          "sid": "which-term-dominates",
+          "change": "REWORDED in place (evidence beside the question; no figures in the body)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "138b2d3c3e51fbb876439f55d0b01f0fcf072bbbc203ffd423dfc3b0d6d7e1de"
     },
     {
       "id": "investigation:a-stars-life-in-numbers",
@@ -1647,22 +1694,63 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student takes the sidereal time and a right ascension for a star and night they choose, works the crossing out by hand and finds the gap to the panel’s own number; a paragraph could not show a gap that depends on the star.",
+        "Q2": "Each step names the control and the row (Take reading beside the sidereal time and the right ascension, the Crosses the meridian row) and says what the step asks for and what the panel prints beside it.",
+        "Q3": "The panel rows, the readings and the arithmetic name the same star, night, sidereal time and right ascension; the hand numbers were checked against the panel: 3.93 min a night, 717.6 against 718.7 min (a gap of 1.1), 99.5 arcsec, 256 px and 16 arcmin (all correct).",
+        "Q4": "The student picks a star and a night and types the crossing; a sign slip, a day wrap, or copying the panel’s own row are refused with authored messages; in the deeper steps the decision is how many years put the catalog position off by half the frame.",
+        "Q5": "The deeper steps hold a prediction (is the star still on the 26.5 arcminute frame after 25 years), then one decision (20.5 years for Sirius), with the cos δ and unit slips named; the first-order formula is tested against the kernel’s rigorous precession."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: the new fields carry no placeholder or default; the typed crossing opens empty.",
+        "L2": "NARROWER: the panel prints its own crossing row beside the step that asks for the student’s crossing (a hide control would be new build); the step says so and refuses that number with an authored message that does not state the value.",
+        "L3": "FIXED: the years-to-half-the-frame prediction is held and the 2.7 s per year hint is gone.",
+        "L4": "FIXED: no typed or computed value is printed in a body before the step that measures it; the formula is stated in words, the numbers the student takes or works out are not.",
+        "L5": "NOT RE-AUDITED: no accessible description was added; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the two panel readings and both crossings are taken with Take reading; the retyped sum of the short day is a reading, not a question.",
+        "T2: the held prediction (will-it-be-on-the-frame) is revealed at the years decision.",
+        "T3: one thing changes at a time (the star or the night); the rest is held.",
+        "T4: not applicable: the lesson is a worked case on a star the student chooses.",
+        "T5: authored feedback for the day wrap, the sign, the panel’s own row, the missing cos δ and the seconds-for-arcseconds slip.",
+        "T6: the canvas is quiet (K7); the turning-sky panel is the medium.",
+        "T7: taken (sidereal time, right ascension, panel crossing), calculated (the student’s crossing), inferred (precession is the gap) and not claimed (nutation, aberration) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-408-01: the crossing is worked out by the student before the panel’s own is compared, the short day becomes a reading, and the deeper steps become one prediction and one years decision. Walk: the central steps were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish (the crossing, the gap, the choice, the estimate, the frame, the judgment and the goal sweep), driving each with the readings taken and the values typed; no device and no screen reader was used, so the row stays NOT VERIFIED.",
+      "step_revisions": [
+        {
+          "sid": "a-day-that-is-short",
+          "change": "RETIRED to the-short-day (a reading placed after the measurement, not a retyped sum)."
+        },
+        {
+          "sid": "earlier-each-night",
+          "change": "REWORDED in place (the two crossings are taken from the panel row instead of typed)."
+        },
+        {
+          "sid": "from-sidereal-time-to-crossing",
+          "change": "RETIRED to compute-the-crossing (the student takes two readings of a star and night they choose and works the crossing out; nothing typed from the body)."
+        },
+        {
+          "sid": "the-panel-is-later",
+          "change": "RETIRED to the-gap-to-the-panel (the panel’s row is taken and the gap found against the student’s own crossing)."
+        },
+        {
+          "sid": "why-later",
+          "change": "REWORDED in place (no printed right ascension; the gap is the student’s own)."
+        },
+        { "sid": "ra-shift", "change": "RETIRED to years-to-half-the-frame." },
+        { "sid": "dec-shift", "change": "RETIRED to years-to-half-the-frame." },
+        {
+          "sid": "pointing-in-pixels",
+          "change": "RETIRED to will-it-be-on-the-frame (a held prediction before any number)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "23f3e00a89ae15dcfb76c65634864ca7c928aaa50df39904c081c337fd50a8dc"
     },
     {
       "id": "investigation:counts-to-magnitudes",
@@ -2484,22 +2572,57 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student raises the goal in the planner and watches where the flat-field warning begins and what the exposure costs there; a paragraph cannot show where to stop.",
+        "Q2": "The trace names the planner row each number comes from; the sweep names the control, the row and what to take.",
+        "Q3": "The planner, the trace and the night lesson use the same predicted signal-to-noise (49.45) and the same total, 0.0234 magnitude.",
+        "Q4": "How far to raise the goal before the warning begins; a goal of 100 or a reading at another goal is refused with a way forward.",
+        "Q5": "The deeper step is the sweep and where the floor takes over; the floor is taught here only."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: the new fields open empty.",
+        "L2": "FIXED: the sweep opens at a goal of 20, not at the warning.",
+        "L3": "NOT APPLICABLE: no prediction on this lesson.",
+        "L4": "FIXED: the quadrature inputs are no longer printed in the body and the retyped counts are gone.",
+        "L5": "NOT RE-AUDITED: no accessible description was added; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the retyped counts (the-counts) are removed; the total exposures are taken.",
+        "T3: one thing changes at a time (the goal); the rest is held.",
+        "T4: not applicable: the lesson is itself a transfer of the night lesson’s arithmetic.",
+        "T5: authored refusals for a missed goal and a reading at the wrong goal.",
+        "T6: the canvas is quiet (K7).",
+        "T7: the planner’s zero point is a supplied throughput and the calibration’s instrument is its own: said in the lesson."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-408-03 and -04 (375 KEEP applied, one reconciled value): the retyped counts and the quadrature inputs given twice are dropped and the two floor steps become one student-run goal sweep. Walk: the central steps were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish (the crossing, the gap, the choice, the estimate, the frame, the judgment and the goal sweep), driving each with the readings taken and the values typed; no device and no screen reader was used, so the row stays NOT VERIFIED.",
+      "step_revisions": [
+        {
+          "sid": "the-counts",
+          "change": "RETIRED with no successor (the retyped counts)."
+        },
+        {
+          "sid": "the-magnitude-uncertainty",
+          "change": "REWORDED in place (the signal-to-noise is read from the planner, not printed)."
+        },
+        {
+          "sid": "adding-in-quadrature",
+          "change": "REWORDED in place (the two terms come from steps 2 and 4)."
+        },
+        {
+          "sid": "halve-it",
+          "change": "REWORDED in place (the two exposures are taken from the panel row)."
+        },
+        { "sid": "a-flat-field-floor", "change": "RETIRED to sweep-the-goal." },
+        {
+          "sid": "where-the-floor-wins",
+          "change": "RETIRED to sweep-the-goal."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "0860fd128f19711a10269077d440d037a4cfc95436f6324f2cb907321b6c2ffb"
     },
     {
       "id": "investigation:from-star-to-remnant",
@@ -5578,7 +5701,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "c7dae370737422148820fbd4909929171e5733de47c5ed2a106babf4405b3848"
+      "hash": "8890a24fb83c4d1fced801239487f104d1e12784e4fe5776b2ac639b12f9c83b"
     },
     {
       "id": "investigation:plan-a-night",
@@ -5638,7 +5761,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "fd09784e2afff1d73be05b9fb6c522f94d869d596798913aeaf6f65e6b538602"
+      "hash": "318fb589fe0bf5bb3d06cd22a7b8d6931a9759eaf98d60515bebe6d924f6bac6"
     },
     {
       "id": "investigation:plan-an-exposure",
@@ -6360,7 +6483,7 @@
       ],
       "walk": "NOT RUN",
       "pr": 702,
-      "hash": "79ae728fe56d21a7e4cc51af2d91d58bcd77298de648d08d8693042e9f41d2e2",
+      "hash": "65942c9267be7928d9e20d3532c014757889bdd784fed512ea56f0856818488f",
       "depth_guidance": {
         "advanced": {
           "en": "Students weigh the star’s share of the planet’s uncertainty, the star’s own jitter, and a star that does not fit the transit.",
@@ -8036,7 +8159,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "1a35b58244a6172b68a0f6d20ab70aa84a9e943bd1bcfd7a3a321ab990fa8561"
+      "hash": "53f91018be258061e39c9dd05406bf5cbddc3e2fc106a41d57e4b1d4a71d8946"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -8116,7 +8239,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "cdeef56a526b6bdbf5b96f926c8c87d49199438893e4614d5b918b9c4ee93d0d"
+      "hash": "c9600166b553d92f8959ff8c1d9fd50523bb86685a3b48b9121b4ce36a33e8ab"
     },
     {
       "id": "investigation:the-suns-motion",
@@ -8384,7 +8507,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "10756c276d8edf1bf20b7f5958555dc8ff83a323aab15bf248fb80d99622a63f"
+      "hash": "38612ecb7ca410d3476d0db2b3ffb5d39b9c3d4d1d1b2aab5052f2aa95183f59"
     },
     {
       "id": "investigation:the-turning-sun",
@@ -9334,7 +9457,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "7f2595225ae1135b73791b3b80e2116bfb87284df156a64302d58af3df118fa5"
+      "hash": "585836a0a27f3c312e621f7363c0370710cf3d0c4559e0b3dfded00c0503422a"
     },
     {
       "id": "investigation:weighing-jupiter",
@@ -10636,7 +10759,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "1e9875ab4e23bdf88c383125610b6e0c30d67011d6376aa20e600dadaffe50a4"
+      "hash": "5dd60663a2125489b91d8fc47c21a557d556e1f958134c34637e9e7b47cf9146"
     },
     {
       "id": "investigation:which-kind-of-variable",
