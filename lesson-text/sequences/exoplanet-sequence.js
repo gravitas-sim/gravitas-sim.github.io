@@ -360,7 +360,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_ES = {
     'a-dip-with-company': {
       title: 'Una caída con compañía',
       body: `Muchas estrellas de un sondeo tienen una vecina demasiado cerca para separarla, y una vecina puede ser una <strong>binaria eclipsante</strong>: dos estrellas que pasan una delante de la otra. Sus eclipses parecen un tránsito, solo que más o menos profundos, y la luz de la estrella objetivo los diluye. El panel tiene ocho candidatos <strong>sintéticos</strong>; esta investigación recorre cuatro cuya verdad es una mezcla.
-             \n\n<em>¿Planeta o no?</em> trabaja la lista de comprobación por sí misma, un candidato cada vez; empieza por ahí si las tres pruebas son nuevas. Esta lección añade lo que una vecina puede hacer a un tránsito: puede ser la caída, o puede diluir una real. El candidato <strong>B</strong> es el primero: sus caídas impares y pares (las de órbitas alternas) se dibujan por separado en el panel.`,
+             \n\n<em>¿Planeta o no?</em> trabaja la lista de comprobación por sí misma, un candidato cada vez; empieza por ahí si las tres pruebas son nuevas. Esta investigación añade lo que una vecina puede hacer a un tránsito: puede ser la caída, o puede diluir una real. El candidato <strong>B</strong> es el primero: sus caídas impares y pares (las de órbitas alternas) se dibujan por separado en el panel.`,
     },
     'odd-and-even': {
       title: 'Impares y pares',

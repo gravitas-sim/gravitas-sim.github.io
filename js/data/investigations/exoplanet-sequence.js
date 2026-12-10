@@ -827,7 +827,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
              transit, only deeper or shallower, and the light of the target dilutes them. The panel holds eight
              <strong>synthetic</strong> candidates; this investigation walks four whose truth is a blend.
              \n\n<em>Planet or Not?</em> works the checklist itself, one candidate at a time; start there if the
-             three tests are new. This lesson adds what a neighbor can do to a transit: it can be the dip, or it can
+             three tests are new. This investigation adds what a neighbor can do to a transit: it can be the dip, or it can
              dilute a real one. Candidate <strong>B</strong> is the first: its odd dips and its even dips (the dips
              of alternate orbits) are plotted separately in the panel.`,
       tool: VET({ candidate: 1 }),
@@ -1728,7 +1728,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_ES = {
     {
       title: 'Una caída con compañía',
       body: `Muchas estrellas de un sondeo tienen una vecina demasiado cerca para separarla, y una vecina puede ser una <strong>binaria eclipsante</strong>: dos estrellas que pasan una delante de la otra. Sus eclipses parecen un tránsito, solo que más o menos profundos, y la luz de la estrella objetivo los diluye. El panel tiene ocho candidatos <strong>sintéticos</strong>; esta investigación recorre cuatro cuya verdad es una mezcla.
-             \n\n<em>¿Planeta o no?</em> trabaja la lista de comprobación por sí misma, un candidato cada vez; empieza por ahí si las tres pruebas son nuevas. Esta lección añade lo que una vecina puede hacer a un tránsito: puede ser la caída, o puede diluir una real. El candidato <strong>B</strong> es el primero: sus caídas impares y pares (las de órbitas alternas) se dibujan por separado en el panel.`,
+             \n\n<em>¿Planeta o no?</em> trabaja la lista de comprobación por sí misma, un candidato cada vez; empieza por ahí si las tres pruebas son nuevas. Esta investigación añade lo que una vecina puede hacer a un tránsito: puede ser la caída, o puede diluir una real. El candidato <strong>B</strong> es el primero: sus caídas impares y pares (las de órbitas alternas) se dibujan por separado en el panel.`,
     },
     {
       title: 'Impares y pares',
