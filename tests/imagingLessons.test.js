@@ -26,8 +26,20 @@ import {
 
 const all = [...L1.steps, ...D1.steps, ...L2.steps, ...D2.steps];
 const step = sid => all.find(s => s.sid === sid);
-const ok = (sid, v) => expect(step(sid).validate(v).level).toBe('ok');
-const bad = (sid, v) => expect(step(sid).validate(v).level).toBe('error');
+const ok = (sid, v, got) =>
+  expect(step(sid).validate(v, {}, got).level).toBe('ok');
+const bad = (sid, v, got) =>
+  expect(step(sid).validate(v, {}, got).level).toBe('error');
+const warn = (sid, v, got) =>
+  expect(step(sid).validate(v, {}, got).level).toBe('warn');
+/** The reading state the lesson's capture records: the panel's controls when the button was pressed. */
+const at = (s = {}) => ({
+  s: { system: 0, distance: 10, telescope: 3, phase: 90, band: 0, ...s },
+});
+/** The text a row hands a field (js/directImagingWidgets.js), read back from the panel itself. */
+const rowText = (id, vals) =>
+  DIRECT_IMAGING_WIDGETS.flatMap(w => w.readout(vals)).find(r => r.id === id)
+    ?.text;
 const C = (v = {}) =>
   contrastView({ system: 0, distance: 10, telescope: 3, phase: 90, ...v });
 const A = (v = {}) =>
@@ -97,12 +109,96 @@ describe('Why We Cannot See Earth From Here: the numbers the steps state', () =>
   });
 });
 
+describe('Why We Cannot See Earth From Here: the one-at-a-time comparison', () => {
+  const base = { system: 0, distance: 10, phase: 90, band: 0 };
+  test('the panel hands each field the number the step asks for, from its own rows', () => {
+    expect(rowText('separation', { ...base, telescope: 3 })).toBe('0.100');
+    expect(rowText('scale', { ...base, telescope: 1 })).toBe('2.1');
+    expect(rowText('scale', { ...base, telescope: 3 })).toBe('5.3');
+    expect(rowText('iwa', { ...base, telescope: 1 })).toBe('3');
+    expect(rowText('iwa', { ...base, telescope: 3 })).toBe('3');
+    expect(rowText('contrast', { ...base, telescope: 3 })).toBe('1.2');
+  });
+  test('changing only the telescope multiplies Earth’s separation in λ/D by the ratio of the apertures', () => {
+    const ratio =
+      C({ telescope: 3 }).separationOverScale /
+      C({ telescope: 1 }).separationOverScale;
+    expect(ratio).toBeCloseTo(6 / 2.4, 6);
+  });
+  test('read-the-separation takes the reading at Earth, 10 parsecs, 90 degrees', () => {
+    ok('read-the-separation', { arc: 0.1 }, { arc: at() });
+    bad('read-the-separation', { arc: 0.5 }, { arc: at() });
+    warn('read-the-separation', { arc: 0.1 }, { arc: at({ phase: 45 }) });
+  });
+  test('separation-by-telescope: both instruments, the working angle unchanged, a reading from the wrong instrument is told so', () => {
+    const got = {
+      k24: at({ telescope: 1 }),
+      iwa24: at({ telescope: 1 }),
+      k6: at({ telescope: 3 }),
+      iwa6: at({ telescope: 3 }),
+    };
+    ok(
+      'separation-by-telescope',
+      { k24: 2.1, iwa24: 3, k6: 5.3, iwa6: 3 },
+      got
+    );
+    bad(
+      'separation-by-telescope',
+      { k24: 5.3, iwa24: 3, k6: 2.1, iwa6: 3 },
+      got
+    );
+    bad(
+      'separation-by-telescope',
+      { k24: 2.1, iwa24: 3, k6: 2.1, iwa6: 3 },
+      {}
+    );
+    warn(
+      'separation-by-telescope',
+      { k24: 2.1, iwa24: 3, k6: 5.3, iwa6: 3 },
+      { ...got, k24: at({ telescope: 1, band: 1 }) }
+    );
+    warn(
+      'separation-by-telescope',
+      { k24: 2.1, iwa24: 3, k6: 5.3, iwa6: 3 },
+      { ...got, k6: at({ telescope: 2 }) }
+    );
+  });
+  test('the verdict the panel prints for each instrument follows from its floor and its working angle (the assumption the lesson names before the verdict)', () => {
+    expect(C({ telescope: 1 }).verdict.code).toBe('inside-inner-working-angle');
+    expect(C({ telescope: 3 }).verdict.observable).toBe(true);
+    expect(C({ telescope: 3 }).telescope.contrastFloor).toBe(1e-10);
+    expect(C({ telescope: 3 }).contrast.reflected).toBeGreaterThan(1e-10);
+    expect(step('verdict-and-its-floor').body).toMatch(
+      /chosen for this teaching panel/
+    );
+  });
+  test('the bodies no longer print the numbers the student is to take', () => {
+    for (const sid of [
+      'predict-the-ratio',
+      'separation-by-telescope',
+      'verdict-and-its-floor',
+      'the-infrared',
+    ])
+      expect(step(sid).body).not.toMatch(/5\.3|2\.1 |0\.019|0\.047/);
+  });
+  test('the direction of the wavelength trade is not stated before it is asked', () => {
+    const asked = L1.steps.findIndex(s => s.sid === 'predict-the-band');
+    const before = L1.steps
+      .slice(0, asked + 1)
+      .map(s => `${s.body} ${s.prompt ?? ''}`)
+      .join(' ');
+    expect(before).not.toMatch(/grows in proportion|thermal curve rises/);
+  });
+});
+
 describe('Why We Cannot See Earth From Here: the validators', () => {
   test('read-the-contrast', () => {
     ok('read-the-contrast', { a: 1.18 });
     ok('read-the-contrast', { a: 1.2 });
     bad('read-the-contrast', { a: 5.45 });
     bad('read-the-contrast', { a: 0.118 });
+    ok('read-the-contrast', { a: 1.18 }, { a: at() });
+    warn('read-the-contrast', { a: 1.18 }, { a: at({ phase: 45 }) });
   });
   test('young-giant-angle', () => {
     ok('young-giant-angle', { a: 70.5 });
@@ -143,12 +239,47 @@ describe('Architectures: the validators', () => {
     ok('count-the-seen', { a: 49 });
     bad('count-the-seen', { a: 88 });
     bad('count-the-seen', { a: 0 });
+    ok('count-the-seen', { a: 49 }, { a: { s: { view: 1, telescope: 0 } } });
+    warn('count-the-seen', { a: 49 }, { a: { s: { view: 1, telescope: 1 } } });
   });
-  test('median-orbit-and-mass', () => {
-    ok('median-orbit-and-mass', { a: 170, b: 12.3 });
-    ok('median-orbit-and-mass', { a: 169.5, b: 12.25 });
-    bad('median-orbit-and-mass', { a: 5, b: 12 });
-    bad('median-orbit-and-mass', { a: 170, b: 1 });
+  test('the panel hands the median reading its two numbers, and read-the-median-planet accepts them', () => {
+    const vals = { view: 0, telescope: 3, distance: 10 };
+    const axis = Number(rowText('imagedAxis', vals));
+    const mass = Number(rowText('imagedMass', vals));
+    expect(axis).toBe(170);
+    expect(mass).toBeCloseTo(12.3, 1);
+    ok('read-the-median-planet', { axis, mass });
+    ok('read-the-median-planet', { axis: 169.5, mass: 12.25 });
+    bad('read-the-median-planet', { axis: 5, mass: 12 });
+    bad('read-the-median-planet', { axis: 170, mass: 1 });
+    expect(rowText('window', { view: 1, telescope: 0, distance: 10 })).toBe(
+      '49'
+    );
+  });
+  test('the prediction is made before the diagram: where-do-they-sit carries no tool, and the tool opens on the step after it', () => {
+    const ids = L2.steps.map(s => s.sid);
+    expect(ids.slice(0, 3)).toEqual([
+      'where-do-they-sit',
+      'two-kinds-of-system',
+      'read-the-median-planet',
+    ]);
+    expect(L2.steps[0].tool).toBeUndefined();
+    expect(L2.steps[1].tool.id).toBe('imaging-architectures');
+    expect(L2.steps[0].reveal).toBe('read-the-median-planet');
+    expect(step('why-so-wide').because).not.toMatch(/Mercury|Venus|Earth/);
+  });
+  test('the retired steps are recorded with their successors and are gone from the lesson', () => {
+    expect(L2.retired['the-median-planet'].to).toBe('read-the-median-planet');
+    expect(L2.retired['median-orbit-and-mass'].to).toBeNull();
+    expect(L1.retired['the-angle'].to).toBe('separation-by-telescope');
+    expect(L1.retired['two-numbers'].to).toBe('verdict-and-its-floor');
+    for (const id of [
+      'the-median-planet',
+      'median-orbit-and-mass',
+      'the-angle',
+      'two-numbers',
+    ])
+      expect(step(id)).toBeUndefined();
   });
 });
 
@@ -199,8 +330,9 @@ describe('the lessons', () => {
     for (const L of [L1, L2]) {
       expect(L.depths).toEqual(['core', 'quantitative', 'advanced']);
       expect(L.objectives.length).toBe(4);
-      expect(L.steps.length).toBe(6);
-      expect(L.steps.every(s => s.sid && s.stage)).toBe(true);
+      expect(L.steps.length).toBe(L === L1 ? 9 : 6);
+      expect(L.steps.every(s => s.sid)).toBe(true);
+      expect(L.canvas).toBe('quiet');
     }
     expect(new Set(all.map(s => s.sid)).size).toBe(all.length);
   });

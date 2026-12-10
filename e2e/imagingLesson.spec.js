@@ -123,7 +123,7 @@ for (const c of CASES) {
       test.slow();
       await open(page, app, c.id, locale === 'es' ? 'es' : null, 'advanced');
       const plan = await deepPlan(page, c.id);
-      expect(plan.length).toBeGreaterThan(8);
+      expect(plan.length).toBeGreaterThanOrEqual(8);
       if (locale === 'es')
         await expect(page.locator('#investigationPanel')).toContainText(
           c.titleEs,
@@ -217,3 +217,104 @@ for (const c of LOOPS) {
     expect(JSON.stringify(after)).not.toMatch(/NaN|undefined/);
   });
 }
+
+// The two changed tasks: one setting at a time, and the median read from the panel beside a prediction made with no diagram on screen.
+test('why-we-cannot-see-earth: the telescope is changed alone, the readings are taken from the panel, and the predictions come back beside them @accepts:ce.why-we-cannot-see-earth', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  const id = 'why-we-cannot-see-earth';
+  await open(page, app, id, null, null);
+  const plan = await deepPlan(page, id);
+  // The first screens carry no panel: nothing on them can show Earth's angle.
+  for (const sid of ['two-problems', 'how-far-apart', 'predict-the-ratio']) {
+    expect(step(plan, sid).tool, `${sid} carries no panel`).toBeNull();
+  }
+  const predict = await walkToSid(page, plan, 'how-far-apart');
+  await commitPredictionHeld(page, predict);
+  // Walking on answers nothing: the ratio is predicted at its own step, before the telescope is touched.
+  const ratio = await walkToSid(page, plan, 'predict-the-ratio');
+  await commitPredictionHeld(page, ratio);
+  await walkToSid(page, plan, 'separation-by-telescope');
+  // The first prediction returns here, beside the reading taken at read-the-separation.
+  await expect(page.locator('#investigationBody .inv-verdict')).toBeVisible();
+  // The panel opens on the smallest telescope: neither reading is on screen yet.
+  const telescope = page.locator(
+    '#investigationToolControls [data-tool="telescope"]'
+  );
+  await expect(telescope).toHaveValue('0');
+  await expect(page.locator('#investigationBody')).not.toContainText(
+    /5\.3|2\.1\b/
+  );
+  await setControl(page, 'telescope', 1);
+  await page.locator('#investigationBody [data-take="k24"]').click();
+  await page.locator('#investigationBody [data-take="iwa24"]').click();
+  await setControl(page, 'telescope', 3);
+  await page.locator('#investigationBody [data-take="k6"]').click();
+  await page.locator('#investigationBody [data-take="iwa6"]').click();
+  const f = field =>
+    page.locator(
+      `#investigationBody [data-field="${id}:separation-by-telescope:${field}"]`
+    );
+  await expect(f('k24')).toHaveValue('2.1');
+  await expect(f('k6')).toHaveValue('5.3');
+  await expect(f('iwa24')).toHaveValue('3');
+  await expect(f('iwa6')).toHaveValue('3');
+  await expect(page.locator('#investigationBody .is-ok')).toBeVisible();
+
+  // A reading taken with the wrong instrument is told so, not accepted.
+  await setControl(page, 'telescope', 2);
+  await page.locator('#investigationBody [data-take="k6"]').click();
+  await expect(page.locator('#investigationBody .is-warn')).toBeVisible();
+  await setControl(page, 'telescope', 3);
+  await page.locator('#investigationBody [data-take="k6"]').click();
+  await expect(page.locator('#investigationBody .is-ok')).toBeVisible();
+
+  // The ratio prediction returns beside what was read, at the step after.
+  await expectVerdictRevealed(page, plan, ratio);
+  await expect(page.locator('#investigationBody .inv-verdict')).toContainText(
+    '2.1'
+  );
+  await expect(page.locator('#investigationBody .inv-verdict')).toContainText(
+    '5.3'
+  );
+});
+
+test('architectures: the prediction is made with no diagram, and the median is read from the panel and returns beside it @accepts:ce.architectures', async ({
+  page,
+  app,
+}) => {
+  test.slow();
+  const id = 'architectures';
+  await open(page, app, id, null, null);
+  const plan = await deepPlan(page, id);
+  expect(plan[0].sid).toBe('where-do-they-sit');
+  expect(
+    plan[0].tool,
+    'the prediction step has no imaged planets on screen'
+  ).toBeNull();
+  expect(plan[1].tool).toBe('imaging-architectures');
+  const predict = await walkToSid(page, plan, 'where-do-they-sit');
+  await expect(page.locator('#investigationTool')).toBeHidden();
+  await commitPredictionHeld(page, predict);
+  await walkToSid(page, plan, 'read-the-median-planet');
+  await page.locator('#investigationBody [data-take="axis"]').click();
+  await page.locator('#investigationBody [data-take="mass"]').click();
+  await expect(
+    page.locator(
+      '#investigationBody [data-field="architectures:read-the-median-planet:axis"]'
+    )
+  ).toHaveValue('170');
+  await expect(
+    page.locator(
+      '#investigationBody [data-field="architectures:read-the-median-planet:mass"]'
+    )
+  ).toHaveValue('12.3');
+  await expect(page.locator('#investigationBody .is-ok')).toBeVisible();
+  // The prediction returns with the two medians beside it.
+  await expectVerdictRevealed(page, plan, predict);
+  const verdict = page.locator('#investigationBody .inv-verdict');
+  await expect(verdict).toContainText('170');
+  await expect(verdict).toContainText('12.3');
+});

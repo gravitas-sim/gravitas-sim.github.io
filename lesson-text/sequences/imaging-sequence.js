@@ -11,11 +11,11 @@ export const WHY_NOT_EARTH_ES = {
   steps: {
     'two-problems': {
       title: 'Dos problemas, no uno',
-      body: `Un planeta junto a su estrella es difícil de ver por dos razones distintas. Tiene que estar lo bastante lejos de la estrella en el cielo para distinguirse de su luz: eso es un <strong>ángulo</strong>. Y tiene que ser lo bastante brillante frente al resplandor de la estrella: eso es un <strong>contraste</strong>, la luz del planeta dividida entre la de la estrella.\n\nEl panel pone a la Tierra alrededor de una estrella como el Sol, a diez pársecs, y deja cambiar el planeta, la distancia, el instrumento y la longitud de onda. Los cuatro instrumentos son <strong>ejemplos didácticos</strong>: sus ángulos de trabajo y sus pisos de contraste no son las especificaciones de ningún instrumento real.`,
+      body: 'Un planeta junto a su estrella es difícil de ver por dos razones distintas. Tiene que estar lo bastante lejos de la estrella en el cielo para distinguirse de su luz: eso es un <strong>ángulo</strong>. Y tiene que ser lo bastante brillante frente al resplandor de la estrella: eso es un <strong>contraste</strong>, la luz del planeta dividida entre la de la estrella.\n\nPredecirás el ángulo de la Tierra a diez pársecs, y luego cambiarás un ajuste del panel cada vez, primero un telescopio y después una longitud de onda, y leerás cómo responden el ángulo y el contraste. Los cuatro instrumentos del panel son <strong>ejemplos didácticos</strong>: sus ángulos de trabajo y sus pisos de contraste no son las especificaciones de ningún instrumento real.',
     },
     'how-far-apart': {
       title: '¿A qué distancia de su estrella está la Tierra?',
-      body: `Un observador a diez pársecs mira al Sol, y la Tierra está en su mayor separación de él, un cuarto de órbita a cada lado del Sol. Una unidad astronómica vista desde un pársec es un segundo de arco.`,
+      body: 'Un observador a diez pársecs mira al Sol, y la Tierra está en su mayor separación de él, un cuarto de órbita a cada lado del Sol. Una unidad astronómica vista desde un pársec es un segundo de arco.',
       prompt: '¿A qué distancia del Sol, en el cielo, está la Tierra?',
       options: [
         'Unos 0,0001 segundos de arco',
@@ -27,35 +27,53 @@ export const WHY_NOT_EARTH_ES = {
         'Una UA a un pársec es un segundo de arco. ¿Qué le pasa a un ángulo cuando la distancia se multiplica por diez?',
       ],
       because:
-        'Unos 0,1 segundos de arco. Una UA vista desde un pársec subtiende un segundo de arco, por la definición del pársec, y el ángulo cae en proporción a la distancia, así que a diez pársecs es una décima de segundo de arco. El panel lee 0,100 segundos de arco con un ángulo de fase de 90 grados.',
+        'Unos 0,1 segundos de arco. Una UA vista desde un pársec subtiende un segundo de arco, por la definición del pársec, y el ángulo cae en proporción a la distancia, así que a diez pársecs es una décima de segundo de arco.',
     },
-    'the-angle': {
-      title: '¿Cuál es el problema difícil?',
-      body: `El panel está en un telescopio espacial de 6 m a 0,55 micrómetros. Su escala de difracción λ/D es 0,019 segundos de arco, y la Tierra está a 0,100 segundos de arco de su estrella: 5,3 veces λ/D. La línea de contraste dice cuánto más débil que su estrella es el planeta.`,
+    'read-the-separation': {
+      title: 'La separación de la Tierra, leída en el panel',
+      body: 'El panel muestra a la Tierra, a 10 pársecs. Pon el Ángulo de fase en 90 grados, la mayor separación de la Tierra respecto del Sol, y toma la separación de la línea Separación.',
+      fields: [{ label: 'Separación de la Tierra respecto de su estrella' }],
+    },
+    'predict-the-ratio': {
+      title: 'Un telescopio mayor, la misma Tierra',
+      body: 'El telescopio difumina un punto de luz en una escala llamada λ/D, la longitud de onda dividida entre el diámetro del espejo, que el panel da en segundos de arco. La Tierra sigue a 0,1 segundos de arco de su estrella. Cambiarás el telescopio de un instrumento de 2,4 m a uno de 6 m, ambos a 0,55 micrómetros, y dejarás todo lo demás igual.',
       prompt:
-        'Para este telescopio, ¿cuál es el principal obstáculo para ver la Tierra?',
+        'Medida en unidades de λ/D, ¿cómo cambia la separación de la Tierra respecto de su estrella del telescopio de 2,4 m al de 6 m?',
       options: [
-        'El ángulo: la Tierra está demasiado cerca de su estrella para separarla',
-        'El contraste: la Tierra es unos 8500 millones de veces más débil que su estrella',
-        'El telescopio es demasiado pequeño para recoger suficiente luz de la Tierra',
-        'No hay ningún obstáculo',
+        'Unas 2,5 veces más λ/D',
+        'Unas 2,5 veces menos λ/D',
+        'El mismo número de λ/D',
+        'Unas 6 veces más λ/D',
       ],
       hints: [
-        'Compara primero la separación con λ/D. ¿Está la Tierra más cerca de su estrella de lo que el telescopio puede distinguir?',
-        'Luego lee la línea de contraste. ¿Cuántas veces más débil que su estrella es el planeta?',
+        'Un espejo mayor difumina menos un punto. ¿λ/D se hace mayor o menor, y qué efecto tiene eso en cuántas caben en 0,1 segundos de arco?',
       ],
       because:
-        'El contraste. La Tierra está a 5,3 escalas de difracción de su estrella, así que solo por el ángulo un telescopio de 6 m podría distinguirlas; lo que hay que ver a través del resplandor es la luz reflejada del planeta, unos 1,2 × 10⁻¹⁰ de la de la estrella. Los dos problemas son distintos y un telescopio puede resolver uno sin el otro.',
+        'Unas 2,5 veces más λ/D. La escala de difracción cae en proporción al diámetro, 6 m entre 2,4 m es 2,5, y los mismos 0,1 segundos de arco contienen tantas más.',
       misconceptions: [
         {
-          say: 'Recoger más luz ayuda, pero el planeta es débil comparado con la estrella, y la luz de la estrella también se recoge. Lo que importa es el cociente, y un espejo mayor no lo cambia.',
+          say: 'Un λ/D menor es una regla más fina: los mismos 0,1 segundos de arco miden más de sus unidades, no menos.',
         },
       ],
     },
-    'two-numbers': {
+    'separation-by-telescope': {
+      title: 'Un ajuste cada vez: el telescopio',
+      body: 'Mantén el planeta Tierra, la distancia en 10 pársecs, el Ángulo de fase en 90 grados y la Longitud de onda la del instrumento. Cambia solo el Instrumento: elige el de 2,4 m, visible, y toma la separación de la Tierra en λ/D y el ángulo de trabajo interno de las líneas Escala de difracción y Ángulo de trabajo interno. Luego elige el de 6 m, visible, y toma otra vez las dos.',
+      hints: [
+        'La separación en λ/D la da la línea Escala de difracción. Toma cada lectura después de elegir el instrumento, no antes.',
+      ],
+      fields: [
+        { label: 'Separación de la Tierra, instrumento de 2,4 m' },
+        { label: 'Ángulo de trabajo interno, instrumento de 2,4 m' },
+        { label: 'Separación de la Tierra, instrumento de 6 m' },
+        { label: 'Ángulo de trabajo interno, instrumento de 6 m' },
+        { label: 'La separación con 6 m entre la separación con 2,4 m' },
+      ],
+    },
+    'verdict-and-its-floor': {
       title: 'Dos ángulos, por separado',
-      body: `El panel está ahora en un telescopio espacial de 2,4 m a 0,55 micrómetros. λ/D es 0,047 segundos de arco y la Tierra está a 2,1 λ/D de su estrella. El instrumento de ejemplo tiene un ángulo de trabajo interno de 3 λ/D: un número elegido para este ejemplo didáctico, no una especificación citada.`,
-      prompt: '¿Qué dice el panel, y qué muestra sobre los dos ángulos?',
+      body: 'El ángulo de trabajo interno y el piso de contraste de cada instrumento se eligen para este panel didáctico, no se citan de ninguna misión, así que el veredicto que imprime el panel se sigue de ellos. Pon el Instrumento en el de 2,4 m, visible, y lee la línea del veredicto con tus dos lecturas al lado.',
+      prompt: '¿Qué dice el panel, y cuál de tus lecturas lo explica?',
       options: [
         'Observable: la Tierra está más lejos de su estrella que λ/D, el límite del telescopio',
         'No observable con este instrumento: la Tierra está dentro de su ángulo de trabajo interno, que es del instrumento y un número aparte de λ/D',
@@ -63,19 +81,36 @@ export const WHY_NOT_EARTH_ES = {
         'El panel no puede decirlo',
       ],
       hints: [
-        'Lee la línea del ángulo de trabajo interno. ¿Es el mismo número que λ/D?',
+        'Compara tu separación con 2,4 m con tu ángulo de trabajo interno con 2,4 m, ambos en λ/D.',
       ],
       because:
-        'No observable con este instrumento. λ/D es la escala de difracción del telescopio. El ángulo de trabajo interno de un coronógrafo es donde la supresión de la luz de la estrella de ese instrumento empieza a funcionar: lo fijan la máscara y el control del frente de onda, difiere entre instrumentos y se declara para el instrumento en lugar de derivarse de λ/D. Aquí la Tierra está dentro de los 3 λ/D del ejemplo.',
+        'No observable con este instrumento. λ/D es la escala de difracción del telescopio. El ángulo de trabajo interno de un coronógrafo es donde la supresión de la luz de la estrella de ese instrumento empieza a funcionar: lo fijan la máscara y el control del frente de onda, difiere entre instrumentos y se declara para el instrumento en lugar de derivarse de λ/D. La separación de la Tierra queda por debajo del ángulo de trabajo interno del ejemplo con 2,4 m, y por encima con 6 m.',
       misconceptions: [
         {
           say: 'λ/D es la escala en la que un telescopio difumina un punto de luz. Un coronógrafo elimina luz estelar dentro de su propio ángulo de trabajo interno, que es otra cantidad: suele ser unas veces λ/D, y el número es del instrumento.',
         },
       ],
     },
+    'predict-the-band': {
+      title: 'Cambia la longitud de onda, conserva el telescopio',
+      body: 'La Tierra también brilla con su propio calor, y un planeta a unos 254 kelvin irradia más cerca de 11 micrómetros. Conservarás el telescopio de 6 m y moverás la Longitud de onda de los 0,55 micrómetros del instrumento a 10 micrómetros, sin cambiar nada más.',
+      prompt:
+        '¿Qué describe lo que pasa con la separación de la Tierra en λ/D (el ángulo) y con lo débil que es frente a su estrella (el contraste)?',
+      options: [
+        'Los dos problemas se hacen más fáciles',
+        'El ángulo empeora y el contraste mejora',
+        'El ángulo mejora y el contraste empeora',
+        'Ninguno cambia',
+      ],
+      hints: [
+        'La escala de difuminado λ/D crece con la longitud de onda. Y el calor propio de un planeta alcanza su máximo en una longitud de onda larga, no en el máximo visible de la estrella.',
+      ],
+      because:
+        'El ángulo empeora y el contraste mejora. La escala de difracción crece en proporción a la longitud de onda, así que la Tierra abarca menos de ellas, mientras que a 10 micrómetros el calor propio del planeta es brillante frente a la estrella, que allí es mucho más débil.',
+    },
     'the-infrared': {
       title: 'Pasemos al infrarrojo',
-      body: `La Tierra también brilla con su propio calor, y un planeta a unos 254 kelvin irradia más cerca de 11 micrómetros. Pon la longitud de onda en 10 micrómetros para el telescopio de 6 m y mira el gráfico: la curva térmica sube por encima de la reflejada. La escala de difracción crece en proporción a la longitud de onda.`,
+      body: 'Pon el Instrumento en el de 6 m, visible, y la Longitud de onda en 10 micrómetros. Lee la separación en λ/D y la línea de contraste, y mira el gráfico, donde se dibujan la curva térmica y la reflejada.',
       prompt: '¿Qué hace pasar de 0,55 a 10 micrómetros?',
       options: [
         'Hace más fáciles los dos problemas',
@@ -91,7 +126,7 @@ export const WHY_NOT_EARTH_ES = {
     },
     'what-it-would-take': {
       title: 'Lo que haría falta',
-      body: `De los cuatro ejemplos solo el instrumento de 6 m en luz visible ve la Tierra, y eso es cierto por construcción: su piso de contraste de 10⁻¹⁰ se eligió justo por debajo de los 1,2 × 10⁻¹⁰ de la Tierra: es un experimento mental sobre lo que tendría que hacer un telescopio, no una afirmación sobre ninguna misión. Ver un planeta como la Tierra exige un ángulo de trabajo menor de 0,1 segundos de arco a una longitud de onda dada y una supresión de la luz de la estrella que llegue al contraste del planeta.\n\nEl panel no modela la supresión misma: ni coronógrafo, ni ruido de moteado, ni tiempo de exposición. Lo que dice es una condición necesaria.`,
+      body: 'De los cuatro ejemplos solo el instrumento de 6 m en luz visible ve la Tierra, y eso es cierto por construcción: su piso de contraste de 10⁻¹⁰ se eligió justo por debajo de los 1,2 × 10⁻¹⁰ de la Tierra, así que el veredicto se sigue del piso. Es un experimento mental sobre lo que tendría que hacer un telescopio, no una afirmación sobre ninguna misión. Con el telescopio de 6 m el ángulo no es el obstáculo (la Tierra está a 5,3 λ/D) y el contraste sí: unos 1,2 × 10⁻¹⁰ de la luz de la estrella. Ver un planeta como la Tierra exige un ángulo de trabajo menor de 0,1 segundos de arco a cierta longitud de onda y una supresión de la luz de la estrella que llegue al contraste del planeta.\n\nEl panel no modela la supresión en sí: ni coronógrafo, ni ruido de motas, ni tiempo de exposición. Lo que enuncia es una condición necesaria. Ya has respondido la pregunta con la que empezó la lección: dos problemas distintos, y cambiar un telescopio o una longitud de onda los mueve en direcciones opuestas.',
     },
   },
 };
@@ -99,13 +134,17 @@ export const WHY_NOT_EARTH_ES = {
 export const WHY_NOT_EARTH_DEEPER_ES = {
   steps: {
     'read-the-contrast': {
+      decides:
+        'qué ajustes poner en el panel (el planeta, el ángulo de fase y el instrumento) antes de tomar el contraste reflejado, de modo que la lectura sea la de la Tierra en cuadratura',
       title: 'El contraste de la Tierra',
-      body: `Con la Tierra a un ángulo de fase de 90 grados y el instrumento de 6 m en luz visible, lee la línea de contraste: la luz reflejada como fracción de la de la estrella. Dala como múltiplo de 10⁻¹⁰.`,
+      body: 'Pon el Planeta en la Tierra, el Ángulo de fase en 90 grados y el Instrumento en el de 6 m, visible. Luego toma el contraste reflejado de la línea Contraste: la luz reflejada como fracción de la de la estrella, aquí como múltiplo de 10⁻¹⁰.',
       fields: [{ label: 'Contraste reflejado, en unidades de 10⁻¹⁰' }],
     },
     'phase-trade': {
+      decides:
+        'qué ángulos de fase comparar, y dónde mirar a lo largo del recorrido cuando importan a la vez la separación y el brillo',
       title: 'La mejor fase no es el mejor lugar',
-      body: `Mueve el ángulo de fase entre 0 y 180 grados. La separación en el cielo es el radio de la órbita por el seno del ángulo de fase, y la luz reflejada sigue la función de fase de Lambert, que es mayor con ángulo de fase 0.`,
+      body: 'Recorre el Ángulo de fase de 0 a 180 grados en sus pasos, sin cambiar nada más, y en cada paso anota la Separación y el valor reflejado de la línea Contraste. Decide dónde a lo largo del recorrido querrías mirar, y di qué encontraste.',
       prompt:
         '¿Dónde es más brillante la Tierra, y dónde está más lejos de su estrella?',
       options: [
@@ -119,13 +158,17 @@ export const WHY_NOT_EARTH_DEEPER_ES = {
         'Más brillante con ángulo de fase 0, más lejos a 90 grados. Con ángulo de fase 0 el planeta está totalmente iluminado y es 3,7 × 10⁻¹⁰ de la luz de la estrella, pero está detrás de la estrella y su separación es cero; a 90 grados está tan lejos de la estrella como puede estar, 0,100 segundos de arco, y la función de fase de Lambert ha caído a 1/π, así que es unas 3,1 veces más débil. Un observador toma un compromiso entre ambos.',
     },
     'young-giant-angle': {
+      decides:
+        'qué planeta y qué instrumento elegir, y por tanto qué separación en escalas de difracción leer',
       title: 'Un planeta que se puede ver',
-      body: `Elige el gigante joven, 10 pársecs, un ángulo de fase de 90 grados y el instrumento de 8 m en infrarrojo cercano. El gigante joven es un sustituto a 30 UA de una estrella fría. Lee a cuántas escalas de difracción λ/D está de su estrella.`,
+      body: 'Elige el gigante joven, 10 pársecs, un ángulo de fase de 90 grados y el instrumento de 8 m en infrarrojo cercano. El gigante joven es un sustituto a 30 UA de una estrella fría. Lee a cuántas escalas de difracción λ/D está de su estrella.',
       fields: [{ label: 'Separación en λ/D' }],
     },
     'own-heat': {
+      decides:
+        'cuáles de los supuestos del panel sobre la temperatura del gigante nombrar, y qué decir que deja fuera un cuerpo negro',
       title: 'Su propio calor',
-      body: `Lee la línea de temperatura del gigante joven. La luz de la estrella sola lo calentaría solo a 25 kelvin, porque está a 30 UA de una estrella fría, pero el panel lo dibuja a 1500 kelvin, la temperatura indicada para él. El contraste es un cuerpo negro a esa temperatura.`,
+      body: 'Lee la línea de temperatura del gigante joven. La luz de la estrella sola lo calentaría solo a 25 kelvin, porque está a 30 UA de una estrella fría, pero el panel lo dibuja a 1500 kelvin, la temperatura indicada para él. El contraste es un cuerpo negro a esa temperatura.',
       prompt:
         'Di por qué un gigante joven se puede fotografiar y un planeta como la Tierra no, di qué supone el panel sobre la temperatura del gigante y di qué deja fuera un cuerpo negro a 1500 kelvin.',
       rubric:
@@ -164,10 +207,7 @@ export const WHY_NOT_EARTH_DEEPER_ES = {
               label: 'Completo',
               text: 'Nombra una entre bandas de absorción, nubes, la edad y el enfriamiento del planeta, o una temperatura que varía.',
             },
-            {
-              label: 'Aún no',
-              text: 'No nombra nada.',
-            },
+            { label: 'Aún no', text: 'No nombra nada.' },
           ],
         },
       ],
@@ -186,13 +226,9 @@ export const ARCHITECTURES_ES = {
     'Decir qué no muestra el diagrama sobre los planetas que existen, y nombrar lo que haría falta para una afirmación sobre poblaciones',
   ],
   steps: {
-    'two-kinds-of-system': {
-      title: 'Nosotros y los planetas con imagen directa',
-      body: `El diagrama pone los ocho planetas del sistema solar y los planetas del Archivo de Exoplanetas de la NASA que se hallaron por imagen directa en una escala logarítmica: a qué distancia orbita cada uno y cuánta masa tiene. Una escala logarítmica da el mismo espacio a un factor de diez donde sea, así que Mercurio y un planeta a 500 UA pueden compartir la página.\n\nLos planetas con imagen directa se listan como los tiene el archivo: una distancia al Sol, un semieje mayor y, para la mayoría, una masa. Lee cómo se colocan los dos grupos.`,
-    },
     'where-do-they-sit': {
       title: '¿Dónde se colocarán?',
-      body: `Mira los planetas del sistema solar en el diagrama, de Mercurio a Neptuno a 30 UA, y de la Tierra, con cerca de un tercio de uno por ciento de la masa de Júpiter, a Júpiter mismo.`,
+      body: 'Los planetas fotografiados directamente, en lugar de inferidos por el bamboleo o el oscurecimiento de una estrella, están en el Archivo de Exoplanetas de la NASA. Los compararás con nuestro propio sistema en un diagrama de a qué distancia orbita cada uno y cuánta masa tiene, y luego preguntarás qué puede decir y qué no puede decir esa comparación sobre los planetas que existen.\n\nLos planetas del sistema solar van de Mercurio, a unas décimas de unidad astronómica del Sol, a Neptuno a 30 UA, y de la Tierra, con cerca de un tercio de uno por ciento de la masa de Júpiter, a Júpiter mismo. Todavía no hay ningún diagrama en pantalla.',
       prompt:
         'Comparados con ellos, ¿dónde se colocan la mayoría de los planetas con imagen directa?',
       options: [
@@ -207,23 +243,21 @@ export const ARCHITECTURES_ES = {
       because:
         'En su mayoría más lejos que Neptuno y más pesados que Júpiter: 70 de los 94 planetas con imagen directa que tienen semieje y masa están más allá de los 30 UA de Neptuno, y 93 son más pesados que Júpiter. Quedan arriba y a la derecha del sistema solar.',
     },
-    'the-median-planet': {
+    'two-kinds-of-system': {
+      title: 'Nosotros y los planetas con imagen directa',
+      body: 'El diagrama pone los ocho planetas del sistema solar y los planetas del Archivo de Exoplanetas de la NASA que se hallaron por imagen directa en una escala logarítmica: a qué distancia orbita cada uno y cuánta masa tiene. Una escala logarítmica da el mismo espacio a un factor de diez donde sea, así que Mercurio y un planeta a 500 UA pueden compartir la página.\n\nLos planetas con imagen directa se listan como los tiene el archivo: una distancia al Sol, un semieje mayor y, para la mayoría, una masa. La línea de los planetas con imagen directa da la mediana de cada uno.',
+    },
+    'read-the-median-planet': {
       title: 'El planeta típico con imagen directa',
-      body: `Lee la línea de los planetas con imagen directa: el semieje mayor mediano y la masa mediana.`,
-      prompt: '¿Cómo es el planeta mediano con imagen directa?',
-      options: [
-        'A unos 1 UA de su estrella y con la masa de la Tierra',
-        'A unos 5 UA y con la masa de Júpiter',
-        'A unos 170 UA y con unas 12 masas de Júpiter',
-        'A unos 0,05 UA y con 0,5 masas de Júpiter',
+      body: 'Este paso es una lectura, tomada del panel con su fuente anotada, para que tu predicción quede al lado. Toma el semieje mayor mediano y la masa mediana de los planetas con imagen directa de la línea de los planetas con imagen directa.',
+      fields: [
+        { label: 'Semieje mayor mediano de los planetas con imagen directa' },
+        { label: 'Masa mediana de los planetas con imagen directa' },
       ],
-      hints: ['Lee en el panel el semieje mayor mediano y la masa mediana.'],
-      because:
-        'A unos 170 UA y con unas 12 masas de Júpiter: un planeta mucho más lejano que Neptuno y más masivo que Júpiter, cerca del límite entre planetas y enanas marrones. Nada así hay en el sistema solar.',
     },
     'why-so-wide': {
       title: '¿Por qué todos son lejanos y pesados?',
-      body: `Cambia el gráfico a ángulo y masa. La línea verde es el ángulo de trabajo interno del instrumento de ejemplo. Los planetas con imagen directa se colocan en el ángulo que dan su semieje y su distancia.`,
+      body: 'Pon el Gráfico en ángulo y masa. La línea verde es el ángulo de trabajo interno del instrumento de ejemplo. Los planetas con imagen directa se colocan en el ángulo que dan su semieje y su distancia.',
       prompt:
         '¿Por qué la muestra con imagen directa es tan distinta del sistema solar?',
       options: [
@@ -245,7 +279,7 @@ export const ARCHITECTURES_ES = {
     },
     'our-system-from-afar': {
       title: 'Nuestro sistema, visto desde diez pársecs',
-      body: `Pon el instrumento en el ejemplo de 2,4 m en luz visible, visto desde 10 pársecs. Su ángulo de trabajo interno es 0,142 segundos de arco. El panel dice cuántos de los planetas del sistema solar quedan fuera. Aquí solo juzga la separación, no el contraste.`,
+      body: 'Pon el Instrumento en el ejemplo de 2,4 m en luz visible, con el Gráfico en ángulo y masa, visto desde 10 pársecs. Su ángulo de trabajo interno es 0,142 segundos de arco. El panel dice cuántos de los planetas del sistema solar quedan fuera. Aquí solo juzga la separación, no el contraste.',
       prompt:
         '¿Cuántos de los ocho planetas quedan fuera del ángulo de trabajo?',
       options: ['Los ocho', 'Cinco de los ocho', 'Dos de los ocho', 'Ninguno'],
@@ -257,7 +291,7 @@ export const ARCHITECTURES_ES = {
     },
     'what-the-diagram-says': {
       title: 'Lo que dice el diagrama',
-      body: `Los planetas con imagen directa son lejanos, masivos y jóvenes, porque esos son los que un telescopio puede distinguir del resplandor de la estrella. El sistema solar no es raro por ser distinto de ellos; ellos son distintos por cómo se hallaron. Una afirmación sobre cuán comunes son los planetas necesita un sondeo que cuente las estrellas que buscó y los planetas que podría haber visto, con una tasa y su incertidumbre.\n\nLas próximas investigaciones toman los planetas de un método a la vez. Esta dibujó los planetas de un método.`,
+      body: 'Los planetas con imagen directa son lejanos, masivos y jóvenes, porque esos son los que un telescopio puede distinguir del resplandor de la estrella. El sistema solar no es raro por ser distinto de ellos; ellos son distintos por cómo se hallaron. Una afirmación sobre cuán comunes son los planetas necesita un sondeo que cuente las estrellas que buscó y los planetas que podría haber visto, con una tasa y su incertidumbre.\n\nLas próximas investigaciones toman los planetas de un método a la vez. Esta dibujó los planetas de un método.',
     },
   },
 };
@@ -265,20 +299,19 @@ export const ARCHITECTURES_ES = {
 export const ARCHITECTURES_DEEPER_ES = {
   steps: {
     'count-the-seen': {
+      decides:
+        'qué instrumento y qué gráfico poner, y por tanto frente a qué ángulo de trabajo se hace la cuenta',
       title: '¿Cuántos quedan fuera?',
-      body: `Elige el gráfico de ángulo y masa y el ejemplo de 0,25 m en luz visible. Su ángulo de trabajo interno es 1,36 segundos de arco. Lee cuántos de los planetas con imagen directa que tienen distancia quedan fuera.`,
+      body: 'Elige el gráfico de ángulo y masa y el ejemplo de 0,25 m en luz visible. Su ángulo de trabajo interno es 1,36 segundos de arco. Lee cuántos de los planetas con imagen directa que tienen distancia quedan fuera.',
       fields: [
         { label: 'Planetas con imagen directa fuera del ángulo de trabajo' },
       ],
     },
-    'median-orbit-and-mass': {
-      title: 'El planeta mediano con imagen directa',
-      body: `Lee las medianas de los planetas con imagen directa que tienen semieje y masa: el semieje mayor en UA y la masa en masas de Júpiter.`,
-      fields: [{ label: 'Semieje mayor mediano' }, { label: 'Masa mediana' }],
-    },
     'is-ours-unusual': {
+      decides:
+        'qué parte de la afirmación contrastar con el gráfico de ángulo a diez pársecs, y qué números tendría que informar un sondeo',
       title: '¿Es raro el sistema solar?',
-      body: `Alguien lee el diagrama y dice: el sistema solar no tiene ningún planeta a 170 UA y 12 masas de Júpiter, así que es raro. Lee la línea de la fuente: la tabla es la lista del archivo de planetas hallados por imagen directa, sin las referencias de cada planeta.`,
+      body: 'Alguien lee el diagrama y dice: el sistema solar no tiene ningún planeta a 170 UA y 12 masas de Júpiter, así que es raro. Lee la línea de la fuente: la tabla es la lista del archivo de planetas hallados por imagen directa, sin las referencias de cada planeta.',
       prompt:
         'Di qué supone la afirmación, di por qué el diagrama no puede sostenerla y di qué tendría que informar un sondeo antes de poder hacerlo.',
       rubric:
@@ -317,10 +350,7 @@ export const ARCHITECTURES_DEEPER_ES = {
               label: 'Completo',
               text: 'Nombra las estrellas buscadas, la probabilidad de detección y una tasa con su incertidumbre.',
             },
-            {
-              label: 'Aún no',
-              text: 'No nombra ninguna.',
-            },
+            { label: 'Aún no', text: 'No nombra ninguna.' },
           ],
         },
       ],

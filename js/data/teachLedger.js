@@ -6,6 +6,7 @@
 
 export const TEACH_LEDGER = {
   'a-universe-of-stars': { decision: true },
+  architectures: { decision: true },
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
@@ -148,4 +149,5 @@ export const TEACH_LEDGER = {
   'when-orbits-lock': { decision: true },
   'which-surface-is-older': { decision: true },
   'why-venus-is-hot': { decision: true },
+  'why-we-cannot-see-earth': { decision: true },
 };

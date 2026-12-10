@@ -377,10 +377,7 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -1015,7 +1012,6 @@
       "decision": "Which diameter to count above, which world to ask the same question on, and where the verdict changes as the diameter rises (the deeper step finds the diameter at which Mars stops telling its two regions apart); a diameter below the completeness limit is refused, and a verdict of no significant difference is read as not enough craters, not as the same age.",
       "leakFree": true
     },
-
     "counts-to-magnitudes": {
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
@@ -1041,7 +1037,6 @@
       "decision": "Which region and which smallest diameter to fit from, how many craters each fit holds before predicting whose slope is better known, and, in the roll-off, how much of the count to leave out; the instrument's flag on the slope is read, not set.",
       "leakFree": true
     },
-
     "what-a-crater-diameter-is-worth": {
       "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-crater-diameter-is-worth",
@@ -1055,7 +1050,6 @@
       "decision": "How much uncertainty to put on where a rim is: the student sets it at three values, records which term is largest at each, and says which setting to defend; the largest term is the rim only while the setting is above the 1.6 percent of placing the circle, and the choice is a claim about how closely two people would place the same rim.",
       "leakFree": true
     },
-
     "the-turning-sun": {
       "centralExperimentId": "ce.the-turning-sun",
       "object": "panel:sun-rotation",
@@ -1542,27 +1536,29 @@
       "leakFree": true
     },
     "why-we-cannot-see-earth": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-we-cannot-see-earth",
       "object": "panel:imaging-contrast",
       "control": "imaging-contrast/system",
-      "quantity": "the separation on the sky, the separation in diffraction scales and the contrast (reflected, thermal and total) of Earth, Jupiter, a young giant and a hot Jupiter at a stated distance, and whether an example instrument could see each: Earth at ten parsecs is 0.1 arcsecond and about 1.2e-10 of its star's light",
-      "evidence": "none",
+      "quantity": "Earth's separation on the sky and in diffraction scales for the 2.4 m and the 6 m instrument, changing only the telescope, the inner working angle for each, and how the angle and the contrast move together when only the wavelength changes: Earth at ten parsecs is 0.1 arcsecond, 2.1 and 5.3 diffraction scales, and about 1.2e-10 of its star's light",
+      "evidence": "notebook-fields",
       "test": "e2e/imagingLesson.spec.js",
-      "loop": ["how-far-apart", "the-angle"],
+      "loop": ["how-far-apart", "read-the-separation"],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which setting to change and which to hold: the telescope alone for the separation in diffraction scales (a reading taken with another instrument or wavelength is told so), the wavelength alone for the infrared trade, and, in the sweep of the phase angle, where along it to look; the deeper steps name the planet and instrument to read.",
       "leakFree": true
     },
     "architectures": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.architectures",
       "object": "panel:imaging-architectures",
       "control": "imaging-architectures/telescope",
-      "quantity": "how many of the imaged planets of the archive table, and how many of the Solar System's planets, lie outside an example instrument's inner working angle (separation only), and the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses)",
-      "evidence": "none",
+      "quantity": "the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses), taken from the panel beside the prediction made before any diagram was on screen, and how many of the imaged planets and of the Solar System's planets lie outside an example instrument's inner working angle (separation only)",
+      "evidence": "notebook-fields",
       "test": "e2e/imagingLesson.spec.js",
-      "loop": ["where-do-they-sit", "the-median-planet"],
+      "loop": ["where-do-they-sit", "read-the-median-planet"],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which instrument and which plot to set, and which count to read against which working angle (a reading taken with the wrong instrument or plot is told so); the median reading itself is a reading with its source recorded, not a decision; the deeper steps name the instrument for the count.",
       "leakFree": true
     },
     "one-planet-every-method": {

@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1566 steps: 1053 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
-409 keep something, and 90 are prose.
-Of 220 prediction loops, 219 are returned to,
-216 produce a measurement before they are answered, and
+running integration, 1017 show a prescribed model result, 149 draw
+on a stored dataset, 894 put a self-contained panel beside the text,
+412 keep something, and 95 are prose.
+Of 222 prediction loops, 221 are returned to,
+218 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+217 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 470; 1063 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1457,31 +1457,33 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## Why We Cannot See Earth From Here (`why-we-cannot-see-earth`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 5 prescribed model, 0 stored dataset, 5 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** imaging-contrast.
+- **Canvas:** quiet.
 - **Stored data:** none.
-- **Evidence kept:** nothing — this lesson keeps nothing.
-- **Prediction loops:** how-far-apart → the-angle, two-numbers, the-infrared, what-it-would-take → the-angle.
-- **Recovery:** wrong body: the object list names what the step staged.
+- **Evidence kept:** notebook-fields.
+- **Prediction loops:** how-far-apart → read-the-separation → separation-by-telescope; predict-the-ratio → separation-by-telescope, verdict-and-its-floor → verdict-and-its-floor; predict-the-band → the-infrared, what-it-would-take → the-infrared.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:imaging-contrast`, control imaging-contrast/system, measures the separation on the sky, the separation in diffraction scales and the contrast (reflected, thermal and total) of Earth, Jupiter, a young giant and a hot Jupiter at a stated distance, and whether an example instrument could see each: Earth at ten parsecs is 0.1 arcsecond and about 1.2e-10 of its star's light, evidence `none`, covered by `e2e/imagingLesson.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:imaging-contrast`, control imaging-contrast/system, measures Earth's separation on the sky and in diffraction scales for the 2.4 m and the 6 m instrument, changing only the telescope, the inner working angle for each, and how the angle and the contrast move together when only the wavelength changes: Earth at ten parsecs is 0.1 arcsecond, 2.1 and 5.3 diffraction scales, and about 1.2e-10 of its star's light, evidence `notebook-fields`, covered by `e2e/imagingLesson.spec.js`.
 
 ## Architectures (`architectures`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 5 prescribed model, 0 stored dataset, 5 self-contained panel.
+- **What students do:** commit-a-prediction, move-an-instrument-control, record-values, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** imaging-architectures.
+- **Canvas:** quiet.
 - **Stored data:** none.
-- **Evidence kept:** nothing — this lesson keeps nothing.
-- **Prediction loops:** where-do-they-sit → the-median-planet, why-so-wide, our-system-from-afar, what-the-diagram-says → the-median-planet.
-- **Recovery:** wrong body: the object list names what the step staged.
+- **Evidence kept:** notebook-fields.
+- **Prediction loops:** where-do-they-sit → two-kinds-of-system, read-the-median-planet, why-so-wide, our-system-from-afar, what-the-diagram-says → why-so-wide.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
-- **Accepted central experiment** (reviewed 2026-09-11): object `panel:imaging-architectures`, control imaging-architectures/telescope, measures how many of the imaged planets of the archive table, and how many of the Solar System's planets, lie outside an example instrument's inner working angle (separation only), and the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses), evidence `none`, covered by `e2e/imagingLesson.spec.js`.
+- **Accepted central experiment** (reviewed 2026-09-11): object `panel:imaging-architectures`, control imaging-architectures/telescope, measures the median semi-major axis and mass of the imaged planets (about 170 AU and 12 Jupiter masses), taken from the panel beside the prediction made before any diagram was on screen, and how many of the imaged planets and of the Solar System's planets lie outside an example instrument's inner working angle (separation only), evidence `notebook-fields`, covered by `e2e/imagingLesson.spec.js`.
 
 ## What Is It Made Of? (`what-is-it-made-of`)
 

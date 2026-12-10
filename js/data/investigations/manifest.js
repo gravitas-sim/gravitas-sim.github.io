@@ -1266,8 +1266,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/why-we-cannot-see-earth.webp',
     depths: 3,
-    stepCount: 6,
-    gradedCount: 4,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {
