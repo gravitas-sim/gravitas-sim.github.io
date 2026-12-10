@@ -98,6 +98,7 @@ export const TEACH_LEDGER = {
   'phases-and-albedo': { decision: true },
   'phases-and-eclipses': { decision: true },
   'plan-a-night': { decision: true },
+  'plan-an-exposure': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
     decision: true,
@@ -116,6 +117,7 @@ export const TEACH_LEDGER = {
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
   'the-limit': { decision: true },
+  'the-sky-background': { decision: true },
   'the-sun-through-the-year': { decision: true },
   'the-suns-power': { decision: true },
   'the-turning-sky': { decision: true },
@@ -146,6 +148,7 @@ export const TEACH_LEDGER = {
   'what-is-a-gravitational-wave': { decision: true },
   'when-a-star-explodes': { decision: true },
   'when-orbits-lock': { decision: true },
+  'which-instrument-for-which-question': { decision: true },
   'which-surface-is-older': { decision: true },
   'why-venus-is-hot': { decision: true },
 };

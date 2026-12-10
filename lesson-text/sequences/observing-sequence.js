@@ -15,7 +15,7 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
     },
     'the-same-star-three-ways': {
       title: 'Una estrella, tres instalaciones',
-      body: 'Una estrella de magnitud <strong>22</strong>, una señal a ruido de <strong>20</strong>, una exposición, vista en el cenit. Elige cada instalación por turno (<strong>Las Cumbres 0,35 m, V</strong>, <strong>Las Cumbres 1,0 m, V</strong> y <strong>Rubin, r</strong>) y lee la <strong>exposición total</strong> que pide cada una. La banda de Rubin es r y la de las otras V; la estrella tiene el mismo brillo en cada una.',
+      body: 'Una estrella de magnitud <strong>22</strong>, una señal a ruido de <strong>20</strong>, una exposición, vista en el cenit. Elige cada instalación por turno (<strong>Las Cumbres 0,35 m, V</strong>, <strong>Las Cumbres 1,0 m, V</strong> y <strong>Rubin, r</strong>) y pulsa <strong>Tomar la lectura</strong> junto a la <strong>exposición total</strong> que pide cada una. La banda de Rubin es r y la de las otras V; la estrella tiene el mismo brillo en cada una.',
       fields: [
         { label: 'Las Cumbres 0,35 m' },
         { label: 'Las Cumbres 1,0 m' },
@@ -29,10 +29,10 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
         '¿Cuántas veces más tiempo necesita el telescopio de 0,35 m que el de 1,0 m para esta estrella?',
       hints: [
         'Divide la primera exposición que leíste entre la segunda.',
-        'Es más que el 11,9 de las áreas colectoras. Mira el seeing de cada sitio en la fila «De la biblioteca de instrumentos» del planificador.',
+        'Es más que el 11,9 de las áreas colectoras. Elige cada telescopio por turno y compara las filas «De la biblioteca de instrumentos» del planificador: ¿qué datos de entrada difieren?',
       ],
       worked:
-        '12 070,7 ÷ 602,2 = 20,0. El 11,9 del área colectora es el primer factor; el segundo es que el sitio del telescopio pequeño tiene un seeing de 1,3 segundos de arco frente a 0,9, así que su abertura contiene más cielo para la misma estrella. Una exposición limitada por el cielo crece como el cielo en la abertura dividido entre la luz de la estrella.',
+        '12 070,7 ÷ 602,2 = 20,0. El 11,9 del área colectora es el primer factor; el resto (cerca de 1,7) viene de las otras filas: el sitio del telescopio pequeño tiene un seeing de 1,3 segundos de arco frente a 0,9, así que su abertura contiene más cielo para la misma estrella, compensado en parte por un cielo algo más oscuro (22,1 frente a 22,0 magnitudes por segundo de arco cuadrado) y un ruido de lectura menor (3,3 frente a 7,75 electrones), y su corriente oscura es mayor. El planificador no separa los repartos: una exposición limitada por el cielo crece como el cielo en la abertura dividido entre la luz de la estrella, y el seeing es el mayor de esos datos.',
     },
     'what-the-time-leaves-out': {
       title: '¿Es el más rápido el instrumento adecuado?',
@@ -81,13 +81,13 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
     },
     'a-big-galaxy': {
       title: 'Una galaxia de cuarenta minutos de arco',
-      body: 'Un estudiante quiere una sola imagen de una galaxia de 40 minutos de arco. Los campos son: la cámara de 0,35 m, 114 por 72 minutos de arco; la de 1,0 m, 26,5 por 26,5; Rubin, 9,6 grados cuadrados (un círculo de unos 3,5 grados) y las cámaras de TESS, 24 por 24 grados.',
+      body: 'Un estudiante quiere una sola imagen de una galaxia de 40 minutos de arco. Cada opción da el campo que declara la biblioteca de instrumentos para la cámara.',
       prompt: '¿Cuál de estas no puede contener la galaxia en una imagen?',
       options: [
-        'Las Cumbres 0,35 m',
-        'Las Cumbres 1,0 m',
-        'Rubin',
-        'Una cámara de TESS',
+        'Las Cumbres 0,35 m: 114 por 72 minutos de arco',
+        'Las Cumbres 1,0 m: 26,5 por 26,5 minutos de arco',
+        'Rubin: 9,6 grados cuadrados',
+        'Una cámara de TESS: 24 por 24 grados',
       ],
       misconceptions: [
         {
@@ -103,7 +103,7 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
     },
     'the-wrong-wavelength': {
       title: 'La línea de 21 centímetros',
-      body: 'Un estudiante quiere cartografiar el hidrógeno neutro de una galaxia cercana, que radia a una longitud de onda de 21 centímetros (una frecuencia de 1420 MHz).',
+      body: 'Un estudiante quiere cartografiar el hidrógeno neutro de una galaxia cercana, que radia a una longitud de onda de 21 centímetros.',
       prompt: '¿Qué instalación de la biblioteca puede hacer esta observación?',
       options: [
         'Rubin, porque es la mayor',
@@ -125,11 +125,89 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
       because:
         'Solo el receptor de Green Bank cubre la frecuencia de la línea. La comparación ya no trata del tiempo, y ese es el punto: antes de planificar una exposición, la longitud de onda decide si un instrumento es candidato. El haz de 9,1 minutos de arco es también la resolución angular del mapa.',
     },
-    'your-own-question': {
-      title: 'Tu propia pregunta',
-      body: 'Elige una pregunta tuya sobre el cielo (el periodo de una estrella, la forma de una galaxia, el tránsito de un planeta, una nube de gas). No la respondas: elige un instrumento para ella.',
+    'a-faint-star': {
+      title: 'Pregunta 1: una estrella débil',
+      body: 'Una estrella de magnitud <strong>25</strong> en la banda r se va a medir con una señal a ruido de <strong>20</strong> en una exposición. Usa el planificador para probar instalaciones antes de elegir: pon el brillo en 25, una exposición y un objetivo de 20, y lee qué dice cada instalación.',
       prompt:
-        '¿Con qué instrumento de la biblioteca empezarías para tu pregunta, y qué propiedad suya (luz, píxeles, campo, longitud de onda) decide la elección? Nombra uno que no serviría, y por qué.',
+        '¿Con qué instrumento empezarías, y qué propiedad decide la elección?',
+      options: [
+        'Las Cumbres 1,0 m: sus píxeles muestrean bien el desenfoque',
+        'Rubin: recoge más luz que las demás instalaciones que pueden planificar esta estrella',
+        'La cámara de TESS: tiene el campo más ancho',
+        'El Green Bank Telescope: es el plato más grande',
+      ],
+      misconceptions: [
+        {
+          say: 'Un buen muestreo no aporta luz. Pon el planificador en el telescopio de 1,0 m: dice que el objetivo no se alcanza, e informa de la señal a ruido que alcanzarían cuatro horas.',
+        },
+        {
+          say: 'Un campo ancho ayuda a una pregunta sobre una región grande, no sobre una estrella débil, y los píxeles de 21 segundos de arco y la pequeña abertura de TESS son las herramientas equivocadas para la magnitud 25.',
+        },
+        {
+          say: 'Un plato grande recoge ondas de radio; no puede detectar una estrella óptica. La longitud de onda lo descarta antes de que importe el tamaño.',
+        },
+      ],
+      hints: [
+        'Pon el planificador en cada telescopio de Las Cumbres y en Rubin por turno, y lee la fila «Resultado».',
+      ],
+      because:
+        'Rubin: la estrella necesita 2794 segundos, menos de 47 minutos, y el telescopio de 1,0 m no alcanza el objetivo dentro del límite de cuatro horas. Para una estrella débil la propiedad que decide es la luz que recoge la abertura; las otras son propiedades de otras preguntas.',
+    },
+    'a-large-field': {
+      title: 'Pregunta 2: un campo grande',
+      body: 'Hay que medir toda estrella hasta la magnitud 24 en una región del cielo de 3 grados de ancho, con el menor número posible de imágenes.',
+      prompt:
+        '¿Con qué instrumento empezarías, y qué propiedad decide la elección?',
+      options: [
+        'Las Cumbres 0,35 m: su campo de 114 por 72 minutos de arco es grande para un telescopio pequeño',
+        'Las Cumbres 1,0 m: sus píxeles muestrean bien el desenfoque',
+        'Rubin: su campo de 9,6 grados cuadrados contiene la región en una imagen, y alcanza las estrellas débiles',
+        'La cámara de TESS: su campo de 24 por 24 grados es el más ancho, así que basta una imagen',
+      ],
+      misconceptions: [
+        {
+          say: 'Un campo de 114 por 72 minutos de arco tiene menos de 2 grados en su lado mayor: la región necesita varias imágenes, y el telescopio es demasiado pequeño para la magnitud 24.',
+        },
+        {
+          say: 'La cámara de 1,0 m abarca 26,5 minutos de arco por lado, así que la región necesitaría decenas de imágenes: el muestreo no es la propiedad que decide un campo grande.',
+        },
+        {
+          say: 'Su campo contendría la región, pero un píxel mide 21 segundos de arco y la abertura es pequeña: las estrellas débiles se pierden y las demás se mezclan. El campo es solo una de las dos propiedades que pide esta pregunta.',
+        },
+      ],
+      hints: [
+        'Deciden dos propiedades. ¿Qué instrumentos contienen la región en una imagen o dos, y cuáles de ellos alcanzan la magnitud 24?',
+      ],
+      because:
+        'Rubin: un círculo de unos 3,5 grados contiene la región, y su abertura alcanza las estrellas. Esta pregunta la deciden el campo y la luz juntos; cualquiera de los dos solo te llevaría a la instalación equivocada.',
+    },
+    'a-wavelength-no-row-covers': {
+      title: 'Pregunta 3: una longitud de onda',
+      body: 'Un estudiante quiere medir cuánto brilla una estrella a una longitud de onda de <strong>3 milímetros</strong> (una frecuencia de unos 100 GHz). La fila de la biblioteca para el Green Bank Telescope lista su receptor de banda L, de 1,15 a 1,73 GHz.',
+      prompt:
+        '¿Con qué instrumento de la biblioteca empezarías, y qué propiedad decide la elección?',
+      options: [
+        'Rubin: alcanza las estrellas más débiles',
+        'El Green Bank Telescope: es el radiotelescopio de la biblioteca, así que cualquier longitud de onda de radio está a su alcance',
+        'La cámara de TESS: observa desde encima de la atmósfera',
+        'Ninguno: ninguna fila de la biblioteca cubre esa longitud de onda, y la longitud de onda descarta todos los instrumentos antes de planificar ninguna exposición',
+      ],
+      misconceptions: [
+        {
+          say: 'Un receptor cubre una banda de frecuencias, no toda la radio: la fila de la biblioteca para este telescopio termina en 1,73 GHz, muy por debajo de 100 GHz.',
+        },
+        {
+          say: 'Rubin registra las bandas ópticas y del infrarrojo cercano, que tienen una longitud de onda unas mil veces menor. La debilidad es una propiedad de otra pregunta.',
+        },
+        {
+          say: 'Estar encima de la atmósfera ayuda en las bandas que el aire bloquea, pero la cámara de TESS registra de 600 a 1000 nanómetros; no llega a los milímetros.',
+        },
+      ],
+      hints: [
+        'Compara 3 milímetros, como frecuencia, con el rango de longitudes de onda o de frecuencias de la fila de cada instalación.',
+      ],
+      because:
+        'Ninguna fila de la biblioteca la cubre, así que la biblioteca no puede responder la pregunta, y un observador miraría más allá de ella. La biblioteca tiene un receptor del Green Bank Telescope, no todos los suyos: son unas pocas instalaciones con cita, no los instrumentos del cielo.',
     },
     'what-you-worked-out': {
       title: 'Lo que averiguaste',
@@ -140,25 +218,25 @@ export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_ES = {
 
 export const WHICH_INSTRUMENT_FOR_WHICH_QUESTION_DEEPER_ES = {
   steps: {
-    'survey-speed': {
+    'survey-speed-from-your-runs': {
       title: 'Luz por campo',
-      body: 'Para muchos apuntados, lo que importa es cuánta luz se recoge <em>y</em> cuánto cielo se ve de una vez: el área colectora por el campo. El área colectora efectiva de Rubin es de 33,2 metros cuadrados y su campo de 9,6 grados cuadrados; los del telescopio de 1,0 m, 0,785 y 0,195.',
+      body: 'Para muchos apuntados, lo que importa es cuánto cielo sondea un telescopio en el tiempo que gasta: el campo que ve de una vez, dividido entre la exposición que necesita un campo. Usa las exposiciones que tomaste para el telescopio de 1,0 m y para Rubin en <em>Una estrella, tres instalaciones</em>. Los campos son los de la biblioteca: Rubin 9,6 grados cuadrados, el telescopio de 1,0 m 0,195.\n\n<em>¿Profundo o ancho?</em> lleva la misma idea a la elección entre un sondeo profundo y uno ancho.',
       prompt:
-        '¿Cuántas veces mayor es el producto del área por el campo de Rubin que el del telescopio de 1,0 m?',
+        '¿Cuántas veces más deprisa sondea el cielo Rubin que el telescopio de 1,0 m, a la misma profundidad?',
       hints: [
-        'Multiplica el área de cada telescopio por su campo y divide.',
-        'Rubin tiene 42 veces el área y 49 veces el campo.',
+        'Calcula, para cada telescopio, los grados cuadrados cubiertos por segundo de exposición.',
+        'Divide la tasa de Rubin entre la del telescopio de 1,0 m.',
       ],
       worked:
-        '(33,18 × 9,6) ÷ (0,785 × 0,195) = 318,5 ÷ 0,1532 = 2079. Para una estrella Rubin es solo unas 40 veces más rápido (15 segundos frente a 602); para un campo es 2000 veces más rápido, porque además ve 49 veces más cielo de una vez.',
+        '(9,6 ÷ 15,25) ÷ (0,195 ÷ 602,2) = 0,630 ÷ 0,000324 = 1944. Para una estrella Rubin es unas 40 veces más rápido (15 segundos frente a 602); para un campo es unas 2000 veces más rápido, porque además ve 49 veces más cielo de una vez. Solo con el cociente de áreas saldría 2079: las exposiciones que tomaste llevan también el seeing de los sitios, y por eso el número es tuyo y no de la tabla.',
     },
     'one-star-or-a-field': {
-      title: '¿Cuarenta veces o dos mil?',
-      body: 'Una estrella: Rubin es 40 veces más rápido que el telescopio de 1,0 m. Un campo entero: unas 2000.',
+      title: '¿Una estrella o un campo entero?',
+      body: 'Para una estrella, la exposición de Rubin comparada con la del telescopio de 1,0 m da un cociente. Para un campo entero, tu último paso dio uno mucho mayor.',
       prompt: '¿Por qué son tan distintos los dos cocientes?',
       options: [
         'Porque el segundo es un error',
-        'Porque una estrella usa una fracción del campo de Rubin y un sondeo lo llena entero: el campo 49 veces mayor no vale nada para una sola estrella y lo vale todo para un millón',
+        'Porque una estrella usa una fracción del campo de Rubin y un sondeo lo llena entero: el campo mayor no vale nada para una sola estrella y lo vale todo para un millón',
         'Porque Rubin tiene mejores píxeles',
         'Porque el cielo es más brillante en un campo amplio',
       ],
@@ -189,55 +267,47 @@ export const THE_SKY_BACKGROUND_ES = {
       title: 'Lo más brillante de la imagen',
       body: 'Entre las estrellas el cielo no es negro. El aire brilla, la luz de la Luna dispersada y la luz de las ciudades se suman, y lo que suman se mide como un <strong>brillo superficial</strong>: magnitudes por segundo de arco cuadrado. Una estrella débil hay que medirla encima de ese cielo, y los fotones del propio cielo son el ruido.\n\nEl <strong>planificador de exposición</strong> lee el sitio de Rubin en la biblioteca de instrumentos: en la banda r el cielo es de <strong>21,2</strong> magnitudes por segundo de arco cuadrado y el seeing de <strong>0,65</strong> segundos de arco. Todas las imágenes son sintéticas. La biblioteca contiene solo sitios oscuros; no tiene ninguna ciudad, así que nada de aquí trata de un sitio real con contaminación lumínica.',
     },
-    'sky-in-the-aperture': {
-      title: 'El cielo dentro de la abertura',
-      body: 'El planificador mide una estrella en un círculo de radio 1,5 veces el seeing: 1,5 × 0,65 = 0,975 segundos de arco, un área de π × 0,975² = 2,99 segundos de arco cuadrados. Una magnitud por segundo de arco cuadrado es un brillo para un segundo de arco cuadrado, así que el cielo del círculo entero es más brillante (una magnitud menor) en 2,5 log₁₀ de esa área.',
-      prompt:
-        '¿Cuál es la magnitud de todo el cielo dentro de la abertura, para un brillo superficial de 21,2?',
-      hints: [
-        'Resta 2,5 log₁₀(2,99) de 21,2.',
-        '2,5 log₁₀(2,99) vale unos 1,2.',
-      ],
-      worked:
-        '21,2 − 2,5 log₁₀(2,99) = 21,2 − 1,19 = 20,01. El cielo del círculo es tan brillante como una estrella de magnitud 20.',
-    },
-    'sky-over-the-star': {
-      title: 'Cuántas estrellas de cielo',
-      body: 'La estrella es de magnitud 23, y el cielo dentro de su abertura es tan brillante como una estrella de magnitud 20,01. Tres magnitudes son un factor de 2,512³.',
+    'sky-against-the-star': {
+      title: 'El cielo frente a la estrella',
+      body: 'El planificador mide una estrella en un círculo cuyo radio es el control <strong>Radio de la apertura</strong> por el seeing. Lee el brillo del cielo (magnitudes por segundo de arco cuadrado) y el seeing en la fila «De la biblioteca de instrumentos», y el radio de la apertura en el control. La estrella es de magnitud 23.\n\nUna magnitud por segundo de arco cuadrado es el brillo de un segundo de arco cuadrado; el círculo entero contiene más.',
       prompt:
         '¿Cuántas veces más luz da el cielo dentro de la abertura que la estrella?',
-      hints: ['10 elevado a 0,4 veces la diferencia de magnitudes.'],
+      hints: [
+        'Halla el área del círculo en segundos de arco cuadrados y di cuánto más brillante es el círculo entero que un segundo de arco cuadrado.',
+        'Una diferencia de m magnitudes es un cociente de luz de 10 elevado a 0,4 m.',
+      ],
       worked:
-        '10^(0,4 × (23 − 20,01)) = 10^1,195 = 15,7. La estrella es una decimosexta parte de la luz de su propia abertura; su señal es un pequeño bulto sobre el cielo, y el ruido del cielo es lo que la exposición debe vencer.',
+        'El círculo tiene radio 1,5 × 0,65 = 0,975 segundos de arco, un área de 2,99 segundos de arco cuadrados, así que el cielo en él es 21,2 − 2,5 log₁₀(2,99) = 20,01 magnitudes. Frente a la estrella, 10^(0,4 × (23 − 20,01)) = 15,7. La estrella es una decimosexta parte de la luz de su propia abertura; su señal es un pequeño bulto sobre el cielo, y el ruido del cielo es lo que la exposición debe vencer.',
     },
-    'a-sky-limited-plan': {
-      title: 'Un plan en una noche oscura',
-      body: 'Con <strong>Rubin, r</strong>, una magnitud de <strong>23</strong>, una señal a ruido objetivo de <strong>20</strong> y <strong>2</strong> exposiciones, lee la <strong>exposición total</strong> y la parte del ruido al cuadrado que corresponde al <strong>cielo</strong>, en por ciento.',
+    'the-best-aperture': {
+      title: 'Elige la abertura',
+      body: 'Con <strong>Rubin, r</strong>, una magnitud de <strong>23</strong>, un objetivo de <strong>20</strong> y <strong>2</strong> exposiciones, el plan depende del círculo que mide la fotometría: uno ancho contiene más cielo, uno estrecho pierde parte de la estrella.\n\nPulsa <strong>Tomar la lectura</strong> junto a la exposición total con el radio de apertura con que se abre. Luego prueba otros valores de <strong>Radio de la apertura</strong>, que va de 0,5 a 2,5 veces el seeing en pasos de 0,25, y elige el radio que necesita la menor exposición. Escribe ese radio y toma la exposición con él.',
       fields: [
-        { label: 'Exposición total' },
-        { label: 'Parte del ruido al cuadrado del cielo' },
+        { label: 'Exposición total con el radio de apertura inicial' },
+        { label: 'El radio que elegiste' },
+        { label: 'Exposición total con ese radio' },
       ],
     },
     'predict-the-moon': {
       title: 'Un cielo más brillante',
-      body: 'Una Luna brillante hace el cielo más brillante. Supón que el cielo fuera <strong>2 magnitudes</strong> más brillante, es decir 6,3 veces más luz. Todavía no muevas el control.',
+      body: 'Una Luna brillante hace el cielo más brillante. Supón que el cielo fuera <strong>2 magnitudes</strong> más brillante. Todavía no muevas el control.',
       prompt:
         'La exposición para la misma estrella y la misma señal a ruido será&hellip;',
       options: [
         'La misma: la estrella no ha cambiado',
         'Unas 2,5 veces mayor, porque 2 magnitudes son un factor de 2,5',
-        'Algo menos de 6,3 veces mayor: casi tanto como la luz del cielo, no tan poco como su raíz cuadrada',
+        'Algo menos que el factor en que creció la luz del cielo: casi tanto como el cielo, no tan poco como su raíz cuadrada',
         'Unas 2,5 veces mayor, porque el ruido crece como la raíz cuadrada del cielo',
       ],
       hints: [
-        'El ruido es la raíz cuadrada de los fotones del cielo; la señal tiene que vencerlo.',
+        'Di qué le pasa a la señal de la estrella, y qué al ruido, cuando se duplica la exposición.',
       ],
       because:
         'Unas 5,6 veces mayor, algo menos que las 6,3 veces más luz de cielo. La señal crece como el tiempo y el ruido como su raíz cuadrada, así que para conservar el cociente el tiempo debe crecer como la luz del cielo; los fotones de la propia estrella y el ruido de lectura no crecen, y esa es la pequeña diferencia.',
     },
     'two-magnitudes-brighter': {
       title: 'Dos magnitudes de Luna',
-      body: 'Escribe la exposición del plan anterior, luego pon <strong>Cielo más brillante en</strong> en <strong>2</strong> magnitudes y escribe la nueva exposición total. El instrumento divide la segunda entre la primera.',
+      body: 'Toma la exposición total con el cielo oscuro, luego pon <strong>Cielo más brillante en</strong> en <strong>2</strong> magnitudes y toma la nueva exposición total. El instrumento divide la segunda entre la primera. Compara el resultado con el factor que elegiste.',
       fields: [
         { label: 'Exposición total, cielo oscuro' },
         { label: 'Exposición total, cielo 2 mag más brillante' },
@@ -274,24 +344,44 @@ export const THE_SKY_BACKGROUND_ES = {
       because:
         'Señal ∝ t y ruido ∝ √(cielo · t), así que la señal a ruido ∝ √t · (estrella ÷ √cielo), y la exposición para un valor fijo ∝ la luz del cielo. Los 13,8 medidos frente a 15,8 son los fotones de la propia estrella y el ruido de lectura, que no escalan con el cielo.',
     },
-    'the-moon-and-a-bright-star': {
+    'predict-the-moon-cost': {
+      title: '¿Qué estrella paga la Luna?',
+      body: 'En el telescopio de 1,0 m, una Luna brillante hace el cielo <strong>3 magnitudes</strong> más brillante. Hay que medir dos estrellas con la misma señal a ruido de 20: una débil (magnitud 20) y una brillante (magnitud 17). Todavía no pongas nada.',
+      prompt: 'La Luna alargará la exposición…',
+      options: [
+        'De la estrella débil mucho más que de la brillante',
+        'De la estrella brillante mucho más que de la débil, porque es más brillante',
+        'De las dos estrellas en el mismo factor, porque el cielo es el mismo para ambas',
+        'De ninguna de las dos: la Luna cambia el cielo, no las estrellas',
+      ],
+      hints: [
+        'En cada exposición, compara la luz de la propia estrella con la luz del cielo en el mismo círculo.',
+      ],
+      because:
+        'De la estrella débil. La señal de una estrella débil es un pequeño bulto sobre el cielo, así que su ruido es el del cielo y un cielo más brillante le cuesta casi por entero; el ruido de una estrella brillante es sobre todo su propia luz, así que el cielo es un término pequeño aunque sea mucho más brillante.',
+    },
+    'the-moon-on-two-stars': {
       title: 'Cuando la Luna no importa',
-      body: 'Elige <strong>Las Cumbres 1,0 m, V</strong>, una exposición, un objetivo de <strong>20</strong>. Lee la exposición total para una estrella de magnitud <strong>20</strong> y para una de magnitud <strong>17</strong>, cada una con el cielo oscuro y con el cielo <strong>3 magnitudes</strong> más brillante.',
+      body: 'Elige <strong>Las Cumbres 1,0 m, V</strong>, una exposición, un objetivo de <strong>20</strong>. Para una estrella de magnitud <strong>20</strong> y para una de magnitud <strong>17</strong>, toma la exposición total con el cielo oscuro y con el cielo <strong>3 magnitudes</strong> más brillante. El instrumento divide cada pareja. Pon tu elección junto a los dos cocientes.',
       fields: [
         { label: 'Magnitud 20, cielo oscuro' },
         { label: 'Magnitud 20, cielo 3 mag más brillante' },
         { label: 'Magnitud 17, cielo oscuro' },
         { label: 'Magnitud 17, cielo 3 mag más brillante' },
+        { label: 'Estrella débil: veces mayor' },
+        { label: 'Estrella brillante: veces mayor' },
       ],
     },
-    'a-redder-sky': {
+    'sky-in-g-and-i': {
       title: 'El cielo es más brillante en el rojo',
-      body: 'La biblioteca declara el brillo del cielo de Rubin banda por banda: <strong>g</strong> 22,26, <strong>r</strong> 21,20 e <strong>i</strong> 20,48 magnitudes por segundo de arco cuadrado (el modelo de cielo oscuro del diseño de referencia). El brillo propio del aire es más intenso a longitudes de onda mayores.',
+      body: 'El brillo propio del aire es más intenso a longitudes de onda mayores. Elige <strong>Rubin, g</strong> y luego <strong>Rubin, i</strong>, y lee el brillo del cielo, en magnitudes por segundo de arco cuadrado, en la fila «De la biblioteca de instrumentos» de cada una.',
       prompt:
         '¿Cuántas veces más luz da un segundo de arco cuadrado de cielo en i que en g?',
-      hints: ['10 elevado a 0,4 veces la diferencia de las dos magnitudes.'],
+      hints: [
+        'El cielo más brillante tiene la magnitud menor. Convierte la diferencia de las dos lecturas en un cociente de luz.',
+      ],
       worked:
-        '10^(0,4 × (22,26 − 20,48)) = 10^0,712 = 5,15. La misma estrella cuesta más exposición en i que en g no solo porque los filtros difieran, sino porque el cielo detrás es cinco veces más brillante.',
+        'La biblioteca declara 22,26 en g y 20,48 en i (el modelo de cielo oscuro del diseño de referencia): 10^(0,4 × (22,26 − 20,48)) = 10^0,712 = 5,15. La misma estrella cuesta más exposición en i que en g no solo porque los filtros difieran, sino porque el cielo detrás es cinco veces más brillante.',
     },
     'a-sky-the-library-does-not-have': {
       title: 'Un cielo que la biblioteca no tiene',
@@ -301,29 +391,39 @@ export const THE_SKY_BACKGROUND_ES = {
     },
     'what-you-worked-out': {
       title: 'Lo que averiguaste',
-      body: 'En el cielo oscuro de Rubin (21,2 magnitudes por segundo de arco cuadrado) el cielo dentro de la abertura de una estrella es tan brillante como una estrella de magnitud 20, dieciséis veces una de magnitud 23. Un plan para ella tardó 80 segundos y el 87 por ciento del ruido era del cielo. Un cielo 2 magnitudes más brillante costó 5,6 veces la exposición y uno 3 magnitudes más brillante 13,8 veces, porque la exposición sigue la luz del cielo y no su raíz cuadrada. Una estrella brillante apenas lo nota (1,2 veces); una débil paga entero (4,7 veces). Y el cielo es cinco veces más brillante en i que en g.\n\nLos números son un modelo: sitios oscuros, un desplazamiento declarado para un cielo más brillante, sin geometría de la luz de la Luna. Una noche real añade la fase y la posición de la Luna, las nubes y el crepúsculo, y un observador mide el cielo en la propia imagen en vez de fiarse de una tabla.',
+      body: 'En el cielo oscuro de Rubin (21,2 magnitudes por segundo de arco cuadrado) el cielo dentro de la abertura de una estrella es tan brillante como una estrella de magnitud 20, dieciséis veces una de magnitud 23. Un plan para ella tardó 80 segundos, y estrechar la abertura a 0,75 veces el seeing lo bajó a 35. Un cielo 2 magnitudes más brillante costó 5,6 veces la exposición y uno 3 magnitudes más brillante 13,8 veces, porque la exposición sigue la luz del cielo y no su raíz cuadrada. Una estrella brillante apenas lo nota (1,2 veces); una débil paga entero (4,7 veces). Y el cielo es cinco veces más brillante en i que en g.\n\nLos números son un modelo: sitios oscuros, un desplazamiento declarado para un cielo más brillante, sin geometría de la luz de la Luna. Una noche real añade la fase y la posición de la Luna, las nubes y el crepúsculo, y un observador mide el cielo en la propia imagen en vez de fiarse de una tabla.',
     },
   },
 };
 
 export const THE_SKY_BACKGROUND_DEEPER_ES = {
   steps: {
-    'a-wider-aperture': {
-      title: 'Una abertura más ancha contiene más cielo',
-      body: 'Pon el <strong>radio de abertura</strong> en 2,5 veces el seeing: un círculo de radio 2,5 × 0,65 = 1,625 segundos de arco, un área de 8,30 segundos de arco cuadrados.',
-      prompt:
-        '¿Cuál es la magnitud del cielo dentro de esta abertura, para un brillo superficial de 21,2?',
-      hints: ['La misma resta que antes, con el área mayor.'],
-      worked:
-        '21,2 − 2,5 log₁₀(8,30) = 21,2 − 2,30 = 18,90. El cielo del círculo es 2,8 veces más brillante que en la primera abertura, mientras la luz de la estrella apenas crece: una abertura más ancha es un mal trato para una estrella débil.',
-    },
-    'the-moon-up-hours': {
+    'choose-the-night': {
       title: 'Elegir la noche',
-      body: 'El planificador de noche muestra las horas que la Luna está sobre el horizonte dentro de la oscuridad astronómica en un sitio a 30° de latitud norte. Lee <strong>Horas que la Luna está sobre el horizonte en la oscuridad</strong> para la noche del <strong>29-01-2025</strong> (día 28, Luna nueva) y para la del <strong>13-01-2025</strong> (día 12, Luna llena).',
-      fields: [
-        { label: 'Horas arriba, noche de Luna nueva' },
-        { label: 'Horas arriba, noche de Luna llena' },
+      body: 'Un programa de fuentes débiles necesita 8 horas de oscuridad astronómica sin la Luna sobre el horizonte, en un sitio a 30° de latitud norte en enero de 2025. El planificador de noche muestra las horas de oscuridad y las horas en que la Luna está sobre el horizonte dentro de ella. Pon <strong>Fecha (mediodía UT)</strong> en 2025-01-13, 2025-01-21 y 2025-01-29 por turno, y lee <strong>Oscuridad astronómica</strong> y <strong>Horas con la Luna en el cielo durante la oscuridad</strong> para cada una.',
+      prompt: '¿Qué noche da al programa sus 8 horas, y por qué?',
+      options: [
+        '13 de enero (Luna llena): la Luna ilumina toda la noche, y más luz es mejor para las fuentes débiles',
+        '21 de enero (cerca de media Luna iluminada): la Luna está sobre el horizonte parte de la oscuridad, y el programa solo necesita el resto',
+        '29 de enero (Luna nueva): la Luna no está sobre el horizonte en ningún momento de la oscuridad, así que el cielo es lo más oscuro posible durante toda ella',
+        'Cualquiera: la Luna cambia el cielo, no la estrella, así que la exposición es la misma',
       ],
+      misconceptions: [
+        {
+          say: 'La luz de la Luna es cielo, y el cielo es el ruido de una fuente débil: una Luna llena es la peor noche para ella, no la mejor.',
+        },
+        {
+          say: 'Resta las horas con la Luna sobre el horizonte de las horas de oscuridad: lo que queda es menos de 8, así que al programa le falta tiempo.',
+        },
+        {
+          say: 'La estrella no cambia, pero el cielo detrás sí, y los pasos anteriores mostraron que la exposición de una estrella débil crece con la luz del cielo.',
+        },
+      ],
+      hints: [
+        'Para cada noche, resta las horas con la Luna sobre el horizonte de las horas de oscuridad.',
+      ],
+      because:
+        '29 de enero: ninguna hora de Luna en 10,5 horas de oscuridad. El 21 de enero la Luna está sobre el horizonte unas 5 de 10,7 horas, lo que deja menos de 6 sin ella, y el 13 de enero lo está toda la oscuridad (10,8 de 10,8 horas). Un programa de estrellas brillantes podría usar la Luna llena, que los pasos anteriores mostraron que le cuesta poco.',
     },
   },
 };
