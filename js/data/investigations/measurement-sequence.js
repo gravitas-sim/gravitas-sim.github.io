@@ -22,17 +22,13 @@ import { MEASURING_THE_MOON } from './measuring-the-moon.js';
 
 export { MEASURING_THE_MOON };
 
-import {
-  WHAT_IS_A_MEASUREMENT,
-  WHAT_DOES_PLUS_MINUS_CLAIM,
-  WHEN_THE_METHOD_MUST_REFUSE,
-} from './measurement-claims.js';
+import * as CLAIMS from './measurement-claims.js';
 
-export {
+export const {
   WHAT_IS_A_MEASUREMENT,
   WHAT_DOES_PLUS_MINUS_CLAIM,
   WHEN_THE_METHOD_MUST_REFUSE,
-};
+} = CLAIMS;
 
 /** A placeholder star on the canvas: a display; the instrument is where the picture is. */
 const STAGE = {
