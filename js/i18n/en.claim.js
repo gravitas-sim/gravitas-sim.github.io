@@ -33,6 +33,7 @@ export const EN_CLAIM = {
   'claimW.m.row.truth': 'True position',
   'claimW.m.row.errX': 'Error of the mean in x',
   'claimW.m.row.errSe': 'That error in standard errors',
+  'claimW.m.value.hidden': 'Hidden until the true position is shown',
   'claimW.m.value.how':
     'Marks scatter at random about one center, with no offset unless one is set; the sky noise is for the picture only',
   'claimW.c.title': 'Checking a claim by repeating it',

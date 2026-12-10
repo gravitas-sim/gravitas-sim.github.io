@@ -189,6 +189,9 @@ test('how-far-and-how-sure: a smaller parallax error narrows the interval, and t
   await commitPredictionHeld(page, predict);
   await expectVerdictRevealed(page, plan, predict);
 
+  // The panel opens at a different star: the student sets the one the prediction was about.
+  await setControl(page, 'plx', 0.4);
+  await setControl(page, 'err', 0.05);
   const wide = await readout(page);
   expect(wide['Distance from the likelihood']).toMatch(/2\.50 kpc|2\.5 kpc/);
   expect(wide['Distance from the likelihood']).toMatch(/2\.22/);
@@ -217,7 +220,9 @@ test('what-gaia-does-not-see: a tighter magnitude limit removes stars and moves 
   await expect(page.locator('#investigationToolReadout')).not.toContainText(
     /loading/i
   );
-  // The step that settles the prediction opens the panel at G below 15.
+  // The step that settles the prediction opens the panel with no cut; the student sets G below 15.
+  expect((await readout(page))['Stars left']).toMatch(/^993 of 993/);
+  await setControl(page, 'mag', 15);
   const first = await readout(page);
   expect(first['Stars left']).toMatch(/^238 of 993/);
   const { before, after } = await setControl(page, 'mag', 16);
@@ -225,6 +230,6 @@ test('what-gaia-does-not-see: a tighter magnitude limit removes stars and moves 
   expect(after['Stars left']).toMatch(/^467 of 993/);
   expect(after['Cuts on']).toMatch(/526 of 993/);
   // The distance is stated with its labels, and is not claimed as validated.
-  expect(after['Not validated']).toMatch(/NOT RUN/);
+  expect(after['Not validated']).toMatch(/has not been run/);
   expect(after['Distance of the cluster']).toMatch(/no systematic floor/);
 });

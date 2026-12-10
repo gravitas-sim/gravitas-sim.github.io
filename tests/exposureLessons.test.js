@@ -62,17 +62,38 @@ describe('Plan an Exposure: the numbers the steps state', () => {
       step('the-moon').tolerance
     );
   });
-  test('the frame: predicted and measured', () => {
+  test('the frame: predicted and measured are taken, and the judgment names the scatter', () => {
     const f = view().frame;
     expect(
-      step('on-the-frame').validate({
+      step('read-the-frame').validate({
         predicted: f.predicted.snr,
         measured: f.measured.snr,
       }).level
     ).toBe('ok');
     expect(
-      step('on-the-frame').validate({ predicted: 20, measured: 8 }).level
+      step('read-the-frame').validate({ predicted: 20, measured: 8 }).level
     ).toBe('error');
+    // The two values are taken from the panel rows by their ids.
+    expect(step('read-the-frame').fields.map(x => x.source.tool)).toEqual([
+      'frame',
+      'measured',
+    ]);
+    // The gap the student judges is far inside the scatter one draw has.
+    expect(Math.abs(f.measured.snr - f.predicted.snr)).toBeLessThan(
+      f.predicted.snr / 20
+    );
+    const judge = step('does-the-frame-agree');
+    expect(judge.answer).toBe(0);
+    // A frame judged against the wrong direction, the target or an overreach fails with an authored message.
+    expect(judge.misconceptions.map(m => m.option)).toEqual([1, 2, 3]);
+    for (const m of judge.misconceptions)
+      expect(m.say.length).toBeGreaterThan(40);
+    // The estimate is held and revealed by the judgment.
+    const guess = step('predict-the-frame');
+    expect(guess.kind).toBe('estimate');
+    expect(guess.reveal).toBe('does-the-frame-agree');
+    expect(guess.tool).toBeUndefined();
+    expect(step('predict-the-limit').tool).toBeUndefined();
   });
   test('a target the limit forbids is refused with the SNR four hours reach', () => {
     const p = view({ mag: 29 }).plan;

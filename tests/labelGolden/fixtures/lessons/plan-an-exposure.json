@@ -9,8 +9,9 @@
     ["steps.twenty-exposures.fields.1.unit","%"],
     ["steps.airmass-cost.unit",""],
     ["steps.the-moon.unit",""],
-    ["steps.on-the-frame.fields.0.unit",""],
-    ["steps.on-the-frame.fields.1.unit",""]
+    ["steps.predict-the-frame.unit","×"],
+    ["steps.read-the-frame.fields.0.unit","×"],
+    ["steps.read-the-frame.fields.1.unit","×"]
    ],
    "numbered": [
     ["steps.the-plan.fields.1.label","Faintest object (5σ)"]
@@ -49,8 +50,8 @@
    "twenty-exposures": {
     "validate": {"calls":232,"distinct":2,"digest":"8efc1fe031482a74","samples":[null,{"level":"error","message":"Set the exposures to 20 and read “Total exposure” and the row “Noise budget: the read noise” (its percent)."}]}
    },
-   "on-the-frame": {
-    "validate": {"calls":232,"distinct":2,"digest":"33fb9824298be4cf","samples":[null,{"level":"error","message":"Read the rows “Predicted for the frame’s own aperture” and “Measured on the frame”: about 19.8 and 19.6 for this plan."}]}
+   "read-the-frame": {
+    "validate": {"calls":232,"distinct":2,"digest":"7ce351fd7b2d1ee3","samples":[null,{"level":"error","message":"Set Rubin r, magnitude 24, 2 exposures, a target of 20 and an airmass of 1, then take the rows “Predicted for the frame’s own aperture” and “Measured on the frame”."}]}
    }
   },
   "es": "same"

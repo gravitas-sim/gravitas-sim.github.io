@@ -9,7 +9,7 @@
     ["steps.try-a-small-mass.fields.1.unit",""],
     ["steps.the-lower-limit.fields.0.unit","M_J"],
     ["steps.the-lower-limit.fields.1.unit","M_J"],
-    ["steps.the-95-percent-bound-by-hand.unit","M_J"],
+    ["steps.the-99-percent-bound-by-hand.unit","M_J"],
     ["steps.fit-the-line.fields.0.unit",""],
     ["steps.fit-the-line.fields.1.unit",""],
     ["steps.fit-the-line.fields.2.unit",""],
@@ -33,8 +33,8 @@
  "numeric": {
   "answers": [
    {
-    "sid": "the-95-percent-bound-by-hand",
-    "answer": "0.732",
+    "sid": "the-99-percent-bound-by-hand",
+    "answer": "0.695",
     "tolerance": "0.005",
     "unit": "M_J"
    },

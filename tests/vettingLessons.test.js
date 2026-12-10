@@ -265,3 +265,46 @@ describe('the instructor content', () => {
     expect(INSTRUCTOR.bands['planet-or-not'].advanced).toBe('medium');
   });
 });
+
+describe('the central task: the student decides from the panel before the truth is shown', () => {
+  const truthOn = s => s.tool?.values?.truth === 1;
+  test('the lesson is on a quiet canvas, with no stage, and no step opens with the truth shown', () => {
+    expect(LESSON.canvas).toBe('quiet');
+    for (const s of all) {
+      expect(s.stage).toBeUndefined();
+      expect(truthOn(s)).toBe(false);
+    }
+  });
+
+  test('the bodies that describe a candidate quote no verdict and no readout', () => {
+    for (const sid of [
+      'read-the-checklist',
+      'which-test-catches',
+      'deep-and-shallow',
+      'a-dip-on-the-target',
+      'no-frames',
+      'inconclusive-is-an-answer',
+      'decide-e',
+      'decide-g',
+      'decide-h',
+    ]) {
+      const b = step(sid).body;
+      expect(b).not.toMatch(/\d/);
+      expect(b).not.toMatch(/<strong>(pass|inconclusive)<\/strong>/);
+    }
+    expect(step('which-test-catches').body).not.toMatch(
+      /alternat|deep|shallow/i
+    );
+    // A prediction is made before B is opened.
+    expect(step('which-test-catches').tool.values.candidate).toBe(0);
+  });
+
+  test('a wrong decision meets its authored message, and a decision is one of the answers', () => {
+    const g = step('decide-g');
+    const wrong = g.misconceptions.find(m => m.option !== g.answer);
+    expect(wrong.say.length).toBeGreaterThan(20);
+    const b = step('deep-and-shallow');
+    expect(b.misconceptions.some(m => m.option === 2 && m.say)).toBe(true);
+    expect(step('which-test-catches').reveal).toBe('deep-and-shallow');
+  });
+});

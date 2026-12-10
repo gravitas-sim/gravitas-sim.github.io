@@ -28,6 +28,7 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_CLAIM } from './i18n/en.claim.js';
 import { ES_CLAIM } from './i18n/es.claim.js';
+import { ES_CLAIMSENTENCES } from './i18n/es.claimSentences.js';
 import { fixed, withUnit } from './format.js';
 import { mulberry32 } from './rng.js';
 import { fnv1a32 } from './hash.js';
@@ -41,6 +42,7 @@ import {
 
 registerMessages('en', EN_CLAIM);
 registerMessages('es', ES_CLAIM);
+registerMessages('es', ES_CLAIMSENTENCES);
 
 const fix = (v, d = 2) => (Number.isFinite(v) ? fixed(v, d) : '-');
 const isOn = x => x >= 0.5;
@@ -282,24 +284,50 @@ const FRAME_MARKS = {
         label: t('claimW.m.row.marks'),
         value: f.marks.map(m => `(${fix(m.x, 1)}, ${fix(m.y, 1)})`).join('  '),
       },
-      { label: t('claimW.m.row.meanX'), value: px(f.meanX), emphasis: true },
+      {
+        id: 'meanX',
+        label: t('claimW.m.row.meanX'),
+        value: px(f.meanX),
+        emphasis: true,
+      },
       { label: t('claimW.m.row.meanY'), value: px(f.meanY) },
-      { label: t('claimW.m.row.sdX'), value: px(f.sdX), emphasis: true },
+      {
+        id: 'sdX',
+        label: t('claimW.m.row.sdX'),
+        value: px(f.sdX),
+        emphasis: true,
+      },
       { label: t('claimW.m.row.sdY'), value: px(f.sdY) },
-      { label: t('claimW.m.row.seX'), value: px(f.seX), emphasis: true },
-      { label: t('claimW.m.row.seY'), value: px(f.seY) },
+      {
+        id: 'seX',
+        label: t('claimW.m.row.seX'),
+        value: px(f.seX),
+        emphasis: true,
+      },
+      { id: 'seY', label: t('claimW.m.row.seY'), value: px(f.seY) },
     ];
-    if (f.showTruth) {
-      rows.push(
-        {
-          label: t('claimW.m.row.truth'),
-          value: `(${fix(FRAME.truth.x, 1)}, ${fix(FRAME.truth.y, 1)}) px`,
-          emphasis: true,
-        },
-        { label: t('claimW.m.row.errX'), value: px(f.errX), emphasis: true },
-        { label: t('claimW.m.row.errSe'), value: fix(f.errInSe, 2) }
-      );
-    }
+    // The rows are always there so a reading can name them; while the truth is hidden they say so and hold no number.
+    const hidden = t('claimW.m.value.hidden');
+    rows.push(
+      {
+        label: t('claimW.m.row.truth'),
+        value: f.showTruth
+          ? `(${fix(FRAME.truth.x, 1)}, ${fix(FRAME.truth.y, 1)}) px`
+          : hidden,
+        emphasis: true,
+      },
+      {
+        id: 'errX',
+        label: t('claimW.m.row.errX'),
+        value: f.showTruth ? px(f.errX) : hidden,
+        emphasis: true,
+      },
+      {
+        id: 'errSe',
+        label: t('claimW.m.row.errSe'),
+        value: f.showTruth ? fix(f.errInSe, 2) : hidden,
+      }
+    );
     rows.push({
       label: t('claimW.row.how'),
       value: t('claimW.m.value.how'),

@@ -25,7 +25,7 @@ const CASES = [
   },
   {
     id: 'standard-candles',
-    sid: 'a-calibration-error',
+    sid: 'a-calibration-shift',
     row: /Hubble constant implied/i,
     rowEs: /Constante de Hubble que implica/i,
   },

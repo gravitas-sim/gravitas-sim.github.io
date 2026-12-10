@@ -39,19 +39,7 @@ export const OBSERVING_MODELS = {
       );
     },
   },
-  'the-sky-background/sky-in-the-aperture': {
-    via: 'js/exposureWidgets.js exposureView: Rubin r’s library sky (21.2) less 2.5 log10 of the area of a circle of 1.5 seeing radii',
-    value: async () => {
-      const { setup } = (await planner()).exposureView({
-        setup: 3,
-        mag: 23,
-        target: 20,
-        exposures: 2,
-      });
-      return setup.skyMag - 2.5 * Math.log10(Math.PI * (1.5 * setup.fwhm) ** 2);
-    },
-  },
-  'the-sky-background/sky-over-the-star': {
+  'the-sky-background/sky-against-the-star': {
     via: 'js/exposureWidgets.js exposureView: the light of the sky in the aperture over a magnitude-23 star',
     value: async () => {
       const { setup } = (await planner()).exposureView({
@@ -73,7 +61,7 @@ export const OBSERVING_MODELS = {
       return (await at(3)) / (await at(0));
     },
   },
-  'the-sky-background/a-redder-sky': {
+  'the-sky-background/sky-in-g-and-i': {
     via: 'js/instruments (the library): the light per square arcsecond of Rubin’s sky in i over g, from the stated surface brightnesses',
     value: () => {
       const b = SITES['cerro-pachon'].skyBrightness;

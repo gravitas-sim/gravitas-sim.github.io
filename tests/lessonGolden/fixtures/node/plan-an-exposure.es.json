@@ -1,0 +1,803 @@
+{
+ "id": "plan-an-exposure",
+ "locale": "es",
+ "title": "Planifica una exposición",
+ "steps": 13,
+ "depths": [
+  [
+   "core",
+   13
+  ]
+ ],
+ "grading": [
+  {
+   "sid": "predict-the-limit",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-more-exposures",
+   "type": "predict",
+   "kind": null,
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     true,
+     "correct"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "airmass-cost",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.1,
+   "grades": [
+    [
+     "2,83",
+     true,
+     "correct",
+     2.83,
+     null,
+     false,
+     null
+    ],
+    [
+     "2,88",
+     true,
+     "correct",
+     2.88,
+     null,
+     false,
+     null
+    ],
+    [
+     "3,13",
+     false,
+     "incorrect",
+     3.13,
+     null,
+     false,
+     null
+    ],
+    [
+     "2,83",
+     true,
+     "correct",
+     2.83,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "the-moon",
+   "type": "question",
+   "kind": "numeric",
+   "tolerance": 0.15,
+   "grades": [
+    [
+     "5,09",
+     true,
+     "correct",
+     5.09,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,165",
+     true,
+     "correct",
+     5.165,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,54",
+     false,
+     "incorrect",
+     5.54,
+     null,
+     false,
+     null
+    ],
+    [
+     "5,09",
+     true,
+     "correct",
+     5.09,
+     null,
+     false,
+     null
+    ],
+    [
+     "not a number",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "notANumber"
+    ],
+    [
+     "",
+     false,
+     "unreadable",
+     null,
+     null,
+     false,
+     "blank"
+    ]
+   ]
+  },
+  {
+   "sid": "predict-the-frame",
+   "type": "predict",
+   "kind": "estimate",
+   "grades": []
+  },
+  {
+   "sid": "does-the-frame-agree",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     true,
+     "correct"
+    ],
+    [
+     1,
+     false,
+     "incorrect"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "cannot-be-reached",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  },
+  {
+   "sid": "what-the-plan-leaves-out",
+   "type": "question",
+   "kind": "choice",
+   "grades": [
+    [
+     0,
+     false,
+     "incorrect"
+    ],
+    [
+     1,
+     true,
+     "correct"
+    ],
+    [
+     2,
+     false,
+     "incorrect"
+    ],
+    [
+     3,
+     false,
+     "incorrect"
+    ]
+   ]
+  }
+ ],
+ "progress": {
+  "record": {
+   "schema": 2,
+   "lesson": "plan-an-exposure",
+   "stepSid": "what-you-worked-out",
+   "responses": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 2,
+    "plan-an-exposure:airmass-cost": "2,83",
+    "plan-an-exposure:airmass-cost:locale": "es",
+    "plan-an-exposure:the-moon": "5,09",
+    "plan-an-exposure:the-moon:locale": "es",
+    "plan-an-exposure:does-the-frame-agree": 0,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "attempts": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 1,
+    "plan-an-exposure:airmass-cost": 1,
+    "plan-an-exposure:the-moon": 1,
+    "plan-an-exposure:does-the-frame-agree": 1,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "visited": [
+    "what-a-plan-is",
+    "predict-the-limit",
+    "the-plan",
+    "predict-more-exposures",
+    "twenty-exposures",
+    "airmass-cost",
+    "the-moon",
+    "predict-the-frame",
+    "read-the-frame",
+    "does-the-frame-agree",
+    "cannot-be-reached",
+    "what-the-plan-leaves-out",
+    "what-you-worked-out"
+   ],
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "core",
+   "spent": 600
+  },
+  "read": {
+   "responses": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 2,
+    "plan-an-exposure:airmass-cost": "2,83",
+    "plan-an-exposure:airmass-cost:locale": "es",
+    "plan-an-exposure:the-moon": "5,09",
+    "plan-an-exposure:the-moon:locale": "es",
+    "plan-an-exposure:does-the-frame-agree": 0,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "attempts": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 1,
+    "plan-an-exposure:airmass-cost": 1,
+    "plan-an-exposure:the-moon": 1,
+    "plan-an-exposure:does-the-frame-agree": 1,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "visited": [
+    "airmass-cost",
+    "cannot-be-reached",
+    "does-the-frame-agree",
+    "predict-more-exposures",
+    "predict-the-frame",
+    "predict-the-limit",
+    "read-the-frame",
+    "the-moon",
+    "the-plan",
+    "twenty-exposures",
+    "what-a-plan-is",
+    "what-the-plan-leaves-out",
+    "what-you-worked-out"
+   ],
+   "stepSid": "what-you-worked-out",
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "depth": "core",
+   "deepest": null,
+   "spent": 600,
+   "schema": 2,
+   "migrated": false,
+   "notes": []
+  }
+ },
+ "backup": {
+  "backup": {
+   "kind": "gravitas.investigation.progress",
+   "version": 2,
+   "savedAt": "2026-01-02T04:05:06.000Z",
+   "lesson": {
+    "id": "plan-an-exposure",
+    "title": "Planifica una exposición",
+    "stepCount": 13
+   },
+   "student": null,
+   "progress": {
+    "stepSid": "what-you-worked-out",
+    "startedAt": "2026-01-02T03:04:05.000Z",
+    "visited": [
+     "what-a-plan-is",
+     "predict-the-limit",
+     "the-plan",
+     "predict-more-exposures",
+     "twenty-exposures",
+     "airmass-cost",
+     "the-moon",
+     "predict-the-frame",
+     "read-the-frame",
+     "does-the-frame-agree",
+     "cannot-be-reached",
+     "what-the-plan-leaves-out",
+     "what-you-worked-out"
+    ],
+    "responses": {
+     "plan-an-exposure:predict-the-limit": 1,
+     "plan-an-exposure:predict-more-exposures": 2,
+     "plan-an-exposure:airmass-cost": "2,83",
+     "plan-an-exposure:airmass-cost:locale": "es",
+     "plan-an-exposure:the-moon": "5,09",
+     "plan-an-exposure:the-moon:locale": "es",
+     "plan-an-exposure:does-the-frame-agree": 0,
+     "plan-an-exposure:cannot-be-reached": 1,
+     "plan-an-exposure:what-the-plan-leaves-out": 1
+    },
+    "attempts": {
+     "plan-an-exposure:predict-the-limit": 1,
+     "plan-an-exposure:predict-more-exposures": 1,
+     "plan-an-exposure:airmass-cost": 1,
+     "plan-an-exposure:the-moon": 1,
+     "plan-an-exposure:does-the-frame-agree": 1,
+     "plan-an-exposure:cannot-be-reached": 1,
+     "plan-an-exposure:what-the-plan-leaves-out": 1
+    }
+   },
+   "steps": [
+    {
+     "index": 0,
+     "sid": "what-a-plan-is",
+     "fingerprint": "read|-|exposure-planner|-|-|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 1,
+     "sid": "predict-the-limit",
+     "fingerprint": "predict|-|-|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 2,
+     "sid": "the-plan",
+     "fingerprint": "measure|-|exposure-planner|-|total+limit|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 3,
+     "sid": "predict-more-exposures",
+     "fingerprint": "predict|-|exposure-planner|-|-|4|a=2;c=2",
+     "optionCount": 4
+    },
+    {
+     "index": 4,
+     "sid": "twenty-exposures",
+     "fingerprint": "measure|-|exposure-planner|-|total+read|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 5,
+     "sid": "airmass-cost",
+     "fingerprint": "question|numeric|exposure-planner|-|-|-|a=2.83;t=0.1",
+     "optionCount": null
+    },
+    {
+     "index": 6,
+     "sid": "the-moon",
+     "fingerprint": "question|numeric|exposure-planner|-|-|-|a=5.09;t=0.15",
+     "optionCount": null
+    },
+    {
+     "index": 7,
+     "sid": "predict-the-frame",
+     "fingerprint": "predict|estimate|-|-|-|-|u=×",
+     "optionCount": null
+    },
+    {
+     "index": 8,
+     "sid": "read-the-frame",
+     "fingerprint": "measure|-|exposure-planner|-|predicted+measured|-|-",
+     "optionCount": null
+    },
+    {
+     "index": 9,
+     "sid": "does-the-frame-agree",
+     "fingerprint": "question|choice|exposure-planner|-|-|4|a=0;c=0",
+     "optionCount": 4
+    },
+    {
+     "index": 10,
+     "sid": "cannot-be-reached",
+     "fingerprint": "question|choice|exposure-planner|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 11,
+     "sid": "what-the-plan-leaves-out",
+     "fingerprint": "question|choice|exposure-planner|-|-|4|a=1;c=1",
+     "optionCount": 4
+    },
+    {
+     "index": 12,
+     "sid": "what-you-worked-out",
+     "fingerprint": "read|-|exposure-planner|-|-|-|-",
+     "optionCount": null
+    }
+   ]
+  },
+  "verdict": {
+   "ok": true
+  },
+  "restored": {
+   "responses": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 2,
+    "plan-an-exposure:airmass-cost": "2,83",
+    "plan-an-exposure:airmass-cost:locale": "es",
+    "plan-an-exposure:the-moon": "5,09",
+    "plan-an-exposure:the-moon:locale": "es",
+    "plan-an-exposure:does-the-frame-agree": 0,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "attempts": {
+    "plan-an-exposure:predict-the-limit": 1,
+    "plan-an-exposure:predict-more-exposures": 1,
+    "plan-an-exposure:airmass-cost": 1,
+    "plan-an-exposure:the-moon": 1,
+    "plan-an-exposure:does-the-frame-agree": 1,
+    "plan-an-exposure:cannot-be-reached": 1,
+    "plan-an-exposure:what-the-plan-leaves-out": 1
+   },
+   "visited": [
+    "airmass-cost",
+    "cannot-be-reached",
+    "does-the-frame-agree",
+    "predict-more-exposures",
+    "predict-the-frame",
+    "predict-the-limit",
+    "read-the-frame",
+    "the-moon",
+    "the-plan",
+    "twenty-exposures",
+    "what-a-plan-is",
+    "what-the-plan-leaves-out",
+    "what-you-worked-out"
+   ],
+   "stepIndex": 12,
+   "startedAt": "2026-01-02T03:04:05.000Z",
+   "moved": [],
+   "dropped": [],
+   "quarantined": {},
+   "earlier": {
+    "responses": {},
+    "attempts": {}
+   },
+   "uncertain": 0,
+   "discardedKeys": 0,
+   "byPosition": false
+  }
+ },
+ "ledger": {
+  "entry": "golden-plan-an-exposure",
+  "record": {
+   "ids": [
+    "golden-plan-an-exposure"
+   ],
+   "rows": [
+    [
+     "golden-plan-an-exposure",
+     "q1",
+     3.5247,
+     "d",
+     0.0012,
+     "measured",
+     "simulation",
+     "rv-fit",
+     null,
+     [
+      "s",
+      "d"
+     ]
+    ]
+   ],
+   "total": 1
+  },
+  "digest": "b986ab141076c4b3013b6d943a989d3bcf6925f0846ee4ed19b8ee63dfebb2ca"
+ },
+ "tokens": {
+  "plain": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-limit",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "predict-more-exposures",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "airmass-cost",
+     "value": "2,83",
+     "locale": "es"
+    },
+    {
+     "sid": "the-moon",
+     "value": "5,09",
+     "locale": "es"
+    },
+    {
+     "sid": "does-the-frame-agree",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "cannot-be-reached",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-plan-leaves-out",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "assignment": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "a": "golden-assignment",
+    "r": "roster-1",
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-limit",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "predict-more-exposures",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "airmass-cost",
+     "value": "2,83",
+     "locale": "es"
+    },
+    {
+     "sid": "the-moon",
+     "value": "5,09",
+     "locale": "es"
+    },
+    {
+     "sid": "does-the-frame-agree",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "cannot-be-reached",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-plan-leaves-out",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "evidence": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "ev": {
+     "d": "b986ab141076c4b3013b6d943a989d3bcf6925f0846ee4ed19b8ee63dfebb2ca",
+     "i": [
+      "golden-plan-an-exposure"
+     ],
+     "n": 1,
+     "r": [
+      [
+       "golden-plan-an-exposure",
+       "q1",
+       3.5247,
+       "d",
+       0.0012,
+       "measured",
+       "simulation",
+       "rv-fit",
+       null,
+       [
+        "s",
+        "d"
+       ]
+      ]
+     ]
+    },
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-limit",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "predict-more-exposures",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "airmass-cost",
+     "value": "2,83",
+     "locale": "es"
+    },
+    {
+     "sid": "the-moon",
+     "value": "5,09",
+     "locale": "es"
+    },
+    {
+     "sid": "does-the-frame-agree",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "cannot-be-reached",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-plan-leaves-out",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  },
+  "depth": {
+   "comfortable": true,
+   "ok": true,
+   "reason": null,
+   "backupIntact": true,
+   "payload": {
+    "v": 2,
+    "dp": "core",
+    "a": null,
+    "r": null,
+    "fl": "es"
+   },
+   "answers": [
+    {
+     "sid": "predict-the-limit",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "predict-more-exposures",
+     "value": 2,
+     "locale": "es"
+    },
+    {
+     "sid": "airmass-cost",
+     "value": "2,83",
+     "locale": "es"
+    },
+    {
+     "sid": "the-moon",
+     "value": "5,09",
+     "locale": "es"
+    },
+    {
+     "sid": "does-the-frame-agree",
+     "value": 0,
+     "locale": "es"
+    },
+    {
+     "sid": "cannot-be-reached",
+     "value": 1,
+     "locale": "es"
+    },
+    {
+     "sid": "what-the-plan-leaves-out",
+     "value": 1,
+     "locale": "es"
+    }
+   ]
+  }
+ }
+}
