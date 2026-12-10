@@ -1284,6 +1284,16 @@ offers anything else.
   says how many are finished and which is next.
 - Print: the controls and Continue are hidden; items are ruled lines, not boxes.
 
+## Reference page, for finding
+
+The family direction for long reference pages (the model, validation and glossary pages) is the one the model page was built with. Maintainer decision, 2026-12-10 (go with the recommendation), register row D-R4-DIRECTION-03, citing D-R4-454-02. The job is finding one thing in a long page, so the page says what it is, offers its common tasks and lists what it holds before any of it.
+
+- **Opening.** The lede, then (model) a purpose paragraph or (glossary) one line naming what the page holds with its counts computed, then a task card (`.doc-tasks`, a labelled group, three tasks, each a bold action and the link that does it). A figure the page can read from its own data, such as the validation pass count and date, is read from that data and never typed.
+- **Contents.** A labelled `nav` that names every section and, where the page has many entries, every entry (`.doc-toc`). From 768 px it is an open list in two columns (`.doc-toc-wide`); at 375 px a long list is a closed native `details.ui-disclosure` labelled with its count (`.doc-toc-narrow`), because it is navigation and every entry stays in the page. A short list (five sections) stays open. A contents list built from data is written by the code that writes the sections, from the same grouping.
+- **Reading measure.** Running text is at most 75 characters wide (the validation page's text blocks are 72ch inside a 1080 px frame; the glossary's definitions 62ch).
+- **Row and entry setting.** A check is a table row a reader can scan: quantity, measured, expected, error, tolerance and a bar, the verdict as a word and a mark; a glossary entry is a term and its definition, with a link to where it is used where there is one. Anchors never change.
+- **Alternatives considered** (matched measurements in the pull request of 2026-12-10): the validation areas as a list in columns (chosen, 49 links, two columns from 768 px, one closed disclosure at 375) or grouped by kind (not chosen: 25 of the 49 areas hold checks of more than one kind, so a group by kind would file an area under a kind only some of its checks have); the glossary as topics (chosen) or an A to Z index (not built; 81 terms, a longer list than the seven topics it would replace).
+
 ## Token proposals
 
 `css/tokens.css` is not edited by component work. What the components above

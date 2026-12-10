@@ -1,0 +1,641 @@
+{
+  "format": "gravitas.reference-page-facts/1",
+  "facts": [
+    {
+      "id": "v1",
+      "name": "Reach the area \"Eccentric Kepler orbit\"",
+      "section": "areas"
+    },
+    {
+      "id": "v2",
+      "name": "Reach \"What this does not establish\"",
+      "section": "limits"
+    },
+    {
+      "id": "v3",
+      "name": "Reach the control that reruns all checks",
+      "section": "valRunBtn"
+    },
+    {
+      "id": "g1",
+      "name": "Reach the entry \"Roche limit\"",
+      "section": "terms"
+    },
+    {
+      "id": "g2",
+      "name": "Reach \"Words we no longer use\"",
+      "section": "retired"
+    }
+  ],
+  "conditions": {
+    "viewports": ["1366x800", "375x812"],
+    "locales": ["en", "es"],
+    "serviceWorkers": "blocked",
+    "motion": "reduced, so a link jumps and a count is not a scroll animation",
+    "server": "tools/static-server.mjs: no compression, no caching",
+    "event": "a click or tap, a Tab or Enter press, or one PageDown (a scroll of the viewport height less 40 px, the usual page step); the sentence counts when its whole range is inside the viewport",
+    "limit": "a walk that has not finished in 400 events is recorded as null"
+  },
+  "before": {
+    "commit": "98bbc6de",
+    "treeClean": true,
+    "date": "2026-12-10",
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 3,
+        "keyboard_events": 17,
+        "pointer_route": [
+          "PageDown",
+          "click \"Every check, by area\" (#areas)",
+          "PageDown"
+        ],
+        "keyboard_route": [
+          "Tab x15, Enter \"Every check, by area\" (#areas)",
+          "PageDown x1"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "pointer_route": [
+          "PageDown",
+          "click \"What this does not establish\" (#limits)"
+        ],
+        "keyboard_route": [
+          "Tab x16, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 59.5,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "pointer_route": [],
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 16.7,
+        "pointer_events": 5,
+        "keyboard_events": 15,
+        "pointer_route": [
+          "PageDown x2",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 16.7,
+        "pointer_events": 6,
+        "keyboard_events": 21,
+        "pointer_route": [
+          "PageDown x2",
+          "click \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ],
+        "keyboard_route": [
+          "Tab x17, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 3,
+        "keyboard_events": 17,
+        "pointer_route": [
+          "PageDown",
+          "click \"Cada comprobación, por área\" (#areas)",
+          "PageDown"
+        ],
+        "keyboard_route": [
+          "Tab x15, Enter \"Cada comprobación, por área\" (#areas)",
+          "PageDown x1"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 2,
+        "keyboard_events": 17,
+        "pointer_route": [
+          "PageDown",
+          "click \"Lo que esto no establece\" (#limits)"
+        ],
+        "keyboard_route": [
+          "Tab x16, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 59.6,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "pointer_route": [],
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 17.6,
+        "pointer_events": 5,
+        "keyboard_events": 15,
+        "pointer_route": [
+          "PageDown x2",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 17.6,
+        "pointer_events": 6,
+        "keyboard_events": 21,
+        "pointer_route": [
+          "PageDown x2",
+          "click \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ],
+        "keyboard_route": [
+          "Tab x17, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 4,
+        "keyboard_events": 12,
+        "pointer_route": [
+          "PageDown",
+          "click \"Every check, by area\" (#areas)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x9, Enter \"Every check, by area\" (#areas)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "pointer_route": [
+          "PageDown",
+          "click \"What this does not establish\" (#limits)"
+        ],
+        "keyboard_route": [
+          "Tab x10, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.2,
+        "pointer_events": 1,
+        "keyboard_events": 1,
+        "pointer_route": ["PageDown"],
+        "keyboard_route": ["PageDown x1"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 21.3,
+        "pointer_events": 5,
+        "keyboard_events": 9,
+        "pointer_route": [
+          "PageDown x2",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 21.3,
+        "pointer_events": 8,
+        "keyboard_events": 16,
+        "pointer_route": [
+          "PageDown x3",
+          "click \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ],
+        "keyboard_route": [
+          "Tab x11, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 4,
+        "keyboard_events": 12,
+        "pointer_route": [
+          "PageDown",
+          "click \"Cada comprobación, por área\" (#areas)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x9, Enter \"Cada comprobación, por área\" (#areas)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 2,
+        "keyboard_events": 11,
+        "pointer_route": [
+          "PageDown",
+          "click \"Lo que esto no establece\" (#limits)"
+        ],
+        "keyboard_route": [
+          "Tab x10, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 99.4,
+        "pointer_events": 1,
+        "keyboard_events": 1,
+        "pointer_route": ["PageDown"],
+        "keyboard_route": ["PageDown x1"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 22.5,
+        "pointer_events": 7,
+        "keyboard_events": 10,
+        "pointer_route": [
+          "PageDown x3",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ],
+        "keyboard_route": [
+          "Tab x6, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 22.5,
+        "pointer_events": 8,
+        "keyboard_events": 16,
+        "pointer_route": [
+          "PageDown x3",
+          "click \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ],
+        "keyboard_route": [
+          "Tab x11, Enter \"Fitting, uncertainty and inferenceAjuste, incertidumbre e in\" (#terms-inference)",
+          "PageDown x4"
+        ]
+      }
+    ]
+  },
+  "after": {
+    "commit": "98bbc6de",
+    "treeClean": false,
+    "date": "2026-12-10",
+    "node": "v22.23.5",
+    "chromium": "158.0.8127.88",
+    "rows": [
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 2,
+        "keyboard_events": 5,
+        "pointer_route": [
+          "PageDown",
+          "click \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ],
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "pointer_route": ["click \"What this does not establish\" (#limits)"],
+        "keyboard_route": [
+          "Tab x13, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 60.8,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "pointer_route": [],
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 4,
+        "keyboard_events": 6,
+        "pointer_route": [
+          "PageDown",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "en",
+        "height_vh": 17.5,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "pointer_route": [
+          "click \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ],
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 2,
+        "keyboard_events": 5,
+        "pointer_route": [
+          "PageDown",
+          "click \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ],
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 1,
+        "keyboard_events": 14,
+        "pointer_route": ["click \"Lo que esto no establece\" (#limits)"],
+        "keyboard_route": [
+          "Tab x13, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 60.9,
+        "pointer_events": 0,
+        "keyboard_events": 0,
+        "pointer_route": [],
+        "keyboard_route": []
+      },
+      {
+        "fact": "g1",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 4,
+        "keyboard_events": 6,
+        "pointer_route": [
+          "PageDown",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab to the contents disclosure, Enter, Tab to the link, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "1366x800",
+        "locale": "es",
+        "height_vh": 18.4,
+        "pointer_events": 1,
+        "keyboard_events": 15,
+        "pointer_route": [
+          "click \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ],
+        "keyboard_route": [
+          "Tab x14, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 4,
+        "keyboard_events": 18,
+        "pointer_route": [
+          "PageDown x2",
+          "open the contents disclosure",
+          "click \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ],
+        "keyboard_route": [
+          "Tab x17, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "pointer_route": ["click \"What this does not establish\" (#limits)"],
+        "keyboard_route": [
+          "Tab x7, Enter \"What this does not establish\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 99.7,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "pointer_route": ["click \"Run all checks\" (#run)"],
+        "keyboard_route": ["Tab x5, Enter \"Run all checks\" (#run)"]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 5,
+        "keyboard_events": 15,
+        "pointer_route": [
+          "PageDown",
+          "open the contents disclosure",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ],
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x2"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "en",
+        "height_vh": 22.4,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "pointer_route": [
+          "PageDown",
+          "click \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ],
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      },
+      {
+        "fact": "v1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 4,
+        "keyboard_events": 18,
+        "pointer_route": [
+          "PageDown x2",
+          "open the contents disclosure",
+          "click \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ],
+        "keyboard_route": [
+          "Tab x17, Enter \"Eccentric Kepler orbit\" (#g-eccentric-kepler-orbit)"
+        ]
+      },
+      {
+        "fact": "v2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 8,
+        "pointer_route": ["click \"Lo que esto no establece\" (#limits)"],
+        "keyboard_route": [
+          "Tab x7, Enter \"Lo que esto no establece\" (#limits)"
+        ]
+      },
+      {
+        "fact": "v3",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 100,
+        "pointer_events": 1,
+        "keyboard_events": 6,
+        "pointer_route": ["click \"Ejecuta todas las comprobaciones\" (#run)"],
+        "keyboard_route": [
+          "Tab x5, Enter \"Ejecuta todas las comprobaciones\" (#run)"
+        ]
+      },
+      {
+        "fact": "g1",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 6,
+        "keyboard_events": 16,
+        "pointer_route": [
+          "PageDown",
+          "open the contents disclosure",
+          "click \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ],
+        "keyboard_route": [
+          "Tab x12, Enter \"Motion and orbitsMovimiento y órbitas\" (#terms-motion)",
+          "PageDown x3"
+        ]
+      },
+      {
+        "fact": "g2",
+        "viewport": "375x812",
+        "locale": "es",
+        "height_vh": 23.7,
+        "pointer_events": 2,
+        "keyboard_events": 9,
+        "pointer_route": [
+          "PageDown",
+          "click \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ],
+        "keyboard_route": [
+          "Tab x8, Enter \"Words we no longer usePalabras que ya no usamos\" (#retired)"
+        ]
+      }
+    ]
+  }
+}
