@@ -367,6 +367,23 @@ a phone (criterion I-8 holds on the three scenes in
 `e2e/sandboxWorkspace.spec.js`). A new control goes in a tier before it goes in
 a place.
 
+**The authoring tools (Prompt 492).** The builders apply the same three tiers
+(`/studio/`, `/studio/lesson/`, `/studio/course/`; the figure builder and the
+packs page have no check model and gain none). One line above the workspace
+states the checks' count and links to their panel at every width the builder
+edits at; below 768 px the three are read-only, as before. The aside is ordered
+by tier; panels keep ids, headings and content.
+
+| Page | At hand | One step away | Advanced |
+|---|---|---|---|
+| Studio | file name, new, open, save, export, check count (the line, and the Checks panel first in the aside) | Preview, Changes | Raw data, the conflict dialog |
+| Composer | the same, with Save the question bank | Preview, Changes, Translation, Estimate, Publish, Kept, Key, Report | Raw data, the conflict dialog |
+| Course builder | the same, with the manifest and syllabus | Preview, Changes, Translation, Estimate, Review, Graph, Links | Raw data, the conflict dialog |
+
+Measured widths: the three builders 76rem (a 1216 px column at 1366), the
+packs page 64rem (1024 px), the figure builder 72rem (1152 px); the heading is
+32 px on all five. Recorded, none changed.
+
 **The other panels (Prompt 483).** The same three tiers hold for every panel
 and state the sandbox opens, at 1366x800 and 375x812; `docs/workspace-states.md`
 has the placement table (control, tier, where, why) and the measurements.
