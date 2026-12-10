@@ -1021,15 +1021,16 @@
       "leakFree": true
     },
     "counts-to-magnitudes": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.counts-to-magnitudes",
       "object": "panel:photometric-calibration",
       "control": "photometric-calibration/noise",
       "quantity": "the extinction of the air the standards of a synthetic night give, in magnitudes per airmass: 0.213 at 5 mmag of noise per measurement and 0.211 at 1 mmag, the night made with 0.210",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["low-in-the-sky-predict", "bouguer"],
+      "loop": ["low-in-the-sky-estimate", "bouguer"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How many magnitudes the air costs the student will estimate before the plot is shown, which night of standards to use for the extinction, and how few standards to trust, judged against the uncertainty the tool reports.",
       "leakFree": true
     },
     "craters-by-size": {
@@ -1440,6 +1441,7 @@
       "leakFree": true
     },
     "what-a-telescope-resolves": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.what-a-telescope-resolves",
       "object": "panel:telescope",
       "control": "telescope/aperture",
@@ -1448,10 +1450,11 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["smallest-aperture-predict", "dips"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which aperture to predict from the pair alone, with the aperture control closed, then which aperture and exposure settings to read the dip and the listing exposure at, and, at the quantitative depth, whether the student’s own Rayleigh separation agrees with the panel’s computed row.",
       "leakFree": false
     },
     "why-two-lines-become-one": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-two-lines-become-one",
       "object": "panel:spectrograph-lines",
       "control": "spectrograph-lines/R",
@@ -1460,7 +1463,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["smallest-r-predict", "dip-by-r"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which resolving power to predict from the pair alone, with the control closed, then which resolving powers, samplings and separations to read, and, at the advanced depth, how much resolving power to buy for the sodium D pair against the light it costs.",
       "leakFree": true
     },
     "the-saturated-star": {

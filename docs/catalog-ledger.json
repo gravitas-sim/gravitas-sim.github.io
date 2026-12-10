@@ -1807,8 +1807,8 @@
         "js/data/investigations/photometric-calibration-sequence.js"
       ],
       "instrument_files": ["js/photcalWidgets.js"],
-      "depths": { "core": 6, "quantitative": 8, "advanced": 5 },
-      "spanish_steps": { "core": 6, "deeper": 13 },
+      "depths": { "core": 6, "quantitative": 9, "advanced": 5 },
+      "spanish_steps": { "core": 6, "deeper": 14 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 35 },
@@ -1836,29 +1836,50 @@
         ],
         "register": ["D-R10-212-01"]
       },
-      "open_items": [
-        {
-          "ref": "D-R4-302-02",
-          "owner": 409,
-          "note": "narrow-night asks the airmass range and the color term only; the extinction the earlier prediction sets up is not measured by any field. Reworded, not revised; a field for it is a revised step under 7.8"
-        }
-      ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [],
+      "questions": {
+        "Q1": "The student estimates the air’s cost with the plot withheld, then reads the slope of a synthetic night of standards, and finds what a narrow airmass range, a cited coefficient and too few standards do to the calibration; a paragraph could not show a night that cannot fix the extinction.",
+        "Q2": "Each measuring step names the night, the row and the control; the estimate step says the plot is not shown on it and that the next step measures the cost.",
+        "Q3": "The plot, the rows and the prose name the same quantities (magnitudes per airmass, zero point at airmass 1, color term) and say the extinction is the atmosphere’s, not the dust between the stars.",
+        "Q4": "Which night of standards to use for the extinction, and the smallest number of standards the student trusts, judged against the target’s uncertainty the tool reports (a stated bar of 0.02 magnitudes); both can be made badly.",
+        "Q5": "Quantitative keeps the zero point, the calibration, the refusals and the narrow night; advanced keeps color-dependent extinction and the cost of the bigger model."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral in either language.",
+        "L2": "FIXED: the estimate step opens no instrument, so the plot cannot answer it; how-few-would-you-trust opens at the full night of 14 standards, not at the value the step asks the student to reach.",
+        "L3": "FIXED: the step no longer says the points on the plot tell the cost of the air; the prediction is an estimate committed before the plot, held until Why fainter.",
+        "L4": "FIXED: the because texts, hints and the slip of the core steps no longer repeat the extinction value; the first hint rungs name what to look at and no value.",
+        "L5": "HOLDS: the generated description is held while the estimate is open."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "low-in-the-sky-predict",
+          "change": "RETIRED to low-in-the-sky-estimate (REVISED, the answer changed from a choice among four statements to the student’s own estimate in magnitudes, committed before the plot and shown beside the readings at why-fainter)."
+        },
+        {
+          "sid": "narrow-night",
+          "change": "RETIRED to narrow-and-clear-night (REVISED, task and evidence changed: it reads the clear night’s uncertainty of the extinction, taken as a reading, beside the narrow night that gives none; a new choice step which-night-fixes-k asks which night to use). 302 had only reworded the step, so the open item it recorded is closed here."
+        },
+        {
+          "sid": "how-few-standards",
+          "change": "RETIRED to how-few-would-you-trust (REVISED, task changed: the student chooses the smallest number of standards they would trust and records it with the uncertainty taken as a reading; the old step read the uncertainty at 2 and at 3)."
+        },
+        {
+          "sid": "which-night-fixes-k",
+          "change": "INSERTED after narrow-and-clear-night (quantitative)."
+        },
+        {
+          "sid": "why-fainter",
+          "change": "REWORDED in place (same task and answer): names the student’s readings as evidence beside the estimate; the because text no longer repeats the extinction value."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "ee52dabe8ae38575d2fbe2a41e71eed3d3304a7152baebebdf61ce2359fab407"
     },
     {
       "id": "investigation:craters-by-size",
@@ -10581,22 +10602,49 @@
         "register": ["D-R10-208-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "questions": {
+        "Q1": "The student finds, with a synthetic frame they set, which aperture first shows the pair as two (a dip), and how much exposure a faint star needs at three apertures; a paragraph could not show the dip appear or the exposure fall.",
+        "Q2": "The pair, its aperture and what to read are named on the first screen; the prediction steps say the controls are closed until the answer is committed and the next step says which control to set and which row to read.",
+        "Q3": "The scene, the profile plot, the rows and the prose name the same pair (1.0 arcsecond), the same seeing (0.6 arcseconds) and the same two widths, kept apart (computed Rayleigh separation, measured FWHM).",
+        "Q4": "Which aperture to predict from the pair alone, which aperture and exposure to read at, and whether the student’s own Rayleigh separation matches the panel’s; each can be made badly (the wrong aperture, a missing 1.22, an unconverted unit), and the tool names the unit slip.",
+        "Q5": "Quantitative separates the measured width from the computed one and has the student compare a hand value with the panel’s; advanced keeps the seeing floor, space and the crossover aperture (11.7 cm at 1 arcsecond of seeing, from the lesson’s own formula 1.029 wavelength over seeing, recomputed in tests/telescopeLessons.test.js)."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
+        "L2": "FIXED: the instrument opens at a 40 cm frame with every control closed on the intro and both prediction steps, so no aperture, exposure, seeing or separation can be tried before the answer is committed; the controls open on the measuring steps.",
+        "L3": "FIXED: the hint of the aperture prediction no longer says to try the apertures; the faint-star hint no longer says light is area times time. The magnification rule is stated only after its prediction.",
+        "L4": "HOLDS: no result is stated before the step that measures it; the first hint rung of each prediction names what to compare and no value.",
+        "L5": "HOLDS: the panel’s generated description is held while a prediction is open (the prediction reveals)."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "rayleigh-by-hand",
+          "change": "RETIRED to rayleigh-yours-then-panel (REVISED, task and evidence changed: the student works out the separation for 60 cm at 700 nm by hand, then takes the panel’s row as a reading; the old step retyped an aperture and a wavelength and let the instrument compute)."
+        },
+        {
+          "sid": "smallest-aperture-predict",
+          "change": "REWORDED in place (same task and answer): the controls are closed until the answer is committed; the hint no longer invites trial."
+        },
+        {
+          "sid": "faint-star-predict",
+          "change": "REWORDED in place (same task and answer): the controls are closed; the hint no longer says light is area times time."
+        },
+        {
+          "sid": "faint-appears",
+          "change": "REWORDED in place: says the exposures on offer are discrete, so the times found are not exactly in proportion to the area."
+        },
+        {
+          "sid": "a-pair-of-stars",
+          "change": "REWORDED in place: says the first view is a 40 cm telescope with the controls fixed."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "2052a0b10fae9ef424af26cb7cf288601025ef7544511e2d0f172d680a195ecb"
     },
     {
       "id": "investigation:what-does-plus-minus-claim",
@@ -12043,8 +12091,8 @@
         "js/data/investigations/spectrograph-sequence.js"
       ],
       "instrument_files": ["js/spectrographWidgets.js"],
-      "depths": { "core": 6, "quantitative": 5, "advanced": 4 },
-      "spanish_steps": { "core": 6, "deeper": 9 },
+      "depths": { "core": 6, "quantitative": 5, "advanced": 5 },
+      "spanish_steps": { "core": 6, "deeper": 10 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 33 },
@@ -12055,23 +12103,60 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-409-03",
+          "owner": 409,
+          "note": "Open: the pair panel is built at 500 nm, so it cannot place the sodium D lines at their own wavelength; the real-pair step answers on the trade panel and says so. A panel centre wavelength would let the student set the real pair directly."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds, in a synthetic spectrum, the resolving power at which two lines 0.5 nm apart first dip, that finer pixels do not split what the line-spread function has merged, and what a blend looks like to a fit; a paragraph could not show the merge and the dip.",
+        "Q2": "The pair, the resolving power and what to read are named on the first screen; the prediction steps say the controls are closed until the answer is committed.",
+        "Q3": "The scene, the curve, the pixel dots and the rows agree on one pair, one separation and one resolving power; the lamp lines are the real NIST list with invented intensities, as the arc step says.",
+        "Q4": "Which resolving power to predict, which settings to read the dip and the peaks at, and, at the advanced depth, how much resolving power to buy for the sodium D pair against the light it costs; each can be made badly, and slips are authored for finer pixels, more resolving power and a wide line.",
+        "Q5": "Quantitative keeps the calibration block (the arc lamp followed by a chosen number of lines); advanced keeps the best-R trade and ends on a real pair, where buying more than the separation needs is shown to cost light."
+      },
       "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral in either language.",
+        "L2": "FIXED: the pair opens at R = 2000 with every control closed on the intro and the prediction; the resolving power opens on the dip step.",
+        "L3": "FIXED: the sentence in light-through-the-slit that said every doubling of R halves the light is removed, so the prediction in does-more-r-always-help and the-best-r find it; the prediction hint no longer invites trial.",
+        "L4": "HOLDS: the hint of the real-pair step names a method (wavelength over separation) and no value.",
+        "L5": "HOLDS: the panel description is held while a prediction is open."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
       "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "step_revisions": [
+        {
+          "sid": "a-real-pair",
+          "change": "INSERTED at the end of the advanced path (a real pair from the lesson’s own line list, the sodium D lines; the choice is how much resolving power to buy against the light it costs). The proposed REVISED the-best-r was not needed: the-best-r keeps its task and a new step follows it."
+        },
+        {
+          "sid": "smallest-r-predict",
+          "change": "REWORDED in place (same task and answer): the controls are closed until the answer is committed; the hint no longer invites trial."
+        },
+        {
+          "sid": "light-through-the-slit",
+          "change": "REWORDED in place: the sentence stating how the light falls with R is removed."
+        },
+        {
+          "sid": "dip-by-r",
+          "change": "REWORDED in place: authored slip for the belief that more resolving power is always better."
+        },
+        {
+          "sid": "finer-pixels",
+          "change": "REWORDED in place: authored slip for the belief that finer pixels would separate the lines."
+        },
+        {
+          "sid": "a-blend",
+          "change": "REWORDED in place: authored slip for the belief that a wide line is a broken instrument."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "34ad9a9d761ba6997d0f1e8e1bead0262b29abaa8576fe9b4e1a5cdc3aff3bf3"
     },
     {
       "id": "investigation:why-venus-is-hot",

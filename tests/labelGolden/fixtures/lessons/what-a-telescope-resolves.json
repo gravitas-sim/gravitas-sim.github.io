@@ -8,9 +8,8 @@
     ["steps.dips.fields.2.unit","%"],
     ["steps.measure-the-width.fields.0.unit","arcsec"],
     ["steps.measure-the-width.fields.1.unit","arcsec"],
-    ["steps.rayleigh-by-hand.fields.0.unit","cm"],
-    ["steps.rayleigh-by-hand.fields.1.unit","nm"],
-    ["steps.rayleigh-by-hand.fields.2.unit","arcsec"],
+    ["steps.rayleigh-yours-then-panel.fields.0.unit","arcsec"],
+    ["steps.rayleigh-yours-then-panel.fields.1.unit","arcsec"],
     ["steps.faint-appears.fields.0.unit","s"],
     ["steps.faint-appears.fields.1.unit","s"],
     ["steps.faint-appears.fields.2.unit","s"],
@@ -60,10 +59,6 @@
   "answers": [],
   "decimals": [
    [
-    "rayleigh-by-hand.r",
-    3
-   ],
-   [
     "the-crossover.dc",
     1
    ]
@@ -78,8 +73,8 @@
    "measure-the-width": {
     "validate": {"calls":232,"distinct":2,"digest":"b30dc8e0f568457d","samples":[null,{"level":"error","message":"Set the aperture to 20 cm and the seeing to 0.6 arcsec, then read the “Measured FWHM” row."}]}
    },
-   "rayleigh-by-hand": {
-    "validate": {"calls":242,"distinct":2,"digest":"7142a302aa5dad58","samples":[null,{"level":"error","message":"Use 20 cm and 550 nm: 1.22 × 550e-9 / 0.20 radians, times 206,265."}]}
+   "rayleigh-yours-then-panel": {
+    "validate": {"calls":232,"distinct":2,"digest":"ec17fd1b847f4f21","samples":[null,{"level":"error","message":"Set the aperture to 60 cm and the wavelength to 700 nm, then read the number in the “Rayleigh separation” row of the panel."}]}
    },
    "faint-appears": {
     "validate": {"calls":242,"distinct":2,"digest":"c8c1742f65b0ab23","samples":[null,{"level":"error","message":"Switch the field to the faint field, set the seeing to 1.0 and step the exposure up until the row says the star is listed, for each aperture."}]}

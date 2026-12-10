@@ -15,6 +15,7 @@ export const TEACH_LEDGER = {
   'color-and-temperature': { decision: true },
   'comets-and-the-sun': { decision: true },
   'coordinates-and-time': { decision: true },
+  'counts-to-magnitudes': { decision: true },
   'craters-by-size': { decision: true },
   'deep-or-wide': { decision: true },
   'design-the-schedule': {
@@ -164,6 +165,7 @@ export const TEACH_LEDGER = {
   'what-a-spectrum-is-made-of': { decision: true },
   'what-does-plus-minus-claim': { decision: true },
   'what-gaia-does-not-see': { decision: true },
+  'what-a-telescope-resolves': { decision: true },
   'what-is-a-gravitational-wave': { decision: true },
   'what-is-a-measurement': { decision: true },
   'when-a-star-explodes': { decision: true },
@@ -172,6 +174,7 @@ export const TEACH_LEDGER = {
   'which-instrument-for-which-question': { decision: true },
   'which-surface-is-older': { decision: true },
   'why-the-period-is-wrong': { decision: true },
+  'why-two-lines-become-one': { decision: true },
   'why-venus-is-hot': { decision: true },
   'why-we-cannot-see-earth': { decision: true },
 };

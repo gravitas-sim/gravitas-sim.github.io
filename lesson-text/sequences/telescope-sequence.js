@@ -11,16 +11,16 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
   steps: {
     'a-pair-of-stars': {
       title: 'Un par de estrellas',
-      body: 'Dos estrellas del mismo brillo están a <strong>1,0 segundo de arco</strong> una de otra, el ancho de una moneda vista a cuatro kilómetros. Con el panel del telescopio las mirarás con distintas aperturas y verás cuándo se separan.\n\nLa imagen es <strong>sintética</strong>: la hace el modelo, con el desenfoque de la atmósfera en 0,6 segundos de arco, una buena noche en un buen sitio. Nadie la observó. La curva azul bajo la imagen es lo que el modelo dice que debería ser la fila de píxeles que pasa por el par; los puntos son la fila de esta imagen.',
+      body: 'Dos estrellas del mismo brillo están a <strong>1,0 segundo de arco</strong> una de otra, el ancho de una moneda vista a cuatro kilómetros. Con el panel del telescopio las mirarás con distintas aperturas y verás cuándo se separan.\n\nLa imagen es <strong>sintética</strong>: la hace el modelo, con el desenfoque de la atmósfera en 0,6 segundos de arco, una buena noche en un buen sitio. Nadie la observó. La curva azul bajo la imagen es lo que el modelo dice que debería ser la fila de píxeles que pasa por el par; los puntos son la fila de esta imagen.\n\nEsta primera vista es con un telescopio de <strong>40 cm</strong>, con los controles fijos. A continuación haces una predicción, y solo después podrás cambiarla.',
     },
     'smallest-aperture-predict': {
       title: '¿Qué apertura muestra dos estrellas?',
-      body: 'Hay cuatro aperturas: 5, 10, 20 y 40 centímetros. Una mayor recoge más luz y da una imagen más nítida.',
+      body: 'Hay cuatro aperturas: 5, 10, 20 y 40 centímetros. Una mayor recoge más luz y da una imagen más nítida. En este paso no se ofrecen los controles: compromete primero una respuesta, y el paso siguiente te deja fijar cada apertura y leer la caída entre las estrellas.',
       prompt:
         'La menor de estas que muestra el par como dos estrellas será&hellip;',
       options: ['5 cm', '10 cm', '20 cm', '40 cm'],
       hints: [
-        'Dos estrellas están separadas cuando hay una caída de luz entre ellas. Prueba las aperturas una a una y mira la curva.',
+        'Dos estrellas están separadas cuando hay una caída de luz entre ellas. Decide qué desenfoca más el par: la apertura del telescopio o los 0,6 segundos de arco de desenfoque del aire.',
       ],
       because:
         'Unos 20 centímetros: allí la caída entre las estrellas es del 27 por ciento y con 10 no hay ninguna. Un telescopio de 5 o 10 centímetros muestra una mancha gorda; uno mayor solo afina lo que la atmósfera ya permite.',
@@ -29,14 +29,20 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
       title: 'La caída entre las estrellas',
       body: 'Pon la apertura en <strong>10 cm</strong>, luego en <strong>20 cm</strong> y luego en <strong>40 cm</strong>, y lee la caída entre las estrellas en la fila <em>El par</em>, en por ciento: cuánto baja la luz a medio camino entre ellas respecto de la luz en una estrella.',
       fields: [
-        { label: 'Caída con 10 cm' },
-        { label: 'Caída con 20 cm' },
-        { label: 'Caída con 40 cm' },
+        {
+          label: 'Caída con 10 cm',
+        },
+        {
+          label: 'Caída con 20 cm',
+        },
+        {
+          label: 'Caída con 40 cm',
+        },
       ],
     },
     'faint-star-predict': {
       title: 'Sacar una estrella débil',
-      body: 'Cambia el campo a <strong>campo débil</strong>. Una estrella de magnitud 19, unas cien mil veces más débil que la más débil que ve el ojo, está en el círculo discontinuo. El detector anota una estrella cuando su señal sube bien por encima del ruido.',
+      body: 'El panel muestra el <strong>campo débil</strong>. Una estrella de magnitud 19, unas cien mil veces más débil que la más débil que ve el ojo, está en el círculo discontinuo. El detector anota una estrella cuando su señal sube bien por encima del ruido. En este paso no se ofrecen los controles: compromete primero una respuesta, y el paso siguiente te deja fijarlos.',
       prompt: '¿Qué sacará la estrella débil?',
       options: [
         'Una apertura mayor y una exposición más larga ayudan, cada una porque recoge más luz',
@@ -44,17 +50,25 @@ export const WHAT_A_TELESCOPE_RESOLVES_ES = {
         'Solo ayuda una exposición más larga: la apertura cambia el tamaño de la imagen',
         'Ninguna: la estrella es más débil de lo que cualquier telescopio puede mostrar',
       ],
-      hints: ['La luz recogida es área por tiempo.'],
+      hints: [
+        'Para cada ajuste, pregúntate qué cambia en la luz que llega al detector y si la estrella necesita más luz para subir por encima del ruido.',
+      ],
       because:
         'Ambas: la luz recogida es proporcional al área de la apertura por la exposición, y la estrella aparece cuando eso es lo bastante grande sobre el ruido del cielo y del detector.',
     },
     'faint-appears': {
       title: 'Cuándo aparece la estrella débil',
-      body: 'Con el seeing en 1,0 segundo de arco, halla la <strong>exposición más corta</strong>, en segundos, con la que la estrella débil aparece en la lista (la fila lo dice) para un telescopio de 10 cm, de 20 cm y de 40 cm. Las exposiciones disponibles son 5, 10, 30, 60, 120, 300 y 600 segundos.',
+      body: 'Con el seeing en 1,0 segundo de arco, halla la <strong>exposición más corta</strong>, en segundos, con la que la estrella débil aparece en la lista (la fila lo dice) para un telescopio de 10 cm, de 20 cm y de 40 cm. Las exposiciones disponibles son discretas: 5, 10, 30, 60, 120, 300 y 600 segundos. Encuentras la primera de la lista que funciona, así que los tiempos que anotes no son exactamente proporcionales al área de cada apertura.',
       fields: [
-        { label: 'Exposición más corta con 10 cm' },
-        { label: 'Exposición más corta con 20 cm' },
-        { label: 'Exposición más corta con 40 cm' },
+        {
+          label: 'Exposición más corta con 10 cm',
+        },
+        {
+          label: 'Exposición más corta con 20 cm',
+        },
+        {
+          label: 'Exposición más corta con 40 cm',
+        },
       ],
     },
     magnification: {
@@ -97,17 +111,24 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER_ES = {
       title: 'La anchura de una estrella en esta imagen',
       body: 'Con la apertura en <strong>20 cm</strong> y el seeing en 0,6 segundos de arco, lee el <strong>FWHM medido</strong> en segundos de arco: la anchura que la herramienta de PSF ajusta a las estrellas de referencia de la imagen, y su incertidumbre.',
       fields: [
-        { label: 'FWHM medido con 20 cm' },
-        { label: 'Su incertidumbre' },
+        {
+          label: 'FWHM medido con 20 cm',
+        },
+        {
+          label: 'Su incertidumbre',
+        },
       ],
     },
-    'rayleigh-by-hand': {
-      title: 'La separación de Rayleigh, a mano',
-      body: 'Calcula la separación de Rayleigh del mismo telescopio: 1,22 veces la longitud de onda entre el diámetro, en radianes, por 206&nbsp;265 para pasar a segundos de arco. Escribe la apertura y la longitud de onda y el instrumento hace la aritmética.',
+    'rayleigh-yours-then-panel': {
+      title: 'Tu separación de Rayleigh, y luego la del panel',
+      body: 'Calcula a mano la separación de Rayleigh de un telescopio de <strong>60 cm</strong> a <strong>700 nm</strong>: 1,22 veces la longitud de onda entre el diámetro, en radianes, por 206&nbsp;265 para pasar a segundos de arco. Escribe tu resultado en la primera casilla <em>antes</em> de cambiar el panel. Luego pon la apertura en 60 cm y la longitud de onda en 700 nm, y toma la fila <em>Separación de Rayleigh</em> en la segunda casilla. Las dos deberían coincidir salvo el redondeo del panel.',
       fields: [
-        { label: 'Apertura' },
-        { label: 'Longitud de onda' },
-        { label: 'Separación de Rayleigh' },
+        {
+          label: 'Tu separación de Rayleigh',
+        },
+        {
+          label: 'La separación de Rayleigh del panel',
+        },
       ],
     },
     'why-they-differ': {
@@ -136,26 +157,42 @@ export const WHAT_A_TELESCOPE_RESOLVES_DEEPER_ES = {
       title: 'El seeing pone un suelo',
       body: 'Pon el seeing en <strong>1,0 segundo de arco</strong>, una noche corriente, y lee el <strong>FWHM del perfil combinado</strong> (una fila calculada: el seeing y el patrón de la apertura juntos) con 20 cm, con 1 m y con 4 m. Usa relación focal 6 para los 4 m.',
       fields: [
-        { label: 'FWHM combinado con 20 cm' },
-        { label: 'FWHM combinado con 1 m' },
-        { label: 'FWHM combinado con 4 m' },
+        {
+          label: 'FWHM combinado con 20 cm',
+        },
+        {
+          label: 'FWHM combinado con 1 m',
+        },
+        {
+          label: 'FWHM combinado con 4 m',
+        },
       ],
     },
     'why-space-does': {
       title: 'Por qué el espacio sí',
       body: 'Ahora pon el seeing en <strong>0</strong>, como por encima de la atmósfera, y lee el <strong>FWHM propio del patrón de difracción</strong> para el mismo 1 m y 4 m (una fila calculada).',
       fields: [
-        { label: 'FWHM del patrón con 1 m' },
-        { label: 'FWHM del patrón con 4 m' },
+        {
+          label: 'FWHM del patrón con 1 m',
+        },
+        {
+          label: 'FWHM del patrón con 4 m',
+        },
       ],
     },
     'the-crossover': {
       title: 'Dónde toma el relevo el aire',
       body: 'Para 1,0 segundo de arco de seeing, la apertura en la que el FWHM propio del patrón (1,029 longitudes de onda entre el diámetro) iguala al seeing es un cruce: por encima, un telescopio terrestre gana luz y poco más. Escribe el seeing y la longitud de onda y el instrumento da la apertura, en centímetros.',
       fields: [
-        { label: 'Seeing' },
-        { label: 'Longitud de onda' },
-        { label: 'Apertura de cruce' },
+        {
+          label: 'Seeing',
+        },
+        {
+          label: 'Longitud de onda',
+        },
+        {
+          label: 'Apertura de cruce',
+        },
       ],
     },
   },

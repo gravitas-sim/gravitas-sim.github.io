@@ -83,10 +83,18 @@ describe('the numbers the lesson states', () => {
         s: m.measuredFwhmSigmaArcsec,
       }).level
     ).toBe('ok');
-    const r = step(EN, 'rayleigh-by-hand');
-    const v = { d: 20, wl: 550 };
-    v.r = r.fields[2].compute(v);
-    expect(r.validate(v).level).toBe('ok');
+    const r = step(DEEP, 'rayleigh-yours-then-panel');
+    const big = view(5, { wavelength: 700 });
+    expect(big.rayleighArcsec).toBeCloseTo(0.2935, 3);
+    const panel = Math.round(100 * big.rayleighArcsec) / 100;
+    expect(r.validate({ mine: big.rayleighArcsec, panel }).level).toBe('ok');
+    // a wrong factor (no 1.22) or a wrong unit disagrees with the panel
+    expect(r.validate({ mine: 0.24, panel }).level).toBe('error');
+    expect(r.validate({ mine: 1.42e-6, panel }).level).toBe('error');
+    // the panel number must be the 60 cm, 700 nm row
+    expect(r.validate({ mine: big.rayleighArcsec, panel: 0.69 }).level).toBe(
+      'error'
+    );
   });
   test('seeing sets a floor, space follows the aperture, and the crossover', () => {
     const w = (a, o) =>
@@ -176,5 +184,29 @@ describe('the claim rule: the FWHM is not the resolution limit, and magnificatio
     expect(en.filter(s => hit(s, 'en'))).toEqual([]);
     const es = [...strings(ES), ...strings(DEEP_ES)];
     expect(es.filter(s => hit(s, 'es'))).toEqual([]);
+  });
+});
+
+describe('the prediction is committed before the instrument can answer it', () => {
+  test('the aperture control is closed on the intro and both predictions', () => {
+    for (const sid of [
+      'a-pair-of-stars',
+      'smallest-aperture-predict',
+      'faint-star-predict',
+    ])
+      expect(step(EN, sid).tool.hide).toContain('aperture');
+    expect(step(EN, 'faint-star-predict').tool.hide).toEqual(
+      expect.arrayContaining(['exposure', 'seeing', 'scene'])
+    );
+    expect(step(EN, 'dips').tool.hide).not.toContain('aperture');
+    expect(step(EN, 'faint-star-predict').hints.join(' ')).not.toMatch(
+      /area times/
+    );
+    expect(step(EN, 'faint-appears').body).toMatch(/discrete/);
+  });
+  test('the crossover aperture is 11.7 cm at 1 arcsecond of seeing, from the lesson’s own formula', () => {
+    const dc = (100 * 1.028994 * 550e-9 * 206264.806) / 1;
+    expect(dc).toBeCloseTo(11.7, 1);
+    expect((100 * 1.028994 * 550e-9 * 206264.806) / 0.5).toBeCloseTo(23.3, 1);
   });
 });
