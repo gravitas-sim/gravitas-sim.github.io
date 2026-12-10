@@ -709,11 +709,13 @@
       "source": [
         "js/data/investigations/a-night-at-the-telescope.js",
         "js/data/investigations/depth/a-night-at-the-telescope.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/a-night-at-the-telescope.js",
         "js/data/investigations/es/a-night-at-the-telescope.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": [
@@ -1629,11 +1631,13 @@
       "source": [
         "js/data/investigations/coordinates-and-time.js",
         "js/data/investigations/depth/coordinates-and-time.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/coordinates-and-time.js",
         "js/data/investigations/es/coordinates-and-time.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/skyWidgets.js"],
@@ -2466,11 +2470,13 @@
       "source": [
         "js/data/investigations/depth/from-photons-to-a-number.js",
         "js/data/investigations/from-photons-to-a-number.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/from-photons-to-a-number.js",
         "js/data/investigations/es/from-photons-to-a-number.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/photcalWidgets.js"],
@@ -5634,8 +5640,8 @@
         "js/data/investigations/exposure-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js"],
-      "depths": { "core": 11, "quantitative": 0, "advanced": 0 },
-      "spanish_steps": { "core": 11, "deeper": 0 },
+      "depths": { "core": 13, "quantitative": 0, "advanced": 0 },
+      "spanish_steps": { "core": 13, "deeper": 0 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 9 },
@@ -5664,22 +5670,56 @@
         "register": ["D-R10-210-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student estimates what a synthetic frame will measure, then takes the predicted and the measured signal-to-noise from the panel and sees how far one draw of the noise falls from the plan; a paragraph cannot show the size of that scatter.",
+        "Q2": "Each held step says the planner is not shown; the take step names the two rows ('Predicted for the frame's own aperture', 'Measured on the frame') and the button; the judgment step says the measured row states its scatter (about 1 part in the signal-to-noise).",
+        "Q3": "The panel rows, the step prose and the verdict use the same signal-to-noise (19.8 predicted, 19.6 measured, target 20). The kernel's failing legs (B2, B3, B4) and the authentic leg NOT RUN are not claimed: the frame is the equation's own synthetic forward model and the step says agreement is not evidence for what the equation leaves out.",
+        "Q4": "The student chooses a range to bet the measured value falls in, and decides whether the gap to the prediction is inside one draw's scatter; it can be made badly by calling a below-prediction draw a disagreement, by judging against the target of 20, or by reading agreement as proof of what the plan leaves out (an authored message for each).",
+        "Q5": "No deeper version, by design: the lesson is core only because it precedes two lessons. what-the-plan-leaves-out remains the one model-limit step, now with its hint pointing at the panel's Warnings row and not at the warning's content."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the estimate boxes open empty.",
+        "L2": "FIXED: read-the-frame opens the planner on Las Cumbres 1.0 m through tool.start (K2, narrower form), so the panel does not show the two values the step takes; the held steps show no planner at all, because its readout would state the dominant term and the measured value (K2 fallback).",
+        "L3": "FIXED: predict-the-limit and predict-the-frame show no instrument and carry no rule in a hint; predict-the-frame asks for a range before the frame is shown.",
+        "L4": "FIXED: predict-the-limit's hint no longer says the star is thousands of times fainter than the sky; what-the-plan-leaves-out's hint points at the Warnings row and not at the warning's content; the first rung of the new judgment hint compares the gap with the stated scatter and gives no value.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was added or changed, and the canvas is quiet; no accessible string was written that states an exposure."
+      },
+      "task_rule_items": [
+        "T1: the predicted and measured signal-to-noise are taken from the panel rows with Take reading (K1, provenance kept) instead of retyped.",
+        "T2: the estimate (predict-the-frame, held) returns at does-the-frame-agree beside the two readings (K3: estimate and evidence), and the question asks whether the gap is inside the scatter.",
+        "T4: not applicable: the lesson is itself a worked plan; no honest second case exists inside its time band.",
+        "T5: authored feedback for judging by direction, judging against the target and overreading agreement (does-the-frame-agree).",
+        "T6: the canvas is quiet (K7); the planner and its synthetic frame are the central medium.",
+        "T7: set (the plan's inputs), taken (the two signal-to-noise values), inferred (agreement within one draw) and not claimed (what the equation leaves out) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-407-01 and -02: the frame check is now an estimate, a reading and a judgment; predict-the-limit and what-the-plan-leaves-out lose the answer and the content of the warning from their hints; the Sun stage is replaced by a quiet canvas. cannot-be-reached is kept as it is (301's 'about 25 times' stands). Walk: the three central steps of the lesson were walked in a headless Chromium at 1366 x 800 and 375 x 812 in English and Spanish and the frame step was driven through the estimate, both readings and the judgment; no device and no screen reader was used.",
+      "step_revisions": [
+        {
+          "sid": "on-the-frame",
+          "change": "RETIRED to read-the-frame (REVISED: the two values are taken from the panel rows instead of typed; the step is now preceded by predict-the-frame and followed by does-the-frame-agree)."
+        },
+        {
+          "sid": "predict-the-frame",
+          "change": "INSERTED (an estimate, held, no instrument shown)."
+        },
+        {
+          "sid": "does-the-frame-agree",
+          "change": "INSERTED (the judgment of the gap against one draw's scatter, with the estimate and both readings beside it)."
+        },
+        {
+          "sid": "predict-the-limit",
+          "change": "REWORDED in place (the hint no longer answers; the planner is not shown on the held step)."
+        },
+        {
+          "sid": "what-the-plan-leaves-out",
+          "change": "REWORDED in place (the hint points at the Warnings row)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "373f86d5c6e32a675a6fbbdf2c0197057fabded555549814dd33c3db62fcb790"
     },
     {
       "id": "investigation:planet-or-not",
@@ -7867,17 +7907,19 @@
       "title": "The Sky Background",
       "source": [
         "js/data/investigations/depth/the-sky-background.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/the-sky-background.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/the-sky-background.js",
         "js/data/investigations/es/the-sky-background.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js", "js/skyWidgets.js"],
-      "depths": { "core": 12, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 12, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 1, "advanced": 0 },
+      "spanish_steps": { "core": 12, "deeper": 1 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-instruments", "position": 7 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],
@@ -7885,23 +7927,80 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-407-04",
+          "owner": 407,
+          "note": "the-moon-up-hours' typed hour counts are replaced by a choice; the lesson still uses the night planner's synthetic January 2025 nights and says no Moon geometry beyond what the planner models."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds, within the control's own range, the aperture radius that shortens the plan and sees that a wider or a much narrower circle costs more; predicts which star the Moon costs more and reads the two ratios from their own four exposures; picks a night from the hours of dark and of Moon. A paragraph cannot show the minimum.",
+        "Q2": "sky-against-the-star names where each input is (the library row and the control) instead of printing the derivation; the aperture step says the range (0.5 to 2.5 times the seeing, quarter steps) and what the opening radius is; the moon steps say what is predicted before anything is set.",
+        "Q3": "The scene is quiet; the planner rows, the prose and the checks name the same quantities (total exposure, aperture radius in seeing widths, magnitudes per square arcsecond). The aperture result is the best of the control's quarter steps for a point source in this sky, said not to be a general optimum.",
+        "Q4": "Which aperture radius to choose and when to stop (a radius at or above the opening one, or a near miss, fails with an authored message); which star the Moon costs more (predicted before both are set); which night gives a faint-source program its dark hours (three authored misconceptions).",
+        "Q5": "The quantitative depth now adds the night planner as a decision (choose-the-night); the moon-cost-on-two-stars prediction is core. The depth adds reasoning (what a bright Moon costs a faint-source program), not arithmetic on supplied numbers. No advanced depth exists."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
+        "L2": "FIXED: two-magnitudes-brighter opened with the sky already 2 magnitudes brighter; it opens on the dark sky. the-best-aperture opens at the default radius, not at the best one; choose-the-night opens on the full-Moon night.",
+        "L3": "FIXED: predict-the-moon no longer states the 6.3 times (body and option); its hint no longer states the noise rule; predict-the-moon-cost asks before the planner is set.",
+        "L4": "FIXED: the worked text of sky-against-the-star keeps the arithmetic after the answer; no hint's first rung hands over a value.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was added or changed, and the canvas is quiet; no accessible string was written that states an exposure."
+      },
+      "task_rule_items": [
+        "T1: the exposures of the dark and bright sky, of the two stars and of the opening and chosen apertures are taken from the panel with Take reading (K1); the page divides them. sky-in-the-aperture and sky-over-the-star (every number printed in the body) are retired into one hand step, sky-against-the-star, whose numbers are in the panel.",
+        "T2: predict-the-moon and predict-the-moon-cost return at their measure steps (K3, existing held prediction).",
+        "T3: the aperture is the one control changed in the-best-aperture, the moon offset the one changed in the moon steps, the rest held and said.",
+        "T4: not applicable: the lesson's transfer is the faint against the bright star, predicted first.",
+        "T5: authored feedback for the aperture decision (as long or longer, not the shortest) and for the night choice (full Moon, half Moon, 'any night').",
+        "T6: quiet canvas (K7); the planner is the central medium."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-407-03 and -04: the aperture is a decision within the control's own range (0.5 to 2.5, which is wider than the audit inferred), the moon cost on a faint and a bright star is predicted first, the night is chosen, and the magnitude arithmetic with every number in the body is reduced to one hand step. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish and the aperture step was driven through two radii; the depth step choose-the-night and the moon predict-to-measure pair were not driven through the browser; no device and no screen reader was used.",
+      "step_revisions": [
+        {
+          "sid": "sky-in-the-aperture",
+          "change": "RETIRED to sky-against-the-star (REVISED: the numbers come from the panel, the two arithmetic steps are one)."
+        },
+        {
+          "sid": "sky-over-the-star",
+          "change": "RETIRED to sky-against-the-star."
+        },
+        {
+          "sid": "a-sky-limited-plan",
+          "change": "RETIRED to the-best-aperture (REVISED: the student chooses the radius that minimises the exposure and takes the readings)."
+        },
+        {
+          "sid": "the-moon-and-a-bright-star",
+          "change": "RETIRED to the-moon-on-two-stars (REVISED: preceded by predict-the-moon-cost; the readings are taken and the ratios computed)."
+        },
+        {
+          "sid": "a-redder-sky",
+          "change": "RETIRED to sky-in-g-and-i (REVISED: the two surface brightnesses are read from the panel, not printed in the body)."
+        },
+        {
+          "sid": "a-wider-aperture",
+          "change": "RETIRED to the-best-aperture (quantitative depth step replaced by the core decision)."
+        },
+        {
+          "sid": "the-moon-up-hours",
+          "change": "RETIRED to choose-the-night (REVISED: a choice of night with a reason, not typed hour counts)."
+        },
+        { "sid": "predict-the-moon-cost", "change": "INSERTED." },
+        {
+          "sid": "predict-the-moon",
+          "change": "REWORDED in place (no 6.3 in the body or an option; the hint no longer states the rule)."
+        },
+        {
+          "sid": "two-magnitudes-brighter",
+          "change": "REWORDED in place (readings taken; opens on the dark sky)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "37b2f0648e0ead473cb2841b882d9cbd879b834cad5ae7eca3af59f1de426874"
     },
     {
       "id": "investigation:the-sun-through-the-year",
@@ -10486,17 +10585,19 @@
       "title": "Which Instrument for Which Question?",
       "source": [
         "js/data/investigations/depth/which-instrument-for-which-question.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js",
         "js/data/investigations/which-instrument-for-which-question.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/which-instrument-for-which-question.js",
         "js/data/investigations/es/which-instrument-for-which-question.js",
+        "js/data/investigations/observing-instructor.js",
         "js/data/investigations/observing-sequence.js"
       ],
       "instrument_files": ["js/exposureWidgets.js"],
-      "depths": { "core": 10, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 10, "deeper": 2 },
+      "depths": { "core": 12, "quantitative": 2, "advanced": 0 },
+      "spanish_steps": { "core": 12, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-instruments", "position": 6 }],
       "courses": [{ "id": "observing-lab", "position": 2 }],
@@ -10504,23 +10605,71 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "open_items": [
+        {
+          "ref": "D-R4-407-06",
+          "owner": 407,
+          "note": "the-field still asks for a division of two areas printed in its body (11.7 frames); the page does not yet divide them. a-big-galaxy and the-wrong-wavelength keep the library's field and receiver values in their options, which the planner does not show."
+        }
+      ],
+      "questions": {
+        "Q1": "The student runs one star through three facilities and one field against one star through the planner, and answers three different questions from the library's rows; a paragraph could state the table but not let the student find that the 1.0 m telescope cannot reach magnitude 25 in four hours.",
+        "Q2": "The three questions each say which planner settings to try and where the library values are; the field values moved from the body of a-big-galaxy into its options; the opener is unchanged.",
+        "Q3": "Exposure, pixel scale, field and wavelength are the library's and the planner's own rows; how-much-longer no longer attributes the whole extra factor to seeing (the site's seeing, sky, read noise and dark current all differ).",
+        "Q4": "Which instrument answers a faint-star, a large-field and a wavelength question, and which property decides it; each wrong choice has an authored message (pixels, field, dish size, radio in general, above the atmosphere).",
+        "Q5": "The quantitative depth keeps a survey speed, now computed from the student's own two exposures and the library's fields, and one-star-or-a-field asks why the ratios differ; no advanced depth exists."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js).",
+        "L2": "HOLDS: the instrument opens on a setup that is not the finding of a step.",
+        "L3": "HOLDS for the new steps; the survey-speed step no longer states the ratios of area (42) and field (49) in a hint.",
+        "L4": "FIXED: how-much-longer's second hint no longer names the seeing (the audit located this on the-same-star-three-ways, which has no hint: refuted there, confirmed on how-much-longer); survey-speed-from-your-runs' hints give no value; one-star-or-a-field no longer states 40 and 2000.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was added or changed, and the canvas is quiet; no accessible string was written that states an exposure."
+      },
+      "task_rule_items": [
+        "T1: the three exposures of the-same-star-three-ways are taken with Take reading; the survey speed is computed from the student's own two exposures and the library's fields.",
+        "T3: the facility is the one control changed; the star, target and exposures are held and said.",
+        "T4: the three questions are three cases the lesson has not worked, each answered after the planner is tried.",
+        "T5: authored feedback on the three new questions and the two existing choice steps.",
+        "T6: quiet canvas (K7); the planner is the central medium.",
+        "Survey speed (D-R4-375-11, outcome B, KEEP): kept here as the quantitative step survey-speed-from-your-runs and in two-telescopes-one-question; deep-or-wide is named as the place the same idea continues."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-407-05 and -06: the survey speed (outcome B, KEEP) is computed from the student's own runs, the hints and the bodies lose the values they gave, how-much-longer's worked text lists the inputs that differ, and the free-text question becomes three questions with a named instrument and deciding property. Walk: the four central steps were walked headless at 1366 x 800 and 375 x 812 in English and Spanish; the depth steps were not driven through the browser; no device and no screen reader was used.",
+      "step_revisions": [
+        {
+          "sid": "your-own-question",
+          "change": "RETIRED to a-faint-star (REVISED: three choice questions, a-faint-star, a-large-field and a-wavelength-no-row-covers)."
+        },
+        {
+          "sid": "survey-speed",
+          "change": "RETIRED to survey-speed-from-your-runs (REVISED: the answer is now 1944 from the student's runs, not 2079 from printed areas)."
+        },
+        {
+          "sid": "the-same-star-three-ways",
+          "change": "REWORDED in place (the exposures are taken, not typed)."
+        },
+        {
+          "sid": "how-much-longer",
+          "change": "REWORDED in place (hint and worked text)."
+        },
+        {
+          "sid": "a-big-galaxy",
+          "change": "REWORDED in place (field values in the options, not the body)."
+        },
+        {
+          "sid": "the-wrong-wavelength",
+          "change": "REWORDED in place (no frequency in the body)."
+        },
+        {
+          "sid": "one-star-or-a-field",
+          "change": "REWORDED in place (no values; the ratios are the student's)."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "f2006b8f3b30994b22f0980a43be0224c76f10e57d32bdb095571d1c00cea865"
     },
     {
       "id": "investigation:which-kind-of-variable",

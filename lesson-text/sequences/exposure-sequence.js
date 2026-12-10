@@ -15,7 +15,7 @@ export const PLAN_AN_EXPOSURE_ES = {
     },
     'predict-the-limit': {
       title: 'Qué limita una estrella débil',
-      body: 'Una estrella de magnitud 24 en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8 metros. Todavía no leas el planificador.',
+      body: 'Una estrella de magnitud 24 en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8 metros. El planificador no se muestra en este paso: decide primero.',
       prompt:
         'El mayor término del presupuesto de ruido para esta estrella será&hellip;',
       options: [
@@ -25,7 +25,7 @@ export const PLAN_AN_EXPOSURE_ES = {
         'El ruido de lectura de la cámara',
       ],
       hints: [
-        'La estrella es miles de veces más débil que el cielo en un disco de seeing de este tamaño.',
+        'Piensa en lo que hay dentro del círculo que mide la fotometría: la estrella, ¿y qué más?',
       ],
       because:
         'El cielo. En la abertura el cielo emite mucha más luz que la estrella, así que el ruido es el ruido de disparo del cielo, y el plan está limitado por el cielo. Las estrellas más brillantes están limitadas por sí mismas; las más débiles, en exposiciones cortas, por la cámara.',
@@ -98,13 +98,48 @@ export const PLAN_AN_EXPOSURE_ES = {
         off: 'exposición con Luna ÷ exposición sin ella.',
       },
     },
-    'on-the-frame': {
-      title: 'Lo que responde la imagen',
-      body: 'Vuelve a <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit. La imagen junto a la lectura es una exposición sintética de exactamente ese plan, y sus dos filas dicen qué predice el cálculo para la abertura de la propia imagen y qué <em>mide</em> en ella la fotometría de abertura. Lee las dos señales a ruido.',
+    'predict-the-frame': {
+      title: 'Lo que medirá la imagen',
+      body: 'El plan para <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit viene con una imagen sintética de exactamente ese plan. La fotometría de abertura medirá la señal a ruido de esa imagen. El planificador no se muestra en este paso: estima primero.\n\nDa un intervalo en el que apostarías que cae el valor medido.',
+      unit: '×',
+      prompt: 'La señal a ruido medida en la imagen estará entre',
+    },
+    'read-the-frame': {
+      title: 'Lee las dos señales a ruido de la imagen',
+      body: 'Vuelve a <strong>Rubin, r</strong>, magnitud 24, 2 exposiciones, un objetivo de 20 y masa de aire en el cenit. La imagen junto a la lectura es una exposición sintética de exactamente ese plan. Sus dos filas dan qué predice el cálculo para la abertura de la propia imagen y qué <em>mide</em> en ella la fotometría de abertura. Pulsa <strong>Tomar la lectura</strong> junto a cada fila.',
       fields: [
-        { label: 'Señal a ruido predicha' },
-        { label: 'Señal a ruido medida' },
+        { label: 'Señal a ruido predicha', unit: '×' },
+        { label: 'Señal a ruido medida', unit: '×' },
       ],
+    },
+    'does-the-frame-agree': {
+      title: '¿Concuerda la imagen con el plan?',
+      body: 'La imagen es una realización del ruido. La fila de la medida lo dice: una realización varía cerca de 1 parte en la señal a ruido, aquí más o menos un 5 por ciento. Pon tu intervalo junto a los dos valores que tomaste.',
+      compare:
+        'Pon tu intervalo junto al valor medido: ¿cayó dentro?, y, si la imagen falló respecto de la predicción, ¿hacia qué lado?',
+      prompt: '¿Qué muestra la comparación de los dos valores?',
+      options: [
+        'Concuerdan: la diferencia queda muy dentro de la dispersión de una realización, así que la imagen es coherente con el plan, y una sola imagen no puede dar más',
+        'No concuerdan: el valor medido está por debajo del predicho, así que el plan es demasiado optimista',
+        'No concuerdan: el valor medido está por debajo del objetivo de 20, así que hay que alargar la exposición',
+        'Concuerdan, así que el cálculo es correcto también en todo lo que omite',
+      ],
+      misconceptions: [
+        {
+          say: 'Por debajo es una dirección, no un desacuerdo. Una sola realización cae a un lado u otro de la predicción en cerca de un 5 por ciento; un sesgo se vería como el promedio de muchas realizaciones puesto de un solo lado.',
+        },
+        {
+          say: 'El objetivo es a lo que apunta el plan; la predicción es lo que debe dar la abertura de la imagen. Hay que juzgar la diferencia entre lo medido y lo predicho, frente a la dispersión.',
+        },
+        {
+          say: 'La imagen la hace el mismo modelo que hizo el plan, así que el acuerdo prueba la aritmética de la medida, no el error de aplanado, el apiñamiento ni el cielo cambiante, que la imagen no tiene.',
+        },
+      ],
+      hints: [
+        'Compara el tamaño de la diferencia entre los dos valores con la dispersión que declara la fila de la medida.',
+      ],
+      because:
+        'Predicha 19,8 y medida 19,6: una diferencia de cerca de 0,1, muy dentro del 1 aproximado de dispersión de una realización. Estar de acuerdo dentro de la dispersión es lo que promete la ecuación, y nada más; una clase que reuniera muchas imágenes vería la dispersión cerrarse sobre la predicción. No es prueba de que la ecuación cubra lo que omite.',
     },
     'cannot-be-reached': {
       title: 'Un objetivo que el límite de exposición prohíbe',
@@ -152,7 +187,7 @@ export const PLAN_AN_EXPOSURE_ES = {
         },
       ],
       hints: [
-        'Mira el aviso que da el panel para una señal a ruido objetivo alta.',
+        'Busca la fila «Avisos» del panel y lee qué dice para este objetivo.',
       ],
       because:
         'El cálculo omite el error de aplanado y de resta del cielo, así que para estrellas brillantes sigue prometiendo más con el tiempo de lo que da una medida real. El panel avisa por encima de una señal a ruido de 100 (un valor didáctico declarado para un aplanado de cerca del uno por ciento). Una predicción no es una garantía.',
