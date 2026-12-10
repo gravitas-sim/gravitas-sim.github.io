@@ -12,17 +12,12 @@
 // The data are SYNTHETIC: two planets on a star, integrated by the engine, each transit a seeded
 // noisy window of light curve measured by the kernel's template fit. No star was observed
 // (D-RIGHTS-03; Part A's leg E1, a published Kepler system's times, was not run). A mass from an
-// amplitude is offered only under a stated circular assumption (the gate's verdict B).
+// amplitude is offered only under a stated circular assumption (the mass gate's verdict B).
 // =============================================================================
 
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'sun', name: 'The star', teffK: 5772, lumSun: 1 }],
-};
 /** The transit panel: noise 0 is 100 ppm, 1 is 400, 2 is 1600; view 0 the light curve, 1 the chi-square. */
 const TRANSIT = (values = {}) => ({
   id: 'ttv-transit',
@@ -39,27 +34,27 @@ export const THE_CLOCK_THAT_DRIFTS = {
   thumbnail: 'images/investigations/the-clock-that-drifts.webp',
   title: 'The Clock That Drifts',
   subtitle:
-    'Measure when a planet transits, plot how far each transit is from a steady clock, and read the slow wave a second planet writes',
+    'Measure when a planet transits, plot how far each transit is from a steady clock, and see what a second planet near a resonance does to it',
   duration: '10-14 min',
   level: 'Introductory astronomy',
   audience: 'intro',
-  textbook: { chapter: 20, section: null },
+  textbook: { chapter: 21, section: null },
   courseLevel: 'majors',
   mathematics: 'algebra',
   prerequisites: ['transit-photometry', 'when-orbits-lock'],
   tags: ['exoplanets', 'orbits', 'resonance'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
   objectives: [
     'Measure the time of a transit with an error bar, and say when the error bar can be read as one',
-    'Plot the O-C diagram of a planet and say what a flat one and a wave mean',
+    'Plot the O-C diagram of a planet and say what a flat one and a changing one mean',
     'Read the super-period and the amplitude of a wave, and say what sets the period (the pair) and why a record can be too short for one',
     'Say what an amplitude does and does not give: a mass only if the orbits are assumed circular',
   ],
   steps: [
     {
       sid: 'a-clock-that-ticks',
-      stage: STAGE,
       type: 'read',
       title: 'A clock that ticks',
       body: `A planet that crosses its star every ten days is a clock: transit number n happens at a time
@@ -73,7 +68,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'one-transit-time',
-      stage: STAGE,
       type: 'measure',
       title: 'One transit time',
       body: `The panel shows transit number 40 of the inner planet, with a low noise (100 parts per million per
@@ -112,7 +106,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'a-bigger-error-bar',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A bigger error bar',
@@ -131,7 +124,7 @@ export const THE_CLOCK_THAT_DRIFTS = {
         'The time is fixed by how the light changes at the edges of the dip. What does noise on those points do to where the edge seems to be?',
       ],
       because:
-        'The error bar goes from 0.52 to 2.1 minutes, four times larger, because the time is read from the slope at the two edges of the dip and four times the noise blurs where the edge is by four times. And at this noise the panel adds that the error bar is as long as the two-minute spacing of the points, and in that regime the real scatter is larger than the error bar says: it is a lower bound, not an interval.',
+        'The error bar is about four times larger than at the low noise, because the time is read from the slope at the two edges of the dip and four times the noise blurs where the edge is by four times. And at this noise the panel adds that the error bar is as long as the two-minute spacing of the points, and in that regime the real scatter is larger than the error bar says: it is a lower bound, not an interval.',
       misconceptions: [
         {
           id: 'same',
@@ -143,7 +136,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'a-steady-clock',
-      stage: STAGE,
       type: 'read',
       title: 'A steady clock',
       body: `Now the whole record. For each transit the panel takes the measured time and subtracts the time a
@@ -156,14 +148,12 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'a-wave',
-      stage: STAGE,
       type: 'predict',
       reveal: 'read-the-wave',
-      title: 'A second planet pulls',
-      body: `Now a pair that is close to a resonance: the outer planet takes about twice as long as the inner one,
-             twenty and a half days to ten. Each time they pass, the outer planet tugs the inner one a little
-             forward or backward along its orbit, and the transits come a little early or late. The pair is not
-             exactly at two to one, so the geometry of the tug drifts.`,
+      title: 'A second planet',
+      body: `Now a pair that is close to a resonance: a second planet, heavier than the first, goes round the same star
+             in about twice the time, twenty and a half days to ten. The pair is not exactly at two to one. The panel
+             shows the O-C diagram of the inner planet.`,
       prompt: 'The O-C diagram of the inner planet will…',
       options: [
         'stay flat: a planet’s clock does not care about its neighbors',
@@ -181,7 +171,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'read-the-wave',
-      stage: STAGE,
       type: 'measure',
       title: 'Read the wave',
       body: `The panel shows the inner planet of the near two-to-one pair. Read the
@@ -210,7 +199,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'the-pair-sets-it',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'The pair sets it',
@@ -240,7 +228,6 @@ export const THE_CLOCK_THAT_DRIFTS = {
     },
     {
       sid: 'what-the-wave-says',
-      stage: STAGE,
       type: 'read',
       title: 'What the wave says',
       body: `A planet’s transit times are a clock, and the clock is measured: each time has an error bar, and the
@@ -264,10 +251,11 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'The beat of two clocks',
-      body: `The super-period is not a fit parameter, it is arithmetic on the two planets’ periods. The pair
-             returns to the same arrangement every <strong>1 / |2 / P<sub>outer</sub> &minus; 1 / P<sub>inner</sub>|</strong>
-             days (the two to one resonance has j = 2). Read the inner planet’s clock from the panel, then switch to
-             the outer planet and read its clock, and compute the super-period.`,
+      body: `The super-period is not a fit parameter, it is arithmetic on the two planets&rsquo; periods. A pair near the
+             <em>j</em> to <em>j</em> &minus; 1 resonance returns to the same arrangement every
+             <strong>1 / |j / P<sub>outer</sub> &minus; (j &minus; 1) / P<sub>inner</sub>|</strong> days. The two to one
+             resonance has j = 2. Read the inner planet&rsquo;s clock from the panel, then switch to the outer planet and
+             read its clock, and compute the super-period.`,
       fields: [
         { id: 'a', label: 'Inner period', unit: 'days', want: '10.0003' },
         { id: 'b', label: 'Outer period', unit: 'days', want: '20.5955' },
@@ -300,9 +288,9 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER = {
       depth: 'quantitative',
       type: 'measure',
       title: 'A different pair',
-      body: `Switch to the pair near three to two (ten and fifteen and a half days), inner planet. For j = 3
-             the relation is 1 / |3 / P<sub>outer</sub> &minus; 2 / P<sub>inner</sub>|. Read the super-period the fit finds,
-             and the one the relation gives.`,
+      body: `Switch to the pair near three to two (ten and fifteen and a half days), inner planet. Work out which j
+             goes with three to two, and read the periods from the panel. Read the super-period the fit finds, and
+             compute the one the relation gives.`,
       fields: [
         { id: 'a', label: 'Fitted super-period', unit: 'days', want: '173.7' },
         { id: 'b', label: 'From the periods', unit: 'days', want: '173.8' },
@@ -435,7 +423,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER = {
       kind: 'choice',
       title: 'What an eccentricity does',
       body: `The mass above assumed circular orbits. The amplitude also depends on the planets’ eccentricities, through
-             a combination the panel calls |Z|, which the amplitude cannot give. The control is set to 0.010. The
+             |Z|, one number that combines the two planets&rsquo; small eccentricities, which the amplitude cannot give. The control is set to 0.010. The
              panel’s two curves show, for the <em>same masses</em>, the largest and smallest amplitude any direction of
              that eccentricity could give; read how far they are from the circular value.`,
       prompt:
@@ -513,10 +501,10 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER = {
 export const THE_CLOCK_THAT_DRIFTS_ES = {
   title: 'El reloj que se desajusta',
   subtitle:
-    'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y lee la onda lenta que escribe un segundo planeta',
+    'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y mira qué le hace un segundo planeta cerca de una resonancia',
   objectives: [
     'Medir el instante de un tránsito con su barra de error y decir cuándo la barra puede leerse como tal',
-    'Dibujar el diagrama O-C de un planeta y decir qué significan uno plano y una onda',
+    'Dibujar el diagrama O-C de un planeta y decir qué significan uno plano y uno cambiante',
     'Leer el superperiodo y la amplitud de una onda, y decir qué fija el periodo (el par) y por qué un registro puede ser demasiado corto para uno',
     'Decir qué da y qué no da una amplitud: una masa solo si se suponen órbitas circulares',
   ],
@@ -547,7 +535,7 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
         'El instante se fija por cómo cambia la luz en los bordes del descenso. ¿Qué hace el ruido en esos puntos con el lugar donde parece estar el borde?',
       ],
       because:
-        'La barra de error pasa de 0,52 a 2,1 minutos, cuatro veces mayor, porque el instante se lee de la pendiente en los dos bordes del descenso y un ruido cuatro veces mayor emborrona cuatro veces dónde está el borde. Y con este ruido el panel añade que la barra de error es tan larga como los dos minutos entre puntos, y en ese régimen la dispersión real es mayor de lo que la barra dice: es una cota inferior, no un intervalo.',
+        'La barra de error es unas cuatro veces mayor que con poco ruido, porque el instante se lee de la pendiente en los dos bordes del descenso y un ruido cuatro veces mayor emborrona cuatro veces dónde está el borde. Y con este ruido el panel añade que la barra de error es tan larga como los dos minutos entre puntos, y en ese régimen la dispersión real es mayor de lo que la barra dice: es una cota inferior, no un intervalo.',
       misconceptions: [
         {
           say: 'El planeta sí cruzó en el mismo instante verdadero. Lo que cambió es lo bien que la luz permite decir cuándo.',
@@ -559,8 +547,8 @@ export const THE_CLOCK_THAT_DRIFTS_ES = {
       body: 'Ahora el registro entero. Para cada tránsito el panel toma el instante medido y le resta el que daría un reloj perfectamente constante, la recta ajustada a todos. Lo que queda es <strong>O menos C</strong>, observado menos calculado, en minutos, con su barra de error. Este es un par de planetas muy distintos en periodo (diez y veintisiete días), con el interior medido en unos cien tránsitos. Los puntos se dispersan en torno a medio minuto, que es lo que dicen las barras de error, y el panel indica que no hay señal sobre el ruido: este planeta tiene un reloj constante.',
     },
     {
-      title: 'Un segundo planeta tira',
-      body: 'Ahora un par cercano a una resonancia: el planeta exterior tarda casi el doble que el interior, veinte días y medio frente a diez. Cada vez que pasan, el exterior tira un poco del interior hacia delante o hacia atrás en su órbita, y los tránsitos llegan un poco pronto o tarde. El par no está exactamente en dos a uno, así que la geometría del tirón va cambiando.',
+      title: 'Un segundo planeta',
+      body: 'Ahora un par cercano a una resonancia: un segundo planeta, más pesado que el primero, gira alrededor de la misma estrella en casi el doble de tiempo, veinte días y medio frente a diez. El par no está exactamente en dos a uno. El panel muestra el diagrama O-C del planeta interior.',
       prompt: 'El diagrama O-C del planeta interior…',
       options: [
         'se quedará plano: el reloj de un planeta no se entera de sus vecinos',
@@ -611,7 +599,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
   steps: [
     {
       title: 'El pulso de dos relojes',
-      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. El par vuelve a la misma disposición cada <strong>1 / |2 / P<sub>exterior</sub> &minus; 1 / P<sub>interior</sub>|</strong> días (la resonancia dos a uno tiene j = 2). Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
+      body: 'El superperiodo no es un parámetro del ajuste, es aritmética con los periodos de los dos planetas. El par vuelve a la misma disposición cada <strong>1 / |j / P<sub>exterior</sub> &minus; (j &minus; 1) / P<sub>interior</sub>|</strong> días en un par cercano a la resonancia <em>j</em> a <em>j</em> &minus; 1. La resonancia dos a uno tiene j = 2. Lee el reloj del planeta interior en el panel, cambia al exterior y lee su reloj, y calcula el superperiodo.',
       fields: [
         { label: 'Periodo interior' },
         { label: 'Periodo exterior' },
@@ -620,7 +608,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
     },
     {
       title: 'Otro par',
-      body: 'Cambia al par cercano a tres a dos (diez y quince días y medio), planeta interior. Para j = 3 la relación es 1 / |3 / P<sub>exterior</sub> &minus; 2 / P<sub>interior</sub>|. Lee el superperiodo que halla el ajuste y el que da la relación.',
+      body: 'Cambia al par cercano a tres a dos (diez y quince días y medio), planeta interior. Averigua qué j corresponde a tres a dos y lee los periodos en el panel. Lee el superperiodo que halla el ajuste y calcula el que da la relación.',
       fields: [
         { label: 'Superperiodo ajustado' },
         { label: 'Según los periodos' },
@@ -679,7 +667,7 @@ export const THE_CLOCK_THAT_DRIFTS_DEEPER_ES = {
     },
     {
       title: 'Qué hace una excentricidad',
-      body: 'La masa anterior suponía órbitas circulares. La amplitud depende también de las excentricidades de los planetas, a través de una combinación que el panel llama |Z|, que la amplitud no puede dar. El control está en 0,010. Las dos curvas del panel muestran, para las <em>mismas masas</em>, la amplitud mayor y la menor que podría dar cualquier dirección de esa excentricidad; lee a qué distancia están del valor circular.',
+      body: 'La masa anterior suponía órbitas circulares. La amplitud depende también de las excentricidades de los planetas, a través de |Z|, un solo número que combina las pequeñas excentricidades de los dos planetas y que la amplitud no puede dar. El control está en 0,010. Las dos curvas del panel muestran, para las <em>mismas masas</em>, la amplitud mayor y la menor que podría dar cualquier dirección de esa excentricidad; lee a qué distancia están del valor circular.',
       prompt:
         '¿Qué le hace eso a una masa leída de la amplitud como si fuera circular?',
       options: [
@@ -799,7 +787,7 @@ const CONTENT = {
       'The super-period is 1 / |j / P_outer − (j − 1) / P_inner| for the first-order resonance j to j minus 1 (Lithwick, Xie and Wu 2012, equation 1), from the mean periods of the two clocks; the amplitudes are their equations 8 and 9 to first order in the masses, with the Laplace-coefficient combinations f and g of Murray and Dermott (1999). Z, the free-eccentricity combination, is the term an amplitude cannot give.',
       'The systems are synthetic: the engine (Velocity Verlet, 2000 steps per inner period) integrates a star and two planets in a plane and the transit is the moment the planet is in front of the star; each transit has a seeded window of light curve at 100 parts per million per two-minute point, measured by the kernel’s template fit. The validation compared the engine with an independent scipy integration to 6e-6 days.',
       'Validation (TTV.md): the engine’s super-periods agree with the relation to 1 percent, the amplitudes to 5 percent (inner) and 16 percent (outer); at 400 parts per million the error bars undercover (the normalized error’s standard deviation is 1.4), at 100 they cover, and the legs that failed at 400 stay failing and labeled. No published system was compared: its transit times were requested and not supplied.',
-      'The mass is given only for a circular pair because the gate’s verdict was B. The degeneracy interval for a stated bound on the eccentricity covered (1.00) but its edges were 4.19 times apart against a bound of 4 committed first.',
+      'The mass is given only for a circular pair because the check of the method found the interval for a stated bound on the eccentricity covered the truth (1.00) but its edges were 4.19 times apart, against a limit of 4 set before the check.',
     ],
     discussion: [
       'The O-C diagram removes a straight line from the transit times. What kinds of physical effect does that hide, and which does it show?',

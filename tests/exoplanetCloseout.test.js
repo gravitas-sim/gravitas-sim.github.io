@@ -316,12 +316,10 @@ describe('Planning a Transit Campaign: the numbers the steps state', () => {
   const p = F.plan;
   test('a 2-day transit fits the window on nights 1, 3, 5, 7 and 9; the weather leaves 1 and 9', () => {
     expect(p.rows.map(r => r.night)).toEqual([1, 3, 5, 7, 9]);
-    ok('which-nights', { nights: p.rows.length });
-    bad('which-nights', { nights: 10 });
-    const clear = p.rows.filter(r => r.clear).length;
+    // The student lists the nights (tests/campaignLesson.test.js runs the weather table against the panel's own field).
+    ok('mark-the-transit-nights', { nights_text: '1, 3, 5, 7, 9' });
+    bad('mark-the-transit-nights', { nights_text: '1 2 3 4 5 6 7 8 9 10' });
     expect(p.rows.filter(r => r.clear).map(r => r.night)).toEqual([1, 9]);
-    ok('what-the-weather-left', { observed: clear });
-    bad('what-the-weather-left', { observed: 3 });
   });
   test('the first window is 8.81 hours from -4.16 to +4.65 h; a transit with baseline takes 54 percent of it; the expected count is 3.0', () => {
     expect(near(p.window0, 8.81, 0.005)).toBe(true);

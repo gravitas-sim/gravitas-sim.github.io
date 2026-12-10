@@ -1085,7 +1085,7 @@ export const DISCOVERY = {
     mathematics: 'algebra',
     prerequisites: ['transit-photometry', 'when-orbits-lock'],
     textbook: {
-      chapter: 20,
+      chapter: 21,
       section: null,
     },
     courseLevel: 'majors',

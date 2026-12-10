@@ -288,6 +288,10 @@
           "tier": "never"
         },
         {
+          "path": "/js/data/investigations/campaign-sequence.js",
+          "tier": "never"
+        },
+        {
           "path": "/js/data/investigations/cluster-sequence.js",
           "tier": "never"
         },

@@ -37,22 +37,22 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
+// Planning a Transit Campaign moved to its own module (the line ceiling of this one); the names stay here.
+import {
+  PLANNING_A_TRANSIT_CAMPAIGN,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER,
+  PLANNING_A_TRANSIT_CAMPAIGN_ES,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES,
+} from './campaign-sequence.js';
+export {
+  PLANNING_A_TRANSIT_CAMPAIGN,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER,
+  PLANNING_A_TRANSIT_CAMPAIGN_ES,
+  PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES,
+};
+
 /** A step this lesson no longer has under its old id, and what took its place (`to` null: nothing did). */
 const gone = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
-
-const VET_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a dip', teffK: 5800, lumSun: 1 },
-    { role: 'star', name: 'A neighbor', teffK: 5200, lumSun: 0.4 },
-  ],
-};
-const PLAN_STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'The target', teffK: 5800, lumSun: 1 }],
-};
 
 /** The joint-fit panel: stellar mass and radius uncertainty by step index (4 is 5 percent, 3 is 3.5, 0 is none), correlation. */
 const JOINT = (values = {}) => ({
@@ -91,26 +91,6 @@ const GRID = (values = {}) => ({
     level: 0,
     reliability: 1,
     truth: 0,
-    ...values,
-  },
-});
-/** The observing-window planner: Cerro Tololo, 10 nights, a weather seed; target 0 is the southern one, 1 the northern. */
-const PLAN = (values = {}) => ({
-  id: 'strategy-plan',
-  values: {
-    site: 0,
-    target: 0,
-    nights: 10,
-    perNight: 3,
-    spacing: 1.5,
-    exposure: 300,
-    overhead: 60,
-    pClear: 0.6,
-    persistence: 0.5,
-    seed: 3,
-    period: 0.8,
-    snr: 5,
-    run: 0,
     ...values,
   },
 });
@@ -1100,276 +1080,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
   ],
 };
 
-// -----------------------------------------------------------------------------
-// 4. Planning a Transit Campaign
-// -----------------------------------------------------------------------------
-export const PLANNING_A_TRANSIT_CAMPAIGN = {
-  id: 'planning-a-transit-campaign',
-  thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
-  title: 'Planning a Transit Campaign',
-  subtitle:
-    'A planet with a known ephemeris, a site, ten nights and the weather: which transits can be caught whole, and what the sky leaves',
-  duration: '8-12 min',
-  level: 'Introductory to upper-level astronomy',
-  audience: 'intro',
-  textbook: { chapter: 21, section: null },
-  courseLevel: 'majors',
-  mathematics: 'algebra',
-  prerequisites: ['design-the-schedule'],
-  tags: ['exoplanets', 'observing'],
-  lock: { placement: true, inspector: true },
-  depths: ['core', 'quantitative', 'advanced'],
-  objectives: [
-    'Say that a transit campaign needs a whole transit and a baseline on each side inside the night’s window, and find the nights that qualify from an ephemeris',
-    'Say that the weather takes nights at random and that a plan states an expected count, not a promise',
-    'Say that a cadence built to find a period is not a transit sequence',
-    'Say that a target that is up for too short a time cannot be planned at all, and what an aging ephemeris does to the baseline',
-  ],
-  steps: [
-    {
-      sid: 'what-a-campaign-needs',
-      stage: PLAN_STAGE,
-      type: 'read',
-      title: 'What a campaign needs',
-      body: `A planet with a known period transits at times you can predict, so the question is not <em>whether</em>
-             to look but <em>when it can be caught whole</em>. Suppose a planet transits every <strong>2 days</strong>, the
-             first transit is centered <strong>1.0 hour after local midnight</strong> on the first night, and a transit lasts
-             <strong>2.8 hours</strong>. To measure its depth you want an hour of baseline on each side, so
-             <strong>4.8 hours</strong> of target, dark sky and good weather in a row.
-             \n\nThe panel is the observing-window planner for a telescope on Cerro Tololo and a southern target. Each
-             night it shows the window in which the target is up and the sky is dark (from 4.2 hours before local midnight to
-             4.7 hours after, on the first night: 8.8 hours), and which nights the weather took (a synthetic draw, with a seed).
-             The visits it also plans are a cadence for finding a period; this investigation uses only the windows and the
-             weather.`,
-      tool: PLAN(),
-    },
-    {
-      sid: 'which-nights',
-      stage: PLAN_STAGE,
-      type: 'measure',
-      title: 'Which nights',
-      body: `A transit every 2 days lands at the same hour of the night every <em>second</em> night, and the
-             nights between hold none. Of the 10 nights in the panel, count the nights on which a whole transit plus its baseline fits in the window, with the weather ignored.`,
-      fields: [
-        {
-          id: 'nights',
-          label: 'Nights with a whole transit and baseline',
-          unit: '',
-          want: '5',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.nights)) return null;
-        if (near(v.nights, 5, 0.01)) {
-          return {
-            level: 'ok',
-            message:
-              'Five nights, the first, third, fifth, seventh and ninth: every 2 days the transit comes back to the same hour of the night, and the nights between hold none. A 2-day period gives a transit in the window on every second night.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'The transit returns to the same hour every 2 days, so it is in the window on nights 1, 3, 5, 7 and 9.',
-        };
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'what-the-weather-left',
-      stage: PLAN_STAGE,
-      type: 'measure',
-      title: 'What the weather left',
-      body: `The panel marks the nights the weather took. Of the nights you found, count the ones that are
-             clear.`,
-      fields: [
-        {
-          id: 'observed',
-          label: 'Of those nights, clear',
-          unit: '',
-          want: '2',
-        },
-      ],
-      validate: v => {
-        if (!Number.isFinite(v.observed)) return null;
-        if (near(v.observed, 2, 0.01)) {
-          return {
-            level: 'ok',
-            message:
-              'Two: nights 1 and 9 are clear and nights 3, 5 and 7 are lost. That is one draw of the weather; another seed would give another count, and a plan states the expected number.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Check nights 1, 3, 5, 7 and 9 in the panel: the first and the ninth are clear, the others are lost to weather.',
-        };
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-other-target',
-      stage: PLAN_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'A northern target',
-      body: `Change the target to the <strong>northern</strong> one (the second). From the same telescope its
-             window on the first night is only about 1.2 hours, from 4.3 hours before local midnight to 3.2 before.`,
-      prompt: 'What does that do to the campaign?',
-      options: [
-        'It ends it: a transit with its baseline needs 4.8 hours and the target is up for 1.2, so no transit can be caught whole from this site',
-        'It halves the number of transits, because the window is shorter',
-        'Nothing: a transit lasts 2.8 hours, and the window only needs to be that long',
-        'It helps: a short window means less weather',
-      ],
-      answer: 0,
-      hints: ['Compare 4.8 hours of target with the window the panel shows.'],
-      because:
-        'A window shorter than the transit plus baseline cannot hold one, however many nights there are. This is the first thing to check in a plan, before weather or cadence: the target has to be up long enough. A different site, or a time of year when the target is higher, is the remedy.',
-      misconceptions: [
-        {
-          id: 'half',
-          option: 1,
-          say: 'It is not a fraction of the transits: no night has a window long enough, so the count is zero.',
-        },
-        {
-          id: 'duration',
-          option: 2,
-          say: 'The baseline matters: without time on each side the depth cannot be measured against a flat star, so the window needs the transit and the baseline both.',
-        },
-      ],
-      tool: PLAN({ target: 1 }),
-    },
-    {
-      sid: 'visits-are-not-a-transit',
-      stage: PLAN_STAGE,
-      type: 'question',
-      kind: 'choice',
-      title: 'Visits are not a transit',
-      body: `The panel also plans three short visits a night, an hour and a half apart: a cadence designed to find an
-             unknown period without being fooled by aliases.`,
-      prompt: 'What sampling does a known transit want instead?',
-      options: [
-        'One continuous sequence from an hour before the predicted ingress to an hour after egress, because the shape of the dip is the measurement',
-        'The same three visits a night, because a cadence that finds a period finds a transit',
-        'One visit at the predicted mid-transit',
-        'A visit every night for the whole ten nights',
-      ],
-      answer: 0,
-      hints: [
-        'A transit is a shape in time. What does a visit every hour and a half see of it?',
-      ],
-      because:
-        'A transit lasts under three hours, and three visits spread over four and a half hours would sample it at three points. The sequence that measures a depth, a duration and a mid-transit time is continuous across the event with baseline on both sides. The cadence of the plan is for another question.',
-      misconceptions: [
-        {
-          id: 'cadence',
-          option: 1,
-          say: 'That cadence tells a period from its aliases when the period is unknown; with a known ephemeris the question is a different one.',
-        },
-        {
-          id: 'one',
-          option: 2,
-          say: 'A single point cannot give a depth against a baseline or a duration, and an error in the ephemeris would put it off the dip.',
-        },
-      ],
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-campaign-in-one-line',
-      stage: PLAN_STAGE,
-      type: 'read',
-      title: 'The campaign in one line',
-      body: `A transit campaign is the intersection of three things: the <strong>ephemeris</strong> (when the
-             transits are), the <strong>window</strong> (when the target is up in a dark sky, long enough for the transit and
-             its baseline) and the <strong>weather</strong> (which takes nights at random). The answer is a list of nights and
-             an expected number of whole transits, with the plan&rsquo;s assumptions: the ephemeris is exact, the baseline is
-             an hour, the weather is the stated fraction.
-             \n\nThe deeper steps put numbers on the share of the night a transit takes, on the expected count, and on what an
-             ephemeris that is slowly wrong does to the baseline.`,
-      tool: PLAN(),
-    },
-  ],
-};
-
-export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER = {
-  id: 'planning-a-transit-campaign',
-  steps: [
-    {
-      sid: 'the-share-of-the-night',
-      after: 'which-nights',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The share of the night',
-      body: `A transit with its baseline takes 4.8 hours. The window on the first night is 8.81 hours.`,
-      prompt: 'The share of the night’s window that one transit uses',
-      unit: '%',
-      answer: 54,
-      tolerance: 1,
-      hints: ['Divide 4.8 by 8.81 and express it as a percent.'],
-      worked:
-        '4.8 / 8.81 = 0.545: more than half of the window. A transit that is centered an hour off the middle of the night still fits; one that falls more than about 2 hours from the middle of the window does not.',
-      feedback: {
-        close: 'Close. Divide 4.8 by 8.81 and multiply by 100.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is about half the window.',
-        off: '4.8 / 8.81 × 100.',
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-expected-count',
-      after: 'what-the-weather-left',
-      depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The expected count',
-      body: `Five nights qualify, and each night is clear with probability 0.6 (the panel&rsquo;s setting).`,
-      prompt: 'The expected number of whole transits caught',
-      unit: '',
-      answer: 3.0,
-      tolerance: 0.05,
-      hints: ['Multiply the number of nights by the chance a night is clear.'],
-      worked:
-        '5 × 0.6 = 3.0. The panel’s draw gave 2, but the expectation is the plan’s statement, and the real count may be anywhere from 0 to 5: with correlated weather a bad stretch can take them all.',
-      feedback: {
-        close: 'Close. Multiply 5 by 0.6.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: the expected count is between 0 and 5.',
-        off: '5 × 0.6.',
-      },
-      tool: PLAN(),
-    },
-    {
-      sid: 'the-ephemeris-grows-old',
-      after: 'visits-are-not-a-transit',
-      depth: 'advanced',
-      type: 'question',
-      kind: 'numeric',
-      title: 'An ephemeris that grows old',
-      body: `The period is known only to 0.001 days, and the last measured transit is 30 cycles before the one you
-             plan. The error in the mid-transit time grows with the number of cycles.`,
-      prompt: 'The uncertainty in the predicted mid-transit time',
-      unit: 'h',
-      answer: 0.72,
-      tolerance: 0.02,
-      hints: [
-        'Multiply the period’s uncertainty by the number of cycles, then by 24 hours.',
-      ],
-      worked:
-        '30 × 0.001 d = 0.03 d = 0.72 h. The hour of baseline covers it, but after about 60 cycles the uncertainty reaches 1.44 hours and the baseline has to widen or the ephemeris has to be remeasured.',
-      feedback: {
-        close: 'Close. 30 cycles times 0.001 days, converted to hours.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: it is a fraction of an hour.',
-        off: '30 × 0.001 × 24.',
-      },
-      tool: PLAN(),
-    },
-  ],
-};
-
 // =============================================================================
 // Spanish words, step for step (the index is the alignment)
 // =============================================================================
@@ -1867,139 +1577,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER_ES = {
   ],
 };
 
-export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
-  title: 'Planificar una campaña de tránsitos',
-  subtitle:
-    'Un planeta con una efeméride conocida, un observatorio, diez noches y el tiempo: qué tránsitos pueden captarse enteros y qué deja el cielo',
-  objectives: [
-    'Decir que una campaña de tránsitos necesita un tránsito entero y una línea base a cada lado dentro de la ventana de la noche, y hallar las noches que cumplen a partir de una efeméride',
-    'Decir que el tiempo se lleva noches al azar y que un plan declara un recuento esperado, no una promesa',
-    'Decir que una cadencia pensada para hallar un periodo no es una secuencia de tránsito',
-    'Decir que un objetivo que está arriba demasiado poco tiempo no puede planificarse, y qué hace una efeméride que envejece a la línea base',
-  ],
-  steps: [
-    {
-      title: 'Qué necesita una campaña',
-      body: `Un planeta de periodo conocido transita en momentos que puedes predecir, así que la pregunta no es <em>si</em> mirar sino <em>cuándo puede captarse entero</em>. Supón que un planeta transita cada <strong>2 días</strong>, que el primer tránsito está centrado <strong>1,0 hora después de la medianoche local</strong> de la primera noche, y que un tránsito dura <strong>2,8 horas</strong>. Para medir su profundidad quieres una hora de línea base a cada lado, así que <strong>4,8 horas</strong> seguidas de objetivo, cielo oscuro y buen tiempo.
-             \n\nEl panel es el planificador de ventanas de observación para un telescopio de Cerro Tololo y un objetivo austral. Cada noche muestra la ventana en que el objetivo está arriba y el cielo oscuro (de 4,2 horas antes de la medianoche local a 4,7 horas después, la primera noche: 8,8 horas), y qué noches se llevó el tiempo (un sorteo sintético, con una semilla). Las visitas que también planea son una cadencia para hallar un periodo; esta investigación usa solo las ventanas y el tiempo.`,
-    },
-    {
-      title: 'Qué noches',
-      body: `Un tránsito cada 2 días cae a la misma hora de la noche una noche <em>sí y otra no</em>, y las noches intermedias no tienen ninguno. De las 10 noches del panel, cuenta las noches en que un tránsito entero más su línea base cabe en la ventana, sin contar el tiempo.`,
-      fields: [{ label: 'Noches con un tránsito entero y línea base' }],
-    },
-    {
-      title: 'Lo que dejó el tiempo',
-      body: `El panel marca las noches que se llevó el tiempo. De las noches que hallaste, cuenta las que están despejadas.`,
-      fields: [{ label: 'De esas noches, despejadas' }],
-    },
-    {
-      title: 'Un objetivo del norte',
-      body: `Cambia el objetivo al <strong>del norte</strong> (el segundo). Desde el mismo telescopio su ventana de la primera noche es de solo 1,2 horas, de 4,3 horas antes de la medianoche local a 3,2 antes.`,
-      prompt: '¿Qué le hace eso a la campaña?',
-      options: [
-        'La termina: un tránsito con su línea base necesita 4,8 horas y el objetivo está arriba 1,2, así que no puede captarse ningún tránsito entero desde este observatorio',
-        'Reduce a la mitad el número de tránsitos, porque la ventana es más corta',
-        'Nada: un tránsito dura 2,8 horas, y la ventana solo necesita ser de esa duración',
-        'Ayuda: una ventana corta significa menos mal tiempo',
-      ],
-      hints: [
-        'Compara 4,8 horas de objetivo con la ventana que muestra el panel.',
-      ],
-      because:
-        'Una ventana más corta que el tránsito más la línea base no puede contener uno, por muchas noches que haya. Es lo primero que hay que comprobar en un plan, antes del tiempo o la cadencia: el objetivo tiene que estar arriba el tiempo suficiente. Otro observatorio, o una época del año en que el objetivo esté más alto, es el remedio.',
-      misconceptions: [
-        {
-          say: 'No es una fracción de los tránsitos: ninguna noche tiene una ventana suficiente, así que el recuento es cero.',
-        },
-        {
-          say: 'La línea base importa: sin tiempo a cada lado no puede medirse la profundidad frente a una estrella plana, así que la ventana necesita el tránsito y la línea base.',
-        },
-      ],
-    },
-    {
-      title: 'Las visitas no son un tránsito',
-      body: `El panel también planea tres visitas cortas por noche, separadas una hora y media: una cadencia pensada para hallar un periodo desconocido sin dejarse engañar por alias.`,
-      prompt: '¿Qué muestreo quiere en cambio un tránsito conocido?',
-      options: [
-        'Una secuencia continua desde una hora antes del ingreso previsto hasta una hora después del egreso, porque la forma de la caída es la medida',
-        'Las mismas tres visitas por noche, porque una cadencia que halla un periodo halla un tránsito',
-        'Una visita en el mínimo previsto del tránsito',
-        'Una visita cada noche durante las diez noches',
-      ],
-      hints: [
-        'Un tránsito es una forma en el tiempo. ¿Qué ve de ella una visita cada hora y media?',
-      ],
-      because:
-        'Un tránsito dura menos de tres horas, y tres visitas repartidas en cuatro horas y media lo muestrearían en tres puntos. La secuencia que mide una profundidad, una duración y un instante de mitad de tránsito es continua a lo largo del suceso con línea base a ambos lados. La cadencia del plan es para otra pregunta.',
-      misconceptions: [
-        {
-          say: 'Esa cadencia distingue un periodo de sus alias cuando el periodo se desconoce; con una efeméride conocida la pregunta es otra.',
-        },
-        {
-          say: 'Un solo punto no puede dar una profundidad frente a una línea base ni una duración, y un error en la efeméride lo pondría fuera de la caída.',
-        },
-      ],
-    },
-    {
-      title: 'La campaña en una línea',
-      body: `Una campaña de tránsitos es la intersección de tres cosas: la <strong>efeméride</strong> (cuándo están los tránsitos), la <strong>ventana</strong> (cuándo está el objetivo arriba en un cielo oscuro, el tiempo suficiente para el tránsito y su línea base) y el <strong>tiempo</strong> (que se lleva noches al azar). La respuesta es una lista de noches y un número esperado de tránsitos enteros, con las suposiciones del plan: la efeméride es exacta, la línea base es de una hora, el tiempo es la fracción declarada.
-             \n\nLos pasos más profundos ponen números a la parte de la noche que ocupa un tránsito, al recuento esperado y a lo que hace una efeméride que se equivoca poco a poco a la línea base.`,
-    },
-  ],
-};
-
-export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
-  steps: [
-    {
-      title: 'La parte de la noche',
-      body: `Un tránsito con su línea base ocupa 4,8 horas. La ventana de la primera noche es de 8,81 horas.`,
-      prompt: 'La parte de la ventana de la noche que usa un tránsito',
-      hints: ['Divide 4,8 entre 8,81 y exprésalo como porcentaje.'],
-      worked:
-        '4,8 / 8,81 = 0,545: más de la mitad de la ventana. Un tránsito centrado una hora fuera del medio de la noche aún cabe; uno que cae a más de unas 2 horas del medio de la ventana no.',
-      feedback: {
-        close: 'Casi. Divide 4,8 entre 8,81 y multiplica por 100.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es cerca de la mitad de la ventana.',
-        off: '4,8 / 8,81 × 100.',
-      },
-    },
-    {
-      title: 'El recuento esperado',
-      body: `Cumplen cinco noches, y cada noche está despejada con probabilidad 0,6 (el ajuste del panel).`,
-      prompt: 'El número esperado de tránsitos enteros captados',
-      hints: [
-        'Multiplica el número de noches por la probabilidad de que una noche esté despejada.',
-      ],
-      worked:
-        '5 × 0,6 = 3,0. El sorteo del panel dio 2, pero la esperanza es la afirmación del plan, y el recuento real puede ir de 0 a 5: con tiempo correlacionado una mala racha puede llevárselos todos.',
-      feedback: {
-        close: 'Casi. Multiplica 5 por 0,6.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: el recuento esperado está entre 0 y 5.',
-        off: '5 × 0,6.',
-      },
-    },
-    {
-      title: 'Una efeméride que envejece',
-      body: `El periodo se conoce solo con 0,001 días, y el último tránsito medido está 30 ciclos antes del que planeas. El error en el instante de mitad de tránsito crece con el número de ciclos.`,
-      prompt: 'La incertidumbre en el instante previsto de mitad de tránsito',
-      hints: [
-        'Multiplica la incertidumbre del periodo por el número de ciclos, y luego por 24 horas.',
-      ],
-      worked:
-        '30 × 0,001 d = 0,03 d = 0,72 h. La hora de línea base lo cubre, pero tras unos 60 ciclos la incertidumbre llega a 1,44 horas y hay que ensanchar la línea base o volver a medir la efeméride.',
-      feedback: {
-        close: 'Casi. 30 ciclos por 0,001 días, convertido a horas.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: es una fracción de hora.',
-        off: '30 × 0,001 × 24.',
-      },
-    },
-  ],
-};
-
 // =============================================================================
 // Instructor content
 // =============================================================================
@@ -2234,8 +1811,8 @@ const CONTENT = {
   ),
   'planning-a-transit-campaign': GUIDE(
     'A campaign for a known ephemeris: the nights on which a whole transit and its baseline fit in the window, the weather, why a period-search cadence is not a transit sequence, and what an aging ephemeris does to the baseline',
-    'Students count the nights on which a transit (2-day period, 2.8 hours, an hour of baseline each side) fits the window of a southern target from Cerro Tololo (five of ten: nights 1, 3, 5, 7 and 9), count what the weather left (two), see that a northern target’s 1.2-hour window ends the plan, say what sampling a transit wants, and compute the share of the night (54 percent), the expected count (3.0) and the ephemeris error after 30 cycles (0.72 hours).',
-    'Majors observing-and-exoplanet unit (the quantitative depth adds the share and the expectation; the advanced depth the ephemeris error)',
+    'Students place a transit (2-day period, first transit 1.0 hour after midnight, 2.8 hours, an hour of baseline each side) on each night, list the nights that fit the window of a southern target from Cerro Tololo (five of ten: nights 1, 3, 5, 7 and 9; the panel shows the windows but does not mark transits), run the ten weather draws and tabulate how many of their nights are clear (counts from 2 to 5, mean 3.1), see that a northern target’s 1.2-hour window ends the plan, say what sampling a transit wants, and compute the share of the night (54 percent), the expected count (3.0, set beside their own mean) and the ephemeris error after 30 cycles (0.72 hours). The advanced depth raises the weather persistence to 0.9 and finds the counts spread from 0 to 5 with the mean still near 3. The stated time band grows from 8-12 to 10-14 minutes because of the ten-draw table.',
+    'Majors observing-and-exoplanet unit (the quantitative depth adds the share and the expectation; the advanced depth the clumped weather, why a plan states an expected count, and the ephemeris error)',
     'After Design the Schedule; at the close of the exoplanet sequence or in the observing unit.',
     [
       {
@@ -2288,7 +1865,7 @@ const CONTENT = {
       'When would you remeasure the ephemeris instead of widening the baseline?',
     ],
     [
-      'Change the period to 3.0 days and find the nights that qualify.',
+      'Take a planet with a period of 3.0 days, with the same first transit, and find the nights that qualify.',
       'Change the weather seed and compare the count with the expectation of 3.0.',
     ],
     [
@@ -2384,13 +1961,13 @@ const FLOW = {
   'planning-a-transit-campaign': [
     {
       from: 'what-a-campaign-needs',
-      to: 'which-nights',
-      text: 'The ephemeris, the window and the nights that qualify.',
+      to: 'mark-the-transit-nights',
+      text: 'The ephemeris, the window and the nights the student marks as qualifying.',
     },
     {
-      from: 'what-the-weather-left',
-      to: 'what-the-weather-left',
-      text: 'What the weather left of them.',
+      from: 'run-the-weather-draws',
+      to: 'run-the-weather-draws',
+      text: 'A table of the clear qualifying nights over ten weather draws, and its mean.',
     },
     {
       from: 'the-other-target',
@@ -2426,10 +2003,10 @@ const EXPECTATIONS = {
       'A centroid offset of about 1.8 pixels (within 0.1) for candidate E.',
   },
   'planning-a-transit-campaign': {
-    'which-nights':
-      'Five nights (the first, third, fifth, seventh and ninth) on which a whole transit and its baseline fit the window.',
-    'what-the-weather-left':
-      'Two of those five nights clear (the first and the ninth) at the third weather seed.',
+    'mark-the-transit-nights':
+      'A typed list of five nights (the first, third, fifth, seventh and ninth) on which a whole transit and its baseline fit the window; a night with no transit, or a missing night, is refused in words.',
+    'run-the-weather-draws':
+      'Ten counts of the listed nights that are clear, for the weather draws 0 to 9: 3, 3, 2, 2, 4, 4, 2, 2, 4 and 5, with a mean of 3.1. A table that disagrees with the panel for a draw is refused and names the first such draw.',
   },
 };
 
