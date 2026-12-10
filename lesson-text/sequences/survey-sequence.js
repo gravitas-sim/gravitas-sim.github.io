@@ -118,7 +118,7 @@ export const DEEP_OR_WIDE_DEEPER_ES = {
   steps: {
     'measure-the-exponent': {
       title: 'El exponente desde el panel',
-      body: 'Elige la clase empinada (1,0 dex por magnitud) y toma el número de <em>fuentes encontradas</em> con una exposición de 1000 s, y luego con 3162 s, la más larga del control. La página da después la potencia p en encontradas &prop; exposición<sup>p</sup> entre las dos exposiciones.',
+      body: 'Elige la clase empinada (1,0 dex por magnitud) y toma el número de <em>fuentes encontradas</em> con una exposición de 1000 s, y luego con 3162 s, la más larga del control. La página da después la potencia p en encontradas que va como exposición<sup>p</sup> entre las dos exposiciones.',
       decides:
         'Qué dos exposiciones comparar, y si un número medido en un intervalo corto de exposición debe coincidir con un cálculo límite.',
       fields: [

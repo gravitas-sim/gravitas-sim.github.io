@@ -327,7 +327,7 @@ export const DEEP_OR_WIDE_DEEPER = {
       title: 'The exponent from the panel',
       body: `Select the steep class (1.0 dex a magnitude) and take the number of
              <em>sources found</em> at an exposure of 1000 s, then at 3162 s, the longest on the
-             slider. The page then gives the power p in found &prop; exposure<sup>p</sup> between
+             slider. The page then gives the power p in found going as exposure<sup>p</sup> between
              the two exposures.`,
       decides:
         'Which two exposures to compare, and whether a number measured over a short range of exposure should match a limiting calculation.',
@@ -919,7 +919,7 @@ export const DEEP_OR_WIDE_DEEPER_ES = {
   steps: [
     {
       title: 'El exponente desde el panel',
-      body: 'Elige la clase empinada (1,0 dex por magnitud) y toma el número de <em>fuentes encontradas</em> con una exposición de 1000 s, y luego con 3162 s, la más larga del control. La página da después la potencia p en encontradas &prop; exposición<sup>p</sup> entre las dos exposiciones.',
+      body: 'Elige la clase empinada (1,0 dex por magnitud) y toma el número de <em>fuentes encontradas</em> con una exposición de 1000 s, y luego con 3162 s, la más larga del control. La página da después la potencia p en encontradas que va como exposición<sup>p</sup> entre las dos exposiciones.',
       decides:
         'Qué dos exposiciones comparar, y si un número medido en un intervalo corto de exposición debe coincidir con un cálculo límite.',
       fields: [
