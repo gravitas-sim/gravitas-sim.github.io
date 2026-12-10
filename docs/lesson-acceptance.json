@@ -377,10 +377,7 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -501,6 +498,7 @@
       "leakFree": false
     },
     "the-suns-motion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-suns-motion",
       "object": "panel:solar-motion",
       "control": "solar-motion/maxPc",
@@ -513,6 +511,7 @@
       "leakFree": true
     },
     "the-rotating-disk": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-rotating-disk",
       "object": "panel:rotating-disk",
       "control": "rotating-disk/weight",
