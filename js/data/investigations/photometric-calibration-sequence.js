@@ -478,8 +478,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
       fields: [
         {
           id: 'sk',
-          label: 'Uncertainty of k on the clear night',
-          unit: 'mag/airmass',
+          label: 'Uncertainty of k on the clear night (magnitudes per airmass)',
+          unit: '',
           want: '0.003',
           source: { tool: 'k' },
         },
@@ -709,8 +709,9 @@ export const COUNTS_TO_MAGNITUDES_DEEPER = {
         { id: 'dchi', label: 'Drop in chi-square', unit: '', want: '67.8' },
         {
           id: 'k2',
-          label: 'Color-dependent extinction, k2',
-          unit: 'mag/airmass/color',
+          label:
+            'Color-dependent extinction, k2 (magnitudes per airmass, for each magnitude of color)',
+          unit: 'mag/airmass',
           want: '-0.047',
         },
       ],
@@ -1056,7 +1057,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
       body: 'El panel se abre en la noche estrecha. Lee su fila <em>Noche</em> para el intervalo de masa de aire y su fila <em>Extinción del aire, k</em>. Luego elige la noche <em>despejada</em> y toma como lectura la incertidumbre de la extinción, el número que sigue al signo más-menos.',
       fields: [
         {
-          label: 'Incertidumbre de k en la noche despejada',
+          label:
+            'Incertidumbre de k en la noche despejada (magnitudes por masa de aire)',
         },
       ],
     },
@@ -1126,7 +1128,8 @@ export const COUNTS_TO_MAGNITUDES_DEEPER_ES = {
           label: 'Bajada de la chi cuadrado',
         },
         {
-          label: 'Extinción que depende del color, k2',
+          label:
+            'Extinción que depende del color, k2 (magnitudes por masa de aire, por cada magnitud de color)',
         },
       ],
     },
