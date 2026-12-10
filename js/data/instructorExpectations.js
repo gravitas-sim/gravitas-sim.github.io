@@ -61,22 +61,22 @@ export default {
     ...EXOPLANET.expectations,
     ...TTV.expectations,
     'the-suns-motion': {
-      'measure-the-sun':
-        'Within 100 pc against the mean of the stars the Sun reads U about 10.5, V about 21.9 and W about 9.1 km/s (489 stars). The validator accepts 10.5 and 9.1 within 1.5 and 21.9 within 2.',
-      'measure-farther':
-        'Within 1,000 pc U reads 9.74 with an uncertainty of 1.03 km/s (1,570 stars); accepted within 1 and 0.3.',
-      'record-both-frames':
-        'At 100 pc V is 3.77 km/s with the Strömberg correction and 12.24 with the Schönrich LSR, which the instrument adopts rather than measures. Accepted within 0.5 and 0.3. Either answer to the next step is acceptable if it is stated as an assumption.',
+      'read-the-mean-cross':
+        'Within 100 pc against the mean of the stars the blue cross sits at about (−10.5, −21.9) km/s, read from the axes to within 8; the Sun reads U about 10.5, V about 21.9 and W about 9.1 km/s (489 stars), the opposite sign to the cross. Accepted within 1.5, 2 and 1.5. A student who enters the stars’ sign is told the Sun’s motion is minus the stars’ mean; one who takes V in another frame is sent back to the frame control.',
+      'choose-two-samples':
+        'The student chooses two limits and takes U, its uncertainty and the star count at each. Accepted when the smaller sample holds at least 50 stars, the larger holds at least half as many again, and the larger has the smaller uncertainty. At 100 pc U is 10.48 ± 1.72 (489 stars); at 1,000 pc 9.74 ± 1.03 (1,570 stars). The uncertainty is the scatter over the square root of the count.',
+      'read-both-frames':
+        'At 100 pc V is 3.77 km/s with the Strömberg correction and 12.24 with the Schönrich LSR, which the instrument adopts rather than measures. Accepted within 0.5 and 0.3; the page works out the gap (8.5 km/s). Either answer to the later step is acceptable if it is stated as an assumption.',
     },
     'the-rotating-disk': {
       'measure-a-and-b':
-        'With the weighted fit A is 14.5 ± 2.6 and B is −15.2 ± 1.8 km/s/kpc; each accepted within 1.',
-      'speed-at-the-sun':
-        '(A − B) × 8.3 kpc = 247 km/s, accepted within 5; the uncertainty is about 26 km/s, so 244 km/s from the curve agrees.',
+        'With the weighted fit A is 14.5 ± 2.6 and B is −15.2 ± 1.8 km/s/kpc; each accepted within 1. The instrument opens with all stars counted alike (A about −1.9, B about −7.9); the student chooses the setting whose curve follows the points.',
+      'fit-by-hand':
+        'A stars-only fit by hand with the halo speed at 0: reduced chi-square above 48 (any fit better than the best bounded one has a halo or a disk above 8 × 10^10) and below 140 (better than the opening guess); disk mass at most 8.',
       'fit-stars-only':
         'Stars only, disk bounded at 8 × 10^10: reduced chi-square about 50 (within 5) and the disk at its bound, 8.0 (within 0.3).',
-      'fit-with-a-halo':
-        'With a halo the reduced chi-square is 4.79 (within 0.5) and the halo’s far speed 254 km/s (within 10).',
+      'read-the-halo-fit':
+        'With a halo the reduced chi-square is 4.79 (within 0.5), the halo’s far speed 254 km/s (within 10) and the total at 8.3 kpc 270 km/s (within 5), which runs 26 km/s above the 244 adopted for the Sun.',
     },
     'cluster-membership': {
       'measure-the-cluster':

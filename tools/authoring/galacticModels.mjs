@@ -19,7 +19,7 @@ import {
   clusterFacts,
   memberMeans,
 } from '../../js/galactic/model.js';
-import { enclosedMass, curveAt } from '../../js/kernels/galactic/index.js';
+import { curveAt } from '../../js/kernels/galactic/index.js';
 
 const stars = solarStars(galacticPack('solar'));
 const rows = clusterRows(galacticPack('cluster'));
@@ -47,39 +47,6 @@ export const GALACTIC_VALUES = {
 };
 
 export const GALACTIC_MODELS = {
-  'the-suns-motion/speed-from-components': {
-    via: 'js/galactic/model.js solarFacts at 100 pc against the stars’ mean: sqrt(U² + V² + W²)',
-    value: () => GALACTIC_VALUES.sun100('stars').speed,
-  },
-  'the-suns-motion/lag-arithmetic': {
-    via: 'js/kernels/galactic/motion.js lsrCorrection(sigma_U) at 100 pc: sigma_U² ÷ 80',
-    value: () => GALACTIC_VALUES.sun100('stars').lag,
-  },
-  'the-suns-motion/error-of-the-mean': {
-    via: 'js/galactic/model.js solarFacts at 1,000 pc: the error of the mean U',
-    value: () => GALACTIC_VALUES.sun1000().errU,
-  },
-  'the-suns-motion/speed-two-frames': {
-    via: 'js/galactic/model.js solarFacts at 100 pc: the Schönrich-frame speed less the Strömberg-frame speed',
-    value: () =>
-      GALACTIC_VALUES.sun100('schonrich').speed -
-      GALACTIC_VALUES.sun100('stromberg').speed,
-  },
-  'the-rotating-disk/v0-by-hand': {
-    via: 'js/galactic/model.js oortFacts (weighted): (A − B) × 8.3 kpc',
-    value: () => R0 * GALACTIC_VALUES.oort().omega,
-  },
-  'the-rotating-disk/enclosed-mass': {
-    via: 'js/kernels/galactic/rotation.js enclosedMass(8.3 kpc, 244 km/s), in 10^10 solar masses',
-    value: () => enclosedMass(R0, 244) / 1e10,
-  },
-  'the-rotating-disk/halo-share': {
-    via: 'js/kernels/galactic/rotation.js curveAt at 8.3 kpc for the halo fit: (halo ÷ total)², percent',
-    value: () => {
-      const a = GALACTIC_VALUES.atSun(GALACTIC_VALUES.fitHalo().model);
-      return (a.halo / a.total) ** 2 * 100;
-    },
-  },
   'cluster-membership/internal-velocity': {
     via: 'the fit’s cluster spread in proper motion × 4.74047 × the members’ distance, km/s',
     value: () => 4.74047 * members().f.sigmaPm * (1 / members().m.mean[2]),

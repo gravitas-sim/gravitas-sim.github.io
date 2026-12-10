@@ -498,27 +498,29 @@
       "leakFree": false
     },
     "the-suns-motion": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-suns-motion",
       "object": "panel:solar-motion",
       "control": "solar-motion/maxPc",
       "quantity": "the Sun's U, V and W against the mean of the stars within the distance limit, with their uncertainties",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-mean", "measure-the-sun"],
+      "loop": ["predict-the-mean", "read-the-mean-cross"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which sign the Sun's motion carries against the stars' mean (read from the cross before the list is taken), which distance limits to compare and when a sample is too small or too alike to compare, which of the two published frames to trust and why the error bar moved; a stars' sign, a frame left on the wrong setting, a sample of a few dozen stars or two samples of nearly the same size are each refused in words.",
+      "leakFree": true
     },
     "the-rotating-disk": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.the-rotating-disk",
       "object": "panel:rotating-disk",
       "control": "rotating-disk/weight",
       "quantity": "the Oort constants A and B from Gaia proper motions, with the stars weighted by distance and all alike",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-shape", "measure-a-and-b"],
+      "loop": ["predict-the-wave", "measure-a-and-b"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which weighting of the stars gives a curve that follows the binned points (the instrument opens with every star counted alike), how to set the disk and halo sliders by hand for a stars-only fit and when to stop, whether the disk stays under its bound, whether a reduced chi-square above 1 is good enough, and, deeper, which two radii to read the speed at and how light a disk to try before reporting a range of halo shares.",
       "leakFree": true
     },
     "cluster-membership": {

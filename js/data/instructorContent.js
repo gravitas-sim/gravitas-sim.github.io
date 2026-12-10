@@ -4926,7 +4926,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the speed from the components, the Strömberg lag by hand and the error of a mean. Advanced: what the frame choice does to the Sun’s speed (about 4 km/s of 14 to 19), and what sample could settle it.',
+        text: 'Quantitative: the student checks the ratio of the uncertainties of their own two samples against the square root of their own star counts. Advanced: the one report sentence that changes between the frames (the Sun’s speed is about 14 against 19 km/s at 100 pc), and what sample could settle the choice.',
       },
       {
         name: 'The Observatory',
@@ -4959,7 +4959,7 @@ export const INSTRUCTOR_CONTENT = {
       'OPEN SCIENCE ITEM (maintainer): the Sun’s V against the LSR is not chosen by Gravitas. Strömberg’s correction from this sample gives 3.77 km/s at 100 pc (the old Dehnen and Binney 1998 value was 5.2); Schönrich et al. 2010 give 12.24. The third frame in the instrument adopts 12.24 and says so on screen. The core measurement accepts 3.77 within 0.5 and 12.24 within 0.3.',
       'The core measurement accepts U = 10.5 within 1.5, V = 21.9 within 2 and W = 9.1 within 1.5 (Schönrich et al. U = 11.1 and W = 7.25 are inside the sample’s own uncertainty plus the package check’s 3 km/s).',
       'The solar sample is not volume-complete (Gaia radial velocities exist for bright stars) and its near stratum is over-sampled on purpose; the investigation never uses its star counts, only the means and scatter. GALACTIC_DYNAMICS.md lists the limits.',
-      'The advanced step about color-bin fits quotes GALACTIC_DYNAMICS.md (12.3 ± 6.7 km/s for one choice of bins, an error about as large as the 8 km/s between the two values); it is a recorded result and is not shown in the instrument, and the drift fit has not been shown to be stable against the choice of bins.',
+      'The advanced step about color-bin fits no longer cites a repository note to the student, who cannot check it in the instrument; it argues from the error of a mean falling only as the square root of the count. For the instructor: GALACTIC_DYNAMICS.md records 12.3 ± 6.7 km/s for one choice of bins, an error about as large as the 8 km/s between the two values, and the drift fit has not been shown to be stable against the choice of bins.',
       'The Gaia data are CC BY-NC 3.0 IGO: not for commercial use (D-GAIA-01, ratified by the maintainer).',
     ],
     discussion: [
@@ -5013,7 +5013,7 @@ export const INSTRUCTOR_CONTENT = {
       },
       {
         name: 'Depth',
-        text: 'Quantitative: the circular speed from A − B, and the mass inside 8.3 kpc by M = v² r / G (about 1.15 times 10 to the 11, as an estimate). Advanced: the halo’s share of the force at the Sun (43.5 percent) and why the disk is bounded.',
+        text: 'Quantitative: the mass inside two radii the student chooses, by M = v² r / G (an estimate, as the disk is not spherical), and whether it should still be growing where the curve is flat. Advanced: the halo’s share of the force at the Sun under the best-fit disk (43.5 percent) and under a lighter disk the student fits by hand, what range to report, and why the disk is bounded.',
       },
       {
         name: 'Data behind the curve',
@@ -5042,7 +5042,7 @@ export const INSTRUCTOR_CONTENT = {
       },
     ],
     teachingNotes: [
-      'The rotation curve is the R0 = 8.3 kpc, V0 = 244 km/s set of Bhattacharjee et al. 2014 Table 2, disk-region points from 2 to 25 kpc, with errors floored at 3 km/s. The data package carries two other sets; the instrument uses one and says so (D-GAIA-02: cited by region, not by point).',
+      'The rotation curve is the R0 = 8.3 kpc, V0 = 244 km/s set of Bhattacharjee et al. 2014 Table 2, disk-region points selected from 2 to 25 kpc, which are 15 points between 2.6 and 18.6 kpc (the investigation says so), with errors floored at 3 km/s. The data package carries two other sets; the instrument uses one and says so (D-GAIA-02: cited by region, not by point).',
       'The Sun’s distance 8.3 kpc is an assumption in the circular speed from the Oort constants, stated on screen.',
       'The unweighted Oort fit is shown on purpose: A about −1.9 ± 13.2, B about −7.9 ± 9.3. It is an investigation in why a fit needs the right weights, not a second result. The fit carries the factor cos b (the in-plane distance over the distance): the velocity along l of a rotating disk is d cos b (A cos 2l + B). Earlier editions left it out and read A 13.5, B −13.7 and a circular speed of 226 km/s: low by about the sample’s mean cos b (0.85) for a noise-free disk, and on these stars A by 7 percent, B by 10 percent and the speed by 8 percent; the corrected values are 14.5, −15.2 and 247 km/s (found by the kinematics gate).',
       'The model fit is Nelder-Mead with several starts in the galactic kernel; the best-fit values the investigation quotes are deterministic.',

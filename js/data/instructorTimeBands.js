@@ -190,7 +190,11 @@ export const LESSON_BANDS = Object.freeze({
     quantitative: 'medium',
     advanced: 'long',
   },
-  'the-suns-motion': { core: 'medium', quantitative: 'long', advanced: 'long' },
+  'the-suns-motion': {
+    core: 'medium',
+    quantitative: 'medium',
+    advanced: 'long',
+  },
   'the-rotating-disk': {
     core: 'medium',
     quantitative: 'long',

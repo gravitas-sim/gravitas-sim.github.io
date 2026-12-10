@@ -413,8 +413,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-suns-motion.webp',
     depths: 3,
-    stepCount: 10,
-    gradedCount: 7,
+    stepCount: 12,
+    gradedCount: 9,
     objectiveCount: 5,
   },
   {
@@ -426,8 +426,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-rotating-disk.webp',
     depths: 3,
-    stepCount: 12,
-    gradedCount: 9,
+    stepCount: 14,
+    gradedCount: 11,
     objectiveCount: 5,
   },
   {
