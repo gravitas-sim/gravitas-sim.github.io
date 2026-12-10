@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1570 steps: 948 steps
+Across 120 investigations and 1579 steps: 925 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1017 show a prescribed model result, 149 draw
-on a stored dataset, 894 put a self-contained panel beside the text,
-413 keep something, and 104 are prose.
-Of 224 prediction loops, 223 are returned to,
-220 produce a measurement before they are answered, and
-2 end in an explanation in the reader's own words.
-219 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 579; 958 state none.
+running integration, 1015 show a prescribed model result, 149 draw
+on a stored dataset, 892 put a self-contained panel beside the text,
+415 keep something, and 117 are prose.
+Of 228 prediction loops, 227 are returned to,
+223 produce a measurement before they are answered, and
+4 end in an explanation in the reader's own words.
+222 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 611; 935 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1325,15 +1325,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 579;
 
 ## Why the Period Is Wrong (`why-the-period-is-wrong`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** strategy-window.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-period → the-aliases, why-the-comb, break-the-tie, what-breaks-it, the-wrong-answer, the-cadence-comes-first → the-aliases.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-period → the-aliases, why-the-comb → the-aliases; predict-the-alias-height → nights-light-and-times, what-breaks-it, the-wrong-answer, the-cadence-comes-first → nights-light-and-times.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:strategy-window`, control strategy-window/cadence, measures the phase bins out of 20 that forty nights of visits fill for a 0.8-day period: 13 for one visit a night at the same time and 20 for three visits a night at irregular times, the cadence that breaks the alias, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1575,43 +1576,46 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 579;
 
 ## Deep or Wide? (`deep-or-wide`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 5 prescribed model, 0 stored dataset, 5 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** survey-design-tradeoff.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-deep-or-wide → euclid-best, steep-class, what-decides-it, the-rule-and-its-limits → steep-class.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-deep-or-wide → nothing measured → steep-class; predict-euclid-end → euclid-best, flattened-class, steep-class, bracket-the-break, what-decides-the-break, the-rule-and-its-limits → euclid-best.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:survey-design-tradeoff`, control survey-design-tradeoff/cls, measures the exposure that finds the most sources in ten nights on a one-metre telescope: 335 seconds for a class with the Euclidean slope of 0.6 and 3162 seconds, the longest on the slider, for a class with a slope of 1.0, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Two Telescopes, One Question (`two-telescopes-one-question`)
 
-- **Steps:** 5. Scene declared on 5; a reader can change something on 0; 5 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 4 prescribed model, 0 stored dataset, 4 self-contained panel.
-- **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 5. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 3 prescribed model, 0 stored dataset, 3 self-contained panel.
+- **What students do:** read, commit-a-prediction, record-values, move-an-instrument-control, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** survey-design-compare.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-ratio → read-the-hours, why-so-much, two-limits-of-the-comparison → read-the-hours.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-who-finishes-first → choose-a-goal, why-so-much, two-limits-of-the-comparison → choose-a-goal.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:survey-design-compare`, control survey-design-compare/goalDepth, measures the time the 8.4-metre telescope needs as a fraction of the time the one-metre telescope needs for the same depth over ten square degrees: 0.031 for a goal of 22 magnitude and 0.015 for 23, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## Propose an Observation (`propose-an-observation`)
 
-- **Steps:** 4. Scene declared on 4; a reader can change something on 0; 4 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 3 prescribed model, 0 stored dataset, 3 self-contained panel.
-- **What students do:** move-an-instrument-control, record-values, answer-in-words.
-- **Objects the steps declare:** star.
+- **What students do:** move-an-instrument-control, record-values, read-a-prediction-prompt-that-collects-nothing, answer-in-words.
+- **Objects the steps declare:** none.
 - **Instruments:** survey-design-plan.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: nothing marks these, they are a record.
+- **Prediction loops:** predict-the-depth → nothing measured → how-close-was-the-depth (answered without a number); predict-the-density → what-the-plan-reaches, two-valid-plans → how-close-was-the-depth.
+- **Recovery:** missed moment: nothing stops the run here, so a reading that changes with time has to be caught by hand; ambiguous result: nothing marks these, they are a record; ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:survey-design-plan`, control survey-design-plan/logExposure, measures the verdict of a plan on the goal of 22.5 magnitude over 100 square degrees in ten nights: feasible for the one-metre telescope at 63 seconds, not feasible at 4 seconds; many plans pass and the screen judges feasibility and the student's own stated numbers, never one plan, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

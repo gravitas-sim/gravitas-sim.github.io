@@ -829,6 +829,7 @@ export function checkCatalog(inputs, { skip = [] } = {}) {
           'visits',
           'nights',
           'threshold',
+          // A plan written before the panel shows it states no depth or density.
           ...(p?.noPrediction ? [] : ['depth', 'n']),
         ];
         const have = new Set((step.fields || []).map(f => f.id));

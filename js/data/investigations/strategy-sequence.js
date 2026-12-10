@@ -1198,7 +1198,7 @@ const FLOW = {
       text: 'The alias list and a preference of 0 for the truth, then why one visit a night makes a comb of equal peaks.',
     },
     {
-      from: 'nights-light-and-times',
+      from: 'predict-the-alias-height',
       to: 'what-breaks-it',
       text: 'Sixty nights and a bigger telescope leave the aliases as tall; three visits a night break the tie; what does and does not help.',
     },

@@ -1910,11 +1910,13 @@
       "source": [
         "js/data/investigations/deep-or-wide.js",
         "js/data/investigations/depth/deep-or-wide.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/deep-or-wide.js",
         "js/data/investigations/es/deep-or-wide.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js"
       ],
       "instrument_files": ["js/surveyDesignWidgets.js"],
@@ -6369,11 +6371,13 @@
       "source": [
         "js/data/investigations/depth/propose-an-observation.js",
         "js/data/investigations/propose-an-observation.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/propose-an-observation.js",
         "js/data/investigations/es/propose-an-observation.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js"
       ],
       "instrument_files": ["js/surveyDesignWidgets.js"],
@@ -9445,12 +9449,14 @@
       "title": "Two Telescopes, One Question",
       "source": [
         "js/data/investigations/depth/two-telescopes-one-question.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js",
         "js/data/investigations/two-telescopes-one-question.js"
       ],
       "shadows": [
         "js/data/investigations/depth/es/two-telescopes-one-question.js",
         "js/data/investigations/es/two-telescopes-one-question.js",
+        "js/data/investigations/survey-propose.js",
         "js/data/investigations/survey-sequence.js"
       ],
       "instrument_files": ["js/surveyDesignWidgets.js"],
