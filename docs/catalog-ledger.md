@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 98, REVISED 75. Redesign: OPEN 99, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 53. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 98, REVISED 75. Redesign: OPEN 99, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 53. Scenario dispositions: REVISED 36, OPEN 22, REVIEWED CLEAR 10, DEFERRED 1.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -275,11 +275,11 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `scenario:slingshot-gauntlet`             | Slingshot Gauntlet                                                   | flybys and assists                                    | REVIEW   |   463 | REVISED        |
 | `scenario:black-hole-billiards`           | Black Hole Billiards                                                 | generated populations around one dominant mass        | CORRECT  |   482 | REVISED        |
 | `scenario:stellar-nursery`                | Stellar Nursery                                                      | galaxies, clusters, star swarms                       | CORRECT  |   466 | REVISED        |
-| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
-| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | OPEN           |
+| `scenario:3d-r1`                          | An inclined Kepler orbit                                             | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r2`                          | A binary on the move                                                 | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r3`                          | A star and two planets                                               | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r4`                          | L4 and L1 in the restricted three-body problem                       | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | DEFERRED       |
+| `scenario:3d-r5`                          | The figure-eight                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r6`                          | Kozai-Lidov cycles                                                   | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r7`                          | A close approach                                                     | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |
+| `scenario:3d-r8`                          | Mergers                                                              | 3-D lab reference systems (separate engine, js/lab3d) | REVIEW   |   494 | REVIEWED CLEAR |

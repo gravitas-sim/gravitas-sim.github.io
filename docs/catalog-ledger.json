@@ -12175,8 +12175,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the summary's plane, nodes and pericenter are what the reference check measures (position against the analytic orbit, angular momentum, inclination and node drift) and the lab's orbit table shows them; the check itself runs on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12186,8 +12186,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the check (barycenter in uniform motion, relative orbit against the same binary at rest) is the summary's claim and runs on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12197,8 +12197,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the check (total momentum, energy and angular momentum) matches the summary's barycenter and runs on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12208,8 +12208,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "DEFERRED",
+      "reason": "Lab title and Library title are the same words in both languages, but the lab runs only the particle placed at L4; the L1 half of the summary ('one placed at L1 leaves') is a second run that only /lab3d/ makes (references.js context.l1System). Showing both in the lab changes the reference problem or adds a lab feature, which this work may not do; the cost is one second particle in the R4 system with its own check and a rerun of the corpus, or a sentence in the lab saying the L1 run is on /lab3d/ (two strings, no behaviour change). A later prompt chooses.",
       "pr": null
     },
     {
@@ -12219,8 +12219,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the check (position after one period against Chenciner and Montgomery, out-of-plane motion rotated back) is the summary's 'rotated into three dimensions' and runs on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12230,8 +12230,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the checks (cycles resolved, energy, closest approach, eccentricity against 0.838, the conserved sqrt(1-e^2) cos i) are the summary's Kozai-Lidov exchange and run on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12241,8 +12241,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the check (deflection against 2 arcsin(1/e), energy, closest approach) is the summary's bend and runs on /lab3d/, which the lab now links to.",
       "pr": null
     },
     {
@@ -12252,8 +12252,8 @@
       "family": "3-D lab reference systems (separate engine, js/lab3d)",
       "planning": "REVIEW",
       "owner": 494,
-      "disposition": "OPEN",
-      "reason": "",
+      "disposition": "REVIEWED CLEAR",
+      "reason": "Lab title and Library title are the same words in both languages; the checks (one merger each, mass, momentum, kinetic energy lost) are the summary's momentum and run on /lab3d/, which the lab now links to.",
       "pr": null
     }
   ]

@@ -11,6 +11,9 @@ export const EN_LAB3DLAB = {
   'l3.intro':
     'Small systems of bodies in three dimensions, run by the validated 3-D kernel in a Worker. Move around them, change the frame they are seen in, and measure distances, angles and orbits. Every number the picture shows is also in the tables below it, which work without graphics.',
   'l3.diagnostics': "The kernel's diagnostics",
+  'l3.about':
+    "Run and view systems here. The kernel's checks against its reference problems are on a separate page:",
+  'l3.transport': 'Play the system',
   'l3.docs': 'How it works (LAB3D.md)',
   'l3.keys':
     'With the view focused: arrow keys orbit, Shift and an arrow pans, + and − zoom, 1 to 5 choose a look, 0 frames everything, and Space plays or pauses.',

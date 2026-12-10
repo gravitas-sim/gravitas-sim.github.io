@@ -290,3 +290,23 @@ test.describe('the mission diagnostics page', () => {
     );
   });
 });
+
+test.describe('the mission diagnostics page points to its lab', () => {
+  for (const locale of ['en', 'es']) {
+    test(`it says what it checks and links to the lab (${locale})`, async ({
+      page,
+    }) => {
+      await openPage(page, locale);
+      const row = page.locator('.mn-checks-what');
+      await expect(row).toBeVisible();
+      const link = row.locator('a[href="/mission/lab/"]');
+      await expect(link).toHaveCount(1);
+      await link.click();
+      await expect(page).toHaveURL(/\/mission\/lab\/$/);
+      // And the lab links back to this page, in a sentence that says why.
+      await expect(
+        page.locator('main a[href="/mission/"]').first()
+      ).toBeVisible();
+    });
+  }
+});

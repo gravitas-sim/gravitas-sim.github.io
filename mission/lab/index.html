@@ -26,6 +26,17 @@
       .ml-wrap section {
         margin: var(--space-6) 0;
       }
+      /* The plan's fieldsets sit two across where the column is wide enough, in
+         their own order, so the plan is one screen and not five. */
+      section[aria-labelledby='ml-plan-h'] {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        column-gap: var(--space-3);
+        align-items: start;
+      }
+      section[aria-labelledby='ml-plan-h'] > :is(h2, p) {
+        grid-column: 1 / -1;
+      }
       .ml-grid {
         --ui-split-aside: 24rem;
         gap: var(--space-6);
@@ -37,6 +48,8 @@
       html[data-embed] .gs-foot,
       html[data-embed] .gs-offline,
       html[data-embed] #langSwitch,
+      html[data-embed] .ml-run,
+      html[data-embed] #ml-status,
       html[data-embed] main > p:not(.ui-alert),
       html[data-embed] .ml-grid > aside,
       html[data-embed] .ml-grid section:not([aria-labelledby='ml-timeline-h']):not([aria-labelledby='ml-views-h']),
@@ -142,12 +155,21 @@ try {
 </div></template></div>
 <!-- /shell:header -->
     <main class="ui-page ml-wrap" id="main" aria-labelledby="ml-title">
-      <div id="langSwitch" class="ui-toolbar" role="group" aria-label="Language" data-i18n-aria-label="ml.lang"></div>
       <h1 id="ml-title" data-i18n="ml.title">Mission lab</h1>
-      <p class="ui-note"><span class="ui-badge is-accent"><span class="gs-en">New in 2.0</span><span class="gs-es" lang="es">Nuevo en 2.0</span></span> <span class="gs-en">Not yet used in a class.</span><span class="gs-es" lang="es">Aún no se ha usado en un grupo.</span></p>
-      <p data-i18n="ml.intro"></p>
+      <!-- Compute is at hand under the title (Prompt 494): the plan below it
+           opens with defaults that compute as they are. -->
+      <div class="ui-toolbar is-fields ml-run">
+        <button id="ml-go" type="button" class="ui-button is-primary" data-i18n="ml.compute"></button>
+        <button id="ml-save-plan" type="button" class="ui-button" data-i18n="ml.savePlan" disabled></button>
+        <button id="ml-evidence" type="button" class="ui-button" data-i18n="ml.ev.open" disabled></button>
+      </div>
+      <p id="ml-status" role="status" aria-live="polite"></p>
       <p class="ui-alert" data-i18n="ml.notFor"></p>
+      <p data-i18n="ml.intro"></p>
+      <div id="langSwitch" class="ui-toolbar" role="group" aria-label="Language" data-i18n-aria-label="ml.lang"></div>
+      <p class="ui-note"><span class="ui-badge is-accent"><span class="gs-en">New in 2.0</span><span class="gs-es" lang="es">Nuevo en 2.0</span></span> <span class="gs-en">Not yet used in a class.</span><span class="gs-es" lang="es">Aún no se ha usado en un grupo.</span></p>
       <p>
+        <span data-i18n="ml.about">Plan and compute a mission here. The core's checks against its reference answers are on a separate page:</span>
         <a href="/mission/" data-i18n="ml.core">The mission-design core</a> ·
         <a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/v2/MISSION_LAB.md" data-i18n="ml.docs">How the lab works (MISSION_LAB.md)</a>
       </p>
@@ -231,12 +253,6 @@ try {
                 <label class="ui-choice"><input type="radio" name="ml-start" value="center" /> <span data-i18n="ml.plan.startCenter"></span></label>
               </div>
             </fieldset>
-            <div class="ui-toolbar is-fields">
-              <button id="ml-go" type="button" class="ui-button is-primary" data-i18n="ml.compute"></button>
-              <button id="ml-save-plan" type="button" class="ui-button" data-i18n="ml.savePlan" disabled></button>
-              <button id="ml-evidence" type="button" class="ui-button" data-i18n="ml.ev.open" disabled></button>
-            </div>
-            <p id="ml-status" role="status" aria-live="polite"></p>
           </section>
 
           <section aria-labelledby="ml-timeline-h">
