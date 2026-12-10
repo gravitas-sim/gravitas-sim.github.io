@@ -496,7 +496,7 @@ One frame in `tools/build-adoption-pages.mjs` gives all 152 pages the same
 opening, and the same inline style block is the only place their look is set.
 
 - Investigation pages (146): the title, the lede and the investigation's own
-  Library picture beside them (from the wide-screen width up; the picture is
+  Library picture beside them (from 768 px up; the picture is
   decorative and loads lazily), then Start and Preview, the facts, a labelled
   "On this page" row of links to the headings below, "Hand it out" and
   "Instructor materials" (both with a primary action), then the long sections in
@@ -507,7 +507,7 @@ opening, and the same inline style block is the only place their look is set.
 - Find: the filters before the table, as before. Alignment: the same contents
   row, with the chapter numbers as links, before the 26 chapters. The adoption
   guide keeps its own contents list, now in the same row style.
-- The facts are a compact two-column list from 64 em wide and a stacked list
+- The facts are a compact two-column list from 901 px wide and a stacked list
   below it; the step list has a rule between steps so a long outline can be
   scanned, and each step's kind stays in words.
 
