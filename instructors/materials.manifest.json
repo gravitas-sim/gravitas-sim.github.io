@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 332,
-  "sourceDigest": "57a8ec9d0bc5493f9bd0fed1b9855c27a7dde1bdc47488138d4055d076e98609",
+  "sourceDigest": "1ef573642c49b27b9c3520a66d2495c02d19ac13ca47d4292023e154bef6c317",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -251,7 +251,7 @@
     "js/data/investigations/occurrence-sequence.js": "bd7769d335afd2abf9b1ad7e086291e44553a610823506c408fcc1697a95061f",
     "js/data/investigations/orbital-energy.js": "5586b5fa115644fe28d0c4ea2f4eb52027be14de1ebd1c3e808e81c92505ca73",
     "js/data/investigations/phases-and-eclipses.js": "2edf136f66fc639f6558edcee9284c1ecad6d40171c8a360dcc2deb2b821d51d",
-    "js/data/investigations/photometric-calibration-sequence.js": "a6bb7658e5817e2299cd2a772b911ec07eda8b9f5ac7964189876bde260ac9bf",
+    "js/data/investigations/photometric-calibration-sequence.js": "1e436642920e21436a73be286dfff3f9e95a2e8e01319e6c97b68df28b57bb64",
     "js/data/investigations/plan-a-night.js": "cbe766e3af867432c82ce4b441a40a68528e3cafebcb55dadb1ba860be5366b8",
     "js/data/investigations/planets-guides.js": "4ab2d8473f25cc18576c48c3bffbe0e0785e8a1b99440d1f2856db10e68b6825",
     "js/data/investigations/planets-sequence.js": "7a1a20346a7a75675b58aebb272745a16c5ee375bba7a50ccc845f580dbc1987",
@@ -359,5 +359,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "1f4531b3777e6fb9cc5d4af91c9e38891e101cfa12ed1aa06079609fdce6f003"
+  "contentDigest": "a5a7f4adbac791ebb2bc2a52616d49a04c4ec2e875343a2b4fe8b79671159b44"
 }
