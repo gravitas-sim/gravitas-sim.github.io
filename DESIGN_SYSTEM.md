@@ -537,7 +537,7 @@ frame changes (maintainer decision 2026-12-10, go with the recommendation;
 register row D-R4-491-01).
 
 **`/evaluation/` opens with its tasks.** After the lede and the "not yet used
-in a class" note come three task links (before you collect, give an
+in a class" note come three links for where to start (before you collect, give an
 instrument, export and analyse) and a contents list of all ten sections, in
 columns that fall to one on a phone. Tab presses and Enter from the top of the
 page to the first control of a section, before and after (identical at both
