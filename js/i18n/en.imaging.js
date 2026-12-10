@@ -113,6 +113,7 @@ export const EN_IMAGING = {
   'imgW.o.row.n': 'Epochs used',
   'imgW.o.row.span': 'Years covered',
   'imgW.o.row.period': 'Period',
+  'imgW.o.row.periodErr': 'Uncertainty of the period',
   'imgW.o.row.a': 'Semi-major axis',
   'imgW.o.row.e': 'Eccentricity',
   'imgW.o.row.i': 'Inclination',
@@ -175,6 +176,7 @@ export const EN_IMAGING = {
   'imgW.f.row.placed': 'Stars that were placed',
   'imgW.f.row.found': 'Of them, listed as a source',
   'imgW.f.row.missed': 'Of them, not listed',
+  'imgW.f.value.truthHidden': 'Hidden until the truth is switched on',
   'imgW.f.row.false': 'Sources that are not a star that was placed',
   'imgW.f.value.how':
     'The list is of what stands out of the noise at this threshold, not of what is there. The width is a circular Gaussian fitted to the six or so brightest clean stars: it is the width of this frame only, and it does not see a profile the model cannot draw',

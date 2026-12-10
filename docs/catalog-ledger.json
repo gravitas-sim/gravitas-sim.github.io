@@ -622,9 +622,11 @@
         "js/data/investigations/a-binary-stars-orbit.js",
         "js/data/investigations/depth/a-binary-stars-orbit.js",
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -632,11 +634,11 @@
         "js/data/investigations/depth/es/a-binary-stars-orbit.js",
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/es/a-binary-stars-orbit.js",
-        "js/data/investigations/es/measurement-sequence.js"
+        "js/data/investigations/es/measurement-images.js"
       ],
       "instrument_files": ["js/imagingWidgets.js"],
-      "depths": { "core": 9, "quantitative": 2, "advanced": 3 },
-      "spanish_steps": { "core": 9, "deeper": 5 },
+      "depths": { "core": 10, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 10, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-measuring", "position": 13 }],
       "courses": [],
@@ -645,22 +647,62 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student tries a circular and an elliptical orbit and raises the number of epochs on one set of positions, finding the refusals and how the period's uncertainty narrows, which a paragraph could not show.",
+        "Q2": "Each step names the control (Orbit model, Epochs used, Parallax) and the row to read; the hints point at where the panel says what is constrained, not what it says.",
+        "Q3": "The panel, the plot and the prose name the same period, semi-major axis, parallax and mass sum, with the frame (relative parallax) stated.",
+        "Q4": "Whether to expect a circle to fit (predicted first), which model to fit, which epoch count to trust for the period and why, and the parallax the mass sum is taken at; a count below eight is refused and an unreasoned choice is not credited.",
+        "Q5": "Quantitative: the cubic check by hand and a nearer star (a 20 percent parallax error doubles the mass); advanced: the student's own period uncertainties at 8 and 12 epochs give their ratio, the node and the reference frame stay questions."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or placeholder holds a numeral; the instrument opens away from every answer.",
+        "L2": "FIXED: predict-the-circle opens at six epochs (no fit shown); the circle step opens on a different refusal; the three-counts step opens on the circular model at six epochs.",
+        "L3": "FIXED: the prediction of the circle's chi-square is asked before any fit is shown; the 13.3 year period is gone from the options.",
+        "L4": "FIXED: the hints of the circle and mass steps point at where the panel says what is constrained; the refusal below eight epochs is found, not announced.",
+        "L5": "HOLDS."
+      },
+      "task_rule_items": [
+        "T1: the chi-square of the circle, the periods and their uncertainties, the axis, the parallax and the mass sum are taken from the panel with their provenance.",
+        "T2: the prediction of the circle's chi-square returns beside the one the student read (evidence and compare on what-the-refusal-says).",
+        "T4: no second case; the lesson is one binary. A transfer is recorded as not available (one set of positions).",
+        "T5: feedback for every wrong option of predict-the-circle and what-the-refusal-says."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "FOCUSED: the tool only displayed a fit and a refusal; now the student predicts a circle's chi-square first, reads it from the refusal, raises the epochs through 8, 10 and 12 and says which count to trust. a-nearer-star is kept. Deferred for the maintainer: choosing which epochs to use (clustered in one season against spread over a year) would need a control the instrument does not have, so it is not built. K1 form A, K2 (tool.start), K3 (evidence and compare), K7 quiet canvas. register D-R4-404-04 to -06.",
+      "step_revisions": [
+        {
+          "sid": "predict-the-shape",
+          "change": "REVISE: retired, successor predict-the-circle (will a circle fit, and with what chi-square, held)."
+        },
+        {
+          "sid": "a-circle-first",
+          "change": "REVISE: retired, successor what-the-refusal-says (after a-circle-tried; the printed 13.3 year period is gone)."
+        },
+        {
+          "sid": "the-elliptical-fit",
+          "change": "REVISE: retired, successor the-orbit-at-three-counts (period and uncertainty at 8, 10 and 12 epochs from a refusal)."
+        },
+        {
+          "sid": "six-epochs",
+          "change": "REVISE: retired, successor the-orbit-at-three-counts (the refusal below eight epochs is found)."
+        },
+        {
+          "sid": "the-mass-sum",
+          "change": "REVISE: retired, successor the-mass-of-the-pair (the axis, period, parallax and mass sum are taken, the interval read in the panel)."
+        },
+        {
+          "sid": "which-count-to-trust, a-circle-tried",
+          "change": "INSERT: the student says which count to trust and why; the circle's chi-square is read from the refusal."
+        },
+        {
+          "sid": "eight-epochs",
+          "change": "REWORD: the factor is taken from the student's own two uncertainties."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "3b157495195012dfed63d46955326c998d2a1b77347a10f856628f2271082712"
     },
     {
       "id": "investigation:a-lens-passing-by",
@@ -1781,9 +1823,11 @@
         "js/data/investigations/craters-by-size.js",
         "js/data/investigations/depth/craters-by-size.js",
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -1791,6 +1835,7 @@
         "js/data/investigations/depth/es/craters-by-size.js",
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/es/craters-by-size.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js"
       ],
       "instrument_files": ["js/craterWidgets.js"],
@@ -1853,7 +1898,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "1c0eba925fd06cc757243bdf3f4465bbb6fb31ea001ec0e2cba69242ae213870"
+      "hash": "0322701316e8c211a87b2b777d8149b312b0f42cdfd9c917cfc9a80121f9d314"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -3054,10 +3099,12 @@
       "source": [
         "js/data/investigations/depth/how-far-is-that-star.js",
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/how-far-is-that-star.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js"
       ],
@@ -3065,7 +3112,7 @@
         "js/data/investigations/depth/es/how-far-is-that-star.js",
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/es/how-far-is-that-star.js",
-        "js/data/investigations/es/measurement-sequence.js"
+        "js/data/investigations/es/measurement-images.js"
       ],
       "instrument_files": ["js/imagingWidgets.js"],
       "depths": { "core": 10, "quantitative": 3, "advanced": 3 },
@@ -3082,22 +3129,57 @@
         "register": ["D-R10-72"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds how a star's two-epoch shift, a straight line and a parallax with motion differ on one set of fourteen positions, and the fewest epochs that give a parallax, which a paragraph could not show.",
+        "Q2": "Each step names the control (What to fit, Epochs used) and the row to read; the instrument opens away from the state a step asks for and a refusal is found, not announced.",
+        "Q3": "The panel, the table and the prose name the same relative parallax, chi-square and distance; the zero point is named as an assumption, never measured.",
+        "Q4": "What to fit, and how many epochs to give it: the lowest count that gives a parallax is found by raising the count from a refusal; stopping early or too late is told in words.",
+        "Q5": "Quantitative: the share of the parallax that is its uncertainty, and the widening at the student's fewest count; advanced: which way a stated zero point moves the distance, asked before the corrected distance is shown, and what the interval leaves out."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or placeholder holds a numeral; the instrument opens away from every answer.",
+        "L2": "FIXED: each measure step declares an instrument start (a different fit or count), including a refusal for the fewest-epochs step.",
+        "L3": "FIXED: predict-a-straight-line no longer hints at the loop's size.",
+        "L4": "FIXED: the hint of predict-a-straight-line and the new fewest-epochs step point at where the panel reports its status, not what it says; what-the-interval-says no longer prints the interval before it is read; which-way-does-it-move no longer states the corrected distance before the question.",
+        "L5": "HOLDS."
+      },
+      "task_rule_items": [
+        "T1: the shift, chi-square, parallax and distance are taken from the panel with their provenance; the uncertainty stays typed, as no readout row holds it alone.",
+        "T4: no second case; the lesson is one star. A transfer is recorded as not available (one frame of one star).",
+        "T5: feedback unchanged for the existing wrong options; how-many-sigma is retired for the-parallax-error-share, a number the panel does not print."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish, no new structure. Pattern recorded: 'a two-epoch shift gives no distance; the straight line is rejected by chi-square; the truth is withheld until the end'. six-epochs becomes fewest-epochs (REVISE: the student raises Epochs used from a refusal and records the fewest that give a parallax); how-many-sigma becomes the-parallax-error-share. K1 form A (reading capture with its provenance), K2 (tool.start), K7 quiet canvas. register D-R4-404-01 to -03.",
+      "step_revisions": [
+        {
+          "sid": "six-epochs",
+          "change": "REVISE: retired, successor fewest-epochs (a measure step that finds the fewest epochs that give a parallax, from a refusal)."
+        },
+        {
+          "sid": "how-many-sigma",
+          "change": "REVISE: retired, successor the-parallax-error-share (the share of the parallax that is its uncertainty, which the panel does not print)."
+        },
+        {
+          "sid": "predict-a-straight-line",
+          "change": "REWORD: the hint points at the panel's Chi-square and Residuals rows and no longer states the size of the loop."
+        },
+        {
+          "sid": "what-the-interval-says",
+          "change": "REWORD: the interval and the uncertainty are read from the panel, not printed; options carry no numbers."
+        },
+        {
+          "sid": "which-way-does-it-move",
+          "change": "REWORD: the direction is not stated before the question; the options say larger or smaller."
+        },
+        {
+          "sid": "the-shift, a-straight-line-fails, the-parallax, a-zero-point",
+          "change": "REWORD: values are taken from the panel with their provenance; each instrument opens away from its answer."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "c3ac2552be83f35747dc125de3edbbf36beea987df713572370d1334ca953aaa"
     },
     {
       "id": "investigation:how-fast-does-it-spin",
@@ -4818,6 +4900,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/measuring-the-moon.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/measuring-the-moon.js"
       ],
@@ -4928,7 +5011,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "97343698cdee7be9f97c15d333b37a1a05d0b790ed7e9e0cd514d333e643e915",
+      "hash": "84eaaf67a7b653ebf6a24b5067c84131d0dce883d862fccebfcfc0d1cf0a8ab0",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -9933,10 +10016,12 @@
       "title": "What a Crater Diameter Is Worth",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-a-crater-diameter-is-worth.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-a-crater-diameter-is-worth.js"
@@ -9944,6 +10029,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-a-crater-diameter-is-worth.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-a-crater-diameter-is-worth.js"
       ],
@@ -10004,7 +10090,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "4cbeb151ddd6c4a39c2a799e599caf575a2b98a430fdce6fa6bbac53cbb84062"
+      "hash": "b93ce246cbeae1875557acfd30b4eafba86d95315c35d7c1bf9e6483c063f3d8"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -10143,10 +10229,12 @@
       "title": "What Does ± Claim?",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-does-plus-minus-claim.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-does-plus-minus-claim.js"
@@ -10154,6 +10242,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-does-plus-minus-claim.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-does-plus-minus-claim.js"
       ],
@@ -10208,7 +10297,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "375252804bfd8c5580c113779ce42cc6d73bb2117115fa32e0ed667ae605059a"
+      "hash": "fa4559b453ec3e13f73ccbe11a39916ff459b5cd43bb97f3293878a3452ace1c"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -10374,10 +10463,12 @@
       "title": "What Is a Measurement?",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-is-a-measurement.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-is-a-measurement.js"
@@ -10385,6 +10476,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-is-a-measurement.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/what-is-a-measurement.js"
       ],
@@ -10465,7 +10557,7 @@
       ],
       "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": "6046a80ae71d6f1b8dff1ce0c61563a07d06704aaa7968d2d583b4ffe024cb02"
+      "hash": "5653f6a15dc3fa8ca9ea93b49cbbef946e5219d2b322ef0df6ea8d55da3eace3"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -10474,10 +10566,12 @@
       "title": "What Is in This Field?",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/what-is-in-this-field.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/what-is-in-this-field.js"
@@ -10485,12 +10579,12 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/what-is-in-this-field.js",
-        "js/data/investigations/es/measurement-sequence.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/what-is-in-this-field.js"
       ],
       "instrument_files": ["js/imagingWidgets.js"],
-      "depths": { "core": 10, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 10, "deeper": 5 },
+      "depths": { "core": 12, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 12, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 14 },
@@ -10512,22 +10606,54 @@
           "note": "Spanish text not read by a fluent reader"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student lowers a detector's threshold on one synthetic frame, counts with the truth switched on which new entries are noise, and reads a completeness curve, none of which a paragraph could show.",
+        "Q2": "Each step names the control (Threshold, Placed stars, Width of added stars) and the row to read; the instrument opens away from the state a step asks for.",
+        "Q3": "The panel, the curve and the prose name the same sources, flags, widths and magnitudes; instrumental magnitudes and the synthetic frame are stated.",
+        "Q4": "Which threshold to search at, how many of the new sources are noise (estimated first), and which width the added stars need: a threshold that is too low costs noise, a width that is not the frame's gives another curve.",
+        "Q5": "Quantitative: the three-sigma curve and the different search; the curve against the field's own stars, an average against one draw. Advanced: stars of the wrong width, and what a curve needs."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or placeholder holds a numeral; the instrument opens away from every answer.",
+        "L2": "FIXED: how-many-sources opens at 3 sigma, the width step at 2.5 sigma, the curve steps at another width; the truth rows say they are hidden.",
+        "L3": "FIXED: the mechanism ('almost nothing but a star stands that far out of the noise') is no longer in the because of predict-the-list, so the noise estimate at 2.5 sigma is asked before it is stated.",
+        "L4": "FIXED: how-faint no longer prints curve values in its options; its body no longer states that a curve answers a question for one number; the recap lists what the student found.",
+        "L5": "HOLDS: the truth rows hold a sentence, not a count, while the truth is hidden."
+      },
+      "task_rule_items": [
+        "T1: the counts, widths, bin shares and crossings are taken from the panel with their provenance.",
+        "T2: the estimate of how many new sources are noise returns beside the student's own count (evidence and compare on what-a-list-cannot-say).",
+        "T4: no second field; the lesson is one frame. Recorded as not available.",
+        "T5: feedback for every wrong option of what-a-list-cannot-say and the existing questions; the text of why-the-width and how-faint refers only to controls a core student sees."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish. Pattern recorded: 'a source list is what stands out of noise at a threshold; a question wanting one number gets a curve'. lower-the-threshold becomes count-the-noise after a held estimate of how many of the 14 sources added at 2.5 sigma are noise. 27.2 against 30 (the-curve-and-the-field): verified on the instrument, 27.2 is the sum over the forty field stars of the curve's chance, measured on 240 added stars at random places, and 30 is one search of one frame (all thirty real stars, none noise), so the curve is an average and the field one draw; the text now says so. K1 form A, K2, K3, K7 quiet canvas. register D-R4-404-07 to -09.",
+      "step_revisions": [
+        {
+          "sid": "lower-the-threshold",
+          "change": "REVISE: retired, successor count-the-noise (after the held estimate predict-the-noise; reads the count with the truth switched on)."
+        },
+        {
+          "sid": "predict-the-noise, what-a-list-cannot-say",
+          "change": "INSERT: an estimate of how many of the 14 new sources are noise, and the reveal that sets it beside the student's own count."
+        },
+        {
+          "sid": "how-faint",
+          "change": "REWORD: no curve values in the options; the body no longer states the pattern."
+        },
+        {
+          "sid": "why-the-width, how-faint, predict-the-list",
+          "change": "REWORD: misconception text and the because of predict-the-list no longer point at steps or mechanisms a core student has not met."
+        },
+        {
+          "sid": "the-curve-and-the-field",
+          "change": "REWORD: says the curve is an average and one field is one draw."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "8277ea491d61390d034f36225b76e93b9fd38ca15f77e2e8d64c4b7a8ffe5262"
     },
     {
       "id": "investigation:what-is-it-made-of",
@@ -10826,10 +10952,12 @@
       "title": "When the Method Must Refuse",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/when-the-method-must-refuse.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/when-the-method-must-refuse.js"
@@ -10837,6 +10965,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/when-the-method-must-refuse.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/when-the-method-must-refuse.js"
       ],
@@ -10891,7 +11020,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "d2f9f35563a013962290c276c87578bb52b635f27e56c034e3fd9c2a44a6a490"
+      "hash": "dea765ca5ef0722aee4528d481c4d2bd2da9ca20b142834b4fc65cc20797e661"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -11166,10 +11295,12 @@
       "title": "Which Surface Is Older?",
       "source": [
         "js/data/investigations/depth/measurement-claims.js",
+        "js/data/investigations/depth/measurement-images.js",
         "js/data/investigations/depth/measurement-sequence.js",
         "js/data/investigations/depth/measuring-the-moon.js",
         "js/data/investigations/depth/which-surface-is-older.js",
         "js/data/investigations/measurement-claims.js",
+        "js/data/investigations/measurement-images.js",
         "js/data/investigations/measurement-sequence.js",
         "js/data/investigations/measuring-the-moon.js",
         "js/data/investigations/which-surface-is-older.js"
@@ -11177,6 +11308,7 @@
       "shadows": [
         "js/data/investigations/depth/es/measurement-sequence.js",
         "js/data/investigations/depth/es/which-surface-is-older.js",
+        "js/data/investigations/es/measurement-images.js",
         "js/data/investigations/es/measurement-sequence.js",
         "js/data/investigations/es/which-surface-is-older.js"
       ],
@@ -11242,7 +11374,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2f9a1fe226be2891de982274d6b31b743b1acdc04981753494f9c46195066c9d"
+      "hash": "49ea7ea2213dc04ec8003ee0d68168bd8979b4cba784aa288aee652ffdc8e328"
     },
     {
       "id": "investigation:who-gets-counted",

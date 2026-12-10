@@ -3,27 +3,40 @@
  "static": {
   "en": {
    "units": [
-    ["steps.the-elliptical-fit.fields.0.unit","yr"],
-    ["steps.the-elliptical-fit.fields.1.unit","arcsec"],
-    ["steps.the-elliptical-fit.fields.2.unit",""],
+    ["steps.a-circle-tried.fields.0.unit",""],
+    ["steps.the-orbit-at-three-counts.fields.0.unit","yr"],
+    ["steps.the-orbit-at-three-counts.fields.1.unit","yr"],
+    ["steps.the-orbit-at-three-counts.fields.2.unit","yr"],
+    ["steps.the-orbit-at-three-counts.fields.3.unit","yr"],
+    ["steps.the-orbit-at-three-counts.fields.4.unit","yr"],
+    ["steps.the-orbit-at-three-counts.fields.5.unit","yr"],
     ["steps.from-arcseconds-to-au.unit","AU"],
-    ["steps.the-mass-sum.fields.0.unit","M_sun"],
-    ["steps.the-mass-sum.fields.1.unit","M_sun"],
-    ["steps.the-mass-sum.fields.2.unit","M_sun"],
+    ["steps.the-mass-of-the-pair.fields.0.unit","arcsec"],
+    ["steps.the-mass-of-the-pair.fields.1.unit","yr"],
+    ["steps.the-mass-of-the-pair.fields.2.unit","mas"],
+    ["steps.the-mass-of-the-pair.fields.3.unit","M_sun"],
     ["steps.the-mass-by-hand.unit","M_sun"],
     ["steps.a-nearer-star.unit","M_sun"],
     ["steps.eight-epochs.unit",""]
    ],
    "numbered": [
-    ["steps.the-mass-sum.fields.1.label","Mass sum, low end of the 68 percent interval"],
-    ["steps.the-mass-sum.fields.2.label","Mass sum, high end of the 68 percent interval"]
+    ["steps.the-orbit-at-three-counts.fields.0.label","Period, 8 epochs"],
+    ["steps.the-orbit-at-three-counts.fields.1.label","Uncertainty of the period, 8 epochs"],
+    ["steps.the-orbit-at-three-counts.fields.2.label","Period, 10 epochs"],
+    ["steps.the-orbit-at-three-counts.fields.3.label","Uncertainty of the period, 10 epochs"],
+    ["steps.the-orbit-at-three-counts.fields.4.label","Period, 12 epochs"],
+    ["steps.the-orbit-at-three-counts.fields.5.label","Uncertainty of the period, 12 epochs"]
    ]
   },
   "es": {
    "units": [],
    "numbered": [
-    ["steps.the-mass-sum.fields.1.label","Suma de masas, extremo bajo del intervalo del 68 por ciento"],
-    ["steps.the-mass-sum.fields.2.label","Suma de masas, extremo alto del intervalo del 68 por ciento"]
+    ["steps.the-orbit-at-three-counts.fields.0.label","Período, 8 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.1.label","Incertidumbre del período, 8 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.2.label","Período, 10 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.3.label","Incertidumbre del período, 10 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.4.label","Período, 12 épocas"],
+    ["steps.the-orbit-at-three-counts.fields.5.label","Incertidumbre del período, 12 épocas"]
    ]
   }
  },
@@ -59,11 +72,14 @@
  "precision": [],
  "steps": {
   "en": {
-   "the-elliptical-fit": {
-    "validate": {"calls":242,"distinct":2,"digest":"5d6df1e19fcb6a4b","samples":[null,{"level":"error","message":"Choose the elliptical orbit with 12 epochs, then read “Period”, “Semi-major axis” and “Eccentricity”."}]}
+   "a-circle-tried": {
+    "validate": {"calls":97,"distinct":2,"digest":"4f22c181eb78ca1b","samples":[null,{"level":"error","message":"Set “Orbit model” to circular with 12 epochs, then read the chi-square in the panel’s refusal."}]}
    },
-   "the-mass-sum": {
-    "validate": {"calls":242,"distinct":2,"digest":"587fda1741ec389c","samples":[null,{"level":"error","message":"Use the elliptical orbit with 12 epochs and the parallax at 100 mas, then read “Mass sum” and its 68 percent interval."}]}
+   "the-orbit-at-three-counts": {
+    "validate": {"calls":242,"distinct":2,"digest":"d89f531168c982f4","samples":[null,{"level":"error","message":"Choose the elliptical orbit, set “Epochs used” to 8, 10 and 12 in turn, and take “Period” and “Uncertainty of the period” at each count."}]}
+   },
+   "the-mass-of-the-pair": {
+    "validate": {"calls":242,"distinct":2,"digest":"ec6c776ba9bbddfa","samples":[null,{"level":"error","message":"Set “Parallax” to 100 mas, then take “Parallax used” and “Mass sum” again."}]}
    }
   },
   "es": "same"

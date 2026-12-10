@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1574 steps: 936 steps
+Across 120 investigations and 1577 steps: 907 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1022 show a prescribed model result, 149 draw
-on a stored dataset, 899 put a self-contained panel beside the text,
-413 keep something, and 100 are prose.
-Of 227 prediction loops, 226 are returned to,
-223 produce a measurement before they are answered, and
+running integration, 1025 show a prescribed model result, 149 draw
+on a stored dataset, 902 put a self-contained panel beside the text,
+415 keep something, and 100 are prose.
+Of 228 prediction loops, 227 are returned to,
+224 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-222 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 595; 946 state none.
+223 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 627; 917 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -949,29 +949,31 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 595;
 
 ## How Far Is That Star? (`how-far-is-that-star`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** star-parallax.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-shift → the-shift → the-shift; predict-a-straight-line → a-straight-line-fails, the-parallax, what-the-interval-says, six-epochs, say-what-relative-means, what-you-worked-out → a-straight-line-fails.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-shift → the-shift → the-shift; predict-a-straight-line → a-straight-line-fails, the-parallax, what-the-interval-says, fewest-epochs, say-what-relative-means, what-you-worked-out → a-straight-line-fails.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:star-parallax`, control star-parallax/fit, measures the chi-square of a fit to fourteen positions of one star: enormous for a straight line that leaves the parallax out, near its degrees of freedom once the parallax is in, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## A Binary Star’s Orbit (`a-binary-stars-orbit`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, choose-an-option, record-values, answer-in-words.
-- **Objects the steps declare:** star.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option, answer-in-words.
+- **Objects the steps declare:** none.
 - **Instruments:** binary-orbit.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-shape → a-circle-first, the-elliptical-fit, from-arcseconds-to-au, the-mass-sum, six-epochs, say-what-the-sum-needs, what-you-worked-out → a-circle-first.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-circle → a-circle-tried, what-the-refusal-says, the-orbit-at-three-counts, which-count-to-trust, from-arcseconds-to-au, the-mass-of-the-pair, say-what-the-sum-needs, what-you-worked-out → what-the-refusal-says.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:binary-orbit`, control binary-orbit/plx, measures the mass sum of a visual binary from its fitted orbit, which goes as the cube of the distance and so as the inverse cube of the parallax, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1022,15 +1024,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 595;
 
 ## What Is in This Field? (`what-is-in-this-field`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Steps:** 12. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 12 prescribed model, 0 stored dataset, 12 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, commit-a-prediction, record-values, read-a-prediction-prompt-that-collects-nothing, choose-an-option.
+- **Objects the steps declare:** none.
 - **Instruments:** field-sources, field-completeness.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-list → how-many-sources, lower-the-threshold, the-width, why-the-width, one-magnitude, the-curve, how-faint, what-you-worked-out → how-many-sources.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-list → how-many-sources → how-many-sources; predict-the-noise → count-the-noise, what-a-list-cannot-say, the-width, why-the-width, one-magnitude, the-curve, how-faint, what-you-worked-out → what-a-list-cannot-say.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:field-sources`, control field-sources/sigma, measures the sources a detector lists in one synthetic frame of forty stars as its threshold falls: 30 at 4 sigma, none of them noise, and 44 at 2.5 sigma, seven of them only noise, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
