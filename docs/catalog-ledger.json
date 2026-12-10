@@ -1646,7 +1646,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "db312000ade5251e642d87847cdad3495af91cf00ed0697f8e105dc2a0c9ceb9"
+      "hash": "275abc6f74de3736c6b17394e088923c5c4521c3789e7487515e371898fc9c67"
     },
     {
       "id": "investigation:color-and-temperature",
@@ -5356,7 +5356,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "eaebc8a5231cebb17381d39890294dddeb42c79198dd5ac80bb8cfbcf05f2f17",
+      "hash": "dbb055a30fd799e160c95b6bdfa0b26c7e26bbd13c20003f1ce56223fa653e38",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the dark fraction a spread from the fits the light allows, rather than one number.",
@@ -8199,8 +8199,8 @@
         "js/data/investigations/es/the-rotating-disk.js"
       ],
       "instrument_files": ["js/galacticWidgets.js"],
-      "depths": { "core": 12, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 12, "deeper": 4 },
+      "depths": { "core": 14, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 14, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 1 }],
       "courses": [
@@ -8211,29 +8211,101 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student finds, by switching the weighting, that counting every star alike hides the double wave in the same data, tries a stars-only fit by hand and meets the disk's bound, and judges a reduced chi-square above 1 for themselves; a paragraph could not show that the bound is what makes the stars-only fit fail or let the student fail to beat the best fit by hand.",
+        "Q2": "The shape prediction shows no instrument; the instrument opens at the fit that fails, the curve opens on the sliders and the best fits are chosen, and each step names its control (the weighting, the model parameters, the four sliders) and what to take; the instrument's own rows no longer state why the weighting matters or how A − B becomes a speed before the questions that ask.",
+        "Q3": "Plot, list, step and prose name the same Oort constants, reduced chi-square, disk mass and speed at 8.3 kpc; the points the lesson says the fit uses are the 15 between 2.6 and 18.6 kpc the model uses (the lesson said 2 to 25 kpc); every number quoted is the model's (tests/galacticInvestigations.test.js).",
+        "Q4": "The student decides which weighting gives a curve that follows the points (the all-alike fit is named in words), how to move the disk mass and scale length with the halo at zero (a halo left on, a disk heavier than the bound and the opening guess are each refused), whether a reduced chi-square above 1 is good enough, and, deeper, which two radii to read the speed at and how light a disk to try; each can be made badly.",
+        "Q5": "Quantitative: the mass inside two radii the student chooses, worked out by the page, and whether it should still be growing (a model check, not a division). Advanced: the halo's share under the best-fit disk and under a lighter disk the student fits by hand, and what range to report; why the disk is bounded is kept. The arithmetic steps were retired."
+      },
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads. The fields the student takes from the list carry no `want` at all where the value is the student's own choice (the two samples, the lighter disk).",
+        "L2": "HOLDS: measure-a-and-b opens with every star counted alike, fit-by-hand opens at the sliders' guess (reduced χ² above the step's own ceiling), and the best-fit steps open at the sliders, so none opens on the answer (tools/authoring/neutralStart.mjs reports no opens-at-answer finding).",
+        "L3": "HOLDS for the two predictions: the first step no longer shows the instrument or says how the bins look, the shape prediction shows no instrument, and the instrument's rows no longer give the reason the weighting matters or the formula (A − B) × 8.3 kpc before the questions that ask for them. The first hint of the shape prediction no longer states that opposite longitudes match. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS: the best-fit values (50, 8, 4.8, 254, 270) appear only in confirmations after the readings and in the closing step; no hint gives a value; the hand-fit step does not state the best fit's reduced χ².",
+        "L5": "HOLDS: the generated description of the plot is unchanged; the evidence box and the instructor text show the answers only after the reveal and to the instructor."
+      },
+      "task_rule_items": [
+        "T1: A and B, the reduced chi-squares, the disk mass, the halo speed, the speed at 8.3 kpc and the halo shares are taken from the list by a press (K1, with the controls recorded); the speed minus 244, the two masses and the halo shares' difference are worked out by the page or left to the student's inference.",
+        "T2: the shape prediction returns at the first reading of A and B; the stars-only prediction returns at the best fit beside the student's own hand fit (K3).",
+        "T3: the weighting is changed with the rest held; the hand fit changes two sliders with the halo at zero.",
+        "T4: the lighter disk in the deeper steps is a case the lesson has not worked, fitted by hand and then compared.",
+        "T5: authored feedback on the all-alike fit (both fields), a halo left on, a disk above the bound, the wrong fit setting, a unit slip for A − B, and the two wrong readings of a reduced chi-square above 1.",
+        "T6: the instrument is the central medium and the canvas behind it is quiet (K7); the placeholder stars are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED. The shape prediction shows no instrument until its reveal, the reading steps no longer copy a printed number, the student judges the fit, and the lesson says the 15 points the fit uses span 2.6 to 18.6 kpc, not 2 to 25 (register D-R4-398-06 to 10). Six steps were retired with successors, so the task is REVISED. Core grows from 12 to 14 steps (a hand fit and a verdict were added); the stated time band 25-40 min is left as it is and the maintainer is asked whether it should read 30-45. The open item D-R10-235-06 (the asymmetric-drift limit of the Oort fit stated nowhere a student reads) is met by the confirmation of measure-a-and-b, which already says the lag of the older stars can shift A by about 2 km/s/kpc; that text is kept. `fit` 0 reads the sliders: confirmed in the code (js/galacticWidgets.js diskView) and in the browser (the hand-fit step takes the reduced chi-square of the student's own sliders). The where-the-halo-matters text and the 270 against 244 km/s wording of the earlier correction are kept. The student walk ran in a locally served browser at 1366x800 and 375x812 in English and Spanish by scripted clicks; there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED.",
+      "step_revisions": [
         {
-          "ref": "D-R10-235-06",
-          "owner": 398,
-          "note": "Asymmetric-drift limitation of the Oort fit is stated nowhere a student reads"
+          "sid": "predict-the-shape",
+          "change": "REVISED: retired to predict-the-wave, which shows no instrument; the hint no longer states the pattern."
+        },
+        {
+          "sid": "speed-at-the-sun",
+          "change": "REVISED: retired to what-v0-needs: the student says what the circular speed needs besides A − B."
+        },
+        {
+          "sid": "v0-by-hand",
+          "change": "RETIRED to what-v0-needs: the multiplication of printed numbers is dropped."
+        },
+        {
+          "sid": "fit-with-a-halo",
+          "change": "REVISED: retired to read-the-halo-fit: the reduced chi-square, the halo speed and the speed at 8.3 kpc are taken, and the page works out how far the speed overshoots 244 km/s."
+        },
+        {
+          "sid": "enclosed-mass",
+          "change": "REVISED: retired to mass-at-two-radii: two radii of the student's choice, with the mass worked out by the page."
+        },
+        {
+          "sid": "halo-share",
+          "change": "REVISED: retired to halo-share-two-disks: the halo's share under the best-fit disk and under a lighter disk the student fits by hand."
+        },
+        {
+          "sid": "fit-by-hand",
+          "change": "INSERTED: a stars-only fit by hand with the halo at zero and the disk under its bound."
+        },
+        {
+          "sid": "is-the-halo-fit-good",
+          "change": "INSERTED: whether a reduced chi-square above 1 is good enough."
+        },
+        {
+          "sid": "should-it-still-grow",
+          "change": "INSERTED (quantitative): whether the mass inside should still be growing where the speed is flat."
+        },
+        {
+          "sid": "halo-share-range",
+          "change": "INSERTED (advanced): what range of halo shares to report and what it is a range of."
+        },
+        {
+          "sid": "measure-a-and-b",
+          "change": "REWORDED: opens with every star counted alike; the student chooses the weighting and takes A and B."
+        },
+        {
+          "sid": "fit-stars-only",
+          "change": "REWORDED: opens at the sliders; takes the readings from the best fit and holds the student's hand fit beside the prediction."
+        },
+        {
+          "sid": "a-wave-in-the-proper-motions",
+          "change": "REWORDED: no instrument and no description of the picture before the shape is predicted."
+        },
+        {
+          "sid": "the-rotation-curve",
+          "change": "REWORDED: the points' range is the 15 the fit uses, 2.6 to 18.6 kpc; the four sliders are named."
+        },
+        {
+          "sid": "say-what-it-assumes",
+          "change": "REWORDED: also asks which assumption to change first and about the fitted speed at the Sun against 244 km/s."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: the curve is flat to about 19 kpc, the last point; returns to the opening question."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "66daba580b1dac497e9b20f74700af2ccc053ab4b4788b20fdda1d9a39ab7176"
     },
     {
       "id": "investigation:the-saturated-star",
@@ -8659,8 +8731,8 @@
         "js/data/investigations/es/the-suns-motion.js"
       ],
       "instrument_files": ["js/galacticWidgets.js"],
-      "depths": { "core": 10, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 10, "deeper": 5 },
+      "depths": { "core": 12, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 12, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 0 }],
       "courses": [
@@ -8672,22 +8744,92 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student reads the stars' mean from the plot and gives the Sun's motion as its opposite, chooses two samples of their own and sees the uncertainty fall with the number of stars, and finds by switching the frame control that two published ways of removing the stars' lag put the Sun's V several km/s apart; a paragraph could not show the size of that gap or let the student set it beside their own prediction.",
+        "Q2": "The sky map opens the lesson, the velocity plot opens at the step that reads the cross, each step names its control (the distance limit, the frame, the picture) and what to take; the two held predictions return beside the student's own readings at the step that answers them (K3), and the instrument's own note and frame row no longer state the relation or the lag before the questions that ask about them.",
+        "Q3": "Plot, list, step and caption name the same Sun's U, V and W against the stars' mean, in km/s; the cross is the stars' mean and the Sun's motion is minus it; the numbers the lesson quotes are solarFacts' at 100 pc and 1,000 pc (tests/galacticInvestigations.test.js); the apex check found the lesson's 20 and 49 degrees correct (see the reason).",
+        "Q4": "The student decides the sign (a stars' sign or the wrong axis side is refused in words), which frame to take V in (a reading in the wrong frame is sent back to the control), which two limits to compare (a sample of a few dozen stars, two samples of nearly the same size, or the larger sample first are each refused), and which sample to trust; each can be made badly.",
+        "Q5": "Quantitative: the student checks the ratio of their own two uncertainties against the square root of their own star counts (an inference about their own error bar, not a division of supplied numbers). Advanced: the report sentence that changes between the two frames, and what sample could settle the choice (the repository-file citation was removed). The three arithmetic steps were retired."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads. The fields the student takes from the list carry no `want` at all where the value is the student's own choice (the two samples, the lighter disk).",
+        "L2": "HOLDS: read-the-mean-cross opens at 250 pc in the Schönrich frame, read-both-frames at 250 pc in the mean-of-stars frame and choose-two-samples at 250 pc, so none opens on the answer (tools/authoring/neutralStart.mjs reports no opens-at-answer finding); the first two steps and both predictions open on the sky map, where the stars' mean is not drawn.",
+        "L3": "HOLDS for the two predictions: the instrument's note no longer says the Sun's motion is minus the stars' mean and its frame row no longer says the stars lag the Galaxy's rotation (both stated before a question that asks for them); the frame prediction gives the Strömberg lag as a row to read and the adopted value only as adopted, with no number. Not walked in order as a student against every earlier tip.",
+        "L4": "HOLDS: no V value or gap is stated before the step that takes it (the-lsr-problem follows read-both-frames and no longer prints 4, 12.24 or 8 km/s); the first hint rungs locate controls and rows. The step feedback names the slip, never the value.",
+        "L5": "HOLDS: the generated description of the velocity plot and the sky map is unchanged; the evidence box and the instructor text show the answers only after the reveal and to the instructor."
+      },
+      "task_rule_items": [
+        "T1: the Sun's U, V and W, the two uncertainties and counts and the two frame values are taken from the list by a press (K1, with the controls recorded); the speed and the gap are worked out by the page; the cross is read from the plot, not retyped.",
+        "T2: both held predictions (the mean's direction, which frame lowers V more) return at the next step beside the student's own readings (K3).",
+        "T3: the two-sample step changes the distance limit and holds the frame; the frame step changes the frame and holds the limit at 100 pc.",
+        "T4: not required: the lesson is a single measurement worked in three views; the apex step is the check against a second view.",
+        "T5: authored feedback on the stars' sign (three fields), the cross read with the wrong sign, a reading in the wrong frame, the mean-of-stars value entered as a frame value, and each bad sample choice; other choice steps carry the misconceptions they had.",
+        "T6: the instrument's own picture is the picture (K7 quiet); the placeholder stars are gone."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED. Three measure steps no longer copy a printed number and the lag arithmetic is gone (register D-R4-398-01 to 05). Seven steps were retired with successors (read-the-mean-cross, choose-two-samples, read-both-frames, size-your-error-bar, report-sentence; lag-arithmetic with none), so the task is REVISED. Core grows from 10 to 12 steps (a held frame prediction and a which-sample question were added); the stated time band 25-40 min is left as it is and the maintainer is asked whether it should read 30-45. APEX CHECK: the audit's diagnosis (apex of about 20 and 49 degrees against a misconception text saying 90 degrees) is REFUTED: the text says the apex lies between the center (0) and the direction of rotation (90), and the model gives l = 19.8 and 49.4 degrees at 100 pc; only the misconception text's numbers, which a wrong answer showed before the student read them, were removed. The student walk ran in a locally served browser at 1366x800 and 375x812 in English and Spanish by scripted clicks (the predictions, the sign and the readings); there was no keyboard-only walk and no real device, so the walk column stays NOT VERIFIED.",
+      "step_revisions": [
+        {
+          "sid": "measure-the-sun",
+          "change": "REVISED: retired to read-the-mean-cross: the student reads the cross, takes the Sun's U, V and W with the press and checks the signs; the instrument opens in another frame and limit."
+        },
+        {
+          "sid": "measure-farther",
+          "change": "REVISED: retired to choose-two-samples: two limits the student chooses, with U, its uncertainty and the count taken at each."
+        },
+        {
+          "sid": "record-both-frames",
+          "change": "REVISED: retired to read-both-frames, behind a held prediction; the gap is worked out by the page."
+        },
+        {
+          "sid": "speed-from-components",
+          "change": "REVISED: retired to read-the-mean-cross, where the page works out the speed."
+        },
+        {
+          "sid": "error-of-the-mean",
+          "change": "REVISED: retired to size-your-error-bar: the student checks the ratio of their own uncertainties against the square root of their own counts."
+        },
+        {
+          "sid": "lag-arithmetic",
+          "change": "RETIRED: no successor; the lag is a row of the list and the arithmetic on printed numbers is dropped."
+        },
+        {
+          "sid": "speed-two-frames",
+          "change": "REVISED: retired to report-sentence: the one report sentence that changes between frames."
+        },
+        {
+          "sid": "which-sample",
+          "change": "INSERTED: which sample to trust, and what the uncertainty does not include."
+        },
+        {
+          "sid": "predict-which-frame",
+          "change": "INSERTED: a held choice of which frame lowers V more, revealed at the-lsr-problem beside the two readings (K3)."
+        },
+        {
+          "sid": "the-lsr-problem",
+          "change": "REWORDED: follows the frame step; the two V values and the gap no longer appear in its body."
+        },
+        {
+          "sid": "what-would-settle-it",
+          "change": "REWORDED: the repository-note citation is removed; the choice and its answer are unchanged."
+        },
+        {
+          "sid": "where-is-the-apex",
+          "change": "REWORDED: the apex's movement is no longer stated in the body and the misconception text no longer prints the two longitudes."
+        },
+        {
+          "sid": "from-stars-to-velocities",
+          "change": "REWORDED: the placeholder stars are gone and the sky map is introduced."
+        },
+        {
+          "sid": "what-you-worked-out",
+          "change": "REWORDED: returns to the opening question and says what the next lesson takes further."
+        }
+      ],
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "a64e0741fc1881fc1127b7e1d63ba1dfe199431b5ab4d6b6fdb1bc366c80b481"
     },
     {
       "id": "investigation:the-suns-power",

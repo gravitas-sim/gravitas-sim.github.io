@@ -62,18 +62,18 @@ export default {
     'the-suns-motion': [
       {
         from: 'from-stars-to-velocities',
-        to: 'measure-the-sun',
-        text: 'Parallax, proper motion and radial velocity make a velocity in space. Students predict what a still crowd looks like from a moving Sun and measure the Sun’s U, V and W from Gaia stars within 100 pc.',
+        to: 'why-v-is-big',
+        text: 'Parallax, proper motion and radial velocity make a velocity in space. Students predict what a still crowd looks like from a moving Sun, read the stars’ mean from the plot and give the Sun’s U, V and W as its opposite.',
       },
       {
-        from: 'why-v-is-big',
-        to: 'measure-farther',
-        text: 'V is largest because the stars lag the Galaxy’s rotation; using more stars from farther away shrinks the error.',
+        from: 'choose-two-samples',
+        to: 'which-sample',
+        text: 'V is largest because the stars lag the Galaxy’s rotation. Students choose two sample sizes, take the Sun’s U and its uncertainty at each, and say which sample to trust.',
       },
       {
-        from: 'the-lsr-problem',
+        from: 'predict-which-frame',
         to: 'state-the-assumption',
-        text: 'Two published values for the Sun’s V against the LSR disagree by 8 km/s. Students record both, see the apex move, and write which they assume.',
+        text: 'Two published values for the Sun’s V against the LSR disagree. Students predict which moves V more, find the gap in their own readings, see the apex move, and write which they assume.',
       },
       {
         from: 'what-you-worked-out',
@@ -84,13 +84,13 @@ export default {
     'the-rotating-disk': [
       {
         from: 'a-wave-in-the-proper-motions',
-        to: 'speed-at-the-sun',
-        text: 'A double wave in longitude: students predict it, measure the Oort constants, see why the fit needs weights, and turn A − B into the Sun’s circular speed.',
+        to: 'what-v0-needs',
+        text: 'The shape of the proper motions along the plane: students predict it with no instrument on screen, take the Oort constants from the weighting they trust, see why the fit needs weights, and say what turns A − B into the Sun’s circular speed.',
       },
       {
         from: 'the-rotation-curve',
-        to: 'fit-with-a-halo',
-        text: 'The measured rotation curve against a model: stars and gas alone fit it badly, a halo ten times better.',
+        to: 'is-the-halo-fit-good',
+        text: 'The measured rotation curve against a model: students fit stars alone by hand, then let the instrument do it, add a halo, and judge whether a reduced chi-square above 1 is good enough.',
       },
       {
         from: 'where-the-halo-matters',
