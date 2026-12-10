@@ -444,6 +444,7 @@ const STYLE = `<style>
       @media (min-width: 901px) { .ad-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
       .ad-toc ul { display: flex; flex-wrap: wrap; gap: 0 var(--space-5); list-style: none; padding: 0; margin: 0 0 var(--space-4); }
       .ad-toc a { display: inline-block; padding: var(--space-3) 0; }
+      .ad-crumb a, main section li a { display: inline-block; min-height: 26px; line-height: 26px; }
       #outline-h ~ .ad-steps li { padding-bottom: var(--space-2); border-bottom: 1px solid var(--border-subtle); }
     </style>`;
 
