@@ -141,9 +141,11 @@ export const WHEN_THE_METHOD_MUST_REFUSE_DEEPER = {
     'the-99-percent-bound-by-hand': {
       title: 'Una cota del 99 por ciento, a mano',
       body: 'El perfil dibujó las líneas de una subida de 1 y de 3,84. Una afirmación más estricta pide un intervalo de dos lados del <strong>99 por ciento</strong>. Para masas por debajo del producto el mejor ajuste tiene la inclinación en su límite de 1, así que el chi cuadrado es ((m − 0,85) ÷ 0,06)². Un intervalo de dos lados del 99 por ciento es donde ha subido 6,63, que son 2,576 errores estándar.',
-      prompt: 'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
+      prompt:
+        'La masa más pequeña dentro de un intervalo del 99 por ciento, en masas de Júpiter',
       hints: ['Resta al producto 2,576 veces el error del producto.'],
-      worked: '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. Con la masa de prueba en 0,695, el instrumento da un chi cuadrado de 6,6, la subida que representa el intervalo. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
+      worked:
+        '0,85 − 2,576 × 0,06 = 0,85 − 0,1546 = 0,695 masas de Júpiter. Con la masa de prueba en 0,695, el instrumento da un chi cuadrado de 6,6, la subida que representa el intervalo. Una afirmación más estricta mueve la cota más abajo, y sigue sin haber cota superior, sea cual sea el nivel de confianza.',
       feedback: {
         close: 'Casi. La cota queda por debajo del producto, no por encima.',
         off: 'm = 0,85 − 2,576 × 0,06.',
@@ -270,7 +272,7 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
   steps: {
     'the-distance-by-hand': {
       title: 'La distancia a mano',
-      body: 'El ajuste da un paralaje relativo de 60,29 mas. Conviértelo en una distancia.',
+      body: 'Toma el paralaje relativo del panel con las 14 épocas. Conviértelo a mano en una distancia, en pársecs.',
       prompt: 'La distancia, 1 sobre el paralaje',
       hints: [
         'Un paralaje de p segundos de arco es una distancia de 1/p pársecs. Convierte antes los milisegundos de arco.',
@@ -284,26 +286,29 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
         off: '1000 ÷ 60,29.',
       },
     },
-    'how-many-sigma': {
-      title: 'Cuántas sigma',
-      body: 'Un paralaje solo es una medición cuando está bien por encima de su propia incertidumbre. El ajuste da 60,29 mas con una incertidumbre de 1,53 mas.',
-      prompt: 'El paralaje sobre su incertidumbre',
-      hints: ['Divide el paralaje entre su incertidumbre.'],
+    'the-parallax-error-share': {
+      title: 'Cuánto del paralaje es su incertidumbre',
+      body: 'Un paralaje solo es una medición cuando su incertidumbre es una parte pequeña de él. Con las 14 épocas, toma del panel el paralaje y su incertidumbre. El panel no da esta proporción.',
+      prompt: 'La incertidumbre como porcentaje del paralaje',
+      hints: [
+        'Divide la incertidumbre entre el paralaje y multiplica por 100.',
+      ],
       worked:
-        '60,29 ÷ 1,53 = 39,4, que la herramienta informa como 39,5 con los números sin redondear: un paralaje unas cuarenta veces su propio error, así que la distancia está bien determinada, a un 2,5 por ciento.',
+        '1,53 ÷ 60,29 = 0,0254, un 2,5 por ciento: el paralaje es unas cuarenta veces su propio error, así que la distancia está bien determinada, a un 2,5 por ciento. La misma proporción vale para la distancia, pues uno sobre un número lleva su error fraccionario.',
       feedback: {
-        close: 'Casi. El paralaje dividido entre su incertidumbre.',
+        close: 'Casi. La incertidumbre entre el paralaje, por 100.',
         'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: ambos están en milisegundos de arco.',
-        off: '60,29 ÷ 1,53.',
+          'Se pasa una potencia de diez: ambos están en milisegundos de arco, y la proporción es de unos pocos por ciento.',
+        off: '(incertidumbre ÷ paralaje) × 100.',
       },
     },
     'fewer-epochs-wider': {
       title: 'Menos épocas, una barra más ancha',
-      body: 'Pon <strong>Épocas usadas</strong> en 8, dejando paralaje y movimiento, y lee la incertidumbre del paralaje. Con las 14 épocas era de 1,53 mas.',
-      prompt: '¿Cuántas veces mayor es la incertidumbre con 8 épocas?',
+      body: 'Lee la incertidumbre del paralaje con las 14 épocas, luego pon <strong>Épocas usadas</strong> en el menor número que hallaste que da un paralaje, dejando paralaje y movimiento, y léela otra vez.',
+      prompt:
+        '¿Cuántas veces mayor es la incertidumbre con ese número de épocas?',
       hints: [
-        'La incertidumbre con 8 épocas, dividida entre la incertidumbre con las 14 épocas.',
+        'La incertidumbre con tu menor número, dividida entre la incertidumbre con las 14 épocas.',
       ],
       worked:
         'Unos 2,25 ÷ 1,53 = 1,47. Ocho épocas son lo mínimo que acepta la herramienta, y cubren solo 1,03 años, así que el paralaje se conoce a 2,25 mas y la distancia a un 4 por ciento en lugar de a un 2,5.',
@@ -324,14 +329,14 @@ export const HOW_FAR_IS_THAT_STAR_DEEPER = {
     },
     'which-way-does-it-move': {
       title: 'Hacia dónde se mueve la distancia',
-      body: 'Frente a la distancia del paralaje relativo, 16,59 pc, la corregida es de 16,32 pc.',
+      body: 'Activa y desactiva la corrección y compara la distancia que da el panel para el paralaje relativo con la que da para el absoluto.',
       prompt:
-        '¿Por qué es demasiado grande la distancia del paralaje relativo, si las estrellas de referencia tienen paralaje?',
+        '¿Hacia dónde mueve la corrección la distancia, y por qué, si las estrellas de referencia tienen paralaje propio?',
       options: [
-        'Las estrellas de referencia están más cerca que la estrella, así que bajan su paralaje',
-        'El paralaje de la estrella se mide frente a estrellas que tienen un pequeño paralaje propio, así que el paralaje relativo es la diferencia y es demasiado pequeño, y uno sobre él es demasiado grande',
-        'Un paralaje relativo es siempre mayor que el absoluto',
-        'Nada: la distancia es la misma en cualquier marco',
+        'Mayor: las estrellas de referencia están más cerca que la estrella, así que bajan su paralaje',
+        'Menor: el paralaje de la estrella se mide frente a estrellas que tienen un pequeño paralaje propio, así que el paralaje relativo es la diferencia y es demasiado pequeño, y uno sobre él es demasiado grande',
+        'Mayor: un paralaje relativo es siempre mayor que el absoluto',
+        'No se mueve: la distancia es la misma en cualquier marco',
       ],
       misconceptions: [
         {
@@ -362,7 +367,7 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
   steps: {
     'the-mass-by-hand': {
       title: 'La masa a mano',
-      body: 'Usa la tercera ley de Kepler, M = a&sup3;/P&sup2;, con el semieje mayor que hallaste en unidades astronómicas, 9,08 ua, y el período, 14,13 años.',
+      body: 'Usa la tercera ley de Kepler, M = a&sup3;/P&sup2;, con el semieje mayor que convertiste en unidades astronómicas y el período que tomaste de la órbita ajustada con doce épocas.',
       prompt: 'La suma de masas',
       hints: [
         'Eleva al cubo el eje en ua, al cuadrado el período en años, y divide.',
@@ -394,11 +399,11 @@ export const A_BINARY_STARS_ORBIT_DEEPER = {
     },
     'eight-epochs': {
       title: 'Ocho épocas, un período más ancho',
-      body: 'Pon <strong>Épocas usadas</strong> en 8 con el modelo elíptico y lee la incertidumbre del período. Con las doce es de 0,06 años.',
+      body: 'Usa la incertidumbre del período que tomaste con 8 épocas y con 12 épocas, con el modelo elíptico.',
       prompt:
-        '¿Cuántas veces mayor es la incertidumbre del período con 8 épocas?',
+        '¿Cuántas veces mayor es la incertidumbre del período con 8 épocas que con 12?',
       hints: [
-        'La incertidumbre con 8 épocas dividida entre la incertidumbre con 12.',
+        'La incertidumbre que tomaste con 8 épocas dividida entre la que tomaste con 12.',
       ],
       worked:
         'Unos 0,16 ÷ 0,064 = 2,5. Las ocho primeras épocas cubren 0,74 de un período y las doce 1,16: la órbita aún no ha dado una vuelta completa, y el período lo sostiene menos arco.',
@@ -662,7 +667,7 @@ export const WHAT_IS_IN_THIS_FIELD_DEEPER = {
     },
     'the-curve-and-the-field': {
       title: 'La curva frente a las estrellas que hay',
-      body: 'Pon el umbral en 4 sigmas y el ancho en 3 píxeles y activa <strong>Estrellas del campo</strong> en mostradas. La curva da a cada estrella del campo una probabilidad de ser hallada a su propia magnitud. Lee cuántas de las cuarenta estrellas dice la curva que halla una búsqueda, y cuántas listó la búsqueda.',
+      body: 'Pon el umbral en 4 sigmas y el ancho en 3 píxeles y activa <strong>Estrellas del campo</strong> en mostradas. La curva se midió con estrellas añadidas en lugares al azar, así que es un promedio. Da a cada estrella del campo una probabilidad de ser hallada a su propia magnitud, y las probabilidades suman cuántas de las cuarenta halla una búsqueda en promedio. La búsqueda de este cuadro es una sola extracción. Lee cuántas de las cuarenta estrellas dice la curva que halla una búsqueda, y cuántas listó la búsqueda.',
       fields: [
         {
           label:

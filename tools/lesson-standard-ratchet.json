@@ -2,7 +2,6 @@
   "note": "Findings of each lesson-standard rule per lesson (tools/authoring/standardRules.mjs), seeded from the tip. A lesson may not rise above its count, and one that falls has its count lowered here with node tools/lesson-standard.mjs --record. An absent lesson holds zero. `content/completion` is the rule that warns when a lesson ends on a graded step, run on the core, quantitative and advanced layouts, and is held at zero. `acceptance/decision-unreviewed` counts lessons whose acceptance entry has not yet recorded what the student decides.",
   "rules": {
     "acceptance/decision-unreviewed": {
-      "a-binary-stars-orbit": 1,
       "a-night-at-the-telescope": 1,
       "a-universe-of-stars": 1,
       "a-variable-star-from-frames": 1,
@@ -12,7 +11,6 @@
       "counts-to-magnitudes": 1,
       "deep-or-wide": 1,
       "from-photons-to-a-number": 1,
-      "how-far-is-that-star": 1,
       "lagrange-points": 1,
       "one-planet-every-method": 1,
       "planning-a-transit-campaign": 1,
@@ -30,7 +28,6 @@
       "weighing-jupiter": 1,
       "what-a-ccd-records": 1,
       "what-a-telescope-resolves": 1,
-      "what-is-in-this-field": 1,
       "what-kinds-of-planets-exist": 1,
       "when-orbits-lock": 1,
       "where-galaxies-live": 1,
@@ -123,7 +120,6 @@
       "butterfly-effect": 2,
       "coordinates-and-time": 2,
       "from-photons-to-a-number": 2,
-      "how-far-is-that-star": 2,
       "the-suns-motion": 2,
       "what-a-spectrum-is-made-of": 4,
       "what-does-plus-minus-claim": 2,
