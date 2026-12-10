@@ -386,6 +386,16 @@ const cards = (rows, extra = {}) =>
 let groupLinks = [];
 let groupSerial = 0;
 
+/** One line above a sequence: how many are finished and which comes next. */
+function sequenceLine(order) {
+  const done = order.filter(finished).length;
+  const next = byId.get(order.find(id => !finished(id)));
+  const text = t('lib.seq.progress', { done, total: order.length });
+  return `<p class="ui-note lib-seqline">${escape(text)}${
+    next ? ` ${escape(t('lib.seq.next', { title: pick(next.title) }))}` : ''
+  }</p>`;
+}
+
 /**
  * A titled list of cards; `ordered` for a sequence, whose order means something.
  * A sequence with a second tier (`tier`: {at, id}, library.json) shows that
@@ -395,15 +405,26 @@ function section(title, blurb, rows, ordered = false, seq = '', tier = null) {
   const tag = ordered ? 'ol' : 'ul';
   const id = `lib-g-${groupSerial++}`;
   groupLinks.push({ id, title, n: rows.length });
+  const order = seq
+    ? state.library.sequences.find(q => q.id === seq).entries
+    : [];
+  // Each card of a sequence keeps its place in the whole sequence (a filter
+  // can hide some): a counter set from --pos, drawn by css in library/index.html.
+  const placed = list =>
+    seq
+      ? list
+          .map(r =>
+            cards([r], { path: `seq:${seq}` }).replace(
+              '<li ',
+              `<li style="--pos:${order.indexOf(r.entry.id) + 1}" `
+            )
+          )
+          .join('')
+      : cards(list);
   const part = list =>
     list.length
-      ? `<${tag} class="lib-list${compactList ? ' is-compact' : ''}"${seq ? ` data-seq="${escape(seq)}"` : ''}>${cards(
-          list,
-          seq ? { path: `seq:${seq}` } : {}
-        )}</${tag}>`
+      ? `<${tag} class="lib-list${compactList ? ' is-compact' : ''}"${seq ? ` data-seq="${escape(seq)}"` : ''}>${placed(list)}</${tag}>`
       : '';
-  const order =
-    seq && tier ? state.library.sequences.find(q => q.id === seq).entries : [];
   const cut = tier
     ? rows.findIndex(r => order.indexOf(r.entry.id) >= tier.at)
     : -1;
@@ -413,7 +434,7 @@ function section(title, blurb, rows, ordered = false, seq = '', tier = null) {
       : `${part(rows.slice(0, cut))}<h3>${escape(t(`lib.tier.${tier.id}`))}</h3>${part(rows.slice(cut))}`;
   return `<section class="lib-group"><h2 id="${id}">${escape(title)}</h2>${
     blurb ? `<p class="ui-note">${escape(blurb)}</p>` : ''
-  }${body}</section>`;
+  }${seq ? sequenceLine(order) : ''}${body}</section>`;
 }
 
 function grouped(rows) {

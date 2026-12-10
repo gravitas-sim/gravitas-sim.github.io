@@ -1178,6 +1178,33 @@ at a phone of 375 x 812 and a tablet of 768 x 1024, touch emulation, Chromium):
   block that is not a flex or grid row and has at least eight letters or digits
   of other text; a browser-drawn picker is the user-agent exception.
 
+## Course and sequence pages: a path for following
+
+Chosen by maintainer decision of 2026-12-10 (go with the recommendation;
+register rows D-R4-489-01 to -03). A course or a sequence is for following, so
+the page says where the reader is, what is next and in what order, before it
+offers anything else.
+
+- Course page order: title, term, progress and Continue; the units as a
+  labelled navigation (a numbered column of links, each with its item count);
+  then the controls in one labelled group (language, Show, notes for
+  instructors, Print, Open a course file); then the summary, time, objectives
+  and prerequisites; then the units.
+- Continue is a link to the next lesson, made once the address is known, and
+  leaves the same next-step record as the item's own button. Until then, and
+  for an item the Show filter hides, it scrolls to the item. The units links
+  scroll and focus the unit heading and never change the fragment, because a
+  course link lives in it.
+- Item states are told apart without colour: a position number, a mark in the
+  heading (finished, going, next), the status badge in words and, for the
+  next item, a heavier border, a larger heading and the badge "Next".
+- Units are groups: a rule above each unit heading and a larger heading than
+  the items'.
+- Sequences: each card carries its place in the whole sequence (a CSS counter
+  set from `--pos`, so a filter never renumbers), and one line above the list
+  says how many are finished and which is next.
+- Print: the controls and Continue are hidden; items are ruled lines, not boxes.
+
 ## Token proposals
 
 `css/tokens.css` is not edited by component work. What the components above
