@@ -789,7 +789,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "253cbc89941425308fbe1c32e174ef60743dfdf5108889143142b5af7082fd2e"
     },
     {
       "id": "investigation:a-night-at-the-telescope",
@@ -1135,7 +1135,7 @@
         {
           "ref": "D-R4-400-01",
           "owner": 400,
-          "note": "The time band (20-30 min) is unchanged and was not re-measured with the three added core steps: NOT RUN. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
+          "note": "The stated time band (20-30 min) is unchanged and was not re-measured with the three added core steps (NOT RUN); the band derived for the advanced depth by the documented rule moves from medium to long (js/data/instructorTimeBands.js), which the instructor's change guide should say. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
         }
       ],
       "questions": {
@@ -1214,7 +1214,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "3468169cf29fd50b93c40f7ddbef5c699461118fcba254e07b5819047e6f3662"
     },
     {
       "id": "investigation:binary-star-planets",
@@ -2274,7 +2274,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "03b6806f451f5fcc587a0825621ea523e42bcf31cd232b5ea9b452ba24526752"
     },
     {
       "id": "investigation:exo-dilution",
