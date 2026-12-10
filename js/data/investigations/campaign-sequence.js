@@ -308,6 +308,8 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'The share of the night',
+      decides:
+        'Which night’s window to take the length from, and what to divide the 4.8 hours by.',
       body: `A transit with its baseline takes 4.8 hours. Take the first night&rsquo;s window from the <em>Night 1</em> row of the panel
              (it opens and closes in hours from local midnight).`,
       prompt: 'The share of the night’s window that one transit uses',
@@ -334,6 +336,8 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'The expected count',
+      decides:
+        'Which two quantities to multiply (the nights the student listed and the chance a night is clear), and what to set the result beside (the student’s own mean).',
       body: `Take the number of nights you listed and the panel&rsquo;s <em>Clear nights</em> setting, the chance that a night is
              clear. Then set the result beside the mean of your ten draws.`,
       prompt: 'The expected number of whole transits caught',
@@ -400,6 +404,8 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Why a plan states an expected count',
+      decides:
+        'Which feature of the two tables a plan has to state, the middle of the counts, the spread around it, or a single run.',
       body: `Two tables of ten draws: one with the weather settling quickly, one with it clumping. Both are centered near the
              same count.`,
       prompt:
@@ -474,12 +480,11 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
   steps: [
     {
       title: 'Qué necesita una campaña',
-      body: `Un planeta de periodo conocido transita en momentos que puedes predecir, así que la pregunta no es <em>si</em> mirar sino <em>cuándo puede captarse entero</em>. Supón que un planeta transita cada <strong>2 días</strong>, que el primer tránsito está centrado <strong>1,0 hora después de la medianoche local</strong> de la primera noche, y que un tránsito dura <strong>2,8 horas</strong>. Para medir su profundidad quieres una hora de línea base a cada lado, así que <strong>4,8 horas</strong> seguidas de objetivo, cielo oscuro y buen tiempo.
-             \n\nEl panel es el planificador de ventanas de observación para un telescopio de Cerro Tololo y un objetivo austral. Cada noche muestra la ventana en que el objetivo está arriba y el cielo oscuro, en horas desde la medianoche local, y qué noches se llevó el tiempo (un sorteo sintético, elegido con <em>Sorteo del tiempo</em>). No marca los tránsitos del planeta: esos los colocas tú a partir de la efeméride. Las visitas que también planea, y su control <em>Período verdadero</em>, son para buscar un periodo que nadie conoce; esta investigación usa solo las ventanas y el tiempo.`,
+      body: 'Un planeta de periodo conocido transita en momentos que puedes predecir, así que la pregunta no es <em>si</em> mirar sino <em>cuándo puede captarse entero</em>. Supón que un planeta transita cada <strong>2 días</strong>, que el primer tránsito está centrado <strong>1,0 hora después de la medianoche local</strong> de la primera noche, y que un tránsito dura <strong>2,8 horas</strong>. Para medir su profundidad quieres una hora de línea base a cada lado, así que <strong>4,8 horas</strong> seguidas de objetivo, cielo oscuro y buen tiempo.\n             \n\nEl panel es el planificador de ventanas de observación para un telescopio de Cerro Tololo y un objetivo austral. Cada noche muestra la ventana en que el objetivo está arriba y el cielo oscuro, en horas desde la medianoche local, y qué noches se llevó el tiempo (un sorteo sintético, elegido con <em>Sorteo del tiempo</em>). No marca los tránsitos del planeta: esos los colocas tú a partir de la efeméride. Las visitas que también planea, y su control <em>Período verdadero</em>, son para buscar un periodo que nadie conoce; esta investigación usa solo las ventanas y el tiempo.',
     },
     {
       title: 'Marca las noches de tránsito',
-      body: `La efeméride: un tránsito cada 2 días, el primero centrado 1,0 hora después de la medianoche local de la noche 1, con una duración de 2,8 horas y una hora de línea base a cada lado. El panel da la ventana de cada noche en las filas <em>Noche</em>, en horas desde la medianoche local. Calcula cuándo cae el tránsito en cada una de las diez noches y anota las noches en que el tránsito entero y su línea base caben dentro de la ventana de esa noche, sin contar el tiempo. Escribe los números de noche separados por comas. El control <em>Período verdadero</em> (0,8 días) y la <em>Separación de las visitas</em> no son el periodo del planeta, de 2 días: déjalos como están.`,
+      body: 'La efeméride: un tránsito cada 2 días, el primero centrado 1,0 hora después de la medianoche local de la noche 1, con una duración de 2,8 horas y una hora de línea base a cada lado. El panel da la ventana de cada noche en las filas <em>Noche</em>, en horas desde la medianoche local. Calcula cuándo cae el tránsito en cada una de las diez noches y anota las noches en que el tránsito entero y su línea base caben dentro de la ventana de esa noche, sin contar el tiempo. Escribe los números de noche separados por comas. El control <em>Período verdadero</em> (0,8 días) y la <em>Separación de las visitas</em> no son el periodo del planeta, de 2 días: déjalos como están.',
       fields: [
         { label: 'Noches con un tránsito entero y línea base' },
         { label: 'Cuántas noches anotaste' },
@@ -487,17 +492,24 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
     },
     {
       title: 'Ejecuta los sorteos del tiempo',
-      body: `El tiempo se lleva noches enteras al azar. Pon el <em>Sorteo del tiempo</em> en 0 y mira las filas <em>Noche</em> de las noches que anotaste: una noche con visitas hechas está despejada, y una con visitas perdidas por el tiempo no. Cuenta cuántas de tus noches están despejadas y escríbelo para el sorteo 0. Luego pon el sorteo en 1, en 2 y así hasta 9, y escribe el recuento cada vez. Deja los demás ajustes como están. El panel calcula la media de tus diez recuentos.`,
+      body: 'El tiempo se lleva noches enteras al azar. Pon el <em>Sorteo del tiempo</em> en 0 y mira las filas <em>Noche</em> de las noches que anotaste: una noche con visitas hechas está despejada, y una con visitas perdidas por el tiempo no. Cuenta cuántas de tus noches están despejadas y escríbelo para el sorteo 0. Luego pon el sorteo en 1, en 2 y así hasta 9, y escribe el recuento cada vez. Deja los demás ajustes como están. El panel calcula la media de tus diez recuentos.',
       fields: [
-        ...DRAWS.map((_, i) => ({
-          label: `Tus noches despejadas, sorteo ${i}`,
-        })),
+        { label: 'Tus noches despejadas, sorteo 0' },
+        { label: 'Tus noches despejadas, sorteo 1' },
+        { label: 'Tus noches despejadas, sorteo 2' },
+        { label: 'Tus noches despejadas, sorteo 3' },
+        { label: 'Tus noches despejadas, sorteo 4' },
+        { label: 'Tus noches despejadas, sorteo 5' },
+        { label: 'Tus noches despejadas, sorteo 6' },
+        { label: 'Tus noches despejadas, sorteo 7' },
+        { label: 'Tus noches despejadas, sorteo 8' },
+        { label: 'Tus noches despejadas, sorteo 9' },
         { label: 'Media de tus diez recuentos' },
       ],
     },
     {
       title: 'Un objetivo del norte',
-      body: `Cambia el objetivo al <strong>del norte</strong> (el segundo). Desde el mismo telescopio su ventana de la primera noche es de solo 1,2 horas, de 4,3 horas antes de la medianoche local a 3,2 antes.`,
+      body: 'Cambia el objetivo al <strong>del norte</strong> (el segundo). Desde el mismo telescopio su ventana de la primera noche es de solo 1,2 horas, de 4,3 horas antes de la medianoche local a 3,2 antes.',
       prompt: '¿Qué le hace eso a la campaña?',
       options: [
         'La termina: un tránsito con su línea base necesita 4,8 horas y el objetivo está arriba 1,2, así que no puede captarse ningún tránsito entero desde este observatorio',
@@ -521,7 +533,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
     },
     {
       title: 'Las visitas no son un tránsito',
-      body: `El panel también planea <em>Visitas por noche</em>, tres visitas cortas separadas una hora y media: una cadencia pensada para hallar un periodo desconocido sin dejarse engañar por alias. Ese periodo es su propio control <em>Período verdadero</em>, no los 2 días de este planeta.`,
+      body: 'El panel también planea <em>Visitas por noche</em>, tres visitas cortas separadas una hora y media: una cadencia pensada para hallar un periodo desconocido sin dejarse engañar por alias. Ese periodo es su propio control <em>Período verdadero</em>, no los 2 días de este planeta.',
       prompt: '¿Qué muestreo quiere en cambio un tránsito conocido?',
       options: [
         'Una secuencia continua desde una hora antes del ingreso previsto hasta una hora después del egreso, porque la forma de la caída es la medida',
@@ -545,8 +557,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_ES = {
     },
     {
       title: 'La campaña en una línea',
-      body: `Una campaña de tránsitos es la intersección de tres cosas: la <strong>efeméride</strong> (cuándo están los tránsitos), la <strong>ventana</strong> (cuándo está el objetivo arriba en un cielo oscuro, el tiempo suficiente para el tránsito y su línea base) y el <strong>tiempo</strong> (que se lleva noches al azar). La respuesta es una lista de noches y un número esperado de tránsitos enteros, con las suposiciones del plan: la efeméride es exacta, la línea base es de una hora, el tiempo es la fracción declarada. Tus diez sorteos dieron un recuento que cambiaba de un sorteo a otro; el plan declara dónde está centrado.
-             \n\nLos pasos más profundos comparan el recuento esperado con tu tabla, ensanchan el tiempo y ponen un número a lo que hace una efeméride que se equivoca poco a poco a la línea base.`,
+      body: 'Una campaña de tránsitos es la intersección de tres cosas: la <strong>efeméride</strong> (cuándo están los tránsitos), la <strong>ventana</strong> (cuándo está el objetivo arriba en un cielo oscuro, el tiempo suficiente para el tránsito y su línea base) y el <strong>tiempo</strong> (que se lleva noches al azar). La respuesta es una lista de noches y un número esperado de tránsitos enteros, con las suposiciones del plan: la efeméride es exacta, la línea base es de una hora, el tiempo es la fracción declarada. Tus diez sorteos dieron un recuento que cambiaba de un sorteo a otro; el plan declara dónde está centrado.\n             \n\nLos pasos más profundos comparan el recuento esperado con tu tabla, ensanchan el tiempo y ponen un número a lo que hace una efeméride que se equivoca poco a poco a la línea base.',
     },
   ],
 };
@@ -555,7 +566,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
   steps: [
     {
       title: 'La parte de la noche',
-      body: `Un tránsito con su línea base ocupa 4,8 horas. Toma la ventana de la primera noche de la fila <em>Noche 1</em> del panel (se abre y se cierra en horas desde la medianoche local).`,
+      body: 'Un tránsito con su línea base ocupa 4,8 horas. Toma la ventana de la primera noche de la fila <em>Noche 1</em> del panel (se abre y se cierra en horas desde la medianoche local).',
       prompt: 'La parte de la ventana de la noche que usa un tránsito',
       hints: [
         'La ventana es el tiempo entre su apertura y su cierre. Divide 4,8 horas entre ella y exprésalo como porcentaje.',
@@ -572,7 +583,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
     },
     {
       title: 'El recuento esperado',
-      body: `Toma el número de noches que anotaste y el ajuste <em>Noches despejadas</em> del panel, la probabilidad de que una noche esté despejada. Luego pon el resultado junto a la media de tus diez sorteos.`,
+      body: 'Toma el número de noches que anotaste y el ajuste <em>Noches despejadas</em> del panel, la probabilidad de que una noche esté despejada. Luego pon el resultado junto a la media de tus diez sorteos.',
       prompt: 'El número esperado de tránsitos enteros captados',
       hints: [
         'Multiplica el número de noches que anotaste por la probabilidad de que una noche esté despejada.',
@@ -589,7 +600,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
     },
     {
       title: 'Un tiempo que se agrupa',
-      body: `Pon la <em>Persistencia del tiempo</em> en 0,9, de modo que a una noche despejada le siga con más probabilidad otra despejada, y a una nublada otra nublada, y deja todo lo demás como estaba. Ejecuta de nuevo los sorteos de 0 a 9 y cuenta, en cada uno, cuántas de tus noches están despejadas. Escribe el recuento más bajo, el más alto y la media de los diez. Compáralos con tu primera tabla, que se hizo con 0,5.`,
+      body: 'Pon la <em>Persistencia del tiempo</em> en 0,9, de modo que a una noche despejada le siga con más probabilidad otra despejada, y a una nublada otra nublada, y deja todo lo demás como estaba. Ejecuta de nuevo los sorteos de 0 a 9 y cuenta, en cada uno, cuántas de tus noches están despejadas. Escribe el recuento más bajo, el más alto y la media de los diez. Compáralos con tu primera tabla, que se hizo con 0,5.',
       fields: [
         { label: 'Recuento más bajo de los diez sorteos' },
         { label: 'Recuento más alto de los diez sorteos' },
@@ -598,7 +609,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
     },
     {
       title: 'Por qué un plan declara un recuento esperado',
-      body: `Dos tablas de diez sorteos: una con el tiempo que se asienta deprisa, otra con el tiempo que se agrupa. Las dos están centradas cerca del mismo recuento.`,
+      body: 'Dos tablas de diez sorteos: una con el tiempo que se asienta deprisa, otra con el tiempo que se agrupa. Las dos están centradas cerca del mismo recuento.',
       prompt:
         '¿Por qué un plan declara un recuento esperado y no el número de tránsitos que captará?',
       options: [
@@ -623,7 +634,7 @@ export const PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES = {
     },
     {
       title: 'Una efeméride que envejece',
-      body: `El periodo se conoce solo con 0,001 días, y el último tránsito medido está 30 ciclos antes del que planeas. El error en el instante de mitad de tránsito crece con el número de ciclos.`,
+      body: 'El periodo se conoce solo con 0,001 días, y el último tránsito medido está 30 ciclos antes del que planeas. El error en el instante de mitad de tránsito crece con el número de ciclos.',
       prompt: 'La incertidumbre en el instante previsto de mitad de tránsito',
       hints: [
         'Multiplica la incertidumbre del periodo por el número de ciclos, y luego por 24 horas.',

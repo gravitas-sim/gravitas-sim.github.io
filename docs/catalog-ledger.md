@@ -18,7 +18,7 @@ Rows by kind: activity 6, course 6, experiment 4, investigation 146, sequence 11
 
 Baseline (measured at f9277ff8): 146 investigations (124 lessons, 10 Observatory, 9 3-D, 3 mission), 6 activity entries, 4 bench labs, 7 courses (6 rows and 1 out of scope), 11 sequences, 69 scenarios (61 sandbox, 8 3-D lab), 16 datasets.
 
-Editorial: OPEN 98, REVISED 75. Redesign: OPEN 99, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 53. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
+Editorial: OPEN 95, REVISED 78. Redesign: OPEN 96, CONSOLIDATED 4, REVIEWED CLEAR 17, REVISED 56. Scenario dispositions: REVISED 36, OPEN 30, REVIEWED CLEAR 3.
 
 Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-integrated stage 2, model-owned stage 2.
 
@@ -69,7 +69,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:how-fast-does-it-spin`                | lesson      |   391 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:how-fast-does-the-star-spin`          | lesson      |   384 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | kernel legs failing and labelled (+1) |          0 |
 | `investigation:how-hot-is-the-day-side`              | lesson      |   389 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | one authentic leg not measured        |          3 |
-| `investigation:how-many-earths`                      | lesson      |   397 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | stored synthetic survey (+1)          |          0 |
+| `investigation:how-many-earths`                      | lesson      |   397 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | stored synthetic survey (+1)          |          0 |
 | `investigation:how-old-is-this-white-dwarf`          | lesson      |   380 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          1 |
 | `investigation:inside-a-star`                        | lesson      |   379 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:integrators-in-practice`              | lesson      |   362 | REDESIGN | setup scenario          | REVISED   | REVISED        | NOT RUN      | leg A8 left failing                   |          0 |
@@ -102,7 +102,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:plan-a-night`                         | lesson      |   376 | STRONG   | portrait or backdrop    | REVISED   | REVIEWED CLEAR | NOT RUN      | -                                     |          0 |
 | `investigation:plan-an-exposure`                     | lesson      |   407 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic frame (+1)                  |          0 |
 | `investigation:planet-or-not`                        | lesson      |   394 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | synthetic light curve                 |          0 |
-| `investigation:planning-a-transit-campaign`          | lesson      |   397 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
+| `investigation:planning-a-transit-campaign`          | lesson      |   397 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | VERIFIED     | -                                     |          0 |
 | `investigation:pop-age`                              | observatory |   416 | FOCUSED  | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:pop-cmd`                              | observatory |   415 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:pop-members`                          | observatory |   415 | STRONG   | -                       | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
@@ -121,7 +121,7 @@ Scene class of the lessons: portrait or backdrop 94, setup scenario 26, engine-i
 | `investigation:spectra-tell-temperature-and-gravity` | lesson      |   382 | REDESIGN | portrait or backdrop    | REVISED   | CONSOLIDATED   | NOT RUN      | -                                     |          2 |
 | `investigation:standard-candles`                     | lesson      |   401 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-beat-of-a-star`                   | lesson      |   385 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
-| `investigation:the-clock-that-drifts`                | lesson      |   397 | STRONG   | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          1 |
+| `investigation:the-clock-that-drifts`                | lesson      |   397 | STRONG   | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |
 | `investigation:the-completeness-curve`               | lesson      |   411 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-expanding-universe`               | lesson      |   401 | FOCUSED  | portrait or backdrop    | OPEN      | OPEN           | NOT RUN      | -                                     |          0 |
 | `investigation:the-first-rung`                       | lesson      |   385 | FOCUSED  | portrait or backdrop    | REVISED   | REVISED        | NOT RUN      | -                                     |          0 |

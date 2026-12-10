@@ -33,6 +33,7 @@ export const TEACH_LEDGER = {
   'how-fast-does-it-spin': { decision: true },
   'how-fast-does-the-star-spin': { decision: true },
   'how-hot-is-the-day-side': { decision: true },
+  'how-many-earths': { decision: true },
   'how-old-is-this-white-dwarf': { decision: true },
   'inside-a-star': { decision: true },
   'integrators-in-practice': { decision: true },
@@ -98,6 +99,7 @@ export const TEACH_LEDGER = {
   'phases-and-albedo': { decision: true },
   'phases-and-eclipses': { decision: true },
   'plan-a-night': { decision: true },
+  'planning-a-transit-campaign': { decision: true },
   'power-law-gravity': { decision: true },
   'radial-velocity': {
     decision: true,
@@ -113,6 +115,7 @@ export const TEACH_LEDGER = {
   'sampling-a-posterior': { decision: true },
   'scaling-the-main-sequence': { decision: true },
   'the-beat-of-a-star': { decision: true },
+  'the-clock-that-drifts': { decision: true },
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
   'the-limit': { decision: true },

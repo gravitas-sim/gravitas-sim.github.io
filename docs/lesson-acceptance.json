@@ -1494,11 +1494,15 @@
       "object": "panel:occurrence-efficiency",
       "control": "occurrence-efficiency/radius",
       "quantity": "the share of transiting planets the search recovers in a synthetic survey of 2000 stars, by planet radius and orbital period: a third of the smallest at 8 to 16 days, most of them above one Earth radius, and the rate a count of listings becomes when it is divided by that completeness",
-      "evidence": "none",
+      "evidence": "notebook-fields",
       "test": "e2e/occurrenceLesson.spec.js",
-      "loop": ["what-is-easy-prediction", "who-the-survey-sees"],
+      "loop": [
+        "what-is-easy-prediction",
+        "read-the-efficiency",
+        "how-many-it-lists"
+      ],
       "evidenceFrom": "model",
-      "decision": "none",
+      "decision": "Which radius and period bin to set before taking the share of transiting planets the search recovers, and what that share says about a count of listings: the student predicts the share first, takes it from the panel, and sets the two side by side.",
       "leakFree": true
     },
     "what-is-it-made-of": {
@@ -1607,12 +1611,12 @@
       "centralExperimentId": "ce.planning-a-transit-campaign",
       "object": "panel:strategy-plan",
       "control": "strategy-plan/nights",
-      "quantity": "the nights of a synthetic weather draw that the planner marks observed out of the nights asked, for a southern target from Cerro Tololo: 2 of 5 and 4 of 10, the weather taking nights at random",
+      "quantity": "the nights the student lists as holding a whole transit and its baseline (five of ten, from the ephemeris), and the clear ones among them over ten synthetic weather draws, for a southern target from Cerro Tololo: counts from 2 to 5 with a mean of 3.1, the weather taking nights at random (the planner marks 4 of 10 nights observed and 2 of 5 at the draw it opens on)",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["which-nights", "what-the-weather-left"],
+      "loop": ["mark-the-transit-nights", "run-the-weather-draws"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which nights hold the whole transit and its baseline inside the window, which weather draws to read and which nights to count in each, and what a plan can state when the count moves from draw to draw.",
       "leakFree": true
     }
   }

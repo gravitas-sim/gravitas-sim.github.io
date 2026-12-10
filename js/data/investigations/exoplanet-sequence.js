@@ -38,8 +38,8 @@ const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
 // Planning a Transit Campaign moved to its own module (the line ceiling of this one); the names stay here.
+import { PLANNING_A_TRANSIT_CAMPAIGN } from './campaign-sequence.js';
 import {
-  PLANNING_A_TRANSIT_CAMPAIGN,
   PLANNING_A_TRANSIT_CAMPAIGN_DEEPER,
   PLANNING_A_TRANSIT_CAMPAIGN_ES,
   PLANNING_A_TRANSIT_CAMPAIGN_DEEPER_ES,

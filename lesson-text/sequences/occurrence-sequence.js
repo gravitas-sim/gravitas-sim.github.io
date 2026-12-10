@@ -15,7 +15,7 @@ export const HOW_MANY_EARTHS_ES = {
     },
     'what-is-easy-prediction': {
       title: 'A quién ve el sondeo',
-      body: `Planetas de 0,5 a 1 radio terrestre, con períodos orbitales de 8 a 16 días. Solo importan los que transitan.`,
+      body: `Planetas de 0,5 a 1 radio terrestre, con períodos orbitales de 8 a 16 días. Solo importan los que transitan. El panel está abierto en otra casilla; el paso siguiente te pide poner esta.`,
       prompt: '¿Qué parte de los planetas que transitan recupera la búsqueda?',
       options: [
         'Casi todos: un tránsito es un tránsito',
@@ -24,27 +24,20 @@ export const HOW_MANY_EARTHS_ES = {
         'Ninguno: planetas tan pequeños no se pueden recuperar',
       ],
       hints: [
-        'Un planeta de este tamaño atenúa su estrella en bastante menos de cien partes por millón, y el ruido de un cuadro es del orden de cien.',
+        'Piensa en qué necesita la búsqueda de una caída, y cuántas oportunidades le da una estrella con períodos de 8 a 16 días.',
       ],
       because:
         'Cerca de un tercio: el 36 por ciento. Un planeta tan pequeño se recupera cuando se suman sus muchos tránsitos, y a este período una estrella contiene muchos, así que algunos se encuentran y muchos no.',
     },
-    'who-the-survey-sees': {
-      title: 'Pruébalo',
-      body: `Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de período</strong> en 8 a 16, y lee la fila de la eficiencia.`,
-      prompt:
-        '¿Qué parte de los planetas que transitan aquí recupera la búsqueda?',
-      options: [
-        'El 100 por ciento',
-        'Cerca de un tercio: el 36 por ciento',
-        'Cerca del uno por ciento',
-        'La mitad: el 50 por ciento',
+    'read-the-efficiency': {
+      title: 'Lee la eficiencia',
+      body: `Pon la <strong>casilla de radio</strong> en 0,5 a 1 y la <strong>casilla de período</strong> en 8 a 16, y toma la parte de la fila de la eficiencia. Luego haz el planeta mayor, una casilla de radio cada vez, y mira la fila. Tu elección del paso anterior se pone junto a esta lectura en el siguiente.`,
+      fields: [
+        {
+          label:
+            'Parte de los planetas que transitan que recupera la búsqueda, 0,5 a 1 radio terrestre con 8 a 16 días',
+        },
       ],
-      hints: [
-        'La fila dice qué por ciento de los planetas que transitan aquí se recuperan.',
-      ],
-      because:
-        'La eficiencia es del 36 por ciento. Haz el planeta mayor y sube al 85 por ciento a 1 a 2 radios terrestres y a casi todos por encima de 2: la caída es más profunda que el ruido.',
       misconceptions: [
         {
           say: 'Un tránsito que está en los datos no siempre se encuentra: la caída de un planeta tan pequeño es una fracción del ruido de un cuadro, y la búsqueda necesita los tránsitos juntos.',
@@ -53,6 +46,8 @@ export const HOW_MANY_EARTHS_ES = {
     },
     'how-many-it-lists': {
       title: 'De los listados a una tasa',
+      compare:
+        'La parte que leíste es la parte de recuperación de la completitud de abajo. Un planeta tan pequeño se encuentra cuando se suman sus muchos tránsitos, así que algunos se encuentran y muchos no, y la parte sube al crecer el planeta: su caída pasa entonces por encima del ruido.',
       body: `El segundo panel tiene los listados de una población buscada. Mira planetas de 1 a 2 radios terrestres con períodos de 8 a 16 días. La fila de la completitud dice cuántos planetas lista el sondeo por cada planeta por estrella en esta casilla: probabilidad de tránsito por recuperación, sumada sobre las estrellas. Los listados se dividen entre ella, y entre la parte de listados que no son planetas (la fiabilidad, declarada).`,
       prompt:
         'La casilla tiene 10 listados. ¿Cuántos planetas por estrella son?',
@@ -107,7 +102,8 @@ export const HOW_MANY_EARTHS_ES = {
     },
     'what-you-can-now-say': {
       title: 'Lo que ya puedes decir',
-      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.`,
+      body: `Una tasa es los listados divididos entre la completitud, quitando la fiabilidad: los planetas por estrella que darían lo que listó el sondeo. La completitud es la probabilidad de un tránsito por la probabilidad de que la búsqueda lo recupere, sumada sobre las estrellas, y baja con el período y con el tamaño. Otra población mueve una casilla en torno a la raíz cuadrada de sus listados. Una casilla que el sondeo apenas podía ver no da tasa, y una casilla sin listados donde podía haber visto da solo un límite.
+             \n\nPara preguntar qué tipos de planeta se le escapan a un sondeo y poner su listado junto a las tasas verdaderas, ve a <em>¿Qué tipos de planetas existen?</em>. Para ver cómo se agrupan en sus sistemas los planetas que halla un sondeo, ve a <em>Arquitecturas</em>.`,
     },
   },
 };

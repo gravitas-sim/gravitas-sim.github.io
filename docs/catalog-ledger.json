@@ -3383,22 +3383,40 @@
         "register": ["D-R10-229-01"]
       },
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student finds the share of the smallest transiting planets that a search recovers by setting the bin and reading it, which a paragraph could not show as it moves with size and period; the rate that a count becomes needs that share, and the seed scatter and the bin the survey cannot see are found the same way.",
+        "Q2": "The first read names the panel and what the efficiency is; read-the-efficiency names the two controls, the row and what to watch as the radius bin grows; the reveal says where the student's own choice and reading are set side by side.",
+        "Q3": "Panel, prose and options use one bin, percent of transiting planets recovered, and planets per star; the prediction, the reading and the reveal name the same quantity.",
+        "Q4": "The student chooses the share before seeing it, then which radius and period bin to set and which row to take it from; a wrong share is refused in words (all of them recovered), and the survey's seed, bin and level are chosen in the later steps.",
+        "Q5": "Deeper steps read a rate with its interval, a bin with no listing, a stated reliability and what a sum over bins cannot say; the known-truth switch is the check of an inference against a truth the survey does not have (D-R10-229-01)."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads. The step that asks for 0.5 to 1 Earth radii opens at 1 to 2 (neutral start, K2).",
+        "L2": "HOLDS (397): read-the-efficiency opens at the 1 to 2 Earth radii bin and the prediction shows the same bin, so neither opens at the 36 percent the step asks for.",
+        "L3": "HOLDS (397): the prediction's hint no longer states the dip scale or the noise; no earlier body, tip or subtitle states the share, and the prediction comes before the reading.",
+        "L4": "HOLDS (397): no step states 36 percent before read-the-efficiency; the reveal states it after the student's reading.",
+        "L5": "UNCHANGED (397): readout and instructor text revised only for the merged step; the instructor expectation names the reading for instructors only."
+      },
+      "task_rule_items": [
+        "T1: the efficiency is taken from the panel's row with Take reading (K1, provenance kept) instead of choosing it from options.",
+        "T2: the prediction returns at how-many-it-lists beside the student's reading (K3).",
+        "T3: not applicable: the survey is a fixed instrument and the lesson changes the bin only.",
+        "T4: no honest second case beyond the bins already worked; the lesson is itself a transfer of the injection idea.",
+        "T5: the all-recovered slip is answered in words on read-the-efficiency; other choices keep their authored feedback.",
+        "T6: quiet canvas; the instrument is the central medium."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG, leak fixes and one merge (register D-R4-397-01): the repeated question (who-the-survey-sees) retires into a prediction whose reveal sets the student's choice beside the efficiency they take from the panel (K1, K3); the prediction's hint no longer states the dip scale; the prediction opens at another bin; the canvas is quiet (K7); the closing read points to What Kinds of Planets Exist? and Architectures. Prompt 396's decision (D-R4-375-08, KEEP) left how-many-earths unchanged, so nothing of 396 merged into it. Pattern recorded: a synthetic survey with a known truth to check an inference against. The injected-planet survey, the seed scatter, the known-truth reveal and the no-rate-no-limit bin are kept as they were. Walked once in a locally served browser (Chromium, emulated 1366x800 and 375x812, English and Spanish): the prediction, the reading and the reveal; the marked nights, a wrong list, the weather table and its mean. No device was used.",
+      "step_revisions": [
+        {
+          "sid": "who-the-survey-sees",
+          "change": "REVISED: retired to read-the-efficiency, where the student sets the bin and takes the share from the panel with a reading; the prediction what-is-easy-prediction is reworded in place (same task, same answer) and its reveal is how-many-it-lists."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "a36e47183caad9ef7e41aa85c4b0d72a7f6c0d06f8ca24e864e9b193ed85a0c3"
     },
     {
       "id": "investigation:how-old-is-this-white-dwarf",
@@ -5212,11 +5230,13 @@
       "format": "lesson",
       "title": "One Planet, Every Method",
       "source": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/one-planet-every-method.js",
         "js/data/investigations/exoplanet-sequence.js",
         "js/data/investigations/one-planet-every-method.js"
       ],
       "shadows": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/es/one-planet-every-method.js",
         "js/data/investigations/es/one-planet-every-method.js",
         "js/data/investigations/exoplanet-sequence.js"
@@ -5226,8 +5246,8 @@
         "js/jointWidgets.js",
         "js/vettingWidgets.js"
       ],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 8, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 30 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -5734,18 +5754,20 @@
       "format": "lesson",
       "title": "Planning a Transit Campaign",
       "source": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/planning-a-transit-campaign.js",
         "js/data/investigations/exoplanet-sequence.js",
         "js/data/investigations/planning-a-transit-campaign.js"
       ],
       "shadows": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/es/planning-a-transit-campaign.js",
         "js/data/investigations/es/planning-a-transit-campaign.js",
         "js/data/investigations/exoplanet-sequence.js"
       ],
       "instrument_files": ["js/strategyWidgets.js"],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 6, "deeper": 3 },
+      "depths": { "core": 6, "quantitative": 2, "advanced": 3 },
+      "spanish_steps": { "core": 6, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 29 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -5754,22 +5776,42 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student places transits on nights from an ephemeris and tabulates what ten weather draws leave of them; the count moving from draw to draw is the finding a paragraph could not show.",
+        "Q2": "The panel's windows, the ephemeris inputs and what the panel does not mark are named in the first read and the marking step; the visit cadence and True period are named as a different quantity from the planet's 2 days.",
+        "Q3": "Night numbers, hours from local midnight, the 2-day period and the weather draw number are the same objects in the panel, the steps and the table.",
+        "Q4": "The student decides which nights fit, which draws to read and which nights to count in each, which setting to change (persistence only) and what a plan can state; a wrong night or a wrong draw is refused in words.",
+        "Q5": "The advanced steps change one setting (persistence) and compare a spread and a mean; the ephemeris step keeps the aging-baseline inference."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads. The step that asks for persistence 0.9 opens at 0.5.",
+        "L2": "HOLDS (397): clumped-weather opens the panel at 0.5.",
+        "L3": "HOLDS (397): which-nights' 'every second night' sentence is gone from the body; the answer is in the explanation after the student's list.",
+        "L4": "HOLDS (397): the window lengths and the expected count are no longer printed before the steps that ask for them.",
+        "L5": "UNCHANGED (397): instructor text names the expected table for instructors only."
+      },
+      "task_rule_items": [
+        "T1: the nights are listed by the student and the counts are tabulated from the panel's rows; the mean is computed by the page. The expected count is entered by the student from their own number of nights, set beside their mean; the answer key of that numeric step is fixed (a captured number cannot yet be an answer key).",
+        "T3: the persistence step changes that setting only.",
+        "T5: wrong nights and a wrong draw are refused in words that never give the value; other choice steps keep their feedback.",
+        "T6: quiet canvas; the planner panel is the medium."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "FOCUSED (register D-R4-397-03): the student marks the transit nights themselves (the panel marks windows, not transits, so they list them from the ephemeris), runs the ten weather draws and tabulates how many of their own nights are clear, then sets the expected count beside the table's mean; an advanced pair of steps raises the weather persistence and asks why a plan states an expected count. The lesson moved to its own module (the line ceiling of exoplanet-sequence.js). Stated time band 8-12 to 10-14 minutes, because of the ten-draw table. The northern target, the visits step and the ephemeris step are kept. Walked once in a locally served browser (Chromium, emulated 1366x800 and 375x812, English and Spanish): the prediction, the reading and the reveal; the marked nights, a wrong list, the weather table and its mean. No device was used.",
+      "step_revisions": [
+        {
+          "sid": "which-nights",
+          "change": "REVISED: retired to mark-the-transit-nights, where the student lists the nights from the ephemeris and the page counts the list."
+        },
+        {
+          "sid": "what-the-weather-left",
+          "change": "REVISED: retired to run-the-weather-draws, where the student tabulates their clear nights over ten weather draws."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "8d67e6ce44e207ef9a64f14de39d3822d94fd9400e10934a7585e633a4e0fe84"
     },
     {
       "id": "investigation:pop-age",
@@ -7121,29 +7163,31 @@
       "audit": "STRONG",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [
-        {
-          "ref": "D-R10-253-04",
-          "owner": 397,
-          "note": "Aligned to a textbook chapter that looks off by one"
-        }
-      ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [],
+      "questions": {
+        "Q1": "The student finds the time of a transit with its error bar, then the O-C wave of a pair near a resonance, its length and amplitude, and what an amplitude cannot give: none of it shows as well in a paragraph.",
+        "Q2": "Each step names the panel, the control and the row; a-wave now describes the second planet by its mass and period only; the beat relation is given for any j in the-beat.",
+        "Q3": "Panel, plot, formula and prose use the same pair, periods in days, times in minutes, super-period and amplitude.",
+        "Q4": "The student chooses the noise, the system, the planet, the part of the record and the eccentricity setting, and decides when a record is too short for a period.",
+        "Q5": "The deeper steps test a model limit (a short record, an eccentricity the amplitude cannot give) rather than more arithmetic; the circular-mass assumption is stated where the mass is read."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: the panel opens at its own default and the steps ask for a change.",
+        "L3": "FIXED (397): a-wave no longer states the tug or the early and late transits before the prediction; the subtitle and the second objective no longer name the wave.",
+        "L4": "FIXED (397): a-bigger-error-bar's explanation no longer prints the two error bars; the-beat states a general relation, not the 3:2 result.",
+        "L5": "UNCHANGED (397): readout and instructor text; the instructor teaching notes no longer use gate wording."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
+      "task_rule_items": [
+        "T7: the data are synthetic and say so; the mass is given only under the stated circular assumption (D-R10-226-90); the authentic leg is NOT RUN and no claim goes beyond the passing legs."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "STRONG, leak fixes and polish (register D-R4-397-02 and D-R4-397-04): a-wave no longer says what the second planet does to transit times (its title and the lesson's subtitle and objective too); a-bigger-error-bar no longer states the error bars in its explanation; the-beat gives the general relation for a j to j minus 1 pair so a-different-pair needs the 3:2 case; |Z| is glossed in one sentence; the canvas is quiet (K7). Refuted: the audit's 'validation table' and 'a gate tested' do not appear in the lesson, the panel's English or Spanish text, or the Spanish shadows at the base (the only gate wording was in the instructor teaching notes, reworded). Textbook alignment moved from chapter 20 to 21 in the lesson and the overlay (D-R10-253-04; maintainer decision, 2026-12-10). The refusals (too-short-a-record, a-different-pair) and what an amplitude cannot say are kept; every stated limit of the labelled failing legs is kept. Walk: NOT RUN for the changed text (the lesson's browser specs for its panels pass in both languages); no central task changed.",
       "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "2bd1870ee365aea46898d8ac36610120aceb11c1257c79b648ca8680c04580a6"
     },
     {
       "id": "investigation:the-completeness-curve",
@@ -8127,11 +8171,13 @@
       "format": "lesson",
       "title": "The Transit That Was a Star",
       "source": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/the-transit-that-was-a-star.js",
         "js/data/investigations/exoplanet-sequence.js",
         "js/data/investigations/the-transit-that-was-a-star.js"
       ],
       "shadows": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/es/the-transit-that-was-a-star.js",
         "js/data/investigations/es/the-transit-that-was-a-star.js",
         "js/data/investigations/exoplanet-sequence.js"
@@ -10030,8 +10076,8 @@
         "js/data/investigations/joint-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 0 },
-      "spanish_steps": { "core": 7, "deeper": 2 },
+      "depths": { "core": 7, "quantitative": 3, "advanced": 0 },
+      "spanish_steps": { "core": 7, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 22 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],
@@ -10075,18 +10121,20 @@
       "format": "lesson",
       "title": "What Kinds of Planets Exist?",
       "source": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/what-kinds-of-planets-exist.js",
         "js/data/investigations/exoplanet-sequence.js",
         "js/data/investigations/what-kinds-of-planets-exist.js"
       ],
       "shadows": [
+        "js/data/investigations/campaign-sequence.js",
         "js/data/investigations/depth/es/what-kinds-of-planets-exist.js",
         "js/data/investigations/es/what-kinds-of-planets-exist.js",
         "js/data/investigations/exoplanet-sequence.js"
       ],
       "instrument_files": ["js/jointWidgets.js", "js/occurrenceWidgets.js"],
-      "depths": { "core": 7, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 7, "deeper": 4 },
+      "depths": { "core": 8, "quantitative": 1, "advanced": 2 },
+      "spanish_steps": { "core": 8, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "planets-and-exoplanets", "position": 27 }],
       "courses": [{ "id": "upper-level-modules", "position": 3 }],

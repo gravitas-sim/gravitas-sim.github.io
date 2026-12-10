@@ -1352,7 +1352,7 @@ export const MANIFEST = [
     id: 'the-clock-that-drifts',
     title: 'The Clock That Drifts',
     subtitle:
-      'Measure when a planet transits, plot how far each transit is from a steady clock, and read the slow wave a second planet writes',
+      'Measure when a planet transits, plot how far each transit is from a steady clock, and see what a second planet near a resonance does to it',
     duration: '10-14 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-clock-that-drifts.webp',
@@ -1522,7 +1522,7 @@ export const MANIFEST = [
     title: 'Planning a Transit Campaign',
     subtitle:
       'A planet with a known ephemeris, a site, ten nights and the weather: which transits can be caught whole, and what the sky leaves',
-    duration: '8-12 min',
+    duration: '10-14 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
     depths: 3,

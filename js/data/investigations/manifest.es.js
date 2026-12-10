@@ -1361,7 +1361,7 @@ export const MANIFEST = [
     id: 'the-clock-that-drifts',
     title: 'El reloj que se desajusta',
     subtitle:
-      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y lee la onda lenta que escribe un segundo planeta',
+      'Mide cuándo transita un planeta, dibuja a qué distancia cae cada tránsito de un reloj constante y mira qué le hace un segundo planeta cerca de una resonancia',
     duration: '10-14 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-clock-that-drifts.webp',
@@ -1531,7 +1531,7 @@ export const MANIFEST = [
     title: 'Planificar una campaña de tránsitos',
     subtitle:
       'Un planeta con una efeméride conocida, un observatorio, diez noches y el tiempo: qué tránsitos pueden captarse enteros y qué deja el cielo',
-    duration: '8-12 min',
+    duration: '10-14 min',
     level: 'Introductory to upper-level astronomy',
     thumbnail: 'images/investigations/planning-a-transit-campaign.webp',
     depths: 3,

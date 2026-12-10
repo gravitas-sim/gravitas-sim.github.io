@@ -116,6 +116,7 @@ export const HOW_MANY_EARTHS = {
           label:
             'Share of the planets that transit that the search recovers, 0.5 to 1 Earth radii at 8 to 16 days',
           unit: '%',
+          want: '36',
           source: { tool: 'efficiency' },
         },
       ],
@@ -137,7 +138,7 @@ export const HOW_MANY_EARTHS = {
       misconceptions: [
         {
           id: 'all',
-          option: 0,
+          equals: 100,
           say: 'A transit that is in the data is not always found: the dip of a planet this small is a fraction of the noise of one cadence, and the search needs the transits together.',
         },
       ],
