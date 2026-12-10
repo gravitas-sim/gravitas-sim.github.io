@@ -517,6 +517,42 @@ two-column list. Matched captures of both are in `spike/teaching-contents/`
 341 px for the two columns at 1366 and the same at 375 px (398 against 407),
 so it takes less of the first screens.
 
+**The frame of the Teach pages (Prompt 491).** One rule: a page read from top
+to bottom is `.doc-main is-wide`; a page worked in is `.ui-page`. Every Teach
+page falls under it:
+
+| Page | Frame | Why |
+|---|---|---|
+| `/teaching/` | `.doc-main is-wide` | read down the path of eight steps |
+| `/teaching/adopt/` and the 152 generated pages | `.doc-main is-wide` | read down |
+| `/instructors/` | `.doc-main is-wide` | a sign-in and a list of documents, read down |
+| `/evaluation/` | `.doc-main is-wide` | the exception: ten forms in the document column; it is read and filled in, and its `h2` is 22 px |
+| `/teaching/kit/` | `.ui-page` | worked in: choose, then make the link and the handout |
+| `/instructors/submissions/` | `.ui-page` | worked in: drop files, read the table |
+
+`/evaluation/` is the exception because its forms sit inside the document
+column. **Alternative, captured, not built:** move its frame to `.ui-page`, so
+its `h2` falls from 22 to 18 px and its forms take the tool-page column. No
+frame changes (maintainer decision 2026-12-10, go with the recommendation;
+register row D-R4-491-01).
+
+**`/evaluation/` opens with its tasks.** After the lede and the "not yet used
+in a class" note come three task links (before you collect, give an
+instrument, export and analyse) and a contents list of all ten sections, in
+columns that fall to one on a phone. Tab presses and Enter from the top of the
+page to the first control of a section, before and after (identical at both
+widths and both languages): ethics 11 to 10, the concept assessment 17 to 11,
+the usability questionnaire 45 to 19, the export 54 to 12. The page is 0.5
+viewport heights longer. Two compositions of the contents are captured in
+`spike/evaluation-contents/` (1366 and 375, two themes, both languages): A a
+wrapped row, B columns (built; 221 px against 228 px at 1366, 570 px both at
+375).
+
+**`/teaching/` reads in the order of the work.** "Quick start" is step 1 and
+"Why and how it works" step 2, because the first control of the quick start is
+6 Tab presses sooner (50 to 44 at 1366, 44 to 38 at 375) and its heading is
+about 4,000 px nearer the top. The contents list is written in the same order.
+
 ### Entry page for starting (Home)
 
 Home is the pilot of this family (Prompt 487; `js/welcome.js` and its sections,

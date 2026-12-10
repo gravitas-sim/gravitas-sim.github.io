@@ -99,6 +99,8 @@
         "navigation:Gravitas",
         "navigation:Breadcrumb",
         "main",
+        "navigation:Three tasks",
+        "navigation:On this page",
         "region",
         "contentinfo"
       ]
