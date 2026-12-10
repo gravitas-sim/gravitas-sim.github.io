@@ -591,6 +591,8 @@ export const NEVER_PRECACHED = [
   // are NEVER_PRECACHED (the T4 terms); the kernel (js/kernels/galactic/) is lazy with the family.
   /^images\/investigations\/(how-far-and-how-sure|what-gaia-does-not-see)\.webp$/,
   /^js\/data\/investigations\/(es\/|depth\/|depth\/es\/)?(how-far-and-how-sure|what-gaia-does-not-see|gaia-sequence)\.js$/,
+  // The observing lessons' instructor content: only the instructor modules import it, so no student page can fetch it.
+  /^js\/data\/investigations\/observing-instructor\.js$/,
   /^(js\/gaiaWidgets\.js|js\/gaiaField\.js|js\/i18n\/(en|es)\.gaia\.js)$/,
   // Prompt 236 Part A: the rotation-curve decomposition kernel and its synthetic curves. No shipped module imports them yet (the panel and the
   // lesson depth wait for Carl, D-R10-236-02), so no page can fetch one; they stay out of the install until the panel that imports them lands.

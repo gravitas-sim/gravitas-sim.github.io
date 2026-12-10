@@ -1202,8 +1202,8 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-more-exposures", "twenty-exposures"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which way the frame's measured signal-to-noise will fall against the plan (an estimated range, held before the planner is shown), and whether the frame agrees with the plan given the scatter one draw of the noise has.",
+      "leakFree": true
     },
     "which-instrument-for-which-question": {
       "centralExperimentId": "ce.which-instrument-for-which-question",
@@ -1214,7 +1214,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["a-question-first", "the-same-star-three-ways"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which instrument answers each of three questions (a faint star, a large field and a wavelength) and which property decides it: light, field or wavelength.",
       "leakFree": true
     },
     "the-sky-background": {
@@ -1226,7 +1226,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-moon", "two-magnitudes-brighter"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which aperture radius needs the least exposure within the control's range of 0.5 to 2.5 times the seeing, which of a faint and a bright star the Moon costs more (chosen before either is set), and which night gives a faint-source program its dark hours.",
       "leakFree": true
     },
     "coordinates-and-time": {

@@ -1136,8 +1136,8 @@ export const MANIFEST = [
     duration: '12-22 min',
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/plan-an-exposure.webp',
-    stepCount: 11,
-    gradedCount: 9,
+    stepCount: 13,
+    gradedCount: 11,
     objectiveCount: 4,
   },
   {
@@ -1409,8 +1409,8 @@ export const MANIFEST = [
     level: 'Majors and upper-level astronomy',
     thumbnail: 'images/investigations/which-instrument-for-which-question.webp',
     depths: 2,
-    stepCount: 10,
-    gradedCount: 8,
+    stepCount: 12,
+    gradedCount: 10,
     objectiveCount: 4,
   },
   {
