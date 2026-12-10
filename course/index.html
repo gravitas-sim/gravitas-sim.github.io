@@ -203,228 +203,58 @@
       }
     </style>
     <!-- shell:head -->
-    <link rel="stylesheet" href="/css/shell.css" />
-    <script>
-      try {
-        const r = document.documentElement;
-        const t = localStorage.getItem('gravitas_theme');
-        if (['deep', 'observatory', 'daylight'].includes(t)) {
-          r.setAttribute('data-theme', t);
-          r.style.colorScheme = t === 'daylight' ? 'light' : 'dark';
-        }
-        const m = localStorage.gravitas_motion;
-        if (m === 'reduce' || m === 'step') r.dataset.motion = m;
-      } catch {}
-      (() => {
-        const sync = () => {
-          const el = document.querySelector('.gs-offline');
-          const box = el && el.querySelector('.gs-offline-box');
-          if (!el) return;
-          if (navigator.onLine) return box && box.remove();
-          if (box) return;
-          el.append(el.querySelector('template').content.cloneNode(true));
-          el.querySelector('button').onclick = () =>
-            el.querySelector('.gs-offline-box').remove();
-        };
-        addEventListener('offline', sync);
-        addEventListener('online', sync);
-        addEventListener('DOMContentLoaded', sync);
-        addEventListener('keydown', e => {
-          const box = document.querySelector('.gs-offline-box');
-          if (e.key === 'Escape' && box) box.remove();
-        });
-      })();
-    </script>
-    <!-- /shell:head -->
+<link rel="stylesheet" href="/css/shell.css" />
+<script>
+try {
+  const r = document.documentElement;
+  const t = localStorage.getItem('gravitas_theme');
+  if (['deep', 'observatory', 'daylight'].includes(t)) {
+    r.setAttribute('data-theme', t);
+    r.style.colorScheme = t === 'daylight' ? 'light' : 'dark';
+  }
+  const m = localStorage.gravitas_motion;
+  if (m === 'reduce' || m === 'step') r.dataset.motion = m;
+} catch {}
+(() => {
+  const sync = () => {
+    const el = document.querySelector('.gs-offline');
+    const box = el && el.querySelector('.gs-offline-box');
+    if (!el) return;
+    if (navigator.onLine) return box && box.remove();
+    if (box) return;
+    el.append(el.querySelector('template').content.cloneNode(true));
+    el.querySelector('button').onclick = () =>
+      el.querySelector('.gs-offline-box').remove();
+  };
+  addEventListener('offline', sync);
+  addEventListener('online', sync);
+  addEventListener('DOMContentLoaded', sync);
+  addEventListener('keydown', e => {
+    const box = document.querySelector('.gs-offline-box');
+    if (e.key === 'Escape' && box) box.remove();
+  });
+})();
+</script>
+<!-- /shell:head -->
   </head>
   <body class="doc-page">
     <!-- shell:header main=main -->
-    <a class="gs-skip" href="#main"
-      ><span class="gs-en">Skip to content</span
-      ><span class="gs-es" lang="es">Saltar al contenido</span></a
-    >
-    <header class="gs-shell">
-      <a class="gs-brand" href="/#home"
-        ><span class="gs-vh"
-          ><span class="gs-en">Gravitas home</span
-          ><span class="gs-es" lang="es">Inicio de Gravitas</span></span
-        ><span aria-hidden="true">GRAVITAS</span></a
-      >
-      <button
-        type="button"
-        class="gs-toggle"
-        aria-expanded="false"
-        aria-controls="gs-nav"
-        hidden
-      >
-        <span class="gs-en">Menu</span><span class="gs-es" lang="es">Menú</span>
-      </button>
-      <nav id="gs-nav" class="gs-nav" aria-label="Gravitas">
-        <ul>
-          <li>
-            <a href="/" data-dest="explore"
-              ><span class="gs-en">Explore</span
-              ><span class="gs-es" lang="es">Explorar</span></a
-            >
-          </li>
-          <li>
-            <a href="/library/" data-dest="learn" aria-current="true"
-              ><span class="gs-en">Learn</span
-              ><span class="gs-es" lang="es">Aprender</span></a
-            >
-          </li>
-          <li>
-            <a href="/observatory/" data-dest="observe"
-              ><span class="gs-en">Observe</span
-              ><span class="gs-es" lang="es">Observar</span></a
-            >
-          </li>
-          <li>
-            <a href="/my-work/" data-dest="my-work"
-              ><span class="gs-en">My work</span
-              ><span class="gs-es" lang="es">Mi trabajo</span></a
-            >
-          </li>
-          <li>
-            <a href="/teaching/" data-dest="teach"
-              ><span class="gs-en">Teach</span
-              ><span class="gs-es" lang="es">Enseñar</span></a
-            >
-          </li>
-        </ul>
-      </nav>
-      <div class="gs-controls" hidden>
-        <label
-          ><span class="gs-vh"
-            ><span class="gs-en">Language</span
-            ><span class="gs-es" lang="es">Idioma</span></span
-          ><select data-gs-lang>
-            <option value="en" lang="en">English</option>
-            <option value="es" lang="es">Español</option>
-          </select></label
-        >
-        <label
-          ><span class="gs-vh"
-            ><span class="gs-en">Theme</span
-            ><span class="gs-es" lang="es">Tema</span></span
-          ><select data-gs-theme>
-            <option value="midnight" data-es="Medianoche">Midnight</option>
-            <option value="deep" data-es="Espacio profundo">Deep space</option>
-            <option value="observatory" data-es="Rojo de observatorio">
-              Observatory red
-            </option>
-            <option value="daylight" data-es="Luz de día">Daylight</option>
-          </select></label
-        >
-      </div>
-    </header>
-    <nav class="gs-crumbs" aria-labelledby="gs-crumbs-name">
-      <span id="gs-crumbs-name" class="gs-vh"
-        ><span class="gs-en">Breadcrumb</span
-        ><span class="gs-es" lang="es">Ruta de navegación</span></span
-      >
-      <ol>
-        <li>
-          <a href="/library/"
-            ><span class="gs-en">Learn</span
-            ><span class="gs-es" lang="es">Aprender</span></a
-          >
-        </li>
-        <li aria-current="page">
-          <span class="gs-en">Courses</span
-          ><span class="gs-es" lang="es">Cursos</span>
-        </li>
-      </ol>
-    </nav>
-    <div class="gs-offline" role="status">
-      <template
-        ><div class="gs-offline-box">
-          <p>
-            <strong
-              ><span class="gs-en">You are offline.</span
-              ><span class="gs-es" lang="es">Estás sin conexión.</span></strong
-            >
-            <span class="gs-en">These pages are saved on this device:</span
-            ><span class="gs-es" lang="es"
-              >Estas páginas están guardadas en este dispositivo:</span
-            >
-            <a href="/"
-              ><span class="gs-en">Explore</span
-              ><span class="gs-es" lang="es">Explorar</span></a
-            >,
-            <a href="/observatory/"
-              ><span class="gs-en">Observe</span
-              ><span class="gs-es" lang="es">Observar</span></a
-            >,
-            <a href="/my-work/"
-              ><span class="gs-en">My work</span
-              ><span class="gs-es" lang="es">Mi trabajo</span></a
-            >,
-            <a href="/studio/"
-              ><span class="gs-en">Scenario Studio</span
-              ><span class="gs-es" lang="es">Estudio de escenarios</span></a
-            >,
-            <a href="/course/"
-              ><span class="gs-en">Courses</span
-              ><span class="gs-es" lang="es">Cursos</span></a
-            >,
-            <a href="/catalog/"
-              ><span class="gs-en">Catalog</span
-              ><span class="gs-es" lang="es">Catálogo</span></a
-            >,
-            <a href="/studio/lesson/"
-              ><span class="gs-en">Investigation Composer</span
-              ><span class="gs-es" lang="es"
-                >Compositor de investigaciones</span
-              ></a
-            >,
-            <a href="/studio/course/"
-              ><span class="gs-en">Course-package builder</span
-              ><span class="gs-es" lang="es"
-                >Creador de paquetes de curso</span
-              ></a
-            >.
-            <span class="gs-en"
-              >These follow once the first visit has finished installing (not on
-              a save-data connection):</span
-            ><span class="gs-es" lang="es"
-              >Estas llegan cuando la primera visita termina de instalarse (no
-              con ahorro de datos):</span
-            >
-            <a href="/library/"
-              ><span class="gs-en">Learn</span
-              ><span class="gs-es" lang="es">Aprender</span></a
-            >,
-            <a href="/3d/"
-              ><span class="gs-en">3-D lab</span
-              ><span class="gs-es" lang="es">Laboratorio 3-D</span></a
-            >,
-            <a href="/mission/lab/"
-              ><span class="gs-en">Mission lab</span
-              ><span class="gs-es" lang="es">Laboratorio de misiones</span></a
-            >,
-            <a href="/sky/"
-              ><span class="gs-en">Sky Lab</span
-              ><span class="gs-es" lang="es">Laboratorio del cielo</span></a
-            >.
-            <span class="gs-en"
-              >Any other page needs a connection, and offline you are taken to
-              the application instead. Whatever needs the network, such as
-              catalog downloads, waits until you are back online.</span
-            ><span class="gs-es" lang="es"
-              >Cualquier otra página necesita conexión, y sin ella se te lleva a
-              la aplicación. Lo que necesita la red, como las descargas del
-              catálogo, espera hasta que vuelvas a conectarte.</span
-            >
-          </p>
-          <button type="button" class="ui-button">
-            <span class="gs-en">Dismiss</span
-            ><span class="gs-es" lang="es">Cerrar</span>
-          </button>
-        </div></template
-      >
-    </div>
-    <!-- /shell:header -->
+<a class="gs-skip" href="#main"><span class="gs-en">Skip to content</span><span class="gs-es" lang="es">Saltar al contenido</span></a>
+<header class="gs-shell">
+<a class="gs-brand" href="/#home"><span class="gs-vh"><span class="gs-en">Gravitas home</span><span class="gs-es" lang="es">Inicio de Gravitas</span></span><span aria-hidden="true">GRAVITAS</span></a>
+<button type="button" class="gs-toggle" aria-expanded="false" aria-controls="gs-nav" hidden><span class="gs-en">Menu</span><span class="gs-es" lang="es">Menú</span></button>
+<nav id="gs-nav" class="gs-nav" aria-label="Gravitas"><ul><li><a href="/" data-dest="explore"><span class="gs-en">Explore</span><span class="gs-es" lang="es">Explorar</span></a></li><li><a href="/library/" data-dest="learn" aria-current="true"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a></li><li><a href="/observatory/" data-dest="observe"><span class="gs-en">Observe</span><span class="gs-es" lang="es">Observar</span></a></li><li><a href="/my-work/" data-dest="my-work"><span class="gs-en">My work</span><span class="gs-es" lang="es">Mi trabajo</span></a></li><li><a href="/teaching/" data-dest="teach"><span class="gs-en">Teach</span><span class="gs-es" lang="es">Enseñar</span></a></li></ul></nav>
+<div class="gs-controls" hidden>
+<label><span class="gs-vh"><span class="gs-en">Language</span><span class="gs-es" lang="es">Idioma</span></span><select data-gs-lang><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label>
+<label><span class="gs-vh"><span class="gs-en">Theme</span><span class="gs-es" lang="es">Tema</span></span><select data-gs-theme><option value="midnight" data-es="Medianoche">Midnight</option><option value="deep" data-es="Espacio profundo">Deep space</option><option value="observatory" data-es="Rojo de observatorio">Observatory red</option><option value="daylight" data-es="Luz de día">Daylight</option></select></label>
+</div>
+</header>
+<nav class="gs-crumbs" aria-labelledby="gs-crumbs-name"><span id="gs-crumbs-name" class="gs-vh"><span class="gs-en">Breadcrumb</span><span class="gs-es" lang="es">Ruta de navegación</span></span><ol><li><a href="/library/"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a></li><li aria-current="page"><span class="gs-en">Courses</span><span class="gs-es" lang="es">Cursos</span></li></ol></nav>
+<div class="gs-offline" role="status"><template><div class="gs-offline-box">
+<p><strong><span class="gs-en">You are offline.</span><span class="gs-es" lang="es">Estás sin conexión.</span></strong> <span class="gs-en">These pages are saved on this device:</span><span class="gs-es" lang="es">Estas páginas están guardadas en este dispositivo:</span> <a href="/"><span class="gs-en">Explore</span><span class="gs-es" lang="es">Explorar</span></a>, <a href="/observatory/"><span class="gs-en">Observe</span><span class="gs-es" lang="es">Observar</span></a>, <a href="/my-work/"><span class="gs-en">My work</span><span class="gs-es" lang="es">Mi trabajo</span></a>, <a href="/studio/"><span class="gs-en">Scenario Studio</span><span class="gs-es" lang="es">Estudio de escenarios</span></a>, <a href="/course/"><span class="gs-en">Courses</span><span class="gs-es" lang="es">Cursos</span></a>, <a href="/catalog/"><span class="gs-en">Catalog</span><span class="gs-es" lang="es">Catálogo</span></a>, <a href="/studio/lesson/"><span class="gs-en">Investigation Composer</span><span class="gs-es" lang="es">Compositor de investigaciones</span></a>, <a href="/studio/course/"><span class="gs-en">Course-package builder</span><span class="gs-es" lang="es">Creador de paquetes de curso</span></a>. <span class="gs-en">These follow once the first visit has finished installing (not on a save-data connection):</span><span class="gs-es" lang="es">Estas llegan cuando la primera visita termina de instalarse (no con ahorro de datos):</span> <a href="/library/"><span class="gs-en">Learn</span><span class="gs-es" lang="es">Aprender</span></a>, <a href="/3d/"><span class="gs-en">3-D lab</span><span class="gs-es" lang="es">Laboratorio 3-D</span></a>, <a href="/mission/lab/"><span class="gs-en">Mission lab</span><span class="gs-es" lang="es">Laboratorio de misiones</span></a>, <a href="/sky/"><span class="gs-en">Sky Lab</span><span class="gs-es" lang="es">Laboratorio del cielo</span></a>. <span class="gs-en">Any other page needs a connection, and offline you are taken to the application instead. Whatever needs the network, such as catalog downloads, waits until you are back online.</span><span class="gs-es" lang="es">Cualquier otra página necesita conexión, y sin ella se te lleva a la aplicación. Lo que necesita la red, como las descargas del catálogo, espera hasta que vuelvas a conectarte.</span></p>
+<button type="button" class="ui-button"><span class="gs-en">Dismiss</span><span class="gs-es" lang="es">Cerrar</span></button>
+</div></template></div>
+<!-- /shell:header -->
     <main
       id="main"
       class="ui-page is-narrow ch-wrap"
@@ -543,26 +373,13 @@
       </section>
     </main>
     <!-- shell:footer -->
-    <footer class="gs-foot">
-      <a href="/validation/"
-        ><span class="gs-en">Physics validation</span
-        ><span class="gs-es" lang="es">Validación física</span></a
-      >
-      <a href="https://github.com/gravitas-sim/gravitas-sim.github.io"
-        ><span class="gs-en">Source code</span
-        ><span class="gs-es" lang="es">Código fuente</span></a
-      >
-      <a
-        href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/CITATION.cff"
-        ><span class="gs-en">Cite Gravitas</span
-        ><span class="gs-es" lang="es">Citar Gravitas</span></a
-      >
-      <span
-        ><span class="gs-en">MIT licensed</span
-        ><span class="gs-es" lang="es">Licencia MIT</span></span
-      >
-    </footer>
-    <!-- /shell:footer -->
+<footer class="gs-foot">
+<a href="/validation/"><span class="gs-en">Physics validation</span><span class="gs-es" lang="es">Validación física</span></a>
+<a href="https://github.com/gravitas-sim/gravitas-sim.github.io"><span class="gs-en">Source code</span><span class="gs-es" lang="es">Código fuente</span></a>
+<a href="https://github.com/gravitas-sim/gravitas-sim.github.io/blob/main/CITATION.cff"><span class="gs-en">Cite Gravitas</span><span class="gs-es" lang="es">Citar Gravitas</span></a>
+<span><span class="gs-en">MIT licensed</span><span class="gs-es" lang="es">Licencia MIT</span></span>
+</footer>
+<!-- /shell:footer -->
     <script type="module" src="/js/courseHome.js"></script>
   </body>
 </html>
