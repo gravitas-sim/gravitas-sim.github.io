@@ -257,7 +257,8 @@ describe('the instructor expectations record', () => {
     // 570: the distance read before and after a cut in What Gaia does not see, over v4's 569.
     // 570: Why We Cannot See Earth From Here gains an expectation for its new reading step (read-the-separation), over 569 (its two revised steps keep one each).
     // 568: The Saturated Star's retyped-value steps (clipped-star, magnitude-error) give way to one decision step, refusal-exposure (Prompt 405), one fewer.
-    expect(total).toBe(568);
+    // 569: two more with the survey lessons (flattened-class, what-the-plan-reaches), over 567.
+    expect(total).toBe(570);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });

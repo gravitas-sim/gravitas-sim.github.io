@@ -49,8 +49,64 @@ describe('Why the Period Is Wrong: the numbers the steps state', () => {
     expect(m.verdict.verdict).toBe('resolved');
     const w = m.verdict.aliases[0];
     expect(
-      step('break-the-tie').validate({ h: pct(w), x: w.dchi2 }).level
+      step('nights-light-and-times').validate({
+        h60: 100,
+        h10: 100,
+        h3: pct(w),
+        x: w.dchi2,
+      }).level
     ).toBe('ok');
+  });
+  test('sixty nights and a signal to noise of 10 leave the strongest alias at 100 percent; three a night does not', () => {
+    const top = m => pct(m.verdict.aliases[0]);
+    expect(top(win({ nights: 60 }))).toBeCloseTo(100, 0);
+    expect(top(win({ snr: 10 }))).toBeCloseTo(100, 0);
+    expect(top(win({ nights: 60, snr: 10 }))).toBeCloseTo(100, 0);
+    expect(win({ nights: 60 }).verdict.verdict).toBe('ambiguous');
+    expect(top(win({ cadence: 1 }))).toBeLessThan(70);
+    const s = step('nights-light-and-times');
+    const w = win({ cadence: 1 }).verdict.aliases[0];
+    // a cadence claim run on the wrong comparison: the alias is claimed to fall with the nights
+    expect(
+      s.validate({ h60: 67, h10: 100, h3: pct(w), x: w.dchi2 }).level
+    ).toBe('error');
+    expect(
+      s.validate({ h60: 100, h10: 67, h3: pct(w), x: w.dchi2 }).level
+    ).toBe('error');
+    expect(s.validate({ h60: 100, h10: 100, h3: 100, x: 0 }).level).toBe(
+      'error'
+    );
+    expect(s.validate({ h60: 100, h10: 100, h3: 67, x: 491 }).level).toBe('ok');
+  });
+  test('the held steps carry no instrument until their reveal, and say no alias value', () => {
+    const core = LESSON.steps;
+    const at = sid => core.findIndex(x => x.sid === sid);
+    for (const sid of [
+      'a-star-seen-once-a-night',
+      'predict-the-period',
+      'predict-the-alias-height',
+    ])
+      expect(step(sid).tool).toBeUndefined();
+    expect(at('predict-the-period')).toBeLessThan(at('the-aliases'));
+    expect(step('predict-the-period').reveal).toBe('the-aliases');
+    expect(at('predict-the-alias-height')).toBeLessThan(
+      at('nights-light-and-times')
+    );
+    expect(step('predict-the-alias-height').reveal).toBe(
+      'nights-light-and-times'
+    );
+    // before a reveal nothing states the relation or a value
+    const held = ['a-star-seen-once-a-night', 'predict-the-period'].map(sid =>
+      [step(sid).body, ...(step(sid).hints ?? [])].join(' ')
+    );
+    for (const text of held) {
+      expect(text).not.toMatch(/the panel below|look at the curve/i);
+      expect(text).not.toMatch(/4\.04|0\.444|0\.307/);
+    }
+    expect(step('why-the-comb').body).not.toMatch(/4\.04|0\.444|0\.307/);
+    expect(step('the-aliases').tool.values.cadence).not.toBe(0);
+    expect(LESSON.retired['break-the-tie'].to).toBe('nights-light-and-times');
+    expect(LESSON.canvas).toBe('quiet');
   });
   test('the search on the exact comb returns 0.266 days, an alias', () => {
     const m = win({ series: 1 });

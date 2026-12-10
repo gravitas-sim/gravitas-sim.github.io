@@ -56,7 +56,7 @@ const CASES = [
   {
     id: 'two-telescopes-one-question',
     depth: 'advanced',
-    sid: 'read-the-hours',
+    sid: 'choose-a-goal',
     row: /Ratio/i,
     rowEs: /Cociente/i,
     title: /^Two telescopes, one question/i,
@@ -65,7 +65,7 @@ const CASES = [
   {
     id: 'propose-an-observation',
     depth: 'advanced',
-    sid: 'propose-a-plan',
+    sid: 'what-the-plan-reaches',
     row: /Verdict/i,
     rowEs: /Veredicto/i,
     title: /^A survey plan and what it would find/i,

@@ -4041,8 +4041,10 @@ test.describe('the central experiment of each investigation', () => {
     const { control } = controlOf(entry);
     await openInvestigation(page, app, 'propose-an-observation');
     const plan = await lessonPlan(page, 'propose-an-observation');
-    await walkToSid(page, plan, 'propose-a-plan');
+    await walkToSid(page, plan, 'what-the-plan-reaches');
     const verdict = async () => (await readout(page)).Verdict ?? '';
+    // The panel opens on no valid plan (the 0.35 m at 10 s): the student sets the one-metre telescope.
+    await setControl(page, 'facility', 1);
     await setControl(page, control, 1.8);
     await expect.poll(verdict, { timeout: 5000 }).toMatch(/^feasible/i);
     await setControl(page, control, 0.6);
