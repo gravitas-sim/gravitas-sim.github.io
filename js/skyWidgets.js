@@ -343,6 +343,25 @@ const TURNING = {
           value: t('skyW.loading'),
           text: '',
         },
+        // The rows a lesson takes a reading from, present while the stars load.
+        {
+          id: 'ra',
+          label: t('skyW.row.star'),
+          value: t('skyW.loading'),
+          text: '',
+        },
+        {
+          id: 'lst',
+          label: t('skyW.row.lst'),
+          value: hours(f.lstMidnightH, 3),
+          text: fixed(f.lstMidnightH, 3),
+        },
+        {
+          id: 'transit',
+          label: t('skyW.row.transit'),
+          value: t('skyW.loading'),
+          text: '',
+        },
       ];
     const when = (m, jd) =>
       jd === null

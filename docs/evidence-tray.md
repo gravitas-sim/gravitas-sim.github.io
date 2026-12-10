@@ -8,7 +8,7 @@ comes before it. A step that `js/investigations/trayCites.js` names offers only 
 is read-only, holds only what the student produced, shows a prediction only
 after its reveal and never prints an authored answer.
 
-62 short-answer steps in 51 lessons; 62 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
+61 short-answer steps in 50 lessons; 61 carry a tray, 0 have nothing to offer. 8 are narrowed by `trayCites.js`.
 
 | Lesson | Step | Id | Reflection | Narrowed | Readings | Reading steps | Predictions |
 |---|---|---|---|---|---|---|---|
@@ -67,11 +67,10 @@ after its reveal and never prints an authored answer.
 | a-binary-stars-orbit | 8 | say-what-the-sum-needs |  |  | 6 | the-elliptical-fit (3), the-mass-sum (3) | predict-the-shape (revealed at a-circle-first) |
 | ios-fire | 6 | two-interiors-one-heat |  |  | 6 | heating-at-two-eccentricities (2), find-the-interiors (4) | double-predict (revealed at what-doubling-did) |
 | propose-an-observation | 3 | justify-the-plan |  |  | 7 | propose-a-plan (7) | none |
-| which-instrument-for-which-question | 9 | your-own-question | yes |  | 5 | the-same-star-three-ways (3), pixels-across-the-seeing (2) | none |
-| the-sky-background | 11 | a-sky-the-library-does-not-have | yes |  | 8 | a-sky-limited-plan (2), two-magnitudes-brighter (2), the-moon-and-a-bright-star (4) | predict-the-moon (revealed at two-magnitudes-brighter) |
-| coordinates-and-time | 7 | in-your-words | yes |  | 4 | earlier-each-night (2), from-sidereal-time-to-crossing (2) | none |
-| a-night-at-the-telescope | 10 | what-could-go-wrong | yes |  | 10 | station-when (3), station-expose (2), station-calibrate (3), station-measure (2) | predict-the-limit (revealed at station-expose) |
-| from-photons-to-a-number | 9 | the-number-you-would-report | yes |  | 6 | the-counts (2), the-calibration-term (2), halve-it (2) | none |
+| the-sky-background | 11 | a-sky-the-library-does-not-have | yes |  | 9 | the-best-aperture (3), two-magnitudes-brighter (2), the-moon-on-two-stars (4) | predict-the-moon (revealed at two-magnitudes-brighter), predict-the-moon-cost (revealed at the-moon-on-two-stars) |
+| coordinates-and-time | 7 | in-your-words | yes |  | 7 | earlier-each-night (2), compute-the-crossing (3), the-gap-to-the-panel (2) | none |
+| a-night-at-the-telescope | 11 | what-could-go-wrong | yes |  | 15 | station-when (3), station-expose (2), choose-and-expose (3), station-calibrate (3), take-your-frame (4) | predict-the-limit (revealed at station-expose), predict-the-measure (revealed at which-term-dominates) |
+| from-photons-to-a-number | 8 | the-number-you-would-report | yes |  | 4 | the-calibration-term (2), halve-it (2) | none |
 | one-planet-every-method | 5 | record-density |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
 | one-planet-every-method | 7 | record-verdict |  |  | 3 | read-the-record (2), star-share-hunt (1) | none |
 
@@ -135,7 +134,7 @@ compare a number the student committed with the one they read.
 | why-two-lines-become-one | 1 | 0 |
 | the-saturated-star | 2 | 0 |
 | counts-to-magnitudes | 1 | 0 |
-| plan-an-exposure | 2 | 0 |
+| plan-an-exposure | 3 | 1 |
 | why-the-period-is-wrong | 1 | 0 |
 | two-stars-eclipsing | 2 | 0 |
 | two-clusters-two-ages | 2 | 0 |
