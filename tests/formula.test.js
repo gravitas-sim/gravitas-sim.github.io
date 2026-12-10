@@ -381,6 +381,8 @@ describe('dimensions and units', () => {
     // The same dimension in the registry has the same exponents: any two
     // units with one dimension convert by their factor ratio, as coherent SI does.
     expect(multOf('km') / multOf('m')).toBe(1000);
+    // A count per square degree is 1/(pi/180)^2 counts per steradian.
+    expect(multOf('sources/deg2')).toBeCloseTo(3282.806, 3);
     expect(multOf('km/s') / multOf('m/s')).toBe(1000);
     // A jansky is 1e-26 W m^-2 Hz^-1; a W m^-2 nm^-1 is 1e9 W m^-3.
     expect(showDim(DIMS['flux-per-frequency'][0])).toBe('kg s^-2');
