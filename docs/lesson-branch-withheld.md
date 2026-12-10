@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-192 steps in 54 lessons (of 921 scene steps in those lessons).
+175 steps in 42 lessons (of 805 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -35,28 +35,16 @@ of each lesson, for a reader who walks it in order.
 | lives-of-stars | 33 | 28 | three-futures, the-cloud, predict-protostar-power, contraction-luminosity, the-pms-track, compare-two-moments, compare-young-and-old, predict-what-runs-out, the-interior, core-in-envelope-out, predict-direction, measure-the-giant, true-size-then-and-now, helium-and-the-loop, the-agb-and-the-wind, not-a-supernova, planetary-nebula, white-dwarf-cooling, how-long-was-each-part, predict-the-red-dwarf, the-same-age, predict-massive-lifetime, massive-versus-sun, supergiant-and-burning, why-iron-stops-it, predict-core-and-envelope, the-neutron-star, neutron-star-scale |
 | twelve-nights | 13 | 3 | predict-the-comb, predict-which-plan-wins, commit-and-observe |
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
-| the-suns-motion | 10 | 1 | predict-the-mean |
-| the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
-| where-galaxies-live | 9 | 2 | predict-the-clumping, predict-the-thinning |
-| what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| bending-light | 8 | 1 | predict-the-far-ray |
-| einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
-| a-lens-passing-by | 10 | 1 | predict-the-peak |
 | who-gets-counted | 10 | 1 | predict-what-is-missed |
 | why-the-bright-ones-win | 10 | 1 | predict-the-shells |
 | the-completeness-curve | 10 | 1 | predict-the-raw-count |
-| how-far-is-that-star | 10 | 2 | predict-the-shift, predict-a-straight-line |
-| a-binary-stars-orbit | 9 | 1 | predict-the-shape |
-| what-is-in-this-field | 10 | 1 | predict-the-list |
 | why-rings | 4 | 2 | a-pass-with-a-prediction, a-ring-with-a-prediction |
 | the-scale-of-the-solar-system | 8 | 2 | light-time-predict, earth-as-a-marble |
 | comets-and-the-sun | 10 | 2 | tail-predict, ison-heat-predict |
 | what-a-telescope-resolves | 7 | 2 | smallest-aperture-predict, faint-star-predict |
 | why-two-lines-become-one | 6 | 1 | smallest-r-predict |
-| the-saturated-star | 9 | 2 | bright-star-predict, trail-predict |
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
 | what-is-it-made-of | 7 | 1 | bigger-star-prediction |

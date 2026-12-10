@@ -52,16 +52,16 @@ Measured from the committed `sw-manifest.js` and the files it lists, by
 <!--fact-block:precache-->
 | | Files | Raw |
 | --- | ---: | ---: |
-| JavaScript | 1129 | 17.4 MB |
+| JavaScript | 1132 | 17.6 MB |
 | Images | 125 | 850 KB |
 | Stylesheets | 10 | 520 KB |
 | Fonts | 6 | 100 KB |
 | Panel markup | 10 | 80 KB |
-| Pages | 12 | 350 KB |
+| Pages | 12 | 370 KB |
 | Other | 16 | 900 KB |
-| **Total** | **1308** | **20.1 MB** |
+| **Total** | **1311** | **20.4 MB** |
 
-Of those, 942 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1075 files.
+Of those, 945 are core (the install fails without them), 133 optional (installed with them; a missing one is reported and costs nothing) and 233 idle (installed after activation, when the browser is idle; a missing one costs that page its offline copy and is fetched again on the next open). The first-visit install is the core and the optional files: 1078 files.
 
 Gzipped, as Pages serves it, the whole is about 7 MB.
 
@@ -105,7 +105,7 @@ The idle tier, by surface (gzip level 6, to the nearest 10 KB: Node versions dif
 | 3-D lab | 46 | ~200 KB |
 | data tables | 33 | ~260 KB |
 | activity builder | 6 | ~20 KB |
-| instructor modules | 37 | ~360 KB |
+| instructor modules | 37 | ~370 KB |
 | mission lab | 41 | ~230 KB |
 | Sky Lab | 22 | ~170 KB |
 | image measurement | 9 | ~40 KB |
@@ -155,7 +155,7 @@ runtime cache has nothing. A tenth of the payload to remove that cliff is worth
 it, and picking a favorite subset would be guessing which lesson a class is
 about to want.
 
-**The <!--fact:spanishShadows-->123<!--/fact--> Spanish shadows are not**: they are only ever fetched
+**The <!--fact:spanishShadows-->124<!--/fact--> Spanish shadows are not**: they are only ever fetched
 when the interface is in Spanish. `js/offline.js` asks the worker to warm all
 of them the moment the language is switched and on every open in Spanish; the
 worker fetches only the ones its cache lacks, so a second visit costs no
