@@ -7699,8 +7699,8 @@
         "js/data/investigations/saturated-star-sequence.js"
       ],
       "instrument_files": ["js/effectsWidgets.js"],
-      "depths": { "core": 9, "quantitative": 5, "advanced": 5 },
-      "spanish_steps": { "core": 9, "deeper": 10 },
+      "depths": { "core": 9, "quantitative": 5, "advanced": 4 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 34 },
@@ -9488,8 +9488,8 @@
         "js/data/investigations/es/what-a-ccd-records.js"
       ],
       "instrument_files": ["js/detectorWidgets.js"],
-      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
-      "spanish_steps": { "core": 11, "deeper": 5 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 1 },
+      "spanish_steps": { "core": 11, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 7 },

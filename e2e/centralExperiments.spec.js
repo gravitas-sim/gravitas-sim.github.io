@@ -3696,6 +3696,8 @@ test.describe('the central experiment of each investigation', () => {
         'the-saturated-star: the clipped sum of the brightest star reads 30 percent of its flux at V = 9.5 and 55 at V = 10.5 @accepts:ce.the-saturated-star',
       row: /^Star S$/i,
       nth: 1,
+      // The step opens at 5 s, where the tool still measures S; the share the clipped sum reads is at 60 s.
+      preset: [['exposure', 3]],
       values: [
         [9.5, 30.2, 1],
         [10.5, 54.6, 1],

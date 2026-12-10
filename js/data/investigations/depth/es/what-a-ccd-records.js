@@ -3,7 +3,7 @@ export default {
   steps: [
     {
       title: 'El desfase en electrones',
-      body: `El convertidor da cuentas, y cada cuenta representa un número de electrones, la <strong>ganancia</strong> que acabas de leer. Multiplicar una cuenta por la ganancia da electrones. El nivel del sesgo es de 500,4 cuentas.`,
+      body: `El convertidor da cuentas, y cada cuenta representa un número de electrones, la <strong>ganancia</strong> que leíste en el campo plano. Multiplicar una cuenta por la ganancia da electrones. Usa el nivel del sesgo maestro que leíste en el paso del sesgo.`,
       prompt: 'El nivel del sesgo, en electrones',
       hints: [
         'El nivel del sesgo en cuentas por la ganancia en electrones por cuenta.',
@@ -22,7 +22,9 @@ export default {
       body: `La corriente oscura de un píxel también añade ruido: los electrones que reúne en un tiempo t tienen una varianza igual a su número, 0,1 × t. El ruido de lectura añade una varianza que es su cuadrado, una vez por lectura. Usa un ruido de lectura de 8,05 electrones y una corriente oscura de 0,100 electrones por segundo.`,
       prompt:
         'La exposición en que la varianza de la corriente oscura iguala la del ruido de lectura, en segundos',
-      hints: ['Iguala 0,100 × t a 8,05², cerca de 64,8.'],
+      hints: [
+        'La varianza de la corriente oscura es su tasa por t. Iguálala a la varianza del ruido de lectura y despeja t.',
+      ],
       worked:
         '8,05² = 64,8 y 64,8 ÷ 0,100 = 648 segundos. Por debajo de unos once minutos el ruido de lectura pesa más que el ruido de la corriente oscura en un píxel normal, así que en una exposición corta la oscura importa como un desfase que restar, no como ruido.',
       feedback: {
@@ -35,7 +37,7 @@ export default {
     },
     {
       title: 'Cuán grande es la corrección',
-      body: `La estrella B leía 47.296 electrones en bruto y 54.083 tras el campo plano.`,
+      body: `Usa las dos lecturas de la estrella B que tomaste en el paso de su calibración: la luz en bruto y la luz tras el campo plano.`,
       prompt:
         'El factor por el que el campo plano multiplicó la luz de la estrella B',
       hints: ['La luz calibrada dividida entre la luz en bruto.'],
@@ -49,36 +51,32 @@ export default {
       },
     },
     {
-      title: 'Cuánto de la estrella D se pierde',
-      body: `La luz calibrada de la estrella D es de 1.097.121 electrones y la verdad de la tabla es de 1.799.605.`,
+      title: 'Lo que una barra de error no ve',
+      body: `La tabla da la luz de la estrella D con una barra de error de cerca de mil electrones, e imprime la verdad al lado. La barra de error cuenta ruido de fotones y ruido de lectura.`,
       prompt:
-        'La parte de la luz de la estrella D que nunca se registró, en porcentaje',
-      hints: ['Uno menos la luz medida entre la luz verdadera, por cien.'],
-      worked:
-        '1 − 1.097.121 ÷ 1.799.605 = 0,390, o un 39 por ciento. Los píxeles más brillantes llegaron al pozo completo y el resto de su luz no se guardó.',
-      feedback: {
-        close:
-          'Casi. Divide la luz medida entre la luz verdadera y toma el resto.',
-        'wrong-order-of-magnitude':
-          'Una fracción del total: una parte de la luz de la estrella, entre nada y toda.',
-        off: '100 × (verdad − medida) ÷ verdad.',
-      },
-    },
-    {
-      title: 'A cuántas barras de error equivale',
-      body: `El error de la tabla para la estrella D es de 1.060 electrones: solo ruido de fotones y de lectura. La diferencia es la verdad, 1.799.605, menos la luz medida, 1.097.121.`,
-      prompt: 'La diferencia, en unidades de la barra de error',
-      hints: [
-        'La diferencia en electrones dividida entre el error en electrones.',
+        '¿Qué es lo único de la estrella D que su barra de error no puede ver?',
+      options: [
+        'La carga que nunca se registró porque sus píxeles estaban llenos: una pérdida igual cada vez, que la estadística del ruido no cuenta',
+        'El ruido aleatorio: es demasiado pequeño para aparecer en una barra',
+        'Nada: una barra de error suficientemente larga incluye todos los errores',
+        'La atenuación de la esquina: la barra de error ya incluye el campo plano',
       ],
-      worked:
-        '(1.799.605 − 1.097.121) ÷ 1.060 = 663 barras de error. Una barra de error de solo ruido no puede ver una pérdida sistemática: ningún cuidado con la estadística habría señalado esta estrella, solo los valores de los píxeles en el pozo completo.',
-      feedback: {
-        close: 'Casi. Divide la diferencia entre el error.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: la diferencia son cientos de miles de electrones y el error cerca de mil.',
-        off: '(verdad − medida) ÷ error.',
-      },
+      misconceptions: [
+        {
+          say: 'La barra es el ruido, y es pequeña porque la estrella D es brillante. El problema no es la dispersión sino una luz que falta cada vez.',
+        },
+        {
+          say: 'Una barra solo se alarga con algo que dispersa. Una pérdida igual en cada imagen no dispersa, así que repetir la medida encoge la barra y deja la pérdida.',
+        },
+        {
+          say: 'El campo plano se divide antes de calcular la barra, y la estrella D sigue mal después. La luz que falta está en los píxeles, no en la sensibilidad.',
+        },
+      ],
+      hints: [
+        'Toma diez veces la misma imagen: ¿qué cambiaría, la dispersión o la luz que falta?',
+      ],
+      because:
+        'Una barra de error describe dispersión: lo que repetir la medida promediaría. Un píxel en el pozo completo pierde la misma luz cada vez, así que la barra sigue pequeña y la estrella sigue baja, y ninguna estadística lo señala. Solo lo hacen los valores de los píxeles en el pozo completo.',
     },
   ],
 };

@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1065 steps
+Across 120 investigations and 1563 steps: 1045 steps
 declare a scene, 159 let a reader change one, 172 read the
 running integration, 1019 show a prescribed model result, 149 draw
 on a stored dataset, 896 put a self-contained panel beside the text,
-409 keep something, and 90 are prose.
-Of 220 prediction loops, 219 are returned to,
-216 produce a measurement before they are answered, and
+408 keep something, and 90 are prose.
+Of 221 prediction loops, 220 are returned to,
+217 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-215 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455; 1075 state none.
+216 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 475; 1055 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -626,15 +626,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## What a CCD Records (`what-a-ccd-records`)
 
-- **Steps:** 11. Scene declared on 11; a reader can change something on 0; 11 declare a scene nobody on that step can touch.
+- **Steps:** 11. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 11 prescribed model, 0 stored dataset, 11 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** ccd-frames.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-flat → what-the-flat-does, divide-not-subtract, cosmic-rays, the-saturated-star, what-you-worked-out → what-the-flat-does.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** which-calibration-leaves-b-low → star-b-by-calibration, divide-not-subtract → divide-not-subtract; will-star-d-read-faint → cosmic-rays, what-you-worked-out → what-you-worked-out.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:ccd-frames`, control ccd-frames/view, measures the net light of star B in electrons, raw and after dividing by the flat, for the frame shown, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
@@ -1282,15 +1283,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 455;
 
 ## The Saturated Star (`the-saturated-star`)
 
-- **Steps:** 9. Scene declared on 9; a reader can change something on 0; 9 declare a scene nobody on that step can touch.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
 - **What students do:** move-an-instrument-control, commit-a-prediction, record-values, choose-an-option.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** detector-effects.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** bright-star-predict → clipped-star, magnitude-error, why-too-faint → clipped-star; trail-predict → trail, a-ray, what-an-observer-does → trail.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** bright-star-predict → refusal-exposure, what-the-error-does, why-too-faint → refusal-exposure; trail-predict → trail, a-ray, what-an-observer-does → trail.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:detector-effects`, control detector-effects/bright, measures the share of its true flux the clipped sum of the brightest star would read, in percent, with a 60 second exposure: 30 at V = 9.5 and 55 at V = 10.5, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

@@ -461,6 +461,9 @@ const FRAMES = {
       for (const star of s.stars) {
         const p = star.stages[view - 3];
         rows.push({
+          // A reading the student can take with its view named (K1).
+          id: `star-${star.id}`,
+          text: String(Number(p.net.toPrecision(4))),
           label: t('detW.f.row.star', { id: star.id }),
           value:
             view >= 6

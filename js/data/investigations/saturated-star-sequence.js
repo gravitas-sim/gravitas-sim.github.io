@@ -19,11 +19,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [{ role: 'star', name: 'A star', teffK: 5772, lumSun: 1 }],
-};
 /** The detector-effects panel with its controls set (exposure is an index: 3 is 60 s). */
 const FX = (values = {}, hide = []) => ({
   id: 'detector-effects',
@@ -45,7 +40,7 @@ export const THE_SATURATED_STAR = {
   thumbnail: 'images/investigations/the-saturated-star.webp',
   title: 'The Saturated Star',
   subtitle:
-    'Why the brightest star in the frame has the wrong magnitude, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
+    'What a very bright star does to its own measurement, what bleeding and cosmic rays do to its neighbors, and where a measurement is safe',
   duration: '10-20 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -56,39 +51,92 @@ export const THE_SATURATED_STAR = {
   tags: ['observing'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  // The lesson is about the detector panel, so the canvas is quiet (the stage of one Sun is removed).
+  canvas: 'quiet',
   objectives: [
-    'Predict what a measurement of a saturated star gives, then read it, and say why a star that is too bright comes out too faint',
-    'Turn the clipped flux into the magnitude error it makes',
+    'Predict what a measurement of a very bright star gives, find the exposure at which the tool refuses it, and say why',
+    'Say what the magnitude error of a clipped flux does to a catalog',
     'Say what charge bleeding does to the stars on a saturated star’s column, and why a flagged pixel is refused rather than repaired by hand',
     'Say what a cosmic-ray track does to the stars it crosses, and what an observer does about it',
   ],
+  // Steps whose task changed (the task-change contract): the old id keeps its
+  // saved answers, shown as answered in an earlier version.
+  retired: {
+    'clipped-star': {
+      to: 'refusal-exposure',
+      release: '3.1',
+      was: {
+        en: 'Type the share of the true flux the clipped sum of the bright star would read, from its row.',
+        es: 'Escribir, de su fila, la parte del flujo verdadero que leería la suma recortada de la estrella brillante.',
+      },
+    },
+    'magnitude-error': {
+      to: 'what-the-error-does',
+      release: '3.1',
+      was: {
+        en: 'Type the share again and read the magnitude error the instrument computes.',
+        es: 'Escribir de nuevo la parte y leer el error de magnitud que calcula el instrumento.',
+      },
+    },
+    'linear-limit': {
+      to: 'limit-before-full',
+      release: '3.1',
+      was: {
+        en: 'Type the linear limit and what a full pixel reads from the Linear limit row.',
+        es: 'Escribir el límite lineal y lo que lee un píxel lleno de la fila Límite lineal.',
+      },
+    },
+    'safe-flux': {
+      to: 'safe-exposure',
+      release: '3.1',
+      was: {
+        en: 'Type the largest share of the light in one pixel; the instrument gives the safe flux and its magnitude.',
+        es: 'Escribir la mayor parte de la luz en un píxel; el instrumento da el flujo seguro y su magnitud.',
+      },
+    },
+    'phase-dependence': {
+      to: 'peak-share-by-phase',
+      release: '3.1',
+      was: {
+        en: 'Type the smallest and largest peak-pixel shares at 1.2 and 2.8 pixels from the Sampling row.',
+        es: 'Escribir las partes menor y mayor del píxel del máximo con 1,2 y 2,8 píxeles de la fila Muestreo.',
+      },
+    },
+    'aperture-scatter': {
+      to: 'what-undersampling-costs',
+      release: '3.1',
+      was: {
+        en: 'Type the aperture variation at 1.2 and at 2.8 pixels; the instrument gives the ratio.',
+        es: 'Escribir la variación de la apertura con 1,2 y con 2,8 píxeles; el instrumento da el cociente.',
+      },
+    },
+  },
   steps: [
     {
       sid: 'a-bright-star',
-      stage: STAGE,
       type: 'read',
       title: 'The brightest star in the frame',
       body: `A CCD records light by collecting electrons in each pixel, and a pixel can hold
              only so many: the <strong>full well</strong>, 50,000 electrons here. The frame
              below shows one very bright star, <strong>S</strong>, among fainter ones. The
              photometry tool measures each star and, when it cannot trust a number, it
-             <em>refuses</em> and says why: the stars drawn in orange are the ones it
-             refused.
+             <em>refuses</em> and says why: a star it refuses is drawn in orange. At the
+             exposure it opens on, S is measured like the rest.
              \n\nThe frame is <strong>synthetic</strong>: made by a model, with the star
              brightnesses and the electrons they put on the frame known exactly. Nobody
              observed it.`,
-      tool: FX(),
+      tool: FX({ exposure: 0 }),
     },
     {
       sid: 'bright-star-predict',
-      stage: STAGE,
       type: 'predict',
-      reveal: 'clipped-star',
+      reveal: 'refusal-exposure',
       title: 'What would the number have been?',
-      body: `The tool refuses S. Suppose it had not: it adds up the light in a circle around
-             the star, as it does for every other star. The row for S says what it would
-             have read, as a share of the electrons the model put in.`,
-      prompt: 'Added up anyway, the flux of S would be&hellip;',
+      body: `At 5 seconds the tool measures S. A longer exposure lets every pixel collect
+             more electrons, and at 60 seconds the tool refuses S. Suppose it had not: it
+             would add up the light in a circle around the star, as it does for every
+             other star. Do not change the exposure yet.`,
+      prompt: 'Added up anyway at 60 seconds, the flux of S would be&hellip;',
       options: [
         'close to the true flux, because a bright star is easy to measure',
         'far too low, because the brightest pixels cannot hold more than the full well',
@@ -97,93 +145,96 @@ export const THE_SATURATED_STAR = {
       ],
       answer: 1,
       hints: [
-        'Think about the pixel at the middle of the star: it receives far more light than a pixel can hold.',
+        'A pixel is a bucket for electrons. What does a longer exposure do to the bucket at the middle of the star, where the light is brightest?',
       ],
       because:
         'Far too low: the middle pixels hold 50,000 electrons each and the rest of their light is not recorded.',
-      tool: FX(),
+      tool: FX({ exposure: 0 }),
     },
     {
-      sid: 'clipped-star',
-      stage: STAGE,
+      sid: 'refusal-exposure',
       type: 'measure',
-      title: 'What the clipped star reads',
-      body: `Read the row for <strong>Star S</strong>: ignoring the refusal, what share of
-             the electrons the model put in would the sum have read? Give it in percent.`,
+      title: 'When does the tool refuse S?',
+      body: `Raise <strong>Exposure</strong> one step at a time and watch the <em>Star S</em>
+             row. Stop at the shortest exposure at which the tool refuses S instead of
+             measuring it, and take the <em>Exposure</em> row there. Then go on to 60
+             seconds and read what the clipped sum would have been.`,
       fields: [
         {
-          id: 'r',
-          label: 'Share of the true flux it would read',
-          unit: '%',
-          want: '30',
+          id: 'texp',
+          label: 'Shortest exposure at which S is refused',
+          unit: 's',
+          want: '10',
+          source: { tool: 'exposure' },
         },
       ],
       validate: v => {
-        if (!Number.isFinite(v.r)) return null;
-        if (near(v.r, 30.2, 2)) {
+        if (!Number.isFinite(v.texp)) return null;
+        if (near(v.texp, 10, 0.01)) {
           return {
             level: 'ok',
             message:
-              'About 30 percent: the middle of the star was cut off at the full well and 70 percent of its light is missing from the sum. The tool refused to give that number; a star that bright is not measured by adding up what is left.',
+              'S is measured at 5 seconds and refused from 10. At 60 seconds the clipped sum would read about 30 percent of the electrons the model put in: the middle of the star was cut off at the full well and 70 percent of its light is missing from the sum. The tool refuses to give that number; a star that bright is not measured by adding up what is left.',
+          };
+        }
+        if (v.texp < 10) {
+          return {
+            level: 'error',
+            message:
+              'The tool still measures S at that exposure. Raise Exposure one step and read the Star S row again: it says “refused” when it will not measure.',
           };
         }
         return {
           level: 'error',
           message:
-            'Read the percent in the Star S row (the brightness is 9.5 and the exposure 60 s): the share of the true flux that the clipped sum reads.',
+            'The tool had already refused S at a shorter exposure. Step Exposure down until the Star S row changes from a measurement to a refusal, and take the Exposure row there.',
         };
       },
-      tool: FX(),
+      tool: FX({ exposure: 3 }),
     },
     {
-      sid: 'magnitude-error',
-      stage: STAGE,
-      type: 'measure',
-      title: 'The magnitude error',
-      body: `A star with 30 percent of its flux looks fainter by a number of magnitudes. Type
-             the share again and the instrument gives the magnitude error, 2.5 times the
-             logarithm of the true flux over the measured flux: how much too faint the
-             star would be cataloged.`,
-      fields: [
+      sid: 'what-the-error-does',
+      type: 'question',
+      kind: 'choice',
+      title: 'What the error does to a catalog',
+      body: `The <em>Star S</em> row says the clipped sum would be about 30 percent of the
+             true flux at 60 seconds, and the <em>Magnitude error</em> row turns that
+             into magnitudes: about 1.3 too faint.`,
+      prompt:
+        'If that clipped sum were cataloged, what would a distance built from the star’s brightness do?',
+      options: [
+        'Come out too large: the star looks fainter than it is, so it looks farther away',
+        'Come out too small: a star that is too faint looks nearer',
+        'Stay right: the magnitude error cancels in a distance',
+        'Be wrong only if the star’s color is also wrong',
+      ],
+      answer: 0,
+      misconceptions: [
         {
-          id: 'r',
-          label: 'Share of the true flux it would read',
-          unit: '%',
-          want: '30',
+          id: 'inverse',
+          option: 1,
+          say: 'Turn it around: for a star of a known power, a fainter appearance means more distance, not less.',
         },
         {
-          id: 'dm',
-          label: 'Magnitude error (too faint)',
-          unit: 'mag',
-          compute: v => 2.5 * Math.log10(100 / v.r),
-          decimals: 2,
+          id: 'cancels',
+          option: 2,
+          say: 'Nothing in a distance cancels a flux that is wrong. The error goes in as it is, a factor of three in flux.',
         },
       ],
-      validate: v => {
-        if (!Number.isFinite(v.r)) return null;
-        if (near(v.r, 30.2, 2) && near(v.dm, 1.3, 0.12)) {
-          return {
-            level: 'ok',
-            message:
-              'About 1.3 magnitudes too faint. A saturated star is not a little wrong: the catalog would list a star that is a factor of three brighter than its entry, and any colour or distance built on it inherits the error.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Type the share from the previous step (about 30 percent); the magnitude error is 2.5 log10(100 / share).',
-        };
-      },
-      tool: FX(),
+      hints: [
+        'Which looks farther away, a candle that appears faint or one that appears bright?',
+      ],
+      because:
+        'A distance from brightness assumes the light that arrived was all recorded. A saturated star records less, so it looks fainter, and the distance comes out too large; the color is wrong too, but it is not the only thing that is.',
+      tool: FX({ exposure: 3 }),
     },
     {
       sid: 'why-too-faint',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Why too faint?',
-      body: `The star is the brightest thing in the frame and its measured flux is the
-             smallest fraction of the truth.`,
+      body: `The star is the brightest thing in the frame, and the clipped sum is short of
+             its true flux.`,
       prompt: 'Why does a star that is too bright come out too faint?',
       options: [
         'A pixel holds at most the full well, so the light beyond it is not recorded and the sum is short',
@@ -211,12 +262,11 @@ export const THE_SATURATED_STAR = {
       ],
       hints: ['What is the largest number of electrons one pixel can hold?'],
       because:
-        'Each pixel saturates at the full well; light that arrives after a pixel is full is lost (or, as the steps after it show, spills), and a sum of what was recorded is short.',
+        'Each pixel saturates at the full well; light that arrives after a pixel is full is lost (or, as the trail step shows, spills along the column), and a sum of what was recorded is short.',
       tool: FX(),
     },
     {
       sid: 'trail-predict',
-      stage: STAGE,
       type: 'predict',
       reveal: 'trail',
       title: 'Where the extra charge goes',
@@ -240,7 +290,6 @@ export const THE_SATURATED_STAR = {
     },
     {
       sid: 'trail',
-      stage: STAGE,
       type: 'measure',
       title: 'The trail',
       body: `With bleeding on, count how many of the faint stars <strong>N1, N2 and
@@ -279,7 +328,6 @@ export const THE_SATURATED_STAR = {
     },
     {
       sid: 'a-ray',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A ray through the circle',
@@ -320,7 +368,6 @@ export const THE_SATURATED_STAR = {
     },
     {
       sid: 'what-an-observer-does',
-      stage: STAGE,
       type: 'read',
       title: 'What an observer does',
       body: `What you saw comes to one point: <strong>a quality flag is a refusal, and the
@@ -357,50 +404,51 @@ export const THE_SATURATED_STAR_DEEPER = {
       tool: FX({ nonlinear: 1, bright: 12.5 }),
     },
     {
-      sid: 'linear-limit',
+      sid: 'limit-before-full',
       after: 'the-response',
       depth: 'quantitative',
-      type: 'measure',
-      title: 'The linear limit and the plateau',
-      body: `Read the <em>Linear limit</em> row: the number of electrons at which the
-             response is 1 percent below linear, and what a full pixel reads. Then give the
-             limit as a percentage of the full well.`,
-      fields: [
-        { id: 'lim', label: 'Linear limit', unit: 'electrons', want: '45330' },
+      type: 'question',
+      kind: 'choice',
+      title: 'The limit comes before the full well',
+      body: `With the nonlinearity on, the <em>Linear limit</em> row gives the charge at
+             which the response is 1 percent below the straight line, and what a full pixel
+             reads. The tool refuses any pixel above that limit. A pixel in a star holds
+             46,000 electrons, below the full well.`,
+      prompt: 'Should a measurement of that star use the pixel?',
+      options: [
+        'No: it is above the linear limit, where the count reads short of the charge collected, so the limit and not the full well is the line to keep under',
+        'Yes: it is below the full well, so it is not saturated',
+        'Yes: the model corrects the curve, so any pixel below the full well is exact',
+        'No: every pixel with more than a few thousand electrons is refused',
+      ],
+      answer: 0,
+      misconceptions: [
         {
-          id: 'plateau',
-          label: 'What a full pixel reads',
-          unit: 'electrons',
-          want: '47616',
+          id: 'well-is-the-line',
+          option: 1,
+          say: 'The pixel is not full, but the response has already bent: above the limit the count is more than 1 percent short of the charge. Read the limit in the row against the full well.',
         },
         {
-          id: 'pct',
-          label: 'Limit as a share of the full well',
-          unit: '%',
-          compute: v => (100 * v.lim) / 50000,
-          decimals: 1,
+          id: 'corrected',
+          option: 2,
+          say: 'The curve is a stated model here, and the tool does not apply a correction; it refuses the pixel. A real detector’s curve would have to be measured first.',
+        },
+        {
+          id: 'too-strict',
+          option: 3,
+          say: 'The limit is a large share of the well, not a few thousand electrons. Compare the two numbers in the Linear limit row.',
         },
       ],
-      validate: v => {
-        if (![v.lim, v.plateau].every(Number.isFinite)) return null;
-        if (near(v.lim, 45330, 60) && near(v.plateau, 47616, 60)) {
-          return {
-            level: 'ok',
-            message:
-              'The curve is 1 percent below linear at 45,330 electrons, 90.7 percent of the well, and a full pixel reads 47,616, less than the well. The tool refuses any pixel above the limit, so it stops trusting a star before the pixels are full.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Read the “Linear limit” row with the nonlinearity switched on: the limit in electrons and what a full pixel reads.',
-        };
-      },
+      hints: [
+        'Compare 46,000 with the two numbers in the Linear limit row: which one is it above?',
+      ],
+      because:
+        'The count is trusted only up to the linear limit, a little below the full well. A pixel between the limit and the well is not full, but it no longer reads what it collected, so the tool refuses it.',
       tool: FX({ nonlinear: 1, bright: 12.5 }),
     },
     {
       sid: 'brightest-measured',
-      after: 'linear-limit',
+      after: 'limit-before-full',
       depth: 'quantitative',
       type: 'measure',
       title: 'How bright can S be and still be measured?',
@@ -433,61 +481,61 @@ export const THE_SATURATED_STAR_DEEPER = {
       tool: FX({ nonlinear: 1, bright: 12 }),
     },
     {
-      sid: 'safe-flux',
+      sid: 'safe-exposure',
       after: 'brightest-measured',
       depth: 'quantitative',
       type: 'measure',
-      title: 'Where the measurement is safe',
-      body: `The limit is on a <em>pixel</em>. The brightest pixel of a star holds only a
-             share of its light: the <em>Sampling</em> row gives the range, by where the
-             star sits in its pixel. A star is safe if its brightest pixel stays below the
-             limit even when it sits in the worst place, the largest share. Type that
-             largest share (percent); the instrument gives the most electrons a star can
-             deliver and the magnitude of that star at 60 seconds (a star of magnitude 0
-             gives 5.606 &times; 10<sup>8</sup> electrons per second here).`,
+      title: 'Choose an exposure for S',
+      body: `Star S is now V = 11 and the nonlinearity is on. You will take one exposure
+             of it, and a bad choice costs you the star. Choose the longest
+             <strong>Exposure</strong> at which the tool still measures S. Then check it
+             where the light falls most on a single pixel: set the profile width to
+             <strong>1.2</strong> pixels, which undersamples it, and read the <em>Star
+             S</em> row again. If the tool now refuses S, your exposure was too long for
+             the place it can sit in a pixel; choose again. Give the exposure you would
+             use.`,
       fields: [
         {
-          id: 'share',
-          label: 'Largest share of the light in one pixel',
-          unit: '%',
-          want: '11',
-        },
-        {
-          id: 'f',
-          label: 'Most electrons a star can deliver and be safe',
-          unit: 'electrons',
-          compute: v => 45330 / (v.share / 100),
-          decimals: 0,
-        },
-        {
-          id: 'm',
-          label: 'Its magnitude at 60 s',
-          unit: 'V',
-          compute: v =>
-            -2.5 * Math.log10(45330 / (v.share / 100) / 60 / 5.606e8),
-          decimals: 2,
+          id: 'texp',
+          label: 'The exposure you would use for S',
+          unit: 's',
+          want: '5',
         },
       ],
       validate: v => {
-        if (!Number.isFinite(v.share)) return null;
-        if (near(v.share, 10.6, 0.7) && near(v.m, 12.26, 0.12)) {
+        if (!Number.isFinite(v.texp)) return null;
+        if (near(v.texp, 5, 0.01)) {
           return {
             level: 'ok',
             message:
-              'The largest share is about 10.6 percent, so a safe star delivers at most about 430,000 electrons in 60 seconds: magnitude 12.2. That agrees with the step before, where 12.5 was measured and 12 refused. The share used is the largest, because a star sitting at the middle of a pixel saturates first.',
+              'At 5 seconds S is measured at a width of 2.8 pixels and still at 1.2, where its brightest pixel can hold up to 45 percent of its light. A longer exposure has more light but not one the star can keep at its worst place.',
+          };
+        }
+        if (near(v.texp, 10, 0.01)) {
+          return {
+            level: 'error',
+            message:
+              '10 seconds is measured at a width of 2.8 pixels. Set the width to 1.2 and read the Star S row: the tool refuses it, because the brightest pixel then holds far more of the light. The limit is on a pixel, so it must hold at the star’s worst place.',
+          };
+        }
+        if (v.texp > 10) {
+          return {
+            level: 'error',
+            message:
+              'The tool refuses S at that exposure already: the Star S row says so, and shows what the clipped sum would have read. Choose a shorter exposure and check it at a width of 1.2.',
           };
         }
         return {
           level: 'error',
           message:
-            'Read the “Sampling” row and take the larger of the two percentages (about 11), not the smaller.',
+            'That exposure is safe but shorter than it needs to be. The exposures step through 5, 10, 30, 60, 120 and 300 seconds; give the longest one at which S is measured at both widths.',
         };
       },
-      tool: FX({ nonlinear: 1, bright: 12.5 }),
+      tool: FX({ nonlinear: 1, bright: 11, exposure: 3 }),
     },
     {
       sid: 'can-you-correct-it',
-      after: 'safe-flux',
+      after: 'safe-exposure',
       depth: 'quantitative',
       type: 'question',
       kind: 'choice',
@@ -540,7 +588,7 @@ export const THE_SATURATED_STAR_DEEPER = {
       after: 'undersampled',
       depth: 'advanced',
       type: 'predict',
-      reveal: 'phase-dependence',
+      reveal: 'peak-share-by-phase',
       title: 'Two stars, one brightness',
       body: `Two stars deliver exactly the same number of electrons. One sits at the middle
              of a pixel and the other at its corner. The profile is 1.2 pixels wide.`,
@@ -560,96 +608,55 @@ export const THE_SATURATED_STAR_DEEPER = {
       tool: FX({ nonlinear: 1, bright: 12.5, fwhm: 1.2 }),
     },
     {
-      sid: 'phase-dependence',
+      sid: 'peak-share-by-phase',
       after: 'phase-predict',
       depth: 'advanced',
-      type: 'measure',
+      type: 'question',
+      kind: 'choice',
       title: 'The peak pixel, by phase',
-      body: `Read the <em>Sampling</em> row at a width of <strong>1.2</strong> pixels, then at
-             <strong>2.8</strong>: the smallest and largest share of a star&rsquo;s light that
-             the brightest pixel holds.`,
-      fields: [
-        {
-          id: 'lo12',
-          label: 'Smallest share at 1.2 px',
-          unit: '%',
-          want: '24',
-        },
-        { id: 'hi12', label: 'Largest share at 1.2 px', unit: '%', want: '45' },
-        { id: 'lo28', label: 'Smallest share at 2.8 px', unit: '%', want: '9' },
-        { id: 'hi28', label: 'Largest share at 2.8 px', unit: '%', want: '11' },
+      body: `Read the <em>Sampling</em> row at a width of <strong>1.2</strong> pixels, then
+             at <strong>2.8</strong>. Each time it gives the smallest and largest share
+             of a star&rsquo;s light that the brightest pixel holds, by where the star
+             sits in its pixel.`,
+      prompt:
+        'Which statement do the two readings support about how well the brightest pixel measures a star?',
+      options: [
+        'At 1.2 pixels it holds very different shares for stars of the same brightness, so it is a poor measure of how much light a star has; at 2.8 it is a much steadier one',
+        'It is an equally good measure at both widths, since the share is always about a tenth',
+        'It is a better measure at 1.2 pixels, because more of the light is in it',
+        'It says nothing at either width: a pixel never holds a share of a star’s light',
       ],
-      validate: v => {
-        if (![v.lo12, v.hi12, v.lo28, v.hi28].every(Number.isFinite))
-          return null;
-        if (
-          near(v.lo12, 24, 1) &&
-          near(v.hi12, 45, 1) &&
-          near(v.lo28, 9, 1) &&
-          near(v.hi28, 11, 1)
-        ) {
-          return {
-            level: 'ok',
-            message:
-              'At 1.2 pixels the peak holds 24 to 45 percent, a factor of 1.9; at 2.8 it holds 9 to 11, a factor of 1.16. Undersampling makes the brightest pixel a poor measure of how much light a star has, so whether a star saturates depends on its position as well as its brightness.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Set the width to 1.2, then 2.8, and read the two percentages in the Sampling row each time: about 24 and 45, then 9 and 11.',
-        };
-      },
-      tool: FX({ nonlinear: 1, bright: 12.5, fwhm: 1.2 }),
-    },
-    {
-      sid: 'aperture-scatter',
-      after: 'phase-dependence',
-      depth: 'advanced',
-      type: 'measure',
-      title: 'What it does to photometry',
-      body: `The photometry sums the flux in an aperture 1.5 FWHM in radius. The
-             <em>Sampling</em> row also gives how much that flux varies (one standard
-             deviation, in percent) as the star moves within its pixel. Read it at
-             <strong>1.2</strong> and at <strong>2.8</strong> pixels; the instrument gives
-             the ratio.`,
-      fields: [
-        { id: 's12', label: 'Variation at 1.2 px', unit: '%', want: '0.27' },
-        { id: 's28', label: 'Variation at 2.8 px', unit: '%', want: '0.035' },
+      answer: 0,
+      misconceptions: [
         {
-          id: 'ratio',
-          label: 'Ratio (1.2 over 2.8)',
-          unit: '',
-          compute: v => v.s12 / v.s28,
-          decimals: 1,
+          id: 'always-a-tenth',
+          option: 1,
+          say: 'A tenth is the share at 2.8 pixels. At 1.2 the Sampling row gives a range that spans about a factor of two.',
+        },
+        {
+          id: 'more-is-better',
+          option: 2,
+          say: 'The share is larger at 1.2, but it swings with the star’s place in the pixel. A measure that moves for the same star is not a better one.',
         },
       ],
-      validate: v => {
-        if (![v.s12, v.s28].every(Number.isFinite)) return null;
-        if (near(v.s12, 0.271, 0.02) && near(v.s28, 0.035, 0.005)) {
-          return {
-            level: 'ok',
-            message:
-              'About 0.27 percent against 0.035: nearly eight times as much scatter when undersampled, yet small next to the photon noise of a faint star. For photometry with a proportional aperture the cost of undersampling is modest; for centroids, for finding the peak, and for the saturation of the brightest pixel it is not.',
-          };
-        }
-        return {
-          level: 'error',
-          message:
-            'Read the last percentage in the Sampling row at each width: about 0.27 at 1.2 px and 0.035 at 2.8 px.',
-        };
-      },
+      hints: [
+        'Compare how wide the range between the smallest and largest share is at each width, not how large the shares are.',
+      ],
+      because:
+        'The range is what matters: at 1.2 pixels the peak pixel holds from about a quarter to nearly half of the light, by phase alone, while at 2.8 it holds 9 to 11 percent. Two equal stars can differ by a factor of two in their brightest pixel, so whether a star saturates depends on its place as well as its brightness.',
       tool: FX({ nonlinear: 1, bright: 12.5, fwhm: 1.2 }),
     },
     {
       sid: 'what-undersampling-costs',
-      after: 'aperture-scatter',
+      after: 'peak-share-by-phase',
       depth: 'advanced',
       type: 'question',
       kind: 'choice',
       title: 'What undersampling costs',
-      body: `The aperture&rsquo;s flux varied by a few tenths of a percent; the peak pixel by
-             a factor of two.`,
+      body: `The photometry sums the flux in an aperture 1.5 FWHM in radius. The last
+             figure in the <em>Sampling</em> row is how much that flux varies, in percent,
+             as the star moves within its pixel; compare it, at 1.2 and at 2.8 pixels, with
+             how much the peak pixel&rsquo;s share varies.`,
       prompt:
         'For a star that must be measured, which cost of undersampling matters most?',
       options: [
@@ -672,10 +679,10 @@ export const THE_SATURATED_STAR_DEEPER = {
         },
       ],
       hints: [
-        'Look at how much the peak share varied, against how much the aperture flux did.',
+        'Set the width to 1.2, then 2.8, and compare how much the peak share varies with how much the aperture flux varies.',
       ],
       because:
-        'The sum survives; the peak pixel does not. A star that is safe at the corner of a pixel can saturate at its middle, so the safe flux is set by the largest share, as in the step on where the measurement is safe.',
+        'The sum survives; the peak pixel does not. A star that is safe at the corner of a pixel can saturate at its middle, so the safe exposure is set by the largest share, as in the step where you chose an exposure for S.',
       tool: FX({ nonlinear: 1, bright: 12.5, fwhm: 1.2 }),
     },
   ],
@@ -684,22 +691,23 @@ export const THE_SATURATED_STAR_DEEPER = {
 export const THE_SATURATED_STAR_ES = {
   title: 'La estrella saturada',
   subtitle:
-    'Por qué la estrella más brillante de la imagen tiene la magnitud equivocada, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
+    'Qué hace una estrella muy brillante a su propia medida, qué hacen el desbordamiento de carga y los rayos cósmicos a sus vecinas y dónde es segura una medida',
   objectives: [
-    'Predecir qué da la medida de una estrella saturada, leerla y decir por qué una estrella demasiado brillante sale demasiado débil',
-    'Convertir el flujo recortado en el error de magnitud que produce',
+    'Predecir qué da la medida de una estrella muy brillante, hallar la exposición con la que la herramienta la rechaza y decir por qué',
+    'Decir qué hace a un catálogo el error de magnitud de un flujo recortado',
     'Decir qué hace el desbordamiento de carga a las estrellas de la columna de una estrella saturada y por qué un píxel marcado se rechaza en vez de repararse a mano',
     'Decir qué hace la traza de un rayo cósmico a las estrellas que cruza y qué hace un observador al respecto',
   ],
   steps: [
     {
       title: 'La estrella más brillante de la imagen',
-      body: 'Un CCD registra la luz acumulando electrones en cada píxel, y un píxel solo puede guardar cierto número: la <strong>capacidad máxima</strong>, 50&nbsp;000 electrones aquí. La imagen muestra una estrella muy brillante, <strong>S</strong>, entre otras más débiles. La herramienta de fotometría mide cada estrella y, cuando no puede fiarse de un número, lo <em>rechaza</em> y dice por qué: las estrellas dibujadas en naranja son las que rechazó.\n\nLa imagen es <strong>sintética</strong>: la hizo un modelo, y los brillos de las estrellas y los electrones que pusieron en la imagen se conocen exactamente. Nadie la observó.',
+      body: 'Un CCD registra la luz acumulando electrones en cada píxel, y un píxel solo puede guardar cierto número: la <strong>capacidad máxima</strong>, 50&nbsp;000 electrones aquí. La imagen muestra una estrella muy brillante, <strong>S</strong>, entre otras más débiles. La herramienta de fotometría mide cada estrella y, cuando no puede fiarse de un número, lo <em>rechaza</em> y dice por qué: una estrella que rechaza se dibuja en naranja. Con la exposición con la que se abre, S se mide como las demás.\n\nLa imagen es <strong>sintética</strong>: la hizo un modelo, y los brillos de las estrellas y los electrones que pusieron en la imagen se conocen exactamente. Nadie la observó.',
     },
     {
       title: '¿Cuál habría sido el número?',
-      body: 'La herramienta rechaza S. Supón que no lo hubiera hecho: suma la luz en un círculo alrededor de la estrella, como en todas las demás. La fila de S dice qué habría leído, como parte de los electrones que puso el modelo.',
-      prompt: 'Sumado de todos modos, el flujo de S sería&hellip;',
+      body: 'Con 5 segundos la herramienta mide S. Una exposición más larga deja que cada píxel reúna más electrones, y con 60 segundos la herramienta rechaza S. Supón que no lo hubiera hecho: sumaría la luz en un círculo alrededor de la estrella, como en todas las demás. Todavía no cambies la exposición.',
+      prompt:
+        'Sumado de todos modos con 60 segundos, el flujo de S sería&hellip;',
       options: [
         'casi el flujo verdadero, porque una estrella brillante es fácil de medir',
         'mucho menor, porque los píxeles más brillantes no pueden guardar más que la capacidad máxima',
@@ -707,27 +715,44 @@ export const THE_SATURATED_STAR_ES = {
         'imposible de decir sin más observaciones',
       ],
       hints: [
-        'Piensa en el píxel del centro de la estrella: recibe mucha más luz de la que un píxel puede guardar.',
+        'Un píxel es un cubo para electrones. ¿Qué hace una exposición más larga al cubo del centro de la estrella, donde la luz es más intensa?',
       ],
       because:
         'Mucho menor: los píxeles centrales guardan 50&nbsp;000 electrones cada uno y el resto de su luz no se registra.',
     },
     {
-      title: 'Lo que lee la estrella recortada',
-      body: 'Lee la fila de la <strong>Estrella S</strong>: sin tener en cuenta el rechazo, ¿qué parte de los electrones que puso el modelo habría leído la suma? Dala en porcentaje.',
-      fields: [{ label: 'Parte del flujo verdadero que leería' }],
+      title: '¿Cuándo rechaza la herramienta a S?',
+      body: 'Sube la <strong>Exposición</strong> un paso cada vez y mira la fila <em>Estrella S</em>. Detente en la exposición más corta con la que la herramienta rechaza S en vez de medirla, y toma ahí la fila <em>Exposición</em>. Después sigue hasta 60 segundos y lee qué habría sido la suma recortada.',
+      fields: [{ label: 'Exposición más corta con la que se rechaza S' }],
     },
     {
-      title: 'El error de magnitud',
-      body: 'Una estrella con el 30 por ciento de su flujo parece más débil en cierto número de magnitudes. Escribe de nuevo la parte y el instrumento da el error de magnitud, 2,5 veces el logaritmo del flujo verdadero entre el medido: lo demasiado débil que se catalogaría la estrella.',
-      fields: [
-        { label: 'Parte del flujo verdadero que leería' },
-        { label: 'Error de magnitud (demasiado débil)' },
+      title: 'Lo que el error hace a un catálogo',
+      body: 'La fila <em>Estrella S</em> dice que la suma recortada sería cerca del 30 por ciento del flujo verdadero con 60 segundos, y la fila <em>Error de magnitud</em> lo convierte en magnitudes: cerca de 1,3 demasiado débil.',
+      prompt:
+        'Si esa suma recortada se catalogara, ¿qué haría una distancia calculada a partir del brillo de la estrella?',
+      options: [
+        'Saldría demasiado grande: la estrella parece más débil de lo que es, así que parece más lejana',
+        'Saldría demasiado pequeña: una estrella demasiado débil parece más cercana',
+        'Seguiría bien: el error de magnitud se cancela en una distancia',
+        'Solo estaría mal si el color de la estrella también lo estuviera',
       ],
+      misconceptions: [
+        {
+          say: 'Dalo la vuelta: para una estrella de potencia conocida, parecer más débil significa más distancia, no menos.',
+        },
+        {
+          say: 'Nada en una distancia cancela un flujo equivocado. El error entra tal cual, un factor de tres en el flujo.',
+        },
+      ],
+      hints: [
+        '¿Qué parece más lejana, una vela que se ve débil o una que se ve brillante?',
+      ],
+      because:
+        'Una distancia a partir del brillo supone que toda la luz que llegó se registró. Una estrella saturada registra menos, así que parece más débil, y la distancia sale demasiado grande; el color también sale mal, pero no es lo único que lo hace.',
     },
     {
       title: '¿Por qué demasiado débil?',
-      body: 'La estrella es lo más brillante de la imagen y su flujo medido es la fracción más pequeña de la verdad.',
+      body: 'La estrella es lo más brillante de la imagen, y la suma recortada se queda corta frente a su flujo verdadero.',
       prompt: '¿Por qué una estrella demasiado brillante sale demasiado débil?',
       options: [
         'Un píxel guarda como máximo la capacidad máxima, así que la luz de más no se registra y la suma se queda corta',
@@ -750,7 +775,7 @@ export const THE_SATURATED_STAR_ES = {
         '¿Cuál es el mayor número de electrones que puede guardar un píxel?',
       ],
       because:
-        'Cada píxel se satura en la capacidad máxima; la luz que llega cuando un píxel está lleno se pierde (o, como muestran los pasos que siguen, se derrama), y una suma de lo registrado se queda corta.',
+        'Cada píxel se satura en la capacidad máxima; la luz que llega cuando un píxel está lleno se pierde (o, como muestra el paso de la estela, se derrama a lo largo de la columna), y una suma de lo registrado se queda corta.',
     },
     {
       title: 'Adónde va la carga de más',
@@ -822,13 +847,31 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
       body: 'Activa la <strong>no linealidad</strong>. Un detector real no registra los electrones linealmente hasta la capacidad máxima: la respuesta se curva cerca de ella. El modelo es aquí una curva declarada: lineal hasta un codo en 0,8 de la capacidad máxima y después una caída tipo tanh, de modo que un píxel lleno lee algo menos de 50&nbsp;000. El gráfico bajo la imagen muestra el máximo de cada estrella, registrado frente a la carga recogida. La línea vertical discontinua es el <strong>límite lineal</strong>, donde la respuesta está 1 por ciento por debajo de la recta.\n\nLa curva es <strong>una elección del modelo</strong>, no una medida de ningún detector. En uno real se mide, exponiéndolo a una luz uniforme y representando la salida frente a la exposición.',
     },
     {
-      title: 'El límite lineal y la meseta',
-      body: 'Lee la fila <em>Límite lineal</em>: el número de electrones con el que la respuesta está 1 por ciento por debajo de lo lineal, y lo que lee un píxel lleno. Después da el límite como porcentaje de la capacidad máxima.',
-      fields: [
-        { label: 'Límite lineal' },
-        { label: 'Lo que lee un píxel lleno' },
-        { label: 'Límite como parte de la capacidad máxima' },
+      title: 'El límite viene antes del pozo completo',
+      body: 'Con la no linealidad activada, la fila <em>Límite lineal</em> da la carga con la que la respuesta está 1 por ciento por debajo de la recta, y lo que lee un píxel lleno. La herramienta rechaza todo píxel por encima de ese límite. Un píxel de una estrella guarda 46&nbsp;000 electrones, por debajo de la capacidad máxima.',
+      prompt: '¿Debería una medida de esa estrella usar el píxel?',
+      options: [
+        'No: está por encima del límite lineal, donde la cuenta se queda corta frente a la carga reunida, así que la línea que no hay que pasar es el límite y no la capacidad máxima',
+        'Sí: está por debajo de la capacidad máxima, así que no está saturado',
+        'Sí: el modelo corrige la curva, así que todo píxel por debajo de la capacidad máxima es exacto',
+        'No: todo píxel con más de unos pocos miles de electrones se rechaza',
       ],
+      misconceptions: [
+        {
+          say: 'El píxel no está lleno, pero la respuesta ya se ha curvado: por encima del límite la cuenta se queda corta en más de 1 por ciento frente a la carga. Lee el límite en la fila frente a la capacidad máxima.',
+        },
+        {
+          say: 'La curva es aquí un modelo declarado, y la herramienta no aplica ninguna corrección; rechaza el píxel. La curva de un detector real habría que medirla antes.',
+        },
+        {
+          say: 'El límite es una parte grande de la capacidad, no unos pocos miles de electrones. Compara los dos números de la fila Límite lineal.',
+        },
+      ],
+      hints: [
+        'Compara 46&nbsp;000 con los dos números de la fila Límite lineal: ¿cuál de ellos supera?',
+      ],
+      because:
+        'La cuenta solo es fiable hasta el límite lineal, algo por debajo de la capacidad máxima. Un píxel entre el límite y la capacidad no está lleno, pero ya no lee lo que reunió, así que la herramienta lo rechaza.',
     },
     {
       title: '¿Cuánto puede brillar S y seguir midiéndose?',
@@ -836,15 +879,9 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
       fields: [{ label: 'Magnitud más brillante aún medida' }],
     },
     {
-      title: 'Dónde es segura la medida',
-      body: 'El límite es de un <em>píxel</em>. El píxel más brillante de una estrella guarda solo una parte de su luz: la fila <em>Muestreo</em> da el intervalo, según dónde esté la estrella dentro de su píxel. Una estrella es segura si su píxel más brillante se queda por debajo del límite incluso en el peor sitio, la parte mayor. Escribe esa parte mayor (porcentaje); el instrumento da los electrones máximos que puede entregar una estrella y la magnitud de esa estrella en 60 segundos (una estrella de magnitud 0 da aquí 5,606 &times; 10<sup>8</sup> electrones por segundo).',
-      fields: [
-        { label: 'Mayor parte de la luz en un píxel' },
-        {
-          label: 'Máximo de electrones que puede entregar una estrella segura',
-        },
-        { label: 'Su magnitud en 60 s' },
-      ],
+      title: 'Elige una exposición para S',
+      body: 'La estrella S es ahora de V = 11 y la no linealidad está activada. Vas a tomar una exposición de ella, y una mala elección te cuesta la estrella. Elige la <strong>Exposición</strong> más larga con la que la herramienta todavía mide S. Después compruébala donde la luz más cae sobre un solo píxel: pon la anchura del perfil en <strong>1,2</strong> píxeles, que lo submuestrea, y lee otra vez la fila <em>Estrella S</em>. Si ahora la herramienta rechaza S, tu exposición era demasiado larga para el lugar que puede ocupar en un píxel; elige de nuevo. Da la exposición que usarías.',
+      fields: [{ label: 'La exposición que usarías para S' }],
     },
     {
       title: '¿Podría corregirse?',
@@ -893,26 +930,32 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
     },
     {
       title: 'El píxel del máximo, según la fase',
-      body: 'Lee la fila <em>Muestreo</em> con una anchura de <strong>1,2</strong> píxeles y luego de <strong>2,8</strong>: la parte menor y la mayor de la luz de una estrella que guarda el píxel más brillante.',
-      fields: [
-        { label: 'Parte menor con 1,2 px' },
-        { label: 'Parte mayor con 1,2 px' },
-        { label: 'Parte menor con 2,8 px' },
-        { label: 'Parte mayor con 2,8 px' },
+      body: 'Lee la fila <em>Muestreo</em> con una anchura de <strong>1,2</strong> píxeles y luego de <strong>2,8</strong>. Cada vez da la parte menor y la mayor de la luz de una estrella que guarda el píxel más brillante, según dónde esté la estrella dentro de su píxel.',
+      prompt:
+        '¿Qué afirmación apoyan las dos lecturas sobre lo bien que el píxel más brillante mide una estrella?',
+      options: [
+        'Con 1,2 píxeles guarda partes muy distintas para estrellas del mismo brillo, así que mide mal cuánta luz tiene una estrella; con 2,8 es una medida mucho más estable',
+        'Es igual de buena medida con las dos anchuras, porque la parte es siempre cerca de una décima',
+        'Es mejor medida con 1,2 píxeles, porque hay más luz en él',
+        'No dice nada con ninguna de las dos: un píxel nunca guarda una parte de la luz de una estrella',
       ],
-    },
-    {
-      title: 'Qué le hace a la fotometría',
-      body: 'La fotometría suma el flujo en una apertura de radio 1,5 FWHM. La fila <em>Muestreo</em> da también cuánto varía ese flujo (una desviación típica, en porcentaje) al moverse la estrella dentro de su píxel. Léelo con <strong>1,2</strong> y con <strong>2,8</strong> píxeles; el instrumento da el cociente.',
-      fields: [
-        { label: 'Variación con 1,2 px' },
-        { label: 'Variación con 2,8 px' },
-        { label: 'Cociente (1,2 entre 2,8)' },
+      misconceptions: [
+        {
+          say: 'Una décima es la parte con 2,8 píxeles. Con 1,2 la fila Muestreo da un intervalo que abarca un factor de cerca de dos.',
+        },
+        {
+          say: 'La parte es mayor con 1,2, pero oscila con el lugar de la estrella en el píxel. Una medida que se mueve para la misma estrella no es mejor.',
+        },
       ],
+      hints: [
+        'Compara lo ancho que es el intervalo entre la parte menor y la mayor con cada anchura, no lo grandes que son las partes.',
+      ],
+      because:
+        'Lo que importa es el intervalo: con 1,2 píxeles el píxel del máximo guarda de cerca de una cuarta parte a casi la mitad de la luz solo por la fase, mientras que con 2,8 guarda del 9 al 11 por ciento. Dos estrellas iguales pueden diferir en un factor de dos en su píxel más brillante, así que que una estrella se sature depende de su lugar además de su brillo.',
     },
     {
       title: 'Lo que cuesta el submuestreo',
-      body: 'El flujo de la apertura varió unas décimas de por ciento; el píxel del máximo, un factor de dos.',
+      body: 'La fotometría suma el flujo en una apertura de radio 1,5 FWHM. La última cifra de la fila <em>Muestreo</em> es cuánto varía ese flujo, en porcentaje, al moverse la estrella dentro de su píxel; compárala, con 1,2 y con 2,8 píxeles, con cuánto varía la parte del píxel del máximo.',
       prompt:
         'Para una estrella que hay que medir, ¿qué coste del submuestreo importa más?',
       options: [
@@ -930,10 +973,10 @@ export const THE_SATURATED_STAR_DEEPER_ES = {
         },
       ],
       hints: [
-        'Mira cuánto varió la parte del máximo frente a cuánto varió el flujo de la apertura.',
+        'Pon la anchura en 1,2 y luego en 2,8 y compara cuánto varía la parte del máximo con cuánto varía el flujo de la apertura.',
       ],
       because:
-        'La suma sobrevive; el píxel del máximo no. Una estrella que es segura en la esquina de un píxel puede saturarse en su centro, así que el flujo seguro lo fija la parte mayor, como en el paso sobre dónde es segura la medida.',
+        'La suma sobrevive; el píxel del máximo no. Una estrella que es segura en la esquina de un píxel puede saturarse en su centro, así que la exposición segura la fija la parte mayor, como en el paso en que elegiste una exposición para S.',
     },
   ],
 };
@@ -947,7 +990,7 @@ const CONTENT = {
     placement:
       'In a survey course after the unit on detectors and before photometry; in a majors course beside the investigations of the CCD and of exposure planning. It supports OpenStax Astronomy 2e chapter 6 (astronomical instruments). It is the investigation behind the refusals of the photometry.',
     overview:
-      'Students predict what the photometry tool would read for the brightest star in a synthetic frame, read it (30 percent of the true flux), turn it into a magnitude error (1.3 mag), say why, then see what charge bleeding does to the stars on the bright star’s column (two of three refused) and what a cosmic-ray track does. At the quantitative depth they read the linear limit and the plateau of a stated nonlinear response, find the brightest star still measured and estimate it from the largest peak share; at the advanced depth they read how the peak pixel and the aperture flux depend on the star’s place in its pixel for an undersampled profile.',
+      'Students predict what the photometry tool would read for the brightest star in a synthetic frame, raise the exposure until the tool refuses it (10 s), read what the clipped sum would have been (30 percent of the true flux at 60 s, 1.3 mag too faint), say why, then see what charge bleeding does to the stars on the bright star’s column (two of three refused) and what a cosmic-ray track does. At the quantitative depth they read the linear limit and the plateau of a stated nonlinear response, find the brightest star still measured and estimate it from the largest peak share; at the advanced depth they read how the peak pixel and the aperture flux depend on the star’s place in its pixel for an undersampled profile.',
     priorKnowledge: [
       'A CCD collects electrons in pixels',
       'Five magnitudes is a factor of 100 in brightness',
@@ -1032,9 +1075,9 @@ const FLOW = {
       text: 'The brightest star in a synthetic frame is refused by the tool; the prediction of what its flux would read had it not been.',
     },
     {
-      from: 'clipped-star',
+      from: 'refusal-exposure',
       to: 'why-too-faint',
-      text: 'The clipped star reads 30 percent of its flux, which is 1.3 magnitudes too faint, and why the error has a floor and not a scatter.',
+      text: 'The exposure at which the tool refuses the bright star (10 s), the 30 percent its clipped sum would read at 60 s, which is 1.3 magnitudes too faint, and why the error has a floor and not a scatter.',
     },
     {
       from: 'trail-predict',
@@ -1051,12 +1094,10 @@ const FLOW = {
 
 const EXPECTATIONS = {
   'the-saturated-star': {
-    'clipped-star':
-      'About 30 percent (within 2): the share of the true flux the clipped sum reads for the bright star at V = 9.5 and 60 s.',
+    'refusal-exposure':
+      'The Exposure row at the first refusal: 10 s (S, V = 9.5, is measured at 5 s). At 60 s the clipped sum would read about 30 percent of the true flux.',
     trail:
       'Two of the three faint stars refused with bleeding on, and 85 pixels fed by the spill.',
-    'magnitude-error':
-      'About 1.3 magnitudes too faint (within 0.12): the clipped sum is 30 percent of the truth, so the magnitude is 2.5 log10(1/0.302) fainter.',
   },
 };
 
