@@ -143,7 +143,7 @@ compare a number the student committed with the one they read.
 | how-old-is-this-white-dwarf | 1 | 0 |
 | from-star-to-remnant | 1 | 0 |
 | planet-or-not | 1 | 0 |
-| why-we-cannot-see-earth | 1 | 0 |
+| why-we-cannot-see-earth | 3 | 0 |
 | architectures | 1 | 0 |
 | what-is-it-made-of | 1 | 0 |
 | how-many-earths | 1 | 0 |

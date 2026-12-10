@@ -1048,7 +1048,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "2ba13172ecc4788e693305d714bc9b7f28a76d42eae5d2eec972de40db7cb31a"
+      "hash": "e8bade3d8ae60fb53d04ddb8011ef1bc9ba546d02f3bbc9d1e6059809fb745b3"
     },
     {
       "id": "investigation:bending-light",
@@ -11214,7 +11214,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "a9f216960b261dd64fd613e8be7a95b01fe04b40347aa32be35c2dc1c4c5aff2"
+      "hash": "65b2fbfd577ebbf6bf94160870b0f97dfb78e098021da9d0dbebf06ffa749d85"
     },
     {
       "id": "sequence:galaxies-and-the-universe",

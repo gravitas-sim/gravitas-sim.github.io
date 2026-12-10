@@ -3,20 +3,20 @@
  "static": {
   "en": {
    "units": [
-    ["steps.read-the-separation.fields.0.unit","arcseconds"],
-    ["steps.separation-by-telescope.fields.0.unit","λ/D"],
-    ["steps.separation-by-telescope.fields.1.unit","λ/D"],
-    ["steps.separation-by-telescope.fields.2.unit","λ/D"],
-    ["steps.separation-by-telescope.fields.3.unit","λ/D"],
+    ["steps.read-the-separation.fields.0.unit","arcsec"],
+    ["steps.separation-by-telescope.fields.0.unit",""],
+    ["steps.separation-by-telescope.fields.1.unit",""],
+    ["steps.separation-by-telescope.fields.2.unit",""],
+    ["steps.separation-by-telescope.fields.3.unit",""],
     ["steps.separation-by-telescope.fields.4.unit",""],
     ["steps.read-the-contrast.fields.0.unit",""],
     ["steps.young-giant-angle.fields.0.unit",""]
    ],
    "numbered": [
-    ["steps.separation-by-telescope.fields.0.label","Earth’s separation, 2.4 m instrument"],
-    ["steps.separation-by-telescope.fields.1.label","Inner working angle, 2.4 m instrument"],
-    ["steps.separation-by-telescope.fields.2.label","Earth’s separation, 6 m instrument"],
-    ["steps.separation-by-telescope.fields.3.label","Inner working angle, 6 m instrument"],
+    ["steps.separation-by-telescope.fields.0.label","Earth’s separation, 2.4 m instrument (in λ/D)"],
+    ["steps.separation-by-telescope.fields.1.label","Inner working angle, 2.4 m instrument (in λ/D)"],
+    ["steps.separation-by-telescope.fields.2.label","Earth’s separation, 6 m instrument (in λ/D)"],
+    ["steps.separation-by-telescope.fields.3.label","Inner working angle, 6 m instrument (in λ/D)"],
     ["steps.separation-by-telescope.fields.4.label","The 6 m separation over the 2.4 m separation"],
     ["steps.read-the-contrast.fields.0.label","Reflected contrast, in units of 10⁻¹⁰"]
    ]

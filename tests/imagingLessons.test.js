@@ -21,8 +21,8 @@ import {
   ARCHITECTURES_ES as L2_ES,
   ARCHITECTURES_DEEPER as D2,
   ARCHITECTURES_DEEPER_ES as D2_ES,
-  INSTRUCTOR,
 } from '../js/data/investigations/imaging-sequence.js';
+import { INSTRUCTOR } from '../js/data/investigations/imaging-guides.js';
 
 const all = [...L1.steps, ...D1.steps, ...L2.steps, ...D2.steps];
 const step = sid => all.find(s => s.sid === sid);
@@ -265,7 +265,7 @@ describe('Architectures: the validators', () => {
     ]);
     expect(L2.steps[0].tool).toBeUndefined();
     expect(L2.steps[1].tool.id).toBe('imaging-architectures');
-    expect(L2.steps[0].reveal).toBe('read-the-median-planet');
+    expect(L2.steps[0].reveal).toBe('why-so-wide');
     expect(step('why-so-wide').because).not.toMatch(/Mercury|Venus|Earth/);
   });
   test('the retired steps are recorded with their successors and are gone from the lesson', () => {

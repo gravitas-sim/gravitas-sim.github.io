@@ -4,7 +4,7 @@
   "en": {
    "units": [
     ["steps.read-the-median-planet.fields.0.unit","AU"],
-    ["steps.read-the-median-planet.fields.1.unit","Jupiter masses"],
+    ["steps.read-the-median-planet.fields.1.unit","M_Jup"],
     ["steps.count-the-seen.fields.0.unit",""]
    ],
    "numbered": []

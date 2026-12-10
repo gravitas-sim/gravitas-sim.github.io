@@ -251,7 +251,8 @@ describe('the instructor expectations record', () => {
     // 573: the period of the student's own choosing in Leavitt's Law (a-period-of-your-own), over v4's 572; the other variable-star entries are renamed one for one.
     // 574: Two Stars Eclipsing's two runs of J and of k replace the one reading step (two for one), over v4's 573 (574 in all).
     // 569: five fewer with Reading the HR Diagram, A Star's Life in Numbers and Spectra Tell Temperature and Gravity retired into other lessons (their expectations leave with them; the new choice in Two Clusters, Two Ages holds none), over v4's 574.
-    expect(total).toBe(569);
+    // 570: Why We Cannot See Earth From Here gains an expectation for its new reading step (read-the-separation), over 569 (its two revised steps keep one each).
+    expect(total).toBe(570);
     // 542 after How Many Earths? (Prompt 229): 3 more over 539.
     // 547 after the four exoplanet closeout investigations (Prompt 231): 5 more over 542.
   });
