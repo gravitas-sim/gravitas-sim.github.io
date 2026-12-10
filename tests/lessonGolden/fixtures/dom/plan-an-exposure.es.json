@@ -1,0 +1,62 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "what-a-plan-is",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Planifica una exposición",
+  "subtitle": "Cuánto exponer una estrella débil para una señal a ruido de 20, qué la limita, qué cuestan dividirla, el aire y la Luna, y qué responde una imagen",
+  "body": "<p class=\"inv-step-count\">Paso 1 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Un plan a partir de la ecuación</h3><div class=\"inv-step-body\"><p>El <strong>planificador de exposición</strong> toma una instalación de la biblioteca de instrumentos (aquí la cámara del Observatorio Rubin en la banda r), un objetivo y una señal a ruido que alcanzar, y devuelve la exposición que pide la ecuación del CCD, el presupuesto del ruido y el objeto más débil que alcanza esa exposición. A su lado hay una <strong>imagen sintética</strong> de ese mismo plan, y la fotometría de esa imagen.</p><p>Los valores que declara la biblioteca (la escala de píxel, el ruido de lectura, el brillo del cielo, el seeing) vienen de su tabla citada. Los que no declara (la parte de la luz que entrega el sistema, la corriente oscura) son <strong>valores didácticos</strong>, y el panel los lista como aportados por Gravitas. El cálculo es una <strong>predicción</strong>: omite el error de aplanado, el apiñamiento y el cielo cambiante, y no es una garantía.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-limit",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Planifica una exposición",
+  "subtitle": "Cuánto exponer una estrella débil para una señal a ruido de 20, qué la limita, qué cuestan dividirla, el aire y la Luna, y qué responde una imagen",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Qué limita una estrella débil</h3><div class=\"inv-step-body\"><p>Una estrella de magnitud 24&nbsp;en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8&nbsp;metros. El planificador no se muestra en este paso: decide primero.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">El mayor término del presupuesto de ruido para esta estrella será…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>Los fotones de la propia estrella</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>Los fotones del cielo en la abertura</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>La corriente oscura</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>El ruido de lectura de la cámara</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-limit",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Planifica una exposición",
+  "subtitle": "Cuánto exponer una estrella débil para una señal a ruido de 20, qué la limita, qué cuestan dividirla, el aire y la Luna, y qué responde una imagen",
+  "body": "<p class=\"inv-step-count\">Paso 2 de 13 <span class=\"inv-step-kind\">predicción</span></p><h3 class=\"inv-step-title\">Qué limita una estrella débil</h3><div class=\"inv-step-body\"><p>Una estrella de magnitud 24&nbsp;en la banda r, vista desde el suelo con el seeing que declara la biblioteca, es débil pero no imposible para un telescopio de 8&nbsp;metros. El planificador no se muestra en este paso: decide primero.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">El mayor término del presupuesto de ruido para esta estrella será…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>Los fotones de la propia estrella</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>Los fotones del cielo en la abertura</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>La corriente oscura</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>El ruido de lectura de la cámara</span></button></div><p class=\"inv-held\">Tu respuesta queda registrada. No se corrige hasta que llegues a «El plan para una señal a ruido de 20», para que la decida el experimento y no la clave de respuestas.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Cambiar respuesta</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> Me vendría bien una pista </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Planifica una exposición",
+  "subtitle": "Cuánto exponer una estrella débil para una señal a ruido de 20, qué la limita, qué cuestan dividirla, el aire y la Luna, y qué responde una imagen",
+  "body": "<p class=\"inv-step-count\">Paso 13 de 13 <span class=\"inv-step-kind\">lectura</span></p><h3 class=\"inv-step-title\">Lo que averiguaste</h3><div class=\"inv-step-body\"><p>Una estrella de magnitud 24&nbsp;en la banda r de Rubin necesitó unos 455&nbsp;segundos en dos exposiciones para una señal a ruido de 20, limitada por el cielo, y esos 455&nbsp;segundos alcanzarían una estrella de magnitud 25,5&nbsp;con una señal a ruido de 5. Veinte exposiciones costaron un 12&nbsp;por ciento más de tiempo, todo de ruido de lectura; una masa de aire de 2&nbsp;costó un factor 2,8; y un cielo 2&nbsp;magnitudes más brillante, en el telescopio de 1&nbsp;m, un factor 5. Un objetivo 5&nbsp;magnitudes más débil fue rechazado, con la señal a ruido que alcanzarían cuatro horas. La imagen coincidió con la predicción en unas décimas, lo que permite una realización del ruido.</p><p>El plan es una <strong>predicción</strong>. Omite el error de aplanado y de resta del cielo, el apiñamiento y el centelleo, y tres de sus entradas son valores didácticos que la biblioteca no declara. Un calculador real de tiempos de exposición añade un margen; este muestra adónde va el tiempo.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ }
+]
