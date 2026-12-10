@@ -14,11 +14,11 @@ export default {
     {
       title: 'Una estrella se aviva y se apaga',
       body: `Cuando una lente pasa casi por delante de una estrella, las dos imágenes están demasiado juntas para resolverse (a un milisegundo de arco), pero juntas llevan más luz que la estrella sola. La estrella se <strong>aviva</strong> y vuelve a apagarse cuando la lente sigue su camino, durante días o semanas.
-             \n\nEl instrumento dibuja la curva de luz: el flujo sobre su nivel base tranquilo frente al tiempo. Depende de lo cerca que sea el paso (<em>u</em><sub>0</sub>, en radios de Einstein) y del <strong>tiempo de cruce</strong> t<sub>E</sub> que tarda la lente en recorrer un radio de Einstein, que a su vez depende de la masa, la distancia y la velocidad de la lente. Es un <strong>modelo</strong>: una lente puntual que se mueve en línea recta junto a una estrella.`,
+             \n\nLa pregunta de esta investigación es qué puede decirte una sola curva de luz sobre la lente que la hizo. El instrumento dibuja la curva: el flujo sobre su nivel base tranquilo frente al tiempo. Depende de lo cerca que sea el paso (<em>u</em><sub>0</sub>, en radios de Einstein) y del <strong>tiempo de cruce</strong> t<sub>E</sub> que tarda la lente en recorrer un radio de Einstein, que a su vez depende de la masa, la distancia y la velocidad de la lente. Predecirás un máximo, lo leerás, hallarás lentes que hacen la misma curva y decidirás hasta dónde fiarte de un ajuste. Es un <strong>modelo</strong>: una lente puntual que se mueve en línea recta junto a una estrella.`,
     },
     {
       title: '¿Cuánto brilla?',
-      body: `En el instrumento la lente pasa junto a la estrella a 0,1 radios de Einstein: diez veces más cerca que un radio de Einstein. Todavía no cambies el instrumento.`,
+      body: `La curva que ves es la de una lente que pasa junto a la estrella a 0,5 radios de Einstein, y las filas que dan el máximo están ocultas. Piensa ahora en un paso a <strong>0,1</strong> radios de Einstein, cinco veces más cerca. Todavía no cambies el instrumento.`,
       prompt: 'En el máximo acercamiento la estrella será unas&hellip;',
       options: [
         'diez veces más brillante',
@@ -26,20 +26,37 @@ export default {
         'cien veces más brillante',
         'solo unos pocos por ciento más brillante',
       ],
+      misconceptions: [
+        {
+          say: 'La curva en pantalla ya llega a unas dos veces para un paso a 0,5. Un paso cinco veces más cercano tiene que hacer más que eso.',
+        },
+        {
+          say: 'Un brillo cien veces mayor necesitaría un paso mucho más cercano que 0,1. Compara a qué distancia de la estrella pasa cada uno, en radios de Einstein.',
+        },
+      ],
       hints: [
-        'A un radio de Einstein la amplificación es 1,34. Un paso más cercano da más.',
+        'Lee la altura de la curva en pantalla para el paso a 0,5 y pregúntate si un paso más cercano aviva más o menos la estrella.',
       ],
       because:
         'Unas diez veces. La amplificación de una lente puntual es (u² + 2) ÷ (u √(u² + 4)), que para u pequeño es casi 1 ÷ u: un paso a 0,1 radios de Einstein da 10.',
     },
     {
       title: 'El máximo',
-      body: `Con el suceso típico (máximo acercamiento 0,1) lee el flujo máximo sobre el nivel base.`,
-      fields: [{ label: 'Flujo máximo sobre el nivel base' }],
+      body: `Pon el máximo acercamiento en <strong>0,1</strong> radios de Einstein, dejando la masa, la distancia y la velocidad, y toma el flujo máximo sobre el nivel base.`,
+      fields: [
+        {
+          label: 'Flujo máximo sobre el nivel base',
+          misconceptions: [
+            {
+              say: 'Ese es el máximo del paso a 0,5 del que partiste. Pon primero el máximo acercamiento en 0,1 y luego toma el máximo.',
+            },
+          ],
+        },
+      ],
     },
     {
       title: 'Cuánto dura',
-      body: `La lente tiene 0,3 masas solares, está a 6 kiloparsecs y se mueve a 200 km/s a través de la línea de visión, delante de una estrella a 8 kiloparsecs. Lee el tiempo de cruce y cuánto tiempo la estrella brilla más de 1,34 veces su nivel base.`,
+      body: `Carga “Un suceso típico del bulbo”: una lente de 0,3 masas solares, a 6 kiloparsecs, que se mueve a 200 km/s a través de la línea de visión, delante de una estrella a 8 kiloparsecs. Toma el tiempo de cruce y cuánto tiempo la estrella brilla más de 1,34 veces su nivel base.`,
       fields: [
         { label: 'Tiempo de cruce tE' },
         { label: 'Más brillante que 1,34' },
@@ -47,20 +64,21 @@ export default {
     },
     {
       title: 'El doble de velocidad',
-      body: `Sube la velocidad transversal de la lente a <strong>400 km/s</strong>, dejando todo lo demás. Lee el tiempo de cruce.`,
+      body: `Parte del suceso típico y sube la velocidad transversal de la lente a <strong>400 km/s</strong>, sin cambiar nada más. Toma el tiempo de cruce.`,
       fields: [{ label: 'Tiempo de cruce tE' }],
     },
     {
-      title: 'Otras lentes, la misma curva',
-      body: `Vuelve al suceso típico, tE = 16,6 días. Las dos últimas filas del instrumento dan la masa que necesitaría una lente para hacer <em>exactamente esta</em> curva a otras distancias y velocidades. Lee ambas.`,
+      title: 'Tres lentes, una curva',
+      body: `Los puntos grises son un suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta lección, así que la verdad existe aunque no se te dice. Halla una lente cuya curva coincida con los puntos. El instrumento puntúa tu curva frente a ellos como <em>chi cuadrado por punto</em>: cerca de 1 significa que el modelo coincide con los datos dentro del ruido. Cuenta una lente como que reproduce el suceso cuando esto sea <strong>1,3 o menos</strong>. Toma la puntuación de esa lente. Luego halla una segunda y una tercera lente, de masas distintas, que reproduzcan los mismos puntos, y toma sus puntuaciones. El máximo acercamiento y la parte de la luz que es de la fuente también te toca hallarlos a ti.`,
       fields: [
-        { label: 'A 2 kpc y 100 km/s' },
-        { label: 'A 6 kpc y 300 km/s' },
+        { label: 'Primera lente: chi cuadrado por punto' },
+        { label: 'Segunda lente: chi cuadrado por punto' },
+        { label: 'Tercera lente: chi cuadrado por punto' },
       ],
     },
     {
       title: '¿Puede la curva de luz pesar la lente?',
-      body: `Prueba las tres lentes en el instrumento: pon la masa, la distancia y la velocidad en los pares que acabas de leer y mira la curva.`,
+      body: `Acabas de poner tres lentes de masa distinta que hacen la misma curva. Úsalo.`,
       prompt: '¿Qué fija la forma de una curva de luz de microlente?',
       options: [
         'Solo el tiempo de cruce: una combinación de masa, distancia y velocidad, no cada una por separado',
@@ -70,26 +88,32 @@ export default {
       ],
       misconceptions: [
         {
-          say: 'La curva depende de la masa solo mediante el tiempo de cruce, que depende también de la distancia y de la velocidad. Tres masas distintas hicieron la misma curva en el paso anterior.',
+          say: 'La curva depende de la masa solo mediante el tiempo de cruce, que depende también de la distancia y de la velocidad. Tus tres lentes tenían tres masas distintas e hicieron la misma curva.',
         },
       ],
-      hints: ['¿Qué tenían en común las tres lentes del paso anterior?'],
+      hints: ['¿Qué tenían en común tus tres lentes?'],
       because:
         'El tiempo de cruce y (con la distancia del paso y la mezcla) nada más. La forma depende de t_E = θ_E D_l ÷ v, un número para tres incógnitas, así que masa, distancia y velocidad son degeneradas. Romperlo requiere algo más: la luz de la lente, un paralaje desde un segundo observador o el tamaño finito de la fuente.',
     },
     {
       title: 'Luz de otras estrellas',
-      body: `En un campo concurrido otras estrellas caen en el mismo píxel. Carga “El mismo suceso, con la mitad de la luz mezclada”: solo la mitad de la luz base es de la fuente. Lee el flujo máximo sobre el nivel base.`,
+      body: `En un campo concurrido otras estrellas caen en el mismo píxel. Con el suceso típico (máximo acercamiento 0,1), pon “Parte de la luz que es de la fuente” en <strong>0,5</strong>: solo la mitad de la luz base es de la fuente. Toma el flujo máximo sobre el nivel base.`,
       fields: [{ label: 'Flujo máximo sobre el nivel base' }],
     },
     {
-      title: 'Una estrella no es un punto',
-      body: `Carga “Un paso muy cercano, fuente finita”: la lente pasa a 0,01 radios de Einstein del centro de la estrella, y el radio de la estrella es de 0,1 radios de Einstein. Una fuente puntual sería cien veces más brillante. Lee el máximo.`,
-      fields: [{ label: 'Flujo máximo sobre el nivel base' }],
+      title: 'Cuando una estrella no es un punto',
+      body: `Una estrella real tiene un radio, medido aquí en radios de Einstein. Pon el máximo acercamiento en <strong>0,05</strong> y deja el radio de la fuente en 0: una fuente puntual. Ahora sube el radio de la fuente paso a paso y mira el máximo. Decide a qué radio dejarías de llamar a la curva la de una fuente puntual, y anota ese radio y el máximo ahí.`,
+      fields: [
+        {
+          label: 'Radio de la fuente donde deja de parecer un punto',
+          hint: 'tu decisión',
+        },
+        { label: 'Flujo máximo sobre el nivel base ahí' },
+      ],
     },
     {
       title: 'Lo que has deducido',
-      body: `Una lente que pasa por delante de una estrella la aviva en (u² + 2) ÷ (u √(u² + 4)), 10 para un paso a una décima del radio de Einstein, durante un tiempo de cruce de semanas para una lente de masa estelar. La curva fija ese tiempo pero no la masa, la distancia y la velocidad que lo hicieron. La luz mezclada baja el máximo, y una estrella finita lo limita. En la profundidad avanzada ajustas un suceso sintético y ves cómo un supuesto sobre la mezcla cambia la respuesta.`,
+      body: `Preguntaste qué puede decirte una sola curva de luz sobre la lente. Una lente que pasa por delante de una estrella la aviva en (u² + 2) ÷ (u √(u² + 4)), 10 para un paso a una décima del radio de Einstein, durante un tiempo de cruce de semanas para una lente de masa estelar. Viste que tres lentes de masa distinta coinciden con los mismos puntos, así que la curva fija ese tiempo pero no la masa, la distancia y la velocidad que lo hicieron. La luz mezclada baja el máximo, y el tamaño de una estrella lo cambia cuando su radio es una fracción apreciable del máximo acercamiento. Los puntos eran sintéticos y las curvas un modelo. En la profundidad avanzada los ajustas y decides qué ajuste creer.`,
     },
   ],
 };

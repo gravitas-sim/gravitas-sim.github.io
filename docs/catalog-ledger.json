@@ -674,8 +674,8 @@
         "js/data/investigations/es/a-lens-passing-by.js"
       ],
       "instrument_files": ["js/lensingWidgets.js"],
-      "depths": { "core": 10, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 10, "deeper": 4 },
+      "depths": { "core": 10, "quantitative": 2, "advanced": 4 },
+      "spanish_steps": { "core": 10, "deeper": 6 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 7 }],
       "courses": [],
@@ -1027,8 +1027,8 @@
         "js/data/investigations/es/bending-light.js"
       ],
       "instrument_files": ["js/lensingWidgets.js"],
-      "depths": { "core": 8, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 8, "deeper": 2 },
+      "depths": { "core": 11, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 11, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 5 }],
       "courses": [{ "id": "upper-level-modules", "position": 2 }],
@@ -2025,8 +2025,8 @@
         "js/data/investigations/es/einstein-rings-and-arcs.js"
       ],
       "instrument_files": ["js/lensingWidgets.js"],
-      "depths": { "core": 9, "quantitative": 1, "advanced": 1 },
-      "spanish_steps": { "core": 9, "deeper": 2 },
+      "depths": { "core": 10, "quantitative": 1, "advanced": 1 },
+      "spanish_steps": { "core": 10, "deeper": 2 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "galaxies-and-the-universe", "position": 6 }],
       "courses": [{ "id": "upper-level-modules", "position": 2 }],

@@ -2817,21 +2817,21 @@ test.describe('the central experiment of each investigation', () => {
     {
       id: 'bending-light',
       title:
-        'bending-light: a ray a hundred times farther out is bent a hundred times less @accepts:ce.bending-light',
+        'bending-light: a star ten times as massive bends a grazing ray ten times as far @accepts:ce.bending-light',
       row: /Bending of the ray/i,
       values: [
         [0, 1.75, 0.03],
-        [2, 0.0175, 0.002],
+        [1, 17.52, 0.3],
       ],
     },
     {
       id: 'einstein-rings-and-arcs',
       title:
-        'einstein-rings-and-arcs: ten solar masses makes a ring three times larger @accepts:ce.einstein-rings-and-arcs',
-      row: /Einstein radius, in milliarcseconds/i,
+        'einstein-rings-and-arcs: ten times the mass puts the outer image of a point lens three times farther out @accepts:ce.einstein-rings-and-arcs',
+      row: /Outer image, in arcseconds from the lens/i,
       values: [
-        [0, 1.009, 0.03],
-        [1, 3.19, 0.1],
+        [11, 0.817, 0.03],
+        [12, 2.585, 0.08],
       ],
     },
     {
