@@ -160,7 +160,7 @@ describe('Two Telescopes, One Question: the numbers the steps state', () => {
     );
     expect(Math.round(1 / c.timeRatio)).toBe(65);
     // the goal the panel opened with is not a goal of the student’s own
-    const open = cmp(24, 3);
+    const open = cmp(24, 1);
     expect(
       step('choose-a-goal').validate({
         ha: open.a.seconds / 3600,

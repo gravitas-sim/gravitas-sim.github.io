@@ -423,7 +423,7 @@ export const WHY_THE_PERIOD_IS_WRONG_DEEPER = {
             'Try cadences 0 to 4 in turn and count the verdicts that say resolved: the comb and the two seasons are ambiguous.',
         };
       },
-      tool: WIN({ cadence: 3 }),
+      tool: WIN({ cadence: 4 }),
     },
     {
       sid: 'verify-on-a-series',

@@ -1918,8 +1918,8 @@
         "js/data/investigations/survey-sequence.js"
       ],
       "instrument_files": ["js/surveyDesignWidgets.js"],
-      "depths": { "core": 6, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 6, "deeper": 4 },
+      "depths": { "core": 9, "quantitative": 3, "advanced": 2 },
+      "spanish_steps": { "core": 9, "deeper": 5 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 26 },
@@ -1931,19 +1931,70 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student sets the three classes in turn and takes the best exposure for each (inside the slider at 0.4 and 0.6, at its end at 1.0), which brackets the change between 0.6 and 1.0; a paragraph could state the rule, not let the student see the best exposure move.",
+        "Q2": "The held steps show no panel; each measure step names the Source class control, the Best exposure row and Take reading; the bracket step says the panel has no class between 0.6 and 1.0.",
+        "Q3": "The prose, the panel and the table use the same three slopes (0.4, 0.6, 1.0 dex per magnitude) and exposures (84, 335 and 3162 s); 0.8 is called a result of 1.25 times the slope minus 1, never a reading.",
+        "Q4": "The student chooses the class to set and what to infer from three readings; it can be made badly by placing the break between 0.4 and 0.6, at 0.6 or above 1.0 (an authored message for each), or by reading 0.8 off the panel (the step says it is not measured).",
+        "Q5": "Quantitative: the exponent is measured from the panel (0.34 over 1000 s to 3162 s) and set against the calculation's 0.25, with authored feedback for 1.25 and the wrong sign, and the rule is tested on the flattened class; advanced keeps threshold and contamination."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral, in either language; the readings are taken with Take reading and the panel opens on a class other than the one each step asks for.",
+        "L2": "FIXED: euclid-best opens on the flattened class, flattened-class on the steep one, steep-class on the Euclidean one; the held steps show no panel.",
+        "L3": "FIXED: predict-deep-or-wide's hint no longer states the rule and its because no longer gives the exponent 0.25 (the exponent is asked, and measured, in the quantitative depth); predict-euclid-end holds its prediction before euclid-best.",
+        "L4": "FIXED: what-decides-it is retired to what-decides-the-break, which gives the 0.8 only after the bracket, as the result of the calculation; no step asks the student to read 0.8 from the panel.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was changed; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the best exposure and the sources found are taken from the panel rows with Take reading (K1); the power p is computed by the page.",
+        "T2: predict-euclid-end (held) returns at euclid-best; predict-deep-or-wide returns at steep-class.",
+        "T3: one control (the source class) is changed with the nights, the facility and the exposure held.",
+        "T4: not applicable as a separate step: the flattened and steep classes are the transfers of the Euclidean case; no honest second case exists inside the time band.",
+        "T5: authored feedback for the three wrong brackets, the missing area term (1.25) and the sign of the exponent.",
+        "T6: the canvas is quiet (K7); the trade-off panel is the central medium.",
+        "T7: set (the class), taken (the best exposure), calculated (1.25 times the slope minus 1) and inferred (the bracket) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "Revised under register D-R4-410-03 and -04: the three source classes are set in turn and bracketed, what-decides-it is retired to what-decides-the-break, the exponent is measured (measure-the-exponent, new) and then calculated (the-exponent, kept with feedback), the-rule-undershoots is kept. Walk: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "what-decides-it",
+          "change": "RETIRED to what-decides-the-break (REVISED: the 0.8 is a result of the calculation that the bracket is consistent with)."
+        },
+        {
+          "sid": "predict-euclid-end",
+          "change": "INSERTED (a held prediction before euclid-best)."
+        },
+        {
+          "sid": "flattened-class",
+          "change": "INSERTED (the best exposure for the flattened class)."
+        },
+        {
+          "sid": "bracket-the-break",
+          "change": "INSERTED (the inference from the three readings)."
+        },
+        {
+          "sid": "measure-the-exponent",
+          "change": "INSERTED in the quantitative depth (the exponent measured from the panel)."
+        },
+        {
+          "sid": "predict-deep-or-wide",
+          "change": "REWORDED in place (hint and because no longer give the rule or the exponent; no instrument)."
+        },
+        {
+          "sid": "euclid-best",
+          "change": "REWORDED in place (the reading is taken with Take reading; the panel opens on another class)."
+        },
+        {
+          "sid": "steep-class",
+          "change": "REWORDED in place (the reading is taken with Take reading; the panel opens on another class)."
+        },
+        {
+          "sid": "the-exponent",
+          "change": "REWORDED in place (asked after the measured exponent, with feedback for 1.25 and the sign)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null
@@ -6326,8 +6377,8 @@
         "js/data/investigations/survey-sequence.js"
       ],
       "instrument_files": ["js/surveyDesignWidgets.js"],
-      "depths": { "core": 4, "quantitative": 2, "advanced": 1 },
-      "spanish_steps": { "core": 4, "deeper": 3 },
+      "depths": { "core": 9, "quantitative": 2, "advanced": 1 },
+      "spanish_steps": { "core": 9, "deeper": 3 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 28 },
@@ -6345,19 +6396,70 @@
           "note": "facility field is typed 1 to 3 (counted from 1, saved answers depend on it) while the panel slider's raw value is 0 to 2; a 0-based field is a revised step after the task-change contract lands"
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student writes a plan with no plan in the boxes, bets on the depth and the density it reaches, then sets the panel to the plan and takes both readings beside the ranges; the comparison is the student's own.",
+        "Q2": "The held steps show no panel; what-the-plan-reaches names the five controls, the two rows and Take reading; the first plan is judged by the survey kernel for feasibility only.",
+        "Q3": "The brief, the panel and the plan fields use the same goal (22.5 mag, 100 square degrees, 95 percent real, ten nights) and the same facility numbering (1 to 3); the verdict of a held plan states no depth.",
+        "Q4": "The student chooses the facility, exposure, stack, nights and threshold, and how much reliability to give up for depth; it can be made badly by a plan beyond the ten nights or a threshold below 4 sigma (an authored message for each).",
+        "Q5": "Quantitative: the second plan on a different facility and the comparison with a forced trade of reliability against depth; advanced keeps the clustering choice."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral, in either language; no plan field has a `want`, and the panel opens on the 0.35 m at 10 s, which is not a valid plan.",
+        "L2": "FIXED: the plan is written with the panel hidden; what-the-plan-reaches rejects the readings of the panel as it opened.",
+        "L3": "FIXED: the held verdict says only 'feasible' and no depth or density; two-valid-plans no longer lists three valid plans.",
+        "L4": "FIXED: justify-the-plan's hint is kept (it names no plan).",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was changed; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the depth and the density are taken from the panel rows with Take reading.",
+        "T2: predict-the-depth and predict-the-density (held) return at how-close-was-the-depth and how-close-was-the-density, beside the readings.",
+        "T3: one plan is set at a time against the goal; the threshold is changed alone in compare-and-trade.",
+        "T4: the second plan on a different facility is the transfer; the lesson is itself an open task.",
+        "T5: authored feedback for a plan beyond the nights and for a threshold below 4 sigma.",
+        "T6: the canvas is quiet (K7); the plan panel is the central medium.",
+        "T7: set (the plan), predicted (the ranges), taken (the readings) and not claimed (clustering, a real population, the weather) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-410-06: propose-a-plan is retired to write-your-plan, with two held estimates and a reading in place of the typed depth and density; compare-your-plans is retired to compare-and-trade. The plan check is judged by the survey kernel (js/surveyDesignPlan.js). Walk: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "propose-a-plan",
+          "change": "RETIRED to write-your-plan (REVISED: no plan is in the boxes; the depth and the density are predicted as ranges and then read from the panel)."
+        },
+        {
+          "sid": "predict-the-depth",
+          "change": "INSERTED (a held estimate, no panel)."
+        },
+        {
+          "sid": "predict-the-density",
+          "change": "INSERTED (a held estimate, no panel)."
+        },
+        {
+          "sid": "what-the-plan-reaches",
+          "change": "INSERTED (the two readings, taken from the panel)."
+        },
+        {
+          "sid": "how-close-was-the-depth",
+          "change": "INSERTED (the range beside the reading)."
+        },
+        {
+          "sid": "how-close-was-the-density",
+          "change": "INSERTED (the range beside the reading)."
+        },
+        {
+          "sid": "compare-your-plans",
+          "change": "RETIRED to compare-and-trade (REVISED: the student lowers the threshold of the better plan and says what it gains and costs)."
+        },
+        {
+          "sid": "two-valid-plans",
+          "change": "REWORDED in place (no longer lists three valid plans)."
+        },
+        {
+          "sid": "a-second-plan",
+          "change": "REWORDED in place (no plan in the boxes; a different facility from the first)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null
@@ -9365,19 +9467,62 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student chooses a goal and finds which of two telescopes finishes first and by what factor, then looks for the goal that brings the race closest and finds none favours the 1.0 m; the factor changes with the goal, which a printed ratio could not show.",
+        "Q2": "The held prediction shows no panel; choose-a-goal names Goal depth, Goal area, the First and Second rows and Take reading; the-closest-race says what to vary.",
+        "Q3": "The prose, the panel and the table use the same facilities, the same 100 s a visit and the same goals; the ratio is the second facility's time over the first's, computed by the page from the two hours taken.",
+        "Q4": "The student chooses the goal (a depth and an area) and, in the quantitative step, the goal and exposure to try for the closest race; it can be made badly by taking the hours for the goal the panel opened with or with the facilities the wrong way round (an authored message for each).",
+        "Q5": "Quantitative: the closest race, where no goal favours the 1.0 m and what limits the ratio (one visit in one pointing, so only the visit's overhead); advanced keeps the fixed-exposure caveat."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral, in either language; the two hours are taken with Take reading and the panel's opening goal is rejected.",
+        "L2": "FIXED: the prediction and the opening read step show no panel; choose-a-goal opens on a goal the step rejects.",
+        "L3": "FIXED: the prediction no longer states the factors (70 and 50 times); why-so-much no longer states 1 in 65 before the student has the ratio.",
+        "L4": "FIXED: the field ratio of 49 is no longer typed from two printed numbers; the-field-ratio is retired into choose-a-goal.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was changed; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the hours are taken from the panel rows with Take reading; the ratio is computed by the page; the field ratio is dropped.",
+        "T2: predict-who-finishes-first (held) returns at choose-a-goal.",
+        "T3: one thing is changed at a time (the goal depth and the goal area) with the exposure held at 100 s.",
+        "T4: not required: the lesson is itself a transfer of the survey-speed idea of Which Instrument for Which Question, to which it points.",
+        "T5: authored feedback for the opening goal and for the facilities the wrong way round.",
+        "T6: the canvas is quiet (K7); the comparison panel is the central medium.",
+        "T7: set (the goal), taken (the hours), calculated (the ratio) and what the model leaves out (one exposure, one threshold, no overlap) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-410-05 (375's KEEP, D-R4-375-11, applied): predict-the-ratio, read-the-hours and the-field-ratio are retired (release 3.1) to predict-who-finishes-first and choose-a-goal; the-closest-race is new at the quantitative depth. No investigation id retires. Walk: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "predict-the-ratio",
+          "change": "RETIRED to predict-who-finishes-first (REVISED: which finishes first over the goals the student can choose; the factors are not in the body)."
+        },
+        {
+          "sid": "read-the-hours",
+          "change": "RETIRED to choose-a-goal (REVISED: the student chooses the goal and takes the hours; the page gives the ratio)."
+        },
+        {
+          "sid": "the-field-ratio",
+          "change": "RETIRED to choose-a-goal (the field ratio is no longer a step of its own)."
+        },
+        {
+          "sid": "the-closest-race",
+          "change": "INSERTED in the quantitative depth (no goal favours the 1.0 m)."
+        },
+        {
+          "sid": "one-goal-two-telescopes",
+          "change": "REWORDED in place (introduces the goal and points to Which Instrument for Which Question; no panel)."
+        },
+        {
+          "sid": "why-so-much",
+          "change": "REWORDED in place (the body no longer states 1 in 65)."
+        },
+        {
+          "sid": "the-fixed-exposure",
+          "change": "KEPT (moved after the-closest-race)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null
@@ -11218,8 +11363,8 @@
         "js/data/investigations/strategy-sequence.js"
       ],
       "instrument_files": ["js/strategyWidgets.js"],
-      "depths": { "core": 8, "quantitative": 4, "advanced": 5 },
-      "spanish_steps": { "core": 8, "deeper": 9 },
+      "depths": { "core": 9, "quantitative": 4, "advanced": 5 },
+      "spanish_steps": { "core": 9, "deeper": 9 },
       "languages": ["en", "es"],
       "sequences": [
         { "id": "observing-and-measuring", "position": 21 },
@@ -11231,19 +11376,62 @@
       "scene_class": "portrait or backdrop",
       "limits": null,
       "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+      "questions": {
+        "Q1": "The student runs the plan: sixty nights and a signal ten times the noise both leave the strongest alias at 100 percent of the true peak, and only three visits a night at different clock times lower it (67 percent); a paragraph could say it, the panel makes the student's own cadence change the alias height.",
+        "Q2": "The held steps show no instrument and say what the plan is and what an alias is before the panel is first shown; the run step names the controls (nights, signal to noise, cadence) and the row to read.",
+        "Q3": "The panel, the table and the prose use the same periods (0.8 days true, 4.04 days the alias near four days), heights and the chi-square preference; the sinusoid-only caveat of the verdict is kept in the deeper steps.",
+        "Q4": "The student predicts what two fixes do to the alias height, then chooses which change to run and reads the alias each time; it can be made badly by expecting more nights or a bigger telescope to lower the alias (an authored message for each in what-breaks-it and in the run step).",
+        "Q5": "Unchanged and kept: quantitative designs a cadence, counts the cadences that resolve and verifies on a series; advanced keeps the window width, phase coverage, plan cost and the sinusoid-only caveat."
       },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
+      "leak": {
+        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language (tests/fieldCue.test.js); the run step's fields carry no want a page reads.",
+        "L2": "FIXED: a-star-seen-once-a-night, predict-the-period and predict-the-alias-height omit the instrument (K2 fallback: no setting of the panel hides the alias markers or the response curve); the-aliases opens on three a night, and how-many-resolve on the two seasons, so neither opens at its answer.",
+        "L3": "FIXED: the opener no longer points at the curve or says that every other peak is an alias before the prediction; predict-the-period's hint no longer says 'look at the curve'; this extends the held-step rule by one step (the opening read step), recorded in the register.",
+        "L4": "FIXED: why-the-comb no longer lists the alias periods; the hint of predict-the-period gives no value.",
+        "L5": "NOT RE-AUDITED: no description, table or report preview was changed; the canvas is quiet."
+      },
+      "task_rule_items": [
+        "T1: the three alias heights and the preference are read from the panel after the student sets each cadence and control.",
+        "T2: predict-the-alias-height (held) returns at nights-light-and-times, where the student reads the heights.",
+        "T3: nights and signal to noise are changed one at a time against the nightly same-time cadence, the cadence last.",
+        "T4: not applicable: the lesson is itself the transfer from one comparison to its cadence design; the last core step returns to the question.",
+        "T5: authored feedback for expecting more nights or a bigger telescope to lower the alias (what-breaks-it) and for a wrong cadence in the run step.",
+        "T6: the canvas is quiet (K7); the window panel is the central medium.",
+        "T7: set (cadence, nights, signal to noise), read (alias height, preference), inferred (only the times break the tie) and not claimed (a non-sinusoidal or red-noise case) are named apart."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised under register D-R4-410-01 and -02: two held steps and a new prediction show no instrument, break-the-tie is replaced by a run of the two changes the lesson only described (retired to nights-light-and-times, release 3.1); the alias values leave why-the-comb. Walk: NOT RUN (see the register row).",
+      "step_revisions": [
+        {
+          "sid": "break-the-tie",
+          "change": "RETIRED to nights-light-and-times (REVISED: the student runs sixty nights and a signal to noise of 10 against the nightly same-time cadence, then three a night)."
+        },
+        {
+          "sid": "predict-the-alias-height",
+          "change": "INSERTED (a held prediction of the alias height after sixty nights and after a bigger telescope; no instrument shown)."
+        },
+        {
+          "sid": "a-star-seen-once-a-night",
+          "change": "REWORDED in place (introduces the plan and the word alias without the panel; the instrument is omitted)."
+        },
+        {
+          "sid": "predict-the-period",
+          "change": "REWORDED in place (the hint no longer says to look at the curve; the instrument is omitted until the-aliases)."
+        },
+        {
+          "sid": "why-the-comb",
+          "change": "REWORDED in place (the alias periods are no longer listed)."
+        },
+        {
+          "sid": "the-aliases",
+          "change": "REWORDED in place (the panel opens on three a night)."
+        },
+        {
+          "sid": "what-breaks-it",
+          "change": "REWORDED in place (the two misconceptions refer to the runs the student made)."
+        }
+      ],
       "walk": "NOT RUN",
       "pr": null,
       "hash": null

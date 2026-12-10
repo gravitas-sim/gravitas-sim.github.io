@@ -1272,6 +1272,7 @@
       "leakFree": true
     },
     "why-the-period-is-wrong": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.why-the-period-is-wrong",
       "object": "panel:strategy-window",
       "control": "strategy-window/cadence",
@@ -1280,43 +1281,50 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-period", "the-aliases"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
-      "leakFree": false
+      "decision": "Which change to try on the plan: sixty nights and a bigger telescope leave the strongest alias as tall as the true peak, and only a change to the times (three visits a night) lowers it; in the deeper steps, which cadence to design and when to stop.",
+      "leakFree": true
     },
     "deep-or-wide": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.deep-or-wide",
       "object": "panel:survey-design-tradeoff",
       "control": "survey-design-tradeoff/cls",
       "quantity": "the exposure that finds the most sources in ten nights on a one-metre telescope: 335 seconds for a class with the Euclidean slope of 0.6 and 3162 seconds, the longest on the slider, for a class with a slope of 1.0",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-deep-or-wide", "euclid-best"],
+      "loop": ["predict-euclid-end", "euclid-best"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which class to set and where the best exposure sits for each: inside the slider for the flattened and Euclidean classes, at its end for the steep one, bracketing the change between slopes 0.6 and 1.0 (the 0.8 break is a calculation, not a reading); in the deeper steps, which two exposures to compare for the exponent.",
       "leakFree": true
     },
     "two-telescopes-one-question": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.two-telescopes-one-question",
       "object": "panel:survey-design-compare",
       "control": "survey-design-compare/goalDepth",
       "quantity": "the time the 8.4-metre telescope needs as a fraction of the time the one-metre telescope needs for the same depth over ten square degrees: 0.031 for a goal of 22 magnitude and 0.015 for 23",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-ratio", "read-the-hours"],
+      "loop": ["predict-who-finishes-first", "choose-a-goal"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which goal to choose, a depth and an area, and so how the ratio of the two facilities' times moves; in the deeper step, which goal and exposure bring the race closest to 1 (no goal favours the 1.0 m).",
       "leakFree": true
     },
     "propose-an-observation": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.propose-an-observation",
       "object": "panel:survey-design-plan",
       "control": "survey-design-plan/logExposure",
       "quantity": "the verdict of a plan on the goal of 22.5 magnitude over 100 square degrees in ten nights: feasible for the one-metre telescope at 63 seconds, not feasible at 4 seconds; many plans pass and the screen judges feasibility and the student's own stated numbers, never one plan",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["the-brief", "propose-a-plan", "justify-the-plan"],
+      "loop": [
+        "predict-the-depth",
+        "what-the-plan-reaches",
+        "how-close-was-the-depth"
+      ],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "Which facility, exposure, stack, nights and threshold to commit to, and what depth and density to expect before the panel shows them; in the deeper steps, which different facility to propose second and how much reliability to trade for depth.",
       "leakFree": true
     },
     "two-clusters-two-ages": {

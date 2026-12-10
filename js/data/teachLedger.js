@@ -15,6 +15,7 @@ export const TEACH_LEDGER = {
   'comets-and-the-sun': { decision: true },
   'coordinates-and-time': { decision: true },
   'craters-by-size': { decision: true },
+  'deep-or-wide': { decision: true },
   'design-the-schedule': {
     decision: true,
     guidance: {
@@ -105,6 +106,7 @@ export const TEACH_LEDGER = {
   'plan-an-exposure': { decision: true },
   'planning-a-transit-campaign': { decision: true },
   'power-law-gravity': { decision: true },
+  'propose-an-observation': { decision: true },
   'radial-velocity': {
     decision: true,
     guidance: {
@@ -147,6 +149,7 @@ export const TEACH_LEDGER = {
   'two-greenhouse-models': { decision: true },
   'two-periodograms': { decision: true },
   'two-stars-eclipsing': { decision: true },
+  'two-telescopes-one-question': { decision: true },
   'wanderers-on-the-sky': { decision: true },
   'weighing-the-stars-for-real': { decision: true },
   'what-a-crater-diameter-is-worth': { decision: true },
@@ -156,5 +159,6 @@ export const TEACH_LEDGER = {
   'when-orbits-lock': { decision: true },
   'which-instrument-for-which-question': { decision: true },
   'which-surface-is-older': { decision: true },
+  'why-the-period-is-wrong': { decision: true },
   'why-venus-is-hot': { decision: true },
 };

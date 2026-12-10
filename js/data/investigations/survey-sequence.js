@@ -654,7 +654,7 @@ export const TWO_TELESCOPES = {
       ],
       validate: v => {
         if (![v.ha, v.hb].every(Number.isFinite)) return null;
-        if (near(v.ha, 1136.5, 0.5) && near(v.hb, 3.121, 0.01)) {
+        if (near(v.ha, 11.5, 0.06) && near(v.hb, 0.059, 0.001)) {
           return {
             level: 'error',
             message:
@@ -674,7 +674,7 @@ export const TWO_TELESCOPES = {
             'The ratio is not below 1: check that the first facility is the 1.0 m and the second is Rubin, take the hours from the First and Second rows, and try again.',
         };
       },
-      tool: CMP({ goalDepth: 24, logGoalArea: 3 }),
+      tool: CMP({ goalDepth: 24 }),
     },
     {
       sid: 'why-so-much',
