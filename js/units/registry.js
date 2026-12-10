@@ -76,14 +76,6 @@ export const UNITS = Object.freeze({
   Jy: { dim: 'flux-per-frequency', factor: 1, symbol: 'Jy' },
   mJy: { dim: 'flux-per-frequency', factor: 1e-3, symbol: 'mJy' },
   mag: { dim: 'magnitude', factor: null, symbol: 'mag' },
-  // An extinction coefficient: magnitudes per airmass, and its colour term per
-  // airmass and colour. Magnitudes, so no factor: each converts to nothing but itself.
-  'mag/airmass': { dim: 'magnitude', factor: null, symbol: 'mag/airmass' },
-  'mag/airmass/color': {
-    dim: 'magnitude',
-    factor: null,
-    symbol: 'mag/airmass/color',
-  },
   // [Fe/H], log g and log age are written this way: not convertible.
   dex: { dim: 'logarithm', factor: null, symbol: 'dex' },
 
