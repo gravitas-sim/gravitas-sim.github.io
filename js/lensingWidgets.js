@@ -15,7 +15,7 @@ import './instrumentStartup.js';
 import { t, registerMessages } from './i18n/index.js';
 import { EN_LENSING } from './i18n/en.lensing.js';
 import { ES_LENSING } from './i18n/es.lensing.js';
-import { formatNumber, withUnit } from './format.js';
+import { fixed, formatNumber, withUnit } from './format.js';
 import {
   surface,
   responsiveHeight,
@@ -54,6 +54,27 @@ const KPC = 1000 * PARSEC_M;
 const num = (v, sig = 3) => formatNumber(v, { sig });
 const plain = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 const isOn = x => x >= 0.5;
+/** A reading taken from a row is the number as written: three figures, never grouped, in the reader's convention. */
+const take = (v, sig = 3) => {
+  if (!Number.isFinite(v) || v === 0) return fixed(v, 0);
+  const places = sig - 1 - Math.floor(Math.log10(Math.abs(v)));
+  const k = 10 ** places;
+  return fixed(Math.round(v * k) / k, Math.max(0, places));
+};
+/**
+ * The rows a step shows. A step names the rows it keeps (`rows: [ids]`) or the ones that would print what
+ * it asks for (`withhold: [ids]`); the first row (what this is) and the last (what is left out) stay.
+ */
+const shown = (spec, rows) => {
+  let out = rows;
+  if (Array.isArray(spec?.rows))
+    out = out.filter(
+      r => r.id === 'source' || r.id === 'how' || spec.rows.includes(r.id)
+    );
+  if (Array.isArray(spec?.withhold))
+    out = out.filter(r => !spec.withhold.includes(r.id));
+  return out;
+};
 
 /** The source distance of every geometry, and the fixed synthetic event of the data mode. */
 export const SOURCE_KPC = 8;
@@ -228,16 +249,18 @@ const legend = (g, r, colors, key) => {
   g.fillText(t(key), r.x + 6, r.y + 4);
 };
 const sourceRow = key => [
-  { label: t('lensW.row.source'), value: t(key), emphasis: true },
+  { id: 'source', label: t('lensW.row.source'), value: t(key), emphasis: true },
 ];
-const howRow = key => ({ label: t('lensW.row.how'), value: t(key) });
+const howRow = key => ({ id: 'how', label: t('lensW.row.how'), value: t(key) });
 
 // -----------------------------------------------------------------------------
 // Bending light
 // -----------------------------------------------------------------------------
 
-function drawBending(canvas, v) {
+function drawBending(canvas, v, _ctx, spec) {
   const f = bendingView(v);
+  // A prediction step withholds the lines: the curve is the answer to "what happens farther out".
+  const bare = Array.isArray(spec?.withhold) && spec.withhold.includes('curve');
   const p = plot(
     canvas,
     [-1, 8],
@@ -249,10 +272,12 @@ function drawBending(canvas, v) {
   // The chosen mass's weak-field limit: ten Schwarzschild radii, in solar radii.
   const rs = schwarzschildRadius(SOLAR_MASS_KG * 10 ** v.logM);
   const limit = Math.log10((10 * rs) / SOLAR_RADIUS_M);
-  g.fillStyle = colors.grid;
-  g.globalAlpha = 0.35;
-  g.fillRect(X(-1), Y(11), X(Math.min(8, limit)) - X(-1), Y(-8) - Y(11));
-  g.globalAlpha = 1;
+  if (!bare) {
+    g.fillStyle = colors.grid;
+    g.globalAlpha = 0.35;
+    g.fillRect(X(-1), Y(11), X(Math.min(8, limit)) - X(-1), Y(-8) - Y(11));
+    g.globalAlpha = 1;
+  }
   const line = (logM, hue, width) => {
     g.strokeStyle = hue;
     g.lineWidth = width;
@@ -268,10 +293,12 @@ function drawBending(canvas, v) {
     }
     g.stroke();
   };
-  line(0, colors.grid, 1.5);
-  line(v.logM, colors.accent, 2.5);
+  if (!bare) {
+    line(0, colors.grid, 1.5);
+    line(v.logM, colors.accent, 2.5);
+  }
   dot(g, X(v.logB), Y(Math.log10(f.arcsec)), 5.5, colors.warn);
-  legend(g, p.r, colors, 'lensW.b.legend');
+  legend(g, p.r, colors, bare ? 'lensW.b.legendBare' : 'lensW.b.legend');
   p.done();
 }
 
@@ -337,33 +364,53 @@ const BENDING = {
     },
   ],
   draw: drawBending,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = bendingView(v);
-    return [
+    return shown(spec, [
       ...sourceRow('lensW.b.value.source'),
-      { label: t('lensW.b.row.mass'), value: withUnit(plain(f.mSun, 3), 'M☉') },
       {
+        id: 'mass',
+        label: t('lensW.b.row.mass'),
+        value: withUnit(plain(f.mSun, 3), 'M☉'),
+      },
+      {
+        id: 'impact',
         label: t('lensW.b.row.impact'),
         value: withUnit(plain(f.bSun, 3), 'R☉'),
+        text: take(f.bSun),
       },
-      { label: t('lensW.b.row.rs'), value: withUnit(num(f.rsKm, 3), 'km') },
-      { label: t('lensW.b.row.ratio'), value: num(f.ratio, 3) },
       {
+        id: 'rs',
+        label: t('lensW.b.row.rs'),
+        value: withUnit(num(f.rsKm, 3), 'km'),
+        text: take(f.rsKm),
+      },
+      {
+        id: 'ratio',
+        label: t('lensW.b.row.ratio'),
+        value: num(f.ratio, 3),
+        text: f.ratio < 1e5 ? take(f.ratio) : undefined,
+      },
+      {
+        id: 'alpha',
         label: t('lensW.b.row.alpha'),
         value: withUnit(num(f.arcsec, 3), '″'),
+        text: f.arcsec >= 1e-3 && f.arcsec < 1e5 ? take(f.arcsec) : undefined,
         emphasis: true,
       },
       {
+        id: 'newton',
         label: t('lensW.b.row.newton'),
         value: withUnit(num(f.newtonArcsec, 3), '″'),
       },
       {
+        id: 'valid',
         label: t('lensW.b.row.valid'),
         value: t(f.weak ? 'lensW.b.value.valid' : 'lensW.b.value.invalid'),
         emphasis: !f.weak,
       },
       howRow('lensW.b.value.how'),
-    ];
+    ]);
   },
 };
 
@@ -542,65 +589,108 @@ const PLANE = {
     },
   ],
   draw: drawPlane,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = planeView(v);
     const im = f.images;
     const fmtMu = m => (Number.isFinite(m) ? num(m, 3) : '∞');
-    const rows = [
+    const pair = im.x.length > 1;
+    return shown(spec, [
       ...sourceRow('lensW.p.value.source'),
       {
+        id: 'mass',
         label: t('lensW.p.row.mass'),
         value: withUnit(num(f.mSun, 3), 'M☉'),
+        // A lesson that weighs a galaxy asks for it in units of 10^11 solar masses.
+        text: take(f.mSun / 1e11),
       },
       {
+        id: 'thetaMas',
         label: t('lensW.p.row.thetaMas'),
         value: withUnit(num(f.thetaEMas, 3), 'mas'),
+        text: take(f.thetaEMas),
         emphasis: true,
       },
       {
+        id: 'thetaArcsec',
         label: t('lensW.p.row.thetaArcsec'),
         value: withUnit(num(f.thetaEArcsec, 3), '″'),
+        text: take(f.thetaEArcsec),
         emphasis: true,
       },
       {
+        id: 'radius',
         label: t('lensW.p.row.radius'),
         value:
           f.rEau < 1e4
             ? withUnit(num(f.rEau, 3), 'au')
             : withUnit(num((f.rEau * AU_METERS) / KPC, 3), 'kpc'),
+        text: f.rEau < 1e4 ? take(f.rEau) : take((f.rEau * AU_METERS) / KPC),
       },
       {
+        id: 'sigma',
         label: t('lensW.p.row.sigma'),
         value: withUnit(num(f.sigmaKms, 3), 'km/s'),
+        text: take(f.sigmaKms),
       },
-      { label: t('lensW.p.row.count'), value: String(im.x.length) },
-      { label: t('lensW.p.row.outer'), value: num(im.x[0], 3) },
       {
+        id: 'count',
+        label: t('lensW.p.row.count'),
+        value: String(im.x.length),
+      },
+      {
+        id: 'outer',
+        label: t('lensW.p.row.outer'),
+        value: num(im.x[0], 3),
+        text: take(im.x[0]),
+      },
+      {
+        id: 'inner',
         label: t('lensW.p.row.inner'),
-        value: im.x.length > 1 ? num(im.x[1], 3) : '—',
+        value: pair ? num(im.x[1], 3) : '—',
+        text: pair ? take(im.x[1]) : undefined,
       },
       {
+        id: 'outerArcsec',
+        label: t('lensW.p.row.outerArcsec'),
+        value: withUnit(num(im.x[0] * f.thetaEArcsec, 3), '″'),
+        text: take(im.x[0] * f.thetaEArcsec),
+      },
+      {
+        id: 'innerArcsec',
+        label: t('lensW.p.row.innerArcsec'),
+        value: pair
+          ? withUnit(num(Math.abs(im.x[1]) * f.thetaEArcsec, 3), '″')
+          : '—',
+        text: pair ? take(Math.abs(im.x[1]) * f.thetaEArcsec) : undefined,
+      },
+      {
+        id: 'muOuter',
         label: t('lensW.p.row.muOuter'),
         value: fmtMu(im.mu[0]),
+        text: Number.isFinite(im.mu[0]) ? take(im.mu[0]) : undefined,
       },
       {
+        id: 'muInner',
         label: t('lensW.p.row.muInner'),
-        value: im.mu.length > 1 ? fmtMu(im.mu[1]) : '—',
+        value: pair ? fmtMu(im.mu[1]) : '—',
+        text: pair && Number.isFinite(im.mu[1]) ? take(im.mu[1]) : undefined,
       },
       {
+        id: 'total',
         label: t('lensW.p.row.total'),
         value: fmtMu(im.total),
+        text: Number.isFinite(im.total) ? take(im.total) : undefined,
         emphasis: true,
       },
       {
+        id: 'delay',
         label: t('lensW.p.row.delay'),
         value: f.sis
           ? t('lensW.p.value.noDelay')
           : withUnit(num(f.delaySeconds, 3), 's'),
       },
       howRow('lensW.p.value.how'),
-    ];
-    return rows;
+    ]);
   },
 };
 
@@ -797,79 +887,104 @@ const PASSING = {
     },
   ],
   draw: drawPassing,
-  readout(v) {
+  readout(v, _ctx, spec) {
     const f = passingView(v);
     const rows = [
       ...sourceRow('lensW.m.value.source'),
       {
+        id: 'thetaE',
         label: t('lensW.m.row.thetaE'),
         value: withUnit(num(f.thetaEMas, 3), 'mas'),
       },
-      { label: t('lensW.m.row.radius'), value: withUnit(num(f.rEau, 3), 'au') },
       {
+        id: 'radius',
+        label: t('lensW.m.row.radius'),
+        value: withUnit(num(f.rEau, 3), 'au'),
+      },
+      {
+        id: 'tE',
         label: t('lensW.m.row.tE'),
         value: withUnit(num(f.tE, 3), 'd'),
+        text: take(f.tE),
         emphasis: true,
       },
       {
+        id: 'peak',
         label: t('lensW.m.row.peak'),
         value: num(f.peak, 4),
+        text: f.peak < 1e4 ? take(f.peak, 4) : undefined,
         emphasis: true,
       },
       {
+        id: 'above',
         label: t('lensW.m.row.above'),
         value: withUnit(num(f.above, 3), 'd'),
+        text: take(f.above),
       },
       {
+        id: 'near',
         label: t('lensW.m.row.near'),
         value: withUnit(num(f.massNear, 3), 'M☉'),
+        text: take(f.massNear),
       },
       {
+        id: 'far',
         label: t('lensW.m.row.far'),
         value: withUnit(num(f.massFar, 3), 'M☉'),
+        text: take(f.massFar),
       },
     ];
     if (f.data) {
       const { d, chiPerDof } = f.data;
       const fit = (r, blend) => [
         {
+          id: `${blend}TE`,
           label: t(`lensW.m.row.fit${blend}.tE`),
           value: t('lensW.m.value.pm', {
             v: num(r.tE, 3),
             e: num(r.sigma.tE, 2),
             u: 'd',
           }),
+          text: take(r.tE),
           emphasis: true,
         },
         {
+          id: `${blend}U0`,
           label: t(`lensW.m.row.fit${blend}.u0`),
           value: t('lensW.m.value.pm', {
             v: num(r.u0, 3),
             e: num(r.sigma.u0, 2),
             u: '',
           }),
+          text: take(r.u0),
         },
         {
+          id: `${blend}Chi`,
           label: t(`lensW.m.row.fit${blend}.chi`),
           value: num(r.chi2 / r.dof, 3),
+          text: take(r.chi2 / r.dof),
         },
       ];
       rows.push(
         {
+          id: 'chi',
           label: t('lensW.m.row.chi'),
           value: num(chiPerDof, 3),
+          text: take(chiPerDof),
           emphasis: true,
         },
         ...fit(d.held, 'Held'),
         ...fit(d.free, 'Free'),
         {
+          id: 'FreeFs',
           label: t('lensW.m.row.fitFree.fs'),
           value: num(d.free.fs, 3),
+          text: take(d.free.fs),
         }
       );
     }
     rows.push(howRow('lensW.m.value.how'));
-    return rows;
+    return shown(spec, rows);
   },
 };
 

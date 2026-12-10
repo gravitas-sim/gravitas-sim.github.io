@@ -20,6 +20,7 @@ export const EN_LENSING = {
   'lensW.b.axisB': 'closest approach, log₁₀ of solar radii',
   'lensW.b.axisA': 'log₁₀ of the bending, arcseconds',
   'lensW.b.legend': 'the Sun · your mass · this ray · too close to trust',
+  'lensW.b.legendBare': 'this ray',
   'lensW.b.value.source':
     'A model: a point mass and a ray of light, in the weak field',
   'lensW.b.value.how':
@@ -63,6 +64,9 @@ export const EN_LENSING = {
   'lensW.p.row.count': 'Images',
   'lensW.p.row.outer': 'Outer image, in Einstein radii',
   'lensW.p.row.inner': 'Inner image, in Einstein radii',
+  'lensW.p.row.outerArcsec': 'Outer image, in arcseconds from the lens',
+  'lensW.p.row.innerArcsec':
+    'Inner image, in arcseconds from the lens (opposite side)',
   'lensW.p.row.muOuter': 'Magnification of the outer image',
   'lensW.p.row.muInner': 'Magnification of the inner image (negative: flipped)',
   'lensW.p.row.total': 'Total magnification',

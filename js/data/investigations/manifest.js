@@ -630,8 +630,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/bending-light.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 11,
+    gradedCount: 8,
     objectiveCount: 4,
   },
   {
@@ -643,8 +643,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/einstein-rings-and-arcs.webp',
     depths: 3,
-    stepCount: 9,
-    gradedCount: 7,
+    stepCount: 10,
+    gradedCount: 8,
     objectiveCount: 5,
   },
   {

@@ -4,12 +4,18 @@
   "en": {
    "units": [
     ["steps.the-suns-limb.fields.0.unit","arcsec"],
-    ["steps.the-bending-by-hand.unit","arcsec"],
     ["steps.the-far-ray.fields.0.unit","arcsec"],
+    ["steps.read-the-slope.fields.0.unit","R☉"],
+    ["steps.read-the-slope.fields.1.unit","arcsec"],
+    ["steps.read-the-slope.fields.2.unit","R☉"],
+    ["steps.read-the-slope.fields.3.unit","arcsec"],
+    ["steps.read-the-slope.fields.4.unit",""],
     ["steps.ten-times-the-mass.fields.0.unit","arcsec"],
     ["steps.ten-times-the-mass.fields.1.unit","km"],
     ["steps.where-the-rays-cross.unit","au"],
-    ["steps.where-the-formula-fails.fields.0.unit",""]
+    ["steps.where-the-formula-fails.fields.0.unit",""],
+    ["steps.predict-a-new-body.fields.0.unit","arcsec"],
+    ["steps.predict-a-new-body.fields.1.unit","arcsec"]
    ],
    "numbered": []
   },
@@ -21,34 +27,39 @@
  "numeric": {
   "answers": [
    {
-    "sid": "the-bending-by-hand",
-    "answer": "1.75",
-    "tolerance": "0.02",
-    "unit": "arcsec"
-   },
-   {
     "sid": "where-the-rays-cross",
     "answer": "548",
     "tolerance": "6",
     "unit": "au"
    }
   ],
-  "decimals": []
+  "decimals": [
+   [
+    "read-the-slope.slope",
+    2
+   ]
+  ]
  },
  "precision": [],
  "steps": {
   "en": {
    "the-suns-limb": {
-    "validate": {"calls":97,"distinct":2,"digest":"492fce8e69642d00","samples":[null,{"level":"error","message":"Set “Mass of the lens” to 1 and “Closest approach of the ray” to 1, then read “Bending of the ray”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"46d82b44ee027a38","samples":[null,{"level":"error","message":"Set “Mass of the lens” to 1 and “Closest approach of the ray” to 1, then take “Bending of the ray”."}]}
    },
    "the-far-ray": {
-    "validate": {"calls":97,"distinct":2,"digest":"1f76ae0b76af0f3c","samples":[null,{"level":"error","message":"Use a mass of 1 and a closest approach of 100, then read “Bending of the ray”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"98af580d0a6376de","samples":[null,{"level":"error","message":"Keep “Mass of the lens” at 1 and set “Closest approach of the ray” to 100, then take “Bending of the ray”."}]}
+   },
+   "read-the-slope": {
+    "validate": {"calls":242,"distinct":3,"digest":"46b00b28a0b33e5e","samples":[null,{"level":"warn","message":"Those two closest approaches are less than a factor of ten apart, so a printed rounding shows in the slope. Take one reading much farther out."},{"level":"ok","message":"The slope comes from your two readings. Try a different pair: does it change with where you take them?"}]}
    },
    "ten-times-the-mass": {
-    "validate": {"calls":232,"distinct":2,"digest":"5021203fffcd1bb4","samples":[null,{"level":"error","message":"Set “Mass of the lens” to 10 and “Closest approach” to 1, then read the two rows."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"781ba5ed9ee84997","samples":[null,{"level":"error","message":"Set “Mass of the lens” to 10 and “Closest approach of the ray” to 1, then take the two rows."}]}
    },
    "where-the-formula-fails": {
-    "validate": {"calls":97,"distinct":3,"digest":"190a071e7b27fbe0","samples":[null,{"level":"error","message":"Use a mass of 100 million Suns (10^8) and a closest approach of about 1,000 solar radii, then read “Closest approach divided by the Schwarzschild radius”."},{"level":"ok","message":"The ray passes at 2.4 Schwarzschild radii, and the formula returns about 49 degrees, which is not a small angle: the weak-field formula has stopped being valid, and a real ray this close is turned by a different, larger amount, or captured. The model says so in its last row."}]}
+    "validate": {"calls":97,"distinct":3,"digest":"44ea5edd544e1b56","samples":[null,{"level":"error","message":"Use the black hole of 100 million Suns (set the mass to 10^8 and the closest approach to about 1,000 solar radii), then take “Closest approach divided by the Schwarzschild radius”."},{"level":"ok","message":"Recorded: the ray passes at 2.4 Schwarzschild radii. The next step asks what that means for the formula’s answer."}]}
+   },
+   "predict-a-new-body": {
+    "validate": {"calls":232,"distinct":3,"digest":"00162508af59503b","samples":[null,{"level":"ok","message":"Your prediction and the instrument agree to within 5 percent: the Sun’s value scaled by the mass and divided by the closest approach."},{"level":"error","message":"Your prediction is not within 5 percent of the reading. Start from 1.75 arcseconds at a mass of 1 and a closest approach of 1, multiply by the mass in solar masses and divide by the closest approach in solar radii."}]}
    }
   },
   "es": "same"

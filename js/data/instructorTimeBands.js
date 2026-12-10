@@ -266,7 +266,7 @@ export const LESSON_BANDS = Object.freeze({
   'bending-light': {
     core: 'medium',
     quantitative: 'medium',
-    advanced: 'medium',
+    advanced: 'long',
   },
   'einstein-rings-and-arcs': {
     core: 'medium',
