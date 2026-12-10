@@ -143,7 +143,7 @@ export default {
       depth: 'quantitative',
       type: 'measure',
       title: 'A body of your choice',
-      body: `Choose a body the lesson has not used: a mass of at least 30 solar
+      body: `Choose a body this investigation has not used: a mass of at least 30 solar
              masses (a star cluster, a galaxy’s center) and a closest approach
              where you think the formula holds. Set them on the instrument but
              do not read the bending yet. Predict it with the rule, starting from
@@ -176,7 +176,7 @@ export default {
             return {
               level: 'error',
               message:
-                'That reading is of a body the lesson has already used. Choose a mass of at least 30 solar masses.',
+                'That reading is of a body already used in this investigation. Choose a mass of at least 30 solar masses.',
             };
           }
           const rsSun = 2.953; // km, 2GM/c² of one solar mass

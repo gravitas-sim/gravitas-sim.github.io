@@ -149,7 +149,7 @@ export default {
       type: 'measure',
       title: 'Two fits to the synthetic event',
       body: `The gray points are the synthetic event again: a model curve with 2 percent noise,
-             made for this lesson, so a truth exists though you are not told it. The
+             made for this investigation, so a truth exists though you are not told it. The
              instrument fits it twice with the inference core's fitter. In one fit the
              blend is held at none, which assumes all the light is the source's;
              in the other it is free. Take the crossing time and the chi-square per

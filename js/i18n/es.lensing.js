@@ -143,8 +143,8 @@ export const ES_LENSING = {
     'Esos dos máximos acercamientos difieren en menos de un factor diez, así que en la pendiente se nota el redondeo de lo impreso. Toma una lectura mucho más lejos.',
   'lessonFn.theSlopeComesFromYourTwo102':
     'La pendiente sale de tus dos lecturas. Prueba con otro par: ¿cambia según dónde las tomes?',
-  'lessonFn.thatReadingIsOfABody97':
-    'Esa lectura es de un cuerpo que la lección ya ha usado. Elige una masa de al menos 30 masas solares.',
+  'lessonFn.thatReadingIsOfABody104':
+    'Esa lectura es de un cuerpo ya usado en esta investigación. Elige una masa de al menos 30 masas solares.',
   'lessonFn.theRayPassesWithinTenSchwarzschild192':
     'El rayo pasa a menos de diez radios de Schwarzschild de este cuerpo, que el instrumento marca como el límite de la fórmula. Elige un máximo acercamiento más lejano, vuelve a predecir y luego toma la lectura.',
   'lessonFn.yourPredictionAndTheInstrumentAgree133':

@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-211 steps in 66 lessons (of 1034 scene steps in those lessons).
+208 steps in 63 lessons (of 1007 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -44,9 +44,6 @@ of each lesson, for a reader who walks it in order.
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
-| bending-light | 8 | 1 | predict-the-far-ray |
-| einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
-| a-lens-passing-by | 10 | 1 | predict-the-peak |
 | who-gets-counted | 10 | 1 | predict-what-is-missed |
 | why-the-bright-ones-win | 10 | 1 | predict-the-shells |
 | the-completeness-curve | 10 | 1 | predict-the-raw-count |

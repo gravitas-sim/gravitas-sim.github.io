@@ -272,7 +272,7 @@ const A_LENS_PASSING_BY = {
       type: 'measure',
       title: 'Three lenses, one curve',
       body: `The gray dots are a synthetic event: a model curve with 2 percent noise,
-             made for this lesson, so a truth exists though you are not told it. Find a lens
+             made for this investigation, so a truth exists though you are not told it. Find a lens
              whose curve matches the dots. The instrument scores your curve against
              them as <em>chi-square per point</em>: about 1 means the model matches the data
              to within the noise. Count a lens as reproducing the event when

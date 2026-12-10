@@ -69,7 +69,7 @@ export default {
     },
     {
       title: 'Tres lentes, una curva',
-      body: `Los puntos grises son un suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta lección, así que la verdad existe aunque no se te dice. Halla una lente cuya curva coincida con los puntos. El instrumento puntúa tu curva frente a ellos como <em>chi cuadrado por punto</em>: cerca de 1 significa que el modelo coincide con los datos dentro del ruido. Cuenta una lente como que reproduce el suceso cuando esto sea <strong>1,3 o menos</strong>. Toma la puntuación de esa lente. Luego halla una segunda y una tercera lente, de masas distintas, que reproduzcan los mismos puntos, y toma sus puntuaciones. El máximo acercamiento y la parte de la luz que es de la fuente también te toca hallarlos a ti.`,
+      body: `Los puntos grises son un suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta investigación, así que la verdad existe aunque no se te dice. Halla una lente cuya curva coincida con los puntos. El instrumento puntúa tu curva frente a ellos como <em>chi cuadrado por punto</em>: cerca de 1 significa que el modelo coincide con los datos dentro del ruido. Cuenta una lente como que reproduce el suceso cuando esto sea <strong>1,3 o menos</strong>. Toma la puntuación de esa lente. Luego halla una segunda y una tercera lente, de masas distintas, que reproduzcan los mismos puntos, y toma sus puntuaciones. El máximo acercamiento y la parte de la luz que es de la fuente también te toca hallarlos a ti.`,
       fields: [
         { label: 'Primera lente: chi cuadrado por punto' },
         { label: 'Segunda lente: chi cuadrado por punto' },

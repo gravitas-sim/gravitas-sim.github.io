@@ -1448,7 +1448,7 @@ export default {
       },
       {
         from: 'predict-ten-times-the-mass',
-        to: 'what-the-bending-depends-on',
+        to: 'what-1919-showed',
         text: 'A star ten times as massive: predicted and measured, put beside the distance as one rule, 4GM ÷ (c²b); then what the 1919 eclipse decided.',
       },
       {

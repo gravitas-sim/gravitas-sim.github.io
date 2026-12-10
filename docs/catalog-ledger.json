@@ -683,21 +683,111 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-400-04",
+          "owner": 400,
+          "note": "No reference curve is stored by lens-passing; the synthetic event of its data mode is the reference and chi-square per point of 1.3 or less is an author tolerance, not a claim of the model. when-the-star-has-a-size opens at closest approach 0.05, not 0.01, because the first slider step at 0.01 already moves the peak by 27 percent. The-peak-by-hand (quantitative) is arithmetic on a given formula and was not in the brief."
+        },
+        {
+          "ref": "D-R4-400-01",
+          "owner": 400,
+          "note": "The time band (25-40 min) is unchanged and was not re-measured: NOT RUN. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds out what one light curve fixes about a lens: the peak for a pass they predict from a curve on screen, the crossing time, and then three lenses of different mass, distance and speed that each reproduce the same synthetic curve (scored by the instrument as chi-square per point), so the curve fixes the crossing time and not the mass. They decide at what source radius a star stops looking like a point, and, deeper, which of two fits to believe (a smaller error bar against a chi-square that matches the data) before the hidden truth is shown, and which extra observation would settle the blend. All curves are a model or labelled synthetic.",
+        "Q2": "predict-the-peak shows a 0.5 pass and hides the rows that print the peak; three-lenses-one-curve says what chi-square per point means, the 1.3 tolerance, that three different masses are needed and that the closest approach and the share of light are the student's to find; the fit steps name the rows to take.",
+        "Q3": "The synthetic event (truth closest approach 0.15, source share 0.6, crossing time 25 days, 2 percent noise) is the instrument's own EVENT; the free fit 25.2 +/- 0.7 days with chi-square per point 1.01 and the no-blend fit 17.4 +/- 0.06 with 2.13 are recomputed in tests/lensingInvestigations.test.js, as are lenses of masses 0.1 to 1 solar masses reproducing the event within 1.3 and the finite-source peaks at a closest approach of 0.05.",
+        "Q4": "Which mass, distance, speed, closest approach and share of light reproduce a curve (any set within 1.3 passes, three masses must differ, a typed score cannot show it); at what radius a star stops looking like a point (a radius whose peak is within 3 percent of the point-source value, or far past it, is refused); which two masses to run holding the rest; which of two fits to believe (the smaller error bar has an authored reply); which observation would settle the blend. Each can be made badly.",
+        "Q5": "Quantitative: two masses with everything else held, and the power of the crossing time they give (the proportional and the inverse slips are named), with the peak by hand kept. Advanced: a choice between two fits that rests on the chi-square and the assumption, the truth revealed afterwards, and which extra observation would separate the source's light from its neighbors': a competing explanation ruled out rather than more arithmetic."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "FIXED: predict-the-peak opens on a 0.5 pass with the peak rows withheld; three-lenses-one-curve opens at a poor fit (chi-square about 1,850); every measuring step opens away from its answer.",
+        "L3": "FIXED: the hint of the peak prediction no longer hands over a value.",
+        "L4": "FIXED: no hint gives an error bar; the verdict about the no-blend fit is said only after the choice of fit, and the hidden 25 days only afterwards (a test confirms no core body, hint or because contains the truth).",
+        "L5": "HOLDS for the lesson text."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised for the lesson standard under register rows D-R4-400-01 to 04. Editorial REVISED. Walked once in a locally served browser (Chromium, Playwright) at 1366x800 and 375x812, English and Spanish: every step opened with its title and no horizontal overflow, no page or console error, the held predictions committed and held, the central task done through the instrument's own controls and Take reading buttons. No screen reader, no keyboard-only pass of the new steps (the controls are native sliders and buttons), no device and no fluent Spanish reader: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "one-curve-three-lenses",
+          "change": "RETIRED to three-lenses-one-curve (the student sets three lenses that reproduce one synthetic curve, instead of reading two masses off rows)."
+        },
+        {
+          "sid": "a-star-with-a-size",
+          "change": "RETIRED to when-the-star-has-a-size (the student decides the radius at which the curve stops looking like a point source; opens at closest approach 0.05)."
+        },
+        {
+          "sid": "the-crossing-time-by-hand",
+          "change": "RETIRED to two-masses-one-crossing-time (two masses run with the rest held, and the scaling stated)."
+        },
+        {
+          "sid": "fit-the-event-blend-free",
+          "change": "RETIRED to read-both-fits (the two fits' readings are taken from the instrument; no hint gives an error bar)."
+        },
+        {
+          "sid": "the-wrong-blend",
+          "change": "RETIRED to which-fit-to-believe (the student chooses which fit to believe, and why, before the lesson says which)."
+        },
+        {
+          "sid": "three-lenses-one-curve",
+          "change": "INSERTED, successor of one-curve-three-lenses."
+        },
+        {
+          "sid": "when-the-star-has-a-size",
+          "change": "INSERTED, successor of a-star-with-a-size."
+        },
+        {
+          "sid": "two-masses-one-crossing-time",
+          "change": "INSERTED (quantitative), successor of the-crossing-time-by-hand."
+        },
+        {
+          "sid": "read-both-fits",
+          "change": "INSERTED (advanced), successor of fit-the-event-blend-free."
+        },
+        {
+          "sid": "which-fit-to-believe",
+          "change": "INSERTED (advanced), successor of the-wrong-blend."
+        },
+        {
+          "sid": "the-truth-of-the-event",
+          "change": "INSERTED (advanced): the hidden truth, last."
+        },
+        {
+          "sid": "what-would-settle-the-blend",
+          "change": "INSERTED (advanced)."
+        },
+        {
+          "sid": "predict-the-peak",
+          "change": "REWORDED in place: opens on a 0.5 pass with the peak rows withheld; the hint no longer gives a value."
+        },
+        {
+          "sid": "the-peak",
+          "change": "REWORDED in place: opens away from the answer, reading taken from the instrument."
+        },
+        {
+          "sid": "how-long",
+          "change": "REWORDED in place: opens away from the typical event; the typical event is loaded from its preset."
+        },
+        {
+          "sid": "a-faster-lens",
+          "change": "REWORDED in place: reading taken from the instrument."
+        },
+        {
+          "sid": "can-the-curve-weigh-the-lens",
+          "change": "REWORDED in place: uses the three lenses the student set."
+        },
+        {
+          "sid": "blended-light",
+          "change": "REWORDED in place: the student sets the share of light."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
       "hash": null
     },
@@ -1036,21 +1126,93 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-400-04",
+          "owner": 400,
+          "note": "The lesson's subtitle, card paragraph and second objective still say 1.75 arcseconds, which the Sun's-limb step measures (L4). Left as they are because changing them regenerates the lesson cards, which could not be rendered in this environment."
+        },
+        {
+          "ref": "D-R4-400-01",
+          "owner": 400,
+          "note": "The time band (20-30 min) is unchanged and was not re-measured with the three added core steps: NOT RUN. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds out how a ray's bending depends on the closest approach and on the mass, which a paragraph could not show as well as two predictions and two readings: a ray a hundred times farther out (predicted with the curve hidden, then measured) and a star ten times as massive (predicted, measured, and put beside the prediction in the reveal with the student's own reading). They then decide whether the formula can be trusted for a ray 2.4 Schwarzschild radii from a black hole, against the instrument's own limit of ten. Deeper: the slope of the log-log line from two readings the student chooses, a body of their own chosen, predicted and checked, and what a line of foci means for a telescope. A model throughout, one point mass and one ray in the weak field.",
+        "Q2": "Each step names the control it uses and the row to take; a-mass-turns-light says what the student will do and the question; the predictions say not to change the instrument; the curve is hidden on the far-ray prediction so the commitment comes first; the reveal step carries the student's reading and one sentence; the 1919 step asks for the student's own reading against its Newtonian half.",
+        "Q3": "The plot, the readout rows, the field labels and the prose use the same names and units (bending in arcseconds, closest approach in solar radii, mass in solar masses, the ratio in Schwarzschild radii); every number is recomputed from the model in tests/lensingInvestigations.test.js (17.5 and 29.5 km, the ratio 2.36, the crossing distances 548 au and four times that at two radii). A worked answer that said two solar radii crosses at twice the distance is corrected to four times (register row D-R4-400-02).",
+        "Q4": "Which ray (closest approach, then mass) to compare and what each does to the bending, committed first; which two closest approaches to read for the slope (a pair under a factor of ten apart or at different masses is refused in words); whether to trust the formula inside ten Schwarzschild radii (the Newtonian-style and same-formula wrong turns have authored replies); which body to choose and where to place the ray (a body already used, or a ray inside the limit, is refused). Each can be made badly.",
+        "Q5": "Quantitative: reading the slope of the log-log line and saying what it means (a choice that rules out the inverse square and the sign), then a body the lesson has not used, predicted by the rule and checked, with the instrument's limit applied by the check; no arithmetic on supplied numbers remains. Advanced: where the limb rays cross (548 au) and what a crossing distance that grows as the square of the closest approach means for a telescope, a model limit tested rather than a number computed."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "HOLDS: every step opens away from the state it asks for and the presets that would set it are folded away on steps that name their own setting; node tools/lesson-standard.mjs --list reports no leak/opens-at-answer or leak/instrument-at-answer finding; the readout rows that would answer a prediction (the Newtonian half, the validity row, the ratio on the far-ray prediction) are withheld per step.",
+        "L3": "FIXED: the formula 4GM ÷ (c²b) and the Newtonian half are no longer in the opener or in a hint before the predictions; they appear in what-the-bending-depends-on, after the commitments. The curve is hidden on predict-the-far-ray. Open: the lesson's subtitle, card paragraph and second objective still name the Sun's 1.75 arcseconds (the lesson cards cannot be regenerated here).",
+        "L4": "FIXED: the first rung of every hint locates a control or a comparison and gives no value; the error messages of the measuring steps name the setting and never the answer; the 1919 verdict is not stated before the choice.",
+        "L5": "HOLDS for the lesson text: the generated descriptions read the same rows as the panel, which withhold what a prediction would answer."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised for the lesson standard under register rows D-R4-400-01 to 04. Editorial REVISED: opener with the question and what the student will do, the rule stated after the predictions, the student's own readings used, Spanish text for text. Walked once in a locally served browser (Chromium, Playwright) at 1366x800 and 375x812, English and Spanish: every step opened with its title and no horizontal overflow, no page or console error, the held predictions committed and held, the central task done through the instrument's own controls and Take reading buttons. No screen reader, no keyboard-only pass of the new steps (the controls are native sliders and buttons), no device and no fluent Spanish reader: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "the-bending-by-hand",
+          "change": "RETIRED to read-the-slope (retyping a number the instrument prints; the quantitative layer now reads a slope from two readings the student chooses and says what it means, then predicts a new body)."
+        },
+        {
+          "sid": "predict-ten-times-the-mass",
+          "change": "INSERTED: a held prediction of what ten times the mass does to the bending, revealed at what-the-bending-depends-on with the student's own reading."
+        },
+        {
+          "sid": "what-the-bending-depends-on",
+          "change": "INSERTED: the reveal and the place where 4GM ÷ (c²b) is first stated."
+        },
+        {
+          "sid": "trust-the-formula",
+          "change": "INSERTED: the student decides whether to trust the formula at 2.4 Schwarzschild radii, against the instrument's own limit of ten."
+        },
+        {
+          "sid": "read-the-slope",
+          "change": "INSERTED (quantitative), successor of the-bending-by-hand."
+        },
+        { "sid": "what-the-slope-means", "change": "INSERTED (quantitative)." },
+        {
+          "sid": "predict-a-new-body",
+          "change": "INSERTED (quantitative): a transfer to a body the lesson has not used."
+        },
+        { "sid": "a-line-of-foci", "change": "INSERTED (advanced)." },
+        {
+          "sid": "the-suns-limb",
+          "change": "REWORDED in place: opens away from the Sun's limb, reading taken from the instrument, the Newtonian row named as a slip."
+        },
+        {
+          "sid": "predict-the-far-ray",
+          "change": "REWORDED in place: the curve is hidden and the hint no longer states the rule."
+        },
+        {
+          "sid": "the-far-ray",
+          "change": "REWORDED in place: reading taken from the instrument, two slips named."
+        },
+        {
+          "sid": "ten-times-the-mass",
+          "change": "REWORDED in place (same task, same fields, same answer): the prediction that precedes it is the inserted step."
+        },
+        {
+          "sid": "what-1919-showed",
+          "change": "REWORDED in place: the student's own bending beside its Newtonian half, and the \"Newton gives nothing\" slip named."
+        },
+        {
+          "sid": "where-the-formula-fails",
+          "change": "REWORDED in place: the ratio is taken from the instrument, the validity row is withheld and the limit is not stated; the decision is the inserted trust-the-formula."
+        },
+        {
+          "sid": "where-the-rays-cross",
+          "change": "REWORDED in place: the worked answer is corrected (rays farther out cross at the square of their closest approach: four times at two radii)."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
       "hash": null
     },
@@ -2034,21 +2196,83 @@
       "audit": "FOCUSED",
       "scene_class": "portrait or backdrop",
       "limits": null,
-      "open_items": [],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
+      "open_items": [
+        {
+          "ref": "D-R4-400-04",
+          "owner": 400,
+          "note": "The offset-0.5 comparison of the two kinds named in the brief is carried by the existing an-isothermal-galaxy step and the student's own totals in find-the-lens; the point-mass reading at offset 0.5 (move-the-source) is retired and not reread."
+        },
+        {
+          "ref": "D-R4-400-01",
+          "owner": 400,
+          "note": "The time band (25-40 min) is unchanged and was not re-measured with the added step: NOT RUN. The Spanish was read against the English by the author; no fluent reader has seen it (UNKNOWN)."
+        }
+      ],
+      "questions": {
+        "Q1": "The student finds out how big a ring is for a star and for a galaxy (predicted with no ring on screen, then measured), weighs a galaxy from a ring of 1.0 arcsecond, and then works backwards from an image to a lens: two image positions (an example made from the instrument, labelled as such) are reproduced twice, with a point mass and with an isothermal sphere, each with its own mass, distance and source offset. They then say what observation tells the two apart (the brightness of the two images). Deeper: what a different source distance does to a ring's mass, and the speed spread of the galaxy that makes it. A model throughout: one thin lens, Euclidean distances.",
+        "Q2": "predict-the-ring says there is no ring to see and which rows are hidden; every measuring step names the setting and the row to take; find-the-lens gives the two positions in arcseconds, says which controls the student chooses and which does not matter, and the instrument adds the two image positions in arcseconds as rows; a-galaxy-ring says its Euclidean distance at a gigaparsec is rough.",
+        "Q3": "The images read in arcseconds are the Einstein-radii rows times the Einstein radius, from the same model; the point-mass solutions (offset near 1.5, Einstein radius 0.8 arcseconds) and the sphere solutions (offset near 0.6, 1.0 arcsecond) are recomputed from the instrument in tests/lensingInvestigations.test.js, as are the brightness ratios (16 to 1 and 4 to 1) and the 14 percent of the depth step.",
+        "Q4": "Which kind of lens, which mass, distance and source offset reproduce two positions (any lens inside a tenth of each position passes; the same kind twice, or a pair that is lopsided, too small or too big, is refused with a message naming which lens and what to change); and which observation could tell two lenses apart that make the same positions (the more precise positions and the colour are named wrong turns). Each can be made badly.",
+        "Q5": "Quantitative: what a different source distance does to the mass of the student's own ring (a hypothetical source 2.4 times as far moves the mass by 14 percent; scaling D_s alone is a named slip), which is what the Euclidean assumption costs. Advanced: the speed spread of the galaxy that makes a ring, as before. No supplied-number arithmetic was added."
+      },
       "leak": {
         "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
+        "L2": "FIXED: predict-the-ring opens with no ring and with the radius rows withheld; every measuring step opens away from its answer (the detector's heuristic found a control value equal to the star ring's answer and the start was moved).",
+        "L3": "FIXED: the opener no longer carries the size; the formula in the opener names the dependence but not any number.",
+        "L4": "FIXED: no hint gives a value; the first rung of the ring prediction compares with angles the student knows.",
+        "L5": "HOLDS for the lesson text."
       },
       "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "Revised for the lesson standard under register rows D-R4-400-01 to 04. Editorial REVISED. Walked once in a locally served browser (Chromium, Playwright) at 1366x800 and 375x812, English and Spanish: every step opened with its title and no horizontal overflow, no page or console error, the held predictions committed and held, the central task done through the instrument's own controls and Take reading buttons. No screen reader, no keyboard-only pass of the new steps (the controls are native sliders and buttons), no device and no fluent Spanish reader: NOT RUN.",
+      "step_revisions": [
+        {
+          "sid": "move-the-source",
+          "change": "RETIRED to find-the-lens (the inversion: reproduce two image positions with a point mass and with an isothermal sphere, either order, any lens inside a tenth of each position passing)."
+        },
+        {
+          "sid": "mass-by-hand",
+          "change": "RETIRED to weigh-your-own-ring (retyping a formula the instrument already solved; the quantitative layer now asks what the Euclidean assumption costs the student's own mass)."
+        },
+        {
+          "sid": "find-the-lens",
+          "change": "INSERTED, successor of move-the-source."
+        },
+        {
+          "sid": "tell-the-lenses-apart",
+          "change": "INSERTED: which observation separates two lenses that make the same two positions."
+        },
+        {
+          "sid": "weigh-your-own-ring",
+          "change": "INSERTED (quantitative), successor of mass-by-hand."
+        },
+        {
+          "sid": "predict-the-ring",
+          "change": "REWORDED in place: no ring drawn, the radius rows withheld, the hint no longer gives the answer."
+        },
+        {
+          "sid": "a-star-ring",
+          "change": "REWORDED in place: opens away from the answer, reading taken from the instrument."
+        },
+        {
+          "sid": "a-galaxy-ring",
+          "change": "REWORDED in place: says the Euclidean distance at a gigaparsec is rough."
+        },
+        {
+          "sid": "weigh-the-lens",
+          "change": "REWORDED in place: the mass is taken from the instrument; the ring is labelled an example."
+        },
+        {
+          "sid": "an-isothermal-galaxy",
+          "change": "REWORDED in place: the sphere at the same ring, readings taken from the instrument."
+        },
+        {
+          "sid": "why-arcs",
+          "change": "REWORDED in place: says the point lens is the simplest case and real arcs mostly come from extended lenses, and uses the isothermal sphere (same options and answer)."
+        }
+      ],
+      "walk": "VERIFIED",
       "pr": null,
       "hash": null
     },

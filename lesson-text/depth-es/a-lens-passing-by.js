@@ -35,7 +35,7 @@ export default {
     },
     'read-both-fits': {
       title: 'Dos ajustes al suceso sintético',
-      body: 'Los puntos grises son otra vez el suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta lección, así que la verdad existe aunque no se te dice. El instrumento lo ajusta dos veces con el ajustador del núcleo de inferencia. En un ajuste la mezcla se fija en ninguna, lo que supone que toda la luz es de la fuente; en el otro es libre. Toma el tiempo de cruce y el chi cuadrado por punto de cada uno.',
+      body: 'Los puntos grises son otra vez el suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta investigación, así que la verdad existe aunque no se te dice. El instrumento lo ajusta dos veces con el ajustador del núcleo de inferencia. En un ajuste la mezcla se fija en ninguna, lo que supone que toda la luz es de la fuente; en el otro es libre. Toma el tiempo de cruce y el chi cuadrado por punto de cada uno.',
       fields: [
         { label: 'Mezcla libre: tiempo de cruce' },
         { label: 'Mezcla libre: chi cuadrado por punto' },
