@@ -48,28 +48,28 @@
  "steps": {
   "en": {
    "the-peak": {
-    "validate": {"calls":97,"distinct":2,"digest":"ebe78d1e27b52324","samples":[null,{"level":"error","message":"Set “Closest approach (Einstein radii)” to 0.1 and keep the other controls where they are, then take “Peak flux over baseline”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "how-long": {
-    "validate": {"calls":232,"distinct":2,"digest":"2a06c58d5537de20","samples":[null,{"level":"error","message":"Load the typical event (0.3 solar masses, 6 kpc, 200 km/s, closest approach 0.1), then take “Crossing time tE” and “Time brighter than 1.34 times baseline”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "a-faster-lens": {
-    "validate": {"calls":97,"distinct":2,"digest":"8de80ad8a15c4a4a","samples":[null,{"level":"error","message":"Set “Sideways speed of the lens” to 400 km/s with the other values unchanged, then take “Crossing time tE”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "two-masses-one-crossing-time": {
-    "validate": {"calls":242,"distinct":3,"digest":"728c33bff047745e","samples":[null,{"level":"error","message":"Work out n from your readings: n = log(tb ÷ ta) ÷ log(mass b ÷ mass a). Take both logarithms in the same base."},{"level":"ok","message":"A power of one half: four times the mass doubles the crossing time. The Einstein radius grows as the square root of the mass, and the lens moves across it at the same speed."}]}
+    "validate": {"calls":242,"distinct":3,"digest":"5636ccfc1852c028","samples":[null,{"level":"error","message":"Work out n from your readings: n = log(tb ÷ ta) ÷ log(mass b ÷ mass a). Take both logarithms in the same base."},{"level":"ok","message":"A power of one half: four times the mass doubles the crossing time, because the Einstein radius grows as the square root of the mass."}]}
    },
    "three-lenses-one-curve": {
     "validate": {"calls":242,"distinct":3,"digest":"5f617df3fd5f1933","samples":[null,{"level":"warn","message":"Use “Take reading” for each score, so the lens that made it is recorded. Typed scores cannot show that the three lenses differ."},{"level":"error","message":"At least one of these scores is above 1.3, so that curve does not yet match the dots. The width of the curve is set by the crossing time, which depends on mass, distance and speed together; its height by the closest approach and the share of the light."}]}
    },
    "blended-light": {
-    "validate": {"calls":97,"distinct":2,"digest":"6fd949565f58fc7b","samples":[null,{"level":"error","message":"Set “Share of the light that is the source’s” to 0.5 with the closest approach at 0.1, then take “Peak flux over baseline”."}]}
+    "validate": {"calls":97,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "when-the-star-has-a-size": {
     "validate": {"calls":232,"distinct":3,"digest":"6e7a55689f4b8836","samples":[null,{"level":"error","message":"By this radius the peak is far from the point-source 20.0: the curve changed well before here. Go back to a smaller radius and find where it first changes."},{"level":"ok","message":"The star’s disk averages regions of very different magnification, so the peak moves once its radius is a fair fraction of the closest approach, here 0.05. For a pass much closer than the star’s radius the peak measures the star’s size, about 2 ÷ ρ: at 0.01 a point would be a hundred times brighter, and a star of radius 0.1 gives about 20."}]}
    },
    "read-both-fits": {
-    "validate": {"calls":242,"distinct":2,"digest":"17a45bbd513f35f1","samples":[null,{"level":"error","message":"Take each number from its own row: “Best fit with blending free” for the first two and “Best fit with no blending” for the other two, with the synthetic event switched on."}]}
+    "validate": {"calls":242,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    }
   },
   "es": "same"

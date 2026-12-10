@@ -50,13 +50,13 @@
  "steps": {
   "en": {
    "a-star-ring": {
-    "validate": {"calls":97,"distinct":3,"digest":"fc99a265da5fd3c9","samples":[null,{"level":"ok","message":"About a milliarcsecond: at 4 kiloparsecs that is only 4 astronomical units. No telescope resolves the ring, so a star acts as a lens only by changing brightness."},{"level":"error","message":"Set the mass to 1, the distance to 4 kpc and the source offset to 0, then take “Einstein radius, in milliarcseconds”."}]}
+    "validate": {"calls":97,"distinct":3,"digest":"867596dd8b0cd893","samples":[null,{"level":"ok","message":"About a milliarcsecond: at 4 kiloparsecs that is only 4 astronomical units. No telescope resolves the ring, so a star acts as a lens only by changing brightness."},{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "a-galaxy-ring": {
-    "validate": {"calls":232,"distinct":2,"digest":"a4e73e45b978b82f","samples":[null,{"level":"error","message":"Set the mass to 10^11, the distance to 1 Gpc and the offset to 0, then take the two rows “Einstein radius, in arcseconds” and “Einstein radius at the lens”."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    },
    "weigh-the-lens": {
-    "validate": {"calls":97,"distinct":3,"digest":"817394d7797b9383","samples":[null,{"level":"error","message":"Raise the mass from 10^11 until “Einstein radius, in arcseconds” reads 1.0, then take the mass, in units of 10^11."},{"level":"ok","message":"About 2.5 × 10¹¹ solar masses. The ring grows as the square root of the mass, so a ring 1.6 times larger (1.0 against 0.64) holds 2.5 times the mass. A ring is a scale in the sky for a mass, measured without knowing what makes it up."}]}
+    "validate": {"calls":97,"distinct":3,"digest":"df660e65d731ba0a","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."},{"level":"ok","message":"About 2.5 × 10¹¹ solar masses. The ring grows as the square root of the mass, so a ring 1.6 times larger (1.0 against 0.64) holds 2.5 times the mass. A ring is a scale in the sky for a mass, measured without knowing what makes it up."}]}
    },
    "weigh-your-own-ring": {
     "validate": {"calls":232,"distinct":4,"digest":"610e698ed5c265a8","samples":[{"level":"warn","message":"This step starts from the mass you found in “Weigh a galaxy with its ring”. Answer that step first."},{"level":"error","message":"Compare D_s ÷ D_ls for the two cases: 2 ÷ 1 for the instrument’s source and 2.4 ÷ 1.4 for this one. The mass goes in proportion to it."},{"level":"ok","message":"About 14 percent less: the mass from a ring is only as good as the distances behind it, and the instrument’s Euclidean figures at a gigaparsec are rough."},{"level":"error","message":"That scales the mass with D_s alone. The mass depends on D_s ÷ D_ls, and D_ls changes too."}]}
@@ -65,7 +65,7 @@
     "validate": {"calls":242,"distinct":4,"digest":"054fc90ac5d46512","samples":[null,{"level":"error","message":"One of your lenses puts the two images at the wrong distances from each other, relative to one another. How lopsided the pair is depends on how far off to one side the source is: change the source offset."},{"level":"error","message":"One of your lenses has the right proportions but is too small. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance."},{"level":"error","message":"One of your lenses has the right proportions but is too big. The size of the pattern is set by the Einstein radius, which depends on the mass and the distance."}]}
    },
    "an-isothermal-galaxy": {
-    "validate": {"calls":232,"distinct":2,"digest":"8b19db3e1f98e2b0","samples":[null,{"level":"error","message":"Choose the singular isothermal sphere, set the offset to 0.5, then take the same two rows."}]}
+    "validate": {"calls":232,"distinct":2,"digest":"d7a0aa85c15a65c7","samples":[null,{"level":"error","message":"Check the settings the step names, then take the reading again."}]}
    }
   },
   "es": "same"
