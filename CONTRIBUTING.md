@@ -172,12 +172,12 @@ their ceilings:
 | --- | ---: | ---: |
 | `js/data/instructorContent.js` | 6,767 | 6,767 |
 | `js/i18n/es.rest.js` | 3,514 | 3,514 |
-| `js/data/investigations/measurement-sequence.js` | 3,295 | 3,041 |
 | `js/i18n/en.rest.js` | 3,140 | 3,140 |
 | `js/data/investigations/observing-sequence.js` | 3,138 | 3,341 |
 | `js/investigations.js` | 2,908 | 2,908 |
-| `js/data/investigations/depth/measurement-sequence.js` | 2,814 | 2,710 |
 | `js/render.js` | 2,615 | 2,615 |
+| `js/world/build.js` | 2,535 | 2,535 |
+| `js/composerPage.js` | 2,528 | 2,528 |
 <!--/fact-block-->
 
 | Layer | What lives there | Examples |

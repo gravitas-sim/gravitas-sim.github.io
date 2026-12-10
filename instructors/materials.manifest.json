@@ -23,8 +23,8 @@
       "notes": 120
     }
   },
-  "sourceFiles": 326,
-  "sourceDigest": "a8e3bfcb1c3c9717915b0ee3134c837cd9a6c471d7b2a569a1983dee57cba0f9",
+  "sourceFiles": 328,
+  "sourceDigest": "f221678d8ab1e8f7225d4f2819566a8058a7ef2537fc0c43c35a6460d2f8e021",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -118,7 +118,8 @@
     "js/data/investigations/depth/keplers-laws.js": "13b00e7cee20360feb20c2bae715670ef56241307286a59e1d9a07b36459de1d",
     "js/data/investigations/depth/leavitts-law.js": "b23c9c8edd6544f7f10712ca58e322a81b69b1ab84b5daef1d3ed21f155b6ceb",
     "js/data/investigations/depth/lines-and-motion.js": "379abed6e76d5a6dbdb9a91d3058b2300df59fa953fa04c6d0619ff953535330",
-    "js/data/investigations/depth/measurement-sequence.js": "1f13e7d547fc96a23e6155a42eda5de20cac2e2a0ba231d512c530d912acd9cf",
+    "js/data/investigations/depth/measurement-claims.js": "29ba9a1037ef5155d87ef78979eb51ee8cae7bcbf1e58ad1bd9b09c5b41950ed",
+    "js/data/investigations/depth/measurement-sequence.js": "54c10b4e83ec30c9a64ad3c82e75a736cfb06ab92c3a1037338e489c90a37efe",
     "js/data/investigations/depth/measuring-the-moon.js": "03ccf55a3f8647e453ac7431b42007bded136d308f2096990849821537a10ca4",
     "js/data/investigations/depth/missing-mass.js": "edaadde5966bff010c4765bed9704aa8caa27324818c6a0da45c56629a773143",
     "js/data/investigations/depth/phases-and-eclipses.js": "6e902a64645bbc1eacdb6d59e709999988bd20a922a4dca2d81b0e09f6779a98",
@@ -180,7 +181,7 @@
     "js/data/investigations/es/lines-and-motion.js": "cd8efb2a1d74ec7b83d0c6d5a124fed48ad99bb2b8d36ed1f07c15d118b5aa9f",
     "js/data/investigations/es/listening-to-spacetime.js": "5701ab8dcbaeddb111bedc25fcfa2086683401767d306f862174c9b6fb8967de",
     "js/data/investigations/es/lives-of-stars.js": "9c7689539f9d7c8e1895fc20e179f71d09327fc2b041dca88f105e7281339c68",
-    "js/data/investigations/es/measurement-sequence.js": "9914f4e9a997719f00145012a80c51bc67e532cbab50ac12d58452e5b286836e",
+    "js/data/investigations/es/measurement-sequence.js": "2aeee1611fc28a27f5402c6db14d125910ba3bcf88a3fe7e6654d5f1c009ce46",
     "js/data/investigations/es/missing-mass.js": "5e79c0e3fdecb6ebc0e5d72ad6569718542beb01b9c5d3f4991ed3c408bafb6d",
     "js/data/investigations/es/orbital-energy.js": "b08111838b778465e5b9c6fda65a89b7c72121712d759b989d0c8ae9d6e6f643",
     "js/data/investigations/es/phases-and-eclipses.js": "4d3b7955a84855000ecbb0ffcb2e806e73539ac8dd4ea0d7c37e92056471d5f0",
@@ -239,7 +240,8 @@
     "js/data/investigations/lines-and-motion.js": "5afb86ec941a116b3d1fa729e296af0dbb4468b0d88656ce2233c1c81220115d",
     "js/data/investigations/listening-to-spacetime.js": "76a1b93aa70040f56c8116b49c13f0474560add98f80cd760a047e2c5c22e65e",
     "js/data/investigations/lives-of-stars.js": "f674bc9ec3edbd7b3d947994504b3b9b43c5bda27ed3d1b8f15c914a88e62fcd",
-    "js/data/investigations/measurement-sequence.js": "70b782643dd355aee78ba5be3a8f37d619d8c02e220811fee26bbd5e5acb442a",
+    "js/data/investigations/measurement-claims.js": "9cf5b7d63f960fcf5d17fe7441b4280a1cd404ccdaa36a1fd9da6a8f7c81d02f",
+    "js/data/investigations/measurement-sequence.js": "e44ba8c0257c4e7098f40d347f8f4ce39ded813116207feccf024aade77226ef",
     "js/data/investigations/measuring-the-moon.js": "d675e7c4e87a868370d2b5b5487d2598512b3350d8f678ded2740efcba6650b2",
     "js/data/investigations/missing-mass.js": "34a5f6c5ec1376886dfb75cb367f70c0a1546cd4f36f9e4606350f91c88b8496",
     "js/data/investigations/observing-instructor.js": "922ff8142389a49b83d8a2b57d1e4d9a4ecda534b3bd5bfc7d0b2211295b62f3",
@@ -353,5 +355,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "4ddb2cb2da75f068561ecf8db5d557fdf34198a52751e0f147826b08bd0e6a70"
+  "contentDigest": "17a323c17e2954757b90483b8057d64497fe0b2567ea6550173739af0fb1f9a4"
 }
