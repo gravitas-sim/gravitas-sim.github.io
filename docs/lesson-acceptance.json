@@ -377,10 +377,7 @@
       "leakFree": true
     },
     "power-law-gravity": {
-      "canvas": [
-        "quiet",
-        "scene"
-      ],
+      "canvas": ["quiet", "scene"],
       "centralExperimentId": "ce.power-law-gravity",
       "object": "panel:power-law-precession",
       "control": "power-law-precession/n",
@@ -1468,7 +1465,8 @@
       "loop": ["which-test-catches", "deep-and-shallow"],
       "evidenceFrom": "model",
       "decision": "none",
-      "leakFree": true
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "how-far-and-how-sure": {
       "centralExperimentId": "ce.how-far-and-how-sure",
@@ -1602,7 +1600,8 @@
       "loop": ["odd-and-even", "the-whole-story"],
       "evidenceFrom": "model",
       "decision": "unreviewed",
-      "leakFree": true
+      "leakFree": true,
+      "canvas": ["quiet"]
     },
     "planning-a-transit-campaign": {
       "centralExperimentId": "ce.planning-a-transit-campaign",

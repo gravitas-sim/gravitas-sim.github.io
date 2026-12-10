@@ -11,7 +11,7 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1565 steps: 1027 steps
+Across 120 investigations and 1565 steps: 1013 steps
 declare a scene, 159 let a reader change one, 172 read the
 running integration, 1021 show a prescribed model result, 149 draw
 on a stored dataset, 898 put a self-contained panel beside the text,
@@ -20,7 +20,7 @@ Of 222 prediction loops, 221 are returned to,
 218 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
 217 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 495; 1037 state none.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 509; 1023 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -1446,15 +1446,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 495;
 
 ## Planet or Not? (`planet-or-not`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
+- **Steps:** 8. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** vetting-checklist.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** nothing — this lesson keeps nothing.
 - **Prediction loops:** which-test-catches → deep-and-shallow, a-dip-on-the-target, no-frames, inconclusive-is-an-answer, what-the-checklist-says → deep-and-shallow.
-- **Recovery:** wrong body: the object list names what the step staged.
+- **Recovery:** nothing to recover from.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:vetting-checklist`, control vetting-checklist/candidate, measures the odd-even z, the secondary depth against its error and the centroid offset against its exclusion radius for each of eight synthetic candidates, and the verdict they add up to (survives, rejected or undecided, never planet), evidence `none`, covered by `e2e/vettingLesson.spec.js`.
 
@@ -1728,15 +1729,16 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 495;
 
 ## The Transit That Was a Star (`the-transit-that-was-a-star`)
 
-- **Steps:** 6. Scene declared on 6; a reader can change something on 0; 6 declare a scene nobody on that step can touch.
+- **Steps:** 6. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 6 prescribed model, 0 stored dataset, 6 self-contained panel.
 - **What students do:** move-an-instrument-control, choose-an-option, record-values, press-an-instrument-preset.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** vetting-checklist, dilution.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** none.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:dilution`, control dilution/dm, measures the radius of a planet whose blended light curve gave 2 Earth radii, as the companion's contrast moves from 0 to 1 magnitude: 2.83 for an equal twin and 2.37 at one magnitude, a neighbor only ever making a planet look smaller, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
