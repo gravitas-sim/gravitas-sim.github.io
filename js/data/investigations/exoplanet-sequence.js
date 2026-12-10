@@ -810,6 +810,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
   tags: ['exoplanets', 'stars'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
   objectives: [
     'Say why alternate dips of different depth point to an eclipsing pair at twice the period',
     'Say what a pair of equal stars does to the odd-even test, and what the difference-image test sees',
@@ -819,20 +820,20 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
   steps: [
     {
       sid: 'a-dip-with-company',
-      stage: VET_STAGE,
       type: 'read',
       title: 'A dip with company',
       body: `Many stars in a survey have a neighbor too close to separate, and a neighbor can be an
              <strong>eclipsing binary</strong>: two stars that pass in front of each other. Its eclipses look like a
              transit, only deeper or shallower, and the light of the target dilutes them. The panel holds eight
              <strong>synthetic</strong> candidates; this investigation walks four whose truth is a blend.
-             \n\nCandidate <strong>B</strong> is the first. Its odd dips and its even dips (the dips of alternate
-             orbits) are plotted separately: the two are different by a wide margin (0.93 percent and 0.44 percent).`,
+             \n\n<em>Planet or Not?</em> works the checklist itself, one candidate at a time; start there if the
+             three tests are new. This lesson adds what a neighbor can do to a transit: it can be the dip, or it can
+             dilute a real one. Candidate <strong>B</strong> is the first: its odd dips and its even dips (the dips
+             of alternate orbits) are plotted separately in the panel.`,
       tool: VET({ candidate: 1 }),
     },
     {
       sid: 'odd-and-even',
-      stage: VET_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Odd and even',
@@ -867,12 +868,11 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
     },
     {
       sid: 'the-twin',
-      stage: VET_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'The twin',
-      body: `Candidate <strong>D</strong> has equal odd and even dips (0.715 and 0.713 percent), no second eclipse
-             and <em>no frames</em>, so the difference-image test was not run. Every test it was given passes.`,
+      body: `Candidate <strong>D</strong> has <em>no frames</em>, so the difference-image test was not run. Move
+             <strong>Candidate</strong> to D and read the two tests it was given.`,
       prompt: 'What can be said about D?',
       options: [
         'Nothing in the data rejects it, and nothing validates it: two equal stars give equal dips, and the one test that could see a neighbor was not run',
@@ -902,7 +902,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
     },
     {
       sid: 'the-frames',
-      stage: VET_STAGE,
       type: 'measure',
       title: 'The frames',
       body: `Candidate <strong>E</strong> has the same equal dips, but with images taken during and between the
@@ -935,13 +934,11 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
     },
     {
       sid: 'too-close-to-see',
-      stage: VET_STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Too close to see',
-      body: `Candidate <strong>G</strong> has images too, and the same equal dips. The light that dips is
-             only 0.17 pixels from the target, and the test&rsquo;s exclusion radius for this one is 0.30. It passes all
-             three tests.`,
+      body: `Candidate <strong>G</strong> has images too. Move <strong>Candidate</strong> to G and read the third
+             line: where the light that dips sits, and the exclusion radius the test states for this candidate.`,
       prompt: 'What does G passing the centroid test mean?',
       options: [
         'It means the neighbor, if there is one, is inside the test’s exclusion radius: the test cannot place the dip off the target, and a blend that close survives it',
@@ -971,7 +968,6 @@ export const THE_TRANSIT_THAT_WAS_A_STAR = {
     },
     {
       sid: 'the-whole-story',
-      stage: VET_STAGE,
       type: 'read',
       title: 'The whole story',
       body: `A neighbor changes a transit in two ways. It can <strong>be</strong> the dip: an eclipsing pair that the
@@ -997,7 +993,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'How much shallower',
-      body: `Candidate B&rsquo;s odd dips are 0.927 percent deep and its even dips 0.436 percent.`,
+      body: `Move <strong>Candidate</strong> to B and read its odd and even depths.`,
       prompt: 'The even depth as a fraction of the odd depth',
       unit: '',
       answer: 0.47,
@@ -1038,7 +1034,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
           'A power of ten out: the correction is a fraction of a radius, not a factor of ten.',
         off: '2.0 × √(1 + 10^(−0.4)).',
       },
-      tool: DIL(),
+      tool: { ...DIL(), start: { dm: 3, rp: 1.5 } },
     },
     {
       sid: 'the-share-of-the-light',
@@ -1064,7 +1060,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
           'A power of ten out: the share is a few tens of percent.',
         off: '0.631 / 1.631 × 100.',
       },
-      tool: DIL({ dm: 0.5, rp: 1.5 }),
+      tool: { ...DIL({ dm: 0.5, rp: 1.5 }), start: { dm: 2.5, rp: 1.5 } },
     },
     {
       sid: 'how-faint-is-harmless',
@@ -1073,14 +1069,14 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
       type: 'question',
       kind: 'numeric',
       title: 'How faint is harmless',
-      body: `Dilution changes a radius by under one percent when the correction is under 1.01, that is when the
-             flux ratio is under 0.0201.`,
+      body: `Dilution changes a radius by under one percent when the correction is under 1.01.`,
       prompt:
         'The companion’s contrast at which the correction falls to 1 percent',
       unit: 'mag',
       answer: 4.2,
       tolerance: 0.1,
       hints: [
+        'The correction is the square root of one plus the flux ratio. What flux ratio gives 1.01?',
         'The contrast in magnitudes is −2.5 times the base-10 logarithm of the flux ratio.',
       ],
       worked:
@@ -1091,7 +1087,7 @@ export const THE_TRANSIT_THAT_WAS_A_STAR_DEEPER = {
           'A power of ten out: it is a few magnitudes.',
         off: '−2.5 × log₁₀(0.0201).',
       },
-      tool: DIL({ dm: 4.2, rp: 1.5 }),
+      tool: { ...DIL({ dm: 4.2, rp: 1.5 }), start: { dm: 1, rp: 1.5 } },
     },
   ],
 };
