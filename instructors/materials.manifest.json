@@ -24,7 +24,7 @@
     }
   },
   "sourceFiles": 332,
-  "sourceDigest": "e5b4cc0f643c5246d2dd993eda6a83937dbd6d77a72f869a3f846a3cda10b629",
+  "sourceDigest": "57a8ec9d0bc5493f9bd0fed1b9855c27a7dde1bdc47488138d4055d076e98609",
   "sources": {
     "js/activities/activities.js": "af9b7e121b9a72c2a5cc18e07331d6ee841934d402b030294d25c442628881ef",
     "js/activities/activityBridge.js": "ddd8015bf88938d98d967942048bc34e30a0099344b1055bd45a0459ec0333fe",
@@ -224,7 +224,7 @@
     "js/data/investigations/exoplanet-sequence.js": "4326bd4755719e00c1be67b64bcf0117df9a833c4ccec14d622f8eb978d5a0aa",
     "js/data/investigations/exposure-sequence.js": "b6c8bc7d1fa662eae332f05508d294a9efeec0551b73e1b620ac65072e9eef9d",
     "js/data/investigations/extending-an-experiment.js": "8dfe71c6f5b23c75f0ba0406a4193018ce42536197638f51d701ebf89c440729",
-    "js/data/investigations/from-photons-sequence.js": "360d558e0b1f95d24ea8e1a62c5b61a3a7bfae5b4a74cba0623d61cb97d6ecba",
+    "js/data/investigations/from-photons-sequence.js": "b48951edf2a632491eb062eea917d5697b51c6d4ed6c93dff8d4bde234a9f46b",
     "js/data/investigations/gaia-instructor.js": "72a097de4da2e914440d10ba91550ffd2c9001a19f8c89dcb5ed7617d9bf602d",
     "js/data/investigations/gaia-sequence.js": "2ce698823eaf5cf285a22cde89188224efb7aef5f9225b9d9d80bc3862558698",
     "js/data/investigations/goldilocks-question.js": "7ebe328468c96fdc9711350b99a925f727c6799d6611b5b5ade2b2f64bb627c9",
@@ -251,7 +251,7 @@
     "js/data/investigations/occurrence-sequence.js": "bd7769d335afd2abf9b1ad7e086291e44553a610823506c408fcc1697a95061f",
     "js/data/investigations/orbital-energy.js": "5586b5fa115644fe28d0c4ea2f4eb52027be14de1ebd1c3e808e81c92505ca73",
     "js/data/investigations/phases-and-eclipses.js": "2edf136f66fc639f6558edcee9284c1ecad6d40171c8a360dcc2deb2b821d51d",
-    "js/data/investigations/photometric-calibration-sequence.js": "8aff7f4554c16b620c35519824b8ba77b97d8fc14de8effc78cbda2d84bb5be8",
+    "js/data/investigations/photometric-calibration-sequence.js": "a6bb7658e5817e2299cd2a772b911ec07eda8b9f5ac7964189876bde260ac9bf",
     "js/data/investigations/plan-a-night.js": "cbe766e3af867432c82ce4b441a40a68528e3cafebcb55dadb1ba860be5366b8",
     "js/data/investigations/planets-guides.js": "4ab2d8473f25cc18576c48c3bffbe0e0785e8a1b99440d1f2856db10e68b6825",
     "js/data/investigations/planets-sequence.js": "7a1a20346a7a75675b58aebb272745a16c5ee375bba7a50ccc845f580dbc1987",
@@ -265,14 +265,14 @@
     "js/data/investigations/saturated-star-sequence.js": "d856a560d38a49e38ed475d8013968b73445025c668975bb75133d95493afd81",
     "js/data/investigations/scaling-the-main-sequence.js": "30bb56787d78f621aee17c0bbd45d2e675537bf04a77a689bb8d0f185d09fcb0",
     "js/data/investigations/signal-noise-and-exposure.js": "6d42879d5f47a69536b3c80f2a9dadc50bcd57507a2a5da21a6efd88b47796c9",
-    "js/data/investigations/spectrograph-sequence.js": "3219023a81db7c54f8c2fe1bb73a7eccb614e11d9abc35eab97f858a82fecdc3",
+    "js/data/investigations/spectrograph-sequence.js": "eef7e3e5fd5cff69441dbe51fb989aa9c7e9e3dca7c6de39375de09e05713de4",
     "js/data/investigations/standard-candles.js": "fda6084be47b6d7f885ae18f59a073df2e1f83a9f3ba1bf4fce787398e7de40b",
     "js/data/investigations/stellar-activity-guides.js": "242b353833528e6bfb54c6b14b1766513c5db846d671127c3c2c2eedcb9d7f0f",
     "js/data/investigations/stellar-activity-sequence.js": "06ec24b935854ce4b667c11d2021d5d44fa847ff4db7cd7c782a53845d0c0fc1",
     "js/data/investigations/stellar-sequence.js": "46cdec9e4dfa4fd940a3bf0e4ebf17a391946074080b3f8f2935bc61da769a9e",
     "js/data/investigations/strategy-sequence.js": "371b134c60ee8d4aa01e2ef4a8eee5c708e09624d763a978768d17e10db18574",
     "js/data/investigations/summaries.js": "81334b314035d3f27066c77481e194067b36d0f506b28877ad1bbafd9f6c1cf1",
-    "js/data/investigations/survey-instructor.js": "1234b039e85d90a1ba42bb791d570eebcebea58bb52dbff723a3cd42a47f276f",
+    "js/data/investigations/survey-instructor.js": "ed7f1c720e360fa75757b7015e0589fb8bd2bd0cb4b3f7e95d5158ed1f8244a8",
     "js/data/investigations/survey-propose.js": "c685e88c10aaafb0d271b07b40e7363e15f37fca6a56c211c6d4ad38513a8e57",
     "js/data/investigations/survey-sequence.js": "33dee8ff4da2299419cf29098f5d8e353297cffa04790d418857f82743882757",
     "js/data/investigations/telescope-sequence.js": "bdee9600cd589717ce0097ac6b486b9a41c5cd49146fd17bce7ba7297c9a1108",
@@ -359,5 +359,5 @@
     "tools/instructor-freshness.mjs": "96052b2f27080f0243fdd4d5f7608927bd67f0c50808b6eac3345a65c14d1e28",
     "tools/source-closure.mjs": "961828e4d0d40d8a6f8c029fe9b9435ecaf39a74b62640efc0b4145c35c7650a"
   },
-  "contentDigest": "16910368e61290d1c287bc5ea214b5be038ed1c2117025e3bdc0c2d312f09dd0"
+  "contentDigest": "1f4531b3777e6fb9cc5d4af91c9e38891e101cfa12ed1aa06079609fdce6f003"
 }
