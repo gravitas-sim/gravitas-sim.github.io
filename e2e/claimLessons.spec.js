@@ -21,7 +21,7 @@ import {
 const CASES = [
   {
     id: 'what-is-a-measurement',
-    sid: 'twenty-marks',
+    sid: 'marks-to-a-target',
     row: /Standard error of x/i,
     rowEs: /Error estándar de x/i,
   },

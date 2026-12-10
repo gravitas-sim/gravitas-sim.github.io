@@ -1812,7 +1812,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "20dd774de05542a24d932a52dbcace13e7013609cc432bb45c0db9fa0d36e0ee"
+      "hash": "5afcc4a01aa2c5a9991e20c28cee837caaa8136e38d56a9319420e76d12aef0d"
     },
     {
       "id": "investigation:deep-or-wide",
@@ -4838,7 +4838,7 @@
       ],
       "walk": "VERIFIED",
       "pr": 675,
-      "hash": "9fe5910aa982b8b5fd044f2def93284ba1df2aace87da0c68f55e2f3fd863aac",
+      "hash": "e02a1aa680ddcc74e8201979c79ba12e9841cef8819412c3f0f4a6dedb287b1e",
       "depth_guidance": {
         "quantitative": {
           "en": "Students give the diameter with an uncertainty they produced from their own marks, a pixel at each end.",
@@ -9594,7 +9594,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "0e63fb513bf76281624ff74cac7b83689103348de333dff37b08484a3568292d"
+      "hash": "b173c7c731138105010b8cd072e586cb56639e1689a47f7c2ec4f1f96c8afb32"
     },
     {
       "id": "investigation:what-a-spectrum-is-made-of",
@@ -9759,29 +9759,44 @@
         "failed_legs": [],
         "register": ["D-R10-67"]
       },
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student counts, over a seeded ensemble with a known truth, how often a stated interval holds the truth for an honest and a biased instrument, which a paragraph could not show.",
+        "Q2": "Each step names the control (interval half-width, case, form, rate) and the row to read; the opening step defines coverage without stating the share.",
+        "Q3": "The picture's bars, the counts and the shares come from the same ensemble (coverage-repeats), and the prose names the same intervals and units.",
+        "Q4": "Which interval to count (one or two sigma), which instrument (honest or biased), which form of the distance interval and which rate for the upper limit; the closing question asks what would prove the claim wrong.",
+        "Q5": "Quantitative: the count's own binomial wobble and the biased coverage by hand; advanced: the model limits (a real claim cannot be counted this way; why an upper limit does not hit its level, now after the student has measured it)."
+      },
+      "leak": {
+        "L1": "HOLDS: no field cue or placeholder holds a numeral; no numeric hint reads a value (refuted: none was left after the field-placeholder change).",
+        "L2": "HOLDS: the instrument opens on the case under study, not on a state the step asks the student to reach as the finding.",
+        "L3": "FIXED: a-claim-to-check no longer says 'about two repeats in three' before predict-one-sigma.",
+        "L4": "FIXED: why-not-exactly-95 follows upper-limit-coverage, so 95.6 and 98.7 are printed only after the student measured them.",
+        "L5": "HOLDS."
+      },
+      "task_rule_items": [
+        "T5: authored feedback for all three wrong options of predict-one-sigma (including 'all of them' and 'half of them'), predict-the-biased-instrument and predict-the-upper-limit."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; structure and counted evidence kept. Pattern recorded: 'an honest and a biased instrument counted with one tool switch, then what would prove it wrong?'. The reorder of why-not-exactly-95 after upper-limit-coverage is recorded here (Spanish is keyed by step; i18n:freshness updated). an-asymmetric-interval says why an interval reaching zero has no upper end. K7 quiet canvas. register D-R4-403-01 to -04.",
+      "step_revisions": [
         {
-          "ref": "D-R10-67",
-          "owner": 403,
-          "note": "Misconception feedback lost; validate messages in English only"
+          "sid": "why-not-exactly-95",
+          "change": "REORDERED after upper-limit-coverage (same id, same task)."
+        },
+        {
+          "sid": "a-claim-to-check",
+          "change": "REWORD: the share is not stated before the prediction."
+        },
+        {
+          "sid": "an-asymmetric-interval",
+          "change": "REWORD: one sentence on why reaching zero removes the upper end."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "265a77fe0f185f4cde6bfce75f1e664ff7ac127ff8b90be3cf1d4d5baebb2770"
     },
     {
       "id": "investigation:what-gaia-does-not-see",
@@ -9917,8 +9932,8 @@
         "js/data/investigations/es/what-is-a-measurement.js"
       ],
       "instrument_files": ["js/claimWidgets.js"],
-      "depths": { "core": 12, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 12, "deeper": 4 },
+      "depths": { "core": 13, "quantitative": 2, "advanced": 2 },
+      "spanish_steps": { "core": 13, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-measuring", "position": 0 }],
       "courses": [{ "id": "upper-level-modules", "position": 6 }],
@@ -9930,29 +9945,70 @@
         "failed_legs": [],
         "register": ["D-R10-67"]
       },
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student can find out how the standard error of a mean of marks answers to the number of marks and to the width of the star, by choosing a target and the count that meets it on the instrument, which a paragraph could not let them test.",
+        "Q2": "The opening step says the frame is synthetic, that the marks are made for the student by a program, and what the student decides (how many marks, how blurred, when to stop); each measuring step names the control and the row to read.",
+        "Q3": "The marks, the mean, the spread, the standard error and the true position are the instrument's own rows (frame-marks); the lesson reads them by Take reading, so the panel, the notebook and the prose name the same quantities, and 32.27 and 0.14 are produced by the offset step before the question that states them.",
+        "Q4": "The student decides how many marks to take, the target for the standard error and when to stop (too few is refused, more than needed is told fewer were enough); at depth the count a target needs from their own spread, and whether to trust a small error bar from marks that share an offset. A bad stop is told apart.",
+        "Q5": "Quantitative: choose the count for a target from their own spread and test it on the instrument; advanced: reason about a systematic offset that more marks cannot fix. Neither is arithmetic on supplied numbers."
+      },
+      "leak": {
+        "L1": "HOLDS: no field cue or placeholder holds a numeral at any depth, in either language; the expected value is the field's `want`, which no page reads.",
+        "L2": "FIXED: the instrument opens away from the state the step reads or asks for (frame-marks opens with three marks on the spread and standard-error steps, with the truth hidden on reveal-the-truth, at 4 pixels on the blurrier star), through tool.start.",
+        "L3": "FIXED: the standard-error step no longer states the root-of-N rule before predict-more-marks; the options and feedback of predict-the-truth no longer give 'within one or two standard errors'; the summary no longer says the error halves.",
+        "L4": "FIXED: no body or hint hands over a value before the step that measures it; the 32.27 ± 0.14 of what-the-standard-error-leaves-out is read in the-offset-pointer first.",
+        "L5": "HOLDS: the readout rows for the true position and its error say they are hidden until the truth is shown, and no description states a position."
+      },
+      "task_rule_items": [
+        "T1: read-the-spread, the-standard-error, reveal-the-truth, a-blurrier-star and the depth readings are captured with provenance (Take reading); the typed factor of twenty-marks is dropped.",
+        "T4: not required: the lesson is the first of the chain and no second case is worked here; the blurrier night is a predicted second setting.",
+        "T5: every prediction names its plausible wrong options with authored feedback (10 predictions across the three lessons; 4 here)."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVISED",
+      "reason": "The marks are generated, not placed by the student: the form recorded for K1 is reading capture (Take reading on the instrument's own rows), which has no mark-placement control, and the moon-marks precedent places marks with sliders, so building a placement widget would have been a new control family (not allowed here). Fallback used: the opening step and the summary say a synthetic star is marked for the student, and the decisions are how many marks, how blurred and when to stop. K2 form A (tool.start), K3 form A (held predictions with misconception feedback by option), K7 quiet canvas; the generic star stage is removed. Pattern recorded: 'the student chooses a target for the standard error and stops at the count that meets it, after predicting what more marks and a blurrier star do'. register D-R4-403-01 to -04.",
+      "step_revisions": [
         {
-          "ref": "D-R10-67",
-          "owner": 403,
-          "note": "Misconception feedback lost; validate messages in English only"
+          "sid": "twenty-marks",
+          "change": "RETIRED to marks-to-a-target (REVISE: the task adds a target the student sets and the count that meets it; the typed factor is dropped)."
+        },
+        {
+          "sid": "how-many-marks-by-hand",
+          "change": "RETIRED to marks-for-a-target (REVISE: from their own spread, with the count tested on the instrument; the old 64 marks are more than the frame allows)."
+        },
+        {
+          "sid": "a-pointer-offset",
+          "change": "RETIRED to the-offset-pointer (REVISE: also reads the mean x, so 32.27 is produced before it is stated)."
+        },
+        {
+          "sid": "predict-the-blurrier-star",
+          "change": "INSERTED before a-blurrier-star (a held prediction with misconception feedback)."
+        },
+        {
+          "sid": "read-the-spread",
+          "change": "REWORD: Take reading on the instrument's rows; the instrument opens at three marks."
+        },
+        {
+          "sid": "the-standard-error",
+          "change": "REWORD: the rule is not stated before predict-more-marks; Take reading; opens at three marks."
+        },
+        {
+          "sid": "predict-the-truth",
+          "change": "REWORD: removes 'within one or two standard errors' from its options and explanation; 'for unbiased marks'."
+        },
+        {
+          "sid": "reveal-the-truth",
+          "change": "REWORD: Take reading; the truth starts hidden and the step says to show it."
+        },
+        {
+          "sid": "a-blurrier-star",
+          "change": "REWORD: Take reading; opens at the unblurred width."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
-      "walk": "NOT RUN",
+      "walk": "NOT VERIFIED",
       "pr": null,
-      "hash": null
+      "hash": "4657d264e046053f92165416575c3153cb875026ef0756a50f4a25794131b9f4"
     },
     {
       "id": "investigation:what-is-in-this-field",
@@ -10324,8 +10380,8 @@
         "js/data/investigations/es/when-the-method-must-refuse.js"
       ],
       "instrument_files": ["js/claimWidgets.js"],
-      "depths": { "core": 13, "quantitative": 2, "advanced": 2 },
-      "spanish_steps": { "core": 13, "deeper": 4 },
+      "depths": { "core": 14, "quantitative": 2, "advanced": 2 },
+      "spanish_steps": { "core": 14, "deeper": 4 },
       "languages": ["en", "es"],
       "sequences": [{ "id": "observing-and-measuring", "position": 2 }],
       "courses": [{ "id": "upper-level-modules", "position": 6 }],
@@ -10337,29 +10393,44 @@
         "failed_legs": [],
         "register": ["D-R10-67"]
       },
-      "open_items": [
+      "open_items": [],
+      "questions": {
+        "Q1": "The student finds that data fixing a product give a lower bound on one factor and none above it, and that a line the data reject has no result to quote, on the instrument's profile and fit.",
+        "Q2": "Each step names the trial mass or the number of fitted terms and the rows to read; the opening step says the data are synthetic and the truth not stated.",
+        "Q3": "The profile, the chi-square, the tilt, the reduced chi-square and the formula use the same quantities; 301's two-sided wording is kept.",
+        "Q4": "Which trial mass to test, which model to fit (a line or a parabola, predicted first) and what the analysis may report; four distractors are named for the plausible wrong behaviours.",
+        "Q5": "Quantitative: a 99 percent bound by hand (a different quantity from the profile's 95 percent line) and the degrees of freedom; advanced: what a prior adds and what a fitting model does not prove."
+      },
+      "leak": {
+        "L1": "HOLDS.",
+        "L2": "HOLDS.",
+        "L3": "HOLDS: the parabola prediction is held and asks for the reduced chi-square of this dataset before a-model-that-fits reads it.",
+        "L4": "FIXED: try-a-small-mass no longer states the tilt bound before the student sees it in the profile; the hint 0.73 on the-lower-limit was not present at the base (refuted: the field's `want` only).",
+        "L5": "HOLDS."
+      },
+      "task_rule_items": [
+        "T5: authored feedback for predict-the-mass, predict-the-line and the new predict-the-parabola."
+      ],
+      "editorial": "REVISED",
+      "redesign": "REVIEWED CLEAR",
+      "reason": "STRONG: leak fixes and polish only; the lesson was not reordered. Pattern recorded: 'the refusal is the result; four distractors named for the plausible wrong behaviours'. the-95-percent-bound-by-hand computed the same quantity as the-lower-limit (301 left them the same), so it is retired to the-99-percent-bound-by-hand (0.85 − 2.576 × 0.06 = 0.695; the profile reads chi-square 6.6 at 0.695). The parabola prediction is inserted. K7 quiet canvas. register D-R4-403-01 to -04.",
+      "step_revisions": [
         {
-          "ref": "D-R10-67",
-          "owner": 403,
-          "note": "Misconception feedback lost; validate messages in English only"
+          "sid": "the-95-percent-bound-by-hand",
+          "change": "RETIRED to the-99-percent-bound-by-hand (REVISE: a different quantity from the profile's rise of 3.84)."
+        },
+        {
+          "sid": "predict-the-parabola",
+          "change": "INSERTED before a-model-that-fits."
+        },
+        {
+          "sid": "try-a-small-mass",
+          "change": "REWORD: does not state the tilt bound."
         }
       ],
-      "questions": { "Q1": "", "Q2": "", "Q3": "", "Q4": "", "Q5": "" },
-      "leak": {
-        "L1": "HOLDS: no field cue or step placeholder holds a numeral at any depth, in either language, and the panel renders none that does (tests/fieldCue.test.js); the expected value is the field's `want`, which no page reads.",
-        "L2": "",
-        "L3": "",
-        "L4": "",
-        "L5": ""
-      },
-      "task_rule_items": [],
-      "editorial": "OPEN",
-      "redesign": "OPEN",
-      "reason": "",
-      "step_revisions": [],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": null
+      "hash": "a288bf74ace621623ebc503f155ddbffd4e205cb221ba8c6d250d806037f2d84"
     },
     {
       "id": "investigation:where-galaxies-live",
@@ -10660,7 +10731,7 @@
       ],
       "walk": "NOT RUN",
       "pr": null,
-      "hash": "978fc464e86e9eff6568824b8b6bc0100ac2ab707526dc8d6fc3360a43b1d5d6"
+      "hash": "7d37a4633e612d86a7779439c2c48cd5d7de50fefef4a7b49fdf83589c584672"
     },
     {
       "id": "investigation:who-gets-counted",
