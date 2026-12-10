@@ -177,7 +177,7 @@ their ceilings:
 | `js/investigations.js` | 2,908 | 2,908 |
 | `js/render.js` | 2,615 | 2,615 |
 | `js/world/build.js` | 2,535 | 2,535 |
-| `js/composerPage.js` | 2,528 | 2,528 |
+| `js/composerPage.js` | 2,531 | 2,528 |
 <!--/fact-block-->
 
 | Layer | What lives there | Examples |
