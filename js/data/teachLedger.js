@@ -6,8 +6,10 @@
 
 export const TEACH_LEDGER = {
   'a-night-at-the-telescope': { decision: true },
+  'a-lens-passing-by': { decision: true },
   'a-universe-of-stars': { decision: true },
   architectures: { decision: true },
+  'bending-light': { decision: true },
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
@@ -28,6 +30,7 @@ export const TEACH_LEDGER = {
     },
   },
   'detect-this-planet': { decision: true },
+  'einstein-rings-and-arcs': { decision: true },
   'exo-fit': { decision: true },
   'extending-an-experiment': { decision: true },
   flares: { decision: true },

@@ -1,59 +1,86 @@
 // =============================================================================
-// Einstein Rings and Arcs, deeper (Prompt 94)
+// Einstein Rings and Arcs, deeper
 // -----------------------------------------------------------------------------
-// The same instrument. Quantitative: the mass inside a ring, by hand.
-// Advanced: the speed spread of the galaxy that makes it. Every expected value
-// is recomputed in tests/lensingInvestigations.test.js.
+// The same instrument. Quantitative: the mass inside the student's own ring, and
+// what the instrument's Euclidean assumption costs. Advanced: the speed spread of
+// the galaxy that makes a ring. Every expected value is recomputed in
+// tests/lensingInvestigations.test.js.
 // =============================================================================
 
-const LP = (values = {}) => ({ id: 'lens-plane', values });
+const LP = (values = {}, more = {}) => ({ id: 'lens-plane', values, ...more });
 const GALAXY = { kind: 0, logM: 11, logD: 6, y: 0, size: 0.1 };
+
+/** The mass a source k times as far as the lens needs, against one twice as far: M goes as D_s ÷ D_ls = k ÷ (k - 1). */
+const massRatio = k => k / (k - 1) / 2;
 
 export default {
   id: 'einstein-rings-and-arcs',
   steps: [
     {
-      sid: 'mass-by-hand',
+      sid: 'weigh-your-own-ring',
+      decides: 'How the mass from a ring depends on the source distance.',
       after: 'weigh-the-lens',
       depth: 'quantitative',
-      type: 'question',
-      kind: 'numeric',
-      title: 'The mass inside a ring, by hand',
-      body: `Solving the Einstein radius for the mass gives
-             <em>M</em> = θ<sub>E</sub>² c² D<sub>l</sub>D<sub>s</sub> ÷
-             (4G D<sub>ls</sub>). Take a ring of 1.0 arcsecond (4.848 × 10<sup>−6</sup>
-             radians) around a lens at 1 Gpc, with the source at 2 Gpc, so
-             D<sub>ls</sub> = 1 Gpc. One gigaparsec is 3.086 × 10<sup>25</sup> m
-             and a solar mass is 1.989 × 10<sup>30</sup> kg.`,
-      prompt: 'The mass inside the ring',
-      unit: '10^11 solar masses',
-      answer: 2.46,
-      tolerance: 0.05,
-      hints: [
-        'D_l D_s ÷ D_ls = 2 Gpc × 1 Gpc ÷ 1 Gpc = 2 Gpc = 6.171 × 10²⁵ m.',
+      type: 'measure',
+      title: 'What the Euclidean assumption costs',
+      body: `The mass inside a ring is M = θ<sub>E</sub>² c² D<sub>l</sub>D<sub>s</sub> ÷ (4G D<sub>ls</sub>), so it depends on the distances only through D<sub>l</sub>D<sub>s</sub> ÷ D<sub>ls</sub>. The instrument puts the source at exactly twice the lens distance, with Euclidean distances. Above is the mass you found from your own ring. Suppose the lens distance and the ring are the same but the source is really <strong>2.4</strong> times as far as the lens (D<sub>s</sub> = 2.4 D<sub>l</sub>, so D<sub>ls</sub> = 1.4 D<sub>l</sub>). Work out the mass the same ring would then mean.`,
+      fields: [
+        {
+          id: 'mine',
+          label:
+            'The mass you found, with the source at twice the lens distance',
+          unit: '10^11 solar masses',
+          decimals: 2,
+          compute: (v, e) => (e ? e('weigh-the-lens', 'mass') : NaN),
+        },
+        {
+          id: 'other',
+          label: 'The mass for a source at 2.4 times the lens distance',
+          unit: '10^11 solar masses',
+          hint: 'the same ring, the same lens distance',
+        },
       ],
-      worked:
-        'M = (4.848 × 10⁻⁶)² × (2.998 × 10⁸)² × 6.171 × 10²⁵ ÷ (4 × 6.674 × 10⁻¹¹) = 4.88 × 10⁴¹ kg = 2.46 × 10¹¹ solar masses. It is the mass inside the ring, of whatever kind, and what the instrument gave by trial.',
-      feedback: {
-        close: 'Close. Check D_l D_s ÷ D_ls and the factor of 4G.',
-        'wrong-order-of-magnitude':
-          'A power of ten out: a galaxy’s lensing mass is of order 10¹¹ to 10¹² solar masses.',
-        off: 'M = θ² c² D_l D_s ÷ (4 G D_ls), in kilograms, then divide by 1.989 × 10³⁰.',
+      tool: LP(GALAXY, { presets: false, rows: ['mass', 'thetaArcsec'] }),
+      validate: v => {
+        if (!Number.isFinite(v.mine)) {
+          return {
+            level: 'warn',
+            message:
+              'This step starts from the mass you found in “Weigh a galaxy with its ring”. Answer that step first.',
+          };
+        }
+        if (!Number.isFinite(v.other)) return null;
+        const want = v.mine * massRatio(2.4);
+        if (Math.abs(v.other - want) <= 0.03 * v.mine) {
+          return {
+            level: 'ok',
+            message:
+              'About 14 percent less: the mass from a ring is only as good as the distances behind it, and the instrument’s Euclidean figures at a gigaparsec are rough.',
+          };
+        }
+        if (Math.abs(v.other - v.mine * 1.2) <= 0.03 * v.mine) {
+          return {
+            level: 'error',
+            message:
+              'That scales the mass with D_s alone. The mass depends on D_s ÷ D_ls, and D_ls changes too.',
+          };
+        }
+        return {
+          level: 'error',
+          message:
+            'Compare D_s ÷ D_ls for the two cases: 2 ÷ 1 for the instrument’s source and 2.4 ÷ 1.4 for this one. The mass goes in proportion to it.',
+        };
       },
-      tool: LP(GALAXY),
     },
     {
       sid: 'the-speed-spread',
+      decides: 'Which quantities and units turn a ring into a speed spread.',
       after: 'an-isothermal-galaxy',
       depth: 'advanced',
       type: 'question',
       kind: 'numeric',
       title: 'The speed spread of a lens',
-      body: `An isothermal galaxy has an Einstein radius
-             θ<sub>E</sub> = 4π (σ ÷ c)² D<sub>ls</sub> ÷ D<sub>s</sub>, where σ is
-             the one-dimensional speed spread of its stars. Take
-             θ<sub>E</sub> = 1.0 arcsecond and D<sub>ls</sub> ÷ D<sub>s</sub> = 0.5, as in the
-             instrument. The speed of light is 299,792 km/s.`,
+      body: `An isothermal galaxy has an Einstein radius θ<sub>E</sub> = 4π (σ ÷ c)² D<sub>ls</sub> ÷ D<sub>s</sub>, where σ is the one-dimensional speed spread of its stars. Take θ<sub>E</sub> = 1.0 arcsecond and D<sub>ls</sub> ÷ D<sub>s</sub> = 0.5, as in the instrument. The speed of light is 299,792 km/s.`,
       prompt: 'The speed spread that makes a one-arcsecond ring',
       unit: 'km/s',
       answer: 263,

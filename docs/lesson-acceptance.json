@@ -573,30 +573,33 @@
       "leakFree": true
     },
     "bending-light": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.bending-light",
       "object": "panel:light-bending",
-      "control": "light-bending/logB",
-      "quantity": "the bending of a ray of light, in arcseconds, as the closest approach changes",
+      "control": "light-bending/logM",
+      "quantity": "the bending of a ray at the Sun's limb, in arcseconds, as the mass of the lens changes",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-far-ray", "the-far-ray"],
+      "loop": ["predict-ten-times-the-mass", "ten-times-the-mass"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How the bending changes for a ray a hundred times farther out and for a lens ten times as massive, each committed before the curve or the number is shown; which two closest approaches to read, with the mass held, to take a slope; and whether to trust the formula for a ray that passes within ten Schwarzschild radii of a black hole (the instrument marks that limit, and a trust that ignores it is answered in words). Deeper: which body to choose and predict before checking, and what a line of foci means for a telescope.",
       "leakFree": true
     },
     "einstein-rings-and-arcs": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.einstein-rings-and-arcs",
       "object": "panel:lens-plane",
       "control": "lens-plane/logM",
-      "quantity": "the Einstein radius of a lens, in milliarcseconds, as the mass inside it changes",
+      "quantity": "the position of the outer image of a lens, in arcseconds from the lens, as the mass inside it changes",
       "evidence": "notebook-fields",
       "test": "e2e/centralExperiments.spec.js",
-      "loop": ["predict-the-ring", "a-star-ring"],
+      "loop": ["predict-the-ring", "find-the-lens"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How big the ring of a star is before any ring or radius is shown; which kind of lens to use, and which mass, distance and source offset, to reproduce two image positions (a point mass and an isothermal sphere both can, any setting inside a tenth of each position passes, and a pair that is too small, too large or lopsided is refused in words); and which observation tells the two lenses apart. Deeper: how much a different source distance moves the mass of a ring, and the speed spread of the galaxy that makes it.",
       "leakFree": true
     },
     "a-lens-passing-by": {
+      "canvas": ["quiet"],
       "centralExperimentId": "ce.a-lens-passing-by",
       "object": "panel:lens-passing",
       "control": "lens-passing/u0",
@@ -605,7 +608,7 @@
       "test": "e2e/centralExperiments.spec.js",
       "loop": ["predict-the-peak", "the-peak"],
       "evidenceFrom": "model",
-      "decision": "unreviewed",
+      "decision": "How bright a pass five times closer than the one on screen will be, committed before the peak is read; which mass, distance and speed (three different lenses) reproduce one synthetic light curve, any set whose chi-square per point is 1.3 or less passing; and at what source radius a star stops looking like a point. Deeper: which two masses to run with everything else held, which of two fits to believe (the one with the smaller error bar is refused with the authored message), and which extra observation would settle the blend.",
       "leakFree": true
     },
     "inside-a-star": {

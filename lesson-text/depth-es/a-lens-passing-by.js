@@ -1,19 +1,25 @@
 // Una lente que pasa, más a fondo: las palabras en español, paso a paso con ../a-lens-passing-by.js.
 export default {
   steps: {
-    'the-crossing-time-by-hand': {
-      title: 'El tiempo de cruce a mano',
-      body: 'El ángulo de Einstein de la lente es 0,319 milisegundos de arco y está a 6 kpc, así que su radio de Einstein en la lente es 0,319 × 6 = 1,91 unidades astronómicas. Una unidad astronómica son 1,496 × 10<sup>8</sup> km, y la lente se mueve a 200 km/s a través de la línea de visión.',
-      prompt: 'El tiempo que tarda la lente en recorrer un radio de Einstein',
-      hints: ['t = R ÷ v, y luego divide entre los 86.400 segundos de un día.'],
-      worked:
-        'R = 1,91 × 1,496 × 10⁸ km = 2,86 × 10⁸ km; t = 2,86 × 10⁸ ÷ 200 = 1,43 × 10⁶ s = 16,6 días. El instrumento indica el mismo tiempo de cruce.',
-      feedback: {
-        close: 'Casi. Comprueba la conversión de segundos a días.',
-        'wrong-order-of-magnitude':
-          'Se pasa una potencia de diez: convierte la velocidad en kilómetros por día y compárala con el radio de Einstein en kilómetros.',
-        off: 't_E = (1,91 × 1,496 × 10⁸ km) ÷ (200 km/s), en días.',
-      },
+    'two-masses-one-crossing-time': {
+      title: 'Dos masas, un tiempo de cruce',
+      body: 'Deja fijas la distancia, la velocidad y el máximo acercamiento, y cambia solo la masa. Pasa dos masas que difieran en un factor dos como mínimo, toma el tiempo de cruce de cada una y usa tus dos lecturas para decir cómo depende el tiempo de cruce de la masa: escribe la potencia <em>n</em> en t<sub>E</sub> ∝ M<sup><em>n</em></sup>.',
+      fields: [
+        { label: 'Tiempo de cruce, primera masa' },
+        { label: 'Tiempo de cruce, segunda masa' },
+        {
+          label: 'La potencia n en tE ∝ M^n',
+          hint: 'a partir de tus dos lecturas',
+          misconceptions: [
+            {
+              say: 'Una potencia de 1 doblaría el tiempo de cruce al doblar la masa. Revisa tus dos lecturas: ¿en qué factor cambió el tiempo cuando la masa cambió en un factor dado?',
+            },
+            {
+              say: 'Una potencia negativa haría que una lente más pesada cruzara más deprisa. Compara tus dos lecturas: ¿qué lente tardó más?',
+            },
+          ],
+        },
+      ],
     },
     'the-peak-by-hand': {
       title: 'El máximo a mano',
@@ -27,31 +33,70 @@ export default {
         off: 'A = (0,25 + 2) ÷ (0,5 × √(0,25 + 4)).',
       },
     },
-    'fit-the-event-blend-free': {
-      title: 'Ajusta el suceso sintético, con la mezcla libre',
-      body: 'Activa “Suceso sintético con ruido”. Los puntos grises son un suceso de microlente sintético: una curva modelo con un 2 por ciento de ruido, hecha aquí, así que la verdad existe aunque no se te dice. El instrumento lo ajusta con el ajustador del núcleo de inferencia. Lee el tiempo de cruce del ajuste en que la mezcla es libre.',
-      prompt: 'El tiempo de cruce del mejor ajuste con la mezcla libre',
-      hints: [
-        'Lee “Mejor ajuste con mezcla libre: tE”; su barra de error es de unos 0,65 días.',
+    'read-both-fits': {
+      title: 'Dos ajustes al suceso sintético',
+      body: 'Los puntos grises son otra vez el suceso sintético: una curva modelo con un 2 por ciento de ruido, hecha para esta investigación, así que la verdad existe aunque no se te dice. El instrumento lo ajusta dos veces con el ajustador del núcleo de inferencia. En un ajuste la mezcla se fija en ninguna, lo que supone que toda la luz es de la fuente; en el otro es libre. Toma el tiempo de cruce y el chi cuadrado por punto de cada uno.',
+      fields: [
+        { label: 'Mezcla libre: tiempo de cruce' },
+        { label: 'Mezcla libre: chi cuadrado por punto' },
+        { label: 'Sin mezcla: tiempo de cruce' },
+        { label: 'Sin mezcla: chi cuadrado por punto' },
       ],
-      worked:
-        'El ajuste libre da tE = 25,2 ± 0,7 días, u0 = 0,148 y una parte de la fuente de 0,59, con chi cuadrado por punto 1,01: el modelo encaja dentro del ruido. La tolerancia aquí son dos errores estándar.',
-      feedback: {
-        close: 'Casi. Lee la fila del ajuste con la mezcla libre, no fija.',
-        off: 'Usa “Mejor ajuste con mezcla libre: tE”.',
-      },
     },
-    'the-wrong-blend': {
-      title: 'El ajuste que supone que no hay mezcla',
-      body: 'El otro ajuste fija la mezcla en cero: supone que toda la luz es de la fuente. Halla un suceso más corto con una barra de error mucho menor. Lee su chi cuadrado por punto; un ajuste que describe los datos dentro del ruido tiene cerca de 1.',
-      prompt: 'Chi cuadrado por punto del ajuste sin mezcla',
-      hints: ['Lee “Mejor ajuste sin mezcla: chi cuadrado por punto”.'],
-      worked:
-        'El ajuste sin mezcla da chi cuadrado por punto 2,13 con un tiempo de cruce de 17,4 ± 0,06 días: una respuesta equivocada y segura, 8 días por debajo de la verdad, cuya barra de error pequeña cubre solo el ruido y no el supuesto equivocado. La barra mayor del ajuste libre, 0,65 días, es la honrada. Una sola curva no puede darte la masa de todos modos: el tiempo de cruce sigue dejando degeneradas la masa, la distancia y la velocidad.',
-      feedback: {
-        close: 'Casi. Lee el ajuste fijo, el que no tiene mezcla.',
-        off: 'Usa “Mejor ajuste sin mezcla: chi cuadrado por punto”.',
-      },
+    'which-fit-to-believe': {
+      title: '¿Qué ajuste crees?',
+      body: 'Tienes delante los dos ajustes, con el tiempo de cruce, su barra de error y el chi cuadrado por punto de cada uno. Decide qué tiempo de cruce comunicarías, y por qué.',
+      prompt: '¿Qué ajuste crees?',
+      options: [
+        'El ajuste con mezcla libre: su chi cuadrado por punto es cercano a 1, así que describe los datos dentro del ruido, y su barra de error mayor admite la mezcla desconocida',
+        'El ajuste sin mezcla: su barra de error es mucho menor, así que es el más preciso y el más fiable',
+        'Cualquiera: los dos son ajustes a los mismos puntos, así que son igual de buenos',
+        'Ninguno: una sola curva de luz no puede dar un tiempo de cruce',
+      ],
+      misconceptions: [
+        {
+          say: 'Una barra de error pequeña dice con qué firmeza fija el ruido la respuesta si el supuesto es correcto. Compara los dos chi cuadrados que tomaste: un ajuste que no describe los datos dentro del ruido tiene una barra de error que cubre solo el ruido, no el supuesto que hay detrás.',
+        },
+        {
+          say: 'Los dos ajustes describen los mismos puntos de forma desigual: compara los chi cuadrados que tomaste, y lo que cada ajuste supone sobre la otra luz del píxel.',
+        },
+        {
+          say: 'El tiempo de cruce es justo lo que una curva de luz sí fija. Lo que una sola curva deja abierto es la masa, la distancia y la velocidad por separado.',
+        },
+      ],
+      hints: [
+        'Compara los dos chi cuadrados con el valor 1 que significa que un ajuste coincide con los datos dentro del ruido.',
+      ],
+      because:
+        'El ajuste sin mezcla supone que toda la luz es de la fuente. Halla un suceso más corto con una barra de error mucho menor, pero su chi cuadrado por punto es de unos 2, así que no describe los datos dentro del ruido: su pequeña barra de error cubre solo el ruido y no el supuesto equivocado. El ajuste libre describe los datos dentro del ruido y su barra de error mayor es la honesta.',
+    },
+    'the-truth-of-the-event': {
+      title: 'De qué estaba hecho el suceso',
+      body: 'El suceso sintético se hizo con un tiempo de cruce de <strong>25 días</strong>, un máximo acercamiento de 0,15 radios de Einstein y una parte de la fuente de 0,6. El ajuste libre dio 25,2 ± 0,7 días, que recupera el tiempo de cruce dentro de su barra de error. El ajuste sin mezcla dio 17,4 ± 0,06 días: unos ocho días de menos, una respuesta equivocada y segura de sí cuya pequeña barra de error cubre solo el ruido. Un suceso real no tiene una respuesta con la que comprobar, y por eso importan el chi cuadrado y el supuesto. Esto fue una curva modelo con ruido sintético, así que muestra cómo se comporta el ajuste cuando se conoce la verdad, no un resultado sobre ninguna estrella real.',
+    },
+    'what-would-settle-the-blend': {
+      title: '¿Qué resolvería la mezcla?',
+      body: 'Un suceso real no tiene una verdad con la que comparar. Piensa qué observación adicional diría cuánta de la luz del píxel es de la fuente.',
+      prompt: '¿Qué observación adicional resolvería la mezcla, y por qué?',
+      options: [
+        'Una imagen suficientemente nítida para separar la fuente de sus vecinas, porque mide directamente la parte de la luz que es de la fuente',
+        'La misma curva de luz desde otro telescopio con el mismo píxel mezclado, porque más datos siempre resuelven un supuesto',
+        'Un ajuste con una barra de error menor, porque una barra de error pequeña significa que el supuesto es correcto',
+        'Esperar al suceso siguiente, porque la mezcla cambia de un suceso a otro',
+      ],
+      misconceptions: [
+        {
+          say: 'Un segundo telescopio con el mismo píxel concurrido ve la misma luz mezclada, así que repite la misma ambigüedad. Hace falta una medida que separe la fuente de sus vecinas.',
+        },
+        {
+          say: 'Una barra de error mide el ruido, no el supuesto. Viste un ajuste con una barra de error muy pequeña y una respuesta equivocada.',
+        },
+      ],
+      hints: [
+        'La mezcla es una afirmación sobre qué luz es de la fuente. ¿Qué observación mira la luz de la fuente por sí sola?',
+      ],
+      because:
+        'La mezcla es cuánta de la luz base es de la fuente. Una curva sola no puede separarla del máximo acercamiento, pero una imagen con resolución suficiente para distinguir la fuente de sus vecinas mide directamente la luz de la fuente, lo que fija la mezcla y deja que el ajuste halle el tiempo de cruce.',
     },
   },
 };
