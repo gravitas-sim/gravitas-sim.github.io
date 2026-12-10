@@ -18,7 +18,7 @@ export default {
     },
     'the-sample': {
       title: 'La muestra',
-      body: `Toma el <strong>número de supernovas</strong> y el <strong>chi cuadrado</strong> del mejor ajuste, el primer número del par.`,
+      body: `Estos dos números no dependen de ningún control, así que el instrumento los muestra desde el principio. Toma el <strong>número de supernovas</strong> y el <strong>chi cuadrado</strong> del mejor ajuste, el primer número del par: el chi cuadrado es la referencia con la que compararás el recorrido dos pasos más adelante.`,
       fields: [
         { label: 'Supernovas' },
         { label: 'Chi cuadrado del mejor ajuste' },

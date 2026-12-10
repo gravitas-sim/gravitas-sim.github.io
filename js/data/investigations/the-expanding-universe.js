@@ -30,6 +30,8 @@ const HUBBLE = (values = {}, withhold) => ({
 });
 const HUBBLE_1929 = { sample: 0, zmax: 0.1 };
 /** The opening state of the supernova steps: a range between the two the lesson reads, so no step opens on its answer. */
+/** A number to hundredths as the author writes it in a message (no trailing zeros). */
+const hundredths = x => Math.round(x * 100) / 100;
 const OPENING = { sample: 1, zmax: 0.25 };
 const HOW = ['how'];
 /** The step this lesson replaced, with its successor and what it asked, in both languages. */
@@ -40,7 +42,7 @@ const THE_EXPANDING_UNIVERSE = {
   thumbnail: 'images/investigations/the-expanding-universe.webp',
   title: 'The Expanding Universe',
   subtitle:
-    'Hubble’s line of 1929, and how the slope of the same line changes with how far out you look',
+    'Hubble’s line of 1929, and how its slope changes with the range you take',
   duration: '12-20 min',
   level: 'Introductory astronomy',
   audience: 'intro',
@@ -345,7 +347,7 @@ const THE_EXPANDING_UNIVERSE = {
           if (farthest - nearest < 0.25) {
             return {
               level: 'error',
-              message: `Your five ranges run only from z ≤ ${nearest.toFixed(2)} to z ≤ ${farthest.toFixed(2)}. A scan that stays in one part of the control cannot show a trend: take one near the low end, z ≤ 0.10 or less, and one near the high end, z ≤ 0.40 or more, and three between.`,
+              message: `Your five ranges run only from z ≤ ${hundredths(nearest)} to z ≤ ${hundredths(farthest)}. A scan that stays in one part of the control cannot show a trend: take one near the low end, z ≤ 0.10 or less, and one near the high end, z ≤ 0.40 or more, and three between.`,
             };
           }
           const order = z.map((x, i) => i).sort((a, b) => z[a] - z[b]);
@@ -359,7 +361,7 @@ const THE_EXPANDING_UNIVERSE = {
           };
         }
         const text = first
-          ? `Your nearest range, z ≤ ${first.z.toFixed(2)}, gave ${first.h} and your farthest, z ≤ ${last.z.toFixed(2)}, gave ${last.h} kilometers per second per megaparsec.`
+          ? `Your nearest range, z ≤ ${hundredths(first.z)}, gave ${first.h} and your farthest, z ≤ ${hundredths(last.z)}, gave ${last.h} kilometers per second per megaparsec.`
           : `Your slopes run from ${hi} to ${lo} kilometers per second per megaparsec.`;
         const falling = first ? last.h < first.h - 3 : true;
         if (!falling) {
@@ -414,7 +416,7 @@ const THE_EXPANDING_UNIVERSE = {
         'Compare your readings at the two lowest ranges. Where does the slope stop changing much?',
       ],
       because:
-        'A near range. At the near end your readings agree closely and further out they drift down: a straight line describes the nearby universe, and that is where one Hubble constant is defined. The very nearest galaxies are no better, because each one’s own motion through space is a large part of its speed (this lesson leaves it out, which matters below z of about 0.02).',
+        'A near range. At the near end your readings agree closely and further out they drift down: a straight line describes the nearby universe, and that is where one Hubble constant is defined. The very nearest galaxies are no better, because each one’s own motion through space is a large part of its speed, which matters below z of about 0.02 and is left out here.',
       tool: HUBBLE(OPENING, HOW),
     },
     {

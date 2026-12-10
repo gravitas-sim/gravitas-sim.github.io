@@ -482,7 +482,7 @@ export const MANIFEST = [
     id: 'the-expanding-universe',
     title: 'The Expanding Universe',
     subtitle:
-      'Hubble’s line of 1929, and how the slope of the same line changes with how far out you look',
+      'Hubble’s line of 1929, and how its slope changes with the range you take',
     duration: '12-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-expanding-universe.webp',

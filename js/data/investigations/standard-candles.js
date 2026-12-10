@@ -27,6 +27,8 @@ const DIAGRAM = (values = {}, withhold) => ({
   values,
   ...(withhold ? { withhold } : {}),
 });
+/** A number to hundredths as the author writes it in a message (no trailing zeros). */
+const hundredths = x => Math.round(x * 100) / 100;
 const BASE = { om: 0.3, h0: 70, calib: 0, view: 0 };
 /** The step this lesson replaced, with its successor and what it asked, in both languages. */
 const WAS = (to, en, es) => ({ to, release: '3.1', was: { en, es } });
@@ -100,10 +102,13 @@ const STANDARD_CANDLES = {
     {
       sid: 'the-sample',
       type: 'measure',
+      prepared: true,
       title: 'The sample',
-      body: `Take the <strong>number of supernovae</strong> and the
-             <strong>chi-square</strong> of the best fit, the first number of the
-             pair.`,
+      body: `These two numbers do not depend on any control, so the instrument
+             shows them from the start. Take the <strong>number of
+             supernovae</strong> and the <strong>chi-square</strong> of the best
+             fit, the first number of the pair: the chi-square is the baseline
+             you will hold the scan against two steps on.`,
       fields: [
         {
           id: 'n',
@@ -240,7 +245,7 @@ const STANDARD_CANDLES = {
           if (hi - lo < 0.2) {
             return {
               level: 'error',
-              message: `Your four shifts run only from ${lo.toFixed(2)} to ${hi.toFixed(2)} magnitudes. A scan that stays near one value cannot show how the Hubble constant changes: use at least one positive and one negative shift, or shifts at least 0.2 apart.`,
+              message: `Your four shifts run only from ${hundredths(lo)} to ${hundredths(hi)} magnitudes. A scan that stays near one value cannot show how the Hubble constant changes: use at least one positive and one negative shift, or shifts at least 0.2 apart.`,
             };
           }
         }

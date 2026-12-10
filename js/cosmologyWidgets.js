@@ -59,10 +59,7 @@ export const cosmologyReady = loadCosmologyData()
 const num = (v, sig = 3) => formatNumber(v, { sig, sci: false });
 /** The number a reading is taken as: the printed figures with no grouping, so it reads back in either language. */
 const plain = (v, sig) =>
-  fixed(
-    Number(v.toPrecision(sig)),
-    Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(v))))
-  );
+  fixed(v, Math.max(0, sig - 1 - Math.floor(Math.log10(Math.abs(v)))));
 const signed = v => (v < 0 ? `−${num(-v)}` : num(v));
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
 const loading = () => [

@@ -490,7 +490,7 @@ export const MANIFEST = [
     id: 'the-expanding-universe',
     title: 'El universo en expansión',
     subtitle:
-      'La recta de Hubble de 1929, y cómo cambia la pendiente de la misma recta según hasta dónde mires',
+      'La recta de Hubble de 1929, y cómo cambia su pendiente con el alcance que tomes',
     duration: '12-20 min',
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/the-expanding-universe.webp',

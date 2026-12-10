@@ -2,7 +2,7 @@
 export default {
   title: 'El universo en expansión',
   subtitle:
-    'La recta de Hubble de 1929, y cómo cambia la pendiente de la misma recta según hasta dónde mires',
+    'La recta de Hubble de 1929, y cómo cambia su pendiente con el alcance que tomes',
   objectives: [
     'Ajustar una recta por el origen a la velocidad frente a la distancia y leer su pendiente como la constante de Hubble',
     'Decir por qué la pendiente del propio Hubble era unas seis veces demasiado grande, y de qué depende una pendiente',
@@ -119,7 +119,7 @@ export default {
         'Compara tus lecturas con los dos alcances más bajos. ¿Dónde deja de cambiar mucho la pendiente?',
       ],
       because:
-        'Un alcance cercano. En el extremo cercano tus lecturas coinciden de cerca y más lejos bajan: una recta describe el universo cercano, y ahí es donde se define una única constante de Hubble. Las galaxias más cercanas de todas no son mejores, porque el movimiento propio de cada una por el espacio es buena parte de su velocidad (esta lección lo deja fuera, y importa por debajo de z de unos 0,02).',
+        'Un alcance cercano. En el extremo cercano tus lecturas coinciden de cerca y más lejos bajan: una recta describe el universo cercano, y ahí es donde se define una única constante de Hubble. Las galaxias más cercanas de todas no son mejores, porque el movimiento propio de cada una por el espacio es buena parte de su velocidad, lo que importa por debajo de z de unos 0,02 y aquí se deja fuera.',
     },
     {
       title: 'Por qué cambia la pendiente',
