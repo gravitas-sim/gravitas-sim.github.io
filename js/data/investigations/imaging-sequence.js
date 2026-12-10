@@ -1435,8 +1435,13 @@ const FLOW = {
   architectures: [
     {
       from: 'where-do-they-sit',
+      to: 'two-kinds-of-system',
+      text: 'The prediction of where the imaged planets sit is made before any diagram is on screen (the instrument has no control that hides the imaged group, so the step carries no tool); then the Solar System and the imaged planets on one log diagram.',
+    },
+    {
+      from: 'read-the-median-planet',
       to: 'read-the-median-planet',
-      text: 'The prediction of where the imaged planets sit is made before any diagram is on screen (the instrument has no control that hides the imaged group, so the step carries no tool); then the Solar System and the imaged planets on one log diagram, and the medians taken from the panel with their source recorded: about 170 AU out and about 12 Jupiter masses.',
+      text: 'The median imaged planet is about 170 AU out and about 12 Jupiter masses, taken from the panel with its source recorded and set beside the prediction at the next step.',
     },
     {
       from: 'why-so-wide',
@@ -1456,6 +1461,8 @@ const EXPECTATIONS = {
   'why-we-cannot-see-earth': {
     'separation-by-telescope':
       'Changing only the instrument, Earth’s separation is about 2.1 λ/D for the 2.4 m and 5.3 λ/D for the 6 m (a ratio of 2.5), and the inner working angle is 3 λ/D for both.',
+    'read-the-separation':
+      'Earth is about 0.100 arcsecond from its star at ten parsecs and a phase angle of 90 degrees (one AU at ten parsecs), taken from the panel after the prediction.',
     'verdict-and-its-floor':
       'The 2.4 m example says not observable with this instrument: Earth is 2.1 λ/D out, inside the example’s 3 λ/D inner working angle, a number that belongs to the instrument and is separate from λ/D.',
   },
