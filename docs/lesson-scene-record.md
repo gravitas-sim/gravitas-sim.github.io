@@ -11,16 +11,16 @@ The hand-written, human-reviewed acceptance map is
 [`lesson-acceptance.json`](lesson-acceptance.json); `npm run
 audit:scene:check` fails if it disagrees with what is generated here.
 
-Across 120 investigations and 1563 steps: 1045 steps
+Across 120 investigations and 1564 steps: 1027 steps
 declare a scene, 159 let a reader change one, 172 read the
-running integration, 1019 show a prescribed model result, 149 draw
-on a stored dataset, 896 put a self-contained panel beside the text,
+running integration, 1020 show a prescribed model result, 149 draw
+on a stored dataset, 897 put a self-contained panel beside the text,
 408 keep something, and 90 are prose.
-Of 221 prediction loops, 220 are returned to,
-217 produce a measurement before they are answered, and
+Of 222 prediction loops, 221 are returned to,
+218 produce a measurement before they are answered, and
 2 end in an explanation in the reader's own words.
-216 hold their marking until the experiment settles them.
-The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 475; 1055 state none.
+217 hold their marking until the experiment settles them.
+The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 494; 1037 state none.
 
 ## Kepler's Laws (`keplers-laws`)
 
@@ -641,29 +641,31 @@ The canvas behind a step is stated as scene on 19, portrait on 14, quiet on 475;
 
 ## Signal, Noise and Exposure (`signal-noise-and-exposure`)
 
-- **Steps:** 10. Scene declared on 10; a reader can change something on 0; 10 declare a scene nobody on that step can touch.
+- **Steps:** 10. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
 - **Where the numbers come from:** 0 live engine, 10 prescribed model, 0 stored dataset, 10 self-contained panel.
 - **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Objects the steps declare:** none.
 - **Instruments:** ccd-snr.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
 - **Prediction loops:** predict-four-times → four-times-longer, a-faint-star, why-more-than-double, exposure-for-the-target, faintest-star, what-you-worked-out → four-times-longer.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:ccd-snr`, control ccd-snr/exposure, measures the signal-to-noise of a V = 15 star for the exposure you set, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 
 ## A Variable Star From Frames (`a-variable-star-from-frames`)
 
-- **Steps:** 8. Scene declared on 8; a reader can change something on 0; 8 declare a scene nobody on that step can touch.
-- **Where the numbers come from:** 0 live engine, 8 prescribed model, 0 stored dataset, 8 self-contained panel.
-- **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction.
-- **Objects the steps declare:** star.
+- **Steps:** 9. Scene declared on 0; a reader can change something on 0; 0 declare a scene nobody on that step can touch.
+- **Where the numbers come from:** 0 live engine, 9 prescribed model, 0 stored dataset, 9 self-contained panel.
+- **What students do:** move-an-instrument-control, press-an-instrument-preset, record-values, choose-an-option, commit-a-prediction, read-a-prediction-prompt-that-collects-nothing.
+- **Objects the steps declare:** none.
 - **Instruments:** diff-photometry.
+- **Canvas:** quiet.
 - **Stored data:** none.
 - **Evidence kept:** notebook-fields.
-- **Prediction loops:** predict-the-curve → the-sine, is-it-real, what-you-worked-out → the-sine.
-- **Recovery:** wrong body: the object list names what the step staged; ambiguous result: the check says in words how close is close enough.
+- **Prediction loops:** predict-the-curve → nothing measured → the-sine; predict-the-amplitude → the-sine, is-it-real, what-you-worked-out → is-it-real.
+- **Recovery:** ambiguous result: the check says in words how close is close enough.
 - **Scene rebuilds:** none.
 - **Accepted central experiment** (reviewed 2026-09-11): object `panel:diff-photometry`, control diff-photometry/reduction, measures the scatter of the check star and the mean of the variable against the comparison, for the calibration applied, evidence `notebook-fields`, covered by `e2e/centralExperiments.spec.js`.
 

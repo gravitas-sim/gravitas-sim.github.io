@@ -23,7 +23,7 @@ export default {
     },
     'where-the-wander-comes-from': {
       title: 'De dónde viene el vagabundeo',
-      body: `Cambia la gráfica entre «La estrella variable sola» y «La estrella de comparación sola». Las dos vagabundean, y a la par.`,
+      body: `Cambia la gráfica entre «La estrella variable sola» y «La estrella de comparación sola». Fíjate en cómo se mueve cada una de una imagen a otra, y si las dos se mueven juntas.`,
       prompt: '¿Qué hace que las dos estrellas vagabundeen juntas?',
       options: [
         'Las dos estrellas son variables',
@@ -55,7 +55,7 @@ export default {
     },
     'predict-the-curve': {
       title: 'La variable frente a la de comparación',
-      body: `La estrella variable cambia 0,04 magnitudes, unas cuatro veces la dispersión de la estrella de control. Todavía no cambies el instrumento.`,
+      body: `Todavía no cambies el instrumento. Las nubes atenúan las dos estrellas de una imagen; los cambios propios de la estrella variable son solo suyos.`,
       prompt:
         'La estrella variable medida frente a la de comparación mostrará&hellip;',
       options: [
@@ -70,6 +70,12 @@ export default {
       because:
         'Una subida y bajada suave. La nube multiplica a las dos estrellas y se divide; el cambio propio de la variable le pertenece solo a ella, y se queda. Cuatro veces la dispersión de un punto se ve con facilidad entre cuarenta puntos.',
     },
+    'predict-the-amplitude': {
+      title: 'Qué tan grande será la variación',
+      body: `Tienes la dispersión de la estrella de control, la precisión de una medida. Antes del ajuste, comprométete con un número: queda sin marcar hasta que tengas el ajuste y puedas comparar.`,
+      prompt:
+        'La amplitud del mejor ajuste de la estrella variable, en magnitudes, será de unas',
+    },
     'the-sine': {
       title: 'Periodo y amplitud',
       body: `Elige «La variable frente a la de comparación». El instrumento ajusta una onda seno, recorriendo periodos de prueba hasta el menor chi cuadrado. Lee el <strong>periodo</strong> y la <strong>amplitud</strong> del mejor seno.`,
@@ -77,6 +83,8 @@ export default {
     },
     'is-it-real': {
       title: '¿Es real la variación?',
+      compare:
+        'Pon tu estimación junto al ajuste: la amplitud es de unas cuatro a cinco veces la dispersión de la estrella de control, de 0,009 magnitudes, y veinte veces su propio error.',
       body: `La amplitud es de 0,042 ± 0,002 magnitudes, y la dispersión de la estrella de control es de 0,009.`,
       prompt:
         '¿Cómo sabes que la variación de la estrella variable es real y no ruido?',

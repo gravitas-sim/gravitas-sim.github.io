@@ -9,13 +9,6 @@
 // tests/calibrationLessons.test.js.
 // =============================================================================
 
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star to be measured', teffK: 5800, lumSun: 1 },
-  ],
-};
 const SNR = (values = {}) => ({
   id: 'ccd-snr',
   values: { mag: 15, exposure: 60, radius: 5, sky: 0, target: 100, ...values },
@@ -24,6 +17,58 @@ const SNR = (values = {}) => ({
 const SIGNAL_NOISE_AND_EXPOSURE = {
   id: 'signal-noise-and-exposure',
   thumbnail: 'images/investigations/signal-noise-and-exposure.webp',
+  // Steps whose task changed (the task-change contract): the old id keeps its
+  // saved answers, shown as answered in an earlier version.
+  retired: {
+    'the-square-root-promise': {
+      to: 'which-pairs-are-read-limited',
+      release: '3.1',
+      was: {
+        en: 'Type the gain in limiting magnitude that a square-root law promises for four times the exposure.',
+        es: 'Escribir la ganancia en magnitud límite que promete una ley de raíz cuadrada para una exposición cuatro veces mayor.',
+      },
+    },
+    'budget-bright-dark': {
+      to: 'test-the-pairs',
+      release: '3.1',
+      was: {
+        en: 'Type the largest term’s share of the noise squared for a V = 15 star in 60 seconds at a dark site.',
+        es: 'Escribir la parte del ruido al cuadrado que es del mayor término para una estrella de V = 15 en 60 segundos en un sitio oscuro.',
+      },
+    },
+    'budget-faint-short': {
+      to: 'test-the-pairs',
+      release: '3.1',
+      was: {
+        en: 'Type the largest term’s share of the noise squared for a V = 19 star in 10 seconds at a dark site.',
+        es: 'Escribir la parte del ruido al cuadrado que es del mayor término para una estrella de V = 19 en 10 segundos en un sitio oscuro.',
+      },
+    },
+    'budget-faint-moon': {
+      to: 'test-the-pairs',
+      release: '3.1',
+      was: {
+        en: 'Type the largest term’s share of the noise squared for a V = 19 star in 300 seconds under a bright moon.',
+        es: 'Escribir la parte del ruido al cuadrado que es del mayor término para una estrella de V = 19 en 300 segundos bajo una luna brillante.',
+      },
+    },
+    'the-read-noise-share-bright': {
+      to: 'the-read-noise-role-bright',
+      release: '3.1',
+      was: {
+        en: 'Type the read noise’s share of the noise squared for the bright star from the printed terms.',
+        es: 'Escribir la parte del ruido al cuadrado que es de lectura para la estrella brillante, a partir de los términos impresos.',
+      },
+    },
+    'the-read-noise-share-faint': {
+      to: 'the-read-noise-role-faint',
+      release: '3.1',
+      was: {
+        en: 'Type the read noise’s share of the noise squared for the faint star from the printed terms.',
+        es: 'Escribir la parte del ruido al cuadrado que es de lectura para la estrella débil, a partir de los términos impresos.',
+      },
+    },
+  },
   title: 'Signal, Noise and Exposure',
   subtitle:
     'How long to expose to reach a signal-to-noise, and why four times the light is not four times the quality',
@@ -33,6 +78,8 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
   textbook: { chapter: 6, section: null },
   courseLevel: 'majors',
   depths: ['core', 'quantitative', 'advanced'],
+  // The instrument is the scene; the stage of one Sun is removed.
+  canvas: 'quiet',
   mathematics: 'algebra',
   prerequisites: ['what-a-ccd-records'],
   tags: ['observing'],
@@ -46,7 +93,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
   steps: [
     {
       sid: 'the-ccd-equation',
-      stage: STARS,
       type: 'read',
       title: 'Counting what you did not want',
       body: `A star’s light arrives as photons, and photons arrive at random: a
@@ -72,7 +118,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'one-star-one-minute',
-      stage: STARS,
       type: 'measure',
       title: 'A V = 15 star in a minute',
       body: `With the star at V = 15, 60 seconds, a 5 pixel aperture and a dark
@@ -111,11 +156,10 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'what-limits-the-bright-star',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'What limits the bright star',
-      body: `Look at the four squares in the table: the star’s own electrons, the
+      body: `Compare the four terms in the table: the star’s own electrons, the
              sky’s noise squared, the dark’s and the read noise’s.`,
       prompt: 'What limits the signal-to-noise of this star in this minute?',
       options: [
@@ -129,16 +173,16 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
         {
           id: 'read-always',
           option: 0,
-          say: 'The read noise squared is 6,200 electrons squared here, the second term after the star’s 33,600. It matters for a faint star in a short exposure, as you will see.',
+          say: 'The read noise is paid by every pixel, but here its term is smaller than the star’s own. Put the two squares side by side in the table. The read noise matters when the star and the sky give few electrons, as you will see.',
         },
         {
           id: 'sky-first',
           option: 1,
-          say: 'The sky at a dark site gives 1.4 electrons a second a pixel; over 60 seconds and 79 pixels, with the small ring correction, its term is 8,200, a quarter of the star’s.',
+          say: 'A dark site gives few sky electrons a second in each pixel, and the sky’s term adds them over every pixel of the aperture. Compare it with the star’s term in the table: the sky’s is the smaller one.',
         },
       ],
       hints: [
-        'The table’s last line before “What limits it” says which term is largest.',
+        'Compare the four terms in the table, in the same units: which is the largest?',
       ],
       because:
         'The star’s own photon noise, the square root of its electrons, is the largest term. A star in this regime is photon-limited: nothing about the camera or the sky would change the result much, only more light. A bright star is the case the textbook formula simplifies to.',
@@ -146,7 +190,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'predict-four-times',
-      stage: STARS,
       type: 'predict',
       reveal: 'four-times-longer',
       title: 'Four times the exposure',
@@ -170,7 +213,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'four-times-longer',
-      stage: STARS,
       type: 'measure',
       title: 'Four times longer',
       body: `Set the exposure to 240 seconds. Read the new
@@ -204,7 +246,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'a-faint-star',
-      stage: STARS,
       type: 'measure',
       title: 'A faint star',
       body: `Now a star at V = 19 with a 3 pixel aperture at a dark site. Set the
@@ -246,12 +287,11 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'why-more-than-double',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Why more than double',
-      body: `At 10 seconds the table says the read noise is the term that limits
-             this faint star.`,
+      body: `Look at what each of the four noise terms does between 10 seconds
+             and 40 seconds.`,
       prompt:
         'Why did four times the exposure give three times the signal-to-noise?',
       options: [
@@ -280,20 +320,27 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'exposure-for-the-target',
-      stage: STARS,
       type: 'measure',
       title: 'The exposure for a target',
       body: `A photometry project needs a signal-to-noise of 100. For the V = 15
              star with a 5 pixel aperture in a suburb (the sky, V = 20, is
-             brighter), set the target to 100 and read the <strong>exposure for
-             the target</strong>. Then choose “a bright moon” and read it again.`,
+             brighter), set the <strong>target</strong> to 100 and take the
+             <strong>exposure for the target</strong>. Then choose “a bright
+             moon” and take it again.`,
       fields: [
-        { id: 'suburb', label: 'Exposure, a suburb', unit: 's', want: '40.4' },
+        {
+          id: 'suburb',
+          label: 'Exposure, a suburb',
+          unit: 's',
+          want: '40.4',
+          source: { tool: 'needed' },
+        },
         {
           id: 'moon',
           label: 'Exposure, a bright moon',
           unit: 's',
           want: '89.4',
+          source: { tool: 'needed' },
         },
       ],
       validate: v => {
@@ -311,11 +358,11 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
             'Set “a suburb”, a target of 100, V = 15 and a 5 pixel radius, read “Exposure for the target”; then “a bright moon” and read it again.',
         };
       },
-      tool: SNR({ sky: 1 }),
+      // K2: it opens at a dark site and a target of 50, neither of which the step asks for.
+      tool: { ...SNR({ sky: 1 }), start: { sky: 0, target: 50 } },
     },
     {
       sid: 'faintest-star',
-      stage: STARS,
       type: 'measure',
       title: 'The faintest star',
       body: `At a dark site with a 5 pixel aperture, read the <strong>faintest
@@ -358,7 +405,6 @@ const SIGNAL_NOISE_AND_EXPOSURE = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `The noise of a measurement is the square root of a sum of terms: the

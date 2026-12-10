@@ -676,6 +676,7 @@ const SNR = {
   readout(v) {
     const a = snrView(v);
     const T = a.terms;
+    const readShare = (100 * T.read) / T.noise ** 2;
     return [
       sourceRow('detW.s.source'),
       {
@@ -709,6 +710,13 @@ const SNR = {
         value: withUnit(num(T.read, 4), t('detW.u.e2')),
       },
       {
+        // A reading the student can take with its settings named (K1).
+        id: 'read-share',
+        text: String(Number(readShare.toPrecision(3))),
+        label: t('detW.s.row.readShare'),
+        value: `${num(readShare, 3)} %`,
+      },
+      {
         label: t('detW.s.row.noise'),
         value: withUnit(num(T.noise, 4), t('detW.u.e')),
         emphasis: true,
@@ -720,6 +728,8 @@ const SNR = {
         emphasis: true,
       },
       {
+        id: 'needed',
+        text: String(Number(a.needed.toPrecision(4))),
         label: t('detW.s.row.needed'),
         value: withUnit(num(a.needed, 4), 's'),
         emphasis: true,

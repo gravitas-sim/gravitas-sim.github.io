@@ -12,14 +12,6 @@
 // student reads are checked by tests/calibrationLessons.test.js.
 // =============================================================================
 
-const STARS = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A variable star', teffK: 7500, lumSun: 20 },
-    { role: 'star', name: 'A comparison star', teffK: 6000, lumSun: 3 },
-  ],
-};
 const DIFF = (values = {}) => ({
   id: 'diff-photometry',
   values: { draw: 1, reduction: 3, truth: 0, mode: 0, ...values },
@@ -28,6 +20,18 @@ const DIFF = (values = {}) => ({
 const A_VARIABLE_STAR_FROM_FRAMES = {
   id: 'a-variable-star-from-frames',
   thumbnail: 'images/investigations/a-variable-star-from-frames.webp',
+  // Steps whose task changed (the task-change contract): the old id keeps its
+  // saved answers, shown as answered in an earlier version.
+  retired: {
+    'the-whole-pipeline': {
+      to: 'choose-the-comparison-star',
+      release: '3.1',
+      was: {
+        en: 'Type the period, in hours, that the pipeline finds for seed 1.',
+        es: 'Escribir el periodo, en horas, que encuentra el procesamiento para la semilla 1.',
+      },
+    },
+  },
   title: 'A Variable Star From Frames',
   subtitle:
     'Differential photometry of forty calibrated frames: why a comparison star removes the cloud, and how to know a variation is real',
@@ -37,6 +41,8 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
   textbook: { chapter: 6, section: null },
   courseLevel: 'majors',
   depths: ['core', 'quantitative', 'advanced'],
+  // The instrument is the scene; the stage of one Sun is removed.
+  canvas: 'quiet',
   mathematics: 'logarithms',
   prerequisites: ['what-a-ccd-records'],
   tags: ['observing', 'stars'],
@@ -50,7 +56,6 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
   steps: [
     {
       sid: 'forty-frames',
-      stage: STARS,
       type: 'read',
       title: 'Forty frames of one night',
       body: `A telescope takes a picture every 11 minutes for most of an evening.
@@ -71,7 +76,6 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'the-star-alone',
-      stage: STARS,
       type: 'measure',
       title: 'The star alone',
       body: `With “The variable star alone” and every calibration applied, read the
@@ -103,12 +107,12 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'where-the-wander-comes-from',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Where the wander comes from',
       body: `Switch the picture between “The variable star alone” and “The
-             comparison star alone”. Both wander, and in step.`,
+             comparison star alone”. Watch how each one moves from frame to
+             frame, and whether the two move together.`,
       prompt: 'What makes both stars wander together?',
       options: [
         'Both stars are variable',
@@ -138,7 +142,6 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'against-the-comparison',
-      stage: STARS,
       type: 'measure',
       title: 'Against a comparison star',
       body: `Choose “The check star against the comparison”. The check star does not
@@ -176,12 +179,11 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'predict-the-curve',
-      stage: STARS,
       type: 'predict',
       reveal: 'the-sine',
       title: 'The variable against the comparison',
-      body: `The variable star changes by 0.04 magnitude, about four times the check
-             star’s scatter. Do not change the instrument yet.`,
+      body: `Do not change the instrument yet. The cloud dims both stars in a
+             frame; the variable star’s own changes belong to it alone.`,
       prompt:
         'The variable star measured against the comparison will show&hellip;',
       options: [
@@ -199,8 +201,21 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
       tool: DIFF({ mode: 3 }),
     },
     {
+      sid: 'predict-the-amplitude',
+      type: 'predict',
+      kind: 'estimate',
+      unit: 'mag',
+      reveal: 'is-it-real',
+      title: 'How large will the variation be',
+      body: `You have the check star’s scatter, the precision of one measurement.
+             Before the fit, commit to a number: it stays unmarked until you have
+             the fit and can compare.`,
+      prompt:
+        'The variable star’s best-fit amplitude, in magnitudes, will be about',
+      tool: DIFF({ mode: 3 }),
+    },
+    {
       sid: 'the-sine',
-      stage: STARS,
       type: 'measure',
       title: 'Period and amplitude',
       body: `Choose “The variable against the comparison”. The instrument fits a
@@ -220,7 +235,7 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
           return {
             level: 'ok',
             message:
-              'A period of 0.122 day, three hours, and an amplitude of 0.042 magnitude, with an error of 0.002. The run holds only two and a half cycles, so the period is good to about two percent. The star brightens and fades by four percent about its mean.',
+              'A period of 0.122 day, three hours, and an amplitude of 0.042 magnitude, with an error of 0.002. The run holds only about two and a half cycles, so the period is the least certain number here: the instrument prints no error on it. The star brightens and fades by four percent about its mean.',
           };
         }
         return {
@@ -233,10 +248,12 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'is-it-real',
-      stage: STARS,
       type: 'question',
       kind: 'choice',
       title: 'Is the variation real',
+      evidence: [{ step: 'the-sine', field: 'amp' }],
+      compare:
+        'Your estimate beside the fit: the amplitude is about four to five times the check star’s scatter of 0.009 magnitude, and twenty times its own error.',
       body: `The amplitude is 0.042 ± 0.002 magnitude, and the check star’s scatter
              is 0.009.`,
       prompt:
@@ -269,7 +286,6 @@ const A_VARIABLE_STAR_FROM_FRAMES = {
     },
     {
       sid: 'what-you-worked-out',
-      stage: STARS,
       type: 'read',
       title: 'What you worked out',
       body: `A star measured alone wanders by 0.070 magnitude because thin cloud

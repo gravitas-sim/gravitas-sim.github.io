@@ -565,8 +565,8 @@ export const MANIFEST = [
     level: 'Introductory astronomy',
     thumbnail: 'images/investigations/a-variable-star-from-frames.webp',
     depths: 3,
-    stepCount: 8,
-    gradedCount: 6,
+    stepCount: 9,
+    gradedCount: 7,
     objectiveCount: 4,
   },
   {

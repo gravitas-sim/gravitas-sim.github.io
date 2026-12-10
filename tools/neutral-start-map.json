@@ -115,6 +115,15 @@
       "ag": {
         "control": "albedo"
       }
+    },
+    "signal-noise-and-exposure/exposure-for-the-target": {
+      "suburb": "needed",
+      "moon": "needed"
+    },
+    "signal-noise-and-exposure/test-the-pairs": {
+      "first": "read-share",
+      "second": "read-share",
+      "third": "read-share"
     }
   }
 }

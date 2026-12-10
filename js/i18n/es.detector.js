@@ -75,6 +75,7 @@ export const ES_DETECTOR = {
   'detW.s.row.skyVar': 'Ruido del cielo al cuadrado',
   'detW.s.row.darkVar': 'Ruido oscuro al cuadrado',
   'detW.s.row.readVar': 'Ruido de lectura al cuadrado',
+  'detW.s.row.readShare': 'Parte del ruido al cuadrado que es de lectura',
   'detW.s.row.noise': 'Ruido total',
   'detW.s.row.snr': 'Señal a ruido',
   'detW.s.row.dominant': 'Qué lo limita',

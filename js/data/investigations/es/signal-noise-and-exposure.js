@@ -28,7 +28,7 @@ export default {
     },
     {
       title: 'Qué limita a la estrella brillante',
-      body: `Mira los cuatro cuadrados de la tabla: los electrones de la propia estrella, el ruido del cielo al cuadrado, el de la oscuridad y el del ruido de lectura.`,
+      body: `Compara los cuatro términos de la tabla: los electrones de la propia estrella, el ruido del cielo al cuadrado, el de la oscuridad y el del ruido de lectura.`,
       prompt: '¿Qué limita la señal a ruido de esta estrella en este minuto?',
       options: [
         'El ruido de lectura: todos los píxeles lo pagan',
@@ -38,14 +38,14 @@ export default {
       ],
       misconceptions: [
         {
-          say: 'El ruido de lectura al cuadrado es aquí de 6.200 electrones al cuadrado, el segundo término tras los 33.600 de la estrella. Importa para una estrella débil en una exposición corta, como verás.',
+          say: 'El ruido de lectura lo paga cada píxel, pero aquí su término es menor que el de la propia estrella. Pon los dos cuadrados lado a lado en la tabla. El ruido de lectura importa cuando la estrella y el cielo dan pocos electrones, como verás.',
         },
         {
-          say: 'El cielo de un sitio oscuro da 1,4 electrones por segundo y píxel; en 60 segundos y 79 píxeles, con la pequeña corrección del anillo, su término es de 8.200, una cuarta parte del de la estrella.',
+          say: 'Un sitio oscuro da pocos electrones de cielo por segundo en cada píxel, y el término del cielo los suma sobre todos los píxeles de la abertura. Compáralo con el término de la estrella en la tabla: el del cielo es el menor.',
         },
       ],
       hints: [
-        'La última línea de la tabla antes de «Qué lo limita» dice qué término es el mayor.',
+        'Compara los cuatro términos de la tabla, en las mismas unidades: ¿cuál es el mayor?',
       ],
       because:
         'El ruido de fotones de la propia estrella, la raíz cuadrada de sus electrones, es el mayor término. Una estrella en este régimen está limitada por fotones: nada de la cámara ni del cielo cambiaría mucho el resultado, solo más luz. Una estrella brillante es el caso al que se simplifica la fórmula de los libros.',
@@ -85,7 +85,7 @@ export default {
     },
     {
       title: 'Por qué más del doble',
-      body: `A los 10 segundos la tabla dice que el ruido de lectura es el término que limita a esta estrella débil.`,
+      body: `Mira qué hace cada uno de los cuatro términos del ruido entre los 10 segundos y los 40 segundos.`,
       prompt:
         '¿Por qué cuatro veces la exposición dio tres veces la señal a ruido?',
       options: [
@@ -108,7 +108,7 @@ export default {
     },
     {
       title: 'La exposición para un objetivo',
-      body: `Un proyecto de fotometría necesita una señal a ruido de 100. Para la estrella de V = 15 con una abertura de 5 píxeles en un barrio periférico (el cielo, V = 20, es más brillante), pon el objetivo en 100 y lee la <strong>exposición para el objetivo</strong>. Luego elige «una Luna brillante» y léela otra vez.`,
+      body: `Un proyecto de fotometría necesita una señal a ruido de 100. Para la estrella de V = 15 con una abertura de 5 píxeles en un barrio periférico (el cielo, V = 20, es más brillante), pon el <strong>objetivo</strong> en 100 y toma la <strong>exposición para el objetivo</strong>. Luego elige «una Luna brillante» y tómala otra vez.`,
       fields: [
         { label: 'Exposición, un barrio periférico' },
         { label: 'Exposición, una Luna brillante' },

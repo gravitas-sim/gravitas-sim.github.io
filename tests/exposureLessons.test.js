@@ -110,25 +110,26 @@ describe('Signal, Noise and Exposure: the new upper-depth steps', () => {
     const a = snrView(v);
     return (100 * a.terms[term]) / a.terms.variance;
   };
-  test('the largest term of the budget under three conditions', () => {
-    const a = snrView({ mag: 15, exposure: 60, radius: 5, sky: 0 });
-    expect(a.dominant).toBe('source');
-    expect(
-      Math.abs(
-        share({ mag: 15, exposure: 60, radius: 5, sky: 0 }, 'source') -
-          dstep('budget-bright-dark').answer
-      )
-    ).toBeLessThan(dstep('budget-bright-dark').tolerance);
-    const b = { mag: 19, exposure: 10, radius: 3, sky: 0 };
-    expect(snrView(b).dominant).toBe('read');
-    expect(
-      Math.abs(share(b, 'read') - dstep('budget-faint-short').answer)
-    ).toBeLessThan(dstep('budget-faint-short').tolerance);
-    const c = { mag: 19, exposure: 300, radius: 3, sky: 2 };
-    expect(snrView(c).dominant).toBe('sky');
-    expect(
-      Math.abs(share(c, 'sky') - dstep('budget-faint-moon').answer)
-    ).toBeLessThan(dstep('budget-faint-moon').tolerance);
+  test('the cross-regime prediction: which pairs are read-limited, and the shares the test step accepts', () => {
+    const at = (mag, exposure) => ({ mag, exposure, radius: 3, sky: 0 });
+    // The four listed pairs: the right option names the two 10 s exposures.
+    expect(snrView(at(15, 60)).dominant).toBe('source');
+    expect(snrView(at(17, 10)).dominant).toBe('read');
+    expect(snrView(at(19, 10)).dominant).toBe('read');
+    expect(snrView(at(19, 300)).dominant).toBe('sky');
+    const predict = dstep('which-pairs-are-read-limited');
+    expect(predict.options[predict.answer]).toMatch(/two 10 s exposures/);
+    // The test step: shares of 45 percent or more are read-limited, 30 or less are not.
+    const test = dstep('test-the-pairs');
+    const v = (a, b, c) => test.validate({ first: a, second: b, third: c });
+    const s = (m, e) => share(at(m, e), 'read');
+    expect(s(19, 10)).toBeGreaterThan(45);
+    expect(s(15, 60)).toBeLessThan(30);
+    expect(v(s(19, 10), s(17, 10), s(15, 60)).level).toBe('ok');
+    // A wrong decision (all three read-limited, or none) fails with the authored message.
+    expect(v(s(19, 10), s(17, 10), s(18, 10)).level).toBe('error');
+    expect(v(s(15, 60), s(19, 300), s(16, 60)).level).toBe('error');
+    expect(v(s(15, 60), s(19, 300), s(16, 60)).message).toMatch(/none/i);
   });
   test('the read-noise crossover is where the sky and dark variance equal it', () => {
     const a = snrView({ mag: 19, exposure: 10, radius: 3, sky: 0 });
@@ -139,7 +140,9 @@ describe('Signal, Noise and Exposure: the new upper-depth steps', () => {
   });
   test('the Spanish deeper steps stay index-aligned', () => {
     expect(SNR_DEEP_ES.steps).toHaveLength(SNR_DEEP.steps.length);
-    SNR_DEEP_ES.steps.forEach(s => expect(s.worked?.length).toBeGreaterThan(0));
+    SNR_DEEP_ES.steps.forEach(s =>
+      expect((s.worked ?? s.because ?? s.fields)?.length).toBeGreaterThan(0)
+    );
   });
 });
 

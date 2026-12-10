@@ -2432,6 +2432,7 @@
     "detW.s.row.noise": "c075db33:b096c9cc",
     "detW.s.row.pixels": "5aabebb0:3a419155",
     "detW.s.row.rate": "449b03eb:8e71e782",
+    "detW.s.row.readShare": "1ea22305:2bd4a121",
     "detW.s.row.readVar": "3ee22b52:fc997895",
     "detW.s.row.signal": "73817faa:945c4299",
     "detW.s.row.sky": "2fb626d6:290918bd",

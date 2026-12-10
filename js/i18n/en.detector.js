@@ -75,6 +75,7 @@ export const EN_DETECTOR = {
   'detW.s.row.skyVar': 'Sky noise squared',
   'detW.s.row.darkVar': 'Dark noise squared',
   'detW.s.row.readVar': 'Read noise squared',
+  'detW.s.row.readShare': 'Read noise’s share of the noise squared',
   'detW.s.row.noise': 'Total noise',
   'detW.s.row.snr': 'Signal-to-noise',
   'detW.s.row.dominant': 'What limits it',

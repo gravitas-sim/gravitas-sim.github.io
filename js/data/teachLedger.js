@@ -6,6 +6,7 @@
 
 export const TEACH_LEDGER = {
   'a-universe-of-stars': { decision: true },
+  'a-variable-star-from-frames': { decision: true },
   'binary-star-planets': { decision: true },
   'black-holes': { decision: true },
   'butterfly-effect': { decision: true },
@@ -112,6 +113,7 @@ export const TEACH_LEDGER = {
   'retrograde-motion': { decision: true },
   'sampling-a-posterior': { decision: true },
   'scaling-the-main-sequence': { decision: true },
+  'signal-noise-and-exposure': { decision: true },
   'the-beat-of-a-star': { decision: true },
   'the-first-rung': { decision: true },
   'the-gaps-in-the-belt': { decision: true },
