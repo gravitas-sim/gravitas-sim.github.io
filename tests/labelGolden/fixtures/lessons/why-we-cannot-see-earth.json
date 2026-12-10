@@ -24,10 +24,10 @@
   "es": {
    "units": [],
    "numbered": [
-    ["steps.separation-by-telescope.fields.0.label","Separación de la Tierra, instrumento de 2,4 m"],
-    ["steps.separation-by-telescope.fields.1.label","Ángulo de trabajo interno, instrumento de 2,4 m"],
-    ["steps.separation-by-telescope.fields.2.label","Separación de la Tierra, instrumento de 6 m"],
-    ["steps.separation-by-telescope.fields.3.label","Ángulo de trabajo interno, instrumento de 6 m"],
+    ["steps.separation-by-telescope.fields.0.label","Separación de la Tierra, instrumento de 2,4 m (en λ/D)"],
+    ["steps.separation-by-telescope.fields.1.label","Ángulo de trabajo interno, instrumento de 2,4 m (en λ/D)"],
+    ["steps.separation-by-telescope.fields.2.label","Separación de la Tierra, instrumento de 6 m (en λ/D)"],
+    ["steps.separation-by-telescope.fields.3.label","Ángulo de trabajo interno, instrumento de 6 m (en λ/D)"],
     ["steps.separation-by-telescope.fields.4.label","La separación con 6 m entre la separación con 2,4 m"],
     ["steps.read-the-contrast.fields.0.label","Contraste reflejado, en unidades de 10⁻¹⁰"]
    ]
