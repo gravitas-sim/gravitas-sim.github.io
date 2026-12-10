@@ -32,6 +32,9 @@ import {
 } from './i18n/index.js';
 import { EN } from './i18n/en.js';
 import { EN_STUDIO } from './i18n/en.studio.js';
+// The checks line above the workspace mounts itself on import; bundled here so
+// the page needs no second script.
+import './authoring/checksLine.js';
 import { EN_BUILDER } from './i18n/en.builder.js';
 import { EN_PLACEMENT } from './i18n/en.placement.js';
 import { DEFAULT_SETTINGS } from './appState.js';

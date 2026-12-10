@@ -24,6 +24,9 @@ import {
   hasMessage,
 } from './i18n/index.js';
 import { EN_STUDIO } from './i18n/en.studio.js';
+// The checks line above the workspace mounts itself on import; bundled here so
+// the page needs no second script.
+import './authoring/checksLine.js';
 import { EN_COURSE } from './i18n/en.course.js';
 import { SCENARIO_INFO, scenarioId } from './data/scenarioInfo.js';
 import { scenarioTitle } from './i18n/scenario.js';
