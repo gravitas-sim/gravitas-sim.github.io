@@ -432,6 +432,8 @@ const STYLE = `<style>
       .ad-find { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: var(--space-3); margin: var(--space-4) 0; }
       .ad-find label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
       .ad-crumb { font-size: var(--text-sm); margin: 0 0 var(--space-3); }
+      .ad-crumb a { display: inline-block; padding: 5px 0; }
+      section[aria-labelledby="assign-h"] li { padding: 4px 0; }
       .ad-hero { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
       .ad-hero img { display: none; width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); }
       @media (min-width: 768px) { .ad-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 17rem); gap: var(--space-6); } .ad-hero img { display: block; } }
