@@ -38,11 +38,6 @@ export const HOW_MANY_EARTHS_ES = {
             'Parte de los planetas que transitan que recupera la búsqueda, 0,5 a 1 radio terrestre con 8 a 16 días',
         },
       ],
-      misconceptions: [
-        {
-          say: 'Un tránsito que está en los datos no siempre se encuentra: la caída de un planeta tan pequeño es una fracción del ruido de un cuadro, y la búsqueda necesita los tránsitos juntos.',
-        },
-      ],
     },
     'how-many-it-lists': {
       title: 'De los listados a una tasa',

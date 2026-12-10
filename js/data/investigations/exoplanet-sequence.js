@@ -2029,7 +2029,7 @@ const BANDS = {
   'planning-a-transit-campaign': {
     core: 'short',
     quantitative: 'short',
-    advanced: 'short',
+    advanced: 'medium',
   },
 };
 

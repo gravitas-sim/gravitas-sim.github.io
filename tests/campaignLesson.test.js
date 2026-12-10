@@ -10,6 +10,7 @@
 import { describe, test, expect } from '@jest/globals';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
+import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import {
   PLANNING_A_TRANSIT_CAMPAIGN as LESSON,
@@ -191,11 +192,18 @@ describe('the lesson’s structure, its retired steps and its Spanish', () => {
     const sids = new Set(all.map(s => s.sid));
     for (const d of DEEP.steps) {
       expect(sids.has(d.after)).toBe(true);
-      expect(core.includes(d.after) || DEEP.steps.some(x => x.sid === d.after)).toBe(true);
+      expect(
+        core.includes(d.after) || DEEP.steps.some(x => x.sid === d.after)
+      ).toBe(true);
     }
     // The ephemeris inputs are stated; the answers (five nights, the counts) are not in any body before their step.
-    const before = LESSON.steps.slice(0, 2).map(s => s.body).join(' ');
-    expect(before).not.toMatch(/nights 1, 3, 5, 7 and 9|every second night|five nights|Five nights/);
+    const before = LESSON.steps
+      .slice(0, 2)
+      .map(s => s.body)
+      .join(' ');
+    expect(before).not.toMatch(
+      /nights 1, 3, 5, 7 and 9|every second night|five nights|Five nights/
+    );
     expect(before).not.toMatch(/8\.8 hours|8\.81/);
   });
 });

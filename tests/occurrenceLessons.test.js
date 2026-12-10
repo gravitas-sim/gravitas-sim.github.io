@@ -60,6 +60,30 @@ describe('the numbers the steps quote', () => {
     expect(step('what-is-easy-prediction').tool.values.radius).toBe(1);
   });
 
+  test('the efficiency is read from the panel: 36 percent passes, 100 is refused with the slip named, and the row carries the reading', () => {
+    ok('read-the-efficiency', { eff: 36 });
+    bad('read-the-efficiency', { eff: 100 });
+    expect(step('read-the-efficiency').validate({ eff: 100 }).message).toMatch(
+      /not always found/
+    );
+    bad('read-the-efficiency', { eff: 85 });
+    expect(step('read-the-efficiency').fields[0].source).toEqual({
+      tool: 'efficiency',
+    });
+    const rows = OCCURRENCE_WIDGETS.find(
+      w => w.id === 'occurrence-efficiency'
+    ).readout({ radius: 0, period: 3 });
+    expect(rows.find(r => r.id === 'efficiency').text).toBe('36');
+    // The prediction names the step that settles it, and that step names the reading.
+    expect(step('what-is-easy-prediction').reveal).toBe('how-many-it-lists');
+    expect(step('how-many-it-lists').evidence).toEqual([
+      { step: 'read-the-efficiency', field: 'eff' },
+    ]);
+    expect(LESSON.retired['who-the-survey-sees'].to).toBe(
+      'read-the-efficiency'
+    );
+  });
+
   test('ten listings over a completeness of 82 are 0.116 planets per star, with the reliability of 0.95', () => {
     const r = binOf('how-many-it-lists');
     expect(r.status).toBe('ok');

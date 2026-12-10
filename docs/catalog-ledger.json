@@ -3416,7 +3416,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "a36e47183caad9ef7e41aa85c4b0d72a7f6c0d06f8ca24e864e9b193ed85a0c3"
+      "hash": "c4b04188dd884d897cf92f4a0dfa50640528784c606f958fe3a3241c9d477cf2"
     },
     {
       "id": "investigation:how-old-is-this-white-dwarf",
@@ -5811,7 +5811,7 @@
       ],
       "walk": "VERIFIED",
       "pr": null,
-      "hash": "8d67e6ce44e207ef9a64f14de39d3822d94fd9400e10934a7585e633a4e0fe84"
+      "hash": "e5d5d1e184257dfa2f2ad2e1cf1d78af503c7f5b4eb58511c4ab972b3b3de113"
     },
     {
       "id": "investigation:pop-age",

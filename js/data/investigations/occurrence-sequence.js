@@ -129,19 +129,19 @@ export const HOW_MANY_EARTHS = {
               'The row says 36 percent for this bin: of the planets that transit here, about a third are recovered.',
           };
         }
+        if (v.eff >= 95) {
+          return {
+            level: 'error',
+            message:
+              'A transit that is in the data is not always found: the dip of a planet this small is a fraction of the noise of one cadence, and the search needs the transits together. Read the efficiency row for this bin.',
+          };
+        }
         return {
           level: 'error',
           message:
             'Take the share from the efficiency row after setting the radius bin to 0.5 to 1 and the period bin to 8 to 16: it is the row that says how many percent of the planets that transit are recovered.',
         };
       },
-      misconceptions: [
-        {
-          id: 'all',
-          equals: 100,
-          say: 'A transit that is in the data is not always found: the dip of a planet this small is a fraction of the noise of one cadence, and the search needs the transits together.',
-        },
-      ],
       tool: {
         ...EFF({ radius: 0, period: 3 }),
         start: { radius: 1, period: 3 },
@@ -421,11 +421,6 @@ export const HOW_MANY_EARTHS_ES = {
         {
           label:
             'Parte de los planetas que transitan que recupera la búsqueda, 0,5 a 1 radio terrestre con 8 a 16 días',
-        },
-      ],
-      misconceptions: [
-        {
-          say: 'Un tránsito que está en los datos no siempre se encuentra: la caída de un planeta tan pequeño es una fracción del ruido de un cuadro, y la búsqueda necesita los tránsitos juntos.',
         },
       ],
     },
