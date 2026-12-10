@@ -1,0 +1,62 @@
+[
+ {
+  "depth": "core",
+  "role": "first",
+  "sid": "what-a-plan-is",
+  "position": [
+   1,
+   13
+  ],
+  "title": "Plan an Exposure",
+  "subtitle": "How long to expose a faint star for a signal-to-noise of 20, what limits it, what splitting it, the air and the moon cost, and what a frame says back",
+  "body": "<p class=\"inv-step-count\">Step 1 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">A plan from the equation</h3><div class=\"inv-step-body\"><p>The <strong>exposure planner</strong> takes a facility from the instrument library (here the Rubin Observatory camera in the r band), a target and a signal-to-noise to reach, and returns the exposure the CCD equation asks, the budget of the noise and the faintest object that exposure reaches. Beside it is a <strong>synthetic frame</strong> of exactly that plan, and the photometry of that frame.</p><p>The values the library states (the pixel scale, the read noise, the sky brightness, the seeing) come from its cited table. The ones it does not state (the share of the light the system delivers, the dark current) are <strong>teaching values</strong>, and the panel lists them as supplied by Gravitas. The calculation is a <strong>prediction</strong>: it leaves out flat-field error, crowding and the changing sky, and it is not a guarantee.</p></div>",
+  "previousDisabled": true,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "graded",
+  "sid": "predict-the-limit",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Plan an Exposure",
+  "subtitle": "How long to expose a faint star for a signal-to-noise of 20, what limits it, what splitting it, the air and the moon cost, and what a frame says back",
+  "body": "<p class=\"inv-step-count\">Step 2 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">What limits a faint star</h3><div class=\"inv-step-body\"><p>A star of magnitude 24&nbsp;in the r band, seen from the ground with the seeing the library states, is faint but not hopeless for an 8&nbsp;meter telescope. The planner is not shown on this step: decide first.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The largest term of the noise budget for this star will be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">A</span><span>The star’s own photons</span></button><button type=\"button\" class=\"inv-option\" data-option=\"1\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">B</span><span>The sky’s photons in the aperture</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">C</span><span>The dark current</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\"><span class=\"inv-option-mark\">D</span><span>The read noise of the camera</span></button></div><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "marked",
+  "sid": "predict-the-limit",
+  "position": [
+   2,
+   13
+  ],
+  "title": "Plan an Exposure",
+  "subtitle": "How long to expose a faint star for a signal-to-noise of 20, what limits it, what splitting it, the air and the moon cost, and what a frame says back",
+  "body": "<p class=\"inv-step-count\">Step 2 of 13 <span class=\"inv-step-kind\">predict</span></p><h3 class=\"inv-step-title\">What limits a faint star</h3><div class=\"inv-step-body\"><p>A star of magnitude 24&nbsp;in the r band, seen from the ground with the seeing the library states, is faint but not hopeless for an 8&nbsp;meter telescope. The planner is not shown on this step: decide first.</p></div><p class=\"inv-prompt\" id=\"invChoicePrompt\">The largest term of the noise budget for this star will be…</p><div class=\"inv-options\" role=\"radiogroup\" aria-labelledby=\"invChoicePrompt\"><button type=\"button\" class=\"inv-option\" data-option=\"0\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">A</span><span>The star’s own photons</span></button><button type=\"button\" class=\"inv-option is-chosen is-held\" data-option=\"1\" role=\"radio\" aria-checked=\"true\" disabled=\"\"><span class=\"inv-option-mark\">B</span><span>The sky’s photons in the aperture</span></button><button type=\"button\" class=\"inv-option\" data-option=\"2\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">C</span><span>The dark current</span></button><button type=\"button\" class=\"inv-option\" data-option=\"3\" role=\"radio\" aria-checked=\"false\" disabled=\"\"><span class=\"inv-option-mark\">D</span><span>The read noise of the camera</span></button></div><p class=\"inv-held\">Your answer is recorded. It stays unmarked until you reach “The plan for a signal-to-noise of 20”, so the experiment settles it rather than the answer key.</p><button type=\"button\" class=\"ui-button subtle\" data-change=\"\">Change answer</button><div class=\"inv-hints\"><div class=\"inv-hint-row\"><button type=\"button\" class=\"ui-button subtle inv-hint-btn\" data-hint=\"h1\"> I could use a hint </button></div></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ },
+ {
+  "depth": "core",
+  "role": "last",
+  "sid": "what-you-worked-out",
+  "position": [
+   13,
+   13
+  ],
+  "title": "Plan an Exposure",
+  "subtitle": "How long to expose a faint star for a signal-to-noise of 20, what limits it, what splitting it, the air and the moon cost, and what a frame says back",
+  "body": "<p class=\"inv-step-count\">Step 13 of 13 <span class=\"inv-step-kind\">read</span></p><h3 class=\"inv-step-title\">What you worked out</h3><div class=\"inv-step-body\"><p>A star of magnitude 24&nbsp;in the Rubin r band needed about 455&nbsp;seconds in two exposures for a signal-to-noise of 20, sky-limited, and those 455&nbsp;seconds would reach a star of magnitude 25.5&nbsp;at a signal-to-noise of 5. Twenty exposures cost 12&nbsp;percent more time, all of it read noise; an airmass of 2&nbsp;cost a factor of 2.8; and a sky 2&nbsp;magnitudes brighter, on the 1&nbsp;m telescope, a factor of 5. A target 5&nbsp;magnitudes fainter was refused, with the signal-to-noise four hours would reach. The frame agreed with the prediction to a few tenths, which is what one draw of the noise allows.</p><p>The plan is a <strong>prediction</strong>. It leaves out flat-field and sky-subtraction error, crowding and scintillation, and three of its inputs are teaching values the library does not state. A real exposure-time calculator adds a margin; this one shows where the time goes.</p></div>",
+  "previousDisabled": false,
+  "nextDisabled": false,
+  "depthState": ""
+ }
+]

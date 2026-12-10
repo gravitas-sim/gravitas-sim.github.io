@@ -18,14 +18,6 @@
 const near = (x, target, tolerance) =>
   Number.isFinite(x) && Math.abs(x - target) <= tolerance;
 
-const STAGE = {
-  spacing: 150,
-  fit: true,
-  stars: [
-    { role: 'star', name: 'A star with a dip', teffK: 5800, lumSun: 1 },
-    { role: 'star', name: 'A neighbor', teffK: 5200, lumSun: 0.4 },
-  ],
-};
 /** The vetting panel: candidate 0 to 7 (A to H); plots 1 shown (the disclosure open), 0 hidden; view 0 odd and even, 1 half an orbit later, 2 where the light dips; truth 0 hidden, 1 shown. */
 const VET = (values = {}) => ({
   id: 'vetting-checklist',
@@ -48,6 +40,7 @@ export const PLANET_OR_NOT = {
   tags: ['exoplanets', 'observing'],
   lock: { placement: true, inspector: true },
   depths: ['core', 'quantitative', 'advanced'],
+  canvas: 'quiet',
   objectives: [
     'Say what each of three tests (odd and even depths, a second eclipse, and where the light dips) can reject, and which false positive each one misses',
     'Read a verdict of pass, fail or inconclusive with its reason, and say why inconclusive is an answer and not a failure',
@@ -57,7 +50,6 @@ export const PLANET_OR_NOT = {
   steps: [
     {
       sid: 'a-dip-is-a-candidate',
-      stage: STAGE,
       type: 'read',
       title: 'A dip is a candidate',
       body: `A star dims a little, every few days, for a few hours. That could be a planet crossing in front of it.
@@ -71,13 +63,11 @@ export const PLANET_OR_NOT = {
     },
     {
       sid: 'read-the-checklist',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A clean candidate',
-      body: `Candidate A: odd and even transits agree, there is no second eclipse, and the dip is at the
-             target&rsquo;s position. Every test says <strong>pass</strong>. The panel&rsquo;s summary says what that
-             adds up to.`,
+      body: `Candidate A is the first of the panel&rsquo;s eight synthetic candidates. Read its three verdicts and
+             the panel&rsquo;s summary line, then say what they add up to.`,
       prompt: 'What does it add up to?',
       options: [
         'It is a planet: it passed every test',
@@ -108,12 +98,12 @@ export const PLANET_OR_NOT = {
     },
     {
       sid: 'which-test-catches',
-      stage: STAGE,
       type: 'predict',
       reveal: 'deep-and-shallow',
-      title: 'Deep dips and shallow dips',
-      body: `Candidate B alternates: its odd dips are deep and its even dips are shallow. Its light comes from a
-             pair of unequal stars next to the target, whose real period is twice the one the candidate shows.`,
+      title: 'Which test should catch B',
+      body: `Candidate B has not been opened yet: the panel still shows A. Its light comes from a pair of unequal
+             stars next to the target, whose real period is twice the one the candidate shows. Decide before you open
+             it.`,
       prompt: 'Which test should catch it?',
       options: [
         'Only a larger telescope could catch it',
@@ -127,17 +117,14 @@ export const PLANET_OR_NOT = {
       ],
       because:
         'The odd and even depths. A pair of unequal stars has a deep eclipse and a shallow one. Taken at half its true period, every other dip is a deep one and the rest are shallow, and a planet’s transits do not alternate. The test compares the two depths with their uncertainties.',
-      tool: VET({ candidate: 1 }),
+      tool: VET({ candidate: 0 }),
     },
     {
       sid: 'deep-and-shallow',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
-      title: 'Rejected twice',
-      body: `Read the checklist for candidate B. The odd and even depths differ by far more than their uncertainty, and
-             the second test finds no second eclipse half an orbit later. The frames say the light that dips is 1.5
-             pixels from the target.`,
+      title: 'Read the verdicts for B',
+      body: `Move <strong>Candidate</strong> to B and read its three verdicts and their reasons.`,
       prompt: 'Which tests reject B?',
       options: [
         'Only the odd and even depths',
@@ -158,16 +145,15 @@ export const PLANET_OR_NOT = {
           say: 'The second eclipse test looks half an orbit after the dip the candidate shows. This pair’s second eclipse is already one of the candidate’s dips, so nothing is there at half an orbit: that test passes, and it is right to.',
         },
       ],
-      tool: VET({ candidate: 1, truth: 1 }),
+      tool: VET({ candidate: 1 }),
     },
     {
       sid: 'a-dip-on-the-target',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A binary on the target',
-      body: `Candidate C: the odd and even depths agree, and the frames put the dip exactly on the target. But
-             half an orbit after each dip there is a second, shallower one, half as deep as the first.`,
+      body: `Candidate C&rsquo;s light curve shows a second, shallower dip half an orbit after each dip. Move
+             <strong>Candidate</strong> to C, read its three verdicts and decide.`,
       prompt: 'What is C?',
       options: [
         'A planet with a moon',
@@ -192,12 +178,12 @@ export const PLANET_OR_NOT = {
     },
     {
       sid: 'no-frames',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'A clean one with no frames',
-      body: `Candidate D passes the first two tests, and no frames were taken, so the third test did not run. The
-             summary says <em>not rejected</em>. Show what made it with <strong>Show what made it</strong>.`,
+      body: `Candidate D has no frames: no images of the star and its neighbor were taken. Move
+             <strong>Candidate</strong> to D, read its three lines and the summary, and decide before you turn on
+             <strong>Show what made it</strong>.`,
       prompt: 'What does not rejected mean here?',
       options: [
         'That D is a planet, because no test failed',
@@ -218,16 +204,15 @@ export const PLANET_OR_NOT = {
           say: 'No test failed because the two that ran cannot see this kind of false positive, and the one that could was not run. Absence of failure is not evidence when the test could not have failed.',
         },
       ],
-      tool: VET({ candidate: 3, truth: 1 }),
+      tool: VET({ candidate: 3 }),
     },
     {
       sid: 'inconclusive-is-an-answer',
-      stage: STAGE,
       type: 'question',
       kind: 'choice',
       title: 'Inconclusive is an answer',
-      body: `Candidate F is a faint dip in noisy data, with faint frames. Every test says <strong>inconclusive</strong>,
-             and gives a reason: the data are too noisy to exclude what the test looks for.`,
+      body: `Candidate F is a faint dip in noisy data, with faint frames. Move <strong>Candidate</strong> to F and
+             read each verdict and the reason it gives.`,
       prompt: 'What should you conclude about F?',
       options: [
         'That it is a planet, because no test rejected it',
@@ -252,7 +237,6 @@ export const PLANET_OR_NOT = {
     },
     {
       sid: 'what-the-checklist-says',
-      stage: STAGE,
       type: 'read',
       title: 'What the checklist says',
       body: `A transit candidate is vetted by tests that each look for one false positive: odd and even depths for
@@ -277,7 +261,7 @@ export const PLANET_OR_NOT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Decide E',
-      body: `Candidate E is the same equal-star blend as D, with frames. Read the checklist. Decide it.`,
+      body: `Candidate E has frames. Move <strong>Candidate</strong> to E, read the checklist and decide it.`,
       prompt: 'What is your decision on E?',
       options: [
         'Undecided: the first two tests pass and the third is not enough',
@@ -307,8 +291,9 @@ export const PLANET_OR_NOT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Decide G',
-      body: `Candidate G passes all three tests, including the frames: the dip is 0.17 pixels from the target, inside
-             the exclusion radius of 0.30 pixels the panel states. Show what made it.`,
+      body: `Candidate G has frames. Move <strong>Candidate</strong> to G and read the third line: where the light
+             that dips sits and the exclusion radius the panel states. Decide before you turn on <strong>Show what
+             made it</strong>.`,
       prompt: 'What is your decision on G?',
       options: [
         'Rejected: 0.17 pixels is not zero',
@@ -334,7 +319,7 @@ export const PLANET_OR_NOT_DEEPER = {
           say: 'An offset of 0.17 pixels is 2 sigma, not 3.44; the uncertainty of the position is about 0.09 pixels, so an offset this small is not a rejection.',
         },
       ],
-      tool: VET({ candidate: 6, truth: 1 }),
+      tool: VET({ candidate: 6 }),
     },
     {
       sid: 'decide-h',
@@ -343,9 +328,9 @@ export const PLANET_OR_NOT_DEEPER = {
       type: 'question',
       kind: 'choice',
       title: 'Decide H',
-      body: `Candidate H is a planet whose odd and even transits really do differ by 20 percent, in noisy data. The odd
-             and even depths say <strong>pass</strong>, the second eclipse says <strong>inconclusive</strong> and the
-             frames pass.`,
+      body: `Candidate H is a dip in noisy data, with frames. Move <strong>Candidate</strong> to H, read the three
+             lines, including how large a difference each test could have seen, and decide before you turn on
+             <strong>Show what made it</strong>.`,
       prompt: 'What is your decision on H?',
       options: [
         'Not rejected: the odd and even depths pass',
@@ -366,7 +351,7 @@ export const PLANET_OR_NOT_DEEPER = {
           say: 'The pass is real, but it says only that no difference larger than about 37 percent of the depth is there. A 20 percent difference passes this test often at this noise.',
         },
       ],
-      tool: VET({ candidate: 7, truth: 1 }),
+      tool: VET({ candidate: 7 }),
     },
     {
       sid: 'read-the-power',
@@ -607,7 +592,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Un candidato limpio',
-      body: `Candidato A: los tránsitos impares y pares coinciden, no hay segundo eclipse, y la caída está en la posición del objetivo. Todas las pruebas dicen <strong>aprobada</strong>. El resumen del panel dice a qué equivale eso.`,
+      body: `El candidato A es el primero de los ocho candidatos sintéticos del panel. Lee sus tres veredictos y la línea de resumen del panel, y di a qué equivale eso.`,
       prompt: '¿A qué equivale?',
       options: [
         'Es un planeta: pasó todas las pruebas',
@@ -631,8 +616,8 @@ export const PLANET_OR_NOT_ES = {
       ],
     },
     {
-      title: 'Caídas profundas y someras',
-      body: `El candidato B alterna: sus caídas impares son profundas y las pares someras. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo período real es el doble del que muestra el candidato.`,
+      title: 'Qué prueba debería atrapar a B',
+      body: `El candidato B todavía no está abierto: el panel sigue mostrando A. Su luz viene de una pareja de estrellas desiguales junto al objetivo, cuyo período real es el doble del que muestra el candidato. Decide antes de abrirlo.`,
       prompt: '¿Qué prueba debería atraparlo?',
       options: [
         'Solo un telescopio mayor podría atraparlo',
@@ -647,8 +632,8 @@ export const PLANET_OR_NOT_ES = {
         'Las profundidades impares y pares. Una pareja de estrellas desiguales tiene un eclipse profundo y uno somero. Tomadas a la mitad de su período real, una de cada dos caídas es profunda y las demás someras, y los tránsitos de un planeta no alternan. La prueba compara las dos profundidades con sus incertidumbres.',
     },
     {
-      title: 'Rechazado dos veces',
-      body: `Lee la lista del candidato B. Las profundidades impares y pares difieren mucho más que su incertidumbre, y la segunda prueba no encuentra segundo eclipse media órbita después. Las imágenes dicen que la luz que baja está a 1,5 píxeles del objetivo.`,
+      title: 'Lee los veredictos de B',
+      body: `Mueve <strong>Candidato</strong> a B y lee sus tres veredictos y sus motivos.`,
       prompt: '¿Qué pruebas lo rechazan?',
       options: [
         'Solo las profundidades impares y pares',
@@ -669,7 +654,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Una binaria en el objetivo',
-      body: `Candidato C: las profundidades impares y pares coinciden, y las imágenes ponen la caída justo en el objetivo. Pero media órbita después de cada caída hay una segunda, más somera, con la mitad de profundidad que la primera.`,
+      body: `La curva de luz del candidato C muestra una segunda caída, más somera, media órbita después de cada caída. Mueve <strong>Candidato</strong> a C, lee sus tres veredictos y decide.`,
       prompt: '¿Qué es C?',
       options: [
         'Un planeta con una luna',
@@ -690,7 +675,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'Uno limpio sin imágenes',
-      body: `El candidato D pasa las dos primeras pruebas, y no se tomaron imágenes, así que la tercera prueba no se hizo. El resumen dice <em>no rechazado</em>. Muestra qué lo hizo con <strong>Mostrar qué lo hizo</strong>.`,
+      body: `El candidato D no tiene imágenes: no se tomaron imágenes de la estrella y su vecina. Mueve <strong>Candidato</strong> a D, lee sus tres líneas y el resumen, y decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Qué significa aquí no rechazado?',
       options: [
         'Que D es un planeta, porque ninguna prueba suspendió',
@@ -711,7 +696,7 @@ export const PLANET_OR_NOT_ES = {
     },
     {
       title: 'No concluyente es una respuesta',
-      body: `El candidato F es una caída débil en datos ruidosos, con imágenes débiles. Todas las pruebas dicen <strong>no concluyente</strong>, y dan un motivo: los datos son demasiado ruidosos para excluir lo que busca la prueba.`,
+      body: `El candidato F es una caída débil en datos ruidosos, con imágenes débiles. Mueve <strong>Candidato</strong> a F y lee cada veredicto y el motivo que da.`,
       prompt: '¿Qué deberías concluir sobre F?',
       options: [
         'Que es un planeta, porque ninguna prueba lo rechazó',
@@ -741,7 +726,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
   steps: [
     {
       title: 'Decide E',
-      body: `El candidato E es la misma mezcla de estrellas iguales que D, con imágenes. Lee la lista. Decídelo.`,
+      body: `El candidato E tiene imágenes. Mueve <strong>Candidato</strong> a E, lee la lista y decídelo.`,
       prompt: '¿Cuál es tu decisión sobre E?',
       options: [
         'Sin decidir: las dos primeras pruebas se aprueban y la tercera no basta',
@@ -762,7 +747,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
     },
     {
       title: 'Decide G',
-      body: `El candidato G pasa las tres pruebas, también las imágenes: la caída está a 0,17 píxeles del objetivo, dentro del radio de exclusión de 0,30 píxeles que declara el panel. Muestra qué lo hizo.`,
+      body: `El candidato G tiene imágenes. Mueve <strong>Candidato</strong> a G y lee la tercera línea: dónde está la luz que baja y el radio de exclusión que declara el panel. Decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Cuál es tu decisión sobre G?',
       options: [
         'Rechazado: 0,17 píxeles no es cero',
@@ -786,7 +771,7 @@ export const PLANET_OR_NOT_DEEPER_ES = {
     },
     {
       title: 'Decide H',
-      body: `El candidato H es un planeta cuyos tránsitos impares y pares sí difieren un 20 por ciento, en datos ruidosos. Las profundidades impares y pares dicen <strong>aprobada</strong>, el segundo eclipse dice <strong>no concluyente</strong> y las imágenes se aprueban.`,
+      body: `El candidato H es una caída en datos ruidosos, con imágenes. Mueve <strong>Candidato</strong> a H, lee las tres líneas, incluida cuán grande una diferencia podía haber visto cada prueba, y decide antes de activar <strong>Mostrar qué lo hizo</strong>.`,
       prompt: '¿Cuál es tu decisión sobre H?',
       options: [
         'No rechazado: las profundidades impares y pares se aprueban',

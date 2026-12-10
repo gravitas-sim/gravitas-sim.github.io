@@ -51,6 +51,7 @@ the release rather than in the tag.
 
 ### Changed
 
+- The Expanding Universe has the student scan the supernova range at five settings of their own and see the Hubble-law slope fall as it widens, then choose which range to quote, and its Hubble's-slope prediction no longer hands over the answer; Standard Candles has them predict what a calibration shift moves and then set four shifts themselves to find the percent change of the Hubble constant per tenth of a magnitude, with the chi-square unchanged. Both open on a quiet canvas, take readings from the instrument with their settings recorded, and replace five earlier steps with new ones that keep the old answers readable (register rows D-R4-401-01 to 05; visible and instructional).
 - Bending Light, Einstein Rings and Arcs and A Lens Passing By ask the student to predict first and to set the lens or the fit rather than copy a prescribed setting: a held prediction of ten times the mass, a ray whose curve is hidden until the choice, an inversion that reproduces two image positions with a point mass and with an isothermal sphere, three lenses of different mass that match one synthetic light curve, and a choice between a fit with a small error bar and one that matches the data; eight steps are retired with successors (saved answers read as answered in an earlier version), and a worked answer that said rays two solar radii out cross at twice the distance now says four times (register rows D-R4-400-01 to 04; visible and instructional).
 - At the low quality tier, comets, asteroids and debris are drawn as they were before they were made to differ at system scale: an asteroid is a round dot, a piece of debris one dot the size of a fragment, and a comet its nucleus with a coma and tails only once it is at least 3 px in radius on screen. The full tier, and the schematic drawing at the full tier, keep the marks. Nothing but the drawing changes: bodies, places and every printed number are the same at both tiers, and the inspector and the canvas description say what the low tier draws, in English and Spanish (register rows D-R4-PERF-R-06 and D-R4-PERF-R-07; visible).
 - The Gaps in the Belt and How Fast Does It Spin? ask before they tell: the 3:1 depletion is guessed before any count and its verdict comes back beside the student's own two counts; "resolved" is read from the instrument before the counts that make it a floor are printed; the resonance list gives one reason to look at those places; the rotation period is guessed from the peak and the folded curve before the lesson says why a rotating body's light repeats twice a turn; and the error that is a floor is read against the simulation's own period. Steps that ask for a window, a cut, a degree, a target, a number of nights or the sampling open the instrument at its defaults, and both lessons sit on a quiet canvas. No step id or answer changed (register row D-R4-391-01; visible, instructional).
@@ -2373,10 +2374,10 @@ listed here because this is the release that first carries it.
   off.
 - **An investigation authoring toolchain.** `npm run author:check` validates
   every lesson and every one of the
-  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
-  <!--fact:investigationSteps-->1563<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1574<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1574<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1574<!--/fact--> steps; `npm run author:new`
+  <!--fact:investigationSteps-->1574<!--/fact--> steps; `npm run author:new`
   scaffolds a lesson with its translation shadow and instructor stub;
   `?author=<lesson>&step=<n>` opens any step with diagnostics without touching
   a student's saved progress; and a browser walker exercises every step of

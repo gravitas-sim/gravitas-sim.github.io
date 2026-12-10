@@ -113,7 +113,7 @@ export const EN_GAIA = {
     '{d} kpc, statistical interval {lo} to {hi} kpc. There is no systematic floor: the zero point’s own uncertainty is not known here, so this interval understates the error.',
   'gaiaW.s.row.limit': 'Not validated',
   'gaiaW.s.v.limit':
-    'This distance has not been checked against a published catalog distance: leg E1 of the validation is NOT RUN, waiting for the table that could not be fetched.',
+    'This distance has not been checked against a published catalog distance: that check has not been run, because the table it needs could not be fetched.',
   'gaiaW.s.row.velocity': 'Tangential velocities',
   'gaiaW.s.v.velocity':
     'At {d} kpc the members move at ({a}, {b}) km/s in right ascension and declination, with a scatter of {sa} and {sb} km/s (measurement errors included). The mean motion, {mu} mas/yr, is {v} km/s, interval {lo} to {hi} km/s (the distance’s statistical interval only).',

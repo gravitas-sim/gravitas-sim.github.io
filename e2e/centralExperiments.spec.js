@@ -4273,6 +4273,66 @@ test.describe('the central experiment of each investigation', () => {
       await expectVerdictRevealed(page, plan, predict);
     });
   }
+  test('the-expanding-universe: a scan that stays at one range is told so, and five spread ranges pass', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'the-expanding-universe';
+    const sid = 'scan-the-range';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const scan = async zs => {
+      for (const [i, z] of zs.entries()) {
+        await setControl(page, 'zmax', z);
+        await take(`s${i + 1}`).click();
+      }
+    };
+    // Five readings inside one corner of the control show no trend.
+    await scan([0.1, 0.11, 0.12, 0.13, 0.14]);
+    await expect(result).toContainText(/stays in one part of the control/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    // Five that reach from the low end to the high end do.
+    await scan([0.05, 0.15, 0.25, 0.38, 0.5]);
+    await expect(result).toHaveClass(/is-ok/);
+    await expect(result).toContainText(/falls as the range reaches farther/i);
+  });
+  test('standard-candles: a scan at one shift is told so, and four spread shifts with the chi-square unchanged pass', async ({
+    page,
+    app,
+  }) => {
+    test.slow();
+    const id = 'standard-candles';
+    const sid = 'a-calibration-shift';
+    await openInvestigation(page, app, id);
+    const plan = await lessonPlan(page, id);
+    await walkToSid(page, plan, sid);
+    const take = f => page.locator(`#investigationBody [data-take="${f}"]`);
+    const result = page.locator('#investigationBody .inv-check');
+    const pct = page.locator(
+      `#investigationBody [data-field="${id}:${sid}:pct"]`
+    );
+    const scan = async shifts => {
+      const ids = ['h1', 'h2', 'h3', 'h4'];
+      for (const [i, c] of shifts.entries()) {
+        await setControl(page, 'calib', c);
+        if (i === 0) await take('chiA').click();
+        await take(ids[i]).click();
+        if (i === 3) await take('chiB').click();
+      }
+      await pct.fill('4.5');
+      await pct.blur();
+    };
+    await scan([0.1, 0.11, 0.12, 0.13]);
+    await expect(result).toContainText(/stays near one value/i);
+    await expect(result).not.toHaveClass(/is-ok/);
+    await scan([0.1, 0.2, -0.1, 0.3]);
+    await expect(result).toHaveClass(/is-ok/);
+    await expect(result).toContainText(/chi-square of the curve did not/i);
+  });
   // ---- The calibration investigations (Roadmap II, Prompt 86) ---------------------
   const CALIBRATION = [
     {

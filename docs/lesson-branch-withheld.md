@@ -7,7 +7,7 @@ names a `reveal` step the reader has not reached, because a scene that can
 be run and changed would show what the step holds. The ids are the steps
 of each lesson, for a reader who walks it in order.
 
-208 steps in 63 lessons (of 1007 scene steps in those lessons).
+192 steps in 54 lessons (of 921 scene steps in those lessons).
 
 | Lesson | Scene steps | Withheld | Steps |
 |---|---|---|---|
@@ -37,19 +37,17 @@ of each lesson, for a reader who walks it in order.
 | power-law-gravity | 15 | 3 | predict-does-small-matter, predict-period-and-distance, predict-what-breaks |
 | the-suns-motion | 10 | 1 | predict-the-mean |
 | the-rotating-disk | 12 | 2 | predict-the-shape, predict-stars-alone |
-| the-expanding-universe | 9 | 2 | predict-the-slope, predict-further-out |
-| standard-candles | 7 | 1 | predict-a-calibration-error |
 | the-shape-of-expansion | 9 | 2 | predict-matter-only, predict-the-degeneracy |
 | where-galaxies-live | 9 | 2 | predict-the-clumping, predict-the-thinning |
 | what-a-ccd-records | 11 | 1 | predict-the-flat |
 | signal-noise-and-exposure | 10 | 1 | predict-four-times |
 | a-variable-star-from-frames | 8 | 1 | predict-the-curve |
+| bending-light | 8 | 1 | predict-the-far-ray |
+| einstein-rings-and-arcs | 9 | 1 | predict-the-ring |
+| a-lens-passing-by | 10 | 1 | predict-the-peak |
 | who-gets-counted | 10 | 1 | predict-what-is-missed |
 | why-the-bright-ones-win | 10 | 1 | predict-the-shells |
 | the-completeness-curve | 10 | 1 | predict-the-raw-count |
-| what-is-a-measurement | 12 | 3 | predict-the-marks, predict-more-marks, predict-the-truth |
-| what-does-plus-minus-claim | 13 | 3 | predict-one-sigma, predict-the-biased-instrument, predict-the-upper-limit |
-| when-the-method-must-refuse | 13 | 2 | predict-the-mass, predict-the-line |
 | how-far-is-that-star | 10 | 2 | predict-the-shift, predict-a-straight-line |
 | a-binary-stars-orbit | 9 | 1 | predict-the-shape |
 | what-is-in-this-field | 10 | 1 | predict-the-list |
@@ -60,17 +58,10 @@ of each lesson, for a reader who walks it in order.
 | why-two-lines-become-one | 6 | 1 | smallest-r-predict |
 | the-saturated-star | 9 | 2 | bright-star-predict, trail-predict |
 | counts-to-magnitudes | 6 | 1 | low-in-the-sky-predict |
-| plan-an-exposure | 11 | 2 | predict-the-limit, predict-more-exposures |
 | why-the-period-is-wrong | 8 | 1 | predict-the-period |
-| planet-or-not | 8 | 1 | which-test-catches |
-| why-we-cannot-see-earth | 6 | 1 | how-far-apart |
-| architectures | 6 | 1 | where-do-they-sit |
 | what-is-it-made-of | 7 | 1 | bigger-star-prediction |
 | how-many-earths | 7 | 1 | what-is-easy-prediction |
-| how-far-and-how-sure | 8 | 1 | commit-to-a-distance |
-| what-gaia-does-not-see | 8 | 1 | commit-to-a-cut |
 | the-clock-that-drifts | 8 | 1 | a-wave |
 | deep-or-wide | 6 | 2 | predict-deep-or-wide, euclid-best |
 | two-telescopes-one-question | 5 | 1 | predict-the-ratio |
-| the-sky-background | 12 | 1 | predict-the-moon |
 | a-night-at-the-telescope | 11 | 1 | predict-the-limit |

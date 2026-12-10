@@ -7,6 +7,7 @@
     ["steps.read-the-distance.fields.1.unit","kpc"],
     ["steps.read-the-distance.fields.2.unit","kpc"],
     ["steps.the-relative-error.fields.0.unit","percent"],
+    ["steps.find-the-error-that-ends-the-distance.fields.0.unit","mas"],
     ["steps.an-interval-with-no-far-end.fields.0.unit","kpc"],
     ["steps.an-interval-with-no-far-end.fields.1.unit","kpc"],
     ["steps.from-parallax-to-speed.fields.0.unit","km/s"],
@@ -44,6 +45,9 @@
    },
    "the-relative-error": {
     "validate": {"calls":97,"distinct":2,"digest":"1ac61cddd723c8e1","samples":[null,{"level":"error","message":"Divide the error (0.05) by the parallax (0.40), and give the result in percent. The panel’s “times its error” is the inverse of this."}]}
+   },
+   "find-the-error-that-ends-the-distance": {
+    "validate": {"calls":97,"distinct":3,"digest":"96eec00d8ea36f58","samples":[null,{"level":"error","message":"Past that error the panel has already changed: read its status line at the value you gave. A point distance needs the parallax to be at least five times the error."},{"level":"error","message":"The panel still supports a point distance at a larger error than that. Keep raising the error by one step and watch for the status line to change."}]}
    },
    "an-interval-with-no-far-end": {
     "validate": {"calls":232,"distinct":2,"digest":"4bb18321ae8ea9c8","samples":[null,{"level":"error","message":"With 0.10 mas and an error of 0.10, read the lower end (the interval has no upper one); then set the parallax to 0.15 and read the upper end, one divided by 0.05."}]}

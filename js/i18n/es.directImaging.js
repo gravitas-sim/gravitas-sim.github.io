@@ -84,6 +84,8 @@ export const ES_DIRECTIMAGING = {
   'dirW.row.imaged': 'Los planetas con imagen directa',
   'dirW.v.imaged':
     'semieje mayor mediano de {a} UA y masa mediana de {m} masas de Júpiter; {h} de {n} son más pesados que Júpiter y {b} están más allá de la órbita de Neptuno',
+  'dirW.row.imagedMass': 'Masa mediana de los planetas con imagen directa',
+  'dirW.v.imagedMass': '{m} masas de Júpiter',
   'dirW.row.solar': 'El sistema solar',
   'dirW.v.solar':
     'visto desde {d} pársecs sus planetas están entre {lo} segundos de arco (Mercurio) y {hi} segundos de arco (Neptuno) del Sol',
